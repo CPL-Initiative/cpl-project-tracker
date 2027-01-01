@@ -25,7 +25,7 @@ Catalog as a Library page, the [library lane](library.md)'s; the records behind 
 
 ## Status
 
-As of December 31, 2026, 4:00 PM PT. A line is live on `main` unless it says otherwise; a pull request without a link is merged.
+As of January 1, 2027. A line is live on `main` unless it says otherwise; a pull request without a link is merged.
 
 **What the page is (Sam, December 28):** *"cpl pathways are really all CCC pathways and any with cpl opportunities available or
 adoptable embedded on the course cards. should be an opportunity for everyone to see what's already approved and what could be
@@ -37,7 +37,8 @@ adopted or requested."* `r-cpl-pathways-are-all-ccc-pathways-approved-adoptable-
   (`BARE` and `COBI_FRONT.begun()` in `cobi_front.js`; `cpl_pathways_frame.js`; guard `tests/cobi_front.test.js` *B2*).
 - **Student, College or Partner comes first** (#5978). A visit that reaches the front page chooses one; a shared link to a program or
   college never waits on it, and the choice lives in memory only. The header then holds one row: the question or search box, the college,
-  *Ask Sierra* and *Search*. A student and a partner see no catalog checks; a program or course page tells them its confidence in one line
+  *Ask Sierra* and *Search*. **In hand** (Sam, January 1: `r-cpl-pathways-one-bar-search-and-sierra-sam-2027-01-01`): one box there,
+  *Search or ask Sierra*, with one button, *Search* (#6180, open). **Next:** the same bar on every page. A student and a partner see no catalog checks; a program or course page tells them its confidence in one line
   and sends them to the college's catalog and a counselor.
 - ***Featured programs showing all stages, from high school to Bachelor's and Career*** follows (#6034, looked at live): four complete
   pathways, one card for each college and degree, each of the six stages a link to the page that shows it. Emergency Management (Moreno
@@ -51,9 +52,6 @@ adopted or requested."* `r-cpl-pathways-are-all-ccc-pathways-approved-adoptable-
 - **Sierra's panel shows the words a reader typed, alone** (#5988). The page that is open goes to her apart, as the page's own note, and one
   line under the bubble names it: *From the open page: the classes of Murrieta ...* (#5995; both looked at live).
   `r-sierra-shows-only-the-typed-words-sam-2026-12-31`
-- **Going back to the general view is a fresh start** (#5994): by any road, no college, school,
-  program, word or filter stays; *View as* does, and a link still opens its own page (`tests/cpl_pathways_fresh_start.test.js`).
-  `r-cpl-pathways-fresh-start-and-page-note-sam-2026-12-31`
 - **A partner's own path** (#5982, #5990; looked at live): Cal-JAC's, from its EMT Academy to Moreno Valley's bachelor's, with each
   certificate's training outline, its statewide recommendation where one is on file, and whom a college asks. Its facts stand in
   `cpl_pathways_partner_facts.js`, never in the code (`r-cal-jac-facts-outlines-contact-sam-2026-12-31`). Two gaps it shows: the Firefighter
@@ -160,24 +158,26 @@ Sam, December 30, about 1:15 PM PT: *"pick the best features from each view and 
 
 ## Next
 
-1. **More complete pathways to feature** (Sam, December 31): West Los Angeles (Avionics), De Anza, Rio Hondo and Fullerton each lack only
+1. **A CPL site for each college, in its own brand, and one for all Californians** (Sam, January 1, 8:29 AM PT;
+   `r-college-branded-and-statewide-cpl-sites-sam-2027-01-01`): one site with two kinds of front door, with this page's programs, search,
+   request and Sierra behind both, in place of the colleges' landing pages and the student portal's own front. The plan and the mock
+   (version 4) are in the vault, and a draft for the team is in the Library. Eight possible pilot colleges, named in the vault; none has
+   been told. **Nothing is built.** A slide show of the three together is a private page until Sam says go
+   (`r-cpl-pathways-tour-with-pilot-invitation-sam-2027-01-01`).
+2. **More complete pathways to feature** (Sam, December 31): West Los Angeles (Avionics), De Anza, Rio Hondo and Fullerton each lack only
    a high school class on file, and the Priority List counts the 397 left from the same file. No workflow rebuilds the two lists: run the
-   builder when the class list changes. **The good features are live on the Catalog and on the Adult Ed page** (#6006, #6037): the
-   [library lane](library.md)'s and the [NC / Learning Partners lane](nc-learning-partners.md)'s.
-2. **The employer view:** [a picture](https://claude.ai/artifact/Uva8LmYCKVF9vNstCoBgxf) of one job in one region is with Sam, and nothing
+   builder when the class list changes.
+3. **The employer view:** [a picture](https://claude.ai/artifact/Uva8LmYCKVF9vNstCoBgxf) of one job in one region is with Sam, and nothing
    is built until he reacts. It needs a link from each program and credential to its jobs, names a region's workforce board as a place,
    never as a partner (`sam-hold-lwda-frame-the-video-build-the-sierra-surface-field`), and leaves pay out.
-3. **222 programs with no catalog record and no verdict** are a reading list, the
-   [program requirements lane](program-requirements-harvest.md)'s (*the missing pieces run*).
 4. **Left of a request:** *Request Adopt* on a phone, and `/sent`, which draws only once a request is saved.
-5. ***Colleges that teach it*, rules still to write:** notary public, loan signing agent and dialysis technician. Two
-   *Medical Assisting* exhibits at College of the Canyons credit screenwriting courses: their own titles wait for their apply (#6154).
+5. ***Colleges that teach it*, rules still to write:** notary public, loan signing agent and dialysis technician.
 6. **Live pages** (`kb/live_pages/pages.json`, `live-pages.yml`): 17 working pages open every night with the live database, and
    a page joins with one row. A session asks for its own look by a new line in
    `kb/live_pages/.run` on a `claude/` branch. Left: dark and the signed-in views; Safari and Firefox; one CVC chip at rest.
 7. **Retiring the Adult Ed page** is Sam's to say.
 
-**A local fire pre-apprenticeship** is not on file (Cal-JAC's is an EMT academy); Sam may send the name of one. **For Sam, later:** may pay
+**For Sam, later:** may pay
 from the Centers of Excellence show beyond the ironworkers'? Its reuse terms are not confirmed.
 
 ## How it works
