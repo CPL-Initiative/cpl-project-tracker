@@ -1056,6 +1056,11 @@ def read_file(reader, url: str, target: dict) -> dict:
                 if seen[sheet] <= SHEET_HEAD_ROWS or rx.search(" | ".join(cells)):
                     lines.append("%s!%d | %s" % (sheet, n, " | ".join(cells)[:3000]))
             lines = ["sheets: %s" % seen] + lines
+        elif kind == "lines":
+            # a plain list, as the Internet Archive's index of captures: each line the page's "rows" pattern matches
+            rx, every = re.compile(target.get("rows") or ".", re.I), data.decode("utf-8", "replace").split("\n")
+            lines = [ln.strip()[:600] for ln in every if ln.strip() and rx.search(ln)]
+            lines = ["%d lines, %d match" % (len([ln for ln in every if ln.strip()]), len(lines))] + lines
         elif kind == "slo_report_places":
             lines = cf.report_places(data)
         elif kind == "slo_report":

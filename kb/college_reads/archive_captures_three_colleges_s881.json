@@ -1,0 +1,58 @@
+{
+ "_readme": "S881, 2027-01-01. Step 4 of docs/reference/blocked_sources.md (a state or archive copy) for course outlines and SLO files that three colleges linked and that answer 404 today: the Internet Archive's index of its captures, one request a folder. Only the captures' dates and addresses are printed; no capture is opened by this plan. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "El Camino College",
+ "outside_hosts": {
+  "archive.org": "the Internet Archive's Wayback Machine, which keeps dated captures of public pages: step 4 of docs/reference/blocked_sources.md, for files whose college links answer 404"
+ },
+ "questions": {
+  "captures": "Which of the colleges' course outlines and SLO files the archive holds, and of what date."
+ },
+ "keywords": [
+  "outline"
+ ],
+ "stop_on_refusal": true,
+ "pages": [
+  {
+   "url": "https://web.archive.org/cdx/search/cdx?url=elcamino.edu/academics/slo/&matchType=prefix&output=txt&fl=timestamp,original,mimetype,length&filter=statuscode:200&collapse=digest&limit=6000",
+   "answers": [
+    "captures"
+   ],
+   "file": "lines",
+   "why": "El Camino's SLO files: the reports of 2018 and 2019 and its SLO statements by department, whose links answer 'not found' today"
+  },
+  {
+   "url": "https://web.archive.org/cdx/search/cdx?url=elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/&matchType=prefix&output=txt&fl=timestamp,original,mimetype,length&filter=statuscode:200&collapse=digest&limit=6000",
+   "answers": [
+    "captures"
+   ],
+   "file": "lines",
+   "why": "El Camino's course outlines: 58 links on its page answer 'not found' today"
+  },
+  {
+   "url": "https://web.archive.org/cdx/search/cdx?url=grossmont.edu/_dev/_sandbox/course-outlines/&matchType=prefix&output=txt&fl=timestamp,original,mimetype,length&filter=statuscode:200&collapse=digest&limit=6000",
+   "answers": [
+    "captures"
+   ],
+   "file": "lines",
+   "why": "Grossmont's course outlines: 46 links on its page answer 'not found' today"
+  },
+  {
+   "url": "https://web.archive.org/cdx/search/cdx?url=grossmont.edu/faculty-staff/curriculum-committee/course-outlines/&matchType=prefix&output=txt&fl=timestamp,original,mimetype,length&filter=statuscode:200&collapse=digest&limit=6000",
+   "answers": [
+    "captures"
+   ],
+   "file": "lines",
+   "rows": "(?:_discipline|course-outlines)/(?:bot|geol|csis|ota|phil|es|hist|soc|comm|engl|ethn|math|thtr|anth|arthc|art|astr|bus|cd|danc|econ|lib|mus|relg|biol|ca|cdev|cvte|phyc|pols|psy|psyc|resp|stat|psc)/",
+   "why": "Grossmont's course outlines in the committee's own folder, for the subjects of its 125 courses without one"
+  },
+  {
+   "url": "https://web.archive.org/cdx/search/cdx?url=catalog.foothill.edu/course-outlines/&matchType=prefix&output=txt&fl=timestamp,original,mimetype,length&filter=statuscode:200&collapse=digest&limit=6000",
+   "answers": [
+    "captures"
+   ],
+   "file": "lines",
+   "rows": "course-outlines/(?:appt|apsm|art|chld|danc|kins|phot)-",
+   "why": "Foothill's outline pages: 22 courses' pages answer 'not found' today"
+  }
+ ]
+}
