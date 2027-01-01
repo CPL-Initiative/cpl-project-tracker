@@ -3,8 +3,8 @@
  "migration": "kb/migrations/2027-01-01_s881_two_screenwriting_exhibits.sql",
  "rollback": "kb/migrations/2027-01-01_s881_two_screenwriting_exhibits_rollback.sql",
  "table": "public.kb_curation",
- "status": "not applied: waits for Sam's typed yes",
- "ruling": null,
+ "status": "not applied yet",
+ "ruling": "Sam, January 1, 2027, 6:28 AM PT, in session: \"Renewed, all three\", answering \"Once the token is renewed, may I update Sierra, rename the two screenwriting exhibits and file the 20 subject codes?\"",
  "exhibits": [
   {
    "id": "MAPCXN-CNAC1-1-001",

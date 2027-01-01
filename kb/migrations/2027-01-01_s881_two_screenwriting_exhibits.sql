@@ -1,5 +1,5 @@
 -- declared-rows: public.kb_curation 4
--- Two College of the Canyons exhibits take the titles of the courses they credit (S881). Waits for Sam's typed yes: no trigger names this file.
+-- Two College of the Canyons exhibits take the titles of the courses they credit (S881). Sam's yes is given: Sam, January 1, 2027, 6:28 AM PT, in session: "Renewed, all three".
 --   MAPCXN-CNAC1-1-001  Completed NC.MEA-108  "Medical Assisting" to "Scriptwriting Fundamentals"  (credits "3 hours in Scriptwriting Fundamentals")
 --   MAPCXN-CNAC2-1-001  Completed NC.MEA-208  "Medical Assisting" to "Advanced Screenwriting"      (credits "3 hours in Advanced Screenwriting")
 -- A person saved both titles on October 31, 2026. A person's save changes only on Sam's own yes, with its before-values kept.
