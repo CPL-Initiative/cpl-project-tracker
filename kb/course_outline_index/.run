@@ -1,8 +1,8 @@
-run=2027-01-01T15:25Z S881 Cuesta College, a fresh outline index that names the current rows it passes over
+run=2027-01-01T15:39Z S881 Rio Hondo College, a fresh outline index that names the current rows it passes over
 discover=
-index=https://cuesta.curriqunet.com/
+index=https://riohondo.curriqunet.com/
 pdflist=
-slugs=cuesta
-report=outline
+slugs=rio_hondo
+report=^Outline w/SLO$
 status=
 client=
