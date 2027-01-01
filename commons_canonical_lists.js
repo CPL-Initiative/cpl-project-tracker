@@ -197,7 +197,7 @@
   }
   /* ── The job's items as a table (Sam, 2027-01-01): #, Code, Recommended pick, Page pick. The recommendation has its own
      column, and a flag marks where it differs from the page's pick. Evidence sits in a list under the table, not in more columns.
-     A local code's row opens its courses, grouped by the common subject of the M-ID card each course sits on. Read only. */
+     A local code's row opens its courses, grouped by the common subject the card of each one is under today. Read only. */
   var JOBT = { open: {}, files: {} };
   var CODE_JOBS = { codes: 1, codenames: 1 };
   function jobCodeOf(names, n) {
@@ -209,45 +209,29 @@
     return { code: "", name: n };
   }
   function jobRec(st, x) {
+    /* The side panel's first answer, so the two never recommend two things (COBIx on #3358), and a new round needs no line here. */
     var r = (x.reads || [])[0];
-    /* A local code's recommendation is the statewide call for its letters (kb/status/statewide_subject_codes.json, recommend),
-       which can differ from the subject the page shows for the code at that college. */
-    if (st.job === "codes") {
-      var call = ((x.open || [])[0] || {}).call, rc = call && call.recommend;
-      if (rc && rc.common) return { code: rc.common, name: rc.discipline || "", conf: rc.confidence == null ? null : Math.round(100 * rc.confidence), why: rc.why };
-    }
-    if (st.job === "nosubj") return x.guess ? { name: x.guess, conf: null, why: "A guess from the title's words" } : null;
-    if (!r) return x.guess ? { name: x.guess, conf: null } : null;
-    if (r.ruling === "keep") return { keep: true, name: x.now || "", conf: r.conf, why: r.why };
-    if (st.job === "confirm") return { keep: true, name: x.now || x.title || "", conf: r.conf, why: r.why, text: "Confirm" };
+    if (!r) return x.guess ? { name: x.guess, conf: null, why: "A guess from the title's words" } : null;
+    if (r.ruling === "keep" || st.K.keeps) return { keep: true, name: x.now || "", conf: r.conf, why: r.why, text: st.K.keeps };
     if (r.ruling === "retire") return { text: "Retire it", conf: r.conf, why: r.why };
     var to = (r.to || []).filter(Boolean);
     if (!to.length && r.ruling) return { text: r.ruling, conf: r.conf, why: r.why };
-    return to.length ? { name: to[0], also: to.slice(1), conf: r.conf, why: r.why, ruling: r.ruling } : null;
+    return to.length ? { name: to[0], also: to.slice(1), conf: r.conf, why: r.why, ruling: r.ruling, statewide: r.statewide } : null;
   }
   function jobPage(st, x) {
     if (CODE_JOBS[st.job]) {
-      var seen = {}, out = [];
-      (x.open || []).forEach(function (o) {
-        var t = o.now || "";
-        if (!seen[t]) { seen[t] = { text: t, n: 0, code: (t.match(/^under (\S+)/) || [])[1] || "", conf: null }; out.push(seen[t]); }
-        seen[t].n += 1;
-        /* For the names job, o.pick is the other subject the name points to, so its score is not the page's. */
-        var c = st.job !== "codenames" && o.pick ? o.pick.conf : null;
-        if (c != null && /^under /.test(t)) seen[t].conf = seen[t].conf == null ? c : Math.min(seen[t].conf, c);
-      });
-      return out;
+      var o = x.open[0], t = o.now || "";
+      return [{ text: t, code: (t.match(/^under (\S+)/) || [])[1] || "", conf: o.sure == null ? null : o.sure }];
     }
     return [{ text: x.now || "", code: "", name: x.now || "", conf: null }];
   }
   function jobDiffers(st, x, rec, page) {
     if (!rec) return false;
     if (CODE_JOBS[st.job]) {
-      var rc = rec.code || jobCodeOf(st.names, rec.name).code;
+      var rc = jobCodeOf(st.names, rec.name).code;
       return page.some(function (p) { return !p.code || p.code !== rc; });
     }
-    if (rec.keep) return false;
-    if (st.job === "nosubj") return false;
+    if (rec.keep || !x.now) return false;   /* a page with no pick yet has nothing to differ from */
     var a = jobCodeOf(st.names, rec.name || rec.text).name || rec.text, b = x.now || "";
     return String(a).toLowerCase() !== String(b).toLowerCase();
   }
@@ -264,7 +248,7 @@
     return el("span", { class: "ccol-jobt-diff", role: "img", "aria-label": "Differs from page", title: "Differs from page" }, [svg]);
   }
   /* A local code's courses: kb/status/subject_courses/<college>.json, the course list the local-code details already read.
-     Each course there carries the M-ID card it sits on (mid); a course with no mid sits on no card yet. */
+     Each course there carries the card it sits on (mid) and that card's common subject today (subject), which the letters of an older card do not tell. */
   function jobCourseFile(slug) {
     if (!slug) return null;
     var C = JOBT.files[slug];
@@ -275,29 +259,17 @@
     return C;
   }
   function jobCodeCourses(x) {
-    var out = [], waiting = false, failed = false, asked = 0;
-    (x.open || []).forEach(function (o) {
-      var C = jobCourseFile(o.slug);
-      if (!C) return;
-      asked += 1;
-      if (C.state === "loading") { waiting = true; return; }
-      if (C.state === "failed") { failed = true; return; }
-      var at = {};
-      (C.d.columns || []).forEach(function (k, i) { at[k] = i; });
-      ((C.d.codes || {})[o.code] || []).forEach(function (c) {
-        var mid = String(c[at.mid] || "").trim();
-        out.push({ n: String(o.code || "") + " " + String(c[at.number] == null ? "" : c[at.number]).trim(), t: c[at.title] || "", mid: mid,
-          group: mid ? mid.split(/\s+/)[0].toUpperCase() : "No card yet", college: o.college });
-      });
+    var o = x.open[0], C = jobCourseFile(o.slug), at = {};
+    if (!C) return [];
+    if (C.state !== "in") return C.state === "failed" ? "failed" : null;
+    (C.d.columns || []).forEach(function (k, i) { at[k] = i; });
+    return ((C.d.codes || {})[o.code] || []).map(function (c) {
+      return { n: o.code + " " + String(c[at.number] == null ? "" : c[at.number]).trim(), t: c[at.title] || "", group: !c[at.mid] ? "No card yet" : c[at.subject] || "No common subject yet" };
     });
-    if (!asked) return [];
-    if (waiting) return null;
-    if (failed && !out.length) return "failed";
-    return out;
   }
   function jobCourseGroups(list) {
     var by = {};
-    (Array.isArray(list) ? list : []).forEach(function (c) { var g = c.group || "No card yet"; (by[g] = by[g] || []).push(c); });
+    list.forEach(function (c) { (by[c.group] = by[c.group] || []).push(c); });
     return Object.keys(by).map(function (g) { return { g: g, list: by[g].sort(function (a, b) { return a.n.localeCompare(b.n, "en", { numeric: true }); }) }; })
       .sort(function (a, b) { return b.list.length - a.list.length || (a.g < b.g ? -1 : 1); });
   }
@@ -305,7 +277,7 @@
     var id = state.job, st = state.round;
     if (!id || !roundOf(id)) return null;
     if (!st || st.job !== id || st.loading) return el("p", { class: "ccol-src", text: "Reading the job's items…" });
-    var items = st.found ? st.items : st.items.slice(st.from, st.end);
+    var items = st.items.slice(st.from, st.end);
     if (!items.length) return el("p", { class: "ccol-src", id: "ccol-job-table", text: "No item of this job is waiting." });
     var codeJob = !!CODE_JOBS[id];
     var box = el("section", { class: "ccol-jobt", id: "ccol-job-table", "aria-label": "The job's items" });
@@ -336,8 +308,8 @@
         codeTd.appendChild(el("span", { class: "ccol-jobt-code", text: x.code || x.key }));
         if (x.name) codeTd.appendChild(document.createTextNode(" " + x.name));
         var courses = jobCodeCourses(x), groups = Array.isArray(courses) ? jobCourseGroups(courses) : null;
-        if (groups && groups.length) codeTd.appendChild(el("span", { class: "ccol-code ccol-under ccol-jobt-groups", text: groups.map(function (g) { return g.g + " " + g.list.length; }).join(" · ") }));
-        (x.open || []).forEach(function (o) { codeTd.appendChild(el("span", { class: "ccol-code ccol-under", text: o.college + (x.open.length > 1 || !groups ? ", " + fmt(o.n) + (o.n === 1 ? " course" : " courses") : "") })); });
+        if (groups && groups.length) codeTd.appendChild(el("span", { class: "ccol-code ccol-under ccol-jobt-groups", text: groups.map(function (g) { return g.g + "\u00a0" + g.list.length; }).join(" · ") }));
+        codeTd.appendChild(el("span", { class: "ccol-code ccol-under", text: x.open[0].college + (groups ? "" : ", " + fmt(x.n) + (x.n === 1 ? " course" : " courses")) }));
         var openKey = id + "|" + x.key, isOpen = !!JOBT.open[openKey];
         var b = el("button", { type: "button", class: "ccol-word ccol-jobt-open", id: "ccol-jobt-open-" + encodeURIComponent(openKey), "aria-expanded": isOpen ? "true" : "false", text: isOpen ? "Hide courses" : "Show courses" });   /* paint() gives the focus back by id */
         b.addEventListener("click", function () { JOBT.open[openKey] = !isOpen; paint(); });
@@ -352,10 +324,11 @@
       else if (rec.keep) { recTd.appendChild(document.createTextNode((rec.text || "Keep") + " ")); recTd.appendChild(el("strong", { class: "ccol-jobt-rec", text: jobCodeOf(st.names, rec.name).code || rec.name })); }
       else if (rec.text && !rec.name) recTd.appendChild(el("strong", { class: "ccol-jobt-rec", text: rec.text }));
       else {
-        var rc = rec.code ? { code: rec.code, name: rec.name } : jobCodeOf(st.names, rec.name);
+        var rc = jobCodeOf(st.names, rec.name);
         recTd.appendChild(el("strong", { class: "ccol-jobt-rec", text: rc.code || rc.name }));
         if (rc.code && rc.name) recTd.appendChild(document.createTextNode(" " + rc.name));
         if (rec.also && rec.also.length) recTd.appendChild(el("span", { class: "ccol-code ccol-under", text: "Also: " + rec.also.join(", ") }));
+        if (rec.statewide) recTd.appendChild(el("span", { class: "ccol-code ccol-under", text: "Statewide" }));
       }
       if (rec && rec.conf != null) recTd.appendChild(jobSure(rec.conf, "Recommended pick"));
       tr.appendChild(recTd);
@@ -376,14 +349,13 @@
         else if (courses2 === "failed") dd.appendChild(el("p", { class: "ccol-err", text: "The courses could not be read." }));
         else if (!courses2.length) dd.appendChild(el("p", { class: "ccol-src", text: "No course list is on file for this code." }));
         else jobCourseGroups(courses2).forEach(function (g) {
-          dd.appendChild(el("p", { class: "ccol-jobt-gh", text: (g.g === "No card yet" ? "No card yet" : g.g) + " (" + g.list.length + ")" }));
-          dd.appendChild(el("ul", { class: "ccol-jobt-cl" }, g.list.map(function (c) { return el("li", { text: c.n + " " + c.t + (x.open.length > 1 ? " (" + c.college + ")" : "") }); })));
+          dd.appendChild(el("p", { class: "ccol-jobt-gh", text: g.g + " (" + g.list.length + ")" }));
+          dd.appendChild(el("ul", { class: "ccol-jobt-cl" }, g.list.map(function (c) { return el("li", { text: c.n + " " + c.t }); })));
         });
         dr.appendChild(dd);
         tb.appendChild(dr);
       }
-      var why = rec && rec.why;
-      if (why || (codeJob && x.also && x.also.length)) evidence.push({ n: i + 1, key: x.key, why: why, also: codeJob ? x.also : null });
+      if (rec && rec.why) evidence.push({ n: i + 1, key: x.key, why: rec.why });
     });
     table.appendChild(tb);
     wrap.appendChild(table);
@@ -391,7 +363,7 @@
     if (evidence.length) {
       box.appendChild(el("p", { class: "ccol-jobt-eh", text: "Evidence" }));
       box.appendChild(el("ol", { class: "ccol-jobt-ev" }, evidence.map(function (e) {
-        return el("li", { value: String(e.n) }, [el("span", { text: e.key + ": " + (e.why || "") + (e.also && e.also.length ? (e.why ? ". " : "") + "Other names for this code: " + e.also.slice(0, 3).map(function (t) { return t[0]; }).join(", ") : "") })]);
+        return el("li", { value: String(e.n) }, [el("span", { text: e.key + ": " + e.why })]);
       })));
     }
     return box;
@@ -2999,7 +2971,7 @@
       ".ccol-round{border:1px solid var(--cmn-line);border-radius:8px;padding:8px 10px;margin:0 0 8px;}",
       ".ccol-round:focus-visible{outline:2px solid var(--seal-blue);outline-offset:2px;}",
       "#ccol-round{margin:8px 0 14px;line-height:1.45;}#ccol-round p{margin:0 0 6px;}.ccol-round-of{margin:0 0 8px;padding-left:18px;}",
-      ".ccol-round-read{display:flex;align-items:center;gap:10px;margin:0 0 6px;}.ccol-round-read>:first-child{flex:0 0 auto;}.ccol-round-read>:last-child{min-width:0;}",
+      ".ccol-round-read{display:flex;align-items:center;gap:10px;margin:0 0 6px;}.ccol-round-read>:first-child:not(:last-child){flex:0 0 auto;}.ccol-round-read>:last-child{min-width:0;}",
       ".ccol .ccol-next[disabled]{background:var(--cmn-head-bg);border-color:var(--cmn-line);color:var(--cmn-muted);cursor:default;}",
       "#ccol-round .ccol-next{height:auto;text-align:left;}.ccol-lookup{align-items:center;margin:0 0 8px;}.ccol-lookup .ccol-find{flex:1 1 9ch;min-width:9ch;max-width:16ch;}.ccol-lookup.ccol-long .ccol-find{flex-basis:24ch;max-width:52ch;}.ccol-round-form{margin:8px 0 0;}.ccol-round-form .ccol-ai-pick{display:block;margin:0 0 8px;}.ccol-round-form .ccol-find{box-sizing:border-box;width:100%;max-width:none;}",
       ".ccol-card{border:1px solid var(--cmn-line);border-radius:8px;padding:8px 10px;margin:0 0 8px;}",
@@ -4058,11 +4030,12 @@
     function safe(p, miss) { return p.then(function (v) { return v; }, function () { return miss; }); }
     Promise.all([safe(loadSaver().then(function () { return readCuration(K.hold, ["list_hold"]); }), []), safe(getJSON("kb/discipline_canonical_subj4.json"), {}), K.start ? safe(K.start(st.items), null) : null]).then(function (got) {
       var by = {}, saved = got[2];
-      got[0].forEach(function (x) { if (String(x.value || "") !== "") by[x.course_id] = holdNote(x.value); });
+      got[0].forEach(function (x) { by[x.course_id] = String(x.value || "") !== "" ? holdNote(x.value) : ""; });
       Object.keys(got[1].disciplines || {}).sort().forEach(function (n) { var c = got[1].disciplines[n].canonical_subj4; st.names[n] = (c ? c + " " : "") + n; });
       if (saved) { st.live = saved.live; st.items = st.items.map(function (x) { return K.less(x, saved.full, saved.part); }).filter(Boolean).sort(K.order); roundRows(st, Object.keys(saved.full), false); }
       else if (K.start) r.offline = true;
-      st.items = st.items.filter(function (x) { x.held = by[K.hold + x.key] || ""; if (x.held) st.held.push(x); return !x.held; });
+      /* An item whose name changed keeps the hold filed under its earlier name, until a save here lifts it: the lifted hold is an empty row of its own. */
+      st.items = st.items.filter(function (x) { var k = K.hold + x.key; x.held = (k in by || !x.was ? by[k] : by[K.hold + x.was]) || ""; if (x.held) st.held.push(x); return !x.held; });
       st.end = Math.min(10, st.items.length); st.loading = false;
       if (state.round === st && state.seek && K.find) roundSeek(st, state.seek, true);
       if (state.round === st && state.host) paint();
@@ -4280,7 +4253,7 @@
       var nm = el("input", { class: "ccol-find", id: "ccol-round-name", maxlength: "100", value: E.name == null ? it.name || "" : E.name });
       nm.addEventListener("input", function () { E.name = nm.value; typed(); });
       if (K.names) { nm.setAttribute("list", "ccol-round-known"); nm.setAttribute("maxlength", "160"); box.appendChild(el("datalist", { id: "ccol-round-known" }, it.ref[K.names].map(function (n) { return el("option", { value: n }); }))); }
-      box.appendChild(el("label", { class: "ccol-ai-pick" }, [el("span", { text: K.nameIs || "Its name at " + ((it.open || []).length > 1 ? "these " + it.open.length + " colleges" : "this college") }), nm]));
+      box.appendChild(el("label", { class: "ccol-ai-pick" }, [el("span", { text: K.nameIs || "Its name at this college" }), nm]));
     }
     if ((K.lines || {})[E.ruling]) lineBoxes(box, E, it, K.lines[E.ruling], typed);
     if (E.ruling === "crosslist") pick("ccol-round-to", "Also list it under", subjects, E.to[0], function (v) { E.to = [v]; });
@@ -4329,7 +4302,7 @@
         !left && st.skipped.length ? press("Review skipped (" + fmt(st.skipped.length) + ")", "", function () { var L = st.skipped; st.skipped = []; roundAgain(L); }) : null,
         !left && st.held.length ? press("Review holds (" + fmt(st.held.length) + ")", "", function () { var L = st.held; st.held = []; roundAgain(L); }) : null, undo]));
     } else {
-      box.appendChild(el("p", { class: "ccol-src", text: "Item " + fmt(st.i - st.from + 1) + " of " + fmt(st.end - st.from) + (st.found ? " for " + st.found + "." : " in this batch. " + fmt(left) + (left === 1 ? " " + K.noun + " waits." : " " + K.noun + "s wait.")) + (st.held.length ? " " + fmt(st.held.length) + " on hold." : "") }));
+      box.appendChild(el("p", { class: "ccol-src", text: "Item " + (st.found ? fmt(st.i + 1) + " of " + fmt(st.items.length) + " for " + st.found + "." : fmt(st.i - st.from + 1) + " of " + fmt(st.end - st.from) + " in this batch. " + fmt(left) + (left === 1 ? " " + K.noun + " waits." : " " + K.noun + "s wait.")) + (st.held.length ? " " + fmt(st.held.length) + " on hold." : "") }));
       var titles = {}, titleOf = function (id) { return titles[id] || ""; };
       bagFor(state.tab).rows.forEach(function (r) { titles[r.code] = r.title; titleOf.known = true; });
       box.appendChild(el("div", { class: "ccol-ai-name", text: x.key === x.title ? x.title : x.key + " " + (x.title || titleOf(x.key)) }));
@@ -4341,7 +4314,7 @@
         box.appendChild(el("ul", { class: "ccol-round-of", "aria-label": f.label }, f.lines.map(function (t) { return el("li", { text: t }); })));
       });
       if (x.reads.length > 1) box.appendChild(el("p", { text: x.two || K.two }));
-      x.reads.forEach(function (r) { var w = roundSaid(st, x, r); box.appendChild(el("div", { class: "ccol-round-read" }, [bar100(r.conf, w), el("span", { text: w.charAt(0).toUpperCase() + w.slice(1) + "." + (r.why ? " " + r.why + "." : "") })])); });
+      x.reads.forEach(function (r) { var w = roundSaid(st, x, r); box.appendChild(el("div", { class: "ccol-round-read" }, [r.conf == null ? null : bar100(r.conf, w), el("span", { text: w.charAt(0).toUpperCase() + w.slice(1) + "." + (r.why ? " " + r.why + "." : "") })])); });
       if (x.start && !st.edit) editFrom(st, x, x.start);
       if (st.edit) box.appendChild(roundForm(st, x, function (t, k, go, main) { return press(t, k, go, !!main, !!main); }, titleOf));
       if (x.start) {

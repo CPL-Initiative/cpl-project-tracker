@@ -28,6 +28,9 @@ function check(n, c, why) { results.push([n, !!c, why]); }
 const txt = (e) => ((e && e.textContent) || "").replace(/\s+/g, " ").trim();
 const settle = async () => { for (let i = 0; i < 40; i++) await new Promise((r) => setTimeout(r, 0)); };
 const SRC = ["team_phrase.js", "commons_jobs.js", "commons_save.js", "commons_canonical_lists.js"].map((f) => fs.readFileSync(f, "utf8"));
+const JOBREC = SRC[3].slice(SRC[3].indexOf("function jobRec("), SRC[3].indexOf("function jobPage("));
+/* What the job's table recommends for an item, as it reads. */
+const pick = (p, key) => { const r = Array.from(p.d.querySelectorAll("#ccol-job-table tr[data-job-item]")).find((e) => e.getAttribute("data-job-item") === key); return r ? txt(r.children[2]) : "no row " + key; };
 
 const course = (college, code, title, department) => ({ college, code, title, department });
 const held = (i, extra) => Object.assign({ mid: "BIOL M10" + String(i).padStart(2, "0"), title: "Course " + i, filed_under: "Biology", call: "move", subject: ["Chemistry"], confidence: 90 - i, reason: "Reason " + i,
@@ -200,6 +203,7 @@ function mount(opt) {
     p.item() === "BIOL Biology" && /3 courses wait for a confirm, 1 in the first batch\./.test(p.all()) && /BIOL M1001 Course 1, 70 of 100/.test(p.all()) && /BIOL M1002 Course 2, 40 of 100/.test(p.all()) && !/M1003/.test(p.all()), p.all());
   check("(C) ⭐ the list beside it shows that subject's courses", p.rows() === 3 && /3 rows, the courses under Biology that wait for a confirm\./.test(p.line()), p.rows() + " " + p.line());
   check("(C) the job's own list of subjects is left to the round", !p.$("#ccol-ai-items"));
+  check("(C) ⭐ the table says Confirm beside the subject the page has now, with its confidence and no flag", /^Confirm BIOL ?Confidence \d+ of 100$/.test(pick(p, "BIOL")) && !p.$("#ccol-job-table .ccol-jobt-diff"), pick(p, "BIOL"));
   check("(C) signed out, a confirm waits for a sign-in", p.key("a").disabled && p.key("c").disabled && !p.writes().length);
   p = CF({}); await p.open(); await p.press(p.key("a"));
   let c1 = p.writes()[0];
@@ -281,7 +285,7 @@ function mount(opt) {
   check("(D) ⭐ a subject someone saved meanwhile stops the press and stands", !p.writes().length && /^Not saved: Physics was saved as the common subject of BIOL M1002 after this page opened\. That save stands\.$/.test(p.said()) && p.item() === "BIOL M1001 Course 1", p.said());
 
   {
-  /* (S) codes: one local subject code and the name a catalog prints for it, at every college that prints it so. */
+  /* (S) codes: one local subject code at one college. */
   const COLS = ["code", "printed_name", "common", "common_source", "common_confidence", "title_state", "credit_courses"], blank = [null, null, null, "printed"];
   const LT = { columns: COLS, colleges: [
     { college: "A College", slug: "a", rows: [["BI", "Biology Studies"].concat(blank, 12), ["GS", "Gunsmithing", "CHEM", "subject_map", null, "printed", 5], ["OK", "Okay", "BIOL", "statewide_filing", null, "printed", 9], ["NO", "Not One", null, null, null, "not_a_subject", 4]] },
@@ -295,94 +299,99 @@ function mount(opt) {
   const SF = (o) => Object.assign({ job: "codes", list: "subjects", files: { "kb/status/local_subject_titles.json": LT, "kb/status/local_subject_recommendations.json": RECS, "kb/status/statewide_subject_codes.json": CALLS } }, o || {});
   const at2 = (q, slug, code) => { const r = q.live.filter((x) => x.course_id === id(slug, code) && x.field === F2)[0]; return r ? r.value : null; }, val = (q, slug, code) => JSON.parse(at2(q, slug, code) || "{}");
   p = mount(SF()); await p.open();
-  check("(S) ⭐ one code and printed name at a time, at every college that prints it so, with the lowest confidence of its pick", p.item() === "BI, Biology Studies" && /Printed as Biology Studies at 3 colleges, 21 credit courses\./.test(p.all()) && /A College, BI: 12 credit courses/.test(p.all()) && /91/.test(p.all()) && /File it under BIOL Biology\. The title names it\./.test(p.all()), p.all().slice(0, 400));
-  check("(S) ⭐ what is settled stays out: a statewide filing, and a code marked as no subject", /3 local codes wait/.test(p.all()), p.all().slice(0, 90));
+  check("(S) ⭐ one code at one college at a time, with that college's own pick, its confidence and its reason", p.item() === "BI, A College" && /Printed as Biology Studies\. 12 credit courses\./.test(p.all()) && /95/.test(p.all()) && !/9[13]/.test(p.all()) && /File it under BIOL Biology\. The title names it\./.test(p.all()), p.all().slice(0, 400));
+  check("(S) ⭐ what is settled stays out: a statewide filing, and a code marked as no subject", /5 local codes wait/.test(p.all()), p.all().slice(0, 90));
   check("(S) ⭐ the page says curated, never settled (Sam, 2026-12-18)", !/settled/i.test(p.d.getElementById("commons-root").textContent) && /no curated common subject$/.test(require("../commons_jobs.js").JOBS.codes.name));
-  await p.press(p.key("s"));
-  check("(S) ⭐ one code with two printed names is two items, the surer first", p.item() === "GS, Gender Studies" && /Other names for this code at other colleges:.*Gunsmithing \(A College\)/.test(p.all()), p.item() + p.all().slice(0, 300));
+  const order = []; for (let i = 0; i < 3; i++) { order.push(p.item()); await p.press(p.key("s")); }
+  check("(S) ⭐ the surer first, then the college with the most courses", order.join(" | ") === "BI, A College | BI, B College | BI, C College" && p.item() === "GS, B College", order.join(" | ") + " | " + p.item());
+  check("(S) ⭐ what the same letters mean at other colleges stands beside it", /Other names for this code at other colleges:.*Gunsmithing \(A College\)/.test(p.all()), p.all().slice(0, 300));
 
   const title = saved("a", "BI", { local_title: "Bio", source_url: "https://a.example/bio" }), other = saved("c", "BI", { common_code: "PHYS" });
   p = mount(SF({ live: [Object.assign({}, title), Object.assign({}, other)] })); await p.open();
-  check("(S) ⭐ a college with a saved common subject has left the item; one with only a title has not", /at 2 colleges, 19 credit courses/.test(p.all()), p.all().slice(0, 200));
+  check("(S) ⭐ a college with a saved common subject has left the round; one with only a title has not", /4 local codes wait/.test(p.all()) && p.item() === "BI, A College" && /Named Bio by a person\. 12 credit courses\./.test(p.all()), p.all().slice(0, 200));
+  await p.press(p.key("a"));
+  check("(S) ⭐ the page says where it landed, at that college alone", /^Saved: BI at A College is under BIOL Biology\. The daily update carries it\.$/.test(p.said()) && at2(p, "b", "BI") === null && at2(p, "c", "BI") === other.value && p.item() === "BI, B College", p.said());
   await p.press(p.key("a"));
   let W = p.writes(), a2 = val(p, "a", "BI"), b2 = val(p, "b", "BI");
-  check("(S) ⭐ a save adds the new row, and changes the title's row only while it is still the row the page read", W.length === 2 && W[0].m === "POST" && W[0].body.length === 1 && W[1].m === "PATCH" && W[1].u.indexOf("reviewed_at=eq." + T0) > 0, JSON.stringify(W.map((x) => x.m + " " + x.u)));
-  check("(S) ⭐ each row says what it filed, why it was sure and what stood before; the saved title stays", b2.common_code === "BIOL" && b2.via === "cc-round" && b2.confidence === 91 && b2.before === null && a2.common_code === "BIOL" && a2.local_title === "Bio" && a2.source_url === "https://a.example/bio" && a2.before === title.value, JSON.stringify([a2, b2]));
-  check("(S) the page says where it landed, and the other college's answer stands", /Saved: BI, Biology Studies is under BIOL Biology at 2 colleges\./.test(p.said()) && at2(p, "c", "BI") === other.value, p.said());
-  await p.press(p.key("u"));
-  check("(S) ⭐ Undo takes the added row back and gives the title's row its earlier value", at2(p, "b", "BI") === null && at2(p, "a", "BI") === title.value && at2(p, "c", "BI") === other.value && p.item() === "BI, Biology Studies" && /Undone/.test(p.said()), JSON.stringify(p.live) + p.said());
+  check("(S) ⭐ a save changes the title's row only while it is still the row the page read, and adds a new row where none stood", W.length === 2 && W[0].m === "PATCH" && W[0].u.indexOf("reviewed_at=eq." + T0) > 0 && W[1].m === "POST" && W[1].body.length === 1, JSON.stringify(W.map((x) => x.m + " " + x.u)));
+  check("(S) ⭐ each row says what it filed, how sure its own college's pick was and what stood before; the saved title stays", b2.common_code === "BIOL" && b2.via === "cc-round" && b2.confidence === 91 && b2.before === null && a2.common_code === "BIOL" && a2.confidence === 95 && a2.local_title === "Bio" && a2.source_url === "https://a.example/bio" && a2.before === title.value, JSON.stringify([a2, b2]));
+  await p.press(p.key("u")); await p.press(p.key("u"));
+  check("(S) ⭐ Undo takes the added row back and gives the title's row its earlier value", at2(p, "b", "BI") === null && at2(p, "a", "BI") === title.value && at2(p, "c", "BI") === other.value && p.item() === "BI, A College" && /Undone/.test(p.said()), JSON.stringify(p.live) + p.said());
 
   p = mount(SF({ live: [Object.assign({}, title)], meanwhile: (m, live) => { if (m === "PATCH") Object.assign(live.filter((x) => x.course_id === id("a", "BI"))[0], { value: '{"common_code":"CHEM"}', reviewed_at: "2026-12-25T17:59:00Z" }); } })); await p.open();
   await p.press(p.key("a"));
-  check("(S) ⭐ an answer someone saves at that moment stands, and the page says so", val(p, "a", "BI").common_code === "CHEM" && val(p, "b", "BI").common_code === "BIOL" && /at 2 colleges\. 1 college keeps a saved answer\./.test(p.said()), JSON.stringify(p.live) + p.said());
+  check("(S) ⭐ an answer someone saves at that moment stands, and the page says so", val(p, "a", "BI").common_code === "CHEM" && /^Not saved: someone saved an answer for BI at A College just now\. It stands\.$/.test(p.said()), JSON.stringify(p.live) + p.said());
+
+  /* A hold saved when one item stood for every college that prints the code so. */
+  const keep = (key, note) => ({ course_id: "_CCR_LIST::codes::" + key, field: "list_hold", value: note ? JSON.stringify({ note }) : "", reviewed_at: T0 });
+  p = mount(SF({ live: [keep("BI, Biology Studies", "ask the college"), keep("GS, A College", "later")] })); await p.open();
+  check("(S) ⭐ a hold on a code and its name still holds it at each college, and a hold on one college's code holds that one", p.item() === "GS, B College" && /1 local code waits\. 4 on hold\./.test(p.all()), p.all().slice(0, 200));
+  p = mount(SF({ live: [keep("BI, Biology Studies", "ask the college"), keep("BI, B College", "")] })); await p.open();
+  check("(S) ⭐ and lifting it at one college leaves it at the others", p.item() === "BI, B College" && /3 local codes wait\. 2 on hold\./.test(p.all()), p.all().slice(0, 200));
 
   const find = async (q, w) => { const e = q.$("#ccol-find"); e.value = w; e.form.dispatchEvent(new q.w.Event("submit", { bubbles: true, cancelable: true })); await settle(); };
   p = mount(SF({ live: [Object.assign({}, other)] })); await p.open();
   await find(p, "gs");
-  check("(S) ⭐ Find a local code brings up every printed name of a code, with where each college stands", /Item 1 of 2 for gs\./.test(p.all()) && /A College, GS: 5 credit courses, under CHEM Chemistry, the subject map/.test(p.all() + (await p.press(p.key("s")), p.all())), p.all().slice(0, 400));
+  check("(S) ⭐ Find a local code brings up every college that uses it, each with where it stands", /Item 1 of 2 for gs\./.test(p.all()) && p.item() === "GS, B College" && /Printed as Gender Studies\. 3 credit courses, no common subject yet\./.test(p.all()) && (await p.press(p.key("s")), p.item()) === "GS, A College" && /Printed as Gunsmithing\. 5 credit courses, under CHEM Chemistry, the subject map\./.test(p.all()), p.all().slice(0, 400));
   await find(p, "zz");
   check("(S) a code nobody uses says so, and the box keeps the cursor", p.said() === "No local code with credit courses starts with zz." && p.d.activeElement.id === "ccol-find", p.said());
   await find(p, "OK");
-  check("(S) ⭐ a settled code opens too, with what settled it", p.item() === "OK, Okay" && /under BIOL Biology, the statewide list/.test(p.all()), p.all().slice(0, 300));
+  check("(S) ⭐ a settled code opens too, with what settled it", p.item() === "OK, A College" && /under BIOL Biology, the statewide list\./.test(p.all()) && /File it under BIOL Biology\. A person filed it statewide\./.test(p.all()), p.all().slice(0, 300));
   await p.press(p.key("c")); await p.pick("#ccol-round-to", "Physics"); await p.press(p.key("a"));
-  check("(S) ⭐ and can be corrected for the colleges that print it so", val(p, "a", "OK").common_code === "PHYS" && /Saved: OK, Okay is under PHYS Physics at 1 college\./.test(p.said()), p.said());
+  check("(S) ⭐ and can be corrected for that college", val(p, "a", "OK").common_code === "PHYS" && /Saved: OK at A College is under PHYS Physics\./.test(p.said()), p.said());
   /* COBIx on #5494: the same code looked up right after its save. */
   await find(p, "OK");
-  check("(S) ⭐ looked up again after its save, a code shows the answer just saved", /A College, OK: [^.]*under PHYS Physics, a person’s save/.test(p.all()), p.all().slice(0, 400));
+  check("(S) ⭐ looked up again after its save, a code shows the answer just saved, and offers that one first", /9 credit courses, under PHYS Physics, a person’s save\./.test(p.all()) && txt(p.key("a")) === "Save: file it under PHYS Physics" && /A person saved it for this college\./.test(p.all()), p.all().slice(0, 400));
   await p.press(p.key("c")); await p.pick("#ccol-round-to", "Chemistry"); await p.press(p.key("a"));
-  check("(S) ⭐ and can be changed again at once", val(p, "a", "OK").common_code === "CHEM" && /at 1 college\./.test(p.said()), p.said());
+  check("(S) ⭐ and can be changed again at once", val(p, "a", "OK").common_code === "CHEM" && /at A College is under CHEM Chemistry\./.test(p.said()), p.said());
   await p.press(p.key("u")); await find(p, "OK");
-  check("(S) ⭐ an Undo shows there too", val(p, "a", "OK").common_code === "PHYS" && /A College, OK: [^.]*under PHYS Physics, a person’s save/.test(p.all()), p.all().slice(0, 400));
-  await find(p, "BI");
-  check("(S) a person's saved answer shows as one", /C College, BI: 2 credit courses, under PHYS Physics, a person’s save/.test(p.all()), p.all().slice(0, 400));
-  await p.press(p.key("a"));
-  check("(S) ⭐ looked up on purpose, a saved answer can be changed, and its row holds what it was", val(p, "c", "BI").common_code === "BIOL" && val(p, "c", "BI").before === other.value && /at 3 colleges/.test(p.said()), JSON.stringify(val(p, "c", "BI")) + p.said());
+  check("(S) ⭐ an Undo shows there too", val(p, "a", "OK").common_code === "PHYS" && /9 credit courses, under PHYS Physics, a person’s save\./.test(p.all()), p.all().slice(0, 400));
+  await find(p, "BI, C College");
+  check("(S) a person's saved answer shows as one", /Item 1 of 1 for BI, C College\./.test(p.all()) && /2 credit courses, under PHYS Physics, a person’s save\./.test(p.all()), p.all().slice(0, 400));
+  await p.press(p.key("c")); await p.pick("#ccol-round-to", "Biology"); await p.press(p.key("a"));
+  check("(S) ⭐ looked up on purpose, a saved answer can be changed, and its row holds what it was", val(p, "c", "BI").common_code === "BIOL" && val(p, "c", "BI").before === other.value && /BI at C College is under BIOL Biology\./.test(p.said()), JSON.stringify(val(p, "c", "BI")) + p.said());
   await p.press(p.key("u"));
   check("(S) ⭐ Undo gives it back", at2(p, "c", "BI") === other.value && at2(p, "a", "BI") === null, JSON.stringify(p.live));
-  p.live.filter((x) => x.course_id === id("c", "BI"))[0].value = '{"common_code":"CHEM"}'; await p.press(p.key("a"));
-  check("(S) ⭐ but not when it changed after the page showed it", val(p, "c", "BI").common_code === "CHEM" && /at 2 colleges\. 1 college keeps a saved answer\./.test(p.said()), p.said());
+  p.live.filter((x) => x.course_id === id("c", "BI"))[0].value = '{"common_code":"CHEM"}'; await p.press(p.key("c")); await p.pick("#ccol-round-to", "Biology"); await p.press(p.key("a"));
+  check("(S) ⭐ but not when it changed after the page showed it", val(p, "c", "BI").common_code === "CHEM" && /Not saved: that college has a saved answer for this code already\. It stands\./.test(p.said()), p.said());
   await p.press(p.$("#ccol-find-back"));
-  check("(S) ⭐ going back reads the list and its saves afresh", !p.$("#ccol-find-back") && /2 local codes wait/.test(p.all()) && p.item() === "GS, Gender Studies", p.all().slice(0, 120));
+  check("(S) ⭐ going back reads the list and its saves afresh", !p.$("#ccol-find-back") && /4 local codes wait/.test(p.all()) && p.item() === "BI, A College", p.all().slice(0, 120));
   /* (S2) a code's two other answers: its name, corrected, and not a subject. */
   const typed = async (q, words) => { const n = q.$("#ccol-round-name"); n.value = words; n.dispatchEvent(new q.w.Event("input", { bubbles: true })); await q.press(q.$(".ccol-round-form .ccol-next")); };
   p = mount(SF({ live: [Object.assign({}, title), Object.assign({}, other)] })); await p.open(); await p.press(p.key("c"));
   check("(S2) the form offers three answers, the subject first", Array.from(p.$("#ccol-round-answer").options).map((o) => o.value).join() === "move,name,none" && p.$("#ccol-round-answer").value === "move" && !p.$("#ccol-round-name"));
   await p.pick("#ccol-round-answer", "name");
-  check("(S2) a corrected name starts from the name on file, and an unchanged one saves nothing", p.$("#ccol-round-name").value === "Biology Studies" && !p.$("#ccol-round-to") && /^Its name at these 2 colleges$/.test(txt(p.$("#ccol-round-name").parentNode)));
+  check("(S2) a corrected name starts from the name on file, and an unchanged one saves nothing", p.$("#ccol-round-name").value === "Bio" && !p.$("#ccol-round-to") && /^Its name at this college$/.test(txt(p.$("#ccol-round-name").parentNode)));
   await p.press(p.$(".ccol-round-form .ccol-next"));
   check("(S2) and the page says so", p.writes().length === 0 && /That is its name already\./.test(p.said()), p.said());
   await typed(p, " ");
   check("(S2) nor does an empty one", p.writes().length === 0 && /Type its name\./.test(p.said()), p.said());
   await typed(p, "  Marine   Biology ");
-  let nA = val(p, "a", "BI"), nB = val(p, "b", "BI");
-  check("(S2) ⭐ a name is saved as it was typed, on each college's own row, with no subject; what the row held stays", nB.local_title === "Marine Biology" && !("common_code" in nB) && nB.via === "cc-round" && nB.before === null && nA.local_title === "Marine Biology" && nA.source_url === "https://a.example/bio" && nA.before === title.value && at2(p, "c", "BI") === other.value, JSON.stringify([nA, nB]));
-  check("(S2) ⭐ the code comes straight back under that name, for its common subject", p.item() === "BI, Marine Biology" && /Named Marine Biology by a person at 2 colleges, 19 credit courses\./.test(p.all()) && /is named Marine Biology at 2 colleges\./.test(p.said()), p.item() + " " + p.said());
-  await p.press(p.key("a")); nA = val(p, "a", "BI"); nB = val(p, "b", "BI");
-  check("(S2) ⭐ the subject then joins the name in the same row", nA.common_code === "BIOL" && nA.local_title === "Marine Biology" && nB.common_code === "BIOL" && nB.local_title === "Marine Biology" && p.item() === "GS, Gender Studies", JSON.stringify([nA, nB]));
+  let nA = val(p, "a", "BI");
+  check("(S2) ⭐ a name is saved as it was typed, on that college's own row, with no subject; what the row held stays", nA.local_title === "Marine Biology" && !("common_code" in nA) && nA.via === "cc-round" && nA.source_url === "https://a.example/bio" && nA.before === title.value && at2(p, "b", "BI") === null && at2(p, "c", "BI") === other.value, JSON.stringify(nA));
+  check("(S2) ⭐ the code comes straight back under that name, for its common subject", p.item() === "BI, A College" && /Named Marine Biology by a person\. 12 credit courses\./.test(p.all()) && /BI at A College is named Marine Biology\./.test(p.said()), p.all().slice(0, 200) + " " + p.said());
+  await p.press(p.key("a")); nA = val(p, "a", "BI");
+  check("(S2) ⭐ the subject then joins the name in the same row", nA.common_code === "BIOL" && nA.local_title === "Marine Biology" && p.item() === "BI, B College", JSON.stringify(nA));
   await p.press(p.key("u")); await p.press(p.key("u"));
-  check("(S2) ⭐ two Undos put both rows back as they were", at2(p, "b", "BI") === null && at2(p, "a", "BI") === title.value && p.item() === "BI, Biology Studies", at2(p, "a", "BI") + p.item());
+  check("(S2) ⭐ two Undos put the row back as it was", at2(p, "a", "BI") === title.value && p.item() === "BI, A College" && /Named Bio by a person/.test(p.all()), at2(p, "a", "BI") + p.item());
 
-  p = mount(SF({ live: [saved("a", "BI", { local_title: "Marine Biology" }), saved("b", "BI", { local_title: "Marine Biology" }), saved("c", "BI", { local_title: "Marine Biology" })] })); await p.open();
-  check("(S2) ⭐ a name saved since the daily update shows in place of the printed one", p.item() === "BI, Marine Biology" && /Named Marine Biology by a person at 3 colleges/.test(p.all()), p.item());
   p = mount(SF({ live: [saved("a", "BI", { local_title: "Marine Biology" })] })); await p.open();
-  check("(S2) and where only one college was renamed, its own line says so", p.item() === "BI, Biology Studies" && /A College, BI: 12 credit courses, named Marine Biology by a person/.test(p.all()), p.all().slice(0, 260));
-  await p.press(p.key("c")); await p.pick("#ccol-round-answer", "name"); await typed(p, "Marine Biology");
-  check("(S2) ⭐ naming the others the same brings every college back together, the one that had the name too", p.item() === "BI, Marine Biology" && /Named Marine Biology by a person at 3 colleges/.test(p.all()) && /at 2 colleges\./.test(p.said()) && at2(p, "a", "BI") === JSON.stringify({ local_title: "Marine Biology" }), p.item() + " " + p.said());
+  check("(S2) ⭐ a name saved since the daily update shows in place of the printed one, at that college alone", /Named Marine Biology by a person\./.test(p.all()) && (await p.press(p.key("s")), p.item()) === "BI, B College" && /Printed as Biology Studies\./.test(p.all()), p.all().slice(0, 260));
 
   p = mount(SF({ live: [Object.assign({}, title), Object.assign({}, other)] })); await p.open(); await p.press(p.key("c")); await p.pick("#ccol-round-answer", "none");
   check("(S2) not a subject needs nothing more", /mark it as not a subject/.test(txt(p.$(".ccol-round-form .ccol-next"))) && !p.$("#ccol-round-to") && !p.$("#ccol-round-name"));
-  await p.press(p.$(".ccol-round-form .ccol-next")); nA = val(p, "a", "BI"); nB = val(p, "b", "BI");
-  check("(S2) ⭐ it clears the saved name, which the daily update would read as a subject, and keeps it for Undo", nA.not_a_subject === true && !("local_title" in nA) && !("common_code" in nA) && nA.before === title.value && nB.not_a_subject === true && at2(p, "c", "BI") === other.value, JSON.stringify([nA, nB]));
-  check("(S2) the code leaves the round, and the page says so", p.item() === "GS, Gender Studies" && /BI, Biology Studies is marked as not a subject at 2 colleges\./.test(p.said()), p.said());
+  await p.press(p.$(".ccol-round-form .ccol-next")); nA = val(p, "a", "BI");
+  check("(S2) ⭐ it clears the saved name, which the daily update would read as a subject, and keeps it for Undo", nA.not_a_subject === true && !("local_title" in nA) && !("common_code" in nA) && nA.before === title.value && at2(p, "b", "BI") === null && at2(p, "c", "BI") === other.value, JSON.stringify(nA));
+  check("(S2) the code leaves the round, and the page says so", p.item() === "BI, B College" && /BI at A College is marked as not a subject\./.test(p.said()), p.said());
   await p.press(p.key("u"));
-  check("(S2) ⭐ Undo brings the name back", at2(p, "a", "BI") === title.value && at2(p, "b", "BI") === null && p.item() === "BI, Biology Studies");
-  await find(p, "BI"); await p.press(p.key("c")); await p.pick("#ccol-round-answer", "none"); await p.press(p.$(".ccol-round-form .ccol-next"));
+  check("(S2) ⭐ Undo brings the name back", at2(p, "a", "BI") === title.value && p.item() === "BI, A College");
+  await find(p, "BI, C College"); await p.press(p.key("c")); await p.pick("#ccol-round-answer", "none"); await p.press(p.$(".ccol-round-form .ccol-next"));
   const c2 = val(p, "c", "BI");
   check("(S2) ⭐ looked up on purpose, a code with a saved common subject loses it too, and Undo brings it back", c2.not_a_subject === true && !("common_code" in c2) && c2.before === other.value, JSON.stringify(c2));
   await p.press(p.key("u"));
   check("(S2) and the page puts it back", at2(p, "c", "BI") === other.value, at2(p, "c", "BI"));
   p = mount(SF({ live: [saved("c", "BI", { not_a_subject: true, common_code: "CHEM" })] })); await p.open();
-  await find(p, "BI"); await p.press(p.key("c")); await p.pick("#ccol-round-answer", "none"); await p.press(p.$(".ccol-round-form .ccol-next"));
+  await find(p, "BI, C College"); await p.press(p.key("c")); await p.pick("#ccol-round-answer", "none"); await p.press(p.$(".ccol-round-form .ccol-next"));
   check("(S2) ⭐ an old row marked as not a subject that still holds a common subject is cleaned, not left as it is", val(p, "c", "BI").not_a_subject === true && !("common_code" in val(p, "c", "BI")), at2(p, "c", "BI"));
 
   /* (S3) the codes whose own name points to another common subject: the same saves, two readings each. */
@@ -391,33 +400,69 @@ function mount(opt) {
     .concat([{ college: "Z College", slug: "z", rows: [row("AL", "Star Watching", "CHEM", "statewide_filing", 27)] }]) };
   const N = (live) => SF({ job: "codenames", live: live || [], files: { "kb/status/local_subject_titles.json": LT3, "kb/status/local_subject_recommendations.json": RECS, "kb/status/statewide_subject_codes.json": CALLS } });
   p = mount(N()); await p.open();
-  check("(S3) ⭐ the page shows the code with both readings and their reasons", p.item() === "AL, Star Watching" && /3 colleges file this name under PHYS Physics, and 1 under CHEM/.test(p.all()) && /One statewide answer for the letters AL puts it there/.test(p.all()) && p.all().indexOf("Physics") < p.all().indexOf("puts it there"), p.item() + " " + p.all().slice(0, 500));
+  check("(S3) ⭐ the page shows the code with both readings and their reasons", p.item() === "AL, Z College" && /Printed as Star Watching\. 27 credit courses\./.test(p.all()) && /The first is where its name points, the second where it sits now\./.test(p.all()) && /3 colleges file this name under PHYS Physics, and 1 under CHEM/.test(p.all()) && /One statewide answer for the letters AL puts it there/.test(p.all()) && p.all().indexOf("Physics") < p.all().indexOf("puts it there"), p.item() + " " + p.all().slice(0, 500));
   await p.press(p.key("a"));
-  check("(S3) ⭐ the first reading files it where its name points, at that college alone", val(p, "z", "AL").common_code === "PHYS" && p.live.length === 1 && /is under PHYS Physics at 1 college\./.test(p.said()), JSON.stringify(p.live) + p.said());
+  check("(S3) ⭐ the first reading files it where its name points, at that college alone", val(p, "z", "AL").common_code === "PHYS" && p.live.length === 1 && /AL at Z College is under PHYS Physics\./.test(p.said()), JSON.stringify(p.live) + p.said());
   await p.press(p.key("u"));
-  check("(S3) Undo takes it back", at2(p, "z", "AL") === null && p.item() === "AL, Star Watching", JSON.stringify(p.live) + p.item());
+  check("(S3) Undo takes it back", at2(p, "z", "AL") === null && p.item() === "AL, Z College", JSON.stringify(p.live) + p.item());
   await p.press(Array.from(p.d.querySelectorAll(".ccol-ai-acts button")).filter((b) => /CHEM/.test(b.textContent))[0]);
-  check("(S3) ⭐ the second keeps it where it sits, as a person's answer", val(p, "z", "AL").common_code === "CHEM" && /is under CHEM Chemistry at 1 college\./.test(p.said()), JSON.stringify(p.live) + p.said());
+  check("(S3) ⭐ the second keeps it where it sits, as a person's answer", val(p, "z", "AL").common_code === "CHEM" && /is under CHEM Chemistry\./.test(p.said()), JSON.stringify(p.live) + p.said());
   p = mount(N([])); await p.open(); await p.press(p.key("c")); await p.pick("#ccol-round-answer", "name"); await typed(p, "Stars");
-  check("(S3) ⭐ a name corrected brings the code right back for its common subject, which is still the wrong one (COBIx on #5521)", (val(p, "z", "AL") || {}).local_title === "Stars" && p.item() === "AL, Stars", JSON.stringify(p.live) + " | " + p.item() + " | " + p.said());
+  check("(S3) ⭐ a name corrected brings the code right back for its common subject, which is still the wrong one (COBIx on #5521)", (val(p, "z", "AL") || {}).local_title === "Stars" && p.item() === "AL, Z College" && /Named Stars by a person\./.test(p.all()) && /Save: file it under PHYS Physics/.test(txt(p.key("a"))), JSON.stringify(p.live) + " | " + p.item() + " | " + p.said());
   p = mount(N([saved("z", "AL", { common_code: "CHEM" })])); await p.open();
-  check("(S3) ⭐ a code a person answered since the daily update has left the round", p.item() !== "AL, Star Watching", p.item());
+  check("(S3) ⭐ a code a person answered since the daily update has left the round", p.item() !== "AL, Z College", p.item());
+
+  /* (S4) COBIx on #3358: the letters APTE are telecommunications at Chabot and applied technology at Santa Rosa. The rows are the files' own of 2027-01-01,
+     with Chabot's code open. */
+  const own = { code: "APTE", common: { code: "INDT", discipline: "Industrial Technology", confidence: 94, from: "own_courses", why: "7 of 10 of its courses with an M-ID sit under INDT." } };
+  const wide = { code: "APTE", colleges: [["Santa Rosa Junior College", 19], ["Chabot College", 10]], titles: ["3D Animation: Visual Effects and Compositing"], local_titles: [["Applied Technology", ["Santa Rosa Junior College"]], ["Apprenticeship: Telecommunications", ["Chabot College"]]],
+    filing: null, credit_call: null, recommend: { common: "MULT", discipline: "Multimedia", confidence: 0.859, why: "33% of 6 peer votes say MULT; the course titles read most like MULT" } };
+  const mids = [["INDT", 7], ["ITIS", 2], ["WEXP", 1]].flatMap(([s, k]) => Array.from({ length: k }, (_, i) => [s + i, "Course " + s + i, s + " M10" + String(i + 10), s]));
+  const AP = (picks, call, common) => SF({ files: { "kb/discipline_canonical_subj4.json": { disciplines: { "Industrial Technology": { canonical_subj4: "INDT" }, "Multimedia": { canonical_subj4: "MULT" }, "Drafting/CADD": { canonical_subj4: "DRAF" } } },
+    "kb/status/local_subject_titles.json": { columns: COLS, colleges: [{ college: "Chabot College", slug: "chabot", rows: [["APTE", "Apprenticeship: Telecommunications"].concat(common || [null, null, null], "catalog", 10)] }, { college: "Santa Rosa Junior College", slug: "srjc", rows: [["APTE", "Applied Technology", "DRAF", "cobi", 80, "catalog", 16]] }] },
+    "kb/status/local_subject_recommendations.json": { colleges: [{ slug: "chabot", rows: picks }] }, "kb/status/statewide_subject_codes.json": { codes: [Object.assign({}, wide, call)] }, "kb/status/subject_courses/chabot.json": { columns: ["number", "title", "mid", "subject"], codes: { APTE: mids } } } });
+  const line5 = (college, i) => txt(p.d.querySelector('#ccol-job-table tr[data-job-item="APTE, ' + college + '"]').children[i]), proof5 = () => Array.from(p.d.querySelectorAll("#ccol-job-table .ccol-jobt-ev li")).map(txt);
+  p = mount(AP([own])); await p.open();
+  check("(S4) ⭐ Chabot's APTE is recommended INDT, on 7 of its own 10 courses, and no word of Santa Rosa's MULT is on the page", line5("Chabot College", 2) === "INDT Industrial TechnologyConfidence 94 of 100" && /INDT 7 · ITIS 2 · WEXP 1/.test(line5("Chabot College", 1)) && proof5()[0] === "APTE, Chabot College: 7 of 10 of its courses with an M-ID sit under INDT" && !/MULT|3D Animation/.test(txt(p.$("#commons-root"))), line5("Chabot College", 2) + " | " + proof5().join(" | "));
+  check("(S4) ⭐ the side panel's first answer is the table's", p.item() === "APTE, Chabot College" && txt(p.key("a")) === "Save: file it under INDT Industrial Technology" && /File it under INDT Industrial Technology\. 7 of 10 of its courses/.test(p.all()), p.all().slice(0, 300));
+  check("(S4) ⭐ Santa Rosa's row keeps its own pick, its own confidence and its own reason", line5("Santa Rosa Junior College", 2) === "DRAF Drafting/CADDConfidence 80 of 100" && line5("Santa Rosa Junior College", 3) === "Same DRAFConfidence 80 of 100" && proof5()[1] === "APTE, Santa Rosa Junior College: COBI picked it for this code at this college", line5("Santa Rosa Junior College", 2) + " | " + proof5()[1]);
+  p = mount(AP([])); await p.open(); await p.press(p.key("s"));
+  check("(S4) ⭐ with no pick of its own the statewide one stands in, and both views say it is statewide", line5("Chabot College", 2) === "MULT MultimediaStatewideConfidence 86 of 100" && p.item() === "APTE, Chabot College" && /File it under MULT Multimedia\. Statewide, 33% of 6 peer votes say MULT/.test(p.all()) && !/Statewide/.test(line5("Santa Rosa Junior College", 2)), line5("Chabot College", 2) + " | " + p.all().slice(0, 300));
+  p = mount(AP([], { filing: { common: "MULT" }, recommend: { common: "MULT", confidence: 1, why: "a person filed it statewide" } })); await p.open(); await find(p, "APTE, Chabot College");
+  check("(S4) ⭐ a statewide filing the daily update kept from a college is no pick for it, and its form opens with nothing chosen", line5("Chabot College", 2) === "No recommendation" && !p.key("a").disabled && txt(p.key("a")) === "Save" && p.$("#ccol-round-to").value === "", line5("Chabot College", 2) + " | " + p.all().slice(0, 300));
+  p = mount(AP([], { recommend: { common: "DRAF", confidence: 0.98, why: "43 of its 44 categorized noncredit courses are Short-term Vocational" }, credit_call: { common: "MULT", confidence: 0.9 } })); await p.open();
+  check("(S4) ⭐ a code most colleges use for noncredit takes the call for its credit courses", /^MULT MultimediaStatewideConfidence 90 of 100$/.test(line5("Chabot College", 2)) && !/noncredit/.test(txt(p.$("#ccol-job-table"))), line5("Chabot College", 2));
+  p = mount(AP([], null, ["INDT", "subject_map", null])); await p.open(); await find(p, "APTE, Chabot College");
+  check("(S4) ⭐ where the subject map's statewide answer stands and the statewide pick is another, the panel offers both, and only the measured one has a bar", line5("Chabot College", 2) === "INDT Industrial TechnologyStatewide" && Array.from(p.d.querySelectorAll("#ccol-round .ccol-round-read")).map(txt).join(" | ") === "File it under INDT Industrial Technology. The subject map names it for this code at every college. | Confidence 86 of 100File it under MULT Multimedia. Statewide, 33% of 6 peer votes say MULT; the course titles read most like MULT."
+    && /The first is where it sits now\./.test(p.all())
+    && Array.from(p.d.querySelectorAll("style")).some((s) => s.textContent.indexOf(".ccol-round-read>:first-child:not(:last-child){flex:0 0 auto;}") >= 0), Array.from(p.d.querySelectorAll("#ccol-round .ccol-round-read")).map(txt).join(" | "));
+
+  /* A code many colleges use: every one of them is found, and the table shows the ten the side panel works. */
+  const MANY = Array.from({ length: 23 }, (_, i) => ({ college: "College " + String(i + 1).padStart(2, "0"), slug: "c" + i, rows: [["MA", "Mathematics", "BIOL", "person", null, "catalog", 50 - i]] }));
+  p = mount(SF({ files: Object.assign(SF().files, { "kb/status/local_subject_titles.json": { columns: COLS, colleges: MANY } }) })); await p.open(); await find(p, "MA");
+  const shown5 = () => Array.from(p.d.querySelectorAll("#ccol-job-table tr[data-job-item]")).map((r) => r.getAttribute("data-job-item").replace("MA, College ", "")).join();
+  const ten5 = shown5(); check("(S4) ⭐ a code 23 colleges use finds all 23, ten at a time in both views", /Item 1 of 23 for MA\./.test(p.all()) && ten5 === "01,02,03,04,05,06,07,08,09,10", p.all().slice(0, 120) + " | " + ten5);
+  for (let i = 0; i < 10; i++) await p.press(p.key("s"));
+  await p.press(p.btn("Next 10"));
+  check("(S4) ⭐ and the next ten follow in both", /Item 11 of 23 for MA\./.test(p.all()) && p.item() === "MA, College 11" && shown5() === "11,12,13,14,15,16,17,18,19,20", p.all().slice(0, 120) + " | " + shown5());
 
   /* (V) the same items as a table above the list. The course file names its columns, and a course with no card has a blank mid. */
-  const course4 = (number, title, mid) => [mid, title, number];
-  const FILE4 = { college: "B College", slug: "b", columns: ["mid", "title", "number"], codes: { GS: [course4("30", "Independent Study", ""), course4("4", "Gender in Art", "ARTS M1009"), course4("10", "Gender and Power", "SOCI M1001"), course4("2", "Gender and Work", "SOCI M1002")] } };
+  const course4 = (number, title, mid, subject) => [mid, title, number, subject || ""];
+  const FILE4 = { college: "B College", slug: "b", columns: ["mid", "title", "number", "subject"], codes: { GS: [course4("30", "Independent Study", ""), course4("4", "Gender in Art", "ARTS M1009", "ARTS"), course4("10", "Gender and Power", "SOCI M1001", "SOCI"), course4("2", "Gender and Work", "WMST M1002", "SOCI"), course4("50", "Gender and Hotels", "HOSP 120")] } };
   p = mount(SF({ files: Object.assign({}, SF().files, { "kb/status/subject_courses/b.json": FILE4 }) })); await p.open();
-  const line4 = (key) => p.d.querySelector('#ccol-job-table tr[data-job-item="' + key + '"]'), open4 = () => line4("GS, Gender Studies").querySelector(".ccol-jobt-open"), more4 = () => p.d.querySelector("#ccol-job-table .ccol-jobt-detail"), cell4 = (key, i) => txt(line4(key).children[i]);
-  check("(V) ⭐ a local code says how its courses divide by the common subject of their cards, the largest group first, and the rest have no card yet", /SOCI 2 · ARTS 1 · No card yet 1/.test(cell4("GS, Gender Studies", 1)) && !more4() && open4().getAttribute("aria-expanded") === "false", cell4("GS, Gender Studies", 1));
+  const line4 = (key) => p.d.querySelector('#ccol-job-table tr[data-job-item="' + key + '"]'), open4 = () => line4("GS, B College").querySelector(".ccol-jobt-open"), more4 = () => p.d.querySelector("#ccol-job-table .ccol-jobt-detail"), cell4 = (key, i) => txt(line4(key).children[i]);
+  check("(V) ⭐ a local code says how its courses divide by the common subject of their cards, the largest group first, and the rest have no card yet, or a card with no common subject", /SOCI 2 · ARTS 1 · No card yet 1 · No common subject yet 1/.test(cell4("GS, B College", 1)) && !more4() && open4().getAttribute("aria-expanded") === "false", cell4("GS, B College", 1));
+  check("(V) ⭐ the letters of a card's number never name its group: WMST M1002 is under SOCI today, and C-ID HOSP 120 under none (COBIx on #6179)", !/WMST|HOSP/.test(txt(p.$("#ccol-job-table"))), cell4("GS, B College", 1));
+  check("(V) a group's count never wraps to a line of its own", /No card yet\u00a01( |$)/.test(line4("GS, B College").querySelector(".ccol-jobt-groups").textContent), JSON.stringify(line4("GS, B College").querySelector(".ccol-jobt-groups").textContent));
   const before4 = open4(); before4.focus(); before4.click(); await settle();
-  check("(V) ⭐ Show courses opens them under those subjects, each with its count, in number order", !!more4() && Array.from(more4().querySelectorAll(".ccol-jobt-gh")).map(txt).join() === "SOCI (2),ARTS (1),No card yet (1)"
-    && Array.from(more4().querySelectorAll("li")).map(txt).join() === "GS 2 Gender and Work,GS 10 Gender and Power,GS 4 Gender in Art,GS 30 Independent Study", more4() && txt(more4()));
+  check("(V) ⭐ Show courses opens them under those subjects, each with its count, in number order", !!more4() && Array.from(more4().querySelectorAll(".ccol-jobt-gh")).map(txt).join() === "SOCI (2),ARTS (1),No card yet (1),No common subject yet (1)"
+    && Array.from(more4().querySelectorAll("li")).map(txt).join() === "GS 2 Gender and Work,GS 10 Gender and Power,GS 4 Gender in Art,GS 30 Independent Study,GS 50 Gender and Hotels", more4() && txt(more4()));
   check("(V) ⭐ the button that opened them keeps the focus, so Enter or Space closes them again (COBIx, #3358)", open4() !== before4 && p.d.activeElement === open4() && open4().getAttribute("aria-expanded") === "true", p.d.activeElement.tagName + "#" + p.d.activeElement.id);
   p.d.activeElement.click(); await settle();
   check("(V) ⭐ and it keeps it when they close", !more4() && p.d.activeElement === open4() && txt(open4()) === "Show courses", p.d.activeElement.tagName + "#" + p.d.activeElement.id);
   check("(V) each row's button has an id of its own, with no space in it", new Set(Array.from(p.d.querySelectorAll(".ccol-jobt-open")).map((e) => e.id)).size === p.d.querySelectorAll("#ccol-job-table tr[data-job-item]").length && !/\s/.test(open4().id) && !!open4().id, open4().id);
-  check("(V) ⭐ a score is the shared 0 to 100 bar in both columns, never a bare number that reads as a count (Sam, 2026-11-24)", /^CHEM ?Confidence 40 of 100$/.test(cell4("GS, Gunsmithing", 2)) && /^Same CHEM ?Confidence 40 of 100$/.test(cell4("GS, Gunsmithing", 3)), cell4("GS, Gunsmithing", 2) + " | " + cell4("GS, Gunsmithing", 3));
-  check("(V) a pick that differs from the page carries the flag, in words for a screen reader, and one that agrees does not", !!line4("GS, Gender Studies").querySelector('.ccol-jobt-diff[role="img"][aria-label="Differs from page"]') && !line4("GS, Gunsmithing").querySelector(".ccol-jobt-diff"));
+  check("(V) ⭐ a score is the shared 0 to 100 bar in both columns, never a bare number that reads as a count (Sam, 2026-11-24)", /^CHEM Chemistry ?Statewide ?Confidence 40 of 100$/.test(cell4("GS, A College", 2)) && /^Same CHEM ?Confidence 40 of 100$/.test(cell4("GS, A College", 3)), cell4("GS, A College", 2) + " | " + cell4("GS, A College", 3));
+  check("(V) a pick that differs from the page carries the flag, in words for a screen reader, and one that agrees does not", !!line4("GS, B College").querySelector('.ccol-jobt-diff[role="img"][aria-label="Differs from page"]') && !line4("GS, A College").querySelector(".ccol-jobt-diff"));
   check("(V) no note explains the table (minimal labels, Sam, 2026-12-29)", !/Scores are out of 100|The flag marks|grouped by the common subject/.test(txt(p.$("#ccol-job-table"))), txt(p.$("#ccol-job-table")).slice(-160));
   const css4 = Array.from(p.d.querySelectorAll("style")).map((e) => e.textContent).join("\n"), rules4 = css4.match(/\.ccol-jobt[^{}]*\{[^}]*\}/g) || [];
   check("(V) ⭐ the table's colors are tokens, so the flag reads in dark too", rules4.length > 5 && !rules4.some((r) => /#[0-9a-f]{3,8}\b/i.test(r)) && rules4.some((r) => /\.ccol-jobt-diff\{[^}]*color:var\(--red-alert\)/.test(r))
@@ -502,6 +547,8 @@ function mount(opt) {
   const NF = (o) => Object.assign({ job: "nosubj", list: "exhibits", files: { "kb/exhibit_subject_out/worklist.json": NW, "kb/unified_titles.json": { a: { unified_title: QT }, b: { unified_title: "Lab Safety" }, c: { unified_title: "Welding 9" }, d: { unified_title: "Not Waiting" } } } }, o || {});
   p = mount(NF({ live: [{ course_id: CR + "Welding 9", field: "subj_override", value: "PHYS", reviewed_at: "2026-12-25T01:00:00Z", reviewer_email: "x@example.org" }] })); await p.open();
   check("(N) ⭐ the form shows at once, from the guess, which says where it came from and carries no confidence", p.item() === "Lab Safety" && p.$("#ccol-round-to").value === "Chemistry" && /A guess from the title.s words: Chemistry\. Check it first\./.test(p.all()) && !/of 100|Confidence/.test(p.all()) && !p.btn("Cancel") && !!p.key("s") && !!p.key("h"), p.all().slice(0, 400));
+  check("(N) ⭐ the table recommends the same guess, with no confidence and no flag, since the page has no subject to differ from", pick(p, "Lab Safety") === "CHEM Chemistry" && pick(p, QT) === "No recommendation" && !p.$("#ccol-job-table .ccol-jobt-diff"), pick(p, "Lab Safety") + " | " + pick(p, QT));
+  check("(N) ⭐ the recommended pick is the round's own first answer, whatever the job's name, so a new job needs no line in the table (COBIx on #6179)", JOBREC.length > 200 && !/\.job\b/.test(JOBREC), JOBREC.slice(0, 200));
   check("(N) ⭐ a credential that took a subject since the list was built is not shown, here or in the list beside it", /2 credentials wait/.test(p.all()) && p.rows() === 2, p.rows() + " " + p.all().slice(0, 90));
   await p.press(p.key("a"));
   let two = last(p) && last(p).body;

@@ -3,7 +3,7 @@
 //   (A) ⭐ on the filed data, the round holds exactly the codes a second count finds, with the same courses;
 //   (B) ⭐ each condition of the rule, on made-up colleges: the statewide answer only, credit courses, 3 colleges, 3 times as many;
 //   (C) ⭐ two readings, where the name points and where the code sits, with confidences that add to 100 and counts that are true;
-//   (D) the Local subject codes list marks the same rows, and a code looked up by its letters shows the same two readings.
+//   (D) the Local subject codes list marks the same rows, and a code looked up by its letters shows the same two readings, college by college.
 const fs = require("fs"), J = require("../commons_jobs.js");
 let n = 0, ok = 0;
 function check(name, pass, got) { n++; if (pass) ok++; console.log((pass ? "ok   " : "FAIL ") + name + (pass || got === undefined ? "" : "  [" + String(got).slice(0, 300) + "]")); }
@@ -27,7 +27,7 @@ const F = {}; files.forEach((f) => { F[f] = read(f); });
 const got = R.items(F), flat = got.flatMap((x) => x.open.map((o) => o.slug + "|" + o.code + "|" + o.n)).sort(), want = second(F[LOCAL]);
 check("(A) ⭐ the round holds the codes a second count finds, " + want.length + " of them", flat.join() === want.join(), flat.filter((x) => !want.includes(x)).concat(want.filter((x) => !flat.includes(x))).join(" "));
 const fig = R.figures(F);
-check("(A) and its figures add up", fig.n === got.length && fig.pairs === want.length && fig.courses === want.reduce((t, x) => t + Number(x.split("|")[2]), 0), JSON.stringify(fig));
+check("(A) and its figures add up, one item for each college's code", fig.n === want.length && got.length === want.length && fig.colleges === new Set(want.map((x) => x.split("|")[0])).size && fig.courses === want.reduce((t, x) => t + Number(x.split("|")[2]), 0), JSON.stringify(fig));
 
 /* Made-up colleges. Each row: college, code, printed name, common subject, where it comes from, credit courses, what is said of the name. */
 function made(rows) {
@@ -37,14 +37,14 @@ function made(rows) {
 }
 const DANC = (slugs) => slugs.map((s) => [s, "DANC", "Dance", "DANC", "subject_map", 5]), keys = (rows) => R.items(made(rows)).map((x) => x.key + " @" + x.open.map((o) => o.slug).join("+")).join();
 const odd = ["z", "DA", "Dance", "DENT", "statewide_filing", 27];
-check("(B) ⭐ three colleges file the name elsewhere, one here: it is in the round", keys(DANC(["a", "b", "c"]).concat([odd])) === "DA, Dance @z", keys(DANC(["a", "b", "c"]).concat([odd])));
+check("(B) ⭐ three colleges file the name elsewhere, one here: it is in the round", keys(DANC(["a", "b", "c"]).concat([odd])) === "DA, Z College @z", keys(DANC(["a", "b", "c"]).concat([odd])));
 check("(B) ⭐ two colleges are too few", keys(DANC(["a", "b"]).concat([odd])) === "");
 check("(B) ⭐ a college with only noncredit courses under the name is no third (COBIx on #5521)", keys(DANC(["a", "b"]).concat([["c", "DANC", "Dance", "DANC", "subject_map", 0], odd])) === "");
 check("(B) ⭐ a code with no common subject has none to argue against (COBIx on #5521)", keys(DANC(["a", "b", "c"]).concat([["z", "DA", "Dance", "", "statewide_filing", 27]])) === "" && keys([["a", "DANC", "Dance", "DANC", "subject_map", 5], ["z", "DA", "Dance", "", "statewide_filing", 27]]) === "");
 check("(B) ⭐ five against two is not three times as many", keys(DANC(["a", "b", "c", "d", "e"]).concat([odd, ["y", "DA", "Dance", "DENT", "statewide_filing", 3]])) === "");
-check("(B) ⭐ six against two is, and both colleges are one item", keys(DANC(["a", "b", "c", "d", "e", "f"]).concat([odd, ["y", "DA", "Dance", "DENT", "statewide_filing", 3]])) === "DA, Dance @z+y");
+check("(B) ⭐ six against two is, and each college is its own item", keys(DANC(["a", "b", "c", "d", "e", "f"]).concat([odd, ["y", "DA", "Dance", "DENT", "statewide_filing", 3]])) === "DA, Z College @z,DA, Y College @y");
 for (const [what, i, v] of [["a person's answer stands", 4, "person"], ["COBI's own pick stands", 4, "cobi"], ["no credit course, nothing to file", 5, 0], ["a code marked as not a subject stays out", 6, "not_a_subject"]]) { const r = odd.slice(); r[i] = v; check("(B) ⭐ " + what, keys(DANC(["a", "b", "c"]).concat([r])) === "", keys(DANC(["a", "b", "c"]).concat([r]))); }
-check("(B) an ampersand reads as and", keys(["a", "b", "c"].map((s) => [s, "ENV", "Health and Safety", "BIOL", "subject_map", 2]).concat([["z", "HS", "Health & Safety", "HIST", "statewide_filing", 4]])) === "HS, Health & Safety @z");
+check("(B) an ampersand reads as and", keys(["a", "b", "c"].map((s) => [s, "ENV", "Health and Safety", "BIOL", "subject_map", 2]).concat([["z", "HS", "Health & Safety", "HIST", "statewide_filing", 4]])) === "HS, Z College @z");
 
 const one = R.items(made(DANC(["a", "b", "c"]).concat([odd])))[0];
 check("(C) ⭐ the first reading is where the name points, the second where the code sits", one.reads.map((r) => r.to[0]).join(" | ") === "Dance | Dental Technology", JSON.stringify(one.reads));
@@ -58,6 +58,6 @@ check("(D) ⭐ its confidence is the share of colleges that file the name where 
 const G = {}; J.JOBS.codes.files.forEach((f) => { G[f] = read(f); });
 const seen = got.map((x) => { const o = x.open[0], f = J.JOBS.codes.pick(G).find(o.code + ", " + o.college, {})[0]; return !f || JSON.stringify(f.reads.map((r) => r.to)) !== JSON.stringify(x.reads.map((r) => r.to)) || f.two !== x.two ? o.code + ", " + o.college : ""; }).filter(Boolean);
 check("(D) ⭐ Find shows the same two readings for each of them", got.length > 0 && !seen.length, seen.length + ": " + seen.slice(0, 4).join("; "));
-const mix = J.JOBS.codes.pick(made(DANC(["a", "b", "c", "d", "e", "f"]).concat([odd, ["y", "DA", "Dance", "HIST", "person", 3]]))).find("DA", {})[0];
-check("(D) ⭐ colleges with two different answers show both answers, not where the first one sits", mix && mix.open.length === 2 && mix.reads.map((r) => r.to[0]).join() === "Dance,History" && !mix.two, mix && JSON.stringify([mix.reads, mix.two]));
+const mix = J.JOBS.codes.pick(made(DANC(["a", "b", "c", "d", "e", "f"]).concat([odd, ["y", "DA", "Dance", "HIST", "person", 3]]))).find("DA", {});
+check("(D) ⭐ two colleges with two different answers are two items, each with its own", mix.length === 2 && mix.map((x) => x.open[0].slug + ": " + x.reads.map((r) => r.to[0]).join("|")).sort().join("; ") === "y: History; z: Dance|Dental Technology", JSON.stringify(mix.map((x) => [x.key, x.reads])));
 console.log(ok + "/" + n + " checks passed"); process.exit(ok === n ? 0 : 1);
