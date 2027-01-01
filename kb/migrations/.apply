@@ -1,2 +1,2 @@
-file=kb/migrations/2026-12-31_s881_own_course.sql
-name=s881_own_course
+file=kb/migrations/2026-12-31_s881_outline_form_headings.sql
+name=s881_outline_form_headings
