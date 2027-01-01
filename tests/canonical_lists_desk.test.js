@@ -126,6 +126,18 @@ const JOBFILES = { "kb/reference/misfile_held.json": { rows: [{ mid: "BIOL M1001
   check("(P) ⭐ an old Collect address opens its table in the Collect bar, and a live view stays itself", park[0].querySelector("a").getAttribute("href") === "#commons/bar/more/outlines-blocked" && park[1].querySelector("a").getAttribute("href") === "#program-requirements/list");
   p.click("#ccol-ai-copy");
   check("(P) the prompt still carries every open job, COBI's too", /Job misfile/.test(p.$("#ccol-ai-prompt").textContent) && /Job stuck/.test(p.$("#ccol-ai-prompt").textContent));
+  /* (H) A job two parties share stands under each of them, with that party's courses (Sam, 2026-12-31: "Label work that waits on
+     colleges and work Sky or a bot can do accordingly"). Listed under its larger share alone, a filter on COBI hid COBI's part. */
+  const sized = () => txt(p.$('#ccol-ai-list > [data-ai="stuck"] .ccol-ai-size')), jobsOf = () => p.$$("#ccol-ai-list > [data-kind=job]").map((l) => l.getAttribute("data-ai") + l.getAttribute("value")).join(), picks = () => Array.from(p.$("#ccol-ai-who").options).map((o) => o.textContent).join("|"), place = jobsOf().split(",").filter((x) => /^stuck/.test(x)).join();
+  check("(H) ⭐ each pick counts every job its party holds a share of", picks() === "Anyone|Needs a person (2)|Waiting on the college (1)|COBI can do it (1)", picks());
+  p.pick("#ccol-ai-who", "cobi");
+  check("(H) ⭐ under COBI, the job it shares with a college says COBI's courses and keeps its place", !!place && jobsOf() === place && sized() === "500 courses · COBI can do it", [jobsOf(), sized()]);
+  p.click("#ccol-ai-copy");
+  check("(H) the prompt says the same share", /Job stuck \[500 courses; COBI can do it; /.test(p.$("#ccol-ai-prompt").textContent), p.$("#ccol-ai-prompt").textContent.slice(0, 600));
+  p.pick("#ccol-ai-who", "college");
+  check("(H) ⭐ under the college, the same job says the college's", jobsOf() === place && sized() === "6,000 courses · Waiting on the college", [jobsOf(), sized()]);
+  p.pick("#ccol-ai-who", "");
+  check("(H) under Anyone it says the whole", sized() === "6,500 courses · Waiting on the college", sized());
   p.pick("#ccol-ai-pillar", "Connect");
   check("(P) a need with no job says so", !p.$("#ccol-ai-list [data-kind=job]") && !p.$("#ccol-ai-park"), said().slice(0, 200));
   p.pick("#ccol-ai-pillar", ""); p.w.history.replaceState(null, "", "#commons/lists/assist"); p.click("#ccol-desk-close");

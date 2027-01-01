@@ -3720,12 +3720,13 @@
   function assistItems(scope, pillar, who) {
     var out = [], unread = 0, seen = {}, held = {}, J = jobTable();
     ((PRIO.data || {}).items || []).forEach(function (it) {
-      var on = jobLists(it), waits = J ? J.waitsOn(it) : "";
+      /* A job two parties share counts and lists under each, and under one of them it says that party's courses (Sam, 2026-12-31). */
+      var on = jobLists(it), by = J ? J.holders(it) : [], waits = who || by[0] || "";
       if ((scope && on.indexOf(scope) < 0) || (pillar && it.pillar !== pillar)) return;
-      held[waits] = (held[waits] || 0) + 1;
-      if (who && waits !== who) return;
+      by.forEach(function (w) { held[w] = (held[w] || 0) + 1; });
+      if (who && by.indexOf(who) < 0) return;
       out.push({ kind: "job", id: it.id, n: it.list_n, name: it.name, metric: it.metric, lines: it.metric_lines, pillar: it.pillar, lists: on, acts: it.sam_acted || [], parked: it.parked || [], waits: waits,
-        who: J && J.WAITS[waits] || "", size: J ? J.sizeSaid(it) : "", from: J ? J.sizeFrom(it) : "", shares: J ? J.shares(it) : [], why: "", stage: stageOf(it), href: J ? J.address(it.id) : "", bot: J ? J.bot(it).area : "" });
+        who: J && J.WAITS[waits] || "", size: J ? (who ? J.sizeFor(it, who) : J.sizeSaid(it)) : "", from: J ? J.sizeFrom(it) : "", shares: J ? J.shares(it) : [], why: "", stage: stageOf(it), href: J ? J.address(it.id) : "", bot: J ? J.bot(it).area : "" });
     });
     if (who) return { items: out, unread: 0, held: held };   /* a key number waits on nobody yet */
     layout().order.forEach(function (k) {

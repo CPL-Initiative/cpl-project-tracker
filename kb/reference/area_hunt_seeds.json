@@ -2,12 +2,12 @@
  "_what": "Area-bot hunt-row seeds (Exhibits, Subjects, Common CRs, Courses, Programs), Dec 2, 2026, normalized by COBIx to kb/_collect_hunts.py's row shape at 45c492b4. Drop in as kb/reference/area_hunt_seeds.json; nothing here is derived by machine, so each row needs its own leave rule (a read succeeds or Sam resolves it).",
  "schema_from": "origin/claude/s763-collect-hunts 45c492b4ce08f37246ea23e4b023fc323e645464 kb/_collect_hunts.py build()",
  "totals": {
-  "rows": 239,
+  "rows": 251,
   "by_area": {
    "exhibits": 29,
    "subjects": 3,
    "common_crs": 2,
-   "courses": 73,
+   "courses": 85,
    "programs": 108,
    "skyview": 4,
    "library": 4,
@@ -3501,24 +3501,27 @@
    "kind": "outline_waits_on_api",
    "college": "Citrus College",
    "source": "catalog.citruscollege.edu/course-outlines/{CODE}/ (CourseLeaf); queue.json citrus row",
-   "reason": "Citrus SLOs wait on a CourseLeaf API (ruling, 2026-12-08, 2:15 PM PT: \"When we get a courseleaf api we can come back to citrus SLOs.\"). Its CourseLeaf outlines print Course Objectives and no SLOs; objectives are loaded (972+29).",
+   "reason": "Citrus College's outlines print Course Objectives and no outcomes. The objectives are loaded (972 and 29 courses). Its outcomes wait on a CourseLeaf API (ruling, December 8, 2026: \"When we get a courseleaf api we can come back to citrus SLOs.\").",
    "examples": [
-    "ACCT 100",
-    "ARTH C1100"
+    "ACCT 100: its outline prints Course Objectives and no outcomes, https://catalog.citruscollege.edu/course-outlines/ACCT-100/",
+    "ARTH C1100: the same, https://catalog.citruscollege.edu/course-outlines/ARTH-C1100/"
    ],
    "found_on": "2026-12-08",
-   "owner": "COBI (the nightly SLO read)",
+   "owner": "The college (Sky rechecks)",
    "recheck_on": "2027-03-09",
    "frees": {
-    "n": 0,
-    "what": "courses (Citrus Active-program courses without SLOs; counted live by the Commons)"
+    "n": 1007,
+    "what": "courses with no outcomes"
    },
    "actions": [
     "Every 90 days: check whether CourseLeaf offers Citrus a course API that prints SLOs"
    ],
    "pillar": "Collect",
    "from": "Sky, S785 (#4418, COBIx's blocker)",
-   "leaves_when": "a CourseLeaf API read of Citrus SLOs succeeds, or Sam resolves it"
+   "leaves_when": "a CourseLeaf API read of Citrus SLOs succeeds, or Sam resolves it",
+   "awaits_college": [
+    "slos"
+   ]
   },
   {
    "area": "courses",
@@ -4314,35 +4317,6 @@
    "from": "S788n night run (the 12:12Z firing of 2026-12-10)",
    "leaves_when": "the reader picks the newer of two Active rows by a stated rule with a test, and BMS 100's loaded rows are checked against it",
    "recheck_note": "S880n, 2026-12-27 (the 11:12Z firing; live read of course_outcomes at database time 11:23Z, outline queue's live count of 08:22Z): unchanged: BMS 100 holds an SLO and an objective row from read 48525689418 only; course id 11678 is unread. The newer-of-two rule was not looked for in the reader: outcome not recorded."
-  },
-  {
-   "area": "courses",
-   "id": "hunt-courses-sjcc-77-objectives-held",
-   "key": "hunt-courses-sjcc-77-objectives-held",
-   "kind": "outline_held",
-   "college": "San Jose City College",
-   "source": "kb/course_outcomes/sjcc/read_48526216401_p1of1.json; kb/receipts/course_outcomes_sjcc_48534225227.json (kind=slo, held_back 77)",
-   "reason": "San Jose City College's full read (48526216401) filed a Course Objectives heading on 77 of 603 pages, up to 181 lines a page, and the load posted SLO rows only, so the 77 objective rows are held back. The five trial pages print no objectives and a full read files no page text, so where the heading sits on those 77 pages, and whether the lines under it are objectives or course content, is not known.",
-   "examples": [
-    "ADS 073",
-    "ADS 074",
-    "ADS 077B"
-   ],
-   "found_on": "2026-12-10",
-   "recheck_on": "2027-01-03",
-   "owner": "Sky",
-   "frees": {
-    "n": 77,
-    "what": "rows"
-   },
-   "actions": [
-    "Open three of the 77 pages in a trial",
-    "No source"
-   ],
-   "pillar": "Collect",
-   "from": "S788n night run (the 12:12Z firing of 2026-12-10)",
-   "leaves_when": "a trial of three of the 77 files their page text, the cut is set by what the pages print, and the 77 rows load with kind=objective or a verdict says they are not objectives",
-   "recheck_note": "S880n, 2026-12-27 (the 11:12Z firing; live read of course_outcomes at database time 11:23Z, outline queue's live count of 08:22Z): unchanged: San Jose City holds 603 SLO rows and 0 objective rows. The three-page trial has not run."
   },
   {
    "area": "courses",
@@ -6519,22 +6493,22 @@
    "area": "courses",
    "id": "hunt-courses-cerritos-no-public-outcomes-191-s880",
    "key": "hunt-courses-cerritos-no-public-outcomes-191-s880",
-   "kind": "outline_no_public_source",
+   "kind": "outline_read_remainder",
    "college": "Cerritos College",
    "rewords": "outline_reread|Cerritos College",
-   "source": "kb/course_outcomes/cerritos_slo_reports/read_52544574777_p1of1.json (the college's outcome reports of September 15, 2022, read on 2026-12-29; #5763) and kb/course_outcomes/cerritos_simplesyllabus (its public syllabi)",
-   "reason": "191 courses on Cerritos College's Active programs have no outcome a public page prints under their code. No instructor has published a syllabus for them, the college keeps its course outlines behind a sign-in, and its catalog prints no outcome and links no outline (page read 52530886652). Of the 191, the 2022 report on the subject does not print 140 (38 are the high school courses AED CR1 to AED CR19B), the college serves no 2022 report on the subject of 23 (ELAP, NAIS, JAMS, ASAM, BTEC, ETHN, ADN, ENVS), the report prints 16 under a number the college has since changed, and 12 carry a code that named another course in 2022.",
+   "source": "The college's outlines in eLumen's public view, read December 31, 2026 (kb/course_outcomes/elumen_cerritos/read_53057761340, loaded by run 53070288931); before it, its outcome reports of 2022 and its public syllabi",
+   "reason": "Cerritos College lists 2,520 course outlines in eLumen's public view, and COBI read 2,519 of them on December 31, 2026. Of its 1,345 courses on Active programs, 89 still hold no outcomes and 91 no objectives. 38 of each are the high school courses AED CR1A to AED CR19B, and the view lists no outline for them. The outlines of 31 courses print no outcomes, and those of 8 print no objectives: the college fills them in. 11 of the 91 have their objectives on file under another number (HIST 102 as HIST C1001). A second, short read the same day found the outlines of 5 more courses, and their load comes next. The view lists no outline for the rest.",
    "examples": [
-    "AFRS 106 Africana Political Thought: the subject's report prints one course, and not this one, https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/AFRS_slo-presentation091522.pdf",
-    "ASAM 100 Introduction to Asian American Studies: the college serves no report on ASAM (404), https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/ASAM_slo-presentation091522.pdf",
-    "AB 152 Structural Damage Repair: the report prints it as AB52, the course's number in 2022, https://www.cerritos.edu/slo/_includes/docs/22-23_Presentation_Reports/AB_slo-presentation091522.pdf"
+    "HIST 220 History of the Americas: its outline prints objectives and no outcomes, https://cerritos.elumenapp.com/public/",
+    "MUS 280 Music Theory/Musicianship III: its outline prints neither, https://cerritos.elumenapp.com/public/",
+    "AED CR1A High School Integrated Math 1A: the view lists no outline for it, https://cerritos.elumenapp.com/public/"
    ],
    "found_on": "2026-12-29",
-   "recheck_on": "2027-01-26",
+   "recheck_on": "2027-01-07",
    "owner": "Sky",
    "frees": {
-    "n": 191,
-    "what": "courses"
+    "n": 89,
+    "what": "courses with no outcomes"
    },
    "actions": [
     "Paste a URL",
@@ -6544,7 +6518,16 @@
    ],
    "pillar": "Collect",
    "from": "S880, the four colleges whose courses held no outcome and no reread was offered for (2026-12-29)",
-   "leaves_when": "Each course's outcomes load from a syllabus published later, from a public page, or from a list the college hands over"
+   "leaves_when": "Each course's outcomes load from a syllabus published later, from a public page, or from a list the college hands over",
+   "recheck_note": "December 31, 2026: a second, short read (run 53074100494) found the outlines of ADN 200B, AFRS 220, CA 180, ETHN 281 and WELD 100. It found none for the AED CR courses, so those need another source.",
+   "awaits_college": [
+    "slos",
+    "objectives"
+   ],
+   "awaits_n": {
+    "slos": 31,
+    "objectives": 8
+   }
   },
   {
    "area": "courses",
@@ -6554,7 +6537,7 @@
    "college": "El Camino College",
    "rewords": "outline_reread|El Camino College",
    "source": "The college's ten lists of course outlines, https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/ (kb/course_outline_index/index_52550676530.json), and the two reads of 2026-12-29 (kb/course_outcomes/el_camino/read_52555058458_p1of1.json and read_52564981940_p1of1.json)",
-   "reason": "156 courses on El Camino College's Active programs still hold no outcome. Every outline the college links for them was asked for on 2026-12-29, and each one that gave no outcome was asked for once more. The links of 57 answer 404. 46 stand on none of the ten lists (ANTH 12, BUS 2A, HIST 145). 25 have their title on the lists under another number (BUS 1A is printed as BUS 150) and were left out, because no source says the two are one course. 8 outlines of cooperative work and independent study print a note where the outcomes belong. 5 print none (ARCH 199, ASTR 20, LAW 95, PE 57ABC, PE 58ABC). 9 PDFs hold no text a reader can decode: the fonts of 7 name no letters and 2 are scans. Those 9 need character recognition from the page image, and this repository has no route for it. 3 links open another course's outline (CHEM 21A, ECHT 142, RE 13), 2 open no file (HDEV 506, PHYS 1A), and CIS 11 is a Word document the reader does not open.",
+   "reason": "156 courses on El Camino College's Active programs held no outcome on December 29, and 155 on December 31; 150 hold no objectives. The college holds most of them: its links are broken, its lists leave the course out, or its outline prints none. COBI can still work on 35: 25 renumbered courses, 9 scanned or unreadable PDFs and 1 Word file. Every outline the college links for them was asked for on 2026-12-29, and each one that gave no outcome was asked for once more. The links of 57 answer 404. 46 stand on none of the ten lists (ANTH 12, BUS 2A, HIST 145). 25 have their title on the lists under another number (BUS 1A is printed as BUS 150) and were left out, because no source says the two are one course. 8 outlines of cooperative work and independent study print a note where the outcomes belong. 5 print none (ARCH 199, ASTR 20, LAW 95, PE 57ABC, PE 58ABC). 9 PDFs hold no text a reader can decode: the fonts of 7 name no letters and 2 are scans. Those 9 need character recognition from the page image, and this repository has no route for it. 3 links open another course's outline (CHEM 21A, ECHT 142, RE 13), 2 open no file (HDEV 506, PHYS 1A), and CIS 11 is a Word document the reader does not open.",
    "examples": [
     "ARCH 100 An Orientation to Architecture: the college's link answers 404, https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/dat/docs/ARCH%20100%20COR_Effective%20FALL%202023.pdf",
     "BUS 1A Financial Accounting: the lists print the title as BUS 150, https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/busi/docs/BUS%20150%20COR_effective%20FA%202026.pdf",
@@ -6564,8 +6547,8 @@
    "recheck_on": "2027-01-26",
    "owner": "Sky",
    "frees": {
-    "n": 156,
-    "what": "courses"
+    "n": 155,
+    "what": "courses with no outcomes"
    },
    "actions": [
     "Paste a URL",
@@ -6575,7 +6558,16 @@
    ],
    "pillar": "Collect",
    "from": "S880, the four colleges whose courses held no outcome and no reread was offered for (2026-12-29)",
-   "leaves_when": "Each course's outcomes load from an outline the college links again or hands over, or from the page images of the 9, or the course carries a recorded reason it has none"
+   "leaves_when": "Each course's outcomes load from an outline the college links again or hands over, or from the page images of the 9, or the course carries a recorded reason it has none",
+   "awaits_college": [
+    "slos",
+    "objectives"
+   ],
+   "awaits_n": {
+    "slos": 120,
+    "objectives": 115
+   },
+   "awaits_why": "outline links broken or missing"
   },
   {
    "area": "courses",
@@ -7279,7 +7271,12 @@
    ],
    "pillar": "Collect",
    "from": "S881, the course objectives and SLOs push (docs/plans/objectives_slos_push_plan.md)",
-   "leaves_when": "The college's objectives for these courses load, from outlines it fills in or from a list it hands over"
+   "leaves_when": "The college's objectives for these courses load, from outlines it fills in or from a list it hands over",
+   "rewords": "outline_reread|Evergreen Valley College",
+   "awaits_college": [
+    "objectives"
+   ],
+   "recheck_note": "December 31, 2026: this row now speaks for the college on the list. The reread the list offered there would bring nothing: 236 outlines leave their objectives empty, and the other 12 courses are not on the public list."
   },
   {
    "area": "courses",
@@ -7463,6 +7460,443 @@
    },
    "from": "the four combined issuer labels, issue #3358, comment 8266941439 (2026-12-31); added in S881",
    "key": "hunt-credentials-gbci-parent-s881"
+  },
+  {
+   "area": "courses",
+   "id": "hunt-courses-american-river-objectives-wait-on-college-s881",
+   "key": "hunt-courses-american-river-objectives-wait-on-college-s881",
+   "kind": "outline_source_blocked",
+   "college": "American River College",
+   "rewords": "outline_reread|American River College",
+   "source": "https://cor.losrios.edu/robots.txt, the district's outline site, read December 31, 2026 (page read 53014714296); the program pages at arc.losrios.edu (kb/course_outcomes/grok_american_river)",
+   "reason": "1,549 courses on Active programs hold no objectives, and 102 of them hold no outcomes either. The program pages that print its outcomes print no objectives. Its course outlines stand on the Los Rios district's outline site, and that site's robots.txt closes every page to automated reading, so COBI opens none of them. One answer from the district, a change to robots.txt or an export of its outlines, opens all four Los Rios colleges (4,249 courses).",
+   "examples": [
+    "ACCT 101 Fundamentals of College Accounting: 10 outcomes on file, no objectives printed, https://arc.losrios.edu/academics/programs-majors/accounting?tab=2",
+    "ACT 100 Automotive Collision Basics: 3 outcomes on file, no objectives printed, https://arc.losrios.edu/academics/programs-majors/automotive-collision-technology?tab=2",
+    "ADAPT 310 Adapted Lifetime Sports: 3 outcomes on file, no objectives printed, https://arc.losrios.edu/academics/programs-majors/kinesiology-and-athletics?tab=2"
+   ],
+   "found_on": "2026-12-31",
+   "recheck_on": "2027-01-28",
+   "owner": "The college (Sky rechecks)",
+   "awaits_college": [
+    "objectives",
+    "slos"
+   ],
+   "frees": {
+    "n": 1549,
+    "what": "courses with no objectives"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "No source"
+   ],
+   "pillar": "Collect",
+   "from": "S881, the course objectives and SLOs push (docs/plans/objectives_slos_push_plan.md)",
+   "leaves_when": "The district opens its outline site to automated reading, or hands over its outlines, and the college's objectives load",
+   "awaits_why": "outlines closed to automated reading"
+  },
+  {
+   "area": "courses",
+   "id": "hunt-courses-sacramento-city-objectives-wait-on-college-s881",
+   "key": "hunt-courses-sacramento-city-objectives-wait-on-college-s881",
+   "kind": "outline_source_blocked",
+   "college": "Sacramento City College",
+   "rewords": "outline_reread|Sacramento City College",
+   "source": "https://cor.losrios.edu/robots.txt, the district's outline site, read December 31, 2026 (page read 53014714296); the program pages at scc.losrios.edu (kb/course_outcomes/grok_sacramento_city)",
+   "reason": "1,143 courses on Active programs hold no objectives, and 95 of them hold no outcomes either. The program pages that print its outcomes print no objectives. Its course outlines stand on the Los Rios district's outline site, and that site's robots.txt closes every page to automated reading, so COBI opens none of them. One answer from the district, a change to robots.txt or an export of its outlines, opens all four Los Rios colleges (4,249 courses).",
+   "examples": [
+    "ACCT 101 Fundamentals of College Accounting: 8 outcomes on file, no objectives printed, https://scc.losrios.edu/accounting?tab=2",
+    "ADMJ 300 Introduction to Administration of Justice: 7 outcomes on file, no objectives printed, https://scc.losrios.edu/administration-of-justice?tab=2",
+    "AH 106 Communication for Allied Health Careers: 13 outcomes on file, no objectives printed, https://scc.losrios.edu/allied-health?tab=2"
+   ],
+   "found_on": "2026-12-31",
+   "recheck_on": "2027-01-28",
+   "owner": "The college (Sky rechecks)",
+   "awaits_college": [
+    "objectives",
+    "slos"
+   ],
+   "frees": {
+    "n": 1143,
+    "what": "courses with no objectives"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "No source"
+   ],
+   "pillar": "Collect",
+   "from": "S881, the course objectives and SLOs push (docs/plans/objectives_slos_push_plan.md)",
+   "leaves_when": "The district opens its outline site to automated reading, or hands over its outlines, and the college's objectives load",
+   "awaits_why": "outlines closed to automated reading"
+  },
+  {
+   "area": "courses",
+   "id": "hunt-courses-cosumnes-river-objectives-wait-on-college-s881",
+   "key": "hunt-courses-cosumnes-river-objectives-wait-on-college-s881",
+   "kind": "outline_source_blocked",
+   "college": "Cosumnes River College",
+   "rewords": "outline_reread|Cosumnes River College",
+   "source": "https://cor.losrios.edu/robots.txt, the district's outline site, read December 31, 2026 (page read 53014714296); the program pages at crc.losrios.edu (kb/course_outcomes/grok_cosumnes_river)",
+   "reason": "956 courses on Active programs hold no objectives, and 109 of them hold no outcomes either. The program pages that print its outcomes print no objectives. Its course outlines stand on the Los Rios district's outline site, and that site's robots.txt closes every page to automated reading, so COBI opens none of them. One answer from the district, a change to robots.txt or an export of its outlines, opens all four Los Rios colleges (4,249 courses).",
+   "examples": [
+    "ACCT 101 Fundamentals of College Accounting: 12 outcomes on file, no objectives printed, https://crc.losrios.edu/academics/programs-majors/accounting?tab=2",
+    "ADT 300 Architectural Sketching and Modeling I: 22 outcomes on file, no objectives printed, https://crc.losrios.edu/academics/programs-majors/architecture-design-technology?tab=2",
+    "AGB 300 Introduction to Agriculture Business: 11 outcomes on file, no objectives printed, https://crc.losrios.edu/academics/programs-majors/agriculture-business?tab=2"
+   ],
+   "found_on": "2026-12-31",
+   "recheck_on": "2027-01-28",
+   "owner": "The college (Sky rechecks)",
+   "awaits_college": [
+    "objectives",
+    "slos"
+   ],
+   "frees": {
+    "n": 956,
+    "what": "courses with no objectives"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "No source"
+   ],
+   "pillar": "Collect",
+   "from": "S881, the course objectives and SLOs push (docs/plans/objectives_slos_push_plan.md)",
+   "leaves_when": "The district opens its outline site to automated reading, or hands over its outlines, and the college's objectives load",
+   "awaits_why": "outlines closed to automated reading"
+  },
+  {
+   "area": "courses",
+   "id": "hunt-courses-folsom-lake-objectives-wait-on-college-s881",
+   "key": "hunt-courses-folsom-lake-objectives-wait-on-college-s881",
+   "kind": "outline_source_blocked",
+   "college": "Folsom Lake College",
+   "rewords": "outline_reread|Folsom Lake College",
+   "source": "https://cor.losrios.edu/robots.txt, the district's outline site, read December 31, 2026 (page read 53014714296); the program pages at flc.losrios.edu (kb/course_outcomes/grok_folsom_lake)",
+   "reason": "601 courses on Active programs hold no objectives, and 9 of them hold no outcomes either. The program pages that print its outcomes print no objectives. Its course outlines stand on the Los Rios district's outline site, and that site's robots.txt closes every page to automated reading, so COBI opens none of them. One answer from the district, a change to robots.txt or an export of its outlines, opens all four Los Rios colleges (4,249 courses).",
+   "examples": [
+    "ACCT 103 Intermediate Accounting - Part I: 6 outcomes on file, no objectives printed, https://flc.losrios.edu/academics/programs-majors/accounting?tab=2",
+    "ADMJ 300 Introduction to Administration of Justice: 5 outcomes on file, no objectives printed, https://flc.losrios.edu/academics/programs-majors/administration-of-justice?tab=2",
+    "AH 311 Medical Language for Health-Care Providers: 5 outcomes on file, no objectives printed, https://flc.losrios.edu/academics/programs-majors/allied-health?tab=2"
+   ],
+   "found_on": "2026-12-31",
+   "recheck_on": "2027-01-28",
+   "owner": "The college (Sky rechecks)",
+   "awaits_college": [
+    "objectives",
+    "slos"
+   ],
+   "frees": {
+    "n": 601,
+    "what": "courses with no objectives"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "No source"
+   ],
+   "pillar": "Collect",
+   "from": "S881, the course objectives and SLOs push (docs/plans/objectives_slos_push_plan.md)",
+   "leaves_when": "The district opens its outline site to automated reading, or hands over its outlines, and the college's objectives load",
+   "awaits_why": "outlines closed to automated reading"
+  },
+  {
+   "area": "courses",
+   "id": "hunt-courses-southwestern-objectives-wait-on-college-s881",
+   "key": "hunt-courses-southwestern-objectives-wait-on-college-s881",
+   "kind": "outline_source_blocked",
+   "college": "Southwestern College",
+   "rewords": "outline_reread|Southwestern College",
+   "source": "The college's public spreadsheets of outcomes (kb/course_outcomes/grok_southwestern); catalog.swccd.edu, which answers a bot challenge (docs/reference/blocked_sources.md)",
+   "reason": "999 courses on Active programs hold no objectives, and 286 of them hold no outcomes either. Its public spreadsheets list outcomes only. Its catalog answers automated readers with a bot challenge, and COBI routes around none. A list or an export from the college's curriculum office brings both.",
+   "examples": [
+    "ACCT 101 Principles Of Accounting I: 5 outcomes on file, no objectives printed, https://www.swccd.edu/administration/institutional-research-and-planning/student-learning-outcomes-slo/_files/26_oat_acct.xlsx",
+    "ADN 112 Foundations Of Nursing Practice: 5 outcomes on file, no objectives printed, https://www.swccd.edu/administration/institutional-research-and-planning/student-learning-outcomes-slo/_files/oat-adn-2025-v2.xlsx",
+    "AFRO 110 African-American History I: 2 outcomes on file, no objectives printed, https://www.swccd.edu/administration/institutional-research-and-planning/student-learning-outcomes-slo/_files/oat-afro-2023.xlsx"
+   ],
+   "found_on": "2026-12-31",
+   "recheck_on": "2027-01-28",
+   "owner": "The college (Sky rechecks)",
+   "awaits_college": [
+    "objectives",
+    "slos"
+   ],
+   "frees": {
+    "n": 999,
+    "what": "courses with no objectives"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "No source"
+   ],
+   "pillar": "Collect",
+   "from": "S881, the course objectives and SLOs push (docs/plans/objectives_slos_push_plan.md)",
+   "leaves_when": "The college hands over its outlines or a list, or opens a public page that prints them, and its objectives load",
+   "awaits_why": "outlines closed to automated reading"
+  },
+  {
+   "area": "courses",
+   "id": "hunt-courses-san-bernardino-valley-objectives-wait-on-college-s881",
+   "key": "hunt-courses-san-bernardino-valley-objectives-wait-on-college-s881",
+   "kind": "outline_source_blocked",
+   "college": "San Bernardino Valley College",
+   "rewords": "outline_reread|San Bernardino Valley College",
+   "source": "The college's public list of outcomes, a PDF of October 2024 (kb/course_outcomes/grok_san_bernardino_valley); valleycollege.curriqunet.com, which asks for a sign-in",
+   "reason": "968 courses on Active programs hold no objectives, and 159 of them hold no outcomes either. Its public list of outcomes, a PDF of October 2024, prints no objectives. Its course outlines stand behind a sign-in. A list or an export from the college's curriculum office brings both.",
+   "examples": [
+    "ACCT 010 Bookkeeping: 4 outcomes on file, no objectives printed, https://www.valleycollege.edu/accreditation/comprehensive_slo_spreadsheet.pdf",
+    "ACR 020 Non-Structural Body Repair: 2 outcomes on file, no objectives printed, https://www.valleycollege.edu/accreditation/comprehensive_slo_spreadsheet.pdf",
+    "ADJUS 101 Introduction to Administration of Justice: 3 outcomes on file, no objectives printed, https://www.valleycollege.edu/accreditation/comprehensive_slo_spreadsheet.pdf"
+   ],
+   "found_on": "2026-12-31",
+   "recheck_on": "2027-01-28",
+   "owner": "The college (Sky rechecks)",
+   "awaits_college": [
+    "objectives",
+    "slos"
+   ],
+   "frees": {
+    "n": 968,
+    "what": "courses with no objectives"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "No source"
+   ],
+   "pillar": "Collect",
+   "from": "S881, the course objectives and SLOs push (docs/plans/objectives_slos_push_plan.md)",
+   "leaves_when": "The college hands over its outlines or a list, or opens a public page that prints them, and its objectives load",
+   "awaits_why": "outlines behind a sign-in"
+  },
+  {
+   "area": "courses",
+   "id": "hunt-courses-san-francisco-objectives-wait-on-college-s881",
+   "key": "hunt-courses-san-francisco-objectives-wait-on-college-s881",
+   "kind": "outline_no_objectives",
+   "college": "City College of San Francisco",
+   "rewords": "outline_reread|City College of San Francisco",
+   "source": "The college's public outline report, ccsf.curricunet.com report 28 (kb/course_outcomes/ccsf, reads 44748015052 and 45128775065, November 2026)",
+   "reason": "1,563 courses on Active programs hold no objectives, and 117 of them hold no outcomes either. The college's public outlines print outcomes and no objectives: none of the 2,837 read in November carries an objectives section.",
+   "examples": [
+    "ACCT 1 Financial Accounting: 4 outcomes on file, no objectives printed, https://ccsf.curricunet.com/DynamicReports/AllFieldsReportByEntity/8920?entityType=Course&reportId=28",
+    "ADMJ 51 Juvenile Procedures: 5 outcomes on file, no objectives printed, https://ccsf.curricunet.com/DynamicReports/AllFieldsReportByEntity/13145?entityType=Course&reportId=28",
+    "AFAM 42 The Origins and History of Race Theory and Modern Racism: 6 outcomes on file, no objectives printed, https://ccsf.curricunet.com/DynamicReports/AllFieldsReportByEntity/15049?entityType=Course&reportId=28"
+   ],
+   "found_on": "2026-12-31",
+   "recheck_on": "2027-01-28",
+   "owner": "The college (Sky rechecks)",
+   "awaits_college": [
+    "objectives"
+   ],
+   "frees": {
+    "n": 1563,
+    "what": "courses with no objectives"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "No source"
+   ],
+   "pillar": "Collect",
+   "from": "S881, the course objectives and SLOs push (docs/plans/objectives_slos_push_plan.md)",
+   "leaves_when": "The college's objectives load, from outlines that print them or from a list it hands over"
+  },
+  {
+   "area": "courses",
+   "id": "hunt-courses-hartnell-objectives-wait-on-college-s881",
+   "key": "hunt-courses-hartnell-objectives-wait-on-college-s881",
+   "kind": "outline_no_objectives",
+   "college": "Hartnell College",
+   "rewords": "outline_reread|Hartnell College",
+   "source": "The college's course outlines for 2026-27, handed over December 21, 2026 (kb/course_outcomes/hartnell_handover)",
+   "reason": "533 courses on Active programs hold no objectives, and 85 of them hold no outcomes either. The college's outlines for 2026-27, handed over on December 21, carry no objectives section: 0 of 579.",
+   "examples": [
+    "AAT100 Introduction to Automotive Repair: 3 outcomes on file, no objectives printed",
+    "ABT49 Introduction to Agriculture Business: 2 outcomes on file, no objectives printed",
+    "ADJ1 Introduction to Administration of Justice: 3 outcomes on file, no objectives printed"
+   ],
+   "found_on": "2026-12-31",
+   "recheck_on": "2027-01-28",
+   "owner": "The college (Sky rechecks)",
+   "awaits_college": [
+    "objectives"
+   ],
+   "frees": {
+    "n": 533,
+    "what": "courses with no objectives"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "No source"
+   ],
+   "pillar": "Collect",
+   "from": "S881, the course objectives and SLOs push (docs/plans/objectives_slos_push_plan.md)",
+   "leaves_when": "The college's objectives load, from outlines that print them or from a list it hands over"
+  },
+  {
+   "area": "courses",
+   "id": "hunt-courses-siskiyous-objectives-wait-on-college-s881",
+   "key": "hunt-courses-siskiyous-objectives-wait-on-college-s881",
+   "kind": "outline_no_objectives",
+   "college": "College of the Siskiyous",
+   "rewords": "outline_reread|College of the Siskiyous",
+   "source": "Its catalog's course pages (kb/course_outcomes/siskiyous) and the trial of December 31, 2026 through eLumen's public view (run 53056598512)",
+   "reason": "178 of its 282 courses on Active programs hold no objectives, and 2 of the 282 hold no outcomes either. Its catalog prints objectives for some courses and none for these. On December 31 COBI opened the outlines of 5 of them, and none lists an objective.",
+   "examples": [
+    "ART1002 2-D Foundations: 9 outcomes on file, no objectives printed, https://siskiyous.elumenapp.com/public/",
+    "ASL1020 Beginning American Sign Language: 4 outcomes on file, no objectives printed, https://siskiyous.elumenapp.com/public/",
+    "HEA1009 Human Sexuality: 10 outcomes on file, no objectives printed, https://siskiyous.elumenapp.com/public/"
+   ],
+   "found_on": "2026-12-31",
+   "recheck_on": "2027-01-28",
+   "owner": "The college (Sky rechecks)",
+   "awaits_college": [
+    "objectives"
+   ],
+   "frees": {
+    "n": 178,
+    "what": "courses with no objectives"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "No source"
+   ],
+   "pillar": "Collect",
+   "from": "S881, the course objectives and SLOs push (docs/plans/objectives_slos_push_plan.md)",
+   "leaves_when": "The college's objectives for these courses load, from outlines it fills in or from a list it hands over"
+  },
+  {
+   "area": "courses",
+   "id": "hunt-courses-feather-river-objectives-wait-on-college-s881",
+   "key": "hunt-courses-feather-river-objectives-wait-on-college-s881",
+   "kind": "outline_no_objectives",
+   "college": "Feather River College",
+   "source": "The college's public outline report, frc.curriqunet.com report 485 (kb/course_outcomes/frc/read_44695075698_p1of1.json)",
+   "reason": "317 courses on Active programs hold no objectives, and 43 of them hold no outcomes either. The college's public outlines print outcomes and no objectives: 0 of 337.",
+   "examples": [
+    "ADMJ 102 Introduction to Administration of Justice: 9 outcomes on file, no objectives printed, https://frc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1325?entityType=Course&reportId=485",
+    "AGAB 110 Introduction to Agriculture Business: 7 outcomes on file, no objectives printed, https://frc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1604?entityType=Course&reportId=485",
+    "AGAS 120 Introduction To Animal Science: 5 outcomes on file, no objectives printed, https://frc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1211?entityType=Course&reportId=485"
+   ],
+   "found_on": "2026-12-31",
+   "recheck_on": "2027-01-28",
+   "owner": "The college (Sky rechecks)",
+   "awaits_college": [
+    "objectives"
+   ],
+   "frees": {
+    "n": 317,
+    "what": "courses with no objectives"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "No source"
+   ],
+   "pillar": "Collect",
+   "from": "S881, the course objectives and SLOs push (docs/plans/objectives_slos_push_plan.md)",
+   "leaves_when": "The college's objectives load, from outlines that print them or from a list it hands over"
+  },
+  {
+   "area": "courses",
+   "id": "hunt-courses-diablo-valley-objectives-wait-on-college-s881",
+   "key": "hunt-courses-diablo-valley-objectives-wait-on-college-s881",
+   "kind": "outline_no_objectives",
+   "college": "Diablo Valley College",
+   "source": "All of its outlines in eLumen's public view, read December 31, 2026 (kb/course_outcomes/elumen_dvc/read_53032948107_p1of1.json)",
+   "reason": "987 courses on Active programs hold no objectives. COBI read all 1,518 of its public outlines on December 31, and one lists an objective (INTD 050NC, a noncredit topics course).",
+   "examples": [
+    "ADJUS 120 Introduction to the Administration of Justice: 11 outcomes on file, no objectives printed, https://dvc.elumenapp.com/public/",
+    "ADS 102 Introduction to Motivational Interviewing Skills: 6 outcomes on file, no objectives printed, https://dvc.elumenapp.com/public/",
+    "ANTHR 115 Primate Evolution and Adaptation: 5 outcomes on file, no objectives printed, https://dvc.elumenapp.com/public/"
+   ],
+   "found_on": "2026-12-31",
+   "recheck_on": "2027-01-28",
+   "owner": "The college (Sky rechecks)",
+   "awaits_college": [
+    "objectives"
+   ],
+   "frees": {
+    "n": 987,
+    "what": "courses with no objectives"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "No source"
+   ],
+   "pillar": "Collect",
+   "from": "S881, the course objectives and SLOs push (docs/plans/objectives_slos_push_plan.md)",
+   "leaves_when": "The college's objectives load, from outlines it fills in or from a list it hands over"
+  },
+  {
+   "area": "courses",
+   "id": "hunt-courses-los-medanos-objectives-wait-on-college-s881",
+   "key": "hunt-courses-los-medanos-objectives-wait-on-college-s881",
+   "kind": "outline_no_objectives",
+   "college": "Los Medanos College",
+   "source": "All of its outlines in eLumen's public view, read December 31, 2026 (kb/course_outcomes/elumen_lmc/read_53032948107_p1of1.json)",
+   "reason": "437 of its 491 courses on Active programs hold no objectives, and 10 of the 491 hold no outcomes either. COBI read all 715 of its public outlines on December 31: 83 list objectives, and those are loaded. The others list none.",
+   "examples": [
+    "ACS010 Becoming a College Scholar-A First-Year Seminar: 4 outcomes on file, no objectives printed, https://lmc.elumenapp.com/public/",
+    "ADJUS 110 Introduction to the Criminal Justice System: 6 outcomes on file, no objectives printed, https://lmc.elumenapp.com/public/",
+    "ANTHR 8 Introduction to Anthropological Linguistics: 4 outcomes on file, no objectives printed, https://lmc.elumenapp.com/public/"
+   ],
+   "found_on": "2026-12-31",
+   "recheck_on": "2027-01-28",
+   "owner": "The college (Sky rechecks)",
+   "awaits_college": [
+    "objectives"
+   ],
+   "frees": {
+    "n": 437,
+    "what": "courses with no objectives"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "No source"
+   ],
+   "pillar": "Collect",
+   "from": "S881, the course objectives and SLOs push (docs/plans/objectives_slos_push_plan.md)",
+   "leaves_when": "The college's objectives for these courses load, from outlines it fills in or from a list it hands over"
+  },
+  {
+   "area": "courses",
+   "id": "hunt-courses-san-jose-city-objectives-wait-on-college-s881",
+   "key": "hunt-courses-san-jose-city-objectives-wait-on-college-s881",
+   "kind": "outline_no_objectives",
+   "college": "San Jose City College",
+   "source": "The college's public outline report, sjcc.curriqunet.com report 352 (kb/course_outcomes/sjcc/read_48526216401_p1of1.json)",
+   "reason": "305 of its 354 courses on Active programs hold no objectives, and 12 of the 354 hold no outcomes either. 74 of its 603 public outlines list objectives, and those are loaded. The others print outcomes only.",
+   "examples": [
+    "AIRC 131 Intermediate Air Conditioning: 5 outcomes on file, no objectives printed, https://sjcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/3555?entityType=Course&reportId=352",
+    "ART 012 Two-Dimensional Design: 5 outcomes on file, no objectives printed, https://sjcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4113?entityType=Course&reportId=352",
+    "CA 010A Computer Keyboarding: 6 outcomes on file, no objectives printed, https://sjcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1939?entityType=Course&reportId=352"
+   ],
+   "found_on": "2026-12-31",
+   "recheck_on": "2027-01-28",
+   "owner": "The college (Sky rechecks)",
+   "awaits_college": [
+    "objectives"
+   ],
+   "frees": {
+    "n": 305,
+    "what": "courses with no objectives"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "No source"
+   ],
+   "pillar": "Collect",
+   "from": "S881, the course objectives and SLOs push (docs/plans/objectives_slos_push_plan.md)",
+   "leaves_when": "The college's objectives for these courses load, from outlines it fills in or from a list it hands over"
   },
   {
    "area": "credentials",
@@ -9196,6 +9630,83 @@
     "owner": "Subjects (Sky files the noncredit decision once the category's code question is settled)"
    },
    "area": "subjects"
+  },
+  {
+   "id": "hunt-courses-sjcc-77-objectives-held",
+   "kind": "close",
+   "reason": "Loaded: 74 of the 77 went live on December 31, 2026 (run 53053422592, kind=objective). The other 3 hold course topics, no objectives, and stay out. What is left at the college is hunt-courses-san-jose-city-objectives-wait-on-college-s881.",
+   "on": "2027-01-01",
+   "by": "S881",
+   "before": {
+    "leaves_when": "a trial of three of the 77 files their page text, the cut is set by what the pages print, and the 77 rows load with kind=objective or a verdict says they are not objectives",
+    "frees": {
+     "n": 77,
+     "what": "rows"
+    },
+    "owner": "Sky"
+   },
+   "area": "courses"
+  },
+  {
+   "id": "hunt-courses-cerritos-no-public-outcomes-191-s880",
+   "kind": "correct",
+   "fields": [
+    "frees"
+   ],
+   "reason": "The college's outlines stand in eLumen's public view, and 2,555 rows of them loaded on December 31, 2026 (run 53070288931). One SELECT after the load: 89 courses lack outcomes.",
+   "on": "2027-01-01",
+   "by": "S881",
+   "before": {
+    "frees": {
+     "n": 191,
+     "what": "courses"
+    }
+   }
+  },
+  {
+   "id": "hunt-courses-el-camino-outlines-left-156-s880",
+   "kind": "correct",
+   "fields": [
+    "frees"
+   ],
+   "reason": "The live count of December 31, 2026 says 155.",
+   "on": "2027-01-01",
+   "by": "S881",
+   "before": {
+    "frees": {
+     "n": 156,
+     "what": "courses"
+    }
+   }
+  },
+  {
+   "id": "hunt-courses-citrus-slos-wait-courseleaf-api",
+   "kind": "correct",
+   "fields": [
+    "frees"
+   ],
+   "reason": "The row said 0 and left the count to the page. The live count of December 31, 2026 says 1,007.",
+   "on": "2027-01-01",
+   "by": "S881",
+   "before": {
+    "frees": {
+     "n": 0,
+     "what": "courses (Citrus Active-program courses without SLOs; counted live by the Commons)"
+    }
+   }
+  },
+  {
+   "id": "hunt-courses-citrus-slos-wait-courseleaf-api",
+   "kind": "correct",
+   "fields": [
+    "owner"
+   ],
+   "reason": "The outlines print no outcomes, so no read brings them: they wait on an API only the college's outline system can offer (ruling, December 8, 2026).",
+   "on": "2027-01-01",
+   "by": "S881",
+   "before": {
+    "owner": "COBI (the nightly SLO read)"
+   }
   }
  ]
 }
