@@ -1,3 +1,4 @@
-host=chaffey,chabot,hancockcollege,cuesta,craftonhills,shasta,riohondo,lbcc_public
+host=sdccd
 kind=missing
-run=2027-01-01T08:26Z S881 Chaffey College, Chabot College, Allan Hancock College, Cuesta College, Crafton Hills College, Shasta College, Rio Hondo College and Long Beach City College: the SLOs of 25 courses and the objectives of 23 that lack them, from the reads 53103954619, 53104418415, 53104856314, 53105274235, 53106627797, 53107013353, 53107830199, 53108183710
+slugs=san_diego_mesa,san_diego_city
+run=2027-01-01T08:33Z S881 San Diego Mesa College and San Diego City College: the SLOs of 3 courses and the objectives of 4 courses that lack them, from read 53105685334
