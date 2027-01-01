@@ -137,10 +137,13 @@ const report = (o) => Object.assign({ college_id: 9, college: "Chaffey", fiscal_
     M.render(root);
     check("D1: My College carries no reports section, and Expand all no longer names one",
       !root.querySelector('details.cb-sec[data-sec="reports"]') && M._SECTION_IDS.indexOf("reports") === -1);
-    const go = root.querySelector("#cb-reportsgo");
-    go && go.click();
-    check("D1b: its funding fold opens the reports on Implementation Funding, asking for them",
-      !!go && nav.join() === "implementation-funding" && !!v.w.CPL_FUNDING_REPORTS_INTENT && v.w.CPL_FUNDING_REPORTS_INTENT.focus === true);
+    // Sam, 2027-01-01: "the link to the cpl funding expenditure reports ... took me to the internal version ... just the
+    // link that leads to the public funding view is enough."
+    const fold = root.querySelector('details.cb-sec[data-sec="funding"]'), ways = fold ? Array.from(fold.querySelectorAll("a, button")) : [];
+    ways.forEach((b) => { if (b.tagName === "BUTTON") b.click(); });
+    check("D1b: its funding fold holds one way out, to the public funding page on this college's row, and nothing opens the team's own view",
+      ways.length === 1 && ways[0].tagName === "A" && /^funding-model\/\?college=Chaffey/.test(ways[0].getAttribute("href")) && !nav.length && !/expenditure/i.test(fold.textContent),
+      ways.map((b) => b.textContent + " " + b.getAttribute("href")).join(" | "));
   }
   {
     const v = await panel({});
