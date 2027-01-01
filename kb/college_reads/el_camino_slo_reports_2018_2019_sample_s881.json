@@ -1,0 +1,189 @@
+{
+ "_readme": "S881, 2027-01-01. El Camino's SLO reports after fall 2017, which its reports page links in another folder: nine departments, each in up to three terms, to learn whether the links open. Three of the 168 were asked before and answered 404. Only the course, the outcome's number, name, statement and status and its page are printed. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "El Camino College",
+ "questions": {
+  "slos": "Each course's outcomes, as the department's report prints them."
+ },
+ "keywords": [
+  "SLO"
+ ],
+ "stop_on_refusal": true,
+ "pages": [
+  {
+   "url": "https://www.elcamino.edu/academics/slo/Accounting%20Assessment%20%20Fall%202018%20SLO%20Assessment_%20Course%20Four%20Column.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "a report of 2018 or 2019"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/Accounting%20Assessment_%20Course%20Four%20Column.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "a report of 2018 or 2019"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/Art%20Spring%20Summer%202019%20%20SLO%20Assessment%20%20Assessment_%20Course%20Four%20Column.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "a report of 2018 or 2019"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/Art%20Assessment%20%20Fall%202018%20SLO%20Assessment_%20Course%20Four%20Column.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "a report of 2018 or 2019"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/Art%20Assessment_%20Course%20Four%20Column.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "a report of 2018 or 2019"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/Architecture%20Assessment_%20Course%20Four%20Column.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "a report of 2018 or 2019"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/History%20Spring%20Summer%202019%20Assessment_%20Course%20Four%20Column.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "a report of 2018 or 2019"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/History%20Assessment%20%20Fall%202018%20SLO%20Assessment_%20Course%20Four%20Column.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "a report of 2018 or 2019"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/History%20Assessment_%20Course%20Four%20Column.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "a report of 2018 or 2019"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/ESL%20Spring%20Summer%202019%20Assessment_%20Course%20Four%20Column.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "a report of 2018 or 2019"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/ESL%20English%20as%20a%20Second%20Language%20Assessment%20%20Fall%202018%20SLO%20Assessment_%20Course%20Four%20Column.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "a report of 2018 or 2019"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/ESL%20English%20as%20a%20Second%20Language%20Assessment_%20Course%20Four%20Column.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "a report of 2018 or 2019"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/Automotive%20Technology%20Spring%20Summer%202019%20Assessment_%20Course%20Four%20Column.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "a report of 2018 or 2019"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/Automotive%20Technology%20Assessment%20%20Fall%202018%20SLO%20Assessment_%20Course%20Four%20Column.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "a report of 2018 or 2019"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/Automotive%20Technology%20Assessment_%20Course%20Four%20Column.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "a report of 2018 or 2019"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/Sign%20Laguage%20Interpreter%20Training%20Spring%20Summer%202019%20Assessment_%20Course%20Four%20Column.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "a report of 2018 or 2019"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/Sign%20Language%20Interpreter%20Training%20Assessment%20%20Fall%202018%20SLO%20Assessment_%20Course%20Four%20Column.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "a report of 2018 or 2019"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/Sign%20Language%20Interpreter%20Training%20Assessment_%20Course%20Four%20Column.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "a report of 2018 or 2019"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/Kinesiology%20Spring%20Summer%202019%20Assessment_%20Course%20Four%20Column.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "a report of 2018 or 2019"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/Kinesiology%20Assessment%20%20Fall%202018%20SLO%20Assessment%20Course%20Four%20Column.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "a report of 2018 or 2019"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/Kinesiology%20UPDATED%20Assessment_%20Course%20Four%20Column.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "a report of 2018 or 2019"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/Music%20Spring%20Summer%202019%20Assessment_%20Course%20Four%20Column.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "a report of 2018 or 2019"
+  }
+ ]
+}
