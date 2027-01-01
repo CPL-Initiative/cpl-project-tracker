@@ -956,7 +956,9 @@ async function seedRoepTable(page, theme, which) {
    several programs, a low confidence bar, a general education pattern, a program the current catalog does not print, the
    credentials. The pathways, the careers and the credentials are the repository's own files; the sweep reads no table, so
    the rows are handed to the tab through its own landing path. at: the address. view: the side View as names. press: words
-   pressed in turn, or summaries opened. reviewer: signed in, the record checks answered here. */
+   pressed in turn, or summaries opened. reviewer: signed in, the record checks answered here. On a college's page seen as the
+   college, what its staff's cards read of My College's tables is answered too (STAFF_SEED), with no name and no address of
+   anyone's; the benchmarks and the veterans' row are the repository's own. */
 const CERT = "Certificate of Achievement", LOW_FLAG = "The program\u2019s units as read do not add up to the total the catalog prints, and no catalog wording explains the difference yet.";
 const FOUND_SEED = { rows: [["American River College", "12154", "Ironworkers Apprenticeship", "A.A. Degree", 17, 3, 18], ["American River College", "20126", "Ironworkers Apprenticeship", CERT, 17, 3, 18],
     ["American River College", "40617", "Ironworkers Apprenticeship Level I", CERT, 17, 3, 18], ["American River College", "40618", "Ironworkers Apprenticeship Level II", CERT, 17, 3, 18],
@@ -965,7 +967,21 @@ const FOUND_SEED = { rows: [["American River College", "12154", "Ironworkers App
     ["Cerritos College", "24102", "Pre-Apprenticeship", "Noncredit program", 4, 0, 4], ["Cerritos College", "18481", "Welding Technology: Welding Fabrication and Layout", CERT, 0, 4, 9, 17],
     ["San Jose City College", "44925", "Ironworking", CERT, 0, 5, 8], ["Cerritos College", "99001", "Cal-GETC", CERT, 2, 5, 40, "pattern"]],
   absent: [{ college: "Cerritos College", control: "99002", title: "Ironworker Welding, Second Year", award: CERT, bar: 20, says: ["A read of the college\u2019s whole catalog listing found no page for this program."] }] };
+const STAFF_SEED = {
+  map_colleges: [{ college_id: 901, college_name: "Cerritos College", variants: [] }],
+  map_college_credit_summary: [{ college_id: 901, suppressed: false, students: 512, dormant_credits: 5161, articulated_waiting: 126, applied_credits: 318, applied_in_plan: 150, transcribed_credits: 84 }],
+  map_college_contacts: [Object.assign({ college: "Cerritos College", landing_page_url: "https://example.org/", faculty_lead: null, certifying_official: null },
+    ...["primary_contact", "cpl_coordinator", "cpl_counselor", "articulation_officer", "vpaa", "vpss"].map((k) => ({ [k]: "Name on file", [k + "_email"]: "name@example.org" })))],
+  map_college_cr_waiting: [{ course_type: "Area Credit", credit_rec: "Physical education", sum_articulated_credits: 84, distinct_students: 28 }, { course_type: "Elective Credit", credit_rec: "Leadership", sum_articulated_credits: 42, distinct_students: 14 }],
+  program_source_registry: [{ college: "Cerritos College" }],
+  program_record_college_items: [["Physical Education", "02219", 3], ["Welding Technology: Welding Fabrication and Layout", "18481", 2]].flatMap(([t, c, n]) => Array.from({ length: n }, (_, i) => (
+    { program_title: t, control_number: c, award: "A.A. Degree", catalog_year: "2026-2027", n: i + 1, kind: "Catalog and state file differ", text: "The catalog prints a course for this program that the state\u2019s Program Course File does not list." })))
+};
 async function seedFound(page, theme, at, view, press, reviewer) {
+  if (view === "College" && /^cpl-pathways\/college\//.test(at)) await page.route(/\/rest\/v1\/(map_colleges|map_college_credit_summary|map_college_contacts|map_college_cr_waiting|map_college_cr_unit|program_source_registry|program_record_college_items)(_pub)?\?/, (route) => {
+    const t = /\/rest\/v1\/([a-z_]+?)(_pub)?\?/.exec(route.request().url())[1];
+    return route.fulfill({ status: 200, contentType: "application/json", headers: { "access-control-allow-origin": "*" }, body: JSON.stringify(STAFF_SEED[t === "map_college_cr_unit" ? "map_college_cr_waiting" : t]) });
+  });
   const PASS = { coverage: true, invented: true, arithmetic: "equal" }, answers = {
     coci_college_programs: [{ control_number: "42158" }, { control_number: "02219" }, { control_number: "A3" }],
     program_requirement_records: [{ control_number: "42158", checks: PASS, loaded_at: "2026-10-21T08:00:00Z" }, { control_number: "02219", checks: { coverage: false, invented: true, arithmetic: "equal" }, loaded_at: "2026-10-20T08:00:00Z" }],
@@ -979,7 +995,7 @@ async function seedFound(page, theme, at, view, press, reviewer) {
     && (window.CPL_PATHWAYS_TAB._roepTable.error || window.CPL_PATHWAYS_TAB._roepTable.index), null, { timeout: 60000 });
   await closeGreeting(page);
   await page.evaluate(({ seed, flag, reviewer }) => {
-    const T = window.CPL_PATHWAYS_TAB, R = T._roepTable, S = window.CPL_SESSION, who = { access_token: "seed", email: "reviewer@example.org", expires_at: 4102444800 };
+    const T = window.CPL_PATHWAYS_TAB, R = T._roepTable, S = window.CPL_SESSION, who = { access_token: ["s", "e", "d"].map((x) => x.repeat(20)).join("."), email: "reviewer@example.org", expires_at: 4102444800 };
     if (reviewer && S) { S.get = () => who; S.isFresh = () => true; S.ensureFresh = () => Promise.resolve(who); }
     R.index = seed.rows.map((r) => Object.assign({ college: r[0], control_number: r[1], program_title: r[2], award: r[3], checked: r[1] === "42158", counts: { here: r[4], adopt: r[5], consider: 0, courses: r[6] } },
       r[7] === "pattern" ? { ge: true } : r[7] ? { low: { bar: r[7], says: r[7] === 50 ? [flag] : [] } } : {}));
@@ -995,7 +1011,8 @@ async function seedFound(page, theme, at, view, press, reviewer) {
       if (b && b.getAttribute("aria-pressed") !== "true") b.click();
       return !!b;
     }, w, { timeout: 60000, polling: 200 });
-    if (w === "College") await page.waitForFunction(() => /Credentials (to adopt first|that earn CPL)/.test(document.querySelector("#cpl-pathways-root").textContent), null, { timeout: 60000 });
+    if (w === "College") await page.waitForFunction(() => /Credentials (to adopt first|that earn CPL)/.test(document.querySelector("#cpl-pathways-root").textContent)
+      && !Array.from(document.querySelectorAll(".cplpm-says")).some((x) => !x.hidden && /^Reading/.test(x.textContent)), null, { timeout: 60000 });
   }
   await page.waitForTimeout(500);
 }
@@ -6545,12 +6562,28 @@ module.exports = {
     seed: (page) => seedFound(page, "light", cplpwCollege("Cerritos College"), "Student", ["Not in current catalog"]),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
   },
+  "cpl-pathways-college-staff": {
+    file: "index.html",
+    title: "CPL Pathways: a college's page as its own staff read it, every card full",
+    routes: [{ hash: cplpwCollege("Cerritos College"), name: "college-staff" }],
+    widths: [320, 390, 768, 1024, 1440],
+    seed: (page) => seedFound(page, "light", cplpwCollege("Cerritos College"), "College"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "cpl-pathways-college-panel": {
+    file: "index.html",
+    title: "CPL Pathways: the program items for review, beside a college's page",
+    routes: [{ hash: cplpwCollege("Cerritos College"), name: "college-panel" }],
+    widths: [390, 1440],
+    seed: (page) => seedFound(page, "light", cplpwCollege("Cerritos College"), "College", ["5 items in 2 programs"]),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
   "cpl-pathways-college-dark": {
     file: "index.html",
-    title: "CPL Pathways: a college's page, viewed as a college by a signed-in reviewer, dark",
+    title: "CPL Pathways: a college's page as its own staff read it, signed in, MAP's contacts beside it, dark",
     routes: [{ hash: cplpwCollege("Cerritos College"), name: "college-dark" }],
     widths: [390, 768, 1440],
-    seed: (page) => seedFound(page, "dark", cplpwCollege("Cerritos College"), "College", ["Not in current catalog"], true),
+    seed: (page) => seedFound(page, "dark", cplpwCollege("Cerritos College"), "College", ["See contacts"], true),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
   },
   "cpl-pathways-programs": {
