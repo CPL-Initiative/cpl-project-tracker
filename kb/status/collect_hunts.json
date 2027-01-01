@@ -3,12 +3,12 @@
   "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
   "totals": {
     "rows": 331,
-    "frees": 20083,
+    "frees": 19978,
     "frees_by_unit": {
       "CR rows": 31055,
       "addenda": 71,
       "colleges": 20,
-      "courses": 20083,
+      "courses": 19978,
       "credentials": 852,
       "other": 5045,
       "programs": 2767
@@ -56,7 +56,7 @@
       },
       "outline_reread": {
         "rows": 65,
-        "frees": 4248
+        "frees": 4143
       },
       "programs_lookup_held": {
         "rows": 1,
@@ -1455,34 +1455,6 @@
       "recheck_note": "S880n, 2026-12-27 (the 11:12Z firing; live read of course_outcomes at database time 11:23Z, outline queue's live count of 08:22Z): unchanged: Mt. San Jacinto reads SLOs on 514 of 806, 292 left, and 202 of its courses hold an objective row flagged missing_slos. The queue still counts them in 'left'; the split is not built."
     },
     {
-      "kind": "outline_reread",
-      "college": "Cerritos College",
-      "source": "kb/course_outcomes/cerritos_slo_reports/read_52544574777_p1of1.json (the college's outcome reports of September 15, 2022, read on 2026-12-29; #5763) and kb/course_outcomes/cerritos_simplesyllabus (its public syllabi)",
-      "reason": "191 courses on Cerritos College's Active programs have no outcome a public page prints under their code. No instructor has published a syllabus for them, the college keeps its course outlines behind a sign-in, and its catalog prints no outcome and links no outline (page read 52530886652). Of the 191, the 2022 report on the subject does not print 140 (38 are the high school courses AED CR1 to AED CR19B), the college serves no 2022 report on the subject of 23 (ELAP, NAIS, JAMS, ASAM, BTEC, ETHN, ADN, ENVS), the report prints 16 under a number the college has since changed, and 12 carry a code that named another course in 2022.",
-      "found_on": "2026-12-29",
-      "frees": {
-        "n": 194,
-        "what": "courses"
-      },
-      "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-      "recheck_on": "2027-01-26",
-      "owner": "COBI",
-      "pillar": "Collect",
-      "examples": [
-        "A&P 120",
-        "A&P 150",
-        "A&P 151"
-      ],
-      "actions": [
-        "Paste a URL",
-        "Name a contact",
-        "Needs a sign-in",
-        "No source"
-      ],
-      "key": "outline_reread|Cerritos College",
-      "reworded_by": "hunt-courses-cerritos-no-public-outcomes-191-s880"
-    },
-    {
       "area": "programs",
       "id": "hunt-programs-b",
       "kind": "programs_no_current_catalog",
@@ -2244,6 +2216,34 @@
       "pillar": "Collect",
       "from": "S821n night run, 2026-12-16 (the 12:12Z firing; docs/session_821_handoff.md, the night section)",
       "recheck_note": "S872n, 2026-12-24 (the 06:12Z firing): Golden West's new-only reread 51525361657 asked 58 courses at /golden-west/courses/<code>/: 10 answered (8 print SLOs, 2 print objectives only) and 48 answered HTTP 404 at both addresses, the 11 common numbers ARTH C1100 to STAT C1000 among them (STAT C1000E and ENGL C1000E answered). Load 51527677957 inserted 50 rows (#5371). Coastline's reread is next, and its load waits on hunt-courses-golden-west-second-blocks-beside-older-read-s872n. S880n, 2026-12-27 (the 11:12Z firing; live read of course_outcomes at database time 11:23Z, outline queue's live count of 08:22Z): unchanged since the Dec 24 reads: Golden West 545 of 620 (75 left), its reread 51525361657 with 48 pages not HTTP 200; Coastline 478 of 502 (24 left), 28 pages not HTTP 200 on read 43984094171. The sandbox cannot reach the host to test another address. S880, 2026-12-29: both colleges were asked again at their own addresses. Golden West (read 52527816898): 65 asked, 63 answered HTTP 404, and MATH G064N and MATH G115S print objectives and no SLOs, as on December 24. Coastline (read 52540760915): 35 asked, 16 print SLOs, 16 answered 404, and RE C110, RE C120 and RE C140 print objectives and no SLOs (page read 52542965610). Golden West's 63 codes are 56 courses: by the state's file 41 of them belong to active programs and the catalog holds no page for them, and 8 are other spellings of courses on file (CJG 110 for CJ G110). Of Coastline's 16, 13 belong to active programs with no page, and PEC 115 is on file as PE C115."
+    },
+    {
+      "kind": "outline_reread",
+      "college": "Cerritos College",
+      "source": "kb/course_outcomes/cerritos_slo_reports/read_52544574777_p1of1.json (the college's outcome reports of September 15, 2022, read on 2026-12-29; #5763) and kb/course_outcomes/cerritos_simplesyllabus (its public syllabi)",
+      "reason": "191 courses on Cerritos College's Active programs have no outcome a public page prints under their code. No instructor has published a syllabus for them, the college keeps its course outlines behind a sign-in, and its catalog prints no outcome and links no outline (page read 52530886652). Of the 191, the 2022 report on the subject does not print 140 (38 are the high school courses AED CR1 to AED CR19B), the college serves no 2022 report on the subject of 23 (ELAP, NAIS, JAMS, ASAM, BTEC, ETHN, ADN, ENVS), the report prints 16 under a number the college has since changed, and 12 carry a code that named another course in 2022.",
+      "found_on": "2026-12-29",
+      "frees": {
+        "n": 89,
+        "what": "courses"
+      },
+      "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
+      "recheck_on": "2027-01-26",
+      "owner": "COBI",
+      "pillar": "Collect",
+      "examples": [
+        "A&P 120",
+        "A&P 150",
+        "A&P 151"
+      ],
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "key": "outline_reread|Cerritos College",
+      "reworded_by": "hunt-courses-cerritos-no-public-outcomes-191-s880"
     },
     {
       "kind": "outline_reread",

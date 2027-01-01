@@ -456,7 +456,7 @@ def _():
     assert "unreachable" in L.scored_columns_problem(scored, "k", probe=boom)
     src = open(os.path.join(ROOT, "kb", "_course_outcomes_load.py")).read()
     main_src = src.split("def main(", 1)[1]
-    assert main_src.index("scored_columns_problem(rows, key)") < main_src.index("_rpc("), "probe after the post"
+    assert main_src.index("scored_columns_problem(rows, key)") < main_src.index("= posted(rows, a.run, key)"), "probe after the post"
 
 
 @check("road 2 keeps the newest version of a course, not the first read")
@@ -660,7 +660,8 @@ def _():
         R.GuestReader = lambda delay: None
         R.guest_filed_with_outcomes = lambda folder, slug="": {"p:BIOLB3A": "1"}
         R.guest_filed_controls = lambda folder: {}
-        R.write = lambda path, obj: None
+        wrote = []
+        R.write = lambda path, obj: wrote.append(os.path.basename(path))
         with tempfile.TemporaryDirectory() as tmp:
             R.OUT_DIR = tmp
             for meta, want in ((dict(signed_in=True, stopped="departments answered 500", listed=0, read=0, unread=0,
@@ -672,6 +673,10 @@ def _():
                                      skipped={R.SKIP_HELD: 2}), 0)):
                 R.guest_tenant_courses = lambda rd, t, limit=None, skip=None, per_department=None, m=meta: ([], dict(m, tenant=t))
                 assert R.guest_main(A(), "1") == want, (meta, want)
+            assert set(wrote) == {"elumen_walk_1_bakersfield.json"}, "two jobs of one run would file one walk: %s" % wrote
+            A.tenants = "bakersfield,cabrillo"
+            R.guest_main(A(), "1")
+            assert wrote[-1] == "elumen_walk_1.json", wrote[-1]
     finally:
         (R.guest_colleges, R.active_courses, R.coci_reference, R.GuestReader, R.guest_tenant_courses,
          R.guest_filed_with_outcomes, R.guest_filed_controls, R.OUT_DIR, R.write) = saved
@@ -771,6 +776,21 @@ def _():
     assert R.confidence_of("ADJ 160", "Ethics in Justice", "CCC000000002", "here", act, {k: v for k, v in ref.items() if k != "courses"})["confidence"] == 30
 
 
+@check("OUTSIDE ACTIVE PROGRAMS is the state's word: a course its program file lists, by number or by code, never carries the flag")
+def _():
+    # STMFT 111 at Diablo Valley College: on an Active program in the state's file, on no program record of ours (S881).
+    info, ref, act = _two_colleges()
+    ref["slugs"]["here"]["program_controls"] = {"CCC000000001", "CCC000000002"}
+    m = R.confidence_of("ADJ 160", "Ethics in Justice", "CCC000000002", "here", act, ref)
+    assert (m["match"], m["confidence"], m["flags"], m["record_code"]) == ("control_number_coci", 90, [], None), m
+    assert R.confidence_of("WELD 30", "Pipe Welding", "CCC000000003", "here", act, ref)["flags"] == ["outside_active_programs"]
+    ref["slugs"]["here"]["titles"][R.join_key("PD 9")] = "Product Design"
+    assert R.number_set_aside("PD 9", "Product Design", info["here"], act, ref)["flags"] == ["outside_active_programs"]
+    ref["slugs"]["here"]["program_keys"] = {R.join_key("PD 9")}
+    m = R.number_set_aside("PD 9", "Product Design", info["here"], act, ref)
+    assert (m["match"], m["confidence"], m["flags"]) == ("code_title", 70, []), m
+
+
 @check("A CODE JOIN reads its title from the active list when the program file has none: 90 when they agree, 70 when they differ")
 def _():
     info, ref, act = _two_colleges()
@@ -855,6 +875,98 @@ def _():
         assert "(%d, '%s', %s, %s)" % (r["id"], r["md5"], b, a) in there and "(%d, '%s', %s, %s)" % (r["id"], r["md5"], a, b) in undo, r
         assert "tenant_college_differs" in r["before"]["flags"] and "tenant_college_differs" not in r["after"]["flags"], r
         assert r["after"]["confidence"] == R.CONF_NO_CONTROL and r["after"]["flags"][0] == "coci_control_elsewhere", r
+
+
+@check("GUARD: a point stands inside a number. The program file's AED3604 is AED 36.04, and no other AED .04 (S881)")
+def _():
+    assert R.join_key("AED 36.04") == R.join_key("AED3604") == "AED|3604", R.join_key("AED 36.04")
+    printed = ["AED 36.04", "AED 41.04", "AED24.04", "AED 90.04", "AED 4", "KINA 9.62", "KINA 62", "AUTO 53.22", "AUTO 22", "FSAP 72.25"]
+    assert len({R.join_key(c) for c in printed}) == len(printed), [R.join_key(c) for c in printed]
+    assert R.join_key("ACCT D052.") == "ACCTD|52" or R.join_key("ACCT D052.") is None   # a closing period is no part of a number
+    # Three outlines of Cerritos College as printed: under the old key all three joined AED 36.04, the first at 95.
+    info, ref, act = _two_colleges()
+    titles = {"AED 36.04": ("CCC000497813", "Basic Math Skills for the Building Trades and Construction Industry"),
+              "AED 90.04": ("CCC000603321", "Introduction to Automotive Tools and Equipment"),
+              "AED 41.04": ("CCC000453029", "IW Architectural III")}
+    for code, (number, title) in titles.items():
+        ref["ctrl_college"][number], ref["named"][number] = "111", (R.join_key(code), title)
+        if code != "AED 41.04":   # on no program
+            ref["slugs"]["here"]["controls"][number], act["here"]["by_key"][R.join_key(code)] = R.join_key(code), code
+            ref["slugs"]["here"]["titles"][R.join_key(code)] = title
+    for code, (number, title) in titles.items():
+        m = R.scored(code, title, number, info["here"], act, ref)[1]
+        assert (m["record_code"] or code) == code, (code, m)
+    # Every filed West Valley outline with a point reads as the course its control number names, save one whose number lost
+    # a closing zero in the state's spreadsheet (NCPE 1.30).
+    real = R.coci_reference(xlsx=None)["named"]
+    rows = json.load(open(os.path.join(ROOT, "kb", "course_outcomes", "elumen_westvalley", "read_46312672023_p1of1.json"), encoding="utf-8"))["rows"]
+    asked = [(r["code_printed"], real[r["control_number"]][0]) for r in rows
+             if re.search(r"\d\.\d", r["code_printed"] or "") and r["control_number"] in real]
+    wrong = [(c, k) for c, k in asked if R.join_key(c) != k]
+    assert len(asked) >= 60 and not wrong, (len(asked), wrong[:5])
+
+
+def _neighbors():
+    """Here College with the courses of four outlines whose control number is another course's, and of two whose number is theirs."""
+    info, ref, act = _two_colleges()
+    state = [("CCC000634701", "ADN 200B", "Pharmacology 2"), ("CCC000634702", "ADN 200C", "Pharmacology 3"),
+             ("CCC000647917", "AFRS 220", "African Gender Systems"), ("CCC000647918", "AFRS 222", "African Spirituality"),
+             ("CCC000000141", "HIST 141", "World History from 1500 to Present"), ("CCC000000140", "HIST 140", "World History to 1500"),
+             ("CCC000000015", "NC.COUN-015", "Upgrade to Good Academic Standing"), ("CCC000000112", "STAT C1000E", "Introduction to Statistics"),
+             ("CCC000000104", "PSYCH 104", "Social Psychology"), ("CCC000000200", "EDU 200", "EDU 200"), ("CCC000000181", "CA 181", "Professional Baking and Pastry")]
+    for number, code, title in state:
+        key = R.join_key(code)
+        ref["ctrl_college"][number], ref["named"][number] = "111", (key, title)
+        ref["slugs"]["here"]["titles"][key], ref["slugs"]["here"]["controls"][number], act["here"]["by_key"][key] = title, key, code
+    return info, ref, act
+
+
+@check("GUARD: an outline that prints the control number of another course of its own college stands under its own code (S881)")
+def _():
+    info, ref, act = _neighbors()
+    for code, title, number in (("ADN 200C", "Pharmacology 3", "CCC000634701"), ("AFRS 222", "African Spirituality", "CCC000647917"),
+                                ("HIST 140", "World History to 1500", "CCC000000141")):
+        col, m, flags = R.scored(code, title, number, info["here"], act, ref)
+        assert (col["slug"], m["record_code"], m["match"], m["confidence"], flags) == ("here", code, "code_title", 70, ["control_other_course"]), (code, m, flags)
+    # Canyons' ECON 291 printed the number of a counseling course, and the college's records name no ECON 291.
+    col, m, flags = R.scored("ECON 291", "Statistical Methods in Business and Economics", "CCC000000015", info["here"], act, ref)
+    assert (m["record_code"], m["confidence"], flags, m["flags"]) == (None, 30, ["control_other_course"], ["no_code_match"]), (m, flags)
+    # The number stands: the state renamed the course (a common number), the college renumbered it under one title, or the
+    # state's file holds no title to compare.
+    for code, title, number, want in (("MATH 112S", "Enhanced Elementary Statistics", "CCC000000112", "STAT C1000E"),
+                                      ("PSYC 104", "Social Psychology", "CCC000000104", "PSYCH 104"),
+                                      ("EDU 100", "Introduction to the Teaching Profession", "CCC000000200", "EDU 200")):
+        col, m, flags = R.scored(code, title, number, info["here"], act, ref)
+        assert (m["record_code"], m["match"], m["confidence"], flags) == (want, "control_number", 95, []), (code, m, flags)
+    row = {"tenant": "t", "code_printed": "ADN 200C", "code": "ADN 200B", "title": "Pharmacology 3", "control_number": "CCC000634701", "why_none": None,
+           "outcomes": ["Name a drug."], "match": "control_number", "confidence": 95, "flags": [], "college": "Here College", "college_id": 1,
+           "named_by": ["here"], "coci_title": "Pharmacology 2"}
+    assert R.settle_guest([row], {"t": info["here"]}, act, ref) and (row["code"], row["flags"]) == ("ADN 200C", ["control_other_course"]), row
+    assert R.settle_guest([row], {"t": info["here"]}, act, ref) == {} and "control_other_course" in R.SCORING_FLAGS
+
+
+@check("GUARD: outlines that print one control number are versions of one course only where the number is that course's (S881)")
+def _():
+    info, ref, act = _neighbors()
+
+    def made(uuid, code, title, number, day):
+        return ({"uuid": uuid, "code": code, "name": title, "controlNumber": number, "publishDate": day, "csloList": [{"name": "Do a thing."}],
+                 "courseObjectiveList": []}, "https://x.example.edu/" + uuid)
+    # Cerritos College: the number of CA 181 on its own two versions and on two high school courses; ADN 200C's newer outline
+    # on ADN 200B's number; a number no list knows on two courses.
+    rows = R.guest_rows([made("a1", "CA 181", "Professional Baking and Pastry", "CCC000000181", "2019-01-01"),
+                         made("a2", "CA 181", "Professional Baking and Pastry", "CCC000000181", "2024-01-01"),
+                         made("b1", "AEDCR 10A", "High School English 3A", "CCC000000181", "2025-01-01"),
+                         made("b2", "AEDCR 10B", "High School English 3B", "CCC000000181", "2025-01-01"),
+                         made("c1", "ADN 200B", "Pharmacology 2", "CCC000634701", "2022-01-01"),
+                         made("c2", "ADN 200C", "Pharmacology 3", "CCC000634701", "2023-01-01"),
+                         made("d1", "NC 201", "Elements of Arithmetic", "YYYYYYYYYYYY", "2023-01-01"),
+                         made("d2", "NC 202", "Elements of Algebra", "YYYYYYYYYYYY", "2023-01-01"),
+                         made("e1", "MATH 112", "Elementary Statistics", "CCC000000112", "2020-01-01"),
+                         made("e2", "STAT C1000E", "Introduction to Statistics", "CCC000000112", "2025-01-01")], "t", info["here"], act, ref)
+    got = {r["code"]: (r["course_id"], r["versions"]) for r in rows}
+    assert got == {"CA 181": ("a2", 2), "AEDCR 10A": ("b1", 1), "AEDCR 10B": ("b2", 1), "ADN 200B": ("c1", 1), "ADN 200C": ("c2", 1),
+                   "NC 201": ("d1", 1), "NC 202": ("d2", 1), "STAT C1000E": ("e2", 2)}, got
 
 
 @check("SETTLE scores filed rows again in place: its words and its own flags stay, and a second pass moves nothing")

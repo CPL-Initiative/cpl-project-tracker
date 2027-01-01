@@ -4,6 +4,9 @@
 // never prints our code for one. The Courses list, College Data Collection, College Program Requirements and CPL Pathways
 // ask here. tests/outcome_source_words.test.js holds the four, and every committed read, to it.
 //
+// from(row) says where the outcomes were printed, after "As printed in": a program page, a class syllabus or a list of SLOs by
+// what it is, though its rows may be filed as an outline's, then an outline or a catalog page by its kind.
+//
 // lines(items) gives the list as those pages show it. An outline often carries its own numbers ("1. ", "SLO #2: ") or letters
 // ("A. "), and the page numbers the list too, so a line read "1. 1. Assess". Where every line opens with the very number the
 // page gives it, or with that place's letter, the mark stays off the page. A no-break space shows as a plain one: a line made
@@ -34,5 +37,15 @@
     return cut(MARK, function (m) { return Number(m[1] || m[2]); })
       || (said.length > 1 && cut(LETTER, function (m) { return m[1].toLowerCase().charCodeAt(0) - 96; })) || said;
   }
-  return { word: function (system) { return Object.prototype.hasOwnProperty.call(WORDS, system) ? WORDS[system] : ""; }, lines: lines };
+  var PRINTED = {
+    program_page: "the college's program page", simple_syllabus: "the class syllabus", slo_report: "the college's SLO report",
+    slo_spreadsheet_pdf: "the college's SLO list", oats_xlsx: "the college's SLO list", ccn_template: "the statewide course outline"
+  };
+  var KINDS = { course_outline: "the course outline of record", catalog: "the catalog's course page" };
+  function named(map, key) { return Object.prototype.hasOwnProperty.call(map, key) ? map[key] : ""; }
+  function from(row) {
+    var system = row && row.source_system;
+    return named(PRINTED, system) || named(KINDS, row && row.source_kind) || (system === "handover" ? "the college's SLO list" : "the college's page");
+  }
+  return { word: function (system) { return named(WORDS, system); }, from: from, lines: lines };
 });

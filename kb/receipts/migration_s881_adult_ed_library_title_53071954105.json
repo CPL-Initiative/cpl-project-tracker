@@ -1,0 +1,31 @@
+{
+ "what": "supabase-migrate: one committed SQL file applied through the Management API",
+ "file": "kb/migrations/2026-12-31_s881_adult_ed_library_title.sql",
+ "name": "s881_adult_ed_library_title",
+ "version": "20270101015409",
+ "sha256": "dceb322b2c776afba43b5c9f931434a15f0206edd7f5334ade1c7d7d0fe7f573",
+ "run": "53071954105",
+ "project": "work-plan",
+ "project_ref": "hvuwhnbuahrtptokpqfh",
+ "nets": {
+  "one_transaction": true,
+  "declared_rows": {
+   "public.cpl_library": 1,
+   "public.cpl_library_history": 1
+  },
+  "rewrites": [],
+  "backup_tables": {
+   "public.cpl_library": "public.cpl_library_backup_m20270101015409",
+   "public.cpl_library_history": "public.cpl_library_history_backup_m20270101015409"
+  },
+  "note": "a backup table with no rows is dropped; one that holds rows is the undo's source"
+ },
+ "status": 201,
+ "response": "[]",
+ "ledger_status": 201,
+ "ledger_response": "[]",
+ "live_check": {
+  "read_at": "2027-01-01T01:54:33Z",
+  "result": "The record shows its new title, saved by library-title-s881@bot, with status approved; the public list shows it, and no record holds the old title."
+ }
+}

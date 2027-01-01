@@ -8,6 +8,8 @@ name: Course outcomes load
 # Runs when a claude/** push changes kb/course_outcomes/.load (host=<folder>, or
 # several split by commas) to something main does not hold (the gate job), never on
 # a merge commit.
+# host=renamed_outlines loads no read: it files the outlines already in the table
+# under the older code an Active program still lists (slugs= for some colleges).
 on:
   push:
     branches: ['claude/**']
@@ -47,7 +49,8 @@ jobs:
     needs: gate
     if: needs.gate.outputs.go == '1'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    # 40: host=renamed_outlines reads the whole table, every college.
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v7
 
@@ -59,6 +62,11 @@ jobs:
         # Step 11 runs this by hand before a .load (S681: Chabot's load posted 1,013 objectives as SLOs past red
         # checks 8 and 9, then was rolled back); here the load itself refuses while a check fails (S691).
         run: python3 tests/course_outcomes_objectives_standing_test.py
+
+      - name: The reader of the state's course list
+        # A course its college renamed takes the outline on file under the newer code; the state's course list, a
+        # spreadsheet, says which (_state_codes in kb/_course_outcomes_load.py).
+        run: pip install --quiet openpyxl
 
       - name: Load the filed read, insert-only
         env:

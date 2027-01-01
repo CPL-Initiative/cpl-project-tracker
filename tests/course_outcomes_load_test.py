@@ -20,6 +20,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 spec = importlib.util.spec_from_file_location("load", os.path.join(ROOT, "kb", "_course_outcomes_load.py"))
 load = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(load)
+# The state's files name the renamed courses, and one is a spreadsheet: tests/renamed_outline_test.py opens them, alone.
+load._state_codes = lambda: {}
 TRIAL = os.path.join(ROOT, "kb", "course_outcomes", "trial_38317539422", "read.json")
 SQL = os.path.join(ROOT, "chatbox", "supabase_course_outcomes.sql")
 
@@ -664,8 +666,8 @@ def _():
         "if: failure() on the load step": wf.replace(load_head, load_head + "        if: ${{ failure() }}\n"),
         "|| true on the test": wf.replace("run: python3 tests/course_outcomes_objectives_standing_test.py",
                                           "run: python3 tests/course_outcomes_objectives_standing_test.py || true"),
-        "continue-on-error on the job": wf.replace("    timeout-minutes: 20\n",
-                                                   "    timeout-minutes: 20\n    continue-on-error: true\n", 1),
+        "continue-on-error on the job": wf.replace("    timeout-minutes: 40\n",
+                                                   "    timeout-minutes: 40\n    continue-on-error: true\n", 1),
     }
     passed = [k for k, v in mutants.items() if v == wf or standing_test_gates_load(v) is None]
     assert not passed, "mutants the gate lets through: %s" % passed
@@ -977,7 +979,8 @@ def _():
     assert code == 2 and rec is None and posted == [], (code, rec, len(posted))
     src = open(os.path.join(ROOT, "kb", "_course_outcomes_load.py")).read()
     body = src[src.index("def main("):]
-    assert body.index("reparsed_split(rows, live_blocks(rows, key))") < body.index("_rpc("), "checked after the post"
+    assert body.index("blocks = live_blocks(rows, key)") < body.index("reparsed_split(rows, blocks)") < body.index(
+        "= posted(rows, a.run, key)") and "_rpc(" not in body, "checked after the post"
 
 
 
@@ -1118,7 +1121,7 @@ def _():
                    and r["fingerprint"] == a["fingerprint"] for r in posted), "the held block was posted"
     src = open(os.path.join(ROOT, "kb", "_course_outcomes_load.py")).read()
     body = src[src.index("def main("):]
-    at = [body.find(x) for x in ("live_courses(rows + held_rows, key)", "other_read_split(rows, live,", "_rpc(")]
+    at = [body.find(x) for x in ("live_courses(rows + held_rows, key)", "other_read_split(rows, live,", "= posted(rows, a.run, key)")]
     assert -1 not in at and at == sorted(at), "checked after the post, or without the held-back rows' colleges"
 
 
@@ -1357,7 +1360,7 @@ def _():
         (c, k) for c in ("GEOG 16A", "GEOG 16B", "GEOG 16C") for k in ("objective", "slo")], (rows, other)
     for r in rows:
         mine = next(x for x in own if x["kind"] == r["kind"])
-        assert r["confidence"] == 85 and r["flags"][-1] == load.FAMILY_OUTLINE and not set(r["flags"]) & {
+        assert r["confidence"] == 85 and r["flags"][-2:] == [load.FAMILY_OUTLINE, "outline_of:GEOG 16ABC"] and not set(r["flags"]) & {
             "title_unchecked", "title_differs", load.NOT_IN_RECORDS}, r
         assert {k: v for k, v in r.items() if k not in ("course_code", "confidence", "flags")} == {
             k: v for k, v in mine.items() if k not in ("course_code", "confidence", "flags")}, "only the code and the marks change"
@@ -1423,78 +1426,10 @@ def _():
             assert [(h["course_code"], h["kind"]) for h in fam["held"]] == [("ART 5B", "slo")], (argv, fam)
             assert "family outline held, the course has an outline of its own: Hx College ART 5B (slo)" in text, text
             assert rec["rollback"].count(",") == len(got) - 1, rec["rollback"]
-            assert all(r["confidence"] == 85 for r in table if load.FAMILY_OUTLINE in (r.get("flags") or [])), table
+            shared = [r for r in table if load.FAMILY_OUTLINE in (r.get("flags") or [])]
+            assert shared and all(r["confidence"] == 85 and load.outline_of(r["flags"]) == "ART 5ABC" for r in shared), table
     finally:
         load._active_titles = saved
-
-
-# ── A course the state still lists by an earlier code (S881, 2026-12-31) ───────────────────────────────────
-# Moreno Valley's Active programs list ECO 7; its outline prints ECON C2002. The text stood under the new code alone.
-@check("⭐ Moreno Valley's ECON C2002 outline also loads for ECO 7, in its printed words, flagged renamed_course at 90, and a "
-       "lecture's outline for its laboratory too: Coastline's CHEM C180C for CHEM C180 and CHEM C180L")
-def _():
-    for host, college, new, olds in (("rccd", "Moreno Valley College", "ECON C2002", ["ECO 7"]),
-                                     ("cccd", "Coastline Community College", "CHEM C180C", ["CHEM C180", "CHEM C180L"])):
-        own = [r for r in _filed(host, new) if r["college"] == college]
-        assert sorted(r["kind"] for r in own) == ["objective", "slo"], own
-        rows = load.renamed_rows(own)
-        assert sorted((r["course_code"], r["kind"]) for r in rows) == [(c, k) for c in olds for k in ("objective", "slo")], rows
-        for r in rows:
-            mine = next(x for x in own if x["kind"] == r["kind"])
-            assert r["confidence"] == 90 and r["flags"][-1] == load.RENAMED_COURSE and not set(r["flags"]) & {
-                "title_unchecked", "title_differs", load.NOT_IN_RECORDS}, r
-            assert {k: v for k, v in r.items() if k not in ("course_code", "confidence", "flags")} == {
-                k: v for k, v in mine.items() if k not in ("course_code", "confidence", "flags")}, "only the code and the marks change"
-        assert all(r["course_code"] == new and load.RENAMED_COURSE not in r["flags"] for r in own), "its own rows stay as they were"
-        text = "\n".join(load.renamed_lines(own + rows))
-        assert "%d row(s) for %d course(s)" % (len(rows), len(olds)) in text and "%s %s" % (college, olds[0]) in text, text
-    assert load.renamed_lines(own) == [], "nothing is said where no course was renamed"
-
-
-@check("⭐ the State's own renames: Delta's PSYC 7 outline also loads for PSYCH 7, the code the course list shows for the same control "
-       "number, and only under a title the State gives that course")
-def _():
-    own = _filed("san_joaquin_delta_handover", "PSYC 7")
-    assert own and {(r["college"], r["course_title"]) for r in own} == {("San Joaquin Delta College", "Abnormal Psychology")}, own
-    rows = load.renamed_rows(own)
-    assert {(r["course_code"], r["confidence"], r["flags"][-1]) for r in rows} == {("PSYCH 7", 90, load.RENAMED_COURSE)} and len(rows) == len(own), rows
-    assert load.renamed_rows([dict(r, course_title="Sport Psychology in Practice") for r in own]) == [], "the code now names another course"
-    assert len(load.renamed_rows([dict(r, course_title=None) for r in own])) == len(own), "no title to compare: the control number stands"
-
-
-@check("GUARD: the old code gets nothing from a misfiled outline, at another college, or where the same read prints an outline "
-       "of its own for it")
-def _():
-    own = [r for r in _filed("rccd", "ECON C2002") if r["college"] == "Moreno Valley College" and r["kind"] == "slo"]
-    assert len(load.renamed_rows(own)) == 1
-    assert load.renamed_rows([dict(r, flags=["control_number_conflict"]) for r in own]) == []
-    assert load.renamed_rows([dict(r, college="Solano Community College") for r in own]) == []
-    assert load.renamed_rows(own + [dict(own[0], course_code="ECO-7")]) == []
-
-
-@check("GUARD: a renamed course the table holds an outline of its own for keeps it; the receipt says what the renamed "
-       "courses gave and what was held, and the undo names every row")
-def _():
-    saved = load.listed_as
-    load.listed_as = lambda: {"Hx College": {"ART1": ["DRAW 1", "DRAW 1L"]}}
-    own = {"id": 700, "college": "Hx College", "course_code": "DRAW 01", "kind": "slo", "read_run": "1", "source_url": "u",
-           "loaded_at": "2026-10-14T00:00:00+00:00", "fingerprint": "own", "outcomes": ["x"], "flags": []}
-    try:
-        for argv in ([], ["--kind", "missing"]):
-            table = [dict(own)]
-            code, rec, text, _ = _held_load(_held_case(), "31", table, *argv)
-            old = sorted((r["course_code"], r["kind"]) for r in table if load.RENAMED_COURSE in (r.get("flags") or []))
-            assert code == 0 and old == [("DRAW 1", "objective"), ("DRAW 1L", "objective"), ("DRAW 1L", "slo")], (argv, old)
-            assert rec["renamed_courses"]["posted"] == 3 and rec["family_outlines"]["posted"] == 0, rec["renamed_courses"]
-            assert [(h["course_code"], h["kind"]) for h in rec["renamed_courses"]["held"]] == [("DRAW 1", "slo")], (argv, rec)
-            assert "renamed course held, the course has an outline of its own: Hx College DRAW 1 (slo)" in text, text
-            assert rec["rollback"].count(",") == len(rec["inserted_keys"]) - 1, rec["rollback"]
-    finally:
-        load.listed_as = saved
-    row = {"college": "Hx College", "course_code": "DRAW 1", "kind": "slo", "flags": [load.RENAMED_COURSE]}
-    key = ("Hx College", "DRAW 1", "slo")
-    assert load.family_split([row], {key: [{"flags": [load.RENAMED_COURSE]}]}) == ([row], []), "a newer read of the same outline"
-    assert load.family_split([row], {key: [{"flags": ["statewide_template"]}]}) == ([row], []), "a substitute is not its own"
 
 
 @check("GUARD: a family's newer read takes the place of its older one; only an outline of the course's own holds it")

@@ -3548,6 +3548,12 @@ jobs:
       - name: Course outcomes load (rows, fingerprint, receipt, insert-only)
         if: matrix.shard == 4
         run: python3 tests/course_outcomes_load_test.py
+      # A course its college renamed takes the outline on file under the newer code (S881): the evidence it needs, the
+      # pairs it leaves alone, the one load of outlines already on file, and the rule's own recall against the state's
+      # control numbers. Reads the state's spreadsheet, so it needs openpyxl (installed above).
+      - name: Renamed courses take their own outline (evidence, holds, recall)
+        if: matrix.shard == 4
+        run: python3 tests/renamed_outline_test.py
       # Mt. SAC's WebCMS extract (S765; COBIx's load note, 2026-12-02): the file kept byte for byte, the key rule (trimmed
       # code, fragment cut), the dedupe rules, the four example courses, the committed read's counts, and the loader
       # keeping a course no program record names as a flagged row or a counted skip. Pure-stdlib python.

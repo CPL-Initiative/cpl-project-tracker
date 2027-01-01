@@ -57,21 +57,6 @@ def same_title(a: str | None, b: str | None) -> bool | None:
         difflib.SequenceMatcher(None, x, y).ratio() >= 0.8
 
 
-def written_short(short: str | None, whole: str | None) -> bool:
-    """Whether one title is the other cut to fit, as the State's MIS file cuts them ("Intro to Counseling Theories", "STDNT
-    SCSS HYBRD ONL"): its letters stand in the other's, in order, from the first one on."""
-    a, b = (re.sub(r"[^a-z0-9]", "", (t or "").lower()) for t in (short, whole))
-    if len(a) < 8 or len(a) > len(b) or a[0] != b[0]:
-        return False
-    rest = iter(b)
-    return all(x in rest for x in a)
-
-
-def one_title(a: str | None, b: str | None) -> bool:
-    """Whether two titles of one control number are one title, word for word or written short. A missing title is not one."""
-    return bool(same_title(a, b) or written_short(a, b) or written_short(b, a))
-
-
 def subject_list(slug: str, root: str = HERE) -> dict[str, tuple[str, str]]:
     """{control number: (code, title)} of every Active course in a college's Subjects list, spelled as it prints them."""
     path = os.path.join(root, "status", "subject_courses", "%s.json" % slug)
