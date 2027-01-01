@@ -1,0 +1,230 @@
+{
+ "_about": "Grossmont College: 12 of the 134 Word outlines of read 53139252277, asked for once more after three repairs of the reader (a heading that names several courses, a wrapped line, a .docx of the strict kind) and to see the lines that name objectives on CSIS 70 and 71 (S881).",
+ "url": "https://www.grossmont.edu/faculty-staff/curriculum-committee/course-outlines/",
+ "client": null,
+ "host": "grossmont",
+ "decimal_codes": true,
+ "source": [
+  "College page read 53135403543"
+ ],
+ "index": {
+  "MUS 165": [
+   {
+    "title": "Musical Theatre Orchestra",
+    "course_id": null,
+    "reports": [
+     "https://www.grossmont.edu/faculty-staff/curriculum-committee/course-outlines/_discipline/mus/165-mus-2018-12-11.doc"
+    ]
+   }
+  ],
+  "MUS 264": [
+   {
+    "title": "Musical Theatre Orchestra",
+    "course_id": null,
+    "reports": [
+     "https://www.grossmont.edu/faculty-staff/curriculum-committee/course-outlines/_discipline/mus/_outlines/264-mus-2018-12-11.doc"
+    ]
+   }
+  ],
+  "CVTE 109": [
+   {
+    "title": "X-Ray Physics/Radiation Safety",
+    "course_id": null,
+    "reports": [
+     "https://www.grossmont.edu/faculty-staff/curriculum-committee/course-outlines/_discipline/cvte/109-cvte-cor-2022-04-19.docx"
+    ]
+   }
+  ],
+  "CVTE 115": [
+   {
+    "title": "Intro to Adult Electrocardiographic",
+    "course_id": null,
+    "reports": [
+     "https://www.grossmont.edu/faculty-staff/curriculum-committee/course-outlines/_discipline/cvte/115-cvte-cor-2022-04-19.docx"
+    ]
+   }
+  ],
+  "CVTE 116": [
+   {
+    "title": "Intro to Invasive Cardiology",
+    "course_id": null,
+    "reports": [
+     "https://www.grossmont.edu/faculty-staff/curriculum-committee/course-outlines/_discipline/cvte/116-cvte-cor-2022-04-19.docx"
+    ]
+   }
+  ],
+  "CSIS 70": [
+   {
+    "title": "Drone Flight School",
+    "course_id": null,
+    "reports": [
+     "https://www.grossmont.edu/faculty-staff/curriculum-committee/course-outlines/_discipline/csis/_outlines/070-csis-cor-2022-03-08.docx"
+    ]
+   }
+  ],
+  "CSIS 71": [
+   {
+    "title": "Drone Cinematography",
+    "course_id": null,
+    "reports": [
+     "https://www.grossmont.edu/faculty-staff/curriculum-committee/course-outlines/_discipline/csis/_outlines/071-csis-cor-2022-03-08.docx"
+    ]
+   }
+  ],
+  "MUS 252": [
+   {
+    "title": "Concert Band",
+    "course_id": null,
+    "reports": [
+     "https://www.grossmont.edu/faculty-staff/curriculum-committee/course-outlines/_discipline/mus/_outlines/252-mus-final-2018-12-11.docx"
+    ]
+   }
+  ],
+  "MUS 268": [
+   {
+    "title": "Jazz Combo Performance III",
+    "course_id": null,
+    "reports": [
+     "https://www.grossmont.edu/faculty-staff/curriculum-committee/course-outlines/_discipline/mus/_outlines/268-mus.doc"
+    ]
+   }
+  ],
+  "MUS 290": [
+   {
+    "title": "Performance Studies",
+    "course_id": null,
+    "reports": [
+     "https://www.grossmont.edu/faculty-staff/curriculum-committee/course-outlines/_discipline/mus/_outlines/290-mus-2014-02-25.doc"
+    ]
+   }
+  ],
+  "MUS 291": [
+   {
+    "title": "Performance Studies",
+    "course_id": null,
+    "reports": [
+     "https://www.grossmont.edu/faculty-staff/curriculum-committee/course-outlines/_discipline/mus/_outlines/291-mus-2014-02-25.doc"
+    ]
+   }
+  ],
+  "PSC 100": [
+   {
+    "title": "Physical Science for Elementary Ed",
+    "course_id": null,
+    "reports": [
+     "https://www.grossmont.edu/faculty-staff/curriculum-committee/course-outlines/_discipline/psc/_outlines/100-psc.doc"
+    ]
+   }
+  ]
+ },
+ "courses": [
+  {
+   "code": "CSIS 70",
+   "title": "Drone Flight School",
+   "course_id": null,
+   "report": "https://www.grossmont.edu/faculty-staff/curriculum-committee/course-outlines/_discipline/csis/_outlines/070-csis-cor-2022-03-08.docx",
+   "named_by": [
+    "grossmont"
+   ]
+  },
+  {
+   "code": "CSIS 71",
+   "title": "Drone Cinematography",
+   "course_id": null,
+   "report": "https://www.grossmont.edu/faculty-staff/curriculum-committee/course-outlines/_discipline/csis/_outlines/071-csis-cor-2022-03-08.docx",
+   "named_by": [
+    "grossmont"
+   ]
+  },
+  {
+   "code": "CVTE 109",
+   "title": "X-Ray Physics & Radiation Safety",
+   "course_id": null,
+   "report": "https://www.grossmont.edu/faculty-staff/curriculum-committee/course-outlines/_discipline/cvte/109-cvte-cor-2022-04-19.docx",
+   "named_by": [
+    "grossmont"
+   ]
+  },
+  {
+   "code": "CVTE 115",
+   "title": "Introduction to Adult Echocardiography",
+   "course_id": null,
+   "report": "https://www.grossmont.edu/faculty-staff/curriculum-committee/course-outlines/_discipline/cvte/115-cvte-cor-2022-04-19.docx",
+   "named_by": [
+    "grossmont"
+   ]
+  },
+  {
+   "code": "CVTE 116",
+   "title": "Introduction to Invasive Cardiology",
+   "course_id": null,
+   "report": "https://www.grossmont.edu/faculty-staff/curriculum-committee/course-outlines/_discipline/cvte/116-cvte-cor-2022-04-19.docx",
+   "named_by": [
+    "grossmont"
+   ]
+  },
+  {
+   "code": "MUS 165",
+   "title": "Musical Theatre Orchestra",
+   "course_id": null,
+   "report": "https://www.grossmont.edu/faculty-staff/curriculum-committee/course-outlines/_discipline/mus/165-mus-2018-12-11.doc",
+   "named_by": [
+    "grossmont"
+   ]
+  },
+  {
+   "code": "MUS 252",
+   "title": "Concert Band",
+   "course_id": null,
+   "report": "https://www.grossmont.edu/faculty-staff/curriculum-committee/course-outlines/_discipline/mus/_outlines/252-mus-final-2018-12-11.docx",
+   "named_by": [
+    "grossmont"
+   ]
+  },
+  {
+   "code": "MUS 264",
+   "title": "Musical Theatre Orchestra",
+   "course_id": null,
+   "report": "https://www.grossmont.edu/faculty-staff/curriculum-committee/course-outlines/_discipline/mus/_outlines/264-mus-2018-12-11.doc",
+   "named_by": [
+    "grossmont"
+   ]
+  },
+  {
+   "code": "MUS 268",
+   "title": "Jazz Combo Performance III",
+   "course_id": null,
+   "report": "https://www.grossmont.edu/faculty-staff/curriculum-committee/course-outlines/_discipline/mus/_outlines/268-mus.doc",
+   "named_by": [
+    "grossmont"
+   ]
+  },
+  {
+   "code": "MUS 290",
+   "title": "Performance Studies",
+   "course_id": null,
+   "report": "https://www.grossmont.edu/faculty-staff/curriculum-committee/course-outlines/_discipline/mus/_outlines/290-mus-2014-02-25.doc",
+   "named_by": [
+    "grossmont"
+   ]
+  },
+  {
+   "code": "MUS 291",
+   "title": "Performance Studies",
+   "course_id": null,
+   "report": "https://www.grossmont.edu/faculty-staff/curriculum-committee/course-outlines/_discipline/mus/_outlines/291-mus-2014-02-25.doc",
+   "named_by": [
+    "grossmont"
+   ]
+  },
+  {
+   "code": "PSC 100",
+   "title": "Physical Science for Elementary Education",
+   "course_id": null,
+   "report": "https://www.grossmont.edu/faculty-staff/curriculum-committee/course-outlines/_discipline/psc/_outlines/100-psc.doc",
+   "named_by": [
+    "grossmont"
+   ]
+  }
+ ]
+}

@@ -18,8 +18,6 @@ import urllib.parse
 import zipfile
 from xml.etree import ElementTree
 
-W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
-
 
 def fetch(reader, url: str, timeout_ms: int = 120000) -> dict:
     """{"status", "access", "content_type", "data"} for one address; "data" only when it answered."""
@@ -89,18 +87,25 @@ def sheet_rows(data: bytes) -> list[tuple[str, int, list[str]]]:
 
 
 def docx_text(data: bytes) -> str:
-    """A .docx's text, a paragraph to a line, in the order it stands, its tables' cells included."""
-    root = ElementTree.fromstring(zipfile.ZipFile(io.BytesIO(data)).read("word/document.xml"))
+    """A .docx's text, a paragraph to a line, in the order it stands, its tables' cells included. The names are matched
+    without their namespace: Word writes one of two (a "strict" file has its own), and both print the same page."""
+    def name(n):
+        return n.tag.rsplit("}", 1)[-1] if isinstance(n.tag, str) else ""
     lines = []
-    for p in root.iter(W + "p"):
+    for p in ElementTree.fromstring(zipfile.ZipFile(io.BytesIO(data)).read("word/document.xml")).iter():
+        if name(p) != "p":
+            continue
         bits = []
         for n in p.iter():
-            if n.tag == W + "t":
+            tag = name(n)
+            if tag == "t":
                 bits.append(n.text or "")
-            elif n.tag in (W + "tab", W + "br", W + "cr"):
-                bits.append("\n" if n.tag != W + "tab" else "\t")
-        mark = "- " if p.find("./%spPr/%snumPr" % (W, W)) is not None else ""
-        lines.append(mark + "".join(bits))
+            elif tag in ("br", "cr"):
+                bits.append("\n")
+            elif tag == "tab" and not n.attrib:       # one with attributes sets a tab stop and prints nothing
+                bits.append("\t")
+        listed = any(name(k) == "numPr" for own in p if name(own) == "pPr" for k in own)
+        lines.append(("- " if listed else "") + "".join(bits))
     return "\n".join(lines)
 
 

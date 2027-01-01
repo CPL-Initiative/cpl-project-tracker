@@ -1359,6 +1359,10 @@ def rows_from(paths: list[str], host: str = "") -> tuple[list[dict], list[dict]]
             rows[-1].update(confidence=r.get("confidence"), flags=list(r.get("flags") or []))
         elif r.get("parsed_from") == "pdf":
             rows[-1].update(confidence=PDF_ROAD_CONFIDENCE, flags=[PDF_ROAD_FLAG])
+        elif r.get("parsed_from") == "word":
+            # Grossmont's Word outlines (S881): the marks the read of December 10 gave the same archive.
+            import _course_outcomes_word
+            rows[-1].update(_course_outcomes_word.marks(r, _state_file()[0].titles_agree))
         if kind == "slo" and r.get("other_course_labels"):
             confidence, flags = other_course_marks(rows[-1].get("confidence"), rows[-1].get("flags"))
             rows[-1].update(confidence=confidence, flags=flags)
