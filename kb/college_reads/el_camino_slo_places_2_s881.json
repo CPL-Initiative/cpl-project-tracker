@@ -1,0 +1,45 @@
+{
+ "_readme": "S881, 2027-01-01. Where the columns of four of El Camino's SLO reports stand: the header's words with their places, the left edge of each cell, and the first column's words alone. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "El Camino College",
+ "questions": {
+  "slos": "Each course's outcomes, as the department's report prints them."
+ },
+ "keywords": [
+  "SLO"
+ ],
+ "stop_on_refusal": true,
+ "pages": [
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2015/fine/2015-1027_ART_SP-SU15_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report_places",
+   "why": "layout"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2015/busi/2015-1014_BUS-MGMT-MKTG_SP-SU15_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report_places",
+   "why": "layout"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2015/huma/2015-1014_JOUR_SP-SU15_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report_places",
+   "why": "layout"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2014/fine/2015-0303_ART_SP14-SU14_SLO-Assessment-Report_Incomplete.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report_places",
+   "why": "layout"
+  }
+ ]
+}
