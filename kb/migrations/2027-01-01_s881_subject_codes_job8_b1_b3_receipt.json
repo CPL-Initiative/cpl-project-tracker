@@ -9,8 +9,8 @@
   "subjects-lr-job8-b2-20270101@bot",
   "subjects-lr-job8-b3-20270101@bot"
  ],
- "status": "not applied: waits for Sam's typed yes",
- "ruling": "__SAMS_YES__",
+ "status": "not applied yet",
+ "ruling": "Sam, January 1, 2027, 3:18 PM PT, in session: \"File all 30\"",
  "staged_by": {
   "who": "COBIx, #3358",
   "batch_1_refile_sql_sha256": "63d1834b3295b064bca85b9d7f4ab757dea7e1b52eea7e69deac45ce1715de2b",
@@ -23,9 +23,9 @@
   ]
  },
  "live_read_before": {
-  "at": null,
+  "at": "2027-01-01T23:07:52Z",
   "query": "the 30 keys, any field",
-  "result": "not read yet"
+  "result": "none of the 30 keys"
  },
  "declared_rows": "-- declared-rows: public.kb_curation 30 max (add-only)",
  "counted": {
@@ -145,7 +145,7 @@
    },
    {
     "college": "porterville",
-    "filed_under": "CULN",
+    "filed_under": "HOSP",
     "credit_courses": 10,
     "cooking_courses": 2,
     "which": [
@@ -412,7 +412,7 @@
   },
   {
    "course_id": "SUBJ:porterville|HOSP|credit",
-   "common_code": "CULN",
+   "common_code": "HOSP",
    "local_title": "Hospitality",
    "was": {
     "common_code": null,
@@ -554,8 +554,8 @@
    "batch": 3
   }
  ],
- "rows_md5": "10aadfbe9ef992ee40baeabbdb5c57ce",
- "rows_md5_rule": "md5 of each INSERT row's course_id, a tab and its value, joined by newline, in course_id order; taken again once the yes is filled in",
+ "rows_md5": "aa2a676a2a0f3250e9263ab8f55aed44",
+ "rows_md5_rule": "md5 of each INSERT row's course_id, a tab and its value, joined by newline, in course_id order",
  "left_alone": [
   "the 47 noncredit courses under monterey_peninsula HOSP (24), reedley OT (21), reedley FN (1) and lassen CA (1)",
   "crafton_hills THARTS: no title saved, its page keeps the generated one"
@@ -576,5 +576,6 @@
   "then": "the daily sync carries the 30 keys into kb/status/subject_decisions.json"
  },
  "undo": "Apply kb/migrations/2027-01-01_s881_subject_codes_job8_b1_b3_rollback.sql through kb/migrations/.apply: it deletes the three cohorts' rows whose value is unchanged; a key a person saved since stays.",
- "tested": "on a throwaway Postgres 16 inside the runner's own nets (scripts/supabase_migrate.py wrap()): refused with nothing written while the yes is not filled in; with a sample yes, 30 rows and nothing beside them, the words read back as typed, the done_when as expected, rows_md5 equal to the table's; a second run changes nothing; the rollback restores the table and a second one is refused; a person's earlier save stays. kb/subject_decisions.py, read with the 30 decisions in place, gives each of the 30 its approved subject ahead of the 8 older picks. kb/_build_local_subject_titles.py, run the same way, changes those 30 rows of 10,442 and no other: each shows the approved subject as a person's decision, and the printed names, the generated title and the noncredit decisions stay"
+ "tested": "on a throwaway Postgres 16 inside the runner's own nets (scripts/supabase_migrate.py wrap()): refused with nothing written while the yes is not filled in; with a sample yes, 30 rows and nothing beside them, the words read back as typed, the done_when as expected, rows_md5 equal to the table's; a second run changes nothing; the rollback restores the table and a second one is refused; a person's earlier save stays. kb/subject_decisions.py, read with the 30 decisions in place, gives each of the 30 its approved subject ahead of the 8 older picks. kb/_build_local_subject_titles.py, run the same way, changes those 30 rows of 10,442 and no other: each shows the approved subject as a person's decision, and the printed names, the generated title and the noncredit decisions stay",
+ "porterville": "Sam ruled on January 1, 2027, in session, that Porterville's HOSP goes to HOSP Hotel and Motel Services; COBIx's file had CULN. Eight of its ten courses teach hotel and hospitality management, two teach cooking."
 }
