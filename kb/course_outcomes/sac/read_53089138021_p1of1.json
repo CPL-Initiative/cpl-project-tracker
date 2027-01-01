@@ -1,0 +1,1788 @@
+{
+ "run": "53089138021",
+ "index": "kb/course_outline_index/index_santa_ana_slos_s881.json",
+ "host": "https://sac.curriqunet.com/",
+ "system": "curriqunet",
+ "source_kind": "course_outline",
+ "slugs": "santa_ana",
+ "part": 1,
+ "of": 1,
+ "wanted": 45,
+ "slice": 45,
+ "collects": [
+  "slo",
+  "objective"
+ ],
+ "objectives_printed": true,
+ "parser_fingerprint": "2629a09aeac9be1183829d0cea92009f",
+ "not_read": [],
+ "at": "2027-01-01T04:40:51Z",
+ "complete": true,
+ "summary": {
+  "read": 45,
+  "shapes": {
+   "list": 36,
+   "paragraph": 9
+  },
+  "status_not_200": 0,
+  "outcomes": 103
+ },
+ "rows": [
+  {
+   "code": "ABE 028",
+   "title": "Academic Vocabulary for Math",
+   "course_id": 8962,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8962?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ],
+   "status": 200,
+   "final_url": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8962?entityType=Course&reportId=267",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 3042,
+   "text_cut": false,
+   "html_chars": 647148,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "At the conclusion of this course, the student should be able to:",
+   "outcomes": [
+    "Correctly complete a word problem with unfamiliar vocabulary",
+    "Write sentences correctly using newly acquired academic vocabulary"
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "1372b9c2eac33b9f44043df18ef8c0dd",
+   "objectives": [
+    "Use context clues to determine the general meaning of new vocabulary",
+    "Comprehend and correctly use common academic math vocabulary"
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "At the conclusion of this course, the student should be able to:",
+   "objectives_fingerprint": "3f4e80a446e77c25cafd44dbf2fa519b"
+  },
+  {
+   "code": "ABE 029",
+   "title": "Academic Vocabulary for Science",
+   "course_id": 8963,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8963?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ],
+   "status": 200,
+   "final_url": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8963?entityType=Course&reportId=267",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 2991,
+   "text_cut": false,
+   "html_chars": 646185,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "At the conclusion of this course, the student should be able to:",
+   "outcomes": [
+    "Read a text with unfamiliar vocabulary and correctly answer basic comprehension questions",
+    "Write sentences correctly using newly acquired academic vocabulary"
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "b5872f66f4fdf856c32aa5e2e2be9259",
+   "objectives": [
+    "Use context clues to determine the general meaning of new vocabulary",
+    "Comprehend and correctly use common academic science vocabulary"
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "At the conclusion of this course, the student should be able to:",
+   "objectives_fingerprint": "3b1428fb0ac984143e50f348707c0231"
+  },
+  {
+   "code": "ABE 030",
+   "title": "Academic Vocabulary for Social Studies",
+   "course_id": 8964,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8964?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ],
+   "status": 200,
+   "final_url": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8964?entityType=Course&reportId=267",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 3050,
+   "text_cut": false,
+   "html_chars": 646249,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "At the conclusion of this course, the student should be able to:",
+   "outcomes": [
+    "Read a text with unfamiliar vocabulary and correctly answer basic comprehension questions",
+    "Write sentences correctly using newly acquired academic vocabulary"
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "b5872f66f4fdf856c32aa5e2e2be9259",
+   "objectives": [
+    "Use context clues to determine the general meaning of new vocabulary",
+    "Comprehend and correctly use common academic social studies vocabulary"
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "At the conclusion of this course, the student should be able to:",
+   "objectives_fingerprint": "d7928ff6b256dea49c6c72ba4ebdb437"
+  },
+  {
+   "code": "ABE 031",
+   "title": "Academic Vocabulary for Technology",
+   "course_id": 8965,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8965?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ],
+   "status": 200,
+   "final_url": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8965?entityType=Course&reportId=267",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 3036,
+   "text_cut": false,
+   "html_chars": 646192,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "At the conclusion of this course, the student should be able to:",
+   "outcomes": [
+    "Read a text with unfamiliar vocabulary and correctly answer basic comprehension questions",
+    "Write sentences correctly using newly acquired academic vocabulary"
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "b5872f66f4fdf856c32aa5e2e2be9259",
+   "objectives": [
+    "Use context clues to determine the general meaning of new vocabulary",
+    "Comprehend and correctly use common academic technology-related vocabulary"
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "At the conclusion of this course, the student should be able to:",
+   "objectives_fingerprint": "879d46b10b8219ac182477b69c47203a"
+  },
+  {
+   "code": "HSART 601",
+   "title": "Music Theory 1",
+   "course_id": 13740,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13740?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ],
+   "status": 200,
+   "final_url": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13740?entityType=Course&reportId=267",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 4462,
+   "text_cut": false,
+   "html_chars": 650819,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "At the conclusion of this course, the student should be able to:",
+   "outcomes": [
+    "Verbalize music concepts and theory using appropriate terms/vocabulary.",
+    "Interpret rhythm, tempo, and determine music genre.",
+    "Tune and care for an instrument and play level 1 piece."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "fd9707891ba5e27f0ea32dd6f31f69b7",
+   "objectives": [
+    "Experience and recognize the notation of pitch, such as reading chord charts and tablature.",
+    "Identify rhythm, tempo, and different music genres.",
+    "Interpret and express written music by playing an instrument."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "At the conclusion of this course, the student should be able to:",
+   "objectives_fingerprint": "e5d4ab46eb5729443a946d52db93ed46"
+  },
+  {
+   "code": "HSENG 065",
+   "title": "English Fundamentals 1",
+   "course_id": 10560,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10560?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ],
+   "status": 200,
+   "final_url": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10560?entityType=Course&reportId=267",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 4529,
+   "text_cut": false,
+   "html_chars": 652574,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "At the conclusion of this course, the student should be able to:",
+   "outcomes": [
+    "Communication Skills:",
+    "Reading and Writing",
+    "Identify and produce proper grammar, mechanics, and format in sentences and letters.",
+    "Thinking and Reasoning:",
+    "Critical Thinking",
+    "Classify four different types of sentences.",
+    "Information Management:",
+    "Information Competency",
+    "Technology Competency    N/A",
+    "Diversity:"
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "071b482fa537cc28fcfebcfb5b3e57d7",
+   "objectives": [
+    "Communication Skills:",
+    "Reading and Writing",
+    "Identify and produce proper grammar, mechanics, and format in sentences and letters.",
+    "Thinking and Reasoning:",
+    "Critical Thinking",
+    "Classify four different types of sentences.",
+    "Information Management:",
+    "Information Competency",
+    "Technology Competency    N/A",
+    "Diversity:"
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "At the conclusion of this course, the student should be able to:",
+   "objectives_fingerprint": "071b482fa537cc28fcfebcfb5b3e57d7",
+   "page_words": {
+    "slo": {
+     "label": [
+      "Civic Responsibility:",
+      "Life Skills:",
+      "Careers:"
+     ],
+     "empty": [
+      "N/A",
+      "N/A",
+      "N/A"
+     ]
+    },
+    "objective": {
+     "label": [
+      "Civic Responsibility:",
+      "Life Skills:",
+      "Careers:"
+     ],
+     "empty": [
+      "N/A",
+      "N/A",
+      "N/A"
+     ]
+    }
+   },
+   "confidence": 20,
+   "why_none": "the outline prints one list of 10 lines under both headings, and 8 of them are headings of its form (Communication Skills, Reading and Writing, Thinking and Reasoning, Critical Thinking, Information Management, Information Competency, Technology Competency N/A, Diversity), so neither list loads until a rule takes the form's headings out"
+  },
+  {
+   "code": "HSENG 096",
+   "title": "Building Vocabulary 1",
+   "course_id": 10612,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10612?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ],
+   "status": 200,
+   "final_url": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10612?entityType=Course&reportId=267",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 3086,
+   "text_cut": false,
+   "html_chars": 651303,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "At the conclusion of this course, the student should be able to:",
+   "outcomes": [
+    "Produce sentences using vocabulary words in context.",
+    "Use context clues to develop vocabulary skills"
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "08bfe73542a59613064d070b6bec309c",
+   "objectives": [
+    "Students will learn:",
+    "New Words",
+    "Synonyms",
+    "Antonyms",
+    "The meaning of a sentence as a whole",
+    "Matching words with meaning",
+    "Adding one or more words to sentence in context",
+    "Using words in speech and writing"
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "At the conclusion of this course, the student should be able to:",
+   "objectives_fingerprint": "fb7054cae1ee83cc611afb431e6c188c"
+  },
+  {
+   "code": "HSENG 097",
+   "title": "Building Vocabulary 2",
+   "course_id": 10615,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10615?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ],
+   "status": 200,
+   "final_url": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10615?entityType=Course&reportId=267",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 3898,
+   "text_cut": false,
+   "html_chars": 650355,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "At the conclusion of this course, the student should be able to:",
+   "outcomes": [
+    "Produce sentences using vocabulary words in context.",
+    "Analyze word parts and origins to classify relationships between common word pairs."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "966869937e4ba6b078555dfbd5fc1fc4",
+   "objectives": [
+    "1.  Communication Skills:",
+    "Use new vocabulary words in conversation and written form",
+    "2.  Thinking and Reasoning:",
+    "Use context clues to develop vocabulary skills",
+    "Use word parts to find the meaning of a word",
+    "Analyze word parts and word origins",
+    "Figure out a relationship between a pair of words and find a similar relationship between a second pair of words",
+    "3.  Information Competency:",
+    "Utilize dictionaries and thesauruses to define vocabulary",
+    "4.  Diversity:",
+    "Recognize word origins in English that were derived from other languages  and cultures",
+    "6.  Life Skills:",
+    "Establish an academic foundation of vocabulary words"
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "At the conclusion of this course, the student should be able to:",
+   "objectives_fingerprint": "78ff66018b7fdad68de2c2a496ec9075",
+   "page_words": {
+    "objective": {
+     "label": [
+      "5.  Civic Responsibility:",
+      "Careers:"
+     ],
+     "empty": [
+      "N/A",
+      "N/A"
+     ]
+    }
+   }
+  },
+  {
+   "code": "HSENG 701",
+   "title": "English 1",
+   "course_id": 10988,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10988?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ],
+   "status": 200,
+   "final_url": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10988?entityType=Course&reportId=267",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 3730,
+   "text_cut": false,
+   "html_chars": 653781,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "paragraph",
+   "heading": "Student Learning Outcomes",
+   "lead": "At the conclusion of this course, the student should be able to:",
+   "outcomes": [
+    "Summarize short readings and write a paragraph."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "627d0a09ae847f34fb3f175efa643992",
+   "objectives": [
+    "Skim short readings",
+    "Understand the basic elements of a paragraph"
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "At the conclusion of this course, the student should be able to:",
+   "objectives_fingerprint": "dd674f76c8541af17f340664cad47444"
+  },
+  {
+   "code": "HSENG 702",
+   "title": "English 2",
+   "course_id": 10989,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10989?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ],
+   "status": 200,
+   "final_url": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10989?entityType=Course&reportId=267",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 3687,
+   "text_cut": false,
+   "html_chars": 654442,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "paragraph",
+   "heading": "Student Learning Outcomes",
+   "lead": "At the conclusion of this course, the student should be able to:",
+   "outcomes": [
+    "Summarize multiple readings and write a paragraph."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "5ddc53b1d392882629042d14fef4db8c",
+   "objectives": [
+    "Scan multiple readings",
+    "Understand the basic elements of connecting multiple paragraphs"
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "At the conclusion of this course, the student should be able to:",
+   "objectives_fingerprint": "4f5b109e8814ff7d712698b52732e8ed"
+  },
+  {
+   "code": "HSENG 703",
+   "title": "English 3",
+   "course_id": 10990,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10990?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ],
+   "status": 200,
+   "final_url": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10990?entityType=Course&reportId=267",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 4432,
+   "text_cut": false,
+   "html_chars": 656012,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "paragraph",
+   "heading": "Student Learning Outcomes",
+   "lead": "At the conclusion of this course, the student should be able to:",
+   "outcomes": [
+    "Interpret the contents of literary works and write a paragraph."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "28a4ea2cf2845827881a0a8919fce9b6",
+   "objectives": [
+    "Use contextual clues (e.g., inferencing)",
+    "Understand the stages of the writing process: prewriting, writing, and revising"
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "At the conclusion of this course, the student should be able to:",
+   "objectives_fingerprint": "0854fb3b30bdfe1447e26be356c1b6da"
+  },
+  {
+   "code": "HSENG 704",
+   "title": "English 4",
+   "course_id": 10991,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10991?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ],
+   "status": 200,
+   "final_url": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10991?entityType=Course&reportId=267",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 4582,
+   "text_cut": false,
+   "html_chars": 656206,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "paragraph",
+   "heading": "Student Learning Outcomes",
+   "lead": "At the conclusion of this course, the student should be able to:",
+   "outcomes": [
+    "Interpret the contents of literary works and write multiple paragraphs."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "96eeafdf4f4bfcd45007f402ac4ad3bc",
+   "objectives": [
+    "Compare different parts of a paragraph (e.g., beginning and ending)",
+    "Compile and synthesize information from reading assignments",
+    "Understand the stages of the writing process: prewriting, writing, revising and editing"
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "At the conclusion of this course, the student should be able to:",
+   "objectives_fingerprint": "7c84f6e9f8659ba3b5142b18fef31ea8"
+  },
+  {
+   "code": "HSENG 705",
+   "title": "English 5",
+   "course_id": 10992,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10992?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ],
+   "status": 200,
+   "final_url": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10992?entityType=Course&reportId=267",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 4711,
+   "text_cut": false,
+   "html_chars": 656213,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "At the conclusion of this course, the student should be able to:",
+   "outcomes": [
+    "Identify several literary elements (e.g., plot, setting).",
+    "Write an essay on varying topics.",
+    "Provide a short presentation."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "7744d25dad347b13508d45a64a24d18d",
+   "objectives": [
+    "Distinguish and contrast multiple types of paragraphs",
+    "Compose one type of writing style (e.g., argumentative)",
+    "Acquire simple presentation skills and techniques"
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "At the conclusion of this course, the student should be able to:",
+   "objectives_fingerprint": "897c9b89c483413e328c0896d06e1fc5"
+  },
+  {
+   "code": "HSENG 706",
+   "title": "English 6",
+   "course_id": 10994,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10994?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ],
+   "status": 200,
+   "final_url": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10994?entityType=Course&reportId=267",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 4758,
+   "text_cut": false,
+   "html_chars": 655504,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "At the conclusion of this course, the student should be able to:",
+   "outcomes": [
+    "Identify multiple literary elements (e.g., plot, setting, theme).",
+    "Write multiple essays on varying topics.",
+    "Provide multiple presentations."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "49f9b86996543a39b8a02053bbb6ed25",
+   "objectives": [
+    "Make connections with title, images, and text",
+    "Incorporate multiple writing styles (e.g., expository, and descriptive)",
+    "Acquire complex presentation skills and techniques"
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "At the conclusion of this course, the student should be able to:",
+   "objectives_fingerprint": "4a123581b14f457ae06380e7c71feb66"
+  },
+  {
+   "code": "HSENG 707",
+   "title": "English 7",
+   "course_id": 10995,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10995?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ],
+   "status": 200,
+   "final_url": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10995?entityType=Course&reportId=267",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 4649,
+   "text_cut": false,
+   "html_chars": 655961,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "At the conclusion of this course, the student should be able to:",
+   "outcomes": [
+    "Analyze fiction and nonfiction readings for literary elements.",
+    "Write several types of composition papers (e.g., narrative and descriptive).",
+    "Provide research-based presentation."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "7ced8b6722c9cc7b4b27c219650152c9",
+   "objectives": [
+    "Identify and question facts, ideas, or observations",
+    "Compose essays",
+    "Utilize research skills for presentation"
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "At the conclusion of this course, the student should be able to:",
+   "objectives_fingerprint": "a8550b76a296e681ff6b42da5990eefc"
+  },
+  {
+   "code": "HSENG 708",
+   "title": "English 8",
+   "course_id": 10996,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10996?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ],
+   "status": 200,
+   "final_url": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10996?entityType=Course&reportId=267",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 4335,
+   "text_cut": false,
+   "html_chars": 655726,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "At the conclusion of this course, the student should be able to:",
+   "outcomes": [
+    "Analyze and distinguish literary elements.",
+    "Write multiple types of composition papers (e.g., compare and contrast, expository and persuasive).",
+    "Provide research-based presentation using a variety of digital tools."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "e4afadc0f62e86e6dbb4f1eb53add8b8",
+   "objectives": [
+    "Answer comprehension questions after  reflecting on readings",
+    "Compose essays and research papers",
+    "Utilize multiple research sources for presentation"
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "At the conclusion of this course, the student should be able to:",
+   "objectives_fingerprint": "4914777b4f6779cb98a26f7fa431b518"
+  },
+  {
+   "code": "HSMTH 172",
+   "title": "Basic Consumer Math 1A",
+   "course_id": 8855,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8855?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ],
+   "status": 200,
+   "final_url": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8855?entityType=Course&reportId=267",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 4550,
+   "text_cut": false,
+   "html_chars": 657472,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "At the conclusion of this course, the student should be able to:",
+   "outcomes": [
+    "Understand employee earnings statements.",
+    "Solve consumer word problems by multiplying and dividing decimals."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "ef0a85d558a674b083f80e395442b1c3",
+   "objectives": [
+    "1- Students will be able to calculate their wages",
+    "2- Students will breakdown and anlayze their earning statements",
+    "3- students will apply basic math skills to their daily financial decision"
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "At the conclusion of this course, the student should be able to:",
+   "objectives_fingerprint": "1ac48aca20ea14353ed8ad378ff607de"
+  },
+  {
+   "code": "HSMTH 173",
+   "title": "Basic Consumer Math 1B",
+   "course_id": 11957,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11957?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ],
+   "status": 200,
+   "final_url": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11957?entityType=Course&reportId=267",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 3945,
+   "text_cut": false,
+   "html_chars": 650824,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "At the conclusion of this course, the student should be able to:",
+   "outcomes": [
+    "Perform decimal operations and percentage calculations to solve word problems.",
+    "Calculate home improvement and traveling costs."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "6b31b17bf8fe516534c1b669d46f5836",
+   "objectives": [
+    "Use ratios and proportions to calculate fat calories and change recipe yields.",
+    "Compute payments for purchases of items, including comparing and computing regular price, discount rate, and sale price.",
+    "Compute the percent of income to be spent on each budget item.",
+    "Read a sales tax table and compute the value of purchases that include tax."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "At the conclusion of this course, the student should be able to:",
+   "objectives_fingerprint": "5cfe554b5f6213fdfcae0ac4e0b8077b"
+  },
+  {
+   "code": "HSOTH 640",
+   "title": "Vietnamese 1",
+   "course_id": 13830,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13830?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ],
+   "status": 200,
+   "final_url": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13830?entityType=Course&reportId=267",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 6081,
+   "text_cut": false,
+   "html_chars": 652309,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "At the conclusion of this course, the student should be able to:",
+   "outcomes": [
+    "Communicate in Vietnamese at a basic level by using appropriate pronunciation, vocabulary, and sentence structures to participate in simple spoken and written interactions.",
+    "Demonstrate cultural understanding by identifying and responding appropriately to common Vietnamese customs and social practices in everyday contexts."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "df035ccf66d2edc18830700a2efded38",
+   "objectives": [
+    "Recognize and produce Vietnamese sounds and tones.",
+    "Develop basic speaking, listening, reading, and writing skills in Vietnamese.",
+    "Acquire essential vocabulary and phrases for everyday situations.",
+    "Gain an understanding of Vietnamese culture and customs."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "At the conclusion of this course, the student should be able to:",
+   "objectives_fingerprint": "78b78b695bee50cb76efeab1fec40562"
+  },
+  {
+   "code": "HSS 221",
+   "title": "Study Skills 1",
+   "course_id": 12285,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12285?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ],
+   "status": 200,
+   "final_url": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12285?entityType=Course&reportId=267",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 3748,
+   "text_cut": false,
+   "html_chars": 649432,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "paragraph",
+   "heading": "Student Learning Outcomes",
+   "lead": "At the conclusion of this course, the student should be able to:",
+   "outcomes": [
+    "Utilize goal-setting, problem-solving, memory strategies, effective reading, writing, and test-taking skills."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "f2165f069cb6b02345eb2b161c01b35a",
+   "objectives": [
+    "Identify problem-solving strategies.",
+    "Develop goal-setting, memory strategies, effective reading, writing, and test-taking skills.",
+    "Identify resources and technology that can assist in learning."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "At the conclusion of this course, the student should be able to:",
+   "objectives_fingerprint": "5641c6598a626fea4f1451fc99981ce8"
+  },
+  {
+   "code": "HSS 222",
+   "title": "Study Skills 2",
+   "course_id": 12286,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12286?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ],
+   "status": 200,
+   "final_url": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12286?entityType=Course&reportId=267",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 4107,
+   "text_cut": false,
+   "html_chars": 650228,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "paragraph",
+   "heading": "Student Learning Outcomes",
+   "lead": "At the conclusion of this course, the student should be able to:",
+   "outcomes": [
+    "Utilize different study skills, learning & reading strategies, and communication strategies."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "f9276a4c0d026f6e5d8520f211a80676",
+   "objectives": [
+    "Develop effective study skills.",
+    "Identify effective learning & reading strategies.",
+    "Identify effective communication strategies."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "At the conclusion of this course, the student should be able to:",
+   "objectives_fingerprint": "d7332269e7293fb743331f51845c0389"
+  },
+  {
+   "code": "HSSCI 166",
+   "title": "Introduction to Healthcare Sciences",
+   "course_id": 13751,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13751?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ],
+   "status": 200,
+   "final_url": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13751?entityType=Course&reportId=267",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 4372,
+   "text_cut": false,
+   "html_chars": 651642,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "At the conclusion of this course, the student should be able to:",
+   "outcomes": [
+    "Recognize and understand common medical terms and abbreviations used in healthcare settings.",
+    "Name the major body systems (e.g., the heart, lungs, and brain).",
+    "Describe what each system does to keep us healthy."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "1949de33ee6015432ec10fd82fda5879",
+   "objectives": [
+    "Provide an overview of major body systems, their components, and primary functions in maintaining overall health",
+    "Explain the role of each body system in maintaining overall health and wellness",
+    "Identify the meanings of at least 10 common medical abbreviations and acronyms used in healthcare settings"
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "At the conclusion of this course, the student should be able to:",
+   "objectives_fingerprint": "65c94afac8d1738b97885f16040e2c4c"
+  },
+  {
+   "code": "HSSCI 170",
+   "title": "Biology 1A",
+   "course_id": 11790,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11790?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ],
+   "status": 200,
+   "final_url": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11790?entityType=Course&reportId=267",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 3461,
+   "text_cut": false,
+   "html_chars": 651820,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "At the conclusion of this course, the student should be able to:",
+   "outcomes": [
+    "Distinguish between different types of cells: prokaryotic and eukaryotic.",
+    "Identify DNA and explain its importance in a cell."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "17a0a4f9624716a892d08cc32323b345",
+   "objectives": [
+    "Define elements, atoms, compounds, and molecules and explain their importance in biology",
+    "Describe the cell theory",
+    "Compare and contrast prokaryotes and eukaryotes",
+    "Explain the function of DNA, RNA, and proteins",
+    "Discuss the development of the theory of evolution"
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "At the conclusion of this course, the student should be able to:",
+   "objectives_fingerprint": "0896f5c2f59567dfe092126c33177e12"
+  },
+  {
+   "code": "HSSCI 171",
+   "title": "Biology 1B",
+   "course_id": 11791,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11791?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ],
+   "status": 200,
+   "final_url": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11791?entityType=Course&reportId=267",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 3437,
+   "text_cut": false,
+   "html_chars": 652082,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "At the conclusion of this course, the student should be able to:",
+   "outcomes": [
+    "Characterize organisms as plants or animals",
+    "Distinguish the differences between plants and animals"
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "acdfd1bcd9c8f107d27876cadb4d04aa",
+   "objectives": [
+    "Classify organisms",
+    "Characterize the structure and function of plants",
+    "3. Differentiate between different types of plants",
+    "Discuss the importance of animal diversity",
+    "Classify different types of invertebrates and vertebrates"
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "At the conclusion of this course, the student should be able to:",
+   "objectives_fingerprint": "1ee2403306b2c133940142b38a3337b9"
+  },
+  {
+   "code": "HSSCI 172",
+   "title": "Environmental Science 1",
+   "course_id": 13949,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13949?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ],
+   "status": 200,
+   "final_url": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13949?entityType=Course&reportId=267",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 6271,
+   "text_cut": false,
+   "html_chars": 651914,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "At the conclusion of this course, the student should be able to:",
+   "outcomes": [
+    "Apply scientific skills to investigate environmental issues, such as designing and conducting investigations (e.g., test water or soil quality) and interpreting data to draw conclusions.",
+    "Analyze the movement of matter and energy through the biosphere, by describing, illustrating, and explaining nutrient cycles (e.g., carbon or nitrogen cycles), including examples of positive and negative feedback within ecosystems.",
+    "Evaluate ecosystem structures and relationships, including describing primary and secondary succession (e.g., how a pond becomes a meadow), constructing food webs to illustrate interrelationships, and assessing the impacts of removing species.",
+    "Analyze major biomes, population dynamics, and human impacts, by investigating how human activities disrupt biomes (e.g., through case studies on urban expansion) and by analyzing trends in both wildlife and human population growth to predict future challenges."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "db811f495c3c75be6db064aa1fc49956",
+   "objectives": [
+    "Apply scientific inquiry and analytical skills to investigate and interpret environmental issues, demonstrating the ability to collect, evaluate, and communicate scientific data effectively.",
+    "Explain the movement of matter and energy through ecosystems, including nutrient cycles and energy flow, to understand how living and nonliving components of the biosphere are interconnected.",
+    "Analyze the interdependence of organisms within ecosystems, describing ecosystem structures, food chains and food webs, major biomes, and evaluating the impact of human activities on natural systems.",
+    "Examine population dynamics, including factors influencing the growth of plant, animal, and human populations, and assess trends and their implications for environmental sustainability."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "At the conclusion of this course, the student should be able to:",
+   "objectives_fingerprint": "85ea87d5837cee474f27357da23293bc"
+  },
+  {
+   "code": "HSSCI 173",
+   "title": "Environmental Science 2",
+   "course_id": 13951,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13951?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ],
+   "status": 200,
+   "final_url": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13951?entityType=Course&reportId=267",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 6531,
+   "text_cut": false,
+   "html_chars": 652145,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "At the conclusion of this course, the student should be able to:",
+   "outcomes": [
+    "Outline the impact of human activities on air, water, and land resources. For example, write a report explaining at least two ways human actions have affected air quality and two ways they have altered water and land resources, citing specific case studies.",
+    "Differentiate between renewable and nonrenewable resources and evaluate their environmental impacts. Students may do this by completing a comparative chart that lists five renewable and five nonrenewable resources, describing their uses and at least one positive and one negative environmental impact for each.",
+    "Discuss how citizens influence environmental policies and explore careers that address environmental challenges by, for example, creating a presentation that explains how individuals can impact environmental policy at the local, state, and national levels, and highlight two careers that contribute to solving environmental issues."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "a32c43f57bfd6cb22fdf47ffcc7897a3",
+   "objectives": [
+    "Examine how human activities affect air, water, land, and energy resources.",
+    "Distinguish between renewable and nonrenewable resources and assess their environmental impacts.",
+    "Analyze ways citizens can influence environmental policy at local, state, and national levels.",
+    "Explore career pathways in environmental science and consider solutions for a sustainable future."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "At the conclusion of this course, the student should be able to:",
+   "objectives_fingerprint": "312fd4dfc5fb4fc3495137d2e83020e0"
+  },
+  {
+   "code": "HSSCI 185",
+   "title": "Earth Science 2",
+   "course_id": 11840,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11840?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ],
+   "status": 200,
+   "final_url": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11840?entityType=Course&reportId=267",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 3550,
+   "text_cut": false,
+   "html_chars": 650825,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "At the conclusion of this course, the student should be able to:",
+   "outcomes": [
+    "Describe Earth’s internal processes and explain how they interact.",
+    "List and describe objects in the solar system."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "503c98eefbace533c01233d1d1048f8c",
+   "objectives": [
+    "List the physical changes in the earth’s physical environment, such as plate tectonics, earthquakes, and volcanoes.",
+    "Discuss the earth’s past and geological time along with evolutional aspects of change.",
+    "Evaluate the use of energy by the population",
+    "Describe space and how it is divided into categories, with an emphasis on exploring our neighboring planets."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "At the conclusion of this course, the student should be able to:",
+   "objectives_fingerprint": "40bda7e0d2aee3b3063698fe1943fd3c"
+  },
+  {
+   "code": "HSSCI 188",
+   "title": "Earth Science 1",
+   "course_id": 11839,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11839?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ],
+   "status": 200,
+   "final_url": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11839?entityType=Course&reportId=267",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 3543,
+   "text_cut": false,
+   "html_chars": 650830,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "At the conclusion of this course, the student should be able to:",
+   "outcomes": [
+    "Describe the scientific method as applied in the earth sciences.",
+    "Explain the causes and effects of global climate change."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "7541fc7b0ff7983b15d129f33b7ec04c",
+   "objectives": [
+    "Explain the different types of sciences, such as earth science and biology",
+    "Describe rocks and minerals and discuss their effects on the earth",
+    "Discuss weather and soil, erosion and deposition, water systems, and landforms",
+    "Analyze air, weather, climate, ocean water, global warming, and air pollution risks"
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "At the conclusion of this course, the student should be able to:",
+   "objectives_fingerprint": "ceb5eddf2059101302aa4acee0285de6"
+  },
+  {
+   "code": "HSSOC 221",
+   "title": "Psychology",
+   "course_id": 12602,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12602?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ],
+   "status": 200,
+   "final_url": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12602?entityType=Course&reportId=267",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 4904,
+   "text_cut": false,
+   "html_chars": 655053,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "At the conclusion of this course, the student should be able to:",
+   "outcomes": [
+    "Evaluate contemporary and historical approaches to psychology and apply an approach to a real situation or hypothetical example.",
+    "Relate biological systems and processes to their own and others’ individual and social behaviors, personality and development."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "c034f75c7a60388135d37a7651e2837c",
+   "objectives": [
+    "Compare major psychological perspectives",
+    "Identify links between biological and psychological systems, including the effects of biology on sensation and perception, consciousness and sleep, learning and cognition, and memory",
+    "Describe psychological development over an individual’s lifespan, emotions and personality, including historical theories of personality",
+    "Relate social context, the presence of other individuals and groups, to the psychology of the individual",
+    "Recognize the effects of stress, and the definitions, symptoms and treatment of psychological disorders"
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "At the conclusion of this course, the student should be able to:",
+   "objectives_fingerprint": "0e7be4deb1d0099160fbe9ca1a0dad06"
+  },
+  {
+   "code": "HSSOC 224",
+   "title": "World Geography 1A",
+   "course_id": 11775,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11775?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ],
+   "status": 200,
+   "final_url": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11775?entityType=Course&reportId=267",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 3702,
+   "text_cut": false,
+   "html_chars": 652838,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "At the conclusion of this course, the student should be able to:",
+   "outcomes": [
+    "Read and interpret information on different types of maps.",
+    "Locate and describe a physical region in North America, South America, or Europe."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "6aa8286b84790fc16a5f416eb055b7e8",
+   "objectives": [
+    "Describe the major cultural regions of North America, Latin America, Europe, and Russia",
+    "Discuss the major physical regions of North America, Latin America, Europe, and Russia"
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "At the conclusion of this course, the student should be able to:",
+   "objectives_fingerprint": "5543d7b5c33f67bbb15460379b0e5d0b"
+  },
+  {
+   "code": "HSSOC 225",
+   "title": "World Geography 1B",
+   "course_id": 11776,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11776?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ],
+   "status": 200,
+   "final_url": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11776?entityType=Course&reportId=267",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 3894,
+   "text_cut": false,
+   "html_chars": 652132,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "At the conclusion of this course, the student should be able to:",
+   "outcomes": [
+    "Locate and describe a physical region in the Middle East, Africa, or Asia.",
+    "Distinguish a cultural difference in Africa, the Middle East, and Asia."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "9c673598cd8c7157ec6fe42355fb9cf9",
+   "objectives": [
+    "Describe the major cultural regions of North Africa, Africa South of the Sahara, East Asia, South Asia, Southeast Asia, Australia, Oceania, and Antarctica",
+    "Discuss the major physical regions of North Africa, Africa South of the Sahara, East Asia, South Asia, Southeast Asia, Australia, Oceania, and Antarctica"
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "At the conclusion of this course, the student should be able to:",
+   "objectives_fingerprint": "0ee61c8ce23cd58b1eebd9959778ea10"
+  },
+  {
+   "code": "HSSOC 228",
+   "title": "World History",
+   "course_id": 11827,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11827?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ],
+   "status": 200,
+   "final_url": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11827?entityType=Course&reportId=267",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 3834,
+   "text_cut": false,
+   "html_chars": 652516,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "At the conclusion of this course, the student should be able to:",
+   "outcomes": [
+    "Explain how societies change over time.",
+    "Identify at least two major historical events in world history and explain their impact in the modern world."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "87ce0f0f78099cf2ff7e2bb090cffed1",
+   "objectives": [
+    "Trace and analyze the development of civilization in the world",
+    "Describe the development of different types of governments",
+    "Discuss global exploration",
+    "Explore the conflicts between nations to the present day",
+    "Explain cultural characteristics of societies over time, including the role of women, religion, art, and literature"
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "At the conclusion of this course, the student should be able to:",
+   "objectives_fingerprint": "9f806a229bc3461ac7c0857bd2908475"
+  },
+  {
+   "code": "HSSOC 231",
+   "title": "Modern World History 1",
+   "course_id": 11446,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11446?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ],
+   "status": 200,
+   "final_url": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11446?entityType=Course&reportId=267",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 3965,
+   "text_cut": false,
+   "html_chars": 653927,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "At the conclusion of this course, the student should be able to:",
+   "outcomes": [
+    "Distinguish one event that shaped the modern world from 1750 to 1918.",
+    "Examine one impact of World War 1."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "bff6e7495dac71353c534d08eb811db3",
+   "objectives": [
+    "Discuss the rise of democratic ideas",
+    "Distinguish one impact of the industrial revolution"
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "At the conclusion of this course, the student should be able to:",
+   "objectives_fingerprint": "ed3c2b04f01805249470068ef2dee0c3"
+  },
+  {
+   "code": "HSSOC 232",
+   "title": "Modern World History 2",
+   "course_id": 11447,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11447?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ],
+   "status": 200,
+   "final_url": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11447?entityType=Course&reportId=267",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 3986,
+   "text_cut": false,
+   "html_chars": 653770,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "At the conclusion of this course, the student should be able to:",
+   "outcomes": [
+    "Distinguish one event that shaped the modern world from 1918 through the present.",
+    "List one long-term impact of World War 2."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "399367be48e56885dd3779f8e9eba62e",
+   "objectives": [
+    "Distinguish several current world issues and relate them to their historical, geographic, political, economic, and cultural contexts.",
+    "Discuss international relations from a variety of perspectives."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "At the conclusion of this course, the student should be able to:",
+   "objectives_fingerprint": "5365a53f343828bf59f5345b5d5b6ab7"
+  },
+  {
+   "code": "LRN 095",
+   "title": "Supervised Tutoring",
+   "course_id": 11465,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11465?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ],
+   "status": 200,
+   "final_url": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11465?entityType=Course&reportId=267",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 3133,
+   "text_cut": false,
+   "html_chars": 649063,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "paragraph",
+   "heading": "Student Learning Outcomes",
+   "lead": "At the conclusion of this course, the student should be able to:",
+   "outcomes": [
+    "Apply subject-matter course content such as computation for real-life applications."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "a18f48c5928bb62fce32b8bf80ba5645",
+   "objectives": [
+    "Expand student learning in different subject areas so they can become more skilled readers, note-takers, and strategic learners"
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "At the conclusion of this course, the student should be able to:",
+   "objectives_fingerprint": "7ece6b202f611e24457954ab9ffb1345"
+  },
+  {
+   "code": "LRN 165",
+   "title": "College Algebra Prep",
+   "course_id": 13580,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13580?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ],
+   "status": 200,
+   "final_url": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13580?entityType=Course&reportId=267",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 5448,
+   "text_cut": false,
+   "html_chars": 654791,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "At the conclusion of this course, the student should be able to:",
+   "outcomes": [
+    "Investigate and understand real-world applications of mathematical concepts and using appropriate mathematical tools and techniques to find the solution.",
+    "Manipulate and analyze linear, quadratic, polynomial, rational, logarithmic, and exponential functions both graphically and algebraically and solve equations associated with each type of function."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "f4fb3d877eb5b42c74715377e8bfe09d",
+   "objectives": [
+    "Utilize function notation",
+    "Solve systems of linear equations in two variables",
+    "Graph linear equations in two variables",
+    "Solve quadratic equations by multiple methods, including zero product property, square-root property, completing the square, or quadratic formula",
+    "Apply the properties of rational exponents and radicals",
+    "Add, subtract, multiply and divide rational expressions as well as solve equations containing rational expressions",
+    "Factor algebraic expressions",
+    "Solve first-degree equations and inequalities",
+    "Graph linear equations and find the equation of a line",
+    "Add, subtract and multiply polynomials",
+    "Simplify expressions with integer exponents"
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "At the conclusion of this course, the student should be able to:",
+   "objectives_fingerprint": "6ab741df9bcaacd1b99013494a1ab7fc"
+  },
+  {
+   "code": "SLPA 118",
+   "title": "Introduction to Speech-Language Pathology Assisting        ",
+   "course_id": 13904,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13904?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ],
+   "status": 200,
+   "final_url": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13904?entityType=Course&reportId=267",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 7872,
+   "text_cut": false,
+   "html_chars": 657237,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "At the conclusion of this course, the student should be able to:",
+   "outcomes": [
+    "Accurately describe tasks within and outside the scope of practice of a speech language pathology assistant.",
+    "Compare and contrast specific laws and policies regulating the field of Speech-Language Pathology Assisting and ASHA Scope of Practice and identify where to access information for future use."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "cd1b5376ba09cc2189ea0a468163cb14",
+   "objectives": [
+    "Identify the specific qualifications that are required to practice as a speech language pathology assistant in the state of California.",
+    "Identify the basic characteristics and traits needed by the speech-language pathology assistant to best assist individuals in overcoming a communication disorder.",
+    "Identify the various types of settings in which a speech language pathology assistant may work.",
+    "Identify and discuss the psychological implications for someone who has a communication disorder.",
+    "Define specific terminology related to the profession of speech-language pathology, such as: therapy, assessment, different types of communication disorders.",
+    "Identify the duties within and outside the current scope of practice of a speech language pathology assistant.",
+    "Identify and differentiate the duties of a licensed speech language pathology assistant compared to a licensed speech language pathologist.",
+    "Analyze the current legal and professional requirements in the field of speech-language pathology as it pertains to the certification and training of speech-language pathology assistants in the state of California."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "At the conclusion of this course, the student should be able to:",
+   "objectives_fingerprint": "64c7fdb775aa0dc445cc7ceacd29ff26"
+  },
+  {
+   "code": "SLPA 119",
+   "title": "Speech-Language and Hearing Development Across the Life Span",
+   "course_id": 14003,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/14003?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ],
+   "status": 200,
+   "final_url": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/14003?entityType=Course&reportId=267",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 8512,
+   "text_cut": false,
+   "html_chars": 657780,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "At the conclusion of this course, the student should be able to:",
+   "outcomes": [
+    "Accurately analyze a language sample for accurate Mean Length of Utterance (MLU) and Type Toke Ration (TTR).",
+    "Accurately identify the basic principles of human speech, language, and hearing development.",
+    "Accurately identify the social, biological, perceptual, and cognitive bases of speech, language and hearing development."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "58a9fe08a4c29e4387389b3c40fcbc4f",
+   "objectives": [
+    "Students will be able to provide a comprehensive definition of the basic terms of speech, language and communication.",
+    "Students will be able to identify and comprehensively define the major components of language.",
+    "Students will be able to discuss the established theories regarding language development.",
+    "Students will be able to differentiate between typical and delayed development.",
+    "Students will be able to describe the major structures and functions involved in the four processes of speech sound production, the human nervous system, and of the ear.",
+    "Students will be able to accurately describe milestones of pediatric speech, language, and hearing development.",
+    "Students will be able to discuss the cultural, socioeconomic and gender differences as related to the field of speech-language pathology.",
+    "Students will be able to describe clinical management strategies for a variety of pediatric speech, language, swallowing and hearing disorders."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "At the conclusion of this course, the student should be able to:",
+   "objectives_fingerprint": "298eb84be2b28c793d4cdcee27116459"
+  },
+  {
+   "code": "SLPA 120",
+   "title": "Speech-Language Pathology Clinical Management and Procedures",
+   "course_id": 14036,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/14036?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ],
+   "status": 200,
+   "final_url": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/14036?entityType=Course&reportId=267",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 10379,
+   "text_cut": false,
+   "html_chars": 662962,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "At the conclusion of this course, the student should be able to:",
+   "outcomes": [
+    "Accurately describe professional limitations within the ethical/legal boundaries of training and job responsibilities of being an SLPA.",
+    "Identify and describe the critical competenices as related to the job responsibilities of being an SLPA.",
+    "Write a SOAP note in an objective, organized and grammatically correct technical writing style as used in the field of speech-language pathology."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "c43cac0e18c4e5570176170c7bcb04c8",
+   "objectives": [
+    "Identify and describe an SLPA's professional relationship with the speech-language pathologist and other members of the therapy team.",
+    "Identify and describe professional responsibilities, ethical/legal boundaries, client confidentiality and privacy protection of clients, self and others.",
+    "Describe professional etiquette.",
+    "Identify appropriate circumstances to direct patient/client, family and professionals to SLP supervisor regarding testing, treatment and referral.",
+    "Discuss appropriate language when interacting with patients/clients/students and effective engagement in dealing with differing attitudes and behavior.",
+    "Describe accurate methods of data collection as related to the profession of speech language pathology assisting.",
+    "Describe ways to maintain a safe therapeutic environment that adhere to universal precautions and meets current health standards.",
+    "Describe variations in service delivery when working with culturally and linguistically diverse populations with communication disorders.",
+    "Practice in use of technical writing when documenting client/patient performance."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "At the conclusion of this course, the student should be able to:",
+   "objectives_fingerprint": "ca7ae122ed5c02d1cf8b810d356bed5d"
+  },
+  {
+   "code": "SLPA 150",
+   "title": "Observation of Speech-Language Pathology Clinical Practices",
+   "course_id": 11420,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11420?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ],
+   "status": 200,
+   "final_url": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11420?entityType=Course&reportId=267",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 6818,
+   "text_cut": false,
+   "html_chars": 653779,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "paragraph",
+   "heading": "Student Learning Outcomes",
+   "lead": "At the conclusion of this course, the student should be able to:",
+   "outcomes": [
+    "Write a comprehensive description of a therapy session that includes identification of materials, description of child behaviors, and the students own personal reflection of the experience using technical writing style, including correct rules for grammar, punctuation and spelling."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "c1ffae78e6fd806b688d35a9f1a2301a",
+   "objectives": [
+    "develop further understanding of the knowledge and skills required to serve as a speech language pathology assistant",
+    "become familiar with practices and procedures used in the field of speech language pathology through direct observations of a licensed and/or credentialed speech language pathologist in both educational and clinical/medical settings",
+    "3.  identify clinical applications of therapeutic procedures and assessments through directed observations of either children and adults who demonstrate a variety of speech, language, hearing  disorders",
+    "recognize and identify treatment protocols used by speech language pathologists in the field",
+    "identify a variety of materials that can be used during treatment sessions",
+    "objectively describe client behaviors  based on direct observation of treatment sessions using correct rules for grammar, punctuation and spelling",
+    "describe the methods of assessment or type of therapy demonstrated for a clinical session",
+    "identify the objective of a therapy session following direct observation",
+    "participate effectively as an observer and demonstrate appropriate interaction with the speech-language pathologist and individuals who demonstrate a communication disorder"
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "At the conclusion of this course, the student should be able to:",
+   "objectives_fingerprint": "ab0ab4c3c9a8e69431ea1cc2f4d48437"
+  },
+  {
+   "code": "SLPA 180",
+   "title": "Speech-Language Pathology Screening Processes and Intervention Procedures",
+   "course_id": 14041,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/14041?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ],
+   "status": 200,
+   "final_url": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/14041?entityType=Course&reportId=267",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 18489,
+   "text_cut": false,
+   "html_chars": 675418,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "At the conclusion of this course, the student should be able to:",
+   "outcomes": [
+    "Determine appropriate materials to use for therapy session, given clients age, disability and goal.",
+    "Create a comprehensive lesson plan, given client age, disability and goal."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "35a60ee346b3f89e02e9a9eb4baa7e0a",
+   "objectives": [
+    "Demonstrate understanding of augmentative and alternative communication technology for clients with communication disorders.",
+    "Demonstrate understanding of various approaches for effective intervention.",
+    "Demonstrate understanding of behavior modification techniques.",
+    "Effectively prepare and present therapy materials for mock therapy sessions.",
+    "Research print materials and technology to create treatment activities for clients with communication disorders.",
+    "Accurately calculate chronological age, raw score totals, standard scores and percentages.",
+    "Analyze the roles of the speech-language pathologist and the speech-language pathology assistant in the development and implementation of treatment procedures.",
+    "Demonstrate understanding of the basic training protocol for treatment procedures.",
+    "Differentiate between correct and incorrect responses and document responses on screening protocol accurately.",
+    "Appropriately administer and score a variety of screening tools."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "At the conclusion of this course, the student should be able to:",
+   "objectives_fingerprint": "33c13150639662fe663a38beff3aa8e1"
+  },
+  {
+   "code": "SLPA 190",
+   "title": "Speech-Language Pathology Assistant Clinical Fieldwork I",
+   "course_id": 14082,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/14082?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ],
+   "status": 200,
+   "final_url": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/14082?entityType=Course&reportId=267",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 10762,
+   "text_cut": false,
+   "html_chars": 659573,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "At the conclusion of this course, the student should be able to:",
+   "outcomes": [
+    "Demonstrate beginning clinical skills by performing as a speech language pathology assistant following documented treatment plans created by the speech-language pathologist, accurately preparing materials, and competently assisting a speech language pathologist in service delivery as evaluated by established competency evaluation with a minimum score of 70% and no skill below the rating of 2.",
+    "Demonstrate beginning clinical skills by accurately documenting client performance and recording session data as evaluated by an established competency evaluation with a minimum score of 70% and no skill below the rating of 2.",
+    "Demonstrate beginning clinical skills by demonstrating appropriate written and oral communication, professional skills, ethical behaviors and health and safety precautions appropriate for the specific workplace as evaluated by an established competency evaluation with a minimum score of 70% and no skill below the rating of 2."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "b39b37eb6d071cab83eac32db854d730",
+   "objectives": [
+    "Demonstrate beginning skills by performing as a speech-language pathology assistant by following documented treatment plans, assisting a speech-language pathologist in service delivery, beginning documentation of client performance, and appropriate selection and preparation of clinical materials for clinical session.",
+    "Demonstrate appropriate professional conduct by the use of appropriate forms of polite and professional communication with clients, staff, and family members during fieldwork placement.",
+    "Demonstrate appropriate written and oral communication and interpersonal skills as related to the field of speech-language pathology including telephone, face-to-face interactions and email correspondence.",
+    "Demonstrate appropriate health and safety precautions and implement appropriate infection control procedures and universal precautions consistent with the training agency's standards and guidelines.",
+    "Demonstrate client confidentiality when performing the duties of a speech-language pathology assistant.",
+    "Demonstrate understanding of ethical decision-making in accordance with the current ASHA Code of Ethics and ASHA Assistants Code of Conduct."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "At the conclusion of this course, the student should be able to:",
+   "objectives_fingerprint": "fa8342f0f93c565395f8598c5f7673a4"
+  },
+  {
+   "code": "SLPA 200",
+   "title": "Adult and Geriatric Communication Disorders",
+   "course_id": 14085,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/14085?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ],
+   "status": 200,
+   "final_url": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/14085?entityType=Course&reportId=267",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 12494,
+   "text_cut": false,
+   "html_chars": 667379,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "At the conclusion of this course, the student should be able to:",
+   "outcomes": [
+    "Identify normal and abnormal language and cognition pertaining to adult communication disorders.",
+    "Describe the etiologies and basic characteristics of neurogenic language and cognitive-communication disorders found in the adult population.",
+    "Describe appropriate clinical management strategies that would be used for clients with Aphasia, Motor Speech Disorders, and Traumatic Brain Injury."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "204d29eb494f8f4c31533cc025884672",
+   "objectives": [
+    "Place the contributions of Broca and Wernicke in historical context.",
+    "Describe the anatomical and physiological basis of adult speech, language, and hearing disorders.",
+    "Describe the anatomic differences between the right and left hemisphere of the brain.",
+    "Distinguish cranial nerves and their function.",
+    "Describe the central and peripheral nervous system as it relates to communicative disorders.",
+    "Define common communicative disorders found in adults and describe their prevalence and incidence.",
+    "Describe the various etiologies that can lead to Aphasia, Dysarthria, and Traumatic Brain Injury.",
+    "Describe the general communication patterns found in patients with Aphasia, Dysarthria, and Traumatic Brain Injury.",
+    "Describe procedures designated to manage the communication and behavioral deficits of adult patients with disorders such as Aphasia, Dementia, and Traumatic Brain Injury.",
+    "Give an overview of clinical management strategies to be used with variety of adult communicative disorders (Aphasia, Dementia, Dysarthria, TBI).",
+    "Describe the bedside screening of clients with right hemisphere syndrome.",
+    "Describe the needs and varieties of augmentative and alternative communication strategies for patients with adult communicative disorders."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "At the conclusion of this course, the student should be able to:",
+   "objectives_fingerprint": "b175fe7a08ef38386a7b08a623cf685d"
+  },
+  {
+   "code": "SLPA 250",
+   "title": "Speech-Language Pathology Assistant Clinical Fieldwork II",
+   "course_id": 11458,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11458?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ],
+   "status": 200,
+   "final_url": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11458?entityType=Course&reportId=267",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 7986,
+   "text_cut": false,
+   "html_chars": 655108,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "paragraph",
+   "heading": "Student Learning Outcomes",
+   "lead": "At the conclusion of this course, the student should be able to:",
+   "outcomes": [
+    "Demonstrate advanced skills performing as a speech language pathology assistant by following documented treatment plans, assisting a speech language pathologist in service delivery, accurately documenting client performance, accurately recording data and preparing materials, demonstrating appropriate written and oral communication, interpersonal skills, and demonstrating consistent ethical behaviors and health and safety precautions as evaluated by established competency evaluation with minimum score of 70% and no skill below a level 3."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "657618aed3bf70806489da909a84a995",
+   "objectives": [
+    "Accurately follow treatment protocol at an intermediate-advanced skills level",
+    "Identify patient/client disorder and needs",
+    "Identify correct versus incorrect responses during therapy session at an intermediate-advanced skill level",
+    "Provide accurate feedback to the client based on the correctness of the client's response consistent with the treatment protocol requiring minimal assistance from supervising speech-language pathologist",
+    "Verbally report and provide appropriate and accurate documentation of assigned activities",
+    "Consistently provide appropriate stimuli to elicit target behaviors",
+    "Provide verbal instructions that are clear, concise and appropriate to the client's developmental age, level of understanding, language use, and communication style with minimal cueing from supervising speech-language pathologist",
+    "Maintain on-task or redirect off-task behavior of clients in individual or group treatment consistent with the client's developmental age, communication style, and disorder with minimal assistance from supervising speech-language pathologist",
+    "Provide appropriate behavioral reinforcement consistent with the client's developmental age, culture and communication disorder minimal assistance from supervising speech-language pathologist",
+    "Implement treatment goals and objectives in the sequence specified in the treatment protocol minimal assistance from supervising speech-language pathologist",
+    "Prepare treatment materials according to treatment protocol and appropriateness based on client's age and culture requiring minimal assistance from supervising speech-language pathologist",
+    "Demonstrate appropriate time management by independently beginning and ending the treatment sessions on time"
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "At the conclusion of this course, the student should be able to:",
+   "objectives_fingerprint": "c2ccbcb801fc5edbcd4aae2c42c118de"
+  },
+  {
+   "code": "VBUS 559",
+   "title": "Business Practices in Family Child Care",
+   "course_id": 13709,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13709?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ],
+   "status": 200,
+   "final_url": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13709?entityType=Course&reportId=267",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 4830,
+   "text_cut": false,
+   "html_chars": 652159,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "At the conclusion of this course, the student should be able to:",
+   "outcomes": [
+    "Identify one resource they can access that will benefit or help their childcare business.",
+    "Create one piece of marketing material (e.g., business card, logo, flyer, website, etc.) for their childcare business.",
+    "Apply the licensing and other regulations' knowledge, and required skills (i.e., problem solving, math/financial, technology, marketing, etc.) to succeed in a family child care business."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "31e0d66f54326038c7268a0f721cae9a",
+   "objectives": [
+    "Effectively and analytically read materials that are relevant to a family child care business, including licensing regulations and taxation.",
+    "Develop effectively written marketing materials for their businesses.",
+    "Implement a logical process in solving problems related to the success of a family child care business.",
+    "Apply logical mathematical reasoning to the budgeting and accounting required in a family child care business.",
+    "Access resources and supports in the community and on the Internet to help assure success in their businesses."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "At the conclusion of this course, the student should be able to:",
+   "objectives_fingerprint": "33308cffd64081887f7c74e623726797"
+  }
+ ]
+}

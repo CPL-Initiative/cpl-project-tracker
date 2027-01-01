@@ -1,0 +1,709 @@
+{
+ "_about": "College of Alameda: 27 courses on Active programs that hold no SLOs, whose public outline no read had opened, each at the address the host's own list gives it (S881).",
+ "url": "https://lan.curriqunet.com/",
+ "client": null,
+ "report_title": "^Outcome Outline$",
+ "report_ids": null,
+ "status_keep": "Active",
+ "decimal_codes": true,
+ "host": "lan",
+ "source": [
+  "kb/course_outline_index/index_52238075606.json"
+ ],
+ "index": {
+  "ADAM 002": [
+   {
+    "course_id": 22439,
+    "title": "Apparel Textiles",
+    "proposal_type": "COA Course Changes in Catalog Info",
+    "reports": [
+     "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/22439?entityType=Course&reportId=416"
+    ]
+   }
+  ],
+  "ADAM 011": [
+   {
+    "course_id": 22436,
+    "title": "Apparel Design and Sketching I",
+    "proposal_type": "COA Course Changes in Catalog Info",
+    "reports": [
+     "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/22436?entityType=Course&reportId=416"
+    ]
+   }
+  ],
+  "ADAM 012": [
+   {
+    "course_id": 22437,
+    "title": "Apparel Design and Sketching II",
+    "proposal_type": "COA Course Changes in Catalog Info",
+    "reports": [
+     "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/22437?entityType=Course&reportId=416"
+    ]
+   }
+  ],
+  "ADAM 021": [
+   {
+    "course_id": 22255,
+    "title": "Pattern Drafting I",
+    "proposal_type": "COA Course Changes in Catalog Info",
+    "reports": [
+     "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/22255?entityType=Course&reportId=416"
+    ]
+   }
+  ],
+  "ADAM 022": [
+   {
+    "course_id": 22433,
+    "title": "Pattern Drafting II",
+    "proposal_type": "COA Course Changes in Catalog Info",
+    "reports": [
+     "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/22433?entityType=Course&reportId=416"
+    ]
+   }
+  ],
+  "ADAM 024": [
+   {
+    "course_id": 22431,
+    "title": "Pattern Draping I",
+    "proposal_type": "COA Course Changes in Catalog Info",
+    "reports": [
+     "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/22431?entityType=Course&reportId=416"
+    ]
+   }
+  ],
+  "ADAM 025": [
+   {
+    "course_id": 22432,
+    "title": "Pattern Draping II",
+    "proposal_type": "COA Course Changes in Catalog Info",
+    "reports": [
+     "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/22432?entityType=Course&reportId=416"
+    ]
+   }
+  ],
+  "ADAM 031": [
+   {
+    "course_id": 22434,
+    "title": "Apparel Construction I",
+    "proposal_type": "COA Course Changes in Catalog Info",
+    "reports": [
+     "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/22434?entityType=Course&reportId=416"
+    ]
+   }
+  ],
+  "ADAM 032": [
+   {
+    "course_id": 22435,
+    "title": "Apparel Construction II",
+    "proposal_type": "COA Course Changes in Catalog Info",
+    "reports": [
+     "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/22435?entityType=Course&reportId=416"
+    ]
+   }
+  ],
+  "ADAM 114": [
+   {
+    "course_id": 22443,
+    "title": "Advanced Design and Line Development I",
+    "proposal_type": "COA Course Changes in Catalog Info",
+    "reports": [
+     "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/22443?entityType=Course&reportId=416"
+    ]
+   }
+  ],
+  "ADAM 115": [
+   {
+    "course_id": 22444,
+    "title": "Advanced Design and Line Development II",
+    "proposal_type": "COA Course Changes in Catalog Info",
+    "reports": [
+     "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/22444?entityType=Course&reportId=416"
+    ]
+   }
+  ],
+  "ADAM 116": [
+   {
+    "course_id": 22256,
+    "title": "Production Pattern and Size Grading I",
+    "proposal_type": "COA Course Changes in Catalog Info",
+    "reports": [
+     "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/22256?entityType=Course&reportId=416"
+    ]
+   }
+  ],
+  "ADAM 117": [
+   {
+    "course_id": 22440,
+    "title": "Production Pattern and Size Grading II",
+    "proposal_type": "COA Course Changes in Catalog Info",
+    "reports": [
+     "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/22440?entityType=Course&reportId=416"
+    ]
+   }
+  ],
+  "ADAM 129": [
+   {
+    "course_id": 22441,
+    "title": "Portfolio Development I",
+    "proposal_type": "COA Course Changes in Catalog Info",
+    "reports": [
+     "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/22441?entityType=Course&reportId=416"
+    ]
+   }
+  ],
+  "ADAM 130": [
+   {
+    "course_id": 22442,
+    "title": "Portfolio Development II",
+    "proposal_type": "COA Course Changes in Catalog Info",
+    "reports": [
+     "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/22442?entityType=Course&reportId=416"
+    ]
+   }
+  ],
+  "CIS 004": [
+   {
+    "course_id": 8695,
+    "title": "Introduction to Geographical Information Systems",
+    "proposal_type": "COA New Course",
+    "reports": [
+     "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8695?entityType=Course&reportId=416"
+    ]
+   }
+  ],
+  "CIS 005": [
+   {
+    "course_id": 16373,
+    "title": "Introduction to Computer Science",
+    "proposal_type": "COA Course Changes in Catalog Info",
+    "reports": [
+     "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/16373?entityType=Course&reportId=416"
+    ]
+   },
+   {
+    "course_id": 16476,
+    "title": "Introduction to Computer Science",
+    "proposal_type": "MC Course Modification",
+    "reports": [
+     "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/16476?entityType=Course&reportId=416"
+    ]
+   },
+   {
+    "course_id": 21675,
+    "title": "Introduction to Computer Science                        ",
+    "proposal_type": "Laney Course Updating",
+    "reports": [
+     "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/21675?entityType=Course&reportId=416"
+    ]
+   },
+   {
+    "course_id": 21974,
+    "title": "Introduction to Computer Science",
+    "proposal_type": "BCC Course - Update",
+    "reports": [
+     "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/21974?entityType=Course&reportId=416"
+    ]
+   }
+  ],
+  "CIS 006": [
+   {
+    "course_id": 21964,
+    "title": "Introduction to Computer Programming",
+    "proposal_type": "BCC Course - Update",
+    "reports": [
+     "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/21964?entityType=Course&reportId=416"
+    ]
+   },
+   {
+    "course_id": 21484,
+    "title": "Introduction to Computer Programming  ",
+    "proposal_type": "Laney Course Updating",
+    "reports": [
+     "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/21484?entityType=Course&reportId=416"
+    ]
+   },
+   {
+    "course_id": 13861,
+    "title": "Introduction to Computer Programming",
+    "proposal_type": "COA Course Changes only in Non-Catalog Info",
+    "reports": [
+     "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13861?entityType=Course&reportId=416"
+    ]
+   },
+   {
+    "course_id": 15429,
+    "title": "Introduction to Computer Programming",
+    "proposal_type": "MC Course Modification",
+    "reports": [
+     "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/15429?entityType=Course&reportId=416"
+    ]
+   }
+  ],
+  "ESOL 513": [
+   {
+    "course_id": 23493,
+    "title": "Reading and Writing 3",
+    "proposal_type": "BCC Course - Update",
+    "reports": [
+     "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/23493?entityType=Course&reportId=416"
+    ]
+   },
+   {
+    "course_id": 22354,
+    "title": "Reading and Writing 3",
+    "proposal_type": "Laney Course Updating",
+    "reports": [
+     "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/22354?entityType=Course&reportId=416"
+    ]
+   },
+   {
+    "course_id": 19206,
+    "title": "Reading and Writing 3",
+    "proposal_type": "MC Course Modification",
+    "reports": [
+     "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/19206?entityType=Course&reportId=416"
+    ]
+   },
+   {
+    "course_id": 19336,
+    "title": "Reading and Writing 3",
+    "proposal_type": "COA Course Changes in Catalog Info",
+    "reports": [
+     "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/19336?entityType=Course&reportId=416"
+    ]
+   }
+  ],
+  "ESOL 563": [
+   {
+    "course_id": 22335,
+    "title": "Listening and Speaking 3",
+    "proposal_type": "Laney Course Updating",
+    "reports": [
+     "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/22335?entityType=Course&reportId=416"
+    ]
+   },
+   {
+    "course_id": 19368,
+    "title": "Listening and Speaking 3",
+    "proposal_type": "COA Course Changes in Catalog Info",
+    "reports": [
+     "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/19368?entityType=Course&reportId=416"
+    ]
+   },
+   {
+    "course_id": 21929,
+    "title": "Listening and Speaking 3",
+    "proposal_type": "BCC Course - Update",
+    "reports": [
+     "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/21929?entityType=Course&reportId=416"
+    ]
+   }
+  ],
+  "ESOL 573": [
+   {
+    "course_id": 19421,
+    "title": "Grammar 3",
+    "proposal_type": "COA Course Changes in Catalog Info",
+    "reports": [
+     "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/19421?entityType=Course&reportId=416"
+    ]
+   },
+   {
+    "course_id": 22362,
+    "title": "Grammar 3",
+    "proposal_type": "Laney Course Updating",
+    "reports": [
+     "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/22362?entityType=Course&reportId=416"
+    ]
+   },
+   {
+    "course_id": 23485,
+    "title": "Grammar 3",
+    "proposal_type": "BCC Course - Update",
+    "reports": [
+     "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/23485?entityType=Course&reportId=416"
+    ]
+   }
+  ],
+  "M/LAT 002C": [
+   {
+    "course_id": 3565,
+    "title": "Latin-American Folklore",
+    "proposal_type": "COA New Course",
+    "reports": [
+     "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/3565?entityType=Course&reportId=416"
+    ]
+   }
+  ],
+  "MAKR 560A": [
+   {
+    "course_id": 19440,
+    "title": "Laser Cutter - Introduction and Safety",
+    "proposal_type": "COA New Course",
+    "reports": [
+     "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/19440?entityType=Course&reportId=416"
+    ]
+   }
+  ],
+  "MAKR 560B": [
+   {
+    "course_id": 19441,
+    "title": "Laser Cutter - Design and Testing",
+    "proposal_type": "COA New Course",
+    "reports": [
+     "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/19441?entityType=Course&reportId=416"
+    ]
+   }
+  ],
+  "MAKR 560C": [
+   {
+    "course_id": 19442,
+    "title": "Laser Cutter - Production",
+    "proposal_type": "COA New Course",
+    "reports": [
+     "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/19442?entityType=Course&reportId=416"
+    ]
+   }
+  ],
+  "MATH 001": [
+   {
+    "course_id": 22602,
+    "title": "Pre-Calculus",
+    "proposal_type": "Laney Course Updating",
+    "reports": [
+     "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/22602?entityType=Course&reportId=416"
+    ]
+   },
+   {
+    "course_id": 24072,
+    "title": "Pre-Calculus",
+    "proposal_type": "MC Course Modification",
+    "reports": [
+     "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/24072?entityType=Course&reportId=416"
+    ]
+   },
+   {
+    "course_id": 24109,
+    "title": "Pre-Calculus",
+    "proposal_type": "COA Course Changes in Catalog Info",
+    "reports": [
+     "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/24109?entityType=Course&reportId=416"
+    ]
+   },
+   {
+    "course_id": 24099,
+    "title": "Pre-Calculus ",
+    "proposal_type": "BCC Course - Update",
+    "reports": [
+     "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/24099?entityType=Course&reportId=416"
+    ]
+   }
+  ],
+  "MATH 002": [
+   {
+    "course_id": 15057,
+    "title": "Precalculus with Analytic Geometry",
+    "proposal_type": "BCC Course - Update",
+    "reports": [
+     "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/15057?entityType=Course&reportId=416"
+    ]
+   },
+   {
+    "course_id": 15123,
+    "title": "Precalculus with Analytic Geometry",
+    "proposal_type": "MC Course Modification",
+    "reports": [
+     "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/15123?entityType=Course&reportId=416"
+    ]
+   },
+   {
+    "course_id": 18661,
+    "title": "Precalculus with Analytic Geometry",
+    "proposal_type": "Laney Course Updating",
+    "reports": [
+     "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/18661?entityType=Course&reportId=416"
+    ]
+   },
+   {
+    "course_id": 13247,
+    "title": "Pre-Calculus with Analytic Geometry",
+    "proposal_type": "COA Course Changes in Catalog Info",
+    "reports": [
+     "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13247?entityType=Course&reportId=416"
+    ]
+   }
+  ]
+ },
+ "courses": [
+  {
+   "code": "ADAM 002",
+   "title": "Apparel Textiles",
+   "course_id": 22439,
+   "report": "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/22439?entityType=Course&reportId=416",
+   "named_by": [
+    "college_of_alameda"
+   ],
+   "row_college": "college_of_alameda"
+  },
+  {
+   "code": "ADAM 011",
+   "title": "Apparel Design and Sketching I",
+   "course_id": 22436,
+   "report": "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/22436?entityType=Course&reportId=416",
+   "named_by": [
+    "college_of_alameda"
+   ],
+   "row_college": "college_of_alameda"
+  },
+  {
+   "code": "ADAM 012",
+   "title": "Apparel Design and Sketching II",
+   "course_id": 22437,
+   "report": "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/22437?entityType=Course&reportId=416",
+   "named_by": [
+    "college_of_alameda"
+   ],
+   "row_college": "college_of_alameda"
+  },
+  {
+   "code": "ADAM 021",
+   "title": "Pattern Drafting I",
+   "course_id": 22255,
+   "report": "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/22255?entityType=Course&reportId=416",
+   "named_by": [
+    "college_of_alameda"
+   ],
+   "row_college": "college_of_alameda"
+  },
+  {
+   "code": "ADAM 022",
+   "title": "Pattern Drafting II",
+   "course_id": 22433,
+   "report": "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/22433?entityType=Course&reportId=416",
+   "named_by": [
+    "college_of_alameda"
+   ],
+   "row_college": "college_of_alameda"
+  },
+  {
+   "code": "ADAM 024",
+   "title": "Pattern Draping I",
+   "course_id": 22431,
+   "report": "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/22431?entityType=Course&reportId=416",
+   "named_by": [
+    "college_of_alameda"
+   ],
+   "row_college": "college_of_alameda"
+  },
+  {
+   "code": "ADAM 025",
+   "title": "Pattern Draping II",
+   "course_id": 22432,
+   "report": "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/22432?entityType=Course&reportId=416",
+   "named_by": [
+    "college_of_alameda"
+   ],
+   "row_college": "college_of_alameda"
+  },
+  {
+   "code": "ADAM 031",
+   "title": "Apparel Construction I",
+   "course_id": 22434,
+   "report": "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/22434?entityType=Course&reportId=416",
+   "named_by": [
+    "college_of_alameda"
+   ],
+   "row_college": "college_of_alameda"
+  },
+  {
+   "code": "ADAM 032",
+   "title": "Apparel Construction II",
+   "course_id": 22435,
+   "report": "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/22435?entityType=Course&reportId=416",
+   "named_by": [
+    "college_of_alameda"
+   ],
+   "row_college": "college_of_alameda"
+  },
+  {
+   "code": "ADAM 114",
+   "title": "Advanced Design and Line Development I",
+   "course_id": 22443,
+   "report": "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/22443?entityType=Course&reportId=416",
+   "named_by": [
+    "college_of_alameda"
+   ],
+   "row_college": "college_of_alameda"
+  },
+  {
+   "code": "ADAM 115",
+   "title": "Advanced Design and Line Development II",
+   "course_id": 22444,
+   "report": "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/22444?entityType=Course&reportId=416",
+   "named_by": [
+    "college_of_alameda"
+   ],
+   "row_college": "college_of_alameda"
+  },
+  {
+   "code": "ADAM 116",
+   "title": "Production Pattern and Size Grading I",
+   "course_id": 22256,
+   "report": "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/22256?entityType=Course&reportId=416",
+   "named_by": [
+    "college_of_alameda"
+   ],
+   "row_college": "college_of_alameda"
+  },
+  {
+   "code": "ADAM 117",
+   "title": "Production Pattern and Size Grading II",
+   "course_id": 22440,
+   "report": "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/22440?entityType=Course&reportId=416",
+   "named_by": [
+    "college_of_alameda"
+   ],
+   "row_college": "college_of_alameda"
+  },
+  {
+   "code": "ADAM 129",
+   "title": "Portfolio Development I",
+   "course_id": 22441,
+   "report": "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/22441?entityType=Course&reportId=416",
+   "named_by": [
+    "college_of_alameda"
+   ],
+   "row_college": "college_of_alameda"
+  },
+  {
+   "code": "ADAM 130",
+   "title": "Portfolio Development II",
+   "course_id": 22442,
+   "report": "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/22442?entityType=Course&reportId=416",
+   "named_by": [
+    "college_of_alameda"
+   ],
+   "row_college": "college_of_alameda"
+  },
+  {
+   "code": "CIS 004",
+   "title": "Introduction to Geographical Information Systems",
+   "course_id": 8695,
+   "report": "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8695?entityType=Course&reportId=416",
+   "named_by": [
+    "college_of_alameda"
+   ],
+   "row_college": "college_of_alameda"
+  },
+  {
+   "code": "CIS 005",
+   "title": "Introduction to Computer Science",
+   "course_id": 16373,
+   "report": "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/16373?entityType=Course&reportId=416",
+   "named_by": [
+    "college_of_alameda"
+   ],
+   "row_college": "college_of_alameda"
+  },
+  {
+   "code": "CIS 006",
+   "title": "Introduction to Computer Programming",
+   "course_id": 13861,
+   "report": "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13861?entityType=Course&reportId=416",
+   "named_by": [
+    "college_of_alameda"
+   ],
+   "row_college": "college_of_alameda"
+  },
+  {
+   "code": "ESOL 513",
+   "title": "Reading and Writing 3",
+   "course_id": 19336,
+   "report": "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/19336?entityType=Course&reportId=416",
+   "named_by": [
+    "college_of_alameda"
+   ],
+   "row_college": "college_of_alameda"
+  },
+  {
+   "code": "ESOL 563",
+   "title": "Listening and Speaking 3",
+   "course_id": 19368,
+   "report": "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/19368?entityType=Course&reportId=416",
+   "named_by": [
+    "college_of_alameda"
+   ],
+   "row_college": "college_of_alameda"
+  },
+  {
+   "code": "ESOL 573",
+   "title": "Grammar 3",
+   "course_id": 19421,
+   "report": "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/19421?entityType=Course&reportId=416",
+   "named_by": [
+    "college_of_alameda"
+   ],
+   "row_college": "college_of_alameda"
+  },
+  {
+   "code": "M/LAT 002C",
+   "title": "Latin-American Folklore",
+   "course_id": 3565,
+   "report": "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/3565?entityType=Course&reportId=416",
+   "named_by": [
+    "college_of_alameda"
+   ],
+   "row_college": "college_of_alameda"
+  },
+  {
+   "code": "MAKR 560A",
+   "title": "Laser Cutter - Introduction and Safety",
+   "course_id": 19440,
+   "report": "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/19440?entityType=Course&reportId=416",
+   "named_by": [
+    "college_of_alameda"
+   ],
+   "row_college": "college_of_alameda"
+  },
+  {
+   "code": "MAKR 560B",
+   "title": "Laser Cutter - Design and Testing",
+   "course_id": 19441,
+   "report": "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/19441?entityType=Course&reportId=416",
+   "named_by": [
+    "college_of_alameda"
+   ],
+   "row_college": "college_of_alameda"
+  },
+  {
+   "code": "MAKR 560C",
+   "title": "Laser Cutter - Production",
+   "course_id": 19442,
+   "report": "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/19442?entityType=Course&reportId=416",
+   "named_by": [
+    "college_of_alameda"
+   ],
+   "row_college": "college_of_alameda"
+  },
+  {
+   "code": "MATH 001",
+   "title": "Pre-Calculus",
+   "course_id": 24109,
+   "report": "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/24109?entityType=Course&reportId=416",
+   "named_by": [
+    "college_of_alameda"
+   ],
+   "row_college": "college_of_alameda"
+  },
+  {
+   "code": "MATH 002",
+   "title": "Pre-Calculus with Analytic Geometry",
+   "course_id": 13247,
+   "report": "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13247?entityType=Course&reportId=416",
+   "named_by": [
+    "college_of_alameda"
+   ],
+   "row_college": "college_of_alameda"
+  }
+ ]
+}
