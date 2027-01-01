@@ -1,0 +1,73 @@
+{
+ "run": "53169692961",
+ "index": "kb/course_outline_index/index_rio_hondo_passed_over_s881.json",
+ "host": "https://riohondo.curriqunet.com/",
+ "system": "curriqunet",
+ "source_kind": "course_outline",
+ "slugs": "rio_hondo",
+ "part": 1,
+ "of": 1,
+ "wanted": 52,
+ "slice": 52,
+ "collects": [
+  "slo",
+  "objective"
+ ],
+ "objectives_printed": true,
+ "parser_fingerprint": "2629a09aeac9be1183829d0cea92009f",
+ "not_read": [],
+ "at": "2027-01-01T17:02:17Z",
+ "complete": false,
+ "summary": {
+  "read": 1,
+  "shapes": {
+   "none": 1
+  },
+  "status_not_200": 0,
+  "outcomes": 0
+ },
+ "rows": [
+  {
+   "code": "KINA 151",
+   "title": "Strength and Conditioning for Intercollegiate Athletics",
+   "course_id": 6758,
+   "report": "https://riohondo.curriqunet.com/Report/Course/GetReport/6758?reportId=358",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "status": 200,
+   "final_url": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6758?entityType=Course&reportId=358",
+   "access": "public",
+   "chars": 8088,
+   "text_cut": false,
+   "html_chars": 661930,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "none",
+   "heading": null,
+   "lead": null,
+   "outcomes": [],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": null,
+   "objectives": [
+    "Demonstrate safe free weight lifting techniques. Safety to include spotting the lifter.",
+    "Analyze sport specific needs for cardiovascular endurance and physical strength.",
+    "Demonstrate proper running techniques and training methods.",
+    "Evaluate the dietary needs of their specific sport.",
+    "Recognize importance of core body fitness.",
+    "Identify main muscular and skeletal structural groups in the body.",
+    "Identify target aerobic and anaerobic fitness levels for in-season and out of season.",
+    "Use technology to monitor, assess and evaluate efficiency of fitness activity.",
+    "Evaluate physical demands of the sport for in-season vs. out of season and incorporate recovery methods into training."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "The Student Will Be Able To:",
+   "objectives_fingerprint": "d908e19843a02f4d9bec12edb4957f21",
+   "section_heads": [
+    "COURSE DESCRIPTION",
+    "V. COURSE OBJECTIVES"
+   ]
+  }
+ ]
+}
