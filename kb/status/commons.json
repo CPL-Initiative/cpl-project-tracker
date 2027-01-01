@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2027-01-01T18:42:05Z",
+ "written_at": "2027-01-01T19:33:38Z",
  "rows": [
   {
    "key": "requirements",
@@ -526,7 +526,7 @@
    ],
    "machine": {
     "what": "the worklist build, last changed",
-    "at": "2027-01-01T10:22:16Z",
+    "at": "2027-01-01T10:22:47Z",
     "every_hours": null
    },
    "facts": {
@@ -735,9 +735,9 @@
    ],
    "pair": [
     {
-     "n": 153540,
+     "n": 157818,
      "of": null,
-     "words": "outcomes read from 102,313 courses at 104 colleges",
+     "words": "outcomes read from 103,550 courses at 104 colleges",
      "open": "#coci-lookup"
     }
    ],
@@ -745,8 +745,8 @@
     "read from the public outline"
    ],
    "facts": {
-    "outcomes": 153540,
-    "courses": 102313,
+    "outcomes": 157818,
+    "courses": 103550,
     "colleges": [
      "allan_hancock",
      "american_river",
@@ -853,11 +853,11 @@
      "woodland_community",
      "yuba"
     ],
-    "reads": 298
+    "reads": 307
    },
    "machine": {
     "what": "the last outline read",
-    "at": "2027-01-01T15:38:20Z",
+    "at": "2027-01-01T18:03:49Z",
     "every_hours": null
    },
    "sources": [
