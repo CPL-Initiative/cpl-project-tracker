@@ -1653,3 +1653,6 @@ The front page's code: `make`, `paintAsk`, `paintFigures`, `paintChecks`, `draw`
 - CHECKPOINT 18 BRIEFED: briefs/checkpoint18.md, worktree wt-adult, branch claude/checkpoint18-s881, PR text aen/pr_checkpoint18.md; a checkpoint-docs helper writes it, I open it.
 - 1:09 PM PT: #6192 merged 12:59; #6197's checks are done, it merges by itself. Live looks owed: #6192 (subject codes), #6193 (Butte's funding section), #6185 dark, #6191 a school's page.
 - 1:09 PM PT: #6197 merged (the corrected panel). Next small ones: post aen/ans6100.md on #6100; reopen Cañada's December 9 export request in kb/reference/rulings_waiting.json.
+- The answer on #6100 is posted.
+- 1:14 PM PT: #6196's checks are green; the SQL proof's own lines on GitHub read (see reply); it merges by itself.
+- 1:14 PM PT: #6196 MERGED (the 551 apply's tool; nothing moved). The SQL proof ran on GitHub and passed. Before the land: look at the eleven unlisted courses that travel along (ARCH M1009: 9; EDTC M1002: 2, under earlier rulings) and at Delta A IND 77M; the two parts not built (10 of 13 credit records, Modesto's 2 VETT homes). The land's order is in kb/course_subject_moves_out/2027-01-01/report.md: after the night build, before 06:17 UTC.
