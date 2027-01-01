@@ -4,6 +4,7 @@
 -- One row, and only while its title still reads as filed: a title a person has changed since then stops the whole file.
 -- Left as it is: the record's public summary, which a person wrote, and its version, address, listing and checks.
 -- declared-rows: public.cpl_library 1
+-- declared-rows: public.cpl_library_history 1
 -- RECEIPT: kb/migrations/2026-12-31_s881_adult_ed_library_title_receipt.json
 -- ROLLBACK: kb/migrations/2026-12-31_s881_adult_ed_library_title_rollback.sql
 
