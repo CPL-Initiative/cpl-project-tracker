@@ -150,20 +150,22 @@ HX = "Hx College"
 _listed = {HX: {"C1": ("PSYCH 7", "Abnormal Psychology"), "C2": ("SPAN 1", "Elementary Spanish I"), "C3": ("CIS 38", "Programming the Mobile Web"),
                 "C4": ("ENGL C1000", "Academic Reading and Writing"), "C5": ("ART 103", "Art History Ancient to Medieval"),
                 "C6": ("HUMAN 2", "Studies in Selected Cultures"), "C7": ("PSYCH 17", "Introduction to Counseling Theories"),
-                "C8": ("OLD 1", "A Closed Course"), "C9": ("ADED 731.1", "Skills"), "C10": ("SPAN 1H", "Honors Elementary Spanish I")},
+                "C8": ("ADAPT 333", "Adapted Deep Water Aerobics"), "C9": ("ADED 731.1", "Skills"), "C10": ("SPAN 1H", "Honors Elementary Spanish I"),
+                "C11": ("ADAPT 333", "Adapted Shallow Water Aerobics")},
            "Gavilan College": {"G1": ("BIOS 1", "Biology")}}
 _file = lambda rows: {c: {n: {CK.pointless(k): (k, t) for k, t in codes} for n, codes in by.items()} for c, by in rows.items()}  # noqa: E731
 _program = _file({HX: {"C2": [("SPAN1H", "Honors Elementary Spanish I")], "C5": [("ARTHC1100", "Survey of Art from Prehistory to the Medieval Era")],
-                       "C6": [("HUMAN008", "Great Women in the Humanities")], "C8": [("NEW1", "A Closed Course")], "C9": [("ADED7311", "Skills")]},
+                       "C6": [("HUMAN008", "Great Women in the Humanities")], "C8": [("ADAPT334", "Adapted Deep Water Aerobics")], "C9": [("ADED7311", "Skills")]},
                   "Gavilan College": {"G1": [("BIOL1", "Biology")]}})
 _mis = _file({HX: {"C1": [("PSYC 7", "Abnormal Psychology")], "C3": [("CIS-120", "Data"), ("CIS-123", "Tableau")], "C4": [("ENGL 1A", "Academic Reading and Writing")],
                    "C7": [("PSYC 17", "Intro to Counseling Theories")]}})
-_pairs, _left = RC.pairs_of(_listed, {HX: set(_listed[HX]) - {"C8"}, "Gavilan College": {"G1"}}, [(RC.PROGRAMS, _program), (RC.MIS, _mis)])
+_pairs, _left = RC.pairs_of(_listed, [(RC.PROGRAMS, _program), (RC.MIS, _mis)])
 check("⭐ one control number, two codes: a title written short and a common course number stand, and the newer file is asked first",
       [(p["old"], p["new"], p["file"]) for p in _pairs] == [("PSYCH 7", "PSYC 7", RC.MIS), ("ART 103", "ARTHC1100", RC.PROGRAMS), ("PSYCH 17", "PSYC 17", RC.MIS)], _pairs)
-check("⭐ GUARD: a code another course holds, a control number with several codes, a local number under a common one and a title "
-      "that differs are left with their reason; a closed course, a missing decimal point and Gavilan give nothing",
-      {(x["old"], x["why"].split(" ")[0]) for x in _left} == {("SPAN 1", "another"), ("CIS 38", "the"), ("ENGL C1000", "the"), ("HUMAN 2", "the")}
+check("⭐ GUARD: a code another course holds, a page code two courses share, a control number with several codes, a local number "
+      "under a common one and a title that differs are left with their reason; a missing decimal point and Gavilan give nothing",
+      {(x["old"], x["why"].split(" ")[0]) for x in _left} == {("SPAN 1", "another"), ("ADAPT 333", "the"), ("CIS 38", "the"), ("ENGL C1000", "the"), ("HUMAN 2", "the")}
+      and [x["why"] for x in _left if x["old"] == "ADAPT 333"] == ["the pages show the first code for another course too"]
       and {x["why"] for x in _left if x["old"] in ("CIS 38", "HUMAN 2")} == {"the file gives this control number 2 other codes", RC.TITLES_DIFFER}, _left)
 check("the titles: MIS cuts a title to fit, and another course's title is never one",
       RC.one_title("Introduction to Counseling Theories", "Intro to Counseling Theories") and RC.one_title("Stdnt Scss Hybrd Onl", "Student Success in Hybrid and Online Class")

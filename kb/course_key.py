@@ -288,9 +288,9 @@ def listed_as(path: str = "") -> dict:
 
 
 def one_control_number(path: str = "") -> dict:
-    """{college name: {other code's pointless key: [(the code the course list shows, (its title, the other title))]}}, from
+    """{college name: {other code's pointless key: [(the code our program pages show, (its title, the other title))]}}, from
     the State's own files (kb/_build_renamed_by_control_number.py): one control number, two codes. For the load alone. The
-    counts read no pair from here, so a course counts once its text is on file under the code the list shows."""
+    counts read no pair from here, so a course counts once its text is on file under the code the pages show."""
     with open(path or RENAMED_BY_CONTROL, encoding="utf-8") as f:
         rows = json.load(f)["rows"]
     out: dict[str, dict[str, list]] = {}
