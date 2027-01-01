@@ -76,6 +76,8 @@ try:
     os.symlink(os.path.join(ROOT, "kb", "status"), os.path.join(tmp, "kb", "status"))
     # The read queue the module asks takes a report's public mark from this file.
     os.symlink(os.path.join(ROOT, "kb", "public_outline_reports.py"), os.path.join(tmp, "kb", "public_outline_reports.py"))
+    # And whose outline a row of a shared list is from this one (S881).
+    os.symlink(os.path.join(ROOT, "kb", "outline_colleges.py"), os.path.join(tmp, "kb", "outline_colleges.py"))
     bad = copy.deepcopy(ROUTES)
     bad["groups"][1]["colleges"].append(copy.deepcopy(bad["groups"][0]["colleges"][0]))
     bad["groups"][1]["colleges"].append({"college": "Nowhere College", "source": "test", "on": "2026-11-29"})
