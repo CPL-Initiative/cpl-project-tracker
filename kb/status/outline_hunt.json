@@ -3,12 +3,12 @@
  "_rule": "M-IDs only, never C-ID or CCN; CTE by the TOP manual's asterisk; credit; at least 5 districts; fewer than two districts print enough outcome text; no shell titles. Ranked by districts reached per outline needed. Each course is a member in a district with no outcome text for its M-ID yet, at a college already read where one is, nearest the M-ID's title.",
  "_sources": {
   "members": "unified_courses_members.js generated 2026-12-31 07:33",
-  "compare": "kb/status/mid_outcomes_compare_2026-12-31.json.gz",
-  "compare_date": "2026-12-31",
+  "compare": "kb/status/mid_outcomes_compare_2027-01-01.json.gz",
+  "compare_date": "2027-01-01",
   "cte": "kb/coci_minted_courses.json"
  },
  "totals": {
-  "listed": 27,
+  "listed": 26,
   "mids": 23,
   "candidate_mids": 23,
   "skipped": {
@@ -135,6 +135,22 @@
   },
   {
    "rank": 8,
+   "college": "Gavilan College",
+   "college_read": true,
+   "code": "JFT 205",
+   "course_title": "Fire Continued Professional Training",
+   "units": 0.5,
+   "mid": "PUBS M1011",
+   "mid_title": "Fire Continued Professional Training",
+   "discipline": "Public Safety",
+   "districts": 6,
+   "members": 11,
+   "districts_with_text": 1,
+   "class_now": "Not enough text",
+   "why": "one more district's outline makes this M-ID comparable"
+  },
+  {
+   "rank": 9,
    "college": "Rio Hondo College",
    "college_read": true,
    "code": "RDIO 104",
@@ -150,7 +166,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 9,
+   "rank": 10,
    "college": "Moorpark College",
    "college_read": true,
    "code": "CD M25",
@@ -166,7 +182,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 10,
+   "rank": 11,
    "college": "Compton College",
    "college_read": true,
    "code": "ACR 125",
@@ -182,7 +198,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 11,
+   "rank": 12,
    "college": "Lassen College",
    "college_read": true,
    "code": "AJ 65",
@@ -198,7 +214,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 12,
+   "rank": 13,
    "college": "Gavilan College",
    "college_read": true,
    "code": "JLE 159",
@@ -214,7 +230,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 13,
+   "rank": 14,
    "college": "Gavilan College",
    "college_read": true,
    "code": "JLE 155S",
@@ -230,7 +246,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 14,
+   "rank": 15,
    "college": "Chabot College",
    "college_read": true,
    "code": "DHYG 40",
@@ -246,7 +262,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 15,
+   "rank": 16,
    "college": "Crafton Hills College",
    "college_read": true,
    "code": "FIRET 31",
@@ -262,7 +278,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 16,
+   "rank": 17,
    "college": "Allan Hancock College",
    "college_read": true,
    "code": "FT 332",
@@ -278,7 +294,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 17,
+   "rank": 18,
    "college": "American River College",
    "college_read": true,
    "code": "FFS 1510",
@@ -294,7 +310,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 18,
+   "rank": 19,
    "college": "Compton College",
    "college_read": true,
    "code": "CIS 140",
@@ -310,7 +326,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 19,
+   "rank": 20,
    "college": "Gavilan College",
    "college_read": true,
    "code": "JFT 14",
@@ -326,39 +342,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 20,
-   "college": "Gavilan College",
-   "college_read": true,
-   "code": "JFT 205",
-   "course_title": "Fire Continued Professional Training",
-   "units": 0.5,
-   "mid": "PUBS M1011",
-   "mid_title": "Fire Continued Professional Training",
-   "discipline": "Public Safety",
-   "districts": 6,
-   "members": 11,
-   "districts_with_text": 0,
-   "class_now": "Not enough text",
-   "why": "no district's outline prints outcomes for this M-ID yet; this is one of two"
-  },
-  {
    "rank": 21,
-   "college": "Hartnell College",
-   "college_read": true,
-   "code": "JFS 700",
-   "course_title": "Fire Continued Professional Training",
-   "units": 0.5,
-   "mid": "PUBS M1011",
-   "mid_title": "Fire Continued Professional Training",
-   "discipline": "Public Safety",
-   "districts": 6,
-   "members": 11,
-   "districts_with_text": 0,
-   "class_now": "Not enough text",
-   "why": "no district's outline prints outcomes for this M-ID yet; this is one of two"
-  },
-  {
-   "rank": 22,
    "college": "Cypress College",
    "college_read": true,
    "code": "AT 130 C",
@@ -374,7 +358,7 @@
    "why": "no district's outline prints outcomes for this M-ID yet; this is one of two"
   },
   {
-   "rank": 23,
+   "rank": 22,
    "college": "College of Alameda",
    "college_read": true,
    "code": "ATECH 40",
@@ -390,7 +374,7 @@
    "why": "no district's outline prints outcomes for this M-ID yet; this is one of two"
   },
   {
-   "rank": 24,
+   "rank": 23,
    "college": "Chabot College",
    "college_read": true,
    "code": "ADMJ 9954",
@@ -406,7 +390,7 @@
    "why": "no district's outline prints outcomes for this M-ID yet; this is one of two"
   },
   {
-   "rank": 25,
+   "rank": 24,
    "college": "Gavilan College",
    "college_read": true,
    "code": "JLE 135",
@@ -422,7 +406,7 @@
    "why": "no district's outline prints outcomes for this M-ID yet; this is one of two"
   },
   {
-   "rank": 26,
+   "rank": 25,
    "college": "American River College",
    "college_read": true,
    "code": "FIRE 1102",
@@ -438,7 +422,7 @@
    "why": "no district's outline prints outcomes for this M-ID yet; this is one of two"
   },
   {
-   "rank": 27,
+   "rank": 26,
    "college": "College of the Siskiyous",
    "college_read": true,
    "code": "FIRE 9007",
