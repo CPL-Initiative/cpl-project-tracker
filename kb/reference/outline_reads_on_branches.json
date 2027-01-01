@@ -354,6 +354,15 @@
    "slugs": "east_los_angeles,los_angeles_city,los_angeles_harbor,los_angeles_mission,los_angeles_pierce,los_angeles_southwest,los_angeles_trade_technical,los_angeles_valley,west_los_angeles"
   },
   {
+   "path": "kb/course_outcomes/laccd/read_53097304408_p1of9.json",
+   "at": "2027-01-01T08:23:18Z",
+   "wanted": 9869,
+   "slice": 1096,
+   "trial": false,
+   "branch": "claude/la-library-records-s881",
+   "slugs": "east_los_angeles,los_angeles_city,los_angeles_harbor,los_angeles_mission,los_angeles_pierce,los_angeles_southwest,los_angeles_trade_technical,los_angeles_valley,west_los_angeles"
+  },
+  {
    "path": "kb/course_outcomes/laccd/read_53097304408_p2of9.json",
    "at": "2027-01-01T08:23:18Z",
    "wanted": 9869,
@@ -369,6 +378,15 @@
    "slice": 1096,
    "trial": false,
    "branch": "claude/la-library-read-s881",
+   "slugs": "east_los_angeles,los_angeles_city,los_angeles_harbor,los_angeles_mission,los_angeles_pierce,los_angeles_southwest,los_angeles_trade_technical,los_angeles_valley,west_los_angeles"
+  },
+  {
+   "path": "kb/course_outcomes/laccd/read_53097304408_p2of9.json",
+   "at": "2027-01-01T08:23:18Z",
+   "wanted": 9869,
+   "slice": 1096,
+   "trial": false,
+   "branch": "claude/la-library-records-s881",
    "slugs": "east_los_angeles,los_angeles_city,los_angeles_harbor,los_angeles_mission,los_angeles_pierce,los_angeles_southwest,los_angeles_trade_technical,los_angeles_valley,west_los_angeles"
   },
   {
@@ -390,6 +408,15 @@
    "slugs": "east_los_angeles,los_angeles_city,los_angeles_harbor,los_angeles_mission,los_angeles_pierce,los_angeles_southwest,los_angeles_trade_technical,los_angeles_valley,west_los_angeles"
   },
   {
+   "path": "kb/course_outcomes/laccd/read_53097304408_p3of9.json",
+   "at": "2027-01-01T08:23:18Z",
+   "wanted": 9869,
+   "slice": 1096,
+   "trial": false,
+   "branch": "claude/la-library-records-s881",
+   "slugs": "east_los_angeles,los_angeles_city,los_angeles_harbor,los_angeles_mission,los_angeles_pierce,los_angeles_southwest,los_angeles_trade_technical,los_angeles_valley,west_los_angeles"
+  },
+  {
    "path": "kb/course_outcomes/laccd/read_53097304408_p4of9.json",
    "at": "2027-01-01T08:23:18Z",
    "wanted": 9869,
@@ -405,6 +432,15 @@
    "slice": 1096,
    "trial": false,
    "branch": "claude/la-library-read-s881",
+   "slugs": "east_los_angeles,los_angeles_city,los_angeles_harbor,los_angeles_mission,los_angeles_pierce,los_angeles_southwest,los_angeles_trade_technical,los_angeles_valley,west_los_angeles"
+  },
+  {
+   "path": "kb/course_outcomes/laccd/read_53097304408_p4of9.json",
+   "at": "2027-01-01T08:23:18Z",
+   "wanted": 9869,
+   "slice": 1096,
+   "trial": false,
+   "branch": "claude/la-library-records-s881",
    "slugs": "east_los_angeles,los_angeles_city,los_angeles_harbor,los_angeles_mission,los_angeles_pierce,los_angeles_southwest,los_angeles_trade_technical,los_angeles_valley,west_los_angeles"
   },
   {
@@ -426,6 +462,15 @@
    "slugs": "east_los_angeles,los_angeles_city,los_angeles_harbor,los_angeles_mission,los_angeles_pierce,los_angeles_southwest,los_angeles_trade_technical,los_angeles_valley,west_los_angeles"
   },
   {
+   "path": "kb/course_outcomes/laccd/read_53097304408_p5of9.json",
+   "at": "2027-01-01T08:23:19Z",
+   "wanted": 9869,
+   "slice": 1096,
+   "trial": false,
+   "branch": "claude/la-library-records-s881",
+   "slugs": "east_los_angeles,los_angeles_city,los_angeles_harbor,los_angeles_mission,los_angeles_pierce,los_angeles_southwest,los_angeles_trade_technical,los_angeles_valley,west_los_angeles"
+  },
+  {
    "path": "kb/course_outcomes/laccd/read_53097304408_p6of9.json",
    "at": "2027-01-01T08:23:19Z",
    "wanted": 9869,
@@ -441,6 +486,15 @@
    "slice": 1096,
    "trial": false,
    "branch": "claude/la-library-read-s881",
+   "slugs": "east_los_angeles,los_angeles_city,los_angeles_harbor,los_angeles_mission,los_angeles_pierce,los_angeles_southwest,los_angeles_trade_technical,los_angeles_valley,west_los_angeles"
+  },
+  {
+   "path": "kb/course_outcomes/laccd/read_53097304408_p6of9.json",
+   "at": "2027-01-01T08:23:19Z",
+   "wanted": 9869,
+   "slice": 1096,
+   "trial": false,
+   "branch": "claude/la-library-records-s881",
    "slugs": "east_los_angeles,los_angeles_city,los_angeles_harbor,los_angeles_mission,los_angeles_pierce,los_angeles_southwest,los_angeles_trade_technical,los_angeles_valley,west_los_angeles"
   },
   {
@@ -462,6 +516,15 @@
    "slugs": "east_los_angeles,los_angeles_city,los_angeles_harbor,los_angeles_mission,los_angeles_pierce,los_angeles_southwest,los_angeles_trade_technical,los_angeles_valley,west_los_angeles"
   },
   {
+   "path": "kb/course_outcomes/laccd/read_53097304408_p7of9.json",
+   "at": "2027-01-01T08:23:19Z",
+   "wanted": 9869,
+   "slice": 1095,
+   "trial": false,
+   "branch": "claude/la-library-records-s881",
+   "slugs": "east_los_angeles,los_angeles_city,los_angeles_harbor,los_angeles_mission,los_angeles_pierce,los_angeles_southwest,los_angeles_trade_technical,los_angeles_valley,west_los_angeles"
+  },
+  {
    "path": "kb/course_outcomes/laccd/read_53097304408_p8of9.json",
    "at": "2027-01-01T08:23:19Z",
    "wanted": 9869,
@@ -480,6 +543,15 @@
    "slugs": "east_los_angeles,los_angeles_city,los_angeles_harbor,los_angeles_mission,los_angeles_pierce,los_angeles_southwest,los_angeles_trade_technical,los_angeles_valley,west_los_angeles"
   },
   {
+   "path": "kb/course_outcomes/laccd/read_53097304408_p8of9.json",
+   "at": "2027-01-01T08:23:19Z",
+   "wanted": 9869,
+   "slice": 1095,
+   "trial": false,
+   "branch": "claude/la-library-records-s881",
+   "slugs": "east_los_angeles,los_angeles_city,los_angeles_harbor,los_angeles_mission,los_angeles_pierce,los_angeles_southwest,los_angeles_trade_technical,los_angeles_valley,west_los_angeles"
+  },
+  {
    "path": "kb/course_outcomes/laccd/read_53097304408_p9of9.json",
    "at": "2027-01-01T08:23:19Z",
    "wanted": 9869,
@@ -495,6 +567,15 @@
    "slice": 1095,
    "trial": false,
    "branch": "claude/la-library-read-s881",
+   "slugs": "east_los_angeles,los_angeles_city,los_angeles_harbor,los_angeles_mission,los_angeles_pierce,los_angeles_southwest,los_angeles_trade_technical,los_angeles_valley,west_los_angeles"
+  },
+  {
+   "path": "kb/course_outcomes/laccd/read_53097304408_p9of9.json",
+   "at": "2027-01-01T08:23:19Z",
+   "wanted": 9869,
+   "slice": 1095,
+   "trial": false,
+   "branch": "claude/la-library-records-s881",
    "slugs": "east_los_angeles,los_angeles_city,los_angeles_harbor,los_angeles_mission,los_angeles_pierce,los_angeles_southwest,los_angeles_trade_technical,los_angeles_valley,west_los_angeles"
   },
   {
@@ -874,6 +955,15 @@
    "trial": false,
    "branch": "claude/slo-rereads-second-s881",
    "slugs": "moreno_valley"
+  },
+  {
+   "path": "kb/course_outcomes/napa_valley/read_53119039150_p1of1.json",
+   "at": "2027-01-01T09:29:17Z",
+   "wanted": 20,
+   "slice": 20,
+   "trial": false,
+   "branch": "claude/slo-rereads-third-s881",
+   "slugs": "napa_valley"
   },
   {
    "path": "kb/course_outcomes/reedley/read_53102666033_p1of1.json",
