@@ -1,4 +1,4 @@
-catalog=foothill
+index=kb/course_outline_index/index_college_of_alameda_slos_s881.json
+slugs=laney,merritt,college_of_alameda,berkeley_city
 parts=1
-new_only=1
-run=2026-12-31T07:22Z S882n Foothill College new-only reread, 126 courses
+run=2027-01-01T05:11Z S881 College of Alameda: 27 course outlines no read had opened
