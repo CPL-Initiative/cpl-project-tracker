@@ -201,9 +201,11 @@ from the Centers of Excellence show beyond the ironworkers'? Its reuse terms are
 - **The Adult Ed page's 68 groups** carry names of their own (*EMT certification*). `join` in `cpl_pathways_taught.js` ties each to the
   Catalog's titles, and `opensAt` turns a group's name in an address into its page: one credential, a list, or no link for the 3 that
   name no certification (`tests/cpl_pathways_taught_join.test.js`).
-- **Skills are filed by issuer and name,** under one key for every page and builder (`credential_key.js`, `kb/credential_key.py`; #6036).
-  138 of the settled credentials match on both, so a name held once under another issuer answers too: the EMT skills, from the national
-  registry's exam, sit under an adult school's course.
+- **Skills are filed by issuer and name,** under one key for every page and builder (`credential_key.js`, `kb/credential_key.py`; #6036);
+  140 of the settled credentials match on both (2027-01-01). Where the Catalog spells a credential another way, or gives another issuer,
+  a row in `kb/reference/credential_skills_aliases.json` names the entry that holds its skills, and the file's builder,
+  `kb/_build_credential_skills_panel.py`, joins it: ten so far, the EMT certification among them. It moves the skills text alone. A name
+  held once under another issuer still answers here and on the evidence page, today for *Emergency Medical Responder* only.
 - **A course code is met by its letters and digits** (`anySpelling`): the Catalog writes `FIT 1`, Moreno Valley's records `FIT-1`.
 - **How many of a certificate's courses count:** `kb/_program_course_count.py`; the pathways are built by
   `kb/_build_program_ladders.py`, and a true neighbor its rule drops comes back by hand (`CURATED`). **What needs a graduate degree first**
