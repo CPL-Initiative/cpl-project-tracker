@@ -2314,7 +2314,7 @@
    "recheck_on": "2027-01-10",
    "owner": "Sky (Courses)",
    "frees": {
-    "n": 15,
+    "n": 8,
     "what": "courses"
    },
    "actions": [
@@ -2325,7 +2325,7 @@
    ],
    "pillar": "Collect",
    "from": "S776n night run, the 06:12Z firing, 2026-12-06 (first filed 2026-12-05)",
-   "recheck_note": "S841n, 2026-12-19 (the 13:12Z firing): not worked. The wanted-list change the Dec 16 note names (an Active-program course the index holds and no record names, tested on Reedley's 7 and Riverside City's 43) is not built, and no reread is due before it. Outcome not recorded. S872n, 2026-12-24 (the 11:12Z firing): outline queue of 11:13Z, live count 2026-12-24T09:25Z: 663 of 689, 26 left, unchanged since Dec 16. The queue asks for a fresh index first (the filed index of Dec 4 holds no outline for 26 record courses); it has not run, and the wanted-list change the Dec 16 note names is not built. S882n, 2026-12-31 (the 08:12Z firing): outline queue of 08:20Z, live count 2026-12-31T07:42Z: Reedley holds SLOs on 663 of 689, 26 left, unchanged since December 16. The queue now offers a new-only reread of 8 courses from the index of December 4 (47301412578: an outline for 730 record courses, SLOs filed for 722). It was not sent: the night's one full read was Foothill's. The wanted-list change is not built. S881, 2026-12-31 (8:28 PM PT): five of the 18 took the outline on file under the newer code: ANTHRO 2, ANTHRO 3, ART 2 and NR 359 by title and number, NR 305 by the state's control number (load 53087896755). Live, 21 of 689 are left without SLOs. HLTH 314 to 316 stay out, because no control number shows HLTH moving to HCI, and NR36 stays out, because the state gives FOR 36 a control number of its own. The 7 noncredit courses still wait on a read. S881, 2026-12-31 (11 PM PT): six more took the outline on file under the newer code (load 53103293163): ENGL 1B, ENGL 1BH and MATH 5A by the statewide common number, HLTH 314 to 316 by the college's own page, which shows HLTH moving to HCI. 15 of 689 are left without SLOs: the 7 noncredit courses that wait on a read; ENGL 2, ENGL 2H, IS 19V, NR 19V, NR36, SURV 19V and WLF 19V, whose new code the state gives a control number of its own; and MATH 5B, since no outline of MATH C2220 is on file."
+   "recheck_note": "2027-01-01 (12:40 AM PT): the seven noncredit courses are read and live with both lists (COMM 301, 303 and 305, ETHNST 302, INTDS 304 to 306; load 53104696295), and MATH C2220 is read and prints objectives alone. 681 of 689 courses on Active programs now hold both lists. The eight left carry an older code on the State's list: ENGL 2 and 2H (the catalog's ENGL C1003 and C1003H), MATH 5B (MATH C2220), IS 19V, NR 19V, SURV 19V and WLF 19V (work experience, IS 19, FOR 19, SURV 19 and WLF 19) and NR36 (FOR 36). Their titles changed with the number, so no proof of a renamed course holds for them yet. The row leaves when each has its lists or a person says that it is another course."
   },
   {
    "area": "programs",
@@ -9770,6 +9770,22 @@
     "owner": "Sky (Courses)"
    },
    "area": "courses"
+  },
+  {
+   "id": "hunt-courses-reedley-index-run",
+   "kind": "correct",
+   "fields": [
+    "frees"
+   ],
+   "reason": "Seven of the fifteen are live since load 53104696295 (counted live, 2027-01-01 12:38 AM PT)",
+   "on": "2027-01-01",
+   "by": "Sky 881",
+   "before": {
+    "frees": {
+     "n": 15,
+     "what": "courses"
+    }
+   }
   }
  ]
 }
