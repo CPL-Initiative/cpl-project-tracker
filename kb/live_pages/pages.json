@@ -2,39 +2,60 @@
  "about": "Pages scripts/live_pages.js opens on the published site every night. must and never are patterns, read without regard to case. A page joins the list with one row.",
  "pages": [
   {
-   "name": "Fire Protection at City College of San Francisco",
-   "at": "#cpl-pathways/college/City College of San Francisco/record/37731",
+   "name": "The public Library",
+   "at": "library/",
    "must": [
-    "Fire Protection",
-    "Evaluate fire suppression and fire prevention systems"
-   ],
-   "never": [
-    "did not load"
-   ],
-   "steps": []
-  },
-  {
-   "name": "Cabrillo's ECE 32, outcomes read on eLumen",
-   "at": "#cpl-pathways/college/Cabrillo College/record/06385/course/ECE32",
-   "must": [
-    "eLumen"
+    "Library"
    ],
    "never": [
     "did not load",
-    "elumen_public_view"
+    "could not",
+    "cannot be reached",
+    "try again"
    ],
    "steps": []
   },
   {
-   "name": "Las Positas' EMS 10 on a phone",
-   "at": "#cpl-pathways/college/Las Positas College/record/30969/course/EMS 10",
+   "name": "The Credential Catalog",
+   "at": "library/adopt/",
+   "must": [
+    "Worth a faculty review"
+   ],
+   "never": [
+    "did not load",
+    "could not",
+    "cannot be reached",
+    "try again"
+   ],
+   "steps": []
+  },
+  {
+   "name": "Evidence: ASE A1 at Bakersfield College",
+   "at": "library/adopt/evidence/?credential=ASE A1: Engine Repair&college=Bakersfield College&course=AUTO B20",
+   "must": [
+    "Bakersfield College",
+    "AUTO B20"
+   ],
+   "never": [
+    "did not load",
+    "could not",
+    "cannot be reached",
+    "try again"
+   ],
+   "steps": []
+  },
+  {
+   "name": "Evidence: PenTest+ at Allan Hancock, phone",
+   "at": "library/adopt/evidence/?credential=CompTIA PenTest%2B&issuer=CompTIA&college=Allan Hancock College&course=AJ 162",
    "width": 390,
    "must": [
-    "CurriQunet"
+    "Allan Hancock College"
    ],
    "never": [
     "did not load",
-    "curriqunet_"
+    "could not",
+    "cannot be reached",
+    "try again"
    ],
    "steps": []
   }
