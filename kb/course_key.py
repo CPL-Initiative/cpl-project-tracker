@@ -69,7 +69,22 @@ HIST 2, World History since 1500. renamed_evidence() says whether an outline is 
     only one of the college's outlines may fit the course, and only one of its courses the outline.
 A control number that stands under the outline's code and is not the course's means another course, and nothing is filed: a
 cross-listed pair (Mt. San Jacinto's LIT 207 and ENGL 207) and a noncredit twin (Canyons' NCMEA 208 and MEA 208) share a title
-and a number and are two courses. Like family_names() it is a rule, not a count: kb/_course_outcomes_load.py files the rows
+and a number and are two courses.
+renamed_otherwise() is asked of a pair those two do not prove, so it changes nothing they file. It holds three proofs more:
+  - "common_number": the college gave the course a statewide common course number, and the common title came with it. The
+    state's two files hold both codes under one control number (Bakersfield's ANTH B1, Physical Anthropology, and ANTH C1001,
+    Introduction to Biological Anthropology), and the outline prints the common title, the state's for the college, or none.
+    The state's own list says which codes are common numbers, for MUSI C2161 is MUSIC 2161; the control number an outline
+    prints is never the proof. Under any other new code a changed title proves nothing, for one control number can carry two
+    courses (Los Angeles Harbor's HUMAN 2, Studies in Selected Cultures, and HUMAN 8, Great Women in the Humanities);
+  - "college_page": a public page of the college shows the rename (Coastline's page for CHEM C180C prints Formerly CHEM C180;
+    RENAME_FILES in kb/_course_outcomes_load.py names the files), no state file gives the new code to another control number,
+    and the outline prints the state's title for the course, the page's for the new code, or none;
+  - "mis_course_file": the two files hold the outline's code for no course at the college, the fall 2025 MIS course file holds
+    it under the course's control number (Victor Valley's KIN 1401 is KIN 101 there), and the title is the state's.
+None of the three gives a course under its common number the outline of the local code it replaced (Grossmont's ENGL C1002 and
+ENGL 122): the common course came after that outline.
+Like family_names() it is a rule, not a count: kb/_course_outcomes_load.py files the rows
 (renamed_rows), so RENAMED_SQL and renamed_credits() stay for the pages the college itself prints "Formerly" on.
 
 Guard: tests/loaded_outranks_notes_test.py, tests/queue_status_test.py for the SQL, tests/renamed_outline_test.py for the last.
@@ -204,7 +219,12 @@ def family_names(code, title, active: dict) -> tuple[list, list]:
 #   exact     {course key: {control numbers}}   the course list's own spelling, marks kept
 #   moves     {(subject, new subject): {control numbers}}   the codes that changed between the two files, number kept
 #   twins     {frozenset of two subjects}   the subjects one number and title stand under as two courses
+#   reported  {state_spelling: {control number: title}}   the codes neither file holds, as the fall 2025 MIS course file does
+#   pages     {(course key, state_spelling): title}   the new code, and its title, on the college's page that shows the rename
+#   common    {state_spelling: title}   the statewide common course numbers (AB 1111), from the state's own list
 CONTROL_NUMBER, TITLE_AND_NUMBER = "control_number", "title_and_number"
+COMMON_NUMBER, COLLEGE_PAGE, MIS_FILE = "common_number", "college_page", "mis_course_file"
+PROOFS = (CONTROL_NUMBER, TITLE_AND_NUMBER, COMMON_NUMBER, COLLEGE_PAGE, MIS_FILE)     # in the order they speak
 COMMON_NUMBER_RE = re.compile(r"C\d{4}[A-Z]{0,2}$")
 
 
@@ -261,33 +281,76 @@ def renamed_evidence(course, outline, title, state: dict, prefixes=()) -> tuple[
     return None, "the subjects differ, and no control number shows a move from one to the other"
 
 
+def renamed_otherwise(course, outline, title, state: dict) -> tuple[str | None, str]:
+    """(the proof that the outline is the course's own, asked where renamed_evidence() finds none, or None, and the reason
+    when none; no reason where none of the three knows the pair)."""
+    key, spelled, words = fold(raw_key(course)), state_spelling(outline), title_words(title)
+    if state_spelling(course) in state["common"]:
+        return None, ""
+    mine, there = state["active"].get(key) or {}, state["stands"].get(spelled) or {}
+    old, page = state["reported"].get(spelled) or {}, state["pages"].get((key, spelled))
+    its_own, both, why = any(same_title(title, t) for t in mine.values()), set(mine) & set(there), ""
+    if both and spelled in state["common"]:
+        titles = {title_words(t) for t in [state["common"][spelled], *(there[c] for c in both)]}
+        if {title_words(t) for t in there.values()} | ({words} if words else set()) <= titles:
+            return COMMON_NUMBER, ""
+        why = "the state files the course under the common course number, and a title there or the outline's is another"
+    if page is not None:
+        if (set(there) | set(old)) - set(mine):
+            return None, "the outline's code is another course's, by its control number"
+        if not words or its_own or same_title(title, page):
+            return COLLEGE_PAGE, ""
+        why = "a page of the college shows the rename, and the outline prints another title"
+    if its_own and set(mine) & set(old):
+        if all(c in mine or same_title(title, t) for c, t in old.items()):
+            return MIS_FILE, ""
+        why = "the MIS course file gives the outline's code to a course of another title too"
+    return None, why
+
+
 def renamed_names(outlines, have: set, state: dict, prefixes=()) -> tuple[list, list]:
     """([(course, outline, evidence)], [(course, outline, why not)]) at one college, for its outlines [(code, title)], each
     course as the live list spells it. have: the course keys that hold an outline of their own; they are not asked.
 
     One outline is proven, or none: where title_and_number fits two outlines of a course, or two courses of an outline,
-    neither is filed; a control number speaks before it."""
-    by_title: dict[str, set] = {}
+    neither is filed; a control number speaks before it, and the proofs of renamed_otherwise() after it, in PROOFS' order."""
+    by_title, by_control, by_page = {}, {}, {}
     for key, mine in state["active"].items():
         if key not in have:
-            for t in mine.values():
+            for control, t in mine.items():
                 by_title.setdefault(title_words(t), set()).add(key)
-    fits, no = {CONTROL_NUMBER: [], TITLE_AND_NUMBER: []}, []
-    seen = set()
+                by_control.setdefault(control, set()).add(key)
+    for key, spelled in state["pages"]:
+        if key in state["active"] and key not in have:
+            by_page.setdefault(spelled, set()).add(key)
+    best, refused = {}, {}      # one code can be on file under two titles, or under none: the strongest of its rows speaks
     for code, title in outlines:
-        for key in sorted(by_title.get(title_words(title), ())) if title_words(title) else ():
-            if key == fold(raw_key(code)) or (key, fold(raw_key(code))) in seen:
+        words, spelled = title_words(title), state_spelling(code)
+        named = by_page.get(spelled, set()) | (by_title.get(words, set()) if words else set())
+        if spelled in state["common"]:
+            named = named.union(*(by_control.get(c, ()) for c in state["stands"].get(spelled, ())))
+        for key in sorted(named):
+            pair = (key, fold(raw_key(code)))
+            if pair[0] == pair[1]:
                 continue
-            seen.add((key, fold(raw_key(code))))
             how, why = renamed_evidence(key, code, title, state, prefixes)
-            (fits[how].append((key, code, how)) if how else no.append((key, code, why)))
+            if not how:
+                how, besides = renamed_otherwise(key, code, title, state)
+                why = besides or why
+            if how:
+                best[pair] = min(best.get(pair, (PROOFS.index(how), code)), (PROOFS.index(how), code))
+            else:
+                refused.setdefault(pair, (key, code, why))
+    fits, no = {how: [] for how in PROOFS}, [x for pair, x in refused.items() if pair not in best]
+    for (key, _), (i, code) in best.items():
+        fits[PROOFS[i]].append((key, code, PROOFS[i]))
     out = []
-    for how in (CONTROL_NUMBER, TITLE_AND_NUMBER):
+    for how in PROOFS:
         settled = {c for c, _, _ in out}
         mine = [x for x in fits[how] if x[0] not in settled]
         for x in mine:
             alone = sum(1 for y in mine if y[0] == x[0]) == 1 and (
-                how == CONTROL_NUMBER or sum(1 for y in mine if y[1] == x[1]) == 1)
+                how != TITLE_AND_NUMBER or sum(1 for y in mine if y[1] == x[1]) == 1)
             (out.append(x) if alone else no.append((x[0], x[1], "two outlines or two courses fit, and none is proven")))
     printed = state["printed"]
     return [(printed[c], o, how) for c, o, how in out], [(printed[c], o, why) for c, o, why in no]

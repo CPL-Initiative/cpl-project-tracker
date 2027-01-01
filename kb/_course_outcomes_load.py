@@ -85,8 +85,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _course_outcomes_headings import (AFTER_WORDS, MOVED, OTHER_COURSE_FLAG, PAGE_WORDS_WHY, SHORT, TOPIC,  # noqa: E402
                                        other_course_marks, settle_lists, slos_from_list_marks)
 from _outcome_read_order import _NEVER, _run, _when, newest_runs, read_ranks  # noqa: E402
-from course_key import (CONTROL_NUMBER, TITLE_AND_NUMBER, family_members, family_names, fold, prefixes_for,  # noqa: E402
-                        raw_key, renamed_names, state_spelling, subject_and_number, title_words)
+from course_key import (COLLEGE_PAGE, COMMON_NUMBER, CONTROL_NUMBER, MIS_FILE, TITLE_AND_NUMBER, family_members,  # noqa: E402
+                        family_names, fold, prefixes_for, raw_key, renamed_names, state_spelling, subject_and_number,
+                        title_words)
 from loaded_outranks_notes import STAND_IN_FLAGS, counts_toward_loaded  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -543,9 +544,16 @@ FAMILY_CONFIDENCE = 85
 # with its own link, source and read. 90 where the state's control number says it is one course; 80 where the state's files do
 # not know the new code yet and the title, the number and the subject say it (right 6 times in 7 where a control number
 # could check it, and never filed where one contradicts it; tests/renamed_outline_test.py holds the count).
+# Three proofs more, asked only of a pair those two leave, at 90 each (renamed_otherwise): the state's two files hold the course
+# under a statewide common number, a public page of the college shows the rename, or the fall 2025 MIS course file does. Each
+# has its own flag, so public.course_outcomes_delete_by_flag() takes one proof's rows back and leaves the others.
 RENAMED_OUTLINE = "renamed_outline"
-RENAMED_CONFIDENCE = {CONTROL_NUMBER: 90, TITLE_AND_NUMBER: 80}
-RENAMED_BY = {CONTROL_NUMBER: "renamed_by_control_number", TITLE_AND_NUMBER: "renamed_by_title_and_number"}
+RENAMED_CONFIDENCE = {CONTROL_NUMBER: 90, TITLE_AND_NUMBER: 80, COMMON_NUMBER: 90, COLLEGE_PAGE: 90, MIS_FILE: 90}
+RENAMED_BY = {CONTROL_NUMBER: "renamed_by_control_number", TITLE_AND_NUMBER: "renamed_by_title_and_number",
+              COMMON_NUMBER: "renamed_to_common_number", COLLEGE_PAGE: "renamed_by_college_page",
+              MIS_FILE: "renamed_by_mis_course_file"}
+# The renames a public page of the college shows, each row with its page: Riverside's district and Reedley, and Coastline.
+RENAME_FILES = ("renamed_course_codes_rccd_reedley.json", "renamed_course_codes_coastline.json")
 # A row filed under a course its outline does not name. An outline of the course's own always outranks one.
 SHARED_FLAGS = (FAMILY_OUTLINE, RENAMED_OUTLINE)
 # An outline that names another course, by its own labels or by the control number it prints, is nobody's renamed outline.
@@ -616,9 +624,9 @@ def family_lines(rows: list[dict], other: list[dict]) -> list[str]:
 
 @functools.lru_cache(maxsize=None)
 def _state_codes() -> dict:
-    """{college: the two state files' view of its courses, as renamed_evidence() reads them (kb/course_key.py)}. The Active
-    list is built by the code that fills the live one (chatbox/build_program_courses.py), so a course is asked under the very
-    code the counts look for. It opens the course list, a spreadsheet: the load job installs openpyxl."""
+    """{college: the state files' view of its courses and the renames its pages show, as the rule in kb/course_key.py reads
+    them}. The Active list is built by the code that fills the live one (chatbox/build_program_courses.py), so a course is
+    asked under the very code the counts look for. It opens the course list, a spreadsheet: the load job installs openpyxl."""
     chatbox = os.path.join(os.path.dirname(HERE), "chatbox")
     if chatbox not in sys.path:
         sys.path.insert(0, chatbox)
@@ -631,16 +639,48 @@ def _state_codes() -> dict:
     live, _ = build.assemble(members, of_code, build.program_keys(resolve, programs), courses, build.load_mis_owner())
     return state_codes(live, [(of_code.get(r["CollegeCode"]), r["CourseControlNumber"], r["CrsId"], r["Title"],
                                r["CourseStatus"] in build.KEEP_STATUS) for r in members],
-                       [(c["college"], control, c["code"], c["title"]) for control, v in courses.items() for c in v])
+                       [(c["college"], control, c["code"], c["title"]) for control, v in courses.items() for c in v],
+                       _reported_courses(build, of_code), renamed_on_pages())
 
 
-def state_codes(live: list[dict], newer: list[tuple], listed: list[tuple]) -> dict:
+def _reported_courses(build, of_code: dict) -> list[tuple]:
+    """(college, control number, code, title) of each course the colleges reported to the state for fall 2025 (the MIS course
+    file). San Jose City is left out: its program file cuts 24 codes short (AccountingAC), and its own load carries them."""
+    with open(build.CB_MASTER, encoding="utf-8-sig", newline="") as f:
+        rows = [(of_code.get(build.clean(r["CB_COLLEGE_ID"])), build.clean(r["CB_CONTROL_NUMBER"]),
+                 build.clean(r["CB_COURSE_ID"]), build.clean(r["CB_TITLE"])) for r in csv.DictReader(f)]
+    return [r for r in rows if r[0] and r[1] and r[0] != "San Jose City College"]
+
+
+def renamed_on_pages() -> list[tuple]:
+    """(college, old code, new code, the new code's title) of each rename a public page of the college shows
+    (RENAME_FILES). A row that names no page gives none; a file that does not parse fails here."""
+    out = []
+    for name in RENAME_FILES:
+        with open(os.path.join(HERE, "reference", name), encoding="utf-8") as f:
+            out += [(r["college"], r["old_code"], r["new_code"], r["new_title"]) for r in json.load(f)["rows"]
+                    if r["status"] == "matched" and r["source_url"]]
+    return out
+
+
+@functools.lru_cache(maxsize=None)
+def common_numbers() -> dict[str, str]:
+    """{code: title} of the statewide common course numbers (AB 1111), from the state's own list, each code as state_spelling()
+    gives it. A pattern will not do: MUSIC 2161 reads as MUSI C2161, and CCNC 7107 is a noncredit course of Allan Hancock's."""
+    with open(os.path.join(HERE, "reference", "ccn_courses.json"), encoding="utf-8") as f:
+        d = json.load(f)
+    return {state_spelling(c["ccn"]): c["title"] for c in d["courses"] + d["templates_only"]}
+
+
+def state_codes(live: list[dict], newer: list[tuple], listed: list[tuple], reported=(), pages=()) -> dict:
     """{college: state} from the Active list's rows, the Program Course File's (college, control number, code, title, whether
-    the course is taught) and the course list's (college, control number, code, title), which holds taught courses alone."""
+    the course is taught) and the course list's (college, control number, code, title), which holds taught courses alone.
+    reported: the MIS course file's in that last form (_reported_courses). pages: renamed_on_pages()."""
     out: dict[str, dict] = {}
 
     def at(college):
-        return out.setdefault(college, {"active": {}, "printed": {}, "stands": {}, "exact": {}, "moves": {}, "twins": set()})
+        return out.setdefault(college, {"active": {}, "printed": {}, "stands": {}, "exact": {}, "moves": {}, "twins": set(),
+                                        "reported": {}, "pages": {}, "common": common_numbers()})
     for r in live:
         key = fold(raw_key(r["course_code"]))
         if key:
@@ -662,6 +702,11 @@ def state_codes(live: list[dict], newer: list[tuple], listed: list[tuple]) -> di
     for college, control, code, title, taught in newer:
         if college and control:
             now.setdefault((college, control), set()).add(stands(college, control, code, title, taught))
+    for college, control, code, title in reported:      # the oldest of the three files: asked about a code the two lack
+        if college in out and state_spelling(code) not in out[college]["stands"]:
+            out[college]["reported"].setdefault(state_spelling(code), {}).setdefault(control, title)
+    for college, old, new, title in pages:
+        at(college)["pages"][(fold(raw_key(old)), state_spelling(new))] = title or ""
     for college, s in out.items():
         for key, mine in s["active"].items():
             subject, number = subject_and_number(key)
@@ -693,6 +738,11 @@ def renamed_rows(rows: list[dict], live: dict[tuple, list[dict]]) -> tuple[list[
     for college, code, title in [(r["college"], r["course_code"], r.get("course_title")) for r in give] + [
             (k[0], k[1], x.get("course_title")) for k, there in live.items() for x in there if outline(x.get("flags"))]:
         on_file.setdefault(college, {})[(code, title)] = True
+    takes: dict[tuple, set] = {}        # (college, course) -> the outlines an earlier load gave it by this rule
+    for (college, code, _), there in live.items():
+        for x in there:
+            if RENAMED_OUTLINE in (x.get("flags") or []):
+                takes.setdefault((college, fold(raw_key(code))), set()).add(fold(raw_key(outline_of(x["flags"]) or "")))
     about_the_code = _state_file()[0].SCORING_FLAGS | {NOT_IN_RECORDS} if give else set()
     out, no = [], []
     for college in sorted({r["college"] for r in give}):
@@ -702,18 +752,30 @@ def renamed_rows(rows: list[dict], live: dict[tuple, list[dict]]) -> tuple[list[
         for kind in ONE_KIND:
             have = {k for c, k, what in own if c == college and what == kind}
             names, left = renamed_names(list(on_file[college]), have, state, prefixes_for([college]))
+            # One code is on file in two spellings (Cabrillo's ECONC2002 and ECONC 2002, an objectives read and an SLO
+            # read): what one of them proves files the rows of both, and a page that stands under both (Diablo Valley's
+            # BIOL C1001 and BIOLC 1001) gives the course one. A course an earlier load gave an outline keeps that one, for
+            # both kinds: the three proofs after the first two put no other beside it.
             of: dict[str, list] = {}
             for course, code, how in names:
-                of.setdefault(code, []).append((course, how))
-            mine = [r for r in give if r["college"] == college and r["kind"] == kind]
-            for r in mine:
-                for course, how in of.get(r["course_code"], ()):
+                held = takes.get((college, fold(raw_key(course))))
+                if held and how in (COMMON_NUMBER, COLLEGE_PAGE, MIS_FILE) and fold(raw_key(code)) not in held:
+                    left.append((course, code, "an earlier load gave the course another outline"))
+                else:
+                    of.setdefault(fold(raw_key(code)), []).append((course, how))
+            mine, given = [r for r in give if r["college"] == college and r["kind"] == kind], set()
+            for r in sorted(mine, key=lambda r: r["course_code"]):
+                for course, how in of.get(fold(raw_key(r["course_code"])), ()):
+                    page = (course, r["source_url"], r["fingerprint"])
+                    if page in given:
+                        continue
+                    given.add(page)
                     out.append(dict(r, course_code=course, confidence=RENAMED_CONFIDENCE[how], flags=[
                         f for f in r.get("flags") or [] if f not in about_the_code] + [
                             RENAMED_OUTLINE, RENAMED_BY[how], OUTLINE_OF + r["course_code"]]))
-            codes = {r["course_code"] for r in mine}
+            codes = {fold(raw_key(r["course_code"])) for r in mine}
             no += [{"college": college, "course_code": course, "kind": kind, "outline": code, "why": why}
-                   for course, code, why in left if code in codes]
+                   for course, code, why in left if fold(raw_key(code)) in codes]
     return out, no
 
 
@@ -1778,11 +1840,13 @@ ROW_SELECT = ("course_outcomes?select=id,college,course_code,course_title,kind,h
 
 
 def current_rows(live: dict[tuple, list[dict]]) -> list[dict]:
-    """The rows of each course's current read, by kind, as a page shows them: its newest read on file (row_rank)."""
+    """The rows of each course's current read, by kind, as a page shows them: its newest read on file (row_rank), however
+    each read spells the code."""
     rows = [dict(x, college=c, course_code=code, kind=kind) for (c, code, kind), there in live.items() for x in there
             if counts_toward_loaded(x.get("flags"))]
-    newest = newest_runs(rows, lambda r: (r["college"], r["course_code"], r["kind"]))
-    return [r for r in rows if _run(r["read_run"]) == newest[(r["college"], r["course_code"], r["kind"])]]
+    course = lambda r: _posted_key(r["college"], r["course_code"], r["kind"])  # noqa: E731
+    newest = newest_runs(rows, course)
+    return [r for r in rows if _run(r["read_run"]) == newest[course(r)]]
 
 
 def file_renamed(run: str, slugs: list[str], dry: bool) -> int:
