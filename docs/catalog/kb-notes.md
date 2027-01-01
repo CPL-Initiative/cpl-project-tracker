@@ -572,7 +572,7 @@ Distilled, durable, reusable knowledge — the Obsidian-target lane. Contract: [
 | [A declared table must exist before the migration file runs](../kb-notes/playbook-a-declared-table-must-exist-before-the-file-runs.md) | playbook | published | 2026-12-10 | 2026-12-31 |
 | [Answering a vulnerability notice about a host we link to](../kb-notes/playbook-answering-a-vulnerability-notice-about-a-host-we-link-to.md) | playbook | published | 2026-09-11 | 2026-09-11 |
 | [Curate-editable overlay for a standalone static page](../kb-notes/playbook-curate-editable-standalone-page.md) | playbook | published | 2026-06-28 | 2026-06-28 |
-| [Deploy a Supabase Edge Function from the runner, not by hand](../kb-notes/playbook-deploy-an-edge-function-from-the-runner.md) | playbook | published | 2026-08-07 | 2026-08-07 |
+| [Deploy a Supabase Edge Function from the runner, not by hand](../kb-notes/playbook-deploy-an-edge-function-from-the-runner.md) | playbook | published | 2026-08-07 | 2027-01-01 |
 | [Diagnose a stalled GitHub Actions repo — check runner_id before anything else](../kb-notes/playbook-diagnose-a-starved-actions-runner.md) | playbook | published | 2026-08-06 | 2026-08-06 |
 | [Digest an anonymous write-only table into a private vault (service-role read in CI, output never touches the public repo)](../kb-notes/playbook-write-only-table-private-vault-digest.md) | playbook | published | 2026-06-18 | 2026-06-18 |
 | [Embed a self-contained auth-gated bundle as a dashboard tab (iframe)](../kb-notes/playbook-embed-auth-gated-bundle-as-dashboard-tab.md) | playbook | published | 2026-06-19 | 2026-06-19 |

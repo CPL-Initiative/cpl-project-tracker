@@ -14,7 +14,7 @@ Areas: Courses, Programs, Subjects, Exhibits, Common CRs, Commons Clarity, Viz, 
 
 ## Two rules the code enforces (kept here, not in CLAUDE.md)
 - **Misfiled rows are kept, not counted.** A row flagged `control_number_conflict` is left out of every loaded count. A row flagged `tenant_college_differs` counts: since December 31 (#6003) the reader files it there only where the course has the outline's code or title.
-- **One course key.** Uppercase, spaces and hyphens removed, leading zeros folded where the match is one to one (`ACCT 1` is `ACCT 001`). SQL, scheduler and pages share it.
+- **One course key.** Uppercase, spaces and hyphens removed, a subject's period removed (`MUS.100` is `MUS 100`; `AQUA 109.1` keeps its point), leading zeros folded where the match is one to one (`ACCT 1` is `ACCT 001`). SQL, scheduler and pages share it: `kb/course_key.py`. **A count by hand takes `COURSE_KEY_SQL` and `FOLD_SQL` from that file.** A key typed by hand kept the period and read College of San Mateo at 133 courses with neither list; 62 was right (January 1, 2027).
 
 ## Before a load
 - [ ] Count what is already loaded for this college and dataset (live, Active programs), and what the file holds.
