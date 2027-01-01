@@ -4,6 +4,8 @@
 Guards the failure mode: a course outline source found on a hand-over, a branch or a bot's route never reached a
 file the Commons builders read, so Monterey Peninsula, San Joaquin Delta and 11 more read "no COR source found".
 """
+import contextlib
+import io
 import json
 import os
 import re
@@ -41,14 +43,15 @@ names = [e["college"] for e in E]
 check("one entry per college", len(names) == len(set(names)))
 check("every entry is in a found state", all(e["state"] in SF.FOUND for e in E))
 
-# 4. The hand-overs that went stale are in it (#4455's examples), with the issue as evidence.
+# 4. The file holds the colleges the registry marks found, and no college that has loaded since. #4455's examples were
+#    Monterey Peninsula (receipt 48364207498), San Joaquin Delta and Ventura; each left the file with its load.
 by = {e["college"]: e for e in E}
-#    Monterey Peninsula was the first example; its hand-over loaded (receipt 48364207498) and its registry records
-#    read loaded since kb/_collection_paths_from_receipts.py, so it has left the file, as a loaded college does.
-for college, issue in (("San Joaquin Delta College", "4447"), ("Ventura College", "4449")):
-    check("%s is found, with issue #%s as evidence" % (college, issue),
-          college in by and any(x.endswith("/issues/" + issue) for x in by[college]["evidence"]))
-check("a college whose records read loaded is not listed as found and not loaded", "Monterey Peninsula College" not in by)
+want = {r["college"] for r in json.load(open(os.path.join(ROOT, SF.REGISTRY), encoding="utf-8"))["records"]
+        if r["data_type"] in SF.ORDER and r["path_state"] in SF.FOUND}
+check("every college with a found record is listed or skipped with its reason", set(by) | {s["college"] for s in doc["skipped"]} == want,
+      (sorted(by), sorted(want)))
+check("a college whose records read loaded is not listed as found and not loaded",
+      not {"Monterey Peninsula College", "San Joaquin Delta College", "Ventura College"} & set(by))
 
 # 5. A record whose evidence cannot be opened is skipped and said, never silently dropped or passed.
 with tempfile.TemporaryDirectory() as t:
@@ -172,14 +175,59 @@ check("the rewrite keeps the before values and the record's notes",
       and a["notes"] == "kept" and a["collected"] is None and any("course_outcomes_a_100.json" in e for e in a["evidence"]), a)
 json.dump(reg, open(os.path.join(root, PR.REGISTRY), "w"), indent=1)
 check("a second run changes nothing", PR.plan(root)[1] == [], PR.plan(root)[1])
-root = _fixture([_rec("A College", "none_found")], {"course_outcomes_a_100.json": _receipt("A College", 30)},
-                {"A College": {"slos": 25}}, {"kb/course_outcomes/x/read_1.json": {"system": "a_new_system", "rows": []}})
+# One unknown system names its own record and holds back no other: on 2026-12-31 a hand-over nobody had added to SYSTEMS
+# stopped the whole step while the loads of 19 more colleges waited behind it.
+root = _fixture([_rec("A College", "none_found"), _rec("B College", "none_printed")],
+                {"course_outcomes_a_100.json": _receipt("A College", 30),
+                 "course_outcomes_b_101.json": _receipt("B College", 30, run="101", reads=("kb/course_outcomes/x/read_2.json",))},
+                {"A College": {"slos": 25}, "B College": {"slos": 25}},
+                dict(READ, **{"kb/course_outcomes/x/read_1.json": {"system": "a_new_system", "rows": []},
+                              "kb/course_outcomes/x/read_2.json": READ["kb/course_outcomes/x/read_1.json"]}))
+reg, changes, left = PR.plan(root)
+check("a read system the step does not know leaves its record as written and names it: no method is guessed",
+      [s.get("unknown_system") for s in left if s["college"] == "A College"] == ["a_new_system"]
+      and not any(w["college"] == "A College" for _, _, w in changes), (changes, left))
+check("the other colleges' records are still brought up to date", [w["college"] for _, _, w in changes] == ["B College"], changes)
+here = PR.ROOT
+PR.ROOT = root
 try:
-    PR.plan(root)
-    stopped = False
-except SystemExit:
-    stopped = True
-check("a read system the step does not know stops it: no method is guessed", stopped)
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out):
+        codes = [PR.main([]), PR.main(["--check"])]
+finally:
+    PR.ROOT = here
+after = {r["college"]: r["path_state"] for r in json.load(open(os.path.join(root, PR.REGISTRY)))["records"]}
+check("the run writes what it knows, says the system's name and ends with exit 1",
+      codes == [1, 1] and after == {"A College": "none_found", "B College": "loaded_and_repeatable"}
+      and "a_new_system" in out.getvalue(), (codes, after))
+# A hand-over is a system like the others, and its read file names the file and the parser.
+root = _fixture([_rec("H College", "none_found")],
+                {"course_outcomes_h_100.json": _receipt("H College", 30, host="h_handover")}, {"H College": {"slos": 25}},
+                {"kb/course_outcomes/x/read_1.json": {"system": "handover", "host": "handover:x", "at": "2026-12-21T20:49:22Z", "rows": [],
+                                                      "source": {"file": "kb/course_outcomes/x/h.csv", "parser": "kb/course_outcomes/x/parse_h.py"}},
+                 "kb/course_outcomes/x/parse_h.py": {}, "kb/_course_outcomes_load.py": {}})
+h = PR.plan(root)[1][0][1]
+check("a hand-over takes its own file and parser, and reads loaded_one_off",
+      h["path_state"] == "loaded_one_off" and h["method"] == "handover_manual"
+      and h["source_url_or_location"].startswith("kb/course_outcomes/x/h.csv ; read file ")
+      and h["reader_path"] == ["kb/course_outcomes/x/parse_h.py", "kb/_course_outcomes_load.py"], h)
+# A reader drafted as "(not built)" gives way to the one that read the college, loaded record or not.
+built = [dict(_rec("L College", "loaded_and_repeatable", method="pdf_parse"), reader_path=["(not built) a draft"], blockers=["a rule to keep"],
+              from_receipts={"receipt": "old", "before": {"path_state": "blocked"}}),
+         dict(_rec("N College", "route_found_not_built", method="api"), reader_path=["(not built)"], blockers=["a rule to keep"]),
+         dict(_rec("K College", "loaded_and_repeatable", method="api"), reader_path=["kb/a_reader.py"])]
+root = _fixture(built, {"course_outcomes_%s_100.json" % c.lower(): _receipt(c + " College", 30) for c in "LNK"},
+                {c + " College": {"slos": 25} for c in "LNK"}, dict(READ, **{"kb/_course_outcomes_load.py": {}}))
+reg, changes, left = PR.plan(root)
+PR.apply(reg, changes)
+got = {r["college"][0]: r for r in reg["records"]}
+check("a record that says its reader is not built takes the reader that read it, and keeps its blockers",
+      all(got[c]["reader_path"] == ["kb/_course_outcomes_load.py"] and got[c]["method"] == "html_reader"
+          and got[c]["blockers"] == ["a rule to keep"] for c in "LN")
+      and got["N"]["path_state"] == got["L"]["path_state"] == "loaded_and_repeatable", got)
+check("a loaded record keeps the first before value of each field, and one with a built reader is not touched",
+      got["L"]["from_receipts"]["before"] == dict(got["L"]["from_receipts"]["before"], path_state="blocked", method="pdf_parse")
+      and "path_state" in got["L"]["from_receipts"]["before"] and "from_receipts" not in got["K"], got["L"].get("from_receipts"))
 root = _fixture([_rec("A College", "none_found")], {}, {})
 try:
     PR.plan(root)

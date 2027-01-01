@@ -92,7 +92,7 @@
     credentials: { list: [{ id: "taught", label: "Taught by learning partners" }, { id: "noskills", label: "No issuer skills", is: noSkills },
       { id: "inmapnoskills", label: "In MAP, no skills", is: function (r) { return noSkills(r) && /^In MAP/.test(r.statusRaw); } }], name: "Show", all: "All credentials" },
     ppm: { list: [{ id: "unasked", label: "Not asked yet", is: statusIs(/not yet asked/) }, { id: "refused", label: "Refuse COBI’s reader", is: statusIs(/refuses/) }], name: "Show", all: "All mappers" },
-    agency_issuers: { list: [{ id: "notinmap", label: "Not in MAP", is: statusIs(/^Not in MAP/) }, { id: "nocredit", label: "In MAP, no credit", is: statusIs(/not yet articulated/) }], name: "Show", all: "All issuers" },
+    agency_issuers: { list: [{ id: "notinmap", label: "Not in MAP", is: statusIs(/^Not in MAP/) }], name: "Show", all: "All issuers" },
     training_agencies: { list: [{ id: "nocredit", label: "No credit yet", is: statusIs(/no articulation/) }, { id: "unnamed", label: "Name no agency", is: statusIs(/^Placeholder/) }], name: "Show", all: "All training agencies" },
     connections: { list: [{ id: "live", label: "Live" }, { id: "todo", label: "Not live yet" }], name: "Show", all: "All connections" },
     exhibits: { list: [{ id: "titles", label: "Waiting for a title" }, { id: "look", label: "Another look" },
@@ -341,7 +341,7 @@
       canonical: "No. Names as each issuer publishes them.",
       source: "The industry credential catalog and MAP exhibits",
       about: "Agencies in the credential catalog or on a MAP exhibit. ROPs, adult schools and placeholders are left out too.",
-      caption: "As of December 18, 2026. Schools and districts are left out.",
+      caption: "Schools and districts are left out.",
       relies: "Matching credentials and their skills, linking credentials to MAP exhibits, the articulations CPL Pathways suggests a college adopt, and looking up licensing boards."
     },
     training_agencies: {
@@ -605,7 +605,7 @@
     var s = esc(raw).trim();
     if (/^Settled\b/.test(s) || s === "Confirmed by reviewer" || s === "Confirmed by Sam" ||
         s === "Not a topic" || s === "Batch-1 confirmed" || s === "Discipline confirmed" || s === "Reviewed by a person" ||
-        s === "AI-checked" || s === "Stamped by a procedure" || s === "In MAP, articulated") return "Curated";
+        s === "AI-checked" || s === "Stamped by a procedure" || s === "In MAP, articulated" || s === "In MAP") return "Curated";
     return "Not curated";
   }
   function alphaKey(s) { return esc(s).trim().replace(/^[^0-9A-Za-z]+/, "").toLowerCase(); }
@@ -2389,9 +2389,14 @@
   }
   function loadRegistry(key) {
     return registry().then(function (j) {
-      var rows = fromArrays(j[key] || { L: [], R: [] });
-      return { rows: rows, total: rows.length };
+      var part = j[key] || { L: [], R: [] }, rows = fromArrays(part);
+      return { rows: rows, total: rows.length, asOf: part.as_of || "" };
     });
+  }
+  /* The day of the data a built list was read from, before its caption. A list compiled by hand says its day in the caption. */
+  function asOfDay(iso) {
+    var t = new Date(iso || NaN);
+    return isNaN(t) ? "" : "As of " + t.toLocaleString("en-US", { timeZone: "America/Los_Angeles", month: "long", day: "numeric", year: "numeric" }) + ". ";
   }
   function loadColleges() {
     if (state.colleges) return Promise.resolve(state.colleges);
@@ -2501,6 +2506,7 @@
       bag.rows = append ? bag.rows.concat(res.rows || []) : (res.rows || []);
       bag.offset += SERVER[tab] ? res.step || PAGE : (res.rows || []).length;
       if (res.total != null) bag.total = res.total;
+      bag.asOf = res.asOf || "";
       if (res.inList != null) bag.inList = res.inList;
       else if (!SERVER[tab]) bag.total = bag.rows.length;
       if (tab === "exhibits" && bag.total != null) bag.total = bag.rows.filter(function (r) { return !pastName(tab, r); }).length;
@@ -3115,8 +3121,7 @@
       { live: function () { return counted("ppm", "unasked"); }, w: "mappers COBI has not asked yet", o: "mapper COBI has not asked yet", p: "Collect", href: "#commons/lists/ppm/unasked" },
       { live: function () { return counted("ppm", "refused"); }, w: "mappers that refuse COBI’s reader", o: "mapper that refuses COBI’s reader", p: "Collect", href: "#commons/lists/ppm/refused" }],
     agency_issuers: [
-      { live: function () { return counted("agency_issuers", "notinmap"); }, w: "issuers with no exhibit in MAP", o: "issuer with no exhibit in MAP", p: "Connect", href: "#commons/lists/agency_issuers/notinmap" },
-      { live: function () { return counted("agency_issuers", "nocredit"); }, w: "issuers in MAP with no credit yet", o: "issuer in MAP with no credit yet", p: "Connect", href: "#commons/lists/agency_issuers/nocredit" }],
+      { live: function () { return counted("agency_issuers", "notinmap"); }, w: "issuers with no exhibit in MAP", o: "issuer with no exhibit in MAP", p: "Connect", href: "#commons/lists/agency_issuers/notinmap" }],
     training_agencies: [
       { live: function () { return counted("training_agencies", "nocredit"); }, w: "training agencies with no credit yet", o: "training agency with no credit yet", p: "Connect", href: "#commons/lists/training_agencies/nocredit" },
       { live: function () { return counted("training_agencies", "unnamed"); }, w: "entries that name no agency", o: "entry that names no agency", p: "Curate", href: "#commons/lists/training_agencies/unnamed" }],
@@ -4591,7 +4596,7 @@
       b.addEventListener("click", function () { openList(k); var n = state.host.querySelector('[data-part="' + k + '"]'); if (n) n.focus(); });
       return b;
     })));
-    if (meta.caption) panel.appendChild(el("p", { class: "ccol-cap" }, [glossaryNode(meta.caption)]));
+    if (meta.caption) panel.appendChild(el("p", { class: "ccol-cap" }, [glossaryNode(asOfDay(bag.asOf) + meta.caption)]));
     if (perRow(tab)) panel.appendChild(el("p", { class: "ccol-cap", text: "One row per " + meta.read.slice(0, -1) + ", so a statement can repeat." }));
     panel.appendChild(forNode(tab));
     if (bag.error || !bag.ready && !bag.loading) {

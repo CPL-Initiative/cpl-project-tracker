@@ -1055,35 +1055,62 @@
    "district": "Barstow Community College District",
    "kind": "college",
    "data_type": "course SLOs",
-   "source_system": "eLumen possible view (Sam spec C)",
-   "source_url_or_location": "(address not confirmed)",
-   "method": "unknown",
-   "reader_path": [],
+   "source_system": "eLumen public view through eLumen's built-in guest sign-in",
+   "source_url_or_location": "https://api-prod.elumenapp.com (tenant barstow.elumenapp.com) ; read file kb/course_outcomes/elumen_barstow/read_52113989532_p1of1.json",
+   "method": "sign_in",
+   "reader_path": [
+    "kb/_laccd_elumen_read.py",
+    ".github/workflows/course-outcomes-read.yml",
+    "kb/_course_outcomes_load.py"
+   ],
    "load_flag": null,
    "confidence": null,
-   "last_run_date": null,
+   "last_run_date": "2026-12-27",
    "blockers": [],
    "robots_status": "unknown",
    "robots_basis": "no robots record",
    "fields_given": [],
-   "automation_level": "none",
-   "path_state": "unknown",
-   "trace": "unknown",
-   "missing": "whether the college has an eLumen tenant at all and its address",
+   "automation_level": "semi",
+   "path_state": "loaded_and_repeatable",
+   "trace": "retraced",
+   "missing": null,
    "needed": 302,
-   "collected": 0,
+   "collected": null,
    "refresh_steps": [
-    "Nothing to run: no machine route exists. Recheck on the hunt row date; a hand-over (file or link on the college row), a new public link or a ruling changes this row."
+    "Repeat the read and the load the receipt names: kb/receipts/course_outcomes_elumen_barstow_52137165046.json."
    ],
-   "upgrade_path": [
-    "A hand-over or a new public link; then a reader."
-   ],
+   "upgrade_path": [],
    "evidence": [
     "kb/cor_routes.json (elumen_possible)",
     "hunt outline_source|Barstow Community College",
-    "collect_hunts.json row outline_source|Barstow Community College (the census found no course outline system; found 2026-12-06; frees 361 courses; recheck 2026-12-13)"
+    "collect_hunts.json row outline_source|Barstow Community College (the census found no course outline system; found 2026-12-06; frees 361 courses; recheck 2026-12-13)",
+    "kb/receipts/course_outcomes_elumen_barstow_52137165046.json (inserted 460, load run 52137165046)"
    ],
-   "notes": null
+   "notes": null,
+   "from_receipts": {
+    "built_by": "kb/_collection_paths_from_receipts.py",
+    "receipt": "kb/receipts/course_outcomes_elumen_barstow_52137165046.json",
+    "load_run": "52137165046",
+    "rows_inserted": 460,
+    "before": {
+     "path_state": "unknown",
+     "automation_level": "none",
+     "trace": "unknown",
+     "missing": "whether the college has an eLumen tenant at all and its address",
+     "last_run_date": null,
+     "collected": 0,
+     "method": "unknown",
+     "source_system": "eLumen possible view (Sam spec C)",
+     "source_url_or_location": "(address not confirmed)",
+     "reader_path": [],
+     "refresh_steps": [
+      "Nothing to run: no machine route exists. Recheck on the hunt row date; a hand-over (file or link on the college row), a new public link or a ruling changes this row."
+     ],
+     "upgrade_path": [
+      "A hand-over or a new public link; then a reader."
+     ]
+    }
+   }
   },
   {
    "college": "Barstow Community College",
@@ -1092,37 +1119,64 @@
    "district": "Barstow Community College District",
    "kind": "college",
    "data_type": "course objectives",
-   "source_system": "eLumen possible view (Sam spec C)",
-   "source_url_or_location": "(address not confirmed)",
-   "method": "unknown",
-   "reader_path": [],
+   "source_system": "eLumen public view through eLumen's built-in guest sign-in",
+   "source_url_or_location": "https://api-prod.elumenapp.com (tenant barstow.elumenapp.com) ; read file kb/course_outcomes/elumen_barstow/read_52113989532_p1of1.json",
+   "method": "sign_in",
+   "reader_path": [
+    "kb/_laccd_elumen_read.py",
+    ".github/workflows/course-outcomes-read.yml",
+    "kb/_course_outcomes_load.py"
+   ],
    "load_flag": null,
    "confidence": null,
-   "last_run_date": null,
+   "last_run_date": "2026-12-27",
    "blockers": [],
    "robots_status": "unknown",
    "robots_basis": "no robots record",
    "fields_given": [
     "course objectives (where printed)"
    ],
-   "automation_level": "none",
-   "path_state": "unknown",
-   "trace": "unknown",
-   "missing": "whether the college has an eLumen tenant at all and its address",
+   "automation_level": "semi",
+   "path_state": "loaded_and_repeatable",
+   "trace": "retraced",
+   "missing": null,
    "needed": 302,
-   "collected": 0,
+   "collected": null,
    "refresh_steps": [
-    "Nothing to run: no machine route exists. Recheck on the hunt row date; a hand-over (file or link on the college row), a new public link or a ruling changes this row."
+    "Repeat the read and the load the receipt names: kb/receipts/course_outcomes_elumen_barstow_52137165046.json."
    ],
-   "upgrade_path": [
-    "A hand-over or a new public link; then a reader."
-   ],
+   "upgrade_path": [],
    "evidence": [
     "kb/cor_routes.json (elumen_possible)",
     "hunt outline_source|Barstow Community College",
-    "collect_hunts.json row outline_source|Barstow Community College (the census found no course outline system; found 2026-12-06; frees 361 courses; recheck 2026-12-13)"
+    "collect_hunts.json row outline_source|Barstow Community College (the census found no course outline system; found 2026-12-06; frees 361 courses; recheck 2026-12-13)",
+    "kb/receipts/course_outcomes_elumen_barstow_52137165046.json (inserted 460, load run 52137165046)"
    ],
-   "notes": null
+   "notes": null,
+   "from_receipts": {
+    "built_by": "kb/_collection_paths_from_receipts.py",
+    "receipt": "kb/receipts/course_outcomes_elumen_barstow_52137165046.json",
+    "load_run": "52137165046",
+    "rows_inserted": 460,
+    "before": {
+     "path_state": "unknown",
+     "automation_level": "none",
+     "trace": "unknown",
+     "missing": "whether the college has an eLumen tenant at all and its address",
+     "last_run_date": null,
+     "collected": 0,
+     "method": "unknown",
+     "source_system": "eLumen possible view (Sam spec C)",
+     "source_url_or_location": "(address not confirmed)",
+     "reader_path": [],
+     "refresh_steps": [
+      "Nothing to run: no machine route exists. Recheck on the hunt row date; a hand-over (file or link on the college row), a new public link or a ruling changes this row."
+     ],
+     "upgrade_path": [
+      "A hand-over or a new public link; then a reader."
+     ]
+    }
+   }
   },
   {
    "college": "Berkeley City College",
@@ -1550,11 +1604,16 @@
    "district": "Butte-Glenn Community College District",
    "kind": "college",
    "data_type": "course objectives",
-   "source_system": "Butte College published 2026-27 course outlines of record (JSON index of 952 courses with PDF and HTML)",
-   "source_url_or_location": "https://www.butte.edu/student-resources/academic-resources/curriculum-tools/course-outlines/ (PDFs like .../2026-2027/pdf/AB-20-course-outline.pdf); also butte.curriqunet.com report 213 (public, objectives only)",
+   "source_system": "currIQunet public Course Outline report",
+   "source_url_or_location": "https://butte.curriqunet.com/ ; read file kb/course_outcomes/butte/read_48490034710_p1of1.json",
    "method": "html_reader",
    "reader_path": [
-    "(not built) PDF/HTML reader over the 952-course JSON list"
+    "kb/_course_outline_index.py",
+    "kb/_course_outcomes_read.py",
+    "kb/_course_outcomes_load.py",
+    ".github/workflows/course-outline-index.yml",
+    ".github/workflows/course-outcomes-read.yml",
+    ".github/workflows/course-outcomes-load.yml"
    ],
    "load_flag": null,
    "confidence": {
@@ -1580,7 +1639,7 @@
    "needed": 623,
    "collected": null,
    "refresh_steps": [
-    "Not built. Read the JSON list embedded in the page, fetch each PDF/HTML at 3 s or more, parse the fixed headings (Objectives, then Course Content), load."
+    "Repeat the read and the load the receipt names: kb/receipts/course_outcomes_butte_48504075857.json."
    ],
    "upgrade_path": [
     "About 610 of 623 courses for objectives; fixed headings make the parser simple."
@@ -1598,6 +1657,14 @@
     "load_run": "48504075857",
     "rows_inserted": 619,
     "before": {
+     "source_system": "Butte College published 2026-27 course outlines of record (JSON index of 952 courses with PDF and HTML)",
+     "source_url_or_location": "https://www.butte.edu/student-resources/academic-resources/curriculum-tools/course-outlines/ (PDFs like .../2026-2027/pdf/AB-20-course-outline.pdf); also butte.curriqunet.com report 213 (public, objectives only)",
+     "reader_path": [
+      "(not built) PDF/HTML reader over the 952-course JSON list"
+     ],
+     "refresh_steps": [
+      "Not built. Read the JSON list embedded in the page, fetch each PDF/HTML at 3 s or more, parse the fixed headings (Objectives, then Course Content), load."
+     ],
      "path_state": "route_found_not_built",
      "automation_level": "none",
      "last_run_date": null,
@@ -1789,45 +1856,71 @@
    "district": "Cabrillo Community College District",
    "kind": "college",
    "data_type": "course objectives",
-   "source_system": "eLumen public catalog course pages",
-   "source_url_or_location": "https://cabrillo.elumenapp.com/catalog/2026-2027/welcome ; read files kb/course_outcomes/cabrillo/read_<run>_p*.json",
-   "method": "none",
+   "source_system": "eLumen public view through eLumen's built-in guest sign-in",
+   "source_url_or_location": "https://api-prod.elumenapp.com (tenant cabrillo.elumenapp.com) ; read file kb/course_outcomes/elumen_cabrillo/read_53005499503_p1of1.json",
+   "method": "sign_in",
    "reader_path": [
-    "kb/_course_outcomes_read.py",
-    "kb/_course_outcomes_load.py",
+    "kb/_laccd_elumen_read.py",
     ".github/workflows/course-outcomes-read.yml",
-    ".github/workflows/course-outcomes-load.yml"
+    "kb/_course_outcomes_load.py"
    ],
    "load_flag": "none on rows (read before per-row flags and confidence existed; the loader stamps source_kind=catalog)",
    "confidence": {
     "score": null,
     "basis": "gate-based read: no per-row confidence (per-row scores and flags start with the no-gate roads of 2026-11-28)"
    },
-   "last_run_date": "2026-10-14",
-   "blockers": [
-    "its eLumen course pages print no objectives (trial 38506174617: 0 of 12, none in the page source); a reread would file none"
-   ],
+   "last_run_date": "2026-12-31",
+   "blockers": [],
    "robots_status": "allowed",
    "robots_basis": "inferred: the census Reader asks robots.txt first; the read completed",
    "fields_given": [],
-   "automation_level": "none",
-   "path_state": "none_printed",
+   "automation_level": "semi",
+   "path_state": "loaded_and_repeatable",
    "trace": "retraced",
    "missing": null,
    "needed": 1127,
-   "collected": 0,
+   "collected": null,
    "refresh_steps": [
-    "Nothing to run (objectives_reread_plan.json not_reread)."
+    "Repeat the read and the load the receipt names: kb/receipts/course_outcomes_elumen_cabrillo_53035446333.json."
    ],
-   "upgrade_path": [
-    "Another COR source for objectives."
-   ],
+   "upgrade_path": [],
    "evidence": [
     "kb/course_outcomes/cabrillo (3 read files; latest read_38507187621_p3of3.json)",
     "kb/receipts/course_outcomes_cabrillo_38515664600.json (inserted 1124)",
-    "kb/status/commons_data.json cor_needed group \"on_file_gap\""
+    "kb/status/commons_data.json cor_needed group \"on_file_gap\"",
+    "kb/receipts/course_outcomes_elumen_cabrillo_53035446333.json (inserted 1525, load run 53035446333)"
    ],
-   "notes": null
+   "notes": null,
+   "from_receipts": {
+    "built_by": "kb/_collection_paths_from_receipts.py",
+    "receipt": "kb/receipts/course_outcomes_elumen_cabrillo_53035446333.json",
+    "load_run": "53035446333",
+    "rows_inserted": 1525,
+    "before": {
+     "path_state": "none_printed",
+     "automation_level": "none",
+     "last_run_date": "2026-10-14",
+     "collected": 0,
+     "method": "none",
+     "source_system": "eLumen public catalog course pages",
+     "source_url_or_location": "https://cabrillo.elumenapp.com/catalog/2026-2027/welcome ; read files kb/course_outcomes/cabrillo/read_<run>_p*.json",
+     "reader_path": [
+      "kb/_course_outcomes_read.py",
+      "kb/_course_outcomes_load.py",
+      ".github/workflows/course-outcomes-read.yml",
+      ".github/workflows/course-outcomes-load.yml"
+     ],
+     "refresh_steps": [
+      "Nothing to run (objectives_reread_plan.json not_reread)."
+     ],
+     "upgrade_path": [
+      "Another COR source for objectives."
+     ],
+     "blockers": [
+      "its eLumen course pages print no objectives (trial 38506174617: 0 of 12, none in the page source); a reread would file none"
+     ]
+    }
+   }
   },
   {
    "college": "Calbright College",
@@ -3947,7 +4040,7 @@
    "reader_path": [],
    "load_flag": null,
    "confidence": null,
-   "last_run_date": null,
+   "last_run_date": "2026-12-21",
    "blockers": [
     "not read yet; delegate road is COBI-only",
     "Simple Syllabus tenant exists for Coalinga/Compton but its library is not public (HTTP 500)"
@@ -3958,11 +4051,11 @@
     "not recorded for this route: no read file or note lists what the route gives (nothing has been read from it yet)"
    ],
    "automation_level": "semi",
-   "path_state": "route_known_never_run",
+   "path_state": "loaded_and_repeatable",
    "trace": "retraced",
    "missing": null,
    "needed": 271,
-   "collected": 0,
+   "collected": null,
    "refresh_steps": [
     "Nothing to run: no machine route exists. Recheck on the hunt row date; a hand-over (file or link on the college row), a new public link or a ruling changes this row."
    ],
@@ -3972,9 +4065,21 @@
    "evidence": [
     "kb/cor_routes.json (elumen_trial)",
     "kb/status/commons_data.json cor_needed",
-    "collect_hunts.json row outline_source|Coalinga College (the census found no course outline system; found 2026-12-06; frees 290 courses; recheck 2026-12-09)"
+    "collect_hunts.json row outline_source|Coalinga College (the census found no course outline system; found 2026-12-06; frees 290 courses; recheck 2026-12-09)",
+    "kb/receipts/course_outcomes_elumen_westhillscoalinga_50753140334.json (inserted 464, load run 50753140334)"
    ],
-   "notes": null
+   "notes": null,
+   "from_receipts": {
+    "built_by": "kb/_collection_paths_from_receipts.py",
+    "receipt": "kb/receipts/course_outcomes_elumen_westhillscoalinga_50753140334.json",
+    "load_run": "50753140334",
+    "rows_inserted": 464,
+    "before": {
+     "path_state": "route_known_never_run",
+     "last_run_date": null,
+     "collected": 0
+    }
+   }
   },
   {
    "college": "Coalinga College",
@@ -3989,7 +4094,7 @@
    "reader_path": [],
    "load_flag": null,
    "confidence": null,
-   "last_run_date": null,
+   "last_run_date": "2026-12-21",
    "blockers": [
     "not read yet; delegate road is COBI-only",
     "Simple Syllabus tenant exists for Coalinga/Compton but its library is not public (HTTP 500)"
@@ -4000,11 +4105,11 @@
     "course objectives (where printed)"
    ],
    "automation_level": "semi",
-   "path_state": "route_known_never_run",
+   "path_state": "loaded_and_repeatable",
    "trace": "retraced",
    "missing": null,
    "needed": 271,
-   "collected": 0,
+   "collected": null,
    "refresh_steps": [
     "Nothing to run: no machine route exists. Recheck on the hunt row date; a hand-over (file or link on the college row), a new public link or a ruling changes this row."
    ],
@@ -4014,9 +4119,21 @@
    "evidence": [
     "kb/cor_routes.json (elumen_trial)",
     "kb/status/commons_data.json cor_needed",
-    "collect_hunts.json row outline_source|Coalinga College (the census found no course outline system; found 2026-12-06; frees 290 courses; recheck 2026-12-09)"
+    "collect_hunts.json row outline_source|Coalinga College (the census found no course outline system; found 2026-12-06; frees 290 courses; recheck 2026-12-09)",
+    "kb/receipts/course_outcomes_elumen_westhillscoalinga_50753140334.json (inserted 468, load run 50753140334)"
    ],
-   "notes": null
+   "notes": null,
+   "from_receipts": {
+    "built_by": "kb/_collection_paths_from_receipts.py",
+    "receipt": "kb/receipts/course_outcomes_elumen_westhillscoalinga_50753140334.json",
+    "load_run": "50753140334",
+    "rows_inserted": 468,
+    "before": {
+     "path_state": "route_known_never_run",
+     "last_run_date": null,
+     "collected": 0
+    }
+   }
   },
   {
    "college": "Coastline Community College",
@@ -4827,11 +4944,13 @@
    "district": "San Mateo County Community College District",
    "kind": "college",
    "data_type": "course SLOs",
-   "source_system": "College of San Mateo articulation course-outline PDFs (index, 61 subject pages, 895 PDFs)",
-   "source_url_or_location": "https://www.collegeofsanmateo.edu/articulation/outlines.asp (e.g. .../courseoutlines/psyc/PSYC100COR11-16-23.pdf)",
+   "source_system": "public course outline PDFs on the college's own site",
+   "source_url_or_location": "https://www.collegeofsanmateo.edu/articulation/outlines.asp ; read file kb/course_outcomes/san_mateo/read_49139639721_p1of2.json",
    "method": "pdf_parse",
    "reader_path": [
-    "(not built) #4449"
+    "kb/_course_outcomes_read.py",
+    "kb/_course_outcomes_pdf_cut.py",
+    "kb/_course_outcomes_load.py"
    ],
    "load_flag": null,
    "confidence": {
@@ -4857,7 +4976,7 @@
    "needed": 632,
    "collected": null,
    "refresh_steps": [
-    "Not built (#4449). Sample first, then read the subject pages and PDFs; record the Revised date per row."
+    "Repeat the read and the load the receipt names: kb/receipts/course_outcomes_san_mateo_49148335383.json."
    ],
    "upgrade_path": [
     "About 325-330 of 632 courses; the rest need another source."
@@ -4875,6 +4994,14 @@
     "load_run": "49148335383",
     "rows_inserted": 413,
     "before": {
+     "source_system": "College of San Mateo articulation course-outline PDFs (index, 61 subject pages, 895 PDFs)",
+     "source_url_or_location": "https://www.collegeofsanmateo.edu/articulation/outlines.asp (e.g. .../courseoutlines/psyc/PSYC100COR11-16-23.pdf)",
+     "reader_path": [
+      "(not built) #4449"
+     ],
+     "refresh_steps": [
+      "Not built (#4449). Sample first, then read the subject pages and PDFs; record the Revised date per row."
+     ],
      "path_state": "route_found_not_built",
      "automation_level": "none",
      "last_run_date": null,
@@ -4889,11 +5016,13 @@
    "district": "San Mateo County Community College District",
    "kind": "college",
    "data_type": "course objectives",
-   "source_system": "College of San Mateo articulation course-outline PDFs (index, 61 subject pages, 895 PDFs)",
-   "source_url_or_location": "https://www.collegeofsanmateo.edu/articulation/outlines.asp (e.g. .../courseoutlines/psyc/PSYC100COR11-16-23.pdf)",
+   "source_system": "public course outline PDFs on the college's own site",
+   "source_url_or_location": "https://www.collegeofsanmateo.edu/articulation/outlines.asp ; read file kb/course_outcomes/san_mateo/read_49139639721_p1of2.json",
    "method": "pdf_parse",
    "reader_path": [
-    "(not built) #4449"
+    "kb/_course_outcomes_read.py",
+    "kb/_course_outcomes_pdf_cut.py",
+    "kb/_course_outcomes_load.py"
    ],
    "load_flag": null,
    "confidence": {
@@ -4917,7 +5046,7 @@
    "needed": 632,
    "collected": null,
    "refresh_steps": [
-    "Not built (#4449). Sample first, then read the subject pages and PDFs; record the Revised date per row."
+    "Repeat the read and the load the receipt names: kb/receipts/course_outcomes_san_mateo_49148335383.json."
    ],
    "upgrade_path": [
     "About 325-330 of 632 courses; the rest need another source."
@@ -4935,6 +5064,14 @@
     "load_run": "49148335383",
     "rows_inserted": 407,
     "before": {
+     "source_system": "College of San Mateo articulation course-outline PDFs (index, 61 subject pages, 895 PDFs)",
+     "source_url_or_location": "https://www.collegeofsanmateo.edu/articulation/outlines.asp (e.g. .../courseoutlines/psyc/PSYC100COR11-16-23.pdf)",
+     "reader_path": [
+      "(not built) #4449"
+     ],
+     "refresh_steps": [
+      "Not built (#4449). Sample first, then read the subject pages and PDFs; record the Revised date per row."
+     ],
      "path_state": "route_found_not_built",
      "automation_level": "none",
      "last_run_date": null,
@@ -6243,45 +6380,71 @@
    "district": "Yosemite Community College District",
    "kind": "college",
    "data_type": "course objectives",
-   "source_system": "eLumen public catalog course pages",
-   "source_url_or_location": "https://gocolumbia.elumenapp.com/catalog/2026-2027-Catalog/admissions/getting-started ; read files kb/course_outcomes/gocolumbia/read_<run>_p*.json",
-   "method": "none",
+   "source_system": "eLumen public view through eLumen's built-in guest sign-in",
+   "source_url_or_location": "https://api-prod.elumenapp.com (tenant gocolumbia.elumenapp.com) ; read file kb/course_outcomes/elumen_gocolumbia/read_53005499503_p1of1.json",
+   "method": "sign_in",
    "reader_path": [
-    "kb/_course_outcomes_read.py",
-    "kb/_course_outcomes_load.py",
+    "kb/_laccd_elumen_read.py",
     ".github/workflows/course-outcomes-read.yml",
-    ".github/workflows/course-outcomes-load.yml"
+    "kb/_course_outcomes_load.py"
    ],
    "load_flag": "none on rows (read before per-row flags and confidence existed; the loader stamps source_kind=catalog)",
    "confidence": {
     "score": null,
     "basis": "gate-based read: no per-row confidence (per-row scores and flags start with the no-gate roads of 2026-11-28)"
    },
-   "last_run_date": "2026-11-05",
-   "blockers": [
-    "its eLumen course pages print no objectives (trial 41784829925: 0 of 12 printed). Like Contra Costa's, its template carries Course Objectives inside an HTML comment on all 12 trial pages, not printed; reading the comment is a decision, not a reread"
-   ],
+   "last_run_date": "2026-12-31",
+   "blockers": [],
    "robots_status": "allowed",
    "robots_basis": "inferred: the census Reader asks robots.txt first; the read completed",
    "fields_given": [],
-   "automation_level": "none",
-   "path_state": "none_printed",
+   "automation_level": "semi",
+   "path_state": "loaded_and_repeatable",
    "trace": "retraced",
    "missing": null,
    "needed": 398,
-   "collected": 0,
+   "collected": null,
    "refresh_steps": [
-    "Nothing to run (objectives_reread_plan.json not_reread)."
+    "Repeat the read and the load the receipt names: kb/receipts/course_outcomes_elumen_gocolumbia_53036652336.json."
    ],
-   "upgrade_path": [
-    "Another COR source for objectives."
-   ],
+   "upgrade_path": [],
    "evidence": [
     "kb/course_outcomes/gocolumbia (2 read files; latest read_41979319035_p2of2.json)",
     "kb/receipts/course_outcomes_gocolumbia_41984104664.json (inserted 422)",
-    "kb/status/commons_data.json cor_needed group \"on_file\""
+    "kb/status/commons_data.json cor_needed group \"on_file\"",
+    "kb/receipts/course_outcomes_elumen_gocolumbia_53036652336.json (inserted 519, load run 53036652336)"
    ],
-   "notes": null
+   "notes": null,
+   "from_receipts": {
+    "built_by": "kb/_collection_paths_from_receipts.py",
+    "receipt": "kb/receipts/course_outcomes_elumen_gocolumbia_53036652336.json",
+    "load_run": "53036652336",
+    "rows_inserted": 519,
+    "before": {
+     "path_state": "none_printed",
+     "automation_level": "none",
+     "last_run_date": "2026-11-05",
+     "collected": 0,
+     "method": "none",
+     "source_system": "eLumen public catalog course pages",
+     "source_url_or_location": "https://gocolumbia.elumenapp.com/catalog/2026-2027-Catalog/admissions/getting-started ; read files kb/course_outcomes/gocolumbia/read_<run>_p*.json",
+     "reader_path": [
+      "kb/_course_outcomes_read.py",
+      "kb/_course_outcomes_load.py",
+      ".github/workflows/course-outcomes-read.yml",
+      ".github/workflows/course-outcomes-load.yml"
+     ],
+     "refresh_steps": [
+      "Nothing to run (objectives_reread_plan.json not_reread)."
+     ],
+     "upgrade_path": [
+      "Another COR source for objectives."
+     ],
+     "blockers": [
+      "its eLumen course pages print no objectives (trial 41784829925: 0 of 12 printed). Like Contra Costa's, its template carries Course Objectives inside an HTML comment on all 12 trial pages, not printed; reading the comment is a decision, not a reread"
+     ]
+    }
+   }
   },
   {
    "college": "Compton College",
@@ -7743,11 +7906,13 @@
    "district": "Grossmont-Cuyamaca Community College District",
    "kind": "college",
    "data_type": "course SLOs",
-   "source_system": "Cuyamaca College curriculum committee outline PDFs (index, 60 subject pages, 865 PDFs)",
-   "source_url_or_location": "https://www.cuyamaca.edu/committees/curriculum/outlines/index.php (e.g. .../outlines/files/soc/SOC114.pdf)",
+   "source_system": "public course outline PDFs on the college's own site",
+   "source_url_or_location": "https://www.cuyamaca.edu/committees/curriculum/outlines/index.php ; read file kb/course_outcomes/cuyamaca/read_48629663598_p1of1.json",
    "method": "pdf_parse",
    "reader_path": [
-    "(not built) #4449 asks Sky for a sample of 5 per college first, then a reader"
+    "kb/_course_outcomes_read.py",
+    "kb/_course_outcomes_pdf_cut.py",
+    "kb/_course_outcomes_load.py"
    ],
    "load_flag": null,
    "confidence": {
@@ -7775,7 +7940,7 @@
    "needed": 717,
    "collected": null,
    "refresh_steps": [
-    "Not built (#4449). Sample 5 outlines from different subjects first; then index -> subject pages -> PDFs, one request at a time, 3 s or more apart, stop on 401/403/429/challenge."
+    "Repeat the read and the load the receipt names: kb/receipts/course_outcomes_cuyamaca_48985687496.json."
    ],
    "upgrade_path": [
     "About 630-710 courses; use one public-source flag per college and name it with a confidence in the PR."
@@ -7794,6 +7959,14 @@
     "load_run": "48985687496",
     "rows_inserted": 718,
     "before": {
+     "source_system": "Cuyamaca College curriculum committee outline PDFs (index, 60 subject pages, 865 PDFs)",
+     "source_url_or_location": "https://www.cuyamaca.edu/committees/curriculum/outlines/index.php (e.g. .../outlines/files/soc/SOC114.pdf)",
+     "reader_path": [
+      "(not built) #4449 asks Sky for a sample of 5 per college first, then a reader"
+     ],
+     "refresh_steps": [
+      "Not built (#4449). Sample 5 outlines from different subjects first; then index -> subject pages -> PDFs, one request at a time, 3 s or more apart, stop on 401/403/429/challenge."
+     ],
      "path_state": "route_found_not_built",
      "automation_level": "none",
      "last_run_date": null,
@@ -7808,11 +7981,13 @@
    "district": "Grossmont-Cuyamaca Community College District",
    "kind": "college",
    "data_type": "course objectives",
-   "source_system": "Cuyamaca College curriculum committee outline PDFs (index, 60 subject pages, 865 PDFs)",
-   "source_url_or_location": "https://www.cuyamaca.edu/committees/curriculum/outlines/index.php (e.g. .../outlines/files/soc/SOC114.pdf)",
+   "source_system": "public course outline PDFs on the college's own site",
+   "source_url_or_location": "https://www.cuyamaca.edu/committees/curriculum/outlines/index.php ; read file kb/course_outcomes/cuyamaca/read_48629663598_p1of1.json",
    "method": "pdf_parse",
    "reader_path": [
-    "(not built) #4449 asks Sky for a sample of 5 per college first, then a reader"
+    "kb/_course_outcomes_read.py",
+    "kb/_course_outcomes_pdf_cut.py",
+    "kb/_course_outcomes_load.py"
    ],
    "load_flag": null,
    "confidence": {
@@ -7838,7 +8013,7 @@
    "needed": 717,
    "collected": null,
    "refresh_steps": [
-    "Not built (#4449). Sample 5 outlines from different subjects first; then index -> subject pages -> PDFs, one request at a time, 3 s or more apart, stop on 401/403/429/challenge."
+    "Repeat the read and the load the receipt names: kb/receipts/course_outcomes_cuyamaca_48985687496.json."
    ],
    "upgrade_path": [
     "About 630-710 courses; use one public-source flag per college and name it with a confidence in the PR."
@@ -7857,6 +8032,14 @@
     "load_run": "48985687496",
     "rows_inserted": 716,
     "before": {
+     "source_system": "Cuyamaca College curriculum committee outline PDFs (index, 60 subject pages, 865 PDFs)",
+     "source_url_or_location": "https://www.cuyamaca.edu/committees/curriculum/outlines/index.php (e.g. .../outlines/files/soc/SOC114.pdf)",
+     "reader_path": [
+      "(not built) #4449 asks Sky for a sample of 5 per college first, then a reader"
+     ],
+     "refresh_steps": [
+      "Not built (#4449). Sample 5 outlines from different subjects first; then index -> subject pages -> PDFs, one request at a time, 3 s or more apart, stop on 401/403/429/challenge."
+     ],
      "path_state": "route_found_not_built",
      "automation_level": "none",
      "last_run_date": null,
@@ -11167,11 +11350,13 @@
    "district": "Grossmont-Cuyamaca Community College District",
    "kind": "college",
    "data_type": "course SLOs",
-   "source_system": "Grossmont College curriculum committee archive of Word course outlines",
-   "source_url_or_location": "https://www.grossmont.edu/faculty-staff/curriculum-committee/course-outlines/index.php",
+   "source_system": "public course outlines in Word files on the college's own site",
+   "source_url_or_location": "https://www.grossmont.edu/faculty-staff/curriculum-committee/course-outlines/index.php ; read file kb/course_outcomes/grok_grossmont/read_20261210194601_p1of1.json",
    "method": "html_reader",
    "reader_path": [
-    "(not built) docx parser plus LibreOffice conversion for 431 old .doc files; folder-to-subject map"
+    "scripts/cor_drop_intake.py",
+    ".github/workflows/cor-wave-intake.yml",
+    "kb/_course_outcomes_load.py"
    ],
    "load_flag": null,
    "confidence": {
@@ -11197,7 +11382,7 @@
    "needed": 973,
    "collected": null,
    "refresh_steps": [
-    "Not built. Index lists 1,230 unique files (983 courses after newest-version choice; 552 .docx, 431 .doc)."
+    "Repeat the read and the load the receipt names: kb/receipts/course_outcomes_grok_grossmont_48720928723.json."
    ],
    "upgrade_path": [
     "Reach about 690-850 of 973 courses; the data is frozen at Dec 2022, so refresh adds nothing until the college posts newer files."
@@ -11215,6 +11400,14 @@
     "load_run": "48720928723",
     "rows_inserted": 725,
     "before": {
+     "source_system": "Grossmont College curriculum committee archive of Word course outlines",
+     "source_url_or_location": "https://www.grossmont.edu/faculty-staff/curriculum-committee/course-outlines/index.php",
+     "reader_path": [
+      "(not built) docx parser plus LibreOffice conversion for 431 old .doc files; folder-to-subject map"
+     ],
+     "refresh_steps": [
+      "Not built. Index lists 1,230 unique files (983 courses after newest-version choice; 552 .docx, 431 .doc)."
+     ],
      "path_state": "route_found_not_built",
      "automation_level": "none",
      "last_run_date": null,
@@ -11229,11 +11422,13 @@
    "district": "Grossmont-Cuyamaca Community College District",
    "kind": "college",
    "data_type": "course objectives",
-   "source_system": "Grossmont College curriculum committee archive of Word course outlines",
-   "source_url_or_location": "https://www.grossmont.edu/faculty-staff/curriculum-committee/course-outlines/index.php",
+   "source_system": "public course outlines in Word files on the college's own site",
+   "source_url_or_location": "https://www.grossmont.edu/faculty-staff/curriculum-committee/course-outlines/index.php ; read file kb/course_outcomes/grok_grossmont/read_20261210194601_p1of1.json",
    "method": "html_reader",
    "reader_path": [
-    "(not built) docx parser plus LibreOffice conversion for 431 old .doc files; folder-to-subject map"
+    "scripts/cor_drop_intake.py",
+    ".github/workflows/cor-wave-intake.yml",
+    "kb/_course_outcomes_load.py"
    ],
    "load_flag": null,
    "confidence": {
@@ -11257,7 +11452,7 @@
    "needed": 973,
    "collected": null,
    "refresh_steps": [
-    "Not built. Index lists 1,230 unique files (983 courses after newest-version choice; 552 .docx, 431 .doc)."
+    "Repeat the read and the load the receipt names: kb/receipts/course_outcomes_grok_grossmont_48720928723.json."
    ],
    "upgrade_path": [
     "Reach about 690-850 of 973 courses; the data is frozen at Dec 2022, so refresh adds nothing until the college posts newer files."
@@ -11275,6 +11470,14 @@
     "load_run": "48720928723",
     "rows_inserted": 732,
     "before": {
+     "source_system": "Grossmont College curriculum committee archive of Word course outlines",
+     "source_url_or_location": "https://www.grossmont.edu/faculty-staff/curriculum-committee/course-outlines/index.php",
+     "reader_path": [
+      "(not built) docx parser plus LibreOffice conversion for 431 old .doc files; folder-to-subject map"
+     ],
+     "refresh_steps": [
+      "Not built. Index lists 1,230 unique files (983 courses after newest-version choice; 552 .docx, 431 .doc)."
+     ],
      "path_state": "route_found_not_built",
      "automation_level": "none",
      "last_run_date": null,
@@ -11411,38 +11614,63 @@
    "district": "Hartnell Community College District",
    "kind": "college",
    "data_type": "course SLOs",
-   "source_system": "Coursedog catalog (list only)",
-   "source_url_or_location": "(Coursedog catalog; address not in the Courses notes) no plain course URL; the CDN host refused robots.txt with 403",
-   "method": "none",
-   "reader_path": [],
+   "source_system": "the college's own course outlines, handed over",
+   "source_url_or_location": "kb/course_outcomes/hartnell_handover/hartnell_cor.csv ; read file kb/course_outcomes/hartnell_handover/read_20261221204922_p1of1.json",
+   "method": "handover_manual",
+   "reader_path": [
+    "kb/course_outcomes/hartnell_handover/parse_hartnell_cor.py",
+    "kb/_course_outcomes_load.py"
+   ],
    "load_flag": null,
    "confidence": null,
-   "last_run_date": null,
-   "blockers": [
-    "no reader for Coursedog (hunt reason: list_only)",
-    "CDN host answered robots.txt 403"
-   ],
+   "last_run_date": "2026-12-21",
+   "blockers": [],
    "robots_status": "unknown",
    "robots_basis": "CDN host answered robots.txt 403",
    "fields_given": [],
-   "automation_level": "none",
-   "path_state": "none_found",
+   "automation_level": "manual",
+   "path_state": "loaded_one_off",
    "trace": "retraced",
    "missing": null,
    "needed": 533,
-   "collected": 0,
+   "collected": null,
    "refresh_steps": [
-    "Nothing to run: no machine route exists. Recheck on the hunt row date; a hand-over (file or link on the college row), a new public link or a ruling changes this row."
+    "Repeat the read and the load the receipt names: kb/receipts/course_outcomes_hartnell_handover_50896956682.json."
    ],
-   "upgrade_path": [
-    "A hand-over or a new public link; then a reader."
-   ],
+   "upgrade_path": [],
    "evidence": [
     "/workspace/commons-bots/courses/no-system-trial.md",
     "hunt outline_source|Hartnell College",
-    "collect_hunts.json row outline_source|Hartnell College (the read has no reader for coursedog (list_only); found 2026-12-06; frees 581 courses; recheck 2026-12-13)"
+    "collect_hunts.json row outline_source|Hartnell College (the read has no reader for coursedog (list_only); found 2026-12-06; frees 581 courses; recheck 2026-12-13)",
+    "kb/receipts/course_outcomes_hartnell_handover_50896956682.json (inserted 578, load run 50896956682)"
    ],
-   "notes": null
+   "notes": null,
+   "from_receipts": {
+    "built_by": "kb/_collection_paths_from_receipts.py",
+    "receipt": "kb/receipts/course_outcomes_hartnell_handover_50896956682.json",
+    "load_run": "50896956682",
+    "rows_inserted": 578,
+    "before": {
+     "path_state": "none_found",
+     "automation_level": "none",
+     "last_run_date": null,
+     "collected": 0,
+     "method": "none",
+     "source_system": "Coursedog catalog (list only)",
+     "source_url_or_location": "(Coursedog catalog; address not in the Courses notes) no plain course URL; the CDN host refused robots.txt with 403",
+     "reader_path": [],
+     "refresh_steps": [
+      "Nothing to run: no machine route exists. Recheck on the hunt row date; a hand-over (file or link on the college row), a new public link or a ruling changes this row."
+     ],
+     "upgrade_path": [
+      "A hand-over or a new public link; then a reader."
+     ],
+     "blockers": [
+      "no reader for Coursedog (hunt reason: list_only)",
+      "CDN host answered robots.txt 403"
+     ]
+    }
+   }
   },
   {
    "college": "Hartnell College",
@@ -11623,7 +11851,7 @@
     "score": 70,
     "basis": "Courses 70; ENGL C1000 prints SLOs (3) and objectives"
    },
-   "last_run_date": null,
+   "last_run_date": "2026-12-27",
    "blockers": [
     "library holds only 34 syllabi: about 19 of 560 Active-program courses match",
     "the census verdict \"no SLO heading\" has the same stale-sample risk as Chaffey's and has not been re-tested"
@@ -11636,11 +11864,11 @@
     "term, syllabus code"
    ],
    "automation_level": "semi",
-   "path_state": "route_known_never_run",
+   "path_state": "loaded_and_repeatable",
    "trace": "retraced",
    "missing": null,
    "needed": 560,
-   "collected": 0,
+   "collected": null,
    "refresh_steps": [
     "Write kb/course_outcomes/simple_syllabus.run (tenant=imperial) on a claude/ branch; load; flag source_simple_syllabus_public, confidence 80."
    ],
@@ -11650,9 +11878,21 @@
    "evidence": [
     "/workspace/commons-bots/courses/simple-syllabus-sweep-2026-12-08.md (sections 2-4, 6)",
     "hunt outline_source|Imperial Valley College",
-    "collect_hunts.json row outline_source|Imperial Valley College (the census's imperial.curriqunet.com outline printed no SLO heading; found 2026-12-06; frees 558 courses; recheck 2026-12-13)"
+    "collect_hunts.json row outline_source|Imperial Valley College (the census's imperial.curriqunet.com outline printed no SLO heading; found 2026-12-06; frees 558 courses; recheck 2026-12-13)",
+    "kb/receipts/course_outcomes_imperial_52139283945.json (inserted 537, load run 52139283945)"
    ],
-   "notes": null
+   "notes": null,
+   "from_receipts": {
+    "built_by": "kb/_collection_paths_from_receipts.py",
+    "receipt": "kb/receipts/course_outcomes_imperial_52139283945.json",
+    "load_run": "52139283945",
+    "rows_inserted": 537,
+    "before": {
+     "path_state": "route_known_never_run",
+     "last_run_date": null,
+     "collected": 0
+    }
+   }
   },
   {
    "college": "Imperial Valley College",
@@ -11672,7 +11912,7 @@
     "score": 70,
     "basis": "Courses 70; ENGL C1000 prints SLOs (3) and objectives"
    },
-   "last_run_date": null,
+   "last_run_date": "2026-12-27",
    "blockers": [
     "library holds only 34 syllabi: about 19 of 560 Active-program courses match",
     "the census verdict \"no SLO heading\" has the same stale-sample risk as Chaffey's and has not been re-tested"
@@ -11683,11 +11923,11 @@
     "course objectives (separate heading)"
    ],
    "automation_level": "semi",
-   "path_state": "route_known_never_run",
+   "path_state": "loaded_and_repeatable",
    "trace": "retraced",
    "missing": null,
    "needed": 560,
-   "collected": 0,
+   "collected": null,
    "refresh_steps": [
     "Write kb/course_outcomes/simple_syllabus.run (tenant=imperial) on a claude/ branch; load; flag source_simple_syllabus_public, confidence 80."
    ],
@@ -11697,9 +11937,21 @@
    "evidence": [
     "/workspace/commons-bots/courses/simple-syllabus-sweep-2026-12-08.md (sections 2-4, 6)",
     "hunt outline_source|Imperial Valley College",
-    "collect_hunts.json row outline_source|Imperial Valley College (the census's imperial.curriqunet.com outline printed no SLO heading; found 2026-12-06; frees 558 courses; recheck 2026-12-13)"
+    "collect_hunts.json row outline_source|Imperial Valley College (the census's imperial.curriqunet.com outline printed no SLO heading; found 2026-12-06; frees 558 courses; recheck 2026-12-13)",
+    "kb/receipts/course_outcomes_imperial_52139283945.json (inserted 537, load run 52139283945)"
    ],
-   "notes": null
+   "notes": null,
+   "from_receipts": {
+    "built_by": "kb/_collection_paths_from_receipts.py",
+    "receipt": "kb/receipts/course_outcomes_imperial_52139283945.json",
+    "load_run": "52139283945",
+    "rows_inserted": 537,
+    "before": {
+     "path_state": "route_known_never_run",
+     "last_run_date": null,
+     "collected": 0
+    }
+   }
   },
   {
    "college": "Irvine Valley College",
@@ -12121,45 +12373,71 @@
    "district": "Lake Tahoe Community College District",
    "kind": "college",
    "data_type": "course objectives",
-   "source_system": "eLumen public catalog course pages",
-   "source_url_or_location": "https://ltcc.elumenapp.com/catalog/2026-2027/about-this-catalog ; read files kb/course_outcomes/ltcc/read_<run>_p*.json",
-   "method": "none",
+   "source_system": "eLumen public view through eLumen's built-in guest sign-in",
+   "source_url_or_location": "https://api-prod.elumenapp.com (tenant ltcc.elumenapp.com) ; read file kb/course_outcomes/elumen_ltcc/read_53005499503_p1of1.json",
+   "method": "sign_in",
    "reader_path": [
-    "kb/_course_outcomes_read.py",
-    "kb/_course_outcomes_load.py",
+    "kb/_laccd_elumen_read.py",
     ".github/workflows/course-outcomes-read.yml",
-    ".github/workflows/course-outcomes-load.yml"
+    "kb/_course_outcomes_load.py"
    ],
    "load_flag": "none on rows (read before per-row flags and confidence existed; the loader stamps source_kind=catalog)",
    "confidence": {
     "score": null,
     "basis": "gate-based read: no per-row confidence (per-row scores and flags start with the no-gate roads of 2026-11-28)"
    },
-   "last_run_date": "2026-11-07",
-   "blockers": [
-    "read 42346413202 ran the objectives reader: 0 of 445 pages print objectives"
-   ],
+   "last_run_date": "2026-12-31",
+   "blockers": [],
    "robots_status": "allowed",
    "robots_basis": "inferred: the census Reader asks robots.txt first; the read completed",
    "fields_given": [],
-   "automation_level": "none",
-   "path_state": "none_printed",
+   "automation_level": "semi",
+   "path_state": "loaded_and_repeatable",
    "trace": "retraced",
    "missing": null,
    "needed": 449,
-   "collected": 0,
+   "collected": null,
    "refresh_steps": [
-    "Nothing to run (objectives_reread_plan.json not_reread)."
+    "Repeat the read and the load the receipt names: kb/receipts/course_outcomes_elumen_ltcc_53037677300.json."
    ],
-   "upgrade_path": [
-    "Another COR source for objectives."
-   ],
+   "upgrade_path": [],
    "evidence": [
     "kb/course_outcomes/ltcc (2 read files; latest read_42346413202_p2of2.json)",
     "kb/receipts/course_outcomes_ltcc_42354784917.json (inserted 435)",
-    "kb/status/commons_data.json cor_needed group \"on_file_gap\""
+    "kb/status/commons_data.json cor_needed group \"on_file_gap\"",
+    "kb/receipts/course_outcomes_elumen_ltcc_53037677300.json (inserted 879, load run 53037677300)"
    ],
-   "notes": null
+   "notes": null,
+   "from_receipts": {
+    "built_by": "kb/_collection_paths_from_receipts.py",
+    "receipt": "kb/receipts/course_outcomes_elumen_ltcc_53037677300.json",
+    "load_run": "53037677300",
+    "rows_inserted": 879,
+    "before": {
+     "path_state": "none_printed",
+     "automation_level": "none",
+     "last_run_date": "2026-11-07",
+     "collected": 0,
+     "method": "none",
+     "source_system": "eLumen public catalog course pages",
+     "source_url_or_location": "https://ltcc.elumenapp.com/catalog/2026-2027/about-this-catalog ; read files kb/course_outcomes/ltcc/read_<run>_p*.json",
+     "reader_path": [
+      "kb/_course_outcomes_read.py",
+      "kb/_course_outcomes_load.py",
+      ".github/workflows/course-outcomes-read.yml",
+      ".github/workflows/course-outcomes-load.yml"
+     ],
+     "refresh_steps": [
+      "Nothing to run (objectives_reread_plan.json not_reread)."
+     ],
+     "upgrade_path": [
+      "Another COR source for objectives."
+     ],
+     "blockers": [
+      "read 42346413202 ran the objectives reader: 0 of 445 pages print objectives"
+     ]
+    }
+   }
   },
   {
    "college": "Laney College",
@@ -15085,45 +15363,71 @@
    "district": "Contra Costa Community College District",
    "kind": "college",
    "data_type": "course objectives",
-   "source_system": "eLumen public catalog course pages",
-   "source_url_or_location": "https://lmc.elumenapp.com/catalog/26-27/art ; read files kb/course_outcomes/lmc/read_<run>_p*.json",
-   "method": "none",
+   "source_system": "eLumen public view through eLumen's built-in guest sign-in",
+   "source_url_or_location": "https://api-prod.elumenapp.com (tenant lmc.elumenapp.com) ; read file kb/course_outcomes/elumen_lmc/read_53032948107_p1of1.json",
+   "method": "sign_in",
    "reader_path": [
-    "kb/_course_outcomes_read.py",
-    "kb/_course_outcomes_load.py",
+    "kb/_laccd_elumen_read.py",
     ".github/workflows/course-outcomes-read.yml",
-    ".github/workflows/course-outcomes-load.yml"
+    "kb/_course_outcomes_load.py"
    ],
    "load_flag": "none on rows (read before per-row flags and confidence existed; the loader stamps source_kind=catalog)",
    "confidence": {
     "score": null,
     "basis": "gate-based read: no per-row confidence (per-row scores and flags start with the no-gate roads of 2026-11-28)"
    },
-   "last_run_date": "2026-11-18",
-   "blockers": [
-    "the latest read collected objectives and none were printed (521 rows, 0 with objectives)"
-   ],
+   "last_run_date": "2026-12-31",
+   "blockers": [],
    "robots_status": "allowed",
    "robots_basis": "inferred: the census Reader asks robots.txt first; the read completed",
    "fields_given": [],
-   "automation_level": "none",
-   "path_state": "none_printed",
+   "automation_level": "semi",
+   "path_state": "loaded_and_repeatable",
    "trace": "retraced",
    "missing": null,
    "needed": 491,
-   "collected": 0,
+   "collected": null,
    "refresh_steps": [
-    "Nothing to run: the outline system prints no objectives."
+    "Repeat the read and the load the receipt names: kb/receipts/course_outcomes_elumen_lmc_53044687905.json."
    ],
-   "upgrade_path": [
-    "Another COR source for objectives, or the system's public outline view if it prints them."
-   ],
+   "upgrade_path": [],
    "evidence": [
     "kb/course_outcomes/lmc (2 read files; latest read_44253304246_p2of2.json)",
     "kb/receipts/course_outcomes_lmc_44264033797.json (inserted 483, kind all)",
-    "kb/status/commons_data.json cor_needed group \"on_file_gap\""
+    "kb/status/commons_data.json cor_needed group \"on_file_gap\"",
+    "kb/receipts/course_outcomes_elumen_lmc_53044687905.json (inserted 83, load run 53044687905)"
    ],
-   "notes": null
+   "notes": null,
+   "from_receipts": {
+    "built_by": "kb/_collection_paths_from_receipts.py",
+    "receipt": "kb/receipts/course_outcomes_elumen_lmc_53044687905.json",
+    "load_run": "53044687905",
+    "rows_inserted": 83,
+    "before": {
+     "path_state": "none_printed",
+     "automation_level": "none",
+     "last_run_date": "2026-11-18",
+     "collected": 0,
+     "method": "none",
+     "source_system": "eLumen public catalog course pages",
+     "source_url_or_location": "https://lmc.elumenapp.com/catalog/26-27/art ; read files kb/course_outcomes/lmc/read_<run>_p*.json",
+     "reader_path": [
+      "kb/_course_outcomes_read.py",
+      "kb/_course_outcomes_load.py",
+      ".github/workflows/course-outcomes-read.yml",
+      ".github/workflows/course-outcomes-load.yml"
+     ],
+     "refresh_steps": [
+      "Nothing to run: the outline system prints no objectives."
+     ],
+     "upgrade_path": [
+      "Another COR source for objectives, or the system's public outline view if it prints them."
+     ],
+     "blockers": [
+      "the latest read collected objectives and none were printed (521 rows, 0 with objectives)"
+     ]
+    }
+   }
   },
   {
    "college": "Madera College",
@@ -15243,38 +15547,69 @@
    "district": "State Center Community College District",
    "kind": "college",
    "data_type": "course SLOs",
-   "source_system": "currIQunet public Course Outline report (census: no SLO heading printed)",
-   "source_url_or_location": "https://madera.curriqunet.com/ (public outline, census: no SLO heading)",
-   "method": "unknown",
-   "reader_path": [],
+   "source_system": "currIQunet public Course Outline report",
+   "source_url_or_location": "https://madera.curriqunet.com/ ; read file kb/course_outcomes/madera/read_52119799261_p1of1.json",
+   "method": "html_reader",
+   "reader_path": [
+    "kb/_course_outline_index.py",
+    "kb/_course_outcomes_read.py",
+    "kb/_course_outcomes_load.py",
+    ".github/workflows/course-outline-index.yml",
+    ".github/workflows/course-outcomes-read.yml",
+    ".github/workflows/course-outcomes-load.yml"
+   ],
    "load_flag": null,
    "confidence": null,
-   "last_run_date": null,
-   "blockers": [
-    "census says the outline prints no SLO heading, but Chaffey's identical verdict proved a bad sample on Dec 8"
-   ],
+   "last_run_date": "2026-12-27",
+   "blockers": [],
    "robots_status": "unknown",
    "robots_basis": "robots not recorded",
    "fields_given": [],
-   "automation_level": "none",
-   "path_state": "unknown",
-   "trace": "unknown",
-   "missing": "a re-test on current Active courses (Chaffey method: public entity list via /Catalog/_getNavigation and _getPage, then report 225/1225); not done for this college",
+   "automation_level": "semi",
+   "path_state": "loaded_and_repeatable",
+   "trace": "retraced",
+   "missing": null,
    "needed": 471,
-   "collected": 0,
+   "collected": null,
    "refresh_steps": [
-    "Nothing to run: no machine route exists. Recheck on the hunt row date; a hand-over (file or link on the college row), a new public link or a ruling changes this row."
+    "Repeat the read and the load the receipt names: kb/receipts/course_outcomes_madera_52141381941.json."
    ],
-   "upgrade_path": [
-    "A hand-over or a new public link; then a reader."
-   ],
+   "upgrade_path": [],
    "evidence": [
     "kb/course_outline_census/census_47686965019.json",
     "/workspace/commons-bots/courses/stuck-shortcuts-2026-12-08.md",
     "hunt outline_source|Madera College",
-    "collect_hunts.json row outline_source|Madera College (the census's madera.curriqunet.com outline printed no SLO heading; found 2026-12-06; frees 478 courses; recheck 2026-12-13)"
+    "collect_hunts.json row outline_source|Madera College (the census's madera.curriqunet.com outline printed no SLO heading; found 2026-12-06; frees 478 courses; recheck 2026-12-13)",
+    "kb/receipts/course_outcomes_madera_52141381941.json (inserted 459, load run 52141381941)"
    ],
-   "notes": null
+   "notes": null,
+   "from_receipts": {
+    "built_by": "kb/_collection_paths_from_receipts.py",
+    "receipt": "kb/receipts/course_outcomes_madera_52141381941.json",
+    "load_run": "52141381941",
+    "rows_inserted": 459,
+    "before": {
+     "path_state": "unknown",
+     "automation_level": "none",
+     "trace": "unknown",
+     "missing": "a re-test on current Active courses (Chaffey method: public entity list via /Catalog/_getNavigation and _getPage, then report 225/1225); not done for this college",
+     "last_run_date": null,
+     "collected": 0,
+     "method": "unknown",
+     "source_system": "currIQunet public Course Outline report (census: no SLO heading printed)",
+     "source_url_or_location": "https://madera.curriqunet.com/ (public outline, census: no SLO heading)",
+     "reader_path": [],
+     "refresh_steps": [
+      "Nothing to run: no machine route exists. Recheck on the hunt row date; a hand-over (file or link on the college row), a new public link or a ruling changes this row."
+     ],
+     "upgrade_path": [
+      "A hand-over or a new public link; then a reader."
+     ],
+     "blockers": [
+      "census says the outline prints no SLO heading, but Chaffey's identical verdict proved a bad sample on Dec 8"
+     ]
+    }
+   }
   },
   {
    "college": "Madera College",
@@ -15283,40 +15618,71 @@
    "district": "State Center Community College District",
    "kind": "college",
    "data_type": "course objectives",
-   "source_system": "currIQunet public Course Outline report (census: no SLO heading printed)",
-   "source_url_or_location": "https://madera.curriqunet.com/ (public outline, census: no SLO heading)",
-   "method": "unknown",
-   "reader_path": [],
+   "source_system": "currIQunet public Course Outline report",
+   "source_url_or_location": "https://madera.curriqunet.com/ ; read file kb/course_outcomes/madera/read_52119799261_p1of1.json",
+   "method": "html_reader",
+   "reader_path": [
+    "kb/_course_outline_index.py",
+    "kb/_course_outcomes_read.py",
+    "kb/_course_outcomes_load.py",
+    ".github/workflows/course-outline-index.yml",
+    ".github/workflows/course-outcomes-read.yml",
+    ".github/workflows/course-outcomes-load.yml"
+   ],
    "load_flag": null,
    "confidence": null,
-   "last_run_date": null,
-   "blockers": [
-    "census says the outline prints no SLO heading, but Chaffey's identical verdict proved a bad sample on Dec 8"
-   ],
+   "last_run_date": "2026-12-27",
+   "blockers": [],
    "robots_status": "unknown",
    "robots_basis": "robots not recorded",
    "fields_given": [
     "course objectives (where printed)"
    ],
-   "automation_level": "none",
-   "path_state": "unknown",
-   "trace": "unknown",
-   "missing": "a re-test on current Active courses (Chaffey method: public entity list via /Catalog/_getNavigation and _getPage, then report 225/1225); not done for this college",
+   "automation_level": "semi",
+   "path_state": "loaded_and_repeatable",
+   "trace": "retraced",
+   "missing": null,
    "needed": 471,
-   "collected": 0,
+   "collected": null,
    "refresh_steps": [
-    "Nothing to run: no machine route exists. Recheck on the hunt row date; a hand-over (file or link on the college row), a new public link or a ruling changes this row."
+    "Repeat the read and the load the receipt names: kb/receipts/course_outcomes_madera_52141381941.json."
    ],
-   "upgrade_path": [
-    "A hand-over or a new public link; then a reader."
-   ],
+   "upgrade_path": [],
    "evidence": [
     "kb/course_outline_census/census_47686965019.json",
     "/workspace/commons-bots/courses/stuck-shortcuts-2026-12-08.md",
     "hunt outline_source|Madera College",
-    "collect_hunts.json row outline_source|Madera College (the census's madera.curriqunet.com outline printed no SLO heading; found 2026-12-06; frees 478 courses; recheck 2026-12-13)"
+    "collect_hunts.json row outline_source|Madera College (the census's madera.curriqunet.com outline printed no SLO heading; found 2026-12-06; frees 478 courses; recheck 2026-12-13)",
+    "kb/receipts/course_outcomes_madera_52141381941.json (inserted 430, load run 52141381941)"
    ],
-   "notes": null
+   "notes": null,
+   "from_receipts": {
+    "built_by": "kb/_collection_paths_from_receipts.py",
+    "receipt": "kb/receipts/course_outcomes_madera_52141381941.json",
+    "load_run": "52141381941",
+    "rows_inserted": 430,
+    "before": {
+     "path_state": "unknown",
+     "automation_level": "none",
+     "trace": "unknown",
+     "missing": "a re-test on current Active courses (Chaffey method: public entity list via /Catalog/_getNavigation and _getPage, then report 225/1225); not done for this college",
+     "last_run_date": null,
+     "collected": 0,
+     "method": "unknown",
+     "source_system": "currIQunet public Course Outline report (census: no SLO heading printed)",
+     "source_url_or_location": "https://madera.curriqunet.com/ (public outline, census: no SLO heading)",
+     "reader_path": [],
+     "refresh_steps": [
+      "Nothing to run: no machine route exists. Recheck on the hunt row date; a hand-over (file or link on the college row), a new public link or a ruling changes this row."
+     ],
+     "upgrade_path": [
+      "A hand-over or a new public link; then a reader."
+     ],
+     "blockers": [
+      "census says the outline prints no SLO heading, but Chaffey's identical verdict proved a bad sample on Dec 8"
+     ]
+    }
+   }
   },
   {
    "college": "Mendocino College",
@@ -15446,35 +15812,62 @@
    "district": "Mendocino-Lake Community College District",
    "kind": "college",
    "data_type": "course SLOs",
-   "source_system": "eLumen possible view (Sam spec C)",
-   "source_url_or_location": "(address not confirmed)",
-   "method": "unknown",
-   "reader_path": [],
+   "source_system": "eLumen public view through eLumen's built-in guest sign-in",
+   "source_url_or_location": "https://api-prod.elumenapp.com (tenant mendocino.elumenapp.com) ; read file kb/course_outcomes/elumen_mendocino/read_52113989532_p1of1.json",
+   "method": "sign_in",
+   "reader_path": [
+    "kb/_laccd_elumen_read.py",
+    ".github/workflows/course-outcomes-read.yml",
+    "kb/_course_outcomes_load.py"
+   ],
    "load_flag": null,
    "confidence": null,
-   "last_run_date": null,
+   "last_run_date": "2026-12-27",
    "blockers": [],
    "robots_status": "unknown",
    "robots_basis": "no robots record",
    "fields_given": [],
-   "automation_level": "none",
-   "path_state": "unknown",
-   "trace": "unknown",
-   "missing": "whether the college has an eLumen tenant at all and its address",
+   "automation_level": "semi",
+   "path_state": "loaded_and_repeatable",
+   "trace": "retraced",
+   "missing": null,
    "needed": 537,
-   "collected": 0,
+   "collected": null,
    "refresh_steps": [
-    "Nothing to run: no machine route exists. Recheck on the hunt row date; a hand-over (file or link on the college row), a new public link or a ruling changes this row."
+    "Repeat the read and the load the receipt names: kb/receipts/course_outcomes_elumen_mendocino_52136613133.json."
    ],
-   "upgrade_path": [
-    "A hand-over or a new public link; then a reader."
-   ],
+   "upgrade_path": [],
    "evidence": [
     "kb/cor_routes.json (elumen_possible)",
     "hunt outline_source|Mendocino College",
-    "collect_hunts.json row outline_source|Mendocino College (the census found no course outline system; found 2026-12-06; frees 540 courses; recheck 2026-12-13)"
+    "collect_hunts.json row outline_source|Mendocino College (the census found no course outline system; found 2026-12-06; frees 540 courses; recheck 2026-12-13)",
+    "kb/receipts/course_outcomes_elumen_mendocino_52136613133.json (inserted 982, load run 52136613133)"
    ],
-   "notes": null
+   "notes": null,
+   "from_receipts": {
+    "built_by": "kb/_collection_paths_from_receipts.py",
+    "receipt": "kb/receipts/course_outcomes_elumen_mendocino_52136613133.json",
+    "load_run": "52136613133",
+    "rows_inserted": 982,
+    "before": {
+     "path_state": "unknown",
+     "automation_level": "none",
+     "trace": "unknown",
+     "missing": "whether the college has an eLumen tenant at all and its address",
+     "last_run_date": null,
+     "collected": 0,
+     "method": "unknown",
+     "source_system": "eLumen possible view (Sam spec C)",
+     "source_url_or_location": "(address not confirmed)",
+     "reader_path": [],
+     "refresh_steps": [
+      "Nothing to run: no machine route exists. Recheck on the hunt row date; a hand-over (file or link on the college row), a new public link or a ruling changes this row."
+     ],
+     "upgrade_path": [
+      "A hand-over or a new public link; then a reader."
+     ]
+    }
+   }
   },
   {
    "college": "Mendocino College",
@@ -15483,37 +15876,64 @@
    "district": "Mendocino-Lake Community College District",
    "kind": "college",
    "data_type": "course objectives",
-   "source_system": "eLumen possible view (Sam spec C)",
-   "source_url_or_location": "(address not confirmed)",
-   "method": "unknown",
-   "reader_path": [],
+   "source_system": "eLumen public view through eLumen's built-in guest sign-in",
+   "source_url_or_location": "https://api-prod.elumenapp.com (tenant mendocino.elumenapp.com) ; read file kb/course_outcomes/elumen_mendocino/read_52113989532_p1of1.json",
+   "method": "sign_in",
+   "reader_path": [
+    "kb/_laccd_elumen_read.py",
+    ".github/workflows/course-outcomes-read.yml",
+    "kb/_course_outcomes_load.py"
+   ],
    "load_flag": null,
    "confidence": null,
-   "last_run_date": null,
+   "last_run_date": "2026-12-27",
    "blockers": [],
    "robots_status": "unknown",
    "robots_basis": "no robots record",
    "fields_given": [
     "course objectives (where printed)"
    ],
-   "automation_level": "none",
-   "path_state": "unknown",
-   "trace": "unknown",
-   "missing": "whether the college has an eLumen tenant at all and its address",
+   "automation_level": "semi",
+   "path_state": "loaded_and_repeatable",
+   "trace": "retraced",
+   "missing": null,
    "needed": 537,
-   "collected": 0,
+   "collected": null,
    "refresh_steps": [
-    "Nothing to run: no machine route exists. Recheck on the hunt row date; a hand-over (file or link on the college row), a new public link or a ruling changes this row."
+    "Repeat the read and the load the receipt names: kb/receipts/course_outcomes_elumen_mendocino_52136613133.json."
    ],
-   "upgrade_path": [
-    "A hand-over or a new public link; then a reader."
-   ],
+   "upgrade_path": [],
    "evidence": [
     "kb/cor_routes.json (elumen_possible)",
     "hunt outline_source|Mendocino College",
-    "collect_hunts.json row outline_source|Mendocino College (the census found no course outline system; found 2026-12-06; frees 540 courses; recheck 2026-12-13)"
+    "collect_hunts.json row outline_source|Mendocino College (the census found no course outline system; found 2026-12-06; frees 540 courses; recheck 2026-12-13)",
+    "kb/receipts/course_outcomes_elumen_mendocino_52136613133.json (inserted 992, load run 52136613133)"
    ],
-   "notes": null
+   "notes": null,
+   "from_receipts": {
+    "built_by": "kb/_collection_paths_from_receipts.py",
+    "receipt": "kb/receipts/course_outcomes_elumen_mendocino_52136613133.json",
+    "load_run": "52136613133",
+    "rows_inserted": 992,
+    "before": {
+     "path_state": "unknown",
+     "automation_level": "none",
+     "trace": "unknown",
+     "missing": "whether the college has an eLumen tenant at all and its address",
+     "last_run_date": null,
+     "collected": 0,
+     "method": "unknown",
+     "source_system": "eLumen possible view (Sam spec C)",
+     "source_url_or_location": "(address not confirmed)",
+     "reader_path": [],
+     "refresh_steps": [
+      "Nothing to run: no machine route exists. Recheck on the hunt row date; a hand-over (file or link on the college row), a new public link or a ruling changes this row."
+     ],
+     "upgrade_path": [
+      "A hand-over or a new public link; then a reader."
+     ]
+    }
+   }
   },
   {
    "college": "Merced College",
@@ -16377,45 +16797,71 @@
    "district": "West Valley-Mission Community College District",
    "kind": "college",
    "data_type": "course objectives",
-   "source_system": "eLumen public catalog course pages",
-   "source_url_or_location": "https://mission.elumenapp.com/catalog/24-25/cataloghome ; read files kb/course_outcomes/mission/read_<run>_p*.json",
-   "method": "none",
+   "source_system": "eLumen public view through eLumen's built-in guest sign-in",
+   "source_url_or_location": "https://api-prod.elumenapp.com (tenant mission.elumenapp.com) ; read file kb/course_outcomes/elumen_mission/read_53005499503_p1of1.json",
+   "method": "sign_in",
    "reader_path": [
-    "kb/_course_outcomes_read.py",
-    "kb/_course_outcomes_load.py",
+    "kb/_laccd_elumen_read.py",
     ".github/workflows/course-outcomes-read.yml",
-    ".github/workflows/course-outcomes-load.yml"
+    "kb/_course_outcomes_load.py"
    ],
    "load_flag": "none on rows (read before per-row flags and confidence existed; the loader stamps source_kind=catalog)",
    "confidence": {
     "score": null,
     "basis": "gate-based read: no per-row confidence (per-row scores and flags start with the no-gate roads of 2026-11-28)"
    },
-   "last_run_date": "2026-11-06",
-   "blockers": [
-    "its eLumen course pages print no objectives (trial 41993224666: 0 of 12, none in the page source); a reread would file none"
-   ],
+   "last_run_date": "2026-12-31",
+   "blockers": [],
    "robots_status": "allowed",
    "robots_basis": "inferred: the census Reader asks robots.txt first; the read completed",
    "fields_given": [],
-   "automation_level": "none",
-   "path_state": "none_printed",
+   "automation_level": "semi",
+   "path_state": "loaded_and_repeatable",
    "trace": "retraced",
    "missing": null,
    "needed": 541,
-   "collected": 0,
+   "collected": null,
    "refresh_steps": [
-    "Nothing to run (objectives_reread_plan.json not_reread)."
+    "Repeat the read and the load the receipt names: kb/receipts/course_outcomes_elumen_mission_53053252158.json."
    ],
-   "upgrade_path": [
-    "Another COR source for objectives."
-   ],
+   "upgrade_path": [],
    "evidence": [
     "kb/course_outcomes/mission (2 read files; latest read_42186782928_p2of2.json)",
     "kb/receipts/course_outcomes_mission_42201380786.json (inserted 693)",
-    "kb/status/commons_data.json cor_needed group \"on_file_gap\""
+    "kb/status/commons_data.json cor_needed group \"on_file_gap\"",
+    "kb/receipts/course_outcomes_elumen_mission_53053252158.json (inserted 656, load run 53053252158)"
    ],
-   "notes": null
+   "notes": null,
+   "from_receipts": {
+    "built_by": "kb/_collection_paths_from_receipts.py",
+    "receipt": "kb/receipts/course_outcomes_elumen_mission_53053252158.json",
+    "load_run": "53053252158",
+    "rows_inserted": 656,
+    "before": {
+     "path_state": "none_printed",
+     "automation_level": "none",
+     "last_run_date": "2026-11-06",
+     "collected": 0,
+     "method": "none",
+     "source_system": "eLumen public catalog course pages",
+     "source_url_or_location": "https://mission.elumenapp.com/catalog/24-25/cataloghome ; read files kb/course_outcomes/mission/read_<run>_p*.json",
+     "reader_path": [
+      "kb/_course_outcomes_read.py",
+      "kb/_course_outcomes_load.py",
+      ".github/workflows/course-outcomes-read.yml",
+      ".github/workflows/course-outcomes-load.yml"
+     ],
+     "refresh_steps": [
+      "Nothing to run (objectives_reread_plan.json not_reread)."
+     ],
+     "upgrade_path": [
+      "Another COR source for objectives."
+     ],
+     "blockers": [
+      "its eLumen course pages print no objectives (trial 41993224666: 0 of 12, none in the page source); a reread would file none"
+     ]
+    }
+   }
   },
   {
    "college": "Modesto Junior College",
@@ -16598,45 +17044,71 @@
    "district": "Yosemite Community College District",
    "kind": "college",
    "data_type": "course objectives",
-   "source_system": "eLumen public catalog course pages",
-   "source_url_or_location": "https://mjc.elumenapp.com/catalog/2026-2027/mjc-ge ; read files kb/course_outcomes/mjc/read_<run>_p*.json",
-   "method": "none",
+   "source_system": "eLumen public view through eLumen's built-in guest sign-in",
+   "source_url_or_location": "https://api-prod.elumenapp.com (tenant mjc.elumenapp.com) ; read file kb/course_outcomes/elumen_mjc/read_53005499503_p1of1.json",
+   "method": "sign_in",
    "reader_path": [
-    "kb/_course_outcomes_read.py",
-    "kb/_course_outcomes_load.py",
+    "kb/_laccd_elumen_read.py",
     ".github/workflows/course-outcomes-read.yml",
-    ".github/workflows/course-outcomes-load.yml"
+    "kb/_course_outcomes_load.py"
    ],
    "load_flag": "none on rows (read before per-row flags and confidence existed; the loader stamps source_kind=catalog)",
    "confidence": {
     "score": null,
     "basis": "gate-based read: no per-row confidence (per-row scores and flags start with the no-gate roads of 2026-11-28)"
    },
-   "last_run_date": "2026-10-14",
-   "blockers": [
-    "its eLumen course pages print no objectives (trial 38505894485: 0 of 12, none in the page source); a reread would file none"
-   ],
+   "last_run_date": "2026-12-31",
+   "blockers": [],
    "robots_status": "allowed",
    "robots_basis": "inferred: the census Reader asks robots.txt first; the read completed",
    "fields_given": [],
-   "automation_level": "none",
-   "path_state": "none_printed",
+   "automation_level": "semi",
+   "path_state": "loaded_and_repeatable",
    "trace": "retraced",
    "missing": null,
    "needed": 872,
-   "collected": 0,
+   "collected": null,
    "refresh_steps": [
-    "Nothing to run (objectives_reread_plan.json not_reread)."
+    "Repeat the read and the load the receipt names: kb/receipts/course_outcomes_elumen_mjc_53038712236.json."
    ],
-   "upgrade_path": [
-    "Another COR source for objectives."
-   ],
+   "upgrade_path": [],
    "evidence": [
     "kb/course_outcomes/mjc (3 read files; latest read_38515689944_p3of3.json)",
     "kb/receipts/course_outcomes_mjc_38521527453.json (inserted 910)",
-    "kb/status/commons_data.json cor_needed group \"on_file_gap\""
+    "kb/status/commons_data.json cor_needed group \"on_file_gap\"",
+    "kb/receipts/course_outcomes_elumen_mjc_53038712236.json (inserted 1200, load run 53038712236)"
    ],
-   "notes": null
+   "notes": null,
+   "from_receipts": {
+    "built_by": "kb/_collection_paths_from_receipts.py",
+    "receipt": "kb/receipts/course_outcomes_elumen_mjc_53038712236.json",
+    "load_run": "53038712236",
+    "rows_inserted": 1200,
+    "before": {
+     "path_state": "none_printed",
+     "automation_level": "none",
+     "last_run_date": "2026-10-14",
+     "collected": 0,
+     "method": "none",
+     "source_system": "eLumen public catalog course pages",
+     "source_url_or_location": "https://mjc.elumenapp.com/catalog/2026-2027/mjc-ge ; read files kb/course_outcomes/mjc/read_<run>_p*.json",
+     "reader_path": [
+      "kb/_course_outcomes_read.py",
+      "kb/_course_outcomes_load.py",
+      ".github/workflows/course-outcomes-read.yml",
+      ".github/workflows/course-outcomes-load.yml"
+     ],
+     "refresh_steps": [
+      "Nothing to run (objectives_reread_plan.json not_reread)."
+     ],
+     "upgrade_path": [
+      "Another COR source for objectives."
+     ],
+     "blockers": [
+      "its eLumen course pages print no objectives (trial 38505894485: 0 of 12, none in the page source); a reread would file none"
+     ]
+    }
+   }
   },
   {
    "college": "Monterey Peninsula College",
@@ -17019,18 +17491,20 @@
    "district": "Ventura County Community College District",
    "kind": "college",
    "data_type": "course SLOs",
-   "source_system": "VCCCD district \"Course Outlines of Record\" search (CourseLeaf FOSE app, catalog.vcccd.edu/course-search/)",
-   "source_url_or_location": "https://catalog.vcccd.edu/course-search/ ; details API https://catalog.vcccd.edu/course-search/api/?page=fose (POST); srcdb=202607 is Fall 2026; terms Fall 2021 to Fall 2026",
+   "source_system": "CourseLeaf course search of the district's Course Outlines of Record",
+   "source_url_or_location": "https://catalog.vcccd.edu ; read file kb/course_outcomes/vcccd_moorpark/read_52129237815_p1of1.json",
    "method": "api",
    "reader_path": [
-    "(not built) #4449 comment replaces the browser-runner item with a polite reader on the details API"
+    "kb/_vcccd_course_search_read.py",
+    ".github/workflows/vcccd-course-search-read.yml",
+    "kb/_course_outcomes_load.py"
    ],
    "load_flag": null,
    "confidence": {
     "score": 35,
     "basis": "Courses 35; one detail read (Moorpark ACCT M01: 3 SLOs, 14 objectives); Ventura and Oxnard details not yet seen"
    },
-   "last_run_date": null,
+   "last_run_date": "2026-12-27",
    "blockers": [
     "POST body not saved: work out the request shape from the page script, one request at a time",
     "robots disallows /js/ (do not fetch lfjs.js), /search/, /pdf/",
@@ -17049,14 +17523,14 @@
     "control number (CCC000637522 on ACCT M01)",
     "start term (Fall 2023)"
    ],
-   "automation_level": "none",
-   "path_state": "route_found_not_built",
+   "automation_level": "semi",
+   "path_state": "loaded_and_repeatable",
    "trace": "retraced",
    "missing": null,
    "needed": 845,
-   "collected": 0,
+   "collected": null,
    "refresh_steps": [
-    "Not built. Capture the details request shape, then list courses per college and term, fetch each detail at 3 s or more, stop on any block, load with flag source_vcccd_course_search at confidence 85 (Courses proposal)."
+    "Repeat the read and the load the receipt names: kb/receipts/course_outcomes_vcccd_moorpark_52164393383.json."
    ],
    "upgrade_path": [
     "Ceiling 845 courses here and 2,222 across the three colleges; the only route that could cover three colleges with one reader."
@@ -17066,9 +17540,30 @@
     "/workspace/commons-bots/courses/vcccd-course-search-2026-12-09.md",
     "/workspace/commons-bots/courses/evidence/vcccd/",
     "hunt outline_source|Moorpark College (stale)",
-    "collect_hunts.json row outline_source|Moorpark College (the census found no course outline system; found 2026-12-06; frees 870 courses; recheck 2026-12-13)"
+    "collect_hunts.json row outline_source|Moorpark College (the census found no course outline system; found 2026-12-06; frees 870 courses; recheck 2026-12-13)",
+    "kb/receipts/course_outcomes_vcccd_moorpark_52164393383.json (inserted 849, load run 52164393383)"
    ],
-   "notes": null
+   "notes": null,
+   "from_receipts": {
+    "built_by": "kb/_collection_paths_from_receipts.py",
+    "receipt": "kb/receipts/course_outcomes_vcccd_moorpark_52164393383.json",
+    "load_run": "52164393383",
+    "rows_inserted": 849,
+    "before": {
+     "path_state": "route_found_not_built",
+     "automation_level": "none",
+     "last_run_date": null,
+     "collected": 0,
+     "source_system": "VCCCD district \"Course Outlines of Record\" search (CourseLeaf FOSE app, catalog.vcccd.edu/course-search/)",
+     "source_url_or_location": "https://catalog.vcccd.edu/course-search/ ; details API https://catalog.vcccd.edu/course-search/api/?page=fose (POST); srcdb=202607 is Fall 2026; terms Fall 2021 to Fall 2026",
+     "reader_path": [
+      "(not built) #4449 comment replaces the browser-runner item with a polite reader on the details API"
+     ],
+     "refresh_steps": [
+      "Not built. Capture the details request shape, then list courses per college and term, fetch each detail at 3 s or more, stop on any block, load with flag source_vcccd_course_search at confidence 85 (Courses proposal)."
+     ]
+    }
+   }
   },
   {
    "college": "Moorpark College",
@@ -17077,18 +17572,20 @@
    "district": "Ventura County Community College District",
    "kind": "college",
    "data_type": "course objectives",
-   "source_system": "VCCCD district \"Course Outlines of Record\" search (CourseLeaf FOSE app, catalog.vcccd.edu/course-search/)",
-   "source_url_or_location": "https://catalog.vcccd.edu/course-search/ ; details API https://catalog.vcccd.edu/course-search/api/?page=fose (POST); srcdb=202607 is Fall 2026; terms Fall 2021 to Fall 2026",
+   "source_system": "CourseLeaf course search of the district's Course Outlines of Record",
+   "source_url_or_location": "https://catalog.vcccd.edu ; read file kb/course_outcomes/vcccd_moorpark/read_52129237815_p1of1.json",
    "method": "api",
    "reader_path": [
-    "(not built) #4449 comment replaces the browser-runner item with a polite reader on the details API"
+    "kb/_vcccd_course_search_read.py",
+    ".github/workflows/vcccd-course-search-read.yml",
+    "kb/_course_outcomes_load.py"
    ],
    "load_flag": null,
    "confidence": {
     "score": 35,
     "basis": "Courses 35; one detail read (Moorpark ACCT M01: 3 SLOs, 14 objectives); Ventura and Oxnard details not yet seen"
    },
-   "last_run_date": null,
+   "last_run_date": "2026-12-27",
    "blockers": [
     "POST body not saved: work out the request shape from the page script, one request at a time",
     "robots disallows /js/ (do not fetch lfjs.js), /search/, /pdf/",
@@ -17100,14 +17597,14 @@
    "fields_given": [
     "Course Objectives (14 on ACCT M01)"
    ],
-   "automation_level": "none",
-   "path_state": "route_found_not_built",
+   "automation_level": "semi",
+   "path_state": "loaded_and_repeatable",
    "trace": "retraced",
    "missing": null,
    "needed": 845,
-   "collected": 0,
+   "collected": null,
    "refresh_steps": [
-    "Not built. Capture the details request shape, then list courses per college and term, fetch each detail at 3 s or more, stop on any block, load with flag source_vcccd_course_search at confidence 85 (Courses proposal)."
+    "Repeat the read and the load the receipt names: kb/receipts/course_outcomes_vcccd_moorpark_52164393383.json."
    ],
    "upgrade_path": [
     "Ceiling 845 courses here and 2,222 across the three colleges; the only route that could cover three colleges with one reader."
@@ -17117,9 +17614,30 @@
     "/workspace/commons-bots/courses/vcccd-course-search-2026-12-09.md",
     "/workspace/commons-bots/courses/evidence/vcccd/",
     "hunt outline_source|Moorpark College (stale)",
-    "collect_hunts.json row outline_source|Moorpark College (the census found no course outline system; found 2026-12-06; frees 870 courses; recheck 2026-12-13)"
+    "collect_hunts.json row outline_source|Moorpark College (the census found no course outline system; found 2026-12-06; frees 870 courses; recheck 2026-12-13)",
+    "kb/receipts/course_outcomes_vcccd_moorpark_52164393383.json (inserted 848, load run 52164393383)"
    ],
-   "notes": null
+   "notes": null,
+   "from_receipts": {
+    "built_by": "kb/_collection_paths_from_receipts.py",
+    "receipt": "kb/receipts/course_outcomes_vcccd_moorpark_52164393383.json",
+    "load_run": "52164393383",
+    "rows_inserted": 848,
+    "before": {
+     "path_state": "route_found_not_built",
+     "automation_level": "none",
+     "last_run_date": null,
+     "collected": 0,
+     "source_system": "VCCCD district \"Course Outlines of Record\" search (CourseLeaf FOSE app, catalog.vcccd.edu/course-search/)",
+     "source_url_or_location": "https://catalog.vcccd.edu/course-search/ ; details API https://catalog.vcccd.edu/course-search/api/?page=fose (POST); srcdb=202607 is Fall 2026; terms Fall 2021 to Fall 2026",
+     "reader_path": [
+      "(not built) #4449 comment replaces the browser-runner item with a polite reader on the details API"
+     ],
+     "refresh_steps": [
+      "Not built. Capture the details request shape, then list courses per college and term, fetch each detail at 3 s or more, stop on any block, load with flag source_vcccd_course_search at confidence 85 (Courses proposal)."
+     ]
+    }
+   }
   },
   {
    "college": "Moreno Valley College",
@@ -19047,18 +19565,20 @@
    "district": "Ventura County Community College District",
    "kind": "college",
    "data_type": "course SLOs",
-   "source_system": "VCCCD district \"Course Outlines of Record\" search (CourseLeaf FOSE app, catalog.vcccd.edu/course-search/)",
-   "source_url_or_location": "https://catalog.vcccd.edu/course-search/ ; details API https://catalog.vcccd.edu/course-search/api/?page=fose (POST); srcdb=202607 is Fall 2026; terms Fall 2021 to Fall 2026",
+   "source_system": "CourseLeaf course search of the district's Course Outlines of Record",
+   "source_url_or_location": "https://catalog.vcccd.edu ; read file kb/course_outcomes/vcccd_oxnard/read_52129237815_p1of1.json",
    "method": "api",
    "reader_path": [
-    "(not built) #4449 comment replaces the browser-runner item with a polite reader on the details API"
+    "kb/_vcccd_course_search_read.py",
+    ".github/workflows/vcccd-course-search-read.yml",
+    "kb/_course_outcomes_load.py"
    ],
    "load_flag": null,
    "confidence": {
     "score": 35,
     "basis": "Courses 35; one detail read (Moorpark ACCT M01: 3 SLOs, 14 objectives); Ventura and Oxnard details not yet seen"
    },
-   "last_run_date": null,
+   "last_run_date": "2026-12-27",
    "blockers": [
     "POST body not saved: work out the request shape from the page script, one request at a time",
     "robots disallows /js/ (do not fetch lfjs.js), /search/, /pdf/",
@@ -19077,14 +19597,14 @@
     "control number (CCC000637522 on ACCT M01)",
     "start term (Fall 2023)"
    ],
-   "automation_level": "none",
-   "path_state": "route_found_not_built",
+   "automation_level": "semi",
+   "path_state": "loaded_and_repeatable",
    "trace": "retraced",
    "missing": null,
    "needed": 510,
-   "collected": 0,
+   "collected": null,
    "refresh_steps": [
-    "Not built. Capture the details request shape, then list courses per college and term, fetch each detail at 3 s or more, stop on any block, load with flag source_vcccd_course_search at confidence 85 (Courses proposal)."
+    "Repeat the read and the load the receipt names: kb/receipts/course_outcomes_vcccd_oxnard_52165238617.json."
    ],
    "upgrade_path": [
     "Ceiling 510 courses here and 2,222 across the three colleges; the only route that could cover three colleges with one reader."
@@ -19094,9 +19614,30 @@
     "/workspace/commons-bots/courses/vcccd-course-search-2026-12-09.md",
     "/workspace/commons-bots/courses/evidence/vcccd/",
     "hunt outline_source|Oxnard College (stale)",
-    "collect_hunts.json row outline_source|Oxnard College (the census found no course outline system; found 2026-12-06; frees 655 courses; recheck 2026-12-13)"
+    "collect_hunts.json row outline_source|Oxnard College (the census found no course outline system; found 2026-12-06; frees 655 courses; recheck 2026-12-13)",
+    "kb/receipts/course_outcomes_vcccd_oxnard_52165238617.json (inserted 633, load run 52165238617)"
    ],
-   "notes": null
+   "notes": null,
+   "from_receipts": {
+    "built_by": "kb/_collection_paths_from_receipts.py",
+    "receipt": "kb/receipts/course_outcomes_vcccd_oxnard_52165238617.json",
+    "load_run": "52165238617",
+    "rows_inserted": 633,
+    "before": {
+     "path_state": "route_found_not_built",
+     "automation_level": "none",
+     "last_run_date": null,
+     "collected": 0,
+     "source_system": "VCCCD district \"Course Outlines of Record\" search (CourseLeaf FOSE app, catalog.vcccd.edu/course-search/)",
+     "source_url_or_location": "https://catalog.vcccd.edu/course-search/ ; details API https://catalog.vcccd.edu/course-search/api/?page=fose (POST); srcdb=202607 is Fall 2026; terms Fall 2021 to Fall 2026",
+     "reader_path": [
+      "(not built) #4449 comment replaces the browser-runner item with a polite reader on the details API"
+     ],
+     "refresh_steps": [
+      "Not built. Capture the details request shape, then list courses per college and term, fetch each detail at 3 s or more, stop on any block, load with flag source_vcccd_course_search at confidence 85 (Courses proposal)."
+     ]
+    }
+   }
   },
   {
    "college": "Oxnard College",
@@ -19105,18 +19646,20 @@
    "district": "Ventura County Community College District",
    "kind": "college",
    "data_type": "course objectives",
-   "source_system": "VCCCD district \"Course Outlines of Record\" search (CourseLeaf FOSE app, catalog.vcccd.edu/course-search/)",
-   "source_url_or_location": "https://catalog.vcccd.edu/course-search/ ; details API https://catalog.vcccd.edu/course-search/api/?page=fose (POST); srcdb=202607 is Fall 2026; terms Fall 2021 to Fall 2026",
+   "source_system": "CourseLeaf course search of the district's Course Outlines of Record",
+   "source_url_or_location": "https://catalog.vcccd.edu ; read file kb/course_outcomes/vcccd_oxnard/read_52129237815_p1of1.json",
    "method": "api",
    "reader_path": [
-    "(not built) #4449 comment replaces the browser-runner item with a polite reader on the details API"
+    "kb/_vcccd_course_search_read.py",
+    ".github/workflows/vcccd-course-search-read.yml",
+    "kb/_course_outcomes_load.py"
    ],
    "load_flag": null,
    "confidence": {
     "score": 35,
     "basis": "Courses 35; one detail read (Moorpark ACCT M01: 3 SLOs, 14 objectives); Ventura and Oxnard details not yet seen"
    },
-   "last_run_date": null,
+   "last_run_date": "2026-12-27",
    "blockers": [
     "POST body not saved: work out the request shape from the page script, one request at a time",
     "robots disallows /js/ (do not fetch lfjs.js), /search/, /pdf/",
@@ -19128,14 +19671,14 @@
    "fields_given": [
     "Course Objectives (14 on ACCT M01)"
    ],
-   "automation_level": "none",
-   "path_state": "route_found_not_built",
+   "automation_level": "semi",
+   "path_state": "loaded_and_repeatable",
    "trace": "retraced",
    "missing": null,
    "needed": 510,
-   "collected": 0,
+   "collected": null,
    "refresh_steps": [
-    "Not built. Capture the details request shape, then list courses per college and term, fetch each detail at 3 s or more, stop on any block, load with flag source_vcccd_course_search at confidence 85 (Courses proposal)."
+    "Repeat the read and the load the receipt names: kb/receipts/course_outcomes_vcccd_oxnard_52165238617.json."
    ],
    "upgrade_path": [
     "Ceiling 510 courses here and 2,222 across the three colleges; the only route that could cover three colleges with one reader."
@@ -19145,9 +19688,30 @@
     "/workspace/commons-bots/courses/vcccd-course-search-2026-12-09.md",
     "/workspace/commons-bots/courses/evidence/vcccd/",
     "hunt outline_source|Oxnard College (stale)",
-    "collect_hunts.json row outline_source|Oxnard College (the census found no course outline system; found 2026-12-06; frees 655 courses; recheck 2026-12-13)"
+    "collect_hunts.json row outline_source|Oxnard College (the census found no course outline system; found 2026-12-06; frees 655 courses; recheck 2026-12-13)",
+    "kb/receipts/course_outcomes_vcccd_oxnard_52165238617.json (inserted 630, load run 52165238617)"
    ],
-   "notes": null
+   "notes": null,
+   "from_receipts": {
+    "built_by": "kb/_collection_paths_from_receipts.py",
+    "receipt": "kb/receipts/course_outcomes_vcccd_oxnard_52165238617.json",
+    "load_run": "52165238617",
+    "rows_inserted": 630,
+    "before": {
+     "path_state": "route_found_not_built",
+     "automation_level": "none",
+     "last_run_date": null,
+     "collected": 0,
+     "source_system": "VCCCD district \"Course Outlines of Record\" search (CourseLeaf FOSE app, catalog.vcccd.edu/course-search/)",
+     "source_url_or_location": "https://catalog.vcccd.edu/course-search/ ; details API https://catalog.vcccd.edu/course-search/api/?page=fose (POST); srcdb=202607 is Fall 2026; terms Fall 2021 to Fall 2026",
+     "reader_path": [
+      "(not built) #4449 comment replaces the browser-runner item with a polite reader on the details API"
+     ],
+     "refresh_steps": [
+      "Not built. Capture the details request shape, then list courses per college and term, fetch each detail at 3 s or more, stop on any block, load with flag source_vcccd_course_search at confidence 85 (Courses proposal)."
+     ]
+    }
+   }
   },
   {
    "college": "Palo Verde College",
@@ -19277,18 +19841,20 @@
    "district": "Palo Verde Community College District",
    "kind": "college",
    "data_type": "course SLOs",
-   "source_system": "Palo Verde College page listing course SLOs (www.paloverde.edu/accreditation/slo.html), fallback; public eLumen view is the intended route",
-   "source_url_or_location": "https://www.paloverde.edu/accreditation/slo.html (174 courses, 501 SLOs, older course codes); intended: https://pvc.elumenapp.com/public/?orgEntityId=13 (Sam found Dec 8, 3:11 PM PT)",
-   "method": "html_reader",
+   "source_system": "eLumen public view through eLumen's built-in guest sign-in",
+   "source_url_or_location": "https://api-prod.elumenapp.com (tenant pvc.elumenapp.com) ; read file kb/course_outcomes/elumen_pvc/read_52113989532_p1of1.json",
+   "method": "sign_in",
    "reader_path": [
-    "(not built)"
+    "kb/_laccd_elumen_read.py",
+    ".github/workflows/course-outcomes-read.yml",
+    "kb/_course_outcomes_load.py"
    ],
    "load_flag": null,
    "confidence": {
     "score": 70,
     "basis": "Courses 70 for the Acalog route; queue.json row is held (Oct 23) pending a verdict lift"
    },
-   "last_run_date": null,
+   "last_run_date": "2026-12-27",
    "blockers": [
     "slo.html uses older codes (only part of the 362 proxy courses match)",
     "the 2026-27 catalog moved to Acalog with no course-page parser; archived 2025-26 Acalog course pages print SLOs but robots sets crawl-delay 120 s and list pages answer an AWS WAF challenge (HTTP 202)",
@@ -19300,14 +19866,14 @@
     "course code",
     "course SLOs (501 across 174 courses)"
    ],
-   "automation_level": "none",
-   "path_state": "route_found_not_built",
+   "automation_level": "semi",
+   "path_state": "loaded_and_repeatable",
    "trace": "retraced",
    "missing": null,
    "needed": 342,
-   "collected": 0,
+   "collected": null,
    "refresh_steps": [
-    "Not built. One GET of slo.html parses 174 courses; public eLumen view (Sam, Dec 8) would cover about 342; Sky to confirm whether a portalapi-pvc host exists (LACCD pattern)."
+    "Repeat the read and the load the receipt names: kb/receipts/course_outcomes_elumen_pvc_52138294729.json."
    ],
    "upgrade_path": [
     "Move to the public eLumen outline view, which prints objectives (5) and CSLOs (3) on ACC 100, and drop the 120 s Acalog crawl."
@@ -19315,9 +19881,31 @@
    "evidence": [
     "/workspace/commons-bots/courses/palo-verde-elumen-public-view-2026-12-08.md",
     "/workspace/commons-bots/courses/stuck-shortcuts-2026-12-08.md (section 3)",
-    "kb/course_outcomes/queue.json (palo_verde)"
+    "kb/course_outcomes/queue.json (palo_verde)",
+    "kb/receipts/course_outcomes_elumen_pvc_52138294729.json (inserted 414, load run 52138294729)"
    ],
-   "notes": null
+   "notes": null,
+   "from_receipts": {
+    "built_by": "kb/_collection_paths_from_receipts.py",
+    "receipt": "kb/receipts/course_outcomes_elumen_pvc_52138294729.json",
+    "load_run": "52138294729",
+    "rows_inserted": 414,
+    "before": {
+     "path_state": "route_found_not_built",
+     "automation_level": "none",
+     "last_run_date": null,
+     "collected": 0,
+     "method": "html_reader",
+     "source_system": "Palo Verde College page listing course SLOs (www.paloverde.edu/accreditation/slo.html), fallback; public eLumen view is the intended route",
+     "source_url_or_location": "https://www.paloverde.edu/accreditation/slo.html (174 courses, 501 SLOs, older course codes); intended: https://pvc.elumenapp.com/public/?orgEntityId=13 (Sam found Dec 8, 3:11 PM PT)",
+     "reader_path": [
+      "(not built)"
+     ],
+     "refresh_steps": [
+      "Not built. One GET of slo.html parses 174 courses; public eLumen view (Sam, Dec 8) would cover about 342; Sky to confirm whether a portalapi-pvc host exists (LACCD pattern)."
+     ]
+    }
+   }
   },
   {
    "college": "Palo Verde College",
@@ -19326,41 +19914,69 @@
    "district": "Palo Verde Community College District",
    "kind": "college",
    "data_type": "course objectives",
-   "source_system": "Palo Verde public eLumen view (Course Outline Report)",
-   "source_url_or_location": "https://pvc.elumenapp.com/public/?orgEntityId=13 (Departments > Courses > Course Outline Report)",
-   "method": "unknown",
-   "reader_path": [],
+   "source_system": "eLumen public view through eLumen's built-in guest sign-in",
+   "source_url_or_location": "https://api-prod.elumenapp.com (tenant pvc.elumenapp.com) ; read file kb/course_outcomes/elumen_pvc/read_52113989532_p1of1.json",
+   "method": "sign_in",
+   "reader_path": [
+    "kb/_laccd_elumen_read.py",
+    ".github/workflows/course-outcomes-read.yml",
+    "kb/_course_outcomes_load.py"
+   ],
    "load_flag": "source_elumen_public (proposed by Courses)",
    "confidence": {
     "score": 85,
     "basis": "Courses proposal"
    },
-   "last_run_date": null,
-   "blockers": [
-    "no read yet"
-   ],
+   "last_run_date": "2026-12-27",
+   "blockers": [],
    "robots_status": "unknown",
    "robots_basis": "no robots record for pvc.elumenapp.com",
    "fields_given": [
     "Course Objectives (5 on ACC 100)",
     "CSLOs (3 on ACC 100) with expected performance"
    ],
-   "automation_level": "none",
-   "path_state": "route_known_never_run",
-   "trace": "unknown",
-   "missing": "the data call behind the public view (whether a portalapi-pvc host exists like LACCD, or the guest sign-in is needed); Courses did not probe it, and eLumen belongs to Sky as Sam's delegate",
+   "automation_level": "semi",
+   "path_state": "loaded_and_repeatable",
+   "trace": "retraced",
+   "missing": null,
    "needed": 342,
-   "collected": 0,
+   "collected": null,
    "refresh_steps": [
-    "Sky confirms the host, then a 12-page trial."
+    "Repeat the read and the load the receipt names: kb/receipts/course_outcomes_elumen_pvc_52138294729.json."
    ],
-   "upgrade_path": [
-    "Same host would give SLOs and objectives for about 342 courses."
-   ],
+   "upgrade_path": [],
    "evidence": [
-    "/workspace/commons-bots/courses/palo-verde-elumen-public-view-2026-12-08.md"
+    "/workspace/commons-bots/courses/palo-verde-elumen-public-view-2026-12-08.md",
+    "kb/receipts/course_outcomes_elumen_pvc_52138294729.json (inserted 414, load run 52138294729)"
    ],
-   "notes": null
+   "notes": null,
+   "from_receipts": {
+    "built_by": "kb/_collection_paths_from_receipts.py",
+    "receipt": "kb/receipts/course_outcomes_elumen_pvc_52138294729.json",
+    "load_run": "52138294729",
+    "rows_inserted": 414,
+    "before": {
+     "path_state": "route_known_never_run",
+     "automation_level": "none",
+     "trace": "unknown",
+     "missing": "the data call behind the public view (whether a portalapi-pvc host exists like LACCD, or the guest sign-in is needed); Courses did not probe it, and eLumen belongs to Sky as Sam's delegate",
+     "last_run_date": null,
+     "collected": 0,
+     "method": "unknown",
+     "source_system": "Palo Verde public eLumen view (Course Outline Report)",
+     "source_url_or_location": "https://pvc.elumenapp.com/public/?orgEntityId=13 (Departments > Courses > Course Outline Report)",
+     "reader_path": [],
+     "refresh_steps": [
+      "Sky confirms the host, then a 12-page trial."
+     ],
+     "upgrade_path": [
+      "Same host would give SLOs and objectives for about 342 courses."
+     ],
+     "blockers": [
+      "no read yet"
+     ]
+    }
+   }
   },
   {
    "college": "Palomar College",
@@ -21312,11 +21928,13 @@
    "district": "San Bernardino Community College District",
    "kind": "college",
    "data_type": "course SLOs",
-   "source_system": "SBVC accreditation page PDF: comprehensive SLO spreadsheet (two columns: course code, SLO statement)",
-   "source_url_or_location": "https://www.valleycollege.edu/accreditation/comprehensive_slo_spreadsheet.pdf (164 pages, created Oct 14, 2024)",
+   "source_system": "the college's public list of SLOs (PDF)",
+   "source_url_or_location": "https://www.valleycollege.edu/accreditation/comprehensive_slo_spreadsheet.pdf ; read file kb/course_outcomes/grok_san_bernardino_valley/read_20261210185101_p1of1.json",
    "method": "pdf_parse",
    "reader_path": [
-    "(not built) pdftotext parse of one file; code match with a zero-padding rule (ACCT-010 vs ACCT 10)"
+    "scripts/cor_drop_intake.py",
+    ".github/workflows/cor-wave-intake.yml",
+    "kb/_course_outcomes_load.py"
    ],
    "load_flag": null,
    "confidence": {
@@ -21341,7 +21959,7 @@
    "needed": 968,
    "collected": null,
    "refresh_steps": [
-    "Not built. One-file parse; re-fetch when the college posts a newer PDF."
+    "Repeat the read and the load the receipt names: kb/receipts/course_outcomes_grok_san_bernardino_valley_48716583029.json."
    ],
    "upgrade_path": [
     "Reach about 840 of 968 courses for one parse. Objectives need another route."
@@ -21359,6 +21977,14 @@
     "load_run": "48716583029",
     "rows_inserted": 827,
     "before": {
+     "source_system": "SBVC accreditation page PDF: comprehensive SLO spreadsheet (two columns: course code, SLO statement)",
+     "source_url_or_location": "https://www.valleycollege.edu/accreditation/comprehensive_slo_spreadsheet.pdf (164 pages, created Oct 14, 2024)",
+     "reader_path": [
+      "(not built) pdftotext parse of one file; code match with a zero-padding rule (ACCT-010 vs ACCT 10)"
+     ],
+     "refresh_steps": [
+      "Not built. One-file parse; re-fetch when the college posts a newer PDF."
+     ],
      "path_state": "route_found_not_built",
      "automation_level": "none",
      "last_run_date": null,
@@ -22557,18 +23183,23 @@
    "district": "San Joaquin Delta Community College District",
    "kind": "college",
    "data_type": "course objectives",
-   "source_system": "currIQunet public report 248 (delta.curricunet.com/DynamicReports/AllFieldsReportByEntity/{entityId}?entityType=Course&reportId=248)",
-   "source_url_or_location": "https://delta.curricunet.com/DynamicReports/AllFieldsReportByEntity/10428?entityType=Course&reportId=248 (ACCT 1A, saved by Sam Dec 9, 6:46 AM PT; one plain GET returned 200, 41,371 bytes)",
+   "source_system": "CurricUNET public Course Outline report",
+   "source_url_or_location": "https://delta.curricunet.com/ ; read file kb/course_outcomes/delta/read_53032950678_p1of2.json",
    "method": "html_reader",
    "reader_path": [
-    "(not built) #4447 ask 3: plain-GET reader over entity IDs; waits on #4446 and on ask 1"
+    "kb/_course_outline_index.py",
+    "kb/_course_outcomes_read.py",
+    "kb/_course_outcomes_load.py",
+    ".github/workflows/course-outline-index.yml",
+    ".github/workflows/course-outcomes-read.yml",
+    ".github/workflows/course-outcomes-load.yml"
    ],
    "load_flag": "source_curricunet_public_report248 (proposed)",
    "confidence": {
     "score": 85,
     "basis": "Courses estimate; 15 objectives and 3 CLOs on the one saved page"
    },
-   "last_run_date": "2026-12-09",
+   "last_run_date": "2026-12-31",
    "blockers": [
     "entity-ID list not on hand: the public search builds it with a POST",
     "some outlines may be older (page prints \"Effective: 2023 Summer Semester\" on ACCT 1A)"
@@ -22582,14 +23213,14 @@
     "course learning outcomes (3, same as the book)",
     "methods of instruction and evaluation"
    ],
-   "automation_level": "none",
-   "path_state": "route_found_not_built",
+   "automation_level": "semi",
+   "path_state": "loaded_and_repeatable",
    "trace": "retraced",
    "missing": null,
    "needed": 969,
-   "collected": 0,
+   "collected": null,
    "refresh_steps": [
-    "Not built. When built: list entity IDs (browser-captured or range-walked), GET report 248 per entity at 3 s or more, stop on 401/403/429/challenge, file a read, load with the flag above."
+    "Repeat the read and the load the receipt names: kb/receipts/course_outcomes_delta_53049883510.json."
    ],
    "upgrade_path": [
     "Same reader gives SLOs too and retires the yearly book hand-over. About 1,469 courses at 3 s is roughly 1.3 hours."
@@ -22598,9 +23229,30 @@
     "/workspace/commons-bots/courses/delta-report248-reader-2026-12-09.md",
     "/workspace/commons-bots/courses/evidence/delta_report248/",
     "https://github.com/CPL-Initiative/cpl-project-tracker/issues/4447",
-    "collect_hunts.json row outline_source|San Joaquin Delta College (the census found no course outline system; found 2026-12-06; frees 1031 courses; recheck 2026-12-13)"
+    "collect_hunts.json row outline_source|San Joaquin Delta College (the census found no course outline system; found 2026-12-06; frees 1031 courses; recheck 2026-12-13)",
+    "kb/receipts/course_outcomes_delta_53049883510.json (inserted 973, load run 53049883510)"
    ],
-   "notes": null
+   "notes": null,
+   "from_receipts": {
+    "built_by": "kb/_collection_paths_from_receipts.py",
+    "receipt": "kb/receipts/course_outcomes_delta_53049883510.json",
+    "load_run": "53049883510",
+    "rows_inserted": 973,
+    "before": {
+     "path_state": "route_found_not_built",
+     "automation_level": "none",
+     "last_run_date": "2026-12-09",
+     "collected": 0,
+     "source_system": "currIQunet public report 248 (delta.curricunet.com/DynamicReports/AllFieldsReportByEntity/{entityId}?entityType=Course&reportId=248)",
+     "source_url_or_location": "https://delta.curricunet.com/DynamicReports/AllFieldsReportByEntity/10428?entityType=Course&reportId=248 (ACCT 1A, saved by Sam Dec 9, 6:46 AM PT; one plain GET returned 200, 41,371 bytes)",
+     "reader_path": [
+      "(not built) #4447 ask 3: plain-GET reader over entity IDs; waits on #4446 and on ask 1"
+     ],
+     "refresh_steps": [
+      "Not built. When built: list entity IDs (browser-captured or range-walked), GET report 248 per entity at 3 s or more, stop on 401/403/429/challenge, file a read, load with the flag above."
+     ]
+    }
+   }
   },
   {
    "college": "San Jose City College",
@@ -22793,38 +23445,67 @@
    "district": "San Jose-Evergreen Community College District",
    "kind": "college",
    "data_type": "course objectives",
-   "source_system": "CurricUNET / CourseLeaf host recorded by the census as unreached",
-   "source_url_or_location": "https://sjcc.curricunet.com",
-   "method": "none",
-   "reader_path": [],
+   "source_system": "currIQunet public Course Outline report",
+   "source_url_or_location": "https://sjcc.curriqunet.com/ ; read file kb/course_outcomes/sjcc/read_48526216401_p1of1.json",
+   "method": "html_reader",
+   "reader_path": [
+    "kb/_course_outline_index.py",
+    "kb/_course_outcomes_read.py",
+    "kb/_course_outcomes_load.py",
+    ".github/workflows/course-outline-index.yml",
+    ".github/workflows/course-outcomes-read.yml",
+    ".github/workflows/course-outcomes-load.yml"
+   ],
    "load_flag": null,
    "confidence": null,
-   "last_run_date": null,
-   "blockers": [
-    "census recorded unreached at sjcc.curricunet.com"
-   ],
+   "last_run_date": "2026-12-10",
+   "blockers": [],
    "robots_status": "unknown",
    "robots_basis": "census says \"unreached\"; no robots rule recorded",
    "fields_given": [],
-   "automation_level": "none",
-   "path_state": "blocked",
+   "automation_level": "semi",
+   "path_state": "loaded_and_repeatable",
    "trace": "retraced",
    "missing": null,
    "needed": 355,
-   "collected": 0,
+   "collected": null,
    "refresh_steps": [
-    "Nothing to run: no machine route exists. Recheck on the hunt row date; a hand-over (file or link on the college row), a new public link or a ruling changes this row."
+    "Repeat the read and the load the receipt names: kb/receipts/course_outcomes_sjcc_53053422592.json."
    ],
-   "upgrade_path": [
-    "A hand-over or a new public link; then a reader."
-   ],
+   "upgrade_path": [],
    "evidence": [
     "kb/status/commons_data.json cor_needed group blocked",
     "kb/course_outline_census/census_47686965019.json",
     "hunt outline_source|San Jose City College",
-    "collect_hunts.json row outline_source|San Jose City College (the census recorded unreached at sjcc.curricunet.com; found 2026-12-06; frees 648 courses; recheck 2026-12-13)"
+    "collect_hunts.json row outline_source|San Jose City College (the census recorded unreached at sjcc.curricunet.com; found 2026-12-06; frees 648 courses; recheck 2026-12-13)",
+    "kb/receipts/course_outcomes_sjcc_53053422592.json (inserted 74, load run 53053422592)"
    ],
-   "notes": null
+   "notes": null,
+   "from_receipts": {
+    "built_by": "kb/_collection_paths_from_receipts.py",
+    "receipt": "kb/receipts/course_outcomes_sjcc_53053422592.json",
+    "load_run": "53053422592",
+    "rows_inserted": 74,
+    "before": {
+     "path_state": "blocked",
+     "automation_level": "none",
+     "last_run_date": null,
+     "collected": 0,
+     "method": "none",
+     "source_system": "CurricUNET / CourseLeaf host recorded by the census as unreached",
+     "source_url_or_location": "https://sjcc.curricunet.com",
+     "reader_path": [],
+     "refresh_steps": [
+      "Nothing to run: no machine route exists. Recheck on the hunt row date; a hand-over (file or link on the college row), a new public link or a ruling changes this row."
+     ],
+     "upgrade_path": [
+      "A hand-over or a new public link; then a reader."
+     ],
+     "blockers": [
+      "census recorded unreached at sjcc.curricunet.com"
+     ]
+    }
+   }
   },
   {
    "college": "Santa Ana College",
@@ -24326,11 +25007,16 @@
    "district": "Sierra Joint Community College District",
    "kind": "college",
    "data_type": "course SLOs",
-   "source_system": "Sierra College public course outlines (CourseLeaf, one page per course)",
-   "source_url_or_location": "https://catalog.sierracollege.edu/course-outlines/ (1,305 outline pages, e.g. /course-outlines/biol-0001/)",
+   "source_system": "public course outline pages on the college's own site",
+   "source_url_or_location": "https://catalog.sierracollege.edu/course-outlines/ ; read file kb/course_outcomes/sierra/read_49139636265_p1of2.json",
    "method": "html_reader",
    "reader_path": [
-    "(not built) #4449"
+    "kb/_course_outline_index.py",
+    "kb/_course_outcomes_read.py",
+    "kb/_course_outcomes_load.py",
+    ".github/workflows/course-outline-index.yml",
+    ".github/workflows/course-outcomes-read.yml",
+    ".github/workflows/course-outcomes-load.yml"
    ],
    "load_flag": null,
    "confidence": {
@@ -24357,7 +25043,7 @@
    "needed": 597,
    "collected": null,
    "refresh_steps": [
-    "Not built (#4449). Sample first; fixtures for numbered, lettered/roman, list-item and \"Lecture Objectives:\" layouts."
+    "Repeat the read and the load the receipt names: kb/receipts/course_outcomes_sierra_49148482011.json."
    ],
    "upgrade_path": [
     "About 420 of 597 courses."
@@ -24375,6 +25061,14 @@
     "load_run": "49148482011",
     "rows_inserted": 757,
     "before": {
+     "source_system": "Sierra College public course outlines (CourseLeaf, one page per course)",
+     "source_url_or_location": "https://catalog.sierracollege.edu/course-outlines/ (1,305 outline pages, e.g. /course-outlines/biol-0001/)",
+     "reader_path": [
+      "(not built) #4449"
+     ],
+     "refresh_steps": [
+      "Not built (#4449). Sample first; fixtures for numbered, lettered/roman, list-item and \"Lecture Objectives:\" layouts."
+     ],
      "path_state": "route_found_not_built",
      "automation_level": "none",
      "last_run_date": null,
@@ -24389,11 +25083,16 @@
    "district": "Sierra Joint Community College District",
    "kind": "college",
    "data_type": "course objectives",
-   "source_system": "Sierra College public course outlines (CourseLeaf, one page per course)",
-   "source_url_or_location": "https://catalog.sierracollege.edu/course-outlines/ (1,305 outline pages, e.g. /course-outlines/biol-0001/)",
+   "source_system": "public course outline pages on the college's own site",
+   "source_url_or_location": "https://catalog.sierracollege.edu/course-outlines/ ; read file kb/course_outcomes/sierra/read_49139636265_p1of2.json",
    "method": "html_reader",
    "reader_path": [
-    "(not built) #4449"
+    "kb/_course_outline_index.py",
+    "kb/_course_outcomes_read.py",
+    "kb/_course_outcomes_load.py",
+    ".github/workflows/course-outline-index.yml",
+    ".github/workflows/course-outcomes-read.yml",
+    ".github/workflows/course-outcomes-load.yml"
    ],
    "load_flag": null,
    "confidence": {
@@ -24418,7 +25117,7 @@
    "needed": 597,
    "collected": null,
    "refresh_steps": [
-    "Not built (#4449). Sample first; fixtures for numbered, lettered/roman, list-item and \"Lecture Objectives:\" layouts."
+    "Repeat the read and the load the receipt names: kb/receipts/course_outcomes_sierra_49148482011.json."
    ],
    "upgrade_path": [
     "About 420 of 597 courses."
@@ -24436,6 +25135,14 @@
     "load_run": "49148482011",
     "rows_inserted": 689,
     "before": {
+     "source_system": "Sierra College public course outlines (CourseLeaf, one page per course)",
+     "source_url_or_location": "https://catalog.sierracollege.edu/course-outlines/ (1,305 outline pages, e.g. /course-outlines/biol-0001/)",
+     "reader_path": [
+      "(not built) #4449"
+     ],
+     "refresh_steps": [
+      "Not built (#4449). Sample first; fixtures for numbered, lettered/roman, list-item and \"Lecture Objectives:\" layouts."
+     ],
      "path_state": "route_found_not_built",
      "automation_level": "none",
      "last_run_date": null,
@@ -24990,11 +25697,13 @@
    "district": "Southwestern Community College District",
    "kind": "college",
    "data_type": "course SLOs",
-   "source_system": "Southwestern College Outcomes Assessment Timelines (OATS) page: 80 department Excel spreadsheets",
-   "source_url_or_location": "https://www.swccd.edu/administration/institutional-research-and-planning/student-learning-outcomes-slo/outcomes-assessments-timelines-oats.aspx",
+   "source_system": "the college's public SLO spreadsheets",
+   "source_url_or_location": "https://www.swccd.edu/administration/institutional-research-and-planning/student-learning-outcomes-slo/outcomes-assessments-timelines-oats.aspx ; read file kb/course_outcomes/grok_southwestern/read_20261210185101_p1of1.json",
    "method": "html_reader",
    "reader_path": [
-    "(not built) openpyxl parse of 80 files; rows after the \"COURSE / Student Learning Outcome\" header"
+    "scripts/cor_drop_intake.py",
+    ".github/workflows/cor-wave-intake.yml",
+    "kb/_course_outcomes_load.py"
    ],
    "load_flag": null,
    "confidence": {
@@ -25021,7 +25730,7 @@
    "needed": 999,
    "collected": null,
    "refresh_steps": [
-    "Not built. Download the OATS links (3 s apart), parse each spreadsheet, record Last Revised per row, load."
+    "Repeat the read and the load the receipt names: kb/receipts/course_outcomes_grok_southwestern_48716583029.json."
    ],
    "upgrade_path": [
     "Reach about 730 of 999 courses; objectives are not printed there."
@@ -25040,6 +25749,14 @@
     "load_run": "48716583029",
     "rows_inserted": 819,
     "before": {
+     "source_system": "Southwestern College Outcomes Assessment Timelines (OATS) page: 80 department Excel spreadsheets",
+     "source_url_or_location": "https://www.swccd.edu/administration/institutional-research-and-planning/student-learning-outcomes-slo/outcomes-assessments-timelines-oats.aspx",
+     "reader_path": [
+      "(not built) openpyxl parse of 80 files; rows after the \"COURSE / Student Learning Outcome\" header"
+     ],
+     "refresh_steps": [
+      "Not built. Download the OATS links (3 s apart), parse each spreadsheet, record Last Revised per row, load."
+     ],
      "path_state": "route_found_not_built",
      "automation_level": "none",
      "last_run_date": null,
@@ -25409,18 +26126,20 @@
    "district": "Ventura County Community College District",
    "kind": "college",
    "data_type": "course SLOs",
-   "source_system": "VCCCD district \"Course Outlines of Record\" search (CourseLeaf FOSE app, catalog.vcccd.edu/course-search/)",
-   "source_url_or_location": "https://catalog.vcccd.edu/course-search/ ; details API https://catalog.vcccd.edu/course-search/api/?page=fose (POST); srcdb=202607 is Fall 2026; terms Fall 2021 to Fall 2026",
+   "source_system": "CourseLeaf course search of the district's Course Outlines of Record",
+   "source_url_or_location": "https://catalog.vcccd.edu ; read file kb/course_outcomes/vcccd_ventura/read_52112888985_p1of1.json",
    "method": "api",
    "reader_path": [
-    "(not built) #4449 comment replaces the browser-runner item with a polite reader on the details API"
+    "kb/_vcccd_course_search_read.py",
+    ".github/workflows/vcccd-course-search-read.yml",
+    "kb/_course_outcomes_load.py"
    ],
    "load_flag": null,
    "confidence": {
     "score": 35,
     "basis": "Courses 35; one detail read (Moorpark ACCT M01: 3 SLOs, 14 objectives); Ventura and Oxnard details not yet seen"
    },
-   "last_run_date": null,
+   "last_run_date": "2026-12-27",
    "blockers": [
     "POST body not saved: work out the request shape from the page script, one request at a time",
     "robots disallows /js/ (do not fetch lfjs.js), /search/, /pdf/",
@@ -25439,14 +26158,14 @@
     "control number (CCC000637522 on ACCT M01)",
     "start term (Fall 2023)"
    ],
-   "automation_level": "none",
-   "path_state": "route_found_not_built",
+   "automation_level": "semi",
+   "path_state": "loaded_and_repeatable",
    "trace": "retraced",
    "missing": null,
    "needed": 867,
-   "collected": 0,
+   "collected": null,
    "refresh_steps": [
-    "Not built. Capture the details request shape, then list courses per college and term, fetch each detail at 3 s or more, stop on any block, load with flag source_vcccd_course_search at confidence 85 (Courses proposal)."
+    "Repeat the read and the load the receipt names: kb/receipts/course_outcomes_vcccd_ventura_52163877306.json."
    ],
    "upgrade_path": [
     "Ceiling 867 courses here and 2,222 across the three colleges; the only route that could cover three colleges with one reader."
@@ -25456,9 +26175,30 @@
     "/workspace/commons-bots/courses/vcccd-course-search-2026-12-09.md",
     "/workspace/commons-bots/courses/evidence/vcccd/",
     "hunt outline_source|Ventura College (stale)",
-    "collect_hunts.json row outline_source|Ventura College (the census found no course outline system; found 2026-12-06; frees 889 courses; recheck 2026-12-13)"
+    "collect_hunts.json row outline_source|Ventura College (the census found no course outline system; found 2026-12-06; frees 889 courses; recheck 2026-12-13)",
+    "kb/receipts/course_outcomes_vcccd_ventura_52163877306.json (inserted 867, load run 52163877306)"
    ],
-   "notes": null
+   "notes": null,
+   "from_receipts": {
+    "built_by": "kb/_collection_paths_from_receipts.py",
+    "receipt": "kb/receipts/course_outcomes_vcccd_ventura_52163877306.json",
+    "load_run": "52163877306",
+    "rows_inserted": 867,
+    "before": {
+     "path_state": "route_found_not_built",
+     "automation_level": "none",
+     "last_run_date": null,
+     "collected": 0,
+     "source_system": "VCCCD district \"Course Outlines of Record\" search (CourseLeaf FOSE app, catalog.vcccd.edu/course-search/)",
+     "source_url_or_location": "https://catalog.vcccd.edu/course-search/ ; details API https://catalog.vcccd.edu/course-search/api/?page=fose (POST); srcdb=202607 is Fall 2026; terms Fall 2021 to Fall 2026",
+     "reader_path": [
+      "(not built) #4449 comment replaces the browser-runner item with a polite reader on the details API"
+     ],
+     "refresh_steps": [
+      "Not built. Capture the details request shape, then list courses per college and term, fetch each detail at 3 s or more, stop on any block, load with flag source_vcccd_course_search at confidence 85 (Courses proposal)."
+     ]
+    }
+   }
   },
   {
    "college": "Ventura College",
@@ -25467,18 +26207,20 @@
    "district": "Ventura County Community College District",
    "kind": "college",
    "data_type": "course objectives",
-   "source_system": "VCCCD district \"Course Outlines of Record\" search (CourseLeaf FOSE app, catalog.vcccd.edu/course-search/)",
-   "source_url_or_location": "https://catalog.vcccd.edu/course-search/ ; details API https://catalog.vcccd.edu/course-search/api/?page=fose (POST); srcdb=202607 is Fall 2026; terms Fall 2021 to Fall 2026",
+   "source_system": "CourseLeaf course search of the district's Course Outlines of Record",
+   "source_url_or_location": "https://catalog.vcccd.edu ; read file kb/course_outcomes/vcccd_ventura/read_52112888985_p1of1.json",
    "method": "api",
    "reader_path": [
-    "(not built) #4449 comment replaces the browser-runner item with a polite reader on the details API"
+    "kb/_vcccd_course_search_read.py",
+    ".github/workflows/vcccd-course-search-read.yml",
+    "kb/_course_outcomes_load.py"
    ],
    "load_flag": null,
    "confidence": {
     "score": 35,
     "basis": "Courses 35; one detail read (Moorpark ACCT M01: 3 SLOs, 14 objectives); Ventura and Oxnard details not yet seen"
    },
-   "last_run_date": null,
+   "last_run_date": "2026-12-27",
    "blockers": [
     "POST body not saved: work out the request shape from the page script, one request at a time",
     "robots disallows /js/ (do not fetch lfjs.js), /search/, /pdf/",
@@ -25490,14 +26232,14 @@
    "fields_given": [
     "Course Objectives (14 on ACCT M01)"
    ],
-   "automation_level": "none",
-   "path_state": "route_found_not_built",
+   "automation_level": "semi",
+   "path_state": "loaded_and_repeatable",
    "trace": "retraced",
    "missing": null,
    "needed": 867,
-   "collected": 0,
+   "collected": null,
    "refresh_steps": [
-    "Not built. Capture the details request shape, then list courses per college and term, fetch each detail at 3 s or more, stop on any block, load with flag source_vcccd_course_search at confidence 85 (Courses proposal)."
+    "Repeat the read and the load the receipt names: kb/receipts/course_outcomes_vcccd_ventura_52163877306.json."
    ],
    "upgrade_path": [
     "Ceiling 867 courses here and 2,222 across the three colleges; the only route that could cover three colleges with one reader."
@@ -25507,9 +26249,30 @@
     "/workspace/commons-bots/courses/vcccd-course-search-2026-12-09.md",
     "/workspace/commons-bots/courses/evidence/vcccd/",
     "hunt outline_source|Ventura College (stale)",
-    "collect_hunts.json row outline_source|Ventura College (the census found no course outline system; found 2026-12-06; frees 889 courses; recheck 2026-12-13)"
+    "collect_hunts.json row outline_source|Ventura College (the census found no course outline system; found 2026-12-06; frees 889 courses; recheck 2026-12-13)",
+    "kb/receipts/course_outcomes_vcccd_ventura_52163877306.json (inserted 867, load run 52163877306)"
    ],
-   "notes": null
+   "notes": null,
+   "from_receipts": {
+    "built_by": "kb/_collection_paths_from_receipts.py",
+    "receipt": "kb/receipts/course_outcomes_vcccd_ventura_52163877306.json",
+    "load_run": "52163877306",
+    "rows_inserted": 867,
+    "before": {
+     "path_state": "route_found_not_built",
+     "automation_level": "none",
+     "last_run_date": null,
+     "collected": 0,
+     "source_system": "VCCCD district \"Course Outlines of Record\" search (CourseLeaf FOSE app, catalog.vcccd.edu/course-search/)",
+     "source_url_or_location": "https://catalog.vcccd.edu/course-search/ ; details API https://catalog.vcccd.edu/course-search/api/?page=fose (POST); srcdb=202607 is Fall 2026; terms Fall 2021 to Fall 2026",
+     "reader_path": [
+      "(not built) #4449 comment replaces the browser-runner item with a polite reader on the details API"
+     ],
+     "refresh_steps": [
+      "Not built. Capture the details request shape, then list courses per college and term, fetch each detail at 3 s or more, stop on any block, load with flag source_vcccd_course_search at confidence 85 (Courses proposal)."
+     ]
+    }
+   }
   },
   {
    "college": "Victor Valley College",
@@ -26350,35 +27113,62 @@
    "district": "Yuba Community College District",
    "kind": "college",
    "data_type": "course SLOs",
-   "source_system": "eLumen possible view (Sam spec C)",
-   "source_url_or_location": "(address not confirmed)",
-   "method": "unknown",
-   "reader_path": [],
+   "source_system": "eLumen public view through eLumen's built-in guest sign-in",
+   "source_url_or_location": "https://api-prod.elumenapp.com (tenant wcc.elumenapp.com) ; read file kb/course_outcomes/elumen_wcc/read_52113989532_p1of1.json",
+   "method": "sign_in",
+   "reader_path": [
+    "kb/_laccd_elumen_read.py",
+    ".github/workflows/course-outcomes-read.yml",
+    "kb/_course_outcomes_load.py"
+   ],
    "load_flag": null,
    "confidence": null,
-   "last_run_date": null,
+   "last_run_date": "2026-12-27",
    "blockers": [],
    "robots_status": "unknown",
    "robots_basis": "no robots record",
    "fields_given": [],
-   "automation_level": "none",
-   "path_state": "unknown",
-   "trace": "unknown",
-   "missing": "the eLumen tenant address (Woodland guessed wcc.elumenapp.com; Yuba not found, may share Woodland's tenant; hunt says its eLumen catalog is not the catalog its harvest capture names)",
+   "automation_level": "semi",
+   "path_state": "loaded_and_repeatable",
+   "trace": "retraced",
+   "missing": null,
    "needed": 242,
-   "collected": 0,
+   "collected": null,
    "refresh_steps": [
-    "Nothing to run: no machine route exists. Recheck on the hunt row date; a hand-over (file or link on the college row), a new public link or a ruling changes this row."
+    "Repeat the read and the load the receipt names: kb/receipts/course_outcomes_elumen_wcc_52137687620.json."
    ],
-   "upgrade_path": [
-    "A hand-over or a new public link; then a reader."
-   ],
+   "upgrade_path": [],
    "evidence": [
     "kb/cor_routes.json (elumen_possible)",
     "hunt outline_source|Woodland Community College",
-    "collect_hunts.json row outline_source|Woodland Community College (its eLumen catalog is not the catalog its harvest capture names; found 2026-12-06; frees 259 courses; recheck 2026-12-13)"
+    "collect_hunts.json row outline_source|Woodland Community College (its eLumen catalog is not the catalog its harvest capture names; found 2026-12-06; frees 259 courses; recheck 2026-12-13)",
+    "kb/receipts/course_outcomes_elumen_wcc_52137687620.json (inserted 320, load run 52137687620)"
    ],
-   "notes": null
+   "notes": null,
+   "from_receipts": {
+    "built_by": "kb/_collection_paths_from_receipts.py",
+    "receipt": "kb/receipts/course_outcomes_elumen_wcc_52137687620.json",
+    "load_run": "52137687620",
+    "rows_inserted": 320,
+    "before": {
+     "path_state": "unknown",
+     "automation_level": "none",
+     "trace": "unknown",
+     "missing": "the eLumen tenant address (Woodland guessed wcc.elumenapp.com; Yuba not found, may share Woodland's tenant; hunt says its eLumen catalog is not the catalog its harvest capture names)",
+     "last_run_date": null,
+     "collected": 0,
+     "method": "unknown",
+     "source_system": "eLumen possible view (Sam spec C)",
+     "source_url_or_location": "(address not confirmed)",
+     "reader_path": [],
+     "refresh_steps": [
+      "Nothing to run: no machine route exists. Recheck on the hunt row date; a hand-over (file or link on the college row), a new public link or a ruling changes this row."
+     ],
+     "upgrade_path": [
+      "A hand-over or a new public link; then a reader."
+     ]
+    }
+   }
   },
   {
    "college": "Woodland Community College",
@@ -26387,37 +27177,64 @@
    "district": "Yuba Community College District",
    "kind": "college",
    "data_type": "course objectives",
-   "source_system": "eLumen possible view (Sam spec C)",
-   "source_url_or_location": "(address not confirmed)",
-   "method": "unknown",
-   "reader_path": [],
+   "source_system": "eLumen public view through eLumen's built-in guest sign-in",
+   "source_url_or_location": "https://api-prod.elumenapp.com (tenant wcc.elumenapp.com) ; read file kb/course_outcomes/elumen_wcc/read_52113989532_p1of1.json",
+   "method": "sign_in",
+   "reader_path": [
+    "kb/_laccd_elumen_read.py",
+    ".github/workflows/course-outcomes-read.yml",
+    "kb/_course_outcomes_load.py"
+   ],
    "load_flag": null,
    "confidence": null,
-   "last_run_date": null,
+   "last_run_date": "2026-12-27",
    "blockers": [],
    "robots_status": "unknown",
    "robots_basis": "no robots record",
    "fields_given": [
     "course objectives (where printed)"
    ],
-   "automation_level": "none",
-   "path_state": "unknown",
-   "trace": "unknown",
-   "missing": "the eLumen tenant address (Woodland guessed wcc.elumenapp.com; Yuba not found, may share Woodland's tenant; hunt says its eLumen catalog is not the catalog its harvest capture names)",
+   "automation_level": "semi",
+   "path_state": "loaded_and_repeatable",
+   "trace": "retraced",
+   "missing": null,
    "needed": 242,
-   "collected": 0,
+   "collected": null,
    "refresh_steps": [
-    "Nothing to run: no machine route exists. Recheck on the hunt row date; a hand-over (file or link on the college row), a new public link or a ruling changes this row."
+    "Repeat the read and the load the receipt names: kb/receipts/course_outcomes_elumen_wcc_52137687620.json."
    ],
-   "upgrade_path": [
-    "A hand-over or a new public link; then a reader."
-   ],
+   "upgrade_path": [],
    "evidence": [
     "kb/cor_routes.json (elumen_possible)",
     "hunt outline_source|Woodland Community College",
-    "collect_hunts.json row outline_source|Woodland Community College (its eLumen catalog is not the catalog its harvest capture names; found 2026-12-06; frees 259 courses; recheck 2026-12-13)"
+    "collect_hunts.json row outline_source|Woodland Community College (its eLumen catalog is not the catalog its harvest capture names; found 2026-12-06; frees 259 courses; recheck 2026-12-13)",
+    "kb/receipts/course_outcomes_elumen_wcc_52137687620.json (inserted 320, load run 52137687620)"
    ],
-   "notes": null
+   "notes": null,
+   "from_receipts": {
+    "built_by": "kb/_collection_paths_from_receipts.py",
+    "receipt": "kb/receipts/course_outcomes_elumen_wcc_52137687620.json",
+    "load_run": "52137687620",
+    "rows_inserted": 320,
+    "before": {
+     "path_state": "unknown",
+     "automation_level": "none",
+     "trace": "unknown",
+     "missing": "the eLumen tenant address (Woodland guessed wcc.elumenapp.com; Yuba not found, may share Woodland's tenant; hunt says its eLumen catalog is not the catalog its harvest capture names)",
+     "last_run_date": null,
+     "collected": 0,
+     "method": "unknown",
+     "source_system": "eLumen possible view (Sam spec C)",
+     "source_url_or_location": "(address not confirmed)",
+     "reader_path": [],
+     "refresh_steps": [
+      "Nothing to run: no machine route exists. Recheck on the hunt row date; a hand-over (file or link on the college row), a new public link or a ruling changes this row."
+     ],
+     "upgrade_path": [
+      "A hand-over or a new public link; then a reader."
+     ]
+    }
+   }
   },
   {
    "college": "Yuba College",
@@ -26542,35 +27359,62 @@
    "district": "Yuba Community College District",
    "kind": "college",
    "data_type": "course SLOs",
-   "source_system": "eLumen possible view (Sam spec C)",
-   "source_url_or_location": "(address not confirmed)",
-   "method": "unknown",
-   "reader_path": [],
+   "source_system": "eLumen public view through eLumen's built-in guest sign-in",
+   "source_url_or_location": "https://api-prod.elumenapp.com (tenant yc.elumenapp.com) ; read file kb/course_outcomes/elumen_yc/read_52124287558_p1of1.json",
+   "method": "sign_in",
+   "reader_path": [
+    "kb/_laccd_elumen_read.py",
+    ".github/workflows/course-outcomes-read.yml",
+    "kb/_course_outcomes_load.py"
+   ],
    "load_flag": null,
    "confidence": null,
-   "last_run_date": null,
+   "last_run_date": "2026-12-27",
    "blockers": [],
    "robots_status": "unknown",
    "robots_basis": "no robots record",
    "fields_given": [],
-   "automation_level": "none",
-   "path_state": "unknown",
-   "trace": "unknown",
-   "missing": "the eLumen tenant address (Woodland guessed wcc.elumenapp.com; Yuba not found, may share Woodland's tenant; hunt says its eLumen catalog is not the catalog its harvest capture names)",
+   "automation_level": "semi",
+   "path_state": "loaded_and_repeatable",
+   "trace": "retraced",
+   "missing": null,
    "needed": 443,
-   "collected": 0,
+   "collected": null,
    "refresh_steps": [
-    "Nothing to run: no machine route exists. Recheck on the hunt row date; a hand-over (file or link on the college row), a new public link or a ruling changes this row."
+    "Repeat the read and the load the receipt names: kb/receipts/course_outcomes_elumen_yc_52160477823.json."
    ],
-   "upgrade_path": [
-    "A hand-over or a new public link; then a reader."
-   ],
+   "upgrade_path": [],
    "evidence": [
     "kb/cor_routes.json (elumen_possible)",
     "hunt outline_source|Yuba College",
-    "collect_hunts.json row outline_source|Yuba College (its eLumen catalog is not the catalog its harvest capture names; found 2026-12-06; frees 466 courses; recheck 2026-12-13)"
+    "collect_hunts.json row outline_source|Yuba College (its eLumen catalog is not the catalog its harvest capture names; found 2026-12-06; frees 466 courses; recheck 2026-12-13)",
+    "kb/receipts/course_outcomes_elumen_yc_52160477823.json (inserted 799, load run 52160477823)"
    ],
-   "notes": null
+   "notes": null,
+   "from_receipts": {
+    "built_by": "kb/_collection_paths_from_receipts.py",
+    "receipt": "kb/receipts/course_outcomes_elumen_yc_52160477823.json",
+    "load_run": "52160477823",
+    "rows_inserted": 799,
+    "before": {
+     "path_state": "unknown",
+     "automation_level": "none",
+     "trace": "unknown",
+     "missing": "the eLumen tenant address (Woodland guessed wcc.elumenapp.com; Yuba not found, may share Woodland's tenant; hunt says its eLumen catalog is not the catalog its harvest capture names)",
+     "last_run_date": null,
+     "collected": 0,
+     "method": "unknown",
+     "source_system": "eLumen possible view (Sam spec C)",
+     "source_url_or_location": "(address not confirmed)",
+     "reader_path": [],
+     "refresh_steps": [
+      "Nothing to run: no machine route exists. Recheck on the hunt row date; a hand-over (file or link on the college row), a new public link or a ruling changes this row."
+     ],
+     "upgrade_path": [
+      "A hand-over or a new public link; then a reader."
+     ]
+    }
+   }
   },
   {
    "college": "Yuba College",
@@ -26579,37 +27423,64 @@
    "district": "Yuba Community College District",
    "kind": "college",
    "data_type": "course objectives",
-   "source_system": "eLumen possible view (Sam spec C)",
-   "source_url_or_location": "(address not confirmed)",
-   "method": "unknown",
-   "reader_path": [],
+   "source_system": "eLumen public view through eLumen's built-in guest sign-in",
+   "source_url_or_location": "https://api-prod.elumenapp.com (tenant yc.elumenapp.com) ; read file kb/course_outcomes/elumen_yc/read_52124287558_p1of1.json",
+   "method": "sign_in",
+   "reader_path": [
+    "kb/_laccd_elumen_read.py",
+    ".github/workflows/course-outcomes-read.yml",
+    "kb/_course_outcomes_load.py"
+   ],
    "load_flag": null,
    "confidence": null,
-   "last_run_date": null,
+   "last_run_date": "2026-12-27",
    "blockers": [],
    "robots_status": "unknown",
    "robots_basis": "no robots record",
    "fields_given": [
     "course objectives (where printed)"
    ],
-   "automation_level": "none",
-   "path_state": "unknown",
-   "trace": "unknown",
-   "missing": "the eLumen tenant address (Woodland guessed wcc.elumenapp.com; Yuba not found, may share Woodland's tenant; hunt says its eLumen catalog is not the catalog its harvest capture names)",
+   "automation_level": "semi",
+   "path_state": "loaded_and_repeatable",
+   "trace": "retraced",
+   "missing": null,
    "needed": 443,
-   "collected": 0,
+   "collected": null,
    "refresh_steps": [
-    "Nothing to run: no machine route exists. Recheck on the hunt row date; a hand-over (file or link on the college row), a new public link or a ruling changes this row."
+    "Repeat the read and the load the receipt names: kb/receipts/course_outcomes_elumen_yc_52160477823.json."
    ],
-   "upgrade_path": [
-    "A hand-over or a new public link; then a reader."
-   ],
+   "upgrade_path": [],
    "evidence": [
     "kb/cor_routes.json (elumen_possible)",
     "hunt outline_source|Yuba College",
-    "collect_hunts.json row outline_source|Yuba College (its eLumen catalog is not the catalog its harvest capture names; found 2026-12-06; frees 466 courses; recheck 2026-12-13)"
+    "collect_hunts.json row outline_source|Yuba College (its eLumen catalog is not the catalog its harvest capture names; found 2026-12-06; frees 466 courses; recheck 2026-12-13)",
+    "kb/receipts/course_outcomes_elumen_yc_52160477823.json (inserted 799, load run 52160477823)"
    ],
-   "notes": null
+   "notes": null,
+   "from_receipts": {
+    "built_by": "kb/_collection_paths_from_receipts.py",
+    "receipt": "kb/receipts/course_outcomes_elumen_yc_52160477823.json",
+    "load_run": "52160477823",
+    "rows_inserted": 799,
+    "before": {
+     "path_state": "unknown",
+     "automation_level": "none",
+     "trace": "unknown",
+     "missing": "the eLumen tenant address (Woodland guessed wcc.elumenapp.com; Yuba not found, may share Woodland's tenant; hunt says its eLumen catalog is not the catalog its harvest capture names)",
+     "last_run_date": null,
+     "collected": 0,
+     "method": "unknown",
+     "source_system": "eLumen possible view (Sam spec C)",
+     "source_url_or_location": "(address not confirmed)",
+     "reader_path": [],
+     "refresh_steps": [
+      "Nothing to run: no machine route exists. Recheck on the hunt row date; a hand-over (file or link on the college row), a new public link or a ruling changes this row."
+     ],
+     "upgrade_path": [
+      "A hand-over or a new public link; then a reader."
+     ]
+    }
+   }
   }
  ]
 }

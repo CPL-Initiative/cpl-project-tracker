@@ -1,14 +1,14 @@
 {
  "about": "Where every click in College Collections leads, written by scripts/cc_link_map.js from the code and the committed files. cc: the view itself, by address, with zero old and zero dead (tests/cc_link_map.test.js). cobi: mentions of an in-site address in the other published pages' code, and beside them those in two status files main rebuilds; only the parity_pending, old and dead ones are listed. parity_pending: an old address that still opens its old view, because the work done there has no place in College Collections yet; waits names what replaces it. The code's counts are a ceiling that only falls until step 7 of docs/plans/college_collections_plan.md takes them to zero.",
  "cc": {
-  "states_opened": 135,
+  "states_opened": 138,
   "rounds_opened": 6,
   "copy_prompt_without_bot": [
    "AI Assist, all lists"
   ],
   "addresses": {
-   "live_cc": 136,
-   "live_cobi": 11,
+   "live_cc": 140,
+   "live_cobi": 12,
    "redirect": 0,
    "parity_pending": 0,
    "old": 0,
@@ -82,14 +82,14 @@
     ]
    },
    {
-    "to": "#commons/bar/catalogs/college/moorpark-college",
+    "to": "#commons/bar/catalogs/college/north-orange-continuing-education",
     "class": "live_cc",
     "from": [
      "the Collect bar"
     ]
    },
    {
-    "to": "#commons/bar/catalogs/college/north-orange-continuing-education",
+    "to": "#commons/bar/catalogs/college/santa-monica-college",
     "class": "live_cc",
     "from": [
      "the Collect bar"
@@ -204,14 +204,6 @@
     ]
    },
    {
-    "to": "#commons/lists/agency_issuers/nocredit",
-    "class": "live_cc",
-    "from": [
-     "AI Assist",
-     "a card's numbers"
-    ]
-   },
-   {
     "to": "#commons/lists/agency_issuers/notinmap",
     "class": "live_cc",
     "from": [
@@ -263,6 +255,24 @@
     "class": "live_cc",
     "from": [
      "AI Assist",
+     "an address the page writes"
+    ]
+   },
+   {
+    "to": "#commons/lists/course_slos/job/objectives",
+    "class": "live_cc",
+    "from": [
+     "AI Assist",
+     "a card's numbers",
+     "an address the page writes"
+    ]
+   },
+   {
+    "to": "#commons/lists/course_slos/job/slos",
+    "class": "live_cc",
+    "from": [
+     "AI Assist",
+     "a card's numbers",
      "an address the page writes"
     ]
    },
@@ -421,12 +431,27 @@
     ]
    },
    {
+    "to": "#commons/lists/exhibits/job/exhibit",
+    "class": "live_cc",
+    "from": [
+     "AI Assist",
+     "an address the page writes"
+    ]
+   },
+   {
     "to": "#commons/lists/exhibits/job/nosubj",
     "class": "live_cc",
     "from": [
      "AI Assist",
      "a card's numbers",
      "an address the page writes"
+    ]
+   },
+   {
+    "to": "#commons/lists/exhibits/job/replace",
+    "class": "live_cc",
+    "from": [
+     "the page"
     ]
    },
    {
@@ -471,8 +496,7 @@
     "class": "live_cc",
     "from": [
      "a list's rows",
-     "a row's panel",
-     "an address the page writes"
+     "a row's panel"
     ]
    },
    {
@@ -480,16 +504,14 @@
     "class": "live_cc",
     "from": [
      "a list's rows",
-     "a row's panel",
-     "an address the page writes"
+     "a row's panel"
     ]
    },
    {
     "to": "#commons/lists/exhibits/path/other",
     "class": "live_cc",
     "from": [
-     "a list's rows",
-     "an address the page writes"
+     "a list's rows"
     ]
    },
    {
@@ -497,16 +519,7 @@
     "class": "live_cc",
     "from": [
      "a list's rows",
-     "a row's panel",
-     "an address the page writes"
-    ]
-   },
-   {
-    "to": "#commons/lists/exhibits/path/sa",
-    "class": "live_cc",
-    "from": [
-     "a list's rows",
-     "an address the page writes"
+     "a row's panel"
     ]
    },
    {
@@ -634,6 +647,15 @@
     ]
    },
    {
+    "to": "#commons/lists/program_plos/job/plos",
+    "class": "live_cc",
+    "from": [
+     "AI Assist",
+     "a card's numbers",
+     "an address the page writes"
+    ]
+   },
+   {
     "to": "#commons/lists/programs",
     "class": "live_cc",
     "from": [
@@ -641,11 +663,10 @@
     ]
    },
    {
-    "to": "#commons/lists/programs/job/catalogdata",
+    "to": "#commons/lists/programs/job/pathways",
     "class": "live_cc",
     "from": [
      "AI Assist",
-     "a card's numbers",
      "an address the page writes"
     ]
    },
@@ -815,13 +836,6 @@
     ]
    },
    {
-    "to": "https://cpl-initiative.github.io/cpl-project-tracker/#commons/lists/agency_issuers/nocredit",
-    "class": "live_cc",
-    "from": [
-     "a prompt"
-    ]
-   },
-   {
     "to": "https://cpl-initiative.github.io/cpl-project-tracker/#commons/lists/agency_issuers/notinmap",
     "class": "live_cc",
     "from": [
@@ -865,6 +879,20 @@
    },
    {
     "to": "https://cpl-initiative.github.io/cpl-project-tracker/#commons/lists/course_slos/job/hunts",
+    "class": "live_cc",
+    "from": [
+     "a prompt"
+    ]
+   },
+   {
+    "to": "https://cpl-initiative.github.io/cpl-project-tracker/#commons/lists/course_slos/job/objectives",
+    "class": "live_cc",
+    "from": [
+     "a prompt"
+    ]
+   },
+   {
+    "to": "https://cpl-initiative.github.io/cpl-project-tracker/#commons/lists/course_slos/job/slos",
     "class": "live_cc",
     "from": [
      "a prompt"
@@ -969,6 +997,13 @@
     ]
    },
    {
+    "to": "https://cpl-initiative.github.io/cpl-project-tracker/#commons/lists/exhibits/job/exhibit",
+    "class": "live_cc",
+    "from": [
+     "a prompt"
+    ]
+   },
+   {
     "to": "https://cpl-initiative.github.io/cpl-project-tracker/#commons/lists/exhibits/job/nosubj",
     "class": "live_cc",
     "from": [
@@ -1004,13 +1039,6 @@
     ]
    },
    {
-    "to": "https://cpl-initiative.github.io/cpl-project-tracker/#commons/lists/plos",
-    "class": "live_cc",
-    "from": [
-     "a prompt"
-    ]
-   },
-   {
     "to": "https://cpl-initiative.github.io/cpl-project-tracker/#commons/lists/ppm",
     "class": "live_cc",
     "from": [
@@ -1039,6 +1067,13 @@
     ]
    },
    {
+    "to": "https://cpl-initiative.github.io/cpl-project-tracker/#commons/lists/program_plos/job/plos",
+    "class": "live_cc",
+    "from": [
+     "a prompt"
+    ]
+   },
+   {
     "to": "https://cpl-initiative.github.io/cpl-project-tracker/#commons/lists/programs",
     "class": "live_cc",
     "from": [
@@ -1046,7 +1081,7 @@
     ]
    },
    {
-    "to": "https://cpl-initiative.github.io/cpl-project-tracker/#commons/lists/programs/job/catalogdata",
+    "to": "https://cpl-initiative.github.io/cpl-project-tracker/#commons/lists/programs/job/pathways",
     "class": "live_cc",
     "from": [
      "a prompt"
@@ -1068,13 +1103,6 @@
    },
    {
     "to": "https://cpl-initiative.github.io/cpl-project-tracker/#commons/lists/skills",
-    "class": "live_cc",
-    "from": [
-     "a prompt"
-    ]
-   },
-   {
-    "to": "https://cpl-initiative.github.io/cpl-project-tracker/#commons/lists/slos",
     "class": "live_cc",
     "from": [
      "a prompt"
@@ -1123,6 +1151,13 @@
     ]
    },
    {
+    "to": "prototype/common_subj_explainer.html",
+    "class": "live_cobi",
+    "from": [
+     "a row's panel"
+    ]
+   },
+   {
     "to": "prototype/skyview.html#outline/CTRP%20M1003",
     "class": "live_cobi",
     "from": [
@@ -1146,18 +1181,18 @@
   ]
  },
  "cobi": {
-  "files_read": 173,
+  "files_read": 197,
   "mentions": {
    "live_cc": 39,
-   "live_cobi": 246,
-   "redirect": 53,
+   "live_cobi": 261,
+   "redirect": 55,
    "parity_pending": 0,
    "old": 0,
    "dead": 0
   },
   "in_status_files": {
-   "live_cc": 30,
-   "live_cobi": 18,
+   "live_cc": 40,
+   "live_cobi": 21,
    "redirect": 39,
    "parity_pending": 0,
    "old": 0,

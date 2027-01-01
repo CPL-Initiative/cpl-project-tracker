@@ -47,6 +47,7 @@
     /* A job opens on the list that carries it, which the page finds (boot in commons_canonical_lists.js). */
     ["commons/jobs", function (p) { return "#commons/lists/" + (p[0] ? "job/" + p[0] : "assist"); }],
     ["commons/needs-you", "#commons/lists/assist"],
+    ["commons/lists/agency_issuers/nocredit", "#commons/lists/agency_issuers"],   /* the filter came out: an issuer reads In MAP or Not in MAP (ruled 2026-12-31) */
     ["commons/lists/procedures/database", "#commons/lists/slides/schema"],   /* the interactive schema is a slide (Sam, 2026-12-27) */
     ["commons/subjects", subjects],
     ["canonical-subj4", "#commons/lists/subjects"],

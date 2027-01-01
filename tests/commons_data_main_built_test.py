@@ -177,6 +177,7 @@ check("stages the Commons files the cards read, and nothing else",
                               "git add kb/status/commons_data.json", "git add kb/status/priority_items.json",
                               "git add kb/status/local_subject_titles.json", "git add kb/status/held_subject_codes.json",
                               "git add " + " ".join(EXHIBIT_FILES), "git add kb/status/commons.json", "git add $staged",
+                              "git add kb/status/canonical_lists_registry.json",  # S881: the Agency Issuers list
                               "git add kb/reference/rulings_waiting.json", "git add kb/coci_minted_courses.json",
                               "git add kb/reference/outline_reads_on_branches.json",
                               # S819: the course card scores, the seed re-check's verdicts and the audit they feed.
@@ -222,6 +223,7 @@ check("the names scrub runs on the rebuilt status files after the last builder a
       < script.find("git diff --cached --quiet") and "exit 1" not in seg and "git add $staged" in seg and "git diff --cached --name-only -- 'kb/status/*.json'" in script, seg)
 order = ["python3 scripts/close_job_rulings.py", "python3 kb/_build_local_subject_titles.py --if-changed", "python3 kb/_held_subject_codes.py --if-changed",
          "if exhibits; then",
+         "if python3 kb/_build_agency_issuers.py; then",  # S881: it reads the catalog the group just built
          # S819 (the rulings of Dec 15 and 16, 2026): a Refresh rescoring the course cards. The verdicts, then the
          # audit, before the Commons status that reads it; tests/seed_recheck_verdicts_kept_test.py runs the step.
          "python3 kb/_ccr_seed_recheck_dryrun.py --verdicts", "python3 kb/_row_audit.py --latest-only --if-changed",
@@ -230,7 +232,7 @@ order = ["python3 scripts/close_job_rulings.py", "python3 kb/_build_local_subjec
          "node scripts/build_priority_items.js"]
 rb = script[script.find("rebuild() {"):]
 at = [rb.find(x) for x in order]
-check("rebuild() runs every builder, in order: the job-ruling closer (S778, #4309), the Subjects pair, the Exhibits group, the data, the hunt rows, the "
+check("rebuild() runs every builder, in order: the job-ruling closer (S778, #4309), the Subjects pair, the Exhibits group, the Agency Issuers list, the data, the hunt rows, the "
       "Commons status, the Priority List", all(i >= 0 for i in at) and at == sorted(at), list(zip(order, at)))
 exf = script[script.find("exhibits() {"):script.find("rebuild() {")]
 group = ["python3 kb/_build_exhibits_review.py --live --quiet", "python3 kb/_build_it_ai_credential_catalog.py",
@@ -349,10 +351,12 @@ STAND_INS = {
                                                        "kb/reference/issuer_review_groups.json"]),
     "kb/_build_exhibit_cert_links.py": stand_in(["kb/exhibit_cert_links.json"]),
     "kb/_build_side_by_side.py": stand_in(["kb/exhibit_side_by_side.json", "kb/side_by_side.json"], fail="SBS_FAIL"),
+    "kb/_build_agency_issuers.py": stand_in(["kb/status/canonical_lists_registry.json"], src=True, fail="ISSUERS_FAIL"),
     "kb/_build_commons_status.py": STATUS,
 }
 SEED_ORDER = ["kb/_build_local_subject_titles.py", "kb/_held_subject_codes.py", "kb/_build_exhibits_review.py",
-              "kb/_build_it_ai_credential_catalog.py", "kb/_build_exhibit_cert_links.py", "kb/_build_side_by_side.py"]
+              "kb/_build_it_ai_credential_catalog.py", "kb/_build_exhibit_cert_links.py", "kb/_build_side_by_side.py",
+              "kb/_build_agency_issuers.py"]
 
 
 def scratch():
@@ -451,6 +455,7 @@ if shutil.which("git") and script:
           and (main_json(remote) or {}).get("colleges") == ["a", "b"]
           and last_files(remote) == ["kb/exhibits_adoption.json", "kb/exhibits_review.json",
                                      "kb/exhibits_review_courses.json", "kb/exhibits_review_subjects.json",
+                                     "kb/status/canonical_lists_registry.json",
                                      "kb/status/collect_hunts.json", "kb/status/commons.json",
                                      "kb/status/commons_data.json", "kb/status/commons_data_programs/b.json",
                                      "kb/status/local_subject_titles.json", "kb/status/priority_items.json"]
@@ -495,6 +500,19 @@ if shutil.which("git") and script:
           and (main_json(remote) or {}).get("colleges") == ["a", "b"]
           and (main_json(remote, "kb/exhibits_review.json") or {}).get("src") == ["a"]
           and "kb/exhibits_review.json" not in last_files(remote), (last_files(remote), r.stdout[-400:]))
+    shutil.rmtree(d)
+
+    # (g) the Agency Issuers list fails (S881): main keeps the list it holds, and the Commons data still lands
+    d, remote, runner, other = scratch()
+    land(other, {"src/b.txt": "b1\n"}, "a merge")
+    git(runner, "pull", "-q", "origin", "main")
+    r = run_step(runner, ISSUERS_FAIL="1")
+    check("job (g): an Agency Issuers failure warns, keeps the list as main holds it, and still lands the data",
+          r.returncode == 0 and "::warning title=Agency Issuers not rebuilt" in r.stdout
+          and (main_json(remote) or {}).get("colleges") == ["a", "b"]
+          and (main_json(remote, "kb/status/canonical_lists_registry.json") or {}).get("src") == ["a"]
+          and "kb/exhibits_review.json" in last_files(remote)
+          and "kb/status/canonical_lists_registry.json" not in last_files(remote), (last_files(remote), r.stdout[-400:]))
     shutil.rmtree(d)
 
     # (e) a census run on main is filing: the job leaves the files to it

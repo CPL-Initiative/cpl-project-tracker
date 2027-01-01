@@ -68,7 +68,7 @@ const tailOf = (q) => q.href.replace("#commons/lists/", "");
 
   /* One rule counts the number and shows its rows, so a wrong rule moves both and they still agree. The source's own words say how many there are. */
   const REG = JSON.parse(read("kb/status/canonical_lists_registry.json")), OFF = JSON.parse(read("kb/caep_offerings.json")), at = (f) => OFF.fields.indexOf(f);
-  const WORDS = { "ppm/unasked": "PPM member, mapper not yet asked", "ppm/refused": "PPM mapper refuses COBI's reader", "agency_issuers/notinmap": "Not in MAP", "agency_issuers/nocredit": "In MAP, exhibit not yet articulated",
+  const WORDS = { "ppm/unasked": "PPM member, mapper not yet asked", "ppm/refused": "PPM mapper refuses COBI's reader", "agency_issuers/notinmap": "Not in MAP",
     "training_agencies/nocredit": "Recorded trainer, no articulation lines", "training_agencies/unnamed": "Placeholder, not a named agency" };
   const want = Object.keys(WORDS).map((k) => [k, REG[k.split("/")[0]].R.filter((r) => r[1].replace(/ \(\d+\)$/, "") === WORDS[k]).length])
     .concat([["offerings/unmatched", OFF.rows.filter((r) => !OFF.tables.credentials[r[at("credentials")]].length && OFF.tables.taught_by[r[at("taught_by")]] !== "national_online_catalog").length]]);

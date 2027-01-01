@@ -1,5 +1,6 @@
 {
  "_about": "Each industry issuer's tags: the words that, standing as whole tokens in a title, say the title is that issuer's (kb/_build_exhibits_review.py issuer_named). Derived once on 2026-11-13 (S648) from every issuer in kb/credentials.json and kb/credential_review_overlay.json: a parenthetical that is one token (ASE, NREMT), and an all-capitals word outside parentheses (IPC); then written down and corrected by hand: generic ones dropped (ROP, HS, DUI, GIS, 'varies'), split ones joined (CAL-OSHA, EC-Council, H&R Block), and brands that sit outside the issuer's short tag added (CAL FIRE, Cal OES, UC ANR, Disney, LEED, Esri, Haas, Unity, LPIC, CLEP, DSST), and, after the review of #3241, each issuer's own credential abbreviations and track names where its real credentials carry no other mark of it (PMI's PfMP and PgMP, Python Institute's PCAP, the Dental Boards' RDA and RDH, NBCOT's COTA, EMSA's EMT and EMR, SFT's certification tracks such as Fire Inspector and Company Officer). The S648 conductor's direction on #3241: the issuer list is finite, so its tags are data, never a pattern. An issuer missing here has no tags: its titles count as named only on the words of its name. Add an issuer when the reference gains one. Two lists per issuer: `tags`, phrases matched in any case (\"SOLIDWORKS\" matches \"SolidWorks\", \"CAL FIRE\" matches \"Cal Fire\"), a trailing \"#\" asking for a level after the phrase (\"Fire Prevention #\" matches \"Fire Prevention 1A\", never \"Fire Prevention Technology\"); and `acronyms`, the issuer's short tags, matched only as written (POST never matches \"Post Production\"). A reference title that several issuers carry names none of them unless the freehand text carries that issuer's acronym (\"SFT Fire Instructor 1\"). NFPA's and Pro Board's bare Fire Inspector, Fire Officer and Firefighter titles stay out on purpose (the S648 conductor, 2026-11-13): several issuers share the bare title, so its card goes to a person. `aliases` folds spellings of one issuer before a title is counted as shared (COBIx on #3241, 6860799161); the misspelled CVMA entry comes from kb_curation rows the MAP team saved on 2026-07-09 and stays here only until those rows are corrected. Schools, districts, county offices of education, ROPs and adult schools carry no tags: they train for a credential and never issue one, so they never make a title shared. Added 2026-12-06 (S776n night run), when the nightly reference gained them: California Department of Insurance (CDI) and Financial Industry Regulatory Authority (FINRA), each with its parenthetical as its one acronym.",
+ "_about_agency_issuers": "Read by kb/_build_agency_issuers.py, which builds the Agency Issuers list of College Collections. `aliases` folds a spelling into its issuer, and `alias_basis` says where each came from: a, b or c with a number is one of the 98 merge groups approved on December 31, 2026 (issue #3358, comment 8266290158); dec18 is a fold the list of December 18, 2026 already carried; 8266941439 is the comment on issue #3358 that settled the combined labels. `aliases_by_credential` places a name that stands for more than one issuer (cut off in its source, or a label that joins two bodies) by credential, never by the name alone; a credential it does not name keeps the name's own row, and one held for evidence is a row in kb/reference/area_hunt_seeds.json. `parent_organizations` names an issuer's parent. `parent_only` holds an organization that is a parent and never an issuer: it gets no row, and a credential that names it counts under no issuer until the body that issues it is named. `not_issuers` are names on MAP exhibits that are not on the list, each with its reason; a school, school district, county office of education, ROP or adult school is left off by its name.",
  "set_by": "the S648 worker for the conductor, 2026-11-13",
  "tags": {
   "A.B. Miller High School": [],
@@ -362,7 +363,16 @@
   "Tri-Valley Regional Occupational Program": [],
   "Mission Valley Regional Occupational Program": [],
   "Tri-Valley Regional Occupational Program (ROP)": [],
-  "Mission Valley Regional Occupational Program (ROP)": []
+  "Mission Valley Regional Occupational Program (ROP)": [],
+  "American Academy of Health, Fitness and Rehabilitation Professionals": [],
+  "American Registry for Diagnostic Medical Sonography (ARDMS)": [],
+  "Associated Builders and Contractors": [],
+  "Association of International Product Marketing and Management (AIPMM)": [],
+  "Dassault Systèmes (SOLIDWORKS)": [
+   "SOLIDWORKS"
+  ],
+  "National Instruments": [],
+  "SACA (Smart Automation Certification Alliance)": []
  },
  "acronyms": {
   "A.B. Miller High School": [],
@@ -1007,6 +1017,377 @@
   "PayrollOrg": "American Payroll Association (PayrollOrg)",
   "American Payroll Association (APA)": "American Payroll Association (PayrollOrg)",
   "PayrollOrg: Fundamental Payroll Certification (FPC)": "American Payroll Association (PayrollOrg)",
-  "alifornia Veterinary Medical Association (CVMA)": "California Veterinary Medical Association (CVMA)"
+  "alifornia Veterinary Medical Association (CVMA)": "California Veterinary Medical Association (CVMA)",
+  "Autodesk, Inc.": "Autodesk",
+  "Stukent Inc": "Stukent",
+  "Intuit, Inc.": "Intuit",
+  "Avid Technology, Inc.": "Avid",
+  "ASHRAE": "American Society of Heating, Refrigerating and Air-Conditioning Engineers (ASHRAE)",
+  "SME": "Society of Manufacturing Engineers",
+  "SME Lean Gold": "Society of Manufacturing Engineers",
+  "Safety and Pollution Prevention": "S/P2",
+  "CEDIA": "Custom Electronic Design and Installation Association",
+  "HSMAI": "Hospitality Sales and Marketing Association International",
+  "Grant Professional Certification Institute": "Grant Professionals Certification Institute",
+  "America Public Power Association (APPA)": "American Public Power Association",
+  "American Registry for Diangostic Medical Sonography": "American Registry for Diagnostic Medical Sonography (ARDMS)",
+  "American Registry of Diagnostic Medical Sonography (ARDMS)": "American Registry for Diagnostic Medical Sonography (ARDMS)",
+  "American Board of Preventative Medicine": "American Board of Preventive Medicine",
+  "International Academy of Orthopedic Medicine (IAOM)": "International Academy of Orthopedic Medicine - US",
+  "National Board Certification in Occupational Therapy, Inc. (NBCOT®)": "National Board for Certification in Occupational Therapy, Inc.",
+  "National Board for Certification in Occupational Therapy (NBCOT)": "National Board for Certification in Occupational Therapy, Inc.",
+  "National Commission for the Certification Crane Operators": "National Commission for the Certification of Crane Operators",
+  "American Board of Psychiatry and Neurology, Inc.": "American Board of Psychiatry and Neurology (ABPN)",
+  "Center for Credentialing & Education, Inc.": "Center for Credentialing and Education (CCE)",
+  "International Academy of Emergency Dispatch": "International Academies of Emergency Dispatch",
+  "National Board for Certified Counselors": "National Board for Certified Counselors, Inc. (NBCC)",
+  "SES - The Society for Standards Professionals": "The Society for Standards Professionals",
+  "American Board of Opticianry National Contact Lens Examiners (ABO-NCLE)": "American Board of Opticianry and the National Contact Lens Examiners",
+  "American Osteopathic Board of Obstetricians and Gynecologists (AOBOG)": "American Osteopathic Board of Obstetrics and Gynecology",
+  "American Osteopathic Board of Obstetricians and Gynecologists": "American Osteopathic Board of Obstetrics and Gynecology",
+  "Biotility at the University of Florida": "Biotility, University of Florida",
+  "National Council for Interior Design Qualification": "Council for Interior Design Qualification",
+  "PostRehab (American Academy of Health, Fitness and Rehabilitation Professionals)": "American Academy of Health, Fitness and Rehabilitation Professionals",
+  "American Culinary Federation, Inc.": "American Culinary Federation",
+  "American Concrete Institute International": "American Concrete Institute (ACI)",
+  "American Society of Mechanical Engineers International": "American Society of Mechanical Engineers (ASME)",
+  "Advancing Strandards Transforming Markets (ASTM) International": "ASTM International",
+  "SpaceTEC Partners, Inc.": "SpaceTEC",
+  "Elanco": "Elanco Animal Health",
+  "ThinkHDI": "HDI",
+  "ESCO": "ESCO Institute",
+  "ESCO Group": "ESCO Institute",
+  "Environmental Systems Research Institute": "Esri (Environmental Systems Research Institute)",
+  "National Retail Federation Foundation": "NRF Foundation (National Retail Federation)",
+  "WebProfessionals.org": "World Organization of Webmasters",
+  "WebProfessionals.org WOW": "World Organization of Webmasters",
+  "WebProfessionals.org Small Business": "World Organization of Webmasters",
+  "Aerobics and Fitness Association of America": "Athletics and Fitness Association of America",
+  "American Hotel & Lodging Educational Institute": "American Hotel and Lodging Association Educational Institute",
+  "Association of International Product Marketing Managers (AIPMM)": "Association of International Product Marketing and Management (AIPMM)",
+  "National Board of Trial Advocacy Board": "National Board of Trial Advocacy",
+  "Wound, Ostomy, Continence Nursing Certification Board": "Wound, Ostomy, and Continence Nurses Certification Board (WOCNCB)",
+  "Community Transportation Association (CTAA)": "Community Transportation Association of America",
+  "National Hospice and Palliative Nurses Association (HPNA)": "Hospice and Palliative Nurses Association",
+  "American Board of Perianesthesia Nursing": "American Board of Perianesthesia Nursing Certification, Inc.",
+  "Mid-Atlantic OTI Education Center": "Mid Atlantic OSHA Training Institute Education Center",
+  "Dry-cleaning and Laundry Institute International (DLI)": "Drycleaning & Laundry Institute",
+  "National Instruments Corporation": "National Instruments",
+  "NI - National Instruments": "National Instruments",
+  "National Inspection Testing Certification (NITC)": "National Inspection, Testing and Certification Corporation",
+  "National Inspection Testing Certification": "National Inspection, Testing and Certification Corporation",
+  "American Society for Photogrammetry and Remote Sensing - Imaging & Geospatial Information Society": "American Society for Photogrammetry and Remote Sensing (ASPRS)",
+  "American Design Drafting Association/American Digital Design Association": "American Design Drafting Association",
+  "Certus/StateFoodSafety": "StateFoodSafety",
+  "Dassault Systems/Solidworks Corporation": "Dassault Systèmes (SOLIDWORKS)",
+  "SOLIDWORKS": "Dassault Systèmes (SOLIDWORKS)",
+  "National Association of Sports Medicine": "National Academy of Sports Medicine",
+  "The SCO Group": "Xinuos",
+  "Iron Workers Union": "International Association of Bridge, Structural, Ornamental and Reinforcing Iron Workers",
+  "U.S. Department of Defense (DoD)": "Department of Defense",
+  "Association of Nutrition and Food Service Professionals": "Certifying Board for Dietary Managers",
+  "American Petroleum Institute API 571 Corrosion and Materials Professional": "American Petroleum Institute",
+  "American Purchasing Society (APS) Applicants for the": "American Purchasing Society (APS)",
+  "Bearing Specialists Association BSA's": "Bearing Specialists Association",
+  "Conference of State Bank Supervisors Objectives:": "Conference of State Bank Supervisors",
+  "Dental Assisting National Board (DANB) See website for more information": "Dental Assisting National Board (DANB)",
+  "DONA International Birth Doula": "DONA International",
+  "Federal Motor Carrier Safety Administration No one may operate a type": "Federal Motor Carrier Safety Administration",
+  "National Association of the Remodeling Industry (NARI) NARI Master": "National Association of the Remodeling Industry",
+  "National Business Aviation Association (NBAA) NBAA's": "National Business Aviation Association",
+  "Nationwide Multistate Licensing System & Registry See website for more information": "Nationwide Multistate Licensing System & Registry",
+  "Open Education and Development Group LLC PCAT™ -": "Open Education and Development Group LLC",
+  "United States Coast Guard National Maritime Center Chief Mate": "United States Coast Guard National Maritime Center",
+  "International Fluid Power Society Fabricates, assembles, and tests hose and assemblies": "International Fluid Power Society",
+  "Associated Builders and Contractors Registered Apprenticeship Level 3": "Associated Builders and Contractors",
+  "Associated Builders and Contractors Registered Apprenticeship Plumbing Level 4": "Associated Builders and Contractors",
+  "Board of Vocational Nursing and Psychiatric Technicians (BVNPT)": "California Board of Vocational Nursing and Psychiatric Technicians (BVNPT)",
+  "Office of the State Fire Marshall": "California Office of the State Fire Marshal",
+  "State Water Resources Control Board (SWRCB)": "California State Water Resources Control Board",
+  "Defense Language Institute Foreign Language Center (DLIFLC)": "Defense Language Institute",
+  "U.S. Environmental Protection Agency (EPA)": "Environmental Protection Agency (EPA)",
+  "U.S. Federal Communications Commission (FCC)": "Federal Communications Commission",
+  "U.S. Federal Emergency Management Agency (FEMA)": "Federal Emergency Management Agency (FEMA)",
+  "Global Information Assurance Certification (GIAC)": "GIAC",
+  "Health Care Compliance Association": "Healthcare Compliance Association (HCCA)",
+  "Information Systems Audit and Control Association (ISACA)": "ISACA",
+  "NCCER": "National Center for Construction Education and Research (NCCER)",
+  "The National Customs Brokers & Forwarders Association of America": "National Customs Brokers and Forwarders Association of America (NCBFAA)",
+  "North American Technician Excellence (NATE)": "North American Technician Excellence, Inc.",
+  "Project Management Institute (PMI)": "PMI",
+  "American Academy of Project Management": "The American Academy of Project Management (AAPM)",
+  "American Society for Nondestructive Testing": "The American Society for Nondestructive Testing",
+  "American Society for Nondestructive Testing (ASNT)": "The American Society for Nondestructive Testing",
+  "State Bar of California": "The State Bar of California",
+  "Association of Nutrition & Foodservice Professionals (ANFP)": "Certifying Board for Dietary Managers",
+  "Association of Nutrition & Foodservice Professionals (ANFP) / Certifying Board for Dietary Managers (CBDM)": "Certifying Board for Dietary Managers",
+  "U.S. Green Building Council (USGBC) / Green Business Certification Inc. (GBCI)": "Green Business Certification Inc."
+ },
+ "aliases_by_credential": {
+  "National Commission for the": {
+   "CCO Rigger Level I Certification": "National Commission for the Certification of Crane Operators",
+   "CCO Tower Crane Inspector Certification": "National Commission for the Certification of Crane Operators",
+   "Drill Rig Operator": "National Commission for the Certification of Crane Operators"
+  },
+  "National Association for Fitness": {
+   "NAFC Core X System": "National Association for Fitness Certification"
+  },
+  "Smart Automation": {
+   "C-101 Certified Industry 4.0 Associate I - Basic Operations": "SACA (Smart Automation Certification Alliance)",
+   "Certified Industry 4.0 Automation Systems Specialist": "SACA (Smart Automation Certification Alliance)",
+   "Certified Industry 4.0 Instrumentation Specialist": "SACA (Smart Automation Certification Alliance)"
+  },
+  "Academy of": {
+   "Certified Brain Injury Specialist": "Academy of Certified Brain Injury Specialists"
+  },
+  "American Association of": {
+   "Certified Wedding Planner": "American Association of Certified Wedding Planners"
+  },
+  "American Board for": {
+   "Certified Orthotic Fitter": "American Board for Certification in Orthotics, Prosthetics and Pedorthics, Inc.",
+   "Certified Orthotic and Prosthetic Assistant": "American Board for Certification in Orthotics, Prosthetics and Pedorthics, Inc."
+  },
+  "American Board for Transplant": {
+   "Certified Clinical Transplant Coordinator": "American Board for Transplant Certification"
+  },
+  "American Education": {
+   "Administrative Medical Assistant": "American Education Certification Association",
+   "Bloodborne Pathogen Prevention Certification": "American Education Certification Association",
+   "Phlebotomy Technician": "American Education Certification Association"
+  },
+  "American Medical": {
+   "Nursing Assistant Certification (NAC)": "American Medical Certification Association",
+   "Patient Care Technician Certification": "American Medical Certification Association"
+  },
+  "Association of": {
+   "Certified Turnaround Analyst": "Association of Certified Turnaround Professionals, Inc."
+  },
+  "Board of": {
+   "Certified Emergency Nurse": "Board of Certification for Emergency Nursing"
+  },
+  "International Society of": {
+   "Certified Electronics Systems Associate": "International Society of Certified Electronics Technicians (ISCET)",
+   "Customer Service Representative Certification": "International Society of Certified Electronics Technicians (ISCET)"
+  },
+  "National Board for": {
+   "Certified Dental Technician - Ceramics": "National Board for Certification in Dental Laboratory Technology"
+  },
+  "National Commission on": {
+   "Physician Assistant - Certified": "National Commission on Certification of Physician Assistants"
+  },
+  "Professional Evaluation and": {
+   "PECB Certified ISO 45001 Implementer": "Professional Evaluation and Certification Board (PECB)"
+  },
+  "SOLE -": {
+   "Certified Professional Logistician": "International Society of Logistics"
+  },
+  "The National Board of": {
+   "Certified Medical Interpreter": "National Board of Certification for Medical Interpreters"
+  },
+  "Biofeedback": {
+   "Pelvic Muscle Dysfunction Biofeedback Entry Level Certification": "Biofeedback Certification International Alliance (BCIA)"
+  },
+  "Nephrology Nursing": {
+   "Certified Dialysis - Licensed Vocational Nurse": "Nephrology Nursing Certification Commission"
+  },
+  "GIS": {
+   "Geographic Information Systems Professional": "GIS Certification Institute"
+  },
+  "Institute for": {
+   "Certified Data Scientist - Associate/Practitioner": "ICCP"
+  },
+  "Medical Dosimetrist": {
+   "Certified Medical Dosimetrist": "Medical Dosimetrist Certification Board"
+  },
+  "International Trade": {
+   "Certified International Trade Professional": "International Trade Certification"
+  },
+  "Research Administrators": {
+   "Certified Pre-Award Research Administrator": "Research Administrators Certification Council"
+  },
+  "Transportation Professional": {
+   "Professional Traffic Operations Engineer": "Transportation Professional Certification Board, Inc."
+  },
+  "National Board": {
+   "Certified Occupational Therapy Assistant (COTA®)": "National Board for Certification in Occupational Therapy, Inc."
+  },
+  "National": {
+   "Certified Professional Chemist": "National Certification Commission in Chemistry and Chemical Engineering",
+   "Certified Relocation and Transition Specialist": "National Certification Board for Alzheimer Care"
+  },
+  "Carpenters Training Committee for Northern California / Southern California Carpenters Joint Apprenticeship": {
+   "Carpenters Apprenticeship: Millwright": "Carpenters Training Committee for Northern California (CTCNC)",
+   "Carpenters Apprenticeship — Drywall Finisher": "Southwest Carpenter And Affiliated Trade J.A.T.C.",
+   "Carpenters Apprenticeship — Drywall and Lather": "Southwest Carpenter And Affiliated Trade J.A.T.C.",
+   "Carpenters Apprenticeship — Tilt-Up": "Southwest Carpenter And Affiliated Trade J.A.T.C."
+  }
+ },
+ "alias_basis": {
+  "Autodesk, Inc.": "a01",
+  "Stukent Inc": "a02",
+  "Intuit, Inc.": "a03",
+  "Avid Technology, Inc.": "a04",
+  "ASHRAE": "a05",
+  "SME": "a06",
+  "SME Lean Gold": "a06",
+  "Safety and Pollution Prevention": "a07",
+  "CEDIA": "a08",
+  "HSMAI": "a09",
+  "Grant Professional Certification Institute": "a10",
+  "America Public Power Association (APPA)": "a11",
+  "American Registry for Diangostic Medical Sonography": "a12",
+  "American Registry of Diagnostic Medical Sonography (ARDMS)": "a12",
+  "American Board of Preventative Medicine": "a13",
+  "International Academy of Orthopedic Medicine (IAOM)": "a14",
+  "National Board Certification in Occupational Therapy, Inc. (NBCOT®)": "a15",
+  "National Board for Certification in Occupational Therapy (NBCOT)": "a15",
+  "National Commission for the Certification Crane Operators": "a16",
+  "National Commission for the": "a16",
+  "American Board of Psychiatry and Neurology, Inc.": "a17",
+  "Center for Credentialing & Education, Inc.": "a18",
+  "International Academy of Emergency Dispatch": "a19",
+  "National Board for Certified Counselors": "a20",
+  "SES - The Society for Standards Professionals": "a21",
+  "American Board of Opticianry National Contact Lens Examiners (ABO-NCLE)": "a22",
+  "American Osteopathic Board of Obstetricians and Gynecologists (AOBOG)": "a23",
+  "American Osteopathic Board of Obstetricians and Gynecologists": "a23",
+  "Biotility at the University of Florida": "a24",
+  "National Council for Interior Design Qualification": "a25",
+  "PostRehab (American Academy of Health, Fitness and Rehabilitation Professionals)": "a26",
+  "American Culinary Federation, Inc.": "a27",
+  "American Concrete Institute International": "a28",
+  "American Society of Mechanical Engineers International": "a29",
+  "Advancing Strandards Transforming Markets (ASTM) International": "a30",
+  "SpaceTEC Partners, Inc.": "a31",
+  "Elanco": "a32",
+  "ThinkHDI": "a33",
+  "ESCO": "a34",
+  "ESCO Group": "a34",
+  "Environmental Systems Research Institute": "a35",
+  "National Retail Federation Foundation": "a36",
+  "WebProfessionals.org": "a37",
+  "WebProfessionals.org WOW": "a37",
+  "WebProfessionals.org Small Business": "a37",
+  "Aerobics and Fitness Association of America": "a38",
+  "American Hotel & Lodging Educational Institute": "a39",
+  "Association of International Product Marketing Managers (AIPMM)": "a40",
+  "National Board of Trial Advocacy Board": "a41",
+  "Wound, Ostomy, Continence Nursing Certification Board": "a42",
+  "Community Transportation Association (CTAA)": "a43",
+  "National Hospice and Palliative Nurses Association (HPNA)": "a44",
+  "American Board of Perianesthesia Nursing": "a45",
+  "Mid-Atlantic OTI Education Center": "a46",
+  "Dry-cleaning and Laundry Institute International (DLI)": "a47",
+  "National Instruments Corporation": "a48",
+  "NI - National Instruments": "a48",
+  "National Inspection Testing Certification (NITC)": "a49",
+  "National Inspection Testing Certification": "a49",
+  "American Society for Photogrammetry and Remote Sensing - Imaging & Geospatial Information Society": "a50",
+  "National Association for Fitness": "a51",
+  "American Design Drafting Association/American Digital Design Association": "a52",
+  "Certus/StateFoodSafety": "a53",
+  "Dassault Systems/Solidworks Corporation": "a54",
+  "SOLIDWORKS": "a54",
+  "National Association of Sports Medicine": "a55",
+  "The SCO Group": "a56",
+  "Smart Automation": "a57",
+  "Iron Workers Union": "a58",
+  "U.S. Department of Defense (DoD)": "a59",
+  "Association of Nutrition and Food Service Professionals": "a60, as changed by 8266941439",
+  "Academy of": "b01",
+  "American Association of": "b02",
+  "American Board for": "b03",
+  "American Board for Transplant": "b04",
+  "American Education": "b05",
+  "American Medical": "b06",
+  "Association of": "b07",
+  "Board of": "b08",
+  "International Society of": "b09",
+  "National Board for": "b10",
+  "National Commission on": "b11",
+  "Professional Evaluation and": "b12",
+  "SOLE -": "b13",
+  "The National Board of": "b14",
+  "Biofeedback": "b15",
+  "Nephrology Nursing": "b16",
+  "GIS": "b17",
+  "Institute for": "b18",
+  "Medical Dosimetrist": "b19",
+  "International Trade": "b20",
+  "Research Administrators": "b21",
+  "Transportation Professional": "b22",
+  "National Board": "b23",
+  "National": "b24",
+  "American Petroleum Institute API 571 Corrosion and Materials Professional": "c01",
+  "American Purchasing Society (APS) Applicants for the": "c02",
+  "Bearing Specialists Association BSA's": "c03",
+  "Conference of State Bank Supervisors Objectives:": "c04",
+  "Dental Assisting National Board (DANB) See website for more information": "c05",
+  "DONA International Birth Doula": "c06",
+  "Federal Motor Carrier Safety Administration No one may operate a type": "c07",
+  "National Association of the Remodeling Industry (NARI) NARI Master": "c08",
+  "National Business Aviation Association (NBAA) NBAA's": "c09",
+  "Nationwide Multistate Licensing System & Registry See website for more information": "c10",
+  "Open Education and Development Group LLC PCAT™ -": "c11",
+  "United States Coast Guard National Maritime Center Chief Mate": "c12",
+  "International Fluid Power Society Fabricates, assembles, and tests hose and assemblies": "c13",
+  "Associated Builders and Contractors Registered Apprenticeship Level 3": "c14",
+  "Associated Builders and Contractors Registered Apprenticeship Plumbing Level 4": "c14",
+  "Board of Vocational Nursing and Psychiatric Technicians (BVNPT)": "dec18",
+  "Office of the State Fire Marshall": "dec18",
+  "State Water Resources Control Board (SWRCB)": "dec18",
+  "Defense Language Institute Foreign Language Center (DLIFLC)": "dec18",
+  "U.S. Environmental Protection Agency (EPA)": "dec18",
+  "U.S. Federal Communications Commission (FCC)": "dec18",
+  "U.S. Federal Emergency Management Agency (FEMA)": "dec18",
+  "Global Information Assurance Certification (GIAC)": "dec18",
+  "Health Care Compliance Association": "dec18",
+  "Information Systems Audit and Control Association (ISACA)": "dec18",
+  "NCCER": "dec18",
+  "The National Customs Brokers & Forwarders Association of America": "dec18",
+  "North American Technician Excellence (NATE)": "dec18",
+  "Project Management Institute (PMI)": "dec18",
+  "American Academy of Project Management": "dec18",
+  "American Society for Nondestructive Testing": "dec18",
+  "American Society for Nondestructive Testing (ASNT)": "dec18",
+  "State Bar of California": "dec18",
+  "Association of Nutrition & Foodservice Professionals (ANFP)": "8266941439",
+  "Association of Nutrition & Foodservice Professionals (ANFP) / Certifying Board for Dietary Managers (CBDM)": "8266941439",
+  "U.S. Green Building Council (USGBC) / Green Business Certification Inc. (GBCI)": "8266941439",
+  "Carpenters Training Committee for Northern California / Southern California Carpenters Joint Apprenticeship": "8266941439"
+ },
+ "parent_organizations": {
+  "California Board of Behavioral Sciences (BBS)": "California Department of Consumer Affairs",
+  "Certifying Board for Dietary Managers": "Association of Nutrition & Foodservice Professionals (ANFP)"
+ },
+ "parent_only": {
+  "California Department of Consumer Affairs": "The board, bureau or commission that issues a license is its issuer, and the department is that board's parent organization (ruled December 31, 2026)."
+ },
+ "not_issuers": {
+  "California Community Colleges": "The colleges' own credit.",
+  "Baldwin Park Adult and Community Education": "A school.",
+  "Fontana High": "A school.",
+  "Middle College": "A school.",
+  "Napa Valley Cooking School": "A school.",
+  "Emergency Medical Technician-Paramedic-Didactic": "A placeholder, not a named agency.",
+  "Employer Issued": "A placeholder, not a named agency.",
+  "Graduate Level Institution of Higher Education": "A placeholder, not a named agency.",
+  "American Aerospace Technical Academy (AATA)": "Left off on December 18, 2026: not settled whether it issues a credential or trains for one.",
+  "Biocom California Institute": "Left off on December 18, 2026: not settled whether it issues a credential or trains for one.",
+  "California Specialized Training Institute (CSTI)": "Left off on December 18, 2026: not settled whether it issues a credential or trains for one.",
+  "Center for Financial Training (CFT)": "Left off on December 18, 2026: not settled whether it issues a credential or trains for one.",
+  "Dollar General": "Left off on December 18, 2026: not settled whether it issues a credential or trains for one.",
+  "Federal Law Enforcement Training Centers (FLETC)": "Left off on December 18, 2026: not settled whether it issues a credential or trains for one.",
+  "Goodwill Industries": "Left off on December 18, 2026: not settled whether it issues a credential or trains for one.",
+  "H&R Block": "Left off on December 18, 2026: not settled whether it issues a credential or trains for one.",
+  "Inland Empire Electrical Training Center": "Left off on December 18, 2026: not settled whether it issues a credential or trains for one.",
+  "JobTrain": "Left off on December 18, 2026: not settled whether it issues a credential or trains for one.",
+  "Johnson Controls Training Institute": "Left off on December 18, 2026: not settled whether it issues a credential or trains for one.",
+  "Kern County Fire Department": "Left off on December 18, 2026: not settled whether it issues a credential or trains for one.",
+  "Lincoln Education Center": "Left off on December 18, 2026: not settled whether it issues a credential or trains for one.",
+  "Mastercam University": "Left off on December 18, 2026: not settled whether it issues a credential or trains for one.",
+  "McDonald's Corporation": "Left off on December 18, 2026: not settled whether it issues a credential or trains for one.",
+  "Spaulding Marine Center": "Left off on December 18, 2026: not settled whether it issues a credential or trains for one.",
+  "The Walt Disney Company": "Left off on December 18, 2026: not settled whether it issues a credential or trains for one."
  }
 }

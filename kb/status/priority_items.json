@@ -246,8 +246,8 @@
   ]
  },
  "about": "The CPL Commons Priority List as data, written by scripts/build_priority_items.js from the page's own code (commons_front.js jobItems, jobNote, jobStates, nextNeed, rowActs) over the committed files, on main after each merge. items is the list in the page's order: size.courses, the courses of active programs the job adds data to or connects, most first, and a job whose size is not known last. waits_on names who the work waits on and parts its shares. order_of_operations carries each gate as computed and each card's stage and edges, a label since December 31, 2026; card_items holds one entry per Commons card short of 100 percent, off the list. No live read: live_overlay names what the page adds in a browser.",
- "generated_at": "2027-01-01T00:32:03Z",
- "head": "d0750106daedea4281a7fc77fd0c4905f32a91d5",
+ "generated_at": "2027-01-01T01:21:01Z",
+ "head": "e2533bd2049438b104689595e9f4bfaede6aa271",
  "items": [
   {
    "id": "objectives",
@@ -269,9 +269,63 @@
    "parts": [
     {
      "who": "cobi",
-     "n": 26541,
+     "n": 108,
      "names": null,
-     "courses": 26541
+     "courses": 20285
+    },
+    {
+     "who": "college",
+     "n": 9,
+     "names": [
+      "Fullerton College",
+      "Pasadena City College",
+      "Cypress College",
+      "Ohlone College",
+      "MiraCosta College",
+      "Cañada College",
+      "North Orange Continuing Education",
+      "Skyline College",
+      "Copper Mountain College"
+     ],
+     "courses": 6256,
+     "each": {
+      "Fullerton College": 1409,
+      "Pasadena City College": 1318,
+      "Cypress College": 1070,
+      "Ohlone College": 739,
+      "MiraCosta College": 528,
+      "Cañada College": 425,
+      "North Orange Continuing Education": 309,
+      "Skyline College": 266,
+      "Copper Mountain College": 192
+     },
+     "asks": [
+      {
+       "name": "Pasadena City College",
+       "access": "2026-12-07",
+       "export": "2026-12-09"
+      },
+      {
+       "name": "Ohlone College",
+       "export": "2026-12-09"
+      },
+      {
+       "name": "MiraCosta College",
+       "export": "2026-12-09"
+      },
+      {
+       "name": "Cañada College",
+       "export": "2026-12-09"
+      },
+      {
+       "name": "Skyline College",
+       "export": "2026-12-09"
+      },
+      {
+       "name": "Copper Mountain College",
+       "export": "2026-12-12"
+      }
+     ]
     }
    ],
    "open_question": null,
@@ -329,9 +383,63 @@
    "parts": [
     {
      "who": "cobi",
-     "n": 16205,
+     "n": 106,
      "names": null,
-     "courses": 16205
+     "courses": 9949
+    },
+    {
+     "who": "college",
+     "n": 9,
+     "names": [
+      "Fullerton College",
+      "Pasadena City College",
+      "Cypress College",
+      "Ohlone College",
+      "MiraCosta College",
+      "Cañada College",
+      "North Orange Continuing Education",
+      "Skyline College",
+      "Copper Mountain College"
+     ],
+     "courses": 6256,
+     "each": {
+      "Fullerton College": 1409,
+      "Pasadena City College": 1318,
+      "Cypress College": 1070,
+      "Ohlone College": 739,
+      "MiraCosta College": 528,
+      "Cañada College": 425,
+      "North Orange Continuing Education": 309,
+      "Skyline College": 266,
+      "Copper Mountain College": 192
+     },
+     "asks": [
+      {
+       "name": "Pasadena City College",
+       "access": "2026-12-07",
+       "export": "2026-12-09"
+      },
+      {
+       "name": "Ohlone College",
+       "export": "2026-12-09"
+      },
+      {
+       "name": "MiraCosta College",
+       "export": "2026-12-09"
+      },
+      {
+       "name": "Cañada College",
+       "export": "2026-12-09"
+      },
+      {
+       "name": "Skyline College",
+       "export": "2026-12-09"
+      },
+      {
+       "name": "Copper Mountain College",
+       "export": "2026-12-12"
+      }
+     ]
     }
    ],
    "open_question": null,

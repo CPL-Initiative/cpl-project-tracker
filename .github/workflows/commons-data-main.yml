@@ -52,6 +52,8 @@ name: Commons data on main
 #     credential watch agent harvests that file and no builder writes it), kb/_build_exhibit_cert_links.py (it reads
 #     the catalog's ids, which renumber) and kb/_build_side_by_side.py (it reads both). A failure there warns and puts
 #     back all of that group's files, so main never carries a new review queue beside a stale side by side;
+#   kb/_build_agency_issuers.py (S881: the Agency Issuers list of College Collections, in
+#     kb/status/canonical_lists_registry.json, from the catalog just built; its other two lists stay as they are);
 #   the Commons data and the hunt rows (as before), then kb/_build_commons_status.py --if-changed
 #     (kb/status/commons.json, after the Commons data it reads; --out keeps kb/status/commons_history.json as
 #     committed, which the census and the daily stamp), and the Priority List last.
@@ -302,6 +304,15 @@ jobs:
             else
               echo "::warning title=Exhibits files not rebuilt::the review queue, the credential catalog, the cert links or the side by side failed; all of them stay as main holds them."
               git checkout -- $EXHIBITS 2>/dev/null || true
+            fi
+            # The Agency Issuers list of College Collections (S881), from the credential catalog the group above just built
+            # or put back, MAP's reference and the decisions in kb/reference/issuer_tags.json. It writes only when a row
+            # moved, and keeps the file's two other lists as they are. A failure warns and keeps main's copy.
+            if python3 kb/_build_agency_issuers.py; then
+              git add kb/status/canonical_lists_registry.json
+            else
+              echo "::warning title=Agency Issuers not rebuilt::kb/_build_agency_issuers.py failed; the list stays as main holds it."
+              git checkout -- kb/status/canonical_lists_registry.json 2>/dev/null || true
             fi
             # The course outline reads on claude/* branches that main does not hold (S792; Sam, 2026-12-10): the Outlines
             # card's "read on a branch, not merged". Read from git before the Commons data reads the file; a failure keeps

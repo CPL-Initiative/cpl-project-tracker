@@ -48,6 +48,24 @@
    "slugs": "cabrillo"
   },
   {
+   "path": "kb/course_outcomes/elumen_cerritos/read_53057761340_p1of2.json",
+   "at": "2027-01-01T01:02:30Z",
+   "wanted": 2520,
+   "slice": 1219,
+   "trial": false,
+   "branch": "claude/elumen-scan-s881",
+   "slugs": "cerritos"
+  },
+  {
+   "path": "kb/course_outcomes/elumen_cerritos/read_53057761340_p2of2.json",
+   "at": "2027-01-01T01:02:30Z",
+   "wanted": 2520,
+   "slice": 1219,
+   "trial": false,
+   "branch": "claude/elumen-scan-s881",
+   "slugs": "cerritos"
+  },
+  {
    "path": "kb/course_outcomes/elumen_trial_cerritos_53057022621/read.json",
    "at": "2026-12-31T23:45:29Z",
    "wanted": 25,
@@ -55,6 +73,15 @@
    "trial": false,
    "branch": "claude/elumen-scan-s881",
    "slugs": "cerritos"
+  },
+  {
+   "path": "kb/course_outcomes/elumen_cerrocoso/read_53066309311_p1of1.json",
+   "at": "2027-01-01T01:13:41Z",
+   "wanted": 403,
+   "slice": 402,
+   "trial": false,
+   "branch": "claude/elumen-scan-s881",
+   "slugs": "cerro_coso_community"
   },
   {
    "path": "kb/course_outcomes/elumen_trial_cerrocoso_53056236942/read.json",
