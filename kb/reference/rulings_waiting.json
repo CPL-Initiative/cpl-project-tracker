@@ -973,6 +973,27 @@
    "filed_by": "COBIx (cobix/ruling-copper-mountain-20261212), 2026-12-12"
   },
   {
+   "job": "cor",
+   "item_key": "JOB:cor|Taft College",
+   "field": "job_ruling",
+   "question": "ask_for_outlines",
+   "request": "export",
+   "date": "2026-12-11",
+   "who": "Sam",
+   "words": null,
+   "what": "emailed Taft College for its course outlines, about December 11, 2026",
+   "source": "https://github.com/CPL-Initiative/cpl-project-tracker/pull/4891",
+   "said_in": "Sam, recorded December 16, 2026 (Session 819): \"the CPL curator (Sam) emailed the college for its course outlines around 2026-12-11 to 2026-12-12. Next step: waiting on the college's reply.\"",
+   "applies_in": "Taft College's reply to the curator's request (hunt key outline_source|Taft College)",
+   "done_at": null,
+   "done_in": null,
+   "replaces": null,
+   "college": "Taft College",
+   "slug": "taft",
+   "found_in": "Taft's course SLOs row in kb/reference/college_collection_paths.json, and its hunt row hunt-courses-taft-outlines-emailed",
+   "filed_by": "S881 worker (claude/taft-and-slo-share-s881), 2026-12-31"
+  },
+  {
    "job": "terms",
    "item_key": "JOB:terms|handed_over",
    "field": "job_ruling",

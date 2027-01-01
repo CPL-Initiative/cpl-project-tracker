@@ -184,5 +184,9 @@ _says = [r for r in H.seed_rows(ROOT) if r.get("awaits_college")]
 _shared = lambda r: bool(r.get("awaits_n")) and set(r["awaits_n"]) <= set(r["awaits_college"]) and all(isinstance(n, int) and n > 0 for n in r["awaits_n"].values())
 _off = [(r["key"], r["owner"], r["awaits_college"], r.get("awaits_n")) for r in _says if not (str(r["owner"]).startswith("The college") or _shared(r)) or not set(r["awaits_college"]) <= {"slos", "objectives"}]
 check("(10) a row that says it is the college's is the college's own, or says how many of the courses are; it names slos or objectives and no other field", not _off, _off[:3])
+# A number with no reason printed "outlines print none" beside Cerritos, whose 38 high school courses have no outline at all (COBIx on #6085).
+_mute = lambda rows: [r["key"] for r in rows if r.get("awaits_n") and not str(r.get("awaits_why") or "").strip()]
+check("(10) a row that says how many of the courses are the college's says why", not _mute(_says) and sum(1 for r in _says if r.get("awaits_n")) > 1
+      and _mute([_seed("Mute C", key="m", awaits_n={"slos": 2}), _seed("Said C", key="s", awaits_n={"slos": 2}, awaits_why="outlines missing or incomplete")]) == ["m"], _mute(_says)[:3])
 print("\n" + ("%d FAILED" % len(FAILS) if FAILS else "all passed"))
 sys.exit(1 if FAILS else 0)
