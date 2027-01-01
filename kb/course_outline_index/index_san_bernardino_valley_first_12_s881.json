@@ -1,0 +1,146 @@
+{
+ "_about": "San Bernardino Valley College: 12 courses on Active programs first, nine of them with neither list on file, each at the address the public list the college shares with Crafton Hills College gives under its own name (S881).",
+ "url": "https://craftonhills.curriqunet.com/",
+ "client": "^San Bernardino Valley College$",
+ "report_title": "outline",
+ "report_ids": null,
+ "status_keep": "Active",
+ "decimal_codes": true,
+ "rows_seen": {
+  "client_labels": {
+   "San Bernardino Valley College": 6273,
+   "Crafton Hills College": 4101
+  }
+ },
+ "host": "craftonhills",
+ "source": [
+  "kb/course_outline_index/index_53161185690.json"
+ ],
+ "index": {},
+ "courses": [
+  {
+   "code": "ASTR C1001",
+   "title": "Introduction to Astronomy",
+   "course_id": 11948,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11948?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "ENGL C1000H",
+   "title": "Academic Reading and Writing - Honors",
+   "course_id": 11244,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11244?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "WST 110",
+   "title": "Wastewater Treatment I",
+   "course_id": 11721,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11721?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "KINX 090X4",
+   "title": "Strength and Conditioning for Athletes I",
+   "course_id": 11215,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11215?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "CIT 610",
+   "title": "AI Basics",
+   "course_id": 11524,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11524?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "HVAC/R 001",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "title": "HVAC/R Fundamentals",
+   "course_id": 5017,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/5017?entityType=Course&reportId=343",
+   "proposal_type": "Course Modification with Distance Education",
+   "passed_over_as": "a distance education row",
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "BUSAD 620",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "title": "Creating a Business Plan",
+   "course_id": 5105,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/5105?entityType=Course&reportId=343",
+   "proposal_type": "Noncredit: Course Modification with Distance Education",
+   "passed_over_as": "a distance education row",
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "MUS 150X4",
+   "title": "Mixed Chorus",
+   "course_id": 11463,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11463?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "POLS 140",
+   "title": "Introduction to Comparative Politics",
+   "course_id": 10996,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10996?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "ACCT 010",
+   "title": "Bookkeeping",
+   "course_id": 11256,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11256?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "ACR 020",
+   "title": "Non-Structural Body Repair",
+   "course_id": 4644,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4644?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "ADJUS 101",
+   "title": "Introduction to Administration of Justice",
+   "course_id": 11288,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11288?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  }
+ ]
+}
