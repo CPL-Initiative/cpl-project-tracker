@@ -1,0 +1,1100 @@
+{
+ "run": "53139312054",
+ "index": "kb/course_outline_index/index_santa_ana_listed_s881.json",
+ "host": "https://sac.curriqunet.com/",
+ "system": "curriqunet",
+ "source_kind": "course_outline",
+ "slugs": "santa_ana",
+ "part": 1,
+ "of": 1,
+ "wanted": 23,
+ "slice": 23,
+ "collects": [
+  "slo",
+  "objective"
+ ],
+ "objectives_printed": true,
+ "parser_fingerprint": "2629a09aeac9be1183829d0cea92009f",
+ "not_read": [],
+ "at": "2027-01-01T12:49:47Z",
+ "complete": true,
+ "summary": {
+  "read": 23,
+  "shapes": {
+   "list": 23
+  },
+  "status_not_200": 0,
+  "outcomes": 58
+ },
+ "rows": [
+  {
+   "code": "CTZN 020",
+   "title": "Citizenship",
+   "course_id": 11456,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11456?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ],
+   "status": 200,
+   "final_url": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11456?entityType=Course&reportId=267",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 4593,
+   "text_cut": false,
+   "html_chars": 695603,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "At the conclusion of this course, the student should be able to:",
+   "outcomes": [
+    "Demonstrate oral language skills to pass the US Citizenship and Immigration Services (USCIS) Citizenship Interview.",
+    "Demonstrate knowledge of US history, government, and civics.",
+    "Write and read sentences about U.S. history and government."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "ef93cdadc9416da039caaa09f7a7338c",
+   "objectives": [
+    "1.  Answer the USCIS Civics Questions about American history and government.",
+    "Respond to questions regarding the Form N-400 (naturalization application) issued by the USCIS.",
+    "3.  Use the USCIS website to access the naturalization resources."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "At the conclusion of this course, the student should be able to:",
+   "objectives_fingerprint": "57df3c8bd1207ab615ad26b51679eb8a"
+  },
+  {
+   "code": "HSART 828",
+   "title": "Understanding America Through Art",
+   "course_id": 12060,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12060?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ],
+   "status": 200,
+   "final_url": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12060?entityType=Course&reportId=267",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 4712,
+   "text_cut": false,
+   "html_chars": 652561,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "At the conclusion of this course, the student should be able to:",
+   "outcomes": [
+    "Identify art terminology, color dynamics, and portraiture.",
+    "Discuss the influences of different cultures on American art."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "a708e07716cc23f76963dbb19c52fb0e",
+   "objectives": [
+    "Identify art terminology",
+    "Explain color dynamics",
+    "Analyze portraiture",
+    "Examine the historical context of quilts",
+    "Identify quilt design concepts",
+    "Discuss the role that black and white photography played in bringing a realistic portrayal of war and western expansion to the American public in the 1800s",
+    "Explain color theory using subjects from frontier life during the 1800s",
+    "Analyzing portraiture and characterization in art is considered to be a major milestone from more traditional, structured rules of realism, using subjects from the 1900s",
+    "List characterizations of paintings, murals, environmental art, sculpture, commercial art, and abstract art using examples from 1935 to the present",
+    "Analyze characterizations  of paintings, signage, scrimshaw, and wood carvings",
+    "Examine the characterizations of black cloth dolls, face jugs, cowboy leather, and totem poles giving insight into the multicultural blend of civilization across the United States in contemporary times",
+    "Analyze the characterizations  of monuments, statues, and war memorials infused throughout the country from George Washington’s day to present"
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "At the conclusion of this course, the student should be able to:",
+   "objectives_fingerprint": "2a817b91519f5c4973ea4f7bfef6a5a6"
+  },
+  {
+   "code": "HSART 837",
+   "title": "The Film As Art",
+   "course_id": 12058,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12058?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ],
+   "status": 200,
+   "final_url": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12058?entityType=Course&reportId=267",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 4310,
+   "text_cut": false,
+   "html_chars": 653234,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "At the conclusion of this course, the student should be able to:",
+   "outcomes": [
+    "Reflect on the ways film illustrate values of American culture.",
+    "Describe the history of film from the recording of a single event through the silent film era to current classic films.",
+    "Interpret American values portrayed by characters in film through discussion and writing."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "2afa69f8f83b151ca8298154e53e4f55",
+   "objectives": [
+    "Describe how technology helped create the motion picture industry.",
+    "Identify the role of women and immigrants in the motion picture industry.",
+    "Discuss the significance of theaters or movie houses to American society.",
+    "Describe American values as depicted in various films.",
+    "Analyze the historical context of various films.",
+    "List the characteristics that make a film a certain genre.",
+    "Describe how classic and contemporary elements are used as a basis for modern film."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "At the conclusion of this course, the student should be able to:",
+   "objectives_fingerprint": "c611d3c189b979bbe2a7ba23d2ae8d1f"
+  },
+  {
+   "code": "HSENG 065",
+   "title": "English Fundamentals 1",
+   "course_id": 10560,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10560?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ],
+   "status": 200,
+   "final_url": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10560?entityType=Course&reportId=267",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 4529,
+   "text_cut": false,
+   "html_chars": 652574,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "At the conclusion of this course, the student should be able to:",
+   "outcomes": [
+    "Identify and produce proper grammar, mechanics, and format in sentences and letters.",
+    "Classify four different types of sentences."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "0f4320b7008be02bbed0799d197b4265",
+   "objectives": [
+    "Identify and produce proper grammar, mechanics, and format in sentences and letters.",
+    "Classify four different types of sentences."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "At the conclusion of this course, the student should be able to:",
+   "objectives_fingerprint": "0f4320b7008be02bbed0799d197b4265",
+   "page_words": {
+    "slo": {
+     "label": [
+      "Civic Responsibility:",
+      "Life Skills:",
+      "Careers:"
+     ],
+     "empty": [
+      "N/A",
+      "N/A",
+      "N/A"
+     ],
+     "form_heading": [
+      "Communication Skills:",
+      "Reading and Writing",
+      "Thinking and Reasoning:",
+      "Critical Thinking",
+      "Information Management:",
+      "Information Competency",
+      "Technology Competency    N/A",
+      "Diversity:"
+     ]
+    },
+    "objective": {
+     "label": [
+      "Civic Responsibility:",
+      "Life Skills:",
+      "Careers:"
+     ],
+     "empty": [
+      "N/A",
+      "N/A",
+      "N/A"
+     ],
+     "form_heading": [
+      "Communication Skills:",
+      "Reading and Writing",
+      "Thinking and Reasoning:",
+      "Critical Thinking",
+      "Information Management:",
+      "Information Competency",
+      "Technology Competency    N/A",
+      "Diversity:"
+     ]
+    }
+   }
+  },
+  {
+   "code": "HSENG 066",
+   "title": "English Fundamentals 2",
+   "course_id": 10607,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10607?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ],
+   "status": 200,
+   "final_url": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10607?entityType=Course&reportId=267",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 4739,
+   "text_cut": false,
+   "html_chars": 653708,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "At the conclusion of this course, the student should be able to:",
+   "outcomes": [
+    "Identify proper grammar, mechanics, and format in sentences.",
+    "Use parts of speech appropriately in sentence development.",
+    "Classify differences in grammar, mechanics, and format."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "5d290727310891980d9b82be882f4efe",
+   "objectives": [
+    "Identify proper grammar, mechanics, and format in sentences.",
+    "Use parts of speech appropriately in sentence development.",
+    "Classify differences in grammar, mechanics, and format."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "At the conclusion of this course, the student should be able to:",
+   "objectives_fingerprint": "5d290727310891980d9b82be882f4efe",
+   "page_words": {
+    "slo": {
+     "label": [
+      "Civic Responsibility:",
+      "Life Skills:",
+      "Careers:"
+     ],
+     "empty": [
+      "N/A",
+      "N/A",
+      "N/A"
+     ],
+     "form_heading": [
+      "Communication Skills:",
+      "Reading and Writing",
+      "Thinking and Reasoning:",
+      "Critical Thinking",
+      "Information Management:",
+      "Information Competency",
+      "Technology Competency    N/A",
+      "Diversity:"
+     ]
+    },
+    "objective": {
+     "label": [
+      "Civic Responsibility:",
+      "Life Skills:",
+      "Careers:"
+     ],
+     "empty": [
+      "N/A",
+      "N/A",
+      "N/A"
+     ],
+     "form_heading": [
+      "Communication Skills:",
+      "Reading and Writing",
+      "Thinking and Reasoning:",
+      "Critical Thinking",
+      "Information Management:",
+      "Information Competency",
+      "Technology Competency    N/A",
+      "Diversity:"
+     ]
+    }
+   }
+  },
+  {
+   "code": "HSENG 067",
+   "title": "English Fundamentals 3",
+   "course_id": 10608,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10608?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ],
+   "status": 200,
+   "final_url": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10608?entityType=Course&reportId=267",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 4312,
+   "text_cut": false,
+   "html_chars": 651282,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "At the conclusion of this course, the student should be able to:",
+   "outcomes": [
+    "Identify proper grammar, mechanics, and format in sentences.",
+    "Construct sentences using mechanical variety.",
+    "Classify three different types of sentence structure."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "b8ac5a870bd0a2ae1932dd244e432162",
+   "objectives": [
+    "Write in an organized and grammatically correct method in order to explain ideas, express opinions, and support conclusions",
+    "Express oneself in writing to solve problems and conflicts",
+    "Edit samples exercises and make revision",
+    "Apply knowledge of sentence structure to write sentences in a variety of ways"
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "At the conclusion of this course, the student should be able to:",
+   "objectives_fingerprint": "03c5052d9de657b3b529b2a7c31476aa",
+   "page_words": {
+    "objective": {
+     "empty": [
+      "N/A",
+      "N/A",
+      "N/A",
+      "N/A",
+      "N/A",
+      "N/A"
+     ],
+     "label": [
+      "4.  Diversity:",
+      "5.  Civic Responsibility:",
+      "6.  Life Skills:",
+      "Careers:"
+     ],
+     "form_heading": [
+      "1.  Communication Skills:",
+      "2.  Thinking and Reasoning:",
+      "3.  Information Management:",
+      "Information Competency",
+      "Technology Competency"
+     ]
+    }
+   }
+  },
+  {
+   "code": "HSENG 068",
+   "title": "English Fundamentals 4",
+   "course_id": 10609,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10609?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ],
+   "status": 200,
+   "final_url": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10609?entityType=Course&reportId=267",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 4092,
+   "text_cut": false,
+   "html_chars": 650752,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "At the conclusion of this course, the student should be able to:",
+   "outcomes": [
+    "Identify parts of speech and their function in sentences.",
+    "Construct sentences using phrases and clauses.",
+    "Classify differences in grammar, mechanics, and format."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "2e7140d03fb82ac263ba0ba8791cd05d",
+   "objectives": [],
+   "objectives_heading": null,
+   "objectives_lead": null,
+   "objectives_fingerprint": null
+  },
+  {
+   "code": "HSMTH 154",
+   "title": "Pre-Algebra A",
+   "course_id": 12252,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12252?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ],
+   "status": 200,
+   "final_url": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12252?entityType=Course&reportId=267",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 6033,
+   "text_cut": false,
+   "html_chars": 654697,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "At the conclusion of this course, the student should be able to:",
+   "outcomes": [
+    "Apply order of operations to evaluate algebraic expressions involving rational numbers and integers.",
+    "Solve applied problems involving ratios, proportions, rates, and percentages."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "a97de2e999fcbb7911e31b35569b94d6",
+   "objectives": [
+    "Students will learn how to:",
+    "Identify equivalent fractions and write fractions in simplest form",
+    "Perform operations with fractions and mixed numbers",
+    "Find greatest common factors, least common multiples and prime factorizations",
+    "Use rules of exponents and scientific notation",
+    "Find powers of products and quotients",
+    "Interpret different meanings of variables",
+    "Write and evaluate variable expressions",
+    "Perform operations with integers",
+    "Perform the order of operations including with absolute value",
+    "Plot points in a coordinate plane",
+    "Write fractions as decimals and decimals as fractions",
+    "Make and test conjectures using inductive reasoning",
+    "Give counterexamples",
+    "Identify properties of algebra: commutative, associative, identity, inverse, distributive",
+    "Use mathematical properties to simplify variable expressions",
+    "Write and solve one-step and multi-step equations including with rational numbers",
+    "Write, graph and solve multi-step inequalities",
+    "Round, compare and order decimals",
+    "Multiply and divide decimals with powers of ten",
+    "Estimate sums, differences, products and quotients with decimals",
+    "Identify appropriate metric and customary measures",
+    "Convert metric and customary units",
+    "Use divisibility test",
+    "Write and compare ratios and rates",
+    "Use proportions to solve problems",
+    "Use equations to solve percent problems"
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "At the conclusion of this course, the student should be able to:",
+   "objectives_fingerprint": "ff716997df5d76bf479ed67844dc50e0"
+  },
+  {
+   "code": "HSMTH 155",
+   "title": "Pre-Algebra B",
+   "course_id": 12254,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12254?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ],
+   "status": 200,
+   "final_url": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12254?entityType=Course&reportId=267",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 7570,
+   "text_cut": false,
+   "html_chars": 656570,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "At the conclusion of this course, the student should be able to:",
+   "outcomes": [
+    "Use variables and appropriate operations to write an equation that represents a real-life application.",
+    "Apply basic algebra and arithmetic concepts to solve real-life problems involving geometry, coordinate geometry, and graphing."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "044e328b36a538949299f764f411945b",
+   "objectives": [
+    "Students learn how to:",
+    "Solve multi-step equations including with fractions and decimals",
+    "Solve multi-step problems by writing equations",
+    "Write and solve multi-step equations involving rate, time and distance",
+    "Solve two-step inequalities",
+    "Find simple and compound interest",
+    "Represent quantitative relationships graphically",
+    "Identify the slope and y-intercept of a line",
+    "Graph linear equations",
+    "Write function rule",
+    "Solve systems of equations with different techniques",
+    "Solve, graph and write linear inequalities",
+    "Identify points, lines, and planes",
+    "Identify intersecting, parallel and skew lines",
+    "Classify triangles and quadrilaterals",
+    "Demonstrate an understanding of congruent segments, angles and triangles",
+    "Describe and graph translations, reflections and rotations",
+    "Identify lines of symmetry and rotational symmetry",
+    "Calculate the perimeter and area of common geometric figures such as squares, rectangles, parallelograms, trapezoids",
+    "Find the radius, diameter, circumference and area of a circle",
+    "Identify common space figures",
+    "Calculate surface area and volume of prisms, cylinders, pyramids, cones, and spheres",
+    "Classify real numbers",
+    "Find square roots",
+    "Use the Pythagorean theorem and its converse",
+    "Use the Pythagorean theorem to find distance and midpoint",
+    "Use the relationships in 45-45-90 degree and 30-60-90 degree triangles",
+    "Find trigonometric ratios in right triangles",
+    "Use trigonometry for finding angles of elevation and depression",
+    "Collect and organize data",
+    "Use box-and-whisker plots to display data",
+    "Compute minimum, median, maximum and quartiles of a data set",
+    "Use a tree diagram and the Counting Principle to find the number of possible outcomes",
+    "Find the theoretical probability by counting outcomes",
+    "Calculate probabilities of independent and dependent events",
+    "Use permutations and combinations",
+    "Find experimental probability and use simulation",
+    "Choose a sample for a survey of a population and make estimates about populations",
+    "Solve a problem by using a simulation",
+    "Describe number patterns with arithmetic sequence and geometric sequence",
+    "Graph quadratic functions and absolute value functions",
+    "Use tables, rules, and graphs with functions modeling growth and decay",
+    "Identify and evaluate polynomials",
+    "Add, subtract and multiply polynomials"
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "At the conclusion of this course, the student should be able to:",
+   "objectives_fingerprint": "c138c0453a63fc92356da93cc032364c"
+  },
+  {
+   "code": "HSMTH 163",
+   "title": "Algebra 1A",
+   "course_id": 12583,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12583?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ],
+   "status": 200,
+   "final_url": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12583?entityType=Course&reportId=267",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 4105,
+   "text_cut": false,
+   "html_chars": 651527,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "At the conclusion of this course, the student should be able to:",
+   "outcomes": [
+    "Apply commutative, associative, and distributive laws, laws of the sign, and exponent rules.",
+    "Solve simultaneous equations including formulas."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "2162ba1df10d02ca2a3a652656d0a2e8",
+   "objectives": [
+    "Explain the use of sets in numbers",
+    "Solve equations related to the application of formulas for area, volume, distance, interest, and temperature",
+    "Solve addition, subtraction, multiplication, and division problems of monomials",
+    "Identify the steps in factoring",
+    "Apply the commutative, associative, and distribution laws",
+    "Solve multiplication and division problems involving monomials with exponents",
+    "Identify the operation of square roots",
+    "Apply the positive and negative laws of sign",
+    "Solve addition, subtraction, multiplication, and division problems with binomials and rational numbers",
+    "Solve equations including simultaneous equations involving coefficients"
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "At the conclusion of this course, the student should be able to:",
+   "objectives_fingerprint": "ac51a31a20452fb55df08ad5676a16ab"
+  },
+  {
+   "code": "HSMTH 164",
+   "title": "Algebra 1B",
+   "course_id": 12584,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12584?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ],
+   "status": 200,
+   "final_url": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12584?entityType=Course&reportId=267",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 4204,
+   "text_cut": false,
+   "html_chars": 652502,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "At the conclusion of this course, the student should be able to:",
+   "outcomes": [
+    "Graph linear equations and simultaneous equations with fractions using coordinate systems.",
+    "Simplify, reduce and apply arithmetic operations in ratios, proportions, polynomials, formulas, inequalities and square roots.?"
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "ceb3f5cb0ceda638e57f8e5e49fff393",
+   "objectives": [
+    "Solve problems using laws of exponents",
+    "Reduce, multiply, and divide algebraic fractions",
+    "Solve multiplication and division problems involving monomials, binomials, and polynomials",
+    "Plot-ordered pairs on the Cartesian coordinate plane",
+    "Graph and solve linear equations",
+    "Solve systems of equations",
+    "Solve inequalities using addition, subtraction, multiplication, and division",
+    "Solve problems involving square and cube roots",
+    "Solve problems involving ratios and proportions",
+    "Multiply binomials",
+    "Factor polynomials",
+    "Solve quadratic equations by factoring, formulas, or completing the square"
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "At the conclusion of this course, the student should be able to:",
+   "objectives_fingerprint": "d06e85db9c2222925a4d3853839ce58d"
+  },
+  {
+   "code": "HSMTH 165",
+   "title": "Algebra 2A",
+   "course_id": 12256,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12256?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ],
+   "status": 200,
+   "final_url": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12256?entityType=Course&reportId=267",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 4927,
+   "text_cut": false,
+   "html_chars": 653066,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "At the conclusion of this course, the student should be able to:",
+   "outcomes": [
+    "Solve equations and inequalities; linear equations and functions; and systems of linear equations and inequalities.",
+    "Solve problems with matrices and determinants; quadratic functions; polynomials and polynomial functions; and powers, roots, and radicals."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "77cc205cab0672d2077222c42299246d",
+   "objectives": [
+    "Students learn how to",
+    "Work with simple and compound inequalities as well as absolute value equations and inequalities.",
+    "Graph linear equations in three variables and the related functions of two variables.",
+    "Find inverse matrices and use them to solve systems of equations.",
+    "Use of zeros to write polynomial functions and the use of x-intercepts and turning points to graph polynomial functions.",
+    "Use the inverses of functions and the graphing of square root and cube root functions",
+    "Solving equations that have radical or rational exponents."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "At the conclusion of this course, the student should be able to:",
+   "objectives_fingerprint": "712b58d0c601061ee02d22f10ebef25e"
+  },
+  {
+   "code": "HSMTH 166",
+   "title": "Algebra 2B",
+   "course_id": 12585,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12585?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ],
+   "status": 200,
+   "final_url": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12585?entityType=Course&reportId=267",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 4588,
+   "text_cut": false,
+   "html_chars": 650197,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "At the conclusion of this course, the student should be able to:",
+   "outcomes": [
+    "Graph and compute rational equations and functions.",
+    "Calculate probability and statistic problems.",
+    "Evaluate and solve trigonometric equations and logarithms."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "b31787d9a4aeb23d79690df1491f9373",
+   "objectives": [
+    "Graph general exponential functions",
+    "Identify and graph exponential growth and exponential decay functions",
+    "Graph rational functions, simplify complex fractions and rational expressions, and solve questions that contain rational expressions",
+    "Evaluate trigonometric functions of angles in right triangles"
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "At the conclusion of this course, the student should be able to:",
+   "objectives_fingerprint": "afd8592eae35abb6bc0aacb8d3185904"
+  },
+  {
+   "code": "HSMTH 167",
+   "title": "Geometry A",
+   "course_id": 12586,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12586?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ],
+   "status": 200,
+   "final_url": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12586?entityType=Course&reportId=267",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 4820,
+   "text_cut": false,
+   "html_chars": 652416,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "At the conclusion of this course, the student should be able to:",
+   "outcomes": [
+    "Solve problems relating to basic geometry, reasoning and proofs, and perpendicular and parallel lines.",
+    "Solve problems relating to congruent triangles, properties of triangles, and quadrilaterals."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "a7be8ebf420d6d192cdce016edb44776",
+   "objectives": [
+    "Identify basic ideas and terms in geometry",
+    "Sketch intersections of lines and planes",
+    "Use a straightedge and compass to construct segment and angle bisectors",
+    "Use a general problem-solving plan to solve problems involving perimeter, area, and circumference",
+    "Recognize, analyze, and write conditional statements",
+    "Investigate the relationships between lines and angles on a plane and in space",
+    "Identify the angles formed when two lines are cut by a transversal",
+    "Identify and apply formulas for the areas of squares, rectangles, parallelograms, triangles, trapezoids, kites, and rhombuses"
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "At the conclusion of this course, the student should be able to:",
+   "objectives_fingerprint": "69c291dfde27e7cbb12921a180a42f7a"
+  },
+  {
+   "code": "HSMTH 168",
+   "title": "Geometry B",
+   "course_id": 12590,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12590?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ],
+   "status": 200,
+   "final_url": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12590?entityType=Course&reportId=267",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 5652,
+   "text_cut": false,
+   "html_chars": 653164,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "At the conclusion of this course, the student should be able to:",
+   "outcomes": [
+    "Solve problems relating to transformations, similarity, right triangles, trigonometry, and circles.",
+    "Solve problems relating to areas of polygons and circles, surface area, and volume."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "529abf7b08a02512f37ddba87430d1ae",
+   "objectives": [
+    "Students learn how to",
+    "Identify reflections, rotations, translations, and characteristics of an isometric triangle",
+    "Use polygons and their properties to solve real-life problems",
+    "Identify and calculate the circumference of a circle and arc length",
+    "Develop methods for finding the volume of pyramids and cones",
+    "Calculate the surface area and volume of solids"
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "At the conclusion of this course, the student should be able to:",
+   "objectives_fingerprint": "ac311e836c65c6972650afc80da3e638"
+  },
+  {
+   "code": "HSSCI 190",
+   "title": "Physical Science 1",
+   "course_id": 11777,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11777?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ],
+   "status": 200,
+   "final_url": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11777?entityType=Course&reportId=267",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 3452,
+   "text_cut": false,
+   "html_chars": 651861,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "At the conclusion of this course, the student should be able to:",
+   "outcomes": [
+    "Describe the three subatomic particles in an atom.",
+    "Distinguish the difference between acids and bases."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "76f517d0b30cad13f7c0f77a64efd621",
+   "objectives": [
+    "Calculate between different units using conversion factors",
+    "Discuss the structure of an element",
+    "Explain the difference between solubility and dissociation in water"
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "At the conclusion of this course, the student should be able to:",
+   "objectives_fingerprint": "45c67014788f083b29261235f2ad9e6c"
+  },
+  {
+   "code": "HSSCI 191",
+   "title": "Physical Science 2",
+   "course_id": 11778,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11778?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ],
+   "status": 200,
+   "final_url": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11778?entityType=Course&reportId=267",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 3460,
+   "text_cut": false,
+   "html_chars": 651197,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "At the conclusion of this course, the student should be able to:",
+   "outcomes": [
+    "Distinguish the factors of electric and gravitational force.",
+    "Explain the various types of energy."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "1f712a7d7c8006eb21552cbc0313d207",
+   "objectives": [
+    "Explain the impact of distance on the strength of the gravitational force",
+    "Compare and contrast the relationship between force, mass, and acceleration",
+    "Characterize the different types of energy",
+    "Differentiate the relationship between electricity and magnetism"
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "At the conclusion of this course, the student should be able to:",
+   "objectives_fingerprint": "a50c175da71fecd01d00731794cbf4d0"
+  },
+  {
+   "code": "HSSCI 192",
+   "title": "Basic Science 1",
+   "course_id": 11419,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11419?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ],
+   "status": 200,
+   "final_url": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11419?entityType=Course&reportId=267",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 3927,
+   "text_cut": false,
+   "html_chars": 651786,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "At the conclusion of this course, the student should be able to:",
+   "outcomes": [
+    "List the steps in the scientific process.",
+    "Apply scientific knowledge to situations common to daily life."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "2d77c04a7e49802ca279a7a506276003",
+   "objectives": [
+    "List and describe basic scientific concepts",
+    "Solve scientific problems",
+    "Relate scientific concepts to real-life situations"
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "At the conclusion of this course, the student should be able to:",
+   "objectives_fingerprint": "9abb8227752593efb8b95c0922e23d3c"
+  },
+  {
+   "code": "HSSCI 196",
+   "title": "Health Science",
+   "course_id": 11468,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11468?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ],
+   "status": 200,
+   "final_url": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11468?entityType=Course&reportId=267",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 3459,
+   "text_cut": false,
+   "html_chars": 650770,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "At the conclusion of this course, the student should be able to:",
+   "outcomes": [
+    "Discuss one introductory health and safety concept.",
+    "Explain one safety and emergency care."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "a0f78c27ad462e5cf1d801ffb1a4be58",
+   "objectives": [
+    "Review how health is the individual’s responsibility",
+    "Explain the benefits of fitness and exercise",
+    "List responsible food choices",
+    "Discuss safety and well-being",
+    "Explore violence prevention and conflict resolution"
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "At the conclusion of this course, the student should be able to:",
+   "objectives_fingerprint": "3d6fcc5254c7c60fbb01eaefa2311e01"
+  },
+  {
+   "code": "HSSOC 215",
+   "title": "Introduction to Economics",
+   "course_id": 14390,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/14390?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ],
+   "status": 200,
+   "final_url": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/14390?entityType=Course&reportId=267",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 3286,
+   "text_cut": false,
+   "html_chars": 651183,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "At the conclusion of this course, the student should be able to:",
+   "outcomes": [
+    "Define supply and demand analysis.",
+    "List one economic principle and describe how it can be applied to a real-world issue."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "96131b7f132369794c1cd655788bd034",
+   "objectives": [
+    "Describe the basic concepts of economics.",
+    "Explain how supply and demand work together to set prices in the market.",
+    "Evaluate the ways to measure economic performance."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "At the conclusion of this course, the student should be able to:",
+   "objectives_fingerprint": "68e4292ae81d6178070755fb5dbae46a"
+  },
+  {
+   "code": "HSSOC 218",
+   "title": "U.S. History 1: Colonization to Industrialization",
+   "course_id": 14387,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/14387?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ],
+   "status": 200,
+   "final_url": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/14387?entityType=Course&reportId=267",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 3860,
+   "text_cut": false,
+   "html_chars": 651931,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "At the conclusion of this course, the student should be able to:",
+   "outcomes": [
+    "Analyze the relationships between the colonies and the American Indians.",
+    "Evaluate the key turning points in the Revolutionary war.",
+    "Demonstrate an understanding of the Constitution and Bill of Rights.",
+    "Analyze the impact of industrialization and the economic impact of slavery.",
+    "Evaluate the key strategies of the North and South during the Civil War."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "089516fb3ada313797c843c7a98863b0",
+   "objectives": [
+    "1. Understand the relationships between the colonies and the American Indians.",
+    "Understand the key turning points in the Revolutionary war.",
+    "Understand what is the Constitution and Bill of Rights.",
+    "4. Understand the impact of industrialization and the economic impact of slavery.",
+    "5. Comprehend the key strategies of the north and south during the civil war."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "At the conclusion of this course, the student should be able to:",
+   "objectives_fingerprint": "d6d7891e0a37c5b96d8d992e00b9f24a"
+  },
+  {
+   "code": "HSSOC 219",
+   "title": "U.S. History 2: Shaping of Modern America",
+   "course_id": 11904,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11904?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ],
+   "status": 200,
+   "final_url": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11904?entityType=Course&reportId=267",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 4503,
+   "text_cut": false,
+   "html_chars": 652177,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "At the conclusion of this course, the student should be able to:",
+   "outcomes": [
+    "Assess the impact of the transcontinental railroad on transportation, settlement, and the frontier.",
+    "Analyze the changing role of women in American society.",
+    "Evaluate how war production helped to end the Great Depression.",
+    "Explain the effects of World War II, such as the consequences of warfare, the establishment of the United Nations, and the creation of new political states.",
+    "Discuss the historical significance of the 2008 presidential election."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "4792c358a372b103c7ed09671a5ed87a",
+   "objectives": [
+    "Understand the impact of the transcontinental railroad on transportation, settlement, and the frontier.",
+    "Learn about the changing role of women in American society.",
+    "Learn how war production helped to end the Great Depression.",
+    "Understand the effects of World War II, such as the consequences of warfare, the establishment of the United Nations, and the creation of new political states.",
+    "Learn about the historical significance of the 2008 presidential election."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "At the conclusion of this course, the student should be able to:",
+   "objectives_fingerprint": "3178cd0cd616b6891ce1f61548231ead"
+  },
+  {
+   "code": "HSSOC 222",
+   "title": "Government 1: U.S. Federal Government and Politics",
+   "course_id": 14443,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/14443?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ],
+   "status": 200,
+   "final_url": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/14443?entityType=Course&reportId=267",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 3379,
+   "text_cut": false,
+   "html_chars": 652204,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "At the conclusion of this course, the student should be able to:",
+   "outcomes": [
+    "Explain the structure of the US government.",
+    "List the civic duties and responsibilities of an American citizen."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "57779bffa85bf9ca770fd488bd4e6a85",
+   "objectives": [
+    "Explain the purposes of the government",
+    "List the importance of the Constitution",
+    "Distinguish the different branches of the US government",
+    "Discuss the importance of Constitutional rights",
+    "Describe the importance of the States and the National government"
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "At the conclusion of this course, the student should be able to:",
+   "objectives_fingerprint": "5649337f29ca3cf1a1981994941a9bd9"
+  }
+ ]
+}
