@@ -1,4 +1,4 @@
-host=elumen_cabrillo
-kind=missing
-slugs=cabrillo
-run=2026-12-31T20:43Z S881 Cabrillo College: the objectives and SLOs its courses lack, from read 53005499503
+host=frc
+kind=missing_slo
+slugs=feather_river
+run=2027-01-01T05:22Z S881 Feather River College: the SLOs of 31 courses that lack them, from read 53091871424
