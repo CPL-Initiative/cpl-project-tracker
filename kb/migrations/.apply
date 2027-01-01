@@ -1,2 +1,2 @@
-file=kb/migrations/2027-01-01_s881_statewide_title_dashes.sql
-name=s881_statewide_title_dashes
+file=kb/migrations/2027-01-01_s881_outcome_line_breaks.sql
+name=s881_outcome_line_breaks
