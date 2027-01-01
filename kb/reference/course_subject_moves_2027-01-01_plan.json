@@ -12,7 +12,7 @@
  },
  "_read": {
   "kb/coci_curation.json synced": "2027-01-01T08:12:29Z",
-  "live rows read": null
+  "live rows read": "2027-01-01T17:10:54.964723+00:00"
  },
  "dry_run": {
   "_what": "The course pages built before and after the plan, on a copy. A re-coded common course counts as the same card.",
