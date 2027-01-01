@@ -1622,3 +1622,4 @@ The front page's code: `make`, `paintAsk`, `paintFigures`, `paintChecks`, `draw`
 - 12:20 PM PT: #6190 (one Library page's dark titles) merged. Open: #6185 (fixed, checks running), #6191 (school page).
 - 12:27 PM PT: #6185: my own Fact Sheet check mended too, pushed db3fa43f4f; 32 of 35 color tests pass, that one passes now; cobi_front and cpl_funding_s480_asks only ran out of time here, rerun alone in the background (aen/jt/slow2.txt).
 - 12:30 PM PT: cobi_front and cpl_funding_s480_asks timed out again through ob_tests.sh (load 18); running directly now (aen/jt/direct_<name>.txt). GitHub's fast job on db3fa43f4f decides.
+- 12:33 PM PT: run directly, cpl_funding_s480_asks 20/20 and cobi_front 198/198 pass: all 35 color tests pass on #6185 (db3fa43f4f). Waiting: #6185 and #6191 on fast. NEXT: the tour's hand-back (wt-push); then the pointer's next place (a college still to be chosen) on a fresh branch from main.
