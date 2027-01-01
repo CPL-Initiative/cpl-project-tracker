@@ -531,7 +531,7 @@ function audit(x, where, bad, seen) {
       const reads = (z.w.__rest || []);
       check("drill 2 ⭐: the read is the public course_outcomes table under the public key and no Authorization, the course fields, two 500-row pages when the first is full",
         reads.length === 2 && reads[0].range === "0-499" && reads[1].range === "500-999" && /select=course_code,course_title,kind,heading,lead,outcomes/.test(reads[0].url)
-        && /kind=in\.\(slo,objective\)/.test(reads[0].url) && !reads[0].auth && reads[0].apikey === z.w.CPL_API.key, reads.map((r) => r.range));
+        && /kind=in\.\(slo,objective\)/.test(reads[0].url) && !reads[0].auth && !!reads[0].apikey && reads[0].apikey === z.w.CPL_SESSION.authHeaders().apikey, reads.map((r) => r.range));
       const nReads = reads.length;
       cb.click(); await settle();
       const tx = z.d.getElementById(cb.getAttribute("aria-controls"));
