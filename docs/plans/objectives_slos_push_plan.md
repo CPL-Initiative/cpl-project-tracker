@@ -20,7 +20,7 @@ reopen Fresno City, Chaffey and Evergreen Valley, where an old census verdict bl
 missing both come first. Keep the labeled statewide substitutes where a college publishes nothing. Live writes follow
 the usual sign-off."*
 
-## Where it stands (December 31, 8:10 PM PT)
+## Where it stands (December 31, 9:39 PM PT)
 
 1. **Fifteen colleges are loaded and live:** 6,592 courses on Active programs gained a college's own objectives and 684
    gained SLOs. Eleven are of the 21 named in the ask; the other ten of those wait on the college.
@@ -34,9 +34,12 @@ the usual sign-off."*
    own (Shasta's FIRS 70 showed 173 lines of its lecture outline). The reader tells them apart now (#6040), each of the
    28 outlines was read again, and one change (#6046) gives each row the outline's own objectives.
 6. **A reader asks only for a report its host marks public** (#6017).
-7. **87 outlines stood under another course's code,** and #6096 moves each to its own course (*Courses to read again*).
-8. **About 740 more courses can take SLOs from outlines the colleges publish:** 509 stand on file under a newer code, and
-   a reread reaches 230. The others need another source, or the college (*SLOs: what is left*).
+7. **87 outlines stood under another course's code.** Each is at its own course now, live since that evening (#6096, and
+   *Courses to read again*).
+8. **Outlines the colleges publish under a newer code, or that no read had opened, filled more gaps the same evening.** 622
+   renamed courses took the outline on file (#6089, 1,139 rows at 59 colleges, load run 53087896755). Five rereads then
+   brought SLOs to 179 courses and objectives to 149 (*SLOs: what is left*). What is left needs another source, or the
+   college.
 
 | College | Objective rows | SLO rows | Active courses that gained objectives | that gained SLOs | State |
 |---|---|---|---|---|---|
@@ -188,8 +191,8 @@ own page says *Formerly*, the rule in `kb/course_key.py`.
 ## Courses to read again
 
 An outline's printed number and its control number can name two courses, and the reader had taken the control number's. West
-Valley's kickboxing course stood under the code of a Pilates course that way. #6096 moves 87 outlines at 15 colleges to their
-own courses. Twelve courses on Active programs then hold no list, because the one they showed was another course's:
+Valley's kickboxing course stood under the code of a Pilates course that way. #6096 moved 87 outlines at 15 colleges to their
+own courses. Twelve courses on Active programs hold no list since, because the one they showed was another course's:
 
 - College of the Canyons NC.COUN 015 and WELD 113C; Glendale HIST 141; Palo Verde FST 090; Solano PHOT 165
 - Los Angeles City DANCETQ 121; Los Angeles Harbor VOC ED 190CE; Los Angeles Southwest AFRO AM 007 and CIS 192; Los Angeles
@@ -198,6 +201,8 @@ own courses. Twelve courses on Active programs then hold no list, because the on
 Two more need a look. The outline of Redwoods' RESP 21 prints the number of RESP 14, so RESP 14's own outline may have been
 set aside as an older version of it. West Los Angeles prints ART 101's number on the outline of ARTH C1200, the second half of
 the survey, so ART 101 may show the wrong half.
+
+Santa Ana's HSENG 065 waits too, for a rule and not for a read (*SLOs: what is left*, the form's headings).
 
 A short read brings these courses, one college at a time. The Los Angeles colleges share one reader, and it still keeps one
 outline for each control number, so the outline of DANCETQ 122 may have set aside the one of DANCETQ 121. It needs the rule
@@ -210,16 +215,34 @@ sent and the rows on the Collect list, and COBI holds 7,378. A reread reaches fe
 
 | COBI's courses with no SLOs | Courses | What brings them |
 |---|---|---|
-| The outline is on file under the course's newer code | 375 at 50 colleges: De Anza 60, Riverside City 30, Grossmont 26, San Joaquin Delta 26 and 46 more | The one-time load of renamed courses (#6089) |
-| The same, under a State common number and its title (ECON 220 is ECON C2002 now) | 134 at 35: Santiago Canyon 13, Allan Hancock 11, Santa Ana 10 and 32 more | One more line in that rule, which asks for the same title today. The state files one control number under both codes |
-| A public outline is listed, and no read has opened it | 230 at 17 | A reread, in the order below |
+| The outline is on file under the course's newer code | 375 at 50 colleges: De Anza 60, Riverside City 30, Grossmont 26, San Joaquin Delta 26 and 46 more | Done that evening: the load of renamed courses (#6089) filed 589 SLO lists |
+| The same, under a State common number and its title (ECON 220 is ECON C2002 now) | 134 at 35: Santiago Canyon 13, Allan Hancock 11, Santa Ana 10 and 32 more | The same load filed 68 of them. Where the title changed with the number, 150 are left: the state files one control number under both codes, and the rule for that is being built |
+| A public outline is listed, and no read had opened it | 230 at 17 | A reread. Five colleges are done, and 49 courses at 12 are left, in the order below |
 | The outline was opened and prints none for the college | 676 at 12: San Diego City 283, San Diego Continuing Education 267, San Diego Mesa 47, San Diego Miramar 42, Saddleback 21, seven more with 16 | The college writes them |
 | eLumen's public view lists no outline | 521: Compton 491, Calbright 30 | The college publishes its outlines |
 | The college takes no automated reads | 1,343 at Santa Monica | The college's own list |
 | No reread is left to ask | 4,099 at 89: Grossmont 296, Mt. San Antonio 293, Mt. San Jacinto 285, San Mateo 259, Palomar 172, Foothill 167, Santa Ana 156 and 82 more | Another public source, or the college |
 
-**The order of the rereads:** Santa Ana 45 (ABE 028), Riverside City 42 (BAK 65), Rio Hondo 36 (AUTO 300), Feather River 31
-(AGAB 335), Alameda 27 (ADAM 002), Madera 16, Imperial Valley 12, Saddleback 5, Chaffey 4, then two each at Hancock,
+**Five rereads ran on December 31,** each on the outlines the host marks public, for courses on Active programs alone. Every
+outline answered at the address asked. Each load added only what a course lacked:
+
+| College | Outlines read | SLO rows | Objective rows | Active courses with no SLOs, before and after | Load run |
+|---|---|---|---|---|---|
+| Santa Ana | 45 | 44 | 44 | 218, 174 | 53092354310 |
+| Riverside City | 42 | 46, 4 of them Moreno Valley's | 46, 4 of them Moreno Valley's | 49, 7 | 53093147000 |
+| Rio Hondo | 36 | 36 | 36 | 105, 69 | 53093916257 |
+| Feather River | 31 | 31 | 0: its outlines print none | 41, 10 | 53094419164 |
+| Alameda | 27 | 26: M/LAT 002C prints none | 27 | 45, 19 | 53095143084 |
+| **All five** | **181** | **183** | **153** | **458, 279** | |
+
+**One form prints its own headings in its lists.** The outlines of seven high school courses at Santa Ana and Santiago Canyon
+name the district's core competencies (*Communication Skills*, *Critical Thinking*, *Diversity*) between the outcomes, each
+on a line of its own. Santa Ana's HSENG 065 prints one list under both headings, and 8 of its 10 lines are names, so neither
+list loaded: its two real lines wait for a rule that takes the names out. HSENG 097 loaded as printed, for 8 of its 13
+objectives are real. The same names stand in 11 lists that were live before: HSENG 083, HSENG 084 and HSRDG 089 at both
+colleges, and HSENG 066 and HSENG 067 at Santiago Canyon.
+
+**The order of the rereads left:** Madera 16, Imperial Valley 12, Saddleback 5, Chaffey 4, then two each at Hancock,
 Coastline, Cuesta and San Diego Mesa, and one each at Long Beach, Los Medanos, Mission and Moreno Valley. The trigger lines
 of each come from `python3 scripts/next_slo_colleges.py --college SLUG`.
 
