@@ -64,7 +64,13 @@ OWN_OBJECTIVES_HEADING = {
     "riohondo.curriqunet.com/358": "Course Objectives",                        # 875, and 1 (THTR 231)
     "delta.curricunet.com/248": "Course Objectives",                           # 971, and 2 (ECE 32B, AJ 30)
     "sjcc.curriqunet.com/352": "Course Objectives",                            # 75, and 2 (AIRC 141, MACH 153A)
+    "compton.curriqunet.com/144": "Course Objectives",                         # 526, and 3 (WELD 105), and MUSI 145 below
 }
+
+# A line that a report prints in its course content and never among its objectives, for a topic that reads the same as the
+# objectives' own heading (S881). Compton's outline closes each topic of its content with its hours; MUSI 145 teaches
+# "Course Objectives" in its first week, and the reader filed the topics after it. A list that holds the line is content.
+CONTENT_LINE = {"compton.curriqunet.com/144": "Approximate Time In Hours"}
 
 # The heading a report prints right after its objectives, where the lines of the next section were read as objectives
 # too (S881). San Jose City's outline prints them between Student Learning Outcomes and Course Lecture Content, and read
@@ -95,6 +101,11 @@ def prints_on_each(url) -> bool:
 def own_heading(url):
     """The words this report prints over its objectives (OWN_OBJECTIVES_HEADING), or None where none are recorded."""
     return OWN_OBJECTIVES_HEADING.get(report_key(url))
+
+
+def content_line(url):
+    """The line this report prints in its course content and never among its objectives (CONTENT_LINE), or None."""
+    return CONTENT_LINE.get(report_key(url))
 
 
 def end_heading(url):
