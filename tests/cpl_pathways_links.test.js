@@ -4,7 +4,8 @@
 // (a) the word stands in the header of the front page, before and after a side is chosen, and of a college's page;
 // (b) a press opens the one list every header reads (resource_links.js), What is CPL? first, and loads that file once;
 // (c) Escape and a press elsewhere close it, and Escape gives the word its focus back;
-// (d) a list that does not load says so.
+// (d) a list that does not load says so;
+// (e) Tour stands beside it, a link to the slides the site serves (the lead, 2027-01-01: "linked on the current cpl pathways view").
 // Run from repo root: `npm test` (or `node tests/cpl_pathways_links.test.js`).
 const fs = require("fs");
 const V = require("./cpl_pathways_views_page.js");
@@ -52,6 +53,8 @@ function report() {
 
   const c = await V.open({ hash: "#cpl-pathways/college/" + encodeURIComponent(Object.keys(V.COLLEGES)[0] || "") }), cd = c.d || c.w.document;
   check("(a) a college's page holds the word too", !!word(cd));
+  const tour = (d) => Array.from(d.querySelectorAll("#tab-cpl-pathways .cplpf-more a")).filter((a) => a.textContent === "Tour");
+  check("(e) \u2b50 Tour stands beside Resource Links on both, one link to a page the site holds", [d, cd].every((x) => tour(x).length === 1 && tour(x)[0].nextElementSibling === word(x) && fs.existsSync(tour(x)[0].getAttribute("href") + "index.html")), [tour(d).length, tour(cd).length]);
 
   const n = await V.open({ hash: "#cpl-pathways" }), nd = n.d || n.w.document;
   loader(n, true); await n.press("Resource Links"); await V.tick(20);

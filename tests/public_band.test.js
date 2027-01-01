@@ -59,8 +59,9 @@ PAGES.forEach((p) => {
   const adds = (read(p.page) + (p.also ? read(p.also) : "")).match(p.tag) || [];
   check("(4) " + p.page + " puts it on its header, wherever the header is drawn", adds.length > 0 && adds.every((a) => /\bcpl-band\b/.test(a)), adds);
 });
-// Every piece in the Library has a header piece_header.js knows, and loads the script that brings it (sierra/sidebar.js). One is a sketch of CPL Pathways with no header of its own.
-const HEAD = /<(?:div|section|header)[^>]* class="hero[ "]|<header class="top"/, SKETCH = ["cpl-pathways-partners-ppm-cvc-assist"];
+// Every piece in the Library has a header piece_header.js knows, and loads the script that brings it (sierra/sidebar.js). One is a sketch of CPL Pathways with no header of its own, and one the CPL Pathways tour,
+// whose slides each draw a blue of their own.
+const HEAD = /<(?:div|section|header)[^>]* class="hero[ "]|<header class="top"/, SKETCH = ["cpl-pathways-partners-ppm-cvc-assist", "cpl-pathways-tour"];
 const pieces = fs.readdirSync(path.join(ROOT, "library")).filter((d) => fs.existsSync(path.join(ROOT, "library", d, "index.html")) && !PAGES.some((p) => p.page === "library/" + d + "/index.html"));
 const outside = pieces.filter((d) => { const t = read("library/" + d + "/index.html"); return !/sierra\/sidebar\.js/.test(t) || !HEAD.test(t); });
 check("(4) every Library piece takes it through piece_header.js", pieces.length > 10 && JSON.stringify(outside) === JSON.stringify(SKETCH), outside);

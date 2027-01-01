@@ -205,6 +205,20 @@
    "never": [
     "did not load"
    ]
+  },
+  {
+   "name": "The CPL Pathways tour, at its invitation",
+   "at": "library/cpl-pathways-tour/#15",
+   "root": "body",
+   "must": [
+    "Bring your college into the pilot",
+    "Request to participate",
+    "15 of 15"
+   ],
+   "never": [
+    "did not load",
+    "did not go through"
+   ]
   }
  ]
 }

@@ -6,7 +6,8 @@
 //   (1) the letters are read, from the tallest to the lowest, never the line box;
 //   (2) the element's own words are read, never a chip inside the sentence, nor the space beside it;
 //   (3) a word an opaque panel covers is not on screen, and the next word of its kind is still measured;
-//   (4) a word the panel covers in part is read up to the panel's edge;
+//   (4) a word the panel covers in part is read up to the panel's edge, in whole pixels: the part of a pixel beside the edge shows the panel's own border
+//       (a caption on CPL Pathways read 1.94:1 on the border of Resource Links, 2027-01-01);
 //   (5) a word under a clear layer, or one that takes no pointer, is still measured;
 //   (6) a label kept for screen readers alone puts no ink on screen (SkyView's search label read 2.91:1 on the header it is clipped from).
 // And from the review of #5609, where a real miss could still have hidden:
@@ -30,11 +31,11 @@ const dom = new JSDOM(`<!doctype html><style>*{opacity:1;color:rgb(255,255,255);
 <h2 id="name">Valencia</h2>
 <p id="ask">Ask <a id="chip" style="background-color:rgb(255,255,255);color:rgb(0,47,109)">Sierra</a> about your credit</p>
 <span class="lab" id="a1"><b class="lab-w">Credit status</b></span><span class="lab" id="a2"><b class="lab-w">Region</b></span>
-<i id="half">How credit is given</i><i id="low">On the fill</i><i id="veiled">Through a veil</i><i id="framed">Under a framed page</i>
+<i id="half">How credit is given</i><i id="past">Out from under a drawer</i><i id="low">On the fill</i><i id="veiled">Through a veil</i><i id="framed">Under a framed page</i>
 <u class="kind">Kind mostly hidden</u><u class="kind">Kind in the light</u><s class="most">Kind mostly shown</s><s class="most">Kind standing by</s>
 <em id="cap" style="text-transform:capitalize">aeon moon</em><em id="small">aeon noon</em><em id="fig">1,469</em>
 <i id="coming">Under a slide coming in</i><i id="going">Under a slide going out</i><b id="rise" style="opacity:.2">Rising word</b><b id="fall" style="opacity:.7">Falling word</b><i id="under">Under a view that fills the window</i><i id="edge">On the window's last line</i><i id="foot">Over a bar at the foot</i><i id="along">Under a sheet that scrolls away</i><i id="clear">Under a clear layer</i><i id="quiet" style="pointer-events:none">No pointer</i><label id="spoken" style="overflow:hidden">Search courses</label>
-</div><aside id="panel" style="background-color:rgb(255,255,255)"></aside><div id="glass"></div><iframe id="frame" inert></iframe>
+</div><aside id="panel" style="background-color:rgb(255,255,255)"></aside><aside id="drawer" style="background-color:rgb(255,255,255)"></aside><div id="glass"></div><iframe id="frame" inert></iframe>
 <div id="tray" style="background-color:rgb(255,255,255)"><span id="lid"></span></div><div id="veil" style="background-color:rgb(0,47,109);opacity:.5"></div>
 <div id="cover" style="position:fixed;background-color:rgb(255,255,255)"></div><div id="bar" style="position:fixed;background-color:rgb(255,255,255)"></div><div id="sheet" style="background-color:rgb(255,255,255)"></div>
 <div id="slide" style="background-color:rgb(0,47,109);opacity:.4"></div><div id="leaving" style="background-color:rgb(0,47,109);opacity:.6"></div>`, { runScripts: "outside-only", pretendToBeVisual: true });
@@ -42,7 +43,7 @@ const w = dom.window, d = w.document;
 const box = (left, top, width, height) => ({ left, top, width, height });
 // Every word's line box; the band is 1000 wide, the panel stands over everything from x = 700, the glass over y 300 to 330.
 const LINES = { name: [box(40, 10, 400, 232)], ask: { "Ask ": [box(40, 260, 30, 20)], " about your credit": [box(130, 260, 160, 20)] }, "Credit status": [box(760, 100, 90, 20)], Region: [box(500, 100, 60, 20)],
-  half: [box(640, 140, 120, 20)], low: [box(40, 360, 100, 20)], veiled: [box(40, 400, 100, 20)], framed: [box(40, 900, 120, 20)], "Kind mostly hidden": [box(640, 440, 120, 20)], "Kind in the light": [box(40, 440, 120, 20)],
+  half: [box(640, 140, 120, 20)], past: [box(40.875, 800, 320, 20)], low: [box(40, 360, 100, 20)], veiled: [box(40, 400, 100, 20)], framed: [box(40, 900, 120, 20)], "Kind mostly hidden": [box(640, 440, 120, 20)], "Kind in the light": [box(40, 440, 120, 20)],
   "Kind mostly shown": [box(600, 480, 120, 20)], "Kind standing by": [box(40, 480, 120, 20)], cap: [box(40, 520, 80, 20)], small: [box(40, 560, 80, 20)], fig: [box(40, 600, 80, 20)],
   coming: [box(40, 640, 100, 20)], going: [box(40, 680, 100, 20)], rise: [box(40, 720, 100, 20)], fall: [box(40, 760, 100, 20)], clear: [box(40, 300, 120, 20)], quiet: [box(720, 200, 80, 20)], spoken: [box(40, 340, 90, 20)],
   under: [box(40, 1100, 100, 20)], edge: [box(40, 989.6, 100, 20)], foot: [box(240, 1100, 100, 20)], along: [box(440, 1100, 100, 20)] };
@@ -62,6 +63,7 @@ d.elementsFromPoint = (x, y) => { hits.push(d.querySelectorAll("[inert]").length
   if (y > 999) return [];   // as a browser answers past its edge, and in the last part of a pixel before it
   if (y === 999) return [g(x < 200 ? "cover" : x < 400 ? "bar" : "sheet"), ...page];
   if (x >= 700) return [g("panel"), ...(word && word.id === "quiet" ? [] : here), ...page];
+  if (y >= 800 && y <= 820 && x < 262.6) return [g("drawer"), ...here, ...page];   // its edge, and its border, in the pixel that begins at 262
   if (y >= 300 && y <= 330) return [g("glass"), ...here, ...page];
   if (y >= 360 && y <= 380) return [g("lid"), ...here, g("band"), g("tray"), d.body, d.documentElement];   // the tray's fill paints below the word, its clear child above
   if (y >= 400 && y <= 420) return [g("veil"), ...here, ...page];
@@ -95,6 +97,7 @@ const half = boxes("i#half") || [[0, 0, 0, 0]];
 check("(7) ⭐ a word under a framed page is not on screen, though the frame names no color", out.notPainted.includes("i#framed") && !out.unmeasurable.concat(out.results).some((u) => u.text === "Under a framed page"), out.notPainted);
 check("(7) ⭐ an inert layer is hit while the words are read, and its mark goes back", hits.some((h) => h === 0) && !hits.some((h) => h > 0) && d.querySelectorAll("[inert]").length === 1, hits.slice(0, 4));
 check("(4) ⭐ a word half covered is read up to the panel's edge, never across it", half.length === 1 && half[0][0] === 640 && half[0][0] + half[0][2] <= 700 && half[0][2] >= 48, half);
+check("(4) ⭐ and from the first whole pixel past it, clear of the panel's border", JSON.stringify(boxes("i#past")) === "[[263,800,97.875,20]]", boxes("i#past"));
 check("(5) a word under a clear layer is still measured", JSON.stringify(boxes("i#clear")) === "[[40,300,120,20]]", boxes("i#clear"));
 check("(5) a word that takes no pointer is still measured", JSON.stringify(boxes("i#quiet")) === "[[720,200,80,20]]", boxes("i#quiet"));
 check("(6) ⭐ a label kept for screen readers alone is not on screen", out.notPainted.includes("label#spoken") && !read("label#spoken").length, read("label#spoken"));

@@ -45,7 +45,8 @@ const LIB = path.join(ROOT, "library");
 const LIVE = ["cpl-opportunity", "adopt", "cpl-innovation-showcase", "my-cpl-story"];
 // The scripts a page may load: Sierra, and the header's Resource Links, the reader of a question and the college names that the
 // Adult Ed page shares with CPL Pathways and the Credential Catalog (Sam, 2026-12-31). Every page sits two folders down.
-const SHARED = ["sierra/sidebar.js", "resource_links.js", "cpl_pathways_say.js", "college_short_names.js"].map((f) => "../../" + f);
+// cpl_api.js, the database's address, is for the one page that sends a request (the CPL Pathways tour; tests/cpl_pathways_tour.test.js).
+const SHARED = ["sierra/sidebar.js", "resource_links.js", "cpl_pathways_say.js", "college_short_names.js", "cpl_api.js"].map((f) => "../../" + f);
 const pages = fs.readdirSync(LIB, { withFileTypes: true })
   .filter((d) => d.isDirectory() && !LIVE.includes(d.name) && fs.existsSync(path.join(LIB, d.name, "index.html")))
   .map((d) => ({ slug: d.name, html: fs.readFileSync(path.join(LIB, d.name, "index.html"), "utf8") }));

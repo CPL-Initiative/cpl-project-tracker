@@ -491,13 +491,13 @@ function CONTRAST() {
     });
     // A word that takes no pointer is never the topmost hit, so nothing can be said of what covers it.
     if (cs.pointerEvents === "none") open.push(...lines);
-    else lines.forEach((l) => {                    // 6px steps along the line; a step a panel's edge crosses is left out whole
+    else lines.forEach((l) => {                    // 6px steps along the line; a step a panel's edge crosses is left out whole, and the part of a pixel beside it, where its border is drawn
       const at = (x) => coveredAt(el, Math.min(x, l.right - 1), l.top + l.tall / 2);
       let from = null;
       for (let x = l.left, hid = at(x); x < l.right; x += 6) {
         const next = at(x + 6);
-        if (!hid && !next && from === null) from = x;
-        if ((hid || next) && from !== null) { open.push({ ...l, left: from, right: x }); from = null; }
+        if (!hid && !next && from === null) from = x > l.left ? Math.ceil(x) : x;
+        if ((hid || next) && from !== null) { open.push({ ...l, left: from, right: Math.floor(x) }); from = null; }
         hid = next;
       }
       if (from !== null) open.push({ ...l, left: from });

@@ -30,6 +30,44 @@
                      so deleting it turns the exemption back into a failure.
      seed / keyboard   functions; run in Playwright, not in the page.
    =========================================================================== */
+/* The CPL Pathways tour (January 1, 2027): fifteen slides in one page, each at its own address. o.theme "dark"; o.ask, a request the
+   database refuses, so its sentence, its link and the words still in the form are measured; o.sierra, Ask Sierra opened from the last slide. */
+const TOUR = { file: "library/cpl-pathways-tour/index.html", routes: Array.from({ length: 15 }, (x, i) => ({ hash: String(i + 1), name: "slide " + (i + 1) })),
+  // On a narrow window the picture on the first slide and the fifteen marks go; Previous, the count and Next stay.
+  mayHideBelow: [".fan", ".dots"] };
+const seedTour = (o = {}) => async (page) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });   // the parts of a slide fade in, and a word half faded in has a color of its own
+  await page.waitForSelector(".cpl-band-mast", { timeout: 20000 });
+  if (o.theme) await page.evaluate((t) => document.documentElement.setAttribute("data-theme", t), o.theme);
+  if (o.ask) {
+    await page.evaluate(() => { location.hash = "#15"; window.CPL_TOUR_SEND = () => Promise.reject(new Error("refused")); }); await page.waitForTimeout(100);
+    for (const [id, says] of [["college", "Example College"], ["name", "First Person"], ["email", "name@example.org"], ["note", "Our counselors would like to see it."]]) await page.fill("#j-" + id, says);
+    await page.focus("#join .fill"); await page.keyboard.press("Enter"); await page.waitForSelector("#j-said a", { timeout: 5000 });   // by keyboard, as a press with the pointer hides every focus ring after it
+  }
+  if (o.sierra) {
+    await page.evaluate(() => { location.hash = "#15"; }); await page.waitForTimeout(100); await page.focus("[data-sierra-open]"); await page.keyboard.press("Enter");
+    await page.waitForFunction(() => { const f = document.querySelector(".sbar-frame"); try { return !!(f && f.contentDocument && f.contentDocument.getElementById("s-input")); } catch (e) { return false; } }, null, { timeout: 5000 }).catch(() => {});
+    await page.waitForTimeout(200);
+  }
+};
+// The tour by keyboard: the arrows turn it, each title takes the focus, and on a phone no field or button of the request hides under the bar.
+async function tourChecks(page) {
+  const out = [], say = (name, ok, detail) => out.push({ name, ok: !!ok, detail: JSON.stringify(detail) }), at = () => page.evaluate(() => [location.hash, document.activeElement.id, document.getElementById("count").textContent, scrollY].join(" "));
+  await page.setViewportSize({ width: 1280, height: 800 }); await page.evaluate(() => { document.activeElement.blur(); location.hash = "#3"; }); await page.waitForTimeout(150);
+  await page.keyboard.press("ArrowRight"); const next = await at(); await page.keyboard.press("ArrowLeft"); const back = await at(); await page.keyboard.press("End"); await page.waitForTimeout(150); const end = await at();
+  say("the arrow keys and End turn the slides, and the title takes the focus", next === "#4 h4 4 of 15 0" && back === "#3 h3 3 of 15 0" && /^#15 h15 15 of 15 /.test(end), { next, back, end });
+  const hid = [];
+  for (const [width, height] of [[390, 700], [320, 568], [1280, 600]]) {
+    await page.setViewportSize({ width, height }); await page.evaluate(() => { scrollTo(0, 0); document.getElementById("h15").focus(); });
+    for (let i = 0; i < 8; i++) {
+      await page.keyboard.press("Tab");
+      const o = await page.evaluate(() => { const e = document.activeElement, r = e.getBoundingClientRect(), b = document.querySelector(".bar").getBoundingClientRect(); return { on: e.id || e.textContent.trim(), under: !e.closest(".bar") && (r.bottom > b.top + 0.5 || r.top < 0) }; });
+      if (o.under) hid.push(width + " " + o.on);
+    }
+  }
+  say("no field, link or button of the request stands under the bar when the keyboard reaches it", hid.length === 0, hid);
+  return out;
+}
 // Opens one harvested catalog record in CPL Pathways through its selector.
 /* Sierra's conversation view grows from empty, so an unseeded page hides most
    of what we came to measure. The seed switches to the asking view and writes
@@ -681,6 +719,8 @@ async function seedRequests(page, theme, open) {
     try { localStorage.removeItem("cpl_team_pass"); } catch (e) { /* storage blocked */ }
     const row = (id, college, code, title, credentials, name, note) => ({ id, created_at: "2026-12-2" + id + "T20:00:00Z", program_label: "", course_code: code, course_title: title, credentials, adopter_college: college, contact_name: name, contact_email: "name@example.org", note });
     const rows = [row(3, "Allan Hancock College", "AJ 162", "Ethical Hacking", "CompTIA SecurityX | CompTIA PenTest+", "First Person", "Two sections run in the spring."), row(2, "Chaffey College", "EMT 405", "Emergency Medical Technician", "Emergency Medical Technician", "Second Person", null), row(1, "Cerritos College", "WELD 100", "Welding Fundamentals", "OSHA 10", "", null)];
+    // two requests to join the pilot, from the CPL Pathways tour: a box of their own under the credit requests
+    [["Example College", "Third Person", "Our counselors would like to see it."], ["An Adult School", "Fourth Person", null]].forEach((x, i) => rows.push(Object.assign(row(i, x[0], null, "College CPL site pilot", "College CPL site pilot", x[1], x[2]), { program_id: "pilot:college-cpl-site" })));
     const real = window.fetch.bind(window), say = (x) => Promise.resolve(new Response(JSON.stringify(x), { status: 200, headers: { "Content-Type": "application/json" } }));
     window.fetch = (u, i) => (/rpc\/team_pass_ok/.test(u) ? say(true) : /cpl_adoption_interest/.test(u) ? say(rows) : real(u, i));
   });
@@ -752,7 +792,7 @@ async function seedPart(page, theme, rest, sel, ticked) {
   await page.route(/\/shared_courses\/INDT\.json/, answer({ at: "2026-12-28", colleges: ["American River College", "San Jose City College"], courses: { "INDT M1149": [[0, "IW 160", "Lead Hazard", 2], [1, "IRON 160", "Lead Hazard, First Aid", 1.5]] } }));
   // The sweep opens this address before it seeds, so what the page asked by then was refused: leave it, and come back.
   await cplpwAt(page, "cpl-pathways");
-  await cplpwDrawn(page, ".cplpf-front");
+  await page.waitForSelector("#cpl-pathways-root .cplpf-front", { state: "attached", timeout: 60000 });   // not in sight: a visit that began elsewhere is asked Student, College or Partner first
   await cplpwAt(page, ticked ? cplpwCollege("Cerritos College", "record/42158/public") : cplpwPart(rest));
   if (theme === "dark") await page.evaluate(() => window.CPL_THEME && window.CPL_THEME.set("dark"));
   await cplpwDrawn(page, ticked ? ".cplpy-cards .cplpw-rtile" : sel);
@@ -3962,6 +4002,11 @@ module.exports = {
     seed: (page) => page.waitForSelector(".cpl-band-mast", { timeout: 20000 }), keyboard: (page) => mastheadChecks(page, { flat: true }) },
   "library-pathways-partners": { file: "library/cpl-pathways-partners-ppm-cvc-assist/index.html", title: "CPL Pathways partners, a sketch for discussion (public Library page)",
     seed: (page) => page.waitForSelector(".cpl-band-mast", { timeout: 20000 }), keyboard: (page) => mastheadChecks(page, { flat: true, noSkip: true }) },
+  "library-pathways-tour": { ...TOUR, title: "CPL Pathways tour (public Library page)", widths: [320, 390, 768, 1024, 1280, 1440], seed: seedTour(), keyboard: (page) => mastheadChecks(page, { flat: true }) },
+  "library-pathways-tour-dark": { ...TOUR, title: "CPL Pathways tour, dark", widths: [390, 1280], seed: seedTour({ theme: "dark" }) },
+  "library-pathways-tour-request": { ...TOUR, title: "CPL Pathways tour, a request that did not go through", routes: [{ hash: "15", name: "request" }], widths: [320, 390, 1024, 1280], seed: seedTour({ ask: true }), keyboard: tourChecks },
+  "library-pathways-tour-request-dark": { ...TOUR, title: "CPL Pathways tour, a request that did not go through, dark", routes: [{ hash: "15", name: "request" }], widths: [390, 1280], seed: seedTour({ theme: "dark", ask: true }) },
+  "library-pathways-tour-sierra": { ...TOUR, title: "CPL Pathways tour, Ask Sierra open", routes: [{ hash: "15", name: "Ask Sierra" }], widths: [390, 1280, 1440], seed: seedTour({ sierra: true }) },
   /* The Innovation Showcase pages (Dec 8, 2026; scripts/innovation_showcase/build.py). The slideshow is read paused on its
      first story and on its closing slide (?still=1, ?cta=1), so the measurement is of a fixed frame. */
   "library-innovation-showcase": { file: "library/cpl-innovation-showcase/index.html", title: "CPL Innovation Showcase (public Library page)",
