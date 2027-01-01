@@ -1,4 +1,4 @@
-catalog=foothill
-parts=1
-new_only=1
-run=2026-12-31T07:22Z S882n Foothill College new-only reread, 126 courses
+index=kb/course_outline_index/index_53133854610_left_out.json
+slugs=palomar
+trial=10
+run=2027-01-01 S881 Palomar College, ten current outlines its index leaves out
