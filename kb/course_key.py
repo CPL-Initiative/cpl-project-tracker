@@ -87,7 +87,19 @@ ENGL 122): the common course came after that outline.
 Like family_names() it is a rule, not a count: kb/_course_outcomes_load.py files the rows
 (renamed_rows), so RENAMED_SQL and renamed_credits() stay for the pages the college itself prints "Formerly" on.
 
-Guard: tests/loaded_outranks_notes_test.py, tests/queue_status_test.py for the SQL, tests/renamed_outline_test.py for the last.
+ONE TITLE, TWO COURSES (S881, 2027-01-01). A college teaches one course for credit and without (San Joaquin Delta's ELECT 12 and
+ELECT 112, Solid State Devices), lists one under two subjects (College of Marin's BIOL 108A and BEHS 103, Human Sexuality), or
+renumbers one (El Camino's BUS 11 is BUS 126 in its catalog), and writes its outline once. A course that lacks SLOs or objectives
+takes them from the college's outline of the same title. Nothing proves the two are one course, so the rule is a measure: of the
+pairs of one title at one college where both codes hold an outline of their own, SAME_TITLE_PAIRS counts how many print the same
+list. same_title_class() sorts a pair by its two subjects and its two units. A class loads at 75 percent or more
+(same_title_confidence); levels (Ballet A and B: one subject, the same units) print one list 12 times in 100 and never load.
+Within one subject at the same units one thing more can speak: renumbered() asks the college's program pages on file
+(kb/program_requirements_college), read from its current catalog, whether the old number is gone and the new one stands in its
+place.
+
+Guard: tests/loaded_outranks_notes_test.py, tests/queue_status_test.py for the SQL, tests/renamed_outline_test.py for the
+renamed outlines, tests/same_title_outline_test.py for the last.
 """
 from __future__ import annotations
 
@@ -354,6 +366,96 @@ def renamed_names(outlines, have: set, state: dict, prefixes=()) -> tuple[list, 
             (out.append(x) if alone else no.append((x[0], x[1], "two outlines or two courses fit, and none is proven")))
     printed = state["printed"]
     return [(printed[c], o, how) for c, o, how in out], [(printed[c], o, why) for c, o, why in no]
+
+
+# One title, two courses (see the docstring). The classes of a pair, by its two subjects and its two units; 0 units is noncredit.
+OTHER_SUBJECT, SAME_SUBJECT = "another_subject", "same_subject"
+SAME_UNITS, CREDIT_AND_NONCREDIT, BOTH_NONCREDIT = "same_units", "credit_and_noncredit", "both_noncredit"
+OTHER_UNITS, UNITS_UNKNOWN = "other_units", "units_not_on_file"
+LEVELS = (SAME_SUBJECT, SAME_UNITS)      # Ballet A and Ballet B, and a course its college renumbered: renumbered() tells them apart
+NEAR_EQUAL = 0.8                         # two lists are one where this share of their lines is equal
+LOADS_AT = 75                            # the percentage of near-equal pairs a class needs
+# (subject, units, whether the two numbers are equal): (near-equal pairs, pairs), SLO lists and then objective lists. Every pair
+# of courses of one college and one title where both hold an outline of their own: 4,784 pairs, the live table of 2027-01-01
+# 15:51Z, by same_title_pairs(), each course's units from the files _course_units() in kb/_course_outcomes_load.py reads.
+SAME_TITLE_PAIRS = {
+    (OTHER_SUBJECT, SAME_UNITS, True): ((712, 857), (669, 771)),
+    (OTHER_SUBJECT, SAME_UNITS, False): ((147, 222), (130, 185)),
+    (OTHER_SUBJECT, CREDIT_AND_NONCREDIT, True): ((81, 99), (131, 148)),
+    (OTHER_SUBJECT, CREDIT_AND_NONCREDIT, False): ((23, 47), (29, 49)),
+    (OTHER_SUBJECT, BOTH_NONCREDIT, True): ((11, 12), (11, 12)),
+    (OTHER_SUBJECT, OTHER_UNITS, True): ((3, 9), (4, 8)),
+    (OTHER_SUBJECT, OTHER_UNITS, False): ((4, 40), (3, 37)),
+    (OTHER_SUBJECT, UNITS_UNKNOWN, True): ((4, 4), (4, 4)),
+    (OTHER_SUBJECT, UNITS_UNKNOWN, False): ((2, 2), (2, 2)),
+    (SAME_SUBJECT, SAME_UNITS, False): ((51, 411), (37, 318)),
+    (SAME_SUBJECT, CREDIT_AND_NONCREDIT, False): ((488, 634), (466, 577)),
+    (SAME_SUBJECT, BOTH_NONCREDIT, False): ((1, 7), (0, 7)),
+    (SAME_SUBJECT, OTHER_UNITS, False): ((67, 164), (86, 156)),
+    (SAME_SUBJECT, UNITS_UNKNOWN, False): ((1, 2), (0, 0)),
+}
+
+
+def same_title_class(a, b, units_a, units_b, common=()) -> tuple[str, str, bool]:
+    """(the subjects, the units, whether the numbers are equal) of two codes of one title. units: None where no file says."""
+    (x, n), (y, m) = (_subject_and_number(c, common) for c in (a, b))
+    if units_a is None or units_b is None:
+        units = UNITS_UNKNOWN
+    elif not units_a or not units_b:
+        units = CREDIT_AND_NONCREDIT if units_a or units_b else BOTH_NONCREDIT
+    else:
+        units = SAME_UNITS if units_a == units_b else OTHER_UNITS
+    return (SAME_SUBJECT if x == y else OTHER_SUBJECT), units, n == m
+
+
+def _subject_and_number(code, common=()) -> tuple[str, str]:
+    """subject_and_number(), where the C of a statewide common number belongs to the number (COMM C1004 is COMM)."""
+    s = state_spelling(code)
+    if s in common:
+        at = COMMON_NUMBER_RE.search(s).start()
+        return s[:at], s[at:]
+    return subject_and_number(code)
+
+
+def same_title_pairs(pairs, common=()) -> dict:
+    """SAME_TITLE_PAIRS' form, from [(code, code, units, units, kind, share of equal lines)]."""
+    out: dict[tuple, list] = {}
+    for a, b, units_a, units_b, kind, share in pairs:
+        n = out.setdefault(same_title_class(a, b, units_a, units_b, common), [[0, 0], [0, 0]])[kind != "slo"]
+        n[0] += share >= NEAR_EQUAL
+        n[1] += 1
+    return {k: tuple(tuple(x) for x in v) for k, v in out.items()}
+
+
+def _percent(table: dict, wanted) -> float | None:
+    cells = [n for k, v in table.items() if wanted(k) for n in v]
+    return 100 * sum(n[0] for n in cells) / sum(n[1] for n in cells) if sum(n[1] for n in cells) else None
+
+
+def same_title_percent(subject, units, equal_numbers=None, table=None) -> float | None:
+    """The percentage of near-equal pairs in a class, SLO and objective lists together; equal_numbers: of its pairs with equal
+    numbers, or with different ones, alone. Where no file holds a course's units the pair can be of any class, so the whole of
+    its subject side speaks."""
+    return _percent(SAME_TITLE_PAIRS if table is None else table, lambda k: k[0] == subject and (
+        units == UNITS_UNKNOWN or k[1] == units) and equal_numbers in (None, k[2]))
+
+
+def same_title_confidence(subject, units, equal_numbers, table=None) -> int | None:
+    """A pair's 0-100 confidence, or None where its class does not load: the class's percentage less 15, rounded down to a 5.
+    Where the pairs whose numbers differ (or are equal) do worse than their class, their own percentage speaks."""
+    whole = same_title_percent(subject, units, None, table)
+    if (subject, units) == LEVELS or whole is None or whole < LOADS_AT:
+        return None
+    part = same_title_percent(subject, units, equal_numbers, table)
+    return int((min(whole, whole if part is None else part) - 15) // 5 * 5)
+
+
+def renumbered(old, new, programs) -> bool:
+    """Whether the college's current catalog has the new number in the old one's place. programs: [(the course keys a program's
+    page prints, the keys the state lists on that program and the page does not print)]. One page at least prints the new number
+    where the state lists the old, and no page prints the old one."""
+    old, new = fold(raw_key(old)), fold(raw_key(new))
+    return any(new in prints and old in lacks for prints, lacks in programs) and not any(old in prints for prints, _ in programs)
 
 
 def _prefix_values() -> str:

@@ -46,6 +46,11 @@ HIS 2 from HIST 2, flagged renamed_outline. Every load does it for the courses o
 courses hold an outline of their own; host=renamed_outlines does it once for every outline already on file, and reads no page.
 The undo, for every such row: select public.course_outcomes_delete_by_flag('renamed_outline', false).
 
+A course that lacks SLOs or objectives takes them from its college's outline of the same title under another code
+(same_title_rows, S881): San Joaquin Delta's ELECT 112, noncredit, from ELECT 12. kb/course_key.py holds the rule and the
+measure behind its confidence. host=same_title_outlines does it once, from the table, and no other load does.
+The undo, for every such row: select public.course_outcomes_delete_by_flag('same_title_outline', false).
+
 Before it posts, the load reads the table for the read runs it carries and holds a re-parsed block: one whose
 college, course, kind, page and read run are live under another text that this load no longer files (S866n,
 2026-12-23). The receipt names each one with the live ids (reparsed_held_rows); replacing the old text is a guarded
@@ -62,6 +67,7 @@ Usage (runner): python3 kb/_course_outcomes_load.py --host rccd
                 python3 kb/_course_outcomes_load.py --host elumen_cabrillo --kind missing   (what the college lacks)
                 python3 kb/_course_outcomes_load.py --host elumen_dvc --kind missing_slo   (the SLOs it lacks, alone)
                 python3 kb/_course_outcomes_load.py --host renamed_outlines   (renamed courses, from the outlines on file)
+                python3 kb/_course_outcomes_load.py --host same_title_outlines   (one title under two codes, the same way)
 """
 from __future__ import annotations
 
@@ -85,8 +91,10 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _course_outcomes_headings import (AFTER_WORDS, MOVED, OTHER_COURSE_FLAG, PAGE_WORDS_WHY, SHORT, TOPIC,  # noqa: E402
                                        other_course_marks, settle_lists, slos_from_list_marks)
 from _outcome_read_order import _NEVER, _run, _when, newest_runs, read_ranks  # noqa: E402
-from course_key import (COLLEGE_PAGE, COMMON_NUMBER, CONTROL_NUMBER, MIS_FILE, TITLE_AND_NUMBER, family_members,  # noqa: E402
-                        family_names, fold, prefixes_for, raw_key, renamed_names, state_spelling, subject_and_number,
+from course_key import (BOTH_NONCREDIT, COLLEGE_PAGE, COMMON_NUMBER, CONTROL_NUMBER, CREDIT_AND_NONCREDIT,  # noqa: E402
+                        LEVELS, MIS_FILE, OTHER_SUBJECT, SAME_SUBJECT, SAME_TITLE_PAIRS, SAME_UNITS, TITLE_AND_NUMBER,
+                        UNITS_UNKNOWN, family_members, family_names, fold, prefixes_for, raw_key, renamed_names, renumbered,
+                        same_title_class, same_title_confidence, same_title_percent, state_spelling, subject_and_number,
                         title_words)
 from loaded_outranks_notes import STAND_IN_FLAGS, counts_toward_loaded  # noqa: E402
 
@@ -554,8 +562,26 @@ RENAMED_BY = {CONTROL_NUMBER: "renamed_by_control_number", TITLE_AND_NUMBER: "re
               MIS_FILE: "renamed_by_mis_course_file"}
 # The renames a public page of the college shows, each row with its page: Riverside's district and Reedley, and Coastline.
 RENAME_FILES = ("renamed_course_codes_rccd_reedley.json", "renamed_course_codes_coastline.json")
+# One title under two codes (S881, 2027-01-01): a course that lacks a list takes its college's outline of the same title
+# (same_title_rows; the rule and the measure are in kb/course_key.py, *One title, two courses*). One flag for the batch, one
+# for the class, and one where the two numbers differ, for those pairs agree less often.
+SAME_TITLE_OUTLINE = "same_title_outline"
+SAME_TITLE_BY = {
+    (OTHER_SUBJECT, SAME_UNITS): "same_title_other_subject",
+    (OTHER_SUBJECT, CREDIT_AND_NONCREDIT): "same_title_other_subject_credit_and_noncredit",
+    (OTHER_SUBJECT, BOTH_NONCREDIT): "same_title_other_subject_noncredit",
+    (OTHER_SUBJECT, UNITS_UNKNOWN): "same_title_other_subject_units_not_on_file",
+    (SAME_SUBJECT, CREDIT_AND_NONCREDIT): "same_title_credit_and_noncredit",
+    LEVELS: "same_title_renumbered_in_catalog"}
+OTHER_NUMBER = "same_title_other_number"
+RENUMBERED_CONFIDENCE = 80      # as TITLE_AND_NUMBER: the title, the subject, the units and the college's own catalog say it
+# A title that names a form of study and no subject (Work Experience, Independent Study) is each department's own course under
+# another subject: 11 of SAME_TITLE_PAIRS' pairs carry one, and none of the 11 prints one list.
+FORM_TITLE = re.compile(r"((cooperative|occupational|general|advanced|vocational) )*(work experience|(independent|directed|individual|"
+                        r"special) (study|studies|topics|projects?|problems)|internship|practicum|field (work|experience)|seminar|"
+                        r"orientation)( education)?( [0-9a-z]{1,3})?")
 # A row filed under a course its outline does not name. An outline of the course's own always outranks one.
-SHARED_FLAGS = (FAMILY_OUTLINE, RENAMED_OUTLINE)
+SHARED_FLAGS = (FAMILY_OUTLINE, RENAMED_OUTLINE, SAME_TITLE_OUTLINE)
 # An outline that names another course, by its own labels or by the control number it prints, is nobody's renamed outline.
 ANOTHER_COURSES = (OTHER_COURSE_FLAG, "control_other_course")
 # The code the outline itself prints, on a row filed under another one, so a page can say "As printed for HIST 2": one entry
@@ -623,10 +649,9 @@ def family_lines(rows: list[dict], other: list[dict]) -> list[str]:
 
 
 @functools.lru_cache(maxsize=None)
-def _state_codes() -> dict:
-    """{college: the state files' view of its courses and the renames its pages show, as the rule in kb/course_key.py reads
-    them}. The Active list is built by the code that fills the live one (chatbox/build_program_courses.py), so a course is
-    asked under the very code the counts look for. It opens the course list, a spreadsheet: the load job installs openpyxl."""
+def _state_lists() -> tuple:
+    """(the Active list's builder, the course list, the Program Course File, {its college code: college}, the Active list's
+    rows): the state's files, opened once for _state_codes() and _course_units()."""
     chatbox = os.path.join(os.path.dirname(HERE), "chatbox")
     if chatbox not in sys.path:
         sys.path.insert(0, chatbox)
@@ -637,6 +662,15 @@ def _state_codes() -> dict:
     of_code, _ = build.college_crosswalk(members, build.load_program_colleges(programs, resolve),
                                          {k: {c["college"] for c in v} for k, v in courses.items()})
     live, _ = build.assemble(members, of_code, build.program_keys(resolve, programs), courses, build.load_mis_owner())
+    return build, courses, members, of_code, live
+
+
+@functools.lru_cache(maxsize=None)
+def _state_codes() -> dict:
+    """{college: the state files' view of its courses and the renames its pages show, as the rule in kb/course_key.py reads
+    them}. The Active list is built by the code that fills the live one (chatbox/build_program_courses.py), so a course is
+    asked under the very code the counts look for. It opens the course list, a spreadsheet: the load job installs openpyxl."""
+    build, courses, members, of_code, live = _state_lists()
     return state_codes(live, [(of_code.get(r["CollegeCode"]), r["CourseControlNumber"], r["CrsId"], r["Title"],
                                r["CourseStatus"] in build.KEEP_STATUS) for r in members],
                        [(c["college"], control, c["code"], c["title"]) for control, v in courses.items() for c in v],
@@ -731,7 +765,7 @@ def renamed_rows(rows: list[dict], live: dict[tuple, list[dict]]) -> tuple[list[
     course's code. The outlines on file are the ones two of which may fit one course, so they are read with the load's own."""
     def outline(flags):
         return counts_toward_loaded(flags) and not set(flags or ()) & set(SHARED_FLAGS + ANOTHER_COURSES)
-    own = own_outlines(live, (RENAMED_OUTLINE,)) | {
+    own = own_outlines(live, (RENAMED_OUTLINE, SAME_TITLE_OUTLINE)) | {
         _posted_key(r["college"], r["course_code"], r["kind"]) for r in rows if counts_toward_loaded(r.get("flags"))}
     give = [r for r in rows if outline(r.get("flags"))]
     on_file: dict[str, dict] = {}
@@ -793,6 +827,196 @@ def renamed_lines(rows: list[dict], left: list[dict]) -> list[str]:
     out += ["  %s %s (%s) from %s" % (r["college"], r["course_code"], r["kind"], outline_of(r["flags"])) for r in mine]
     why = collections.Counter(x["why"] for x in left)
     return out + ["  left out, %s: %d" % (w, n) for w, n in why.most_common()]
+
+
+@functools.lru_cache(maxsize=None)
+def catalog_pages() -> dict:
+    """{college: [(the course keys a program's page prints, with their units; the keys the state lists on that program and the
+    page does not print)]}, from the program pages on file (kb/program_requirements_college), each read from the college's
+    current catalog."""
+    def printed(block, out):
+        if isinstance(block, list):
+            for x in block:
+                printed(x, out)
+        elif isinstance(block, dict):
+            if "code" in block and "units" in block:
+                out.setdefault(fold(raw_key(block["code"])), set()).add(None if block.get("units_max") else block["units"])
+            for x in block.values():
+                printed(x, out)
+    pages: dict[str, list] = {}
+    for path in glob.glob(os.path.join(RECORDS, "*", "records", "*.json")):
+        with open(path, encoding="utf-8") as f:
+            d = json.load(f)
+        on_page: dict = {}
+        printed((d.get("record") or {}).get("blocks"), on_page)
+        lacks = ((d.get("score") or {}).get("coverage") or {}).get("missing") or []
+        pages.setdefault(d.get("college"), []).append((on_page, {fold(raw_key(c)) for c in lacks}))
+    return pages
+
+
+@functools.lru_cache(maxsize=None)
+def _course_units():
+    """units(college, code): a course's units, 0 where it is noncredit, None where no file says or one file says two. The Active
+    list speaks first, then the state's course list, the fall 2025 MIS course file and the college's program pages."""
+    build, courses, _, of_code, live = _state_lists()
+    sides: list[dict] = [{}, {}, {}, {}, {}]
+
+    def says(side, college, key, units):
+        if units is not None and key:
+            sides[side].setdefault((college, key), set()).add(float(units))
+    for r in live:
+        says(0, r["college"], fold(raw_key(r["course_code"])), r["units"])
+    for rows in courses.values():
+        for c in rows:
+            says(1, c["college"], fold(raw_key(c["code"])), c["units"])
+            says(2, c["college"], state_spelling(c["code"]), c["units"])
+    with open(build.CB_MASTER, encoding="utf-8-sig", newline="") as f:
+        for r in csv.DictReader(f):
+            noncredit = build.clean(r["CB_CREDIT_STATUS"]) == "N"
+            says(3, of_code.get(build.clean(r["CB_COLLEGE_ID"])), state_spelling(r["CB_COURSE_ID"]),
+                 0 if noncredit else build.clean(r["CB_UNITS_MAXIMUM"]) or None)
+    for college, pages in catalog_pages().items():
+        for on_page, _ in pages:
+            for key, units in on_page.items():
+                for u in units:
+                    says(4, college, key, u)
+
+    def of(college, code):
+        key, spelled = fold(raw_key(code)), state_spelling(code)
+        for side, k in zip(sides, (key, key, spelled, spelled, key)):
+            there = side.get((college, k)) or ()
+            if len(there) == 1:
+                return next(iter(there))
+        return None
+    return of
+
+
+def same_title_rows(rows: list[dict], live: dict[tuple, list[dict]]) -> tuple[list[dict], list[dict]]:
+    """(a row for each Active-program course and kind that lacks a list and whose college has one outline of its title under
+    another code, the courses left out, each with its reason). rows: the current rows on file (current_rows); live: all of them.
+
+    The one outline, or several whose lists are word for word the same. Never a row that is itself filed from another course's
+    outline, the state's own text, or an outline that names another course. A course with any list of the kind keeps it, the
+    state's too, but for one case: where the college's catalog has the outline's number in the old one's place and the old
+    one shows a dated report's SLOs alone, the current outline's SLOs are filed above them."""
+    def outline(flags):
+        return counts_toward_loaded(flags) and not set(flags or ()) & set(SHARED_FLAGS + ANOTHER_COURSES)
+    shown: dict[tuple, list] = {}       # what a course's page shows: every row but a misfiled one
+    for k, there in live.items():
+        shown.setdefault(_posted_key(*k), []).extend(
+            x for x in there if counts_toward_loaded(set(x.get("flags") or ()) - set(STAND_IN_FLAGS)))
+    by_college: dict[tuple, list] = {}
+    for r in rows:
+        by_college.setdefault((r["college"], r["kind"]), []).append(r)
+    about_the_code = (_state_file()[0].SCORING_FLAGS | {NOT_IN_RECORDS}) if rows else set()
+    out, no = [], []
+    for (college, kind), mine in sorted(by_college.items()):
+        state = _state_codes().get(college)
+        if not state:
+            continue
+        by_title: dict[str, dict] = {}      # {a title's words: {course key: its rows}}
+        for r in mine:
+            key, titles = fold(raw_key(r["course_code"])), [r.get("course_title")]
+            if not title_words(titles[0]):
+                titles = (state["stands"].get(state_spelling(r["course_code"])) or {}).values()
+            for words in {title_words(t) for t in titles} - {""}:
+                by_title.setdefault(words, {}).setdefault(key, []).append(r)
+        prefixes, takes = prefixes_for([college]), []
+        for key, titles in sorted(state["active"].items()):
+            course, words = state["printed"][key], {title_words(t) for t in titles.values()} - {""}
+            there = shown.get(_posted_key(college, course, kind)) or []
+            reports = bool(there) and kind == "slo" and all(x.get("source_system") == "slo_report" for x in there)
+            twins: dict[str, list] = {}
+            for w in words:
+                twins.update({k: v for k, v in by_title.get(w, {}).items() if k != key})
+            if there and not reports or not twins:
+                continue
+            why, pair = None, None
+            good = {k: [r for r in v if outline(r.get("flags"))] for k, v in twins.items()}
+            good = {k: v for k, v in good.items() if v}
+            if not good:
+                why = "the only list of the title is a copy, or its outline names another course"
+            elif state_spelling(course) in state["common"]:
+                why = "a statewide common course number, whose outline is newer than the local course's"
+            elif any(key.startswith(p) for p in prefixes):
+                why = "a prefixed code is the code without its prefix, and no other"
+            elif len(words) > 1 or re.search("[a-z]", course):
+                why = "the state's file cuts the code short, or gives it several titles"
+            elif len({frozenset(r["fingerprint"] for r in v) for v in good.values()}) > 1:
+                why = "several outlines of the title, and their lists differ"
+            else:
+                pair = max((_same_title_pair(college, course, v[0]["course_code"], state["common"]) + (k,) for k, v in good.items()),
+                           key=lambda x: (x[0] or 0, x[-1]))
+                confidence, found, k = pair
+                if confidence is None:
+                    why = ("one subject and the same units, and the catalog on file does not show the one number in the other's "
+                           "place" if found[:2] == LEVELS else "a class that loads nothing: %s, %s" % found[:2])
+                elif found[0] == OTHER_SUBJECT and all(FORM_TITLE.fullmatch(w) for w in words):
+                    why = "a title that names a form of study, under another subject"
+                elif reports and found[:2] != LEVELS:
+                    continue            # it has SLOs, and only a renumbered course's outline stands above a dated report's
+            if why is None:
+                takes.append((course, good[pair[2]], pair[0], pair[1]))
+            elif not reports:
+                no.append({"college": college, "course_code": course, "kind": kind, "why": why, "outline": min(
+                    r["course_code"] for v in (good or twins).values() for r in v)})
+        for course, give, confidence, found in takes:
+            # MATH 3A and MATH 3B are both gone from Saddleback's catalog, and MATH 3C's outline is not both.
+            if found[:2] == LEVELS and sum(1 for c, g, _, f in takes if f[:2] == LEVELS and g[0] is give[0]) > 1:
+                no.append({"college": college, "course_code": course, "kind": kind, "outline": give[0]["course_code"],
+                           "why": "two courses of one subject and title fit the outline"})
+                continue
+            marks = [SAME_TITLE_OUTLINE, SAME_TITLE_BY[found[:2]]] + (
+                [OTHER_NUMBER] if found[0] == OTHER_SUBJECT and not found[2] else [])
+            out += [dict(r, course_code=course, confidence=confidence if r.get("confidence") is None else min(
+                confidence, r["confidence"]), flags=[f for f in r.get("flags") or [] if f not in about_the_code] + marks + [
+                    OUTLINE_OF + r["course_code"]]) for r in give]
+    return out, no
+
+
+def _same_title_pair(college, course, outline, common) -> tuple[int | None, tuple]:
+    """(the confidence of a course's pair with an outline of its title, or None where it does not load; its class)."""
+    units = _course_units()
+    found = same_title_class(course, outline, units(college, course), units(college, outline), common)
+    if found[:2] == LEVELS:
+        return (RENUMBERED_CONFIDENCE if renumbered(course, outline, catalog_pages().get(college, ())) else None), found
+    return same_title_confidence(*found), found
+
+
+def same_title_lines(rows: list[dict], left: list[dict]) -> list[str]:
+    """What the log says of the lists taken from another code of the same title: each class, each row, and what was left out."""
+    out = ["one title under two codes: %d row(s) for %d course(s) (flag %s)"
+           % (len(rows), len({(r["college"], r["course_code"]) for r in rows}), SAME_TITLE_OUTLINE)]
+    for flag in list(SAME_TITLE_BY.values()) + [OTHER_NUMBER]:
+        by = [r for r in rows if flag in r["flags"]]
+        out.append("  %s: %s" % (flag, ", ".join("%d %s" % (sum(1 for r in by if r["kind"] == k), k) for k in ONE_KIND)))
+    out += ["  %s %s (%s) from %s, %d" % (r["college"], r["course_code"], r["kind"], outline_of(r["flags"]), r["confidence"])
+            for r in rows]
+    return out + ["  left out, %s: %d course(s)" % (x["why"], x["courses"]) for x in same_title_left(left)]
+
+
+def same_title_left(left: list[dict]) -> list[dict]:
+    """The courses left out, by reason: how many courses and lists, and three of them."""
+    by: dict[str, list] = {}
+    for x in left:
+        by.setdefault(x["why"], []).append(x)
+    return [{"why": why, "courses": len({(x["college"], x["course_code"]) for x in v}), "lists": len(v),
+             "examples": sorted({"%s %s, %s" % (x["college"], x["course_code"], x["outline"]) for x in v})[:3]}
+            for why, v in sorted(by.items(), key=lambda y: (-len(y[1]), y[0]))]
+
+
+def same_title_measure() -> list[dict]:
+    """The measure the confidence rests on, a line for each class, for the receipt."""
+    out = []
+    for subject, units in sorted({k[:2] for k in SAME_TITLE_PAIRS}, reverse=True):
+        cells = {e: SAME_TITLE_PAIRS.get((subject, units, e), ((0, 0), (0, 0))) for e in (True, False)}
+        both = lambda i, e=(True, False): [sum(cells[x][i][j] for x in e) for j in (0, 1)]  # noqa: E731
+        out.append({"subject": subject, "units": units, "slo_lists_near_equal_of": both(0), "objective_lists_near_equal_of": both(1),
+                    "percent": round(same_title_percent(subject, units), 1),
+                    "equal_numbers_near_equal_of": [sum(x) for x in zip(both(0, [True]), both(1, [True]))],
+                    "other_numbers_near_equal_of": [sum(x) for x in zip(both(0, [False]), both(1, [False]))],
+                    "confidence_equal_and_other_numbers": [same_title_confidence(subject, units, e) for e in (True, False)]})
+    return out
 
 
 def fingerprint(outcomes: list[str]) -> str:
@@ -1662,8 +1886,8 @@ def reparsed_split(rows: list[dict], live: dict[tuple, dict[str, int]]) -> tuple
     return post, held
 
 
-OTHER_SELECT = ("course_outcomes?select=id,college,course_code,course_title,kind,source_url,fingerprint,read_run,loaded_at,flags"
-                "&order=id&college=in.(%s)")
+OTHER_SELECT = ("course_outcomes?select=id,college,course_code,course_title,kind,source_url,fingerprint,read_run,loaded_at,flags,"
+                "confidence,source_system&order=id&college=in.(%s)")
 
 
 def live_courses(rows: list[dict], key: str, get=None) -> dict[tuple, list[dict]]:
@@ -1682,7 +1906,8 @@ def live_courses(rows: list[dict], key: str, get=None) -> dict[tuple, list[dict]
                 live.setdefault((x.get("college"), x.get("course_code"), x.get("kind") or "slo"), []).append(
                     {"id": x.get("id"), "read_run": str(x.get("read_run")), "fingerprint": x["fingerprint"],
                      "source_url": x.get("source_url"), "loaded_at": x.get("loaded_at"), "flags": x.get("flags") or [],
-                     "course_title": x.get("course_title")})
+                     "course_title": x.get("course_title"), "confidence": x.get("confidence"),
+                     "source_system": x.get("source_system")})
             if len(page) < LIVE_PAGE:
                 break
             start += LIVE_PAGE
@@ -1780,13 +2005,15 @@ def receipt_of(host: str, run: str, paths: list[str], rows: list[dict], skipped:
                sent: list[dict] | None = None, reparsed: list[dict] | None = None,
                older_held: list[dict] | None = None, beside: list[dict] | None = None,
                unposted: list[dict] | None = None, left: list[dict] | None = None,
-               under: list[dict] | None = None, family: dict | None = None, renamed: dict | None = None) -> dict:
+               under: list[dict] | None = None, family: dict | None = None, renamed: dict | None = None,
+               same_title: dict | None = None) -> dict:
     """sent: the rows in batches actually posted (a batch that raised is counted: it may have committed).
     Default every row. reparsed: the blocks reparsed_split held, each named with the live ids it would have stood
     beside. unposted: the held-back rows for a course the table holds no row of that kind for (never_posted). left:
     the rows a kind=missing load skipped (missing_only). under: the statewide substitutes its rows take the place of.
     family: the rows family outlines gave the courses they are for, the ones held, and the courses under another title.
-    renamed: the rows renamed courses took from their outline under its newer code, and the pairs left out, by reason."""
+    renamed: the rows renamed courses took from their outline under its newer code, and the pairs left out, by reason.
+    same_title: what same_title_on() says, on the receipt of host=same_title_outlines alone."""
     sent = rows if sent is None else sent
     ids = [k["id"] for res in results for k in res.get("inserted_keys") or []]
     return {
@@ -1799,6 +2026,7 @@ def receipt_of(host: str, run: str, paths: list[str], rows: list[dict], skipped:
         "statewide_gives_way": len(under or []), "statewide_gives_way_rows": under or [],
         "family_outlines": family or {"posted": 0, "held": [], "other_title": []},
         "renamed_outlines": renamed or {"posted": 0, "left_out": []},
+        **({"same_title_outlines": same_title} if same_title else {}),
         "reparsed_held": len(reparsed or []), "reparsed_held_rows": reparsed or [],
         # other_read_split: a block of an older read not posted on top of a newer read's row, and each block posted
         # beside another read's row (it becomes the course's current block).
@@ -1865,20 +2093,56 @@ def current_rows(live: dict[tuple, list[dict]]) -> list[dict]:
 
 
 def file_renamed(run: str, slugs: list[str], dry: bool) -> int:
+    """host=renamed_outlines."""
+    def plan(rows, live):
+        light, left = renamed_rows(rows, live)
+        return light, left, renamed_lines(light, left) or ["renamed courses: none to file"]
+    return file_from_table(RENAMED_HOST, RENAMED_OUTLINE, RENAMED_CEILING, plan, lambda sent, left: {
+        "renamed": renamed_on(sent, left)}, run, slugs, dry)
+
+
+# The same kind of load for one title under two codes (same_title_rows), run once.
+SAME_TITLE_HOST = "same_title_outlines"
+SAME_TITLE_CEILING = 540   # the plan worked out on January 1, 2027: 513 rows for 286 courses; a wider rule files none until its plan is read
+
+
+def same_title_on(sent: list[dict], left: list[dict]) -> dict:
+    """What the receipt says of the rows sent: by class and college, what was left out, and the measure behind the confidence."""
+    def n(rows):
+        return {"courses": len({(r["college"], r["course_code"]) for r in rows}), **{
+            k: sum(1 for r in rows if r["kind"] == k) for k in ONE_KIND}}
+    return {"posted": len(sent), **n(sent),
+            "by_class": {f: n([r for r in sent if f in r["flags"]]) for f in [*SAME_TITLE_BY.values(), OTHER_NUMBER]},
+            "by_college": {c: n([r for r in sent if r["college"] == c]) for c in sorted({r["college"] for r in sent})},
+            "left_out": same_title_left(left), "measure": same_title_measure()}
+
+
+def file_same_title(run: str, slugs: list[str], dry: bool) -> int:
+    """host=same_title_outlines."""
+    def plan(rows, live):
+        light, left = same_title_rows(rows, live)
+        return light, left, same_title_lines(light, left)
+    return file_from_table(SAME_TITLE_HOST, SAME_TITLE_OUTLINE, SAME_TITLE_CEILING, plan, lambda sent, left: {
+        "same_title": same_title_on(sent, left)}, run, slugs, dry)
+
+
+def file_from_table(host: str, flag: str, ceiling: int, plan, said, run: str, slugs: list[str], dry: bool) -> int:
+    """A load of outlines already on file under other courses' codes. plan(the current rows, all of them): (the rows to file,
+    what was left out, the log's lines); said(the rows sent, what was left out): what receipt_of() takes for them."""
     key = os.environ.get("SUPABASE_SERVICE_KEY")
     if not key:
-        print("SUPABASE_SERVICE_KEY is not set; the load of renamed courses reads the table and posts with it.")
+        print("SUPABASE_SERVICE_KEY is not set; the load of %s reads the table and posts with it." % host)
         return 2
     if not run.isdigit() and not dry:
         print("a numeric run id is required (--run, or GITHUB_RUN_ID)")
         return 2
     colleges = [{"college": college_of(s)} for s in slugs] or [{"college": c} for c in sorted(_state_codes())]
     live = live_courses(colleges, key)
-    light, left = renamed_rows(current_rows(live), live)
-    for line in renamed_lines(light, left) or ["renamed courses: none to file"]:
+    light, left, lines = plan(current_rows(live), live)
+    for line in lines:
         print(line)
-    if len(light) > RENAMED_CEILING:
-        print("load refused: %d rows, and the plan that was read allows %d; nothing was posted." % (len(light), RENAMED_CEILING))
+    if len(light) > ceiling:
+        print("load refused: %d rows, and the plan that was read allows %d; nothing was posted." % (len(light), ceiling))
         return 2
     if dry or not light:
         return 0
@@ -1901,10 +2165,10 @@ def file_renamed(run: str, slugs: list[str], dry: bool) -> int:
     for line in stand_in_lines(under):
         print(line)
     results, error, sent = posted(rows, run, key)
-    receipt = receipt_of(RENAMED_HOST, run, [], rows, [], results, error, sent=sent, under=under, renamed=renamed_on(sent, left))
+    receipt = receipt_of(host, run, [], rows, [], results, error, sent=sent, under=under, **said(sent, left))
     # rollback_by_key_if_error names read runs the outlines' own rows carry, so this load's undo is by flag instead.
     receipt["rollback_by_key_if_error"] = (
-        "select public.course_outcomes_delete_by_flag('%s', false);" % RENAMED_OUTLINE) if error else None
+        "select public.course_outcomes_delete_by_flag('%s', false);" % flag) if error else None
     path = file_receipt(receipt)
     print("load: %d posted, %d inserted, %d kept%s; receipt %s" % (
         receipt["posted"], receipt["inserted"], receipt["kept"], "; STOPPED at " + error if error else "",
@@ -1926,6 +2190,8 @@ def main(argv=None) -> int:
     slugs = [x.strip() for x in a.slugs.split(",") if x.strip()]
     if a.host == RENAMED_HOST:
         return file_renamed(a.run, slugs, a.dry)
+    if a.host == SAME_TITLE_HOST:
+        return file_same_title(a.run, slugs, a.dry)
     shared = shared_folder_problem(a.host, slugs)
     if shared:
         print("load refused: %s" % shared)

@@ -10,6 +10,8 @@ name: Course outcomes load
 # a merge commit.
 # host=renamed_outlines loads no read: it files the outlines already in the table
 # under the older code an Active program still lists (slugs= for some colleges).
+# host=same_title_outlines is the same kind of load for a course whose college has its
+# outline of the same title under another code.
 on:
   push:
     branches: ['claude/**']

@@ -3558,6 +3558,11 @@ jobs:
       - name: Renamed courses take their own outline (evidence, holds, recall)
         if: matrix.shard == 4
         run: python3 tests/renamed_outline_test.py
+      # A course that lacks SLOs or objectives takes its college's outline of the same title under another code (S881): the
+      # classes that load and the measure behind them, the levels and copies left alone, and the one load. Needs openpyxl too.
+      - name: One title under two codes (classes, measure, holds)
+        if: matrix.shard == 4
+        run: python3 tests/same_title_outline_test.py
       # Mt. SAC's WebCMS extract (S765; COBIx's load note, 2026-12-02): the file kept byte for byte, the key rule (trimmed
       # code, fragment cut), the dedupe rules, the four example courses, the committed read's counts, and the loader
       # keeping a course no program record names as a flagged row or a counted skip. Pure-stdlib python.
