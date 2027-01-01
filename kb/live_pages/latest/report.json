@@ -1,12 +1,12 @@
 {
- "read_at": "2027-01-01T06:27Z",
+ "read_at": "2027-01-01T06:31Z",
  "site": "https://cpl-initiative.github.io/cpl-project-tracker/",
  "pages": 4,
  "failing": 4,
  "rows": [
   {
-   "name": "Cerritos 19166, HIST 102",
-   "at": "#cpl-pathways/college/Cerritos College/record/19166/course/HIST%20102",
+   "name": "Cerritos 19166 (HIST 102)",
+   "at": "#cpl-pathways/college/Cerritos College/record/19166",
    "width": 1440,
    "ok": false,
    "settled": true,
@@ -17,14 +17,14 @@
    "sideways": 0,
    "words": "CPL Pathways COBI CPL Pathways Cerritos College View as Student College Partner Resource Links Cerritos College 222 of 312 programs have CPL to adopt. CPL counts in 17 programs. College Cerritos College Create My College CPL Plan Download CPL Extract My College Ask Sierra Hide Ask Credentials to adopt first CompTIA Network+ CompTIA Cerritos teaches CIS 101, CIS 170A and CIS 170B. 28 colleges give CPL. Request Adopt ASE A1: Engine Repair National Institute for Automotive Service Excellence (ASE) Cerritos teaches AUTO 110 and AUTO 111. 27 colleges give CPL. Request Adopt ASE A2: Automatic Transmission/Transaxle National Institute for Automotive Service Excellence (ASE) Cerritos teaches AUTO 120 and AUTO 202. 25 colleges give CPL. Request Adopt See all 46 See all credentials Programs with CPL to adopt Most CPL first, then most to adopt Field Ironworkers High school to a bachelor’s degree and a career 3 of 24 courses could take another credential Open the pathway Natural Sciences - General A.S. degree 36 of 85 courses could take CPL Open History A.A.-T degree 30 of 97 courses could take CPL Open Law, Public Policy, and Society A.A.-T degree 26 of 62 courses could take CPL Open English ",
    "picture": "01.jpg",
-   "ms": 5698,
+   "ms": 4612,
    "errors": [],
    "stopped": [],
    "tries": 2
   },
   {
-   "name": "Diablo Valley 15541, BIOSC 116",
-   "at": "#cpl-pathways/college/Diablo Valley College/record/15541/course/BIOSC%20116",
+   "name": "Diablo Valley 15541 (BIOSC 116)",
+   "at": "#cpl-pathways/college/Diablo Valley College/record/15541",
    "width": 1440,
    "ok": false,
    "settled": true,
@@ -35,32 +35,32 @@
    "sideways": 0,
    "words": "CPL Pathways COBI CPL Pathways Diablo Valley College View as Student College Partner Resource Links Diablo Valley College 208 of 240 programs have CPL to adopt. CPL counts in 6 programs. College Diablo Valley College Create My College CPL Plan Download CPL Extract My College Ask Sierra Hide Ask Credentials to adopt first CompTIA Network+ CompTIA Diablo Valley teaches CNT 106. 28 colleges give CPL. Request Adopt CompTIA A+ CompTIA Diablo Valley teaches CNT 104. 27 colleges give CPL. Request Adopt CompTIA Security+ CompTIA Diablo Valley teaches CNT 140 and CNT 148. 25 colleges give CPL. Request Adopt See all 27 See all credentials Programs with CPL to adopt Most CPL first, then most to adopt Hospitality Management A.S.-T degree 10 of 11 courses could take CPL Open the program Law, Public Policy, and Society A.A.-T degree 26 of 43 courses could take CPL Open Natural Science A.S. degree 17 of 72 courses could take CPL Open Business Two certificates and an associate degree 15 of 31 courses could take CPL Open the pathway General Business: Confidence 60 . The state lists no course for this program, so its courses were read from the program's own catalog page alone and checked against no ",
    "picture": "02.jpg",
-   "ms": 5597,
+   "ms": 4530,
    "errors": [],
    "stopped": [],
    "tries": 2
   },
   {
-   "name": "Berkeley City 39254, MMDI020B",
-   "at": "#cpl-pathways/college/Berkeley City College/record/39254/course/MMDI020B",
+   "name": "Berkeley City 39254 (MMDI020B)",
+   "at": "#cpl-pathways/college/Berkeley City College/record/39254",
    "width": 1440,
    "ok": false,
    "settled": true,
    "missing": [
-    "MMDI020B"
+    "MMDI"
    ],
    "found": [],
    "sideways": 0,
    "words": "CPL Pathways COBI CPL Pathways Berkeley City College View as Student College Partner Resource Links Berkeley City College 66 of 90 programs have CPL to adopt. CPL counts in 14 programs. College Berkeley City College Create My College CPL Plan Download CPL Extract My College Ask Sierra Hide Ask Credentials to adopt first CompTIA Network+ CompTIA Berkeley City teaches CIS 1. 28 colleges give CPL. Request Adopt CompTIA Tech+ CompTIA Berkeley City teaches CIS 1. 8 colleges give CPL. Request Adopt Defense Language Proficiency Test (DLPT): Spanish Defense Language Institute Foreign Language Center (DLIFLC) Berkeley City teaches SPAN 001A, SPAN 001B, SPAN 002A and 3 more courses. 9 colleges give CPL. Request Adopt See all 5 See all credentials Programs with CPL to adopt Most CPL first, then most to adopt General Business A certificate and an associate degree 9 of 19 courses could take CPL Open the pathway Social Sciences A.A. degree 21 of 47 courses could take CPL Open Arts and Humanities A.A. degree 16 of 53 courses could take CPL Open Social Work and Human Services A certificate and an associate degree 15 of 19 courses could take CPL Open the pathway Associate degree: Confidence 20 . Th",
    "picture": "03.jpg",
-   "ms": 5619,
+   "ms": 4554,
    "errors": [],
    "stopped": [],
    "tries": 2
   },
   {
-   "name": "Mt. San Antonio 38942, AHIS 6",
-   "at": "#cpl-pathways/college/Mt. San Antonio College/record/38942/course/AHIS%206",
+   "name": "Mt. San Antonio 38942 (AHIS 6)",
+   "at": "#cpl-pathways/college/Mt. San Antonio College/record/38942",
    "width": 1440,
    "ok": false,
    "settled": true,
@@ -71,7 +71,7 @@
    "sideways": 0,
    "words": "CPL Pathways COBI CPL Pathways Mt. San Antonio College View as Student College Partner Resource Links Mt. San Antonio College 284 of 421 programs have CPL to adopt. CPL counts in 42 programs. College Mt. San Antonio College Create My College CPL Plan Download CPL Extract My College Ask Sierra Hide Ask Credentials to adopt first CompTIA Linux+ CompTIA Mt. San Antonio teaches CISN 31 and CISS 21. 18 colleges give CPL. Request Adopt CompTIA Tech+ CompTIA Mt. San Antonio teaches CISB 11. 8 colleges give CPL. Request Adopt CompTIA Cloud+ CompTIA Mt. San Antonio teaches CISN 71, CISN 74A and VOC CSN71. 7 colleges give CPL. Request Adopt See all 53 See all credentials Programs with CPL to adopt Most CPL first, then most to adopt Computer and Networking Technology Two noncredit programs, three certificates and an associate degree 2 of 15 courses could take another credential Open the pathway Public Health A.S.-T degree 51 of 85 courses could take CPL Open Social and Behavioral Sciences A.A. degree 49 of 95 courses could take CPL Open Confidence 20 . The program's units as read do not add up to the total the catalog prints, and no catalog wording explains the difference yet. Social Justice ",
    "picture": "04.jpg",
-   "ms": 5616,
+   "ms": 4644,
    "errors": [],
    "stopped": [],
    "tries": 2
