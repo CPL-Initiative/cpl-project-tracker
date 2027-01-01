@@ -1,0 +1,73 @@
+{
+ "_what": "Three common course titles print their dash: the function add_statewide_objectives() takes them as the state prints them, and the 3 rows it had filed under a misread one take theirs. Written by kb/_statewide_objectives.py from this receipt and kb/reference/ccn_courses.json.",
+ "migration": "kb/migrations/2027-01-01_s881_statewide_title_dashes.sql",
+ "rollback": "kb/migrations/2027-01-01_s881_statewide_title_dashes_rollback.sql",
+ "table": "public.course_outcomes (3 rows, course_title alone; kind objective, source_system ccn_template, flag statewide_template)",
+ "why": "The state's summary (COCI_Summary.xlsx, read 2026-05-20) misreads an en dash in three titles. kb/reference/ccn_courses.json keeps the state's own text, and the function copied it. COBIx named two of the three in its review of #6120, item 5.",
+ "titles": [
+  {
+   "ccn": "BIOL C1000H",
+   "title_before": "Introduction to Biology with Lab â€“ Honors",
+   "title_after": "Introduction to Biology with Lab – Honors"
+  },
+  {
+   "ccn": "MATH C2210E",
+   "title_before": "Calculus I: Early Transcendentals â€“ Embedded Support",
+   "title_after": "Calculus I: Early Transcendentals – Embedded Support"
+  },
+  {
+   "ccn": "MATH C2211E",
+   "title_before": "Calculus I: Late Transcendentals â€“ Embedded Support",
+   "title_after": "Calculus I: Late Transcendentals – Embedded Support"
+  }
+ ],
+ "read_live": {
+  "at": "2027-01-01T10:16:00Z",
+  "sql": "select id, college, course_code, course_title, flags, source_system, loaded_at from public.course_outcomes where flags @> array['statewide_template'] and strpos(course_title, 'â€') > 0",
+  "rows": 3,
+  "other_rows_with_such_a_title": 0
+ },
+ "function": {
+  "md5_of_prosrc_before": "fa1a648c3e256e6ecd47218e9a8e2148",
+  "md5_of_prosrc_after": "b8fc3cdf2f67b329e4d429de000be1a6",
+  "note": "Before is the text of 2027-01-01_s881_statewide_objectives_give_way.sql; the file stops where another one stands. Read live at 2027-01-01T10:16:00Z, before that migration ran: c969c07fdb1f82e436e5204f5148fcf4, the text of 2026-12-31_s881_statewide_objectives.sql, as it should be."
+ },
+ "rows": [
+  {
+   "id": 215380,
+   "college": "Citrus College",
+   "course_code": "BIOL C1000H",
+   "title_before": "Introduction to Biology with Lab â€“ Honors",
+   "title_after": "Introduction to Biology with Lab – Honors",
+   "loaded_at": "2026-12-31T06:27:28.388506+00:00"
+  },
+  {
+   "id": 215874,
+   "college": "MiraCosta College",
+   "course_code": "MATH C2210E",
+   "title_before": "Calculus I: Early Transcendentals â€“ Embedded Support",
+   "title_after": "Calculus I: Early Transcendentals – Embedded Support",
+   "loaded_at": "2026-12-31T06:27:28.388506+00:00"
+  },
+  {
+   "id": 215948,
+   "college": "Pasadena City College",
+   "course_code": "BIOL C1000H",
+   "title_before": "Introduction to Biology with Lab â€“ Honors",
+   "title_after": "Introduction to Biology with Lab – Honors",
+   "loaded_at": "2026-12-31T06:27:28.388506+00:00"
+  }
+ ],
+ "done_when": {
+  "sql": "select json_build_object('misread', count(*) filter (where strpos(course_title, 'â€') > 0), 'titled', count(*) filter (where id in (215380, 215874, 215948) and strpos(course_title, '–') > 0)) from public.course_outcomes where flags @> array['statewide_template']",
+  "expect": {
+   "misread": 0,
+   "titled": 3
+  }
+ },
+ "undo": "The rollback file gives the 3 rows the title they had and the function the text of 2027-01-01_s881_statewide_objectives_give_way.sql. The runner's own copy of the rows is the table course_outcomes_backup_m<version> that its receipt names.",
+ "proof": [
+  "tests/statewide_objectives_sql_proof.py, part (10), on a throwaway Postgres"
+ ],
+ "applied": null
+}

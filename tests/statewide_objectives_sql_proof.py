@@ -13,7 +13,9 @@ function kb/_statewide_objectives.py writes, and its migration, to their word, o
   (7) the nightly run stands before the unique lists' and clear of the other jobs, and a statewide row counts for no college's collection;
   (8) at each run a statewide row leaves where the college's own list stands, however its code is spaced, with a copy kept; it leaves for no
       other reason, no other row leaves, it comes back when the own list goes, and a run past a limit changes nothing;
-  (9) the migration takes away the receipt's 220 rows by id, all or none, and its undo brings back each of them and the function's first text.
+  (9) the migration takes away the receipt's 220 rows by id, all or none, and its undo brings back each of them and the function's first text;
+  (10) no title in the function is misread ("Calculus I: Early Transcendentals â€“ Embedded Support"), the migration that mends the three changes
+      nothing else of the function and the title alone of the rows it names, all or none, and its undo is exact.
 
 With no Postgres binaries, (7) and the files' match with the reference and the receipt still run and the rest prints SKIP.
 Run: python3 tests/statewide_objectives_sql_proof.py
@@ -30,6 +32,9 @@ FORWARD, ROLLBACK, SCHEDULE = (open(MIG + s, encoding="utf-8").read() for s in (
 GIVE_WAY = os.path.join(ROOT, "kb/migrations/2027-01-01_s881_statewide_objectives_give_way")
 LEAVE, COME_BACK = (open(GIVE_WAY + s, encoding="utf-8").read() for s in (".sql", "_rollback.sql"))
 RECEIPT = json.load(open(GIVE_WAY + "_receipt.json", encoding="utf-8"))
+DASHES = os.path.join(ROOT, "kb/migrations/2027-01-01_s881_statewide_title_dashes")
+TITLED, UNTITLED = (open(DASHES + s, encoding="utf-8").read() for s in (".sql", "_rollback.sql"))
+TITLES = json.load(open(DASHES + "_receipt.json", encoding="utf-8"))
 # The backup table as the migration that made it says (2026-12-01_s761_course_outcomes_flags.sql).
 _flags = open(os.path.join(ROOT, "kb/migrations/2026-12-01_s761_course_outcomes_flags.sql"), encoding="utf-8").read()
 BACKUP = _flags[_flags.index("create table if not exists public.course_outcomes_flag_backup"):_flags.index("alter table public.course_outcomes_flag_backup enable")]
@@ -44,7 +49,8 @@ def load(name, path):
 
 S, LO = load("statewide", "kb/_statewide_objectives.py"), load("lo", "kb/loaded_outranks_notes.py")
 REFERENCE = json.load(open(S.REFERENCE, encoding="utf-8"))
-TEXT = {c["ccn"]: c for c in S.templates(REFERENCE)}
+TEXT = {c["ccn"]: {**c, "title": S.title(c)} for c in S.templates(REFERENCE)}
+made = lambda sql: sql[sql.index("create or replace function"):sql.index("from public, anon, authenticated;\n")]   # the function a migration makes
 results = []
 
 
@@ -147,6 +153,7 @@ def against_postgres():
               and val("select count(*) from course_outcomes;") == "3" and val("select "
               "to_regprocedure('public.add_statewide_objectives(integer)') is null;") == "t", err)
         removal(c, runner)
+        title_dashes(c, runner)
     finally:
         c.stop()
 
@@ -284,7 +291,84 @@ def removal(c, runner):
           and val("select string_agg(id::text, ' ' order by id) from course_outcomes where id < 10;") == "1 2 3 5 6", (err, got))
 
 
+def title_dashes(c, runner):
+    """(10) The migration of the three titles, over the receipt's own rows, a statewide row with another title and a college's own misread one."""
+    c.db = "statewide_titles_proof_%d" % os.getpid()
+    if not c.createdb():
+        check("(10) a third database", False)
+        return
+    val = lambda q: c.psql(q)[1]
+    n, rows = len(TITLES["rows"]), []
+
+    def run(sql):
+        run.n += 1
+        return c.psql(runner.wrap(sql, *runner.declarations(sql)[:2], "20270102%06d" % run.n))
+    run.n = 0
+    for r in TITLES["rows"] + [{"id": 900001, "college": "Alpha College", "course_code": "BIOL C1000", "title_before": TEXT["BIOL C1000"]["title"]}]:
+        x = TEXT[r["course_code"]]
+        rows.append({"id": r["id"], "college": r["college"], "course_code": r["course_code"], "course_title": r["title_before"], "lead": x["objectives_lead"],
+                     "outcomes": x["objectives"], "shape": "list", "fingerprint": S.fingerprint(x["objectives"]), "source_url": x["template"]["url"],
+                     "source_kind": "other", "source_system": "ccn_template", "read_run": 20261231, "loaded_at": TITLES["rows"][0]["loaded_at"],
+                     "kind": "objective", "confidence": 90, "flags": ["statewide_template"]})
+    rows.append({**rows[0], "id": 900002, "college": "Beta College", "source_system": "elumen", "flags": None, "read_run": 53000000000, "source_url": "https://college.edu/2"})
+    before = S.function(REFERENCE, S.as_filed)
+    ok, _, err = c.psql(STUBS + BACKUP + before + "insert into course_outcomes overriding system value select * from jsonb_populate_recordset("
+                        "null::course_outcomes, %s::jsonb); create table before as select * from course_outcomes;" % lit(rows))
+    check("(10) the receipt's rows stand under the title they had", ok and val("select count(*) from before;") == str(n + 2), err)
+    unlike = lambda: [int(val("select count(*) from (select * from %s except select * from %s) x;" % pair)) for pair in
+                      (("before", "course_outcomes"), ("course_outcomes", "before"))]
+    other = lambda: val("select count(*) from (select to_jsonb(b) - 'course_title' from before b except select to_jsonb(o) - 'course_title' from course_outcomes o) x;")
+    stands = lambda: val("select md5(prosrc) from pg_proc where proname = 'add_statewide_objectives';")
+    then, now = (TITLES["function"]["md5_of_prosrc_" + w] for w in ("before", "after"))
+    check("(10) the function stands as the receipt says before the change", stands() == then, stands())
+    ok, _, err = run(TITLED)
+    check("(10) the file applies through the runner's safety nets, and declares its rows", ok and not runner.declarations(TITLED)[2]
+          and runner.declarations(TITLED)[0] == {("public", "course_outcomes"): n} and stands() == now, err)
+    got = json.loads(val("select json_agg(json_build_array(id, course_title) order by id) from course_outcomes;") or "[]")
+    check("(10) each of them takes the title the state prints, and nothing else of it changes", unlike() == [n, n] and other() == "0"
+          and [x for x in got if x[0] < 900000] == sorted([r["id"], r["title_after"]] for r in TITLES["rows"]), got)
+    check("(10) a college's own row keeps its title, misread or not", [x[1] for x in got if x[0] == 900002] == [rows[0]["course_title"]], got)
+    check("(10) the receipt's own question is answered as it says", json.loads(val(TITLES["done_when"]["sql"] + ";") or "{}") == TITLES["done_when"]["expect"])
+    c.psql(listed("Gamma College", "MATH C2211E", "BIOL C1000H"))
+    got = val("select add_statewide_objectives();")
+    check("(10) a row the function adds from now on has its dash", got == '{"added": 2, "removed": 0, "colleges": 1}' and val(
+        "select string_agg(course_title, ' | ' order by course_code) from course_outcomes where college = 'Gamma College';")
+        == "Introduction to Biology with Lab – Honors | Calculus I: Late Transcendentals – Embedded Support", got)
+    c.psql("delete from course_outcomes where college = 'Gamma College';")
+    ok, _, err = run(TITLED)
+    check("(10) a second run is refused, and changes nothing", not ok and "is not the function of 2027-01-01_s881_statewide_objectives_give_way.sql" in err
+          and unlike() == [n, n] and stands() == now, err)
+    ok, _, err = run(UNTITLED)
+    check("(10) the undo gives each row the title it had, and the function its text", ok and unlike() == [0, 0] and stands() == then, (err, unlike()))
+    ok, _, err = run(UNTITLED)
+    check("(10) a second undo is refused", not ok and "is not the function of 2027-01-01_s881_statewide_title_dashes.sql" in err and unlike() == [0, 0], err)
+    some = "where id = %d;" % rows[0]["id"]
+    short = "%d of %d rows carry the title on file, and 0 others" % (n - 1, n)
+    for why, change, says in (
+            ("one row took another title meanwhile", "update course_outcomes set course_title = 'Biology' " + some, short),
+            ("one id stands for another course", "update course_outcomes set course_code = 'ARTH C1299' " + some, short),
+            ("one row gave way to the college's own list", "delete from course_outcomes " + some, short),
+            ("the night added one more row under a misread title", "insert into course_outcomes overriding system value select (jsonb_populate_record(b, "
+             "'{\"id\": 900003, \"college\": \"Delta College\"}')).* from before b " + some, "%d of %d rows carry the title on file, and 1 others" % (n, n)),
+            ("the function is an older one", made(FORWARD) + "from public;", "is not the function of 2027-01-01_s881_statewide_objectives_give_way.sql")):
+        ok, _, err = c.psql(change)
+        was, text = unlike(), stands()
+        done, _, said = run(TITLED)
+        check("(10) where %s, no title changes and the function keeps its text" % why, ok and not done and says in said and unlike() == was and stands() == text,
+              err or said)
+        c.psql("delete from course_outcomes; insert into course_outcomes overriding system value select * from before;" + before)
+
+
 def main():
+    then, now = made(LEAVE).splitlines(), made(TITLED).splitlines()
+    changed = [(a, b) for a, b in zip(then, now) if a != b]
+    said = lambda t: '"title": %s,' % json.dumps(t, ensure_ascii=False)
+    check("(10) no title in the function is misread, and the titles of the receipt's three are all that differs from the text before",
+          all(S._repair.fix_moji(x["title"]) == x["title"] for x in TEXT.values()) and not re.search("[âÃÂ]", "".join(x["title"] for x in TEXT.values()))
+          and len(now) == len(then) and len(changed) == len(TITLES["titles"]) == 3 and made(UNTITLED) == made(LEAVE)
+          and [b.replace(said(x["title_after"]), said(x["title_before"])) for (_, b), x in zip(changed, TITLES["titles"])] == [a for a, _ in changed], changed[:1])
+    check("(10) the migration of the titles and its undo are what the builder writes from the reference and their receipt",
+          (S.dashes(REFERENCE, TITLES), S.dashes_undo(REFERENCE, TITLES)) == (TITLED, UNTITLED))
     check("the committed migration and its undo are what the builder writes from the reference and the receipt",
           (S.migration(REFERENCE, RECEIPT), S.undo(RECEIPT)) == (LEAVE, COME_BACK))
     check("the undo gives the function the text of the migration that made it", COME_BACK.endswith(FORWARD[FORWARD.index("create or replace function"):]))

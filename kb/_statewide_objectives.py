@@ -25,7 +25,11 @@ that day, each by its id from the receipt. Their copies are the runner's own (sc
 cannot back up course_outcomes_flag_backup, a backup itself, so the file does not write there). The undo carries the rows and brings each back
 with its id, and gives the function its first text again.
 
-Run: python3 kb/_statewide_objectives.py           write the migration and its undo from the reference file and the receipt
+The reference file keeps the state's own text, and the state's summary misreads a dash in three titles ("Calculus I: Early Transcendentals â€“
+Embedded Support"). The function reads each title through kb/_text_repair.py, so a page prints the dash. The migration
+2027-01-01_s881_statewide_title_dashes.sql gives the function that text and the rows it had filed under such a title theirs.
+
+Run: python3 kb/_statewide_objectives.py           write both migrations and their undos from the reference file and the receipts
      python3 kb/_statewide_objectives.py --check   exit 1 when the committed files do not match them
 """
 import argparse
@@ -40,9 +44,14 @@ REFERENCE = os.path.join(HERE, "reference", "ccn_courses.json")
 FIRST = os.path.join(HERE, "migrations", "2026-12-31_s881_statewide_objectives.sql")      # the function as it first stood
 STEM = os.path.join(HERE, "migrations", "2027-01-01_s881_statewide_objectives_give_way")
 OUT, UNDO, RECEIPT = STEM + ".sql", STEM + "_rollback.sql", STEM + "_receipt.json"
+DASHES = os.path.join(HERE, "migrations", "2027-01-01_s881_statewide_title_dashes")
+DASHES_OUT, DASHES_UNDO, DASHES_RECEIPT = DASHES + ".sql", DASHES + "_rollback.sql", DASHES + "_receipt.json"
 _spec = importlib.util.spec_from_file_location("loaded_outranks_notes", os.path.join(HERE, "loaded_outranks_notes.py"))
 _notes = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(_notes)
+_spec = importlib.util.spec_from_file_location("_text_repair", os.path.join(HERE, "_text_repair.py"))
+_repair = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(_repair)
 READ_RUN = 20261231
 MOST = 1100        # the most rows one run may add: 898 on the first, a handful a night after it
 MOST_REMOVED = 400      # the most statewide rows one run may take away: 220 on the first
@@ -195,6 +204,57 @@ from guard g;
 
 """
 
+DASHES_HEAD = """-- Three common course titles print their dash, in the function and on the @N@ rows it filed under them (S881, 2027-01-01).
+-- Written by kb/_statewide_objectives.py from kb/reference/ccn_courses.json and the receipt; the reasons are in that file's head.
+-- declared-rows: public.course_outcomes @N@
+-- The state's summary misreads a dash in three titles: @NAMED@.
+-- 1. add_statewide_objectives() takes its text again. Those three titles are all that differs from
+--    2027-01-01_s881_statewide_objectives_give_way.sql, and the file stops where the function that stands is not that one.
+-- 2. The @N@ rows it filed under such a title take the right one, by id. Each must still be that row under that title, and no other statewide
+--    row may carry a misread title: all @N@ or nothing. No other column changes, and no row of a college.
+-- Privacy (Rule 10 a3): published course titles; no student or staff detail. The function stays closed to visitors.
+-- RECEIPT: kb/migrations/2027-01-01_s881_statewide_title_dashes_receipt.json
+-- ROLLBACK: kb/migrations/2027-01-01_s881_statewide_title_dashes_rollback.sql
+
+"""
+DASHES_UNDO_HEAD = """-- Undo of 2027-01-01_s881_statewide_title_dashes.sql (S881): the @N@ rows take the title they had, and the function the text of
+-- 2027-01-01_s881_statewide_objectives_give_way.sql. All @N@ rows or nothing.
+-- declared-rows: public.course_outcomes @N@
+-- RECEIPT: kb/migrations/2027-01-01_s881_statewide_title_dashes_receipt.json
+
+"""
+STANDS = """do $guard$
+begin
+  if (select md5(f.prosrc) from pg_catalog.pg_proc f where f.oid = to_regprocedure('public.add_statewide_objectives(integer)'))
+     is distinct from '@STANDING@' then
+    raise exception 'add_statewide_objectives is not the function of @FROM@; nothing was changed';
+  end if;
+end
+$guard$;
+
+"""
+RETITLE = """
+with want as (   -- each row, the title it carries and the one it takes
+  select * from jsonb_to_recordset($j$[
+@ROWS@
+]$j$::jsonb) as x(id bigint, college text, course_code text, has text, takes text)
+), same as (
+  select s.id from want w join public.course_outcomes s on s.id = w.id and s.college = w.college and s.course_code = w.course_code and s.course_title = w.has
+  where s.kind = 'objective' and @STATEWIDE@
+), guard as (
+  select (select count(*) from same) as n, @OTHERS@ as others
+), titled as (
+  update public.course_outcomes s set course_title = w.takes from want w, guard g where g.n = @N@ and g.others = 0 and s.id = w.id returning 1
+)
+select case when g.n = @N@ and g.others = 0 then jsonb_build_object('titled', (select count(*) from titled))
+            else ('refused by the guard: ' || g.n || ' of @N@ rows carry the title on file, and ' || g.others || ' others a misread one')::int::text::jsonb
+       end as result
+from guard g;
+"""
+OTHERS = ("(select count(*) from public.course_outcomes s where s.kind = 'objective' and @STATEWIDE@ and strpos(s.course_title, 'â€') > 0\n"
+          "    and s.id not in (select id from want))")
+
+
 def fill(text, **more):
     """The text with its @WORDS@ in place."""
     said = {"MOST": MOST, "MOST_REMOVED": MOST_REMOVED, "READ_RUN": READ_RUN, "FLAG": FLAG, "CODE": CODE, "PARTS": PARTS, "OWN": OWN,
@@ -216,12 +276,22 @@ def templates(reference):
     return sorted((c for c in both if c.get("objectives")), key=lambda c: c["ccn"])
 
 
-def function(reference):
+def title(course):
+    """A template's title as the state prints it: the reference keeps the text of the state's summary, which misreads a dash."""
+    return _repair.fix_moji(course["title"])
+
+
+def function(reference, titles=title):
     """The function's whole text."""
-    rows = [json.dumps({"ccn": c["ccn"], "title": c["title"], "lead": c["objectives_lead"], "objectives": c["objectives"],
+    rows = [json.dumps({"ccn": c["ccn"], "title": titles(c), "lead": c["objectives_lead"], "objectives": c["objectives"],
                         "fingerprint": fingerprint(c["objectives"]), "url": c["template"]["url"]}, ensure_ascii=False) for c in templates(reference)]
     assert not any("$t$" in r or "$fn$" in r for r in rows)
     return fill(FUNCTION) + ",\n".join(rows) + fill(TAIL)
+
+
+def body_md5(text):
+    """md5(prosrc) of the function a text makes."""
+    return hashlib.md5(text.split("$fn$")[1].encode()).hexdigest()
 
 
 def first_function():
@@ -241,8 +311,8 @@ def count(receipt):
 
 
 def migration(reference, receipt):
-    """The function with its two steps, then the removal of the receipt's rows."""
-    return fill(HEAD, N=count(receipt)) + function(reference) + fill(REMOVAL, N=count(receipt), WANT=lines(receipt["removed"]))
+    """The function with its two steps, its titles as the reference has them, then the removal of the receipt's rows."""
+    return fill(HEAD, N=count(receipt)) + function(reference, as_filed) + fill(REMOVAL, N=count(receipt), WANT=lines(receipt["removed"]))
 
 
 def undo(receipt):
@@ -250,6 +320,33 @@ def undo(receipt):
     said = {code: {**image, "loaded_at": receipt["loaded_at"]} for code, image in receipt["images"].items() if not code.startswith("_")}
     assert "$j$" not in json.dumps(said, ensure_ascii=False)
     return fill(UNDO_HEAD, N=count(receipt), WANT=lines(receipt["removed"]), IMAGES=lines(said)) + first_function()
+
+
+def retitle(receipt, has, takes, others):
+    """The update of the receipt's rows from one title to the other, all or none."""
+    rows = [json.dumps({"id": r["id"], "college": r["college"], "course_code": r["course_code"], "has": r[has], "takes": r[takes]}, ensure_ascii=False)
+            for r in receipt["rows"]]
+    assert not any("$j$" in r for r in rows)
+    return fill(fill(RETITLE, N=len(rows), ROWS=",\n".join(rows), OTHERS=others))
+
+
+def as_filed(course):
+    """A template's title as the reference has it: the function of 2027-01-01_s881_statewide_objectives_give_way.sql printed that."""
+    return course["title"]
+
+
+def dashes(reference, receipt):
+    """The function with each title as the state prints it, then the rows filed under a misread one."""
+    stands = fill(STANDS, STANDING=body_md5(function(reference, as_filed)), FROM=os.path.basename(OUT))
+    named = ", ".join('"%s" (%s)' % (c["title"], c["ccn"]) for c in templates(reference) if title(c) != c["title"])
+    return fill(DASHES_HEAD, N=len(receipt["rows"]), NAMED=named) + stands + function(reference) + retitle(receipt, "title_before", "title_after", OTHERS)
+
+
+def dashes_undo(reference, receipt):
+    """The rows under the title they had, then the function as the migration before made it."""
+    stands = fill(STANDS, STANDING=body_md5(function(reference)), FROM=os.path.basename(DASHES_OUT))
+    return fill(DASHES_UNDO_HEAD, N=len(receipt["rows"])) + stands + retitle(receipt, "title_after", "title_before", "0").lstrip("\n") + "\n" + function(
+        reference, as_filed)
 
 
 def main():
@@ -260,15 +357,17 @@ def main():
         reference = json.load(f)
     with open(RECEIPT, encoding="utf-8") as f:
         receipt = json.load(f)
-    files = {OUT: migration(reference, receipt), UNDO: undo(receipt)}
+    with open(DASHES_RECEIPT, encoding="utf-8") as f:
+        titled = json.load(f)
+    files = {OUT: migration(reference, receipt), UNDO: undo(receipt), DASHES_OUT: dashes(reference, titled), DASHES_UNDO: dashes_undo(reference, titled)}
     if a.check:
         unlike = []
         for path, said in files.items():
             with open(path, encoding="utf-8") as f:
                 if f.read() != said:
                     unlike.append(os.path.basename(path))
-        print("these differ from what the templates and the receipt say: " + ", ".join(unlike) if unlike
-              else "the migration and its undo match the templates and the receipt on file")
+        print("these differ from what the templates and the receipts say: " + ", ".join(unlike) if unlike
+              else "both migrations and their undos match the templates and the receipts on file")
         return 1 if unlike else 0
     for path, said in files.items():
         with open(path, "w", encoding="utf-8") as f:
