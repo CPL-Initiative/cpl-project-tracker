@@ -3310,11 +3310,7 @@
       + '<p class="cb-fundlinks"><a class="cb-act" id="cb-fundpage" target="_blank" rel="noopener" href="'
       + esc(fundingPageUrl(state.college)) + '">' + (oneView ? "Open My CPL Funding" : "Open this college&#39;s funding row")
       + "</a>"
-      + (window.CPL_TABS && typeof window.CPL_TABS.navigate === "function"
-          ? ' <button type="button" class="cb-act" id="cb-reportsgo">Open your expenditure reports</button>' : "")
-      + "</p>"
-      + '<p class="cb-note">The college&#39;s expenditure reports are on Implementation Funding too, for the people MAP '
-      + "lists as its CPL coordinator or primary CPL contact.</p>");
+      + "</p>");
 
     // ── Where you stand ───────────────────────────────────────────────────
     // Every figure carries its denominator. Nothing here can reach 100% and
@@ -4112,12 +4108,6 @@
     if (rep) rep.onclick = function () { buildBriefingReport(root); };
     var wbk = root.querySelector("#cb-workbook");
     if (wbk) wbk.onclick = function () { buildOpportunityExtract(wbk); };
-    var rgo = root.querySelector("#cb-reportsgo");
-    if (rgo) rgo.onclick = function () {
-      window.CPL_FUNDING_REPORTS_INTENT = { focus: true };
-      var T = window.CPL_TABS;
-      if (T && typeof T.navigate === "function") T.navigate("implementation-funding");
-    };
     var pth = root.querySelector("#cb-pathways");
     if (pth) pth.onclick = function () { openPathways(); };
     // The roster's spelling, which the funding module keys on (MAP says
