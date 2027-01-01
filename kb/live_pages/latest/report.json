@@ -1,31 +1,67 @@
 {
- "read_at": "2027-01-01T04:33Z",
+ "read_at": "2027-01-01T04:36Z",
  "site": "https://cpl-initiative.github.io/cpl-project-tracker/",
- "pages": 5,
- "failing": 5,
+ "pages": 4,
+ "failing": 4,
  "rows": [
   {
-   "name": "Riverside City, HIS 2 with HIST 2's outline",
-   "at": "#cpl-pathways/college/Riverside City College/record/18111/course/HIS%202",
+   "name": "Mt. San Antonio, AHIS 6 with ARTH 6's outline",
+   "at": "#cpl-pathways/college/Mt. San Antonio College/record/38942/course/AHIS%206",
    "width": 1440,
    "ok": false,
    "settled": true,
    "missing": [
-    "for HIST 2"
+    "for ARTH 6"
    ],
    "found": [],
    "sideways": 0,
-   "words": "CPL Pathways COBI CPL Pathways Riverside City College Humanities, Philosophy & Arts View as Student College Partner Resource Links Humanities, Philosophy & Arts Riverside City College, an associate degree. Ask Sierra Hide Ask Associate degree A.A. Humanities, Philosophy & Arts, 18 units in the major Up to 18 units of credit Career Administration and 4 more careers Associate degree in Humanities, Philosophy & Arts Credit for prior learning can earn up to 18 of its 18 units in the major. Certifications Adopt DLPT, Spanish Adobe Certified Professional, Visual Design See all 2 Included Disciplines and Courses, choose 18 units ASL 1 CVC 4 units American Sign Language 1 ASL 2 CVC 4 units American Sign Language 2 ASL 3 CVC 4 units American Sign Language 3 ASL 4 CVC 4 units American Sign Language 4 ASL 5 CVC 4 units American Sign Language for Interpreters ASL 10 CVC 3 units Introduction to Sign Language Interpreting ASL 11 4.5 units American Sign Language Interpreting I ASL 12 4.5 units American Sign Language Interpreting II ASL 13 4.5 units American Sign Language Interpreting III ASL 14 2 units American Sign Language Interpreting IV/Practicum ASL 20 CVC 3 units Ethical and Professional St",
+   "words": "CPL Pathways COBI CPL Pathways Mt. San Antonio College View as Student College Partner Resource Links Mt. San Antonio College 284 of 421 programs have CPL to adopt. CPL counts in 42 programs. College Mt. San Antonio College Create My College CPL Plan Download CPL Extract My College Ask Sierra Hide Ask Credentials to adopt first CompTIA Linux+ CompTIA Mt. San Antonio teaches CISN 31 and CISS 21. 18 colleges give CPL. Request Adopt CompTIA Tech+ CompTIA Mt. San Antonio teaches CISB 11. 8 colleges give CPL. Request Adopt CompTIA Cloud+ CompTIA Mt. San Antonio teaches CISN 71, CISN 74A and VOC CSN71. 7 colleges give CPL. Request Adopt See all 53 See all credentials Programs with CPL to adopt Most CPL first, then most to adopt Computer and Networking Technology Two noncredit programs, three certificates and an associate degree 2 of 15 courses could take another credential Open the pathway Public Health A.S.-T degree 51 of 85 courses could take CPL Open Social and Behavioral Sciences A.A. degree 49 of 95 courses could take CPL Open Confidence 20 . The program's units as read do not add up to the total the catalog prints, and no catalog wording explains the difference yet. Social Justice ",
    "picture": "01.jpg",
-   "ms": 4704,
+   "ms": 5248,
    "errors": [],
    "stopped": [],
    "tries": 2
   },
   {
-   "name": "Riverside City, ECO 7 with ECON C2002's outline, phone",
-   "at": "#cpl-pathways/college/Riverside City College/record/18108/course/ECO%207",
+   "name": "Fresno City, PSYC 12 with PSY 12's outline, phone",
+   "at": "#cpl-pathways/college/Fresno City College/record/19662/course/PSYC%2012",
    "width": 390,
+   "ok": false,
+   "settled": true,
+   "missing": [
+    "for PSY 12"
+   ],
+   "found": [],
+   "sideways": 0,
+   "words": "CPL Pathways COBI CPL Pathways Fresno City College View as Student College Partner Resource Links Fresno City College 198 of 241 programs have CPL to adopt. CPL counts in 102 programs. College Fresno City College Create My College CPL Plan Download CPL Extract My College Ask Sierra Hide Ask Credentials to adopt first CompTIA Network+ CompTIA Fresno City teaches CIT 45, CIT 50, CIT 58C and 2 more courses. 28 colleges give CPL. Request Adopt ASE A1: Engine Repair National Institute for Automotive Service Excellence (ASE) Fresno City teaches ATGM 53 and AUTOT 53. 27 colleges give CPL. Request Adopt CompTIA A+ CompTIA Fresno City teaches CIT 48B. 27 colleges give CPL. Request Adopt See all 52 See all credentials Programs with CPL to adopt Most CPL first, then most to adopt Liberal Arts: Foreign Languages A.A. degree 9 of 28 courses could take another credential Open the program Social Work and Human Services A.A.-T degree 21 of 31 courses could take CPL Open Liberal Arts Emphasis in Social Sciences A.A. degree 19 of 56 courses could take CPL Open Kinesiology A.A.-T degree 18 of 41 courses could take CPL Open Correctional Science Option A.S. degree 17 of 44 courses could take CPL Open S",
+   "picture": "02.jpg",
+   "ms": 5165,
+   "errors": [],
+   "stopped": [],
+   "tries": 2
+  },
+  {
+   "name": "Contra Costa, SOCIO 250 with SOCI 250's outline",
+   "at": "#cpl-pathways/college/Contra Costa College/record/38492/course/SOCIO%20250",
+   "width": 1440,
+   "ok": false,
+   "settled": true,
+   "missing": [
+    "for SOCI 250"
+   ],
+   "found": [],
+   "sideways": 0,
+   "words": "CPL Pathways COBI CPL Pathways Contra Costa College View as Student College Partner Resource Links Contra Costa College 102 of 120 programs have CPL to adopt. CPL counts in 12 programs. College Contra Costa College Create My College CPL Plan Download CPL Extract My College Ask Sierra Hide Ask Credentials to adopt first CompTIA Network+ CompTIA Contra Costa teaches CCT 155 and CCT 274. 28 colleges give CPL. Request Adopt POST Basic Academy California Commission on Peace Officer Standards and Training (POST) Contra Costa teaches ADJUS 120, ADJUS 121, ADJUS 122 and 7 more courses. 37 colleges give CPL. Request Adopt Basic Military Training American Council on Education (ACE) Contra Costa teaches HED 133, KINES 190, KINES 199 and 2 more courses. 23 colleges give CPL. Request Adopt See all 21 See all credentials Programs with CPL to adopt Most CPL first, then most to adopt Automotive Service Technician Three certificates and an associate degree 6 of 9 courses could take another credential Open the pathway Liberal Arts: Arts & Humanities A certificate and an associate degree 42 of 162 courses could take CPL Open the pathway Associate degree: Confidence 20 . The program's units as read do",
+   "picture": "03.jpg",
+   "ms": 5243,
+   "errors": [],
+   "stopped": [],
+   "tries": 2
+  },
+  {
+   "name": "Mt. San Jacinto, ECON 201 with ECON C2002's outline",
+   "at": "#cpl-pathways/college/Mt. San Jacinto College/record/39068/course/ECON%20201",
+   "width": 1440,
    "ok": false,
    "settled": true,
    "missing": [
@@ -33,63 +69,9 @@
    ],
    "found": [],
    "sideways": 0,
-   "words": "CPL Pathways COBI CPL Pathways Riverside City College Administration & Information Systems View as Student College Partner Resource Links Administration & Information Systems Riverside City College, an associate degree. Ask Sierra Hide Ask Associate degree A.A. Administration & Information Systems, 18 units in the major Up to 18 units of credit Career Administrative support positions Associate degree in Administration & Information Systems Credit for prior learning can earn up to 18 of its 18 units in the major. Certifications McDonald's General Manager Business Leader Capstone C++ Certified Associate Programmer Adopt CompTIA Tech+ See all 6 Required courses, choose 9 units ACC 1A CVC 3 units Principles of Accounting I Adopt BUS 10 3 units Introduction to Business, or BUS 10H Adopt BUS 18A 3 units Business Law I Adopt CAT 3 3 units Computer Applications for Business CPL CIS 1A 3 units Introduction to Computer Information Systems CPL Adopt CompTIA Tech+ CIS 3 3 units Computer Applications for Business CPL Adopt ECON C2001 3 units Principles of Microeconomics, or ECON C2001H Adopt ECON C2002 3 units Principles of Macroeconomics, or ECON C2002H Adopt POLS 8 3 units Introduction To Pub",
-   "picture": "02.jpg",
-   "ms": 4374,
-   "errors": [],
-   "stopped": [],
-   "tries": 2
-  },
-  {
-   "name": "Palomar, AP AC 701 with AC 701's outline",
-   "at": "#cpl-pathways/college/Palomar College/record/10883/course/AP%20AC%20701",
-   "width": 1440,
-   "ok": false,
-   "settled": true,
-   "missing": [
-    "for AC 701"
-   ],
-   "found": [],
-   "sideways": 0,
-   "words": "CPL Pathways COBI CPL Pathways Palomar College Apprenticeship-Drywall/Lather View as Student College Partner Resource Links Apprenticeship-Drywall/Lather Palomar College, a certificate that carries into an associate degree. Ask Sierra Hide Ask Certificate of achievement 21 to 24.5 units 46 courses Associate degree A.S. Apprenticeship-Drywall/Lather, 21 to 24.5 units in the major Every certificate course carries in Career Drywall/lather journey worker Associate degree in Apprenticeship-Drywall/Lather 21 to 24.5 units in the major. No course here has CPL yet. Units differ. The blocks add to 21.5–28.5 units; the catalog prints 21–24.5 units. Certifications Adopt Basic Lathing Carpenters Apprenticeship, Drywall and Lather Carpenters Apprenticeship, Drywall Finisher Carpenters Apprenticeship, Millwright Drywall and Acoustical Ceilings Carpenters Apprenticeship, Acoustical Installer See all 32 Program requirements, 17.5 units AP WE 712 4 units DRYWALL/ACOUSTICAL WORK EXPERIENCE AP DL 701 1.5 units ORIENTATION, or AP AC 701, AP PL 701 Adopt Carpenters Apprenticeship, Drywall Finisher Carpenters Apprenticeship, Drywall and Lather and 3 more AP DL 702 1.5 units SAFETY AND HEALTH CERTIFICATI",
-   "picture": "03.jpg",
-   "ms": 4524,
-   "errors": [],
-   "stopped": [],
-   "tries": 2
-  },
-  {
-   "name": "West Valley, KINS 7.1 with KINS7.10's outline",
-   "at": "#cpl-pathways/college/West Valley College/record/06252/course/KINS%207.1",
-   "width": 1440,
-   "ok": false,
-   "settled": true,
-   "missing": [
-    "for KINS7.10"
-   ],
-   "found": [],
-   "sideways": 0,
-   "words": "CPL Pathways COBI CPL Pathways West Valley College Kinesiology View as Student College Partner Resource Links Kinesiology West Valley College, an associate degree. Ask Sierra Hide Ask Associate degree A.A. Kinesiology, 30 units in the major Career Physical Therapist Assistant and 13 more careers Associate degree in Kinesiology 30 units in the major. No course here has CPL yet. Certifications Adopt CSCS Introduction to Chemistry Self Defense Request AFPA Senior Nutrition Specialist ISSA Senior Fitness ISSA Certified Nutritionist See all 94 Major core requirements BIOL047 CVC 5 units Human Anatomy Adopt BIOL048 CVC 5 units Human Physiology Adopt KINT030 3 units Introduction to Kinesiology Adopt KINT031 CVC 3 units Psychological Foundations of Sport KINT032 3 units Introduction to Coaching Sport NUTR015 CVC 3 units Human Nutrition Major Core Requirements: Select one CHEM002 CVC 4 units Introductory Chemistry Adopt Introduction to Chemistry CHEM030A CVC 4 units Fundamentals of Chemistry Adopt Introduction to Chemistry CHEM060 4 units Survey of General, Organic, and Biochemistry Major Electives: Kinesiology Activity, choose 4 units KINS2.02 1 unit Lifeguard Training KINS2.04 1 unit Swim",
+   "words": "CPL Pathways COBI CPL Pathways Mt. San Jacinto College View as Student College Partner Resource Links Mt. San Jacinto College 110 of 126 programs have CPL to adopt. CPL counts in 59 programs. College Mt. San Jacinto College Create My College CPL Plan Download CPL Extract My College Ask Sierra Hide Ask Credentials to adopt first ASE A1: Engine Repair National Institute for Automotive Service Excellence (ASE) Mt. San Jacinto teaches AUME 700 and AUME 790. 27 colleges give CPL. Request Adopt CompTIA A+ CompTIA Mt. San Jacinto teaches CSIS 580. 27 colleges give CPL. Request Adopt ASE A2: Automatic Transmission/Transaxle National Institute for Automotive Service Excellence (ASE) Mt. San Jacinto teaches AUME 760 and AUME 761. 25 colleges give CPL. Request Adopt See all 32 See all credentials Programs with CPL to adopt Most CPL first, then most to adopt Social/Behavioral Science A.A. degree 27 of 90 courses could take CPL Open the program Liberal Arts: Social & Behavioral Sciences A.A. degree 39 of 116 courses could take CPL Open Law, Public Policy, and Society A.A.-T degree 35 of 64 courses could take CPL Open Liberal Arts: Mathematics & Science A.A. degree 34 of 72 courses could take CP",
    "picture": "04.jpg",
-   "ms": 4561,
-   "errors": [],
-   "stopped": [],
-   "tries": 2
-  },
-  {
-   "name": "De Anza, F TV 070A with F/TVD070A's outline",
-   "at": "#cpl-pathways/college/De Anza College/record/41327/course/F%20TV%20070A",
-   "width": 1440,
-   "ok": false,
-   "settled": true,
-   "missing": [
-    "for F/TVD070A"
-   ],
-   "found": [],
-   "sideways": 0,
-   "words": "CPL Pathways COBI CPL Pathways De Anza College Film/TV: Animation View as Student College Partner Resource Links Film/TV: Animation De Anza College, a certificate that carries into an associate degree. Ask Sierra Hide Ask Certificate of achievement 25 units 8 courses to choose from Associate degree 90 units A.A., Film/TV: Animation, 48 to 49 units in the major Every certificate course carries in Career 2D and 3D animators and 5 more careers Certificate of achievement 25 units. No course here has CPL yet. Required core, 21 units F/TV 17G 4 units F/TV 17H 4 units F/TV 66A 3 units F/TV 67A 4 units F/TV 68A 3 units F/TV 70A 3 units List A, choose 4 units F/TV 6A 4 units F/TV 72G 4 units From the 2026–2027 catalog (opens in a new tab) , control number 41327. Confidence 100 of 100. Confirm your plan with a counselor. Programs sharing courses (1) Program learning outcomes (3) Credentials to adopt None match a course here yet. The record None of the 8 courses have CPL in MAP. Catalog check CPL coordinator Ask Sierra Print or save Catalog check Confidence 100 Measure Finding Score Courses All 8 the state lists 100 Units Match the printed total 100 Catalog page The page read 100 Catalog year",
-   "picture": "05.jpg",
-   "ms": 4068,
+   "ms": 5107,
    "errors": [],
    "stopped": [],
    "tries": 2
