@@ -1,0 +1,453 @@
+{
+ "_about": "Santa Ana College: 23 courses on Active programs that hold neither SLOs nor objectives and stand on the college's own public list. 22 are high school courses whose outline was read on November 18 and filed for Santiago Canyon College alone, whose records name them too; CTZN 020 was never asked for (S881).",
+ "url": "https://sac.curriqunet.com/",
+ "client": null,
+ "report_title": "outline",
+ "report_ids": null,
+ "status_keep": "Active",
+ "decimal_codes": true,
+ "source": [
+  "index_44253588454.json"
+ ],
+ "index": {
+  "CTZN 020": [
+   {
+    "course_id": 11456,
+    "title": "Citizenship",
+    "proposal_type": "Revised Course Proposal",
+    "reports": [
+     "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11456?entityType=Course&reportId=267"
+    ]
+   }
+  ],
+  "HSART 828": [
+   {
+    "course_id": 12060,
+    "title": "Understanding America Through Art",
+    "proposal_type": "Revised Course Proposal",
+    "reports": [
+     "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12060?entityType=Course&reportId=267"
+    ]
+   }
+  ],
+  "HSART 837": [
+   {
+    "course_id": 12058,
+    "title": "The Film As Art",
+    "proposal_type": "Revised Course Proposal",
+    "reports": [
+     "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12058?entityType=Course&reportId=267"
+    ]
+   }
+  ],
+  "HSENG 065": [
+   {
+    "course_id": 10560,
+    "title": "English Fundamentals 1",
+    "proposal_type": "Revised Course Proposal",
+    "reports": [
+     "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10560?entityType=Course&reportId=267"
+    ]
+   }
+  ],
+  "HSENG 066": [
+   {
+    "course_id": 10607,
+    "title": "English Fundamentals 2",
+    "proposal_type": "Revised Course Proposal",
+    "reports": [
+     "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10607?entityType=Course&reportId=267"
+    ]
+   }
+  ],
+  "HSENG 067": [
+   {
+    "course_id": 10608,
+    "title": "English Fundamentals 3",
+    "proposal_type": "Revised Course Proposal",
+    "reports": [
+     "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10608?entityType=Course&reportId=267"
+    ]
+   }
+  ],
+  "HSENG 068": [
+   {
+    "course_id": 10609,
+    "title": "English Fundamentals 4",
+    "proposal_type": "Revised Course Proposal",
+    "reports": [
+     "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10609?entityType=Course&reportId=267"
+    ]
+   }
+  ],
+  "HSMTH 154": [
+   {
+    "course_id": 12252,
+    "title": "Pre-Algebra A",
+    "proposal_type": "Revised Course Proposal",
+    "reports": [
+     "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12252?entityType=Course&reportId=267"
+    ]
+   }
+  ],
+  "HSMTH 155": [
+   {
+    "course_id": 12254,
+    "title": "Pre-Algebra B",
+    "proposal_type": "Revised Course Proposal",
+    "reports": [
+     "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12254?entityType=Course&reportId=267"
+    ]
+   }
+  ],
+  "HSMTH 163": [
+   {
+    "course_id": 12583,
+    "title": "Algebra 1A",
+    "proposal_type": "Revised Course Proposal",
+    "reports": [
+     "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12583?entityType=Course&reportId=267"
+    ]
+   }
+  ],
+  "HSMTH 164": [
+   {
+    "course_id": 12584,
+    "title": "Algebra 1B",
+    "proposal_type": "Revised Course Proposal",
+    "reports": [
+     "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12584?entityType=Course&reportId=267"
+    ]
+   }
+  ],
+  "HSMTH 165": [
+   {
+    "course_id": 12256,
+    "title": "Algebra 2A",
+    "proposal_type": "Revised Course Proposal",
+    "reports": [
+     "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12256?entityType=Course&reportId=267"
+    ]
+   }
+  ],
+  "HSMTH 166": [
+   {
+    "course_id": 12585,
+    "title": "Algebra 2B",
+    "proposal_type": "Revised Course Proposal",
+    "reports": [
+     "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12585?entityType=Course&reportId=267"
+    ]
+   }
+  ],
+  "HSMTH 167": [
+   {
+    "course_id": 12586,
+    "title": "Geometry A",
+    "proposal_type": "Revised Course Proposal",
+    "reports": [
+     "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12586?entityType=Course&reportId=267"
+    ]
+   }
+  ],
+  "HSMTH 168": [
+   {
+    "course_id": 12590,
+    "title": "Geometry B",
+    "proposal_type": "Revised Course Proposal",
+    "reports": [
+     "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12590?entityType=Course&reportId=267"
+    ]
+   }
+  ],
+  "HSSCI 190": [
+   {
+    "course_id": 11777,
+    "title": "Physical Science 1",
+    "proposal_type": "Revised Course Proposal",
+    "reports": [
+     "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11777?entityType=Course&reportId=267"
+    ]
+   }
+  ],
+  "HSSCI 191": [
+   {
+    "course_id": 11778,
+    "title": "Physical Science 2",
+    "proposal_type": "Revised Course Proposal",
+    "reports": [
+     "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11778?entityType=Course&reportId=267"
+    ]
+   }
+  ],
+  "HSSCI 192": [
+   {
+    "course_id": 11419,
+    "title": "Basic Science 1",
+    "proposal_type": "Revised Course Proposal",
+    "reports": [
+     "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11419?entityType=Course&reportId=267"
+    ]
+   }
+  ],
+  "HSSCI 196": [
+   {
+    "course_id": 11468,
+    "title": "Health Science",
+    "proposal_type": "Revised Course Proposal",
+    "reports": [
+     "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11468?entityType=Course&reportId=267"
+    ]
+   }
+  ],
+  "HSSOC 215": [
+   {
+    "course_id": 14390,
+    "title": "Introduction to Economics",
+    "proposal_type": "Correspondence Education Revision Only",
+    "reports": [
+     "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/14390?entityType=Course&reportId=267"
+    ]
+   }
+  ],
+  "HSSOC 218": [
+   {
+    "course_id": 14387,
+    "title": "U.S. History 1: Colonization to Industrialization",
+    "proposal_type": "Correspondence Education Revision Only",
+    "reports": [
+     "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/14387?entityType=Course&reportId=267"
+    ]
+   }
+  ],
+  "HSSOC 219": [
+   {
+    "course_id": 11904,
+    "title": "U.S. History 2: Shaping of Modern America",
+    "proposal_type": "Revised Course Proposal",
+    "reports": [
+     "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11904?entityType=Course&reportId=267"
+    ]
+   }
+  ],
+  "HSSOC 222": [
+   {
+    "course_id": 14443,
+    "title": "Government 1: U.S. Federal Government and Politics",
+    "proposal_type": "Correspondence Education Revision Only",
+    "reports": [
+     "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/14443?entityType=Course&reportId=267"
+    ]
+   }
+  ]
+ },
+ "courses": [
+  {
+   "code": "CTZN 020",
+   "title": "Citizenship",
+   "course_id": 11456,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11456?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ]
+  },
+  {
+   "code": "HSART 828",
+   "title": "Understanding America Through Art",
+   "course_id": 12060,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12060?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ]
+  },
+  {
+   "code": "HSART 837",
+   "title": "The Film As Art",
+   "course_id": 12058,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12058?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ]
+  },
+  {
+   "code": "HSENG 065",
+   "title": "English Fundamentals 1",
+   "course_id": 10560,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10560?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ]
+  },
+  {
+   "code": "HSENG 066",
+   "title": "English Fundamentals 2",
+   "course_id": 10607,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10607?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ]
+  },
+  {
+   "code": "HSENG 067",
+   "title": "English Fundamentals 3",
+   "course_id": 10608,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10608?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ]
+  },
+  {
+   "code": "HSENG 068",
+   "title": "English Fundamentals 4",
+   "course_id": 10609,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10609?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ]
+  },
+  {
+   "code": "HSMTH 154",
+   "title": "Pre-Algebra A",
+   "course_id": 12252,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12252?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ]
+  },
+  {
+   "code": "HSMTH 155",
+   "title": "Pre-Algebra B",
+   "course_id": 12254,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12254?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ]
+  },
+  {
+   "code": "HSMTH 163",
+   "title": "Algebra 1A",
+   "course_id": 12583,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12583?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ]
+  },
+  {
+   "code": "HSMTH 164",
+   "title": "Algebra 1B",
+   "course_id": 12584,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12584?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ]
+  },
+  {
+   "code": "HSMTH 165",
+   "title": "Algebra 2A",
+   "course_id": 12256,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12256?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ]
+  },
+  {
+   "code": "HSMTH 166",
+   "title": "Algebra 2B",
+   "course_id": 12585,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12585?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ]
+  },
+  {
+   "code": "HSMTH 167",
+   "title": "Geometry A",
+   "course_id": 12586,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12586?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ]
+  },
+  {
+   "code": "HSMTH 168",
+   "title": "Geometry B",
+   "course_id": 12590,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12590?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ]
+  },
+  {
+   "code": "HSSCI 190",
+   "title": "Physical Science 1",
+   "course_id": 11777,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11777?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ]
+  },
+  {
+   "code": "HSSCI 191",
+   "title": "Physical Science 2",
+   "course_id": 11778,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11778?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ]
+  },
+  {
+   "code": "HSSCI 192",
+   "title": "Basic Science 1",
+   "course_id": 11419,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11419?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ]
+  },
+  {
+   "code": "HSSCI 196",
+   "title": "Health Science",
+   "course_id": 11468,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11468?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ]
+  },
+  {
+   "code": "HSSOC 215",
+   "title": "Introduction to Economics",
+   "course_id": 14390,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/14390?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ]
+  },
+  {
+   "code": "HSSOC 218",
+   "title": "U.S. History 1: Colonization to Industrialization",
+   "course_id": 14387,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/14387?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ]
+  },
+  {
+   "code": "HSSOC 219",
+   "title": "U.S. History 2: Shaping of Modern America",
+   "course_id": 11904,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11904?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ]
+  },
+  {
+   "code": "HSSOC 222",
+   "title": "Government 1: U.S. Federal Government and Politics",
+   "course_id": 14443,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/14443?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ]
+  }
+ ]
+}
