@@ -291,6 +291,15 @@
    "slugs": "evergreen_valley"
   },
   {
+   "path": "kb/course_outcomes/foothill/read_53135567268_p1of1.json",
+   "at": "2027-01-01T12:08:56Z",
+   "wanted": 69,
+   "slice": 69,
+   "trial": false,
+   "branch": "claude/neither-sources-s881",
+   "slugs": "foothill"
+  },
+  {
    "path": "kb/course_outcomes/trial_53005513845/read.json",
    "at": "2026-12-31T17:11:44Z",
    "wanted": 1157,
@@ -550,6 +559,15 @@
    "trial": false,
    "branch": "claude/third-round-records-s881",
    "slugs": "napa_valley"
+  },
+  {
+   "path": "kb/course_outcomes/trial_53135181408/read.json",
+   "at": "2027-01-01T12:02:05Z",
+   "wanted": 10,
+   "slice": 10,
+   "trial": true,
+   "branch": "claude/palomar-left-out-trial-s881",
+   "slugs": "palomar"
   },
   {
    "path": "kb/course_outcomes/trial_53031359939/read.json",
