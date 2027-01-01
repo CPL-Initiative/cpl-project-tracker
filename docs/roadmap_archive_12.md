@@ -839,3 +839,7 @@ Four lines of the lane, as they stood on December 30, 2026:
 ## Moved from INDEX.md, *Update history* (S881, seventeenth checkpoint)
 
 - **2026-12-31 UTC (Sky 881, a fourth checkpoint, full, that saves):** a program with no catalog record shows the state's course list; the statewide outline's objectives on 898 common courses at 72 colleges; outcomes for 128 programs at 28 colleges; 43 more catalog records; 125 records read from another program's page, one verdict each. The handoff is [`session_882_handoff.md`](session_882_handoff.md).
+
+## Moved from INDEX.md, *Update history* (S881, eighteenth checkpoint)
+
+- **2026-12-31 UTC (Sky 881, a fifth checkpoint, light, that saves):** CPL Pathways under its own header, with a path back to COBI; the Credential Catalog's open figures that filter; the 58 re-reads done and shown; 507 added courses on the College Courses list; course objectives and SLOs named the next Collect push. The handoff is [`session_882_handoff.md`](session_882_handoff.md).

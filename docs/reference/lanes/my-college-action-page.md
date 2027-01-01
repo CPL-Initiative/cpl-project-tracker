@@ -1,7 +1,7 @@
 ---
 title: "My College (college action page) / MAP-team queue — lane state"
 created: 2026-08-28
-updated: 2026-12-30
+updated: 2027-01-01
 tags: [reference, roadmap-lane]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference/lanes
@@ -24,6 +24,22 @@ carries the same Request Adopt chip as CPL Pathways (`adopt_panel.js`); guarded 
 
 ## Status
 
+**APPROVED, IN HAND (Sam, January 1, 2027, 12:48 PM PT, on the session's plan: *"lets go with your recs"*; `r-my-college-becomes-the-staff-homepage-sam-2027-01-01`): a college's page in CPL Pathways becomes its staff's homepage, and the *My College* fold leaves.** My College *"was originally intended to serve as a homepage for college staff to work on cpl"*, he wrote at 12:34, and he asked to *"simplify and bring up to current standards and procedures and think about how to integrate with our other tools"*. The College view of a college's page runs in this order:
+
+1. **Next steps:** three to five, one button each, each computed from what the page reads and left out where it does not fit. A credential named here leaves the list below it.
+2. **Credentials to adopt first,** which takes in the lists that repeat it.
+3. **Programs with CPL to adopt.**
+4. **Records to review,** with the catalog check.
+5. **Progress:** the benchmarks, the students, and the credit given or waiting.
+6. **Funding:** one line with the public link.
+7. **MAP roles,** filled and open.
+
+*Create My College CPL Plan*, *Download CPL Extract* and *Briefing* share one row at the top, and the 15 resources go to *Resource Links*. One Sierra answers on the page, from the bar in its header ([`cpl-pathways`](cpl-pathways.md)). **No stars, star targets or *one of N colleges*:** the star system is the team's draft ([`map-custom-reports`](map-custom-reports.md), *On hold*). A student's and a partner's view of a college stay as they are.
+
+**It comes in two parts, a pull request each.** Part 1, in hand: the new cards stand on the page, and the fold stays below them. Part 2 follows a look at part 1: the fold, its second Sierra and the repeated lists leave; *By occupation* and *By CPL type* become ways into the credentials list; `#college-briefing` and `#college-briefing/<college>` forward to the college's page, and *Create Handout* and Sierra Training's *Try it in: My College* with them.
+
+**LIVE ([#6193](https://github.com/CPL-Initiative/cpl-project-tracker/pull/6193), January 1): the funding section holds one link,** to the public funding page at the college's row. Sam: *"just the link that leads to the public funding view is enough."* The expenditure reports stay on COBI's Implementation Funding. Guard: D1b in `tests/cpl_funding_reports_college_half.test.js`. **Left from it, for part 2:** `cpl_funding.js` still reads `CPL_FUNDING_REPORTS_INTENT`, which the button that left used to set. That file is high-risk.
+
 **CPL Pathways has a lane of its own since December 30, 2026:** [`cpl-pathways`](cpl-pathways.md). Its paragraphs as they stood here: [`cpl_pathways_lessons`](../../cpl_pathways_lessons.md), *Moved from the My College lane*. This lane keeps the college action page (`#college-briefing`), the MAP team's queue and the opportunity analysis.
 
 **No page says a person confirmed a record (Sky 881, December 30; [#5894](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5894), `r-no-confirmed-programs-confidence-score-sam-2026-12-30`).** Sam: *"we moved away from defining confirmed programs as human curated and somehow confirmed. Now we are using a confidence score and multiple measures."* My College's drafts for review and the MAP team's queue name a program without *checked record*. The short rows they read hold no score, so nothing took the words' place; an open record on Program Requirements shows *Confidence* first. A reviewer's reading still counts as one measure of it. Guard: `tests/no_confirmed_by_a_person.test.js`. **Left from it:** 17 hunt rows (`hunt-programs-<college>-held-below-80-s819`) and the flag `probable_rename_verify` in `kb/_program_confidence_bar.py` still wait on *a person*; one comment in `a11y.config.js` says it too; and Sierra's line on these records (`index.ts` 3881) was left as it is, since a change there needs a deploy, which asks Sam.
@@ -36,6 +52,6 @@ carries the same Request Adopt chip as CPL Pathways (`adopt_panel.js`); guarded 
 
 ✅ **The CPL opportunity analysis, for any college (Ashley and Sam, 2026-10-20; #2295).** *View CPL Visual* opens `library/cpl-opportunity/?college=<name>`; *Download CPL Extract* builds Ashley's workbook in the browser (`college_cpl_workbook.js`, read-only; identity from `unified_courses_members.js`, never `coci_lookup_data.js`'s identity column). AP and IB are out, CLEP stays. *Could Adopt* opens MAP searched for the exhibit ID, only for IDs MAP lists (`kb/_verify_map_exhibit_links.py`), with one chip per college that built one (`map_links.js`, shared with CPL Pathways, My College, CER and Sierra). Guards: `tests/college_cpl_workbook.test.js`, `tests/map_links.test.js`, `tests/sierra_map_links.test.js`. The twelve colleges run, how catalog codes are read, what MAP's page accepts and the five sheet answers: [`roadmap_archive_12`](../../roadmap_archive_12.md), *S880 checkpoint*. **NEXT:** a nightly snapshot of each college's landing page read by the visual (MAP's landing pages carry military articulations its export lacks); rebuild Santiago Canyon and Sierra once their catalogs are read; Ashley's ARC welding, OSHA and EMT question; schedule the MAP link check; Malone's tab parameter in `mapLink()` when it lands.
 
-✅ **The combined tab is CPL Pathways (Sam, Open Asks Sheet 111 card 1, 2026-10-21).** My College is off the menu since S448 and still opens at `#college-briefing`. Open: Sierra Training's *Try it in: My College* still targets the tab (cpl_chat.js delivers only into a dock inside `#tab-college-briefing`); retarget it to CPL Pathways' section if Sam wants.
+✅ **The combined tab is CPL Pathways (Sam, Open Asks Sheet 111 card 1, 2026-10-21).** My College is off the menu since S448 and still opens at `#college-briefing`. Sierra Training's *Try it in: My College* still targets the tab (`cpl_chat.js` delivers only into a dock inside `#tab-college-briefing`); part 2 above moves it.
 
-**NEXT, My College:** ① the redesign in a browser; ② the region lists when he finds them; ③ Sam's eyes on the public page signed out — the check the sweep cannot make. Story: [`docs/college_action_page_lessons.md`](../../college_action_page_lessons.md); durable [`a-second-copy-of-a-fact-is-a-stale-copy-waiting`](../../kb-notes/methodology-a-second-copy-of-a-fact-is-a-stale-copy-waiting.md).
+**NEXT, My College:** (1) part 1 of the staff homepage, then part 2; (2) Sam's look at the new page signed out, the check the sweep cannot make; (3) the region lists, when he finds them. Story: [`docs/college_action_page_lessons.md`](../../college_action_page_lessons.md); durable [`a-second-copy-of-a-fact-is-a-stale-copy-waiting`](../../kb-notes/methodology-a-second-copy-of-a-fact-is-a-stale-copy-waiting.md).

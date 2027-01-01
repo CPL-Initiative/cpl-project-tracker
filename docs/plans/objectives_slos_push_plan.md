@@ -221,7 +221,7 @@ sent and the rows on the Collect list, and COBI holds 7,378. A reread reaches fe
 | The same, under a State common number and its title (ECON 220 is ECON C2002 now) | 134 at 35: Santiago Canyon 13, Allan Hancock 11, Santa Ana 10 and 32 more | The same load filed 68 of them. Where the title changed with the number, 150 are left: the state files one control number under both codes, and the rule for that is being built |
 | A public outline is listed, and no read had opened it | 230 at 17, and 148 at 22 by the count of 10:04 PM PT | Done: two rounds of rereads, below |
 | The outline was opened and prints none for the college | 676 at 12: San Diego City 283, San Diego Continuing Education 267, San Diego Mesa 47, San Diego Miramar 42, Saddleback 21, seven more with 16 | The college writes them |
-| eLumen's public view lists no outline | 521: Compton 491, Calbright 30 | Calbright publishes its outlines. Compton has a public search of its own, read on January 1: SLOs for 445 of the 491 and objectives for 477 stand ready to load |
+| eLumen's public view lists no outline | 521: Compton 491, Calbright 30 | Calbright publishes its outlines. Compton has a public search of its own, read on January 1 and live since 12:12 PM PT that day: of the 491, 45 still lack SLOs and 13 objectives |
 | The college takes no automated reads | 1,343 at Santa Monica | The college's own list |
 | No reread is left to ask | 4,099 at 89: Grossmont 296, Mt. San Antonio 293, Mt. San Jacinto 285, San Mateo 259, Palomar 172, Foothill 167, Santa Ana 156 and 82 more | Another public source, or the college. Six of the 89 were searched course by course on January 1, below |
 
@@ -509,14 +509,15 @@ colleges, `craftonhills.curriqunet.com`, and each row of that list names its col
 programs use. COBI read the outline of each, those with neither list first (reads 53168039907 and 53175995400). All 989
 answered. Every outline prints SLOs, and 987 print objectives; MUS 141X2 and MUS 241X2 print none.
 
-One load, `host=craftonhills`, `kind=missing`, `slugs=san_bernardino_valley`, adds only what a course lacks: 987 objective lists and
+**Both of its loads are live** since 11:29 AM PT, January 1 (runs 53186535028 and 53187523202): 1,816 SLO rows on 1,014 codes and 1,026
+objective rows on 990. The first, `host=craftonhills`, `kind=missing`, `slugs=san_bernardino_valley`, added only what a course lacked: 987 objective lists and
 187 SLO lists, for 989 courses. Before it, no course of the college showed objectives of its own, and 159 held neither list: 146 of
 those gain SLOs, and all but two of them objectives; the load of same-title outlines serves the other 13. The other 41 SLO lists are for courses that the State's
 file names on an Active program and the live count does not, 19 of them in Water Resources Management (WRM 302).
 
-- **The college's SLO list of October 2024 stays where it stands.** 802 courses have a line there and an outline here. In 567 both
+- **The college's SLO list of October 2024 stays on file, beneath the outlines'.** The second load, `kind=slo`, put the outlines' 802 lists above it. 802 courses have a line there and an outline here. In 567 both
   give the same words. In 235 they differ: 135 share no line, 88 share some, and in 12 one holds all of the other and more. Most of
-  the 235 are outlines the college wrote later than the rest. A page shows the 2024 list until a load of the outlines' SLOs is asked for.
+  the 235 are outlines the college wrote later than the rest.
 - **27 courses are not on the list under their own code.** 20 of them stand there under a newer subject code with the same title
   (CD 111 is CDEV 111, ART 105 is ARTH 105), and the load of same-title outlines serves them after this one, by its own rule. Seven
   are left. COMM 111, COMM 111H and HIST 100 stand there under a State common number that no Active program of the college names

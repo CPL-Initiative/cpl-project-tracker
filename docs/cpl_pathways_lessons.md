@@ -1260,3 +1260,35 @@ From *Next*, 5: Two *Medical Assisting* exhibits at College of the Canyons credi
   `r-cpl-pathways-fresh-start-and-page-note-sam-2026-12-31`
 
 From *Next*: **A local fire pre-apprenticeship** is not on file (Cal-JAC's is an EMT academy); Sam may send the name of one.
+
+## Moved from the CPL Pathways lane (S881, eighteenth checkpoint, January 1, 2027)
+
+As it stood on January 1, 2027, before 1:15 PM PT. Its links are written from the lane's folder, `docs/reference/lanes/`.
+
+- **Student, College or Partner comes first** (#5978). A visit that reaches the front page chooses one; a shared link to a program or
+  college never waits on it, and the choice lives in memory only. The header then holds one row: the question or search box, the college,
+  *Ask Sierra* and *Search*. **In hand** (Sam, January 1: `r-cpl-pathways-one-bar-search-and-sierra-sam-2027-01-01`): one box there,
+  *Search or ask Sierra*, with one button, *Search* (#6180, open). **Next:** the same bar on every page. A student and a partner see no catalog checks; a program or course page tells them its confidence in one line
+  and sends them to the college's catalog and a counselor.
+
+From *Next*, 1: **Nothing is built.** A slide show of the three together is a private page until Sam says go
+   (`r-cpl-pathways-tour-with-pilot-invitation-sam-2027-01-01`).
+
+## The best features, and where each one stands
+
+Sam, December 30, about 1:15 PM PT: *"pick the best features from each view and make sure a version of those are on our views"*.
+
+| Feature | Best in the view for | On CPL Pathways |
+|---|---|---|
+| Colleges that give credit, nearest first | student | the credential's page, *Credit* |
+| Classes toward it, adult schools first | student, adult ed | the credential's page, *Classes* |
+| What it counts toward, to the degree | student | the credential's page, the route and *Programs* |
+| Could adopt, with the evidence | college | the credential's page, *Request Adopt* and *Evidence* (College view) |
+| The school's name first, and a page to hand on | adult ed | `/class/<School>`, *Copy link*, *Print* |
+| Taught widely, no credit yet | adult ed | the filter *No credit yet* |
+| Whom to ask for a new exhibit | college, adult ed | the credential's page, *Colleges that teach it*; a school's page, *Taught at* |
+| Who trains and who gives credit, by region | employer, workforce board | the credential's page, *Regions* |
+| Skills, as the exam or standard prints them | employer, standards body | the credential's page, *Skills* |
+| The courses each college matched | standards body | the credential's page, *Credit* |
+| A filled-in exhibit to carry into MAP | college | the evidence page |
+| The exhibit's status, read back from MAP | college | the evidence page, *In MAP*; *in review* needs MAP's side |

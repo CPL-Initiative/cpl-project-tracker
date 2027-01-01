@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "project": "program-requirements",
-  "written_at": "2027-01-01T18:33:11Z",
+  "written_at": "2027-01-01T21:24:10Z",
   "session": 881,
   "moniker": "Sky 881",
   "run": "a session",
@@ -9,7 +9,7 @@
   "handoff": "docs/session_882_handoff.md",
   "next_step": {
     "title": "Course objectives and learning outcomes, college by college",
-    "text": "As of 3:01 AM Pacific on January 1, 14,683 of the 88,650 courses on active programs had no learning outcomes on file and 22,630 had no objectives. Since then courses at Cañada, Grossmont, Palomar, Foothill, Laney, Santa Ana, El Camino, Crafton Hills and Santiago Canyon gained lists from outlines and reports that had not been read for them before. Next, 248 courses at five colleges take outlines that older lists had passed over, and the 530 outlines read at Compton College are filed. Then come the outlines of San Bernardino Valley College, and courses that can take their college's outline of the same title under another code. Courses whose college shows no outline in public wait on that college."
+    "text": "As of 3:01 AM Pacific on January 1, 14,683 of the 88,650 courses on active programs had no learning outcomes on file and 22,630 had no objectives. Since then San Bernardino Valley, Compton, El Camino, Crafton Hills, Santiago Canyon and other colleges gained lists from outlines and reports that had not been read for them before, and 505 courses at 73 colleges took their own college's outline of the same title under another code. Next, four of Compton's outlines are read again. After that the courses that are left get a search of their college's other public pages, one college at a time. Courses whose college shows no outline in public wait on that college."
   },
   "round": {
     "_what": "The Programs job's current round of the rulings (commons_front.js programsRound): the Priority List takes the job off his list while every item has a job_ruling entry JOB:programs|<key>|<item> in kb/reference/rulings_waiting.json. Hand-kept; scripts/queue_status.py carries it over when it rewrites this file.",
@@ -348,6 +348,26 @@
     "addenda": "The eight addenda amending loaded colleges' catalogs were read on Oct 14 and filed on Oct 14 as read, each with the programs and courses it changes. The other 71 listed addenda wait for the reader to reach their colleges."
   },
   "changes": [
+    {
+      "at": "2027-01-01T20:12:00Z",
+      "text": "530 courses at Compton College show the college's own outlines: 490 lists of learning outcomes and 526 of objectives (PR 6183)."
+    },
+    {
+      "at": "2027-01-01T19:54:00Z",
+      "text": "505 courses at 73 colleges take their own college's outline of the same title under another code (PR 6170 and PR 6187)."
+    },
+    {
+      "at": "2027-01-01T19:29:00Z",
+      "text": "San Bernardino Valley College shows its own outlines: 987 lists of objectives, and learning outcomes newer than its list of October 2024 (PR 6181)."
+    },
+    {
+      "at": "2027-01-01T19:22:00Z",
+      "text": "194 lists of objectives at Palomar College that stood a second time as learning outcomes are gone (PR 6145 and PR 6184)."
+    },
+    {
+      "at": "2027-01-01T19:07:00Z",
+      "text": "248 courses at Cuesta, Rio Hondo, San Joaquin Delta, Santa Ana and Saddleback take outlines that older lists had passed over (PR 6177)."
+    },
     {
       "at": "2027-01-01T18:09:00Z",
       "text": "Santiago Canyon College keeps only its own outlines: 498 rows that came from another college's are gone, and ten of its own are in (PR 6178)."

@@ -35,11 +35,19 @@ adopted or requested."* `r-cpl-pathways-are-all-ccc-pathways-approved-adoptable-
 
 - **Its own header, with a path back** (#5968): *COBI / My College / CPL Pathways / Citrus College*, each step a link, nothing stored
   (`BARE` and `COBI_FRONT.begun()` in `cobi_front.js`; `cpl_pathways_frame.js`; guard `tests/cobi_front.test.js` *B2*).
-- **Student, College or Partner comes first** (#5978). A visit that reaches the front page chooses one; a shared link to a program or
-  college never waits on it, and the choice lives in memory only. The header then holds one row: the question or search box, the college,
-  *Ask Sierra* and *Search*. **In hand** (Sam, January 1: `r-cpl-pathways-one-bar-search-and-sierra-sam-2027-01-01`): one box there,
-  *Search or ask Sierra*, with one button, *Search* (#6180, open). **Next:** the same bar on every page. A student and a partner see no catalog checks; a program or course page tells them its confidence in one line
-  and sends them to the college's catalog and a counselor.
+- **Student, College or Partner comes first** (#5978). A visit that reaches the front page chooses one, by a filled button under
+  *Choose your view*; a shared link to a program or college never waits on it, and the choice lives in memory only. A student and a
+  partner see no catalog checks: a program, a course and a results row (#6188) tell them its confidence in one line and send them to
+  the college's catalog and a counselor.
+- **The MAP pointer shows a visitor the next step** (#6186; `r-map-pointer-shows-the-next-step-sam-2027-01-01`): first that choice, then
+  the search bar. It moves in one slow sweep, rests for a reader who asks for less motion, and leaves once something is typed
+  (`F.point(host, seat, choices)` in `cpl_pathways_frame.js`; `tests/cpl_pathways_pointer.test.js`).
+- **One bar for a search or a question, on every page** (#6180, #6189; looked at live;
+  `r-cpl-pathways-one-bar-search-and-sierra-sam-2027-01-01`): *Search or ask Sierra*, with one button, *Search*. Bare words open their
+  page and cost no question. A question, or words the page does not know, go to Sierra with what is on the screen beside them. On a
+  list the words narrow the list, and leave with it. The front page has its own, the guide asks its own questions, and the team's
+  requests page has none (`F.bar` in `cpl_pathways_frame.js`, `sierraBeside()` in `cpl_pathways.js`;
+  `tests/cpl_pathways_one_bar.test.js`). Sam used it that day: *"it worked great!"*
 - ***Featured programs showing all stages, from high school to Bachelor's and Career*** follows (#6034, looked at live): four complete
   pathways, one card for each college and degree, each of the six stages a link to the page that shows it. Emergency Management (Moreno
   Valley), Field Ironworkers (Cerritos), Automotive Technology and Hospitality Management (Santa Ana; the last to a bachelor's by
@@ -66,7 +74,7 @@ adopted or requested."* `r-cpl-pathways-are-all-ccc-pathways-approved-adoptable-
   (Dental assistant (RDA), West Los Angeles; Tax preparer, Norco). 26 of the 29 are taught for credit, at 112 colleges, and a
   credential's page names those colleges with a *Request* to each, then *Related credit* (#5915).
 - **A page for each of 175 adult schools and 83 colleges,** by region, with a search (#5908): *Classes that lead to credit*, *No credit
-  yet* with *Request*, *Colleges nearby* and *Other classes*, to print or send. The closest college that gives credit stands first
+  yet* with *Request*, *Colleges nearby* and *Other classes*; *Copy link* and *Print* stand in the first card (#6191). The closest college that gives credit stands first
   (#5923). A pathway's *Before college* stop lists the classes within about 40 miles that lead to a certification the program gives
   credit for, adult schools first (#5903).
 - **A credit request carries its evidence** (#5893): `library/adopt/evidence/?credential=<title>&issuer=<issuer>&college=<college>&course=<code>`
@@ -108,24 +116,8 @@ adopted or requested."* `r-cpl-pathways-are-all-ccc-pathways-approved-adoptable-
 `ctx` it is handed. Most views have a test under their file's name; `tests/every_view_has_an_address.test.js` and
 `tests/cpl_pathways_microcopy.test.js` name every view file, so a new one joins both.
 
-## The best features, and where each one stands
-
-Sam, December 30, about 1:15 PM PT: *"pick the best features from each view and make sure a version of those are on our views"*.
-
-| Feature | Best in the view for | On CPL Pathways |
-|---|---|---|
-| Colleges that give credit, nearest first | student | the credential's page, *Credit* |
-| Classes toward it, adult schools first | student, adult ed | the credential's page, *Classes* |
-| What it counts toward, to the degree | student | the credential's page, the route and *Programs* |
-| Could adopt, with the evidence | college | the credential's page, *Request Adopt* and *Evidence* (College view) |
-| The school's name first, and a page to hand on | adult ed | `/class/<School>`, *Copy link*, *Print* |
-| Taught widely, no credit yet | adult ed | the filter *No credit yet* |
-| Whom to ask for a new exhibit | college, adult ed | the credential's page, *Colleges that teach it*; a school's page, *Taught at* |
-| Who trains and who gives credit, by region | employer, workforce board | the credential's page, *Regions* |
-| Skills, as the exam or standard prints them | employer, standards body | the credential's page, *Skills* |
-| The courses each college matched | standards body | the credential's page, *Credit* |
-| A filled-in exhibit to carry into MAP | college | the evidence page |
-| The exhibit's status, read back from MAP | college | the evidence page, *In MAP*; *in review* needs MAP's side |
+**The best features of each view stand here too** (Sam, December 30). The twelve, and where each one is:
+[`cpl_pathways_lessons`](../../cpl_pathways_lessons.md), *eighteenth checkpoint*. One waits on MAP: an exhibit's status *in review*.
 
 ## Rulings in force
 
@@ -162,20 +154,23 @@ Sam, December 30, about 1:15 PM PT: *"pick the best features from each view and 
    `r-college-branded-and-statewide-cpl-sites-sam-2027-01-01`): one site with two kinds of front door, with this page's programs, search,
    request and Sierra behind both, in place of the colleges' landing pages and the student portal's own front. The plan and the mock
    (version 4) are in the vault, and a draft for the team is in the Library. Eight possible pilot colleges, named in the vault; none has
-   been told. **Nothing is built.** A slide show of the three together is a private page until Sam says go
-   (`r-cpl-pathways-tour-with-pilot-invitation-sam-2027-01-01`).
-2. **More complete pathways to feature** (Sam, December 31): West Los Angeles (Avionics), De Anza, Rio Hondo and Fullerton each lack only
+   been told. **Nothing is built.** **The tour** of the three together has his go for a public page
+   (`r-tour-goes-live-once-built-sam-2027-01-01`): [#6194](https://github.com/CPL-Initiative/cpl-project-tracker/pull/6194), open. It
+   ends on a request to join the pilot and adds *Tour* to this page's header.
+2. **A college's page becomes its staff's homepage:** the [My College lane](my-college-action-page.md), *Approved, in hand*.
+3. **The pointer's next places,** one at a time: a college still to choose, *Request* once all else is ready, a required box left empty.
+4. **More complete pathways to feature** (Sam, December 31): West Los Angeles (Avionics), De Anza, Rio Hondo and Fullerton each lack only
    a high school class on file, and the Priority List counts the 397 left from the same file. No workflow rebuilds the two lists: run the
    builder when the class list changes.
-3. **The employer view:** [a picture](https://claude.ai/artifact/Uva8LmYCKVF9vNstCoBgxf) of one job in one region is with Sam, and nothing
+5. **The employer view:** [a picture](https://claude.ai/artifact/Uva8LmYCKVF9vNstCoBgxf) of one job in one region is with Sam, and nothing
    is built until he reacts. It needs a link from each program and credential to its jobs, names a region's workforce board as a place,
    never as a partner (`sam-hold-lwda-frame-the-video-build-the-sierra-surface-field`), and leaves pay out.
-4. **Left of a request:** *Request Adopt* on a phone, and `/sent`, which draws only once a request is saved.
-5. ***Colleges that teach it*, rules still to write:** notary public, loan signing agent and dialysis technician.
-6. **Live pages** (`kb/live_pages/pages.json`, `live-pages.yml`): 17 working pages open every night with the live database, and
+6. **Left of a request:** *Request Adopt* on a phone, and `/sent`, which draws only once a request is saved.
+7. ***Colleges that teach it*, rules still to write:** notary public, loan signing agent and dialysis technician.
+8. **Live pages** (`kb/live_pages/pages.json`, `live-pages.yml`): 17 working pages open every night with the live database, and
    a page joins with one row. A session asks for its own look by a new line in
    `kb/live_pages/.run` on a `claude/` branch. Left: dark and the signed-in views; Safari and Firefox; one CVC chip at rest.
-7. **Retiring the Adult Ed page** is Sam's to say.
+9. **Retiring the Adult Ed page** is Sam's to say.
 
 **For Sam, later:** may pay
 from the Centers of Excellence show beyond the ironworkers'? Its reuse terms are not confirmed.
@@ -207,5 +202,5 @@ from the Centers of Excellence show beyond the ironworkers'? Its reuse terms are
 - **How many of a certificate's courses count:** `kb/_program_course_count.py`; the pathways are built by
   `kb/_build_program_ladders.py`, and a true neighbor its rule drops comes back by hand (`CURATED`). **What needs a graduate degree first**
   leaves *Request* (`kb/cert_graduate_first.json`). **The published list and its scores:** `kb/_build_pathways_index.py`, at each publish of the site.
-- **A session's workspace cannot reach the database,** so what needs it is seen through the live look (*Next*, 6). That look stops every
+- **A session's workspace cannot reach the database,** so what needs it is seen through the live look (*Next*, 8). That look stops every
   write, so a question to Sierra is a person's to ask.
