@@ -5,8 +5,9 @@ name: Course outcomes load
 # inserts a block the table does not hold and touches nothing already there. The
 # receipt (kb/receipts/course_outcomes_<host>_<run>.json) names every inserted id
 # and the delete that rolls them back; this job commits it to the branch that ran.
-# Runs when a claude/** push changes kb/course_outcomes/.load (host=<folder>) to
-# something main does not hold (the gate job), never on a merge commit.
+# Runs when a claude/** push changes kb/course_outcomes/.load (host=<folder>, or
+# several split by commas) to something main does not hold (the gate job), never on
+# a merge commit.
 on:
   push:
     branches: ['claude/**']
@@ -68,7 +69,15 @@ jobs:
           kind=$(sed -n 's/^kind=//p' kb/course_outcomes/.load)
           # slugs= keeps only the reads that name those colleges (the Coast district files three under cccd).
           slugs=$(sed -n 's/^slugs=//p' kb/course_outcomes/.load)
-          python3 kb/_course_outcomes_load.py --host "$host" --kind "${kind:-all}" --slugs "$slugs"
+          [ -n "$host" ] || { echo "kb/course_outcomes/.load names no host= folder: nothing to load."; exit 2; }
+          # host= takes several folders split by commas (the small kind=missing loads, S881): each loads on its own and
+          # files its own receipt. One that fails leaves the rest to run, and the job ends red.
+          rc=0
+          for h in ${host//,/ }; do
+            echo "== $h"
+            python3 kb/_course_outcomes_load.py --host "$h" --kind "${kind:-all}" --slugs "$slugs" || rc=$?
+          done
+          exit $rc
 
       - name: Commit the receipt to this branch
         if: always()

@@ -12,6 +12,7 @@ import importlib.util
 import json
 import os
 import re
+import subprocess
 import sys
 import tempfile
 
@@ -668,6 +669,47 @@ def _():
     }
     passed = [k for k, v in mutants.items() if v == wf or standing_test_gates_load(v) is None]
     assert not passed, "mutants the gate lets through: %s" % passed
+
+
+def load_step(wf: str) -> str:
+    """The shell of the workflow's load step, as the job runs it."""
+    body = wf.split("      - name: Load the filed read, insert-only\n", 1)[1].split("        run: |\n", 1)[1]
+    lines = []
+    for line in body.split("\n"):
+        if line.strip() and not line.startswith(" " * 10):
+            break
+        lines.append(line[10:])
+    return "\n".join(lines)
+
+
+@check("one push loads several folders, each on its own; one that fails leaves the rest to run and the job red (S881)")
+def _():
+    step = load_step(open(os.path.join(ROOT, ".github", "workflows", "course-outcomes-load.yml")).read())
+
+    def run(trigger: str, fails: str = "-"):
+        """(exit code, the loader's calls) for one .load file, the loader stood in for by a stub that fails on one folder."""
+        with tempfile.TemporaryDirectory() as d:
+            os.makedirs(os.path.join(d, "kb", "course_outcomes"))
+            os.makedirs(os.path.join(d, "bin"))
+            with open(os.path.join(d, "kb", "course_outcomes", ".load"), "w") as fh:
+                fh.write(trigger)
+            stub = os.path.join(d, "bin", "python3")
+            with open(stub, "w") as fh:
+                fh.write('#!/bin/bash\nprintf "%%s|" "$@" >> "%s/calls"; echo >> "%s/calls"\n[ "$3" != "%s" ]\n' % (d, d, fails))
+            os.chmod(stub, 0o755)
+            got = subprocess.run(["bash", "-e", "-c", step], cwd=d, capture_output=True, text=True,
+                                 env=dict(os.environ, PATH=os.path.join(d, "bin") + os.pathsep + os.environ["PATH"]))
+            calls = os.path.join(d, "calls")
+            return got.returncode, open(calls).read().split("\n")[:-1] if os.path.exists(calls) else []
+    call = "kb/_course_outcomes_load.py|--host|%s|--kind|%s|--slugs|%s|"
+    assert run("host=cccd\nkind=missing\nslugs=coastline_community\nrun=x\n") == (
+        0, [call % ("cccd", "missing", "coastline_community")])
+    assert run("host=rccd\nrun=x\n") == (0, [call % ("rccd", "all", "")]), "one folder loads as it always did"
+    three = [call % (h, "missing", "") for h in ("chaffey", "clovis", "cuesta")]
+    assert run("host=chaffey,clovis,cuesta\nkind=missing\nslugs=\nrun=x\n") == (0, three)
+    code, calls = run("host=chaffey,clovis,cuesta\nkind=missing\nslugs=\nrun=x\n", fails="chaffey")
+    assert code == 1 and calls == three, (code, calls)
+    assert run("kind=missing\nrun=x\n") == (2, []), "a trigger that names no folder is refused, never a silent green run"
 
 
 def butte_read(named_by=("butte",), host="butte.curriqunet.com"):
