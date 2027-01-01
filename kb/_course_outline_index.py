@@ -41,7 +41,8 @@ DynamicReports/AllFieldsReportByEntity/<CourseId>?entityType=Course&reportId=493
 ("Course Outline Report"), where RCCD links Report/Course/GetReport/<CourseId>?
 reportId=97. The index reads the page's own outline links after the load and takes
 the form of one whose path holds a CourseId the search returned, with the course and
-report ids as slots (report_form); with no such link it keeps RCCD's form.
+report ids as slots (report_form); with no such link it takes the form the host's newest filed
+index learned that way (form_on_file), and only then RCCD's form.
 
 Step 2b, --pdf-list URL (S777, Sam's go of 2026-12-07 4:54 AM PT, "go at citrus and gavilan"): a host whose outlines
 are PDFs linked from one public page. Gavilan College's index (committee/curriculum/course_outline_1.php) links 1,160
@@ -540,6 +541,17 @@ def report_form(hrefs: list[str], rows: list[dict], base: str) -> str | None:
     return None
 
 
+OWN_LINKS = "the page's own outline links"
+
+
+def form_on_file(url: str, folder: str | None = None) -> str | None:
+    """The address form that the host's newest filed index took from the page's own links. A page that shows no outline link
+    as it loads says nothing of its form (Rio Hondo, January 1, 2027, whose index had it on November 21)."""
+    host = urllib.parse.urlparse(url).netloc.lower()
+    filed = [d for d in public_reports.filed_indexes(folder or OUT_DIR, host) if d.get("report_form_from") == OWN_LINKS]
+    return filed[-1].get("report_form") if filed else None
+
+
 def is_comparison(rep: dict) -> bool:
     """A comparison report opens a dialog to pick a second proposal; it is no outline of
     this course. SDCCD lists one on its revisions (index run 38349485923: reportId 43 on
@@ -783,9 +795,10 @@ def write_index(url: str, searched: dict, wanted: dict, loads: int, title: str =
     rows = searched.pop("rows", [])
     rec = known_search(url) or {}
     learned = report_form(searched.get("outline_links"), rows, base)
-    form = rec.get("form") or learned or LEGACY_FORM
+    filed = None if rec.get("form") or learned else form_on_file(url)
+    form = rec.get("form") or learned or filed or LEGACY_FORM
     form_from = ("the checked record (%s)" % rec["source"] if rec.get("form") else
-                 "the page's own outline links" if learned else "RCCD's default")
+                 OWN_LINKS if learned else "the host's own links, in an earlier index" if filed else "RCCD's default")
     ids = rec.get("report_ids")
     index = build_index(rows, base, form, title, ids, status, client, subjects)
     # Each record code under the index's key (index_key), so AUTO 55.0 counts under the AUTO 55 the host holds.
