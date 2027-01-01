@@ -295,6 +295,8 @@ jobs:
             # CPL Pathways' class list, built from the block above and the adoption page's data (scripts/build_pathways_classes.js).
             git add library/adult-ed-cpl-starting-points/classes_by_credential.json 2>/dev/null || true
             git add library/adopt/adopt_data.json library/adopt/adopt_more.json library/adopt/adopt_align.json library/adopt/adopt_ai.json 2>/dev/null || true
+            # The faculty review's comparisons (kb/_build_review_matches.py), on a line of their own.
+            git add library/adopt/review_matches.json 2>/dev/null || true
             # The certifications a program could request, one file for each field of study (kb/_cert_fields.py, run by kb/_build_adopt_page.py).
             # On a line of its own: until the folder is first built, git add fails on it and must not stop the files above.
             git add library/adopt/fields 2>/dev/null || true
