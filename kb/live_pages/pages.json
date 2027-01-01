@@ -1,6 +1,4 @@
-{"about": "Courses whose outcomes came from an archived outline or an older report: each page says so, with the date.",
- "pages": [
-  {"name": "El Camino ANTH 8, archived outline", "at": "#cpl-pathways/college/El Camino College/record/08032/course/ANTH 8", "root": "body", "must": ["ANTH 8", "archived copy of April 2025"], "never": ["cannot reach", "could not reach", "did not load"], "steps": []},
-  {"name": "El Camino CIS 142, report of 2016", "at": "#cpl-pathways/college/El Camino College/record/08021/course/CIS 142", "root": "body", "must": ["CIS 142", "SLO report of spring and summer 2016"], "never": ["cannot reach", "could not reach", "did not load"], "steps": []},
-  {"name": "El Camino DANC 120B, report of 2017", "at": "#cpl-pathways/college/El Camino College/record/02495/course/DANC 120B", "root": "body", "must": ["DANC 120B", "spring and summer 2017"], "never": ["cannot reach", "could not reach", "did not load"], "steps": []}
- ]}
+{"about": "The one bar of CPL Pathways, with live figures", "pages": [
+ {"name": "Front page, before a choice", "at": "#cpl-pathways", "root": "body", "must": ["Student", "College", "Partner"], "never": ["did not load"]},
+ {"name": "Student, a plain word", "at": "#cpl-pathways", "root": "body", "must": ["[Ww]elding"], "never": ["did not load"], "steps": ["Student", {"into": "#cplpf-words", "type": "welding"}, "Search"]}
+]}
