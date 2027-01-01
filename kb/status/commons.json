@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2027-01-01T15:14:42Z",
+ "written_at": "2027-01-01T16:11:55Z",
  "rows": [
   {
    "key": "requirements",
@@ -526,7 +526,7 @@
    ],
    "machine": {
     "what": "the worklist build, last changed",
-    "at": "2027-01-01T05:03:40Z",
+    "at": "2026-12-31T07:43:00Z",
     "every_hours": null
    },
    "facts": {
@@ -702,8 +702,8 @@
     "issuers": 1526,
     "in_map": 220,
     "articulated": 171,
-    "with_issuer_skills": 350,
-    "in_map_with_issuer_skills": 101,
+    "with_issuer_skills": 360,
+    "in_map_with_issuer_skills": 109,
     "tech_giant": 592,
     "with_ctid": 51,
     "with_issuer": 7499,
@@ -735,9 +735,9 @@
    ],
    "pair": [
     {
-     "n": 152653,
+     "n": 153232,
      "of": null,
-     "words": "outcomes read from 102,131 courses at 104 colleges",
+     "words": "outcomes read from 102,315 courses at 104 colleges",
      "open": "#coci-lookup"
     }
    ],
@@ -745,8 +745,8 @@
     "read from the public outline"
    ],
    "facts": {
-    "outcomes": 152653,
-    "courses": 102131,
+    "outcomes": 153232,
+    "courses": 102315,
     "colleges": [
      "allan_hancock",
      "american_river",
@@ -853,11 +853,11 @@
      "woodland_community",
      "yuba"
     ],
-    "reads": 282
+    "reads": 297
    },
    "machine": {
     "what": "the last outline read",
-    "at": "2027-01-01T13:04:57Z",
+    "at": "2027-01-01T14:45:12Z",
     "every_hours": null
    },
    "sources": [
@@ -871,7 +871,7 @@
    "links": [],
    "pair": [
     {
-     "n": 350,
+     "n": 360,
      "of": null,
      "words": "credentials list their issuer's skills so far",
      "open": null
@@ -881,7 +881,7 @@
     "issuer-published"
    ],
    "facts": {
-    "with_issuer_skills": 350
+    "with_issuer_skills": 360
    },
    "machine": {
     "what": "the credential watch's catalog",
