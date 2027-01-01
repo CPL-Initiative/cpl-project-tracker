@@ -1,8 +1,8 @@
-run=2026-12-27T06:25Z S880n Clovis Community College, a fresh outline index
+run=2027-01-01 S881 Laney College, the outlines the district's list marks Historical (courses with neither list)
 discover=
-index=https://clovis.curriqunet.com/
+index=https://lan.curriqunet.com/
 pdflist=
-slugs=clovis_community
-report=outline
-status=
-client=
+slugs=laney
+report=^Outcome Outline$
+status=Historical
+client=Laney College

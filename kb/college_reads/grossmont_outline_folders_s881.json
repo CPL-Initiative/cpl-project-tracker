@@ -1,0 +1,51 @@
+{
+ "_readme": "S881, 2027-01-01, courses with neither SLOs nor objectives (the objectives and SLOs push, step 1). robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read. The read of December 10 opened 740 outlines and none that stands in a subject's _outlines folder, where web searches find PHYC 131, PSC 110, CSIS 160 and JAPN 120. Which outlines does the committee's page link in those folders?",
+ "college": "Grossmont College",
+ "questions": {
+  "folders": "Each outline the page links in an _outlines folder, and each of culinary arts, computer science, office technology, Japanese, physics and physical science, wherever it stands.",
+  "math": "The mathematics department's own course SLOs: MATH 125 holds neither list."
+ },
+ "keywords": [
+  "\\w"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "pages": [
+  {
+   "url": "https://www.grossmont.edu/faculty-staff/curriculum-committee/course-outlines/index.php#first",
+   "answers": [
+    "folders"
+   ],
+   "links": "_discipline/(?:ca|csis|bot|japn|phyc|psc)/",
+   "links_cap": 400,
+   "why": "six subjects the December read holds no outline of"
+  },
+  {
+   "url": "https://www.grossmont.edu/faculty-staff/curriculum-committee/course-outlines/index.php#second",
+   "answers": [
+    "folders"
+   ],
+   "links": "_discipline/(?!(?:ca|csis|bot|japn|phyc|psc)/)[^/]+/_outlines/",
+   "links_cap": 400,
+   "why": "every other outline in an _outlines folder"
+  },
+  {
+   "url": "https://www.grossmont.edu/faculty-staff/curriculum-committee/course-outlines/index.php#third",
+   "answers": [
+    "folders"
+   ],
+   "links": "course-outlines/(?!_discipline/)",
+   "links_cap": 400,
+   "why": "how the page is laid out: subject pages, other folders"
+  },
+  {
+   "url": "https://www.grossmont.edu/academics/programs/mathematics/mathematics-slo.php",
+   "answers": [
+    "math"
+   ],
+   "links": "slo|outcome",
+   "links_cap": 80,
+   "why": "MATH 125, MATH C2210, MATH C2220"
+  }
+ ]
+}

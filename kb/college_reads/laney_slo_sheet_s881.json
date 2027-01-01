@@ -1,0 +1,41 @@
+{
+ "_readme": "S881, 2027-01-01, courses with neither SLOs nor objectives (the objectives and SLOs push, step 1). robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read. 93 courses stand on no Active row of the district's outline list, 42 of them in media and 44 in dance or folk dance. The assessment committee publishes a sheet of every course's SLOs, and an archive of older statements.",
+ "college": "Laney College",
+ "questions": {
+  "list": "The sheets and documents that hold course SLOs, with their addresses."
+ },
+ "keywords": [
+  "\\w"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "pages": [
+  {
+   "url": "https://laney.edu/sharedgovernance/learning-assessment-committee",
+   "answers": [
+    "list"
+   ],
+   "links": "slo|plo|outcome|\\.xlsx?|sheet",
+   "links_cap": 200,
+   "why": "the committee's page"
+  },
+  {
+   "url": "https://laney.edu/assessment/current-slos-plos/",
+   "answers": [
+    "list"
+   ],
+   "links": "slo|plo|outcome|\\.xlsx?|sheet",
+   "links_cap": 200,
+   "why": "the older page of the same sheet"
+  },
+  {
+   "url": "https://laney.edu/assessment/presentations/lac-minutes-and-agendas/documents/",
+   "answers": [
+    "list"
+   ],
+   "links": "media|danc|mach|music|slo",
+   "links_cap": 400,
+   "why": "the archive: MEDIA and dance statements"
+  }
+ ]
+}

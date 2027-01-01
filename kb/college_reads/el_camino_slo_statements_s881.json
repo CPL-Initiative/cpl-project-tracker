@@ -1,0 +1,31 @@
+{
+ "_readme": "S881, 2027-01-01, courses with neither SLOs nor objectives (the objectives and SLOs push, step 1). robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read. 71 courses stand on none of the ten outline lists and 58 links answer 404. The outcomes office publishes a Course SLO Statements Report for each department. Which departments, and do the reports print the courses by number?",
+ "college": "El Camino College",
+ "questions": {
+  "list": "Each department's SLO statements report the page links.",
+  "page": "The accounting report: each course's number, its SLOs as printed and their dates."
+ },
+ "keywords": [
+  "\\w"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "pages": [
+  {
+   "url": "https://www.elcamino.edu/academics/outcomes/course-level-learning-outcomes/slo-statements-alignments-timelines.php",
+   "answers": [
+    "list"
+   ],
+   "links": "statement",
+   "links_cap": 400,
+   "why": "one report a department"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/SLO_Statements_Alignment_Timelines/ACCTG_COURSE%20SLO%20STATEMENTS%20REPORT_.pdf",
+   "answers": [
+    "page"
+   ],
+   "why": "BUS 1A, 1B, 2A, 2B, 3, 4, 5A"
+  }
+ ]
+}

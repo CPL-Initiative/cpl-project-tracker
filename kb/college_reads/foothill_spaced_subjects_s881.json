@@ -1,0 +1,103 @@
+{
+ "_readme": "S881, 2027-01-01, courses with neither SLOs nor objectives (the objectives and SLOs push, step 1). robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read. 69 courses of the subjects C S, D A, R T, V T and GID were never asked for: the reader joins no subject of two words. Their outlines stand at C-S-1A and D-A-51A. Ten are read by eye, and the list shows which of the 69 it holds.",
+ "college": "Foothill College",
+ "questions": {
+  "list": "The outlines the college's own list links for these subjects, and for the subjects whose zero-padded codes answered 404.",
+  "page": "Whether the page prints Student Learning Outcomes and Course Objectives, as printed."
+ },
+ "keywords": [
+  "\\w"
+ ],
+ "stop_on_refusal": true,
+ "capture_lines": 12000,
+ "pages": [
+  {
+   "url": "https://catalog.foothill.edu/course-outlines/",
+   "answers": [
+    "list"
+   ],
+   "links": "/course-outlines/(?:C-S|D-A|R-T|V-T|D-H|GID)-",
+   "links_cap": 400,
+   "why": "the spaced subjects"
+  },
+  {
+   "url": "https://catalog.foothill.edu/course-outlines/#second",
+   "answers": [
+    "list"
+   ],
+   "links": "/course-outlines/(?:DANC|APSM|APPT|KINS|PHOT|CHLD|ART)-",
+   "links_cap": 400,
+   "why": "the subjects whose codes answered 404"
+  },
+  {
+   "url": "https://catalog.foothill.edu/course-outlines/C-S-10/",
+   "answers": [
+    "page"
+   ],
+   "why": "C S 10"
+  },
+  {
+   "url": "https://catalog.foothill.edu/course-outlines/C-S-2A/",
+   "answers": [
+    "page"
+   ],
+   "why": "C S 2A"
+  },
+  {
+   "url": "https://catalog.foothill.edu/course-outlines/C-S-30A/",
+   "answers": [
+    "page"
+   ],
+   "why": "C S 30A"
+  },
+  {
+   "url": "https://catalog.foothill.edu/course-outlines/C-S-50A/",
+   "answers": [
+    "page"
+   ],
+   "why": "C S 50A"
+  },
+  {
+   "url": "https://catalog.foothill.edu/course-outlines/C-S-77A/",
+   "answers": [
+    "page"
+   ],
+   "why": "C S 77A"
+  },
+  {
+   "url": "https://catalog.foothill.edu/course-outlines/D-A-51B/",
+   "answers": [
+    "page"
+   ],
+   "why": "D A 51B"
+  },
+  {
+   "url": "https://catalog.foothill.edu/course-outlines/D-A-60A/",
+   "answers": [
+    "page"
+   ],
+   "why": "D A 60A"
+  },
+  {
+   "url": "https://catalog.foothill.edu/course-outlines/R-T-51A/",
+   "answers": [
+    "page"
+   ],
+   "why": "R T 51A"
+  },
+  {
+   "url": "https://catalog.foothill.edu/course-outlines/R-T-63C/",
+   "answers": [
+    "page"
+   ],
+   "why": "R T 63C"
+  },
+  {
+   "url": "https://catalog.foothill.edu/course-outlines/V-T-52A/",
+   "answers": [
+    "page"
+   ],
+   "why": "V T 52A"
+  }
+ ]
+}
