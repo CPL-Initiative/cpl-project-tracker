@@ -1,0 +1,188 @@
+college,local_code,course_number,title,control_number,common_course,subject_from,subject_to,batch,active_in_state_list
+American River College,AT,298,Work Experience in Automotive Technology,CCC000623816,WEXP M1001,WEXP,WEXP,1,yes
+Allan Hancock College,AT,117,Print Reading and Interpretation,CCC000290912,INDT M1098,INDT,INDT,1,yes
+Allan Hancock College,AT,300,Shop Math and Measurement,CCC000559530,AUTB M1044,AUTB,INDT,1,yes
+Southwestern College,AT,290,COOPERATIVE WORK EXPERIENCE IN AUTOMOTIVE TECHNOLOGY I,CCC000582402,WEXP M1001,WEXP,WEXP,1,no
+Southwestern College,AT,291,COOPERATIVE WORK EXPERIENCE IN AUTOMOTIVE TECHNOLOGY II,CCC000089069,WEXP M1001,WEXP,WEXP,1,no
+Southwestern College,AT,292,COOPERATIVE WORK EXPERIENCE IN AUTOMOTIVE TECHNOLOGY III,CCC000584014,WEXP M1001,WEXP,WEXP,1,no
+Southwestern College,AT,293,COOPERATIVE WORK EXPERIENCE IN AUTOMOTIVE TECHNOLOGY IV,CCC000060737,WEXP M1001,WEXP,WEXP,1,no
+Oxnard College,AT,R191,Work Experience Education in Automotive Technology,CCC000641538,WEXP M1001,WEXP,WEXP,1,no
+Columbia College,AT,97,Work Experience in Auto Technology,CCC000302725,WEXP M1001,WEXP,WEXP,1,yes
+Reedley College,BA,19,"Work Experience Education, Business",CCC000641194,WEXP M1001,WEXP,WEXP,1,no
+Reedley College,BA,53,Professional Communications & Soft Skills,CCC000629192,BSOT M1109,BSOT,BSOT,1,no
+Ohlone College,BA,115,Career Communication,CCC000341320,HUMA M1040,HUMA,COMM,1,no
+Ohlone College,BA,123,Math for Accounting and Business,CCC000248522,BUSI M10DO,BUSI,BUSI,1,yes
+College of the Siskiyous,BA,1011,Social Media Marketing,CCC000658824,BUSI M1418,BUSI,BUSI,1,yes
+College of the Siskiyous,BA,2949,Work Experience,CCC000355793,WEXP M1001,WEXP,WEXP,1,no
+Fresno City College,BA,19,Work Experience Education,CCC000641159,WEXP M1001,WEXP,WEXP,1,yes
+Madera College,BA,19,"Work Experience Education, Business",CCC000645495,WEXP M1001,WEXP,WEXP,1,no
+Madera College,BA,19V,"Cooperative Work Experience, Business",CCC000616029,WEXP M1001,WEXP,WEXP,1,yes
+Clovis Community College,BA,19,"Work Experience Education, Business",CCC000644676,WEXP M1001,WEXP,WEXP,1,yes
+Clovis Community College,BA,19V,"Cooperative Work Experience, Business",CCC000563386,WEXP M1001,WEXP,WEXP,1,yes
+Grossmont College,CA,167,Wines of the World,CCC000299124,CULN M1162,CULN,CULN,1,yes
+Grossmont College,CA,281,Work Experience in Culinary Arts,CCC000209746,WEXP M1001,WEXP,WEXP,1,yes
+Grossmont College,CA,282,Advanced Work Experience in Culinary Arts,CCC000325007,WEXP M1001,WEXP,WEXP,1,yes
+Santa Barbara City College,CA,290,Work Experience for Culinary Arts Students,CCC000385419,WEXP M1001,WEXP,WEXP,1,yes
+Southwestern College,CA,290,COOPERATIVE WORK EXPERIENCE IN CULINARY ARTS I,CCC000504901,WEXP M1001,WEXP,WEXP,1,no
+Southwestern College,CA,291,COOPERATIVE WORK EXPERIENCE IN CULINARY ARTS II,CCC000504902,WEXP M1001,WEXP,WEXP,1,no
+Southwestern College,CA,292,COOPERATIVE WORK EXPERIENCE IN CULINARY ARTS III,CCC000504903,WEXP M1001,WEXP,WEXP,1,no
+Southwestern College,CA,293,COOPERATIVE WORK EXPERIENCE IN CULINARY ARTS IV,CCC000504904,WEXP M1001,WEXP,WEXP,1,no
+Reedley College,IS,19,"Work Experience Education, Information Systems",CCC000641199,WEXP M1001,WEXP,WEXP,1,yes
+Reedley College,IS,19V,"Cooperative Work Experience, Information Systems",CCC000461270,WEXP M1001,WEXP,WEXP,1,yes
+Reedley College,IS,42A,Web Graphics and UI Design,CCC000623875,ITIS M9030,ITIS,ITIS,1,yes
+Clovis Community College,IS,19,"Work Experience Education, Information Systems",CCC000644680,WEXP M1001,WEXP,WEXP,1,no
+Clovis Community College,IS,19V,"Cooperative Work Experience, Information Systems",CCC000563231,WEXP M1001,WEXP,WEXP,1,yes
+Clovis Community College,IS,40B,"Advanced Web Design Concepts, Design, and Programming",CCC000563227,ITIS M10LE,ITIS,ITIS,1,yes
+Madera College,IS,19,"Work Experience Education, Information Systems",CCC000645547,WEXP M1001,WEXP,WEXP,1,no
+Madera College,IS,19V,"Cooperative Work Experience, Information Systems",CCC000615583,WEXP M1001,WEXP,WEXP,1,no
+Cerro Coso Community College,IT,C110X,Generative Artificial Intelligence Tools and Applications,CCC000655437,CSIS M1488,CSIS,CSIS,1,no
+Cerro Coso Community College,IT,C174X,Artificial Intelligence and Data Strategies,CCC000655703,CSIS M12NS,CSIS,CSIS,1,no
+Cerro Coso Community College,IT,C176X,"Artificial Intelligence Law, Ethics, and Society",CCC000656137,CSIS M12NY,CSIS,CSIS,1,no
+Sierra College,IT,60,Project Management Concepts and Software,CCC000521052,BSOT M1128,BSOT,BSOT,1,yes
+Coastline Community College,IT,C281,Work Experience Education,CCC000644164,WEXP M1001,WEXP,WEXP,1,yes
+Coastline Community College,IT,C282,Work Experience Education,CCC000012178,WEXP M1001,WEXP,WEXP,1,yes
+Coastline Community College,IT,C283,Work Experience Education,CCC000055258,WEXP M1001,WEXP,WEXP,1,yes
+Coastline Community College,IT,C284,Work Experience Education,CCC000583802,WEXP M1001,WEXP,WEXP,1,no
+Santa Ana College,BA,101,Work Experience - Business Applications & Technology,CCC000649077,WEXP M1001,WEXP,WEXP,1,yes
+Santa Ana College,BA,130,Introduction to Spanish Bilingual Interpreting,CCC000621862,BUSI M1141,BUSI,CINT,1,yes
+Santa Ana College,BA,131,Business Interpretation and Translation - Spanish / English,CCC000657432,BUSI M1164,BUSI,CINT,1,yes
+Santa Ana College,BA,132,Medical Interpretation and Translation - Spanish / English,CCC000621864,BUSI M1276,BUSI,CINT,1,yes
+Santa Ana College,BA,133,Legal Interpretation and Translation - Spanish / English,CCC000621865,BUSI M1274,BUSI,CINT,1,yes
+Santa Ana College,BA,140,Introduction to Vietnamese Bilingual Interpreting,CCC000621665,BUSI M1141,BUSI,CINT,1,yes
+Santa Ana College,BA,141,Business Interpretation and Translation - Vietnamese / English,CCC000657435,BUSI M1275,BUSI,CINT,1,yes
+Santa Ana College,BA,142,Medical Interpretation and Translation - Vietnamese / English,CCC000621667,BUSI M1275,BUSI,CINT,1,yes
+Santa Ana College,BA,143,Legal Interpretation and Translation - Vietnamese / English,CCC000621668,BUSI M1275,BUSI,CINT,1,yes
+Santa Ana College,BA,149,Technology for Interpreters & Translators,CCC000621669,BUSI M11NP,BUSI,CINT,1,yes
+Santa Ana College,BA,153,LinkedIn & Social Media Applications,CCC000640839,BUSI M10LU,BUSI,BUSI,1,yes
+Santa Ana College,BA,163,Adobe Acrobat,CCC000602026,ITIS M1036,ITIS,ITIS,1,yes
+Santa Ana College,BA,165,Adobe Express – Generative AI Design,CCC000649083,BUSI M10IB,BUSI,GFCD,1,yes
+Santa Ana College,BA,168,Adobe Firefly – Generative AI Images,CCC000649084,BUSI M10IC,BUSI,GFCD,1,yes
+Santa Ana College,BA,171,Adobe Premiere Pro – Video Editing,CCC000643757,GFCD M1008,GFCD,BRDC,1,yes
+Santa Ana College,BA,51,Introduction to Spanish Bilingual Interpreting,CCC000602018,BUSI M1141,BUSI,CINT,1,no
+Santa Ana College,BA,56,Business Interpretation and Translation-Spanish/English,CCC000602019,BUSI M1164,BUSI,CINT,1,no
+Santa Ana College,BA,57,Medical Interpretation and Translation-Spanish English,CCC000602020,BUSI M1276,BUSI,CINT,1,no
+Santa Ana College,BA,58,Legal Interpretation and Translation-Spanish English,CCC000602021,BUSI M1274,BUSI,CINT,1,no
+Santa Ana College,BA,59,Work Experience for Court and Business Interpreting Translating,CCC000421883,WEXP M1001,WEXP,WEXP,1,no
+Saddleback College,HS,37,INTRODUCTION TO CRIMINOLOGY,CCC000386393,SOCI M1023,SOCI,SOCI,1,yes
+Fresno City College,HS,12,Child Abuse,CCC000641181,CDEV M1001,CDEV,CDEV,1,no
+Fresno City College,HS,19A,Work Experience Education,CCC000641268,WEXP M1001,WEXP,WEXP,1,no
+Fresno City College,HS,19B,Work Experience Education,CCC000641269,WEXP M1001,WEXP,WEXP,1,yes
+Madera College,HS,19,"Work Experience, Human Services",CCC000647509,WEXP M1001,WEXP,WEXP,1,no
+Madera College,HS,19V,"Work Experience, Human Services",CCC000645546,WEXP M1001,WEXP,WEXP,1,no
+San Joaquin Delta College,H S,93V,Work Experience: Health Science,CCC000374134,WEXP M1001,WEXP,WEXP,1,no
+Cypress College,HS,030 C,Calculations for Medications,CCC000558137,NRSR M10QK,NRSR,NRSR,1,no
+Cypress College,HS,168 C,Patient Care Skills - Open Lab,CCC000644640,HLTH M1063,HLTH,HLTH,1,no
+Cypress College,HS,268 C,Patient Care Skills - Open Lab,CCC000550163,HLTH M1063,HLTH,HLTH,1,no
+Cabrillo College,HS,99,Health Science Internships/Work Experience,CCC000645999,WEXP M1001,WEXP,WEXP,1,yes
+Coalinga College,HS,015X,Occupational Work Experience,CCC000213201,WEXP M1001,WEXP,WEXP,1,no
+Lemoore College,HS,015X,Occupational Work Experience Education,CCC000637217,WEXP M1001,WEXP,WEXP,1,yes
+American River College,ET,101,Introduction to Amateur Radio,CCC000518769,ELET M10DC,ELET,ELET,1,no
+American River College,ET,103,Ham Radio Technician License Preparation,CCC000518770,ELET M10MU,ELET,ELET,1,no
+American River College,ET,115,Fiber Optics and Telecommunication Cabling,CCC000204646,ELET M1067,ELET,ELET,1,yes
+American River College,ET,250,Employability Skills for Technical Careers,CCC000636673,AUTO M1147,AUTO,AUTO,1,no
+American River College,ET,298,Work Experience in Electronics Technology,CCC000623837,WEXP M1001,WEXP,WEXP,1,yes
+American River College,ET,388,Fiber Optics,CCC000556195,ELET M1067,ELET,ELET,1,yes
+Moorpark College,NS,M09,Basic Skills: Health Care Professional,CCC000588850,HLTH M10KJ,HLTH,HLTH,2,no
+Moorpark College,NS,M10,Introduction to Patient Care Skills,CCC000639247,HLTH M10NQ,HLTH,HLTH,2,no
+Moorpark College,NS,M17,Healthcare Ethics,CCC000624727,HLTH M1110,HLTH,HLTH,2,yes
+Moorpark College,NS,M30,Basic Cardiac Dysrhythmia Interpretation,CCC000439852,HLTH M1210,HLTH,HLTH,2,no
+Moorpark College,NS,M35,Holistic Healthcare Practices,CCC000603246,HLTH M11BD,HLTH,HLTH,2,no
+Ventura College,NS,V96,Work Experience Education in Nursing Science,CCC000652619,WEXP M1001,WEXP,WEXP,2,no
+San Joaquin Delta College,A-IND,77J,Water Aqueduct Systems,CCC000352376,MANU M10DG,MANU,ENVS,2,yes
+San Joaquin Delta College,A-IND,77K,Fundamentals of Thermodynamics,CCC000352996,MANU M10SB,MANU,HVAC,2,yes
+San Joaquin Delta College,A-IND,78A,Defensive Driving,CCC000379695,CRIM M1196,CRIM,TRNS,2,yes
+San Joaquin Delta College,A-IND,78B,Heavy Truck Operation,CCC000380215,MANU M10IF,MANU,TRNS,2,yes
+San Joaquin Delta College,A-IND,78J,Small Boat Handling,CCC000346970,INDT M1135,INDT,INDT,2,yes
+Irvine Valley College,ET,168,COOPERATIVE WORK EXPERIENCE: ELECTRONIC TECHNOLOGY,CCC000499774,WEXP M1001,WEXP,WEXP,2,yes
+Irvine Valley College,ET,168A,Work Experience Education: Electronic Technology,CCC000652629,WEXP M1001,WEXP,WEXP,2,no
+Irvine Valley College,ET,168B,Work Experience Education: Electronic Technology,CCC000652630,WEXP M1001,WEXP,WEXP,2,no
+Irvine Valley College,ET,168C,Work Experience Education: Electronic Technology,CCC000652631,WEXP M1001,WEXP,WEXP,2,no
+Saddleback College,ET,180WE,ELECTRONIC TECHNOLOGY WORK EXPERIENCE,CCC000648673,WEXP M1001,WEXP,WEXP,2,yes
+Southwestern College,FS,290,FIRE SCIENCE COOPERATIVE WORK EXPERIENCE I,CCC000580171,WEXP M1001,WEXP,WEXP,2,no
+Southwestern College,FS,291,FIRE SCIENCE COOPERATIVE WORK EXPERIENCE II,CCC000580170,WEXP M1001,WEXP,WEXP,2,no
+Southwestern College,FS,292,FIRE SCIENCE COOPERATIVE WORK EXPERIENCE III,CCC000580169,WEXP M1001,WEXP,WEXP,2,no
+Southwestern College,FS,293,FIRE SCIENCE COOPERATIVE WORK EXPERIENCE IV,CCC000580168,WEXP M1001,WEXP,WEXP,2,no
+Southwestern College,FS,32,"Pre-academy Fire, Police, and EMS Fitness and Nutrition",CCC000570346,CRIM M1031,CRIM,CRIM,2,no
+Diablo Valley College,HOSP,155,Topics in Hospitality Studies,CCC000651184,CULN M10XE,CULN,CULN,2,no
+Merced College,ELCT,41,Industrial Motor and Equipment Control,CCC000364589,ELET M1036,ELET,ELEC,2,yes
+Merced College,ELCT,52,Introduction to Electricity and Electronics,CCC000347146,ELET M1053,ELET,ELET,2,yes
+Allan Hancock College,ET,100,ET 100,CCC000437265,DRAF M1088,DRAF,DRAF,3,yes
+Allan Hancock College,ET,117,Print Reading and Interpretation,CCC000131979,INDT M1098,INDT,INDT,3,no
+Allan Hancock College,ET,131,Programmable Logic Controllers and Control Design,CCC000437211,IMNT M1006,IMNT,ELET,3,yes
+Allan Hancock College,ET,139,"Electrical Power, Motors & Controls",CCC000437220,INDT M1060,INDT,ELEC,3,yes
+Allan Hancock College,ET,160,ET 160,CCC000437267,ARCH M1062,ARCH,ARCH,3,yes
+Allan Hancock College,ET,300,Shop Math and Measurement,CCC000017565,AUTB M1044,AUTB,INDT,3,no
+Allan Hancock College,ET,311-D,ET 311-D,CCC000070767,DRAF M10AS,DRAF,DRAF,3,no
+City College of San Francisco,ET,140,Facility Automation and PLCs,CCC000590637,ELET M1100,ELET,ELET,3,no
+El Camino College,ET,165,Sustainable/Regen Practices,CCC000550939,ENVS M10QN,ENVS,HORT,3,yes
+Lassen College,FS,49,Fire Science Cooperative Work Experience,CCC000642813,WEXP M1001,WEXP,WEXP,3,no
+Madera College,IT,19,Work Experience Education – Industrial Technology,CCC000650100,WEXP M1001,WEXP,WEXP,3,yes
+Reedley College,IT,205,Foundation Skills in Industrial Technology,CCC000456244,MANU M10HS,MANU,MANU,3,no
+Lassen College,AT,49,AT Cooperative Work Experience,CCC000253628,WEXP M1001,WEXP,WEXP,3,no
+San Diego City College,ELCT,270,Work Experience,CCC000330419,WEXP M1001,WEXP,WEXP,3,no
+College of the Desert,HS,095A,Health Sciences Work Experience,CCC000643810,WEXP M1001,WEXP,WEXP,3,no
+Copper Mountain College,HS,81,Basic Arrhythmias,CCC000398314,HLTH M10IH,HLTH,HLTH,3,no
+Moorpark College,HS,M15,Pharmacology,CCC000624720,DENT M1105,DENT,NRSR,3,no
+Ventura College,HS,V96,Work Experience Education in Health Science,CCC000652617,WEXP M1001,WEXP,WEXP,3,no
+Victor Valley College,ELCT,110,SURVEY OF COMPUTER TECHNOLOGY,CCC000186652,ELCT M10CW,ELCT,ELCT,3,no
+Victor Valley College,ELCT,138,Work Experience Education Electronics,CCC000657440,WEXP M1001,WEXP,WEXP,3,no
+Victor Valley College,ELCT,201,Digital Logic Design,CCC000619307,ENGR M1034,ENGR,ENGR,3,no
+Victor Valley College,ELCT,212,Engineering Circuit Analysis,CCC000619308,INDT M1020,INDT,ENGR,3,no
+Victor Valley College,ELCT,85,Fiber Optics,CCC000257469,ELET M1067,ELET,ELET,3,no
+Victor Valley College,ELCT,89,BIOMEDICAL INSTRUMENTATION,CCC000138240,ELET M1015,ELET,ELET,3,no
+Victor Valley College,ELCT,90,BIOMEDICAL ELECTRONICS: ADVANCED BIOMEDICAL INSTRUMENTATION,CCC000415966,ELET M1015,ELET,ELET,3,no
+Cerro Coso Community College,EMTC,C106,First Aid/Cardio Resuscitation/Automated Defibrillator,CCC000547074,HLTH M1182,HLTH,HLTH,4,no
+Santa Monica College,ET,37,DIGITAL IMAGING,CCC000421445,PHOT M1064,PHOT,PHOT,5,no
+Butte College,RT,99,Work Experience-RT,CCC000642681,WEXP M1001,WEXP,WEXP,5,no
+San Joaquin Delta College,A-CON,90C,Pipe Fitting Calculations,CCC000612552,WELD M1117,WELD,PLMB,5,no
+Mt. San Antonio College,ID,37,Business Practices for Interior Design,CCC000520898,INTD M1043,INTD,INTD,5,yes
+Saddleback College,ID,180WE,INTERIOR DESIGN WORK EXPERIENCE,CCC000648013,WEXP M1001,WEXP,WEXP,5,no
+College of the Canyons,ID,100,"Careers in Architecture, Interior Design and Related Fields",CCC000507484,ARCH M1055,ARCH,ARCH,5,yes
+College of the Canyons,ID,110,Architectural Drafting,CCC000308058,ARCH M1025,ARCH,ARCH,5,yes
+College of the Canyons,ID,114,Architecture and Interiors History: Antiquity - Classical Revival,CCC000150506,ARCH M1023,ARCH,ARCH,5,yes
+College of the Canyons,ID,115,Architecture and Interiors History: Classical Revival - Post Modern,CCC000246874,ARCH M1056,ARCH,ARCH,5,yes
+College of the Canyons,ID,84,Digital Illustration for Architecture and Interior Design,CCC000575738,ARCH M1058,ARCH,ARCH,5,yes
+Ohlone College,ID,151,Visualization and Presentation,CCC000216483,ARTS M1499,ARTS,ARTS,5,no
+Ohlone College,ID,163,Digital Arts Lab-Macintosh,CCC000163962,ARTS M1167,ARTS,ARTS,5,no
+Chabot College,ID,49,Digital Tools for Design and Visual Communication,CCC000581686,ARCH M1096,ARCH,DRAF,5,yes
+San Joaquin Delta College,ID,18,Consumer Behavior in Fashion and Interiors,CCC000524354,FASH M1024,FASH,FASH,5,yes
+San Joaquin Delta College,ID,19,Retailing Fashion and Interiors,CCC000512065,FASH M1081,FASH,FASH,5,no
+San Joaquin Delta College,ID,21,Trend Forecasting for Fashion & Interiors,CCC000451648,FASH M1067,FASH,FASH,5,yes
+Santa Barbara City College,ID,106,Business Practices And Design,CCC000389328,ARTS M1217,ARTS,INTD,5,yes
+Santa Barbara City College,ID,290,Work Experience In Interior Design,CCC000414474,WEXP M1001,WEXP,WEXP,5,yes
+Palomar College,CFT,180,WOOD BENDING AND LAMINATION/WOOD TECHNOLOGY,CCC000161984,ARTS M1420,ARTS,WWKC,5,yes
+De Anza College,DMT,087E,CAD/CAM Programming Using Mastercam,CCC000577058,MACH M1004,MACH,MACH,6,yes
+Moorpark College,ANCT,M15A,Wildlife Education I,CCC000582950,AGAS M10OZ,AGRI,ANTM,6,yes
+Moorpark College,ANCT,M15AL,Wildlife Education I Lab,CCC000582951,AGAS M10OY,AGRI,ANTM,6,yes
+Moorpark College,ANCT,M15B,Wildlife Education II,CCC000530227,AGAS M10PB,AGRI,ANTM,6,yes
+Moorpark College,ANCT,M15BL,Wildlife Education II Lab,CCC000588777,AGAS M10PA,AGRI,ANTM,6,yes
+Moorpark College,ANCT,M15CL,Wildlife Education III Lab,CCC000582949,AGAS M10PC,AGRI,ANTM,6,yes
+Moorpark College,ANCT,M15D,Wildlife Education IV,CCC000644803,AGAS M10PE,AGRI,ANTM,6,yes
+Moorpark College,ANCT,M15DL,Wildlife Education IV Lab,CCC000530089,AGAS M10PD,AGRI,ANTM,6,yes
+Moorpark College,ANCT,M15EL,Wildlife Education Spring Spectacular Lab,CCC000542114,AGAS M10PF,AGRI,ANTM,6,yes
+Moorpark College,ANCT,M15FL,Wildlife Interpretation,CCC000633716,AGAS M10US,AGRI,ANTM,6,no
+Mt. San Antonio College,R-TV,100,Work Experience in Film and TV,CCC000515495,WEXP M1001,WEXP,WEXP,6,yes
+Mt. San Antonio College,R-TV,101,Work Experience in Audio Media,CCC000617696,WEXP M1001,WEXP,WEXP,6,no
+Mt. San Antonio College,R-TV,4,Broadcast News Field Reporting,CCC000613420,JOUR M1017,JOUR,JOUR,6,no
+College of the Desert,RTV,095A,Radio and TV Work Experience,CCC000572463,WEXP M1001,WEXP,WEXP,6,yes
+City College of San Francisco,BCST,128,Sound Reinforcement,CCC000581177,THTR M1291,THTR,MUSC,6,yes
+City College of San Francisco,BCST,158,Social Media for Professionals,CCC000588849,MULT M1131,MULT,MULT,6,no
+City College of San Francisco,BCST,159,Digital Media Portfolio,CCC000614943,MULT M1102,MULT,MULT,6,yes
+Bakersfield College,MCAG,B48WE,Work Experience Education,CCC000646721,WEXP M1001,WEXP,WEXP,6,yes
+Merritt College,ENVMT,080C,Fundamentals of Ornithology and Birding in Central California/Bay Area,CCC000636393,BIOL M1039,BIOL,BIOL,6,yes
+Merritt College,ENVMT,101,Introduction to Climate Change,CCC000636199,GEOG M1027,GEOG,GEOG,6,yes
+Merritt College,ENVMT,12,Environmental Racism and Justice,CCC000617549,ETHS M1199,ETHS,ETHS,6,yes
+Merritt College,ENVMT,27,ETHNOECOLOGY,CCC000508248,BIOL M1200,BIOL,BIOL,6,no
+Merritt College,ENVMT,3,Social Issues in Agriculture,CCC000617546,AGRI M10EW,AGRI,AGRI,6,yes
+Merritt College,ENVMT,35,Introduction to Urban Agroecology,CCC000617551,AGRI M10FG,AGRI,AGRI,6,yes
+Merritt College,ENVMT,476F,Work Experience in Environmental Management,CCC000628411,WEXP M1001,WEXP,WEXP,6,yes
+Merritt College,ENVMT,5,Bay Area Food Culture,CCC000617547,AGRI M10IP,AGRI,AGRI,6,yes
+Santa Barbara City College,MDT,109,Seamanship and Small Boat Handling,CCC000573040,INDT M1135,INDT,INDT,7,yes
+American River College,IW,298,Work Experience in Ironworkers Apprenticeship,CCC000624004,WEXP M1001,WEXP,WEXP,7,yes
+Las Positas College,VWT,12,"Landscape and Vineyard Soils, Fertilizers, and Irrigation",CCC000346917,HORT M1046,HORT,HORT,7,yes
+Las Positas College,VWT,35,Landscape and Vineyard Pest and Disease Management,CCC000375047,HORT M1020,HORT,HORT,7,yes
+Las Positas College,VWT,55,Wine Service and Sales,CCC000589077,AGPR M10GP,AGPR,CULN,7,yes
+Sacramento City College,MUSM,315,Careers in Music,CCC000499149,MUSI M1161,MUSI,MUSI,7,no
+Sacramento City College,MUSM,498 2677,Work Experience in Music Specializations,CCC000580499,WEXP M1001,WEXP,WEXP,7,no
+Glendale Community College,MOA,187,DENTAL FRONT/BILLING & CODING,CCC000579616,DENT M10GM,DENT,DENT,7,no
+Glendale Community College,MOA,190,Fundamentals of Healthcare Administration,CCC000626195,HLTH M10CY,HLTH,HLTH,7,yes
