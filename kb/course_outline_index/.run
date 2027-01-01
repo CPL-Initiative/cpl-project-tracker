@@ -1,8 +1,8 @@
-run=2026-12-27T06:25Z S880n Clovis Community College, a fresh outline index
+run=2027-01-01T09:22Z S881 College of San Mateo, a fresh link list (the decimal course numbers)
 discover=
-index=https://clovis.curriqunet.com/
-pdflist=
-slugs=clovis_community
+index=
+pdflist=https://www.collegeofsanmateo.edu/articulation/outlines.asp
+slugs=college_of_san_mateo
 report=outline
 status=
 client=
