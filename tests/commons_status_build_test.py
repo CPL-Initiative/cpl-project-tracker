@@ -205,6 +205,31 @@ check("outcomes: a new-only reread beside a whole read adds its new courses and 
 check("outcomes: a later whole reread still supersedes the reads before it, the new-only one included",
       _reread["courses"] == 2 and _reread["reads"] == 1 and _reread["outcomes"] == 9, _reread)
 
+# S881: a read of a few named courses stood for the whole college on the card (Saddleback's 11 courses for its 1,301, and
+# San Joaquin Delta's 2 for its 977). It adds to the whole read, as the load reads it (_with_reads_a_partial_reread_superseded).
+with tempfile.TemporaryDirectory() as _tmp:
+    _d = os.path.join(_tmp, "kb", "course_outcomes", "x")
+    os.makedirs(_d)
+    def _w(run, slugs, codes, lines=1, **head):
+        with open(os.path.join(_d, "read_%s_p1of1.json" % run), "w") as _f:
+            json.dump(dict(head, run=str(run), slugs=slugs, summary={"outcomes": lines * len(codes)},
+                           rows=[{"code": c, "course_id": c, "outcomes": ["o"] * lines, "named_by": slugs.split(",")} for c in codes]), _f)
+        return {k: v for k, v in B.building_outcomes(_tmp)["facts"].items() if k != "colleges"}
+    _full = _w(1, "a,b", ["A %d" % i for i in range(1, 11)])
+    _short = _w(2, "a,b", ["A 1", "A 2"], lines=5)
+    _again = _w(3, "a,b", ["A 11"])
+    _one = _w(4, "b", ["A 3", "A 12"])
+    _late = _w(5, "b,a", ["A %d" % i for i in range(1, 7)], lines=2)
+    _next = _w(6, "b", ["A 13"])
+check("outcomes: a read of a few named courses never stands for a college that has a full read on file: it adds the courses "
+      "the full read lacks, each course counted once (S881: Saddleback's 11 courses stood for its 1,301)",
+      _full == {"outcomes": 10, "courses": 10, "reads": 1} and _short == {"outcomes": 10, "courses": 10, "reads": 2}, (_full, _short))
+check("outcomes: two such reads in a row still leave the full read counted", _again == {"outcomes": 11, "courses": 11, "reads": 3}, _again)
+check("outcomes: a read of one college of a district adds to the district's full read, and the district's next full read takes the place "
+      "of both (S881: Riverside City's 42 courses)",
+      _one == {"outcomes": 12, "courses": 12, "reads": 4} and _late == {"outcomes": 12, "courses": 6, "reads": 1}
+      and _next == {"outcomes": 13, "courses": 7, "reads": 2}, (_one, _late, _next))
+
 check("Program Requirements: complete + failing + unread = the active universe",
       f.get("complete") + f.get("failing") + f.get("unread") == f.get("active") == req["pair"][0]["of"], f)
 check("Program Requirements: its run log is named (kb/status/program-requirements.json)",
