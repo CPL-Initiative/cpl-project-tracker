@@ -903,31 +903,42 @@ def building_outcomes(root):
         raise FileNotFoundError("kb/course_outcomes/*/read_*.json")
     # A later read of the same colleges supersedes an earlier one (the objectives reread, S649): count each folder's
     # set of colleges once, from its newest whole read's slices, whatever the slugs order or part count, so a reread
-    # never doubles the card. A new-only reread (its head carries "new_only": it asked only for the courses no filed
-    # read held SLOs for) holds part of the college, so it adds to the whole read before it and never replaces it
-    # (COBIx on #4770: Shasta's 92-course reread would have moved the card from 775 courses to 92).
+    # never doubles the card. A read of part of the college adds to the whole read before it and never replaces it
+    # (COBIx on #4770: Shasta's 92-course reread would have moved the card from 775 courses to 92). Two reads are of
+    # part of it, the rule the load reads by (_with_reads_a_partial_reread_superseded, kb/_course_outcomes_load.py): a
+    # new-only reread (its head carries "new_only": it asked only for the courses no filed read held SLOs for), and a
+    # read of a few named courses, which holds less than half the rows of the whole read before it (S881: Saddleback's
+    # 11 courses stood for its 1,301 on the card, and seven colleges' counts were short that way). A read of one college
+    # of a district adds to the district's whole read, and the next whole read of the district takes its place.
     by_key = {}
     for f in found:
         with open(f, encoding="utf-8") as fh:
             d = json.load(fh)
         key = (os.path.dirname(f), frozenset(x for x in str(d.get("slugs") or "").split(",") if x))
         run = int(d["run"]) if str(d.get("run") or "").isdigit() else 0
-        by_key.setdefault(key, {}).setdefault(run, []).append((f, d))
-    chosen = []  # (file, read, adds): adds marks a new-only slice counted beside its key's whole read
-    for runs in by_key.values():
-        whole = [r for r, docs in runs.items() if not any(d.get("new_only") for _, d in docs)]
-        base = max(whole) if whole else None
-        for r, docs in runs.items():
-            if r == base:
-                chosen.extend((f, d, False) for f, d in docs)
-            elif any(d.get("new_only") for _, d in docs) and (base is None or r > base):
-                chosen.extend((f, d, True) for f, d in docs)
-    chosen.sort(key=lambda x: (x[2], x[0]))  # each key's whole read first, so a new-only row meets the courses it holds
-    files = sorted(f for f, _, _ in chosen)
+        by_key.setdefault(key, {}).setdefault((run, False), []).append((f, d))
+    # A read of some of a district's colleges belongs to the set of colleges that holds them all.
+    for folder, some in sorted(by_key, key=lambda k: (k[0], len(k[1]), sorted(k[1]))):
+        wider = sorted((k for k in by_key if k[0] == folder and k[1] > some), key=lambda k: (len(k[1]), sorted(k[1])))
+        if some and wider:
+            by_key[wider[0]].update({(run, True): docs for (run, _), docs in by_key.pop((folder, some)).items()})
+    chosen = []  # (file, read, adds, key): adds marks a slice of a part of the college, counted beside its whole read
+    for key, runs in by_key.items():
+        base, rows, beside = None, 0, []
+        for r in sorted(runs):
+            n = sum(len(d.get("rows") or []) for _, d in runs[r])
+            if r[1] or any(d.get("new_only") for _, d in runs[r]) or (base is not None and n * 2 < rows):
+                beside.append(r)
+            else:
+                base, rows, beside = r, n, []
+        for r in ([base] if base is not None else []) + beside:
+            chosen.extend((f, d, r != base, key) for f, d in runs[r])
+    chosen.sort(key=lambda x: (x[2], x[0]))  # each key's whole read first, so an added row meets the courses it holds
+    files = sorted(f for f, _, _, _ in chosen)
     outcomes, courses, colleges, latest = 0, 0, set(), ""
     held = {}  # folder and colleges -> the course keys already counted there
-    for f, d, adds in chosen:
-        seen = held.setdefault((os.path.dirname(f), frozenset(x for x in str(d.get("slugs") or "").split(",") if x)), set())
+    for f, d, adds, key in chosen:
+        seen = held.setdefault(key, set())
         sm = d.get("summary") or {}
         o = sm.get("outcomes")
         if isinstance(o, int) and not adds:
@@ -937,8 +948,8 @@ def building_outcomes(root):
             if isinstance(r, dict) and (r.get("outcomes") or any(isinstance(g, dict) and g.get("outcomes")
                                                                  for g in r.get("groups") or [])):
                 ck = (r.get("code"), str(r.get("course_id") or ""), r.get("row_college") or "") if r.get("code") else None
-                # A course is counted once: a new-only row for a course its whole read already counted adds nothing,
-                # to the courses or to the outcomes. A new-only slice's outcomes are counted per course for that
+                # A course is counted once: an added row for a course its whole read already counted adds nothing,
+                # to the courses or to the outcomes. An added slice's outcomes are counted per course for that
                 # reason, never from its summary (COBIx on #4770).
                 if not (adds and ck and ck in seen):
                     courses += 1

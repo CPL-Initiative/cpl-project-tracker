@@ -674,8 +674,9 @@ def _():
         for p in old:
             shutil.copy(p, dst)
         d = json.load(open(old[0]))
+        # A whole reread: it files every row the reads before it do. One of a few rows adds to them (commons_status_build_test).
         d.update(run="99999999999", at="2099-01-01T00:00:00Z", part=1, of=1, slugs="moreno_valley,norco,riverside_city",
-                 summary={"outcomes": 7}, rows=[])
+                 summary={"outcomes": 7}, rows=[r for p in old for r in json.load(open(p))["rows"]])
         json.dump(d, open(os.path.join(dst, "read_99999999999_p1of1.json"), "w"))
         got = cs.building_outcomes(tmp)
         assert got["facts"]["outcomes"] == 7 and got["facts"]["reads"] == 1, got["facts"]
