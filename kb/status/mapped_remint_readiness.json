@@ -1,6 +1,6 @@
 {
  "_about": "Ready to remint as mapped (#4414; Sam's bar, Dec 8, 2026, 4:12 PM PT). Written by kb/_mid_mapped_readiness.py from unified_courses_members.js, the newest MID outcomes compare and the committed reads under kb/course_outcomes/; no-write. Counts are M-IDs; an M-ID's members are its eligible courses (credit, no C-ID or CCN). The remint runs on #4419's pinned list (kb/reference/mapped_mids.json), not on this file's ready set. held_by.split includes split_pending: Sam's ruled splits whose remint has not run.",
- "members_generated_at": "2026-12-31 07:33",
+ "members_generated_at": "2027-01-01 08:14",
  "compare": "kb/status/mid_outcomes_compare_2027-01-01.json.gz",
  "bar": {
   "districts": 3,
@@ -21,8 +21,8 @@
   "split": 115
  },
  "on_the_bar": 136,
- "outlines_not_in_pairs": 115,
- "mids_with_outlines_not_in_pairs": 97,
+ "outlines_not_in_pairs": 117,
+ "mids_with_outlines_not_in_pairs": 98,
  "ready_with_outlines_not_in_pairs": 40,
  "needs_text_bar_only_with_unpaired": 6,
  "not_in_pairs_by_mid": {
@@ -41,7 +41,7 @@
   "BIOL M1107": 1,
   "BIOL M1254": 1,
   "BIOL M1256": 1,
-  "BUSI M1163": 1,
+  "BUSI M1163": 2,
   "BUSI M1291": 1,
   "CDEV M1010": 1,
   "CDEV M1011": 2,
@@ -52,6 +52,7 @@
   "CDEV M1185": 1,
   "CNST M1055": 1,
   "COMM M1068": 1,
+  "COMP M1105": 1,
   "COUN M1083": 2,
   "COUN M1106": 1,
   "COUN M1117": 1,
