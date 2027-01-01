@@ -7,7 +7,8 @@
 //   know.finds      finds(words, college), how many programs and credentials carry the words there; may be missing
 // It answers { said, college, have, want }: the college named, as the select spells it; the words of what the reader has
 // already (a certificate, a license, a class, service); and the words of where they are headed (a career, a program).
-// Any of the three may be empty. The page opens on `have` first, since what a reader holds is what earns credit.
+// Any of the three may be empty. bare says the words are a search and nothing more: each one names something here.
+// The page opens on `have` first, since what a reader holds is what earns credit.
 //
 // It reads words, not meaning: Sierra answers the sentence itself, beside the page. A word that names nothing here is left
 // for her, so a page never opens on a guess.
@@ -139,7 +140,9 @@
     else if (asks) { have = []; want = /(^| )(this|these)( |$)/.test(rest) ? [] : beside(rest); if (!want.length && (OFFERS.exec(rest) || 0)) want = keep(OFFERS.exec(rest)[1]); }
     else if (!has && !h) { want = have; have = []; }                                         // bare words, "welding Cerritos", are a search
     else if (question && !has) have = [];                                                    // "Can students enroll?"
-    return { said: said, college: college, have: best(have, college, know.finds, question), want: best(want, college, know.finds, asks), asks: asks };
+    var typed = keep(rest.replace(/\|/g, " ")), R = { said: said, college: college, have: best(have, college, know.finds, question), want: best(want, college, know.finds, asks), asks: asks };
+    R.bare = !has && !h && !question && !!(typed.length || college) && typed.join(" ") === R.want;
+    return R;
   }
   window.CPL_PATHWAYS_SAY = { read: read, plain: plain, collegeIn: function (t, list) { var c = collegeIn(plain(t), list); return c ? c.college : ""; } };
 })();
