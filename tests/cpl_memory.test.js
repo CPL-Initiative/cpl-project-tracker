@@ -84,6 +84,7 @@ function boot(dom, { withPhrase, withMagicLink, fetchRows } = {}) {
     const rows = /cpl_memory_log/.test(url) ? [] : (fetchRows !== undefined ? fetchRows : FIXTURE);
     return Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve(JSON.parse(JSON.stringify(rows))) });
   };
+  window.CPL_API = require("../cpl_api.js");   // the page loads it first
   window.eval(teamSrc);
   window.eval(src);
   return window.CPL_MEMORY;
