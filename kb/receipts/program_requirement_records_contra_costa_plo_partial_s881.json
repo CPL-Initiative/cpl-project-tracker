@@ -1,0 +1,973 @@
+{
+ "session": "S881",
+ "college": "Contra Costa College",
+ "table": "public.program_requirement_records",
+ "status": "applied",
+ "verdicts": "kb/program_outcomes_partial.json",
+ "migration": "kb/migrations/2026-12-31_s881_plo_partial.sql",
+ "rollback": "kb/migrations/2026-12-31_s881_plo_partial_rollback.sql",
+ "batch": "plo_partial_contra_costa_20261231",
+ "cohort_filter": "checks->'plo_handover'->>'batch' = 'plo_partial_contra_costa_20261231'",
+ "printed_sets": [
+  "kb/program_outcomes_printed/contra_costa_public_view.json"
+ ],
+ "counts": {
+  "pairs_read": 12,
+  "completed": 12,
+  "split": 0,
+  "flag_only": 0,
+  "lists_that_stand": 0,
+  "rows": 12,
+  "outcomes_before": 33,
+  "outcomes_after": 62,
+  "held_and_not_printed": 4
+ },
+ "stands": [],
+ "rows": [
+  {
+   "control_number": "01393",
+   "title": "Engineering",
+   "award": "A.S. Degree",
+   "verdict": "complete",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "application": "public_view",
+   "rule": "public_view_own_number",
+   "printed": "9e8de327-593a-11f1-bbb6-f13d234f1f81",
+   "address": "https://ccc.elumenapp.com/public/?orgEntityId=73",
+   "read_date": "2026-12-27",
+   "outcomes_before": [
+    "Solve engineering problems related to civil, electrical, mechanical, or materials engineering at the level of a lower division engineering major."
+   ],
+   "outcomes_after": [
+    {
+     "seq": 1,
+     "text": "Solve engineering problems related to civil, electrical, mechanical, or materials engineering at the level of a lower division engineering major.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Apply scientific, mathematical, economic, social, and practical knowledge in order to design and build structures, machines, devices, systems, and materials.",
+     "lines": [
+      3
+     ]
+    }
+   ],
+   "held": [
+    {
+     "text": "Solve engineering problems related to civil, electrical, mechanical, or materials engineering at the level of a lower division engineering major.",
+     "is": "same",
+     "printed": [
+      1
+     ]
+    }
+   ],
+   "not_printed": []
+  },
+  {
+   "control_number": "01434",
+   "title": "Psychology",
+   "award": "A.A. Degree",
+   "verdict": "complete",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "application": "public_view",
+   "rule": "public_view_own_number",
+   "printed": "89921623-3ccd-11f0-9f83-c93296985ef1",
+   "address": "https://ccc.elumenapp.com/public/?orgEntityId=77",
+   "read_date": "2026-12-27",
+   "outcomes_before": [
+    "Demonstrate an understanding of behavior, cognitive & biological processes.",
+    "Demonstrate an understanding of APA style, format and written psychological reports.",
+    "Demonstrate an understanding of ethical principles in psychological"
+   ],
+   "outcomes_after": [
+    {
+     "seq": 1,
+     "text": "Demonstrate an understanding of behavior, cognitive & biological processes.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate an understanding of APA style, format and written psychological reports.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Demonstrate an understanding of ethical principles in psychological research.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Demonstrate an understanding of research and apply psychological concepts and theories to scientific and/or popular media.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Demonstrate an understanding of cross cultural and contemporary psychological perspectives.",
+     "lines": [
+      6
+     ]
+    }
+   ],
+   "held": [
+    {
+     "text": "Demonstrate an understanding of behavior, cognitive & biological processes.",
+     "is": "same",
+     "printed": [
+      1
+     ]
+    },
+    {
+     "text": "Demonstrate an understanding of APA style, format and written psychological reports.",
+     "is": "same",
+     "printed": [
+      2
+     ]
+    },
+    {
+     "text": "Demonstrate an understanding of ethical principles in psychological",
+     "is": "part_of",
+     "printed": [
+      3
+     ]
+    }
+   ],
+   "not_printed": []
+  },
+  {
+   "control_number": "07613",
+   "title": "Medical Assisting",
+   "award": "A.S. Degree",
+   "verdict": "complete",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "application": "public_view",
+   "rule": "public_view_own_number",
+   "printed": "fc69123a-3cca-11f0-9f83-458d6e993182",
+   "address": "https://ccc.elumenapp.com/public/?orgEntityId=91",
+   "read_date": "2026-12-27",
+   "outcomes_before": [
+    "Demonstrate foundational knowledge of medical terminology related to body systems, anatomical structures, and medical specialties.",
+    "Demonstrate a functional knowledge of basic clinical skills applicable to patient care in an ambulatory setting.",
+    "Demonstrate functional knowledge of the components of Electronic Health Records."
+   ],
+   "outcomes_after": [
+    {
+     "seq": 1,
+     "text": "Demonstrate foundational knowledge of medical terminology related to body systems, anatomical structures, and medical specialties.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate a functional knowledge of basic clinical skills applicable to patient care in an ambulatory setting.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Demonstrate functional knowledge of the components of Electronic Health Records.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Demonstrate functional knowledge of and model behaviors for professionalism in the healthcare setting.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Demonstrate functional knowledge of basic administrative skills applicable to patient care and practice management in an ambulatory setting.",
+     "lines": [
+      6
+     ]
+    }
+   ],
+   "held": [
+    {
+     "text": "Demonstrate foundational knowledge of medical terminology related to body systems, anatomical structures, and medical specialties.",
+     "is": "same",
+     "printed": [
+      1
+     ]
+    },
+    {
+     "text": "Demonstrate a functional knowledge of basic clinical skills applicable to patient care in an ambulatory setting.",
+     "is": "same",
+     "printed": [
+      2
+     ]
+    },
+    {
+     "text": "Demonstrate functional knowledge of the components of Electronic Health Records.",
+     "is": "same",
+     "printed": [
+      3
+     ]
+    }
+   ],
+   "not_printed": []
+  },
+  {
+   "control_number": "32819",
+   "title": "English",
+   "award": "A.A- T Degree",
+   "verdict": "complete",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "application": "public_view",
+   "rule": "public_view_own_number",
+   "printed": "5199f4ef-593c-11f1-bbb6-2fef91fd9462",
+   "address": "https://ccc.elumenapp.com/public/?orgEntityId=56",
+   "read_date": "2026-12-27",
+   "outcomes_before": [
+    "Students will demonstrate the ability to write a persuasive research paper that includes the elements of argument thesis, major claims supported with research, refutation of counterarguments, in-text citation, and end-of paper documentation of sources in Modern Language Association format.",
+    "Students will demonstrate the ability to read critically and analyze works representing the four major literary forms: novels, short stories, poetry and drama. Further, students will have gained knowledge of major writers"
+   ],
+   "outcomes_after": [
+    {
+     "seq": 1,
+     "text": "Students will demonstrate the ability to write a persuasive research paper that includes the elements of argument thesis, major claims supported with research, refutation of counterarguments, in-text citation, and end-of paper documentation of sources in Modern Language Association format.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students will demonstrate the ability to read critically and analyze works representing the four major literary forms: novels, short stories, poetry and drama. Further, students will have gained knowledge of major writers and their works, as well as the ability to understand and apply appropriate literary terms and elements to literary analysis.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Students will develop critical thinking by distinguishing between inductive and deductive reasoning as well as by identifying and describing logical fallacies.",
+     "lines": [
+      4
+     ]
+    }
+   ],
+   "held": [
+    {
+     "text": "Students will demonstrate the ability to write a persuasive research paper that includes the elements of argument thesis, major claims supported with research, refutation of counterarguments, in-text citation, and end-of paper documentation of sources in Modern Language Association format.",
+     "is": "same",
+     "printed": [
+      1
+     ]
+    },
+    {
+     "text": "Students will demonstrate the ability to read critically and analyze works representing the four major literary forms: novels, short stories, poetry and drama. Further, students will have gained knowledge of major writers",
+     "is": "part_of",
+     "printed": [
+      2
+     ]
+    }
+   ],
+   "not_printed": []
+  },
+  {
+   "control_number": "32921",
+   "title": "Political Science",
+   "award": "A.A- T Degree",
+   "verdict": "complete",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "application": "public_view",
+   "rule": "public_view_own_number",
+   "printed": "d1795b98-593b-11f1-bbb6-21b6bf81d6e7",
+   "address": "https://ccc.elumenapp.com/public/?orgEntityId=74",
+   "read_date": "2026-12-27",
+   "outcomes_before": [
+    "Students will develop analytical and conceptual skills.",
+    "Students will demonstrate knowledge of the institutions of government and politics at the local, state, national and international levels.",
+    "Students will demonstrate knowledge of historical themes and issues affecting current political events, processes, and institutions.",
+    "Students will be able to compare and contrast alternative economic and political systems."
+   ],
+   "outcomes_after": [
+    {
+     "seq": 1,
+     "text": "Students will develop analytical and conceptual skills.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students will demonstrate knowledge of the institutions of government and politics at the local, state, national and international levels.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Students will demonstrate knowledge of historical themes and issues affecting current political events, processes, and institutions.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Students will be able to compare and contrast alternative economic and political systems.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Students will develop basic knowledge and values obtained from the political science curriculum needed for responsible and active citizenship participation.",
+     "lines": [
+      6
+     ]
+    }
+   ],
+   "held": [
+    {
+     "text": "Students will develop analytical and conceptual skills.",
+     "is": "same",
+     "printed": [
+      1
+     ]
+    },
+    {
+     "text": "Students will demonstrate knowledge of the institutions of government and politics at the local, state, national and international levels.",
+     "is": "same",
+     "printed": [
+      2
+     ]
+    },
+    {
+     "text": "Students will demonstrate knowledge of historical themes and issues affecting current political events, processes, and institutions.",
+     "is": "same",
+     "printed": [
+      3
+     ]
+    },
+    {
+     "text": "Students will be able to compare and contrast alternative economic and political systems.",
+     "is": "same",
+     "printed": [
+      4
+     ]
+    }
+   ],
+   "not_printed": []
+  },
+  {
+   "control_number": "33097",
+   "title": "Early Childhood Education",
+   "award": "A.S. T Degree",
+   "verdict": "complete",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "application": "public_view",
+   "rule": "public_view_own_number",
+   "printed": "764a6cbe-593a-11f1-bbb6-6fe9fd91aa2c",
+   "address": "https://ccc.elumenapp.com/public/?orgEntityId=93",
+   "read_date": "2026-12-27",
+   "outcomes_before": [
+    "Synthesize child development research with principles and practices for early childhood teaching to create early learning environments that are respectful, supportive, and challenging for all children, from infancy through adolescence.",
+    "Design inclusive, culturally and linguistically appropriate learning environments, based on child development, child observations, family information and knowledge of culturally diverse child rearing practices.",
+    "Incorporate strategies for building respectful, reciprocal family and community relationships in order to support families with their children’s development and learning."
+   ],
+   "outcomes_after": [
+    {
+     "seq": 1,
+     "text": "Synthesize child development research with principles and practices for early childhood teaching to create early learning environments that are respectful, supportive, and challenging for all children, from infancy through adolescence.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Design inclusive, culturally and linguistically appropriate learning environments, based on child development, child observations, family information and knowledge of culturally diverse child rearing practices.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Incorporate strategies for building respectful, reciprocal family and community relationships in order to support families with their children’s development and learning.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Assess children's learning through observation, documentation, and interpretation, using results to guide curriculum and teaching strategies.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Recommend developmentally appropriate and culturally relevant approaches to teaching and learning that include respectful, supportive relationships with children and families, and curriculum that support foundational skills and concepts in language, math, science, art, and social relationships.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Demonstrate practices that maintain standards of health, nutrition, and safety in group care early childhood settings.",
+     "lines": [
+      7
+     ]
+    },
+    {
+     "seq": 7,
+     "text": "Apply ethical standards of behavior accepted by the profession of early childhood education.",
+     "lines": [
+      8
+     ]
+    }
+   ],
+   "held": [
+    {
+     "text": "Synthesize child development research with principles and practices for early childhood teaching to create early learning environments that are respectful, supportive, and challenging for all children, from infancy through adolescence.",
+     "is": "same",
+     "printed": [
+      1
+     ]
+    },
+    {
+     "text": "Design inclusive, culturally and linguistically appropriate learning environments, based on child development, child observations, family information and knowledge of culturally diverse child rearing practices.",
+     "is": "same",
+     "printed": [
+      2
+     ]
+    },
+    {
+     "text": "Incorporate strategies for building respectful, reciprocal family and community relationships in order to support families with their children’s development and learning.",
+     "is": "same",
+     "printed": [
+      3
+     ]
+    }
+   ],
+   "not_printed": []
+  },
+  {
+   "control_number": "33209",
+   "title": "Journalism",
+   "award": "A.A- T Degree",
+   "verdict": "complete",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "application": "public_view",
+   "rule": "public_view_own_number",
+   "printed": "377edecf-593b-11f1-bbb6-b7edb4151b8a",
+   "address": "https://ccc.elumenapp.com/public/?orgEntityId=59",
+   "read_date": "2026-12-27",
+   "outcomes_before": [
+    "Students will be able to effectively judge the “news value” of information concerning events and issues in contemporary society for the reading, viewing and listening public.",
+    "Students will be able to gather news and other information according to the ethical guidelines of the Society of Professional Journalists."
+   ],
+   "outcomes_after": [
+    {
+     "seq": 1,
+     "text": "Students will be able to effectively judge the “news value” of information concerning events and issues in contemporary society for the reading, viewing and listening public.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students will be able to gather news and other information according to the ethical guidelines of the Society of Professional Journalists.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Students will be able to produce (write, photograph, video, design, etc. — depending on a student’s specialty) news, feature and opinion pieces that adhere to basic standards of accuracy and clarity, and in the style dictated by the Associated Press Stylebook.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Students will be able to apply their journalistic skills, ethics and decision-making abilities to performing their journalistic duties in media when they transfer to four-year universities and as media professionals.",
+     "lines": [
+      5
+     ]
+    }
+   ],
+   "held": [
+    {
+     "text": "Students will be able to effectively judge the “news value” of information concerning events and issues in contemporary society for the reading, viewing and listening public.",
+     "is": "same",
+     "printed": [
+      1
+     ]
+    },
+    {
+     "text": "Students will be able to gather news and other information according to the ethical guidelines of the Society of Professional Journalists.",
+     "is": "same",
+     "printed": [
+      2
+     ]
+    }
+   ],
+   "not_printed": []
+  },
+  {
+   "control_number": "35126",
+   "title": "Automotive Service Technician",
+   "award": "A.S. Degree",
+   "verdict": "complete",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "application": "public_view",
+   "rule": "public_view_own_number",
+   "printed": "928aab68-040e-11f0-b5aa-85ffef74b226",
+   "address": "https://ccc.elumenapp.com/public/?orgEntityId=100",
+   "read_date": "2026-12-27",
+   "outcomes_before": [
+    "demonstrate competency in oral and written communication"
+   ],
+   "outcomes_after": [
+    {
+     "seq": 1,
+     "text": "demonstrate competency in oral and written communication",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "demonstrate familiarity with major concepts in: natural sciences; arts and literature; social science; health and civic engagement.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "show awareness of cultural diversity.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "demonstrate competency in service and repair of automotive brake, suspension and steering systems.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "demonstrate competency in service and repair of automotive engine, air conditioning and drive train systems.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "demonstrate competency in diagnosing and repairing of automotive electrical and engine performance problems.",
+     "lines": [
+      7
+     ]
+    },
+    {
+     "seq": 7,
+     "text": "demonstrate competency in service, repair and diagnoses of hybrid electric vehicles.",
+     "lines": [
+      8
+     ]
+    }
+   ],
+   "held": [
+    {
+     "text": "demonstrate competency in oral and written communication",
+     "is": "same",
+     "printed": [
+      1
+     ]
+    }
+   ],
+   "not_printed": []
+  },
+  {
+   "control_number": "37157",
+   "title": "Social Justice: Latino and Chicano Studies",
+   "award": "A.A- T Degree",
+   "verdict": "complete",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "application": "public_view",
+   "rule": "public_view_own_number",
+   "printed": "6c9d6d35-380a-11f0-a76c-43728f194234",
+   "address": "https://ccc.elumenapp.com/public/?orgEntityId=76",
+   "read_date": "2026-12-27",
+   "outcomes_before": [
+    "Students who complete the program will be able to demonstrate an understanding of Latinos and Chicanos as a diverse population, including ethnic, racial, gender and sexual diversity.",
+    "Students who complete the program will be able to explain major moments in the history of Latinos and Chicanos, including their struggles for gender and sexual equality, political empowerment and access to U.S. political institutions.",
+    "Students who complete the program will be able to explain the cultural experiences and contributions of Latinos and Chicanos to the United States, including those of women and Les"
+   ],
+   "outcomes_after": [
+    {
+     "seq": 1,
+     "text": "Students who complete the program will be able to demonstrate an understanding of Latinos and Chicanos as a diverse population, including ethnic, racial, gender and sexual diversity.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students who complete the program will be able to explain major moments in the history of Latinos and Chicanos, including their struggles for gender and sexual equality, political empowerment and access to U.S. political institutions.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Students who complete the program will be able to explain the cultural experiences and contributions of Latinos and Chicanos to the United States, including those of women and Lesbian, Gay, Bisexual, and Transsexual (LGBT) people.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Students who complete the program will be able to explain processes of Latino racial and ethnic formations.",
+     "lines": [
+      5
+     ]
+    }
+   ],
+   "held": [
+    {
+     "text": "Students who complete the program will be able to demonstrate an understanding of Latinos and Chicanos as a diverse population, including ethnic, racial, gender and sexual diversity.",
+     "is": "same",
+     "printed": [
+      1
+     ]
+    },
+    {
+     "text": "Students who complete the program will be able to explain major moments in the history of Latinos and Chicanos, including their struggles for gender and sexual equality, political empowerment and access to U.S. political institutions.",
+     "is": "same",
+     "printed": [
+      2
+     ]
+    },
+    {
+     "text": "Students who complete the program will be able to explain the cultural experiences and contributions of Latinos and Chicanos to the United States, including those of women and Les",
+     "is": "part_of",
+     "printed": [
+      3
+     ]
+    }
+   ],
+   "not_printed": []
+  },
+  {
+   "control_number": "41346",
+   "title": "Business Administration 2.0",
+   "award": "A.S. T Degree",
+   "verdict": "complete",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "application": "public_view",
+   "rule": "public_view_own_number",
+   "printed": "2f5a063e-593a-11f1-bbb6-5575634e22b3",
+   "address": "https://ccc.elumenapp.com/public/?orgEntityId=79",
+   "read_date": "2026-12-27",
+   "outcomes_before": [
+    "Demonstrate an understanding of business-related terms/issues so that they can communicate effectively in an organizational context",
+    "Demonstrate an understanding of business situations after reviewing existing industry-related media or case studies, and discern the bigger picture problem(s) existing in the business",
+    "Demonstrate, based on their studies and research, the functional framework(s) needed to behave ethically in business relationships"
+   ],
+   "outcomes_after": [
+    {
+     "seq": 1,
+     "text": "Demonstrate an understanding of business-related terms/issues so that they can communicate effectively in an organizational context",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate an understanding of business situations after reviewing existing industry-related media or case studies, and discern the bigger picture problem(s) existing in the business",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Demonstrate, based on their studies and research, the functional framework(s) needed to behave ethically in business relationships",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Determine, based on the context of business situations, the general legal principles that apply, and discern whether a crime has or is being committed against a business",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Conceptualize the four management functions universally accepted, and used in the management of organizations",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Conceptualize in a business industry article or situation, the salient issue(s) crucial to business effectiveness and problem resolution",
+     "lines": [
+      7
+     ]
+    },
+    {
+     "seq": 7,
+     "text": "Analyze and identify the critical mistakes made by managers in the management of certain organizations, and be able to prescribe a solution(s) that will help place the organization on the right track",
+     "lines": [
+      8
+     ]
+    }
+   ],
+   "held": [
+    {
+     "text": "Demonstrate an understanding of business-related terms/issues so that they can communicate effectively in an organizational context",
+     "is": "same",
+     "printed": [
+      1
+     ]
+    },
+    {
+     "text": "Demonstrate an understanding of business situations after reviewing existing industry-related media or case studies, and discern the bigger picture problem(s) existing in the business",
+     "is": "same",
+     "printed": [
+      2
+     ]
+    },
+    {
+     "text": "Demonstrate, based on their studies and research, the functional framework(s) needed to behave ethically in business relationships",
+     "is": "same",
+     "printed": [
+      3
+     ]
+    }
+   ],
+   "not_printed": []
+  },
+  {
+   "control_number": "42384",
+   "title": "Project Management",
+   "award": "Noncredit program",
+   "verdict": "complete",
+   "flag": "outcomes_from_the_public_elumen_view",
+   "confidence": 95,
+   "application": "public_view",
+   "rule": "public_view_own_number",
+   "note": "the record held four sentences of the program's description",
+   "printed": "76afd1be-3dcc-11ed-9432-ef0fd85ff063",
+   "address": "https://ccc.elumenapp.com/public/?orgEntityId=80",
+   "read_date": "2026-12-27",
+   "outcomes_before": [
+    "Demonstrate knowledge of Project Management methodology",
+    "Demonstrate Project Management practices, tools, and concepts.",
+    "Demonstrate the ability to use easily available software to manage a project, create presentations, and documents.",
+    "Learn the aspects of Project Management, including scheduling, presentation, charting, and planning."
+   ],
+   "outcomes_after": [
+    {
+     "seq": 1,
+     "text": "Define and explain the aspects of Project Management as it relates to planning, implementation, and execution.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Demonstrate ability to apply project management processes, skills, and tools to successfully complete a project within a given schedule.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Using Project Management software, create Gantt charts, Timelines, Network Diagrams, and solve scheduling problems.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Write a Project Charter, including the formulation of a work breakdown structure, risk identification, and Communication Plan.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Apply understanding of the 10 Project Management knowledge areas necessary to sit for the CAPM exam (Certified Associate in Project Management) in the development of a Project Management Plan.",
+     "lines": [
+      6
+     ]
+    }
+   ],
+   "held": [
+    {
+     "text": "Demonstrate knowledge of Project Management methodology",
+     "is": "not_printed"
+    },
+    {
+     "text": "Demonstrate Project Management practices, tools, and concepts.",
+     "is": "not_printed"
+    },
+    {
+     "text": "Demonstrate the ability to use easily available software to manage a project, create presentations, and documents.",
+     "is": "not_printed"
+    },
+    {
+     "text": "Learn the aspects of Project Management, including scheduling, presentation, charting, and planning.",
+     "is": "not_printed"
+    }
+   ],
+   "not_printed": [
+    "Demonstrate knowledge of Project Management methodology",
+    "Demonstrate Project Management practices, tools, and concepts.",
+    "Demonstrate the ability to use easily available software to manage a project, create presentations, and documents.",
+    "Learn the aspects of Project Management, including scheduling, presentation, charting, and planning."
+   ]
+  },
+  {
+   "control_number": "45537",
+   "title": "Communication Studies 2.0",
+   "award": "A.A- T Degree",
+   "verdict": "complete",
+   "flag": "outcome_set_named_for_another_program",
+   "confidence": 75,
+   "application": "public_view",
+   "rule": "public_view_set_named_for_another",
+   "why": "a set it holds is named Contra Costa College Communication Studies and Communications Studies - A.A.-T",
+   "printed": "50c9e58d-593a-11f1-bbb6-b503f547a672",
+   "address": "https://ccc.elumenapp.com/public/?orgEntityId=54",
+   "read_date": "2026-12-27",
+   "outcomes_before": [
+    "Recognize the cultural, ethical, and political dimensions of communication systems while demonstrating self-awareness and adaptability in diverse communication contexts.",
+    "Construct and deliver effective public presentations, incorporating research, writing, and delivery skills grounded in communication theory.",
+    "Analyze and critique oral and written communication using critical thinking and best practices.",
+    "Apply interpersonal communication theory and skills to foster effective interactions in personal and professional contexts."
+   ],
+   "outcomes_after": [
+    {
+     "seq": 1,
+     "text": "Recognize the cultural, ethical, and political dimensions of communication systems while demonstrating self-awareness and adaptability in diverse communication contexts.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Construct and deliver effective public presentations, incorporating research, writing, and delivery skills grounded in communication theory.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Analyze and critique oral and written communication using critical thinking and best practices.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Apply interpersonal communication theory and skills to foster effective interactions in personal and professional contexts.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Have self-confidence and self-awareness when presenting speeches to audiences of varied demographics and size.",
+     "lines": [
+      7
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Be able to present and critically analyze oral and written communication based on best practices and communication theory.",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 7,
+     "text": "Have the research and writing skills necessary for effective communication.",
+     "lines": [
+      9
+     ]
+    },
+    {
+     "seq": 8,
+     "text": "Be able to transfer into the CSU system with lower-division classes completed to such majors as Communication Studies, Mass Communication, Organizational Communication, Pre-Law, and Public Relations.",
+     "lines": [
+      10
+     ]
+    }
+   ],
+   "held": [
+    {
+     "text": "Recognize the cultural, ethical, and political dimensions of communication systems while demonstrating self-awareness and adaptability in diverse communication contexts.",
+     "is": "same",
+     "printed": [
+      1
+     ]
+    },
+    {
+     "text": "Construct and deliver effective public presentations, incorporating research, writing, and delivery skills grounded in communication theory.",
+     "is": "same",
+     "printed": [
+      2
+     ]
+    },
+    {
+     "text": "Analyze and critique oral and written communication using critical thinking and best practices.",
+     "is": "same",
+     "printed": [
+      3
+     ]
+    },
+    {
+     "text": "Apply interpersonal communication theory and skills to foster effective interactions in personal and professional contexts.",
+     "is": "same",
+     "printed": [
+      4
+     ]
+    }
+   ],
+   "not_printed": []
+  }
+ ],
+ "undo": "Apply kb/migrations/2026-12-31_s881_plo_partial_rollback.sql through kb/migrations/.apply: its Contra Costa College statement gives the 12 rows the lists they held before, each found by checks->'plo_handover'->>'batch' = 'plo_partial_contra_costa_20261231'.",
+ "live_select": "select json_object_agg(college, json_build_object('rows', n, 'outcomes', k)) from (select college, count(*) as n, sum(jsonb_array_length(record->'program'->'outcomes')) as k from public.program_requirement_records where checks->'plo_handover'->>'batch' like 'plo\\_partial\\_%' group by college) t;",
+ "live_select_expected": {
+  "rows": 12,
+  "outcomes": 62
+ },
+ "live_select_result": {
+  "rows": 12,
+  "outcomes": 62,
+  "read_at": "2027-01-01T01:08Z",
+  "apply_run": 53066621165
+ }
+}

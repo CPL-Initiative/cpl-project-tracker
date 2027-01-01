@@ -1,0 +1,56 @@
+{
+ "what": "The Automotive Apprenticeship Group (AAG) as the issuer of Las Positas College's eight apprenticeship exhibits, seven rows of kb_curation (one a canonical title)",
+ "ruling": "Sam, December 31, 2026, 2:33 PM PT, in session: \"Yes, all four\" (cpl_memory r-four-approvals-subjects-issuer-public-key-sam-2026-12-31)",
+ "by": "Sky 881",
+ "status": "applied December 31, 2026, 5:26 PM PT, by #6075",
+ "table": "public.kb_curation",
+ "field": "issuing_agency_override",
+ "cohort": "aag-issuer-s881@bot",
+ "rows_declared": 7,
+ "value": "Automotive Apprenticeship Group (AAG)",
+ "exhibits": [
+  "MAPICA-ITEF-1-001",
+  "MAPICA-ITEF1-1-001",
+  "MAPICA-ITEF2-1-001",
+  "MAPICA-ITEF3-1-001",
+  "MAPICA-ITEF4-1-001",
+  "MAPICA-ITEF5-1-001",
+  "MAPICA-ITEF6-1-001",
+  "MAPICA-ITEF7-1-001"
+ ],
+ "titles": [
+  "Apprenticeship Engines Lab",
+  "Apprenticeship Chassis",
+  "Apprenticeship Chassis Lab",
+  "Apprenticeship Emissions",
+  "Apprenticeship Emissions Lab",
+  "Apprenticeship Electrical",
+  "Apprenticeship Electrical Lab"
+ ],
+ "before": {
+  "at": "2026-12-31T23:30Z",
+  "sql": "select course_id, field, value, reviewer_email from kb_curation where course_id in (the seven keys)",
+  "issuer_rows": 0,
+  "same_spelling_elsewhere": true
+ },
+ "left_alone": [
+  "AAG Industry Recognized Training: an old title that names no exhibit in MAP today; its saved decision stays"
+ ],
+ "rollback": "kb/migrations/2026-12-31_s881_aag_issuer_rollback.sql",
+ "applied": {
+  "pull_request": 6075,
+  "run": 53068877653,
+  "receipt": "kb/receipts/migration_s881_aag_issuer_53068877653.json"
+ },
+ "live_check": {
+  "at": "2027-01-01T01:27:17Z",
+  "by": "Sky 881, one SELECT after the apply",
+  "sql": "select count(*) from public.kb_curation where reviewer_email = 'aag-issuer-s881@bot' and field = 'issuing_agency_override' and value = 'Automotive Apprenticeship Group (AAG)'",
+  "result": {
+   "rows": 7,
+   "planned": 7,
+   "other_issuer_rows_for_these_titles": 0
+  },
+  "note": "Seven titles stand for eight exhibits: two exhibits share the title Apprenticeship Engines Lab."
+ }
+}

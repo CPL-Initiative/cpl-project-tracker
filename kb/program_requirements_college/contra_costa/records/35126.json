@@ -140,7 +140,13 @@
    },
    "electives_fill_degree": false,
    "outcomes": [
-    "demonstrate competency in oral and written communication"
+    "demonstrate competency in oral and written communication",
+    "demonstrate familiarity with major concepts in: natural sciences; arts and literature; social science; health and civic engagement.",
+    "show awareness of cultural diversity.",
+    "demonstrate competency in service and repair of automotive brake, suspension and steering systems.",
+    "demonstrate competency in service and repair of automotive engine, air conditioning and drive train systems.",
+    "demonstrate competency in diagnosing and repairing of automotive electrical and engine performance problems.",
+    "demonstrate competency in service, repair and diagnoses of hybrid electric vehicles."
    ],
    "careers": [
     "Automotive Service Technician",
@@ -237,5 +243,88 @@
   ]
  },
  "extracted_run": "44687786167",
- "catalog_year": "2026-2027"
+ "catalog_year": "2026-2027",
+ "plo_handover": {
+  "session": "S881",
+  "batch": "plo_partial_contra_costa_20261231",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "complete_partial_list",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://ccc.elumenapp.com/public/?orgEntityId=100",
+   "heading": "Learning Outcomes",
+   "printed_title": "Automotive Service Technician",
+   "printed_award": "Associate of Science (A.S.) degree",
+   "printed_control_number": "35126",
+   "printed_sets": [
+    "Automotive Service Technician - A.S. Degree"
+   ],
+   "filed_in": "kb/program_outcomes_printed/contra_costa_public_view.json",
+   "key": "928aab68-040e-11f0-b5aa-85ffef74b226",
+   "read_date": "2026-12-27"
+  },
+  "before": {
+   "outcomes": [
+    "demonstrate competency in oral and written communication"
+   ]
+  },
+  "after": [
+   {
+    "seq": 1,
+    "text": "demonstrate competency in oral and written communication",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "demonstrate familiarity with major concepts in: natural sciences; arts and literature; social science; health and civic engagement.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "show awareness of cultural diversity.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "demonstrate competency in service and repair of automotive brake, suspension and steering systems.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "demonstrate competency in service and repair of automotive engine, air conditioning and drive train systems.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "demonstrate competency in diagnosing and repairing of automotive electrical and engine performance problems.",
+    "lines": [
+     7
+    ]
+   },
+   {
+    "seq": 7,
+    "text": "demonstrate competency in service, repair and diagnoses of hybrid electric vehicles.",
+    "lines": [
+     8
+    ]
+   }
+  ],
+  "not_printed": [],
+  "notes_answered": {
+   "The Program Outcomes list is cut off: the second outcome reads only 'demonstrate familiarity with major concepts in: nat' and was not recorded because it is incomplete;": "",
+   "further outcomes may be missing.": ""
+  }
+ }
 }

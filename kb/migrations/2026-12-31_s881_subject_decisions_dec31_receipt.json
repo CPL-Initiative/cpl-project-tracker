@@ -1,0 +1,435 @@
+{
+ "_what": "Receipt for kb/migrations/2026-12-31_s881_subject_decisions_dec31.sql: the ten subject codes (42 rows, 920 credit courses) and the four subject decisions (12 rows, 12 courses; the Marin row already stood) Sam approved on December 31, 2026. 54 kb_curation INSERTs under two cohorts.",
+ "migration": "kb/migrations/2026-12-31_s881_subject_decisions_dec31.sql",
+ "rollback": "kb/migrations/2026-12-31_s881_subject_decisions_dec31_rollback.sql",
+ "source": "Sam, 2026-12-31, 2:33 PM PT, in session S881: \"Yes, all four\"; COBIx's package 2 and comment 8265282373 on #3358",
+ "table": "public.kb_curation",
+ "field": [
+  "subject_decision",
+  "course_subject_decision"
+ ],
+ "cohort_reviewer_email": [
+  "subjects-lr-job7-b1-20261231@bot",
+  "subjects-four-20261231@bot"
+ ],
+ "status": "applied 2026-12-31, 3:23 PM PT (Supabase migrate run 53054812319 on main, after #6044 merged)",
+ "apply": "kb/migrations/.apply names this file in the same pull request: the merge applies it.",
+ "live_read_before": {
+  "at": "2026-12-31T22:55Z",
+  "query": "the 54 keys, and every key of NCART, N CTED, WEEX and H ED at their colleges",
+  "result": "none of the 54 keys; SUBJ:miracosta|NCART|nc:courses-for-older-adults (OLAD) and SUBJ:college_of_marin|H ED|credit (ATTR, Health Education) stand and are not touched"
+ },
+ "declared_rows": "-- declared-rows: public.kb_curation 54 max (add-only)",
+ "rows": [
+  {
+   "course_id": "CRS:miracosta|NCART|11",
+   "field": "course_subject_decision",
+   "common_code": "ARTS",
+   "local_title": "Intermediate Techniques in Painting",
+   "cohort": 2
+  },
+  {
+   "course_id": "CRS:miracosta|NCART|12",
+   "field": "course_subject_decision",
+   "common_code": "ARTS",
+   "local_title": "Advanced Techniques in Painting",
+   "cohort": 2
+  },
+  {
+   "course_id": "CRS:miracosta|NCART|13",
+   "field": "course_subject_decision",
+   "common_code": "ARTS",
+   "local_title": "Acrylic Painting",
+   "cohort": 2
+  },
+  {
+   "course_id": "CRS:miracosta|NCART|15",
+   "field": "course_subject_decision",
+   "common_code": "ARTS",
+   "local_title": "Portrait and Figure Drawing and Painting",
+   "cohort": 2
+  },
+  {
+   "course_id": "CRS:miracosta|NCART|17",
+   "field": "course_subject_decision",
+   "common_code": "ARTS",
+   "local_title": "Painting and Drawing",
+   "cohort": 2
+  },
+  {
+   "course_id": "CRS:miracosta|NCART|20",
+   "field": "course_subject_decision",
+   "common_code": "ARTS",
+   "local_title": "Basic Drawing and Sketching",
+   "cohort": 2
+  },
+  {
+   "course_id": "CRS:miracosta|NCART|31",
+   "field": "course_subject_decision",
+   "common_code": "ARTS",
+   "local_title": "Watercolor Painting, Beginning",
+   "cohort": 2
+  },
+  {
+   "course_id": "CRS:miracosta|NCART|32",
+   "field": "course_subject_decision",
+   "common_code": "ARTS",
+   "local_title": "Watercolor Painting, Intermediate",
+   "cohort": 2
+  },
+  {
+   "course_id": "CRS:miracosta|NCART|35",
+   "field": "course_subject_decision",
+   "common_code": "ARTS",
+   "local_title": "Watercolor Painting on Location",
+   "cohort": 2
+  },
+  {
+   "course_id": "CRS:palomar|N CTED|905",
+   "field": "course_subject_decision",
+   "common_code": "BSKL",
+   "local_title": "Basic Tutoring Training and Certification",
+   "cohort": 2
+  },
+  {
+   "course_id": "SUBJ:allan_hancock|AT|credit",
+   "field": "subject_decision",
+   "common_code": "AUTO",
+   "local_title": "Automotive Technology",
+   "cohort": 1
+  },
+  {
+   "course_id": "SUBJ:allan_hancock|CA|credit",
+   "field": "subject_decision",
+   "common_code": "CULN",
+   "local_title": "Culinary Arts",
+   "cohort": 1
+  },
+  {
+   "course_id": "SUBJ:allan_hancock|WEEX|nc:workforce-preparation",
+   "field": "subject_decision",
+   "common_code": null,
+   "local_title": "Work Experience (NC)",
+   "cohort": 2
+  },
+  {
+   "course_id": "SUBJ:american_river|AT|credit",
+   "field": "subject_decision",
+   "common_code": "AUTO",
+   "local_title": "Automotive Technology",
+   "cohort": 1
+  },
+  {
+   "course_id": "SUBJ:american_river|ET|credit",
+   "field": "subject_decision",
+   "common_code": "ELET",
+   "local_title": "Electronics Technology",
+   "cohort": 1
+  },
+  {
+   "course_id": "SUBJ:cabrillo|HS|credit",
+   "field": "subject_decision",
+   "common_code": "HLTH",
+   "local_title": "Health Science",
+   "cohort": 1
+  },
+  {
+   "course_id": "SUBJ:cerro_coso_community|IT|credit",
+   "field": "subject_decision",
+   "common_code": "ITIS",
+   "local_title": "Information Technology",
+   "cohort": 1
+  },
+  {
+   "course_id": "SUBJ:chaffey|HS|credit",
+   "field": "subject_decision",
+   "common_code": "HLTH",
+   "local_title": "Health Science",
+   "cohort": 1
+  },
+  {
+   "course_id": "SUBJ:clovis_community|BA|credit",
+   "field": "subject_decision",
+   "common_code": "BUSI",
+   "local_title": "Business Administration",
+   "cohort": 1
+  },
+  {
+   "course_id": "SUBJ:clovis_community|HS|credit",
+   "field": "subject_decision",
+   "common_code": "COUN",
+   "local_title": "Human Services",
+   "cohort": 1
+  },
+  {
+   "course_id": "SUBJ:clovis_community|IS|credit",
+   "field": "subject_decision",
+   "common_code": "ITIS",
+   "local_title": "Information Systems",
+   "cohort": 1
+  },
+  {
+   "course_id": "SUBJ:coalinga|HS|credit",
+   "field": "subject_decision",
+   "common_code": "HLTH",
+   "local_title": "Health Science",
+   "cohort": 1
+  },
+  {
+   "course_id": "SUBJ:coastline_community|IT|credit",
+   "field": "subject_decision",
+   "common_code": "ITIS",
+   "local_title": "Information Technology",
+   "cohort": 1
+  },
+  {
+   "course_id": "SUBJ:college_of_the_redwoods|AT|credit",
+   "field": "subject_decision",
+   "common_code": "AUTO",
+   "local_title": "Automotive Technology",
+   "cohort": 1
+  },
+  {
+   "course_id": "SUBJ:college_of_the_siskiyous|BA|credit",
+   "field": "subject_decision",
+   "common_code": "BUSI",
+   "local_title": "Business Administration",
+   "cohort": 1
+  },
+  {
+   "course_id": "SUBJ:columbia|AT|credit",
+   "field": "subject_decision",
+   "common_code": "AUTO",
+   "local_title": "Automotive Technology",
+   "cohort": 1
+  },
+  {
+   "course_id": "SUBJ:compton|CA|credit",
+   "field": "subject_decision",
+   "common_code": "CULN",
+   "local_title": "Culinary Arts",
+   "cohort": 1
+  },
+  {
+   "course_id": "SUBJ:cuyamaca|ET|credit",
+   "field": "subject_decision",
+   "common_code": "ELET",
+   "local_title": "Electronics Technology",
+   "cohort": 1
+  },
+  {
+   "course_id": "SUBJ:cypress|AT|credit",
+   "field": "subject_decision",
+   "common_code": "AUTO",
+   "local_title": "Automotive Technology",
+   "cohort": 1
+  },
+  {
+   "course_id": "SUBJ:cypress|HS|credit",
+   "field": "subject_decision",
+   "common_code": "HLTH",
+   "local_title": "Health Science",
+   "cohort": 1
+  },
+  {
+   "course_id": "SUBJ:fresno_city|BA|credit",
+   "field": "subject_decision",
+   "common_code": "BUSI",
+   "local_title": "Business Administration",
+   "cohort": 1
+  },
+  {
+   "course_id": "SUBJ:fresno_city|HS|credit",
+   "field": "subject_decision",
+   "common_code": "COUN",
+   "local_title": "Human Services",
+   "cohort": 1
+  },
+  {
+   "course_id": "SUBJ:grossmont|CA|credit",
+   "field": "subject_decision",
+   "common_code": "CULN",
+   "local_title": "Culinary Arts",
+   "cohort": 1
+  },
+  {
+   "course_id": "SUBJ:lemoore|HS|credit",
+   "field": "subject_decision",
+   "common_code": "HLTH",
+   "local_title": "Health Science",
+   "cohort": 1
+  },
+  {
+   "course_id": "SUBJ:madera|BA|credit",
+   "field": "subject_decision",
+   "common_code": "BUSI",
+   "local_title": "Business Administration",
+   "cohort": 1
+  },
+  {
+   "course_id": "SUBJ:madera|HS|credit",
+   "field": "subject_decision",
+   "common_code": "COUN",
+   "local_title": "Human Services",
+   "cohort": 1
+  },
+  {
+   "course_id": "SUBJ:madera|IS|credit",
+   "field": "subject_decision",
+   "common_code": "ITIS",
+   "local_title": "Information Systems",
+   "cohort": 1
+  },
+  {
+   "course_id": "SUBJ:mt_san_jacinto|HS|credit",
+   "field": "subject_decision",
+   "common_code": "HLTH",
+   "local_title": "Health Science",
+   "cohort": 1
+  },
+  {
+   "course_id": "SUBJ:ohlone|BA|credit",
+   "field": "subject_decision",
+   "common_code": "BUSI",
+   "local_title": "Business Administration",
+   "cohort": 1
+  },
+  {
+   "course_id": "SUBJ:orange_coast|CA|credit",
+   "field": "subject_decision",
+   "common_code": "CULN",
+   "local_title": "Culinary Arts",
+   "cohort": 1
+  },
+  {
+   "course_id": "SUBJ:oxnard|AT|credit",
+   "field": "subject_decision",
+   "common_code": "AUTO",
+   "local_title": "Automotive Technology",
+   "cohort": 1
+  },
+  {
+   "course_id": "SUBJ:palo_verde|FST|credit",
+   "field": "subject_decision",
+   "common_code": "FIRE",
+   "local_title": "Fire Science Technology",
+   "cohort": 1
+  },
+  {
+   "course_id": "SUBJ:palomar|AT|credit",
+   "field": "subject_decision",
+   "common_code": "AUTO",
+   "local_title": "Automotive Technology",
+   "cohort": 1
+  },
+  {
+   "course_id": "SUBJ:palomar|N CTED|nc:health-and-safety",
+   "field": "subject_decision",
+   "common_code": "HLSN",
+   "local_title": null,
+   "cohort": 2
+  },
+  {
+   "course_id": "SUBJ:reedley|BA|credit",
+   "field": "subject_decision",
+   "common_code": "BUSI",
+   "local_title": "Business Administration",
+   "cohort": 1
+  },
+  {
+   "course_id": "SUBJ:reedley|IS|credit",
+   "field": "subject_decision",
+   "common_code": "ITIS",
+   "local_title": "Information Systems",
+   "cohort": 1
+  },
+  {
+   "course_id": "SUBJ:sacramento_city|ET|credit",
+   "field": "subject_decision",
+   "common_code": "ELET",
+   "local_title": "Electronics Technology",
+   "cohort": 1
+  },
+  {
+   "course_id": "SUBJ:saddleback|HS|credit",
+   "field": "subject_decision",
+   "common_code": "COUN",
+   "local_title": "Human Services",
+   "cohort": 1
+  },
+  {
+   "course_id": "SUBJ:san_joaquin_delta|H S|credit",
+   "field": "subject_decision",
+   "common_code": "HLTH",
+   "local_title": "Health Science",
+   "cohort": 1
+  },
+  {
+   "course_id": "SUBJ:santa_ana|BA|credit",
+   "field": "subject_decision",
+   "common_code": "BUSI",
+   "local_title": "Business Applications",
+   "cohort": 1
+  },
+  {
+   "course_id": "SUBJ:santa_barbara_city|CA|credit",
+   "field": "subject_decision",
+   "common_code": "CULN",
+   "local_title": "Culinary Arts",
+   "cohort": 1
+  },
+  {
+   "course_id": "SUBJ:sierra|IT|credit",
+   "field": "subject_decision",
+   "common_code": "ITIS",
+   "local_title": "Information Technology",
+   "cohort": 1
+  },
+  {
+   "course_id": "SUBJ:southwestern|AT|credit",
+   "field": "subject_decision",
+   "common_code": "AUTO",
+   "local_title": "Automotive Technology",
+   "cohort": 1
+  },
+  {
+   "course_id": "SUBJ:southwestern|CA|credit",
+   "field": "subject_decision",
+   "common_code": "CULN",
+   "local_title": "Culinary Arts",
+   "cohort": 1
+  }
+ ],
+ "rows_md5": "1b5032cf07cd6632349cd3b1c10ef2de",
+ "rows_md5_rule": "md5 of each INSERT row's course_id, a tab and its value, joined by newline, in course_id order",
+ "undo": "Apply kb/migrations/2026-12-31_s881_subject_decisions_dec31_rollback.sql through kb/migrations/.apply: it deletes the two cohorts' rows whose value is unchanged; a key a person saved since stays.",
+ "m_id_flags": {
+  "courses_with_another_discipline": 179,
+  "of_credit_courses": 920,
+  "note": "COBIx's count at its read (package 2, mid_flags.csv). No M-ID card changes here; a course whose card stands under another discipline is the Courses lane's work under the December 10 rule."
+ },
+ "after_apply": "One live SELECT (the read-back at the end of the forward file) goes here with the run id; the daily sync then carries the keys into kb/status/subject_decisions.json, and the four hunt rows close.",
+ "live_check": {
+  "at": "2026-12-31T23:24Z",
+  "by": "Sky 881, one SELECT on kb_curation after the apply",
+  "sql": "select reviewer_email, value::json->>'common_code', count(*) from kb_curation where reviewer_email in ('subjects-lr-job7-b1-20261231@bot','subjects-four-20261231@bot') group by 1, 2",
+  "result": {
+   "ten_codes": 42,
+   "four_decisions": 12,
+   "by_common_code": {
+    "ARTS": 9,
+    "AUTO": 8,
+    "BSKL": 1,
+    "BUSI": 7,
+    "COUN": 4,
+    "CULN": 6,
+    "ELET": 3,
+    "FIRE": 1,
+    "HLSN": 1,
+    "HLTH": 7,
+    "ITIS": 6,
+    "title only": 1
+   }
+  }
+ }
+}

@@ -55,6 +55,7 @@ const KEPT = [
   ['.cplh-links .word[aria-expanded="true"]', null, "the same menu on the Library and the Catalog"],
   [':not(.cplh-panel *)[aria-pressed=true]', null, "the chosen theme in the blue masthead (public_band.css, and the veteran map's copy of it), a gold line as in COBI's menu"],
   [':not(.cplh-panel *)[aria-expanded=true]', null, "Resource Links in the blue masthead, open"],
+  [".save-menu[open] > summary", "fact-sheet/factsheet.css", "the Fact Sheet's Print or save in the blue masthead, open"],
   ['.word[aria-pressed="true"]', "library/adopt/index.html", "the Catalog's chosen view, sort or filter"],
   ['.cpo-word[aria-pressed="true"]', "library/cpl-opportunity/index.html", "the chosen list, sort or filter"],
   ['.s-theme-btn[aria-pressed="true"]', "sierra/sierra.css", "the chosen theme in Sierra's footer"],

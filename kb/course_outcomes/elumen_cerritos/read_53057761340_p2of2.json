@@ -2562,7 +2562,7 @@
    "start_term": "2023 FA",
    "end_term": null,
    "description": "This course focuses on the study of advanced pharmacology from a conceptual approach as they relate to nursing management of drug therapy. Emphasis is placed on the classifications, prototypes, actions, interactions, adverse effects, and nursing implications and legal and ethical concerns of drugs that affect perfusion, oxygenation, and intracranial regulation, clotting, mood and affect, stress and coping, and cognition. Complex curricular concepts, related to pharmacological modalities, are applied in seminar and laboratory settings. Students are encouraged to utilize the nursing process and clinical reasoning while engaging with these curricular concepts. Upon completion of the course, students will apply pharmacological principles and interventions to provide safe and effective nursing care.",
-   "code": "ADN 200B",
+   "code": "ADN 200C",
    "report": "https://api-prod.elumenapp.com/curriculum/api/courses/v2/15951267-2df1-49c0-a6aa-42ec42593370?tenant=cerritos.elumenapp.com",
    "status": 200,
    "source_kind": "course_outline",
@@ -2595,10 +2595,12 @@
    ],
    "college": "Cerritos College",
    "college_id": 26,
-   "match": "control_number",
-   "coci_title": "Pharmacology 2",
-   "confidence": 95,
-   "flags": [],
+   "match": "code_title",
+   "coci_title": "Pharmacology 3",
+   "confidence": 70,
+   "flags": [
+    "control_other_course"
+   ],
    "why_none": null,
    "versions": 2
   },
@@ -2821,7 +2823,7 @@
    "start_term": "2019 FA",
    "end_term": null,
    "description": "This course provides the student with training in structural steel erection including history, safety, planning and scheduling, handling materials, and erecting structural steel members.",
-   "code": "AED 22.06",
+   "code": "AED 41.06",
    "report": "https://api-prod.elumenapp.com/curriculum/api/courses/v2/38387d51-703e-11e9-8bd9-89489494c27a?tenant=cerritos.elumenapp.com",
    "status": 200,
    "source_kind": "course_outline",
@@ -2849,11 +2851,12 @@
    ],
    "college": "Cerritos College",
    "college_id": 26,
-   "match": "control_number",
-   "coci_title": "Clear Finishes, Coatings, Spray Painting, Drywall and Specialty Coatings",
-   "confidence": 95,
+   "match": "control_number_coci",
+   "coci_title": "IW - Structural II",
+   "confidence": 90,
    "flags": [
-    "missing_slos"
+    "missing_slos",
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -2870,7 +2873,7 @@
    "start_term": "2019 FA",
    "end_term": null,
    "description": "This course is designed primarily for ironworker apprentices and will provide a detailed understanding of procedures and practices employed by the ironworker in architectural and ornamental ironworking. Special emphasis is placed on the tools, anchors, and fasteners in constructing curtain walls and window walls.",
-   "code": "AED 22.06",
+   "code": "AED 40.60",
    "report": "https://api-prod.elumenapp.com/curriculum/api/courses/v2/64c7f5dc-6df2-11e9-851d-d7fdfb829c33?tenant=cerritos.elumenapp.com",
    "status": 200,
    "source_kind": "course_outline",
@@ -2899,11 +2902,12 @@
    ],
    "college": "Cerritos College",
    "college_id": 26,
-   "match": "control_number",
-   "coci_title": "Clear Finishes, Coatings, Spray Painting, Drywall and Specialty Coatings",
-   "confidence": 95,
+   "match": "control_number_coci",
+   "coci_title": "Iws-Structural Arch Orn I",
+   "confidence": 90,
    "flags": [
-    "missing_slos"
+    "missing_slos",
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 2
@@ -2920,7 +2924,7 @@
    "start_term": "2019 FA",
    "end_term": null,
    "description": "This course is designed for students who require mediation between disabilities and basic skill subjects including Reading, Mathematics, and English Composition. Specific assessment procedures will be utilized to isolate basic skill/learning process deficiencies which will then be addressed by individualized instruction.",
-   "code": "AED 22.06",
+   "code": "AED 42.06",
    "report": "https://api-prod.elumenapp.com/curriculum/api/courses/v2/861edc04-9d04-11e9-a9e4-01128c2330d0?tenant=cerritos.elumenapp.com",
    "status": 200,
    "source_kind": "course_outline",
@@ -2946,11 +2950,12 @@
    ],
    "college": "Cerritos College",
    "college_id": 26,
-   "match": "control_number",
-   "coci_title": "Clear Finishes, Coatings, Spray Painting, Drywall and Specialty Coatings",
-   "confidence": 95,
+   "match": "control_number_coci",
+   "coci_title": "Basic Skills (Rancho)",
+   "confidence": 90,
    "flags": [
-    "missing_slos"
+    "missing_slos",
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -2967,7 +2972,7 @@
    "start_term": "2021 SU",
    "end_term": null,
    "description": "Occupational Training will enhance students’ skills to enter a new job position and/or advance in their current work. The goal of the course is to advance students’ technical skills to apply for a new job or to acquire a job advancement.",
-   "code": "AED 22.06",
+   "code": "AED 36.06",
    "report": "https://api-prod.elumenapp.com/curriculum/api/courses/v2/a8f9fc0b-68d5-11eb-bf00-39db7cc24345?tenant=cerritos.elumenapp.com",
    "status": 200,
    "source_kind": "course_outline",
@@ -2996,12 +3001,10 @@
    ],
    "college": "Cerritos College",
    "college_id": 26,
-   "match": "code",
-   "coci_title": "Clear Finishes, Coatings, Spray Painting, Drywall and Specialty Coatings",
-   "confidence": 70,
-   "flags": [
-    "title_differs"
-   ],
+   "match": "control_number",
+   "coci_title": "Occupational Training",
+   "confidence": 95,
+   "flags": [],
    "why_none": null,
    "versions": 1
   },
@@ -3017,7 +3020,7 @@
    "start_term": "2019 FA",
    "end_term": null,
    "description": "This course will focus on students learning about music, old and new, through listening, discussions, and activities. This course may be repeated.",
-   "code": "AED 22.06",
+   "code": "AED10.06",
    "report": "https://api-prod.elumenapp.com/curriculum/api/courses/v2/fd7f238b-6dd5-11e9-851d-f3353137a5d3?tenant=cerritos.elumenapp.com",
    "status": 200,
    "source_kind": "course_outline",
@@ -3041,13 +3044,13 @@
    ],
    "college": "Cerritos College",
    "college_id": 26,
-   "match": "code",
-   "coci_title": "Clear Finishes, Coatings, Spray Painting, Drywall and Specialty Coatings",
-   "confidence": 70,
+   "match": "none",
+   "coci_title": null,
+   "confidence": 30,
    "flags": [
     "missing_slos",
     "control_number_unknown",
-    "title_differs"
+    "no_code_match"
    ],
    "why_none": null,
    "versions": 1
@@ -3064,7 +3067,7 @@
    "start_term": "2022 SU",
    "end_term": null,
    "description": "This comprehensive introduction to electrical wiring provides a well-rounded understanding of the fundamentals of basic electricity, electrical safety, electrical circuitry, and the processes and procedures of the electrical wiring trades. Includes relevant electrical codes.",
-   "code": "AED 36.02",
+   "code": "AED 90.02",
    "report": "https://api-prod.elumenapp.com/curriculum/api/courses/v2/105c29ad-cd91-11ec-bb4f-87685fd564e7?tenant=cerritos.elumenapp.com",
    "status": 200,
    "source_kind": "course_outline",
@@ -3133,12 +3136,10 @@
    ],
    "college": "Cerritos College",
    "college_id": 26,
-   "match": "code",
-   "coci_title": "Professionalism in the Painting Trades/Job Planning and Surfaces",
-   "confidence": 70,
-   "flags": [
-    "title_differs"
-   ],
+   "match": "control_number",
+   "coci_title": "Basic Electricity and Wiring Fundamentals",
+   "confidence": 95,
+   "flags": [],
    "why_none": null,
    "versions": 1
   },
@@ -3154,7 +3155,7 @@
    "start_term": "2023 FA",
    "end_term": null,
    "description": "This course is the second in a series for apprentices involved in the painting/coating/decorating industry or wish to gain knowledge to enter this field. Specialty topics like professionalism, job planning, ladders and scaffolds, surface identification and preparation, area protection and interior and exterior painting methods will be included. Lecture and demonstration will cover surface preparation and application of materials.",
-   "code": "AED 36.02",
+   "code": "AED 39.02",
    "report": "https://api-prod.elumenapp.com/curriculum/api/courses/v2/761b8d73-ffd4-11ed-9fd4-efa055d4ffce?tenant=cerritos.elumenapp.com",
    "status": 200,
    "source_kind": "course_outline",
@@ -3185,10 +3186,12 @@
    ],
    "college": "Cerritos College",
    "college_id": 26,
-   "match": "control_number",
+   "match": "control_number_coci",
    "coci_title": "Professionalism in the Painting Trades/Job Planning and Surfaces",
-   "confidence": 95,
-   "flags": [],
+   "confidence": 90,
+   "flags": [
+    "outside_active_programs"
+   ],
    "why_none": null,
    "versions": 1
   },
@@ -3204,7 +3207,7 @@
    "start_term": "2019 FA",
    "end_term": "2024 FA",
    "description": "This is the second course in a series of specialty courses for electrical apprentices involved in the construction trades. Emphasis will be placed on electrical prints, drawings and symbols. Also types of information they can find on schematics, one-lines a wiring diagrams will be covered.",
-   "code": "AED 36.02",
+   "code": "AED 80.02",
    "report": "https://api-prod.elumenapp.com/curriculum/api/courses/v2/9223a1be-703f-11e9-8bd9-75b1f669fe5b?tenant=cerritos.elumenapp.com",
    "status": 200,
    "source_kind": "course_outline",
@@ -3234,11 +3237,12 @@
    ],
    "college": "Cerritos College",
    "college_id": 26,
-   "match": "control_number",
-   "coci_title": "Professionalism in the Painting Trades/Job Planning and Surfaces",
-   "confidence": 95,
+   "match": "control_number_coci",
+   "coci_title": "Basic Electrical Theory",
+   "confidence": 90,
    "flags": [
-    "missing_slos"
+    "missing_slos",
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -3255,7 +3259,7 @@
    "start_term": "2023 FA",
    "end_term": null,
    "description": "This course is designed to introduce the older adult to techniques for creative writing in the areas of drama, poetry, fiction, and non-fiction. Techniques for a complete autobiography will be taught. This course may be repeated.",
-   "code": "AED 36.03",
+   "code": "AED 48.03",
    "report": "https://api-prod.elumenapp.com/curriculum/api/courses/v2/00a67eaf-96bd-11ed-ba9a-fda6f18e89c0?tenant=cerritos.elumenapp.com",
    "status": 200,
    "source_kind": "course_outline",
@@ -3287,12 +3291,10 @@
    ],
    "college": "Cerritos College",
    "college_id": 26,
-   "match": "code",
-   "coci_title": "Basic Reading Skills BTC",
-   "confidence": 70,
-   "flags": [
-    "title_differs"
-   ],
+   "match": "control_number",
+   "coci_title": "Creative Writing For Seniors",
+   "confidence": 95,
+   "flags": [],
    "why_none": null,
    "versions": 1
   },
@@ -3308,7 +3310,7 @@
    "start_term": "2019 FA",
    "end_term": null,
    "description": "This course is the third in a series of specialty courses for electrical apprentices involved in the construction industry concerning the electrical area. Emphasis will be placed on alternating current, motors, grounding, conduit bending, boxes and fittings, conductor installations, and cable tray.",
-   "code": "AED 36.03",
+   "code": "AED 80.03",
    "report": "https://api-prod.elumenapp.com/curriculum/api/courses/v2/9cd9a2df-703f-11e9-8bd9-d9589045b9f6?tenant=cerritos.elumenapp.com",
    "status": 200,
    "source_kind": "course_outline",
@@ -3334,11 +3336,12 @@
    ],
    "college": "Cerritos College",
    "college_id": 26,
-   "match": "control_number",
-   "coci_title": "Basic Reading Skills BTC",
-   "confidence": 95,
+   "match": "control_number_coci",
+   "coci_title": "Elec Theory & Application",
+   "confidence": 90,
    "flags": [
-    "missing_slos"
+    "missing_slos",
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -3384,12 +3387,11 @@
    ],
    "college": "Cerritos College",
    "college_id": 26,
-   "match": "code",
+   "match": "control_number",
    "coci_title": "Basic Reading Skills BTC",
-   "confidence": 70,
+   "confidence": 95,
    "flags": [
-    "missing_slos",
-    "title_differs"
+    "missing_slos"
    ],
    "why_none": null,
    "versions": 1
@@ -3406,7 +3408,7 @@
    "start_term": "2023 FA",
    "end_term": null,
    "description": "This course is the third in a series for apprentices involved in the painting/coating/decorating industry. The Specialties of Paints and Coatings, Brushing and Rolling Paints and Coatings, Sealants and Repair/Fillers, and Surface Materials and Conditions will be included.",
-   "code": "AED 36.03",
+   "code": "AED 39.03",
    "report": "https://api-prod.elumenapp.com/curriculum/api/courses/v2/f88c6771-062d-11ee-a62f-f3fe7bf3d6ff?tenant=cerritos.elumenapp.com",
    "status": 200,
    "source_kind": "course_outline",
@@ -3442,10 +3444,12 @@
    ],
    "college": "Cerritos College",
    "college_id": 26,
-   "match": "control_number",
-   "coci_title": "Basic Reading Skills BTC",
-   "confidence": 95,
-   "flags": [],
+   "match": "control_number_coci",
+   "coci_title": "Introduction to Paints, Coatings, Sealants, Repairs and Fillers, and Surface Conditions",
+   "confidence": 90,
+   "flags": [
+    "outside_active_programs"
+   ],
    "why_none": null,
    "versions": 1
   },
@@ -3461,7 +3465,7 @@
    "start_term": "2017 SP",
    "end_term": null,
    "description": "This course enables senior citizen students to prepare basic meals and desserts through observation of the instructor’s procedures. Each class will cover the importance of nutrition in meal preparation and how nutrition is important in maintaining healthy cholesterol levels, blood pressure and an overall healthy body. The student will learn to select well-balanced meals, whether the meals are purchased or prepared at home. This course may be repeated.",
-   "code": "AED 36.04",
+   "code": "AED24.04",
    "report": "https://api-prod.elumenapp.com/curriculum/api/courses/v2/4a416c46-af61-11e8-bae7-0a19f5453fae?tenant=cerritos.elumenapp.com",
    "status": 200,
    "source_kind": "course_outline",
@@ -3480,14 +3484,14 @@
    ],
    "college": "Cerritos College",
    "college_id": 26,
-   "match": "code",
-   "coci_title": "Interior and Exterior Projects and Safety",
+   "match": "none",
+   "coci_title": null,
    "confidence": 0,
    "flags": [
     "missing_slos",
     "missing_objectives",
     "control_number_unknown",
-    "title_differs"
+    "no_code_match"
    ],
    "why_none": "the outline prints no SLOs and no objectives",
    "versions": 1
@@ -3504,7 +3508,7 @@
    "start_term": "2019 FA",
    "end_term": null,
    "description": "This course introduces students to basic hand tools, power tools, and equipment used in the automotive industry. Safety, technique, and proper handling are the emphasis of the course. This course also includes the creation of practical tools and focuses on application of tools. Quality craftsmanship and tool building techniques will be covered in laboratory. Students may qualify for credit for Auto 101 if criteria is met.",
-   "code": "AED 36.04",
+   "code": "AED 90.04",
    "report": "https://api-prod.elumenapp.com/curriculum/api/courses/v2/4a535adc-af61-11e8-bae7-0a19f5453fae?tenant=cerritos.elumenapp.com",
    "status": 200,
    "source_kind": "course_outline",
@@ -3566,12 +3570,10 @@
    ],
    "college": "Cerritos College",
    "college_id": 26,
-   "match": "code",
-   "coci_title": "Interior and Exterior Projects and Safety",
-   "confidence": 70,
-   "flags": [
-    "title_differs"
-   ],
+   "match": "control_number",
+   "coci_title": "Introduction to Automotive Tools and Equipment",
+   "confidence": 95,
+   "flags": [],
    "why_none": null,
    "versions": 1
   },
@@ -3587,7 +3589,7 @@
    "start_term": "2019 FA",
    "end_term": null,
    "description": "This course is designed to prepare the adult student for college English. It is aimed at improving reading, writing, and grammar skills.",
-   "code": "AED 36.04",
+   "code": "AED 42.04",
    "report": "https://api-prod.elumenapp.com/curriculum/api/courses/v2/7ecb0c6a-703e-11e9-8bd9-2f2bf9eba5d1?tenant=cerritos.elumenapp.com",
    "status": 200,
    "source_kind": "course_outline",
@@ -3612,11 +3614,12 @@
    ],
    "college": "Cerritos College",
    "college_id": 26,
-   "match": "control_number",
-   "coci_title": "Interior and Exterior Projects and Safety",
-   "confidence": 95,
+   "match": "control_number_coci",
+   "coci_title": "Basic Adult English",
+   "confidence": 90,
    "flags": [
-    "missing_slos"
+    "missing_slos",
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -3633,7 +3636,7 @@
    "start_term": "2023 FA",
    "end_term": null,
    "description": "This is fourth course in a series of specialty courses developed for apprentices in the painting and decorating industry. Emphasis will be placed on application techniques for interior and exterior projects. Lectures and demonstrations will be included in the area of flat and enamel coatings for an interior and exterior surfaces. Jobsite cleanup will be addressed.",
-   "code": "AED 36.04",
+   "code": "AED 39.04",
    "report": "https://api-prod.elumenapp.com/curriculum/api/courses/v2/cefccbb0-062e-11ee-a62f-778594ce58dd?tenant=cerritos.elumenapp.com",
    "status": 200,
    "source_kind": "course_outline",
@@ -3667,10 +3670,12 @@
    ],
    "college": "Cerritos College",
    "college_id": 26,
-   "match": "control_number",
+   "match": "control_number_coci",
    "coci_title": "Interior and Exterior Projects and Safety",
-   "confidence": 95,
-   "flags": [],
+   "confidence": 90,
+   "flags": [
+    "outside_active_programs"
+   ],
    "why_none": null,
    "versions": 1
   },
@@ -3686,7 +3691,7 @@
    "start_term": "2019 FA",
    "end_term": null,
    "description": "This course is designed to provide the ironworker student with training in post-tensioned reinforcing, including single-strand unbonded systems and bar post-tensioning. This course is structured to prepare the student for the Post-Tensioning Installation (PTI) certification, which will enable workmen to install single-strand unbonded tendons on superstructures. Students will learn the principle and theories of post-tensioning and identify the components of single-strand unbonded tendon systems and bar post-tensioning systems. Students also learn the use of tools, equipment, and procedures to unload, handle, layout, install, stress, grout, and finish each type of post-tensioning system.",
-   "code": "AED 36.07",
+   "code": "AED 41.07",
    "report": "https://api-prod.elumenapp.com/curriculum/api/courses/v2/4cc59143-703e-11e9-8bd9-258aa875ebd5?tenant=cerritos.elumenapp.com",
    "status": 200,
    "source_kind": "course_outline",
@@ -3712,11 +3717,12 @@
    ],
    "college": "Cerritos College",
    "college_id": 26,
-   "match": "control_number",
-   "coci_title": "Fitness For Older Adults",
-   "confidence": 95,
+   "match": "control_number_coci",
+   "coci_title": "Post-Tension II",
+   "confidence": 90,
    "flags": [
-    "missing_slos"
+    "missing_slos",
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -3733,7 +3739,7 @@
    "start_term": "2019 FA",
    "end_term": null,
    "description": "This course provides an overview of the skill and knowledge needed to become a safe and productive working apprentice. It will provide a hands-on approach to general information, rigging, structural steel, welding and burning, (OSHA) Occupational Safety and Health Administration safety training, and reinforcing iron.",
-   "code": "AED 36.07",
+   "code": "AED 40.07",
    "report": "https://api-prod.elumenapp.com/curriculum/api/courses/v2/7ab52bb8-6de6-11e9-851d-139d2cdc75e9?tenant=cerritos.elumenapp.com",
    "status": 200,
    "source_kind": "course_outline",
@@ -3760,11 +3766,12 @@
    ],
    "college": "Cerritos College",
    "college_id": 26,
-   "match": "control_number",
-   "coci_title": "Fitness For Older Adults",
-   "confidence": 95,
+   "match": "control_number_coci",
+   "coci_title": "FIW - Orientation",
+   "confidence": 90,
    "flags": [
-    "missing_slos"
+    "missing_slos",
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -3781,7 +3788,7 @@
    "start_term": "2021 SU",
    "end_term": null,
    "description": "This course is a math support course. Students will build pre-college level math skills to prepare for college algebra. Students will gain conceptual knowledge and use analytical thinking to solve problems. The combination lecture/lab format will provide a foundation for college algebra. This course is open entry/open exit.",
-   "code": "AED 36.07",
+   "code": "AED 90.07",
    "report": "https://api-prod.elumenapp.com/curriculum/api/courses/v2/b7679523-68da-11eb-bf00-ef157027c427?tenant=cerritos.elumenapp.com",
    "status": 200,
    "source_kind": "course_outline",
@@ -3820,12 +3827,10 @@
    ],
    "college": "Cerritos College",
    "college_id": 26,
-   "match": "code",
-   "coci_title": "Fitness For Older Adults",
-   "confidence": 70,
-   "flags": [
-    "title_differs"
-   ],
+   "match": "control_number",
+   "coci_title": "Math Support: College Algebra",
+   "confidence": 95,
+   "flags": [],
    "why_none": null,
    "versions": 1
   },
@@ -3871,12 +3876,10 @@
    ],
    "college": "Cerritos College",
    "college_id": 26,
-   "match": "code",
-   "coci_title": "Fitness For Older Adults",
-   "confidence": 70,
-   "flags": [
-    "title_differs"
-   ],
+   "match": "control_number",
+   "coci_title": "Communication for Healthcare Professionals",
+   "confidence": 95,
+   "flags": [],
    "why_none": null,
    "versions": 1
   },
@@ -4067,9 +4070,9 @@
    ],
    "college": "Cerritos College",
    "college_id": 26,
-   "match": "code_title",
+   "match": "control_number",
    "coci_title": "ESL Conversation A",
-   "confidence": 90,
+   "confidence": 95,
    "flags": [],
    "why_none": null,
    "versions": 1
@@ -4120,9 +4123,9 @@
    ],
    "college": "Cerritos College",
    "college_id": 26,
-   "match": "code_title",
+   "match": "control_number",
    "coci_title": "Spanish Ged Test Prep-A",
-   "confidence": 90,
+   "confidence": 95,
    "flags": [],
    "why_none": null,
    "versions": 1
@@ -4139,7 +4142,7 @@
    "start_term": "2019 FA",
    "end_term": null,
    "description": "This course discusses the scope and nature of the sheet metal trade including systems and methods for gauging sheet metal. It describes the types and uses of hand and layout tools as well as cutting, bending and forming machines used in the trade. Types of fasteners and common screw and bolt configurations are described. This course explains the purpose of louvers, dampers, and access doors and how they are constructed. The proper installation of duct insulating materials is covered. Problems involved with measurement lines, area, volume, weight, and geometric figures are introduced. Also provided is an explanation for the uses of parallel line development and step-by-step procedures for selected fittings.",
-   "code": "AED 42.10",
+   "code": "AED80.10",
    "report": "https://api-prod.elumenapp.com/curriculum/api/courses/v2/efd7ab46-703f-11e9-8bd9-47a9c5b3f477?tenant=cerritos.elumenapp.com",
    "status": 200,
    "source_kind": "course_outline",
@@ -4175,13 +4178,13 @@
    ],
    "college": "Cerritos College",
    "college_id": 26,
-   "match": "code",
+   "match": "none",
    "coci_title": null,
-   "confidence": 70,
+   "confidence": 30,
    "flags": [
     "missing_slos",
     "control_number_unknown",
-    "title_unchecked"
+    "no_code_match"
    ],
    "why_none": null,
    "versions": 1
@@ -4198,7 +4201,7 @@
    "start_term": "2023 FA",
    "end_term": null,
    "description": "This is the eleventh course is a series of specialty courses for apprentices involved in the painting/coating/decorating industry. Emphasis will be placed on high performance coatings, graphics, and graining applications. This will include lectures and demonstrations in the areas of primers, urethanes, epoxies, blueprints, graphics, quality control, and graining.",
-   "code": "AED 42.11",
+   "code": "AED 39.11",
    "report": "https://api-prod.elumenapp.com/curriculum/api/courses/v2/2c62ea4e-0634-11ee-a62f-d97fe53aac13?tenant=cerritos.elumenapp.com",
    "status": 200,
    "source_kind": "course_outline",
@@ -4239,10 +4242,12 @@
    ],
    "college": "Cerritos College",
    "college_id": 26,
-   "match": "control_number",
-   "coci_title": "QUILTING FOR SENIORS",
-   "confidence": 95,
-   "flags": [],
+   "match": "control_number_coci",
+   "coci_title": "High Performance Coatings, Primers, Urethanes and Epoxie, Architechtural Drawings and Graphics, and Graining Applications",
+   "confidence": 90,
+   "flags": [
+    "outside_active_programs"
+   ],
    "why_none": null,
    "versions": 1
   },
@@ -4258,7 +4263,7 @@
    "start_term": "2017 SP",
    "end_term": null,
    "description": "A quilting frame for the old-time quilting bee\" atmosphere is center stage for class. Senior citizen students can participate in hand quilting, quilt restoration, block/fabric exchanges and many other activities. This class will allow time for completion of projects. Sewing machine and all necessary items will be brought on an individual basis for those students wanting to sew during class time. This course may be repeated.\"",
-   "code": "AED 42.11",
+   "code": "AED14.11",
    "report": "https://api-prod.elumenapp.com/curriculum/api/courses/v2/4a40ae45-af61-11e8-bae7-0a19f5453fae?tenant=cerritos.elumenapp.com",
    "status": 200,
    "source_kind": "course_outline",
@@ -4277,12 +4282,13 @@
    ],
    "college": "Cerritos College",
    "college_id": 26,
-   "match": "control_number",
+   "match": "control_number_coci",
    "coci_title": "QUILTING FOR SENIORS",
    "confidence": 0,
    "flags": [
     "missing_slos",
-    "missing_objectives"
+    "missing_objectives",
+    "outside_active_programs"
    ],
    "why_none": "the outline prints no SLOs and no objectives",
    "versions": 1
@@ -4299,7 +4305,7 @@
    "start_term": "2019 FA",
    "end_term": null,
    "description": "This course covers problems involving the use of protractors, vernier calipers and micrometers. Introduces the various types of pipe and fittings and discusses and describes the principles, uses and type of fitting for radial line development. This course covers factors, calculations and precision necessary for proper bend allowances in sheet metal and application of materials and tools for soldering sheet metal parts and sealing seams. This course introduces techniques for reading blueprints, specifications, and shop drawings. Introduces the Sheet Metal and Air Conditioning Contractors National Association, (SMACNA) Manuals. Identifies the steps required for sizing ductruns. This course describes air distribution systems and their components, air flow measurement, duct- work, installation principles, and the use psychometric charts. Course presents information and learning activities for calculating downspout and gutter size. It also outlines the principles of weather sealing and procedures for the fabrication and installation of selected flashing components. This course covers material characteristic, tools, and procedures for lying out and fabricating fiberglass ductrun fittings.",
-   "code": "AED 42.11",
+   "code": "AED80.11",
    "report": "https://api-prod.elumenapp.com/curriculum/api/courses/v2/f9a45dd7-703f-11e9-8bd9-7f10dc782be6?tenant=cerritos.elumenapp.com",
    "status": 200,
    "source_kind": "course_outline",
@@ -4333,13 +4339,13 @@
    ],
    "college": "Cerritos College",
    "college_id": 26,
-   "match": "code",
-   "coci_title": "QUILTING FOR SENIORS",
-   "confidence": 70,
+   "match": "none",
+   "coci_title": null,
+   "confidence": 30,
    "flags": [
     "missing_slos",
     "control_number_unknown",
-    "title_differs"
+    "no_code_match"
    ],
    "why_none": null,
    "versions": 1
@@ -4356,7 +4362,7 @@
    "start_term": "2023 FA",
    "end_term": null,
    "description": "This is the twelfth course is a series of specialty courses for apprentices involved in the painting/coating/decorating industry. Emphasis will be placed on coatings and finishes wallcovering application. This will include lectures, demonstrations and hands-on training in the areas of preparation, hanging, and correcting defaults.",
-   "code": "AED 42.12",
+   "code": "AED 39.12",
    "report": "https://api-prod.elumenapp.com/curriculum/api/courses/v2/13d0efb5-0634-11ee-a62f-cb1f09715b11?tenant=cerritos.elumenapp.com",
    "status": 200,
    "source_kind": "course_outline",
@@ -4385,10 +4391,12 @@
    ],
    "college": "Cerritos College",
    "college_id": 26,
-   "match": "control_number",
+   "match": "control_number_coci",
    "coci_title": "Wallcovering Application",
-   "confidence": 95,
-   "flags": [],
+   "confidence": 90,
+   "flags": [
+    "outside_active_programs"
+   ],
    "why_none": null,
    "versions": 1
   },
@@ -4404,7 +4412,7 @@
    "start_term": "2019 FA",
    "end_term": null,
    "description": "This course will provide the ironworker with the ability to interpret the standard codes, code classifications, plans, schedules, charts and specifications in common use by the ironworker. The apprentice will become familiar with the contraction techniques used in reinforcing concrete members with steel. They will become familiar with the use of bar supports, placement of reinforcing iron in the structural members of buildings and in structures other that buildings, general principles of gar splicing and welding, post tensioning and prestressing.",
-   "code": "AED 42.12",
+   "code": "AED 40.12",
    "report": "https://api-prod.elumenapp.com/curriculum/api/courses/v2/526a2177-6deb-11e9-851d-9b33fd5ec35b?tenant=cerritos.elumenapp.com",
    "status": 200,
    "source_kind": "course_outline",
@@ -4431,11 +4439,12 @@
    ],
    "college": "Cerritos College",
    "college_id": 26,
-   "match": "control_number",
-   "coci_title": "Wallcovering Application",
-   "confidence": 95,
+   "match": "control_number_coci",
+   "coci_title": "I.W. Reinforcing Iron I",
+   "confidence": 90,
    "flags": [
-    "missing_slos"
+    "missing_slos",
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -4452,7 +4461,7 @@
    "start_term": "2017 SP",
    "end_term": null,
    "description": "This course will examine the fundamentals of vocal techniques for solo and small ensemble including proper warm-up techniques, vocal pedagogy, and physiology of singing, musicianship, performance techniques and instructor-guided practice. This course may be repeated",
-   "code": "AED 42.13",
+   "code": "AED16.13",
    "report": "https://api-prod.elumenapp.com/curriculum/api/courses/v2/4a27575b-af61-11e8-bae7-0a19f5453fae?tenant=cerritos.elumenapp.com",
    "status": 200,
    "source_kind": "course_outline",
@@ -4476,13 +4485,13 @@
    ],
    "college": "Cerritos College",
    "college_id": 26,
-   "match": "code",
+   "match": "none",
    "coci_title": null,
-   "confidence": 70,
+   "confidence": 30,
    "flags": [
     "missing_slos",
     "control_number_unknown",
-    "title_unchecked"
+    "no_code_match"
    ],
    "why_none": null,
    "versions": 1
@@ -4499,7 +4508,7 @@
    "start_term": "2019 FA",
    "end_term": null,
    "description": "This course introduces the Heating, Ventilating, and Air Conditioning (HVAC) trainee to the basic concepts and environmental concerns related to heating, ventilating, and air conditioning. It also describes the apprentice program and the career opportunities available in the HVAC trade.",
-   "code": "AED 42.14",
+   "code": "AED80.14",
    "report": "https://api-prod.elumenapp.com/curriculum/api/courses/v2/149d6d2a-7040-11e9-8bd9-a7c04d10dc95?tenant=cerritos.elumenapp.com",
    "status": 200,
    "source_kind": "course_outline",
@@ -4533,12 +4542,12 @@
    ],
    "college": "Cerritos College",
    "college_id": 26,
-   "match": "code",
+   "match": "none",
    "coci_title": null,
-   "confidence": 70,
+   "confidence": 30,
    "flags": [
     "missing_slos",
-    "title_unchecked"
+    "no_code_match"
    ],
    "why_none": null,
    "versions": 1
@@ -4584,9 +4593,9 @@
    ],
    "college": "Cerritos College",
    "college_id": 26,
-   "match": "code_title",
+   "match": "control_number",
    "coci_title": "Low Beginning English as a Second Language",
-   "confidence": 90,
+   "confidence": 95,
    "flags": [],
    "why_none": null,
    "versions": 1
@@ -4603,7 +4612,7 @@
    "start_term": "2019 FA",
    "end_term": null,
    "description": "This course will train students in the Installation of multi-strand post-tension bar system, including stressing, grouting, and inspection. Students will become familiar with related topics to post-tension bar systems, which share many of the same procedures and characteristics. This course will cover various types of structures, including bridges, buildings, and storage tanks.",
-   "code": "AED 42.15",
+   "code": "AED 40.15",
    "report": "https://api-prod.elumenapp.com/curriculum/api/courses/v2/5d708c88-6deb-11e9-851d-6fa8d650fbaa?tenant=cerritos.elumenapp.com",
    "status": 200,
    "source_kind": "course_outline",
@@ -4637,11 +4646,12 @@
    ],
    "college": "Cerritos College",
    "college_id": 26,
-   "match": "control_number",
+   "match": "control_number_coci",
    "coci_title": "Post-Tension I",
-   "confidence": 95,
+   "confidence": 90,
    "flags": [
-    "missing_slos"
+    "missing_slos",
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -4658,7 +4668,7 @@
    "start_term": "2019 FA",
    "end_term": null,
    "description": "This course instructs trainees in preventive maintenance of HVAC system. Students will become familiar with the different types of troubleshooting and servicing of heating systems.",
-   "code": "AED 42.16",
+   "code": "AED80.16",
    "report": "https://api-prod.elumenapp.com/curriculum/api/courses/v2/2eb1c1cc-7040-11e9-8bd9-9952bfb2a1c0?tenant=cerritos.elumenapp.com",
    "status": 200,
    "source_kind": "course_outline",
@@ -4695,12 +4705,12 @@
    ],
    "college": "Cerritos College",
    "college_id": 26,
-   "match": "code",
+   "match": "none",
    "coci_title": null,
-   "confidence": 70,
+   "confidence": 30,
    "flags": [
     "missing_slos",
-    "title_unchecked"
+    "no_code_match"
    ],
    "why_none": null,
    "versions": 1
@@ -4717,7 +4727,7 @@
    "start_term": "2019 FA",
    "end_term": null,
    "description": "This course discusses techniques for reading and using blueprints, specification and shop drawings. It introduces indoor air quality and its effect on the health and comfort of building occupants. Identifies equipment and methods used. Students learn about various heat recovery and reclaim devices using their computers and microprocessor controls. Water problems encountered in heating and cooling systems are identified, and various water treatment methods and equipment is discussed. Factors that affect the heating and cooling loads of a building are included in this process. Types of duct systems as well as their selection, sizing and installation are discussed. Ice-making machines are also covered.",
-   "code": "AED 42.17",
+   "code": "AED80.17",
    "report": "https://api-prod.elumenapp.com/curriculum/api/courses/v2/3ab2444d-7040-11e9-8bd9-0be152be2886?tenant=cerritos.elumenapp.com",
    "status": 200,
    "source_kind": "course_outline",
@@ -4750,12 +4760,12 @@
    ],
    "college": "Cerritos College",
    "college_id": 26,
-   "match": "code",
+   "match": "none",
    "coci_title": null,
-   "confidence": 70,
+   "confidence": 30,
    "flags": [
     "missing_slos",
-    "title_unchecked"
+    "no_code_match"
    ],
    "why_none": null,
    "versions": 1
@@ -4797,9 +4807,9 @@
    ],
    "college": "Cerritos College",
    "college_id": 26,
-   "match": "code_title",
+   "match": "control_number",
    "coci_title": "Low Advanced English as a Second Language",
-   "confidence": 90,
+   "confidence": 95,
    "flags": [
     "missing_objectives"
    ],
@@ -4818,7 +4828,7 @@
    "start_term": "2019 FA",
    "end_term": null,
    "description": "This course provides the Electronic Systems Technician trainee with an overview of cable selection, busses and networking, fiber optics, video systems, wireless communication, site survey, job planning, low-voltage maintenance and repair, supervision, fire alarm and security systems.",
-   "code": "AED 42.20",
+   "code": "AED80.20",
    "report": "https://api-prod.elumenapp.com/curriculum/api/courses/v2/64a84d40-7040-11e9-8bd9-65ce7f82d44a?tenant=cerritos.elumenapp.com",
    "status": 200,
    "source_kind": "course_outline",
@@ -4850,13 +4860,13 @@
    ],
    "college": "Cerritos College",
    "college_id": 26,
-   "match": "code",
+   "match": "none",
    "coci_title": null,
-   "confidence": 70,
+   "confidence": 30,
    "flags": [
     "missing_slos",
     "control_number_unknown",
-    "title_unchecked"
+    "no_code_match"
    ],
    "why_none": null,
    "versions": 1
@@ -4873,7 +4883,7 @@
    "start_term": "2019 FA",
    "end_term": null,
    "description": "This course is the introductory or beginning course for “first period” apprentices in a series of specialty courses for electrical craft training involved in the construction industry. Emphasis will be placed on safety and the overall aspects of this specialty industry. Students will have an orientation covering craft training and personal development.",
-   "code": "AED 42.21",
+   "code": "AED80.21",
    "report": "https://api-prod.elumenapp.com/curriculum/api/courses/v2/7263ed41-7040-11e9-8bd9-11b6c0880879?tenant=cerritos.elumenapp.com",
    "status": 200,
    "source_kind": "course_outline",
@@ -4916,13 +4926,13 @@
    ],
    "college": "Cerritos College",
    "college_id": 26,
-   "match": "code",
-   "coci_title": "Structural I",
-   "confidence": 70,
+   "match": "none",
+   "coci_title": null,
+   "confidence": 30,
    "flags": [
     "missing_slos",
     "control_number_unknown",
-    "title_differs"
+    "no_code_match"
    ],
    "why_none": null,
    "versions": 1
@@ -4939,7 +4949,7 @@
    "start_term": "2019 FA",
    "end_term": null,
    "description": "This course continues to develop understanding of both theory and practice built around the study of blueprint reading and the structural erection procedures and proper construction of various steel structures.",
-   "code": "AED 42.22",
+   "code": "AED 40.22",
    "report": "https://api-prod.elumenapp.com/curriculum/api/courses/v2/7b3f511a-6deb-11e9-851d-81764c100170?tenant=cerritos.elumenapp.com",
    "status": 200,
    "source_kind": "course_outline",
@@ -4963,11 +4973,12 @@
    ],
    "college": "Cerritos College",
    "college_id": 26,
-   "match": "control_number",
+   "match": "control_number_coci",
    "coci_title": "Structural III",
-   "confidence": 95,
+   "confidence": 90,
    "flags": [
-    "missing_slos"
+    "missing_slos",
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -5017,12 +5028,11 @@
    ],
    "college": "Cerritos College",
    "college_id": 26,
-   "match": "code",
-   "coci_title": "Structural III",
+   "match": "code_title",
+   "coci_title": "Supplemental General Education Development (GED) Math",
    "confidence": 70,
    "flags": [
-    "control_number_unknown",
-    "title_differs"
+    "control_number_unknown"
    ],
    "why_none": null,
    "versions": 1
@@ -5039,7 +5049,7 @@
    "start_term": "2019 FA",
    "end_term": null,
    "description": "Students will focus their studies in the methods, techniques, and characteristics related to electrical systems, their parts, circuits, and connections. They will learn the purpose of grounding and bonding electrical systems using National Electric Code (NEC) regulations. This course covers all types of bends in all sizes of conduit, focusing on mechanical, hydraulic, and electrical benders. It also covers the transportation, storage, and set up of cable reels, methods of rigging, and procedures for complete cable pulls in raceways and cable trays, focusing on National Electrical Manufactures’ Association (NEMA) and NEC installation requirements. Students will be taught about conductor terminations, splices, and the installation of electric services, circuit breakers and fuses, contactors and relays, and the basic principles of electrical lighting.",
-   "code": "AED 42.23",
+   "code": "AED80.23",
    "report": "https://api-prod.elumenapp.com/curriculum/api/courses/v2/8b5a75d3-7040-11e9-8bd9-f3db9f36f31a?tenant=cerritos.elumenapp.com",
    "status": 200,
    "source_kind": "course_outline",
@@ -5080,13 +5090,13 @@
    ],
    "college": "Cerritos College",
    "college_id": 26,
-   "match": "code",
-   "coci_title": "Spanish Supplemental General Education Development (GED) Math",
-   "confidence": 70,
+   "match": "none",
+   "coci_title": null,
+   "confidence": 30,
    "flags": [
     "missing_slos",
     "control_number_unknown",
-    "title_differs"
+    "no_code_match"
    ],
    "why_none": null,
    "versions": 1
@@ -5165,7 +5175,7 @@
    "start_term": "2017 SP",
    "end_term": null,
    "description": "This course will examine the fundamentals of vocal techniques for larger groups including proper warm-up techniques, vocal pedagogy, physiology of singing, musicianship, performance techniques and instructor-guided practice. Emphasis will be placed upon correct singing, deportment, posture, breathing, musical interpretation, correct pitch, rhythmic accuracy, and correct musical style, and correct practices for singing in groups with piano accompaniment. This course may be repeated.",
-   "code": "AED 48.01",
+   "code": "AED16.1",
    "report": "https://api-prod.elumenapp.com/curriculum/api/courses/v2/4a40b4c7-af61-11e8-bae7-0a19f5453fae?tenant=cerritos.elumenapp.com",
    "status": 200,
    "source_kind": "course_outline",
@@ -5184,14 +5194,14 @@
    ],
    "college": "Cerritos College",
    "college_id": 26,
-   "match": "code",
-   "coci_title": "Occupational Orientation",
+   "match": "none",
+   "coci_title": null,
    "confidence": 0,
    "flags": [
     "missing_slos",
     "missing_objectives",
     "control_number_unknown",
-    "title_differs"
+    "no_code_match"
    ],
    "why_none": "the outline prints no SLOs and no objectives",
    "versions": 1
@@ -5208,7 +5218,7 @@
    "start_term": "2024 FA",
    "end_term": null,
    "description": "This course is for students who wish to master basic mathematical skills in order to pursue subsequent mathematical courses, gain personal enrichment, and develop career readiness. It covers the concepts of addition, subtraction, multiplication and division of whole numbers, fractions, mixed numbers, decimals, and percentages, with an emphasis on real-world applications.",
-   "code": "AED 48.01",
+   "code": "AED 49.01",
    "report": "https://api-prod.elumenapp.com/curriculum/api/courses/v2/5486c3c1-5b3f-11ef-8055-63ecc15d0836?tenant=cerritos.elumenapp.com",
    "status": 200,
    "source_kind": "course_outline",
@@ -5247,12 +5257,10 @@
    ],
    "college": "Cerritos College",
    "college_id": 26,
-   "match": "code",
-   "coci_title": "Occupational Orientation",
-   "confidence": 70,
-   "flags": [
-    "title_differs"
-   ],
+   "match": "control_number",
+   "coci_title": "Preparatory Math",
+   "confidence": 95,
+   "flags": [],
    "why_none": null,
    "versions": 1
   },
@@ -5268,7 +5276,7 @@
    "start_term": "2019 FA",
    "end_term": "2024 FA",
    "description": "This course is the introductory or beginning course for “first period” apprentices in a series of specialty courses for electrical apprentices involved in the construction industry. Emphasis will placed on safety and the overall aspects of this specialty industry.",
-   "code": "AED 48.01",
+   "code": "AED 80.01",
    "report": "https://api-prod.elumenapp.com/curriculum/api/courses/v2/86fbf30d-703f-11e9-8bd9-875c22bda310?tenant=cerritos.elumenapp.com",
    "status": 200,
    "source_kind": "course_outline",
@@ -5292,12 +5300,11 @@
    ],
    "college": "Cerritos College",
    "college_id": 26,
-   "match": "code",
-   "coci_title": "Occupational Orientation",
-   "confidence": 70,
+   "match": "control_number",
+   "coci_title": "Introduction to Electrical Trade",
+   "confidence": 95,
    "flags": [
-    "missing_slos",
-    "title_differs"
+    "missing_slos"
    ],
    "why_none": null,
    "versions": 1
@@ -5314,7 +5321,7 @@
    "start_term": "2019 FA",
    "end_term": null,
    "description": "This course introduces basic understanding of the structure of ferrous metals and their reactions to heat. This course also provides knowledge of the equipment and materials employed in the use of shielded metal-arc, gas shielded-arc, and oxy-acetylene welding.",
-   "code": "AED 48.01",
+   "code": "AED 40.10",
    "report": "https://api-prod.elumenapp.com/curriculum/api/courses/v2/a3a49a1b-6de6-11e9-851d-0f36b9cfaf64?tenant=cerritos.elumenapp.com",
    "status": 200,
    "source_kind": "course_outline",
@@ -5346,11 +5353,12 @@
    ],
    "college": "Cerritos College",
    "college_id": 26,
-   "match": "control_number",
-   "coci_title": "Occupational Orientation",
-   "confidence": 95,
+   "match": "control_number_coci",
+   "coci_title": "Iw-Welding I/Reinforcing",
+   "confidence": 90,
    "flags": [
-    "missing_slos"
+    "missing_slos",
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -5367,7 +5375,7 @@
    "start_term": "2019 FA",
    "end_term": null,
    "description": "This is a competency-based course designed to align with the American Society of Heating Refrigeration and Air Conditioning Engineers (ASHRAE) Level-1 energy auditing standards. Provides hands-on experience in residential and commercial energy auditing. Emphasis on principles and sources of energy, detailed facilities evaluation techniques, data collection for energy auditing, establishing baselines, and conducting accurate inventories, Includes workplace safety policies and practices to comply with OSHA guidelines.",
-   "code": "AED 48.01",
+   "code": "AED 90.01",
    "report": "https://api-prod.elumenapp.com/curriculum/api/courses/v2/b3496428-7040-11e9-8bd9-ed5393ff9b00?tenant=cerritos.elumenapp.com",
    "status": 200,
    "source_kind": "course_outline",
@@ -5426,12 +5434,10 @@
    ],
    "college": "Cerritos College",
    "college_id": 26,
-   "match": "code",
-   "coci_title": "Occupational Orientation",
-   "confidence": 70,
-   "flags": [
-    "title_differs"
-   ],
+   "match": "control_number",
+   "coci_title": "Introduction to Energy Surveying",
+   "confidence": 95,
+   "flags": [],
    "why_none": null,
    "versions": 1
   },
@@ -5447,7 +5453,7 @@
    "start_term": "2023 FA",
    "end_term": null,
    "description": "This course is the introductory or beginning course in a series of specialty courses for apprentices involved in the painting/coating/decorating industry. Emphasis will be placed on careers and the safety regulations of this specialty industry. Demonstrations will cover basic surface preparation and application of water-based paints and coatings.",
-   "code": "AED 48.01",
+   "code": "AED 39.01",
    "report": "https://api-prod.elumenapp.com/curriculum/api/courses/v2/cc0e12d0-ffd3-11ed-9fd4-e1d80385c4ad?tenant=cerritos.elumenapp.com",
    "status": 200,
    "source_kind": "course_outline",
@@ -5479,10 +5485,12 @@
    ],
    "college": "Cerritos College",
    "college_id": 26,
-   "match": "control_number",
-   "coci_title": "Occupational Orientation",
-   "confidence": 95,
-   "flags": [],
+   "match": "control_number_coci",
+   "coci_title": "Introduction to Painting/Coating/Decorating Trades",
+   "confidence": 90,
+   "flags": [
+    "outside_active_programs"
+   ],
    "why_none": null,
    "versions": 1
   },
@@ -5498,7 +5506,7 @@
    "start_term": "2019 FA",
    "end_term": null,
    "description": "This course enables students to increase and maintain flexibility and strength, develop and maintain good posture, cardiovascular awareness and fitness, and develop skills for stress management. This course may be repeated.",
-   "code": "AED 48.01",
+   "code": "AED10.01",
    "report": "https://api-prod.elumenapp.com/curriculum/api/courses/v2/f2b4fe2a-6dd5-11e9-851d-4599d0098608?tenant=cerritos.elumenapp.com",
    "status": 200,
    "source_kind": "course_outline",
@@ -5522,13 +5530,13 @@
    ],
    "college": "Cerritos College",
    "college_id": 26,
-   "match": "code",
-   "coci_title": "Occupational Orientation",
-   "confidence": 70,
+   "match": "none",
+   "coci_title": null,
+   "confidence": 30,
    "flags": [
     "missing_slos",
     "control_number_unknown",
-    "title_differs"
+    "no_code_match"
    ],
    "why_none": null,
    "versions": 1
@@ -5545,7 +5553,7 @@
    "start_term": "2019 FA",
    "end_term": null,
    "description": "This course teaches the ironworker the many tasks involved in the construction of window wall and curtain wall systems. The student will be introduced to the many techniques used to provide a functioning, yet aesthetically pleasing structure. The students will learn about new construction techniques regarding designs of exterior facing structure enclosure and protection. This class will provide information on building sealants and the effects of weathering.",
-   "code": "AED 48.05",
+   "code": "AED 41.05",
    "report": "https://api-prod.elumenapp.com/curriculum/api/courses/v2/1e3edca0-703e-11e9-8bd9-b56bc14a1a01?tenant=cerritos.elumenapp.com",
    "status": 200,
    "source_kind": "course_outline",
@@ -5575,11 +5583,12 @@
    ],
    "college": "Cerritos College",
    "college_id": 26,
-   "match": "control_number",
-   "coci_title": "Introduction to Basic Welding for the Building Trades and Construction",
-   "confidence": 95,
+   "match": "control_number_coci",
+   "coci_title": "IW - Architectural II",
+   "confidence": 90,
    "flags": [
-    "missing_slos"
+    "missing_slos",
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -5596,7 +5605,7 @@
    "start_term": "2019 FA",
    "end_term": null,
    "description": "The apprentice will be trained in metal-arc and gas metal-arc welding with emphasis on skill development in both processes of ferrous and nonferrous metals in the flat, vertical and overhead positions, and for all types of joints. This course may be repeated as necessary.",
-   "code": "AED 48.05",
+   "code": "AED 40.05",
    "report": "https://api-prod.elumenapp.com/curriculum/api/courses/v2/6f5ad447-6de6-11e9-851d-cd354c225d4e?tenant=cerritos.elumenapp.com",
    "status": 200,
    "source_kind": "course_outline",
@@ -5619,11 +5628,12 @@
    ],
    "college": "Cerritos College",
    "college_id": 26,
-   "match": "control_number",
-   "coci_title": "Introduction to Basic Welding for the Building Trades and Construction",
-   "confidence": 95,
+   "match": "control_number_coci",
+   "coci_title": "IW - Welding III",
+   "confidence": 90,
    "flags": [
-    "missing_slos"
+    "missing_slos",
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -5672,12 +5682,10 @@
    ],
    "college": "Cerritos College",
    "college_id": 26,
-   "match": "code",
-   "coci_title": "Introduction to Basic Welding for the Building Trades and Construction",
-   "confidence": 70,
-   "flags": [
-    "title_differs"
-   ],
+   "match": "control_number",
+   "coci_title": "College English Skills",
+   "confidence": 95,
+   "flags": [],
    "why_none": null,
    "versions": 1
   },
@@ -5693,7 +5701,7 @@
    "start_term": "2019 FA",
    "end_term": null,
    "description": "This course is intended to give students in need of special supplemental instruction in a basic skills subject area an opportunity to develop and improve their skills and/or knowledge of the subject. It is an open entry/open exit course. Students enrolled in the course are limited to thirty (30) hours per semester.",
-   "code": "AED 48.05",
+   "code": "AED 42.05",
    "report": "https://api-prod.elumenapp.com/curriculum/api/courses/v2/924c55ab-703e-11e9-8bd9-935c2cac31bd?tenant=cerritos.elumenapp.com",
    "status": 200,
    "source_kind": "course_outline",
@@ -5718,11 +5726,12 @@
    ],
    "college": "Cerritos College",
    "college_id": 26,
-   "match": "control_number",
-   "coci_title": "Introduction to Basic Welding for the Building Trades and Construction",
-   "confidence": 95,
+   "match": "control_number_coci",
+   "coci_title": "SUPERVISED TUTORING",
+   "confidence": 90,
    "flags": [
-    "missing_slos"
+    "missing_slos",
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -5739,7 +5748,7 @@
    "start_term": "2023 FA",
    "end_term": null,
    "description": "This is the fifth course in a series of specialty courses developed for apprentices in the painting and decorating industry. Emphasis will be placed on job planning for the painting and decorating industry, including lectures and demonstration in the areas of job safety, materials planning, equipment planning and important factors related to paint failures and remedies. Lecture and demonstrations will cover abrasive blasting, chemical cleaning and stripping, low pressure washing, paint failures, stains, clear finishes and wood finishes.",
-   "code": "AED 48.05",
+   "code": "AED 39.05",
    "report": "https://api-prod.elumenapp.com/curriculum/api/courses/v2/f063875a-0632-11ee-a62f-d707c781e8ee?tenant=cerritos.elumenapp.com",
    "status": 200,
    "source_kind": "course_outline",
@@ -5775,10 +5784,12 @@
    ],
    "college": "Cerritos College",
    "college_id": 26,
-   "match": "control_number",
-   "coci_title": "Introduction to Basic Welding for the Building Trades and Construction",
-   "confidence": 95,
-   "flags": [],
+   "match": "control_number_coci",
+   "coci_title": "Job Planning for Painting/Coating/Decorating Trades",
+   "confidence": 90,
+   "flags": [
+    "outside_active_programs"
+   ],
    "why_none": null,
    "versions": 1
   },
@@ -5832,12 +5843,10 @@
    ],
    "college": "Cerritos College",
    "college_id": 26,
-   "match": "code",
-   "coci_title": "Exercise For Adults",
-   "confidence": 70,
-   "flags": [
-    "title_differs"
-   ],
+   "match": "control_number",
+   "coci_title": "Solar Energy",
+   "confidence": 95,
+   "flags": [],
    "why_none": null,
    "versions": 1
   },
@@ -5853,7 +5862,7 @@
    "start_term": "2019 FA",
    "end_term": null,
    "description": "This course provides the ironworker student with training in post-tensioned reinforcing, including single-strand unbonded systems and bar post-tensioning. This course is structured to prepare the student for the Post-Tensioning Installation (PTI) certification, which will enable workmen to install single-strand unbonded tendons on superstructures. Students will learn the proper procedures for detensioning and perform lift-offs on post-tensioning systems. Students will learn the use of tools, equipment, and procedures to unload, handle, layout, install, stress, grout, and finish each type of post-tensioning system.",
-   "code": "AED 90.08",
+   "code": "AED 41.08",
    "report": "https://api-prod.elumenapp.com/curriculum/api/courses/v2/56963b74-703e-11e9-8bd9-1dc91d709768?tenant=cerritos.elumenapp.com",
    "status": 200,
    "source_kind": "course_outline",
@@ -5884,11 +5893,12 @@
    ],
    "college": "Cerritos College",
    "college_id": 26,
-   "match": "control_number",
-   "coci_title": "Exercise For Adults",
-   "confidence": 95,
+   "match": "control_number_coci",
+   "coci_title": "Post-Tension III",
+   "confidence": 90,
    "flags": [
-    "missing_slos"
+    "missing_slos",
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -5905,7 +5915,7 @@
    "start_term": "2024 FA",
    "end_term": null,
    "description": "This course will take an experiential approach in exploring the causes, effects, and management techniques of age-related stress. A discussion will precede special group participatory exercises designed to excite the learning of personal themes of stress and coping, and also to acquaint members in the class with one another. Stress management techniques, such as biofeedback, mediation, visualization, and cognitive therapy will also be introduced in lecture, and then practiced in class. Further elaboration may be given through films, and guest lecturers in the field.",
-   "code": "AED 90.08",
+   "code": "AED 11.08",
    "report": "https://api-prod.elumenapp.com/curriculum/api/courses/v2/b1df59a6-1182-11ef-aa4a-5514a8f041be?tenant=cerritos.elumenapp.com",
    "status": 200,
    "source_kind": "course_outline",
@@ -5934,10 +5944,12 @@
    ],
    "college": "Cerritos College",
    "college_id": 26,
-   "match": "control_number",
-   "coci_title": "Exercise For Adults",
-   "confidence": 95,
-   "flags": [],
+   "match": "control_number_coci",
+   "coci_title": "Stress Management/Older Adult",
+   "confidence": 90,
+   "flags": [
+    "outside_active_programs"
+   ],
    "why_none": null,
    "versions": 1
   },
@@ -5953,7 +5965,7 @@
    "start_term": "2019 FA",
    "end_term": null,
    "description": "This is course number eight the last in a series of specialty courses for electrical apprentices involved in the construction industry. The emphasis is placed on specialty transformers, advanced controls, Heating, Ventilation, Air Conditioning (HVAC) controls, welding machines, heat tracing and freeze protection, motor maintenance part 2, and high voltage terminators/splices.",
-   "code": "AED 90.08",
+   "code": "AED 80.08",
    "report": "https://api-prod.elumenapp.com/curriculum/api/courses/v2/dd61de94-703f-11e9-8bd9-8be7e8b48220?tenant=cerritos.elumenapp.com",
    "status": 200,
    "source_kind": "course_outline",
@@ -5979,11 +5991,12 @@
    ],
    "college": "Cerritos College",
    "college_id": 26,
-   "match": "control_number",
-   "coci_title": "Exercise For Adults",
-   "confidence": 95,
+   "match": "control_number_coci",
+   "coci_title": "ECT ADV THEORY & APPLICATIONS",
+   "confidence": 90,
    "flags": [
-    "missing_slos"
+    "missing_slos",
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -6000,7 +6013,7 @@
    "start_term": "2017 SP",
    "end_term": null,
    "description": "Students will explore various painting and drawing media, such as watercolors, charcoal acrylics or combinations of media. (Media will depend upon student's skill level.) Expression will be emphasized as well as technique. This course may be repeated.",
-   "code": "AED 90.09",
+   "code": "AED14.09",
    "report": "https://api-prod.elumenapp.com/curriculum/api/courses/v2/4a40a783-af61-11e8-bae7-0a19f5453fae?tenant=cerritos.elumenapp.com",
    "status": 200,
    "source_kind": "course_outline",
@@ -6019,14 +6032,14 @@
    ],
    "college": "Cerritos College",
    "college_id": 26,
-   "match": "code",
-   "coci_title": "Topics Of Interest Seniors",
+   "match": "none",
+   "coci_title": null,
    "confidence": 0,
    "flags": [
     "missing_slos",
     "missing_objectives",
     "control_number_unknown",
-    "title_differs"
+    "no_code_match"
    ],
    "why_none": "the outline prints no SLOs and no objectives",
    "versions": 1
@@ -6043,7 +6056,7 @@
    "start_term": "2023 FA",
    "end_term": null,
    "description": "This is the ninth course in a series of specialty courses for apprentices involved in the painting/coating/decorating industry. Emphasis will be placed on color matching, trade mathematics and measurement. This will include lectures and demonstrations in the areas of trade history and achievements, special applications of mathematics, color matching, job supervision, planning and control, color tinting and wallcovering. Discussions will also cover the requirements for coating old work as compared to new work.",
-   "code": "AED 90.09",
+   "code": "AED 39.09",
    "report": "https://api-prod.elumenapp.com/curriculum/api/courses/v2/76a49465-0633-11ee-a62f-5507619a8ffc?tenant=cerritos.elumenapp.com",
    "status": 200,
    "source_kind": "course_outline",
@@ -6088,10 +6101,12 @@
    ],
    "college": "Cerritos College",
    "college_id": 26,
-   "match": "control_number",
-   "coci_title": "Topics Of Interest Seniors",
-   "confidence": 95,
-   "flags": [],
+   "match": "control_number_coci",
+   "coci_title": "Professionalism, Job Supervision, Planning and Control, Color Tinting and Wallcoverings",
+   "confidence": 90,
+   "flags": [
+    "outside_active_programs"
+   ],
    "why_none": null,
    "versions": 1
   },
@@ -6107,7 +6122,7 @@
    "start_term": "2024 FA",
    "end_term": null,
    "description": "This course covers topics of interest to senior citizens and their special needs and concerns. The course is designed to assist older adults in developing physical emotional and mental skills needed to function better and enrich their quality of life. This course may be repeated.",
-   "code": "AED 90.09",
+   "code": "AED 22.09",
    "report": "https://api-prod.elumenapp.com/curriculum/api/courses/v2/d4cefb98-1182-11ef-aa4a-430ff1478fd5?tenant=cerritos.elumenapp.com",
    "status": 200,
    "source_kind": "course_outline",
@@ -6134,11 +6149,12 @@
    ],
    "college": "Cerritos College",
    "college_id": 26,
-   "match": "code_title",
-   "coci_title": "Topics Of Interest Seniors",
-   "confidence": 70,
+   "match": "none",
+   "coci_title": null,
+   "confidence": 30,
    "flags": [
-    "control_number_unknown"
+    "control_number_unknown",
+    "no_code_match"
    ],
    "why_none": null,
    "versions": 1
@@ -6193,9 +6209,9 @@
    ],
    "college": "Cerritos College",
    "college_id": 26,
-   "match": "code_title",
+   "match": "control_number",
    "coci_title": "Launching a Small Business",
-   "confidence": 90,
+   "confidence": 95,
    "flags": [],
    "why_none": null,
    "versions": 1
@@ -6298,9 +6314,9 @@
    ],
    "college": "Cerritos College",
    "college_id": 26,
-   "match": "code_title",
+   "match": "control_number",
    "coci_title": "Introduction to Small Business Finances",
-   "confidence": 90,
+   "confidence": 95,
    "flags": [],
    "why_none": null,
    "versions": 1
@@ -6349,9 +6365,9 @@
    ],
    "college": "Cerritos College",
    "college_id": 26,
-   "match": "code_title",
+   "match": "control_number",
    "coci_title": "Growing a Small Business",
-   "confidence": 90,
+   "confidence": 95,
    "flags": [],
    "why_none": null,
    "versions": 1
@@ -6832,7 +6848,7 @@
    "start_term": "2025 Fall",
    "end_term": null,
    "description": "This course will provide an Afrocentric examination into the ancient and contemporary spiritual systems of African descendant people, including their relationship to cosmology, epistemology, metaphysics, myth, ontology, science and other salient dimensions that contribute to the theoretical and practical dimensions of African spirituality.",
-   "code": "AFRS 220",
+   "code": "AFRS 222",
    "report": "https://api-prod.elumenapp.com/curriculum/api/courses/v2/f52b5501-b922-4256-855e-0f492b312d1e?tenant=cerritos.elumenapp.com",
    "status": 200,
    "source_kind": "course_outline",
@@ -6864,10 +6880,12 @@
    ],
    "college": "Cerritos College",
    "college_id": 26,
-   "match": "control_number",
-   "coci_title": "African Gender Systems",
-   "confidence": 95,
-   "flags": [],
+   "match": "code_title",
+   "coci_title": "African Spirituality",
+   "confidence": 70,
+   "flags": [
+    "control_other_course"
+   ],
    "why_none": null,
    "versions": 2
   },
@@ -24144,8 +24162,10 @@
    "college_id": 26,
    "match": "code_title",
    "coci_title": "Forensics Activity 3 (Competitive Speech and Debate)",
-   "confidence": 90,
-   "flags": [],
+   "confidence": 70,
+   "flags": [
+    "control_other_course"
+   ],
    "why_none": null,
    "versions": 1
   },
@@ -32966,9 +32986,9 @@
    ],
    "college": "Cerritos College",
    "college_id": 26,
-   "match": "code_title",
+   "match": "control_number",
    "coci_title": "Basic Electricity and Wiring Fundamentals",
-   "confidence": 90,
+   "confidence": 95,
    "flags": [],
    "why_none": null,
    "versions": 1
@@ -33023,9 +33043,9 @@
    ],
    "college": "Cerritos College",
    "college_id": 26,
-   "match": "code_title",
+   "match": "control_number",
    "coci_title": "Solar Energy",
-   "confidence": 90,
+   "confidence": 95,
    "flags": [],
    "why_none": null,
    "versions": 1
@@ -33073,9 +33093,9 @@
    ],
    "college": "Cerritos College",
    "college_id": 26,
-   "match": "code_title",
+   "match": "control_number",
    "coci_title": "Cerritos Student Orientation Motivation Education and Training (COMET)",
-   "confidence": 90,
+   "confidence": 95,
    "flags": [],
    "why_none": null,
    "versions": 1
@@ -33124,9 +33144,9 @@
    ],
    "college": "Cerritos College",
    "college_id": 26,
-   "match": "code_title",
+   "match": "control_number",
    "coci_title": "Electrical Theory",
-   "confidence": 90,
+   "confidence": 95,
    "flags": [],
    "why_none": null,
    "versions": 1
@@ -33176,9 +33196,9 @@
    ],
    "college": "Cerritos College",
    "college_id": 26,
-   "match": "code_title",
+   "match": "control_number",
    "coci_title": "Conduit, Raceways, Panelboards and Switchboards",
-   "confidence": 90,
+   "confidence": 95,
    "flags": [],
    "why_none": null,
    "versions": 1
@@ -33227,9 +33247,9 @@
    ],
    "college": "Cerritos College",
    "college_id": 26,
-   "match": "code_title",
+   "match": "control_number",
    "coci_title": "Grounding Systems",
-   "confidence": 90,
+   "confidence": 95,
    "flags": [],
    "why_none": null,
    "versions": 1
@@ -33278,9 +33298,9 @@
    ],
    "college": "Cerritos College",
    "college_id": 26,
-   "match": "code_title",
+   "match": "control_number",
    "coci_title": "Motors, Motor Controllers and Process-Controllers",
-   "confidence": 90,
+   "confidence": 95,
    "flags": [],
    "why_none": null,
    "versions": 1
@@ -33329,9 +33349,9 @@
    ],
    "college": "Cerritos College",
    "college_id": 26,
-   "match": "code_title",
+   "match": "control_number",
    "coci_title": "Jobsite Management",
-   "confidence": 90,
+   "confidence": 95,
    "flags": [],
    "why_none": null,
    "versions": 1
@@ -33387,9 +33407,9 @@
    ],
    "college": "Cerritos College",
    "college_id": 26,
-   "match": "code_title",
+   "match": "control_number",
    "coci_title": "OSHA-10/30 General Training",
-   "confidence": 90,
+   "confidence": 95,
    "flags": [],
    "why_none": null,
    "versions": 1
@@ -36949,6 +36969,7 @@
    "coci_title": null,
    "confidence": 30,
    "flags": [
+    "control_other_course",
     "no_code_match"
    ],
    "why_none": null,
@@ -42249,7 +42270,7 @@
    "start_term": "2024 FA",
    "end_term": null,
    "description": "This course teaches the ironworker the many tasks involved in the construction of window wall and curtain wall systems. The student will be introduced to the many techniques used to provide a functioning, yet aesthetically pleasing structure. The students will learn about new construction techniques regarding designs of exterior facing structure enclosure and protection. This class will provide information on building sealants and the effects of weathering.",
-   "code": "IWAP 40.05",
+   "code": "IWAP 41.05",
    "report": "https://api-prod.elumenapp.com/curriculum/api/courses/v2/1b3ab6ac-00e8-11ef-8e8f-31cc8a76b3e0?tenant=cerritos.elumenapp.com",
    "status": 200,
    "source_kind": "course_outline",
@@ -42284,9 +42305,9 @@
    ],
    "college": "Cerritos College",
    "college_id": 26,
-   "match": "code_title",
-   "coci_title": "IW-Architectural II",
-   "confidence": 90,
+   "match": "control_number",
+   "coci_title": "IW - Architectural ll",
+   "confidence": 95,
    "flags": [],
    "why_none": null,
    "versions": 1
@@ -42303,7 +42324,7 @@
    "start_term": "2024 FA",
    "end_term": null,
    "description": "This course is designed to provide the ironworker student with training in post-tensioned reinforcing, including single-strand unbonded systems and bar post-tensioning. This course is structured to prepare the student for the Post-Tensioning Installation (PTI) certification, which will enable workmen to install single-strand unbonded tendons on superstructures. Students will learn the principle and theories of post-tensioning and identify the components of single-strand unbonded tendon systems and bar post-tensioning systems. Students also learn the use of tools, equipment, and procedures to unload, handle, layout, install, stress, grout, and finish each type of post-tensioning system",
-   "code": "IWAP 40.07",
+   "code": "IWAP 41.07",
    "report": "https://api-prod.elumenapp.com/curriculum/api/courses/v2/74b92ff1-00ec-11ef-8e8f-c734677aa6bc?tenant=cerritos.elumenapp.com",
    "status": 200,
    "source_kind": "course_outline",
@@ -42335,9 +42356,9 @@
    ],
    "college": "Cerritos College",
    "college_id": 26,
-   "match": "code_title",
-   "coci_title": "Post-Tension II",
-   "confidence": 90,
+   "match": "control_number",
+   "coci_title": "Post - Tension ll",
+   "confidence": 95,
    "flags": [],
    "why_none": null,
    "versions": 1
@@ -42389,12 +42410,10 @@
    ],
    "college": "Cerritos College",
    "college_id": 26,
-   "match": "code",
-   "coci_title": "IW-Gen Rigging",
-   "confidence": 70,
-   "flags": [
-    "title_differs"
-   ],
+   "match": "control_number",
+   "coci_title": "IW - GEN Rigging",
+   "confidence": 95,
+   "flags": [],
    "why_none": null,
    "versions": 1
   },
@@ -42410,7 +42429,7 @@
    "start_term": "2025 Fall",
    "end_term": null,
    "description": "This course will introduce the apprentice to shop safety in welding and burning. It provides a basic understanding of the structure of ferrous metals and their reactions to heat. It provides knowledge of the equipment and materials employed in the use of oxy-acetylene burning and welding. Students will learn the symbols used in welding. By the end of the course, students will be well-prepared to pass the Los Angeles City written welding exam, a significant milestone in their welding career.",
-   "code": "IWAP 40.09",
+   "code": "IWAP 41.09",
    "report": "https://api-prod.elumenapp.com/curriculum/api/courses/v2/aedd4ab9-382c-11f0-bcd9-cdc1797a7ae9?tenant=cerritos.elumenapp.com",
    "status": 200,
    "source_kind": "course_outline",
@@ -42443,9 +42462,9 @@
    ],
    "college": "Cerritos College",
    "college_id": 26,
-   "match": "code_title",
+   "match": "control_number",
    "coci_title": "OSHA 30/Extension Review",
-   "confidence": 90,
+   "confidence": 95,
    "flags": [],
    "why_none": null,
    "versions": 1
@@ -42489,9 +42508,9 @@
    ],
    "college": "Cerritos College",
    "college_id": 26,
-   "match": "code_title",
-   "coci_title": "Welding II-Reinforcing",
-   "confidence": 90,
+   "match": "control_number",
+   "coci_title": "Welding ll- Reinforcing",
+   "confidence": 95,
    "flags": [],
    "why_none": null,
    "versions": 1
@@ -42546,9 +42565,9 @@
    ],
    "college": "Cerritos College",
    "college_id": 26,
-   "match": "code_title",
-   "coci_title": "IW-Post Tension I",
-   "confidence": 90,
+   "match": "control_number",
+   "coci_title": "IW - Post Tension l",
+   "confidence": 95,
    "flags": [],
    "why_none": null,
    "versions": 1
@@ -42594,9 +42613,9 @@
    ],
    "college": "Cerritos College",
    "college_id": 26,
-   "match": "code_title",
-   "coci_title": "IW-Cranes",
-   "confidence": 90,
+   "match": "control_number",
+   "coci_title": "IW - Cranes",
+   "confidence": 95,
    "flags": [],
    "why_none": null,
    "versions": 1
@@ -42649,9 +42668,9 @@
    ],
    "college": "Cerritos College",
    "college_id": 26,
-   "match": "code_title",
+   "match": "control_number",
    "coci_title": "IW - Mixed Base - Reinforcing",
-   "confidence": 90,
+   "confidence": 95,
    "flags": [],
    "why_none": null,
    "versions": 1
@@ -42699,9 +42718,9 @@
    ],
    "college": "Cerritos College",
    "college_id": 26,
-   "match": "code_title",
-   "coci_title": "IWS-Reinforcing Foreman Training",
-   "confidence": 90,
+   "match": "control_number",
+   "coci_title": "IWS - Reinforcing Foreman Training",
+   "confidence": 95,
    "flags": [],
    "why_none": null,
    "versions": 1
@@ -42752,12 +42771,11 @@
    ],
    "college": "Cerritos College",
    "college_id": 26,
-   "match": "code",
-   "coci_title": null,
+   "match": "code_title",
+   "coci_title": "Structural Arch Orn l",
    "confidence": 70,
    "flags": [
-    "control_number_unknown",
-    "title_unchecked"
+    "control_number_unknown"
    ],
    "why_none": null,
    "versions": 1
@@ -42809,12 +42827,10 @@
    ],
    "college": "Cerritos College",
    "college_id": 26,
-   "match": "code",
-   "coci_title": "IW-Structural Lead Hazard",
-   "confidence": 70,
-   "flags": [
-    "title_differs"
-   ],
+   "match": "control_number",
+   "coci_title": "IW - Structural Lead Hazard",
+   "confidence": 95,
+   "flags": [],
    "why_none": null,
    "versions": 1
   },
@@ -42886,9 +42902,9 @@
    ],
    "college": "Cerritos College",
    "college_id": 26,
-   "match": "code_title",
-   "coci_title": "IW-Architectural III",
-   "confidence": 90,
+   "match": "control_number",
+   "coci_title": "IW - Architectural lll",
+   "confidence": 95,
    "flags": [],
    "why_none": null,
    "versions": 1
@@ -42941,9 +42957,9 @@
    ],
    "college": "Cerritos College",
    "college_id": 26,
-   "match": "code_title",
-   "coci_title": "IW-Post Tension III",
-   "confidence": 90,
+   "match": "control_number",
+   "coci_title": "IW - Post - Tension lll",
+   "confidence": 95,
    "flags": [],
    "why_none": null,
    "versions": 1
@@ -55733,10 +55749,11 @@
    "college": "Cerritos College",
    "college_id": 26,
    "match": "code",
-   "coci_title": "Directed Studies",
+   "coci_title": null,
    "confidence": 70,
    "flags": [
-    "title_differs"
+    "control_other_course",
+    "title_unchecked"
    ],
    "why_none": null,
    "versions": 1
@@ -64138,7 +64155,7 @@
    "start_term": "2019 FA",
    "end_term": null,
    "description": "This advanced welding course is designed to prepare the student welder for structural steel welding applications using (Shielded Metal Arc Welding (SMAW) and (Flux Cored Arc Welding (FCAW) processes.",
-   "code": "WELD 100",
+   "code": "WELD 210L",
    "report": "https://api-prod.elumenapp.com/curriculum/api/courses/v2/a1631d63-ba09-11e9-9b2c-816971078117?tenant=cerritos.elumenapp.com",
    "status": 200,
    "source_kind": "course_outline",
@@ -64167,10 +64184,13 @@
    ],
    "college": "Cerritos College",
    "college_id": 26,
-   "match": "control_number",
-   "coci_title": "Welding Fundamentals",
-   "confidence": 95,
-   "flags": [],
+   "match": "code",
+   "coci_title": null,
+   "confidence": 70,
+   "flags": [
+    "control_other_course",
+    "title_unchecked"
+   ],
    "why_none": null,
    "versions": 2
   },
@@ -64579,10 +64599,11 @@
    "college": "Cerritos College",
    "college_id": 26,
    "match": "code",
-   "coci_title": "Pipe Welding Fundamentals",
+   "coci_title": null,
    "confidence": 70,
    "flags": [
-    "title_differs"
+    "control_other_course",
+    "title_unchecked"
    ],
    "why_none": null,
    "versions": 1

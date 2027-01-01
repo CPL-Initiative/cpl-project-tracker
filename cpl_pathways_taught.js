@@ -5,8 +5,8 @@
 // beside the list. A certification those programs teach toward that no California community college gives credit for yet is
 // a row of its own, with the certifications' own word, Request, which opens the Credential Catalog's form in the bar below.
 //
-// Everything is read from what Adult Education and Noncredit CPL Starting Points publishes, once, when Credentials first
-// opens (library/adult-ed-cpl-starting-points/caep_core.json; the online catalog listings are in none of it):
+// Everything is read from what the Adult Ed page (Adult education and noncredit: CPL starting points) publishes, once, when Credentials
+// first opens (library/adult-ed-cpl-starting-points/caep_core.json; the online catalog listings are in none of it):
 //   fams        68 credentials the programs lead to, each with its programs and the exhibits colleges built
 //   noncredit   the colleges' own noncredit programs with a course that earns exam credit through its credit version
 // and from the list's own file: an exhibit MAP codes N came from noncredit (Mode of Learning N, never a title's word), and
@@ -29,7 +29,7 @@
 (function () {
   "use strict";
   if (window.CPL_PATHWAYS_TAUGHT) return;
-  var PAGE = "library/adult-ed-cpl-starting-points/", PAGE_NAME = "Adult Education and Noncredit CPL Starting Points", CATALOG = "library/adopt/";
+  var PAGE = "library/adult-ed-cpl-starting-points/", PAGE_NAME = "Adult education and noncredit: CPL starting points", CATALOG = "library/adopt/";
   var SURE = 70;   // a noncredit course and its credit version are a public pair from here (kb/_build_noncredit_mirror_pairs.py)
 
   /* ── The join ── */

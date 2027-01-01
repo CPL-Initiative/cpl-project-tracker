@@ -141,7 +141,9 @@
    },
    "electives_fill_degree": false,
    "outcomes": [
-    "Properly interpret industry standards related to an individual’s rights against illegal searches and seizures, self-incrimination, legal representation, and"
+    "Properly interpret industry standards related to an individual’s rights against illegal searches and seizures, self-incrimination, legal representation, and due process of the law.",
+    "Analyze and evaluate crime scenes, identify unique criminal components, then properly collect, preserve, and document evidence.",
+    "Identify and apply the individual components of the criminal justice system to a newly arrested offender."
    ],
    "careers": [
     "Law enforcement",
@@ -294,5 +296,61 @@
    "The Recommended Pathway (term-by-term plan) was not recorded as blocks; it repeats the requirement lists with GE areas."
   ]
  },
- "extracted_run": "38979725726"
+ "extracted_run": "38979725726",
+ "plo_handover": {
+  "session": "S881",
+  "batch": "plo_partial_antelope_valley_20261231",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "complete_partial_list",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://avc.elumenapp.com/public/?orgEntityId=30",
+   "heading": "Learning Outcomes",
+   "printed_title": "Administration of Justice AS-T",
+   "printed_award": "Associate of Science (A.S.) degree",
+   "printed_control_number": "32844",
+   "printed_sets": [
+    "Administration of Justice AS-T"
+   ],
+   "filed_in": "kb/program_outcomes_printed/antelope_valley_public_view.json",
+   "key": "efcd03ff-da29-11f0-8623-bf5d0655ceb5",
+   "read_date": "2026-12-27"
+  },
+  "before": {
+   "outcomes": [
+    "Properly interpret industry standards related to an individual’s rights against illegal searches and seizures, self-incrimination, legal representation, and"
+   ]
+  },
+  "after": [
+   {
+    "seq": 1,
+    "text": "Properly interpret industry standards related to an individual’s rights against illegal searches and seizures, self-incrimination, legal representation, and due process of the law.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Analyze and evaluate crime scenes, identify unique criminal components, then properly collect, preserve, and document evidence.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Identify and apply the individual components of the criminal justice system to a newly arrested offender.",
+    "lines": [
+     4
+    ]
+   }
+  ],
+  "not_printed": [],
+  "notes_answered": {
+   "The Program Outcomes section is cut off mid-sentence;": "",
+   "the single outcome is recorded only as far as printed and is incomplete.": "",
+   "Further outcomes may exist.": ""
+  }
+ }
 }

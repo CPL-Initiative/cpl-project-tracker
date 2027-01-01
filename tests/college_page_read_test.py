@@ -573,6 +573,56 @@ check(cpr.refusal({"url": "https://a.edu/programs/signing-interpreter", "final_u
       and cpr.refusal({"url": "https://a.edu/login-help", "final_url": "https://a.edu/login-help/"}) is None,
       "a page whose own name holds such a word is no sign-in")
 
+# ── robots (S881): the host's robots.txt, quoted, and no other address of the host ──
+class _Robots:
+    """A reader whose hosts answer robots.txt from FILES; any other address, or a page load, is a failure of the test."""
+    FILES = {"https://closed.edu/robots.txt": (200, "User-agent: *\nDisallow: /\n\n# Contact: web@closed.edu\n", {}),
+             "https://none.edu/robots.txt": (404, "Not here", {}),
+             "https://guarded.edu/robots.txt": (202, "", {"x-amzn-waf-action": "challenge"})}
+
+    def __init__(self):
+        self.robots, self.asked, self.loads = {}, [], 0
+        self.request = types.SimpleNamespace(get=self._get)
+
+    def _get(self, url, timeout=0):
+        self.asked.append(url)
+        if url not in self.FILES:
+            raise OSError("no such host")
+        status, body, headers = self.FILES[url]
+        return types.SimpleNamespace(ok=status < 400, status=status, headers=headers, text=lambda: body)
+
+    def load(self, url):
+        raise AssertionError("a page of the host was loaded: " + url)
+
+
+def _robots(url, reader=None):
+    reader, buf = reader or _Robots(), io.StringIO()
+    rec = cpr.read_robots(reader, url, pat)
+    with contextlib.redirect_stdout(buf):
+        cpr.print_page(1, rec, pat, {})
+    return reader, rec, buf.getvalue()
+
+
+reader, rec, shown = _robots("https://closed.edu/courses/list")
+check(reader.asked == ["https://closed.edu/robots.txt"] and rec["access"] == "ok" and "User-agent: *\nDisallow: /\n" in shown,
+      "robots: one request for the host's robots.txt, and its lines print though they close every path")
+check("web@closed.edu" not in shown, "robots: a line with a contact is left out")
+check(reader.robots == {"https://closed.edu/": rec["text"]} and cpr.refusal(rec) is None,
+      "robots: the Reader keeps the answer, so a later page of the host obeys it")
+check(_robots("https://none.edu/")[1]["access"] == "not_found" and _robots("https://none.edu/")[0].robots == {"https://none.edu/": None}
+      and "line for line" not in _robots("https://none.edu/")[2], "robots: a host with no such file says not_found, and no rule prints")
+reader, rec, shown = _robots("https://guarded.edu/")
+check(rec["access"] == "challenge" and "Disallow: /" in reader.robots["https://guarded.edu/"] and not rec.get("text"),
+      "robots: a bot check in its place closes the host for the rest of the run")
+check(_robots("https://gone.edu/")[1]["access"] == "unreachable", "robots: a host that does not answer is unreachable, never open")
+import _program_source_census as _Census  # noqa: E402
+_was, _Census._blocked_entry = _Census._blocked_entry, lambda url: {"host": "listed.edu"}
+try:
+    reader, rec, _ = _robots("https://listed.edu/")
+finally:
+    _Census._blocked_entry = _was
+check(reader.asked == [] and rec["access"] == "skipped_listed", "robots: a host on the blocked list is asked nothing")
+
 # ── cq_outcomes (S880): a curriQunet entry read for its program outcomes alone ──
 LIST = ('<div class="s"><style>.outcome {margin: 0}</style><p>About it.</p><h5>Learning Outcome(s)</h5><ol><li>Weld a <b>j</b>oint.</li>'
         '<li>Read a plan.</li></ol></div>')

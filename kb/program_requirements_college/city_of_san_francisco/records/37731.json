@@ -122,6 +122,9 @@
    },
    "electives_fill_degree": false,
    "outcomes": [
+    "Evaluate fire suppression and fire prevention systems that protect the public in various types of building construction.",
+    "Explain the effects of topography, aspect, and environmental factors on wildland fire behavior, suppression, and prevention operations.",
+    "Describe fire department organizational structure and operational levels.",
     "Classify minimum professional qualifications and training at the state and national level for fire inspectors, fire investigators, and public educators."
    ],
    "careers": []
@@ -200,5 +203,68 @@
   ]
  },
  "extracted_run": "39047128472",
- "catalog_year": "2026-2027"
+ "catalog_year": "2026-2027",
+ "plo_handover": {
+  "session": "S881",
+  "batch": "plo_partial_city_of_san_francisco_20261231",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "complete_partial_list",
+  "rule": "own_page",
+  "source": {
+   "address": "https://www.ccsf.edu/sites/default/files/2026/document/ccsf-catalog-2026-27.pdf#page=249",
+   "heading": "Learning Outcomes",
+   "printed_title": "Fire Protection",
+   "printed_award": "Certificate of Achievement",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/city_of_san_francisco.json",
+   "key": "2026-27 p.249 Fire Protection – Certificate of Achievement",
+   "read_date": "2026-12-27"
+  },
+  "before": {
+   "outcomes": [
+    "Classify minimum professional qualifications and training at the state and national level for fire inspectors, fire investigators, and public educators."
+   ]
+  },
+  "after": [
+   {
+    "seq": 1,
+    "text": "Evaluate fire suppression and fire prevention systems that protect the public in various types of building construction.",
+    "lines": [
+     2,
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Explain the effects of topography, aspect, and environmental factors on wildland fire behavior, suppression, and prevention operations.",
+    "lines": [
+     4,
+     5
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Describe fire department organizational structure and operational levels.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Classify minimum professional qualifications and training at the state and national level for fire inspectors, fire investigators, and public educators.",
+    "lines": [
+     7,
+     8
+    ]
+   }
+  ],
+  "not_printed": [],
+  "notes_answered": {
+   "the section heading, program summary and learning outcomes 1-3 appear to be on page 249, which is not in the text.": "the section heading and program summary appear to be on page 249, which is not in the text.",
+   "Only learning outcome 4 is visible;": "",
+   "outcomes 1-3 are cut off and were not recorded.": ""
+  }
+ }
 }

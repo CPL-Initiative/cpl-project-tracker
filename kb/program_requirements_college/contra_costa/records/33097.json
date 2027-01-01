@@ -143,7 +143,11 @@
    "outcomes": [
     "Synthesize child development research with principles and practices for early childhood teaching to create early learning environments that are respectful, supportive, and challenging for all children, from infancy through adolescence.",
     "Design inclusive, culturally and linguistically appropriate learning environments, based on child development, child observations, family information and knowledge of culturally diverse child rearing practices.",
-    "Incorporate strategies for building respectful, reciprocal family and community relationships in order to support families with their children’s development and learning."
+    "Incorporate strategies for building respectful, reciprocal family and community relationships in order to support families with their children’s development and learning.",
+    "Assess children's learning through observation, documentation, and interpretation, using results to guide curriculum and teaching strategies.",
+    "Recommend developmentally appropriate and culturally relevant approaches to teaching and learning that include respectful, supportive relationships with children and families, and curriculum that support foundational skills and concepts in language, math, science, art, and social relationships.",
+    "Demonstrate practices that maintain standards of health, nutrition, and safety in group care early childhood settings.",
+    "Apply ethical standards of behavior accepted by the profession of early childhood education."
    ],
    "careers": [
     "teaching",
@@ -238,5 +242,91 @@
    "Careers come from the program description ('careers such as ...') and the Potential Careers section."
   ]
  },
- "extracted_run": "38979730323"
+ "extracted_run": "38979730323",
+ "plo_handover": {
+  "session": "S881",
+  "batch": "plo_partial_contra_costa_20261231",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "complete_partial_list",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://ccc.elumenapp.com/public/?orgEntityId=93",
+   "heading": "Learning Outcomes",
+   "printed_title": "Early Childhood Education",
+   "printed_award": "Associate of Science (A.S.) for Transfer",
+   "printed_control_number": "33097",
+   "printed_sets": [
+    "Early Childhood Education - A.S.-T"
+   ],
+   "filed_in": "kb/program_outcomes_printed/contra_costa_public_view.json",
+   "key": "764a6cbe-593a-11f1-bbb6-6fe9fd91aa2c",
+   "read_date": "2026-12-27"
+  },
+  "before": {
+   "outcomes": [
+    "Synthesize child development research with principles and practices for early childhood teaching to create early learning environments that are respectful, supportive, and challenging for all children, from infancy through adolescence.",
+    "Design inclusive, culturally and linguistically appropriate learning environments, based on child development, child observations, family information and knowledge of culturally diverse child rearing practices.",
+    "Incorporate strategies for building respectful, reciprocal family and community relationships in order to support families with their children’s development and learning."
+   ]
+  },
+  "after": [
+   {
+    "seq": 1,
+    "text": "Synthesize child development research with principles and practices for early childhood teaching to create early learning environments that are respectful, supportive, and challenging for all children, from infancy through adolescence.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Design inclusive, culturally and linguistically appropriate learning environments, based on child development, child observations, family information and knowledge of culturally diverse child rearing practices.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Incorporate strategies for building respectful, reciprocal family and community relationships in order to support families with their children’s development and learning.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Assess children's learning through observation, documentation, and interpretation, using results to guide curriculum and teaching strategies.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Recommend developmentally appropriate and culturally relevant approaches to teaching and learning that include respectful, supportive relationships with children and families, and curriculum that support foundational skills and concepts in language, math, science, art, and social relationships.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Demonstrate practices that maintain standards of health, nutrition, and safety in group care early childhood settings.",
+    "lines": [
+     7
+    ]
+   },
+   {
+    "seq": 7,
+    "text": "Apply ethical standards of behavior accepted by the profession of early childhood education.",
+    "lines": [
+     8
+    ]
+   }
+  ],
+  "not_printed": [],
+  "notes_answered": {
+   "The Program Outcomes list is cut off: a fourth outcome begins with 'Asse' and is truncated in the text.": "",
+   "It was not recorded;": "",
+   "a reviewer should check the full page for it and any further outcomes.": ""
+  }
+ }
 }

@@ -48,31 +48,112 @@
    "slugs": "cabrillo"
   },
   {
-   "path": "kb/course_outcomes/elumen_gocolumbia/read_53005499503_p1of1.json",
-   "at": "2026-12-31T19:29:34Z",
-   "wanted": 520,
-   "slice": 519,
+   "path": "kb/course_outcomes/elumen_cerritos/read_53057761340_p1of2.json",
+   "at": "2027-01-01T01:02:30Z",
+   "wanted": 2520,
+   "slice": 1219,
    "trial": false,
-   "branch": "claude/objectives-push-s881",
-   "slugs": "columbia"
+   "branch": "claude/elumen-scan-s881",
+   "slugs": "cerritos"
   },
   {
-   "path": "kb/course_outcomes/elumen_gocolumbia/read_53005499503_p1of1.json",
-   "at": "2026-12-31T19:29:34Z",
-   "wanted": 520,
-   "slice": 519,
+   "path": "kb/course_outcomes/elumen_cerritos/read_53057761340_p1of2.json",
+   "at": "2027-01-01T01:02:30Z",
+   "wanted": 2520,
+   "slice": 1219,
    "trial": false,
-   "branch": "claude/slo-columbia-s881",
-   "slugs": "columbia"
+   "branch": "claude/outcomes-cerritos-records-s881",
+   "slugs": "cerritos"
   },
   {
-   "path": "kb/course_outcomes/elumen_gocolumbia/read_53005499503_p1of1.json",
-   "at": "2026-12-31T19:29:34Z",
-   "wanted": 520,
-   "slice": 519,
+   "path": "kb/course_outcomes/elumen_cerritos/read_53057761340_p1of2.json",
+   "at": "2027-01-01T01:02:30Z",
+   "wanted": 2520,
+   "slice": 1219,
    "trial": false,
-   "branch": "claude/slo-loads-filed-s881",
-   "slugs": "columbia"
+   "branch": "claude/outcomes-cerritos-s881",
+   "slugs": "cerritos"
+  },
+  {
+   "path": "kb/course_outcomes/elumen_cerritos/read_53057761340_p2of2.json",
+   "at": "2027-01-01T01:02:30Z",
+   "wanted": 2520,
+   "slice": 1219,
+   "trial": false,
+   "branch": "claude/elumen-scan-s881",
+   "slugs": "cerritos"
+  },
+  {
+   "path": "kb/course_outcomes/elumen_cerritos/read_53057761340_p2of2.json",
+   "at": "2027-01-01T01:02:30Z",
+   "wanted": 2520,
+   "slice": 1219,
+   "trial": false,
+   "branch": "claude/outcomes-cerritos-records-s881",
+   "slugs": "cerritos"
+  },
+  {
+   "path": "kb/course_outcomes/elumen_cerritos/read_53057761340_p2of2.json",
+   "at": "2027-01-01T01:02:30Z",
+   "wanted": 2520,
+   "slice": 1219,
+   "trial": false,
+   "branch": "claude/outcomes-cerritos-s881",
+   "slugs": "cerritos"
+  },
+  {
+   "path": "kb/course_outcomes/elumen_trial_cerritos_53057022621/read.json",
+   "at": "2026-12-31T23:45:29Z",
+   "wanted": 25,
+   "slice": null,
+   "trial": false,
+   "branch": "claude/elumen-scan-s881",
+   "slugs": "cerritos"
+  },
+  {
+   "path": "kb/course_outcomes/elumen_cerrocoso/read_53066309311_p1of1.json",
+   "at": "2027-01-01T01:13:41Z",
+   "wanted": 403,
+   "slice": 402,
+   "trial": false,
+   "branch": "claude/elumen-scan-s881",
+   "slugs": "cerro_coso_community"
+  },
+  {
+   "path": "kb/course_outcomes/elumen_trial_cerrocoso_53056236942/read.json",
+   "at": "2026-12-31T23:37:56Z",
+   "wanted": 13,
+   "slice": null,
+   "trial": false,
+   "branch": "claude/elumen-scan-s881",
+   "slugs": "cerro_coso_community"
+  },
+  {
+   "path": "kb/course_outcomes/elumen_redwoods/read_53067597568_p1of1.json",
+   "at": "2027-01-01T01:34:23Z",
+   "wanted": 685,
+   "slice": 673,
+   "trial": false,
+   "branch": "claude/elumen-scan-s881",
+   "slugs": "college_of_the_redwoods"
+  },
+  {
+   "path": "kb/course_outcomes/elumen_trial_redwoods_53055322535/read.json",
+   "at": "2026-12-31T23:30:25Z",
+   "wanted": 25,
+   "slice": null,
+   "trial": false,
+   "branch": "claude/elumen-scan-s881",
+   "slugs": "college_of_the_redwoods"
+  },
+  {
+   "path": "kb/course_outcomes/elumen_trial_siskiyous_53056598512/read.json",
+   "at": "2026-12-31T23:41:41Z",
+   "wanted": 23,
+   "slice": null,
+   "trial": false,
+   "branch": "claude/elumen-scan-s881",
+   "slugs": "college_of_the_siskiyous"
   },
   {
    "path": "kb/course_outcomes/elumen_trial_gocolumbia_53002974932/read.json",
@@ -120,13 +201,22 @@
    "slugs": "columbia"
   },
   {
-   "path": "kb/course_outcomes/elumen_dvc/read_53032948107_p1of1.json",
-   "at": "2026-12-31T21:07:11Z",
-   "wanted": 1538,
-   "slice": 1518,
+   "path": "kb/course_outcomes/elumen_ccc/read_53070015455_p1of1.json",
+   "at": "2027-01-01T01:58:16Z",
+   "wanted": 835,
+   "slice": 834,
    "trial": false,
-   "branch": "claude/objectives-push-s881",
-   "slugs": "diablo_valley"
+   "branch": "claude/elumen-scan-s881",
+   "slugs": "contra_costa"
+  },
+  {
+   "path": "kb/course_outcomes/elumen_trial_ccc_53055748224/read.json",
+   "at": "2026-12-31T23:34:33Z",
+   "wanted": 25,
+   "slice": null,
+   "trial": false,
+   "branch": "claude/elumen-scan-s881",
+   "slugs": "contra_costa"
   },
   {
    "path": "kb/course_outcomes/elumen_trial_dvc_53002974932/read.json",
@@ -210,33 +300,6 @@
    "slugs": "evergreen_valley"
   },
   {
-   "path": "kb/course_outcomes/fresno/read_53009817409_p1of1.json",
-   "at": "2026-12-31T17:56:00Z",
-   "wanted": 230,
-   "slice": 230,
-   "trial": false,
-   "branch": "claude/read-fresno-s881",
-   "slugs": "fresno_city"
-  },
-  {
-   "path": "kb/course_outcomes/fresno/read_53009817409_p1of1.json",
-   "at": "2026-12-31T17:56:00Z",
-   "wanted": 230,
-   "slice": 230,
-   "trial": false,
-   "branch": "claude/slo-fresno_city-s881",
-   "slugs": "fresno_city"
-  },
-  {
-   "path": "kb/course_outcomes/fresno/read_53009817409_p1of1.json",
-   "at": "2026-12-31T17:56:00Z",
-   "wanted": 230,
-   "slice": 230,
-   "trial": false,
-   "branch": "claude/slo-loads-filed-s881",
-   "slugs": "fresno_city"
-  },
-  {
    "path": "kb/course_outcomes/trial_53005513845/read.json",
    "at": "2026-12-31T17:11:44Z",
    "wanted": 1157,
@@ -271,33 +334,6 @@
    "trial": true,
    "branch": "claude/slo-imperial-s880",
    "slugs": "imperial_valley"
-  },
-  {
-   "path": "kb/course_outcomes/elumen_ltcc/read_53005499503_p1of1.json",
-   "at": "2026-12-31T18:45:58Z",
-   "wanted": 940,
-   "slice": 938,
-   "trial": false,
-   "branch": "claude/objectives-push-s881",
-   "slugs": "lake_tahoe_community"
-  },
-  {
-   "path": "kb/course_outcomes/elumen_ltcc/read_53005499503_p1of1.json",
-   "at": "2026-12-31T18:45:58Z",
-   "wanted": 940,
-   "slice": 938,
-   "trial": false,
-   "branch": "claude/slo-lake_tahoe_community-s881",
-   "slugs": "lake_tahoe_community"
-  },
-  {
-   "path": "kb/course_outcomes/elumen_ltcc/read_53005499503_p1of1.json",
-   "at": "2026-12-31T18:45:58Z",
-   "wanted": 940,
-   "slice": 938,
-   "trial": false,
-   "branch": "claude/slo-loads-filed-s881",
-   "slugs": "lake_tahoe_community"
   },
   {
    "path": "kb/course_outcomes/elumen_trial_ltcc_53002974932/read.json",
@@ -345,24 +381,6 @@
    "slugs": "lake_tahoe_community"
   },
   {
-   "path": "kb/course_outcomes/laspositas/read_53031430579_p1of2.json",
-   "at": "2026-12-31T20:44:14Z",
-   "wanted": 776,
-   "slice": 388,
-   "trial": false,
-   "branch": "claude/outline-reread-s881",
-   "slugs": "las_positas"
-  },
-  {
-   "path": "kb/course_outcomes/laspositas/read_53031430579_p2of2.json",
-   "at": "2026-12-31T21:13:25Z",
-   "wanted": 776,
-   "slice": 388,
-   "trial": false,
-   "branch": "claude/outline-reread-s881",
-   "slugs": "las_positas"
-  },
-  {
    "path": "kb/course_outcomes/trial_53030632867/read.json",
    "at": "2026-12-31T20:11:26Z",
    "wanted": 776,
@@ -370,15 +388,6 @@
    "trial": true,
    "branch": "claude/outline-reread-s881",
    "slugs": "las_positas"
-  },
-  {
-   "path": "kb/course_outcomes/elumen_lmc/read_53032948107_p1of1.json",
-   "at": "2026-12-31T21:28:02Z",
-   "wanted": 716,
-   "slice": 715,
-   "trial": false,
-   "branch": "claude/objectives-push-s881",
-   "slugs": "los_medanos"
   },
   {
    "path": "kb/course_outcomes/elumen_trial_lmc_53002974932/read.json",
@@ -444,24 +453,6 @@
    "slugs": "madera"
   },
   {
-   "path": "kb/course_outcomes/elumen_mission/read_53005499503_p1of1.json",
-   "at": "2026-12-31T19:12:45Z",
-   "wanted": 969,
-   "slice": 966,
-   "trial": false,
-   "branch": "claude/objectives-push-s881",
-   "slugs": "mission"
-  },
-  {
-   "path": "kb/course_outcomes/elumen_mission/read_53005499503_p1of1.json",
-   "at": "2026-12-31T19:12:45Z",
-   "wanted": 969,
-   "slice": 966,
-   "trial": false,
-   "branch": "claude/slo-mission-s881",
-   "slugs": "mission"
-  },
-  {
    "path": "kb/course_outcomes/elumen_trial_mission_53002974932/read.json",
    "at": "2026-12-31T16:56:46Z",
    "wanted": 4,
@@ -507,33 +498,6 @@
    "slugs": "mission"
   },
   {
-   "path": "kb/course_outcomes/elumen_mjc/read_53005499503_p1of1.json",
-   "at": "2026-12-31T18:16:47Z",
-   "wanted": 1311,
-   "slice": 1200,
-   "trial": false,
-   "branch": "claude/objectives-push-s881",
-   "slugs": "modesto_junior"
-  },
-  {
-   "path": "kb/course_outcomes/elumen_mjc/read_53005499503_p1of1.json",
-   "at": "2026-12-31T18:16:47Z",
-   "wanted": 1311,
-   "slice": 1200,
-   "trial": false,
-   "branch": "claude/slo-loads-filed-s881",
-   "slugs": "modesto_junior"
-  },
-  {
-   "path": "kb/course_outcomes/elumen_mjc/read_53005499503_p1of1.json",
-   "at": "2026-12-31T18:16:47Z",
-   "wanted": 1311,
-   "slice": 1200,
-   "trial": false,
-   "branch": "claude/slo-modesto_junior-s881",
-   "slugs": "modesto_junior"
-  },
-  {
    "path": "kb/course_outcomes/elumen_trial_mjc_53002974932/read.json",
    "at": "2026-12-31T16:55:16Z",
    "wanted": 4,
@@ -577,15 +541,6 @@
    "trial": false,
    "branch": "claude/trial-delta2-s881",
    "slugs": "modesto_junior"
-  },
-  {
-   "path": "kb/course_outcomes/delta/read_53032950678_p1of2.json",
-   "at": "2026-12-31T21:01:57Z",
-   "wanted": 977,
-   "slice": 489,
-   "trial": false,
-   "branch": "claude/read-delta-s881",
-   "slugs": "san_joaquin_delta"
   },
   {
    "path": "kb/course_outcomes/trial_53031359939/read.json",

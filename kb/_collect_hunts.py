@@ -17,6 +17,8 @@ This first build reads two committed sources, so every row is derived, dated and
   kb/reference/area_hunt_seeds.json  the area bots' hunt rows (Exhibits, Subjects, Common CRs, Courses, Programs; COBIx,
                                  2026-12-02), each with its own leave rule: a read succeeds or Sam resolves it. A seed
                                  for a college that already has an outline row folds into that row (`also`).
+                                 A college's outline row says in awaits_college (slos, objectives) what only the
+                                 college can bring: the Priority List counts that gap as the college's (Sam, 2026-12-31).
   kb/_blocked_catalogs.py hunt_rows()  the blocked outline sites the Nov 20 order set aside (Sam, 2026-12-02: none is
                                  held), one row per college, ranked below every catalog and program hunt (LOW_RANK)
   kb/reference/blocked_program_colleges.json  colleges whose program pages the reader cannot reach (S764), each with
@@ -596,7 +598,7 @@ def build(root=ROOT):
         # frees and examples, and says which seed reworded it.
         target = by_key.get(sd.get("rewords") or "")
         if target:
-            for k in ("source", "reason", "found_on", "owner", "recheck_on"):
+            for k in ("source", "reason", "found_on", "owner", "recheck_on", "awaits_college"):
                 if sd.get(k):
                     target[k] = sd[k]
             target["reworded_by"] = sd["key"]
@@ -604,7 +606,8 @@ def build(root=ROOT):
             continue
         host = outline_by_college.get(sd["college"]) if sd["kind"].startswith("outline_") else None
         if host:
-            host.setdefault("also", []).append({k: sd.get(k) for k in ("key", "source", "reason", "owner", "recheck_on")})
+            host.setdefault("also", []).append({k: sd.get(k) for k in ("key", "source", "reason", "owner", "recheck_on")}
+                                               | {k: sd[k] for k in ("awaits_college",) if sd.get(k)})
             # An earlier seed date never pulls a row back to the recheck it already marked as passed (recheck_was):
             # Foothill's 404 seed (2026-12-04) undid its read fault's floor and left recheck_on == recheck_was (S769).
             # A found source's row is driven by its load PR (COBIx on #4472): a seed keeps its own date in "also".

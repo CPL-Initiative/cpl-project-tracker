@@ -1,0 +1,54 @@
+{
+ "_about": "San Joaquin Delta College: the 2 courses whose objectives the reader took from a topic of the course content, each at the address the site's own list gives it (S881). kb/_course_outcomes_read.py own_section reads them under the report's own words.",
+ "url": "https://delta.curricunet.com/",
+ "client": null,
+ "report_title": "outline",
+ "report_ids": null,
+ "status_keep": "Active",
+ "host": "delta",
+ "source": [
+  "kb/course_outline_index/index_53007429947.json"
+ ],
+ "index": {
+  "ECE 32B": [
+   {
+    "course_id": 11013,
+    "title": "Advanced ECE Practicum",
+    "proposal_type": "Course Revision",
+    "reports": [
+     "https://delta.curricunet.com/DynamicReports/AllFieldsReportByEntity/11013?entityType=Course&reportId=248"
+    ]
+   }
+  ],
+  "AJ 30": [
+   {
+    "course_id": 9273,
+    "title": "Critical Issues in the Justice System",
+    "proposal_type": "Course Revision",
+    "reports": [
+     "https://delta.curricunet.com/DynamicReports/AllFieldsReportByEntity/9273?entityType=Course&reportId=248"
+    ]
+   }
+  ]
+ },
+ "courses": [
+  {
+   "code": "AJ 30",
+   "title": "Critical Issues in the Justice System",
+   "course_id": 9273,
+   "report": "https://delta.curricunet.com/DynamicReports/AllFieldsReportByEntity/9273?entityType=Course&reportId=248",
+   "named_by": [
+    "san_joaquin_delta"
+   ]
+  },
+  {
+   "code": "ECE 32B",
+   "title": "Advanced ECE Practicum",
+   "course_id": 11013,
+   "report": "https://delta.curricunet.com/DynamicReports/AllFieldsReportByEntity/11013?entityType=Course&reportId=248",
+   "named_by": [
+    "san_joaquin_delta"
+   ]
+  }
+ ]
+}

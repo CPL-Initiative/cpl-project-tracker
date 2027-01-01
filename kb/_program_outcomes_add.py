@@ -40,10 +40,18 @@ WHAT A ROUND WRITES (ROUNDS: a few colleges, one migration)
   SQL       kb/migrations/2026-12-27_s880_plo_round_<n>.sql and its _rollback.sql, neither applied by this file
   leads     rechecks in kb/program_outcomes_leads.json, from the receipts of every round
 
+A LIST A RECORD HOLDS IN PART (--partial, S881). A round leaves such a record alone. Here each one was read beside the set
+the college prints for the same program and the same award, and kb/program_outcomes_partial.json holds the verdict. The
+printed set takes the place of the shorter list, or one entry that ran several outcomes together comes apart into them,
+word for word. A department's list and another award's set never do. The receipt (..._plo_partial_s881.json) names every
+outcome the record held and the printed set lacks; the SQL writes only while each row still holds the list that was read,
+and its rollback gives that list back. To complete another list, add its row to the table and name its reason.
+
     python3 kb/_program_outcomes_add.py --round 1            # write the records, the receipts and the SQL
     python3 kb/_program_outcomes_add.py --round 1 --check    # fail when one of them no longer matches
-    python3 kb/_program_outcomes_add.py --check              # the same, for every round
-Guard: tests/program_outcomes_add_test.py.
+    python3 kb/_program_outcomes_add.py --partial            # complete the lists the table names; --check as above
+    python3 kb/_program_outcomes_add.py --check              # the same, for every round and the partial lists
+Guards: tests/program_outcomes_add_test.py, tests/program_outcomes_partial_test.py.
 """
 from __future__ import annotations
 
@@ -201,7 +209,9 @@ def read_again(slug: str, cn: str) -> dict | None:
 
 def at_round(slug: str, rec: dict) -> dict:
     """A record as its round found it. Where a later read was put in its place (kb/_program_records_read_again.py, or a batch
-    filed by hand), it comes back with the page and the outcomes of the read it replaced, which are what the round looked at."""
+    filed by hand), it comes back with the page and the outcomes of the read it replaced, which are what the round looked at. So does a record whose
+    list was completed since (--partial), with the shorter list its round saw."""
+    rec = before_partial(rec)
     seen = (rec.get("hand_filed") or {}).get("batch") in SEEN.get(slug, ())
     was = read_again(slug, str(rec.get("control_number"))) or (None if seen else HAND.replaced(slug, rec))
     if not was:
@@ -250,7 +260,7 @@ def held(rec: dict) -> list[str]:
 
 
 # What a list sets before an item: a number, a letter or a bullet.
-MARK = re.compile(r"^(?:\(?(?:\d{1,2}|[A-Za-z])[.):]|[•·▪●])\s+")
+MARK = re.compile(r"^(?:\(?(?:\d{1,2}|[A-Za-z])[.):]|[•·▪●])(?:\s+|(?=[A-Z][a-z]))")
 
 
 BREAK = "\u00ad"        # stands for a hyphen at a line's end, which the word keeps (health-related) or loses (performance)
@@ -432,7 +442,7 @@ def set_is_the_programs(cn: str, rec: dict, title: str, name: str | None) -> boo
 def unmarked(outcomes: list[str]) -> list[str]:
     """A set's outcomes without what was typed before them: bullets, or numbers or letters that run in order from the
     first (1. 2. 3., A. B. C., A: B: C:). A line of the set may have no mark; a mark out of order stays, as part of the words."""
-    marks = [re.match(r"\(?(\d{1,2}|[A-Za-z])[.):]\s+", t) for t in outcomes]
+    marks = [re.match(r"\(?(\d{1,2}|[A-Za-z])[.):](?:\s+|(?=[A-Z][a-z]))", t) for t in outcomes]
     typed = [m.group(1).upper() for m in marks if m]
     in_order = typed in ([str(i + 1) for i in range(len(typed))], [chr(65 + i) for i in range(len(typed))])
     return [t[m.end():] if m and in_order and (len(typed) > 1 or len(outcomes) == 1) else re.sub(r"^[•·▪●]\s*", "", t)
@@ -1241,7 +1251,9 @@ def before_round(slug: str, rec: dict) -> dict:
     """A record as it stood before its round, for a test or a script that pins it to an older receipt. rec is a record
     file, or a row as the college load posts it, whose checks carry four fields of the block. What comes off is what the
     round's own committed receipt says it added: the outcomes, their source and their flag. A record that says anything
-    else about its outcomes comes back whole, and a change anywhere else stays on it, so the older pin fails on both."""
+    else about its outcomes comes back whole, and a change anywhere else stays on it, so the older pin fails on both. A list
+    completed since (--partial) comes off first, the same way, by that mode's receipt."""
+    rec = before_completion(slug, rec)
     h, out = receipt_blocks(slug).get(str(rec.get("control_number"))), copy.deepcopy(rec)
     at = out if "plo_handover" in out else out.get("checks") or {}
     said = at.pop("plo_handover", None)
@@ -1331,6 +1343,355 @@ def leads_text() -> str:
                  "rechecks_by_reason": dict(collections.Counter(r["reason"] for r in rows).most_common()), "rechecks": rows})
 
 
+# ── a list the record holds in part (--partial) ──────────────────────────────
+# The rounds add to a record that holds no outcome and leave every other record alone. A record that holds some of its
+# program's outcomes is read beside the printed set first, and kb/program_outcomes_partial.json holds the verdict: complete,
+# split, keep or differs (the file's own _readme says each). The printed set comes from the college's matcher, as in a round.
+PARTIAL = os.path.join(HERE, "program_outcomes_partial.json")
+PARTIAL_SESSION, PARTIAL_DAY, PARTIAL_BATCH = "S881", "2026-12-31", "plo_partial_"
+# The rules whose printed set is the program's own. A department's list, or a page that is another award's, completes nothing.
+COMPLETES = ("public_view_own_number", "public_view_title_and_award", "public_view_set_named_for_another", "own_page_own_number",
+             "own_page", "own_page_set_of_the_program")
+PARTIAL_LIVE = {            # the read-back after the apply, one SELECT for all six colleges
+    slug: {"rows": rows, "outcomes": outcomes, "read_at": "2027-01-01T01:08Z", "apply_run": 53066621165}
+    for slug, rows, outcomes in (("antelope_valley", 44, 194), ("city_of_san_francisco", 4, 17), ("contra_costa", 12, 62),
+                                 ("de_anza", 2, 10), ("foothill", 16, 61), ("glendale_community", 27, 99))}
+WHOLE = "the record already holds every outcome its program prints"
+HELD_AS_IT_IS = "held_as_it_is"         # the application of a row that takes a flag and keeps its list
+OUTCOMES_IN_ONE = {"outcomes_in_one_entry": 75}
+
+
+@functools.lru_cache(maxsize=None)
+def partial_pairs() -> dict[str, dict]:
+    return _json(PARTIAL)["pairs"]
+
+
+def partial_batch(slug: str) -> str:
+    return PARTIAL_BATCH + slug + "_" + PARTIAL_DAY.replace("-", "")
+
+
+def partial_receipt_path(slug: str) -> str:
+    return os.path.join(HERE, "receipts", "program_requirement_records_%s_plo_partial_s881.json" % slug)
+
+
+def partial_paths() -> dict[str, str]:
+    base = os.path.join(HERE, "migrations", "%s_s881_plo_partial" % PARTIAL_DAY)
+    return {"migration": base + ".sql", "rollback": base + "_rollback.sql"}
+
+
+def before_partial(rec: dict) -> dict:
+    """A record as it stood before this mode completed its list. Any other record comes back as it is."""
+    h = rec.get("plo_handover")
+    if not (isinstance(h, dict) and str(h.get("batch")).startswith(PARTIAL_BATCH)):
+        return rec
+    out = copy.deepcopy(rec)
+    out.pop("plo_handover")
+    out["record"]["program"]["outcomes"] = list(h["before"]["outcomes"])
+    return out
+
+
+def partial_records(slug: str) -> dict[str, dict]:
+    """The college's records as the mode finds them, and a stub for a live row with no committed record, which the table
+    says what it held: its outcomes go into the SQL and the receipt, and no record file."""
+    out = {str(r["control_number"]): r for r in (before_partial(_json(f)) for f in sorted(glob.glob(os.path.join(
+        COLLEGE_DIR, slug, "records", "*.json"))))}
+    for cn, row in partial_pairs()[slug].items():
+        if row.get("live_only") and cn not in out:
+            out[cn] = {"college": COLLEGES[slug]["college"], "control_number": cn, "title": row["title"], "award": row["award"],
+                       "live_only": True, "record": {"program": {"outcomes": list(row["live_only"]["outcomes"])}}}
+    return out
+
+
+def partial_match(slug: str, recs: dict[str, dict]) -> dict:
+    """The printed set of each record of the table, as a round would match it, so the table's records go in with no outcome.
+    A round read a college's page only for a record that held none; for the others the college's public view answers."""
+    bare = {cn: {**r, "record": {**r["record"], "program": {**r["record"]["program"], "outcomes": []}}}
+            if cn in partial_pairs()[slug] else r for cn, r in recs.items()}
+    got = COLLEGES[slug]["match"](bare)[0]
+    if os.path.isfile(os.path.join(PRINTED, slug + "_public_view.json")):
+        got.update(match_public_view(slug, {cn: bare[cn] for cn in partial_pairs()[slug] if cn in bare and cn not in got})[0])
+    return got
+
+
+def own_sets(slug: str, cn: str, rec: dict, row: dict, match: Match) -> tuple[Match, list[dict]]:
+    """The match with the sets the table takes, and the sets it leaves with what each would have added. A view that holds a
+    set named for another program completes nothing until the table says which sets are the program's own."""
+    rule, name, r, why = match
+    if rule not in COMPLETES:
+        raise SystemExit("%s %s: %s is not the program's own list, so it completes nothing" % (slug, cn, RULES[rule][3]))
+    if rule != "public_view_set_named_for_another" and not row.get("takes"):
+        return match, []
+    p = {x["key"]: x for x in printed(name)["programs"]}[r["key"]]
+    sets, takes = [s for s in program_sets(p) if s["outcomes"]], row.get("takes") or []
+    if not takes or set(takes) - {s["name"] for s in sets}:
+        raise SystemExit("%s %s: a set the view holds is named for another program (%s), and the table does not say which are "
+                         "this one's" % (slug, cn, ", ".join(s["name"] or "" for s in sets)))
+    mine = [s for s in sets if s["name"] in takes]
+    texts = [t for s in mine for t in s["outcomes"]]
+    has, left = {same_text(t) for t in texts}, []
+    for s in sets:
+        if s["name"] not in takes:
+            left.append({"set": s["name"], "why": row["leaves"][s["name"]],
+                         "outcomes": [t for t in s["outcomes"] if same_text(t) not in has]})
+    if all(set_is_the_programs(cn, rec, p["title"], s["name"]) for s in mine):
+        rule, why = "public_view_own_number", None
+    return (rule, name, {**r, "outcomes": texts, "sets": [s["name"] for s in mine]}, why), left
+
+
+def runs_together(entry: str, printed_texts: list[str]) -> list[int]:
+    """The printed outcomes an entry holds word for word, by number, when they and the word and are all it holds."""
+    rest, got = " %s " % same_text(entry), []
+    for n, t in sorted(enumerate((same_text(t) for t in printed_texts), 1), key=lambda x: -len(x[1])):
+        if t and " %s " % t in rest:
+            rest, got = rest.replace(" %s " % t, " | ", 1), got + [n]
+    return sorted(got) if len(got) > 1 and set(rest.split()) <= {"|", "and"} else []
+
+
+def beside_printed(was: list[str], printed_texts: list[str]) -> list[dict]:
+    """Every outcome the record held and what became of it: the same outcome in the printed set, a part of one (its text was
+    cut, in the middle of a word too), several of them run together, or not printed. Nothing the record held goes unnamed."""
+    texts, out = [same_text(t) for t in printed_texts], []
+    for t in was:
+        same, part = [n for n, p in enumerate(texts, 1) if p == same_text(t)], [
+            n for n, p in enumerate(texts, 1) if " %s " % same_text(t) in " %s " % p or p.startswith(same_text(t))]
+        together = runs_together(t, printed_texts)
+        out.append({"text": t, "is": "same" if same else "part_of" if part else "run_together" if together else "not_printed",
+                    **({"printed": same or part[:1] or together} if same or part or together else {})})
+    return out
+
+
+def partial_plan(slug: str) -> tuple[list[dict], list[dict]]:
+    """(one entry a live row to write, one a record whose list stands). A row that keeps its list and takes a flag is in both."""
+    recs = partial_records(slug)
+    got, load, stands = partial_match(slug, recs), [], []
+    for cn, row in sorted(partial_pairs()[slug].items()):
+        if cn not in recs:
+            raise SystemExit("%s %s: no record, and the table does not say what the live row held" % (slug, cn))
+        rec, was = recs[cn], held(recs[cn])
+        who = {"cn": cn, "title": rec.get("title"), "award": rec.get("award"), "live_only": bool(rec.get("live_only")), "was": was}
+        if row["verdict"] in ("keep", "differs"):
+            stands.append({**who, "verdict": row["verdict"], "why": row["why"], "flag": row.get("flag")})
+            if row.get("flag"):
+                load.append({**who, "verdict": "keep", "rule": None, "flag": row["flag"], "confidence": OUTCOMES_IN_ONE[row["flag"]],
+                             "application": HELD_AS_IT_IS, "why": row["why"], "after": []})
+            continue
+        if cn not in got:
+            raise SystemExit("%s %s: the table says %s and no printed set was found" % (slug, cn, row["verdict"]))
+        (rule, source, r, why), left = own_sets(slug, cn, rec, row, got[cn])
+        flag, confidence, application, _words = RULES[rule]
+        once = {}
+        for text in r["outcomes"]:
+            once.setdefault(same_text(text), text)
+        after = [{"seq": n, "text": t, "lines": proof(t, r["lines"])} for n, t in enumerate(once.values(), 1)]
+        bare = [a["text"][:120] for a in after if not a["lines"]]
+        if bare or not after:
+            raise SystemExit("%s %s: an outcome is not on its printed lines: %s" % (slug, cn, bare or r["key"]))
+        texts = [a["text"] for a in after]
+        if set(once) <= {same_text(t) for t in was}:
+            stands.append({**who, "verdict": "keep", "why": WHOLE, "flag": None})
+            continue
+        beside = beside_printed(was, texts)
+        if row["verdict"] == "split":
+            pieces = [n for b in beside for n in b.get("printed", [])]
+            if sorted(set(pieces)) != list(range(1, len(texts) + 1)) or any(b["is"] == "not_printed" for b in beside):
+                raise SystemExit("%s %s: the entry does not hold the printed outcomes word for word, so it stays as it is" % (slug, cn))
+        load.append({**who, "verdict": row["verdict"], "rule": rule, "flag": flag, "confidence": confidence, "application": application,
+                     "why": why, "note": row.get("note"), "file": source, "printed": r, "after": after, "beside": beside, "left": left})
+    return load, stands
+
+
+def partial_block(slug: str, x: dict) -> dict:
+    """The cohort key a completed record carries: a round's, with the list it held before and the one it holds now."""
+    out = {"session": PARTIAL_SESSION, "batch": partial_batch(slug), "flag": x["flag"], "confidence": x["confidence"],
+           "application": x["application"], "action": {"complete": "complete_partial_list", "split": "split_one_entry",
+                                                       "keep": "flag_only"}[x["verdict"]]}
+    if x["verdict"] == "keep":
+        return {**out, "why": x["why"]}
+    r, answered = x["printed"], partial_pairs()[slug][x["cn"]].get("notes_answered")
+    return {**out, "rule": x["rule"], **({"why": x["why"]} if x["why"] else {}),
+            "source": {"address": r["address"], "heading": r["heading"], "printed_title": r["title"], "printed_award": r["award"],
+                       "printed_control_number": r["control_number"], **({"printed_sets": r["sets"]} if r.get("sets") else {}),
+                       "filed_in": "kb/program_outcomes_printed/%s.json" % x["file"], "key": r["key"],
+                       "read_date": printed(x["file"]).get("read_date")},
+            "before": {"outcomes": x["was"]}, "after": x["after"],
+            "not_printed": [b["text"] for b in x["beside"] if b["is"] == "not_printed"],
+            **({"notes_answered": answered} if answered else {})}
+
+
+def partial_built(slug: str) -> tuple[list[dict], list[dict], dict[str, dict]]:
+    load, stands = partial_plan(slug)
+    recs, out = partial_records(slug), {}
+    for x in load:
+        if x["verdict"] != "keep" and not x["live_only"]:
+            rec = copy.deepcopy(recs[x["cn"]])
+            rec["record"]["program"]["outcomes"] = [a["text"] for a in x["after"]]
+            rec["plo_handover"] = partial_block(slug, x)
+            out[x["cn"]] = rec
+    return load, stands, out
+
+
+def after_list(x: dict) -> list[str]:
+    return x["was"] if x["verdict"] == "keep" else [a["text"] for a in x["after"]]
+
+
+def partial_select() -> str:
+    return ("select json_object_agg(college, json_build_object('rows', n, 'outcomes', k)) from (select college, count(*) as n, "
+            "sum(jsonb_array_length(record->'program'->'outcomes')) as k from public.program_requirement_records where "
+            "checks->'plo_handover'->>'batch' like '%s%%' group by college) t;" % PARTIAL_BATCH.replace("_", r"\_"))
+
+
+def partial_migration(built: dict) -> str:
+    took = {s: b[0] for s, b in built.items() if b[0]}
+    n = sum(len(v) for v in took.values())
+    lists = [x for v in took.values() for x in v if x["verdict"] != "keep"]
+    said = ["--   %s, batch %s: %d rows, %d outcomes held and %d after; receipt %s" % (
+        COLLEGES[s]["college"], partial_batch(s), len(v), sum(len(x["was"]) for x in v), sum(len(after_list(x)) for x in v),
+        os.path.relpath(partial_receipt_path(s), ROOT)) for s, v in took.items()]
+    vals = ["  (%s, %s, %s, %s, %s)" % (_q(COLLEGES[s]["college"]), _q(x["cn"]), _qj(x["was"]), _qj(after_list(x)),
+                                        _qj(checks_block(partial_block(s, x)))) for s, v in took.items() for x in v]
+    said, vals = "\n".join(said), ",\n".join(vals)
+    return f"""-- declared-rows: public.program_requirement_records {n}
+-- The learning outcomes the college prints, on {len(lists)} program records that hold some of them ({PARTIAL_SESSION}). Built by
+-- kb/_program_outcomes_add.py --partial from kb/program_outcomes_partial.json, where each record was read beside the
+-- printed set; --check fails when this file no longer matches. {n - len(lists)} more rows keep their list and take a flag.
+-- The guard: every one of the {n} rows still holds the list written here as before, and no plo_handover, or the statement
+-- raises and writes nothing. A second run therefore changes nothing.
+{said}
+-- Privacy (Rule 10 a3): what the colleges publish about their programs; no student or staff detail.
+-- ROLLBACK: {os.path.relpath(partial_paths()["rollback"], ROOT)}
+with v(college, control_number, before, after, handover) as (values
+{vals}),
+g as (select count(*) as n from v join public.program_requirement_records r
+        on r.college = v.college and r.control_number = v.control_number
+       where {HELD_SQL} = v.before and r.checks->'plo_handover' is null),
+u as (
+update public.program_requirement_records r
+   set record = jsonb_set(r.record, '{{program,outcomes}}', v.after),
+       checks = r.checks || jsonb_build_object('plo_handover', v.handover)
+  from v, g
+ where g.n = {n} and r.college = v.college and r.control_number = v.control_number
+   and {HELD_SQL} = v.before and r.checks->'plo_handover' is null
+returning r.college, r.control_number)
+select case when (select count(*) from u) = {n}
+            then (select json_object_agg(college, k) from (select college, count(*) as k from u group by college) t)
+            else ('s881 guard: ' || (select n from g) || ' of {n} rows hold the list read, '
+                  || (select count(*) from u) || ' written')::int::text::json end as returned;
+
+-- Read back: expect {"; ".join("%s %d rows, %d outcomes" % (COLLEGES[s]["college"], len(v), sum(len(after_list(x)) for x in v)) for s, v in took.items())}.
+--   {partial_select()}
+"""
+
+
+def partial_rollback(built: dict) -> str:
+    took = {s: b[0] for s, b in built.items() if b[0]}
+    out = [f"""-- declared-rows: public.program_requirement_records {sum(len(v) for v in took.values())}
+-- Rollback for {os.path.relpath(partial_paths()["migration"], ROOT)} ({PARTIAL_SESSION}), NOT applied. One statement a
+-- college, each found by its batch in checks->'plo_handover'->>'batch': the rows get the lists they held before and lose
+-- the key, only while their outcomes are still the ones the load left. A statement restores all its rows or raises. To
+-- take back one college alone, keep its statement and set the first line to its number of rows."""]
+    for s, v in took.items():
+        vals = ",\n".join("  (%s, %s, %s)" % (_q(x["cn"]), _qj(x["was"]), _qj(after_list(x))) for x in v)
+        out.append(f"""
+-- {COLLEGES[s]["college"]}: {len(v)} rows.
+with v(control_number, before, after) as (values
+{vals}),
+r as (
+update public.program_requirement_records t
+   set record = jsonb_set(t.record, '{{program,outcomes}}', v.before), checks = t.checks - 'plo_handover'
+  from v
+ where t.college = {_q(COLLEGES[s]["college"])} and t.control_number = v.control_number
+   and t.checks->'plo_handover'->>'batch' = {_q(partial_batch(s))} and t.record->'program'->'outcomes' = v.after
+returning t.control_number)
+select case when (select count(*) from r) = {len(v)}
+            then json_build_object('restored', (select json_agg(control_number order by control_number) from r))
+            else ('s881 rollback: ' || (select count(*) from r) || ' of {len(v)} restored')::int::text::json end as returned;""")
+    return "\n".join(out) + "\n"
+
+
+def partial_receipt(slug: str, load: list[dict], stands: list[dict]) -> dict:
+    p, lists = partial_paths(), [x for x in load if x["verdict"] != "keep"]
+    rows = [{"control_number": x["cn"], "title": x["title"], "award": x["award"], "verdict": x["verdict"],
+             **{k: v for k, v in checks_block(partial_block(slug, x)).items() if k != "batch"},
+             **({"rule": x["rule"]} if x["rule"] else {}), **({"why": x["why"]} if x["why"] else {}),
+             **({"note": x["note"]} if x.get("note") else {}), **({"record_file": None} if x["live_only"] else {}),
+             **({"printed": x["printed"]["key"], "address": x["printed"]["address"], "read_date": printed(x["file"]).get("read_date")}
+                if x["verdict"] != "keep" else {}),
+             "outcomes_before": x["was"], "outcomes_after": x["after"] if x["verdict"] != "keep" else x["was"],
+             **({"held": x["beside"], "not_printed": [b["text"] for b in x["beside"] if b["is"] == "not_printed"]}
+                if x["verdict"] != "keep" else {}), **({"sets_left_out": x["left"]} if x.get("left") else {})} for x in load]
+    before, after = sum(len(x["was"]) for x in load), sum(len(after_list(x)) for x in load)
+    batch = partial_batch(slug)
+    return {"session": PARTIAL_SESSION, "college": COLLEGES[slug]["college"], "table": "public.program_requirement_records",
+            "status": "nothing to write" if not load else "applied" if PARTIAL_LIVE else "handed over, not applied",
+            "verdicts": os.path.relpath(PARTIAL, ROOT), "migration": os.path.relpath(p["migration"], ROOT),
+            "rollback": os.path.relpath(p["rollback"], ROOT), "batch": batch,
+            "cohort_filter": "checks->'plo_handover'->>'batch' = '%s'" % batch,
+            "printed_sets": sorted({"kb/program_outcomes_printed/%s.json" % x["file"] for x in lists}),
+            "counts": {"pairs_read": len(partial_pairs()[slug]), "completed": sum(x["verdict"] == "complete" for x in load),
+                       "split": sum(x["verdict"] == "split" for x in load), "flag_only": len(load) - len(lists),
+                       "lists_that_stand": len(stands), "rows": len(load), "outcomes_before": before, "outcomes_after": after,
+                       "held_and_not_printed": sum(b["is"] == "not_printed" for x in lists for b in x["beside"])},
+            "stands": [{"control_number": x["cn"], "title": x["title"], "award": x["award"], "verdict": x["verdict"],
+                        "why": x["why"], "holds": len(x["was"])} for x in stands],
+            "rows": rows,
+            "undo": "Apply %s through kb/migrations/.apply: its %s statement gives the %d rows the lists they held before, each found "
+                    "by checks->'plo_handover'->>'batch' = '%s'." % (os.path.relpath(p["rollback"], ROOT), COLLEGES[slug]["college"],
+                                                                     len(load), batch)
+                    if load else "Nothing to undo: the batch %s holds no row." % batch,
+            "live_select": partial_select(), "live_select_expected": {"rows": len(load), "outcomes": after} if load else None,
+            "live_select_result": (PARTIAL_LIVE or {}).get(slug)}
+
+
+def before_completion(slug: str, rec: dict) -> dict:
+    """before_round for this mode: a record file, or a row as the college load posts it, with the list its own committed
+    receipt says it held. A record that says anything else about its outcomes comes back whole."""
+    at = rec if "plo_handover" in rec else rec.get("checks") or {}
+    said, path = at.get("plo_handover"), partial_receipt_path(slug)
+    if not (isinstance(said, dict) and str(said.get("batch")).startswith(PARTIAL_BATCH) and os.path.exists(path)):
+        return rec
+    doc = _json(path)
+    row = {r["control_number"]: r for r in doc["rows"]}.get(str(rec.get("control_number")))
+    if not row or checks_block(said) != {"batch": doc["batch"], **{k: row[k] for k in ("flag", "confidence", "application")}} or (
+            held(rec) != [a["text"] for a in row["outcomes_after"]]) or (
+            said.get("before", {"outcomes": row["outcomes_before"]}) != {"outcomes": row["outcomes_before"]}):
+        return rec
+    out = copy.deepcopy(rec)
+    (out if at is rec else out["checks"]).pop("plo_handover")
+    out["record"]["program"]["outcomes"] = list(row["outcomes_before"])
+    return out
+
+
+def partial_files() -> tuple[dict[str, str], list[dict]]:
+    built = {slug: partial_built(slug) for slug in partial_pairs()}
+    want, receipts = {}, []
+    for slug, (load, stands, recs) in built.items():
+        want.update({os.path.join(COLLEGE_DIR, slug, "records", cn + ".json"): dump(r) for cn, r in recs.items()})
+        receipts.append(partial_receipt(slug, load, stands))
+        want[partial_receipt_path(slug)] = dump(receipts[-1])
+    want[partial_paths()["migration"]], want[partial_paths()["rollback"]] = partial_migration(built), partial_rollback(built)
+    return want, receipts
+
+
+def partial_main(check: bool) -> int:
+    want, receipts = partial_files()
+    for rc in receipts:
+        c = rc["counts"]
+        print("%s, batch %s: %d pairs read; %d completed, %d split, %d flagged, %d lists stand; %d outcomes before, %d after; %d held "
+              "and not printed" % (rc["college"], rc["batch"], c["pairs_read"], c["completed"], c["split"], c["flag_only"],
+                                   c["lists_that_stand"], c["outcomes_before"], c["outcomes_after"], c["held_and_not_printed"]))
+    if check:
+        stale = [os.path.relpath(f, ROOT) for f, text in sorted(want.items())
+                 if not os.path.isfile(f) or open(f, encoding="utf-8").read() != text]
+        if stale:
+            print("STALE: %s; rerun kb/_program_outcomes_add.py --partial" % ", ".join(stale[:6]))
+        return 1 if stale else 0
+    for f, text in want.items():
+        with open(f, "w", encoding="utf-8") as fh:
+            fh.write(text)
+    print("partial lists: wrote %d files" % len(want))
+    return 0
+
+
 def files(rnd: int) -> tuple[dict[str, str], list[dict]]:
     """Every file of a round with its text, and the receipts."""
     built, want, receipts = {}, {}, []
@@ -1350,11 +1711,16 @@ def files(rnd: int) -> tuple[dict[str, str], list[dict]]:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--round", type=int, choices=sorted(ROUNDS), help="one round; with --check, all of them when left out")
-    ap.add_argument("--check", action="store_true")
+    ap.add_argument("--partial", action="store_true", help="complete the lists kb/program_outcomes_partial.json names")
+    ap.add_argument("--check", action="store_true", help="fail when a file no longer matches; without --round, the partial lists too")
     a = ap.parse_args(argv)
+    if a.round and a.partial:
+        ap.error("--round and --partial are two builds; name one")
+    if a.partial:
+        return partial_main(a.check)
     if not a.round and not a.check:
-        ap.error("--round names the round to build")
-    bad = 0
+        ap.error("--round names the round to build, --partial the lists to complete")
+    bad = 0 if a.round else partial_main(True)
     for rnd in [a.round] if a.round else sorted(ROUNDS):
         want, receipts = files(rnd)
         for rc in receipts:

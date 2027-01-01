@@ -130,7 +130,8 @@
    },
    "electives_fill_degree": false,
    "outcomes": [
-    "demonstrate the ability to use methods and/or procedures to solve accounting problems."
+    "Students will be able to explain accounting terminology, concepts, principles, and frameworks.",
+    "Students will be able to perform accounting-related calculations and demonstrate the ability to use methods and/or procedures to solve accounting problems."
    ],
    "careers": [
     "accountants",
@@ -228,5 +229,53 @@
    "Certificate total of 25 units is printed as 'Units: 25' and 'Total Units 25'."
   ]
  },
- "extracted_run": "39726637264"
+ "extracted_run": "39726637264",
+ "plo_handover": {
+  "session": "S881",
+  "batch": "plo_partial_foothill_20261231",
+  "flag": "outcomes_shared_by_the_programs_options",
+  "confidence": 75,
+  "application": "own_page",
+  "action": "complete_partial_list",
+  "rule": "own_page_set_of_the_program",
+  "why": "the page prints one set above its awards (Associate in Arts Degree; Certificate of Achievement), and this is one of them",
+  "source": {
+   "address": "https://catalog.foothill.edu/degrees-certificates/accounting/",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "Accounting",
+   "printed_award": "AA = Associate in Arts Degree; CA = Certificate of Achievement",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/foothill.json",
+   "key": "accounting",
+   "read_date": "2026-12-27"
+  },
+  "before": {
+   "outcomes": [
+    "demonstrate the ability to use methods and/or procedures to solve accounting problems."
+   ]
+  },
+  "after": [
+   {
+    "seq": 1,
+    "text": "Students will be able to explain accounting terminology, concepts, principles, and frameworks.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students will be able to perform accounting-related calculations and demonstrate the ability to use methods and/or procedures to solve accounting problems.",
+    "lines": [
+     3
+    ]
+   }
+  ],
+  "not_printed": [],
+  "notes_answered": {
+   "The text begins mid-way through a program learning outcomes list that appears to be shared by all accounting awards on the page;": "",
+   "only the last outcome is visible and earlier outcomes are cut off.": "",
+   "It was recorded as the shared program outcome;": "",
+   "reviewer should check the full list.": ""
+  }
+ }
 }

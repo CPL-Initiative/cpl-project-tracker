@@ -125,7 +125,9 @@
    },
    "electives_fill_degree": false,
    "outcomes": [
-    "Write an APA style research paper that reviews, synthesizes, and critiques psychological findings."
+    "Write an APA style research paper that reviews, synthesizes, and critiques psychological findings.",
+    "Critically evaluate the design, methodology, findings, and generalizability of research reports.",
+    "Evaluate the major theoretical perspectives, history, and research methodology commonly used in the field of psychology"
    ],
    "careers": []
   },
@@ -306,5 +308,60 @@
    "Recommended Pathway (term-by-term plan with GE and general electives) not recorded as blocks."
   ]
  },
- "extracted_run": "38979725726"
+ "extracted_run": "38979725726",
+ "plo_handover": {
+  "session": "S881",
+  "batch": "plo_partial_antelope_valley_20261231",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "complete_partial_list",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://avc.elumenapp.com/public/?orgEntityId=39",
+   "heading": "Learning Outcomes",
+   "printed_title": "Psychology AA-T",
+   "printed_award": "Associate of Arts (A.A.) degree",
+   "printed_control_number": "32805",
+   "printed_sets": [
+    "Psychology AA-T"
+   ],
+   "filed_in": "kb/program_outcomes_printed/antelope_valley_public_view.json",
+   "key": "777fba7c-ed88-11f0-a9ac-af8a3877f2ce",
+   "read_date": "2026-12-27"
+  },
+  "before": {
+   "outcomes": [
+    "Write an APA style research paper that reviews, synthesizes, and critiques psychological findings."
+   ]
+  },
+  "after": [
+   {
+    "seq": 1,
+    "text": "Write an APA style research paper that reviews, synthesizes, and critiques psychological findings.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Critically evaluate the design, methodology, findings, and generalizability of research reports.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Evaluate the major theoretical perspectives, history, and research methodology commonly used in the field of psychology",
+    "lines": [
+     4
+    ]
+   }
+  ],
+  "not_printed": [],
+  "notes_answered": {
+   "Program Outcomes list is cut off: outcome 2 is truncated ('Critically evaluate the design, methodology, findi...') and was not recorded;": "",
+   "further outcomes may be missing.": ""
+  }
+ }
 }

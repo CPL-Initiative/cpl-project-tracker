@@ -1,0 +1,1041 @@
+{
+ "session": "S881",
+ "college": "Foothill College",
+ "table": "public.program_requirement_records",
+ "status": "applied",
+ "verdicts": "kb/program_outcomes_partial.json",
+ "migration": "kb/migrations/2026-12-31_s881_plo_partial.sql",
+ "rollback": "kb/migrations/2026-12-31_s881_plo_partial_rollback.sql",
+ "batch": "plo_partial_foothill_20261231",
+ "cohort_filter": "checks->'plo_handover'->>'batch' = 'plo_partial_foothill_20261231'",
+ "printed_sets": [
+  "kb/program_outcomes_printed/foothill.json"
+ ],
+ "counts": {
+  "pairs_read": 16,
+  "completed": 16,
+  "split": 0,
+  "flag_only": 0,
+  "lists_that_stand": 0,
+  "rows": 16,
+  "outcomes_before": 31,
+  "outcomes_after": 61,
+  "held_and_not_printed": 5
+ },
+ "stands": [],
+ "rows": [
+  {
+   "control_number": "06016",
+   "title": "Business Administration",
+   "award": "A.A. Degree",
+   "verdict": "complete",
+   "flag": "outcomes_shared_by_the_programs_options",
+   "confidence": 75,
+   "application": "own_page",
+   "rule": "own_page_set_of_the_program",
+   "why": "the page prints one set above its awards (Associate in Arts Degree; Certificate of Achievement), and this is one of them",
+   "printed": "business-administration",
+   "address": "https://catalog.foothill.edu/degrees-certificates/business-administration/",
+   "read_date": "2026-12-27",
+   "outcomes_before": [
+    "Students will demonstrate appropriate use of analytical frameworks, methods, and skills in response to business questions, cases, and projects."
+   ],
+   "outcomes_after": [
+    {
+     "seq": 1,
+     "text": "Students will demonstrate appropriate use of business terms and concepts across a standard breadth of business functions (R&D, Mfg, Sales, Mktg, Ops, IT, Acctg, Finance, etc.).",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students will demonstrate appropriate use of analytical frameworks, methods, and skills in response to business questions, cases, and projects.",
+     "lines": [
+      3
+     ]
+    }
+   ],
+   "held": [
+    {
+     "text": "Students will demonstrate appropriate use of analytical frameworks, methods, and skills in response to business questions, cases, and projects.",
+     "is": "same",
+     "printed": [
+      2
+     ]
+    }
+   ],
+   "not_printed": []
+  },
+  {
+   "control_number": "11058",
+   "title": "Music Technology",
+   "award": "A.A. Degree",
+   "verdict": "complete",
+   "flag": "outcomes_shared_by_the_programs_options",
+   "confidence": 75,
+   "application": "own_page",
+   "rule": "own_page_set_of_the_program",
+   "why": "the page prints one set above its awards (Associate in Arts Degree; Certificate of Achievement; Certificate of Proficiency [Non-Transcriptable]), and this is one of them",
+   "printed": "music-technology",
+   "address": "https://catalog.foothill.edu/degrees-certificates/music-technology/",
+   "read_date": "2026-12-27",
+   "outcomes_before": [
+    "Evaluate merits of professional media productions with an understanding of technical and aesthetic considerations appropriate for various genres.",
+    "Distinguish between related career paths associated with the discipline of Music Technology, including digital media content creation, technical support, marketing, entrepreneurship, and business administrative positions."
+   ],
+   "outcomes_after": [
+    {
+     "seq": 1,
+     "text": "Demonstrate proficiency with various aspects of digital media content creation, including the use of hardware, software, digital asset management practices, and other areas identified by the program's Board of Advisors.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Apply concepts from audio engineering, acoustics, sound synthesis, music theory, computer literacy, and team collaboration in practical situations to optimize digital media production workflows.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Demonstrate proficiency with audio-video equipment, including live content acquisition, microphones, video cameras, sound reinforcement, post-production editing, mixing, mastering, metering, and system troubleshooting.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Evaluate merits of professional media productions with an understanding of technical and aesthetic considerations appropriate for various genres.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Distinguish between related career paths associated with the discipline of Music Technology, including digital media content creation, technical support, marketing, entrepreneurship, and business administrative positions.",
+     "lines": [
+      7
+     ]
+    }
+   ],
+   "held": [
+    {
+     "text": "Evaluate merits of professional media productions with an understanding of technical and aesthetic considerations appropriate for various genres.",
+     "is": "same",
+     "printed": [
+      4
+     ]
+    },
+    {
+     "text": "Distinguish between related career paths associated with the discipline of Music Technology, including digital media content creation, technical support, marketing, entrepreneurship, and business administrative positions.",
+     "is": "same",
+     "printed": [
+      5
+     ]
+    }
+   ],
+   "not_printed": []
+  },
+  {
+   "control_number": "19477",
+   "title": "Accounting",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "verdict": "complete",
+   "flag": "outcomes_shared_by_the_programs_options",
+   "confidence": 75,
+   "application": "own_page",
+   "rule": "own_page_set_of_the_program",
+   "why": "the page prints one set above its awards (Associate in Arts Degree; Certificate of Achievement), and this is one of them",
+   "printed": "accounting",
+   "address": "https://catalog.foothill.edu/degrees-certificates/accounting/",
+   "read_date": "2026-12-27",
+   "outcomes_before": [
+    "demonstrate the ability to use methods and/or procedures to solve accounting problems."
+   ],
+   "outcomes_after": [
+    {
+     "seq": 1,
+     "text": "Students will be able to explain accounting terminology, concepts, principles, and frameworks.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students will be able to perform accounting-related calculations and demonstrate the ability to use methods and/or procedures to solve accounting problems.",
+     "lines": [
+      3
+     ]
+    }
+   ],
+   "held": [
+    {
+     "text": "demonstrate the ability to use methods and/or procedures to solve accounting problems.",
+     "is": "part_of",
+     "printed": [
+      2
+     ]
+    }
+   ],
+   "not_printed": []
+  },
+  {
+   "control_number": "20087",
+   "title": "Music Technology",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "verdict": "complete",
+   "flag": "outcomes_shared_by_the_programs_options",
+   "confidence": 75,
+   "application": "own_page",
+   "rule": "own_page_set_of_the_program",
+   "why": "the page prints one set above its awards (Associate in Arts Degree; Certificate of Achievement; Certificate of Proficiency [Non-Transcriptable]), and this is one of them",
+   "printed": "music-technology",
+   "address": "https://catalog.foothill.edu/degrees-certificates/music-technology/",
+   "read_date": "2026-12-27",
+   "outcomes_before": [
+    "Demonstrate proficiency with audio-video equipment, including live content acquisition, microphones, video cameras, sound reinforcement, post-production editing, mixing, mastering, metering, and system troubleshooting.",
+    "Evaluate merits of professional media productions with an understanding of technical and aesthetic considerations appropriate for various genres.",
+    "Distinguish between related career paths associated with the discipline of Music Technology, including digital media content creation, technical support, marketing, entrepreneurship, and business administrative positions."
+   ],
+   "outcomes_after": [
+    {
+     "seq": 1,
+     "text": "Demonstrate proficiency with various aspects of digital media content creation, including the use of hardware, software, digital asset management practices, and other areas identified by the program's Board of Advisors.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Apply concepts from audio engineering, acoustics, sound synthesis, music theory, computer literacy, and team collaboration in practical situations to optimize digital media production workflows.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Demonstrate proficiency with audio-video equipment, including live content acquisition, microphones, video cameras, sound reinforcement, post-production editing, mixing, mastering, metering, and system troubleshooting.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Evaluate merits of professional media productions with an understanding of technical and aesthetic considerations appropriate for various genres.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Distinguish between related career paths associated with the discipline of Music Technology, including digital media content creation, technical support, marketing, entrepreneurship, and business administrative positions.",
+     "lines": [
+      7
+     ]
+    }
+   ],
+   "held": [
+    {
+     "text": "Demonstrate proficiency with audio-video equipment, including live content acquisition, microphones, video cameras, sound reinforcement, post-production editing, mixing, mastering, metering, and system troubleshooting.",
+     "is": "same",
+     "printed": [
+      3
+     ]
+    },
+    {
+     "text": "Evaluate merits of professional media productions with an understanding of technical and aesthetic considerations appropriate for various genres.",
+     "is": "same",
+     "printed": [
+      4
+     ]
+    },
+    {
+     "text": "Distinguish between related career paths associated with the discipline of Music Technology, including digital media content creation, technical support, marketing, entrepreneurship, and business administrative positions.",
+     "is": "same",
+     "printed": [
+      5
+     ]
+    }
+   ],
+   "not_printed": []
+  },
+  {
+   "control_number": "36426",
+   "title": "Game Audio II",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "verdict": "complete",
+   "flag": "outcomes_shared_by_the_programs_options",
+   "confidence": 75,
+   "application": "own_page",
+   "rule": "own_page_set_of_the_program",
+   "why": "the page prints one set above its awards (Associate in Arts Degree; Certificate of Achievement; Certificate of Proficiency [Non-Transcriptable]), and this is one of them",
+   "printed": "music-technology",
+   "address": "https://catalog.foothill.edu/degrees-certificates/music-technology/",
+   "read_date": "2026-12-27",
+   "outcomes_before": [
+    "Evaluate merits of professional media productions with an understanding of technical and aesthetic considerations appropriate for various genres.",
+    "Distinguish between related career paths associated with the discipline of Music Technology, including digital media content creation, technical support, marketing, entrepreneurship, and business administrative positions."
+   ],
+   "outcomes_after": [
+    {
+     "seq": 1,
+     "text": "Demonstrate proficiency with various aspects of digital media content creation, including the use of hardware, software, digital asset management practices, and other areas identified by the program's Board of Advisors.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Apply concepts from audio engineering, acoustics, sound synthesis, music theory, computer literacy, and team collaboration in practical situations to optimize digital media production workflows.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Demonstrate proficiency with audio-video equipment, including live content acquisition, microphones, video cameras, sound reinforcement, post-production editing, mixing, mastering, metering, and system troubleshooting.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Evaluate merits of professional media productions with an understanding of technical and aesthetic considerations appropriate for various genres.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Distinguish between related career paths associated with the discipline of Music Technology, including digital media content creation, technical support, marketing, entrepreneurship, and business administrative positions.",
+     "lines": [
+      7
+     ]
+    }
+   ],
+   "held": [
+    {
+     "text": "Evaluate merits of professional media productions with an understanding of technical and aesthetic considerations appropriate for various genres.",
+     "is": "same",
+     "printed": [
+      4
+     ]
+    },
+    {
+     "text": "Distinguish between related career paths associated with the discipline of Music Technology, including digital media content creation, technical support, marketing, entrepreneurship, and business administrative positions.",
+     "is": "same",
+     "printed": [
+      5
+     ]
+    }
+   ],
+   "not_printed": []
+  },
+  {
+   "control_number": "37177",
+   "title": "Makerspace Coordinator",
+   "award": "Certificate of Achievement: 12 to fewer than 18 semester(or 18 to fewer than 27 ",
+   "verdict": "complete",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "application": "own_page",
+   "rule": "own_page",
+   "note": "the record held five outcomes of STEAM Instructional Leadership (40841), a certificate on the same page",
+   "printed": "learning-in-new-media-classrooms: Makerspace Coordinator",
+   "address": "https://catalog.foothill.edu/degrees-certificates/learning-in-new-media-classrooms/",
+   "read_date": "2026-12-27",
+   "outcomes_before": [
+    "Students will be able to facilitate professional development for their peers/staff to incorporate STEAM into all subject areas.",
+    "Students will be able to influence curriculum decisions around STEAM based on best practices and high content knowledge.",
+    "Students will be able to facilitate interactions and collaboration to build a community that fosters active learning.",
+    "Students will be able to identify technology that will facilitate the learning of STEAM in engaging and meaningful ways.",
+    "Students will be able to curate and create STEAM instructional materials, tools, strategies, and resources to engage all learners and ensure achievement of academic goals."
+   ],
+   "outcomes_after": [
+    {
+     "seq": 1,
+     "text": "Students will be able to demonstrate appropriate critical thinking and problem-solving skills, creative skills, and collaborative and teamwork skills to provide assistance in a maker or fabrication environment.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students will be able to teach, model, and encourage maker mindsets and skills.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Students will be able to apply a design thinking process to develop innovative solutions to problems.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Students will be able to use both high and low tech tools in an iterative process to develop prototypes.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Students will be able to design and produce products using industry standard maker software and equipment.",
+     "lines": [
+      7
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Students will be able to organize and manage a makerspace/maker projects with attention to safe and responsible practices.",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 7,
+     "text": "Students will be able to curate and create instructional materials, tools, strategies, and resources that promote maker mindsets and skills.",
+     "lines": [
+      9
+     ]
+    }
+   ],
+   "held": [
+    {
+     "text": "Students will be able to facilitate professional development for their peers/staff to incorporate STEAM into all subject areas.",
+     "is": "not_printed"
+    },
+    {
+     "text": "Students will be able to influence curriculum decisions around STEAM based on best practices and high content knowledge.",
+     "is": "not_printed"
+    },
+    {
+     "text": "Students will be able to facilitate interactions and collaboration to build a community that fosters active learning.",
+     "is": "not_printed"
+    },
+    {
+     "text": "Students will be able to identify technology that will facilitate the learning of STEAM in engaging and meaningful ways.",
+     "is": "not_printed"
+    },
+    {
+     "text": "Students will be able to curate and create STEAM instructional materials, tools, strategies, and resources to engage all learners and ensure achievement of academic goals.",
+     "is": "not_printed"
+    }
+   ],
+   "not_printed": [
+    "Students will be able to facilitate professional development for their peers/staff to incorporate STEAM into all subject areas.",
+    "Students will be able to influence curriculum decisions around STEAM based on best practices and high content knowledge.",
+    "Students will be able to facilitate interactions and collaboration to build a community that fosters active learning.",
+    "Students will be able to identify technology that will facilitate the learning of STEAM in engaging and meaningful ways.",
+    "Students will be able to curate and create STEAM instructional materials, tools, strategies, and resources to engage all learners and ensure achievement of academic goals."
+   ]
+  },
+  {
+   "control_number": "40360",
+   "title": "Audio Post Production",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "verdict": "complete",
+   "flag": "outcomes_shared_by_the_programs_options",
+   "confidence": 75,
+   "application": "own_page",
+   "rule": "own_page_set_of_the_program",
+   "why": "the page prints one set above its awards (Associate in Arts Degree; Certificate of Achievement; Certificate of Proficiency [Non-Transcriptable]), and this is one of them",
+   "printed": "music-technology",
+   "address": "https://catalog.foothill.edu/degrees-certificates/music-technology/",
+   "read_date": "2026-12-27",
+   "outcomes_before": [
+    "Evaluate merits of professional media productions with an understanding of technical and aesthetic considerations appropriate for various genres.",
+    "Distinguish between related career paths associated with the discipline of Music Technology, including digital media content creation, technical support, marketing, entrepreneurship, and business administrative positions."
+   ],
+   "outcomes_after": [
+    {
+     "seq": 1,
+     "text": "Demonstrate proficiency with various aspects of digital media content creation, including the use of hardware, software, digital asset management practices, and other areas identified by the program's Board of Advisors.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Apply concepts from audio engineering, acoustics, sound synthesis, music theory, computer literacy, and team collaboration in practical situations to optimize digital media production workflows.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Demonstrate proficiency with audio-video equipment, including live content acquisition, microphones, video cameras, sound reinforcement, post-production editing, mixing, mastering, metering, and system troubleshooting.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Evaluate merits of professional media productions with an understanding of technical and aesthetic considerations appropriate for various genres.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Distinguish between related career paths associated with the discipline of Music Technology, including digital media content creation, technical support, marketing, entrepreneurship, and business administrative positions.",
+     "lines": [
+      7
+     ]
+    }
+   ],
+   "held": [
+    {
+     "text": "Evaluate merits of professional media productions with an understanding of technical and aesthetic considerations appropriate for various genres.",
+     "is": "same",
+     "printed": [
+      4
+     ]
+    },
+    {
+     "text": "Distinguish between related career paths associated with the discipline of Music Technology, including digital media content creation, technical support, marketing, entrepreneurship, and business administrative positions.",
+     "is": "same",
+     "printed": [
+      5
+     ]
+    }
+   ],
+   "not_printed": []
+  },
+  {
+   "control_number": "40363",
+   "title": "Electronic Music",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "verdict": "complete",
+   "flag": "outcomes_shared_by_the_programs_options",
+   "confidence": 75,
+   "application": "own_page",
+   "rule": "own_page_set_of_the_program",
+   "why": "the page prints one set above its awards (Associate in Arts Degree; Certificate of Achievement; Certificate of Proficiency [Non-Transcriptable]), and this is one of them",
+   "printed": "music-technology",
+   "address": "https://catalog.foothill.edu/degrees-certificates/music-technology/",
+   "read_date": "2026-12-27",
+   "outcomes_before": [
+    "Demonstrate proficiency with audio-video equipment, including live content acquisition, microphones, video cameras, sound reinforcement, post-production editing, mixing, mastering, metering, and system troubleshooting.",
+    "Evaluate merits of professional media productions with an understanding of technical and aesthetic considerations appropriate for various genres.",
+    "Distinguish between related career paths associated with the discipline of Music Technology, including digital media content creation, technical support, marketing, entrepreneurship, and business administrative positions."
+   ],
+   "outcomes_after": [
+    {
+     "seq": 1,
+     "text": "Demonstrate proficiency with various aspects of digital media content creation, including the use of hardware, software, digital asset management practices, and other areas identified by the program's Board of Advisors.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Apply concepts from audio engineering, acoustics, sound synthesis, music theory, computer literacy, and team collaboration in practical situations to optimize digital media production workflows.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Demonstrate proficiency with audio-video equipment, including live content acquisition, microphones, video cameras, sound reinforcement, post-production editing, mixing, mastering, metering, and system troubleshooting.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Evaluate merits of professional media productions with an understanding of technical and aesthetic considerations appropriate for various genres.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Distinguish between related career paths associated with the discipline of Music Technology, including digital media content creation, technical support, marketing, entrepreneurship, and business administrative positions.",
+     "lines": [
+      7
+     ]
+    }
+   ],
+   "held": [
+    {
+     "text": "Demonstrate proficiency with audio-video equipment, including live content acquisition, microphones, video cameras, sound reinforcement, post-production editing, mixing, mastering, metering, and system troubleshooting.",
+     "is": "same",
+     "printed": [
+      3
+     ]
+    },
+    {
+     "text": "Evaluate merits of professional media productions with an understanding of technical and aesthetic considerations appropriate for various genres.",
+     "is": "same",
+     "printed": [
+      4
+     ]
+    },
+    {
+     "text": "Distinguish between related career paths associated with the discipline of Music Technology, including digital media content creation, technical support, marketing, entrepreneurship, and business administrative positions.",
+     "is": "same",
+     "printed": [
+      5
+     ]
+    }
+   ],
+   "not_printed": []
+  },
+  {
+   "control_number": "40369",
+   "title": "Game Audio I",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "verdict": "complete",
+   "flag": "outcomes_shared_by_the_programs_options",
+   "confidence": 75,
+   "application": "own_page",
+   "rule": "own_page_set_of_the_program",
+   "why": "the page prints one set above its awards (Associate in Arts Degree; Certificate of Achievement; Certificate of Proficiency [Non-Transcriptable]), and this is one of them",
+   "printed": "music-technology",
+   "address": "https://catalog.foothill.edu/degrees-certificates/music-technology/",
+   "read_date": "2026-12-27",
+   "outcomes_before": [
+    "Evaluate merits of professional media productions with an understanding of technical and aesthetic considerations appropriate for various genres.",
+    "Distinguish between related career paths associated with the discipline of Music Technology, including digital media content creation, technical support, marketing, entrepreneurship, and business administrative positions."
+   ],
+   "outcomes_after": [
+    {
+     "seq": 1,
+     "text": "Demonstrate proficiency with various aspects of digital media content creation, including the use of hardware, software, digital asset management practices, and other areas identified by the program's Board of Advisors.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Apply concepts from audio engineering, acoustics, sound synthesis, music theory, computer literacy, and team collaboration in practical situations to optimize digital media production workflows.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Demonstrate proficiency with audio-video equipment, including live content acquisition, microphones, video cameras, sound reinforcement, post-production editing, mixing, mastering, metering, and system troubleshooting.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Evaluate merits of professional media productions with an understanding of technical and aesthetic considerations appropriate for various genres.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Distinguish between related career paths associated with the discipline of Music Technology, including digital media content creation, technical support, marketing, entrepreneurship, and business administrative positions.",
+     "lines": [
+      7
+     ]
+    }
+   ],
+   "held": [
+    {
+     "text": "Evaluate merits of professional media productions with an understanding of technical and aesthetic considerations appropriate for various genres.",
+     "is": "same",
+     "printed": [
+      4
+     ]
+    },
+    {
+     "text": "Distinguish between related career paths associated with the discipline of Music Technology, including digital media content creation, technical support, marketing, entrepreneurship, and business administrative positions.",
+     "is": "same",
+     "printed": [
+      5
+     ]
+    }
+   ],
+   "not_printed": []
+  },
+  {
+   "control_number": "40841",
+   "title": "STEAM Instructional Leadership",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "verdict": "complete",
+   "flag": "outcomes_from_the_catalog_page",
+   "confidence": 90,
+   "application": "own_page",
+   "rule": "own_page",
+   "printed": "learning-in-new-media-classrooms: STEAM Instructional Leadership",
+   "address": "https://catalog.foothill.edu/degrees-certificates/learning-in-new-media-classrooms/",
+   "read_date": "2026-12-27",
+   "outcomes_before": [
+    "Students will be able to influence curriculum decisions around STEAM based on best practices and high content knowledge.",
+    "Students will be able to facilitate interactions and collaboration to build a community that fosters active learning.",
+    "Students will be able to identify technology that will facilitate the learning of STEAM in engaging and meaningful ways.",
+    "Students will be able to curate and create STEAM instructional materials, tools, strategies, and resources to engage all learners and ensure achievement of academic goals."
+   ],
+   "outcomes_after": [
+    {
+     "seq": 1,
+     "text": "Students will be able to integrate multiple STEAM disciplines into their curriculum.",
+     "lines": [
+      3
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students will be able to teach STEAM using culturally responsive practices that will support a diverse body of teachers and students.",
+     "lines": [
+      4
+     ]
+    },
+    {
+     "seq": 3,
+     "text": "Students will be able to identify emerging STEAM fields that will influence instruction and workforce development.",
+     "lines": [
+      5
+     ]
+    },
+    {
+     "seq": 4,
+     "text": "Students will be able to facilitate professional development for their peers/staff to incorporate STEAM into all subject areas.",
+     "lines": [
+      6
+     ]
+    },
+    {
+     "seq": 5,
+     "text": "Students will be able to influence curriculum decisions around STEAM based on best practices and high content knowledge.",
+     "lines": [
+      7
+     ]
+    },
+    {
+     "seq": 6,
+     "text": "Students will be able to facilitate interactions and collaboration to build a community that fosters active learning.",
+     "lines": [
+      8
+     ]
+    },
+    {
+     "seq": 7,
+     "text": "Students will be able to identify technology that will facilitate the learning of STEAM in engaging and meaningful ways.",
+     "lines": [
+      9
+     ]
+    },
+    {
+     "seq": 8,
+     "text": "Students will be able to curate and create STEAM instructional materials, tools, strategies, and resources to engage all learners and ensure achievement of academic goals.",
+     "lines": [
+      10
+     ]
+    }
+   ],
+   "held": [
+    {
+     "text": "Students will be able to influence curriculum decisions around STEAM based on best practices and high content knowledge.",
+     "is": "same",
+     "printed": [
+      5
+     ]
+    },
+    {
+     "text": "Students will be able to facilitate interactions and collaboration to build a community that fosters active learning.",
+     "is": "same",
+     "printed": [
+      6
+     ]
+    },
+    {
+     "text": "Students will be able to identify technology that will facilitate the learning of STEAM in engaging and meaningful ways.",
+     "is": "same",
+     "printed": [
+      7
+     ]
+    },
+    {
+     "text": "Students will be able to curate and create STEAM instructional materials, tools, strategies, and resources to engage all learners and ensure achievement of academic goals.",
+     "is": "same",
+     "printed": [
+      8
+     ]
+    }
+   ],
+   "not_printed": []
+  },
+  {
+   "control_number": "42517",
+   "title": "Financial Accounting",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "verdict": "complete",
+   "flag": "outcomes_shared_by_the_programs_options",
+   "confidence": 75,
+   "application": "own_page",
+   "rule": "own_page_set_of_the_program",
+   "why": "the page prints one set above its awards (Associate in Arts Degree; Certificate of Achievement), and this is one of them",
+   "printed": "accounting",
+   "address": "https://catalog.foothill.edu/degrees-certificates/accounting/",
+   "read_date": "2026-12-27",
+   "outcomes_before": [
+    "demonstrate the ability to use methods and/or procedures to solve accounting problems."
+   ],
+   "outcomes_after": [
+    {
+     "seq": 1,
+     "text": "Students will be able to explain accounting terminology, concepts, principles, and frameworks.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students will be able to perform accounting-related calculations and demonstrate the ability to use methods and/or procedures to solve accounting problems.",
+     "lines": [
+      3
+     ]
+    }
+   ],
+   "held": [
+    {
+     "text": "demonstrate the ability to use methods and/or procedures to solve accounting problems.",
+     "is": "part_of",
+     "printed": [
+      2
+     ]
+    }
+   ],
+   "not_printed": []
+  },
+  {
+   "control_number": "42519",
+   "title": "CPA Exam Preparation - Business Environment and Concepts",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "verdict": "complete",
+   "flag": "outcomes_shared_by_the_programs_options",
+   "confidence": 75,
+   "application": "own_page",
+   "rule": "own_page_set_of_the_program",
+   "why": "the page prints one set above its awards (Associate in Arts Degree; Certificate of Achievement), and this is one of them",
+   "printed": "accounting",
+   "address": "https://catalog.foothill.edu/degrees-certificates/accounting/",
+   "read_date": "2026-12-27",
+   "outcomes_before": [
+    "demonstrate the ability to use methods and/or procedures to solve accounting problems."
+   ],
+   "outcomes_after": [
+    {
+     "seq": 1,
+     "text": "Students will be able to explain accounting terminology, concepts, principles, and frameworks.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students will be able to perform accounting-related calculations and demonstrate the ability to use methods and/or procedures to solve accounting problems.",
+     "lines": [
+      3
+     ]
+    }
+   ],
+   "held": [
+    {
+     "text": "demonstrate the ability to use methods and/or procedures to solve accounting problems.",
+     "is": "part_of",
+     "printed": [
+      2
+     ]
+    }
+   ],
+   "not_printed": []
+  },
+  {
+   "control_number": "42521",
+   "title": "Bookkeeping",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "verdict": "complete",
+   "flag": "outcomes_shared_by_the_programs_options",
+   "confidence": 75,
+   "application": "own_page",
+   "rule": "own_page_set_of_the_program",
+   "why": "the page prints one set above its awards (Associate in Arts Degree; Certificate of Achievement), and this is one of them",
+   "printed": "accounting",
+   "address": "https://catalog.foothill.edu/degrees-certificates/accounting/",
+   "read_date": "2026-12-27",
+   "outcomes_before": [
+    "demonstrate the ability to use methods and/or procedures to solve accounting problems."
+   ],
+   "outcomes_after": [
+    {
+     "seq": 1,
+     "text": "Students will be able to explain accounting terminology, concepts, principles, and frameworks.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students will be able to perform accounting-related calculations and demonstrate the ability to use methods and/or procedures to solve accounting problems.",
+     "lines": [
+      3
+     ]
+    }
+   ],
+   "held": [
+    {
+     "text": "demonstrate the ability to use methods and/or procedures to solve accounting problems.",
+     "is": "part_of",
+     "printed": [
+      2
+     ]
+    }
+   ],
+   "not_printed": []
+  },
+  {
+   "control_number": "42901",
+   "title": "Tax Specialist",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "verdict": "complete",
+   "flag": "outcomes_shared_by_the_programs_options",
+   "confidence": 75,
+   "application": "own_page",
+   "rule": "own_page_set_of_the_program",
+   "why": "the page prints one set above its awards (Associate in Arts Degree; Certificate of Achievement), and this is one of them",
+   "printed": "accounting",
+   "address": "https://catalog.foothill.edu/degrees-certificates/accounting/",
+   "read_date": "2026-12-27",
+   "outcomes_before": [
+    "demonstrate the ability to use methods and/or procedures to solve accounting problems."
+   ],
+   "outcomes_after": [
+    {
+     "seq": 1,
+     "text": "Students will be able to explain accounting terminology, concepts, principles, and frameworks.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students will be able to perform accounting-related calculations and demonstrate the ability to use methods and/or procedures to solve accounting problems.",
+     "lines": [
+      3
+     ]
+    }
+   ],
+   "held": [
+    {
+     "text": "demonstrate the ability to use methods and/or procedures to solve accounting problems.",
+     "is": "part_of",
+     "printed": [
+      2
+     ]
+    }
+   ],
+   "not_printed": []
+  },
+  {
+   "control_number": "42902",
+   "title": "CPA Exam Preparation - Financial Accounting Reporting",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "verdict": "complete",
+   "flag": "outcomes_shared_by_the_programs_options",
+   "confidence": 75,
+   "application": "own_page",
+   "rule": "own_page_set_of_the_program",
+   "why": "the page prints one set above its awards (Associate in Arts Degree; Certificate of Achievement), and this is one of them",
+   "printed": "accounting",
+   "address": "https://catalog.foothill.edu/degrees-certificates/accounting/",
+   "read_date": "2026-12-27",
+   "outcomes_before": [
+    "demonstrate the ability to use methods and/or procedures to solve accounting problems."
+   ],
+   "outcomes_after": [
+    {
+     "seq": 1,
+     "text": "Students will be able to explain accounting terminology, concepts, principles, and frameworks.",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students will be able to perform accounting-related calculations and demonstrate the ability to use methods and/or procedures to solve accounting problems.",
+     "lines": [
+      3
+     ]
+    }
+   ],
+   "held": [
+    {
+     "text": "demonstrate the ability to use methods and/or procedures to solve accounting problems.",
+     "is": "part_of",
+     "printed": [
+      2
+     ]
+    }
+   ],
+   "not_printed": []
+  },
+  {
+   "control_number": "44600",
+   "title": "Business and Marketing",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "verdict": "complete",
+   "flag": "outcomes_shared_by_the_programs_options",
+   "confidence": 75,
+   "application": "own_page",
+   "rule": "own_page_set_of_the_program",
+   "why": "the page prints one set above its awards (Associate in Arts Degree; Certificate of Achievement), and this is one of them",
+   "printed": "business-administration",
+   "address": "https://catalog.foothill.edu/degrees-certificates/business-administration/",
+   "read_date": "2026-12-27",
+   "outcomes_before": [
+    "Students will demonstrate appropriate use of analytical frameworks, methods, and skills in response to business questions, cases, and projects."
+   ],
+   "outcomes_after": [
+    {
+     "seq": 1,
+     "text": "Students will demonstrate appropriate use of business terms and concepts across a standard breadth of business functions (R&D, Mfg, Sales, Mktg, Ops, IT, Acctg, Finance, etc.).",
+     "lines": [
+      2
+     ]
+    },
+    {
+     "seq": 2,
+     "text": "Students will demonstrate appropriate use of analytical frameworks, methods, and skills in response to business questions, cases, and projects.",
+     "lines": [
+      3
+     ]
+    }
+   ],
+   "held": [
+    {
+     "text": "Students will demonstrate appropriate use of analytical frameworks, methods, and skills in response to business questions, cases, and projects.",
+     "is": "same",
+     "printed": [
+      2
+     ]
+    }
+   ],
+   "not_printed": []
+  }
+ ],
+ "undo": "Apply kb/migrations/2026-12-31_s881_plo_partial_rollback.sql through kb/migrations/.apply: its Foothill College statement gives the 16 rows the lists they held before, each found by checks->'plo_handover'->>'batch' = 'plo_partial_foothill_20261231'.",
+ "live_select": "select json_object_agg(college, json_build_object('rows', n, 'outcomes', k)) from (select college, count(*) as n, sum(jsonb_array_length(record->'program'->'outcomes')) as k from public.program_requirement_records where checks->'plo_handover'->>'batch' like 'plo\\_partial\\_%' group by college) t;",
+ "live_select_expected": {
+  "rows": 16,
+  "outcomes": 61
+ },
+ "live_select_result": {
+  "rows": 16,
+  "outcomes": 61,
+  "read_at": "2027-01-01T01:08Z",
+  "apply_run": 53066621165
+ }
+}

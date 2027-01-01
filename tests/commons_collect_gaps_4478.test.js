@@ -36,7 +36,7 @@ const cvc = ON_MAIN ? COMMITTED.catalog_coverage.statewide : cv;
 const f = cvc.fields, left = (k) => f[k].needed - f[k].collected, fmt = (n) => n.toLocaleString("en-US");
 if (ON_MAIN) KEYS.filter((k) => left(k) > 0).forEach((k) => {
   const x = job(k);
-  check("(A1) " + k + ": its job is there, COBI's, with a recheck of its own", !!x && x.name === FIELD[k] && x.owner === "COBI" && x.waits_on === "cobi" && /^\d{4}-\d\d-\d\d$/.test(x.recheck), x && [x.name, x.owner, x.waits_on, x.recheck]);
+  check("(A1) " + k + ": its job is there, COBI's, with a recheck of its own", !!x && x.name === FIELD[k] && x.owner === "COBI" && /^(cobi|college)$/.test(x.waits_on) && /^\d{4}-\d\d-\d\d$/.test(x.recheck), x && [x.name, x.owner, x.waits_on, x.recheck]);
   check("(A1) " + k + ": its number is the missing items statewide, and its metric what is done of what is needed", x && x.n === left(k) && x.metric.indexOf(fmt(f[k].collected) + " of " + fmt(f[k].needed)) === 0, x && [x.n, left(k), x.metric]);
 });
 if (ON_MAIN) check("(A1) no job pools the fields any more", !job("catalogdata"));

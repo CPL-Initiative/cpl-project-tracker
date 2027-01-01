@@ -1,7 +1,7 @@
 // Adult education and noncredit: CPL starting points. The list view holds every credential (Sam, 2026-12-22): "have it
 // not filter on the initial load but show all the credentials in the list view and make sure there is a button for show
 // all". The failure this guards: a credential reachable only behind a status tab, which is what the first tab did (it
-// listed the 39 credentials some college awards CPL for or could adopt, and left out the 29 with no CPL yet),
+// listed the 39 credentials some college gives CPL for or could adopt, and left out the 29 with no CPL yet),
 // and a filter left set with no one control that clears it. The page is run in jsdom on its own data.
 // The figures in its header stand open and filter that list (December 31, 2026): each says when it is in use, lists what
 // it counts, and lets go on a second press.

@@ -199,7 +199,8 @@
    "at": "library/adult-ed-cpl-starting-points/",
    "root": "body",
    "must": [
-    "adult education and noncredit training into college credit"
+    "Adult education and noncredit: CPL starting points",
+    "[\\d,]+ could adopt"
    ],
    "never": [
     "did not load"

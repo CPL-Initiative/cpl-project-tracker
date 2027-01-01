@@ -122,6 +122,10 @@
    },
    "electives_fill_degree": false,
    "outcomes": [
+    "Students will be able to integrate multiple STEAM disciplines into their curriculum.",
+    "Students will be able to teach STEAM using culturally responsive practices that will support a diverse body of teachers and students.",
+    "Students will be able to identify emerging STEAM fields that will influence instruction and workforce development.",
+    "Students will be able to facilitate professional development for their peers/staff to incorporate STEAM into all subject areas.",
     "Students will be able to influence curriculum decisions around STEAM based on best practices and high content knowledge.",
     "Students will be able to facilitate interactions and collaboration to build a community that fosters active learning.",
     "Students will be able to identify technology that will facilitate the learning of STEAM in engaging and meaningful ways.",
@@ -249,5 +253,97 @@
    "Page-level 'Units Required Certificate(s): 12-18' covers all certificates on the page; the STEAM certificate's own total of 12 units was recorded."
   ]
  },
- "extracted_run": "39726637264"
+ "extracted_run": "39726637264",
+ "plo_handover": {
+  "session": "S881",
+  "batch": "plo_partial_foothill_20261231",
+  "flag": "outcomes_from_the_catalog_page",
+  "confidence": 90,
+  "application": "own_page",
+  "action": "complete_partial_list",
+  "rule": "own_page",
+  "source": {
+   "address": "https://catalog.foothill.edu/degrees-certificates/learning-in-new-media-classrooms/",
+   "heading": "Program Learning Outcomes",
+   "printed_title": "STEAM Instructional Leadership",
+   "printed_award": "Certificate of Achievement",
+   "printed_control_number": null,
+   "filed_in": "kb/program_outcomes_printed/foothill.json",
+   "key": "learning-in-new-media-classrooms: STEAM Instructional Leadership",
+   "read_date": "2026-12-27"
+  },
+  "before": {
+   "outcomes": [
+    "Students will be able to influence curriculum decisions around STEAM based on best practices and high content knowledge.",
+    "Students will be able to facilitate interactions and collaboration to build a community that fosters active learning.",
+    "Students will be able to identify technology that will facilitate the learning of STEAM in engaging and meaningful ways.",
+    "Students will be able to curate and create STEAM instructional materials, tools, strategies, and resources to engage all learners and ensure achievement of academic goals."
+   ]
+  },
+  "after": [
+   {
+    "seq": 1,
+    "text": "Students will be able to integrate multiple STEAM disciplines into their curriculum.",
+    "lines": [
+     3
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Students will be able to teach STEAM using culturally responsive practices that will support a diverse body of teachers and students.",
+    "lines": [
+     4
+    ]
+   },
+   {
+    "seq": 3,
+    "text": "Students will be able to identify emerging STEAM fields that will influence instruction and workforce development.",
+    "lines": [
+     5
+    ]
+   },
+   {
+    "seq": 4,
+    "text": "Students will be able to facilitate professional development for their peers/staff to incorporate STEAM into all subject areas.",
+    "lines": [
+     6
+    ]
+   },
+   {
+    "seq": 5,
+    "text": "Students will be able to influence curriculum decisions around STEAM based on best practices and high content knowledge.",
+    "lines": [
+     7
+    ]
+   },
+   {
+    "seq": 6,
+    "text": "Students will be able to facilitate interactions and collaboration to build a community that fosters active learning.",
+    "lines": [
+     8
+    ]
+   },
+   {
+    "seq": 7,
+    "text": "Students will be able to identify technology that will facilitate the learning of STEAM in engaging and meaningful ways.",
+    "lines": [
+     9
+    ]
+   },
+   {
+    "seq": 8,
+    "text": "Students will be able to curate and create STEAM instructional materials, tools, strategies, and resources to engage all learners and ensure achievement of academic goals.",
+    "lines": [
+     10
+    ]
+   }
+  ],
+  "not_printed": [],
+  "notes_answered": {
+   "The text begins mid-way through an outcomes list;": "",
+   "the first STEAM outcome is cut off ('...eers/staff to incorporate STEAM into all subject areas.') and was not recorded.": "",
+   "The four complete STEAM outcomes were recorded on the assumption they belong to this certificate (they name STEAM, but their heading is not in the excerpt);": "",
+   "reviewer should verify.": ""
+  }
+ }
 }

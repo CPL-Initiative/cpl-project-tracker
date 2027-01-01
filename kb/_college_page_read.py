@@ -32,6 +32,7 @@ one with "cq_outcomes": true and "cq_catalog" prints that entry's program outcom
 alone, one JSON line an entry (cq_outcomes_read).
 A plan with "pdf_section" prints that section of each PDF alone (pdf_section_lines).
 A page with "part" prints the lines it names and nothing else, whatever its kind (part_lines).
+A page with "robots": true reads its host's robots.txt and no other address, and prints its lines (read_robots).
 A page with "markup": "<regex>" also prints each link, button or frame whose words
 match as the page's own markup writes it (MARKUP_JS): a list whose links lead to no
 address shows what a click on it would open.
@@ -1005,6 +1006,27 @@ def read_one(reader, url: str, pattern: re.Pattern, cache: dict, expand: bool = 
     return finish(out, pattern)
 
 
+def read_robots(reader, url: str, pattern: re.Pattern) -> dict:
+    """The robots.txt of the address's host, and nothing else of it ("robots": true on a page, S881). A page read of that
+    file says a rule closes it and prints no line: Python's parser holds /robots.txt itself to a rule against every path,
+    where the standard leaves that one address open (RFC 9309, 2.2.2). One plain request, by the browser that names the
+    CPL Initiative. The Reader keeps the answer, so a later page of the host asks for no second copy and obeys this one.
+    A host on the blocked list is asked nothing."""
+    from _program_source_census import ROBOTS_CHALLENGED, _blocked_entry, challenge_header, classify_access, site_root
+    root = site_root(url)
+    out = {"url": root + "robots.txt", "kind": "robots"}
+    if _blocked_entry(out["url"]):
+        return finish(dict(out, access="skipped_listed"), pattern)
+    try:
+        r = reader.request.get(out["url"], timeout=15000)
+    except Exception as exc:
+        return finish(dict(out, access="unreachable", error=str(exc).splitlines()[0][:200]), pattern)
+    waf = challenge_header(getattr(r, "headers", None))
+    text = r.text() if r.ok and not waf else ""
+    reader.robots[root] = ROBOTS_CHALLENGED if waf else text or None
+    return finish(dict(out, status=r.status, access="challenge" if waf else classify_access(r.status, ""), text=text), pattern)
+
+
 def read_hand_filed_copy(college: str, url: str, pattern: re.Pattern) -> dict:
     """The college's hand-filed catalog, read as the harvest's capture reads it (S714): the file its provenance record
     (kb/hand_filed_catalogs/<slug>.json) names, fetched from its copy_url with the hand-filed-copy user agent and
@@ -1109,6 +1131,11 @@ def print_page(n: int, rec: dict, pattern: re.Pattern, plan: dict | None = None)
         for f in rec["followed"]:
             print("- %s -> %s" % (f["text"], f["href"]))
     text = rec.get("text") or ""
+    if rec.get("kind") == "robots":
+        if text:
+            print("--- robots.txt, line for line ---")
+            print("\n".join(part_lines([text], {})))
+        return
     if rec.get("part"):
         return print_part(rec)
     if (plan or {}).get("subject_context") and (rec.get("pages") or text):
@@ -1261,6 +1288,8 @@ def read_plan(argv: list[str] | None = None) -> int:
                            "error": "the procedure record marks %s: %s" % (host, skip[host])}
                 elif host in ended:
                     rec = {"url": url, "access": "not_asked", "error": ended[host]}
+                elif target.get("robots"):
+                    rec = read_robots(reader, url, pattern)
                 else:
                     rec = read_one(reader, url, pattern, cache,
                                    expand=bool(target.get("expand")) and not parent,

@@ -1,4 +1,4 @@
-/* The public Credential Catalog (library/adopt/): every credential's CPL status, the colleges that award CPL for
+/* The public Credential Catalog (library/adopt/): every credential's CPL status, the colleges that give CPL for
  * each, the way to ask a college to add or evaluate one, and an analysis for faculty. Sam, Open Asks Sheet 147
  * (2026-10-31), and his asks of 2026-11-06 on the mock (https://claude.ai/artifact/2r9apBWRRiaYS6CNqYy3Ds): the
  * full width, a clickable matrix, a working adult's order (fields first, the exams last), multi-select pickers with
@@ -31,9 +31,10 @@
   var PORTAL = "https://creditforbeingyou.org/";
   // The statewide route (Sam, Open Asks Sheet 162, 2026-11-06): a public request to prioritize review of a credential,
   // never an evaluation promise. One INSERT-only function takes it; one aggregate returns the count beside each credential
-  // (kb/migrations/2026-11-06_credential_priority_requests.sql). The public anon key reads nothing else.
+  // (kb/migrations/2026-11-06_credential_priority_requests.sql). The public key reads nothing else.
   var SUPABASE_URL = "https://hvuwhnbuahrtptokpqfh.supabase.co";
-  var SUPABASE_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh2dXdobmJ1YWhydHB0b2twcWZoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU1NzI0ODEsImV4cCI6MjA5MTE0ODQ4MX0.p0q-93iTM0GkF2z8_q7Vvl1tsX9SFGMM-W7Wdx7WfmM";
+  // The public key comes from the shared file (cpl_api.js). Without that file a call is refused, and the page says so.
+  function apiHeaders(token, extra) { var A = window.CPL_API; return A ? A.headers(token, extra) : (extra || {}); }
   var ASK_URL = SUPABASE_URL + "/rest/v1/rpc/credential_priority_request";
   var COUNTS_URL = SUPABASE_URL + "/rest/v1/rpc/credential_priority_counts";
   // Add your credential (Sam, 2026-11-06: "yes, build the add your credential route"; DR-32): when the search finds
@@ -187,7 +188,7 @@
     return /[",\n\r]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v;
   }
   function csvList(data, list) {
-    var lines = [["Credential", "Issuer", "Type", "Field", "CPL status", "Colleges awarding", "Median units",
+    var lines = [["Credential", "Issuer", "Type", "Field", "CPL status", "Colleges giving CPL", "Median units",
       "Colleges and units", "Already teach a matching course", "Request Quick Adopt"].map(csvCell).join(",")];
     list.forEach(function (c) {
       lines.push([
@@ -406,7 +407,7 @@
     var e = [], src = c.src || [];
     if (c.k && !full) e.push(c.k);
     if (c.st) e.push(c.st === "new" ? "new this year" : c.st);
-    if (c.std === "held" && c.n) e.push(plural(c.n, "college awards", "colleges award") + " CPL under this name");
+    if (c.std === "held" && c.n) e.push(plural(c.n, "college gives", "colleges give") + " CPL under this name");
     if (full) {
       if (c.std === "held") e.push("name being confirmed");
       if (c.ct) e.push("in the Credential Engine Registry");
@@ -430,7 +431,7 @@
   // How many have asked us to prioritize a credential: the signal, shown wherever the credential is (Sam, Sheet 162).
   /* Request review goes only where no college has articulated the credential (Sam, 2026-11-06: "only the ones that
      have NOT been articulated by at least one college need the link"); an articulated one offers Request Quick Adopt. Being
-     reviewed counts as articulated: a college awards credit for it under a title being confirmed. */
+     reviewed counts as articulated: a college gives CPL for it under a title being confirmed. */
   function articulated(c) { return (c.a || []).length > 0 || c.std === "held"; }
   function asked(c) { return state.asks[String(c.t || "").toLowerCase()] || 0; }
   function askedWord(c) { var n = asked(c); return n ? ' <span class="askn">' + fmt(n) + " asked</span>" : ""; }
@@ -464,10 +465,10 @@
       + '<button type="button" class="word dd" data-q="' + esc(c.fam) + '" aria-label="Show all in ' + esc(c.fam) + '">Show all</button></p>';
   }
 
-  // How many colleges award CPL, and their units: one college's own, or the median of several.
+  // How many colleges give CPL, and their units: one college's own, or the median of several.
   function creditLine(c) {
     var n = c.a.length, u = n === 1 ? c.a[0][1] : c.p;
-    return n ? plural(n, "college", "colleges") + (u ? ", " + (n > 1 ? "median " : "") + unitWords(u) : "") : "No college awards CPL yet";
+    return n ? plural(n, "college", "colleges") + (u ? ", " + (n > 1 ? "median " : "") + unitWords(u) : "") : "No college gives CPL yet";
   }
   function matching(names) { return "Matching course" + (/[,;]/.test(names) ? "s" : "") + ": "; }
 
@@ -558,7 +559,7 @@
      Allan Hancock filter, you should immediately be presented with any statewide or AI recommended exhibits with
      Request Adopt buttons on all their local aligned courses"; "before we show those, we list the statewides and AIs
      that the college could adopt"). A credential is listed when it carries a statewide recommendation or a CPL-AI
-     match, the college does not award it yet, and the college teaches an aligned course: the course mapped to the
+     match, the college gives no CPL for it yet, and the college teaches an aligned course: the course mapped to the
      credential, or one CPL-AI rated Strong evidence or Faculty interpretation. */
   function adoptable(data, all, k, filters) {
     var out = [];
@@ -618,7 +619,7 @@
       + "</tbody></table>";
   }
 
-  // Beside a Strong evidence course at a college that does not award the credential: Request Quick Adopt, opening the
+  // Beside a Strong evidence course at a college that gives no CPL for the credential: Request Quick Adopt, opening the
   // exhibit a college already built in MAP, so faculty who agree with the rating can ask to adopt it from the line
   // that makes the case (SkyBeacon's handoff, cer-procedures Next). A college MAP does not know, or a credential no
   // college has built, offers nothing.
@@ -655,7 +656,7 @@
             + ' skill areas. <button type="button" class="word" data-rep="' + esc(cert.code + "_" + r[5]) + '" data-code="' + esc(cert.code) + '">Show the recommendation</button>'
             + (r[2] === 1 && !aw ? adoptBeside(c, kNum, r[0]) : "") + "</li>";
         }).join("") + "</ul>"
-        + '<p class="lines">' + esc(collegeName(pickKey)) + (aw ? " awards CPL." : " does not award CPL yet.") + "</p>";
+        + '<p class="lines">' + esc(collegeName(pickKey)) + (aw ? " gives CPL." : " gives no CPL yet.") + "</p>";
       var leads = ks.filter(function (key) { return String(Number(key)) === key && strongOf(key) && !awardsAt(c, Number(key)); });
       if (leads.length) html += "<details><summary>" + plural(leads.length, "college", "colleges") + " with strong evidence, no CPL yet</summary><ul>"
         + leads.map(function (key) {
@@ -908,7 +909,7 @@
     if (!cred) return;
     if (btn) btn.disabled = true;
     if (msg) msg.textContent = "Sending\u2026";
-    return fetch(ASK_URL, { method: "POST", headers: { "Content-Type": "application/json", apikey: SUPABASE_ANON, Authorization: "Bearer " + SUPABASE_ANON },
+    return fetch(ASK_URL, { method: "POST", headers: apiHeaders(null, { "Content-Type": "application/json" }),
       body: JSON.stringify({ p_credential: cred, p_issuer: form.getAttribute("data-issuer") || null, p_college: college.trim() || null, p_email: email.trim() || null,
         p_note: window.CPL_REVIEW && form.getAttribute("data-key") ? window.CPL_REVIEW.note(form.getAttribute("data-key")) : null, p_source: "catalog" }) })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
@@ -926,7 +927,7 @@
       });
   }
   function loadAsks() {
-    return fetch(COUNTS_URL, { cache: "no-cache", headers: { apikey: SUPABASE_ANON, Authorization: "Bearer " + SUPABASE_ANON } })
+    return fetch(COUNTS_URL, { cache: "no-cache", headers: apiHeaders() })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (rows) {
         if (!Array.isArray(rows)) return;
@@ -953,7 +954,7 @@
     if (!dup) html += '<p class="lines">Skills (' + esc(a.issuer_skills_kind || "skill areas") + (a.source ? ', <a href="' + esc(a.source) + '" target="_blank" rel="noopener">source</a>' : "") + ')</p><ul class="skl">'
       + a.skills.map(function (s) { return "<li>" + esc(s.domain) + (s.weight ? ' <span class="w">' + esc(String(s.weight)) + (/%/.test(String(s.weight)) ? "" : "%") + "</span>" : "") + "</li>"; }).join("") + "</ul>";
     if (!a.courses.length) {
-      return html + '<p class="lines">No course outcomes yet from the colleges that award it.</p>';
+      return html + '<p class="lines">No course outcomes yet from the colleges that give CPL.</p>';
     }
     var rws = [];
     a.courses.forEach(function (co) { co.slos.forEach(function (s) { if (s.score >= 0.2) rws.push({ co: co, s: s }); }); });
@@ -1319,7 +1320,7 @@
     state.sel = null; state.open = null; state.rev = k;
     var html = "<h2>" + esc(r.t) + '</h2><p class="meta">' + esc([r.i, r.f].filter(Boolean).join(" · ")) + "</p>"
       + '<div class="pills"><span class="pill harv">Worth a faculty review</span></div>'
-      + '<p class="lines">No college awards CPL yet. <a href="' + esc(REGISTRY + r.k) + '" target="_blank" rel="noopener">Credential Engine Registry</a>'
+      + '<p class="lines">No college gives CPL yet. <a href="' + esc(REGISTRY + r.k) + '" target="_blank" rel="noopener">Credential Engine Registry</a>'
       + (r.u ? " · " + issuerPage(r) : "") + "</p>"
       + '<div id="rv-at"></div>' + requestBlock({ t: r.t, i: r.i, k: r.k }) + skillsBlock({ t: r.t, i: r.i }) + reviewFacts(r);
     $("pn-kicker").textContent = "Credential";
@@ -1702,7 +1703,7 @@
     if (wrong) { if (msg) msg.textContent = wrong; return; }
     if (btn) btn.disabled = true;
     if (msg) msg.textContent = "Sending\u2026";
-    var hdr = { "Content-Type": "application/json", apikey: SUPABASE_ANON, Authorization: "Bearer " + SUPABASE_ANON };
+    var hdr = apiHeaders(null, { "Content-Type": "application/json" });
     return fetch(ADD_URL, { method: "POST", headers: hdr, body: JSON.stringify(body) })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (added) {
@@ -1723,7 +1724,7 @@
   }
   // Verified submissions join the Catalog as Not yet evaluated, with their asks counted. One already held is skipped.
   function loadVerified() {
-    return fetch(VERIFIED_URL, { method: "POST", cache: "no-cache", headers: { "Content-Type": "application/json", apikey: SUPABASE_ANON, Authorization: "Bearer " + SUPABASE_ANON }, body: "{}" })
+    return fetch(VERIFIED_URL, { method: "POST", cache: "no-cache", headers: apiHeaders(null, { "Content-Type": "application/json" }), body: "{}" })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (rows) {
         if (!Array.isArray(rows) || !rows.length) return;

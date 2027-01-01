@@ -6,7 +6,7 @@
  * link in the message a person sends; the Catalog's request form shows the same page small, before anything is sent
  * (preview); and it prints. It writes nothing and remembers nothing.
  *
- * What it reads: the Catalog's card and the colleges that award CPL for it (adopt_data.json, adopt_more.json), the card's
+ * What it reads: the Catalog's card and the colleges that give CPL for it (adopt_data.json, adopt_more.json), the card's
  * comparison (adopt_ai.json names it, since half of the cards carry a title CPL-AI does not, and kb/cpl_ai/hosted/shards/
  * holds it), the ratings (evidence/ratings.json), the college's outcomes and objectives in its own words
  * (course_outcomes, public read) and the areas the issuer publishes (credential_skills.json). Where one of the first
@@ -25,7 +25,8 @@
   var BASE = me ? me.split("?")[0].replace(/[^\/]*$/, "") : "./";  // library/adopt/
   var SHARDS = BASE + "../../kb/cpl_ai/hosted/shards/";
   var REST = "https://hvuwhnbuahrtptokpqfh.supabase.co/rest/v1";
-  var ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh2dXdobmJ1YWhydHB0b2twcWZoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU1NzI0ODEsImV4cCI6MjA5MTE0ODQ4MX0.p0q-93iTM0GkF2z8_q7Vvl1tsX9SFGMM-W7Wdx7WfmM";
+  // The public key comes from the shared file (cpl_api.js). Without that file a call is refused, and the page says so.
+  function apiHeaders(token, extra) { var A = window.CPL_API; return A ? A.headers(token, extra) : (extra || {}); }
   var FIND_COLLEGE = "https://map.rccd.edu/cpllandingpages/";
   var MAP_PAGE = "https://cpldashboardcccco.azurewebsites.net/insights/exhibit-courses";  // map_links.js MAP_PAGE
   // The parts of an outline, in the order a request leads with them: what the course asks for first.
@@ -133,10 +134,10 @@
 
   /* ── The page a college opens ── */
   function day(ts) { var d = new Date(ts); return isNaN(d) ? "" : d.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "America/Los_Angeles" }); }
-  function already(m) { var n = m.awards.length; return n === 1 ? "One college awards CPL for it already" : n + " colleges award CPL for it already"; }
+  function already(m) { var n = m.awards.length; return n === 1 ? "One college gives CPL for it already" : n + " colleges give CPL for it already"; }
   function inMap(m) {
     var h = m.here, on = h && day(h.asOf);
-    return !h ? "" : '<section class="ev-in"><h2>' + (h.asked ? "In MAP" : "In MAP at this college") + "</h2><p>" + esc(m.college) + " awards CPL for it in " + esc(h.course) + ", " + esc(unitWords(h.units)) + (on ? ", as of " + esc(on) : "") + "."
+    return !h ? "" : '<section class="ev-in"><h2>' + (h.asked ? "In MAP" : "In MAP at this college") + "</h2><p>" + esc(m.college) + " gives CPL for it in " + esc(h.course) + ", " + esc(unitWords(h.units)) + (on ? ", as of " + esc(on) : "") + "."
       + (h.exhibit ? " " + out(MAP_PAGE + "?Exhibit=" + encodeURIComponent(h.exhibit) + "&View=Non-Military", "View exhibit") : "") + "</p></section>";
   }
   function lead(m) {
@@ -177,9 +178,9 @@
   // No college on the list has three meanings in the Catalog, and each keeps the Catalog's own sentence.
   function colleges(m) {
     var n = m.awards.length, held = m.status === "held";
-    var html = '<section class="ev-who" id="ev-who"><h2>' + (n ? already(m) : held ? "A college may award CPL for it already" : "No college awards CPL for it yet") + "</h2>";
+    var html = '<section class="ev-who" id="ev-who"><h2>' + (n ? already(m) : held ? "A college may give CPL for it already" : "No college gives CPL for it yet") + "</h2>";
     html += n ? "<ul>" + m.awards.map(function (a) { return "<li><b>" + esc(a.college) + "</b>, " + esc(a.course) + ", " + esc(unitWords(a.units)) + "</li>"; }).join("") + "</ul>"
-      : "<p>" + (held ? "A college awards CPL for a credential by this name. It may be the same one."
+      : "<p>" + (held ? "A college gives CPL for a credential by this name. It may be the same one."
         : m.status === "inmap" ? "A college has it on file, with no CPL for it yet." : esc(m.college) + " would be the first on record in the Mapping Articulated Pathways (MAP) platform.") + "</p>";
     if (m.statewide.length) html += "<p>MAP also holds a statewide recommendation for it: " + m.statewide.map(function (s) {
       var u = asGiven(s.u), t = esc(s.t) + (u ? ", " + esc(u) : ""); return s.id ? out(MAP_PAGE + "?Exhibit=" + encodeURIComponent(s.id) + "&View=Non-Military", t) : t; }).join("; ") + ".</p>";
@@ -190,7 +191,7 @@
     return '<div class="ev-two">' + (rest ? '<section class="ev-rest"><h2>Other outcomes and objectives</h2><p>No row above quotes them.</p>' + rest + "</section>" : "") + colleges(m) + "</div>";
   }
   function decide(m) {
-    return '<section class="ev-decide"><h2>Faculty decide</h2><p>' + esc(m.college) + "’s faculty decide whether to award CPL in " + (m.code ? esc(m.code) : "one of its courses") + ", through the college’s own review. To start one, take this page to the college’s credit for prior learning contact, listed at "
+    return '<section class="ev-decide"><h2>Faculty decide</h2><p>' + esc(m.college) + "’s faculty decide whether to give CPL in " + (m.code ? esc(m.code) : "one of its courses") + ", through the college’s own review. To start one, take this page to the college’s credit for prior learning contact, listed at "
       + out(FIND_COLLEGE, "Find your college") + ".</p>" + (m.compared ? '<p class="ev-credit">' + esc([m.credit, m.caveat].filter(Boolean).join(" ")) + "</p>" : "") + "</section>";
   }
   // The exhibit it leads to in MAP: one to adopt, or MAP's own form answered (exhibit_draft.js).
@@ -287,7 +288,7 @@
   function outline(college, code) {
     var codes = [code, code.replace(/\s+/g, ""), code.replace(/\s+/g, "-")].filter(function (c, i, a) { return a.indexOf(c) === i; });
     return json(REST + "/course_outcomes?select=course_code,course_title,kind,outcomes,source_url,source_kind,source_system,read_run,loaded_at&kind=in.(slo,objective)&college=eq." + encodeURIComponent(college)
-      + "&course_code=in.(" + codes.map(function (c) { return encodeURIComponent('"' + c.replace(/"/g, "") + '"'); }).join(",") + ")&order=loaded_at.desc,id.desc", { headers: { apikey: ANON, Authorization: "Bearer " + ANON } })
+      + "&course_code=in.(" + codes.map(function (c) { return encodeURIComponent('"' + c.replace(/"/g, "") + '"'); }).join(",") + ")&order=loaded_at.desc,id.desc", { headers: apiHeaders() })
       .then(function (rows) {
         function newest(kind) { var k = rows.filter(function (r) { return (r.kind || "slo") === kind && (r.outcomes || []).length; }); return k.filter(function (r) { return r.read_run === k[0].read_run; }); }
         function texts(k) { return k.reduce(function (a, r) { return a.concat(r.outcomes); }, []); }
@@ -369,7 +370,7 @@
   /* The letter that hands this page to the college (cpl_letter.js): a person copies it or opens it in their own email.
      The CPL coordinator's address comes from the college contacts, read the first time the letter opens. */
   function coordinator(college) {
-    return json(REST + "/map_college_contacts_pub?select=college,cpl_coordinator_email", { headers: { apikey: ANON, Authorization: "Bearer " + ANON } }).then(function (rows) {
+    return json(REST + "/map_college_contacts_pub?select=college,cpl_coordinator_email", { headers: apiHeaders() }).then(function (rows) {
       var hit = rows.filter(function (r) { return same(r.college, college); })[0];
       return { email: (hit && hit.cpl_coordinator_email) || "" };   // the cell as it stands: the letter reads every address in it
     }, function () { return null; });

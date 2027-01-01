@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-31T21:39:37Z",
+ "written_at": "2027-01-01T02:07:03Z",
  "rows": [
   {
    "key": "requirements",
@@ -496,7 +496,7 @@
    ],
    "machine": {
     "what": "the worklist build, last changed",
-    "at": "2026-12-31T13:59:05Z",
+    "at": "2026-12-31T19:52:37Z",
     "every_hours": null
    },
    "facts": {
@@ -672,8 +672,8 @@
     "issuers": 1502,
     "in_map": 220,
     "articulated": 171,
-    "with_issuer_skills": 317,
-    "in_map_with_issuer_skills": 94,
+    "with_issuer_skills": 347,
+    "in_map_with_issuer_skills": 101,
     "tech_giant": 589,
     "with_ctid": 51,
     "with_issuer": 7522,
@@ -705,9 +705,9 @@
    ],
    "pair": [
     {
-     "n": 145751,
+     "n": 128846,
      "of": null,
-     "words": "outcomes read from 89,821 courses at 104 colleges",
+     "words": "outcomes read from 90,955 courses at 104 colleges",
      "open": "#coci-lookup"
     }
    ],
@@ -715,8 +715,8 @@
     "read from the public outline"
    ],
    "facts": {
-    "outcomes": 145751,
-    "courses": 89821,
+    "outcomes": 128846,
+    "courses": 90955,
     "colleges": [
      "allan_hancock",
      "american_river",
@@ -823,11 +823,11 @@
      "woodland_community",
      "yuba"
     ],
-    "reads": 218
+    "reads": 215
    },
    "machine": {
     "what": "the last outline read",
-    "at": "2026-12-31T17:43:14Z",
+    "at": "2026-12-31T22:44:40Z",
     "every_hours": null
    },
    "sources": [
@@ -841,7 +841,7 @@
    "links": [],
    "pair": [
     {
-     "n": 317,
+     "n": 347,
      "of": null,
      "words": "credentials list their issuer's skills so far",
      "open": null
@@ -851,7 +851,7 @@
     "issuer-published"
    ],
    "facts": {
-    "with_issuer_skills": 317
+    "with_issuer_skills": 347
    },
    "machine": {
     "what": "the credential watch's catalog",
@@ -1017,8 +1017,8 @@
     "title": "Program Requirements",
     "kind": "not_shrinking",
     "n": 3005,
-    "was": 2640,
-    "since": "2026-12-24",
+    "was": 2642,
+    "since": "2026-12-25",
     "words": "active programs whose record fails a check",
     "owner": "the college's reading procedure",
     "open": "#program-requirements/list/fail"
@@ -1028,8 +1028,8 @@
     "title": "Common Exhibit Reference",
     "kind": "not_shrinking",
     "n": 22,
-    "was": 19,
-    "since": "2026-12-24",
+    "was": 22,
+    "since": "2026-12-25",
     "words": "credentials with no Common SUBJ (24 exhibits); the nightly subject fill takes what courses and issuer families settle, the rest wait on a person in the worklist",
     "owner": "CPL curator (curate each one the nightly subject fill leaves, in kb/exhibit_subject_out/worklist.json)",
     "open": "#commons/lists/exhibits/job/nosubj",
@@ -1041,7 +1041,7 @@
     "kind": "not_shrinking",
     "n": 537,
     "was": 537,
-    "since": "2026-12-24",
+    "since": "2026-12-25",
     "words": "common courses (cards) with a blank catalog description",
     "owner": "the colleges' COCI entries",
     "open": "#coci-lookup/list/nodesc"

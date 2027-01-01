@@ -66,7 +66,7 @@ const MORE = {
   ],
 };
 // The badges and the college's first view (Sam, 2026-11-06): CompTIA Security+ carries a statewide recommendation and a
-// CPL-AI match; Alpha teaches an aligned course and does not award it, Beta and Gamma do.
+// CPL-AI match; Alpha teaches an aligned course and gives no CPL for it, Beta and Gamma do.
 const REC = JSON.parse(JSON.stringify(DATA));
 REC.counts.statewide = 1; REC.counts.cplai = 1;
 REC.credentials[0].sw = [{ t: "Introduction Information Systems Security", u: "3", cid: "ITIS 160", id: "MAPICI-CSC-1-001" }];
@@ -134,6 +134,7 @@ function load(query, opts) {
     w.IntersectionObserver.prototype.observe = function (el) { this.el = el; };
     w.IntersectionObserver.prototype.disconnect = function () { this.gone = true; };
   }
+  w.eval(fs.readFileSync("cpl_api.js", "utf8"));
   w.eval(fs.readFileSync("credential_key.js", "utf8"));
   if (opts.matches) ["exhibit_draft.js", "review.js"].forEach((x) => w.eval(fs.readFileSync("library/adopt/" + x, "utf8")));
   w.eval(JS);
@@ -158,12 +159,12 @@ function pick(d, id, key, on) {
   const F = (o) => Object.assign({ q: "", colleges: {}, regions: {}, areas: {}, sectors: {}, types: {}, standing: { awarded: true }, sort: "az" }, o);
   check("no college filter: every credential, no scope", A.scope(DATA, F()) === null && A.rows(DATA, R, F()).length === 3);
   const sc0 = A.scope(DATA, F({ colleges: { 0: true } }));
-  check("a credential a college awards is here; one it could add is open", A.stdOf(R[1], sc0) === "here" && A.stdOf(R[0], sc0) === "open" && A.stdOf(R[0], null) === "awarded");
+  check("a credential a college gives CPL for is here; one it could add is open", A.stdOf(R[1], sc0) === "here" && A.stdOf(R[0], sc0) === "open" && A.stdOf(R[0], null) === "awarded");
   const open = A.rows(DATA, R, F({ colleges: { 0: true }, standing: { open: true } })).map((c) => c.t);
   check("open: what the college could add, its own course first", JSON.stringify(open) === JSON.stringify(["CompTIA Security+", "AP Biology"]));
-  check("here: what the college awards", A.rows(DATA, R, F({ colleges: { 0: true }, standing: { here: true } })).map((c) => c.t).join() === "EMT");
+  check("here: what the college gives CPL for", A.rows(DATA, R, F({ colleges: { 0: true }, standing: { here: true } })).map((c) => c.t).join() === "EMT");
   check("a region scopes two colleges", Object.keys(A.scope(DATA, F({ regions: { "Bay Area (Region 3)": true } }))).join() === "0,2");
-  check("a region's open list drops what any of its colleges awards",
+  check("a region's open list drops what any of its colleges gives CPL for",
     A.rows(DATA, R, F({ regions: { "Bay Area (Region 3)": true }, standing: { open: true } })).map((c) => c.t).join() === "AP Biology");
   check("Area scopes like SW Region", Object.keys(A.scope(DATA, F({ areas: { D: true } }))).join() === "1");
   check("a content filter never drops a matrix column", A.cols(DATA, F({ sectors: { "51": true }, q: "zz" })).length === 3);
@@ -318,9 +319,9 @@ function pick(d, id, key, on) {
   askForm.dispatchEvent(new d.defaultView.Event("submit", { bubbles: true, cancelable: true }));
   await tick(40);
   const posted = one.posts[0];
-  check("Ask posts once to the one INSERT-only function, with the anon key, the credential, the college, the email and the source",
+  check("Ask posts once to the one INSERT-only function, with the public key and no Authorization, the credential, the college, the email and the source",
     one.posts.length === 1 && posted.body.p_credential === askForm.getAttribute("data-cred") && posted.body.p_college === "Alpha College"
-    && posted.body.p_email === "someone@example.edu" && posted.body.p_source === "catalog" && posted.headers.apikey && /^eyJ/.test(posted.headers.apikey));
+    && posted.body.p_email === "someone@example.edu" && posted.body.p_source === "catalog" && posted.headers.apikey === require("../cpl_api.js").key && !posted.headers.Authorization);
   check("the reply is the count, said in the panel and in its heading", d.getElementById("pn-ask-msg").textContent === "Request sent. 3 asked so far."
     && d.getElementById("pn-req").textContent === "Request review 3 asked" && askForm.hidden);
   check("the page remembers nothing of the ask", one.writes.every((k) => k === "cpl_theme" || k === "cpl_catalog_panel_w"));
@@ -575,7 +576,7 @@ function pick(d, id, key, on) {
     && /CIS 9 Intro to Security/.test(d.getElementById("pn-body").textContent));
   const strongLi = Array.from(d.querySelectorAll("#pn-body ul.aligned li")).filter((li) => /CIS 9 Intro/.test(li.textContent))[0];
   const qaBeside = strongLi && strongLi.querySelector("a.word");
-  check("beside a Strong evidence course where the college does not award it: Request Quick Adopt to a built exhibit",
+  check("beside a Strong evidence course where the college gives no CPL for it: Request Quick Adopt to a built exhibit",
     qaBeside && /^Request Quick Adopt/.test(qaBeside.textContent) && /MAP-B/.test(qaBeside.getAttribute("href"))
     && /for Alpha CIS 9, from Beta/.test(qaBeside.querySelector(".sr-only").textContent), strongLi && strongLi.innerHTML);
   check("a Limited evidence course offers no Quick Adopt", !Array.from(d.querySelectorAll("#pn-body ul.aligned li")).some((li) => /Old Lab/.test(li.textContent) && li.querySelector("a.word")));
@@ -584,9 +585,9 @@ function pick(d, id, key, on) {
   d.getElementById("pn-aic-0").value = "Calbright"; d.getElementById("pn-aic-0").dispatchEvent(new d.defaultView.Event("change", { bubbles: true }));
   check("a college MAP does not list is offered no Quick Adopt", /IT 510/.test(d.getElementById("pn-body").textContent) && !d.querySelector("#pn-body ul.aligned li a.word"));
   d.getElementById("pn-aic-0").value = "2"; d.getElementById("pn-aic-0").dispatchEvent(new d.defaultView.Event("change", { bubbles: true }));
-  check("picking a college lists its rated courses and says whether it awards CPL", /CNT 69 Network Security/.test(d.getElementById("pn-body").textContent)
-    && /Gamma College awards CPL\./.test(d.getElementById("pn-body").textContent));
-  check("the colleges with Strong evidence that do not award it yet", /1 college with strong evidence, no CPL yet/.test(d.getElementById("pn-body").textContent));
+  check("picking a college lists its rated courses and says whether it gives CPL", /CNT 69 Network Security/.test(d.getElementById("pn-body").textContent)
+    && /Gamma College gives CPL\./.test(d.getElementById("pn-body").textContent));
+  check("the colleges with Strong evidence that give no CPL for it yet", /1 college with strong evidence, no CPL yet/.test(d.getElementById("pn-body").textContent));
   d.getElementById("pn-close").click();
 
   // A college's first view: the recommended credentials it could adopt, with Request Quick Adopt.
@@ -708,7 +709,7 @@ function pick(d, id, key, on) {
   await go("#ad-add [data-add]", "no match, and the form", "#ad-panel.open #pn-add-form");
   // The page's own source, comments aside, for the states the walk does not open.
   const said = (PAGE + JS).replace(/<!--[\s\S]*?-->|\/\*[\s\S]*?\*\//g, "").replace(/(^|\s)\/\/ .*$/gm, "");
-  const CUT = ["They sit in the most", "a person or a rule has reviewed", "awards? (?:credit|CPL) for it", "at the median college", "Ask to add it", "Ask us to prioritize", "Two ways to ask", "How credit is given",
+  const CUT = ["They sit in the most", "a person or a rule has reviewed", "(?:awards?|gives?) (?:credit|CPL) for it", "at the median college", "Ask to add it", "Ask us to prioritize", "Two ways to ask", "How credit is given",
     "Show the introduction", "Counted for the filters", "Also matching with another", "A column heading picks", "press it (?:for|to)", "Every line is quoted", "your place here stays", "nightly watch", "could not be read"];
   const back = CUT.filter((x) => new RegExp(x, "i").test(said)), missed = walked.filter((x) => !x[1]).map((x) => x[0]);
   [missed, longs, unspoken, back].filter((x) => x.length).forEach((x) => console.log(x.join(" | ")));
@@ -722,7 +723,7 @@ function pick(d, id, key, on) {
   check("the Library's tokens, full width", /--heading: #082B61/.test(PAGE) && /--gold: #F4B300/.test(PAGE) && !/1320px/.test(PAGE));
   check("dark only when picked", !/prefers-color-scheme: dark/.test(PAGE));
   check("named the Credential Catalog and indexable (Sheet 148)", /<h1 id="ad-title">Credential Catalog<\/h1>/.test(PAGE) && !/noindex/.test(PAGE));
-  check("the page's own words carry no bare MAP, and none explain the page", !/award (?:credit|CPL) for many of the credentials/.test(main) && !/\bMAP\b(?! exhibits)/.test(main.replace(/<!--[\s\S]*?-->/g, "")));
+  check("the page's own words carry no bare MAP, and none explain the page", !/(?:award|give) (?:credit|CPL) for many of the credentials/.test(main) && !/\bMAP\b(?! exhibits)/.test(main.replace(/<!--[\s\S]*?-->/g, "")));
   // Sam, 2026-12-31: "rather than credit, use CPL". What stays: the official terms, the names, MAP's own field, a table's Credit
   // lines and a student's own question. The header's list is every public page's, and is not read here.
   const STAYS = /credit recommendations?|credit for prior learning|credit for being you|credit by exam|credit lines|(?:get credit for|want credit at) |creditforbeingyou|creditLine|\.credit\b|\bcredit(?=:|, (?:"\w+"|caveat)|\)| = function)|\bcredited\b|ev-credit/gi;
@@ -730,6 +731,12 @@ function pick(d, id, key, on) {
     const vague = fs.readFileSync("library/adopt/" + f, "utf8").replace(/<!-- cpl-public-header:start[\s\S]*?cpl-public-header:end -->|<!--[\s\S]*?-->|\/\*[\s\S]*?\*\//g, "").replace(/(^|\s)\/\/ .*$/gm, "").replace(STAYS, "").match(/.{0,50}\bcredit.{0,30}/gi) || [];
     if (vague.length) console.log(f + ": " + vague.join(" | "));
     check("⭐ library/adopt/" + f + ": what a credential earns is CPL, never a vague credit", !vague.length);
+  }
+  // One word for it on every page (#6000): a college gives CPL, a credential earns it. The header's list and the comments are read too.
+  for (const f of ["index.html", "adopt.js", "review.js", "evidence.js", "exhibit_draft.js", "evidence/index.html"]) {
+    const awards = fs.readFileSync("library/adopt/" + f, "utf8").match(/.{0,40}(?:\bawards? (?:no )?(?:CPL|credit|it|the credential)\b|\b(?:not|to) award\b|Colleges awarding).{0,20}/gi) || [];
+    if (awards.length) console.log(f + ": " + awards.join(" | "));
+    check("⭐ library/adopt/" + f + ": a college gives CPL, and none awards it", !awards.length);
   }
   check("the Library links the Catalog", /href="\.\/adopt\/"[^>]*>Credential Catalog</.test(fs.readFileSync("library/index.html", "utf8")));
   check("a skip link, one h1, three tiles, five Start with words", /class="skip-link"/.test(PAGE) && (PAGE.match(/<h1/g) || []).length === 1 && (PAGE.match(/class="kpi"/g) || []).length === 5 && (PAGE.match(/data-start=/g) || []).length === 5);

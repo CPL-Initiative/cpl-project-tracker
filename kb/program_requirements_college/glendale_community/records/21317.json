@@ -136,7 +136,8 @@
    },
    "electives_fill_degree": false,
    "outcomes": [
-    "integrate technical dance skills using correct body alignment and muscle coordination and compare various dance forms in relation to historical and cultural context."
+    "Integrate technical dance skills using correct body alignment and muscle coordination.",
+    "Compare various dance forms in relation to historical and cultural context."
    ],
    "careers": [
     "dancer",
@@ -434,5 +435,52 @@
   }
  ],
  "read_run": 41012563119,
- "catalog_year": "2025-2026"
+ "catalog_year": "2025-2026",
+ "plo_handover": {
+  "session": "S881",
+  "batch": "plo_partial_glendale_community_20261231",
+  "flag": "outcomes_from_the_public_elumen_view",
+  "confidence": 95,
+  "application": "public_view",
+  "action": "split_one_entry",
+  "rule": "public_view_own_number",
+  "source": {
+   "address": "https://glendale.elumenapp.com/public/?orgEntityId=26",
+   "heading": "Learning Outcomes",
+   "printed_title": "Choreographic Studies & Dance Technique (Cert)",
+   "printed_award": "Certificate requiring 16 to fewer than 30 semester units",
+   "printed_control_number": "21317",
+   "printed_sets": [
+    "Choreographic Studies & Dance Technique Certificate"
+   ],
+   "filed_in": "kb/program_outcomes_printed/glendale_community_public_view.json",
+   "key": "19bfd3b7-15e5-11ee-9a1c-f521cf8535be",
+   "read_date": "2026-12-27"
+  },
+  "before": {
+   "outcomes": [
+    "integrate technical dance skills using correct body alignment and muscle coordination and compare various dance forms in relation to historical and cultural context."
+   ]
+  },
+  "after": [
+   {
+    "seq": 1,
+    "text": "Integrate technical dance skills using correct body alignment and muscle coordination.",
+    "lines": [
+     2
+    ]
+   },
+   {
+    "seq": 2,
+    "text": "Compare various dance forms in relation to historical and cultural context.",
+    "lines": [
+     3
+    ]
+   }
+  ],
+  "not_printed": [],
+  "notes_answered": {
+   "recorded as a single outcome.": ""
+  }
+ }
 }
