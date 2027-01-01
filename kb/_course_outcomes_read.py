@@ -3269,7 +3269,8 @@ def san_mateo_pdf_parse(pages: list[str]) -> dict:
     if slo_open or obj_open:
         # A list whose last item's number is not in the text read (a page the read did not get): named, not counted. The
         # row keeps the text, for the reader's fix: 200 characters of it cut MUS 131's fourth outcome short (S881).
-        out["unclosed"] = {k: ORIGINATOR.sub("", v)[:SM_OPEN_KEPT] for k, v in (("outcomes", slo_open), ("objectives", obj_open)) if v}
+        left = (("outcomes", slo_open), ("objectives", obj_open))
+        out["unclosed"] = {k: ORIGINATOR.sub("", v)[:SM_OPEN_KEPT] for k, v in left if v}
     if not outcomes:
         out[_no_slo_key(objectives)] = ("the SLO heading printed no item closed by its number" if slo_printed
                            else "the outline printed no Student Learning Outcome(s) heading")
