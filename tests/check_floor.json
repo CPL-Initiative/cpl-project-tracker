@@ -669,7 +669,7 @@
     "signin_confirm_close.test.js": 12,
     "signin_confirm_page.test.js": 30,
     "signin_returns_to_view.test.js": 16,
-    "smoke_answer_checks.test.js": 14,
+    "smoke_answer_checks.test.js": 16,
     "smoke_mode_filter.test.js": 13,
     "smoke_negation_stripper.test.js": 48,
     "smoke_retry_report.test.js": 28,

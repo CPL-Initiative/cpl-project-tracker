@@ -229,7 +229,7 @@ answer_rule_must_not_match() { # [-i] regex label
 }
 # A UNIT TOTAL IS THE CATALOG'S OR IT IS WRONG (7q). rows: the college's complete records, as
 # PostgREST returns them. Every "N units total" the answer states must be a figure one of
-# them prints (program, degree, general education or block); with no complete record none may
+# them prints as the program's total or the degree's; with no complete record none may
 # stand, which is Sam's rule that she never adds units up (sheet 29 card 4).
 answer_totals_must_be_printed() { # rows-json label
   [ "${SKIP_MODE:-0}" = 1 ] && return 0   # its run() was not asked (SMOKE_MODES)
@@ -249,8 +249,7 @@ for row in rows:
     record = row.get("record") or {}
     prog = record.get("program") or {}
     add({"min": row.get("total_min"), "max": row.get("total_max")})
-    add(prog.get("degree_total")); add(prog.get("ge_units"))
-    for b in record.get("blocks") or []: add(b.get("stated"))
+    add(prog.get("degree_total"))   # never a general education or a block figure: neither is a total
 text = re.sub(r"[*_]", "", os.environ["SMOKE_ANSWER"])
 N = r"(\d+(?:\.\d+)?)(?:\s*(?:-|\u2013|to)\s*(\d+(?:\.\d+)?))?"
 said = re.findall(r"\btotal(?:ing|s)?(?: units?)?(?: of| is|:)? ?" + N + r"[ -]units?", text, re.I)
