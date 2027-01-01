@@ -1,7 +1,7 @@
 ---
 title: "Data sources: the register of datasets that could fill a Commons gap"
 created: 2026-11-04
-updated: 2026-12-31
+updated: 2027-01-01
 tags: [reference, commons, data-sources, wishlist, procedures]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference
@@ -86,6 +86,7 @@ at least once), Scheduled (read on a routine). An entry states its current stage
 | Colleges' own CPL standing for each course | Found (S880) | Courses, CPL Pathways | Read Madera's report 511 whole, then show Sam what it would add |
 | El Camino's one PDF of program outcomes, by department | Read once (S880) | Programs (outcomes) | Read it again when the college prints a new one |
 | Department pages that print one list of outcomes: Sierra, Mt. San Jacinto, Victor Valley, Cañada | Read once (S880) | Programs (outcomes) | Read them again with the 2027-28 catalogs, for the records they leave empty |
+| Cañada's SLO reports of December 2018, two a department | Read once (S881) | Courses (outcomes) | Ask the college for its current outlines: the reports are eight years old and print no objectives |
 | San Diego College of Continuing Education's outcomes page | Connected, read once; 100 program records live (S880, #5627) | Programs (outcomes) | Read it again when the college reviews its outcomes |
 | Colleges' public eLumen view, for program outcomes | Connected, read for two colleges (S880, #5621) | Programs (outcomes) | Read it for a college on eLumen whose catalog prints few or none |
 
@@ -501,6 +502,17 @@ were not read. Cerritos's page of program outcomes (www.cerritos.edu/academics/a
 reset the connection three times, and Monterey Peninsula's catalog asks each visitor to pass a bot check.
 `kb/reference/college_collection_paths.json` names each college's page. Lane:
 [`program-requirements-harvest`](lanes/program-requirements-harvest.md).
+
+### Cañada's SLO reports, two a department
+Found by Sky 881, 2027-01-01. Holder: the college's assessment office, at https://canadacollege.edu/assessmentsloplo/plos.php,
+one public page that links 35 PDF reports of December 2018. What they hold: the student learning outcomes of 340 courses, by
+department, each set beside the college's or a program's outcomes. They print no objectives. The college keeps its course
+outlines in the San Mateo district's curriculum system, whose robots.txt closes it to automated reading
+(`kb/reference/blocked_hosts.json`), and the office's 42 three-year assessment plans for 2026 to 2029 name the courses
+without the words of an outcome. Plug-in: SLOs for 307 of the college's courses, 207 of them on an Active program that held
+none (as of 2027-01-01, from the filed read), under the flag `slo_report_2018` and at confidence 25 to 55 by how well the two
+titles agree. Connection: `catalog=ca_ada` in `kb/_course_outcomes_read.py` reads the page and its reports once
+(`kb/_course_outcomes_canada.py`). Plan: [`objectives_slos_push_plan`](../plans/objectives_slos_push_plan.md).
 
 ### San Diego College of Continuing Education's outcomes page
 Found by Sky 880 on 2026-12-27, after its course outlines turned out to print no outcomes. Holder: the college, at

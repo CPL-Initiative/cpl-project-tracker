@@ -3973,6 +3973,24 @@ def cerritos_main(a) -> int:
             browser.close()
 
 
+# Cañada College prints its courses' outcomes in two reports a department, and no course outline is open: the read and its
+# parser are that module's own (S881).
+canada_slo = _load("course_outcomes_canada", "_course_outcomes_canada.py")
+
+
+def canada_main(a) -> int:
+    """The Cañada read: its list page, then each December 2018 report it links, asked for by the census's polite reader."""
+    from playwright.sync_api import sync_playwright  # runner only
+    from _program_requirements_pilot import read_pdf
+    with sync_playwright() as p:
+        browser, reader = polite_reader(p, a.delay)
+        try:
+            return canada_slo.main(a, lambda url: read_pdf(reader, url, {}), reader.load,
+                                   index_mod.record_codes([canada_slo.SLUG])[canada_slo.SLUG], settle_lists)
+        finally:
+            browser.close()
+
+
 def reparse_chaffey(path: str, folder: str, d: dict) -> int:
     """A Chaffey trial's rows parsed again from the pages it filed (report 225's HTML, or 1225's PDF where the row
     came from it), stamped with the current parser's fingerprint."""
@@ -4256,6 +4274,8 @@ def reparse(folder: str) -> int:
     read them."""
     if cerritos_slo.filed_read(folder):
         return cerritos_slo.refile(folder, index_mod.record_codes([cerritos_slo.SLUG])[cerritos_slo.SLUG], settle_lists)
+    if canada_slo.filed_text(folder):
+        return canada_slo.refile(folder, index_mod.record_codes([canada_slo.SLUG])[canada_slo.SLUG], settle_lists)
     path = os.path.join(folder, "read.json")
     d = json.load(open(path))
     if urllib.parse.urlparse(d.get("host") or "").netloc.lower() == CHAFFEY_HOST:
@@ -4360,6 +4380,9 @@ def main(argv=None) -> int:
     if a.catalog == cerritos_slo.SLUG:
         # One PDF report a subject, and only for the courses no filed read holds outcomes for (S880).
         return cerritos_main(a)
+    if a.catalog == canada_slo.SLUG:
+        # Two PDF reports a department, every course of the college at once (S881).
+        return canada_main(a)
     if a.catalog == MTSAC_SLUG and not a.trial:
         rc = mtsac_recall()
         if not rc["ok"]:

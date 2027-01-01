@@ -318,6 +318,36 @@ an older reader opened. Of Moreno Valley's 46, one belongs to a course on an Act
 **The 4,099 need the count Cerritos got:** which outlines print no SLOs, and which courses no public list holds. That is the
 college's share, and its row on the Collect list says so.
 
+## Three colleges with no SLOs at all (January 1, 2027)
+
+At 3:00 AM PT every course on an Active program lacked SLOs at MiraCosta (528 courses), Cañada (425) and Skyline (266), and
+all but 68 of those 1,219 lacked objectives too.
+
+**Cañada's SLOs are public in part.** Its assessment office links 35 PDF reports of December 2018, two a department
+(https://canadacollege.edu/assessmentsloplo/plos.php). Each sets a course's SLOs beside the college's or a program's
+outcomes. They print 1,192 statements for 340 courses, and no objectives. One read of them (run 53134658857) gives SLOs to 307
+of the college's courses. 207 of those are on an Active program, about half of the 425. The title says how sure a row is:
+
+| The report's title and the course's title today | Courses | Confidence |
+|---|---|---|
+| The same | 246 | 55 |
+| The same in part, or the course has a new number or no title on file | 30 | 45 |
+| Another title that shares a word | 28 | 35 |
+| Another title that shares none: ECE 254, ENGL C1000 and ENGL C1001 | 3 | 25 |
+
+23 of the 307 took a new number since 2018: ENGL C1000 was ENGL 100. The state's control number ties the two, and the row
+names the old one. The load is `host=canada_slo_reports`, `kind=missing_slo`. Its undo is
+`select public.course_outcomes_delete_by_flag('slo_report_2018', false);`, or the ids on its receipt. No later report is
+public: the office's 42 assessment plans for 2026 to 2029 name the courses without the words of an outcome.
+
+**Skyline's, and the rest of Cañada's, wait on their district.** The outlines stand in the San Mateo district's curriculum
+system, whose robots.txt closes the whole host (`kb/reference/blocked_hosts.json`). Skyline's assessment pages print
+program outcomes, and its plans list courses by number alone. A handful of its outlines are public, three of them samples on
+its curriculum committee's page.
+
+**MiraCosta waits on the college.** Its curriculum system sends visitors to a sign-in. The lead closed that hunt on December 9,
+2026, after he had sent the college a request.
+
 ## What waits on a college
 
 | Who | Courses | Neither | What stops us | What would open it |
@@ -331,6 +361,9 @@ college's share, and its row on the Collect list says so.
 | Los Medanos | 434 of 491 | 1 | 632 of its 715 outlines leave the objectives field empty. They do print SLOs | The college writes objectives; the statewide substitutes stay |
 | Feather River | 317 | 43 | Its public outline report prints no objectives (0 of 337), and its other reports are not marked public | The college marks a report with objectives public, or exports them |
 | Evergreen Valley | 248 of 403 | 13 | 236 outlines leave the objectives section empty, and 12 courses are not on its public list | The college fills the section, or lists the 12 |
+| MiraCosta | 528 | 495 | Its curriculum system asks for a sign-in. The lead closed the hunt on December 9 | The college's answer to his request |
+| Skyline | 266 | 252 | The San Mateo district's outline system closes itself to automated reading | The district allows our reader, or exports its outlines |
+| Cañada | 425, and about 218 after the load | 404 | The same | The same |
 
 Nothing goes to a college from here. The lead makes each ask; COBI drafts it. Fullerton, Cypress and North Orange stay
 his own work, and Santa Monica takes no automated reads.

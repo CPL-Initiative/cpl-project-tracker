@@ -60,6 +60,7 @@ PDF_ROAD = ["kb/_course_outcomes_read.py", "kb/_course_outcomes_pdf_cut.py", "kb
 GUEST = ["kb/_laccd_elumen_read.py", ".github/workflows/course-outcomes-read.yml", "kb/_course_outcomes_load.py"]
 COURSE_SEARCH = ["kb/_vcccd_course_search_read.py", ".github/workflows/vcccd-course-search-read.yml",
                  "kb/_course_outcomes_load.py"]
+SLO_REPORTS = ["kb/_course_outcomes_read.py", ".github/workflows/course-outcomes-read.yml", "kb/_course_outcomes_load.py"]
 DROPPED = ["scripts/cor_drop_intake.py", ".github/workflows/cor-wave-intake.yml", "kb/_course_outcomes_load.py"]
 # Read system -> (method, source words, reader path). "other" is decided by what the read parsed its rows from.
 SYSTEMS = {
@@ -74,6 +75,7 @@ SYSTEMS = {
     "word": ("html_reader", "public course outlines in Word files on the college's own site", DROPPED),
     "slo_spreadsheet_pdf": ("pdf_parse", "the college's public list of SLOs (PDF)", DROPPED),
     "oats_xlsx": ("html_reader", "the college's public SLO spreadsheets", DROPPED),
+    "slo_report": ("pdf_parse", "the college's public SLO reports, by subject or department (PDF)", SLO_REPORTS),
     # A hand-over names its own parser in the read file (source.parser), and read_meta puts it first in the path.
     "handover": ("handover_manual", "the college's own course outlines, handed over", ["kb/_course_outcomes_load.py"]),
 }
