@@ -2,27 +2,70 @@
  "about": "Pages scripts/live_pages.js opens on the published site every night. must and never are patterns, read without regard to case. A page joins the list with one row.",
  "pages": [
   {
-   "name": "San Francisco's Fire Protection, the college's view",
-   "at": "#cpl-pathways/college/City College of San Francisco/record/37731",
+   "name": "American River, a program page",
+   "at": "#cpl-pathways/college/American River College/record/04518/course/ACCT%20101",
    "must": [
-    "Fire Protection"
+    "As printed in the college.s program page"
    ],
    "never": [
-    "Only learning outcome 4 is visible",
-    "outcomes 1-3 are cut off"
-   ],
-   "steps": []
+    "sign in to",
+    "could not be read"
+   ]
   },
   {
-   "name": "Antelope Valley, a second program",
-   "at": "#cpl-pathways/college/Antelope Valley College/record/46295",
+   "name": "San Bernardino Valley, an SLO list",
+   "at": "#cpl-pathways/college/San Bernardino Valley College/record/04863/course/ACCT%20200",
    "must": [
-    "Antelope Valley"
+    "As printed in the college.s SLO list"
    ],
    "never": [
+    "sign in to",
     "could not be read"
+   ]
+  },
+  {
+   "name": "Hartnell, an SLO list handed over",
+   "at": "#cpl-pathways/college/Hartnell College/record/40051/course/AAT%20100",
+   "must": [
+    "As printed in the college.s SLO list"
    ],
-   "steps": []
+   "never": [
+    "sign in to",
+    "could not be read"
+   ]
+  },
+  {
+   "name": "Cerritos, a class syllabus",
+   "at": "#cpl-pathways/college/Cerritos College/record/02202/course/A%26P%20120",
+   "must": [
+    "As printed in the class syllabus"
+   ],
+   "never": [
+    "sign in to",
+    "could not be read"
+   ]
+  },
+  {
+   "name": "Cerritos, an SLO report",
+   "at": "#cpl-pathways/college/Cerritos College/record/02202/course/A%26P%20200",
+   "must": [
+    "As printed in the college.s SLO report"
+   ],
+   "never": [
+    "sign in to",
+    "could not be read"
+   ]
+  },
+  {
+   "name": "Southwestern, an SLO list",
+   "at": "#cpl-pathways/college/Southwestern College/record/05375/course/ACCT%20101",
+   "must": [
+    "As printed in the college.s SLO list"
+   ],
+   "never": [
+    "sign in to",
+    "could not be read"
+   ]
   }
  ]
 }
