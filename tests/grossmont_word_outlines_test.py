@@ -90,6 +90,10 @@ check("an unmarked line and a dash are items too", r["objectives"] == ["Analyze 
 r = one(outline("MUSIC 290 – PIANO", ["\ta.\tPlay scales at a", "moderate to fast tempo (MM = 60-160).", "-", "b Perform assigned parts."], ["a.\tPlay."]), "MUS 290")
 check("a wrapped line joins its item, an empty mark is none, and a letter with no period is a mark",
       r["objectives"] == ["Play scales at a moderate to fast tempo (MM = 60-160).", "Perform assigned parts."], r["objectives"])
+r = one(outline("CSIS 070 – DRONE FLIGHT SCHOOL", ["\ta.\tFly."], ["a.\tLand."]).replace("Course Objectives\n\tThe student will:", "Course Objectives The student will:")
+        .replace("Outcomes\nUpon", "Outcomes Upon"), "CSIS 70")
+check("a heading that carries its lead on the same line", (r["objectives"], r["objectives_lead"], r["outcomes"]) == (["Fly."], "The student will:", ["Land."])
+      and r["lead"].startswith("Upon completion"), r)
 for close in ("Revised and Approved by the Governing Board: 5/21/19", "Approved by the Governing Board: 5/21/19", "Date approved by the Governing Board: December 14, 2021",
               "Submitted by A. Person", "Prepared by A. Person", "Originator: A. Person", "Department Chair: A. Person"):
     got = one(outline("MUSIC 111 – JAZZ", ["\ta.\tName styles."], ["a.\tName players."], close), "MUS 111")["outcomes"]

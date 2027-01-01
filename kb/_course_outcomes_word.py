@@ -23,10 +23,12 @@ OBJ_HEADING = "Course Objectives"
 
 MARK = re.compile(r"^\s*(?:(?:\(?[a-z]{1,2}|\d{1,2}|[ivx]{1,4})[.)]|[-\u2022\u25aa\u25cf\u00b7\uf0a7\uf0b7o](?=\s|$)|(?-i:[a-z])\s+(?-i:(?=[A-Z])))\s*", re.I)
 NUMBERED_HEAD = r"^[\s\-]*(?:\d{1,2}[.)]?)?\s*"
-OBJ_HEAD = re.compile(NUMBERED_HEAD + r"Course\s+Objectives?\s*:?\s*$", re.I)
+# A heading can carry its lead on the same line (CSIS 70: "Course Objectives The student will:").
+OBJ_HEAD = re.compile(NUMBERED_HEAD + r"Course\s+Objectives?\s*:?\s*(?P<lead>(?:The\s+)?students?\s+(?:will|should)\b[^.]{0,60})?$", re.I)
 OBJ_END = re.compile(NUMBERED_HEAD + r"(?:Instructional\s+Facilit(?:y|ies)|Special\s+Materials\s+Required|Course\s+Content|Method\s+of\s+Instruction|"
                      r"Methods?\s+of\s+Evaluating)\b", re.I)
-SLO_HEAD = re.compile(NUMBERED_HEAD + r"(?:Addendum\s*:?\s*)?(?:Expected\s+)?(?:Student|Course)\s+Learning\s+Outcomes?\s*(?:\(SLOs?\))?\s*:?\s*$", re.I)
+SLO_HEAD = re.compile(NUMBERED_HEAD + r"(?:Addendum\s*:?\s*)?(?:Expected\s+)?(?:Student|Course)\s+Learning\s+Outcomes?\s*(?:\(SLOs?\))?\s*:?\s*"
+                      r"(?P<lead>Upon\b[^.]{0,160}following\s*:?)?\s*$", re.I)
 SLO_END = re.compile(r"^\s*(?:(?:Date\s+)?(?:Approved|Revised|Reviewed|Updated|Prepared|Submitted|Originated|Originator)\b|Curriculum\s+Committee|"
                      r"(?:GCCCD\s+)?Governing\s+Board|Date\s*:|Faculty\s+(?:Originator|Contact|Member)|Department\s+Chair|Addendum\b|Page\s+\d+)", re.I)
 LEAD = re.compile(r"^(?:The\s+)?(?:students?|learners?)\s+(?:will|should)(?:\s+be\s+able\s+to)?(?:\s+do\s+the\s+following)?\s*:?$|"
@@ -108,7 +110,8 @@ def section(lines: list[str], head: re.Pattern, end: re.Pattern, last: bool = Fa
     at = [i for i, ln in enumerate(lines) if head.match(ln)]
     if not at:
         return None
-    start, out = at[-1] if last else at[0], []
+    start = at[-1] if last else at[0]
+    out = [x for x in [head.match(lines[start]).group("lead")] if x]
     for ln in lines[start + 1:]:
         if end.match(re.sub(r"^\s*-\s+(?=\d)", "", ln)) or (not last and SLO_HEAD.match(ln)):
             break
