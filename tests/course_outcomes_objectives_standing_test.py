@@ -155,6 +155,49 @@ def _():
     assert 'if needs_page_text(course["report"]) and "_text" not in row:' in src, "the full read's after() must use needs_page_text"
 
 
+@check("Evergreen Valley heads its SLOs 'Learning Outcomes': both lists file, on that host alone, in either order")
+def _():
+    # The statements are ACCTG 022's own, as an outside reader filed them on December 5, 2026, under the headings it named.
+    path = os.path.join(OUT, "grok_evergreen_valley", "read_20261205122401_p1of1.json")
+    filed = next(r for r in json.load(open(path))["rows"] if r["code"] == "ACCTG 022")
+    assert (filed["heading"], filed["objectives_heading"]) == ("Learning Outcomes", "Objectives"), filed
+    report, slos, objectives = filed["report"], filed["outcomes"], filed["objectives"]
+    assert (len(slos), len(objectives)) == (3, 7)
+
+    def page(first, second, number=False):
+        out = ["ACCTG 022 Payroll Accounting", "Course Description", "A course in payroll."]
+        for head, items in (first, second):
+            out += [head] + ["%s%s" % ("%d. " % (i + 1) if number else "", x) for i, x in enumerate(items)]
+        return "\n".join(out + ["Course Lecture Content", "Payroll laws", "Course Lab Content", "A payroll cycle",
+                                "Methods of Instruction", "Lecture"])
+
+    def read_page(text, url=report, hand=True):
+        rows = [{"report": url, "status": 200, **read.parse_page("", text, "curriqunet", url)}]
+        read.settle_row(rows, {**rows[0], "_text": text if hand else ""})
+        return rows[0]
+    two = ("Objectives", objectives), ("Learning Outcomes", slos)
+    for text in (page(*two), page(*two[::-1]), page(*two, number=True), page(("Objectives:", objectives), ("LEARNING OUTCOMES:", slos))):
+        got = read_page(text)
+        assert got["outcomes"] == slos and got["objectives"] == objectives, got
+        assert got["heading"].lower() == "learning outcomes" and got["shape"] == "list" and "page_words" not in got, got
+    # An outline that leaves its objectives empty files its SLOs alone (253 of the 425 outlines on file), and the lecture
+    # and lab content under them stays out of both lists: a first read, not kept, had filed it on 24 outlines of 24.
+    for order in ((("Objectives", []), ("Learning Outcomes", slos)), (("Learning Outcomes", slos), ("Objectives", []))):
+        alone = read_page(page(*order))
+        assert alone["outcomes"] == slos and not alone["objectives"] and alone["objectives_heading"] is None, alone
+    # Without the rule the objectives run on into the SLOs. A full read hands the page's text over, so it never does.
+    bare = read_page(page(*two), hand=False)
+    assert not bare["outcomes"] and bare["objectives"] == objectives + slos, bare
+    assert read.needs_page_text(report), "an Evergreen Valley report must get the page's text on a full read"
+    # Another host's row, a page that did not answer 200 and a page that never prints the line come back as they were.
+    for row in ({"report": "https://sjcc.curriqunet.com/x", "status": 200}, {"report": report, "status": 500}):
+        assert read.host_slo_heading(row, page(*two)) is row, row
+    row = {"report": report, "status": 200, "outcomes": slos}
+    assert read.host_slo_heading(row, "Student Learning Outcomes\nWeld a joint.") is row
+    assert read.parser_fingerprint("evc.curriqunet.com") != read.parser_fingerprint(), "the part is not in Evergreen's fingerprint"
+    assert read.parser_fingerprint("rccd.curriqunet.com") == read.parser_fingerprint(), "the part reached another host's fingerprint"
+
+
 @check("CourseLeaf, the Coast district (pinned trial 38508460207): every page that prints SLOs also files objectives")
 def _():
     pages = trial_pages("courseleaf")

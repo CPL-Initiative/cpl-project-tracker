@@ -1,0 +1,331 @@
+{
+ "_about": "Santa Barbara City College: 15 courses that COBI counts (15 on a program in teach-out alone) with no SLOs and no objectives on file, whose public outline no read had opened, each at the address the college's own list gives it (S881).",
+ "url": "https://sbcc.curriqunet.com/",
+ "client": null,
+ "report_title": "outline",
+ "report_ids": null,
+ "status_keep": "Active",
+ "host": "sbcc",
+ "source": [
+  "kb/course_outline_index/index_48525017120.json"
+ ],
+ "index": {
+  "CIS 120": [
+   {
+    "course_id": 8674,
+    "title": "Introduction to NoSQL Databases",
+    "proposal_type": "Modified Credit Course Proposal",
+    "reports": [
+     "https://sbcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8674?entityType=Course&reportId=316"
+    ]
+   }
+  ],
+  "CIS 222": [
+   {
+    "course_id": 8935,
+    "title": "MS Azure Cloud Administration",
+    "proposal_type": "Modified Credit Course Proposal",
+    "reports": [
+     "https://sbcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8935?entityType=Course&reportId=316"
+    ]
+   }
+  ],
+  "CIS 231": [
+   {
+    "course_id": 6449,
+    "title": "SQL Server Design&Programming",
+    "proposal_type": "Modified Credit Course Proposal",
+    "reports": [
+     "https://sbcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6449?entityType=Course&reportId=316"
+    ]
+   }
+  ],
+  "CIS 232": [
+   {
+    "course_id": 8705,
+    "title": "SQL Server Database Administration",
+    "proposal_type": "Modified Credit Course Proposal",
+    "reports": [
+     "https://sbcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8705?entityType=Course&reportId=316"
+    ]
+   }
+  ],
+  "CIS 237": [
+   {
+    "course_id": 8726,
+    "title": "Advanced SQL Programming",
+    "proposal_type": "Modified Credit Course Proposal",
+    "reports": [
+     "https://sbcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8726?entityType=Course&reportId=316"
+    ]
+   }
+  ],
+  "CIS 238": [
+   {
+    "course_id": 7884,
+    "title": "Data Warehousing with SQL Server",
+    "proposal_type": "Modified Credit Course Proposal",
+    "reports": [
+     "https://sbcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7884?entityType=Course&reportId=316"
+    ]
+   }
+  ],
+  "CIS 239": [
+   {
+    "course_id": 6359,
+    "title": "Crystal Reports",
+    "proposal_type": "Modified Credit Course Proposal",
+    "reports": [
+     "https://sbcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6359?entityType=Course&reportId=316"
+    ]
+   }
+  ],
+  "CIS 251": [
+   {
+    "course_id": 6871,
+    "title": "Advanced SQL Server Programming",
+    "proposal_type": "Modified Credit Course Proposal",
+    "reports": [
+     "https://sbcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6871?entityType=Course&reportId=316"
+    ]
+   }
+  ],
+  "CIS 252": [
+   {
+    "course_id": 8671,
+    "title": "MySQL Design and Programming",
+    "proposal_type": "Modified Credit Course Proposal",
+    "reports": [
+     "https://sbcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8671?entityType=Course&reportId=316"
+    ]
+   }
+  ],
+  "CIS 253": [
+   {
+    "course_id": 7883,
+    "title": "Business Intelligence with Microsoft SQL Server",
+    "proposal_type": "Modified Credit Course Proposal",
+    "reports": [
+     "https://sbcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7883?entityType=Course&reportId=316"
+    ]
+   }
+  ],
+  "CIS 254": [
+   {
+    "course_id": 7889,
+    "title": "MongoDB Design and Programming",
+    "proposal_type": "New Credit Course Proposal",
+    "reports": [
+     "https://sbcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7889?entityType=Course&reportId=316"
+    ]
+   }
+  ],
+  "CIS 255": [
+   {
+    "course_id": 7890,
+    "title": "Apache Cassandra Design and Programming",
+    "proposal_type": "New Credit Course Proposal",
+    "reports": [
+     "https://sbcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7890?entityType=Course&reportId=316"
+    ]
+   }
+  ],
+  "CIS 264": [
+   {
+    "course_id": 9601,
+    "title": "AWS Cloud Computing Architecture",
+    "proposal_type": "Modified Credit Course Proposal",
+    "reports": [
+     "https://sbcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/9601?entityType=Course&reportId=316"
+    ]
+   }
+  ],
+  "FR 130": [
+   {
+    "course_id": 3446,
+    "title": "Intermediate Conversation",
+    "proposal_type": "Plus Hour Changes",
+    "reports": [
+     "https://sbcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/3446?entityType=Course&reportId=316"
+    ]
+   }
+  ],
+  "FR 140": [
+   {
+    "course_id": 3448,
+    "title": "Intermediate Conversation",
+    "proposal_type": "Plus Hour Changes",
+    "reports": [
+     "https://sbcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/3448?entityType=Course&reportId=316"
+    ]
+   }
+  ]
+ },
+ "courses": [
+  {
+   "code": "CIS 120",
+   "title": "Introduction to NoSQL Databases",
+   "course_id": 8674,
+   "control_number": "CCC000562448",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Santa Barbara City College",
+   "report": "https://sbcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8674?entityType=Course&reportId=316",
+   "college_slug": "santa_barbara_city"
+  },
+  {
+   "code": "CIS 222",
+   "title": "MS Azure Cloud Administration",
+   "course_id": 8935,
+   "control_number": "CCC000577338",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Santa Barbara City College",
+   "report": "https://sbcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8935?entityType=Course&reportId=316",
+   "college_slug": "santa_barbara_city"
+  },
+  {
+   "code": "CIS 231",
+   "title": "SQL Server Design&Programming",
+   "course_id": 6449,
+   "control_number": "CCC000593406",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Santa Barbara City College",
+   "report": "https://sbcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6449?entityType=Course&reportId=316",
+   "college_slug": "santa_barbara_city"
+  },
+  {
+   "code": "CIS 232",
+   "title": "SQL Server Database Administration",
+   "course_id": 8705,
+   "control_number": "CCC000593407",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Santa Barbara City College",
+   "report": "https://sbcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8705?entityType=Course&reportId=316",
+   "college_slug": "santa_barbara_city"
+  },
+  {
+   "code": "CIS 237",
+   "title": "Advanced SQL Programming",
+   "course_id": 8726,
+   "control_number": "CCC000593408",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Santa Barbara City College",
+   "report": "https://sbcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8726?entityType=Course&reportId=316",
+   "college_slug": "santa_barbara_city"
+  },
+  {
+   "code": "CIS 238",
+   "title": "Data Warehousing with SQL Server",
+   "course_id": 7884,
+   "control_number": "CCC000582198",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Santa Barbara City College",
+   "report": "https://sbcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7884?entityType=Course&reportId=316",
+   "college_slug": "santa_barbara_city"
+  },
+  {
+   "code": "CIS 239",
+   "title": "Crystal Reports",
+   "course_id": 6359,
+   "control_number": "CCC000574815",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Santa Barbara City College",
+   "report": "https://sbcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6359?entityType=Course&reportId=316",
+   "college_slug": "santa_barbara_city"
+  },
+  {
+   "code": "CIS 251",
+   "title": "Advanced SQL Server Programming",
+   "course_id": 6871,
+   "control_number": "CCC000583134",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Santa Barbara City College",
+   "report": "https://sbcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6871?entityType=Course&reportId=316",
+   "college_slug": "santa_barbara_city"
+  },
+  {
+   "code": "CIS 252",
+   "title": "MySQL Design and Programming",
+   "course_id": 8671,
+   "control_number": "CCC000593409",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Santa Barbara City College",
+   "report": "https://sbcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8671?entityType=Course&reportId=316",
+   "college_slug": "santa_barbara_city"
+  },
+  {
+   "code": "CIS 253",
+   "title": "Business Intelligence with Microsoft SQL Server",
+   "course_id": 7883,
+   "control_number": "CCC000593849",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Santa Barbara City College",
+   "report": "https://sbcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7883?entityType=Course&reportId=316",
+   "college_slug": "santa_barbara_city"
+  },
+  {
+   "code": "CIS 254",
+   "title": "MongoDB Design and Programming",
+   "course_id": 7889,
+   "control_number": "CCC000593850",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Santa Barbara City College",
+   "report": "https://sbcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7889?entityType=Course&reportId=316",
+   "college_slug": "santa_barbara_city"
+  },
+  {
+   "code": "CIS 255",
+   "title": "Apache Cassandra Design and Programming",
+   "course_id": 7890,
+   "control_number": "CCC000593851",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Santa Barbara City College",
+   "report": "https://sbcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7890?entityType=Course&reportId=316",
+   "college_slug": "santa_barbara_city"
+  },
+  {
+   "code": "CIS 264",
+   "title": "AWS Cloud Computing Architecture",
+   "course_id": 9601,
+   "control_number": "CCC000624275",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Santa Barbara City College",
+   "report": "https://sbcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/9601?entityType=Course&reportId=316",
+   "college_slug": "santa_barbara_city"
+  },
+  {
+   "code": "FR 130",
+   "title": "Intermediate Conversation",
+   "course_id": 3446,
+   "control_number": "CCC000395061",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Santa Barbara City College",
+   "report": "https://sbcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/3446?entityType=Course&reportId=316",
+   "college_slug": "santa_barbara_city"
+  },
+  {
+   "code": "FR 140",
+   "title": "Intermediate Conversation",
+   "course_id": 3448,
+   "control_number": "CCC000385634",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Santa Barbara City College",
+   "report": "https://sbcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/3448?entityType=Course&reportId=316",
+   "college_slug": "santa_barbara_city"
+  }
+ ]
+}

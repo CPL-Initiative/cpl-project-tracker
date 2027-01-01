@@ -2272,7 +2272,10 @@ def own_section(row: dict, text: str) -> dict:
 # filed the content, reading, assignments and page footer as objectives (ACCT 100: 82 filed, 21 printed). The cut runs
 # on the parsed row, after read_one and in reparse, never inside the base parse: these parts join this host's
 # fingerprint alone, so no other host's self-recall gate moves (d-lan-parse-parts-in-lan-fingerprint-only-s703).
-OBJ_END_BY_HOST = {"catalog.citruscollege.edu": re.compile(r"^major course content$", re.I)}
+# Evergreen Valley's outline goes from its objectives on to "Course Lecture Content" and "Course Lab Content" (S881). A first
+# read (53149211541, not kept) filed the content after them on each of its 24 outlines, 20 of which print no objective.
+OBJ_END_BY_HOST = {"catalog.citruscollege.edu": re.compile(r"^major course content$", re.I),
+                   "evc.curriqunet.com": re.compile(r"^course (?:lecture|lab) content:?$", re.I)}
 
 
 def host_objectives_end(row: dict) -> dict:
@@ -2302,6 +2305,8 @@ OBJ_END_PARTS = ("host_objectives_end",)
 # printed; PHOTO 009: 171 filed, 4 printed). Like the objectives cut, it runs on the parsed row, after read_one and in
 # reparse, never inside the base parse, and joins this host's fingerprint alone.
 SLO_END_BY_HOST = {"sjcc.curriqunet.com": re.compile(r"^course lecture content:?$", re.I),
+                   # Evergreen Valley prints its objectives between the two. Where they stood first, the content would follow.
+                   "evc.curriqunet.com": OBJ_END_BY_HOST["evc.curriqunet.com"],
                    # Fresno City's report 238 prints the outcomes last, and since 2026 a section on equity after them
                    # (trial 53005513845: ACCTG 19 6 filed, 1 printed; the other 11 pages end with the outcomes; S881).
                    "fresno.curriqunet.com": re.compile(r"^diversity,? equity,? and inclusion:?$", re.I),
@@ -2422,6 +2427,30 @@ def host_objectives_inline_head(row: dict, text: str) -> dict:
 
 
 OBJ_INLINE_HEAD_PARTS = ("host_objectives_inline_head",)
+
+
+# A host that heads its SLOs with words the base parser does not know (S881). Evergreen Valley College's outline (report 41
+# on evc.curriqunet.com) heads its two lists "Learning Outcomes" and "Objectives". SLO_TITLE knows "Student" or "Course
+# Learning Outcomes", so the base parser would file no SLO there and run the objectives on into the SLOs. An outside reader
+# filed 425 of the college's outlines on December 5, 2026, and our own had never opened one. Like the rules above, this one
+# runs on the parsed row with the page's text, after read_one and in reparse, and joins this host's fingerprint alone.
+SLO_HEAD_BY_HOST = {"evc.curriqunet.com": re.compile(r"^[ \t]*(learning outcomes)[ \t]*:?[ \t]*$", re.I | re.M)}
+
+
+def host_slo_heading(row: dict, text: str) -> dict:
+    """The row of a host that heads its SLOs its own way (SLO_HEAD_BY_HOST), with both lists read again from the page's
+    text, that line put in the base parser's words, and the heading filed as printed. A row from any other host, one that
+    did not answer 200, and a page that never prints the line come back as they were."""
+    report = row.get("report") or ""
+    own = SLO_HEAD_BY_HOST.get(urllib.parse.urlparse(report).netloc.lower())
+    m = own.search(text or "") if own and row.get("status") == 200 else None
+    if not m:
+        return row
+    got = parse_page("", own.sub("Student Learning Outcomes", text), page_system(report), report)
+    return {**row, **got, "heading": m.group(1).strip() if got["outcomes"] else None}
+
+
+SLO_HEAD_PARTS = ("host_slo_heading",)
 
 
 # Victor Valley College's curriQunet report 270 (S837, trial 50208672883, 12 of 12 pages). Two things the base parse
@@ -2572,15 +2601,16 @@ TEMPLATE_PARTS = ("host_template_section", "host_template_outline")
 
 def needs_page_text(report: str | None) -> bool:
     """True when a full read must hand the page's whole text to settle_row: an HTML outline reader host (S791), a report
-    whose content can carry an objectives heading (own_section, S881), or a
-    host whose objectives heading carries its lead-in (OBJ_INLINE_HEAD_BY_HOST). Without it, settle_row runs
+    whose content can carry an objectives heading (own_section, S881), a host that heads its SLOs its own way
+    (SLO_HEAD_BY_HOST), or a host whose objectives heading carries its lead-in (OBJ_INLINE_HEAD_BY_HOST). Without it, settle_row runs
     host_objectives_inline_head on no text: full read 49955150703 (Clovis, S826) filed objectives on 2 of 428 pages
     after #4913, as read 48546903287 had before it, while the trial pages #4913 was tested on held their text. Mt. San
     Antonio's SLO page needs it for the course it prints and for why an empty page files none (mtsac_page)."""
     if not report or pdf_host(report):
         return False
     netloc = urllib.parse.urlparse(report).netloc.lower()
-    return (bool(outline_reader(report)) or netloc in OBJ_INLINE_HEAD_BY_HOST or netloc in NUMBERED_OUTLINE_HOSTS
+    return (bool(outline_reader(report)) or netloc in OBJ_INLINE_HEAD_BY_HOST or netloc in SLO_HEAD_BY_HOST
+            or netloc in NUMBERED_OUTLINE_HOSTS
             or netloc in TEMPLATE_BY_HOST or netloc == srweb.HOST or report.startswith(MTSAC_PAGE)
             or bool(own_heading(report)))
 
@@ -3466,6 +3496,9 @@ STOP_AT_REFUSAL_HOSTS |= {h + ".curriqunet.com" for h in ("imperial", "madera", 
                                                           "saddleback", "chabot", "hancockcollege", "cuesta", "sdccd",
                                                           "craftonhills", "shasta")}
 STOP_AT_REFUSAL_HOSTS |= {"ccsf.curricunet.com", "catalog.cccd.edu", "lbcc-public.courseleaf.com", "api-prod.elumenapp.com"}
+# And those of the fourth, which asks for 118 more outlines that no read had opened. Of the 4,186 outlines these four hosts
+# gave, 4,182 answered 200 at the address asked, and four of Delta's answered 500.
+STOP_AT_REFUSAL_HOSTS |= {"evc.curriqunet.com", "sbcc.curriqunet.com", "palomar.curriqunet.com", "delta.curricunet.com"}
 # A refusal in a row's access: the PDF readers' three words, then the browser's two (cor.access_of).
 REFUSED_ACCESS = ("blocked", "challenge", "robots_disallow", "refused", "sign_in")
 
@@ -4082,6 +4115,9 @@ def parser_fingerprint(host: str | None = None) -> str:
     if netloc in OBJ_INLINE_HEAD_BY_HOST:
         parts += ["%s:%s" % (netloc, inspect.getsource(g[n])) for n in OBJ_INLINE_HEAD_PARTS]
         parts.append("OBJ_INLINE_HEAD=%r/%d" % (OBJ_INLINE_HEAD_BY_HOST[netloc].pattern, OBJ_INLINE_HEAD_BY_HOST[netloc].flags))
+    if netloc in SLO_HEAD_BY_HOST:
+        parts += ["%s:%s" % (netloc, inspect.getsource(g[n])) for n in SLO_HEAD_PARTS]
+        parts.append("SLO_HEAD=%r/%d" % (SLO_HEAD_BY_HOST[netloc].pattern, SLO_HEAD_BY_HOST[netloc].flags))
     if netloc in NUMBERED_OUTLINE_HOSTS:
         parts += ["%s:%s" % (netloc, inspect.getsource(g[n])) for n in NUMBERED_OUTLINE_PARTS]
         parts += ["%s=%r/%d" % (n, g[n].pattern, g[n].flags) for n in NUMBERED_OUTLINE_PATTERNS]
@@ -4245,7 +4281,8 @@ def settle_row(rows: list[dict], row: dict) -> str:
     rows[-1] = host_own_cards(host_list_after_heading(rows[-1], row.get("_html") or ""), row.get("_html") or "")
     rows[-1] = elcamino.settle(rows[-1], text)
     rows[-1] = outline_reader_parse(host_pdf_parse(host_template_outline(host_numbered_outline(host_wrapped_lines(
-        host_outcomes_end(host_objectives_end(host_objectives_inline_head(own_section(rows[-1], text), text)))),
+        host_outcomes_end(host_objectives_end(host_objectives_inline_head(own_section(host_slo_heading(rows[-1], text), text),
+                                                                          text)))),
         text), text), text), text)
     rows[-1] = mtsac_page(settle_lists(srweb.settle(rows[-1], text)), text)
     return text
@@ -4307,7 +4344,7 @@ def reparse(folder: str) -> int:
                    offered_at=offered_at(text))
         row = host_own_cards(host_list_after_heading(apply_sections(row, page_html), page_html), page_html)
         d["rows"][i] = outline_reader_parse(host_template_outline(host_numbered_outline(host_wrapped_lines(
-            host_outcomes_end(host_objectives_end(host_objectives_inline_head(own_section(row, text), text)))),
+            host_outcomes_end(host_objectives_end(host_objectives_inline_head(own_section(host_slo_heading(row, text), text), text)))),
             text), text), text)
         d["rows"][i] = mtsac_page(settle_lists(srweb.settle(d["rows"][i], text)), text)
     if srweb.on_host(d.get("host")):

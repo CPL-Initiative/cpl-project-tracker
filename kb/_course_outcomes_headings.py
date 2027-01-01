@@ -220,6 +220,7 @@ NAMED = "form_heading"
 TOPIC = "content_topic"
 SHORT = "cut_short"
 TWICE = "objectives_list"
+FIELDS = "other_fields"
 PAGE_WORDS_WHY = {BUTTON: "the page's button", SECTION: "the lines of the page's next section",
                   EMPTY: "the mark of an empty field", LABEL: "the label of an empty field",
                   APPROVALS: "the course's approvals (general education areas, C-ID descriptors and their status)",
@@ -230,7 +231,11 @@ PAGE_WORDS_WHY = {BUTTON: "the page's button", SECTION: "the lines of the page's
                   RUBRIC: "a scoring rubric", NAMED: "a heading of the form: a core competency's name alone",
                   TOPIC: "a topic of the course content, under a heading like the objectives' own",
                   SHORT: "a list that stops before the outline's next section, so a part of it is missing",
-                  TWICE: "the course's objectives, filed as SLOs from an outline that prints no SLO"}
+                  TWICE: "the course's objectives, filed as SLOs from an outline that prints no SLO",
+                  FIELDS: "the page's next fields, under a line of text that was read as the SLO heading"}
+# The longest line that can be a heading. Of the lists on file that a load takes, six stand under a longer one, 167 to 726
+# characters, all at San Diego College of Continuing Education, whose outlines print no SLO heading (S881).
+HEADING_MOST = 150
 # The keys a settled row keeps its record under; a row parsed again drops them first.
 RECORD_KEYS = ("heading_rule", "page_words", "ends_joined", "labels_off", "other_course_labels", "letters_mended", "line_breaks")
 # The label before an outcome: the course's code or a cross-listed pair of codes, when printed, the name, and the number.
@@ -755,6 +760,16 @@ def _objectives_once(row: dict) -> dict:
     return {**once, "heading": None, "lead": None}
 
 
+def _under_text(row: dict) -> dict:
+    """The row without an SLO list that stands under a line of text, and the row itself for every other list. A line longer
+    than HEADING_MOST that opens as a heading does ("Student Learning Outcomes 1. To provide instruction in ...") is what
+    a field of the page holds, and the lines under it name its next fields ("Disciplines", "Minimum Qualification")."""
+    if not row.get("outcomes") or len(row.get("heading") or "") <= HEADING_MOST:
+        return row
+    out = _words_out(row, lambda said, url, kind: dict.fromkeys(range(len(said)), FIELDS) if kind == "slo" else {})
+    return {**out, "heading": None, "lead": None}
+
+
 def _ended(row: dict) -> dict:
     """The row whose objective list ends where its report's next section begins (OBJECTIVES_END_HEADING): that heading
     and the lines after it leave. A list that never reaches the heading was not read whole and leaves whole. The row
@@ -845,12 +860,12 @@ def _breaks_read(row: dict) -> dict:
 
 def settle_lists(row: dict, slos_read: bool = True) -> dict:
     """The read row as its lists are filed, and the row itself when every line stays. A line break that the page prints as
-    letters is read first (_breaks_read), so each rule after it sees whole lines. An SLO list that is the objective list
-    again leaves whole (_objectives_once), a topic of the course content that was read as the objectives leaves whole too
-    (_topics_out), and a list ends at its report's next section (_ended). The lines from outside each list leave next
-    (foreign_lines), then every heading (settle_headings, which looks for the button), then the button; the ends of broken
-    sentences are joined when nothing stands between a line and its end, the labels leave, and the letters a page broke
-    are made whole last."""
+    letters is read first (_breaks_read), so each rule after it sees whole lines. An SLO list under a line of text leaves
+    whole (_under_text), and so does one that is the objective list again (_objectives_once). A topic of the course content
+    that was read as the objectives leaves whole too (_topics_out), and a list ends at its report's next section (_ended).
+    The lines from outside each list leave next (foreign_lines), then every heading (settle_headings, which looks for the
+    button), then the button; the ends of broken sentences are joined when nothing stands between a line and its end, the
+    labels leave, and the letters a page broke are made whole last."""
     row = _breaks_read(row)
     return _letters_mended(_labels_off(_ends_joined(_form_out(
-        _words_out(settle_headings(_words_out(_ended(_topics_out(_objectives_once(row))), foreign_lines), slos_read), buttons)))))
+        _words_out(settle_headings(_words_out(_ended(_topics_out(_objectives_once(_under_text(row)))), foreign_lines), slos_read), buttons)))))

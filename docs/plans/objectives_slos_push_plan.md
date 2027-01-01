@@ -318,8 +318,8 @@ distance education proposal, whose report prints the whole outline, 59 are carpe
 (AP C 701), and 8 are nursing courses whose code was cut short (NURS 118-OB). The index now counts each row it passes over and
 names these courses. One read took them and 33 more (read 53140514091): 229 outlines, 160 SLO lists and 229 objective lists. The
 other 69 outlines print objectives and no SLO. At 3:00 AM PT, 175 of the college's courses on Active programs held no SLOs and 177
-no objectives. After the load about 70 should still hold no SLOs, because their outlines print none, and 2 no objectives: DA 91
-and N ESL 912 have no outline on the list.
+no objectives. At 6:10 AM PT, after the load (run 53147335014), 72 held no SLOs, most because their outlines print none, and 5
+no objectives. DA 91 and N ESL 912 have no outline on the list.
 
 **105 more of its outlines print objectives alone,** and each list had been filed under both kinds. The reader now files it once. A
 migration takes the SLO copies out, 194 live rows, and then 97 courses COBI counts show what their outlines print.
@@ -327,7 +327,34 @@ migration takes the SLO copies out, 194 live rows, and then 97 courses COBI coun
 **The same two rules reach other colleges** when their indexes run again. Rows their newest index did not keep: Riverside's
 district up to 2,188, San Bernardino's 114, San Joaquin Delta 70, Rio Hondo 49, Saddleback and Irvine Valley 45, Peralta 40,
 Chaffey 22, Imperial Valley 14 and seven more colleges 26. And a read may now ask for a course on an approved program or one in
-teach-out, as COBI's count does: 114 such courses with no SLOs have a public outline in an index on file, 24 at Evergreen Valley.
+teach-out, as COBI's count does.
+
+**The fourth round of rereads ended on January 1, 2027.** It asked ten hosts for 118 outlines that no read had opened: 113 of
+courses with neither list, and five of Delta's with no objectives. Most of these courses stand outside the Active programs: 62
+are on a program in teach-out alone, 18 on an approved one and 38 on an Active one. None was refused. The loads add only what a
+course lacks. On the Active programs 34 courses gain objectives, and two of them SLOs:
+
+| College | Outlines read | SLO rows | Objective rows | The courses' programs |
+|---|---|---|---|---|
+| San Diego Continuing Education | 32 | 0: its outlines print none | 32 | 31 Active, 1 in teach-out |
+| Evergreen Valley | 24 | 24 | 4: the other outlines leave them empty | In teach-out |
+| Santa Barbara City | 15 | 15 | 15 | In teach-out |
+| City College of San Francisco | 13 | 13 | 0: its outlines print none | In teach-out |
+| Chabot | 11 | 11 | 11 | Approved |
+| Clovis Community | 7 | 7 | 7 | In teach-out |
+| Riverside City | 7 | 7 | 7 | Approved |
+| San Joaquin Delta | 1 of 5 | 0: FASHION 19 has its own | 1 | Active |
+| Saddleback | 2 | 2 | 2 | Active |
+| San Diego City | 1 | 1 | 1 | In teach-out |
+| Victor Valley | 1 | 1 | 1 | In teach-out |
+| **All** | **114 of 118** | **81** | **81** | |
+
+- Evergreen Valley heads its SLOs *Learning Outcomes*, and its course content follows the objectives under *Course Lecture
+  Content*. The reader knows both now, for that host alone. An outside reader had filed the college's other outlines.
+- Four of Delta's outlines answered with the server's error on December 31 and again that day: ETHNS 30 and MUSIC 40B, 40C and
+  40D. They wait on the college.
+- Six SLO lists of San Diego Continuing Education held the page's field names, under a line of text that was read as their
+  heading. No load had taken them, and the reader no longer files such a list.
 
 **The queue asks for more** (1,073 outlines at 34 colleges). It counts every course in the program records, and outlines that
 an older reader opened. Of Moreno Valley's 46, one belongs to a course on an Active program. It should rank by those.
@@ -514,3 +541,9 @@ select json_build_object('read_at', now(), 'colleges', (select json_agg(row_to_j
 - Do Modesto's nine courses that stay with neither (ASTR C1001, BIOL C1000, MATH C2210 and others with new common course
   numbers) have an outline under an old code? The renamed-code crosswalk says.
 - Are 22 courses at Fresno City and 48 at Chaffey still taught? Most are on no public list of the college.
+- Should the loader part a line that numbers three or more statements in order? It does so only under San Diego's *Legacy Data*.
+  By its own rule 682 lists on file hold such a line: 251 at Cerritos, 54 at Marin, 34 at Mt. San Antonio and 343 elsewhere.
+- Should a live row take the confidence today's reader gives it? By the count of December 31, 8:28 PM PT, that is higher on 6,142
+  of the 39,980 eLumen outlines on file and lower on 30, and 1,708 would stand under another course, 942 of them at De Anza.
+- Which of the 212 live lists in Los Angeles that hold a statement broken over several lines can be joined with certainty? Only
+  about 22 carry item numbers that show where each statement starts.

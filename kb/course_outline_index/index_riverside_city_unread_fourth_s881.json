@@ -1,0 +1,164 @@
+{
+ "_about": "Riverside City College: 7 courses that COBI counts (7 on an approved program and no Active one) with no SLOs and no objectives on file, whose public outline no read had opened, each at the address the college's own list gives it (S881).",
+ "url": "https://rccd.curriqunet.com/",
+ "client": null,
+ "report_title": "outline",
+ "report_ids": null,
+ "status_keep": "Active",
+ "decimal_codes": true,
+ "host": "rccd",
+ "source": [
+  "kb/course_outline_index/index_53051260636.json"
+ ],
+ "index": {
+  "HCA 1": [
+   {
+    "course_id": 17138,
+    "title": "Professional Aspects of Anesthesia Technology",
+    "proposal_type": "Course Minor Modification",
+    "reports": [
+     "https://rccd.curriqunet.com/Report/Course/GetReport/17138?reportId=97"
+    ]
+   }
+  ],
+  "HCA 2": [
+   {
+    "course_id": 17139,
+    "title": "Basic Principles of Anesthesia Technology",
+    "proposal_type": "Course Minor Modification",
+    "reports": [
+     "https://rccd.curriqunet.com/Report/Course/GetReport/17139?reportId=97"
+    ]
+   }
+  ],
+  "HCA 3": [
+   {
+    "course_id": 17141,
+    "title": "Advanced Principles of Anesthesia Technology",
+    "proposal_type": "Course Major Modification",
+    "reports": [
+     "https://rccd.curriqunet.com/Report/Course/GetReport/17141?reportId=97"
+    ]
+   }
+  ],
+  "HCA 4": [
+   {
+    "course_id": 17144,
+    "title": "Anesthesia Technology Pharmacology",
+    "proposal_type": "Course Minor Modification",
+    "reports": [
+     "https://rccd.curriqunet.com/Report/Course/GetReport/17144?reportId=97"
+    ]
+   }
+  ],
+  "HCA 5": [
+   {
+    "course_id": 17145,
+    "title": "Anesthesia Technology Clinical Experience I",
+    "proposal_type": "Course Major Modification",
+    "reports": [
+     "https://rccd.curriqunet.com/Report/Course/GetReport/17145?reportId=97"
+    ]
+   }
+  ],
+  "HCA 6": [
+   {
+    "course_id": 17146,
+    "title": "Anesthesia Technology Clinical Experience II",
+    "proposal_type": "Course Major Modification",
+    "reports": [
+     "https://rccd.curriqunet.com/Report/Course/GetReport/17146?reportId=97"
+    ]
+   }
+  ],
+  "HCA 7": [
+   {
+    "course_id": 17147,
+    "title": "Anesthesia Technology Case Study Development and Program Review",
+    "proposal_type": "Course Minor Modification",
+    "reports": [
+     "https://rccd.curriqunet.com/Report/Course/GetReport/17147?reportId=97"
+    ]
+   }
+  ]
+ },
+ "courses": [
+  {
+   "code": "HCA 1",
+   "title": "Professional Aspects of Anesthesia Technology",
+   "course_id": 17138,
+   "control_number": "CCC000643010",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Riverside City College",
+   "report": "https://rccd.curriqunet.com/Report/Course/GetReport/17138?reportId=97",
+   "college_slug": "riverside_city"
+  },
+  {
+   "code": "HCA 2",
+   "title": "Basic Principles of Anesthesia Technology",
+   "course_id": 17139,
+   "control_number": "CCC000643011",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Riverside City College",
+   "report": "https://rccd.curriqunet.com/Report/Course/GetReport/17139?reportId=97",
+   "college_slug": "riverside_city"
+  },
+  {
+   "code": "HCA 3",
+   "title": "Advanced Principles of Anesthesia Technology",
+   "course_id": 17141,
+   "control_number": "CCC000643012",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Riverside City College",
+   "report": "https://rccd.curriqunet.com/Report/Course/GetReport/17141?reportId=97",
+   "college_slug": "riverside_city"
+  },
+  {
+   "code": "HCA 4",
+   "title": "Anesthesia Technology Pharmacology",
+   "course_id": 17144,
+   "control_number": "CCC000643013",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Riverside City College",
+   "report": "https://rccd.curriqunet.com/Report/Course/GetReport/17144?reportId=97",
+   "college_slug": "riverside_city"
+  },
+  {
+   "code": "HCA 5",
+   "title": "Anesthesia Technology Clinical Experience I",
+   "course_id": 17145,
+   "control_number": "CCC000657611",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Riverside City College",
+   "report": "https://rccd.curriqunet.com/Report/Course/GetReport/17145?reportId=97",
+   "college_slug": "riverside_city"
+  },
+  {
+   "code": "HCA 6",
+   "title": "Anesthesia Technology Clinical Experience II",
+   "course_id": 17146,
+   "control_number": "CCC000657612",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Riverside City College",
+   "report": "https://rccd.curriqunet.com/Report/Course/GetReport/17146?reportId=97",
+   "college_slug": "riverside_city"
+  },
+  {
+   "code": "HCA 7",
+   "title": "Anesthesia Technology Case Study Development and Program Review",
+   "course_id": 17147,
+   "control_number": "CCC000643016",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Riverside City College",
+   "report": "https://rccd.curriqunet.com/Report/Course/GetReport/17147?reportId=97",
+   "college_slug": "riverside_city"
+  }
+ ]
+}

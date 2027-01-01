@@ -1,0 +1,114 @@
+{
+ "_about": "San Joaquin Delta College: 5 courses that COBI counts (5 on an Active program) with no objectives on file, whose public outline no read had opened (four answered with an error on December 31), each at the address the college's own list gives it (S881).",
+ "url": "https://delta.curricunet.com/",
+ "client": null,
+ "report_title": "outline",
+ "report_ids": null,
+ "status_keep": "Active",
+ "decimal_codes": true,
+ "host": "delta",
+ "source": [
+  "kb/course_outline_index/index_53007429947.json"
+ ],
+ "index": {
+  "ETHNS 30": [
+   {
+    "course_id": 11088,
+    "title": "Introduction to Ethnic Studies",
+    "proposal_type": "Course Revision",
+    "reports": [
+     "https://delta.curricunet.com/DynamicReports/AllFieldsReportByEntity/11088?entityType=Course&reportId=248"
+    ]
+   }
+  ],
+  "MUSIC 40B": [
+   {
+    "course_id": 11464,
+    "title": "Applied Music II",
+    "proposal_type": "Course Revision",
+    "reports": [
+     "https://delta.curricunet.com/DynamicReports/AllFieldsReportByEntity/11464?entityType=Course&reportId=248"
+    ]
+   }
+  ],
+  "MUSIC 40C": [
+   {
+    "course_id": 11465,
+    "title": "Applied Music III",
+    "proposal_type": "Course Revision",
+    "reports": [
+     "https://delta.curricunet.com/DynamicReports/AllFieldsReportByEntity/11465?entityType=Course&reportId=248"
+    ]
+   }
+  ],
+  "MUSIC 40D": [
+   {
+    "course_id": 11466,
+    "title": "Applied Music IV",
+    "proposal_type": "Course Revision",
+    "reports": [
+     "https://delta.curricunet.com/DynamicReports/AllFieldsReportByEntity/11466?entityType=Course&reportId=248"
+    ]
+   }
+  ],
+  "FASHION 19": [
+   {
+    "course_id": 10931,
+    "title": "Retailing Fashion and Interiors",
+    "proposal_type": "Course Revision",
+    "reports": [
+     "https://delta.curricunet.com/DynamicReports/AllFieldsReportByEntity/10931?entityType=Course&reportId=248"
+    ]
+   }
+  ]
+ },
+ "courses": [
+  {
+   "code": "ETHNS 30",
+   "title": "Introduction to Ethnic Studies",
+   "course_id": 11088,
+   "report": "https://delta.curricunet.com/DynamicReports/AllFieldsReportByEntity/11088?entityType=Course&reportId=248",
+   "named_by": [
+    "san_joaquin_delta"
+   ]
+  },
+  {
+   "code": "MUSIC 40B",
+   "title": "Applied Music II",
+   "course_id": 11464,
+   "report": "https://delta.curricunet.com/DynamicReports/AllFieldsReportByEntity/11464?entityType=Course&reportId=248",
+   "named_by": [
+    "san_joaquin_delta"
+   ]
+  },
+  {
+   "code": "MUSIC 40C",
+   "title": "Applied Music III",
+   "course_id": 11465,
+   "report": "https://delta.curricunet.com/DynamicReports/AllFieldsReportByEntity/11465?entityType=Course&reportId=248",
+   "named_by": [
+    "san_joaquin_delta"
+   ]
+  },
+  {
+   "code": "MUSIC 40D",
+   "title": "Applied Music IV",
+   "course_id": 11466,
+   "report": "https://delta.curricunet.com/DynamicReports/AllFieldsReportByEntity/11466?entityType=Course&reportId=248",
+   "named_by": [
+    "san_joaquin_delta"
+   ]
+  },
+  {
+   "code": "FASHION 19",
+   "title": "Retailing Fashion and Interiors",
+   "course_id": 10931,
+   "control_number": "CCC000512055",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "San Joaquin Delta College",
+   "report": "https://delta.curricunet.com/DynamicReports/AllFieldsReportByEntity/10931?entityType=Course&reportId=248",
+   "college_slug": "san_joaquin_delta"
+  }
+ ]
+}

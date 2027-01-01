@@ -1,0 +1,521 @@
+{
+ "_about": "Evergreen Valley College: 24 courses that COBI counts (24 on a program in teach-out alone) with no SLOs and no objectives on file, whose public outline no read had opened, each at the address the college's own list gives it (S881).",
+ "url": "https://evc.curriqunet.com/",
+ "client": null,
+ "report_title": "outline",
+ "report_ids": null,
+ "status_keep": "Active",
+ "decimal_codes": true,
+ "host": "evc",
+ "source": [
+  "kb/course_outline_index/index_53003062812.json"
+ ],
+ "index": {
+  "ATH 058": [
+   {
+    "course_id": 5347,
+    "title": "Sports Conditioning for Competitive Athletes",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5347?reportId=41"
+    ]
+   }
+  ],
+  "ATH 064": [
+   {
+    "course_id": 5346,
+    "title": "Competitive Soccer",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5346?reportId=41"
+    ]
+   }
+  ],
+  "COUNS 012": [
+   {
+    "course_id": 6090,
+    "title": "Service-Learning: Personal and Career Development",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/6090?reportId=41"
+    ]
+   }
+  ],
+  "COUNS 013": [
+   {
+    "course_id": 6093,
+    "title": "Career Planning",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/6093?reportId=41"
+    ]
+   }
+  ],
+  "COUNS 014": [
+   {
+    "course_id": 5926,
+    "title": "College Success",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5926?reportId=41"
+    ]
+   }
+  ],
+  "DANCE 022C": [
+   {
+    "course_id": 5370,
+    "title": "High-Intermediate Social Dance ",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5370?reportId=41"
+    ]
+   }
+  ],
+  "FCS 050": [
+   {
+    "course_id": 5383,
+    "title": "Life Management",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5383?reportId=41"
+    ]
+   }
+  ],
+  "KINS 008C": [
+   {
+    "course_id": 5584,
+    "title": "Pickleball Advanced",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5584?reportId=41"
+    ]
+   }
+  ],
+  "KINS 009C": [
+   {
+    "course_id": 5586,
+    "title": "Badminton Advanced",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5586?reportId=41"
+    ]
+   }
+  ],
+  "KINS 009D": [
+   {
+    "course_id": 5587,
+    "title": "Badminton Tournament Play",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5587?reportId=41"
+    ]
+   }
+  ],
+  "KINS 012C": [
+   {
+    "course_id": 5590,
+    "title": "Advanced Basketball",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5590?reportId=41"
+    ]
+   }
+  ],
+  "KINS 012D": [
+   {
+    "course_id": 5591,
+    "title": "Basketball Tournament Play",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5591?reportId=41"
+    ]
+   }
+  ],
+  "KINS 039C": [
+   {
+    "course_id": 5610,
+    "title": "Mindfulness Fitness",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5610?reportId=41"
+    ]
+   }
+  ],
+  "KINS 047C": [
+   {
+    "course_id": 5613,
+    "title": "Tennis, Advanced",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5613?reportId=41"
+    ]
+   }
+  ],
+  "KINS 051C": [
+   {
+    "course_id": 5617,
+    "title": "Table Tennis Advanced",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5617?reportId=41"
+    ]
+   }
+  ],
+  "KINS 052D": [
+   {
+    "course_id": 5620,
+    "title": "Volleyball Tournament Play",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5620?reportId=41"
+    ]
+   }
+  ],
+  "KINS 053C": [
+   {
+    "course_id": 5605,
+    "title": "Jogging for Fitness Intermediate",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5605?reportId=41"
+    ]
+   }
+  ],
+  "MATH 022": [
+   {
+    "course_id": 5994,
+    "title": "Trigonometry",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5994?reportId=41"
+    ]
+   }
+  ],
+  "PED 022A": [
+   {
+    "course_id": 5330,
+    "title": "Adapted Cross Training",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5330?reportId=41"
+    ]
+   }
+  ],
+  "SL 001A": [
+   {
+    "course_id": 5388,
+    "title": "Introduction to American Sign Language",
+    "proposal_type": "Create / Modify DE Addendum Only",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5388?reportId=41"
+    ]
+   }
+  ],
+  "SL 001B": [
+   {
+    "course_id": 5458,
+    "title": "Intermediate American Sign Language",
+    "proposal_type": "Create / Modify DE Addendum Only",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5458?reportId=41"
+    ]
+   }
+  ],
+  "SPAN 001A": [
+   {
+    "course_id": 5043,
+    "title": "Elementary Spanish 1",
+    "proposal_type": "Create / Modify DE Addendum Only",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5043?reportId=41"
+    ]
+   }
+  ],
+  "SPAN 001B": [
+   {
+    "course_id": 5451,
+    "title": "Elementary Spanish 2",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5451?reportId=41"
+    ]
+   }
+  ],
+  "VIET 001A": [
+   {
+    "course_id": 5049,
+    "title": "Elementary Vietnamese",
+    "proposal_type": "Create / Modify DE Addendum Only",
+    "reports": [
+     "https://evc.curriqunet.com/Report/Course/GetReport/5049?reportId=41"
+    ]
+   }
+  ]
+ },
+ "courses": [
+  {
+   "code": "ATH 058",
+   "title": "Sports Conditioning for Competitive Athletes",
+   "course_id": 5347,
+   "control_number": "CCC000548284",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Evergreen Valley College",
+   "report": "https://evc.curriqunet.com/Report/Course/GetReport/5347?reportId=41",
+   "college_slug": "evergreen_valley"
+  },
+  {
+   "code": "ATH 064",
+   "title": "Competitive Soccer",
+   "course_id": 5346,
+   "control_number": "CCC000557484",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Evergreen Valley College",
+   "report": "https://evc.curriqunet.com/Report/Course/GetReport/5346?reportId=41",
+   "college_slug": "evergreen_valley"
+  },
+  {
+   "code": "COUNS 012",
+   "title": "Service-Learning: Personal and Career Development",
+   "course_id": 6090,
+   "control_number": "CCC000619119",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Evergreen Valley College",
+   "report": "https://evc.curriqunet.com/Report/Course/GetReport/6090?reportId=41",
+   "college_slug": "evergreen_valley"
+  },
+  {
+   "code": "COUNS 013",
+   "title": "Career Planning",
+   "course_id": 6093,
+   "control_number": "CCC000525881",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Evergreen Valley College",
+   "report": "https://evc.curriqunet.com/Report/Course/GetReport/6093?reportId=41",
+   "college_slug": "evergreen_valley"
+  },
+  {
+   "code": "COUNS 014",
+   "title": "College Success",
+   "course_id": 5926,
+   "control_number": "CCC000525848",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Evergreen Valley College",
+   "report": "https://evc.curriqunet.com/Report/Course/GetReport/5926?reportId=41",
+   "college_slug": "evergreen_valley"
+  },
+  {
+   "code": "DANCE 022C",
+   "title": "High-Intermediate Social Dance ",
+   "course_id": 5370,
+   "control_number": "CCC000574564",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Evergreen Valley College",
+   "report": "https://evc.curriqunet.com/Report/Course/GetReport/5370?reportId=41",
+   "college_slug": "evergreen_valley"
+  },
+  {
+   "code": "FCS 050",
+   "title": "Life Management",
+   "course_id": 5383,
+   "control_number": "CCC000322396",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Evergreen Valley College",
+   "report": "https://evc.curriqunet.com/Report/Course/GetReport/5383?reportId=41",
+   "college_slug": "evergreen_valley"
+  },
+  {
+   "code": "KINS 008C",
+   "title": "Pickleball Advanced",
+   "course_id": 5584,
+   "control_number": "CCC000567009",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Evergreen Valley College",
+   "report": "https://evc.curriqunet.com/Report/Course/GetReport/5584?reportId=41",
+   "college_slug": "evergreen_valley"
+  },
+  {
+   "code": "KINS 009C",
+   "title": "Badminton Advanced",
+   "course_id": 5586,
+   "control_number": "CCC000554698",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Evergreen Valley College",
+   "report": "https://evc.curriqunet.com/Report/Course/GetReport/5586?reportId=41",
+   "college_slug": "evergreen_valley"
+  },
+  {
+   "code": "KINS 009D",
+   "title": "Badminton Tournament Play",
+   "course_id": 5587,
+   "control_number": "CCC000554696",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Evergreen Valley College",
+   "report": "https://evc.curriqunet.com/Report/Course/GetReport/5587?reportId=41",
+   "college_slug": "evergreen_valley"
+  },
+  {
+   "code": "KINS 012C",
+   "title": "Advanced Basketball",
+   "course_id": 5590,
+   "control_number": "CCC000596799",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Evergreen Valley College",
+   "report": "https://evc.curriqunet.com/Report/Course/GetReport/5590?reportId=41",
+   "college_slug": "evergreen_valley"
+  },
+  {
+   "code": "KINS 012D",
+   "title": "Basketball Tournament Play",
+   "course_id": 5591,
+   "control_number": "CCC000564429",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Evergreen Valley College",
+   "report": "https://evc.curriqunet.com/Report/Course/GetReport/5591?reportId=41",
+   "college_slug": "evergreen_valley"
+  },
+  {
+   "code": "KINS 039C",
+   "title": "Mindfulness Fitness",
+   "course_id": 5610,
+   "control_number": "CCC000596800",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Evergreen Valley College",
+   "report": "https://evc.curriqunet.com/Report/Course/GetReport/5610?reportId=41",
+   "college_slug": "evergreen_valley"
+  },
+  {
+   "code": "KINS 047C",
+   "title": "Tennis, Advanced",
+   "course_id": 5613,
+   "control_number": "CCC000544503",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Evergreen Valley College",
+   "report": "https://evc.curriqunet.com/Report/Course/GetReport/5613?reportId=41",
+   "college_slug": "evergreen_valley"
+  },
+  {
+   "code": "KINS 051C",
+   "title": "Table Tennis Advanced",
+   "course_id": 5617,
+   "control_number": "CCC000556930",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Evergreen Valley College",
+   "report": "https://evc.curriqunet.com/Report/Course/GetReport/5617?reportId=41",
+   "college_slug": "evergreen_valley"
+  },
+  {
+   "code": "KINS 052D",
+   "title": "Volleyball Tournament Play",
+   "course_id": 5620,
+   "control_number": "CCC000564428",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Evergreen Valley College",
+   "report": "https://evc.curriqunet.com/Report/Course/GetReport/5620?reportId=41",
+   "college_slug": "evergreen_valley"
+  },
+  {
+   "code": "KINS 053C",
+   "title": "Jogging for Fitness Intermediate",
+   "course_id": 5605,
+   "control_number": "CCC000579700",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Evergreen Valley College",
+   "report": "https://evc.curriqunet.com/Report/Course/GetReport/5605?reportId=41",
+   "college_slug": "evergreen_valley"
+  },
+  {
+   "code": "MATH 022",
+   "title": "Trigonometry",
+   "course_id": 5994,
+   "control_number": "CCC000258971",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Evergreen Valley College",
+   "report": "https://evc.curriqunet.com/Report/Course/GetReport/5994?reportId=41",
+   "college_slug": "evergreen_valley"
+  },
+  {
+   "code": "PED 022A",
+   "title": "Adapted Cross Training",
+   "course_id": 5330,
+   "control_number": "CCC000049338",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Evergreen Valley College",
+   "report": "https://evc.curriqunet.com/Report/Course/GetReport/5330?reportId=41",
+   "college_slug": "evergreen_valley"
+  },
+  {
+   "code": "SL 001A",
+   "title": "Introduction to American Sign Language",
+   "course_id": 5388,
+   "control_number": "CCC000285762",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Evergreen Valley College",
+   "report": "https://evc.curriqunet.com/Report/Course/GetReport/5388?reportId=41",
+   "college_slug": "evergreen_valley"
+  },
+  {
+   "code": "SL 001B",
+   "title": "Intermediate American Sign Language",
+   "course_id": 5458,
+   "control_number": "CCC000273408",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Evergreen Valley College",
+   "report": "https://evc.curriqunet.com/Report/Course/GetReport/5458?reportId=41",
+   "college_slug": "evergreen_valley"
+  },
+  {
+   "code": "SPAN 001A",
+   "title": "Elementary Spanish 1",
+   "course_id": 5043,
+   "control_number": "CCC000263454",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Evergreen Valley College",
+   "report": "https://evc.curriqunet.com/Report/Course/GetReport/5043?reportId=41",
+   "college_slug": "evergreen_valley"
+  },
+  {
+   "code": "SPAN 001B",
+   "title": "Elementary Spanish 2",
+   "course_id": 5451,
+   "control_number": "CCC000251638",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Evergreen Valley College",
+   "report": "https://evc.curriqunet.com/Report/Course/GetReport/5451?reportId=41",
+   "college_slug": "evergreen_valley"
+  },
+  {
+   "code": "VIET 001A",
+   "title": "Elementary Vietnamese",
+   "course_id": 5049,
+   "control_number": "CCC000345402",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Evergreen Valley College",
+   "report": "https://evc.curriqunet.com/Report/Course/GetReport/5049?reportId=41",
+   "college_slug": "evergreen_valley"
+  }
+ ]
+}
