@@ -1,0 +1,357 @@
+{
+ "_what": "Receipt for kb/migrations/2027-01-01_s881_subject_codes_b2_b3.sql: twenty local subject codes, 37 rows, 849 credit courses, each printed name under its common subject. kb_curation INSERTs under two cohorts.",
+ "migration": "kb/migrations/2027-01-01_s881_subject_codes_b2_b3.sql",
+ "rollback": "kb/migrations/2027-01-01_s881_subject_codes_b2_b3_rollback.sql",
+ "table": "public.kb_curation",
+ "field": "subject_decision",
+ "cohort_reviewer_email": [
+  "subjects-lr-job7-b2-20261231@bot",
+  "subjects-lr-job7-b3-20261231@bot"
+ ],
+ "status": "not applied: waits for Sam's typed yes",
+ "ruling": "__SAMS_YES__",
+ "staged_by": {
+  "who": "COBIx, #3358",
+  "batch_2_refile_sql_sha256": "339ec850c93fb0112f57ae3ec35b88112a06e33e79378233f8d9c795e05c1527",
+  "batch_3_refile_sql_sha256": "7730a7c78aa0451ba0a637b1e76f4c342e8adea8288aa9e1ba5cac238638a3cc",
+  "differs_from_staged": [
+   "source: the words of Sam's typed yes, in place of the relayed answer",
+   "decided_at: the day of that yes",
+   "a refusal while the yes is not filled in"
+  ]
+ },
+ "live_read_before": {
+  "at": "2027-01-01T12:03:13Z",
+  "query": "the 37 keys, field subject_decision",
+  "result": "none of the 37 keys"
+ },
+ "declared_rows": "-- declared-rows: public.kb_curation 37 max (add-only)",
+ "counted": {
+  "main": "7f5240d0c6",
+  "credit_courses": 849,
+  "batch_2": 412,
+  "batch_3": 437,
+  "noncredit_courses_left_alone": 13,
+  "moved_since_staged": 0,
+  "codes_with_a_common_subject_already": 0
+ },
+ "rows": [
+  {
+   "course_id": "SUBJ:allan_hancock|ET|credit",
+   "common_code": "ENGT",
+   "local_title": "Engineering Technology",
+   "credit_courses": 28,
+   "noncredit_courses": 0,
+   "batch": 3
+  },
+  {
+   "course_id": "SUBJ:allan_hancock|IT|credit",
+   "common_code": "INDT",
+   "local_title": "Industrial Technology",
+   "credit_courses": 24,
+   "noncredit_courses": 0,
+   "batch": 3
+  },
+  {
+   "course_id": "SUBJ:antelope_valley|NS|credit",
+   "common_code": "NRSR",
+   "local_title": "Nursing Science",
+   "credit_courses": 9,
+   "noncredit_courses": 8,
+   "batch": 2
+  },
+  {
+   "course_id": "SUBJ:cabrillo|RT|credit",
+   "common_code": "RADT",
+   "local_title": "Radiologic Technology",
+   "credit_courses": 40,
+   "noncredit_courses": 0,
+   "batch": 2
+  },
+  {
+   "course_id": "SUBJ:chabot|PEAC|credit",
+   "common_code": "KINE",
+   "local_title": "Physical Education Activity",
+   "credit_courses": 99,
+   "noncredit_courses": 0,
+   "batch": 3
+  },
+  {
+   "course_id": "SUBJ:city_of_san_francisco|ET|credit",
+   "common_code": "ENGT",
+   "local_title": "Engineering Technology",
+   "credit_courses": 11,
+   "noncredit_courses": 0,
+   "batch": 3
+  },
+  {
+   "course_id": "SUBJ:college_of_the_desert|HS|credit",
+   "common_code": "HLTH",
+   "local_title": "Health Sciences",
+   "credit_courses": 23,
+   "noncredit_courses": 1,
+   "batch": 3
+  },
+  {
+   "course_id": "SUBJ:college_of_the_redwoods|IT|credit",
+   "common_code": "INDT",
+   "local_title": "Industrial Technology",
+   "credit_courses": 3,
+   "noncredit_courses": 1,
+   "batch": 3
+  },
+  {
+   "course_id": "SUBJ:copper_mountain|HS|credit",
+   "common_code": "HLTH",
+   "local_title": "Health Sciences",
+   "credit_courses": 5,
+   "noncredit_courses": 0,
+   "batch": 3
+  },
+  {
+   "course_id": "SUBJ:diablo_valley|HOSP|credit",
+   "common_code": "CULN",
+   "local_title": "Culinary Arts/Hospitality",
+   "credit_courses": 23,
+   "noncredit_courses": 0,
+   "batch": 2
+  },
+  {
+   "course_id": "SUBJ:el_camino|ET|credit",
+   "common_code": "ENGT",
+   "local_title": "Engineering Technology",
+   "credit_courses": 3,
+   "noncredit_courses": 0,
+   "batch": 3
+  },
+  {
+   "course_id": "SUBJ:el_camino|IT|credit",
+   "common_code": "INDT",
+   "local_title": "Industrial Technology",
+   "credit_courses": 1,
+   "noncredit_courses": 0,
+   "batch": 3
+  },
+  {
+   "course_id": "SUBJ:foothill|R T|credit",
+   "common_code": "RADT",
+   "local_title": "Radiologic Technology",
+   "credit_courses": 38,
+   "noncredit_courses": 0,
+   "batch": 2
+  },
+  {
+   "course_id": "SUBJ:glendale_community|NS|credit",
+   "common_code": "NRSR",
+   "local_title": "Nursing Science",
+   "credit_courses": 47,
+   "noncredit_courses": 0,
+   "batch": 2
+  },
+  {
+   "course_id": "SUBJ:irvine_valley|ET|credit",
+   "common_code": "ELET",
+   "local_title": "Electronic Technology",
+   "credit_courses": 15,
+   "noncredit_courses": 0,
+   "batch": 2
+  },
+  {
+   "course_id": "SUBJ:lassen|AT|credit",
+   "common_code": "AUTO",
+   "local_title": "Automotive",
+   "credit_courses": 20,
+   "noncredit_courses": 2,
+   "batch": 3
+  },
+  {
+   "course_id": "SUBJ:lassen|FS|credit",
+   "common_code": "FIRE",
+   "local_title": "Fire Technology",
+   "credit_courses": 88,
+   "noncredit_courses": 1,
+   "batch": 3
+  },
+  {
+   "course_id": "SUBJ:lassen|IT|credit",
+   "common_code": "INDT",
+   "local_title": "Industrial Technology",
+   "credit_courses": 2,
+   "noncredit_courses": 0,
+   "batch": 3
+  },
+  {
+   "course_id": "SUBJ:madera|IT|credit",
+   "common_code": "INDT",
+   "local_title": "Industrial Technology",
+   "credit_courses": 11,
+   "noncredit_courses": 0,
+   "batch": 3
+  },
+  {
+   "course_id": "SUBJ:merced|ELCT|credit",
+   "common_code": "ELCT",
+   "local_title": "Electricity -- Electronics",
+   "credit_courses": 23,
+   "noncredit_courses": 0,
+   "batch": 2
+  },
+  {
+   "course_id": "SUBJ:moorpark|HS|credit",
+   "common_code": "HLTH",
+   "local_title": "Health Sciences",
+   "credit_courses": 4,
+   "noncredit_courses": 0,
+   "batch": 3
+  },
+  {
+   "course_id": "SUBJ:moorpark|NS|credit",
+   "common_code": "NRSR",
+   "local_title": "Nursing Science",
+   "credit_courses": 29,
+   "noncredit_courses": 0,
+   "batch": 2
+  },
+  {
+   "course_id": "SUBJ:ohlone|RT|credit",
+   "common_code": "RSPT",
+   "local_title": "Respiratory Therapist",
+   "credit_courses": 45,
+   "noncredit_courses": 0,
+   "batch": 2
+  },
+  {
+   "course_id": "SUBJ:palomar|IT|credit",
+   "common_code": "INDT",
+   "local_title": "Industrial Technology",
+   "credit_courses": 1,
+   "noncredit_courses": 0,
+   "batch": 3
+  },
+  {
+   "course_id": "SUBJ:reedley|IT|credit",
+   "common_code": "INDT",
+   "local_title": "Industrial Technology",
+   "credit_courses": 1,
+   "noncredit_courses": 0,
+   "batch": 3
+  },
+  {
+   "course_id": "SUBJ:rio_hondo|ET|credit",
+   "common_code": "ENVS",
+   "local_title": "Environmental Technology",
+   "credit_courses": 28,
+   "noncredit_courses": 0,
+   "batch": 2
+  },
+  {
+   "course_id": "SUBJ:rio_hondo|HS|credit",
+   "common_code": "HLTH",
+   "local_title": "Health Sciences",
+   "credit_courses": 9,
+   "noncredit_courses": 0,
+   "batch": 3
+  },
+  {
+   "course_id": "SUBJ:saddleback|ET|credit",
+   "common_code": "ELET",
+   "local_title": "Electronic Technology",
+   "credit_courses": 11,
+   "noncredit_courses": 0,
+   "batch": 2
+  },
+  {
+   "course_id": "SUBJ:san_diego_city|ELCT|credit",
+   "common_code": "ELEC",
+   "local_title": "Electricity",
+   "credit_courses": 14,
+   "noncredit_courses": 0,
+   "batch": 3
+  },
+  {
+   "course_id": "SUBJ:san_joaquin_delta|A-ELE|credit",
+   "common_code": "ELEC",
+   "local_title": "Electrical Apprenticeship",
+   "credit_courses": 17,
+   "noncredit_courses": 0,
+   "batch": 3
+  },
+  {
+   "course_id": "SUBJ:san_joaquin_delta|A-IND|credit",
+   "common_code": "MANU",
+   "local_title": "Industrial Apprenticeship",
+   "credit_courses": 29,
+   "noncredit_courses": 0,
+   "batch": 2
+  },
+  {
+   "course_id": "SUBJ:santa_barbara_city|FS|credit",
+   "common_code": "FTVE",
+   "local_title": "Film and Media Studies",
+   "credit_courses": 29,
+   "noncredit_courses": 0,
+   "batch": 2
+  },
+  {
+   "course_id": "SUBJ:santiago_canyon|ELCT|credit",
+   "common_code": "ELEC",
+   "local_title": "Electrician",
+   "credit_courses": 25,
+   "noncredit_courses": 0,
+   "batch": 3
+  },
+  {
+   "course_id": "SUBJ:southwestern|FS|credit",
+   "common_code": "FIRE",
+   "local_title": "Fire Science Technology",
+   "credit_courses": 32,
+   "noncredit_courses": 0,
+   "batch": 2
+  },
+  {
+   "course_id": "SUBJ:ventura|HS|credit",
+   "common_code": "HLTH",
+   "local_title": "Health Sciences",
+   "credit_courses": 3,
+   "noncredit_courses": 0,
+   "batch": 3
+  },
+  {
+   "course_id": "SUBJ:ventura|NS|credit",
+   "common_code": "NRSR",
+   "local_title": "Nursing Science",
+   "credit_courses": 14,
+   "noncredit_courses": 0,
+   "batch": 2
+  },
+  {
+   "course_id": "SUBJ:victor_valley|ELCT|credit",
+   "common_code": "ELCT",
+   "local_title": "Electronics and Computer Technology",
+   "credit_courses": 45,
+   "noncredit_courses": 0,
+   "batch": 3
+  }
+ ],
+ "rows_md5": "08c5461496b7c844a9eaf813b6859c41",
+ "rows_md5_rule": "md5 of each INSERT row's course_id, a tab and its value, joined by newline, in course_id order; taken again once the yes is filled in",
+ "left_alone": [
+  "SUBJ:chabot|PEACBTC|credit: the title a person saved on November 26, 2026"
+ ],
+ "m_id_flags": {
+  "courses_with_another_discipline": 191,
+  "of_credit_courses": 849,
+  "note": "COBIx's count at its read (66 in batch 2, 125 in batch 3). No M-ID card changes here; those courses are the Courses lane's work under the December 10 rule."
+ },
+ "done_when": {
+  "expect": {
+   "batch_2": 15,
+   "batch_3": 22,
+   "yes_not_filled_in": 0
+  },
+  "sql": "select json_build_object('batch_2', count(*) filter (where reviewer_email = 'subjects-lr-job7-b2-20261231@bot'), 'batch_3', count(*) filter (where reviewer_email = 'subjects-lr-job7-b3-20261231@bot'), 'yes_not_filled_in', count(*) filter (where value like '%SAMS_YES%')) from public.kb_curation where field = 'subject_decision' and reviewer_email in ('subjects-lr-job7-b2-20261231@bot', 'subjects-lr-job7-b3-20261231@bot')",
+  "then": "the daily sync carries the 37 keys into kb/status/subject_decisions.json"
+ },
+ "undo": "Apply kb/migrations/2027-01-01_s881_subject_codes_b2_b3_rollback.sql through kb/migrations/.apply: it deletes the two cohorts' rows whose value is unchanged; a key a person saved since stays.",
+ "tested": "on a throwaway Postgres 16 inside the runner's own nets (scripts/supabase_migrate.py wrap()), 9 of 9: refused with nothing written while the yes is not filled in; with a sample yes, 37 rows and nothing beside them, the words read back as typed, the done_when as expected; a second run changes nothing; the rollback restores the table and a second one is refused; a person's earlier save stays; kb/subject_decisions.py gives all 37 codes' credit courses the approved subject and leaves the noncredit ones alone"
+}
