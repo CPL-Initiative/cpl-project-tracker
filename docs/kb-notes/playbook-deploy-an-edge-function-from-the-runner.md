@@ -141,7 +141,8 @@ proof it shipped from the runner's git checkout rather than a pasted blob.
 ## A token that worked yesterday and answers 401 (January 1, 2027)
 
 `supabase-migrate.yml` got `401 {"message":"Invalid access token"}` at 2:56 AM PT. The same secret had applied a file
-four hours before. The token has ended, or someone removed it.
+four hours before. The token has ended, or someone removed it. A new one, saved at 6:35 AM PT, worked at 6:36.
+**It ends on December 31, 2027: ask the account's owner for the next one before that day.**
 
 - **Nothing was written, and a receipt is still filed.** Read its `status` first, then compare one live SELECT with the
   count from before.
@@ -150,6 +151,9 @@ four hours before. The token has ended, or someone removed it.
   preview (`cpl-chat-preview-ab.yml`). Loads of course outcomes use another secret and go on.
 - **Only the account's owner can make a new one** (*Setup*, below). Then run the failed job of the same run again. Hold the
   next `.apply` until that one has succeeded, so that they land in order.
+- **That later attempt can write and still read *failure*.** Its receipt takes the name of the file the refused attempt left, so the
+  last step cannot commit it (run 53128444733, attempt 4). Read the receipt in the job's log, run the live SELECT, and put that
+  receipt in the file's place with a pull request (#6156). A name that carries the attempt would end this.
 
 ## After a deploy
 
@@ -162,7 +166,8 @@ about your diff.
 Repository secret **`SUPABASE_ACCESS_TOKEN`** — a Supabase *personal access
 token* from https://supabase.com/dashboard/account/tokens. The existing
 `SUPABASE_SERVICE_KEY` cannot be used; it is data-plane only. The project ref
-is public and pinned in the workflow.
+is public and pinned in the workflow. Scope it to this project alone, with Project (read), Database (read and write) and Edge
+Functions (read and write), and give it an end date.
 
 ## Rollback
 

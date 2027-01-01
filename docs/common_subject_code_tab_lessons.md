@@ -1304,3 +1304,9 @@ disciplines; a person looks only at a code of low confidence. It replaces the co
 Measured 2026-11-23 at #3726: 251 of 251 carry a code (164 Confident, 84 Likely, 3 Leaning), none on two disciplines.
 
 - **A songwriting title alone decides nothing ([#5645](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5645)):** Sam ruled MUSI M1405, *Songwriting 1*, Music, and MUSC M1014, *Contemporary Songwriting*, is Commercial Music, so MUSI M1545, M1550 and M1621 wait for a person. The five colleges' courses in MUSI M1405 also fold to C-ID CMUS 150 X: look at it with the 83 retirements. Rule W still accepts KINE M1663 wrongly, and its tracked row stays open.
+
+## Moved from the lane (S881, sixteenth checkpoint)
+
+As it stood on January 1, 2027, before 8:16 AM PT.
+
+**LIVE (3:23 PM PT, Dec 31, #6044): Sam's ten local subject codes and four subject decisions** (*"Yes, all four"*, `r-four-approvals-subjects-issuer-public-key-sam-2026-12-31`), 54 rows. Ten codes take their common subject, 42 rows for 920 credit courses: AT to AUTO, BA to BUSI, FST to FIRE, CA to CULN, IS and IT to ITIS, HS (Human Services) to COUN, H S and HS (Health Science) to HLTH, ET to ELET. Nine MiraCosta NCART courses go to ARTS and the tenth stays OLAD; Palomar N CTED splits (901 to HLSN, 905 to BSKL); Allan Hancock WEEX takes its title alone. Undo: `kb/migrations/2026-12-31_s881_subject_decisions_dec31_rollback.sql`. **NEXT:** 179 of the 920 courses stand on a common course under another discipline, for the course list; COBIx's next two batches (20 codes, 37 rows, 849 credit courses) are written (`claude/subject-codes-b2-b3-s881`) and wait for Sam's word.

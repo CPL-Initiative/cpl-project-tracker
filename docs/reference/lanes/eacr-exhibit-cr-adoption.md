@@ -29,7 +29,7 @@ exports and Create Handout, named the Credential Catalog. The tab is retired (Sa
 menu since Sam hid its `cobi_nav` row at 23:51Z 2026-10-30, still open at `#exhibit-adoption`, its files kept. Its 2026-09-24
 ruling travels with the fold: no could-adopt list on any screen comes from `potential_names` (the TOP and C-ID overlap).
 
-**LIVE, Dec 29: the Credential Catalog in fewer words** (#5788; Sam's microcopy standard, `r-microcopy-minimal-labels-sam-2026-12-29`): 2,184 words to 1,433 as it opens, no figure or link moved.
+**NEXT, its apply:** *Completed NC.MEA-108* and *NC.MEA-208* at College of the Canyons, two screenwriting courses, leave *Medical Assisting* for *Scriptwriting Fundamentals* and *Advanced Screenwriting* (#6154; Sam: *"Renewed, all three"*).
 
 **LIVE (S880, [#5667](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5667), since the site build of 6:56 AM PT, Dec 28): an exhibit keeps its common name
 when MAP corrects its spacing.** The builders find a title through one lookup, `title_lookup()` and `find_title()` in

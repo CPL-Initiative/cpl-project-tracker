@@ -1235,3 +1235,12 @@ Three paragraphs of [`cpl-pathways`](reference/lanes/cpl-pathways.md) as they st
    **More complete pathways to feature** (Sam): COBIx extends `kb/_build_cpl_pathways_candidates.py` (the adult
    school stage from the class list, each stage in the pathway's own field, a family for each); then the featured row reads the complete
    families, Moreno Valley, Santa Ana, Cerritos and West Los Angeles first.
+
+## Moved from the CPL Pathways lane (S881, sixteenth checkpoint, January 1, 2027)
+
+- ***Resource Links*, *What is CPL?* first,** stands in COBI's header and in this one (#5981, #5986), from `resource_links.js`. The window
+  shows the Fact Sheet's own section and follows a dark device (#5989).
+
+From *Next*, 5: Two *Medical Assisting* exhibits at College of the Canyons credit screenwriting courses: their own titles are written and wait for Sam's yes (`claude/two-screenwriting-exhibits-s881`).
+
+From *Next*, 6: the first scheduled run passed December 31, 11:56 AM PT, hours after its 12:19 UTC.
