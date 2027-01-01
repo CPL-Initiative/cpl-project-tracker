@@ -3,12 +3,12 @@
   "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
   "totals": {
     "rows": 333,
-    "frees": 23454,
+    "frees": 23096,
     "frees_by_unit": {
       "CR rows": 31055,
       "addenda": 71,
       "colleges": 20,
-      "courses": 23454,
+      "courses": 23096,
       "credentials": 852,
       "other": 4724,
       "programs": 2767
@@ -31,12 +31,12 @@
         "frees": 3615
       },
       "outline_source": {
-        "rows": 11,
-        "frees": 7907
+        "rows": 10,
+        "frees": 7328
       },
       "outline_reread": {
-        "rows": 65,
-        "frees": 4387
+        "rows": 66,
+        "frees": 4608
       },
       "programs_tool_gap": {
         "rows": 7,
@@ -862,34 +862,6 @@
           "recheck_on": "2026-12-19"
         }
       ]
-    },
-    {
-      "kind": "outline_source",
-      "college": "Cañada College",
-      "source": "Course outlines (SLOs and objectives)",
-      "reason": "the census found no course outline system",
-      "found_on": "2026-12-27",
-      "path_state": "none_found",
-      "frees": {
-        "n": 579,
-        "what": "courses"
-      },
-      "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-      "recheck_on": "2027-01-03",
-      "owner": "COBI (the source hunt: nothing public found yet)",
-      "pillar": "Collect",
-      "examples": [
-        "ACTG 100",
-        "ACTG 121",
-        "ACTG 131"
-      ],
-      "actions": [
-        "Paste a URL",
-        "Name a contact",
-        "Needs a sign-in",
-        "No source"
-      ],
-      "key": "outline_source|Cañada College"
     },
     {
       "kind": "outline_source_found",
@@ -1796,6 +1768,33 @@
         "outline_source|Madera College (478, course outlines, a different hunt)"
       ],
       "recheck_note": "S880n, 2026-12-27 (the 12:12Z firing): the captures on main are unchanged (Mission run 47296654382 at catalog/24-25; Madera run 44692816081 at 2025-2026-MCC-Catalog-Cover). The session's network settings refuse both hosts and no rotation capture runs on a Sunday (Pacific), so the 2026-27 link was not looked for. A Monday or Thursday rotation capture that reaches either college reads it from a runner; whether Monday's five include them was not checked."
+    },
+    {
+      "kind": "outline_reread",
+      "college": "Cañada College",
+      "source": "Course outlines (SLOs and objectives)",
+      "reason": "SLOs are loaded with courses left, and the census found no course outline system",
+      "found_on": "2026-12-27",
+      "frees": {
+        "n": 221,
+        "what": "courses"
+      },
+      "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
+      "recheck_on": "2027-01-03",
+      "owner": "COBI (the source hunt)",
+      "pillar": "Collect",
+      "examples": [
+        "ACTG 100",
+        "ACTG 121",
+        "ACTG 131"
+      ],
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "key": "outline_reread|Cañada College"
     },
     {
       "area": "courses",

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "written_at": "2027-01-01T14:29:20Z",
+  "written_at": "2027-01-01T15:12:03Z",
   "sources": {
     "universe": "kb/college_identity/2026-11-10/crosswalk.json",
     "harvest": "kb/program_requirements_college/<slug>/",
@@ -6154,8 +6154,8 @@
       "census_collected": 60,
       "census_set_aside": 4,
       "slo_next": {
-        "state": "skip",
-        "why": "the census found no course outline system",
+        "state": "gap",
+        "why": "loaded: SLOs on 204 of 425 Active-program courses, 221 left (live count 2027-01-01T14:12:48Z); no reread to offer: the census found no course outline system",
         "runnable": false
       }
     },
