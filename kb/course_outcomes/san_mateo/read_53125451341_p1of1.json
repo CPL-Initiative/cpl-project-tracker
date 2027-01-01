@@ -21,12 +21,12 @@
  "summary": {
   "read": 55,
   "shapes": {
-   "list": 47,
-   "none": 6,
+   "list": 49,
+   "none": 4,
    "paragraph": 2
   },
   "status_not_200": 0,
-  "outcomes": 265
+  "outcomes": 277
  },
  "rows": [
   {
@@ -1795,13 +1795,21 @@
    "pdf_bytes": 89398,
    "pdf_pages": 2,
    "extractor": "pypdf",
-   "shape": "none",
+   "shape": "list",
    "heading": "Student Learning Outcome(s) (SLO's)",
    "lead": null,
-   "outcomes": [],
+   "outcomes": [
+    "recognize musical style characteristics such as classical, folk, popular, jazz, and world music.",
+    "demonstrate general knowledge of major composers, and representative works from six style periods of Western music history as well as selected examples of non-Western (World) music.",
+    "demonstrate basic music listening skills.",
+    "describe appropriately what is heard while listening.",
+    "identify musical devices and processes that are common to all types of music.",
+    "experience and appreciate live musical performance.",
+    "listen to music on an intellectual level as well as on the sensual (emotional) level."
+   ],
    "maps_to": null,
    "parsed_from": "pdf",
-   "fingerprint": null,
+   "fingerprint": "1f67c8ebfb116158ab12caa8a2710a23",
    "objectives": [
     "Define the basic elements of music",
     "Recognize the basic elements of music aurally",
@@ -1816,10 +1824,6 @@
    "effective_term": "Fall 2013",
    "approval_date": "February 2013",
    "code_printed": null,
-   "unclosed": {
-    "outcomes": "recognize musical style characteristics such as classical, folk, popular, jazz, and world music.A. demonstrate general knowledge of major composers, and representative works from six style periods of Western music history as well as selected examples of non-Western (World) music. B. demonstrate basic music listening skills.C. describe appropriately what is heard while listening.D. identify musical devices and processes that are common to all types of music.E. experience and appreciate live musical performance.F. listen to music on an intellectual level as well as on the sensual (emotional) level.G. 4."
-   },
-   "no_slos_why": "the SLO heading printed no item closed by its number",
    "confidence": 60,
    "flags": [
     "source_san_mateo_outline_pdf",
@@ -1908,23 +1912,22 @@
    "maps_to": null,
    "parsed_from": "pdf",
    "fingerprint": "d475c5adec9943da3ed0f1b25d24e71d",
-   "objectives": [],
-   "objectives_heading": null,
+   "objectives": [
+    "Compare the folk, popular and classical approaches to music of each cultures studied.",
+    "Describe how music reflects and expresses various cultural phenomena throughout the world.",
+    "Demonstrate the necessary musical knowledge to compare the music, social function and instruments of different cultures."
+   ],
+   "objectives_heading": "Specific Instructional Objectives",
    "objectives_lead": null,
-   "objectives_fingerprint": null,
+   "objectives_fingerprint": "157df7f9e1d0a279aa3a842aa1887bc2",
    "objectives_same_as_slos": false,
    "effective_term": "Fall 2013",
    "approval_date": "February 2013",
    "code_printed": null,
-   "objectives_why": "objectives_unparsed: the objectives heading printed 308 characters of text and no item this parser reads (Compare the folk, popular and classical approaches to music of each cultures stu)",
-   "unclosed": {
-    "objectives": "Compare the folk, popular and classical approaches to music of each cultures studied. A. Describe how music reflects and expresses various cultural phenomena throughout the world.B. Demonstrate the necessary musical knowledge to compare the music, social function and instruments of different cultures. C. 5."
-   },
    "confidence": 60,
    "flags": [
     "source_san_mateo_outline_pdf",
-    "cor_effective_before_2019",
-    "objectives_unparsed"
+    "cor_effective_before_2019"
    ]
   },
   {
@@ -2453,30 +2456,33 @@
    "pdf_bytes": 74919,
    "pdf_pages": 2,
    "extractor": "pypdf",
-   "shape": "none",
+   "shape": "list",
    "heading": "Student Learning Outcome(s) (SLO's)",
    "lead": null,
-   "outcomes": [],
+   "outcomes": [
+    "Demonstrate an understanding of paleontologic concepts by being able to apply these concepts to identify and interpret facets of evolution, earth materials, plate tectonics, dating, fossils or ecosystems.",
+    "Solve quantitative problems associated with plate tectonic rates and/or dinosaur speed.",
+    "Interpret graphical representations associated with dimensionless speed, paleoclimate proxies and radiometric dating.",
+    "Interpret geologic maps, cross sections and stratigraphic columns.",
+    "Draw appropriate conclusions from the application of scientific principles and/or empirical results and communicate the results effectively in writing and diagrams."
+   ],
    "maps_to": null,
    "parsed_from": "pdf",
-   "fingerprint": null,
+   "fingerprint": "20b4818f82d6f8b70278868e3dc3de60",
    "objectives": [
     "Demonstrate an understanding of paleontologic concepts by being able to apply these concepts to identify and interpret facets of evolution, earth materials, plate tectonics, dating, fossils or ecosystems.",
     "Solve quantitative problems associated with plate tectonic rates and/or dinosaur speed",
-    "Interpret graphical representations associated with dimensionless speed, paleoclimate proxies and radiometric dating."
+    "Interpret graphical representations associated with dimensionless speed, paleoclimate proxies and radiometric dating.",
+    "Interpret geologic maps, cross sections and stratigraphic columns.",
+    "Draw appropriate conclusions from the application of scientific principles and/or empirical results and communicate the results effectively in writing and diagrams."
    ],
    "objectives_heading": "Specific Instructional Objectives",
    "objectives_lead": "Upon successful completion of this course, a student will be able to:",
-   "objectives_fingerprint": "81f18d2c7c0b89549a3262085823a0cf",
-   "objectives_same_as_slos": false,
+   "objectives_fingerprint": "e7e165285b0ee736913851e65c080a85",
+   "objectives_same_as_slos": true,
    "effective_term": "Fall 2013",
    "approval_date": "April 2013",
    "code_printed": "PALN 111",
-   "unclosed": {
-    "outcomes": "Demonstrate an understanding of paleontologic concepts by being able to apply these concepts to identify and interpret facets of evolution, earth materials, plate tectonics, dating, fossils or ecosystems. A. Solve quantitative problems associated with plate tectonic rates and/or dinosaur speed.B. Interpret graphical representations associated with dimensionless speed, paleoclimate proxies and radiometric dating. C. Interpret geologic maps, cross sections and stratigraphic columns.D. Draw appropriate conclusions from the application of scientific principles and/or empirical results and communicate the results effectively in writing and diagrams. E. 4.",
-    "objectives": "Interpret geologic maps, cross sections and stratigraphic columns.D. Draw appropriate conclusions from the application of scientific principles and/or empirical results and communicate the results effectively in writing and diagrams. E. 5."
-   },
-   "no_slos_why": "the SLO heading printed no item closed by its number",
    "confidence": 60,
    "flags": [
     "source_san_mateo_outline_pdf",
@@ -3210,19 +3216,19 @@
  ],
  "outline_counts": {
   "rows": 55,
-  "with_slos": 49,
-  "objectives_only": 2,
+  "with_slos": 51,
+  "objectives_only": 0,
   "empty_frame": 0,
   "no_list": 4,
   "not_200": 0,
-  "unclosed": 6,
+  "unclosed": 3,
   "before_2019": 16,
-  "objectives_unparsed": 1,
-  "objectives_unparsed_codes": [
-   "MUS 250"
-  ],
+  "objectives_unparsed": 0,
+  "objectives_unparsed_codes": [],
   "skips": {
    "the outline printed no Student Learning Outcome(s) heading": 4
   }
- }
+ },
+ "reparsed_at": "2027-01-01T10:40:47Z",
+ "reparsed_note": "S881: MUS 202, MUS 250 and PALN 111 letter their items straight after the item's own period (\"...and world music.A.\"), which the reader refused. Their rows are settled again from the text the read kept on them, with the corrected rule. No page was asked again; the other 52 rows are as read."
 }
