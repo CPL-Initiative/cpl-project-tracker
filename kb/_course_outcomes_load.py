@@ -999,11 +999,13 @@ def sister_listed(host: str, row: dict, names: dict) -> list[str]:
 
 
 def group_sisters(host: str, row: dict, names: dict) -> list[str]:
-    """The district's colleges whose loaded records name the course and whose SLO group its outline does not print; none
-    where no group names a college GROUPS maps, so an outline the load cannot place is never guessed at."""
+    """The district's colleges whose loaded records name the course, or the one the State's file lists it for where no record
+    does, and whose SLO group its outline does not print; none where no group names a college GROUPS maps, so an outline the
+    load cannot place is never guessed at."""
     maps = GROUPS.get(host) or {}
     printed = {maps[g["group"]] for g in row.get("groups") or [] if g.get("group") in maps}
-    named = [names.setdefault(slug, college_of(slug)) for slug in row.get("named_by") or []] if printed else []
+    named = ([names.setdefault(slug, college_of(slug)) for slug in row.get("named_by") or []]
+             or ([row["college"]] if college_from_file(row) else [])) if printed else []
     return [c for c in dict.fromkeys(named) if c in maps.values() and c not in printed]
 
 

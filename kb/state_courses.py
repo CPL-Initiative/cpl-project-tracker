@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import csv
 import difflib
+import functools
 import gzip
 import importlib.util
 import json
@@ -87,19 +88,74 @@ def subject_list(slug: str, root: str = HERE) -> dict[str, tuple[str, str]]:
     return out
 
 
-def state_courses(mis: str, root: str = HERE) -> dict[str, tuple[str, str]]:
-    """{control number: (code as the State spells it, title)} of every Active course on one of a college's Active
-    programs; mis is the college's code in the State's files (kb/reference/mis_district_college_codes.json)."""
-    out = {}
+@functools.lru_cache(maxsize=2)
+def _program_file(root: str) -> dict[str, dict[str, tuple[str, str]]]:
+    """state_courses() of every college, from one pass over the file: the queue asks for a hundred of them."""
+    out: dict[str, dict[str, tuple[str, str]]] = {}
     with gzip.open(os.path.join(root, "reference", "coci_program_course_file.csv.gz"), "rt", encoding="utf-8-sig",
                    newline="") as f:
         for r in csv.DictReader(f):
-            if ((r.get("CollegeCode") or "").strip() == mis and r.get("ProgramStatus") == "Active"
-                    and r.get("CourseStatus") == "Active"):
-                control = (r.get("CourseControlNumber") or "").strip().upper()
-                if control:
-                    out.setdefault(control, ((r.get("CrsId") or "").strip(), (r.get("Title") or "").strip()))
+            control = (r.get("CourseControlNumber") or "").strip().upper()
+            if control and r.get("ProgramStatus") == "Active" and r.get("CourseStatus") == "Active":
+                out.setdefault((r.get("CollegeCode") or "").strip(), {}).setdefault(
+                    control, ((r.get("CrsId") or "").strip(), (r.get("Title") or "").strip()))
     return out
+
+
+def state_courses(mis: str, root: str = HERE) -> dict[str, tuple[str, str]]:
+    """{control number: (code as the State spells it, title)} of every Active course on one of a college's Active
+    programs; mis is the college's code in the State's files (kb/reference/mis_district_college_codes.json)."""
+    return dict(_program_file(root).get(mis) or {})
+
+
+@functools.lru_cache(maxsize=1)
+def _names() -> dict[str, tuple[str, str]]:
+    """{college slug: (the name its records carry, its code in the State's files)}, by the guest road's own join."""
+    road = _load("_laccd_elumen_read_for_names", "_laccd_elumen_read.py")
+    mis = {}
+    for c in road._crosswalk():
+        for name in [c["college_name"], *(c.get("variants") or [])]:
+            mis.setdefault(name, c.get("mis_college_code"))
+    return {slug: (name, mis.get(name) or mis.get(re.sub(r"\s+Credit$", "", name)) or "") for slug, name in road.record_names().items()}
+
+
+def listed_in(index: dict, slugs: list[str], record_codes: dict[str, list[str]], why_held=lambda entries: None,
+              root: str = HERE) -> tuple[list[dict], list[dict]]:
+    """(courses, left): listed_courses() for an index of outlines by code ({code: [entries]}), the ones it holds an outline
+    for, each as a course a read asks for under the index's own spelling. A course another college's records name in the same
+    read is left to that college's page. Left with the reason: a code whose outline carries another title, which is another
+    course's, and an outline why_held() gives a reason to leave closed (the host marks none of its reports public)."""
+    by_key: dict[str, str] = {}
+    closed: dict[str, str] = {}
+    for code, entries in index.items():
+        if any(e.get("reports") for e in entries or []):
+            by_key.setdefault(key(code), code)
+        elif why_held(entries or []):
+            closed.setdefault(key(code), code)
+    asked = {key(c) for codes in record_codes.values() for c in codes}
+    out, left = [], []
+    for slug in slugs:
+        college, mis = _names().get(slug) or ("", "")
+        if not mis:
+            continue
+        for c in listed_courses(slug, college, mis, record_codes.get(slug) or [], root)[0]:
+            k = key(c["code"])
+            code = by_key.get(k) or closed.get(k)
+            if not code or k in asked:
+                continue
+            if k not in by_key:
+                left.append({"college": slug, "code": code, "why": why_held(index[code])})
+                continue
+            entry = next(e for e in index[code] if e.get("reports"))
+            if same_title(entry.get("title"), c["title"]) is False:
+                left.append({"college": slug, "code": code, "why": "the State lists this code under another title, and no loaded record "
+                             "names it", "title": entry.get("title"), "state_title": c["title"]})
+                continue
+            asked.add(k)
+            out.append({**c, "code": code, "title": entry.get("title") or c["title"], "course_id": entry.get("course_id"),
+                        "report": entry["reports"][0], "college_slug": slug,
+                        **({"alt_reports": entry["alt_reports"]} if entry.get("alt_reports") else {})})
+    return out, left
 
 
 def titles(slug: str, root: str = HERE) -> dict[str, str]:

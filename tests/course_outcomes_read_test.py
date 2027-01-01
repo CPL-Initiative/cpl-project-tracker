@@ -9,6 +9,7 @@ Pure-stdlib python.
 import glob
 import gzip
 import importlib.util
+import inspect
 import json
 import os
 import re
@@ -198,7 +199,7 @@ def _():
     assert {"F SC 106", "O H 50"} <= asked and "SC 106" not in asked, sorted(asked)
     assert reader.folded_unread(marked, ["city_of_san_francisco"]) == []
     filed = {"url": "https://ccsf.curricunet.com/", im.DECIMAL_MARK: True, "index": entries}
-    asked = {c["code"] for c in reader.wanted_courses(filed, ["city_of_san_francisco"])}
+    asked = {c["code"] for c in reader.wanted_courses(filed, ["city_of_san_francisco"]) if c["named_by"]}   # the records' own asks
     assert asked == {"SC 106"}, sorted(asked)
     # write_index stores the list it keyed with, and nothing for a college with none.
     import tempfile
@@ -514,6 +515,47 @@ def _():
     assert want["ACCT C116"]["report"] == "https://catalog.cccd.edu/coastline/courses/acct-c116/", want["ACCT C116"]
     assert ix["host"] == "cccd" and reader.page_system(want["ACCT C116"]["report"]) == "courseleaf"
     assert reader.page_system(reader.catalog_index("cabrillo")["url"]) == "elumen"
+
+
+@check("⭐ a read also asks for the State's Active-program courses its index holds and no record names, each once and for its own "
+       "college (Sierra's DES 10, never asked for since December 10); a code under another title is left with the reason (S881)")
+def _():
+    ix = json.load(open(os.path.join(ROOT, "kb", "course_outline_index", "index_48632195826.json")))
+    asked = reader.wanted_courses(ix, ["sierra"])
+    codes = [c["code"] for c in asked]
+    des = {c["code"]: c for c in asked}["DES 0010"]
+    assert len(codes) == len(set(codes)) and des["named_by"] == [] and des["college_from_file"] is True, des
+    assert (des["college"], des["college_slug"]) == ("Sierra College", "sierra") and des["report"] in ix["index"]["DES 0010"][0]["reports"], des
+    records = {reader.srweb.state.key(c) for c in reader.index_mod.record_codes(["sierra"])["sierra"]}
+    only_state = [c for c in asked if c.get("college_from_file")]
+    assert only_state and not [c for c in only_state if reader.srweb.state.key(c["code"]) in records], "a course a record names is asked for once, as before"
+    other = {"DES 0010": [dict(ix["index"]["DES 0010"][0], title="History of the Silent Film")]}
+    got, left = reader.state_listed({"url": ix["url"], "index": other}, ["sierra"])
+    assert got == [] and [(x["college"], x["code"]) for x in left] == [("sierra", "DES 0010")] and "another title" in left[0]["why"], (got, left)
+    assert [c for c in reader.wanted_courses(dict(ix, listed=[]), ["sierra"]) if c.get("college_from_file")] == [], "a route with its own list keeps to it"
+    assert reader.state_listed(ix, ["no_such_college"]) == ([], []), "a college the State's files do not hold adds none"
+    assert reader.state_listed(dict(ix, url="https://lan.curriqunet.com/"), ["sierra"]) == ([], []), "a shared host's rows are one college's each"
+    closed = {"DES 0010": [dict(ix["index"]["DES 0010"][0], reports=[], withheld={reader.public_reports.NOT_PUBLIC: [25]})]}
+    got, left = reader.state_listed({"url": ix["url"], "index": closed}, ["sierra"])
+    assert got == [] and [x["why"] for x in left] == [reader.public_reports.WHYS[0]], "an outline the host keeps closed is named, never asked for"
+
+
+@check("⭐ a course the State's file alone names keeps its college through an outcomes-only host's filed row, and a new-only reread "
+       "leaves it out once both kinds are loaded for that college (S881)")
+def _():
+    c = {"code": "ACCT 57", "title": "Accounting with QuickBooks", "course_id": 1, "named_by": [], "college": "City College of San Francisco",
+         "college_slug": "city_of_san_francisco", "college_from_file": True, "control_number": "CCC000000001",
+         "report": "https://ccsf.curricunet.com/DynamicReports/AllFieldsReportByEntity/1?entityType=Course&reportId=28"}
+    filed = reader.file_row(dict(c, status=200, page_title="a name the page prints", shape="list", outcomes=["Record a sale"]))
+    row = reader.keep_college(dict(filed), c)
+    assert "college" not in filed and "page_title" not in row and {k: row[k] for k in c} == c, row
+    assert reader.keep_college({"code": "ACCT 57"}, {"code": "ACCT 57", "named_by": ["city_of_san_francisco"]}) == {"code": "ACCT 57"}
+    assert "keep_college(rows[-1], course)" in inspect.getsource(reader.main), "the read puts it back on every filed row"
+    assert reader.asked_for(c) == ["city_of_san_francisco"] and reader.asked_for(dict(c, named_by=["laney"])) == ["laney"]
+    key = reader._course_key.fold(reader._course_key.raw_key("ACCT 57"))
+    left, n = reader.new_only([c], {}, {}, {("city_of_san_francisco", key)})
+    assert left == [] and n["already_loaded"] == 1, n
+    assert reader.new_only([c], {}, {}, {("laney", key)})[0] == [c], "another college's text settles nothing here"
 
 
 CCCD = os.path.join(ROOT, "kb", "course_outcomes", "trial_38508460207")   # Coastline: outlines of record

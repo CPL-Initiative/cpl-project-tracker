@@ -1239,6 +1239,12 @@ def both_loaded(slugs: list[str]) -> set:
     return out
 
 
+def asked_for(course: dict) -> list[str]:
+    """The colleges a read asks for a course on behalf of: those whose records name it, or the one whose Active programs
+    list it in the State's file alone (state_listed)."""
+    return course.get("named_by") or ([course["college_slug"]] if course.get("college_from_file") and course.get("college_slug") else [])
+
+
 def new_only(courses: list[dict], have: dict, opened: dict | None = None, loaded=()) -> tuple[list[dict], dict]:
     """(the wanted courses no filed read holds SLOs for, the count line the read's head carries). The reread of a loaded
     college asks only for these (hunt-courses-reread-repeats-loaded-read; #4365: City College of San Francisco's
@@ -1248,15 +1254,15 @@ def new_only(courses: list[dict], have: dict, opened: dict | None = None, loaded
     On a district's outlines a course is held once the group of every asked college that names it printed SLOs
     (college_groups, by the outline's own host), so an outline that prints Mesa's alone is still asked for City.
     A course in `loaded` (both_loaded) for every college that names it is left out too, and counted apart."""
-    slugs = sorted({s for c in courses for s in c.get("named_by") or []})
+    slugs = sorted({s for c in courses for s in asked_for(c)})
     groups = {h: college_groups(h, slugs) for h in {host_slug(c.get("report") or "") for c in courses}}
 
     def is_held(c: dict) -> bool:
-        titles = [t for s, t in groups[host_slug(c.get("report") or "")].items() if s in (c.get("named_by") or [])]
+        titles = [t for s, t in groups[host_slug(c.get("report") or "")].items() if s in asked_for(c)]
         return _read_key(c) in have or bool(titles) and all(_read_key(c) + (t,) in have for t in titles)
     def is_loaded(c: dict) -> bool:
         key = _course_key.fold(_course_key.raw_key(c.get("code")) or "")
-        return bool(loaded and c.get("named_by")) and all((s, key) in loaded for s in c["named_by"])
+        return bool(loaded and asked_for(c)) and all((s, key) in loaded for s in asked_for(c))
     lacking = [c for c in courses if not is_held(c)]
     not_held = [c for c in lacking if not is_loaded(c)]
     left = [c for c in not_held if _read_key(c) not in (opened or {})]
@@ -1311,8 +1317,22 @@ def wanted_courses(index: dict, slugs: list[str]) -> list[dict]:
                         "report": reports[0], "named_by": sorted(by_code[code]),
                         **{k: entries[0][k] for k in ("list_term", "file_code") if entries[0].get(k)},
                         **({"alt_reports": entries[0]["alt_reports"]} if entries[0].get("alt_reports") else {})})
-    # The Active-program courses no loaded record names, where the college's index lists them (Santa Rosa, S880).
-    return out + [dict(c) for c in index.get("listed") or []]
+    # The Active-program courses no loaded record names, where the college's index lists them (Santa Rosa, S880), or where
+    # the index holds an outline of theirs: on 2027-01-01, 133 courses with neither SLOs nor objectives at 19 colleges stood
+    # in a filed index, and no read had asked for them (S881).
+    return out + [dict(c) for c in index.get("listed") or state_listed(index, slugs)[0]]
+
+
+def state_listed(index: dict, slugs: list[str]) -> tuple[list[dict], list[dict]]:
+    """(the Active-program courses only the State's file names and this index holds an outline for, the ones left with their
+    reason; kb/state_courses.py listed_in). A code two courses share in the index is left to folded_unread's rule. Empty on
+    a shared-code host, where an index row stands for one college, and for an index with a list of courses of its own."""
+    if SHARED_CODE_HOSTS.get(urllib.parse.urlparse(index.get("url") or "").netloc.lower()) or index.get("courses") is not None \
+            or index.get("listed") is not None:
+        return [], []
+    held = {code: entries for code, entries in (index.get("index") or {}).items() if not variant_mix(entries or [])}
+    return srweb.state.listed_in(held, slugs, index_mod.record_codes(slugs, index_mod.index_decimals(index), index_mod.index_subjects(index)),
+                                 public_reports.why_held)
 
 
 def folded_unread(index: dict, slugs: list[str]) -> list[dict]:
@@ -1659,6 +1679,9 @@ OUTCOMES_ONLY_KEYS = (
     # A shared-code host's row: the college whose proposal type the index row carries, and the college its page
     # prints (the one the load files it for; S703).
     "row_college", "college_printed")
+# And the State's own for a course its file alone names (state_listed): the college it loads for, and its control number.
+# keep_college() puts them back on the filed row, apart from file_row, whose source every parser fingerprint holds (S881).
+STATE_KEYS = ("college", "college_slug", "college_from_file", "control_number")
 # The page files a trial keeps elsewhere, for a person to read the parser against: never from such a host.
 PAGE_FILE_ENDS = (".txt", ".html.gz", ".html")
 
@@ -3988,6 +4011,14 @@ def read_courses(reader, todo: list[dict], rows: list[dict], after=None) -> list
     return rows
 
 
+def keep_college(row: dict, course: dict) -> dict:
+    """The filed row, under the college of a course only the State's file names (STATE_KEYS): an outcomes-only host's row
+    leaves file_row without it, and the load would have no college to file the row for."""
+    if course.get("college_from_file"):
+        row.update({k: course[k] for k in STATE_KEYS if k in course})
+    return row
+
+
 def retry_alternates(reader, course: dict, rows: list[dict]) -> bool:
     """The row just filed, read again when it answered 404 and its route names another spelling of the address
     (alt_reports: a zero-padded number with its zeros dropped; COBIx on #4111). The row keeps the address that
@@ -4281,7 +4312,9 @@ def main(argv=None) -> int:
                          + (not_public_unread(index, [s for s in a.slugs.split(",") if s])
                             if public_reports.lists_reports(index) else [])
                          # And the State's courses that share one pointless code with a course asked for (S880).
-                         + (index.get("listed_left") or []) + list(index.get("left_out") or []))}
+                         + (index.get("listed_left") or []) + list(index.get("left_out") or [])
+                         # And a code the State lists under another title than the index's outline carries (S881).
+                         + state_listed(index, [s for s in a.slugs.split(",") if s])[1])}
     waits = [x for x in head["not_read"] if x["why"] in public_reports.WHYS]
     if waits:
         print("not asked for, with no report the host marks public: %d courses (%s)" % (
@@ -4334,6 +4367,7 @@ def main(argv=None) -> int:
                 rows[-1], text = elcamino.second_look(rows[-1], row.get("_text") or "", reader.last)
                 row = dict(row, _text=text)
             page_text = settle_row(rows, row)
+            keep_college(rows[-1], course)
             if outline_reader(course["report"]) or srweb.on_host(course["report"]):
                 r = rows[-1]
                 print("     %-10s %s: %d slo %d obj%s%s" % (course["code"], r.get("shape"), len(r.get("outcomes") or []),

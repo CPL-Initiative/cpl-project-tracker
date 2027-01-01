@@ -209,6 +209,8 @@ def _():
     row = lambda *groups: {"named_by": ["san_diego_city", "san_diego_mesa"], "groups": [{"group": g} for g in groups]}
     assert load.group_sisters("sdccd", row("Mesa"), {}) == ["San Diego City College"]
     assert load.group_sisters("sdccd", row("Continuing Education"), {}) == [] == load.group_sisters("rccd", row("Mesa"), {})
+    state = dict(row("City"), named_by=[], college="San Diego Mesa College", college_from_file=True)
+    assert load.group_sisters("sdccd", state, {}) == ["San Diego Mesa College"], "the State's file alone lists the course for Mesa"
     # A read filed before the reader took objectives loads exactly as before.
     old = json.load(open(TRIAL))
     for r in old["rows"]:

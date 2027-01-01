@@ -595,7 +595,7 @@ def reread_asks(root=KB):
                                         "aside_runs": n["opened_runs"]}
             if index is not filed_index:
                 # The courses the public rule leaves out, less those that hold SLOs already.
-                why = {x["code"]: x["why"] for x in rd.not_public_unread(index, [slug])}
+                why = {x["code"]: x["why"] for x in rd.not_public_unread(index, [slug]) + rd.state_listed(index, [slug])[1]}
                 listed = rd.wanted_courses(filed_index, [slug])
                 for name, words in (("closed", PUBLIC.WHYS[0]), ("unmarked", PUBLIC.WHYS[1])):
                     short = len(rd.new_only([c for c in listed if why.get(c["code"]) == words], have, aside, loaded)[0])
