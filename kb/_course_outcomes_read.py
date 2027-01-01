@@ -3320,6 +3320,11 @@ STOP_AT_REFUSAL_HOSTS |= {elcamino.HOST}
 # 200 at the address asked, so a refusal is news for the person who started the read.
 STOP_AT_REFUSAL_HOSTS |= {"sac.curriqunet.com", "rccd.curriqunet.com", "riohondo.curriqunet.com", "frc.curriqunet.com",
                           "lan.curriqunet.com"}
+# So do the hosts of the second round: the outlines of 148 courses on Active programs that hold neither SLOs nor objectives.
+STOP_AT_REFUSAL_HOSTS |= {h + ".curriqunet.com" for h in ("imperial", "madera", "clovis", "victorvalley", "laspositas", "reedley",
+                                                          "saddleback", "chabot", "hancockcollege", "cuesta", "sdccd",
+                                                          "craftonhills", "shasta")}
+STOP_AT_REFUSAL_HOSTS |= {"ccsf.curricunet.com", "catalog.cccd.edu", "lbcc-public.courseleaf.com", "api-prod.elumenapp.com"}
 # A refusal in a row's access: the PDF readers' three words, then the browser's two (cor.access_of).
 REFUSED_ACCESS = ("blocked", "challenge", "robots_disallow", "refused", "sign_in")
 
@@ -3327,7 +3332,7 @@ REFUSED_ACCESS = ("blocked", "challenge", "robots_disallow", "refused", "sign_in
 def refused(row: dict) -> bool:
     asked, landed = (urllib.parse.urlparse((row.get(k) or "").lower()) for k in ("report", "final_url"))
     # A curriQunet host sends an outline the public may not read to its front page, where the sign-in form is.
-    sent_away = asked.netloc.endswith(".curriqunet.com") and bool(landed.path) and landed.path != asked.path
+    sent_away = asked.netloc.endswith((".curriqunet.com", ".curricunet.com")) and bool(landed.path) and landed.path != asked.path
     return asked.netloc in STOP_AT_REFUSAL_HOSTS and (row.get("status") in REFUSALS or sent_away
                                                       or row.get("access") in REFUSED_ACCESS)
 
@@ -3653,6 +3658,20 @@ def chaffey_courses(get, record_codes: set[str]) -> tuple[list[dict], list[dict]
     return courses, not_read, counts
 
 
+def chaffey_listed(get, courses: list[dict]) -> tuple[list[dict], list[dict], dict]:
+    """(the courses to read, those not read with each reason, the counts) of a short list the host's index gave: robots
+    first, and no catalog page (S881)."""
+    rp = chaffey_robots(get)
+    out, not_read = [], []
+    for c in courses:
+        if rp is not None and not rp.can_fetch(census.UA_TOKEN, c["report"]):
+            not_read.append({**c, "why": "robots.txt disallows the outline"})
+        else:
+            out.append({**c, "college_from_file": True, "college": CHAFFEY_COLLEGE})
+    return out, not_read, {"to_read": len(out), "not_read": len(not_read),
+                           "named_by_records": sum(1 for c in out if c.get("named_by"))}
+
+
 def chaffey_html_text(page_html: str) -> str:
     """A report page's lines as a reader sees them, for a trial's page file."""
     tree = _Tree()
@@ -3743,8 +3762,9 @@ CHAFFEY_PARTS = ("chaffey_code", "chaffey_sections", "chaffey_split_aces", "chaf
 CHAFFEY_PATTERNS = ("CHAFFEY_ACES", "CHAFFEY_PDF_ITEM", "CHAFFEY_PDF_END", "CHAFFEY_ENTITY_TITLE", "CHAFFEY_CODE")
 
 
-def chaffey_main(a, get=None, record_codes: set[str] | None = None, out_root: str | None = None) -> int:
-    """The Chaffey read: the catalog's Active courses, a trial's spread or one part's slice, each filed as read."""
+def chaffey_main(a, get=None, record_codes: set[str] | None = None, out_root: str | None = None, listed=None) -> int:
+    """The Chaffey read: the catalog's Active courses, a trial's spread or one part's slice, each filed as read. listed:
+    (a short list's courses, what a new-only reread left out), read in the same way with no catalog page asked (S881)."""
     out_root = out_root or OUT_DIR
     delay = a.delay
     get = get or (lambda u: chaffey_get(u, delay))
@@ -3760,6 +3780,8 @@ def chaffey_main(a, get=None, record_codes: set[str] | None = None, out_root: st
             "part": a.part, "of": a.of, "collects": list(COR_COLLECTS),
             "objectives_printed": (OBJECTIVES_BY_SYSTEM.get(page_system(CHAFFEY_ROOT + "/")) or {}).get("printed"),
             "parser_fingerprint": parser_fingerprint(CHAFFEY_ROOT + "/"), "user_agent": CHAFFEY_UA}
+    if listed:
+        head.update({"index": os.path.relpath(a.index, os.path.dirname(HERE))}, **({"new_only": listed[1]} if listed[1] else {}))
 
     def save(done: bool):
         out = {**head, "at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "complete": done,
@@ -3768,7 +3790,7 @@ def chaffey_main(a, get=None, record_codes: set[str] | None = None, out_root: st
             json.dump(out, f, indent=1, ensure_ascii=False)
 
     try:
-        courses, not_read, counts = chaffey_courses(get, record_codes)
+        courses, not_read, counts = chaffey_listed(get, listed[0]) if listed else chaffey_courses(get, record_codes)
         for e in not_read:
             print("  not read: %-12s CourseId %s (%s): %s" % (e.get("code") or "-", e.get("course_id"),
                                                              e.get("subject"), e["why"]), flush=True)
@@ -4283,6 +4305,10 @@ def main(argv=None) -> int:
         # A part past the asked courses reads nothing. It still files its slice, empty and complete, so the queue and
         # the loader's whole_run_problem read the run as filed whole (COBIx on #4770).
         empty_part = a.part > max(1, len(courses))
+    if urllib.parse.urlparse(index["url"]).netloc.lower() == CHAFFEY_HOST:
+        # The college's own road (S793) reads a short list too: the page reader below would file the lines it marks
+        # "(ACES-ILO: ...)", which are the college's institutional outcomes, as SLOs of the course (S881).
+        return chaffey_main(a, listed=(courses, skipped))
     if a.trial and srweb.on_host(index["url"]):
         todo = srweb.trial_courses(courses, srweb.held_rows(OUT_DIR), a.trial)
     elif a.trial:

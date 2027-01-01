@@ -323,8 +323,10 @@ for url in ("https://www.cuyamaca.edu/committees/curriculum/outlines/files/soc/s
 # The S881 SLO rereads, by what the browser's own classifier says of a page: a 403, a robots rule and a sign-in page stop
 # the read; an outline does not, and neither does a page that timed out. A front page that lists outlines beside its
 # sign-in form reads as public, so the address it landed on says it.
-for host in ("sac", "rccd", "riohondo", "frc", "lan"):
-    site = "https://%s.curriqunet.com/" % host
+for host in [h + ".curriqunet.com" for h in ("sac", "rccd", "riohondo", "frc", "lan", "imperial", "madera", "clovis", "victorvalley",
+                                             "laspositas", "reedley", "saddleback", "chabot", "hancockcollege", "cuesta", "sdccd",
+                                             "craftonhills", "shasta")] + ["ccsf.curricunet.com"]:
+    site = "https://%s/" % host
     url = site + "DynamicReports/AllFieldsReportByEntity/1?entityType=Course&reportId=1"
     front = {"status": 200, "title": "Dashboard", "final_url": site + "?ReturnUrl=%2fReport%2fCourse%2fReportNotFound%2f1",
              "html": '<input type="password">', "body": "Log in"}
@@ -336,6 +338,13 @@ for host in ("sac", "rccd", "riohondo", "frc", "lan"):
     check("%s: the read stops at a 403, a robots rule or a sign-in page, and goes on past an outline or a timeout" % host,
           all(met.pop(k) for k in ("403", "robots", "sign-in", "sign-in beside a list", "sign-in at the address asked"))
           and not any(met.values()), met)
+# The three catalog hosts of the second round answer 404 for a course page that is not there: that stops nothing, a 403 does.
+for url in ("https://catalog.cccd.edu/coastline/outlines/2025-2026/art-c152/", "https://lbcc-public.courseleaf.com/courseadmin/1/",
+            "https://api-prod.elumenapp.com/catalog/sites/publish/content/1,course,1?tenant=missioncollege"):
+    met = [R.refused({"report": url, "status": s, "final_url": url, "access": a}) for s, a in (
+        (403, "refused"), (429, "unreached"), (200, "sign_in"), (404, "unreached"), (200, "public"))]
+    check("%s: a 403, a 429 or a sign-in page stops the read, and a missing page does not" % url.split("/")[2],
+          met == [True, True, True, False, False], met)
 
 # 8. The gaps the S791 trials found (trials 48627014345 and 48627858195), each counted by eye (expect.json trial_gaps).
 print("trial gaps (parse against the count by eye; the trial filed 0 objectives on each):")
