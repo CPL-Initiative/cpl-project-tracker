@@ -1,80 +1,58 @@
 {
- "read_at": "2027-01-01T04:36Z",
+ "read_at": "2027-01-01T06:23Z",
  "site": "https://cpl-initiative.github.io/cpl-project-tracker/",
- "pages": 4,
- "failing": 4,
+ "pages": 3,
+ "failing": 1,
  "rows": [
   {
-   "name": "Mt. San Antonio, AHIS 6 with ARTH 6's outline",
-   "at": "#cpl-pathways/college/Mt. San Antonio College/record/38942/course/AHIS%206",
+   "name": "College Courses list: Riverside City HIS 1 with HIST 1's outline",
+   "at": "#coci-lookup",
    "width": 1440,
    "ok": false,
    "settled": true,
    "missing": [
-    "for ARTH 6"
+    "for HIST 1"
    ],
    "found": [],
    "sideways": 0,
-   "words": "CPL Pathways COBI CPL Pathways Mt. San Antonio College View as Student College Partner Resource Links Mt. San Antonio College 284 of 421 programs have CPL to adopt. CPL counts in 42 programs. College Mt. San Antonio College Create My College CPL Plan Download CPL Extract My College Ask Sierra Hide Ask Credentials to adopt first CompTIA Linux+ CompTIA Mt. San Antonio teaches CISN 31 and CISS 21. 18 colleges give CPL. Request Adopt CompTIA Tech+ CompTIA Mt. San Antonio teaches CISB 11. 8 colleges give CPL. Request Adopt CompTIA Cloud+ CompTIA Mt. San Antonio teaches CISN 71, CISN 74A and VOC CSN71. 7 colleges give CPL. Request Adopt See all 53 See all credentials Programs with CPL to adopt Most CPL first, then most to adopt Computer and Networking Technology Two noncredit programs, three certificates and an associate degree 2 of 15 courses could take another credential Open the pathway Public Health A.S.-T degree 51 of 85 courses could take CPL Open Social and Behavioral Sciences A.A. degree 49 of 95 courses could take CPL Open Confidence 20 . The program's units as read do not add up to the total the catalog prints, and no catalog wording explains the difference yet. Social Justice ",
+   "words": "Courses and Programs the Catalog Commons' Courses List: COCI's 142,194 local courses, banded by M-ID Progress Courses Programs 12,144 of 16,020 cards the auditor scores 0.85 or better · 58 common courses (cards) carry a discipline no seed has touched, capped at 0.79 · 5 common courses (cards) whose catalog description reads as another discipline than the one they carry (Kinesiology) · 3,209 common courses (cards) with a unit anomaly · 537 common courses (cards) with a blank catalog description Hide the top Common Course Reference: progress In progressLocal courses grouped into shared common courses, each named by its M-ID and mapped in SkyView. Figures read Dec 31, 10:17 PM PT. Open SkyView How it is kept: the alias chain, the re-mint playbook, TOP last in line 12,144 of 16,020 common-course cards the auditor scores 0.85 or better Recently: 78 drafted course descriptions were written again after courses moved to the card they belong on, and a draft now waits once its courses have left (PR 5725). 16,481 identities and 33,387 stand-alone courses on the canvas (the 2026-12-28 layout); 33,391 stand-alone in today's build. No decisions wait on a ruling. Needs attention 192 cards the aud",
    "picture": "01.jpg",
-   "ms": 5248,
+   "ms": 10957,
    "errors": [],
    "stopped": [],
    "tries": 2
   },
   {
-   "name": "Fresno City, PSYC 12 with PSY 12's outline, phone",
-   "at": "#cpl-pathways/college/Fresno City College/record/19662/course/PSYC%2012",
-   "width": 390,
-   "ok": false,
+   "name": "San Diego City, ACCT 121 with the district's objectives",
+   "at": "#cpl-pathways/college/San Diego City College/record/05225/course/ACCT%20121",
+   "width": 1440,
+   "ok": true,
    "settled": true,
-   "missing": [
-    "for PSY 12"
-   ],
+   "missing": [],
    "found": [],
    "sideways": 0,
-   "words": "CPL Pathways COBI CPL Pathways Fresno City College View as Student College Partner Resource Links Fresno City College 198 of 241 programs have CPL to adopt. CPL counts in 102 programs. College Fresno City College Create My College CPL Plan Download CPL Extract My College Ask Sierra Hide Ask Credentials to adopt first CompTIA Network+ CompTIA Fresno City teaches CIT 45, CIT 50, CIT 58C and 2 more courses. 28 colleges give CPL. Request Adopt ASE A1: Engine Repair National Institute for Automotive Service Excellence (ASE) Fresno City teaches ATGM 53 and AUTOT 53. 27 colleges give CPL. Request Adopt CompTIA A+ CompTIA Fresno City teaches CIT 48B. 27 colleges give CPL. Request Adopt See all 52 See all credentials Programs with CPL to adopt Most CPL first, then most to adopt Liberal Arts: Foreign Languages A.A. degree 9 of 28 courses could take another credential Open the program Social Work and Human Services A.A.-T degree 21 of 31 courses could take CPL Open Liberal Arts Emphasis in Social Sciences A.A. degree 19 of 56 courses could take CPL Open Kinesiology A.A.-T degree 18 of 41 courses could take CPL Open Correctional Science Option A.S. degree 17 of 44 courses could take CPL Open S",
+   "words": "CPL Pathways COBI CPL Pathways San Diego City College Accounting ACCT 121 View as Student College Partner Resource Links Accounting San Diego City College, a certificate that carries into an associate degree. Ask Sierra Hide Ask Certificate of achievement 18 to 20 units 15 courses Up to 3 units of credit Associate degree A.S. Accounting, 18 units in the major Every certificate course carries in Career Accounting field and 10 more careers Associate degree in Accounting Credit for prior learning can earn up to 3 of its 18 units in the major. Certifications Adopt Intuit Certified Bookkeeping Professional Microsoft Excel 2 Microsoft Office Specialist, Excel Expert Request Certified Management Accountant NACPB Accounting Certification NOCTI Accounting See all 19 Courses required for the major, 11 units ACCT 116A CVC 4 units Financial Accounting Adopt ACCT 116B CVC 4 units Managerial Accounting Adopt BUSE 119 CVC 3 units Business Communications CPL Adopt Complete a minimum of seven (7) units from the following ACCT 102 CVC 3 units Basic Accounting Adopt Intuit Certified Bookkeeping Professional and 1 more ACCT 119 CVC 3 units Accounting Ethics ACCT 120 CVC 3 units Federal Income Tax ACCT",
    "picture": "02.jpg",
-   "ms": 5165,
+   "ms": 7308,
    "errors": [],
    "stopped": [],
-   "tries": 2
+   "tries": 1
   },
   {
-   "name": "Contra Costa, SOCIO 250 with SOCI 250's outline",
-   "at": "#cpl-pathways/college/Contra Costa College/record/38492/course/SOCIO%20250",
+   "name": "Santa Ana, SLPA 120 read again",
+   "at": "#cpl-pathways/college/Santa Ana College/record/12242/course/SLPA%20120",
    "width": 1440,
-   "ok": false,
+   "ok": true,
    "settled": true,
-   "missing": [
-    "for SOCI 250"
-   ],
+   "missing": [],
    "found": [],
    "sideways": 0,
-   "words": "CPL Pathways COBI CPL Pathways Contra Costa College View as Student College Partner Resource Links Contra Costa College 102 of 120 programs have CPL to adopt. CPL counts in 12 programs. College Contra Costa College Create My College CPL Plan Download CPL Extract My College Ask Sierra Hide Ask Credentials to adopt first CompTIA Network+ CompTIA Contra Costa teaches CCT 155 and CCT 274. 28 colleges give CPL. Request Adopt POST Basic Academy California Commission on Peace Officer Standards and Training (POST) Contra Costa teaches ADJUS 120, ADJUS 121, ADJUS 122 and 7 more courses. 37 colleges give CPL. Request Adopt Basic Military Training American Council on Education (ACE) Contra Costa teaches HED 133, KINES 190, KINES 199 and 2 more courses. 23 colleges give CPL. Request Adopt See all 21 See all credentials Programs with CPL to adopt Most CPL first, then most to adopt Automotive Service Technician Three certificates and an associate degree 6 of 9 courses could take another credential Open the pathway Liberal Arts: Arts & Humanities A certificate and an associate degree 42 of 162 courses could take CPL Open the pathway Associate degree: Confidence 20 . The program's units as read do",
+   "words": "CPL Pathways COBI CPL Pathways Santa Ana College Speech-Language Pathology Assistant SLPA 120 View as Student College Partner Resource Links Speech-Language Pathology Assistant Santa Ana College, an associate degree. Ask Sierra Hide Ask Associate degree 61.5 units A.S., Speech-Language Pathology Assistant, 38.5 units in the major Career 1 career Associate degree in Speech-Language Pathology Assistant 38.5 units in the major. No course here has CPL yet. Certifications Adopt CDA Credential See all 1 Courses, 38.5 units SLPA 118 CVC 1 unit Introduction to Speech-Language Pathology Assisting SLPA 119 CVC 3 units Speech-Language and Hearing Development Across the Life Span CMST 151 CVC 3 units Voice and Diction for Effective Communication CDEV C1000 CVC 3 units Growth and Development of the Child, or PSYC 157 Adopt CDA Credential CDEV 108 CVC 3 units Observation and Assessment for Early Learning and Development (DS3) SLPA 120 CVC 2 units Speech-Language Pathology Clinical Management and Procedures SLPA 150 CVC 0.5 units Observation of Speech-Language Pathology Clinical Practices SLPA 160 CVC 3 units Introduction to Communicative Disorders and Treatment SLPA 170 CVC 3 units Introduction ",
    "picture": "03.jpg",
-   "ms": 5243,
+   "ms": 7312,
    "errors": [],
    "stopped": [],
-   "tries": 2
-  },
-  {
-   "name": "Mt. San Jacinto, ECON 201 with ECON C2002's outline",
-   "at": "#cpl-pathways/college/Mt. San Jacinto College/record/39068/course/ECON%20201",
-   "width": 1440,
-   "ok": false,
-   "settled": true,
-   "missing": [
-    "for ECON C2002"
-   ],
-   "found": [],
-   "sideways": 0,
-   "words": "CPL Pathways COBI CPL Pathways Mt. San Jacinto College View as Student College Partner Resource Links Mt. San Jacinto College 110 of 126 programs have CPL to adopt. CPL counts in 59 programs. College Mt. San Jacinto College Create My College CPL Plan Download CPL Extract My College Ask Sierra Hide Ask Credentials to adopt first ASE A1: Engine Repair National Institute for Automotive Service Excellence (ASE) Mt. San Jacinto teaches AUME 700 and AUME 790. 27 colleges give CPL. Request Adopt CompTIA A+ CompTIA Mt. San Jacinto teaches CSIS 580. 27 colleges give CPL. Request Adopt ASE A2: Automatic Transmission/Transaxle National Institute for Automotive Service Excellence (ASE) Mt. San Jacinto teaches AUME 760 and AUME 761. 25 colleges give CPL. Request Adopt See all 32 See all credentials Programs with CPL to adopt Most CPL first, then most to adopt Social/Behavioral Science A.A. degree 27 of 90 courses could take CPL Open the program Liberal Arts: Social & Behavioral Sciences A.A. degree 39 of 116 courses could take CPL Open Law, Public Policy, and Society A.A.-T degree 35 of 64 courses could take CPL Open Liberal Arts: Mathematics & Science A.A. degree 34 of 72 courses could take CP",
-   "picture": "04.jpg",
-   "ms": 5107,
-   "errors": [],
-   "stopped": [],
-   "tries": 2
+   "tries": 1
   }
  ]
 }
