@@ -44,6 +44,9 @@ NOT_CHECKED = {
     "cr_decisions_live.json":
         "kb/_build_cr_reference.py copies the Common CR Reference decisions from the live cr_reference_decisions "
         "table with the service key on the daily run (#5101, S840); no committed input rebuilds it",
+    "college_courses_list.json":
+        "the daily build writes the night the College Courses list was not rebuilt, and why (kb/courses_list_night.py); "
+        "no committed input rebuilds a night, and tests/courses_list_refused_row_test.py holds its shape",
     "subject_decisions.json":
         "kb/_sync_subject_decisions.py copies people's saves from the live table on the daily run; no committed "
         "input rebuilds it",
