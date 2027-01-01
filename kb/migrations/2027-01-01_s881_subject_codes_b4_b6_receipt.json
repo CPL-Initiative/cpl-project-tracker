@@ -1,0 +1,596 @@
+{
+ "_what": "Receipt for kb/migrations/2027-01-01_s881_subject_codes_b4_b6.sql: thirty local subject codes, 44 rows, 881 credit courses, each printed name under its common subject. kb_curation INSERTs under three cohorts.",
+ "migration": "kb/migrations/2027-01-01_s881_subject_codes_b4_b6.sql",
+ "rollback": "kb/migrations/2027-01-01_s881_subject_codes_b4_b6_rollback.sql",
+ "table": "public.kb_curation",
+ "field": "subject_decision",
+ "cohort_reviewer_email": [
+  "subjects-lr-job7-b4-20270101@bot",
+  "subjects-lr-job7-b5-20270101@bot",
+  "subjects-lr-job7-b6-20270101@bot"
+ ],
+ "status": "not applied: waits for Sam's typed yes",
+ "ruling": "__SAMS_YES__",
+ "staged_by": {
+  "who": "COBIx, #3358",
+  "batch_4_refile_sql_sha256": "f8740c7c958b7c819bbe261ae0aa8f4c43d2256dd850b6c7d5b3eb148749c9be",
+  "batch_5_refile_sql_sha256": "19a43b5f92ebaca31bc0d3317b7b2c01d86f8b3ce07a7aba882668199ca88157",
+  "batch_6_refile_sql_sha256": "47e98979a18aa8b503481925d55022e317f2882519cf0c0d35c75fcee23389ca",
+  "differs_from_staged": [
+   "source: the words of Sam's typed yes, in place of the relayed answer",
+   "decided_at: the day of that yes",
+   "a refusal while the yes is not filled in"
+  ]
+ },
+ "live_read_before": {
+  "at": null,
+  "query": "the 44 keys, any field",
+  "result": "not read yet"
+ },
+ "declared_rows": "-- declared-rows: public.kb_curation 44 max (add-only)",
+ "counted": {
+  "main": "f5147a9820",
+  "credit_courses": 881,
+  "batch_4": 104,
+  "batch_5": 381,
+  "batch_6": 396,
+  "noncredit_courses_left_alone": 55,
+  "moved_since_staged": 0,
+  "codes_with_no_common_subject": 22,
+  "codes_with_this_common_subject_already": 15,
+  "codes_with_another_common_subject": 7
+ },
+ "rows": [
+  {
+   "course_id": "SUBJ:allan_hancock|RT|credit",
+   "common_code": "RADT",
+   "local_title": "Radiological Technician",
+   "was": {
+    "common_code": null,
+    "common_source": null
+   },
+   "credit_courses": 2,
+   "noncredit_courses": 0,
+   "batch": 4
+  },
+  {
+   "course_id": "SUBJ:american_river|IS|credit",
+   "common_code": "SOCS",
+   "local_title": "International Studies",
+   "was": {
+    "common_code": null,
+    "common_source": null
+   },
+   "credit_courses": 5,
+   "noncredit_courses": 0,
+   "batch": 4
+  },
+  {
+   "course_id": "SUBJ:bakersfield|MCAG|credit",
+   "common_code": "AGEN",
+   "local_title": "Mechanized Agriculture",
+   "was": {
+    "common_code": "AGRI",
+    "common_source": "cobi"
+   },
+   "credit_courses": 13,
+   "noncredit_courses": 14,
+   "batch": 6
+  },
+  {
+   "course_id": "SUBJ:barstow_community|ELCT|credit",
+   "common_code": "ELEC",
+   "local_title": "Electrical Technology",
+   "was": {
+    "common_code": null,
+    "common_source": null
+   },
+   "credit_courses": 7,
+   "noncredit_courses": 0,
+   "batch": 4
+  },
+  {
+   "course_id": "SUBJ:butte|RT|credit",
+   "common_code": "RSPT",
+   "local_title": "Respiratory Care",
+   "was": {
+    "common_code": null,
+    "common_source": null
+   },
+   "credit_courses": 14,
+   "noncredit_courses": 0,
+   "batch": 5
+  },
+  {
+   "course_id": "SUBJ:cerritos|IWAP|credit",
+   "common_code": "CNST",
+   "local_title": "Field Ironworkers",
+   "was": {
+    "common_code": "WELD",
+    "common_source": "cobi"
+   },
+   "credit_courses": 26,
+   "noncredit_courses": 0,
+   "batch": 6
+  },
+  {
+   "course_id": "SUBJ:cerro_coso_community|EMTC|credit",
+   "common_code": "EMST",
+   "local_title": "Emergency Medical Technician",
+   "was": {
+    "common_code": null,
+    "common_source": null
+   },
+   "credit_courses": 4,
+   "noncredit_courses": 0,
+   "batch": 4
+  },
+  {
+   "course_id": "SUBJ:chabot|ID|credit",
+   "common_code": "INTD",
+   "local_title": "Interior Design",
+   "was": {
+    "common_code": "INTD",
+    "common_source": "subject_map"
+   },
+   "credit_courses": 13,
+   "noncredit_courses": 0,
+   "batch": 5
+  },
+  {
+   "course_id": "SUBJ:chaffey|ID|credit",
+   "common_code": "INTD",
+   "local_title": "Interior Design",
+   "was": {
+    "common_code": "INTD",
+    "common_source": "subject_map"
+   },
+   "credit_courses": 17,
+   "noncredit_courses": 0,
+   "batch": 5
+  },
+  {
+   "course_id": "SUBJ:city_of_san_francisco|BCST|credit",
+   "common_code": "BRDC",
+   "local_title": "Broadcast Electronic Media",
+   "was": {
+    "common_code": "BRDC",
+    "common_source": "subject_map"
+   },
+   "credit_courses": 36,
+   "noncredit_courses": 0,
+   "batch": 6
+  },
+  {
+   "course_id": "SUBJ:coalinga|IS|credit",
+   "common_code": "IDST",
+   "local_title": "Interdisciplinary Studies",
+   "was": {
+    "common_code": null,
+    "common_source": null
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 0,
+   "batch": 5
+  },
+  {
+   "course_id": "SUBJ:college_of_the_canyons|ID|credit",
+   "common_code": "INTD",
+   "local_title": "Interior Design",
+   "was": {
+    "common_code": "INTD",
+    "common_source": "subject_map"
+   },
+   "credit_courses": 21,
+   "noncredit_courses": 0,
+   "batch": 5
+  },
+  {
+   "course_id": "SUBJ:college_of_the_desert|RTV|credit",
+   "common_code": "BRDC",
+   "local_title": "Radio-Television",
+   "was": {
+    "common_code": "BRDC",
+    "common_source": "cobi"
+   },
+   "credit_courses": 9,
+   "noncredit_courses": 0,
+   "batch": 6
+  },
+  {
+   "course_id": "SUBJ:college_of_the_sequoias|IS|credit",
+   "common_code": "IDST",
+   "local_title": "Interdisciplinary Studies",
+   "was": {
+    "common_code": null,
+    "common_source": null
+   },
+   "credit_courses": 4,
+   "noncredit_courses": 0,
+   "batch": 5
+  },
+  {
+   "course_id": "SUBJ:de_anza|DMT|credit",
+   "common_code": "MANU",
+   "local_title": "Design and Manufacturing Technologies",
+   "was": {
+    "common_code": "MANU",
+    "common_source": "subject_map"
+   },
+   "credit_courses": 115,
+   "noncredit_courses": 5,
+   "batch": 6
+  },
+  {
+   "course_id": "SUBJ:de_anza|ICS|credit",
+   "common_code": "IDST",
+   "local_title": "Intercultural Studies",
+   "was": {
+    "common_code": "ITIS",
+    "common_source": "cobi"
+   },
+   "credit_courses": 39,
+   "noncredit_courses": 0,
+   "batch": 6
+  },
+  {
+   "course_id": "SUBJ:el_camino|C H|credit",
+   "common_code": "HLTH",
+   "local_title": "Contemporary Health",
+   "was": {
+    "common_code": null,
+    "common_source": null
+   },
+   "credit_courses": 3,
+   "noncredit_courses": 0,
+   "batch": 5
+  },
+  {
+   "course_id": "SUBJ:foothill|LINC|credit",
+   "common_code": "EDTC",
+   "local_title": "Learning in New Media Classrooms",
+   "was": {
+    "common_code": "MULT",
+    "common_source": "cobi"
+   },
+   "credit_courses": 77,
+   "noncredit_courses": 20,
+   "batch": 5
+  },
+  {
+   "course_id": "SUBJ:fresno_city|FN|credit",
+   "common_code": "FDNT",
+   "local_title": "Food and Nutrition",
+   "was": {
+    "common_code": null,
+    "common_source": null
+   },
+   "credit_courses": 8,
+   "noncredit_courses": 0,
+   "batch": 4
+  },
+  {
+   "course_id": "SUBJ:las_positas|FST|credit",
+   "common_code": "FIRE",
+   "local_title": "Fire Service Technology",
+   "was": {
+    "common_code": null,
+    "common_source": null
+   },
+   "credit_courses": 33,
+   "noncredit_courses": 0,
+   "batch": 4
+  },
+  {
+   "course_id": "SUBJ:lemoore|IS|credit",
+   "common_code": "IDST",
+   "local_title": "Interdisciplinary Studies",
+   "was": {
+    "common_code": null,
+    "common_source": null
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 0,
+   "batch": 5
+  },
+  {
+   "course_id": "SUBJ:merritt|ENVMT|credit",
+   "common_code": "ENVS",
+   "local_title": "Environmental Management & Technology",
+   "was": {
+    "common_code": "ENVS",
+    "common_source": "cobi"
+   },
+   "credit_courses": 42,
+   "noncredit_courses": 0,
+   "batch": 6
+  },
+  {
+   "course_id": "SUBJ:modesto_junior|VETT|credit",
+   "common_code": "VETT",
+   "local_title": "Veterinary Technician",
+   "was": {
+    "common_code": null,
+    "common_source": null
+   },
+   "credit_courses": 2,
+   "noncredit_courses": 0,
+   "batch": 4
+  },
+  {
+   "course_id": "SUBJ:moorpark|ANCT|credit",
+   "common_code": "ANTM",
+   "local_title": "Animal Care and Training",
+   "was": {
+    "common_code": "AGRI",
+    "common_source": "cobi"
+   },
+   "credit_courses": 45,
+   "noncredit_courses": 0,
+   "batch": 6
+  },
+  {
+   "course_id": "SUBJ:moreno_valley|FST|credit",
+   "common_code": "FTVE",
+   "local_title": "Film Studies",
+   "was": {
+    "common_code": null,
+    "common_source": null
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 0,
+   "batch": 4
+  },
+  {
+   "course_id": "SUBJ:mt_san_antonio|ID|credit",
+   "common_code": "INTD",
+   "local_title": "Interior Design",
+   "was": {
+    "common_code": "INTD",
+    "common_source": "subject_map"
+   },
+   "credit_courses": 30,
+   "noncredit_courses": 0,
+   "batch": 5
+  },
+  {
+   "course_id": "SUBJ:mt_san_antonio|R-TV|credit",
+   "common_code": "BRDC",
+   "local_title": "Radio & Television",
+   "was": {
+    "common_code": null,
+    "common_source": null
+   },
+   "credit_courses": 33,
+   "noncredit_courses": 0,
+   "batch": 6
+  },
+  {
+   "course_id": "SUBJ:ohlone|ID|credit",
+   "common_code": "INTD",
+   "local_title": "Interior Design",
+   "was": {
+    "common_code": "INTD",
+    "common_source": "subject_map"
+   },
+   "credit_courses": 14,
+   "noncredit_courses": 0,
+   "batch": 5
+  },
+  {
+   "course_id": "SUBJ:ohlone|IS|credit",
+   "common_code": "IDST",
+   "local_title": "Interdisciplinary Studies",
+   "was": {
+    "common_code": null,
+    "common_source": null
+   },
+   "credit_courses": 5,
+   "noncredit_courses": 0,
+   "batch": 5
+  },
+  {
+   "course_id": "SUBJ:orange_coast|ID|credit",
+   "common_code": "INTD",
+   "local_title": "Interior Design",
+   "was": {
+    "common_code": "INTD",
+    "common_source": "subject_map"
+   },
+   "credit_courses": 28,
+   "noncredit_courses": 3,
+   "batch": 5
+  },
+  {
+   "course_id": "SUBJ:orange_coast|IT|credit",
+   "common_code": "ITIS",
+   "local_title": "Computer Information Systems",
+   "was": {
+    "common_code": null,
+    "common_source": null
+   },
+   "credit_courses": 25,
+   "noncredit_courses": 0,
+   "batch": 4
+  },
+  {
+   "course_id": "SUBJ:palomar|CFT|credit",
+   "common_code": "WWKF",
+   "local_title": "Cabinet and Furniture Technology",
+   "was": {
+    "common_code": "WWKC",
+    "common_source": "cobi"
+   },
+   "credit_courses": 60,
+   "noncredit_courses": 0,
+   "batch": 5
+  },
+  {
+   "course_id": "SUBJ:palomar|ID|credit",
+   "common_code": "INTD",
+   "local_title": "Interior Design",
+   "was": {
+    "common_code": "INTD",
+    "common_source": "subject_map"
+   },
+   "credit_courses": 10,
+   "noncredit_courses": 0,
+   "batch": 5
+  },
+  {
+   "course_id": "SUBJ:pasadena_city|AT|credit",
+   "common_code": "HLTH",
+   "local_title": "Anesthesia Technology",
+   "was": {
+    "common_code": null,
+    "common_source": null
+   },
+   "credit_courses": 11,
+   "noncredit_courses": 0,
+   "batch": 4
+  },
+  {
+   "course_id": "SUBJ:riverside_city|FST|credit",
+   "common_code": "FTVE",
+   "local_title": "Film Studies",
+   "was": {
+    "common_code": null,
+    "common_source": null
+   },
+   "credit_courses": 6,
+   "noncredit_courses": 0,
+   "batch": 4
+  },
+  {
+   "course_id": "SUBJ:saddleback|CIMA|credit",
+   "common_code": "BSOT",
+   "local_title": "Computer Info Management Applications",
+   "was": {
+    "common_code": "ITIS",
+    "common_source": "cobi"
+   },
+   "credit_courses": 14,
+   "noncredit_courses": 13,
+   "batch": 6
+  },
+  {
+   "course_id": "SUBJ:saddleback|FN|credit",
+   "common_code": "CULN",
+   "local_title": "Culinary Arts",
+   "was": {
+    "common_code": null,
+    "common_source": null
+   },
+   "credit_courses": 10,
+   "noncredit_courses": 0,
+   "batch": 5
+  },
+  {
+   "course_id": "SUBJ:saddleback|ID|credit",
+   "common_code": "INTD",
+   "local_title": "Interior Design",
+   "was": {
+    "common_code": "INTD",
+    "common_source": "subject_map"
+   },
+   "credit_courses": 26,
+   "noncredit_courses": 0,
+   "batch": 5
+  },
+  {
+   "course_id": "SUBJ:san_joaquin_delta|A-CON|credit",
+   "common_code": "PLMB",
+   "local_title": "Construction Technology: Apprenticeship",
+   "was": {
+    "common_code": null,
+    "common_source": null
+   },
+   "credit_courses": 10,
+   "noncredit_courses": 0,
+   "batch": 5
+  },
+  {
+   "course_id": "SUBJ:san_joaquin_delta|ID|credit",
+   "common_code": "INTD",
+   "local_title": "Interior Design",
+   "was": {
+    "common_code": "INTD",
+    "common_source": "subject_map"
+   },
+   "credit_courses": 12,
+   "noncredit_courses": 0,
+   "batch": 5
+  },
+  {
+   "course_id": "SUBJ:santa_barbara_city|ID|credit",
+   "common_code": "INTD",
+   "local_title": "Interior Design",
+   "was": {
+    "common_code": "INTD",
+    "common_source": "subject_map"
+   },
+   "credit_courses": 9,
+   "noncredit_courses": 0,
+   "batch": 5
+  },
+  {
+   "course_id": "SUBJ:santa_monica|ET|credit",
+   "common_code": "MULT",
+   "local_title": "Entertainment Technology",
+   "was": {
+    "common_code": null,
+    "common_source": null
+   },
+   "credit_courses": 15,
+   "noncredit_courses": 0,
+   "batch": 5
+  },
+  {
+   "course_id": "SUBJ:santa_rosa_junior|WINE|credit",
+   "common_code": "AGPR",
+   "local_title": "Wine Studies",
+   "was": {
+    "common_code": "AGPR",
+    "common_source": "cobi"
+   },
+   "credit_courses": 24,
+   "noncredit_courses": 0,
+   "batch": 6
+  },
+  {
+   "course_id": "SUBJ:west_los_angeles|FAM & CS|credit",
+   "common_code": "FCSH",
+   "local_title": "Family and Consumer Studies",
+   "was": {
+    "common_code": null,
+    "common_source": null
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 0,
+   "batch": 5
+  }
+ ],
+ "rows_md5": "4b55d1f747dbd071eb4c9a5662d75ac8",
+ "rows_md5_rule": "md5 of each INSERT row's course_id, a tab and its value, joined by newline, in course_id order; taken again once the yes is filled in",
+ "left_alone": [
+  "SUBJ:cerro_coso_community|EMTCC|credit: the title a person saved on November 27, 2026",
+  "SUBJ:bakersfield|MCAG|nc:short-term-vocational: the noncredit decision of December 1, 2026"
+ ],
+ "m_id_flags": {
+  "courses_with_another_discipline": 251,
+  "of_credit_courses": 881,
+  "note": "COBIx's count at its read (14 in batch 4, 55 in batch 5, 182 in batch 6). No M-ID card changes here; those courses are the Courses lane's work under the December 10 rule."
+ },
+ "done_when": {
+  "expect": {
+   "batch_4": 11,
+   "batch_5": 22,
+   "batch_6": 11,
+   "yes_not_filled_in": 0
+  },
+  "sql": "select json_build_object('batch_4', count(*) filter (where reviewer_email = 'subjects-lr-job7-b4-20270101@bot'), 'batch_5', count(*) filter (where reviewer_email = 'subjects-lr-job7-b5-20270101@bot'), 'batch_6', count(*) filter (where reviewer_email = 'subjects-lr-job7-b6-20270101@bot'), 'yes_not_filled_in', count(*) filter (where value like '%SAMS_YES%')) from public.kb_curation where field = 'subject_decision' and reviewer_email in ('subjects-lr-job7-b4-20270101@bot', 'subjects-lr-job7-b5-20270101@bot', 'subjects-lr-job7-b6-20270101@bot')",
+  "then": "the daily sync carries the 44 keys into kb/status/subject_decisions.json"
+ },
+ "undo": "Apply kb/migrations/2027-01-01_s881_subject_codes_b4_b6_rollback.sql through kb/migrations/.apply: it deletes the three cohorts' rows whose value is unchanged; a key a person saved since stays.",
+ "tested": "on a throwaway Postgres 16 inside the runner's own nets (scripts/supabase_migrate.py wrap()): refused with nothing written while the yes is not filled in; with a sample yes, 44 rows and nothing beside them, the words read back as typed, the done_when as expected; a second run changes nothing; the rollback restores the table and a second one is refused; a person's earlier save stays. kb/_build_local_subject_titles.py, run with the 44 decisions in place, changes those 44 rows of 10,442 and no other: each shows the approved subject as a person's decision, and the printed names and noncredit decisions stay"
+}
