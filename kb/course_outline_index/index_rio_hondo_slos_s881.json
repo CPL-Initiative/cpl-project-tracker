@@ -1,0 +1,701 @@
+{
+ "_about": "Rio Hondo College: 36 courses on Active programs that hold no SLOs, whose public outline no read had opened, each at the address the host's own list gives it (S881).",
+ "url": "https://riohondo.curriqunet.com/",
+ "client": null,
+ "report_title": "^Outline w/SLO$",
+ "report_ids": null,
+ "status_keep": "Active",
+ "decimal_codes": true,
+ "host": "riohondo",
+ "source": [
+  "kb/course_outline_index/index_53051289091.json"
+ ],
+ "index": {
+  "AUTO 300": [
+   {
+    "course_id": 7784,
+    "title": "Assessment of the Automotive Industry",
+    "proposal_type": "Credit Course Revision",
+    "reports": [
+     "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7784?entityType=Course&reportId=358"
+    ]
+   }
+  ],
+  "AUTO 310": [
+   {
+    "course_id": 7785,
+    "title": "The Global Development and Advancement of the Automobile",
+    "proposal_type": "Credit Course Revision",
+    "reports": [
+     "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7785?entityType=Course&reportId=358"
+    ]
+   }
+  ],
+  "AUTO 320": [
+   {
+    "course_id": 7787,
+    "title": "The Progressive Growth of Automotive Technology",
+    "proposal_type": "Credit Course Revision",
+    "reports": [
+     "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7787?entityType=Course&reportId=358"
+    ]
+   }
+  ],
+  "AUTO 330": [
+   {
+    "course_id": 7276,
+    "title": "Hybrid/Electric Vehicles",
+    "proposal_type": "Credit Course CLO Revision",
+    "reports": [
+     "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7276?entityType=Course&reportId=358"
+    ]
+   }
+  ],
+  "AUTO 340": [
+   {
+    "course_id": 7788,
+    "title": "Analyzing Vehicle Electrical/Electronic Systems",
+    "proposal_type": "Credit Course Revision",
+    "reports": [
+     "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7788?entityType=Course&reportId=358"
+    ]
+   }
+  ],
+  "AUTO 360": [
+   {
+    "course_id": 7789,
+    "title": "Analyzing Vehicle Fuels, Lubricants, and Combustion",
+    "proposal_type": "Credit Course Revision",
+    "reports": [
+     "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7789?entityType=Course&reportId=358"
+    ]
+   }
+  ],
+  "AUTO 375": [
+   {
+    "course_id": 7273,
+    "title": "The Future of Mobility",
+    "proposal_type": "Credit Course CLO Revision",
+    "reports": [
+     "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7273?entityType=Course&reportId=358"
+    ]
+   }
+  ],
+  "AUTO 400": [
+   {
+    "course_id": 7791,
+    "title": "Analyzing Vehicle Stability, Dynamics, and NVH",
+    "proposal_type": "Credit Course Revision",
+    "reports": [
+     "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7791?entityType=Course&reportId=358"
+    ]
+   }
+  ],
+  "AUTO 410": [
+   {
+    "course_id": 7792,
+    "title": "Digital Marketing for the Automotive Industry",
+    "proposal_type": "Credit Course Revision",
+    "reports": [
+     "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7792?entityType=Course&reportId=358"
+    ]
+   }
+  ],
+  "AUTO 420": [
+   {
+    "course_id": 7794,
+    "title": "Analyzing Dynamic Functions of Vehicle Drivetrain Systems",
+    "proposal_type": "Credit Course Revision",
+    "reports": [
+     "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7794?entityType=Course&reportId=358"
+    ]
+   }
+  ],
+  "AUTO 435": [
+   {
+    "course_id": 7278,
+    "title": "Automotive Manufacturers ",
+    "proposal_type": "Credit Course CLO Revision",
+    "reports": [
+     "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7278?entityType=Course&reportId=358"
+    ]
+   }
+  ],
+  "AUTO 440": [
+   {
+    "course_id": 7834,
+    "title": "Analyzing Vehicle Safety, Comfort, and Security Systems",
+    "proposal_type": "Credit Course Revision",
+    "reports": [
+     "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7834?entityType=Course&reportId=358"
+    ]
+   }
+  ],
+  "AUTO 480": [
+   {
+    "course_id": 7277,
+    "title": "Special Topics in Transportation",
+    "proposal_type": "Credit Course CLO Revision",
+    "reports": [
+     "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7277?entityType=Course&reportId=358"
+    ]
+   }
+  ],
+  "ENGL 325": [
+   {
+    "course_id": 7832,
+    "title": "Technical and Professional Writing",
+    "proposal_type": "Credit Course Revision",
+    "reports": [
+     "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7832?entityType=Course&reportId=358"
+    ]
+   }
+  ],
+  "GEOG 310": [
+   {
+    "course_id": 8232,
+    "title": "Environmental Geography",
+    "proposal_type": "Credit Course Revision",
+    "reports": [
+     "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8232?entityType=Course&reportId=358"
+    ]
+   }
+  ],
+  "HIST 325": [
+   {
+    "course_id": 8187,
+    "title": "History of Science and Technology",
+    "proposal_type": "Credit Course Revision",
+    "reports": [
+     "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8187?entityType=Course&reportId=358"
+    ]
+   }
+  ],
+  "MUST 300A": [
+   {
+    "course_id": 7551,
+    "title": "Electronic Digital Instrument Practices I",
+    "proposal_type": "Credit Course Revision",
+    "reports": [
+     "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7551?entityType=Course&reportId=358"
+    ]
+   }
+  ],
+  "MUST 300B": [
+   {
+    "course_id": 7552,
+    "title": "Electronic Digital Instrument Practices II",
+    "proposal_type": "Credit Course Revision",
+    "reports": [
+     "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7552?entityType=Course&reportId=358"
+    ]
+   }
+  ],
+  "MUST 305": [
+   {
+    "course_id": 7558,
+    "title": "Critical Listening for the Electronic Musician",
+    "proposal_type": "Credit Course Revision",
+    "reports": [
+     "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7558?entityType=Course&reportId=358"
+    ]
+   }
+  ],
+  "MUST 312": [
+   {
+    "course_id": 7559,
+    "title": "Styles and Structures of Electronic Music",
+    "proposal_type": "Credit Course Revision",
+    "reports": [
+     "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7559?entityType=Course&reportId=358"
+    ]
+   }
+  ],
+  "MUST 316": [
+   {
+    "course_id": 7566,
+    "title": "Songwriting and Demo Production in Electronic Music",
+    "proposal_type": "Credit Course Revision",
+    "reports": [
+     "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7566?entityType=Course&reportId=358"
+    ]
+   }
+  ],
+  "MUST 351": [
+   {
+    "course_id": 7576,
+    "title": "History and Evolution of Electronic and Computer Music",
+    "proposal_type": "Credit Course Revision",
+    "reports": [
+     "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7576?entityType=Course&reportId=358"
+    ]
+   }
+  ],
+  "MUST 361": [
+   {
+    "course_id": 7560,
+    "title": "Crossroads Electronic Digital Instrument Pop Collective",
+    "proposal_type": "Credit Course Revision",
+    "reports": [
+     "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7560?entityType=Course&reportId=358"
+    ]
+   }
+  ],
+  "MUST 365": [
+   {
+    "course_id": 7561,
+    "title": "Electronic Digital Instrument Experimental Orchestra",
+    "proposal_type": "Credit Course Revision",
+    "reports": [
+     "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7561?entityType=Course&reportId=358"
+    ]
+   }
+  ],
+  "MUST 397": [
+   {
+    "course_id": 7562,
+    "title": "Production Companies and Independent Record Labels ",
+    "proposal_type": "Credit Course Revision",
+    "reports": [
+     "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7562?entityType=Course&reportId=358"
+    ]
+   }
+  ],
+  "MUST 398": [
+   {
+    "course_id": 7563,
+    "title": "Music Sales and Promotion: From Branding to Marketing",
+    "proposal_type": "Credit Course Revision",
+    "reports": [
+     "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7563?entityType=Course&reportId=358"
+    ]
+   }
+  ],
+  "MUST 400A": [
+   {
+    "course_id": 7553,
+    "title": "Electronic Digital Instrument Practices III",
+    "proposal_type": "Credit Course Revision",
+    "reports": [
+     "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7553?entityType=Course&reportId=358"
+    ]
+   }
+  ],
+  "MUST 400B": [
+   {
+    "course_id": 7554,
+    "title": "Electronic Digital Instrument Practices IV",
+    "proposal_type": "Credit Course Revision",
+    "reports": [
+     "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7554?entityType=Course&reportId=358"
+    ]
+   }
+  ],
+  "MUST 421": [
+   {
+    "course_id": 7567,
+    "title": "Samples and Sound Libraries in Electronic Music",
+    "proposal_type": "Credit Course Revision",
+    "reports": [
+     "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7567?entityType=Course&reportId=358"
+    ]
+   }
+  ],
+  "MUST 422": [
+   {
+    "course_id": 7569,
+    "title": "Live Interaction in Electronic Music",
+    "proposal_type": "Credit Course Revision",
+    "reports": [
+     "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7569?entityType=Course&reportId=358"
+    ]
+   }
+  ],
+  "MUST 441": [
+   {
+    "course_id": 7570,
+    "title": "Advanced Production Techniques in Electronic Music",
+    "proposal_type": "Credit Course Revision",
+    "reports": [
+     "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7570?entityType=Course&reportId=358"
+    ]
+   }
+  ],
+  "MUST 497": [
+   {
+    "course_id": 7564,
+    "title": "Senior Electronic Digital Instrument Project",
+    "proposal_type": "Credit Course Revision",
+    "reports": [
+     "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7564?entityType=Course&reportId=358"
+    ]
+   }
+  ],
+  "MUST 498": [
+   {
+    "course_id": 7565,
+    "title": "Senior Electronic Digital Instrument Concert",
+    "proposal_type": "Credit Course Revision",
+    "reports": [
+     "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7565?entityType=Course&reportId=358"
+    ]
+   }
+  ],
+  "NBAS 044": [
+   {
+    "course_id": 7236,
+    "title": "American Government",
+    "proposal_type": "Noncredit Course CLO Revision",
+    "reports": [
+     "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7236?entityType=Course&reportId=359"
+    ]
+   }
+  ],
+  "NBAS 045": [
+   {
+    "course_id": 7237,
+    "title": "Principles of Economics",
+    "proposal_type": "Noncredit Course CLO Revision",
+    "reports": [
+     "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7237?entityType=Course&reportId=359"
+    ]
+   }
+  ],
+  "PHIL 325": [
+   {
+    "course_id": 6226,
+    "title": "Applied and Professional Ethics",
+    "proposal_type": "Credit Course Revision",
+    "reports": [
+     "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6226?entityType=Course&reportId=358"
+    ]
+   }
+  ]
+ },
+ "courses": [
+  {
+   "code": "AUTO 300",
+   "title": "Assessment of the Automotive Industry",
+   "course_id": 7784,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7784?entityType=Course&reportId=358",
+   "named_by": [
+    "rio_hondo"
+   ]
+  },
+  {
+   "code": "AUTO 310",
+   "title": "The Global Development and Advancement of the Automobile",
+   "course_id": 7785,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7785?entityType=Course&reportId=358",
+   "named_by": [
+    "rio_hondo"
+   ]
+  },
+  {
+   "code": "AUTO 320",
+   "title": "The Progressive Growth of Automotive Technology",
+   "course_id": 7787,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7787?entityType=Course&reportId=358",
+   "named_by": [
+    "rio_hondo"
+   ]
+  },
+  {
+   "code": "AUTO 330",
+   "title": "Hybrid/Electric Vehicles",
+   "course_id": 7276,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7276?entityType=Course&reportId=358",
+   "named_by": [
+    "rio_hondo"
+   ]
+  },
+  {
+   "code": "AUTO 340",
+   "title": "Analyzing Vehicle Electrical/Electronic Systems",
+   "course_id": 7788,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7788?entityType=Course&reportId=358",
+   "named_by": [
+    "rio_hondo"
+   ]
+  },
+  {
+   "code": "AUTO 360",
+   "title": "Analyzing Vehicle Fuels, Lubricants, and Combustion",
+   "course_id": 7789,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7789?entityType=Course&reportId=358",
+   "named_by": [
+    "rio_hondo"
+   ]
+  },
+  {
+   "code": "AUTO 375",
+   "title": "The Future of Mobility",
+   "course_id": 7273,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7273?entityType=Course&reportId=358",
+   "named_by": [
+    "rio_hondo"
+   ]
+  },
+  {
+   "code": "AUTO 400",
+   "title": "Analyzing Vehicle Stability, Dynamics, and NVH",
+   "course_id": 7791,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7791?entityType=Course&reportId=358",
+   "named_by": [
+    "rio_hondo"
+   ]
+  },
+  {
+   "code": "AUTO 410",
+   "title": "Digital Marketing for the Automotive Industry",
+   "course_id": 7792,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7792?entityType=Course&reportId=358",
+   "named_by": [
+    "rio_hondo"
+   ]
+  },
+  {
+   "code": "AUTO 420",
+   "title": "Analyzing Dynamic Functions of Vehicle Drivetrain Systems",
+   "course_id": 7794,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7794?entityType=Course&reportId=358",
+   "named_by": [
+    "rio_hondo"
+   ]
+  },
+  {
+   "code": "AUTO 435",
+   "title": "Automotive Manufacturers ",
+   "course_id": 7278,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7278?entityType=Course&reportId=358",
+   "named_by": [
+    "rio_hondo"
+   ]
+  },
+  {
+   "code": "AUTO 440",
+   "title": "Analyzing Vehicle Safety, Comfort, and Security Systems",
+   "course_id": 7834,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7834?entityType=Course&reportId=358",
+   "named_by": [
+    "rio_hondo"
+   ]
+  },
+  {
+   "code": "AUTO 480",
+   "title": "Special Topics in Transportation",
+   "course_id": 7277,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7277?entityType=Course&reportId=358",
+   "named_by": [
+    "rio_hondo"
+   ]
+  },
+  {
+   "code": "ENGL 325",
+   "title": "Technical and Professional Writing",
+   "course_id": 7832,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7832?entityType=Course&reportId=358",
+   "named_by": [
+    "rio_hondo"
+   ]
+  },
+  {
+   "code": "GEOG 310",
+   "title": "Environmental Geography",
+   "course_id": 8232,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8232?entityType=Course&reportId=358",
+   "named_by": [
+    "rio_hondo"
+   ]
+  },
+  {
+   "code": "HIST 325",
+   "title": "History of Science and Technology",
+   "course_id": 8187,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8187?entityType=Course&reportId=358",
+   "named_by": [
+    "rio_hondo"
+   ]
+  },
+  {
+   "code": "MUST 300A",
+   "title": "Electronic Digital Instrument Practices I",
+   "course_id": 7551,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7551?entityType=Course&reportId=358",
+   "named_by": [
+    "rio_hondo"
+   ]
+  },
+  {
+   "code": "MUST 300B",
+   "title": "Electronic Digital Instrument Practices II",
+   "course_id": 7552,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7552?entityType=Course&reportId=358",
+   "named_by": [
+    "rio_hondo"
+   ]
+  },
+  {
+   "code": "MUST 305",
+   "title": "Critical Listening for the Electronic Musician",
+   "course_id": 7558,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7558?entityType=Course&reportId=358",
+   "named_by": [
+    "rio_hondo"
+   ]
+  },
+  {
+   "code": "MUST 312",
+   "title": "Styles and Structures of Electronic Music",
+   "course_id": 7559,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7559?entityType=Course&reportId=358",
+   "named_by": [
+    "rio_hondo"
+   ]
+  },
+  {
+   "code": "MUST 316",
+   "title": "Songwriting and Demo Production in Electronic Music",
+   "course_id": 7566,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7566?entityType=Course&reportId=358",
+   "named_by": [
+    "rio_hondo"
+   ]
+  },
+  {
+   "code": "MUST 351",
+   "title": "History and Evolution of Electronic and Computer Music",
+   "course_id": 7576,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7576?entityType=Course&reportId=358",
+   "named_by": [
+    "rio_hondo"
+   ]
+  },
+  {
+   "code": "MUST 361",
+   "title": "Crossroads Electronic Digital Instrument Pop Collective",
+   "course_id": 7560,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7560?entityType=Course&reportId=358",
+   "named_by": [
+    "rio_hondo"
+   ]
+  },
+  {
+   "code": "MUST 365",
+   "title": "Electronic Digital Instrument Experimental Orchestra",
+   "course_id": 7561,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7561?entityType=Course&reportId=358",
+   "named_by": [
+    "rio_hondo"
+   ]
+  },
+  {
+   "code": "MUST 397",
+   "title": "Production Companies and Independent Record Labels ",
+   "course_id": 7562,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7562?entityType=Course&reportId=358",
+   "named_by": [
+    "rio_hondo"
+   ]
+  },
+  {
+   "code": "MUST 398",
+   "title": "Music Sales and Promotion: From Branding to Marketing",
+   "course_id": 7563,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7563?entityType=Course&reportId=358",
+   "named_by": [
+    "rio_hondo"
+   ]
+  },
+  {
+   "code": "MUST 400A",
+   "title": "Electronic Digital Instrument Practices III",
+   "course_id": 7553,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7553?entityType=Course&reportId=358",
+   "named_by": [
+    "rio_hondo"
+   ]
+  },
+  {
+   "code": "MUST 400B",
+   "title": "Electronic Digital Instrument Practices IV",
+   "course_id": 7554,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7554?entityType=Course&reportId=358",
+   "named_by": [
+    "rio_hondo"
+   ]
+  },
+  {
+   "code": "MUST 421",
+   "title": "Samples and Sound Libraries in Electronic Music",
+   "course_id": 7567,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7567?entityType=Course&reportId=358",
+   "named_by": [
+    "rio_hondo"
+   ]
+  },
+  {
+   "code": "MUST 422",
+   "title": "Live Interaction in Electronic Music",
+   "course_id": 7569,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7569?entityType=Course&reportId=358",
+   "named_by": [
+    "rio_hondo"
+   ]
+  },
+  {
+   "code": "MUST 441",
+   "title": "Advanced Production Techniques in Electronic Music",
+   "course_id": 7570,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7570?entityType=Course&reportId=358",
+   "named_by": [
+    "rio_hondo"
+   ]
+  },
+  {
+   "code": "MUST 497",
+   "title": "Senior Electronic Digital Instrument Project",
+   "course_id": 7564,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7564?entityType=Course&reportId=358",
+   "named_by": [
+    "rio_hondo"
+   ]
+  },
+  {
+   "code": "MUST 498",
+   "title": "Senior Electronic Digital Instrument Concert",
+   "course_id": 7565,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7565?entityType=Course&reportId=358",
+   "named_by": [
+    "rio_hondo"
+   ]
+  },
+  {
+   "code": "NBAS 044",
+   "title": "American Government",
+   "course_id": 7236,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7236?entityType=Course&reportId=359",
+   "named_by": [
+    "rio_hondo"
+   ]
+  },
+  {
+   "code": "NBAS 045",
+   "title": "Principles of Economics",
+   "course_id": 7237,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7237?entityType=Course&reportId=359",
+   "named_by": [
+    "rio_hondo"
+   ]
+  },
+  {
+   "code": "PHIL 325",
+   "title": "Applied and Professional Ethics",
+   "course_id": 6226,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6226?entityType=Course&reportId=358",
+   "named_by": [
+    "rio_hondo"
+   ]
+  }
+ ]
+}

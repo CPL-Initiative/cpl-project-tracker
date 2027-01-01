@@ -3273,12 +3273,20 @@ STOP_AT_REFUSAL_HOSTS = {"www.cos.edu", "www.cuyamaca.edu", "catalog.sierracolle
                          "www.collegeofsanmateo.edu", "chaffey.curriqunet.com", srweb.HOST, "www.mtsac.edu"}
 REFUSALS = (401, 403, 429)
 STOP_AT_REFUSAL_HOSTS |= {elcamino.HOST}
+# The S881 SLO rereads stop there too, and at a sign-in page. Each of the 9,360 outlines these five hosts gave answered
+# 200 at the address asked, so a refusal is news for the person who started the read.
+STOP_AT_REFUSAL_HOSTS |= {"sac.curriqunet.com", "rccd.curriqunet.com", "riohondo.curriqunet.com", "frc.curriqunet.com",
+                          "lan.curriqunet.com"}
+# A refusal in a row's access: the PDF readers' three words, then the browser's two (cor.access_of).
+REFUSED_ACCESS = ("blocked", "challenge", "robots_disallow", "refused", "sign_in")
 
 
 def refused(row: dict) -> bool:
-    netloc = urllib.parse.urlparse(row.get("report") or "").netloc.lower()
-    return netloc in STOP_AT_REFUSAL_HOSTS and (row.get("status") in REFUSALS
-                                                or row.get("access") in ("blocked", "challenge", "robots_disallow"))
+    asked, landed = (urllib.parse.urlparse((row.get(k) or "").lower()) for k in ("report", "final_url"))
+    # A curriQunet host sends an outline the public may not read to its front page, where the sign-in form is.
+    sent_away = asked.netloc.endswith(".curriqunet.com") and bool(landed.path) and landed.path != asked.path
+    return asked.netloc in STOP_AT_REFUSAL_HOSTS and (row.get("status") in REFUSALS or sent_away
+                                                      or row.get("access") in REFUSED_ACCESS)
 
 
 # Chaffey College's course outlines (S793; Sam, 2026-12-11, in session: "build the Chaffey outline reader from #4411
