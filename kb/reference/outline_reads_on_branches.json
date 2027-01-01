@@ -66,6 +66,15 @@
    "slugs": "cerro_coso_community"
   },
   {
+   "path": "kb/course_outcomes/ccsf/read_53150885942_p1of1.json",
+   "at": "2027-01-01T14:23:33Z",
+   "wanted": 13,
+   "slice": 13,
+   "trial": false,
+   "branch": "claude/slo-rereads-fourth-s881",
+   "slugs": "city_of_san_francisco"
+  },
+  {
    "path": "kb/course_outcomes/elumen_trial_redwoods_53055322535/read.json",
    "at": "2026-12-31T23:30:25Z",
    "wanted": 25,
@@ -192,6 +201,24 @@
    "slugs": "diablo_valley"
   },
   {
+   "path": "kb/course_outcomes/evc/read_53149211541_p1of1.json",
+   "at": "2027-01-01T14:09:46Z",
+   "wanted": 24,
+   "slice": 24,
+   "trial": false,
+   "branch": "claude/slo-rereads-fourth-s881",
+   "slugs": "evergreen_valley"
+  },
+  {
+   "path": "kb/course_outcomes/evc/read_53150303196_p1of1.json",
+   "at": "2027-01-01T14:19:08Z",
+   "wanted": 24,
+   "slice": 24,
+   "trial": false,
+   "branch": "claude/slo-rereads-fourth-s881",
+   "slugs": "evergreen_valley"
+  },
+  {
    "path": "kb/course_outcomes/trial_53005512832/read.json",
    "at": "2026-12-31T17:11:57Z",
    "wanted": 420,
@@ -217,24 +244,6 @@
    "trial": true,
    "branch": "claude/trial-evergreen-s881",
    "slugs": "evergreen_valley"
-  },
-  {
-   "path": "kb/course_outcomes/foothill/read_53135567268_p1of1.json",
-   "at": "2027-01-01T12:08:56Z",
-   "wanted": 69,
-   "slice": 69,
-   "trial": false,
-   "branch": "claude/neither-reads-s881",
-   "slugs": "foothill"
-  },
-  {
-   "path": "kb/course_outcomes/foothill/read_53135567268_p1of1.json",
-   "at": "2027-01-01T12:08:56Z",
-   "wanted": 69,
-   "slice": 69,
-   "trial": false,
-   "branch": "claude/neither-sources-s881",
-   "slugs": "foothill"
   },
   {
    "path": "kb/course_outcomes/trial_53005513845/read.json",
@@ -316,33 +325,6 @@
    "trial": false,
    "branch": "claude/trial-delta2-s881",
    "slugs": "lake_tahoe_community"
-  },
-  {
-   "path": "kb/course_outcomes/laney_slo_sheet/read_53135403543_p1of1.json",
-   "at": "2027-01-01T12:02:02Z",
-   "wanted": 109,
-   "slice": 109,
-   "trial": false,
-   "branch": "claude/neither-reads-s881",
-   "slugs": "laney"
-  },
-  {
-   "path": "kb/course_outcomes/lan/read_53138420749_p1of1.json",
-   "at": "2027-01-01T12:32:59Z",
-   "wanted": 31,
-   "slice": 31,
-   "trial": false,
-   "branch": "claude/neither-reads-s881",
-   "slugs": "laney,merritt,college_of_alameda,berkeley_city"
-  },
-  {
-   "path": "kb/course_outcomes/lan/read_53138420749_p1of1.json",
-   "at": "2027-01-01T12:32:59Z",
-   "wanted": 31,
-   "slice": 31,
-   "trial": false,
-   "branch": "claude/neither-sources-s881",
-   "slugs": "laney,merritt,college_of_alameda,berkeley_city"
   },
   {
    "path": "kb/course_outcomes/trial_53030632867/read.json",
@@ -507,22 +489,22 @@
    "slugs": "modesto_junior"
   },
   {
-   "path": "kb/course_outcomes/palomar/read_53140514091_p1of1.json",
-   "at": "2027-01-01T13:04:57Z",
-   "wanted": 229,
-   "slice": 229,
+   "path": "kb/course_outcomes/sdccd/read_53147992874_p1of1.json",
+   "at": "2027-01-01T13:57:24Z",
+   "wanted": 1,
+   "slice": 1,
    "trial": false,
-   "branch": "claude/palomar-left-out-outlines-s881",
-   "slugs": "palomar"
+   "branch": "claude/slo-rereads-fourth-s881",
+   "slugs": "san_diego_city"
   },
   {
-   "path": "kb/course_outcomes/palomar/read_53140514091_p1of1.json",
-   "at": "2027-01-01T13:04:57Z",
-   "wanted": 229,
-   "slice": 229,
+   "path": "kb/course_outcomes/sdccd/read_53148367502_p1of1.json",
+   "at": "2027-01-01T14:03:55Z",
+   "wanted": 32,
+   "slice": 32,
    "trial": false,
-   "branch": "claude/palomar-whole-read-s881",
-   "slugs": "palomar"
+   "branch": "claude/slo-rereads-fourth-s881",
+   "slugs": "san_diego_of_continuing_education"
   },
   {
    "path": "kb/course_outcomes/trial_53031359939/read.json",
@@ -543,22 +525,13 @@
    "slugs": "san_joaquin_delta"
   },
   {
-   "path": "kb/course_outcomes/sac/read_53139312054_p1of1.json",
-   "at": "2027-01-01T12:49:47Z",
-   "wanted": 23,
-   "slice": 23,
+   "path": "kb/course_outcomes/sbcc/read_53149780693_p1of1.json",
+   "at": "2027-01-01T14:14:00Z",
+   "wanted": 15,
+   "slice": 15,
    "trial": false,
-   "branch": "claude/neither-reads-s881",
-   "slugs": "santa_ana"
-  },
-  {
-   "path": "kb/course_outcomes/sac/read_53139312054_p1of1.json",
-   "at": "2027-01-01T12:49:47Z",
-   "wanted": 23,
-   "slice": 23,
-   "trial": false,
-   "branch": "claude/neither-sources-s881",
-   "slugs": "santa_ana"
+   "branch": "claude/slo-rereads-fourth-s881",
+   "slugs": "santa_barbara_city"
   }
  ],
  "skipped": []
