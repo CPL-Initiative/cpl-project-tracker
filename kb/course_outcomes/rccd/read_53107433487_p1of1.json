@@ -1,0 +1,72 @@
+{
+ "run": "53107433487",
+ "index": "kb/course_outline_index/index_moreno_valley_unread_s881.json",
+ "host": "https://rccd.curriqunet.com/",
+ "system": "curriqunet",
+ "source_kind": "course_outline",
+ "slugs": "moreno_valley",
+ "part": 1,
+ "of": 1,
+ "wanted": 1,
+ "slice": 1,
+ "collects": [
+  "slo",
+  "objective"
+ ],
+ "objectives_printed": true,
+ "parser_fingerprint": "2629a09aeac9be1183829d0cea92009f",
+ "not_read": [],
+ "at": "2027-01-01T07:35:57Z",
+ "complete": true,
+ "summary": {
+  "read": 1,
+  "shapes": {
+   "list": 1
+  },
+  "status_not_200": 0,
+  "outcomes": 4
+ },
+ "rows": [
+  {
+   "code": "FIT C30",
+   "title": "Intermediate Incident Command System (I-300)",
+   "course_id": 17737,
+   "report": "https://rccd.curriqunet.com/Report/Course/GetReport/17737?reportId=97",
+   "named_by": [
+    "moreno_valley"
+   ],
+   "status": 200,
+   "final_url": "https://rccd.curriqunet.com/Report/Course/GetReport/17737?reportId=97",
+   "access": "public",
+   "title_printed": "Course Outline: Riverside Community College District",
+   "chars": 9364,
+   "text_cut": false,
+   "html_chars": 25044,
+   "html_cut": false,
+   "offered_at": [
+    "MOV"
+   ],
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "Upon successful completion of the course, students should be able to demonstrate the following skills:",
+   "outcomes": [
+    "Describe how the National Incident Management System (NIMS) Command and Management components support the management of expanding incidents.",
+    "Describe the incident/event management process for supervisors and expanding incidents as prescribed by the Incident Command System (ICS).",
+    "Implement the incident management process on a simulated Type 3 incident.",
+    "Develop an Incident Action Plan for a simulated incident."
+   ],
+   "maps_to": null,
+   "parsed_from": "html",
+   "fingerprint": "f2970331fa0aed309e5372f89019fa6c",
+   "objectives": [
+    "Describe how the National Incident Management System (NIMS) Command and Management component supports the management of expanding incidents.",
+    "Describe the incident/event management process for supervisors and expanding incidents as prescribed by the Incident Command System (ICS).",
+    "Implement the incident management process on a simulated Type 3 incident.",
+    "Develop an Incident Action Plan for a simulated incident."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "Upon successful completion of the course, students should be able to demonstrate the following activities:",
+   "objectives_fingerprint": "084ce6a987f9bc64bdec99f3c94466b3"
+  }
+ ]
+}
