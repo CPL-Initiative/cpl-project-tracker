@@ -19,7 +19,7 @@
 :root {
   --paper: #F4F2ED; --surface: #FFFFFF; --surface-subtle: #F7F5F1;
   --ink: #1C1C1A; --body: #3A3A36; --muted: #5C5C55; --border: rgba(28,28,26,.14);
-  --seal: #002F6D; --seal-text: #002F6D; --cobalt: #0047AB; --crimson: #9E2A2B;
+  --seal: #002F6D; --seal-text: #002F6D; --title: var(--seal-text); --cobalt: #0047AB; --crimson: #9E2A2B;
   --on-seal: #FFFFFF; --note-bg: #EEF2F8; --logo-ground: #FFFFFF; /* the PPM and CVC logos are drawn for white, in both themes */
   --f-body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
   --f-head: "Source Serif 4", Georgia, serif;
@@ -27,12 +27,12 @@
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
   --paper: #151514; --surface: #1E1E1C; --surface-subtle: #262624;
   --ink: #F0F0EA; --body: #D6D6D0; --muted: #ABABA3; --border: rgba(255,255,255,.14);
-  --seal: #0B3D80; --seal-text: #7DA1D4; --cobalt: #7DA1D4; --crimson: #E07A7B;
+  --seal: #0B3D80; --seal-text: #7DA1D4; --title: var(--ink); --cobalt: #7DA1D4; --crimson: #E07A7B;
   --on-seal: #FFFFFF; --note-bg: #1D2633; color-scheme: dark } }
 :root[data-theme="dark"] {
   --paper: #151514; --surface: #1E1E1C; --surface-subtle: #262624;
   --ink: #F0F0EA; --body: #D6D6D0; --muted: #ABABA3; --border: rgba(255,255,255,.14);
-  --seal: #0B3D80; --seal-text: #7DA1D4; --cobalt: #7DA1D4; --crimson: #E07A7B;
+  --seal: #0B3D80; --seal-text: #7DA1D4; --title: var(--ink); --cobalt: #7DA1D4; --crimson: #E07A7B;
   --on-seal: #FFFFFF; --note-bg: #1D2633; color-scheme: dark }
 body { background: var(--paper); color: var(--body); font-family: var(--f-body); font-size: 16px; line-height: 1.45; }
 .wrap { max-width: 1120px; margin: 0 auto; padding-block: 28px 24px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 18px; }
@@ -75,7 +75,7 @@ h1 { font-family: var(--f-head); font-weight: 600; color: var(--ink); font-size:
 .figs { display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: 14px; color: var(--muted); }
 .figs b { color: var(--ink); font-size: 18px; font-variant-numeric: tabular-nums; margin-right: 4px; }
 .term { display: grid; gap: 8px; }
-.term h3 { margin: 6px 0 0; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--seal-text); display: flex; gap: 10px; flex-wrap: wrap; }
+.term h3 { margin: 6px 0 0; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--title); display: flex; gap: 10px; flex-wrap: wrap; }
 .term h3 span { color: var(--muted); letter-spacing: 0; text-transform: none; font-size: 13px; font-variant-numeric: tabular-nums; }
 .tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; }
 .tile { position: relative; background: var(--surface-subtle); border: 1px solid var(--border); border-radius: 8px; padding: 9px 10px; display: grid; gap: 3px; align-content: start; min-width: 0; }
@@ -90,7 +90,7 @@ h1 { font-family: var(--f-head); font-weight: 600; color: var(--ink); font-size:
 .tip .h { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; }
 .bar { position: sticky; bottom: 0; background: var(--surface); border-top: 2px solid var(--seal-text); box-shadow: 0 -6px 18px rgba(0,47,109,.12); border-radius: 10px 10px 0 0; }
 .bar-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 16px; padding: 12px 16px; border-bottom: 1px solid var(--border); }
-.bar-top h3 { margin: 0; font-size: 16px; color: var(--seal-text); }
+.bar-top h3 { margin: 0; font-size: 16px; color: var(--title); }
 .bar-top .via { font-size: 13px; color: var(--muted); }
 .barhead { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; min-width: 0; }
 .cvclogo { display: block; height: 30px; width: auto; background: var(--logo-ground); border-radius: 5px; padding: 4px 6px; margin-bottom: 6px; }
@@ -115,7 +115,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--cobalt); outlin
 .cplchip.xfer .ul { padding: 3px 7px; }
 .assist-panel { margin: 4px 0 0; padding: 12px 14px; background: var(--surface-subtle); border: 1px solid var(--border); border-radius: 8px; display: grid; gap: 8px; }
 .assist-panel[hidden] { display: none !important; }
-.assist-panel h3 { margin: 0; font-size: 16px; color: var(--seal-text); }
+.assist-panel h3 { margin: 0; font-size: 16px; color: var(--title); }
 .assist-panel p { margin: 0; font-size: 14px; }
 .assist-panel .cap { font-size: 13px; color: var(--muted); }
 .assist-panel a { color: var(--cobalt); }
