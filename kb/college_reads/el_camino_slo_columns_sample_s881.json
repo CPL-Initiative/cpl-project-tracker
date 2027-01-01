@@ -1,0 +1,77 @@
+{
+ "_readme": "S881, 2027-01-01. Eight of El Camino's SLO reports, one a term from fall 2013 to fall 2017, read by column with the rule their layout gave. Only the course, the outcome's number, name, statement and status and its page are printed. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "El Camino College",
+ "questions": {
+  "slos": "Each course's outcomes, as the department's report prints them."
+ },
+ "keywords": [
+  "SLO"
+ ],
+ "stop_on_refusal": true,
+ "pages": [
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2013/busi/FA%202013%20Assessment%20Report_ACCTG_2014-0612.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "sample"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2014/fine/2015-0303_ART_SP14-SU14_SLO-Assessment-Report_Incomplete.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "sample"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2014/busi/2015-04-29_OFC-ADM_FA14-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "sample"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2015/fine/2015-1027_ART_SP-SU15_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "sample"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2015/hsa/FALL-2015_HSA-KinesAthl_4-Col-Assess-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "sample"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2016/fa/2017-0613_DANCE_SP-SU16_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "sample"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2016/bus/FALL-2016_BUS-BusMgmt-Mktg_4-Col-Assess-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "sample"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2017/itec/2019-0123_Arch_FA17_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "sample"
+  }
+ ]
+}
