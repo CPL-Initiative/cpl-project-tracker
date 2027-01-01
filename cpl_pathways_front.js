@@ -38,8 +38,8 @@
     BAND + " .cplpf-door { position:relative; z-index:3; padding:30px var(--cplpf-side) 22px; }",
     BAND + " .cplpf-door [hidden] { display:none; }",
     BAND + " .cplpf-pick { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:12px; }",
-    BAND + " .cplpf-side { min-height:72px; padding:12px 18px; border:1px solid color-mix(in srgb, currentColor 60%, transparent); border-radius:12px; font:inherit; text-align:left; color:inherit; background:color-mix(in srgb, var(--band, var(--seal-blue)) 55%, transparent); cursor:pointer; }",
-    BAND + " .cplpf-side b { display:block; font-size:1.2rem; line-height:1.35; } " + BAND + " .cplpf-side span { display:block; font-size:.95rem; line-height:1.4; }",
+    BAND + " .cplpf-side { min-height:72px; padding:12px 18px; border:1px solid var(--border-strong); border-radius:12px; font:inherit; text-align:left; color:var(--text-body); background:var(--surface-opaque); cursor:pointer; }",   // the visit's next step, so filled (Sam, 2026-12-13 and 2027-01-01)
+    BAND + " .cplpf-side b { display:block; font-size:1.2rem; line-height:1.35; color:var(--seal-blue-text); } " + BAND + " .cplpf-side span { display:block; font-size:.95rem; line-height:1.4; }",
     BAND + " .cplpf-side:hover b, " + BAND + " .cplpf-side:focus-visible b { text-decoration:underline; text-underline-offset:.2em; }",
     BAND + " .cplpf-row { display:grid; grid-template-columns:minmax(0, 1fr) minmax(170px, 260px) auto; gap:10px; margin:0; }",
     BAND + " .cplpf-row :is(input, select) { box-sizing:border-box; width:100%; min-width:0; min-height:46px; padding:8px 14px; border:1px solid var(--surface-opaque); border-radius:10px; font:inherit; font-size:1.03rem; color:var(--text-body); background-color:var(--surface-opaque); }",
@@ -188,7 +188,8 @@
       b.type = "button"; b.addEventListener("click", function () { F.view(o[0]); landed(); });
       return b;
     }));
-    V.pick.setAttribute("role", "group"); V.pick.setAttribute("aria-label", "Choose your view");
+    V.pickSays = F.el("p", "cplpf-askl", [F.el("span", null, "Choose your view")]); V.pickSays.firstChild.id = "cplpf-pick-says";
+    V.pick.setAttribute("role", "group"); V.pick.setAttribute("aria-labelledby", "cplpf-pick-says");
     // One box, one button (Sam, 2027-01-01: "have the keyword search on the cpl pathways serve also as ask sierra? few
     // choices, better responses?"): a few words open their page; a question brings Sierra's answer beside it.
     V.words = F.el("input"); V.words.type = "text"; V.words.autocomplete = "off"; V.words.maxLength = 300; V.words.setAttribute("enterkeyhint", "go");
@@ -201,9 +202,10 @@
     V.form = F.el("form", "cplpf-row", [V.words, V.college, V.go]);
     V.form.setAttribute("role", "search"); V.form.setAttribute("aria-label", "Search or ask Sierra");
     V.form.addEventListener("submit", function (e) { e.preventDefault(); find(); });
+    V.words.addEventListener("input", function () { if (V.words.value) pointNext(); });
     V.college.addEventListener("change", function () { said(""); });
     V.links = F.el("p", "cplpf-doorlinks");
-    V.door = F.el("div", "cplpf-door", [V.pick, V.asks = F.el("div", null, [V.label, V.form, V.askSay, V.links])]);
+    V.door = F.el("div", "cplpf-door", [V.pickSays, V.pick, V.asks = F.el("div", null, [V.label, V.form, V.askSay, V.links])]);
     V.waysList = F.el("ul", "cplpf-three cplpf-ways");
     V.figList = F.el("ul", "cplpf-figs");
     V.note = F.el("p", "cplpf-quiet");
@@ -245,7 +247,8 @@
   // One example a side: what each reader brings. The student's college is another one each day, so every one takes its turn.
   function paintAsk(side) {
     var F = window.CPL_PATHWAYS_FRAME, all = now && now.colleges || [], day = all[Math.floor(Date.now() / 864e5) % all.length], every = V.college.options[0];
-    V.pick.hidden = !!F.say.chosen; V.asks.hidden = !F.say.chosen;
+    V.pick.hidden = V.pickSays.hidden = !!F.say.chosen; V.asks.hidden = !F.say.chosen;
+    pointNext();
     V.words.placeholder = side === "college" ? "Credentials our college could adopt in welding" : side === "partner" ? "Colleges that give CPL for our apprentices\u2019 training" : "I have a POST certificate and want to go to " + (day || "college");
     if (every) every.textContent = side === "college" ? "Choose your college" : "Every college";
     if (side !== "college") said("");
@@ -255,6 +258,14 @@
     var set = [["Guided choices", function () { now.go({ view: "guide" }); }], ["Adult schools", function () { now.go({ college: "", site: "*" }); }]];
     if (team) set.push(["Requests", function () { now.go({ college: "", asked: true }); }]);   // the CPL team's own way in
     set.forEach(function (x) { V.links.appendChild(F.word(x[0], x[1])); });
+  }
+  /* The pointer's turn at each step: the choice of a view, then the one box, until something is typed there. */
+  var step = "";
+  function pointNext() {
+    var F = window.CPL_PATHWAYS_FRAME, next = !F.say.chosen ? "view" : V.words.value || step !== "view" && step !== "box" ? "" : "box";
+    if (next === step || !V.door.isConnected && next) return;
+    step = next;
+    if (next === "view") F.point(V.door, V.pickSays.firstChild, [].slice.call(V.pick.children)); else if (next) F.point(V.door, V.label.lastChild); else F.point();
   }
   // The same choice under the names just read: a catalog can spell a college its own way.
   function paintColleges(ctx) {
