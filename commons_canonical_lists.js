@@ -1802,6 +1802,7 @@
           fields: fieldsOf([
             ["Catalog ID", c.id || ""],
             ["Issuer", c.issuer || ""],
+            ["Parent organization", c.parent_organization || ""],
             ["Kind", c.kind || ""],
             ["Domain", c.domain || ""],
             ["CIP", c.cip && c.cip.code ? (c.cip.code + " " + (c.cip.title || "")) : ""],
@@ -2390,13 +2391,20 @@
   function loadRegistry(key) {
     return registry().then(function (j) {
       var part = j[key] || { L: [], R: [] }, rows = fromArrays(part);
-      return { rows: rows, total: rows.length, asOf: part.as_of || "" };
+      return { rows: rows, total: rows.length, asOf: part.as_of || "", waiting: part.waiting || {} };
     });
   }
   /* The day of the data a built list was read from, before its caption. A list compiled by hand says its day in the caption. */
   function asOfDay(iso) {
     var t = new Date(iso || NaN);
     return isNaN(t) ? "" : "As of " + t.toLocaleString("en-US", { timeZone: "America/Los_Angeles", month: "long", day: "numeric", year: "numeric" }) + ". ";
+  }
+  /* The credentials whose source names a parent organization alone, once each organization, after the caption; "" for none. */
+  function waitingWords(waiting) {
+    return Object.keys(waiting || {}).filter(function (org) { return waiting[org] > 0; }).map(function (org) {
+      var n = waiting[org];
+      return " " + fmt(n) + (n === 1 ? " credential" : " credentials") + " of the " + org + (n === 1 ? " has" : " have") + " no issuer yet.";
+    }).join("");
   }
   function loadColleges() {
     if (state.colleges) return Promise.resolve(state.colleges);
@@ -2507,6 +2515,7 @@
       bag.offset += SERVER[tab] ? res.step || PAGE : (res.rows || []).length;
       if (res.total != null) bag.total = res.total;
       bag.asOf = res.asOf || "";
+      bag.waiting = res.waiting || null;
       if (res.inList != null) bag.inList = res.inList;
       else if (!SERVER[tab]) bag.total = bag.rows.length;
       if (tab === "exhibits" && bag.total != null) bag.total = bag.rows.filter(function (r) { return !pastName(tab, r); }).length;
@@ -4597,7 +4606,7 @@
       b.addEventListener("click", function () { openList(k); var n = state.host.querySelector('[data-part="' + k + '"]'); if (n) n.focus(); });
       return b;
     })));
-    if (meta.caption) panel.appendChild(el("p", { class: "ccol-cap" }, [glossaryNode(asOfDay(bag.asOf) + meta.caption)]));
+    if (meta.caption) panel.appendChild(el("p", { class: "ccol-cap" }, [glossaryNode(asOfDay(bag.asOf) + meta.caption + waitingWords(bag.waiting))]));
     if (perRow(tab)) panel.appendChild(el("p", { class: "ccol-cap", text: "One row per " + meta.read.slice(0, -1) + ", so a statement can repeat." }));
     panel.appendChild(forNode(tab));
     if (bag.error || !bag.ready && !bag.loading) {

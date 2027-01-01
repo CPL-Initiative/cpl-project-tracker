@@ -100,10 +100,11 @@ check("the acronyms are a marked list per issuer, each with a capital letter", O
 // school, district or ROP carries no tag, so it never makes a title shared.
 // Since December 31, 2026 the file also carries the Agency Issuers list's merges (kb/_build_agency_issuers.py), so an
 // alias may point at an issuer the credential catalog names; and a name that stands for several issuers is placed by
-// credential, in aliases_by_credential, never by the name alone.
+// credential, in aliases_by_credential, never by the name alone. An alias may also point at a parent organization that
+// issues nothing itself (parent_only), so its credentials wait for their issuer under one name.
 const al = doc.aliases || {}, placed = doc.aliases_by_credential || {};
 const plain = function (s) { return String(s || "").replace(/&#8203;|\u200b/g, "").replace(/&amp;/g, "&").trim(); };
-const known = new Set(Object.keys(tags).concat(JSON.parse(fs.readFileSync("kb/it_ai_credential_catalog.json", "utf8")).credentials.map(function (c) { return plain(c.issuer); })));
+const known = new Set(Object.keys(tags).concat(JSON.parse(fs.readFileSync("kb/it_ai_credential_catalog.json", "utf8")).credentials.map(function (c) { return plain(c.issuer); }), Object.keys(doc.parent_only || {})));
 const lost = function (to) { return !known.has(to); };
 check("every alias names an issuer the list or the catalog holds, never itself",
   Object.keys(al).length >= 1 && Object.keys(al).every(function (k) { return al[k] !== k && !lost(al[k]); }), Object.keys(al).filter(function (k) { return al[k] === k || lost(al[k]); }));

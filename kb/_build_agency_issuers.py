@@ -10,6 +10,7 @@ READS
   kb/it_ai_credential_catalog.json    each industry credential, the issuer its source names, and whether MAP has it
   kb/credentials.json                 each credential title of MAP's reference and its issuing agencies
   kb/unified_titles.json              the local titles under each one, for a title removed as having left MAP
+  kb/reference/credential_issuers.json  who issues a credential whose source names another body (kb/credential_issuers.py)
   kb/reference/issuer_tags.json       the decisions: aliases, aliases_by_credential, parent_organizations,
                                       parent_only, not_issuers (its _about_agency_issuers says what each one is)
 
@@ -24,30 +25,32 @@ THE RULES
   * A parent organization that issues nothing itself has no row. A credential that names it waits for its issuer.
   * A name on MAP exhibits alone is left off when it is a school or is in not_issuers. A new one gets a row.
 
-Nothing is dropped silently: every name left off, every credential waiting and every one not placed is printed.
+Nothing is dropped silently: every name left off, every credential waiting and every one not placed is printed, and kept in
+kb/status/agency_issuers_left_off.json, so a new one shows in a diff.
 
-    python3 kb/_build_agency_issuers.py            # write the part, only when something changed
-    python3 kb/_build_agency_issuers.py --check    # exit 1 when the committed part differs from a rebuild
+    python3 kb/_build_agency_issuers.py            # write both files, each only when something changed
+    python3 kb/_build_agency_issuers.py --check    # exit 1 when a committed file differs from a rebuild
     python3 kb/_build_agency_issuers.py --quiet    # one line
 
 .github/workflows/commons-data-main.yml runs it on main after each merge and each day. Standard library only.
 """
 import argparse
 import collections
-import html
 import json
 import os
 import re
 import sys
-import unicodedata
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 if HERE not in sys.path:
     sys.path.insert(0, HERE)
+import credential_issuers  # noqa: E402
 from _build_it_ai_credential_catalog import name_key  # noqa: E402  (one credential's name, folded)
+from credential_issuers import clean, fold  # noqa: E402
+from credential_key import credential_key  # noqa: E402
 
-OUT = "kb/status/canonical_lists_registry.json"
+OUT, LEFT_OFF = "kb/status/canonical_lists_registry.json", "kb/status/agency_issuers_left_off.json"
 PART = "agency_issuers"
 CATALOG, REFERENCE = "kb/it_ai_credential_catalog.json", "kb/credentials.json"
 LOCAL, RULES = "kb/unified_titles.json", "kb/reference/issuer_tags.json"
@@ -68,28 +71,20 @@ ABOUT = ("Three lists on College Collections that are not one table. agency_issu
 SCHOOL = re.compile(r"\b(?:high school|school district|unified school|office of education|rop|regional occupational program|adult school)\b", re.I)
 
 
-def clean(name):
-    """A name as a reader sees it: entities read, a zero-width space gone, one space between words."""
-    return " ".join(html.unescape(name or "").replace("\u200b", "").split())
-
-
-def fold(name):
-    """The words of a name: no case, punctuation, accent, trademark sign or parenthetical; "&" is "and"."""
-    s = re.sub(r"\([^()]*\)", " ", re.sub("[®™©]", "", clean(name)))
-    s = "".join(c for c in unicodedata.normalize("NFKD", s) if not unicodedata.combining(c))
-    return " ".join(re.findall(r"[a-z0-9]+", s.casefold().replace("&", " and ")))
-
-
 def load(root, rel):
     with open(os.path.join(root, rel), encoding="utf-8") as f:
         return json.load(f)
 
 
 class Rules:
-    """kb/reference/issuer_tags.json, read by fold so one entry covers a spelling's case and punctuation."""
+    """kb/reference/issuer_tags.json, read by fold so one entry covers a spelling's case and punctuation. settled: who
+    issues a credential whose source names another body, applied first (the catalog's rows carry it already)."""
 
-    def __init__(self, doc):
+    def __init__(self, doc, settled=None):
+        self.settled = settled or credential_issuers.Settled({})
         self.alias, self.placed, self.target = {}, {}, {}
+        for to in self.settled.names:
+            self.aim(to)
         for name, to in (doc.get("aliases") or {}).items():
             if self.alias.setdefault(fold(name), to) != to:
                 raise SystemExit("two issuers for one spelling in %s: %s" % (RULES, name))
@@ -99,6 +94,8 @@ class Rules:
             for to in where.values():
                 self.aim(to)
         self.parent = {fold(k): v for k, v in (doc.get("parent_organizations") or {}).items()}
+        for to in self.parent.values():         # a parent with a row of its own reads the same in both places
+            self.aim(to)
         self.parent_only = {fold(k): k for k in (doc.get("parent_only") or {})}
         self.not_issuers = {fold(k): why for k, why in (doc.get("not_issuers") or {}).items()}
 
@@ -109,6 +106,7 @@ class Rules:
 
     def issuer(self, name, credential):
         """(the issuer's name, placed): placed is False when the name needs a credential and nobody placed this one."""
+        name = self.settled.issuer(name, credential)
         where = self.placed.get(fold(name))
         if where is not None:
             to = where.get(fold_credential(credential))
@@ -137,22 +135,32 @@ class Issuer:
 
 
 def gather(catalog, reference, removed, rules):
-    """The issuers by fold, and what was left off with its reason."""
+    """The issuers by fold, and what the list leaves out, each with its reason: `waiting`, a credential that names a parent
+    organization alone; `not_placed`, one under a name that stands for several issuers; `left_off`, a name that issues
+    nothing; `left_map`, a title MAP no longer lists; `no_credential`, a decision that meets no credential."""
     issuers = collections.defaultdict(Issuer)
-    left = {"waiting": collections.Counter(), "school": set(), "not": {}, "unplaced": collections.defaultdict(list), "removed": set()}
+    left = {k: collections.defaultdict(set) for k in ("waiting", "not_placed", "left_off")}
+    left["left_map"], met = set(), set()
 
-    def place(name, credential):
+    def place(named, credential):
+        """(the issuer's fold, its name here). A body the source names in the issuer's place is no spelling of the issuer."""
+        met.add(credential_key(named, credential))
+        name = rules.settled.issuer(named, credential)
         to, placed = rules.issuer(name, credential)
         if not placed:
-            left["unplaced"][name].append(clean(credential))
-        return fold(to)
+            left["not_placed"][name].add(clean(credential))
+        if fold(to) in rules.parent_only:
+            left["waiting"][rules.parent_only[fold(to)]].add(clean(credential))
+            return None, name
+        return fold(to), name
 
     for c in catalog:
-        name = clean(c.get("issuer"))
-        if fold(name) in rules.parent_only:
-            left["waiting"][name] += 1
+        for named, listed in [(c.get("source_issuer"), c["name"])] + [(o["source_issuer"], o["name"]) for o in c.get("also_listed") or []]:
+            met.add(credential_key(named, listed))
+        key, name = place(clean(c.get("issuer")), c["name"])
+        if key is None:
             continue
-        it = issuers[place(name, c["name"])]
+        it = issuers[key]
         it.catalog[name] += 1
         had = it.credentials.setdefault(name_key(c["name"]), [clean(c["name"]), False])
         had[1] = had[1] or c.get("map_status", "not in MAP") != "not in MAP"
@@ -162,23 +170,21 @@ def gather(catalog, reference, removed, rules):
     for title in sorted(reference):
         records = reference[title]
         names = {clean(r.get("issuing_agency")) for r in records if isinstance(r, dict)} if isinstance(records, list) else set()
-        for name in sorted(n for n in names if n):
+        for named in sorted(n for n in names if n):
             if title in removed:
-                left["removed"].add(title)
+                left["left_map"].add(title)
                 continue
-            if fold(name) in rules.parent_only:
-                left["not"][name] = "A parent organization, never the issuer."
+            key, name = place(named, title)
+            if key is None:
                 continue
-            key = place(name, title)
             if key not in issuers or not issuers[key].catalog:    # the catalog does not list it as an issuer
-                if fold(name) in rules.not_issuers:
-                    left["not"][name] = rules.not_issuers[fold(name)]
-                    continue
-                if SCHOOL.search(name):
-                    left["school"].add(name)
+                why = rules.not_issuers.get(fold(name)) or ("A school, by its name." if SCHOOL.search(name) else "")
+                if why:
+                    left["left_off"][why].add(name)
                     continue
             issuers[key].exhibit[name] += 1
             issuers[key].titles.add(title)
+    left["no_credential"] = {"%s (%s)" % (key.split("|", 1)[1], to) for key, to in rules.settled.moves.items() if key not in met}
     return issuers, left
 
 
@@ -206,13 +212,14 @@ def removed_titles(local):
 
 def build(root=ROOT):
     catalog = load(root, CATALOG)
-    rules = Rules(load(root, RULES))
+    rules = Rules(load(root, RULES), credential_issuers.settled(root))
     issuers, left = gather(catalog["credentials"], load(root, REFERENCE), removed_titles(load(root, LOCAL)), rules)
     rows = sorted((row(k, it, rules) for k, it in issuers.items()), key=lambda r: (r[0].casefold(), r[0]))
     twice = [n for n, k in collections.Counter(r[0] for r in rows).items() if k > 1]
     if twice:
         raise SystemExit("one name on two rows: %s" % ", ".join(twice))
-    return {"as_of": (catalog.get("_inputs") or {}).get("cer_generated_at") or "", "L": LABELS, "R": rows}, left
+    waiting = {name: len(creds) for name, creds in sorted(left["waiting"].items())}
+    return {"as_of": (catalog.get("_inputs") or {}).get("cer_generated_at") or "", "waiting": waiting, "L": LABELS, "R": rows}, left
 
 
 def dump(doc):
@@ -235,47 +242,60 @@ def merged(root, part):
     return {"_about": ABOUT, **{k: (part if k == PART else v) for k, v in doc.items() if k != "_about"}}
 
 
-def say(part, left):
+def left_doc(left):
+    """What the list leaves out, one name to a line."""
+    ordered = lambda names: sorted(names, key=lambda n: (n.casefold(), n))  # noqa: E731
+    doc = {k: ({a: ordered(b) for a, b in sorted(v.items())} if isinstance(v, dict) else ordered(v)) for k, v in left.items()}
+    return {"_about": "What the Agency Issuers list of College Collections leaves out, and why. kb/_build_agency_issuers.py writes it with the "
+                      "list. waiting: credentials whose source names a parent organization alone. not_placed: credentials under a name "
+                      "that stands for several issuers, so the name keeps its row. left_off: names on MAP exhibits that issue nothing. "
+                      "left_map: titles MAP no longer lists. no_credential: decisions in kb/reference/credential_issuers.json that meet no "
+                      "credential.", **doc}
+
+
+SAID = (("waiting", "waiting for the issuer to be named, %d of %s: %s"), ("not_placed", "not placed, so the name keeps its row, %d of %s: %s"),
+        ("left_off", "left off, %d: %s %s"))
+
+
+def say(part, doc):
     n = collections.Counter(r[1] for r in part["R"])
     print("agency issuers: %d (%d in MAP, %d not in MAP)" % (len(part["R"]), n[IN_MAP], n[NOT_IN_MAP]))
-    for name, k in sorted(left["waiting"].items()):
-        print("  waiting for the issuer to be named: %d credentials of %s" % (k, name))
-    for name, creds in sorted(left["unplaced"].items()):
-        print("  not placed, so the name keeps its row: %s (%s)" % (name, "; ".join(sorted(creds))))
-    for title in sorted(left["removed"]):
-        print("  left MAP, so it names no issuer: %s" % title)
-    by = collections.defaultdict(list)
-    for name, why in sorted(left["not"].items()):
-        by[why].append(name)
-    if left["school"]:
-        by["A school, by its name."] = sorted(left["school"])
-    for why, names in sorted(by.items()):
-        print("  left off, %d: %s %s" % (len(names), why, "; ".join(names)))
+    for k, words in SAID:
+        for name, what in doc[k].items():
+            print("  " + words % (len(what), name, "; ".join(what)))
+    for k, words in (("left_map", "left MAP, so it names no issuer"), ("no_credential", "a decision that meets no credential")):
+        for what in doc[k]:
+            print("  %s: %s" % (words, what))
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--root", default=ROOT)
-    ap.add_argument("--check", action="store_true", help="write nothing; exit 1 when the committed part differs from a rebuild")
+    ap.add_argument("--check", action="store_true", help="write nothing; exit 1 when a committed file differs from a rebuild")
     ap.add_argument("--quiet", action="store_true")
     a = ap.parse_args(argv)
     part, left = build(a.root)
-    path = os.path.join(a.root, OUT)
-    text = dump(merged(a.root, part))
-    with open(path, encoding="utf-8") as f:
-        same = f.read() == text
+    doc = left_doc(left)
+    behind = []
+    for rel, text in ((OUT, dump(merged(a.root, part))), (LEFT_OFF, json.dumps(doc, ensure_ascii=False, indent=1) + "\n")):
+        path = os.path.join(a.root, rel)
+        if os.path.exists(path):
+            with open(path, encoding="utf-8") as f:
+                if f.read() == text:
+                    continue
+        behind.append(rel)
+        if not a.check:
+            with open(path, "w", encoding="utf-8") as f:
+                f.write(text)
     if a.check:
-        if not same:
-            print("%s is behind its sources: run python3 kb/_build_agency_issuers.py" % OUT)
-        return 0 if same else 1
-    if not same:
-        with open(path, "w", encoding="utf-8") as f:
-            f.write(text)
+        if behind:
+            print("behind its sources: %s. Run python3 kb/_build_agency_issuers.py" % ", ".join(behind))
+        return 1 if behind else 0
     if a.quiet:
-        print("agency issuers: %d rows, %s" % (len(part["R"]), "unchanged" if same else "wrote " + OUT))
+        print("agency issuers: %d rows, %s" % (len(part["R"]), "wrote " + ", ".join(behind) if behind else "unchanged"))
     else:
-        say(part, left)
-        print("unchanged" if same else "wrote " + OUT)
+        say(part, doc)
+        print("wrote " + ", ".join(behind) if behind else "unchanged")
     return 0
 
 
