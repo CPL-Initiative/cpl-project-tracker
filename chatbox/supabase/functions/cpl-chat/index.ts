@@ -2081,6 +2081,242 @@ function mapLinksLine(idx: any, title: string, indent = "    "): string {
 }
 // ── MAP LINKS BLOCK END ───────────────────────────────────────────────────────────
 
+// ── PARTLY APPROVED BLOCK START (S881; lifted by tests/sierra_partly_approved.test.js) ──
+// A credential the named college already gives CPL for, line by line: what it has approved,
+// and the MAP link for each recommended course it has not. Sam, 2026-10-30, on one of her
+// answers: "Would have been perfect if it gave the request quick adopt links for courses not
+// yet approved". Until this, a link stood only beside a credential the college had not
+// adopted at all.
+//
+// Approved is MAP's own articulated credit line at that college: a row of
+// chatbox_peer_articulations (every line, with its course) or the college's own
+// chatbox_exhibits row. The two sides compare as credit recommendations, never as course
+// titles, and the hours are left out of the comparison: 3 hours and 4 hours in one course
+// are one recommendation (Sam, 2026-09-27: units never split an identity).
+//
+// chatbox_exhibits keeps five credit lines a row, so a longer row is CUT. A cut row never
+// proves a line absent: at the named college the credential is left out unless the full list in
+// chatbox_peer_articulations is as long; at another college that list finds the line.
+const PARTLY_MAX_CREDENTIALS = 3;
+const PARTLY_MAX_TITLES = 12;
+const PARTLY_MAX_OWN = 6;
+const PARTLY_MAX_CHARS = 7000;
+const PARTLY_MAX_URL = 3500;
+const EXHIBIT_SAMPLE = 5; // chatbox/sync_chatbox_exhibits.py SAMPLE
+
+// "3 hours in Fire Behavior & Combustion" and "4.5 hours in Fire Behavior and Combustion" are one line.
+function creditLineKey(s: any): string {
+  const roman: Record<string, string> = { i: "1", ii: "2", iii: "3", iv: "4" };
+  return String(s || "").toLowerCase().replace(/&/g, " and ")
+    .replace(/^\s*[\d.]+(\s*[-\u2013]\s*[\d.]+)?\s*(semester |quarter )?(hours?|units?)\s+(in|of)\s+/, "")
+    .replace(/[^a-z0-9+#]+/g, " ").trim()
+    .replace(/ (i|ii|iii|iv)$/, (_m: any, r: any) => " " + roman[r]);
+}
+
+function exhibitNameKey(s: any): string {
+  return String(s || "").trim().toLowerCase();
+}
+
+function exhibitRowKeys(row: any): any {
+  return new Set((row.sample_credit_recs || []).map((c: any) => creditLineKey(c)).filter(Boolean));
+}
+
+function exhibitRowCut(row: any): boolean {
+  const n = (row.sample_credit_recs || []).length;
+  return n >= EXHIBIT_SAMPLE && Number(row.rec_count || 0) > n;
+}
+
+// The college's approved lines on one credential: line key -> { credit, courses }.
+function approvedLines(peers: any[], own: any[]): any {
+  const out = new Map();
+  const add = (credit: any, course: string) => {
+    const k = creditLineKey(credit);
+    if (!k) return;
+    if (!out.has(k)) out.set(k, { credit: String(credit).trim(), courses: [] });
+    const e = out.get(k);
+    if (course && !e.courses.includes(course)) e.courses.push(course);
+  };
+  const onFile = new Set();
+  for (const r of own) for (const c of r.courses || []) onFile.add(creditKey(c));
+  for (const p of peers) {
+    const code = `${p.subject || ""} ${p.course_number || ""}`.trim();
+    // group_wide: the source names the courses of several colleges together, so a course is this
+    // college's only when its own exhibit row carries it.
+    const named = code && (p.attribution !== "group_wide" || onFile.has(creditKey(code)));
+    add(p.credit_rec, named ? code + (p.course_title ? " " + p.course_title : "") : "");
+  }
+  for (const r of own) {
+    for (const c of r.sample_credit_recs || []) {
+      const have = out.get(creditLineKey(c));
+      add(c, !have && (r.courses || []).length === 1 ? String(r.courses[0]).trim() : "");
+    }
+  }
+  return out;
+}
+
+// The one link for a line: of the exhibits that hold it, statewide ones first where the line is
+// statewide, then the one most colleges use. mapAdoptLinks decides what may be linked, so an
+// exhibit MAP was not found to list gets none; the college's own exhibit never stands.
+function adoptLinkForLine(idx: any, college: string, key: string, statewide: boolean, rows: any[], more: any[]): any {
+  const by = new Map();
+  for (const r of rows) {
+    if (!r.exhibit_id || r.college === college) continue;
+    let holds = exhibitRowKeys(r).has(key);
+    if (!holds && exhibitRowCut(r)) {
+      // The full list of that college's lines names no exhibit, so it speaks only for a college
+      // with one exhibit of the credential.
+      holds = rows.filter((x: any) => x.college === r.college).length === 1
+        && more.some((p: any) => p.college === r.college && creditLineKey(p.credit_rec) === key);
+    }
+    if (!holds) continue;
+    const e = by.get(r.exhibit_id) || { id: r.exhibit_id, n: 0, ccc: false };
+    e.n += 1;
+    if (r.collaborative_type === "CCC") e.ccc = true;
+    by.set(r.exhibit_id, e);
+  }
+  const ids = [...by.values()].sort((a: any, b: any) =>
+    (statewide ? Number(b.ccc) - Number(a.ccc) : 0) || b.n - a.n || (a.id < b.id ? -1 : 1)).map((e: any) => e.id);
+  const links = mapAdoptLinks({ found: idx && idx.found, by_title: { line: ids } }, "line");
+  return links.find((l: any) => l.college && l.college !== college) || null;
+}
+
+// One credential at the named college; null when the college approved none of it or all of it,
+// or when its record holds more lines than the two reads returned.
+// d = { title, rec, peers (the college's), own (its exhibit rows), rows (every college's), more }.
+function shapePartlyApproved(d: any, college: string, idx: any): any {
+  const approved = approvedLines(d.peers || [], d.own || []);
+  if (approved.size === 0 || !d.rec || !Array.isArray(d.rec.recs)) return null;
+  const statewide = d.rec.rec_kind === "statewide_authoritative";
+  const own = d.own || [];
+  if (own.some((r: any) => exhibitRowCut(r))
+    && (d.peers || []).length < own.reduce((n: number, r: any) => n + Number(r.rec_count || 0), 0)) return null;
+  const used = new Set();
+  const lines = d.rec.recs.map((x: any) => {
+    const key = creditLineKey(x.credit || x.title);
+    const hit = approved.get(key);
+    if (hit) used.add(key);
+    return {
+      label: (x.cid ? `C-ID ${x.cid}, ` : "") + (x.credit || x.title), colleges: x.colleges || null,
+      approved: !!hit, courses: hit ? hit.courses : [],
+      link: hit ? null : adoptLinkForLine(idx, college, key, statewide, d.rows || [], d.more || []),
+    };
+  });
+  if (lines.every((l: any) => l.approved)) return null;
+  const ownWording = [...approved.entries()].filter((e: any) => !used.has(e[0])).map((e: any) => e[1]);
+  return { title: d.title, statewide, lines, ownWording };
+}
+
+function renderPartlyApproved(s: any, college: string): string {
+  const named = (c: any) => (c.length ? `, as ${c.slice(0, 3).join("; ")}` : "");
+  let out = `\n${s.title} (${s.statewide ? "statewide recommendations" : "no statewide set; the most common local recommendations"}):\n`;
+  for (const l of s.lines) {
+    const label = l.label + (l.colleges ? ` (${l.colleges} ${l.colleges === 1 ? "college gives" : "colleges give"} this)` : "");
+    if (l.approved) out += `  - APPROVED: ${label}${named(l.courses)}\n`;
+    else if (l.link) out += `  - NOT YET APPROVED: ${label}. Request Quick Adopt in MAP: ${l.link.college} built ${l.link.id}, ${l.link.url}\n`;
+    else out += `  - NOT YET APPROVED: ${label}. No other college's exhibit with a MAP link was found for this line; no link.\n`;
+  }
+  if (s.ownWording.length > 0) {
+    const more = s.ownWording.length - PARTLY_MAX_OWN;
+    out += `  ${college} also approved, in its own wording: `
+      + s.ownWording.slice(0, PARTLY_MAX_OWN).map((o: any) => o.credit + named(o.courses)).join(" | ")
+      + (more > 0 ? ` | and ${more} more` : "") + "\n";
+  }
+  return out;
+}
+
+// forCollege is fromCollege()'s answer: what a college has yet to approve is for its own people
+// (Sam, 2026-12-30), and a student requests credit, never an adoption. Anyone else gets "".
+function buildPartlyApprovedContext(shaped: any, college: string | null, forCollege: boolean): string {
+  if (!forCollege || !college || !Array.isArray(shaped) || shaped.length === 0) return "";
+  let body = "";
+  for (const s of shaped) {
+    const one = renderPartlyApproved(s, college);
+    if (body && body.length + one.length > PARTLY_MAX_CHARS) continue;
+    body += one;
+  }
+  return `\n\n--- APPROVED AND NOT YET APPROVED AT ${college.toUpperCase()}, LINE BY LINE ---\n`
+    + `${college} already gives CPL for part of each credential below, by MAP's articulated credit lines.\n` + body
+    + `HOW TO USE THIS: when you name one of these credentials, say what ${college} has approved, then list each line not yet `
+    + `approved with its link, as a markdown link named for the building college, for example `
+    + `[Request Quick Adopt: Saddleback College's exhibit](URL). Use only the URL on that line. An approved line gets no `
+    + `link; where a line says no link, say that none was found. Request Quick Adopt needs no MAP sign-in and asks `
+    + `${college}'s CPL initiator to adopt the exhibit; the college's faculty decide. "Not yet approved" means MAP holds no `
+    + `such line at ${college} today, never that the college declined it. Credit approved in the college's own wording may `
+    + `already cover a line; say so where the two read alike.\n`;
+}
+// ── PARTLY APPROVED BLOCK END ─────────────────────────────────────────────────────
+
+/**
+ * The rows behind the block above, for a reader at the named college. Lookups on exact
+ * keys, all in tables Sierra already reads; `titles` are the credentials the routes
+ * matched, the one the question names first. Any failed read returns null and the block is
+ * left out: a line is never called "not yet approved" on a read that did not come back.
+ */
+async function fetchPartlyApproved(college: string, titles: string[], recs: any, idx: any, sb: any): Promise<any> {
+  const asked = [...new Set(titles.filter((t: any) => t && recs && recs.has(t)))].slice(0, PARTLY_MAX_TITLES);
+  if (!college || !idx || !idx.found || asked.length === 0) return null;
+  const peerCols = "unified_title,credit_rec,college,subject,course_number,course_title,attribution";
+  const exhibitCols = "college,exhibit_title,exhibit_id,collaborative_type,rec_count,sample_credit_recs,courses";
+  const [peers, creds, own] = await Promise.all([
+    sb.from("chatbox_peer_articulations").select(peerCols).eq("college", college).in("unified_title", asked).limit(1000),
+    sb.from("chatbox_credentials").select("unified_title,raw_variants").in("unified_title", asked),
+    sb.from("chatbox_exhibits").select(exhibitCols).eq("college", college).limit(1000),
+  ]);
+  const bad = [peers, creds, own].find((r: any) => r.error || !r.data);
+  if (bad || peers.data.length >= 1000 || own.data.length >= 1000) {
+    console.error("partly approved, first read unavailable:", bad && bad.error && bad.error.message);
+    return null;
+  }
+  const names = new Map();
+  for (const c of creds.data) names.set(c.unified_title, [...new Set([c.unified_title, ...(c.raw_variants || [])].filter(Boolean))]);
+  const held = [];
+  for (const title of asked) {
+    const keys = new Set((names.get(title) || [title]).map((n: any) => exhibitNameKey(n)));
+    const d = {
+      title, rec: recs.get(title), keys,
+      peers: peers.data.filter((p: any) => p.unified_title === title),
+      own: own.data.filter((r: any) => keys.has(exhibitNameKey(r.exhibit_title))),
+    };
+    // Shaped with no exhibits yet: null when the college approved none of it or all of it.
+    if (shapePartlyApproved(d, college, idx)) held.push(d);
+    if (held.length === PARTLY_MAX_CREDENTIALS) break;
+  }
+  if (held.length === 0) return null;
+  // A name with a double quote breaks PostgREST's in-list (4 of MAP's exhibit titles); it is left out.
+  const wanted = [...new Set(held.flatMap((d: any) => names.get(d.title) || [d.title]))].filter((n: any) => !String(n).includes('"'));
+  // In parts of PARTLY_MAX_URL: one AP exam goes by 56 names, and a request line has a limit.
+  const parts: any[] = [[]];
+  let size = 0;
+  for (const n of wanted) {
+    const add = encodeURIComponent(String(n)).length + 7;
+    if (size + add > PARTLY_MAX_URL && parts[parts.length - 1].length > 0) { parts.push([]); size = 0; }
+    parts[parts.length - 1].push(n);
+    size += add;
+  }
+  const reads = await Promise.all(parts.map((p: any) =>
+    sb.from("chatbox_exhibits").select(exhibitCols).in("exhibit_title", p).limit(1000)));
+  const lost = reads.find((r: any) => r.error || !r.data);
+  if (lost) {
+    console.error("partly approved, exhibits unavailable:", lost.error && lost.error.message);
+    return null;
+  }
+  const exhibits = reads.flatMap((r: any) => r.data);
+  const withRows = held.map((d: any) => ({ ...d, rows: exhibits.filter((r: any) => d.keys.has(exhibitNameKey(r.exhibit_title))) }));
+  let shaped = withRows.map((d: any) => shapePartlyApproved(d, college, idx));
+  // A line with no link, and a cut row that may hold it: read that college's full list once.
+  const short = withRows.filter((_d: any, i: number) => shaped[i].lines.some((l: any) => !l.approved && !l.link));
+  const cutAt = [...new Set(short.flatMap((d: any) => d.rows.filter((r: any) => r.college !== college && exhibitRowCut(r)).map((r: any) => r.college)))];
+  if (cutAt.length > 0) {
+    const more = await sb.from("chatbox_peer_articulations").select(peerCols)
+      .in("unified_title", short.map((d: any) => d.title)).in("college", cutAt.slice(0, 40)).limit(1000);
+    if (!more.error && more.data) {
+      shaped = withRows.map((d: any) => shapePartlyApproved(
+        { ...d, more: more.data.filter((p: any) => p.unified_title === d.title) }, college, idx));
+    }
+  }
+  return shaped;
+}
+
 /**
  * THE FULL CREDIT-RECOMMENDATION SET — chatbox_credential_recs, 2,205 rows.
  *
@@ -8451,6 +8687,24 @@ Deno.serve(async (req: Request) => {
     if (collegeCreds && singleProfile && singleProfile.college) {
       credentialContext += buildCollegeCredentialContext(
         collegeCreds, singleProfile.college, recsMap);
+    }
+
+    // What the named college has approved of a matched credential and what it has not, with the
+    // MAP link for each line not yet approved (Sam, 2026-10-30), for a reader at the college
+    // only. Its own try: a failed read costs this section and nothing else.
+    const collegeReader = !!singleProfile?.college
+      && fromCollege(audienceKey, `${trimmedQuery}. ${priorUserText}`, singleProfile.college);
+    if (collegeReader && recsMap && mapIdx) {
+      try {
+        const matched = [...(stdRecs || []), ...(anyCreds || []), ...(vol || []), ...(collegeCreds || [])]
+          .map((r: any) => r?.unified_title).filter(Boolean);
+        const asked = askedTitlePick(matched, routeText);
+        const shaped = await fetchPartlyApproved(
+          singleProfile.college, asked ? [asked, ...matched] : matched, recsMap, mapIdx, sb);
+        credentialContext += buildPartlyApprovedContext(shaped, singleProfile.college, collegeReader);
+      } catch (e) {
+        console.error("partly approved lookup failed:", e);
+      }
     }
 
     // CPL-AI's course ratings for the strongest-matched credential (SkyFern, 2026-11-07),
