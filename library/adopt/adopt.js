@@ -31,9 +31,10 @@
   var PORTAL = "https://creditforbeingyou.org/";
   // The statewide route (Sam, Open Asks Sheet 162, 2026-11-06): a public request to prioritize review of a credential,
   // never an evaluation promise. One INSERT-only function takes it; one aggregate returns the count beside each credential
-  // (kb/migrations/2026-11-06_credential_priority_requests.sql). The public anon key reads nothing else.
+  // (kb/migrations/2026-11-06_credential_priority_requests.sql). The public key reads nothing else.
   var SUPABASE_URL = "https://hvuwhnbuahrtptokpqfh.supabase.co";
-  var SUPABASE_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh2dXdobmJ1YWhydHB0b2twcWZoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU1NzI0ODEsImV4cCI6MjA5MTE0ODQ4MX0.p0q-93iTM0GkF2z8_q7Vvl1tsX9SFGMM-W7Wdx7WfmM";
+  // The public key comes from the shared file (cpl_api.js). Without that file a call is refused, and the page says so.
+  function apiHeaders(token, extra) { var A = window.CPL_API; return A ? A.headers(token, extra) : (extra || {}); }
   var ASK_URL = SUPABASE_URL + "/rest/v1/rpc/credential_priority_request";
   var COUNTS_URL = SUPABASE_URL + "/rest/v1/rpc/credential_priority_counts";
   // Add your credential (Sam, 2026-11-06: "yes, build the add your credential route"; DR-32): when the search finds
@@ -908,7 +909,7 @@
     if (!cred) return;
     if (btn) btn.disabled = true;
     if (msg) msg.textContent = "Sending\u2026";
-    return fetch(ASK_URL, { method: "POST", headers: { "Content-Type": "application/json", apikey: SUPABASE_ANON, Authorization: "Bearer " + SUPABASE_ANON },
+    return fetch(ASK_URL, { method: "POST", headers: apiHeaders(null, { "Content-Type": "application/json" }),
       body: JSON.stringify({ p_credential: cred, p_issuer: form.getAttribute("data-issuer") || null, p_college: college.trim() || null, p_email: email.trim() || null,
         p_note: window.CPL_REVIEW && form.getAttribute("data-key") ? window.CPL_REVIEW.note(form.getAttribute("data-key")) : null, p_source: "catalog" }) })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
@@ -926,7 +927,7 @@
       });
   }
   function loadAsks() {
-    return fetch(COUNTS_URL, { cache: "no-cache", headers: { apikey: SUPABASE_ANON, Authorization: "Bearer " + SUPABASE_ANON } })
+    return fetch(COUNTS_URL, { cache: "no-cache", headers: apiHeaders() })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (rows) {
         if (!Array.isArray(rows)) return;
@@ -1702,7 +1703,7 @@
     if (wrong) { if (msg) msg.textContent = wrong; return; }
     if (btn) btn.disabled = true;
     if (msg) msg.textContent = "Sending\u2026";
-    var hdr = { "Content-Type": "application/json", apikey: SUPABASE_ANON, Authorization: "Bearer " + SUPABASE_ANON };
+    var hdr = apiHeaders(null, { "Content-Type": "application/json" });
     return fetch(ADD_URL, { method: "POST", headers: hdr, body: JSON.stringify(body) })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (added) {
@@ -1723,7 +1724,7 @@
   }
   // Verified submissions join the Catalog as Not yet evaluated, with their asks counted. One already held is skipped.
   function loadVerified() {
-    return fetch(VERIFIED_URL, { method: "POST", cache: "no-cache", headers: { "Content-Type": "application/json", apikey: SUPABASE_ANON, Authorization: "Bearer " + SUPABASE_ANON }, body: "{}" })
+    return fetch(VERIFIED_URL, { method: "POST", cache: "no-cache", headers: apiHeaders(null, { "Content-Type": "application/json" }), body: "{}" })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (rows) {
         if (!Array.isArray(rows) || !rows.length) return;
