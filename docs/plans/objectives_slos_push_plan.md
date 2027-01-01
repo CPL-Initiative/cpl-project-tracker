@@ -202,13 +202,12 @@ own courses. Twelve courses on Active programs hold no list since, because the o
 - Los Angeles City DANCETQ 121; Los Angeles Harbor VOC ED 190CE; Los Angeles Southwest AFRO AM 007 and CIS 192; Los Angeles
   Trade Technical OPMA AP 40; West Los Angeles ACAD PR 016CE and VOC ED 403CE
 
-Two more need a look. The outline of Redwoods' RESP 21 prints the number of RESP 14, so RESP 14's own outline may have been
-set aside as an older version of it. West Los Angeles prints ART 101's number on the outline of ARTH C1200, the second half of
-the survey, so ART 101 may show the wrong half.
+Two more needed a look. The outline of Redwoods' RESP 21 prints the number of RESP 14, so RESP 14's own outline may have been
+set aside as an older version of it. ART 101 at West Los Angeles showed the second half of the survey, because the State's
+program file has two control numbers crossed there. The Los Angeles correction below gives it the first half.
 
-A short read brings these courses, one college at a time. The Los Angeles colleges share one reader, and it still keeps one
-outline for each control number, so the outline of DANCETQ 122 may have set aside the one of DANCETQ 121. It needs the rule
-the guest reader has (#6079) before it reads again.
+A short read brings the first line's courses, one college at a time. The Los Angeles district's library was read again that
+night with the guest reader's rule (#6079), and all seven of its courses hold a list again.
 
 ## SLOs: what is left
 
@@ -282,7 +281,11 @@ added only what a course lacked:
 
 **Los Angeles was read again whole that night:** 9,861 outlines of the district's public library (read 53097304408). Its load
 added 62 rows for 33 courses, 30 SLO lists and 32 objective lists (load run 53115852444). Of the nine colleges' 6,536 courses on
-Active programs, 277 still hold no SLOs (294 before) and 240 no objectives (257 before).
+Active programs, 277 still hold no SLOs (294 before) and 240 no objectives (257 before). That count read 21 codes that
+carry a period apart from their outlines, so the true gap is no larger.
+
+One correction follows it. 19 lines of the outline form leave 13 lists of objectives, BRDCSTG 003 at Valley takes its newer
+outline, and ART 101 at West takes the survey's first half (`kb/migrations/2027-01-01_s881_los_angeles_outline_lists.sql`).
 
 **The queue asks for more** (1,073 outlines at 34 colleges). It counts every course in the program records, and outlines that
 an older reader opened. Of Moreno Valley's 46, one belongs to a course on an Active program. It should rank by those.

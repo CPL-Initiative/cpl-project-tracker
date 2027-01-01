@@ -1,0 +1,25 @@
+{
+ "what": "West Los Angeles College: the outline that prints ARTH C1200 stands under ARTH C1200, no longer under ART 101",
+ "by": "S881, January 1, 2027",
+ "college": "West Los Angeles College",
+ "host": "laccd",
+ "cause": "The reader files an outline under the course whose control number it prints. This one (https://portalapi-laccd.elumenapp.com/public/courses/43268) prints ARTH C1200, \"Survey of Art from the Renaissance to Contemporary\", and CCC000242862. The State's program file gives that number to ART 101 and CCC000085918 to ART 102. The college's own report of fall 2025 (kb/reference/cb_course_basic_fall2025.csv) has them the other way round: ART 101, Survey Art History I, is CCC000085918, and ART 102, Survey Art History 2, is CCC000242862. So the outline is the second half of the survey, and ART 101 is the first.",
+ "rule": "one outline moves, named by its id, so no other ART 101 of the district moves with it. It stands at 90, as the outline of ARTH C1100 beside it does: its code and its title are its own",
+ "codes": 1,
+ "rows": 2,
+ "plan": [
+  {
+   "old_code": "ART 101",
+   "new_code": "ARTH C1200",
+   "title": "Survey of Art from the Renaissance to Contemporary",
+   "course_id": 43268,
+   "only_course_id": 43268,
+   "confidence": 90,
+   "flags": [],
+   "old_confidence": 95,
+   "old_flags": [],
+   "slo": true,
+   "objective": true
+  }
+ ]
+}
