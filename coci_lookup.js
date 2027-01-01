@@ -268,7 +268,7 @@
    * says so; it never passes for none. */
   var REST = (window.CPL_SUPABASE_URL || "https://hvuwhnbuahrtptokpqfh.supabase.co") + "/rest/v1";
   var SUPABASE_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh2dXdobmJ1YWhydHB0b2twcWZoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU1NzI0ODEsImV4cCI6MjA5MTE0ODQ4MX0.p0q-93iTM0GkF2z8_q7Vvl1tsX9SFGMM-W7Wdx7WfmM";
-  var OUTCOME_SOURCE = { course_outline: "the course outline of record", catalog: "the catalog's course page" };
+  function outcomeFrom(o) { var N = window.CPL_OUTCOME_SOURCE; return N && N.from ? N.from(o) : "the college's page"; }
   /* The address of an outcome's source where any reader may open it, else "" and the source is named without a link
      (outline_links.js). A page that has not read that list links no report. */
   function sourcePage(url) { var L = window.CPL_OUTLINE_LINKS; return L ? L.page(url) : /[?&]reportId=/i.test(url || "") ? "" : url || ""; }
@@ -362,7 +362,7 @@
           if (maps[i] && maps[i].length) li.appendChild(el("span", { class: "muted maps" }, ["Maps to: " + maps[i].join("; ")]));
           return li;
         })));
-      var a = OUTCOME_SOURCE[o.source_kind] || "the college's page", page = sourcePage(o.source_url);
+      var a = outcomeFrom(o), page = sourcePage(o.source_url);
       if (page) a = el("a", { href: page, target: "_blank", rel: "noopener" }, [a]);
       box.appendChild(el("span", { class: "muted src" }, ["As printed in ", a,
         sourceName(o) + ", read " + String(o.loaded_at || "").slice(0, 10) + "."]));

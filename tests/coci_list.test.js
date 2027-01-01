@@ -23,6 +23,8 @@ const results = [];
 function check(name, cond) { results.push([name, !!cond]); }
 function txt(el) { return (el && el.textContent || "").trim().replace(/\s+/g, " "); }
 const SRC = fs.readFileSync("coci_lookup.js", "utf8");
+// The site loads this file first: it says in words where a course's outcomes were printed.
+const WORDS_SRC = fs.readFileSync("outcome_source_words.js", "utf8");
 const LIST_SRC = fs.readFileSync("commons_list.js", "utf8");
 
 // rows: [collegeIdx, ctrl, subj, num, title, units, credit, top, cid, ccn, mid (the extract's, 2026-07-09)]
@@ -73,7 +75,7 @@ function tab(opts) {
     if (/^coci_lookup_desc_E\.js$/.test(s)) { w.CPL_COCI_DESC = w.CPL_COCI_DESC || {}; w.CPL_COCI_DESC.E = { CCC1: "Expository writing and critical reading." }; }
     setTimeout(cb, 0);
   } };
-  const e = w.document.createElement("script"); e.textContent = SRC; w.document.body.appendChild(e);
+  [WORDS_SRC, SRC].forEach((src) => { const e = w.document.createElement("script"); e.textContent = src; w.document.body.appendChild(e); });
   w.CPL_COCI_LOOKUP_TAB.activate();
   return { w, d: w.document, calls, fetches };
 }
