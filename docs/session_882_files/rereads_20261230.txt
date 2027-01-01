@@ -1,0 +1,25 @@
+02:22:26Z Calbright College Credit 52885607075 success | re-read of Calbright College Credit (extraction run 52842792615): 1 posted, 1 replaced, 0 absent, 0 held, 0 kept, 0 confirms carried
+02:22:26Z rereads done bad: []
+02:24:06Z Coalinga College 52885821843 success | re-read of Coalinga College (extraction run 52842792615): 1 posted, 1 replaced, 0 absent, 0 held, 0 kept, 0 confirms carried
+02:25:18Z Coastline Community College 52885977025 success | re-read of Coastline Community College (extraction run 52701726448): 5 posted, 5 replaced, 0 absent, 0 held, 0 kept, 0 confirms carried
+02:26:46Z Cosumnes River College 52886129965 success | re-read of Cosumnes River College (extraction run 52696876345): 4 posted, 4 replaced, 0 absent, 0 held, 0 kept, 0 confirms carried
+02:28:14Z Cypress College 52886315283 success | re-read of Cypress College (extraction run 52844530196): 5 posted, 5 replaced, 0 absent, 0 held, 0 kept, 0 confirms carried
+02:29:41Z Fullerton College 52886498164 success | re-read of Fullerton College (extraction run 52844530196): 2 posted, 1 replaced, 1 absent, 0 held, 0 kept, 0 confirms carried
+02:30:54Z Grossmont College 52886679326 success | re-read of Grossmont College (extraction run 52672750487): 1 posted, 1 replaced, 0 absent, 0 held, 0 kept, 0 confirms carried
+02:32:06Z Lassen College 52886847548 success | re-read of Lassen College (extraction run 52705453688): 3 posted, 3 replaced, 0 absent, 0 held, 0 kept, 0 confirms carried
+02:33:18Z Long Beach City College 52887002026 success | re-read of Long Beach City College (extraction run 52696876345): 7 posted, 7 replaced, 0 absent, 0 held, 0 kept, 0 confirms carried
+02:34:46Z Los Angeles Southwest College 52887153997 success | re-read of Los Angeles Southwest College (extraction run 52847540981): 1 posted, 1 replaced, 0 absent, 0 held, 0 kept, 0 confirms carried
+02:35:58Z Los Angeles Valley College 52887336094 success | re-read of Los Angeles Valley College (extraction run 52711273803): 5 posted, 5 replaced, 0 absent, 0 held, 0 kept, 0 confirms carried
+02:37:10Z Mendocino College 52887493308 success | re-read of Mendocino College (extraction run 52672750487): 1 posted, 1 replaced, 0 absent, 0 held, 0 kept, 0 confirms carried
+02:38:23Z MiraCosta College 52887647490 success | re-read of MiraCosta College (extraction run 52736720013): 1 posted, 1 replaced, 0 absent, 0 held, 0 kept, 0 confirms carried
+02:39:35Z Mission College 52887798249 success | re-read of Mission College (extraction run 52699690566): 1 posted, 1 replaced, 0 absent, 0 held, 0 kept, 0 confirms carried
+02:40:47Z Mt. San Jacinto College 52887945596 success | re-read of Mt. San Jacinto College (extraction run 52847113860): 2 posted, 2 replaced, 0 absent, 0 held, 0 kept, 0 confirms carried
+02:42:00Z North Orange Continuing Education 52888101075 success | re-read of North Orange Continuing Education (extraction run 52844530196): 4 posted, 3 replaced, 1 absent, 0 held, 0 kept, 0 confirms carried
+02:43:13Z Ohlone College 52888249980 success | re-read of Ohlone College (extraction run 52388462599): 1 posted, 1 replaced, 0 absent, 0 held, 0 kept, 0 confirms carried
+02:44:25Z Palomar College 52888402216 success | re-read of Palomar College (extraction run 52642965300): 1 posted, 1 replaced, 0 absent, 0 held, 0 kept, 0 confirms carried
+02:45:37Z San Diego City College 52888547823 success | re-read of San Diego City College (extraction run 52847113860): 2 posted, 2 replaced, 0 absent, 0 held, 0 kept, 0 confirms carried
+02:46:50Z Shasta College 52888698241 success | re-read of Shasta College (extraction run 52847113860): 1 posted, 1 replaced, 0 absent, 0 held, 0 kept, 0 confirms carried
+02:48:02Z Skyline College 52888850172 success | re-read of Skyline College (extraction run 52842792615): 3 posted, 3 replaced, 0 absent, 0 held, 0 kept, 0 confirms carried
+02:49:14Z Solano Community College 52888998823 success | re-read of Solano Community College (extraction run 52672750487): 2 posted, 2 replaced, 0 absent, 0 held, 0 kept, 0 confirms carried
+02:50:26Z Taft College 52889147962 success | re-read of Taft College (extraction run 52844530196): 1 posted, 1 replaced, 0 absent, 0 held, 0 kept, 0 confirms carried
+02:50:26Z rereads done bad: []

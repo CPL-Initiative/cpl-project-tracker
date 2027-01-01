@@ -1,0 +1,116 @@
+"""Citrus College's two records from their own pages: a deterministic parse of the reader's text (S881)."""
+import csv, gzip, io, json, re, sys
+R = "/home/user/cpl-project-tracker/"; S = "/tmp/claude-0/s/061272445036/scratchpad/"
+sys.path.insert(0, R + "kb")
+import _program_requirements_score as SC
+clean = lambda p: open(S + p, encoding="utf-8").read().replace("\xa0", " ")
+B = "https://catalog.citruscollege.edu/"
+CERT = B + "disciplines/multidisciplinary/calgetc-certificate-achievement/"
+PATTERN = B + "programs-study/graduation-requirements-associate-degree/general-education-requirements-transfer-calgetc-option-ii/"
+PWA = B + "disciplines/public-works/public-works-administration-certificate-achievement/"
+AWARD = {"45031": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+         "11244": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units"}
+rows = [r for r in csv.DictReader(io.TextIOWrapper(gzip.open(R + "kb/reference/coci_program_course_file.csv.gz"), encoding="utf-8-sig"))
+        if r["ProgramControlNumber"].strip() in AWARD and r["CourseStatus"] == "Active" and r["CollegeCode"].strip() == "821"]
+closed = lambda cn: [{"code": r["CrsId"], "units": None, "control_number": r["CourseControlNumber"]} for r in rows if r["ProgramControlNumber"].strip() == cn]
+num = lambda x: int(float(x)) if float(x) == int(float(x)) else float(x)
+course = lambda c, u=None: {"code": c, "units": u, "units_max": None, "alternatives": [], "catalog_addition": False}
+
+def block(name, rule, minimum, units, courses):
+    return {"name": name, "rule": rule, "minimum": minimum, "option_group": None, "stated": {"min": units, "max": units}, "courses": courses}
+
+# ---- 45031, Cal-GETC
+text = clean("citrus_option2.txt")
+parts = [p.strip() for l in text.split("\n") for p in l.split(" · ") if p.strip()]
+HEAD = [("1A: English Composition", "Area 1: English Communication, 1A: English Composition", 1, 3),
+        ("1B: Critical Thinking and Composition", "Area 1: English Communication, 1B: Critical Thinking and Composition", 1, 3),
+        ("1C: Oral Communication", "Area 1: English Communication, 1C: Oral Communication", 1, 3),
+        ("AREA 2: Mathematical Concepts", "Area 2: Mathematical Concepts and Quantitative Reasoning", 1, 3),
+        ("Area 3A: Arts", "Area 3: Arts and Humanities, 3A: Arts", 1, 3),
+        ("Area 3B: Humanities", "Area 3: Arts and Humanities, 3B: Humanities", 1, 3),
+        ("AREA 4: Social and Behavioral Sciences", "Area 4: Social and Behavioral Sciences", 2, 6),
+        ("Area 5A: Physical Science", "Area 5: Physical and Biological Sciences, 5A: Physical Science", 1, 3),
+        ("Area 5B: Biological Science", "Area 5: Physical and Biological Sciences, 5B: Biological Science", 1, 3),
+        ("AREA 6: Ethnic Studies", "Area 6: Ethnic Studies", 1, 3)]
+lists, now, labs = {}, None, []
+for p in parts:
+    m = re.match(r"^([A-Z]{2,5} C?\d+[A-Z]*)\t(.+)\t(\d+(?:\.\d+)?)$", p)
+    if m:
+        assert now, p
+        lists[now].append(course(m[1], num(m[3])))
+        if m[2].endswith("(Lab)"):
+            labs.append(course(m[1], num(m[3])))
+        continue
+    for start, name, n, u in HEAD:
+        if p.startswith(start):
+            now = name; lists[now] = []          # the page's own menu names the areas first: the last heading wins
+blocks = [block(name, "choose_courses", n, u, lists[name]) for _, name, n, u in HEAD]
+blocks.insert(9, block("Area 5: Physical and Biological Sciences, 5C: Laboratory", "choose_courses", 1, 1, labs))
+prog = lambda head, lo, hi, out: {"section_heading": head, "measure": "units", "total_units": {"min": lo, "max": hi}, "open_elective_units": None,
+        "degree_elective_units": {"min": None, "max": None}, "ge_pattern": None, "degree_total": {"min": None, "max": None},
+        "ge_units": {"min": None, "max": None}, "electives_fill_degree": False, "outcomes": out, "careers": []}
+def missing(cn, blocks, why):
+    have = {SC.norm_code(c["code"]) for b in blocks for c in b["courses"]}
+    return [{"code": c["code"], "why": why} for c in closed(cn) if SC.norm_code(c["code"]) not in have]
+r1 = {"program": prog("Certificate in Cal-GETC", 35, 44, []), "blocks": blocks, "course_outcomes": [],
+      "missing_explained": missing("45031", blocks, "not printed on the page of the pattern"),
+      "notes": ["This award is the Cal-GETC pattern itself, so each area is a list and ge_pattern is null.",
+        "The certificate's page prints 'Total Units 35-44' and names 'General Education Requirements for Transfer to CSU or UC (Cal-GETC): Option II' for the courses. The lists are that page's (%s)." % PATTERN,
+        "Of Area 4 the page says 'Two courses: two academic disciplines are required.'",
+        "Of Area 5 the page says 'At least 2 courses: a minimum of one course in each area is required, and at least one must include a lab. 7 semester or 9 quarter units.'",
+        "5C prints no list: 'Laboratory - See 5A and 5B courses noted with Lab'. Its rows here are the %d courses of 5A and 5B the page marks (Lab)." % len(labs),
+        "A course the page prints in more than one area stands in each of them here.",
+        "The certificate's page prints no outcome and names no career."]}
+# ---- 11244, Public Works Administration
+t2 = clean("citrus_pwa.txt")
+lead = "Certificate of Achievement Level Student Learning Outcomes Students completing the Public Works Administration Certificate of Achievement will: "
+said = t2[t2.index(lead) + len(lead):t2.index("\nCourse List")]
+outs = [x.strip() for x in re.split(r"(?<=[.])\s+(?=[A-Z])|(?<=projects) (?=Recognize)", said) if x.strip()]
+cs = [course(a, num(b)) for a, b in re.findall(r"(PUB \d{3})[A-Z][A-Za-z ]+?(\d)(?= |$)", t2[t2.index("Required courses:"):t2.index("Total Units")] + " ")]
+b2 = [block("Required courses", "all", None, 18, cs)]
+b2[0]["stated"] = {"min": None, "max": None}
+r2 = {"program": prog("Certificate in Public Works Administration", 18, 18, outs), "blocks": b2, "course_outcomes": [],
+      "missing_explained": missing("11244", b2, "not printed on the program's page"),
+      "notes": ["The page prints one list, 'Required courses', and 'Total Units 18'. The state's list names nine courses: four of these six, and five the page does not print.",
+                "The page names no career: 'There are a variety of careers you can do with this major.'"]}
+def additions(cn, rec):
+    """A course the page prints and the state's list does not hold is marked, as every record marks it."""
+    have = {SC.norm_code(c["code"]) for c in closed(cn)}
+    for b in rec["blocks"]:
+        for c in b["courses"]:
+            c["catalog_addition"] = SC.norm_code(c["code"]) not in have
+additions("45031", r1); additions("11244", r2)
+for m in r1["missing_explained"]:
+    assert m["code"] in ("BIOLC1000", "BIOLC1000H"), m
+    m["code"] = m["code"].replace("BIOLC", "BIOL C")
+    m["why"] = "not printed on the page of the pattern, which prints BIOL 105 and BIOL 105H, General Biology"
+def staged(cn, title, rec, url, text, why, conf, match, pages, flags, notes, got):
+    sc = SC.score(rec, closed(cn), text, AWARD[cn])
+    return {"college": "Citrus College", "control_number": cn, "shape": "certificate", "title": title, "award": AWARD[cn], "source_url": url,
+            "record_shape": 6, "model": "none (deterministic parse of the 2026-27 catalog, read 2026-12-30; not an extraction run)", "error": None,
+            "score": sc, "record": rec, "catalog_year": "2026-2027",
+            "staging": {"confidence": conf, "source_url": url, "retrieved": got, "match_confidence": match, "match_why": why, "machine_bar": 0,
+                        "flags": flags, "parser_issues": [], "pages": pages, "parser_notes": notes,
+                        "closed_list": "from kb/reference/coci_program_course_file.csv.gz (%d listed)" % len(closed(cn))}}
+GOT = "2026-12-30 12:46 to 13:06 PT"
+ROUND = "another_page"
+if __name__ == "__main__":
+    import os
+    out = S + "citrus_rec/staged/"
+    one = staged("45031", "Cal-GETC", r1, CERT, text + "\nTotal Units 35-44",
+                 "the certificate's page is headed with the state's title and award, and the pattern it names prints 233 of the 235 courses the state lists", 80, 95,
+                 [{"url": CERT, "sha256": "29210beb99b2e64f", "run": "52837609159"}, {"url": PATTERN, "sha256": "75ac623a73a023c6", "run": "52837869586"}], ["course_added"],
+                 ["the certificate's own page for its units, the pattern's page for its lists"], GOT)
+    two = staged("11244", "Public Works Administration", r2, PWA, t2,
+                 "the page is headed with the state's title and award, and prints four of the nine courses the state lists", 85, 98,
+                 [{"url": PWA, "sha256": "07017672fcbfa3b3", "run": "52838713431"}], ["list_incomplete", "course_added"], ["the Requirements and Learning Outcomes sections, which the page keeps folded"], GOT)
+    was = json.load(open(R + "kb/program_requirements_college/citrus/records/11244.json"))["record"]["program"]["outcomes"]
+    two["staging"]["another_programs"] = [x for x in was if x not in outs]
+    for r in (one, two):
+        json.dump(r, open(out + "citrus/%s.json" % r["control_number"], "w"), indent=1, ensure_ascii=False)
+        s = r["score"]; print(r["control_number"], s["coverage"]["placed"], s["coverage"]["listed"], s["coverage"]["unexplained"], s["invented"]["pass"], s["arithmetic"]["status"], s["outcomes"]["pass"], "pass", s["pass"])
+    v = lambda r, why: {"slug": "citrus", "college": "Citrus College", "control_number": r["control_number"], "title": r["title"], "award": r["award"], "was": ROUND, "verdict": "filed", "why": why}
+    json.dump([v(one, "It held no course: its read had opened 'General Education Requirements: Option I', the associate degree's own pattern. The certificate's page names Option II, whose lists hold 233 of the 235 courses the state lists."),
+               v(two, "It held no course: its read had opened the page of the Public Works discipline, and held the outcomes that page prints for the whole discipline. The certificate has a page of its own, with six courses, 18 units and its own outcomes.")],
+              open(out + "verdicts.json", "w"), indent=1, ensure_ascii=False)
+    print(len(two["staging"]["another_programs"]), "outcomes of the discipline's page named in the manifest")

@@ -1,7 +1,7 @@
 ---
 title: "NC / Learning Partners — lane state"
 created: 2026-08-28
-updated: 2026-12-29
+updated: 2026-12-30
 tags: [reference, roadmap-lane]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference/lanes
@@ -23,6 +23,15 @@ Ed page's Library record is the [library lane](library.md)'s. **History, closed:
 
 ## Status
 
+- **The Adult Ed page's colleges follow MAP each night (S881, Dec 30, [#5888](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5888)).**
+  *Get credit at* had been written once, in October: 255 pairings of a credential with a college, where MAP lists 344.
+  `kb/_build_adult_ed_could_adopt.py` now builds it beside *Could adopt*, from the same file as the Exhibits tab and the
+  Credential Catalog, with each credential's status and the noncredit totals. A college MAP no longer lists leaves, and the
+  run prints it. **Still old:** the exhibits offered to adopt (`builders`): Security+ offers 1 where the catalog files 11.
+- **The plan for this audience (Sam's question of Dec 30, `q-cpl-pathways-first-then-views-for-each-audience-sam-2026-12-30`):**
+  their credentials and classes join CPL Pathways, a pathway that asks for a credential lists the classes that lead to it,
+  and the Adult Ed page becomes that audience's view of the same data. Built and waiting for Sam's yes:
+  `claude/pathways-adult-ed-noncredit-s880`.
 - ✅ **The register tab** (`kb/nc_learning_partners.json`, `nc_learning_partners.js`): six modes, twelve use cases, nine
   opportunities; the team adds insights in place (`nc_partner_notes`). Ten questions: six wait on input, four to verify.
 - ✅ **What learning partners teach is in the Commons:** all 5,332 CAEP records at `#commons/lists/offerings`

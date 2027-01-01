@@ -1,0 +1,223 @@
+diff --git a/library/adopt/evidence.js b/library/adopt/evidence.js
+index ae68702ea2..f0a6282c0a 100644
+--- a/library/adopt/evidence.js
++++ b/library/adopt/evidence.js
+@@ -86,7 +86,7 @@
+       overall: scored ? Math.round(sum / rows.length) : null, marks: x.scale || null,
+       rest: { slo: left(slo), objective: left(obj) }, slo: slo.map(bare), objective: obj.map(bare),
+       named: x.course.description ? ((String(x.course.description).match(/[^.!?]+[.!?]+/g) || []).filter(function (s) { return flat(s).indexOf(flat(x.cert.title)) >= 0; })[0] || "").trim() : "",
+-      exam: exam, moved: !!(x.ratings && x.ratings.issuer_lists_other_areas),
++      about: bare(x.cert.description), card: x.card || null, exam: exam, moved: !!(x.ratings && x.ratings.issuer_lists_other_areas),
+       awards: x.awards || [], status: x.status || "", statewide: x.statewide || [], credit: x.credit || "", caveat: x.caveat || ""
+     };
+   }
+@@ -171,7 +171,9 @@
+     return '<section class="ev-decide"><h2>Faculty decide</h2><p>' + esc(m.college) + "’s faculty decide whether " + (m.code ? esc(m.code) : "one of its courses") + " carries this credit, through the college’s own review. To start one, take this page to the college’s credit for prior learning contact, listed at "
+       + out(FIND_COLLEGE, "Find your college") + ".</p>" + (m.compared ? '<p class="ev-credit">' + esc([m.credit, m.caveat].filter(Boolean).join(" ")) + "</p>" : "") + "</section>";
+   }
+-  function page(m) { return lead(m) + (m.rows.length ? table(m) + after(m) : beside(m)) + decide(m); }
++  // The exhibit it leads to in MAP: one to adopt, or MAP's own form answered (exhibit_draft.js).
++  function exhibit(m) { var X = window.CPL_EXHIBIT_DRAFT; return X && m.card ? X.html(X.draft(m)) : ""; }
++  function page(m) { return lead(m) + (m.rows.length ? table(m) + after(m) : beside(m)) + exhibit(m) + decide(m); }
+ 
+   /* ── The same page, small, in the request form ── */
+   var FEW = 3;
+@@ -276,7 +278,8 @@
+       if (at < 0) return null;
+       return (c ? Promise.resolve([c, ""]) : json(BASE + "adopt_more.json").then(function (m) { var h = pick(m.held), n = h ? null : pick(m.harvested); return [h || n, h ? "held" : (n && n.ms) || ""]; })).then(function (got) {
+         c = got[0];
+-        return c && { title: c.t, issuer: c.i || "", url: c.u && c.lk !== "broken" ? c.u : "", at: at, college: d.colleges[at][0], status: got[1], statewide: c.sw || [], awards: (c.a || []).map(function (a) {
++        return c && { exhibits: (c.m || []).map(function (e) { return { id: e[0], college: e[1] >= 0 ? d.colleges[e[1]][0] : e[2] || "" }; }), types: (c.y || []).map(function (i) { return d.types[i]; }), sector: (d.sectors || {})[c.s] || "", kind: c.k || "",
++          title: c.t, issuer: c.i || "", url: c.u && c.lk !== "broken" ? c.u : "", at: at, college: d.colleges[at][0], status: got[1], statewide: c.sw || [], awards: (c.a || []).map(function (a) {
+           var codes = String(a[2] || "").split(";").map(function (s) { return s.split(":")[0].replace(/[\s.]+$/, "").trim(); }).filter(function (s, i, all) { return s && all.indexOf(s) === i; });
+           return { college: d.colleges[a[0]][0], course: list(codes), units: a[1] };
+         }).sort(function (x, y) { return x.college.localeCompare(y.college); }) };
+@@ -316,7 +319,7 @@
+               areas: sk ? (pub.s || []).map(function (s) { return [s[0], s[2]]; }) : null,
+               as: best && !same(best.cert.title, c.title) ? best.cert.title.replace(/_/g, "/") : "", related: best && best.cert.kind === "related" },
+             course: { college: c.college, code: course.code, title: course.title || (o && o.title) || "", units: course.units && course.units.value, description: course.description || "" },
+-            pair: pair, outline: o, ratings: pair ? rt.pairs[pair.id] : null, scale: rt.scale, awards: c.awards, status: c.status, statewide: c.statewide, credit: ai.credit, caveat: ai.caveat, aiPage: ai.page });
++            card: c, pair: pair, outline: o, ratings: pair ? rt.pairs[pair.id] : null, scale: rt.scale, awards: c.awards, status: c.status, statewide: c.statewide, credit: ai.credit, caveat: ai.caveat, aiPage: ai.page });
+         });
+       });
+     });
+@@ -362,6 +365,7 @@
+       $("ev-copy").onclick = function () { copy(it, $("ev-copied")); };
+       $("ev-catalog").href = it.replace("/evidence/?", "/?");
+       $("ev-body").innerHTML = page(m);
++      if (window.CPL_EXHIBIT_DRAFT && m.card) window.CPL_EXHIBIT_DRAFT.wire($("ev-body"), window.CPL_EXHIBIT_DRAFT.draft(m));
+       fold($("ev-body"));
+       window.addEventListener("resize", function () { fold($("ev-body")); });
+       return m;
+diff --git a/library/adopt/evidence/index.html b/library/adopt/evidence/index.html
+index f0bcd2ddd6..82d1044fc2 100644
+--- a/library/adopt/evidence/index.html
++++ b/library/adopt/evidence/index.html
+@@ -196,6 +196,7 @@ a { color: var(--link); text-decoration: none; text-underline-offset: 3px; }
+   <div id="ev-body" class="ev wrap" tabindex="-1"><p role="status">Reading the comparison…</p></div>
+ </main>
+ <footer class="foot"><div class="foot-in wrap"><p>Published by the California Community Colleges Chancellor's Office, Credit for Prior Learning Initiative.</p></div></footer>
++<script src="../exhibit_draft.js"></script>
+ <script src="../evidence.js"></script>
+ <script>window.CPL_EVIDENCE.start();</script>
+ </body>
+diff --git a/library/adopt/exhibit_draft.js b/library/adopt/exhibit_draft.js
+new file mode 100644
+index 0000000000..20a4f8ea53
+--- /dev/null
++++ b/library/adopt/exhibit_draft.js
+@@ -0,0 +1,95 @@
++/* The exhibit a credit request leads to, on the evidence page (library/adopt/evidence/). Sam, 2026-12-30: "there's still no
++ * throughput to MAP where the exhibits are built", and "pick the best features from each view and make sure a version of
++ * those are on our views" (r-best-features-of-each-view-on-our-views-sam-2026-12-30).
++ *
++ * Where the Mapping Articulated Pathways (MAP) platform already holds an exhibit for the credential, the college adopts
++ * that one: most new exhibits are denied because a similar one exists. Where it holds none, this answers MAP's own Create a
++ * New Exhibit form, section by section and in its order, from what the page already read, each answer with Copy beside it.
++ * The form's sections and fields are the ones in the Library's training guide (GUIDE). A field only the college can answer
++ * is named at the foot. It writes nothing.
++ *
++ * window.CPL_EXHIBIT_DRAFT: draft (pure: the evidence page's model in, the exhibit out), html, wire.
++ */
++(function () {
++  "use strict";
++
++  var MAP_PAGE = "https://cpldashboardcccco.azurewebsites.net/insights/exhibit-courses", VIEW = "&View=Non-Military";  // map_links.js
++  var GUIDE = "../../the-new-exhibit-module-training-guide-mxhsklz6/";
++  // MAP's CPL types, the likeliest for a certification first, and the learning mode most of its exhibits of that type carry
++  // (chatbox_exhibits, read 2026-12-30: Industry training on 1,764 of 2,253 industry certifications).
++  var MODE = { "Industry Certification": "Industry training (I)", "Credit By Exam": "Self-study, exam preparation, other (S)",
++    "Portfolio Review": "Apprenticeships, internships, work-based learning, industry-based experiential learning (A)",
++    "Standardized Assessment": "Self-study, exam preparation, other (S)", Military: "Military training (M)", Other: "Other (O)" };
++  var FEW = 8;
++
++  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
++
++  function draft(m) {
++    var c = m.card || {}, held = (c.exhibits || []).slice().sort(function (a, b) { return (b.college === m.college) - (a.college === m.college) || a.college.localeCompare(b.college) || a.id.localeCompare(b.id); });
++    if (held.length) return { adopt: held, own: held[0].college === m.college };
++    var type = Object.keys(MODE).filter(function (t) { return (c.types || []).indexOf(t) >= 0; })[0] || (/^exam\b/.test(c.kind || "") ? "Standardized Assessment" : "Industry Certification");
++    var skills = m.rows.filter(function (r) { return r.found; });
++    function kept(fields) { return fields.filter(function (f) { return f[1]; }); }
++    return {
++      credited: m.awards.length, competencies: skills.length, about: !!m.about,
++      parts: [
++        ["CPL Type", kept([["Exhibit Title", m.cert], ["CPL Type", type], ["Learning Mode", MODE[type]], ["Industry Sector", c.sector], ["Agency", m.issuer]])],
++        ["Exhibit Details", kept([["Description", m.about]])],
++        ["Credit Recommendations", kept([["Course", [m.code, m.title].filter(Boolean).join(" ")], ["Units", m.units ? String(m.units) : ""]])],
++        ["Competencies", skills.reduce(function (a, r) { return a.concat(kept([["Title", r.name], ["Description", r.cert.join(" ")]])); }, [])],
++        ["Required Evidence", [["Evidence", m.cert + (m.issuer ? ", issued by " + m.issuer : "")]]]
++      ].filter(function (p) { return p[1].length; })
++    };
++  }
++
++  // The whole draft as plain words, to paste into a message or a document.
++  function text(d) { return d.parts.map(function (p) { return p[0] + "\n" + p[1].map(function (f) { return f[0] + ": " + f[1]; }).join("\n"); }).join("\n\n"); }
++
++  var CSS = [
++    ".exd h3, .exd details { margin-top: 18px; } .exd p + p { padding-top: 6px; } .exd h2 + p { padding-top: 8px; } .exd .exd-t + p { padding-top: 14px; }",
++    ".exd-t { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: .95rem; margin-top: 4px; } .exd-f { width: 11rem; } .exd-c { width: 4.6rem; }",
++    ".exd-t :is(th, td) { text-align: left; vertical-align: top; padding: 8px 14px 8px 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; } .exd-t th { font-weight: 600; color: var(--muted); } .exd-t td:last-child { padding-right: 0; text-align: right; }",
++    ".exd summary { cursor: pointer; font-weight: 700; color: var(--heading); min-height: 24px; } .exd-n { color: var(--muted); }",
++    ".exd .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }",
++    "@media (max-width: 560px) { .exd-f { width: 7rem; } .exd-c { width: 3.6rem; } }",
++    "@media print { .exd button { display: none; } }"
++  ].join("\n");
++  function ensureCss() {
++    if (document.getElementById("exd-css")) return;
++    var e = document.createElement("style"); e.id = "exd-css"; e.textContent = CSS; document.head.appendChild(e);
++  }
++
++  function html(d) {
++    ensureCss();
++    if (d.adopt) {
++      return '<section class="exd" id="ev-exhibit"><h2>Exhibit to adopt</h2><p>' + (d.own ? "Your college has one on file in MAP." : "MAP holds one already. An adopted exhibit skips MAP team review.") + "</p><ul>"
++        + d.adopt.slice(0, FEW).map(function (e) { return '<li><a href="' + MAP_PAGE + "?Exhibit=" + encodeURIComponent(e.id) + VIEW + '" target="_blank" rel="noopener">' + esc(e.id) + "</a> " + esc(e.college || "MAP") + "</li>"; }).join("")
++        + "</ul>" + (d.adopt.length > FEW ? "<p>And " + (d.adopt.length - FEW) + " more in MAP.</p>" : "") + "</section>";
++    }
++    var n = 0;
++    function part(p) {
++      var rows = '<table class="exd-t"><colgroup><col class="exd-f"><col><col class="exd-c"></colgroup><tbody>' + p[1].map(function (f) {
++        return '<tr><th scope="row">' + esc(f[0]) + '</th><td id="exd-' + n + '">' + esc(f[1]) + '</td><td><button type="button" class="word" data-exd="' + n++ + '">Copy<span class="sr-only"> ' + esc(f[0]) + "</span></button></td></tr>";
++      }).join("") + "</tbody></table>";
++      return p[0] === "Competencies" ? "<details><summary>" + p[0] + " (" + d.competencies + ", optional)</summary>" + rows + "</details>" : "<h3>" + p[0] + "</h3>" + rows;
++    }
++    return '<section class="exd" id="ev-exhibit"><h2>MAP exhibit draft</h2><p>In MAP, open Articulations, MAP Exhibit Management, then Create a New Exhibit. <a href="' + GUIDE + '">Training guide</a></p>'
++      + (d.credited ? "<p>Search MAP first: " + (d.credited === 1 ? "a college credits" : d.credited + " colleges credit") + " it already, and their exhibit can be adopted.</p>" : "")
++      + '<p><button type="button" class="word" data-exd="all">Copy all</button> <span class="exd-n" role="status"></span></p>' + d.parts.map(part).join("")
++      + "<p>" + (d.about ? "CPL-AI wrote the description. " : "") + "Your college adds the hours, the TOP, SOC and CIP codes, the dates and any notes. The MAP team reviews a new exhibit in up to a week.</p></section>";
++  }
++
++  function wire(root, d) {
++    var note = root.querySelector(".exd-n");
++    Array.prototype.forEach.call(root.querySelectorAll("[data-exd]"), function (b) {
++      b.onclick = function () {
++        var k = b.getAttribute("data-exd"), cell = k === "all" ? null : root.querySelector("#exd-" + k), name = k === "all" ? "The draft" : cell.parentNode.querySelector("th").textContent;
++        // Where the browser refuses, the answer is selected on the page, ready for the reader's own copy.
++        function no() { var r = document.createRange(), s = window.getSelection(); r.selectNodeContents(cell || root.querySelector(".exd")); s.removeAllRanges(); s.addRange(r); note.textContent = name + " is selected. Copy it with your keyboard."; }
++        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(cell ? cell.textContent : text(d)).then(function () { note.textContent = name + " copied"; }, no); else no();
++      };
++    });
++  }
++
++  window.CPL_EXHIBIT_DRAFT = { draft: draft, html: html, text: text, wire: wire };
++})();
+diff --git a/tests/request_evidence.test.js b/tests/request_evidence.test.js
+index 1bbcbb614d..ae9990ff86 100644
+--- a/tests/request_evidence.test.js
++++ b/tests/request_evidence.test.js
+@@ -32,7 +32,7 @@ const results = [];
+ function check(name, ok, why) { results.push([name, !!ok, why]); }
+ 
+ const BASE = "https://cpl-initiative.github.io/cpl-project-tracker/library/adopt/";
+-const JS = read("library/adopt/evidence.js"), PAGE = read("library/adopt/evidence/index.html");
++const DRAFT = read("library/adopt/exhibit_draft.js"), JS = read("library/adopt/evidence.js"), PAGE = read("library/adopt/evidence/index.html");
+ const AI = json("library/adopt/adopt_ai.json"), DATA = json("library/adopt/adopt_data.json"), MORE = json("library/adopt/adopt_more.json"), RATED = json("library/adopt/evidence/ratings.json");
+ const SHARDS = {};
+ function shard(code) { return SHARDS[code] || (SHARDS[code] = JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(ROOT, "kb/cpl_ai/hosted/shards", code + ".json.gz"))).toString("utf8"))); }
+@@ -68,7 +68,8 @@ const address = (o) => "?" + Object.keys(o).filter((k) => o[k]).map((k) => k + "
+ async function open(ask, opts) {
+   const asked = [], w = new JSDOM(PAGE, { url: BASE + "evidence/" + address(ask), runScripts: "outside-only", pretendToBeVisual: true }).window;
+   serve(w, opts || {}, asked);
+-  w.eval(FROM + JS);
++  if (opts && opts.clip) Object.defineProperty(w.navigator, "clipboard", { value: opts.clip, configurable: true });
++  w.eval(DRAFT); w.eval(FROM + JS);
+   const m = await w.CPL_EVIDENCE.start();
+   return { w, d: w.document, m, asked, E: w.CPL_EVIDENCE, body: w.document.getElementById("ev-body") };
+ }
+@@ -268,6 +269,35 @@ const PARTS = ["Outcome", "Objective", "Description", "Assignment", "Elsewhere i
+   check("⭐ G the form ends above Ask Sierra's button, so no row's score lies under it", tall > 0 && edge === 16 && room > tall && /@media \(min-height: \d+px\) \{\s*html\.sbar-chip-on \.panel \{ bottom: var\(--chip-room\);/.test(cat), [tall, edge, room].join());
+   check("⭐ G and the last lines of the form, in a short window, and of the whole page in the Catalog's bar scroll clear of it", /html\.sbar-chip-on \.panel \{ padding-bottom: calc\(var\(--chip-room\) \+ \d+px\); \}/.test(cat) && foot > tall + edge, String(foot));
+ 
++  /* H. The exhibit it leads to (Sam, 2026-12-30: "there's still no throughput to MAP where the exhibits are built"). */
++  {
++    const took = [], clip = { writeText: (t) => { took.push(t); return Promise.resolve(); } }, beat = () => new Promise((r) => setTimeout(r, 20));
++    const x = await open(q("CompTIA SecurityX", "CompTIA"), { clip }), box = x.d.getElementById("ev-exhibit");
++    const field = (n) => { const th = [...box.querySelectorAll("th")].find((e) => txt(e) === n); return th ? txt(th.nextElementSibling) : ""; };
++    const parts = [...box.querySelectorAll("h3, summary")].map(txt), guide = txt(new JSDOM(read("library/the-new-exhibit-module-training-guide-mxhsklz6/index.html")).window.document.body);
++    check("⭐ H with no exhibit in MAP, the page answers MAP's own form, its sections in MAP's order", txt(box.querySelector("h2")) === "MAP exhibit draft"
++      && parts.join() === "CPL Type,Exhibit Details,Credit Recommendations,Competencies (10, optional),Required Evidence", parts.join());
++    check("⭐ H and with what it holds: the title, MAP's type, the learning mode, the agency and the course", field("Exhibit Title") === "CompTIA SecurityX" && field("CPL Type") === "Industry Certification"
++      && field("Learning Mode") === "Industry training (I)" && field("Agency") === "CompTIA" && field("Course") === "AJ 162 Ethical Hacking" && field("Units") === "3", box.textContent.slice(0, 300));
++    const named = [...new Set([...box.querySelectorAll("th")].map(txt))].filter((n) => !/^(Course|Title|Evidence|Units)$/.test(n)).concat("Credit Recommendations", "Competency Creation", "Required Evidence", "Create a New Exhibit", "MAP Exhibit Management", "Estimated Hours", "TOP Code", "SOC Code", "CIP Code");
++    check("⭐ H each field and step it names is in the guide to MAP's form, which it links", !named.filter((n) => !guide.includes(n)).length && /new-exhibit-module-training-guide/.test(box.querySelector("a").getAttribute("href")), named.filter((n) => !guide.includes(n)).join());
++    check("H a competency is a skill area both sides carry, with the certification's own words", x.m.rows.filter((r) => r.found).every((r) => box.textContent.includes(r.name) && box.textContent.includes(r.cert.join(" "))));
++    box.querySelector('[data-exd="0"]').click(); await beat();
++    box.querySelector('[data-exd="all"]').click(); await beat();
++    check("⭐ H Copy takes one answer, and Copy all the whole draft, and the page says which", took[0] === "CompTIA SecurityX" && /^CPL Type\nExhibit Title: CompTIA SecurityX\n/.test(took[1]) && /Required Evidence/.test(took[1]) && txt(box.querySelector(".exd-n")) === "The draft copied", took.map((t) => t.slice(0, 60)).join(" | "));
++    const no = await open(q("CompTIA SecurityX", "CompTIA"), { clip: { writeText: () => Promise.reject(new Error("no")) } });
++    no.d.querySelector('[data-exd="4"]').click(); await beat();
++    check("H where the browser refuses to copy, the answer is selected on the page", String(no.w.getSelection()) === "CompTIA" && /^Agency is selected/.test(txt(no.d.querySelector(".exd-n"))), String(no.w.getSelection()));
++    const emt = DATA.credentials.find((c) => c.t === "Emergency Medical Technician"), at = DATA.colleges.findIndex((c) => c[0] === "Chaffey College");
++    const e = await open(q(emt.t, emt.i, "", "Chaffey College")), eb = e.d.getElementById("ev-exhibit"), first = eb.querySelector("li");
++    check("⭐ H where MAP holds one, the page leads to it, the college's own first, and drafts nothing", txt(eb.querySelector("h2")) === "Exhibit to adopt" && !eb.querySelector("[data-exd]") && /Chaffey College$/.test(txt(first))
++      && emt.m.some((r) => r[1] === at && first.querySelector("a").href.includes("Exhibit=" + encodeURIComponent(r[0]))), txt(eb).slice(0, 200));
++    const E = x.w.CPL_EXHIBIT_DRAFT, model = (o) => Object.assign({ cert: "X", issuer: "", college: "A", code: "", title: "", units: 0, about: "", rows: [], awards: [], card: { exhibits: [], types: [], kind: "certification", sector: "" } }, o);
++    check("H credit elsewhere with no exhibit on file: the draft says to search MAP first", /Search MAP first: 2 colleges credit it already/.test(E.html(E.draft(model({ awards: [{}, {}] })))) && !/Search MAP first/.test(E.html(E.draft(model({})))));
++    check("H an exhibit with no college on file still shows", /MAP<\/li>/.test(E.html(E.draft(model({ card: { exhibits: [{ id: "MAP-1", college: "" }], types: [] } })))));
++    check("H the page loads it before the page's own script", PAGE.indexOf("exhibit_draft.js") > 0 && PAGE.indexOf("exhibit_draft.js") < PAGE.indexOf('src="../evidence.js"'));
++  }
++
+   let failed = 0;
+   results.forEach((r) => { if (!r[1]) failed++; console.log((r[1] ? "ok   " : "FAIL ") + r[0] + (r[1] || !r[2] ? "" : "\n       " + r[2])); });
+   console.log("\nrequest_evidence.test.js: " + (results.length - failed) + "/" + results.length + " checks passed");

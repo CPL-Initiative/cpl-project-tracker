@@ -1,0 +1,79 @@
+--- library/adopt/adopt.js
++++ library/adopt/adopt.js
+@@ -692,7 +692,7 @@
+       var rel = String(pr.relevance || "");
+       var html = back + "<h2>" + esc([co.college, (co.code || "") + " " + (co.title || "")].filter(Boolean).join(", ")) + '</h2><p class="meta">' + esc((sh.credential || {}).title || "") + "</p>"
+         + '<div class="conf-box"><p><b>' + esc(TIER[pr.tier] || "") + "</b>: " + bar(pr.ratio || 0) + " alignment (" + pct + "% of the skill areas), similarity " + esc(String(pr.cosine)) + "</p>"
+-        + '<p class="lines">The evidence level is CPL-AI’s confidence: the share of the certification’s skill areas the course outline covers, and how closely their wording matches.</p></div>'
++        + '<p class="lines">The evidence level is CPL-AI’s confidence: the share of the course’s skill areas it found in the certification, and how closely their wording matches.</p></div>'
+         + '<dl class="rep"><dt>Skill areas matched</dt><dd>' + pr.matched_n + " of " + pr.domains_n + "</dd><dt>Relevance</dt><dd>" + esc(rel.charAt(0) + rel.slice(1).toLowerCase()) + "</dd>"
+         + "<dt>Units</dt><dd>" + esc((co.units && co.units.display) || "") + "</dd><dt>Discipline</dt><dd>" + esc(co.discipline || "") + "</dd></dl>"
+         + (pr.snapshot && pr.snapshot.length ? liList(pr.snapshot) : "")
+@@ -829,13 +829,14 @@
+   function requestBlock(c) {
+     var picked = keys(f.colleges), pre = picked.length === 1 ? Number(picked[0]) : -1;
+     var college = pre >= 0 ? D.colleges[pre][0] : "";
+-    var n = asked(c);
++    var n = asked(c), see = seeBox(c);
+     return '<h3 id="pn-req">' + ASK + (n ? ' <span class="askn">' + plural(n, "person has", "people have") + " asked</span>" : "") + '</h3><div class="req">'
+-      + '<p class="rtsub">Hold this credential, or teach for it? Two ways to ask. The analysis below is there for the faculty who look at it.</p>'
++      + '<p class="rtsub">Hold this credential, or teach for it? Two ways to ask.' + (see ? "" : " The analysis below is there for the faculty who look at it.") + "</p>"
+       + '<p class="rt"><b>At your college.</b> ' + (college
+         ? 'Reach the person at ' + esc(college) + ' who handles credit for prior learning through <a href="' + FIND_COLLEGE + '" target="_blank" rel="noopener">Find your college</a>, and name this credential.'
+         : 'Pick your college above, or reach its credit for prior learning contact through <a href="' + FIND_COLLEGE + '" target="_blank" rel="noopener">Find your college</a>, and name this credential.')
+       + ' A student can also add it to their record and request credit at <a href="' + PORTAL + '" target="_blank" rel="noopener">Credit for Being You</a>.</p>'
++      + see
+       + '<p class="rt"><b>Statewide.</b> Ask the Credit for Prior Learning Initiative and the Academic Senate (ASCCC) to prioritize this credential for review. Each request raises it in the order the Initiative works through with colleges. Whether a college evaluates it rests with that college&#x27;s faculty, and the Initiative sends no reply.</p>'
+       + '<form id="pn-ask-form" class="ask-form" data-cred="' + esc(c.t) + '" data-issuer="' + esc(c.i || "") + '">'
+       + '<label for="pn-ask-college">Your college <span class="opt">(optional)</span></label><input id="pn-ask-college" name="college" type="text" maxlength="120" autocomplete="organization" value="' + esc(college) + '">'
+@@ -1049,24 +1101,25 @@
+   // A source opens in a bottom bar on this page (2026-12-02), with the address, a Copy link control and a plain
+   // link for a reader whose browser will not frame the issuer's site. A PDF source shows no frame: many browsers
+   // will not show a PDF inside another page.
+-  function openSourceBar(u, back) {
++  function openSourceBar(u, back, ours) {
+     var bar = $("sk-bar");
+     if (!bar) {
+       bar = document.createElement("div");
+-      bar.id = "sk-bar"; bar.className = "sk-bar"; bar.setAttribute("role", "dialog"); bar.setAttribute("aria-label", "Source page");
+-      document.body.appendChild(bar);
++      bar.id = "sk-bar"; bar.className = "sk-bar"; bar.setAttribute("role", "dialog"); document.body.appendChild(bar);
+     }
++    bar.setAttribute("aria-label", ours || "Source page"); bar.classList.toggle("ours", !!ours);  // evidence.js sizes a page of ours
+     state.skBack = back || null;
+-    bar.innerHTML = '<div class="sk-bar-top"><span class="sk-bar-title">Source: ' + esc(sourceHost(u)) + '</span>'
+-      + '<span class="sk-bar-url">' + esc(u) + '</span>'
++    bar.innerHTML = '<div class="sk-bar-top"><span class="sk-bar-title">' + (ours ? esc(ours) : "Source: " + esc(sourceHost(u))) + '</span>'
++      + '<span class="sk-bar-url">' + (ours ? "" : esc(u)) + '</span>'
+       + '<button type="button" class="word" id="sk-copy">Copy link</button><span class="sk-copied" id="sk-copied" role="status" aria-live="polite"></span>'
+       + '<a href="' + esc(u) + '" target="_blank" rel="noopener">Open in a new tab</a>'
+       + '<button type="button" class="word" id="sk-bar-close">Close</button></div>'
+       + (isPdf(u) ? '<p class="sk-bar-pdf">This source is a PDF file, which many browsers will not show inside another page. Use Open in a new tab to read it, or Copy link to keep the address.</p>'
+-        : '<iframe class="sk-bar-frame" title="Source page on ' + esc(sourceHost(u)) + '" src="' + esc(u) + '" referrerpolicy="no-referrer"></iframe>'
+-        + '<p class="sk-note sk-bar-foot">If the issuer\u2019s page does not appear here, the issuer does not allow it to show inside another site. Use Open in a new tab.</p>');
++        : '<iframe class="sk-bar-frame" title="' + (ours ? esc(ours) : "Source page on " + esc(sourceHost(u))) + '" src="' + esc(u) + '" referrerpolicy="no-referrer"></iframe>'
++        + (ours ? "" : '<p class="sk-note sk-bar-foot">If the issuer\u2019s page does not appear here, the issuer does not allow it to show inside another site. Use Open in a new tab.</p>'));
+     bar.classList.add("open"); document.body.classList.add("sk-bar-open");
+     $("sk-copy").onclick = function () {
++      if (ours) { window.CPL_EVIDENCE.copy(u, $("sk-copied")); return; }  // no address shows above for a page of ours
+       var done = function () { $("sk-copied").textContent = "Link copied to clipboard"; };
+       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(u).then(done, function () { $("sk-copied").textContent = "Copy did not work; select the address above."; });
+       else $("sk-copied").textContent = "Copy did not work; select the address above.";
+@@ -1123,7 +1176,7 @@
+     var could = (c.c || []).filter(function (x) { return !sc || sc[x[0]]; });
+     if (could.length) html += "<h3>Already teach a matching course and could adopt</h3><ul>" + could.map(function (x) { return "<li>" + esc(D.colleges[x[0]][1]) + (x[1] ? ": " + esc(x[1]) : "") + "</li>"; }).join("") + "</ul>";
+     var qa = quickAdopt(c, sc);
+-    if (qa) html += '<h3 id="pn-qa">Ask a college to add it</h3>' + qa + '<p class="lines">Request Quick Adopt opens the Mapping Articulated Pathways (MAP) platform, where colleges record this credit; no sign-in is needed. It asks the college that set the credit to open an adoption.</p>';
++    if (qa) html += '<h3 id="pn-qa">Ask a college to add it</h3>' + qa + '<p class="lines">Request Quick Adopt opens the Mapping Articulated Pathways (MAP) platform, where colleges record this credit; no sign-in is needed. It asks the college that set the credit to open an adoption.</p>' + seeBox(c);
+     if (c.m && c.m.length) html += "<h3>The colleges’ records behind this credential (MAP exhibits)</h3><ul>" + c.m.map(function (m) {
+       return '<li><a href="' + esc(mapUrl(m[0])) + '" target="_blank" rel="noopener">' + esc(m[0]) + "</a>" + (m[1] >= 0 ? " · " + esc(D.colleges[m[1]][1]) : m[2] ? " · " + esc(m[2]) : "") + "</li>";
+     }).join("") + "</ul>";
+@@ -1174,7 +1228,7 @@
+   }
+ 
+   /* ── A credential named in the address ──
+-     ?credential=<title>&issuer=<issuer>[&college=<name>] opens that credential on its request: Ask us to prioritize it, or,
++     ?credential=<title>&issuer=<issuer>[&college=<name>[&course=<code>]] opens that credential on its request: Ask us to prioritize it, or,
+      where a college already credits it, Ask a college to add it. The credentials arrive in three reads. The first opens
+      only the same title from the same issuer; once the Catalog's own two files are in, the one credential of that title
+      will do; and one it does not hold, when every read is in, opens Add a credential with its name filled in. The address

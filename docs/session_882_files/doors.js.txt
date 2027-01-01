@@ -1,0 +1,18 @@
+const ROOT="/home/user/wt-h",OUT="/tmp/claude-0/s/061272445036/scratchpad/cred/";process.chdir(ROOT);const http=require("http"),fs=require("fs"),path=require("path"),{chromium}=require("playwright");
+const T={".html":"text/html",".js":"text/javascript",".css":"text/css",".json":"application/json",".svg":"image/svg+xml",".jpg":"image/jpeg",".png":"image/png"};
+const srv=http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split(/[?#]/)[0]);if(u.endsWith("/"))u+="index.html";const f=path.join(ROOT,u);fs.readFile(f,(e,b)=>{if(e){r.writeHead(404);return r.end();}r.writeHead(200,{"content-type":T[path.extname(f)]||"application/octet-stream"});r.end(b);});});
+srv.listen(0,async()=>{const base=`http://127.0.0.1:${srv.address().port}/`,b=await chromium.launch();
+async function page(u,w){const p=await b.newPage({viewport:{width:w||1280,height:900}});p.errs=[];p.on("pageerror",e=>p.errs.push(String(e).slice(0,140)));await p.goto(base+u,{waitUntil:"domcontentloaded"});await p.waitForTimeout(4000);return p;}
+const at=async p=>decodeURIComponent(await p.evaluate(()=>location.pathname.split("/").slice(-2).join("/")+location.hash));
+const h1=p=>p.evaluate(()=>(document.querySelector("#cpl-pathways-root h1, #cpl-pathways-root h2")||{}).textContent);
+let p=await page("library/adult-ed-cpl-starting-points/");
+await p.locator("button",{hasText:/^EMT certification$/}).first().click();await p.waitForTimeout(700);
+console.log("after family:",await p.evaluate(()=>[...document.querySelectorAll("[data-side]")].filter(e=>/Chino/.test(e.textContent)).map(e=>e.dataset.side+":"+e.textContent.trim().slice(0,60)).slice(0,4).join(" ; ")));
+const c=p.locator('[data-side="school"]',{hasText:/Chino Valley/}).first();
+if(await c.count()){await c.click();await p.waitForTimeout(700);const a=p.locator('a[href*="#cpl-pathways/credential/"]').first();await a.scrollIntoViewIfNeeded();await p.screenshot({path:OUT+"door_ae.png"});console.log("link:",await a.getAttribute("href"));await a.click();await p.waitForTimeout(9000);console.log("landed:",await at(p),"|",await h1(p),"|",p.errs.join());await p.screenshot({path:OUT+"door_ae_to.png"});}
+await p.close();
+p=await page("library/adopt/?credential="+encodeURIComponent("Emergency Medical Technician")+"&issuer="+encodeURIComponent("National Registry of Emergency Medical Technicians")+"&college="+encodeURIComponent("Moreno Valley College"));
+console.log("catalog panel open:",await p.evaluate(()=>!!document.querySelector("#ad-panel.open")));
+const l=p.locator('#pn-body a[href*="#cpl-pathways/"]').first();await p.evaluate(()=>{document.getElementById("ad-panel").scrollTop=0;});await p.screenshot({path:OUT+"door_cat.png"});
+if(await l.count()){console.log("link:",await l.getAttribute("href"));await l.click();await p.waitForTimeout(9000);console.log("landed:",await at(p),"|",await h1(p),"|",p.errs.join());}
+await b.close();srv.close();process.exit(0);});

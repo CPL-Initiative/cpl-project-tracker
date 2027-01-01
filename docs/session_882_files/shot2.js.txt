@@ -1,0 +1,17 @@
+// node shot.js <worktree> <surface> <width> <out.png> [scale]: a whole page of one surface, as the harness seeds it
+const [, , ROOT, NAME, WIDTH, OUT, SCALE, HASH, PDF] = process.argv; process.chdir(ROOT);
+const http = require("http"), fs = require("fs"), path = require("path"), { chromium } = require("playwright");
+const cfg = require(ROOT + "/a11y.config.js").targets[NAME];
+const TYPE = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".webp": "image/webp", ".woff2": "font/woff2" };
+const srv = http.createServer((q, r) => { const f = path.join(ROOT, decodeURIComponent(q.url.split(/[?#]/)[0])); fs.readFile(f, (e, b) => { if (e) { r.writeHead(404); return r.end(); } r.writeHead(200, { "content-type": TYPE[path.extname(f)] || "application/octet-stream" }); r.end(b); }); });
+srv.listen(0, async () => {
+  const b = await chromium.launch(), p = await b.newPage({ viewport: { width: +WIDTH, height: 900 }, deviceScaleFactor: +(SCALE || 1), reducedMotion: "reduce" }), errs = [];
+  p.on("pageerror", (e) => errs.push(String(e).slice(0, 200)));
+  await p.goto(`http://127.0.0.1:${srv.address().port}/${cfg.file}#${cfg.routes[0].hash}`, { waitUntil: "domcontentloaded" });
+  if (cfg.seed) await cfg.seed(p);
+  if (HASH) { await p.evaluate((h) => { location.hash = h; }, HASH); await p.waitForTimeout(2500); }
+  if (PDF) { await p.evaluate(() => { const b = [...document.querySelectorAll(".cplpcr-share button")].find((x) => x.textContent === "Print"); window.print = () => {}; if (b) b.click(); }); await p.pdf({ path: PDF, format: "Letter", margin: { top: "0.5in", bottom: "0.5in", left: "0.5in", right: "0.5in" } }); }
+  await p.screenshot({ path: OUT, fullPage: true });
+  console.log(JSON.stringify({ errs, h: await p.evaluate(() => document.documentElement.scrollHeight) }));
+  await b.close(); srv.close(); process.exit(0);
+});

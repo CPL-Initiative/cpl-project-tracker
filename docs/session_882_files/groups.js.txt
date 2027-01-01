@@ -1,0 +1,7 @@
+const ROOT="/home/user/wt-h";process.chdir(ROOT);const http=require("http"),fs=require("fs"),path=require("path"),{chromium}=require("playwright");
+const T={".html":"text/html",".js":"text/javascript",".css":"text/css",".json":"application/json",".svg":"image/svg+xml"};
+const srv=http.createServer((q,r)=>{const f=path.join(ROOT,decodeURIComponent(q.url.split(/[?#]/)[0]));fs.readFile(f,(e,b)=>{if(e){r.writeHead(404);return r.end();}r.writeHead(200,{"content-type":T[path.extname(f)]||"application/octet-stream"});r.end(b);});});
+srv.listen(0,async()=>{const b=await chromium.launch();for(const h of ["cpl-pathways/credential/EMT%20certification","cpl-pathways/credential/OSHA%2030%20","cpl-pathways/credential/ASE%20automotive%20certifications","cpl-pathways/credential/No%20Such%20Thing"]){
+const p=await b.newPage({viewport:{width:1280,height:900}}),errs=[];p.on("pageerror",e=>errs.push(String(e).slice(0,120)));await p.goto(`http://127.0.0.1:${srv.address().port}/index.html#${h}`,{waitUntil:"domcontentloaded"});await p.waitForTimeout(9000);
+console.log(h,"->",decodeURIComponent(await p.evaluate(()=>location.hash)),"|",await p.evaluate(()=>(document.querySelector("#cpl-pathways-root .cplpf-head h1, #cpl-pathways-root h1, #cpl-pathways-root h2")||{}).textContent),"|",await p.evaluate(()=>history.length),errs.join());await p.close();}
+await b.close();srv.close();process.exit(0);});
