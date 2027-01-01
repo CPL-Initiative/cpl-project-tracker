@@ -1181,7 +1181,7 @@ check("(O) the three tiers and their thresholds are stated up front",
 // The ordering IS the advice: nearest-to-threshold first.
 check("(O) unmet criteria are ordered nearest-threshold first",
   /closest first/.test(tierTxt) &&
-  tierTxt.indexOf("25% of eligible units") < tierTxt.indexOf("3 transcribed units per student"),
+  tierTxt.indexOf("25% of applied units") >= 0 && tierTxt.indexOf("25% of applied units") < tierTxt.indexOf("3 transcribed units per student"),
   "CCSF sits at 0.06x of the 25% bar and 0.017x of the 3-unit bar, so the rate comes first");
 // A value must not repeat the unit its phrase already carries.
 check("(O) the value does not repeat the phrase's unit",
