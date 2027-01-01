@@ -56,6 +56,7 @@
     SIDE + " dl > div { display:grid; grid-template-columns:minmax(0, 1fr) auto; gap:2px 16px; padding:9px 0; border-top:1px solid var(--border); }",
     SIDE + " dl > div:first-child { border-top:0; }",
     SIDE + " dt { overflow-wrap:anywhere; }",
+    SIDE + " dt .cplpm-quiet { display:block; }",
     SIDE + " dd { margin:0; font-weight:700; color:var(--text-strong); font-variant-numeric:tabular-nums; text-align:right; }",
     SIDE + " dl.met > div { grid-template-columns:minmax(0, 1fr) auto 4.5em; }",
     SIDE + " dd.says { font-weight:400; color:var(--text-body); text-align:left; }"
@@ -70,10 +71,14 @@
   function small(n) { return n == null || n > 0 && n < 10 ? "<10" : num(n); }
 
   var V = null, now = null, at = null;   // now: the last ctx; at: what the cards on screen are drawn from
-  function make() {
+  function ensureCss() {
+    if (document.getElementById("cplpm-css")) return;
     var st = document.createElement("style");
     st.id = "cplpm-css"; st.textContent = CSS;
     document.head.appendChild(st);
+  }
+  function make() {
+    ensureCss();
     V = { steps: el("section", "cplpf-box"), records: el("section", "cplpf-box"), progress: el("section", "cplpf-box"), funding: el("section", "cplpf-box"), contacts: el("section", "cplpf-box"), bar: el("div", "cplpw-gbar-host") };
     V.two = el("div", "cplpm-two", [V.funding, V.contacts]);
     return V;
@@ -277,12 +282,15 @@
       })) };
     },
     credit: function (o) {
-      var c = o.facts.credit, w = o.facts.waiting, held = [c.students, c.possible, c.waiting, c.given, c.transcribed].some(function (n) { return n == null; });
+      var c = o.facts.credit, w = o.facts.waiting, share = o.facts.share, held = [c.students, c.possible, c.waiting, c.given, c.transcribed].some(function (n) { return n == null; });
       function n(v) { return v == null ? "<10" : num(v); }
+      // What a kind of waiting credit would count toward, its largest recommendations first.
+      function toward(g) { return g.top && g.top.length ? el("span", "cplpm-quiet", "Counts toward " + g.top.map(function (t) { return t.name + " (" + num(t.units) + ")"; }).join(", ")) : null; }
       return { t: "Students and credit", kids: [
-        pairs([["CPL students", n(c.students)], ["Units not yet acted on", n(c.possible)], ["Units waiting for a decision", n(c.waiting)], [c.planned ? "Units given" : "Units given or in process", n(c.given)], ["Units marked transcribed in MAP", n(c.transcribed)]]),
+        pairs([["CPL students", n(c.students)], ["Units not yet acted on", n(c.possible)], ["Units waiting for a decision", n(c.waiting)], [c.planned ? "Units given" : "Units given or in process", n(c.given)], ["Units marked transcribed in MAP", n(c.transcribed)],
+          share ? ["Credit given for a course, not an area or an elective", share.withheld ? "Withheld" : share.pct + "%"] : null]),
         held ? el("p", "cplpm-quiet", o.facts.withheld) : null
-      ].concat(w && w.groups.length ? [el("h3", null, "Waiting for a decision"), pairs(w.groups.map(function (g) { return [g.label, many(g.units, "unit")]; }).concat(w.withheld ? [["Withheld, fewer than 10 students each", many(w.withheld.units, "unit")]] : []))] : [],
+      ].concat(w && w.groups.length ? [el("h3", null, "Waiting for a decision"), pairs(w.groups.map(function (g) { return [[g.label, toward(g)], many(g.units, "unit")]; }).concat(w.withheld ? [["Withheld, fewer than 10 students each", many(w.withheld.units, "unit")]] : []))] : [],
         [el("p", null, [out("cplpf-word", "Open MAP", "Open MAP")])]) };
     },
     here: function (o) {
@@ -346,5 +354,8 @@
     paintTwo();
   }
 
-  window.CPL_PATHWAYS_MINE = { parts: function () { return V || make(); }, draw: draw, _steps: steps, _records: records, _progress: progress };
+  // Nodes for the side panel in this file's styles, for another of the page's files.
+  function side(kids) { ensureCss(); return el("div", "cplpm", kids); }
+
+  window.CPL_PATHWAYS_MINE = { parts: function () { return V || make(); }, draw: draw, side: side, _steps: steps, _records: records, _progress: progress };
 })();

@@ -776,6 +776,7 @@ publish regional_cpl_opportunity_cvml.js
 publish regional_cpl_opportunity_fn.js
 publish regional_cpl_opportunity_gs.js
 publish regional_cpl_opportunity_ied.js
+publish regional_cpl_opportunity_index.json
 publish regional_cpl_opportunity_la.js
 publish regional_cpl_opportunity_oc.js
 publish regional_cpl_opportunity_scc.js

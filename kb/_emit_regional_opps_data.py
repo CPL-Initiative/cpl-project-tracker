@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Emit the COBI data files behind the My College tab's CPL opportunity register.
+"""Emit the COBI data files behind a college's occupations in CPL Pathways.
 
 Reads one `kb/_build_regional_cpl_opportunity.py` run receipt per Strong
 Workforce region and writes one file per region at the site root,
-`regional_cpl_opportunity_<slug>.js` (`window.CPL_REGIONAL_OPPS_<SLUG>`), so the tab can flip between colleges in a
+`regional_cpl_opportunity_<slug>.js` (`window.CPL_REGIONAL_OPPS_<SLUG>`), so the page can flip between colleges in a
 meeting without re-running the matcher — the build is ~20 seconds per college
 and a meeting cannot wait on it.
 
@@ -14,22 +14,25 @@ and a meeting cannot wait on it.
 A receipt that has left the tree (S874, kb/_dated_output_prune.py) is in the private bucket under its folder's name:
 dispatch step=fetch with force=regional_cpl_2026-09-30-bay28.json, and pass the file it hands back.
 
+Every run also writes `regional_cpl_opportunity_index.json`: each college with its region's slug and how many
+occupations its list holds. The college's page prints that number beside *By occupation* and finds the file from it,
+with no region's file read until the list is opened. `--index` alone rebuilds it from the region files in the tree.
+
 ⚠️ ONE FILE PER REGION, NAMED FROM THE REGION CODE (Sam, 2026-09-30, asking why
 San Diego City College showed nothing). The register began as the Bay's 28
 colleges in one file, so every other college read "not in this set". All nine
 regions in one file would be ~14 MB raw for a reader who wants one college; per
-region, the tab fetches only the file for the college picked. The tab derives
-the file from the region code with the same rule as `region_slug()` below
-(`SD/I` -> `sdi`), so the two must change together.
+region, the page fetches only the file for the college on screen, under the slug
+the index gives for it (`region_slug()` below: `SD/I` -> `sdi`).
 
 ⚠️ AT THE ROOT, NOT IN A FOLDER. The deploy stamps a content hash onto every
 root-level .js (scripts/stamp_asset_versions.py `build_manifest()`), and the
-tab's loadScript appends it, so a regenerated file is fetched fresh. A file in a
+page's loadScript appends it, so a regenerated file is fetched fresh. A file in a
 subfolder is outside that manifest and a browser would keep yesterday's copy.
 
 ⚠️ KEYED BY MAP'S COLLEGE NAME, NOT THE MATCHER'S. The receipt names colleges
 the way the matcher's roster does ("Canada College", "City College Of San
-Francisco", "Southwestern Community College"); the tab's picker uses
+Francisco", "Southwestern Community College"); the college's page uses
 `map_colleges.name` ("Cañada College", "City College of San Francisco",
 "Southwestern College"), which is also what `swp_region_roster.json` carries.
 A lookup across the two spellings misses, and the miss renders as "not in this
@@ -115,7 +118,7 @@ def cip_sector_labels(used):
 
     Read out of `cip_crosswalk_data.js` (`fams`, 50 families) at BUILD time and
     baked into `meta`, so the register carries its own labels rather than making
-    the My College tab load a 277 KB crosswalk for fifty short strings.
+    the page load a 277 KB crosswalk for fifty short strings.
 
     ⚠️ ONLY THE SECTORS PRESENT. A filter offering all 50 when 18 occur reads as
     a broken control — the reader picks one and gets nothing. The empty bucket
@@ -136,12 +139,43 @@ def cip_sector_labels(used):
 
 # The file each region writes: FILE_PREFIX + region_slug(code) + ".js".
 FILE_PREFIX = "regional_cpl_opportunity_"
+INDEX_NAME = FILE_PREFIX + "index.json"
 
 
 def region_slug(code):
-    """`SD/I` -> `sdi`, `Bay` -> `bay`. college_briefing.js `regionSlug()` is the
-    same rule; the tab builds the file name and the global from it."""
+    """`SD/I` -> `sdi`, `Bay` -> `bay`. The index carries the slug, and
+    cpl_pathways_occupations.js builds the file name and the global from it."""
     return "".join(ch for ch in (code or "").lower() if ch.isalnum())
+
+
+def write_index(out_dir, regions):
+    """Each college with its region's slug and the occupations its list holds,
+    counted from the region files themselves, so the number on the page and the
+    list it opens cannot drift apart."""
+    colleges, absent = {}, []
+    for code in sorted(regions):
+        slug = region_slug(code)
+        path = os.path.join(out_dir, FILE_PREFIX + slug + ".js")
+        if not os.path.exists(path):
+            absent.append(code)
+            continue
+        with open(path, encoding="utf-8") as fh:
+            src = fh.read()
+        blob = src[src.index("{", src.index("=")):src.rindex(";")]
+        for name, block in json.loads(blob)["colleges"].items():
+            colleges[name] = [slug, len(block["rows"])]
+    path = os.path.join(out_dir, INDEX_NAME)
+    with open(path, "w", encoding="utf-8") as fh:
+        json.dump({
+            "_about": "Each college, its region's file (regional_cpl_opportunity_<slug>.js) and the occupations its list "
+                      "holds. Written by kb/_emit_regional_opps_data.py.",
+            "colleges": {n: colleges[n] for n in sorted(colleges)},
+        }, fh, ensure_ascii=False, separators=(",", ":"))
+        fh.write("\n")
+    print("index: %d colleges, %d occupations | %s (%.1f KB)%s"
+          % (len(colleges), sum(n for _, n in colleges.values()), os.path.relpath(path, ROOT),
+             os.path.getsize(path) / 1024.0,
+             " | NOTE: no file for " + ", ".join(absent) if absent else ""))
 
 
 def roster_regions():
@@ -298,13 +332,20 @@ def emit_one(receipt_path, out_dir, regions, R):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--receipt", action="append", required=True,
+    ap.add_argument("--receipt", action="append",
                     help="repeatable; one run receipt per Strong Workforce region")
+    ap.add_argument("--index", action="store_true",
+                    help="rebuild only the index, from the region files in the tree")
     ap.add_argument("--out-dir", default=".")
     a = ap.parse_args()
+    if not a.receipt and not a.index:
+        ap.error("pass --receipt, or --index to rebuild the index alone")
 
     out_dir = a.out_dir if os.path.isabs(a.out_dir) else os.path.join(ROOT, a.out_dir)
     regions = roster_regions()
+    if not a.receipt:
+        write_index(out_dir, regions)
+        return 0
     R = matcher_resolver()
     seen = {}
     for rp in a.receipt:
@@ -314,8 +355,9 @@ def main():
         seen[code] = rp
     missing = sorted(set(regions) - set(seen))
     if missing:
-        print("NOTE: no receipt for %s — those colleges will read \"not in this set\"."
+        print("NOTE: no receipt for %s — those colleges keep the file in the tree, or none."
               % ", ".join(missing))
+    write_index(out_dir, regions)
     return 0
 
 
