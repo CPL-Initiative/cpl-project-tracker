@@ -342,8 +342,8 @@ def _():
     assert m["record_code"] == "ANT 001L" and "code_norm_only" not in m["flags"], m
 
 
-@check("self-recall: each outline of the filed LACCD read with a hyphenated number is filed under the code it prints; by code AND "
-       "title the state's list names one course for at least 430 of the 453, and two for none (S881)")
+@check("self-recall: in each filed LACCD read, an outline with a hyphenated number is filed under the code it prints; by code AND "
+       "title the state's list names one course for at least 94 in 100 of them, and two for none (S881)")
 def _():
     import collections
     import glob
@@ -356,8 +356,9 @@ def _():
             for r in rows:
                 if r[at["control"]]:
                     state[(slug, R.join_key("%s %s" % (subject, r[at["number"]])))].append(r[at["title"]])
-    n, away = collections.Counter(), []
+    reads = {}
     for path in sorted(glob.glob(os.path.join(ROOT, "kb", "course_outcomes", "laccd", "read_*.json"))):
+        n, away = reads.setdefault(os.path.basename(path).split("_")[1], (collections.Counter(), []))
         for row in json.load(open(path, encoding="utf-8"))["rows"]:
             if not re.search(r"\d-\d", row["code_printed"] or ""):
                 continue
@@ -368,8 +369,10 @@ def _():
             both = [t for t in state[(col["slug"], R.join_key(row["code_printed"]))] if R.titles_agree(row["title"], t)]
             n["own" if len(both) == 1 else "two" if both else "not by both"] += 1
     # Southwest's KIN 217-1, Self Defense Skills I, prints the number of its KIN 217, Self-Defense Skills: the same course.
-    assert away == [("los_angeles_southwest", "KIN 217-1", "KIN 217")], away
-    assert sum(n.values()) == 453 and n["own"] >= 430 and n["two"] == 0, dict(n)
+    assert {"46277024152", "53097304408"} <= set(reads), list(reads)
+    for run, (n, away) in reads.items():
+        assert away == [("los_angeles_southwest", "KIN 217-1", "KIN 217")], (run, away)
+        assert sum(n.values()) >= 450 and n["own"] >= 0.94 * sum(n.values()) and n["two"] == 0, (run, dict(n))
 
 
 @check("a course in the catalog and on the state's list both is one of the college's own, as one on the list alone is (S881)")
@@ -1057,6 +1060,7 @@ ONE_COURSE_TWO_TITLES = {
     "Glendale Community College": "ARTH C1100, ARTH C1100H, ARTH C1200, ARTH C1200H, ENGL C1002, ENGL C1002H",
     "Lemoore College": "HIST C1001, MATH C2220",
     "Los Angeles Pierce College": "ARTH C1100, ARTH C1200",
+    "Los Angeles Southwest College": "ANTH C1001L",   # the number of its ANTHRO 111, Laboratory in Human Biological Evolution
     "Los Angeles Trade Technical College": "ARTH C1100, ARTH C1200, ECON C2001, ECON C2002, ENGL C1000E, HIST C1001, HIST C1002",
     "Mendocino College": "ANTH C1001, ARTH C1100, ASTR C1001L, BIOL C1001, EDU 100",   # the state titles EDU 200 "EDU 200"
     "Merced College": "ART -01, BIOL -01, HIST 17B, HIST 17BH",
