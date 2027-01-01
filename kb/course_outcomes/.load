@@ -1,4 +1,4 @@
-host=san_mateo
+host=napa_valley
 kind=missing
-slugs=college_of_san_mateo
-run=2027-01-01T09:57Z S881 College of San Mateo: the SLOs and the objectives of 234 courses that lack them, from read 53120281923
+slugs=napa_valley
+run=2027-01-01T10:04Z S881 Napa Valley College: the SLOs and the objectives of 17 courses that lack them, from read 53119039150
