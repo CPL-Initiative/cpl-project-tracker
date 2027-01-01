@@ -14,6 +14,8 @@
 //   (L) foldlook: one common course at a time with the local courses the build held; a later part of a sequence defaults to keep, a
 //       first part to fold, and Honors and With Support have the one answer their rule gives; one row a course, and one course can differ;
 //   (T) foldretire: the surest first; keeping an M-ID needs its reason;
+//   (V) the job's items as a table: a local code opens its courses, grouped by the common subject of the card each sits on, the
+//       button that opened them keeps the focus, and each score is the shared 0 to 100 bar;
 //   (W) no internal name reaches the page.
 //   Run: node tests/commons_job_round.test.js
 "use strict";
@@ -103,7 +105,7 @@ function mount(opt) {
   SRC.forEach((t) => { const e = w.document.createElement("script"); e.textContent = t; w.document.body.appendChild(e); });
   const d = w.document, $ = (q) => d.querySelector(q), key = (k) => $('#ccol-round [aria-keyshortcuts="' + k + '"]');
   const btn = (t) => Array.from(d.querySelectorAll("#ccol-round button, #ccol-round a")).filter((b) => txt(b).indexOf(t) === 0)[0];
-  return { w, d, $, sent, live, key, btn, writes: () => sent.filter((x) => x.m !== "GET"), rows: () => d.querySelectorAll(".ccol-table tbody tr").length, said: () => txt($("#ccol-round [role=status]")), item: () => txt($("#ccol-round .ccol-ai-name")),
+  return { w, d, $, sent, live, key, btn, writes: () => sent.filter((x) => x.m !== "GET"), rows: () => d.querySelectorAll(".ccol-table:not(.ccol-jobt-table) tbody tr").length, said: () => txt($("#ccol-round [role=status]")), item: () => txt($("#ccol-round .ccol-ai-name")),
     press: async (b) => { if (!b) throw new Error("no such button: " + txt($("#ccol-round"))); b.click(); await settle(); }, pick: async (q, v) => { const e = $(q); e.value = v; e.dispatchEvent(new w.Event("change", { bubbles: true })); await settle(); },
     open: async () => { await w.CPL_CANONICAL_LISTS.boot($("#commons-root"), at); await settle(); return true; }, all: () => txt($("#ccol-round")), line: () => txt($("#ccol-job-line")) };
 }
@@ -400,6 +402,26 @@ function mount(opt) {
   check("(S3) ⭐ a name corrected brings the code right back for its common subject, which is still the wrong one (COBIx on #5521)", (val(p, "z", "AL") || {}).local_title === "Stars" && p.item() === "AL, Stars", JSON.stringify(p.live) + " | " + p.item() + " | " + p.said());
   p = mount(N([saved("z", "AL", { common_code: "CHEM" })])); await p.open();
   check("(S3) ⭐ a code a person answered since the daily update has left the round", p.item() !== "AL, Star Watching", p.item());
+
+  /* (V) the same items as a table above the list. The course file names its columns, and a course with no card has a blank mid. */
+  const course4 = (number, title, mid) => [mid, title, number];
+  const FILE4 = { college: "B College", slug: "b", columns: ["mid", "title", "number"], codes: { GS: [course4("30", "Independent Study", ""), course4("4", "Gender in Art", "ARTS M1009"), course4("10", "Gender and Power", "SOCI M1001"), course4("2", "Gender and Work", "SOCI M1002")] } };
+  p = mount(SF({ files: Object.assign({}, SF().files, { "kb/status/subject_courses/b.json": FILE4 }) })); await p.open();
+  const line4 = (key) => p.d.querySelector('#ccol-job-table tr[data-job-item="' + key + '"]'), open4 = () => line4("GS, Gender Studies").querySelector(".ccol-jobt-open"), more4 = () => p.d.querySelector("#ccol-job-table .ccol-jobt-detail"), cell4 = (key, i) => txt(line4(key).children[i]);
+  check("(V) ⭐ a local code says how its courses divide by the common subject of their cards, the largest group first, and the rest have no card yet", /SOCI 2 · ARTS 1 · No card yet 1/.test(cell4("GS, Gender Studies", 1)) && !more4() && open4().getAttribute("aria-expanded") === "false", cell4("GS, Gender Studies", 1));
+  const before4 = open4(); before4.focus(); before4.click(); await settle();
+  check("(V) ⭐ Show courses opens them under those subjects, each with its count, in number order", !!more4() && Array.from(more4().querySelectorAll(".ccol-jobt-gh")).map(txt).join() === "SOCI (2),ARTS (1),No card yet (1)"
+    && Array.from(more4().querySelectorAll("li")).map(txt).join() === "GS 2 Gender and Work,GS 10 Gender and Power,GS 4 Gender in Art,GS 30 Independent Study", more4() && txt(more4()));
+  check("(V) ⭐ the button that opened them keeps the focus, so Enter or Space closes them again (COBIx, #3358)", open4() !== before4 && p.d.activeElement === open4() && open4().getAttribute("aria-expanded") === "true", p.d.activeElement.tagName + "#" + p.d.activeElement.id);
+  p.d.activeElement.click(); await settle();
+  check("(V) ⭐ and it keeps it when they close", !more4() && p.d.activeElement === open4() && txt(open4()) === "Show courses", p.d.activeElement.tagName + "#" + p.d.activeElement.id);
+  check("(V) each row's button has an id of its own, with no space in it", new Set(Array.from(p.d.querySelectorAll(".ccol-jobt-open")).map((e) => e.id)).size === p.d.querySelectorAll("#ccol-job-table tr[data-job-item]").length && !/\s/.test(open4().id) && !!open4().id, open4().id);
+  check("(V) ⭐ a score is the shared 0 to 100 bar in both columns, never a bare number that reads as a count (Sam, 2026-11-24)", /^CHEM ?Confidence 40 of 100$/.test(cell4("GS, Gunsmithing", 2)) && /^Same CHEM ?Confidence 40 of 100$/.test(cell4("GS, Gunsmithing", 3)), cell4("GS, Gunsmithing", 2) + " | " + cell4("GS, Gunsmithing", 3));
+  check("(V) a pick that differs from the page carries the flag, in words for a screen reader, and one that agrees does not", !!line4("GS, Gender Studies").querySelector('.ccol-jobt-diff[role="img"][aria-label="Differs from page"]') && !line4("GS, Gunsmithing").querySelector(".ccol-jobt-diff"));
+  check("(V) no note explains the table (minimal labels, Sam, 2026-12-29)", !/Scores are out of 100|The flag marks|grouped by the common subject/.test(txt(p.$("#ccol-job-table"))), txt(p.$("#ccol-job-table")).slice(-160));
+  const css4 = Array.from(p.d.querySelectorAll("style")).map((e) => e.textContent).join("\n"), rules4 = css4.match(/\.ccol-jobt[^{}]*\{[^}]*\}/g) || [];
+  check("(V) ⭐ the table's colors are tokens, so the flag reads in dark too", rules4.length > 5 && !rules4.some((r) => /#[0-9a-f]{3,8}\b/i.test(r)) && rules4.some((r) => /\.ccol-jobt-diff\{[^}]*color:var\(--red-alert\)/.test(r))
+    && ["CPL_Dashboard.html", "index.html"].every((f) => /--red-alert:\s*var\(--crimson\)/.test(fs.readFileSync(f, "utf8"))), rules4.filter((r) => /#[0-9a-f]{3,8}\b/i.test(r)).join(" "));
   }
 
   let pass = 0;

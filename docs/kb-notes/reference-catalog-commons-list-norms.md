@@ -85,6 +85,21 @@ changed". A sign-in message names where to sign in. A failed read says it is a f
 (Sam, 2026-11-01); small type, Wrap text, sort with levels, a filter box per header, resizable columns, drawers,
 Download; a band over every run, with titles alone under *Not in a group* (S542).
 
+**Narrow panes (Sam, 2027-01-01).** Sam reads most tables in the narrow pane beside a chat. A list or table fills the width of its
+container: no fixed minimum or maximum width leaves blank space beside it while columns are cut off. Text wraps inside its cell
+instead of ending in an ellipsis or running past the edge, and wrapping is on unless the reader turns *Wrap text* off. Words break
+only when a whole word cannot fit its column. The decision columns (Status, the pick, Confidence or "How sure") come right after
+the Item column, so they are never the columns that run off the edge. Every column stays resizable.
+
+**Job tables (Sam, 2027-01-01).** A job at `#commons/lists/<list>/job/<id>` that works items one at a time also shows those items
+as a table of four short columns: #, Code (with its printed title), Recommended pick (the recommended code in bold, then its short
+name), and Page pick ("Same" and the value when it matches, or a flag and the page's value when it differs). The flag is a thin
+outline warning triangle in the page's red (`--red-alert`), never an emoji character, with the accessible label "Differs from page".
+Each score is the shared 0 to 100 bar, its number in regular weight. No note under the table explains it. The evidence sits in a numbered list under the table, not in extra columns. A row for a local subject code shows a
+short summary of its courses by the common subject of the M-ID card each sits on, largest group first ("MULT 11 · DRAF 5"), and a
+*Show courses* button (`aria-expanded`, never hover) opens the courses, grouped under those subjects with each group's count. The
+table and the opened courses stay within the pane at 480px.
+
 **Above the table, tiles carry the reference's Commons row** (Sam, 2026-11-01): the headline pair, known issues,
 settled procedures, the Decision Sheet Library and the last run, drawn by **one renderer** shared with the Commons tab
 (in `commons_progress.js` or beside it), never a second reader of the status files.

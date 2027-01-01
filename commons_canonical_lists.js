@@ -195,6 +195,208 @@
     if (state.ai && state.ai.view) { state.ai.view = ""; state.ai.job = ""; }
     noteAddress();
   }
+  /* ── The job's items as a table (Sam, 2027-01-01): #, Code, Recommended pick, Page pick. The recommendation has its own
+     column, and a flag marks where it differs from the page's pick. Evidence sits in a list under the table, not in more columns.
+     A local code's row opens its courses, grouped by the common subject of the M-ID card each course sits on. Read only. */
+  var JOBT = { open: {}, files: {} };
+  var CODE_JOBS = { codes: 1, codenames: 1 };
+  function jobCodeOf(names, n) {
+    n = String(n || "").trim();
+    if (!n) return { code: "", name: "" };
+    if (names[n]) return { code: names[n].split(" ")[0], name: n };
+    var m = n.match(/^([A-Z][A-Z0-9]{1,5})\b\s*(.*)$/);
+    if (m) return { code: m[1], name: m[2] };
+    return { code: "", name: n };
+  }
+  function jobRec(st, x) {
+    var r = (x.reads || [])[0];
+    /* A local code's recommendation is the statewide call for its letters (kb/status/statewide_subject_codes.json, recommend),
+       which can differ from the subject the page shows for the code at that college. */
+    if (st.job === "codes") {
+      var call = ((x.open || [])[0] || {}).call, rc = call && call.recommend;
+      if (rc && rc.common) return { code: rc.common, name: rc.discipline || "", conf: rc.confidence == null ? null : Math.round(100 * rc.confidence), why: rc.why };
+    }
+    if (st.job === "nosubj") return x.guess ? { name: x.guess, conf: null, why: "A guess from the title's words" } : null;
+    if (!r) return x.guess ? { name: x.guess, conf: null } : null;
+    if (r.ruling === "keep") return { keep: true, name: x.now || "", conf: r.conf, why: r.why };
+    if (st.job === "confirm") return { keep: true, name: x.now || x.title || "", conf: r.conf, why: r.why, text: "Confirm" };
+    if (r.ruling === "retire") return { text: "Retire it", conf: r.conf, why: r.why };
+    var to = (r.to || []).filter(Boolean);
+    if (!to.length && r.ruling) return { text: r.ruling, conf: r.conf, why: r.why };
+    return to.length ? { name: to[0], also: to.slice(1), conf: r.conf, why: r.why, ruling: r.ruling } : null;
+  }
+  function jobPage(st, x) {
+    if (CODE_JOBS[st.job]) {
+      var seen = {}, out = [];
+      (x.open || []).forEach(function (o) {
+        var t = o.now || "";
+        if (!seen[t]) { seen[t] = { text: t, n: 0, code: (t.match(/^under (\S+)/) || [])[1] || "", conf: null }; out.push(seen[t]); }
+        seen[t].n += 1;
+        /* For the names job, o.pick is the other subject the name points to, so its score is not the page's. */
+        var c = st.job !== "codenames" && o.pick ? o.pick.conf : null;
+        if (c != null && /^under /.test(t)) seen[t].conf = seen[t].conf == null ? c : Math.min(seen[t].conf, c);
+      });
+      return out;
+    }
+    return [{ text: x.now || "", code: "", name: x.now || "", conf: null }];
+  }
+  function jobDiffers(st, x, rec, page) {
+    if (!rec) return false;
+    if (CODE_JOBS[st.job]) {
+      var rc = rec.code || jobCodeOf(st.names, rec.name).code;
+      return page.some(function (p) { return !p.code || p.code !== rc; });
+    }
+    if (rec.keep) return false;
+    if (st.job === "nosubj") return false;
+    var a = jobCodeOf(st.names, rec.name || rec.text).name || rec.text, b = x.now || "";
+    return String(a).toLowerCase() !== String(b).toLowerCase();
+  }
+  function jobSure(score, about) { return el("div", { class: "ccol-jobt-sure" }, [bar100(Math.round(score), about)]); }
+  function differsFlag() {
+    var ns = "http://www.w3.org/2000/svg";
+    var svg = document.createElementNS(ns, "svg");
+    svg.setAttribute("viewBox", "0 0 16 16"); svg.setAttribute("width", "14"); svg.setAttribute("height", "14");
+    svg.setAttribute("aria-hidden", "true"); svg.setAttribute("focusable", "false"); svg.setAttribute("class", "ccol-jobt-flag");
+    var p = document.createElementNS(ns, "path");
+    p.setAttribute("d", "M8 1.8 14.6 13.6H1.4Z M8 6v3.6 M8 11.4v.2");
+    p.setAttribute("fill", "none"); p.setAttribute("stroke", "currentColor"); p.setAttribute("stroke-width", "1.3"); p.setAttribute("stroke-linejoin", "round"); p.setAttribute("stroke-linecap", "round");
+    svg.appendChild(p);
+    return el("span", { class: "ccol-jobt-diff", role: "img", "aria-label": "Differs from page", title: "Differs from page" }, [svg]);
+  }
+  /* A local code's courses: kb/status/subject_courses/<college>.json, the course list the local-code details already read.
+     Each course there carries the M-ID card it sits on (mid); a course with no mid sits on no card yet. */
+  function jobCourseFile(slug) {
+    if (!slug) return null;
+    var C = JOBT.files[slug];
+    if (C) return C;
+    C = JOBT.files[slug] = { state: "loading" };
+    getJSON("kb/status/subject_courses/" + slug + ".json").then(function (d) { C.d = d; C.state = "in"; }, function () { C.state = "failed"; })
+      .then(function () { if (state.host) paint(); });
+    return C;
+  }
+  function jobCodeCourses(x) {
+    var out = [], waiting = false, failed = false, asked = 0;
+    (x.open || []).forEach(function (o) {
+      var C = jobCourseFile(o.slug);
+      if (!C) return;
+      asked += 1;
+      if (C.state === "loading") { waiting = true; return; }
+      if (C.state === "failed") { failed = true; return; }
+      var at = {};
+      (C.d.columns || []).forEach(function (k, i) { at[k] = i; });
+      ((C.d.codes || {})[o.code] || []).forEach(function (c) {
+        var mid = String(c[at.mid] || "").trim();
+        out.push({ n: String(o.code || "") + " " + String(c[at.number] == null ? "" : c[at.number]).trim(), t: c[at.title] || "", mid: mid,
+          group: mid ? mid.split(/\s+/)[0].toUpperCase() : "No card yet", college: o.college });
+      });
+    });
+    if (!asked) return [];
+    if (waiting) return null;
+    if (failed && !out.length) return "failed";
+    return out;
+  }
+  function jobCourseGroups(list) {
+    var by = {};
+    (Array.isArray(list) ? list : []).forEach(function (c) { var g = c.group || "No card yet"; (by[g] = by[g] || []).push(c); });
+    return Object.keys(by).map(function (g) { return { g: g, list: by[g].sort(function (a, b) { return a.n.localeCompare(b.n, "en", { numeric: true }); }) }; })
+      .sort(function (a, b) { return b.list.length - a.list.length || (a.g < b.g ? -1 : 1); });
+  }
+  function jobTableNode() {
+    var id = state.job, st = state.round;
+    if (!id || !roundOf(id)) return null;
+    if (!st || st.job !== id || st.loading) return el("p", { class: "ccol-src", text: "Reading the job's items…" });
+    var items = st.found ? st.items : st.items.slice(st.from, st.end);
+    if (!items.length) return el("p", { class: "ccol-src", id: "ccol-job-table", text: "No item of this job is waiting." });
+    var codeJob = !!CODE_JOBS[id];
+    var box = el("section", { class: "ccol-jobt", id: "ccol-job-table", "aria-label": "The job's items" });
+    var it = jobHere(id);
+    box.appendChild(el("h4", { class: "ccol-jobt-h", text: (it && it.name ? it.name : "This job") + ": " + fmt(items.length) + (items.length === 1 ? " item" : " items") }));
+    var wrap = el("div", { class: "ccol-jobt-wrap", tabindex: "0", role: "region", "aria-label": "The job's items table" });
+    var table = el("table", { class: "ccol-table ccol-wrap ccol-jobt-table" });
+    var cols = [["num", "4%"], ["code", "30%"], ["rec", "36%"], ["page", "30%"]];
+    var colg = el("colgroup");
+    cols.forEach(function (c) { colg.appendChild(el("col", state.widths["job" + c[0]] ? { style: "width:" + state.widths["job" + c[0]] + "px" } : { style: "width:" + c[1] })); });
+    table.appendChild(colg);
+    var hr = el("tr");
+    [["num", "#"], ["code", "Code"], ["rec", "Recommended pick"], ["page", "Page pick"]].forEach(function (c) {
+      var cell = el("th", { scope: "col", class: c[0] === "code" ? "ccol-item" : "" });
+      var w = el("div", { style: "position:relative;padding-right:12px" }, [el("span", { text: c[1] })]);
+      w.appendChild(grip("job" + c[0], c[1]));
+      cell.appendChild(w);
+      hr.appendChild(cell);
+    });
+    table.appendChild(el("thead", {}, [hr]));
+    var tb = el("tbody"), evidence = [];
+    items.forEach(function (x, i) {
+      var rec = jobRec(st, x), page = jobPage(st, x), differs = jobDiffers(st, x, rec, page);
+      var tr = el("tr", { "data-job-item": x.key });
+      tr.appendChild(el("td", { class: "ccol-jobt-n", text: String(i + 1) }));
+      var codeTd = el("td", { class: "ccol-left" });
+      if (codeJob) {
+        codeTd.appendChild(el("span", { class: "ccol-jobt-code", text: x.code || x.key }));
+        if (x.name) codeTd.appendChild(document.createTextNode(" " + x.name));
+        var courses = jobCodeCourses(x), groups = Array.isArray(courses) ? jobCourseGroups(courses) : null;
+        if (groups && groups.length) codeTd.appendChild(el("span", { class: "ccol-code ccol-under ccol-jobt-groups", text: groups.map(function (g) { return g.g + " " + g.list.length; }).join(" · ") }));
+        (x.open || []).forEach(function (o) { codeTd.appendChild(el("span", { class: "ccol-code ccol-under", text: o.college + (x.open.length > 1 || !groups ? ", " + fmt(o.n) + (o.n === 1 ? " course" : " courses") : "") })); });
+        var openKey = id + "|" + x.key, isOpen = !!JOBT.open[openKey];
+        var b = el("button", { type: "button", class: "ccol-word ccol-jobt-open", id: "ccol-jobt-open-" + encodeURIComponent(openKey), "aria-expanded": isOpen ? "true" : "false", text: isOpen ? "Hide courses" : "Show courses" });   /* paint() gives the focus back by id */
+        b.addEventListener("click", function () { JOBT.open[openKey] = !isOpen; paint(); });
+        codeTd.appendChild(el("div", {}, [b]));
+      } else {
+        codeTd.appendChild(el("span", { class: "ccol-jobt-code", text: x.key }));
+        if (x.title && x.title !== x.key) codeTd.appendChild(el("span", { class: "ccol-code ccol-under", text: x.title }));
+      }
+      tr.appendChild(codeTd);
+      var recTd = el("td", { class: "ccol-left" });
+      if (!rec) recTd.textContent = "No recommendation";
+      else if (rec.keep) { recTd.appendChild(document.createTextNode((rec.text || "Keep") + " ")); recTd.appendChild(el("strong", { class: "ccol-jobt-rec", text: jobCodeOf(st.names, rec.name).code || rec.name })); }
+      else if (rec.text && !rec.name) recTd.appendChild(el("strong", { class: "ccol-jobt-rec", text: rec.text }));
+      else {
+        var rc = rec.code ? { code: rec.code, name: rec.name } : jobCodeOf(st.names, rec.name);
+        recTd.appendChild(el("strong", { class: "ccol-jobt-rec", text: rc.code || rc.name }));
+        if (rc.code && rc.name) recTd.appendChild(document.createTextNode(" " + rc.name));
+        if (rec.also && rec.also.length) recTd.appendChild(el("span", { class: "ccol-code ccol-under", text: "Also: " + rec.also.join(", ") }));
+      }
+      if (rec && rec.conf != null) recTd.appendChild(jobSure(rec.conf, "Recommended pick"));
+      tr.appendChild(recTd);
+      var pageTd = el("td", { class: "ccol-left" });
+      page.forEach(function (p, k) {
+        var t = codeJob ? p.code || p.text || "no common subject yet" : p.text || "None yet";
+        var same = !k && !differs && rec && (codeJob ? p.code : p.text);
+        pageTd.appendChild(el("div", {}, [differs && !k ? differsFlag() : null, (same ? "Same " : "") + t]));
+        if (p.conf != null) pageTd.appendChild(jobSure(p.conf, "Page pick"));
+      });
+      if (!page.length) pageTd.appendChild(document.createTextNode("None yet"));
+      tr.appendChild(pageTd);
+      tb.appendChild(tr);
+      if (codeJob && JOBT.open[id + "|" + x.key]) {
+        var dr = el("tr", { class: "ccol-jobt-detail" }), dd = el("td", { colspan: "4" });
+        var courses2 = jobCodeCourses(x);
+        if (courses2 == null) dd.appendChild(el("p", { class: "ccol-src", text: "Reading the courses…" }));
+        else if (courses2 === "failed") dd.appendChild(el("p", { class: "ccol-err", text: "The courses could not be read." }));
+        else if (!courses2.length) dd.appendChild(el("p", { class: "ccol-src", text: "No course list is on file for this code." }));
+        else jobCourseGroups(courses2).forEach(function (g) {
+          dd.appendChild(el("p", { class: "ccol-jobt-gh", text: (g.g === "No card yet" ? "No card yet" : g.g) + " (" + g.list.length + ")" }));
+          dd.appendChild(el("ul", { class: "ccol-jobt-cl" }, g.list.map(function (c) { return el("li", { text: c.n + " " + c.t + (x.open.length > 1 ? " (" + c.college + ")" : "") }); })));
+        });
+        dr.appendChild(dd);
+        tb.appendChild(dr);
+      }
+      var why = rec && rec.why;
+      if (why || (codeJob && x.also && x.also.length)) evidence.push({ n: i + 1, key: x.key, why: why, also: codeJob ? x.also : null });
+    });
+    table.appendChild(tb);
+    wrap.appendChild(table);
+    box.appendChild(wrap);
+    if (evidence.length) {
+      box.appendChild(el("p", { class: "ccol-jobt-eh", text: "Evidence" }));
+      box.appendChild(el("ol", { class: "ccol-jobt-ev" }, evidence.map(function (e) {
+        return el("li", { value: String(e.n) }, [el("span", { text: e.key + ": " + (e.why || "") + (e.also && e.also.length ? (e.why ? ". " : "") + "Other names for this code: " + e.also.slice(0, 3).map(function (t) { return t[0]; }).join(", ") : "") })]);
+      })));
+    }
+    return box;
+  }
+
   /* Over a list a job filters: which job, how many rows, and the way back to the whole list. */
   function jobLine(rows) {
     var it = state.job && jobHere(state.job), r = jobShows();
@@ -443,7 +645,7 @@
     job: "",       /* the Priority List job this list is filtered to: #commons/lists/<list>/job/<id> */
     jobRead: {},   /* job -> its items, read from the files commons_jobs.js names */
     round: null,   /* the job round in hand: its items, where it stands, and what this visit saved */
-    wrap: false,
+    wrap: true,   /* Narrow panes: text wraps instead of ending in an ellipsis (Sam, 2027-01-01). Wrap text still turns it off. */
     sortCol: null,
     sortDir: 1,
     college: "all",
@@ -2755,7 +2957,17 @@
       /* A heading takes a second line rather than lose its end: Common subject, Courses held. */
       ".ccol-table th{white-space:normal;overflow:hidden;line-height:1.25;}.ccol-table th:not(.ccol-item){padding-left:4px;padding-right:4px;}",
       "@media(max-width:1100px){.ccol-table th:not(.ccol-item){padding-left:2px;padding-right:2px;}.ccol-table th .ccol-word{font-size:12px;padding:0;}}",
-      ".ccol-wrap td{white-space:normal;overflow-wrap:anywhere;vertical-align:top;}",
+      ".ccol-wrap td{white-space:normal;overflow-wrap:break-word;vertical-align:top;}",
+      ".ccol-jobt{margin:8px 0 12px;min-width:0;max-width:100%;}.ccol-jobt-h{margin:0 0 6px;font-size:15px;color:var(--cmn-heading);}.ccol-jobt-wrap{max-width:100%;overflow-x:auto;min-width:0;}",
+      ".ccol-jobt-table{width:100%;table-layout:fixed;}.ccol-jobt-table td,.ccol-jobt-table th{overflow-wrap:break-word;vertical-align:top;}.ccol-jobt-n{font-weight:400;}.ccol-jobt-code{font-weight:400;}.ccol-jobt-rec{font-weight:700;}",
+      ".ccol-jobt-diff{display:inline-flex;align-items:center;color:var(--red-alert);vertical-align:-2px;margin-right:2px;}.ccol-jobt-flag{display:block;}.ccol-jobt-open{margin-top:2px;}",
+      ".ccol-jobt-detail td{background:var(--cmn-surface);padding:6px 10px 8px 18px;}.ccol-jobt-gh{margin:6px 0 2px;font-weight:600;}.ccol-jobt-cl{margin:0 0 4px;padding-left:18px;}.ccol-jobt-cl li{overflow-wrap:break-word;}",
+      ".ccol-jobt-eh{margin:8px 0 2px;font-weight:600;font-size:13px;}.ccol-jobt-ev{margin:0 0 4px;padding-left:22px;font-size:12px;}.ccol-jobt-ev li{overflow-wrap:anywhere;}",
+      /* Narrow panes (Sam, 2027-01-01): the table fills its box, cells wrap instead of clipping, and nothing pushes the table past its box. */
+      ".ccol-scroller{max-width:100%;min-width:0;}.ccol-table{max-width:100%;}.ccol-table td,.ccol-table th{overflow-wrap:break-word;min-width:0;}",
+      ".ccol-wrap td .ccol-item-btn,.ccol-wrap td .ccol-code,.ccol-wrap td a{white-space:normal;overflow-wrap:break-word;max-width:100%;}",
+      ".ccol-wrap .ccol-under{overflow:visible;text-overflow:clip;white-space:normal;}",
+      ".ccol-sumwrap{overflow-x:auto;max-width:100%;min-width:0;}.ccol-sum{min-width:0;}.ccol-sum th,.ccol-sum td{white-space:normal;overflow-wrap:break-word;}",
       ".ccol-item-btn{font:inherit;background:none;border:none;padding:0;margin:0;color:var(--cmn-link);text-decoration:underline;text-underline-offset:2px;cursor:pointer;text-align:left;min-height:24px;min-width:24px;}",
       ".ccol-code{color:var(--cmn-muted);margin-left:6px;}.ccol-under{display:block;margin-left:0;overflow:hidden;text-overflow:ellipsis;}",
       ".ccol-center{text-align:center;}",
@@ -2805,7 +3017,7 @@
       ".ccol-assist.ccol-second{background:none;color:var(--seal-blue-text);font-weight:600;padding:7px 16px;}",
       ".ccol .ccol-assist:focus-visible{outline:3px solid var(--seal-blue-text);outline-offset:3px;}",
       ".ccol-sumwrap{overflow-x:auto;max-width:100%;}",
-      ".ccol-sum{width:100%;min-width:480px;table-layout:fixed;overflow-wrap:anywhere;border-collapse:collapse;font-size:13px;margin-top:8px;}",
+      ".ccol-sum{width:100%;min-width:0;table-layout:fixed;overflow-wrap:anywhere;border-collapse:collapse;font-size:13px;margin-top:8px;}",
       ".ccol-sum th,.ccol-sum td{border-bottom:1px solid var(--cmn-line);padding:6px 8px;text-align:left;vertical-align:top;}",
       ".ccol-sum th{font-weight:700;}",
       ".ccol-err{color:var(--cmn-ask-fg);background:var(--cmn-ask-bg);padding:8px 10px;border-radius:6px;}",
@@ -2879,6 +3091,9 @@
       ".ccol-keys{padding:10px 0 0;}.ccol-kn{font-size:13px;line-height:18px;}.ccol-kn:has(.ccol-kn-n,.ccol-kn-p){grid-template-columns:52px minmax(0,1fr);}",
       ".ccol-panel-top h3{font-size:24px;}",
       ".ccol-scroller{border:0;border-radius:0;}.ccol-table{font-size:13px;}.ccol-table td{padding:5px 12px;}.ccol-table th{background:var(--cmn-surface);border-bottom:2px solid var(--seal-blue-text);padding:8px 12px;}",
+      "@container (max-width:640px){.ccol-table td,.ccol-table th,.ccol-table th:not(.ccol-item){padding-left:4px;padding-right:4px;}}",
+      /* Narrow panes: the confidence bar gives up track width so its number stays inside the cell (Sam, 2027-01-01). */
+      ".ccol-table .cmn-cbar{max-width:100%;min-width:0;}.ccol-table .cmn-cbar-track{flex:0 1 64px;width:64px;min-width:14px;box-sizing:border-box;}.ccol-table .cmn-cbar-n{flex:none;}",
       ".ccol-side-h{background:none;font-size:18px;padding:12px 16px 8px;border:0;}",
       "@media (max-width:900px){.ccol{padding:0 14px 24px;}.ccol-head{margin:0 -14px;padding:22px 16px 86px;}.ccol .ccol-head h2{font-size:32px;}.ccol-phase{padding-bottom:10px;}.ccol-tabs{margin:12px -8px 24px;gap:6px 4px;}.ccol-lc{padding:10px 8px 12px;}}",
       "@media (prefers-reduced-motion:reduce){.ccol-open::before{transition:none;}}",
@@ -4694,6 +4909,7 @@
     assistBtn.addEventListener("click", function () { openAssist(cardOf(tab)); });
     if (!pastOnly(tab)) tools.appendChild(assistBtn);
     if (state.job) panel.appendChild(jobLine(rowsAll));
+    if (state.job) { var jt = jobTableNode(); if (jt) panel.appendChild(jt); }
     panel.appendChild(tools);
     if (qrow && qrow !== tools) panel.appendChild(qrow);
     Object.keys(kinds || {}).forEach(function (k) { if (kinds[k].querySelector("button")) panel.appendChild(kinds[k]); });
@@ -4774,6 +4990,7 @@
     /* The mappers list has four columns: its shares used to add up to 110%, which left its Status none. */
     var itemDefault = tab === "ppm" ? "34%" : tab === "exhibits" ? (showSubject ? "37%" : "40%") : OUTCOME[tab] ? (meta.uses ? "84%" : "80%") : meta.readOnly ? "39%" : showProposed ? (SUBJECT_COL[tab] ? "38%" : "44%") : (showSubject ? "60%" : "75%");
     colg.appendChild(el("col", state.widths.item || !(state.widths.status || state.widths.sure) ? { style: "width:" + px(state.widths.item || itemDefault) } : {}));
+    if (showStatus) colg.appendChild(el("col", { style: "width:" + px(state.widths.status || "20%") }));
     if (showSubject) colg.appendChild(el("col", { style: "width:" + px(state.widths.subject || (tab === "exhibits" ? "23%" : OUTCOME[tab] ? "20%" : "18%")) }));
     var showUses = !!meta.uses && !perRow(tab);
     if (showUses) colg.appendChild(el("col", { style: "width:" + px(state.widths.n || "16%") }));
@@ -4783,15 +5000,15 @@
       colg.appendChild(el("col", state.widths.owner ? { style: "width:" + px(state.widths.owner) } : {}));
     }
     if (tab === "offerings") {
+      colg.appendChild(el("col", { style: "width:" + px(state.widths.sure || "14%") }));
       colg.appendChild(el("col", { style: "width:" + px(state.widths.taught || "19%") }));
-      colg.appendChild(el("col", { style: "width:" + px(state.widths.credential || "23%") }));
-      colg.appendChild(el("col", state.widths.sure ? { style: "width:" + px(state.widths.sure) } : {}));
+      colg.appendChild(el("col", state.widths.credential ? { style: "width:" + px(state.widths.credential) } : {}));
     }
-    if (tab === "local_codes") [["stands", "27%"], ["sure", "21%"], ["n", "14%"]].forEach(function (w) { colg.appendChild(el("col", { style: "width:" + px(state.widths[w[0]] || w[1]) })); });
+    if (tab === "local_codes") [["sure", "16%"], ["stands", "27%"]].forEach(function (w) { colg.appendChild(el("col", { style: "width:" + px(state.widths[w[0]] || w[1]) })); });
+    if (tab === "local_codes") colg.appendChild(el("col", state.widths.n ? { style: "width:" + px(state.widths.n) } : {}));
     if (tab === "noncredit_titles") [["stands", "42%"], ["at", "17%"]].forEach(function (w) { colg.appendChild(el("col", { style: "width:" + px(state.widths[w[0]] || w[1]) })); });
     if (tab === "held_codes") ["held", "at"].forEach(function (k) { colg.appendChild(el("col", { style: "width:" + px(state.widths[k] || "18%") })); });
-    if (showProposed) colg.appendChild(el("col", showStatus ? { style: "width:" + px(state.widths.proposed || (tab === "ppm" ? "24%" : tab === "exhibits" ? (showSubject ? "26%" : "40%") : SUBJECT_COL[tab] ? "30%" : "40%")) } : {}));
-    if (showStatus) colg.appendChild(el("col", state.widths.status ? { style: "width:" + px(state.widths.status) } : {}));
+    if (showProposed) colg.appendChild(el("col", state.widths.proposed ? { style: "width:" + px(state.widths.proposed) } : {}));
     table.appendChild(colg);
     var thead = el("thead");
     var hr = el("tr");
@@ -4804,6 +5021,7 @@
       return cell;
     }
     hr.appendChild(th("ccol-item", "item", "Item"));
+    if (showStatus) hr.appendChild(th("", "status", "Status"));
     if (showSubject) hr.appendChild(th("", "subject", FILTERS[tab] ? "Subject" : "Common subject"));
     if (tab === "ppm") {
       var ep = el("th", { scope: "col", text: "" });
@@ -4815,16 +5033,15 @@
       hr.appendChild(th("", "owner", "Owner"));
     }
     if (tab === "offerings") {
+      hr.appendChild(th("", "sure", "Confidence"));
       hr.appendChild(th("", "taught", "Taught by"));
       hr.appendChild(th("", "credential", "Credential"));
-      hr.appendChild(th("", "sure", "Confidence"));
     }
-    if (tab === "local_codes") { hr.appendChild(th("", "stands", "Common subject")); hr.appendChild(th("", "sure", "Confidence")); hr.appendChild(th("", "n", "Courses")); }
+    if (tab === "local_codes") { hr.appendChild(th("", "sure", "Confidence")); hr.appendChild(th("", "stands", "Common subject")); hr.appendChild(th("", "n", "Courses")); }
     if (tab === "noncredit_titles") { hr.appendChild(th("", "stands", "Common subject")); hr.appendChild(th("", "at", "Programs")); }
     if (tab === "held_codes") { hr.appendChild(th("", "held", "Courses held")); hr.appendChild(th("", "at", "Colleges")); }
     if (showUses) hr.appendChild(th("", "n", meta.uses));
     if (showProposed) hr.appendChild(th("", "proposed", pastOnly(tab) ? "Name in use today" : "Proposed title"));
-    if (showStatus) hr.appendChild(th("", "status", "Status"));
     thead.appendChild(hr);
     table.appendChild(thead);
     var tb = el("tbody");
@@ -4844,19 +5061,20 @@
       if (FILTERS[tab] && (r.college || r.code)) td.appendChild(el("span", { class: "ccol-code", text: [r.college, r.code].filter(Boolean).join(" · ") }));
       if (tab === "offerings") td.appendChild(el("span", { class: "ccol-code", text: [r.school, r.county ? r.county + " County" : ""].filter(Boolean).join(" · ") }));
       tr.appendChild(td);
+      if (showStatus) tr.appendChild(el("td", { class: "ccol-center", text: rowStatus(tab, r) }));
       if (tab === "connections") {
         tr.appendChild(el("td", { class: "ccol-left", text: r.stands }));
         tr.appendChild(el("td", { class: "ccol-left", text: r.owner }));
       }
       if (tab === "offerings") {
+        tr.appendChild(el("td", { class: "ccol-center" }, [r.sure == null ? "—" : bar100(r.sure, r.credential)]));
         tr.appendChild(el("td", { class: "ccol-left", text: r.taughtBy }));
         tr.appendChild(el("td", { class: "ccol-left", text: r.credential || "None yet" }));
-        tr.appendChild(el("td", { class: "ccol-center" }, [r.sure == null ? "—" : bar100(r.sure, r.credential)]));
       }
       if (tab === "local_codes") {
         td.appendChild(el("span", { class: "ccol-code ccol-under", text: r.college }));
-        tr.appendChild(el("td", { class: "ccol-left" }, [r.stands, r.open && r.common ? el("span", { class: "ccol-code ccol-under", text: "Not curated" }) : null]));
         tr.appendChild(el("td", { class: "ccol-center" }, [r.sure == null ? "—" : bar100(r.sure, r.stands)]));
+        tr.appendChild(el("td", { class: "ccol-left" }, [r.stands, r.open && r.common ? el("span", { class: "ccol-code ccol-under", text: "Not curated" }) : null]));
         tr.appendChild(el("td", { class: "ccol-center", text: fmt(r.n) }));
       }
       if (tab === "noncredit_titles") { tr.appendChild(el("td", { class: "ccol-left", text: r.stands })); tr.appendChild(el("td", { class: "ccol-center", text: fmt(r.at) })); }
@@ -4874,7 +5092,6 @@
       }
       if (showUses) tr.appendChild(el("td", { class: "ccol-center" }, [countBtn(r)]));
       if (showProposed) tr.appendChild(el("td", { class: "ccol-left", text: rowProposed(tab, r) || "—" }));
-      if (showStatus) tr.appendChild(el("td", { class: "ccol-center", text: rowStatus(tab, r) }));
       return tr;
     }
     shown.forEach(function (r) { tb.appendChild(rowTr(r)); });
