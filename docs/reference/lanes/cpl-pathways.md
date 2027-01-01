@@ -25,7 +25,7 @@ Catalog as a Library page, the [library lane](library.md)'s; the records behind 
 
 ## Status
 
-As of December 31, 2026, 11:40 AM PT. A line is live on `main` unless it says otherwise; a pull request without a link is merged.
+As of December 31, 2026, 4:00 PM PT. A line is live on `main` unless it says otherwise; a pull request without a link is merged.
 
 **What the page is (Sam, December 28):** *"cpl pathways are really all CCC pathways and any with cpl opportunities available or
 adoptable embedded on the course cards. should be an opportunity for everyone to see what's already approved and what could be
@@ -37,9 +37,14 @@ adopted or requested."* `r-cpl-pathways-are-all-ccc-pathways-approved-adoptable-
   (`BARE` and `COBI_FRONT.begun()` in `cobi_front.js`; `cpl_pathways_frame.js`; guard `tests/cobi_front.test.js` *B2*).
 - **Student, College or Partner comes first** (#5978). A visit that reaches the front page chooses one; a shared link to a program or
   college never waits on it, and the choice lives in memory only. The header then holds one row: the question or search box, the college,
-  *Ask Sierra* and *Search*. *Featured programs showing all stages, from high school to Bachelor's and Career* follows. A student and a
-  partner see no catalog checks; a program or course page tells them its confidence in one line and sends them to the college's catalog
-  and a counselor.
+  *Ask Sierra* and *Search*. A student and a partner see no catalog checks; a program or course page tells them its confidence in one line
+  and sends them to the college's catalog and a counselor.
+- ***Featured programs showing all stages, from high school to Bachelor's and Career*** follows (#6034, looked at live): four complete
+  pathways, one card for each college and degree, each of the six stages a link to the page that shows it. Emergency Management (Moreno
+  Valley), Field Ironworkers (Cerritos), Automotive Technology and Hospitality Management (Santa Ana; the last to a bachelor's by
+  transfer). The row reads `kb/reference/cpl_pathways_families.json`, from `kb/_build_cpl_pathways_candidates.py`: 27 of 424 pathways, in
+  these four families, hold every stage, and 36 lack one. A class counts at the college that gives CPL for it, an adult school comes from the class list the
+  Adult Ed page publishes, and the course is in the pathway's own field.
 - ***Resource Links*, *What is CPL?* first,** stands in COBI's header and in this one (#5981, #5986), from `resource_links.js`. The window
   shows the Fact Sheet's own section and follows a dark device (#5989).
 - **The pages say *CPL* where *credit* was vague** (#6000): a credential *earns CPL*, a college *gives CPL*, a course *has CPL*, and the
@@ -51,15 +56,11 @@ adopted or requested."* `r-cpl-pathways-are-all-ccc-pathways-approved-adoptable-
 - **Going back to the general view is a fresh start** (#5994): by any road, no college, school,
   program, word or filter stays; *View as* does, and a link still opens its own page (`tests/cpl_pathways_fresh_start.test.js`).
   `r-cpl-pathways-fresh-start-and-page-note-sam-2026-12-31`
-- **A license said by name opens its own page** (#5998, looked at live): *i have a dental assisting license* opens *Dental assistant (RDA)*, where only a
-  college's course carries those words; two licenses that fit alike open the search (`cardFor()`, `tests/cpl_pathways_license.test.js`).
 - **A partner's own path** (#5982, #5990; looked at live): Cal-JAC's, from its EMT Academy to Moreno Valley's bachelor's, with each
   certificate's training outline, its statewide recommendation where one is on file, and whom a college asks. Its facts stand in
   `cpl_pathways_partner_facts.js`, never in the code (`r-cal-jac-facts-outlines-contact-sam-2026-12-31`). Two gaps it shows: the Firefighter
   Journeyperson Certificate has no statewide recommendation, and is a ready candidate now that its outline is public; Moreno Valley gives
   CPL for none of the five.
-- **On a phone, the shared table names each value** (#6001): a row stacks, with each column's name above its value, on the credential,
-  adult school and partner pages.
 - **A page for each credential** (#5895): the route across the top (Class, Certification, Credit, Program, Degree, Work), then the
   colleges that give credit, the programs it counts in, the classes toward it, the regions and the skills. Its doors: *Colleges and
   classes* on a program's certification, *Degree route* on the Adult Ed page and in the Credential Catalog (settled credentials only),
@@ -161,12 +162,10 @@ Sam, December 30, about 1:15 PM PT: *"pick the best features from each view and 
 
 ## Next
 
-1. **The good features on the Catalog, then on the Adult Ed and noncredit page** (Sam, December 31). The Catalog's part is the
-   [library lane](library.md)'s; the other views' open figures are live (#5984, `cpl-figs`). The Adult Ed page is in work
-   (`claude/adult-ed-harmony-s881`), and its source in the vault changes with it.
-   **More complete pathways to feature** (Sam): COBIx extends `kb/_build_cpl_pathways_candidates.py` (the adult
-   school stage from the class list, each stage in the pathway's own field, a family for each); then the featured row reads the complete
-   families, Moreno Valley, Santa Ana, Cerritos and West Los Angeles first.
+1. **More complete pathways to feature** (Sam, December 31): West Los Angeles (Avionics), De Anza, Rio Hondo and Fullerton each lack only
+   a high school class on file, and the Priority List counts the 397 left from the same file. No workflow rebuilds the two lists: run the
+   builder when the class list changes. **The good features are live on the Catalog and on the Adult Ed page** (#6006, #6037): the
+   [library lane](library.md)'s and the [NC / Learning Partners lane](nc-learning-partners.md)'s.
 2. **The employer view:** [a picture](https://claude.ai/artifact/Uva8LmYCKVF9vNstCoBgxf) of one job in one region is with Sam, and nothing
    is built until he reacts. It needs a link from each program and credential to its jobs, names a region's workforce board as a place,
    never as a partner (`sam-hold-lwda-frame-the-video-build-the-sierra-surface-field`), and leaves pay out.
@@ -201,8 +200,9 @@ from the Centers of Excellence show beyond the ironworkers'? Its reuse terms are
 - **The Adult Ed page's 68 groups** carry names of their own (*EMT certification*). `join` in `cpl_pathways_taught.js` ties each to the
   Catalog's titles, and `opensAt` turns a group's name in an address into its page: one credential, a list, or no link for the 3 that
   name no certification (`tests/cpl_pathways_taught_join.test.js`).
-- **Skills are filed by issuer and name.** 138 of the 2,577 match on both, so a name held once under another issuer answers too: the EMT
-  skills, from the national registry's exam, sit under an adult school's course.
+- **Skills are filed by issuer and name,** under one key for every page and builder (`credential_key.js`, `kb/credential_key.py`; #6036).
+  138 of the settled credentials match on both, so a name held once under another issuer answers too: the EMT skills, from the national
+  registry's exam, sit under an adult school's course.
 - **A course code is met by its letters and digits** (`anySpelling`): the Catalog writes `FIT 1`, Moreno Valley's records `FIT-1`.
 - **How many of a certificate's courses count:** `kb/_program_course_count.py`; the pathways are built by
   `kb/_build_program_ladders.py`, and a true neighbor its rule drops comes back by hand (`CURATED`). **What needs a graduate degree first**

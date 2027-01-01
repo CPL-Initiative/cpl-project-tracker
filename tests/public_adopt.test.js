@@ -134,6 +134,7 @@ function load(query, opts) {
     w.IntersectionObserver.prototype.observe = function (el) { this.el = el; };
     w.IntersectionObserver.prototype.disconnect = function () { this.gone = true; };
   }
+  w.eval(fs.readFileSync("cpl_api.js", "utf8"));
   w.eval(fs.readFileSync("credential_key.js", "utf8"));
   if (opts.matches) ["exhibit_draft.js", "review.js"].forEach((x) => w.eval(fs.readFileSync("library/adopt/" + x, "utf8")));
   w.eval(JS);
@@ -318,9 +319,9 @@ function pick(d, id, key, on) {
   askForm.dispatchEvent(new d.defaultView.Event("submit", { bubbles: true, cancelable: true }));
   await tick(40);
   const posted = one.posts[0];
-  check("Ask posts once to the one INSERT-only function, with the anon key, the credential, the college, the email and the source",
+  check("Ask posts once to the one INSERT-only function, with the public key and no Authorization, the credential, the college, the email and the source",
     one.posts.length === 1 && posted.body.p_credential === askForm.getAttribute("data-cred") && posted.body.p_college === "Alpha College"
-    && posted.body.p_email === "someone@example.edu" && posted.body.p_source === "catalog" && posted.headers.apikey && /^eyJ/.test(posted.headers.apikey));
+    && posted.body.p_email === "someone@example.edu" && posted.body.p_source === "catalog" && posted.headers.apikey === require("../cpl_api.js").key && !posted.headers.Authorization);
   check("the reply is the count, said in the panel and in its heading", d.getElementById("pn-ask-msg").textContent === "Request sent. 3 asked so far."
     && d.getElementById("pn-req").textContent === "Request review 3 asked" && askForm.hidden);
   check("the page remembers nothing of the ask", one.writes.every((k) => k === "cpl_theme" || k === "cpl_catalog_panel_w"));

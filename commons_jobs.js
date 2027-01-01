@@ -1147,29 +1147,31 @@
   }
   function askSaid(a) { return [a && a.access ? "access requested " + askDay(a.access) : "", a && a.export ? "export requested " + askDay(a.export) : ""].filter(Boolean).join(", "); }
   function asksOf(groups) { var by = {}; (groups || []).forEach(function (g) { (g.asks || []).forEach(function (a) { by[a.name] = a; }); }); return by; }
-  /* Colleges in lines, the ones with the same requests together, the oldest request first and the ones with none last. */
-  function askLines(names, asks) {
+  /* Colleges in lines, the ones with the same requests together, the oldest request first and the ones with none last; each with its own
+     count where the share carries one. */
+  function askLines(names, asks, each) {
     var by = {}, L = [];
     (names || []).forEach(function (n) {
       var a = asks[n], said = askSaid(a);
       if (!by[said]) L.push(by[said] = { said: said, at: [a && a.access, a && a.export].filter(Boolean).sort()[0] || "9999", names: [] });
-      by[said].names.push(n);
+      by[said].names.push(n + (each && each[n] != null ? " (" + Number(each[n]).toLocaleString("en-US") + ")" : ""));
     });
     return L.sort(function (a, b) { return a.at < b.at ? -1 : a.at > b.at ? 1 : 0; }).map(function (x) { return x.names.join(", ") + (x.said ? ": " + x.said : ""); });
   }
   /* The shares of a job that more than one party holds, or that has a request on record: { who, words, lines }, the most courses first. */
   function shares(it) {
-    var P = (it && it.parts || []).slice(), asks = asksOf(it && it.parked), u = PARK_UNIT[it && it.id] || ["item", "items"];
+    var P = (it && it.parts || []).slice(), asks = asksOf((it && it.parked || []).concat(P)), u = PARK_UNIT[it && it.id] || ["item", "items"];
     if (P.length < 2 && !Object.keys(asks).length) return [];
     return P.sort(function (a, b) { return (b.courses || 0) - (a.courses || 0); }).map(function (p) {
       var n = count(p.n, u[0], u[1]);
-      return { who: p.who, words: WAITS[p.who] + ": " + (p.courses == null ? n : count(p.courses, "course", "courses") + (u[0] === "college" ? " at " : ", ") + n), lines: askLines(p.names, asks) };
+      return { who: p.who, words: WAITS[p.who] + ": " + (p.courses == null ? n : count(p.courses, "course", "courses") + (u[0] === "college" ? " at " : ", ") + n), lines: askLines(p.names, asks, p.each) };
     });
   }
 
   /* A settled or parked group in words: what holds it, how many, why, and which ones (kb/status/priority_items.json parked). */
   var PARK_STATUS = { settled: "Done", cobi: "Queued on COBI", ruled: "Covered by your ruling", outside: WAITS.college };
   var PARK_UNIT = { cor: ["college", "colleges"], stuck: ["college", "colleges"], topfix: ["college", "colleges"], signin: ["college", "colleges"],
+    objectives: ["college", "colleges"], slos: ["college", "colleges"],
     catalogs: ["college", "colleges"], hunts: ["source", "sources"], programs: ["program", "programs"], nosubj: ["credential", "credentials"],
     skills: ["credential", "credentials"], held: ["course", "courses"], hunt: ["course", "courses"], titles: ["title", "titles"], exhibit: ["title", "titles"], misfile: ["course", "courses"] };
   function parked(id, g) {

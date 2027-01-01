@@ -210,7 +210,7 @@ function mount(opt) {
   check("(C) and saves them as a confirm of many", last(p).body.map((r) => r.course_id + "=" + r.field).join() === "BIOL M1002=discipline_bulk_confirm,BIOL M1004=discipline_bulk_confirm", JSON.stringify(last(p).body));
   await p.press(p.key("u") || p.btn("Undo"));
   let u1 = last(p);
-  check("(C) ⭐ Undo takes those rows back by the time they were saved, and the subject waits again", u1.m === "DELETE" && /field=eq\.discipline_bulk_confirm/.test(u1.u) && /reviewed_at=eq\.2026/.test(u1.u) && /reviewer_email=eq\.reviewer@example\.org/.test(u1.u) && p.live.length === 1 && p.item() === "BIOL Biology", u1.u + " " + p.live.length);
+  check("(C) ⭐ Undo takes those rows back by the time they were saved, and the subject waits again", u1.m === "DELETE" && /field=eq\.discipline_bulk_confirm/.test(u1.u) && /reviewed_at=eq\.20\d\d-/.test(u1.u) && /reviewer_email=eq\.reviewer@example\.org/.test(u1.u) && p.live.length === 1 && p.item() === "BIOL Biology", u1.u + " " + p.live.length);
   await p.press(p.key("a")); p.live.filter((r) => r.course_id === "BIOL M1002")[0].reviewed_at = "2026-12-25T19:00:00Z"; await p.press(p.key("u") || p.btn("Undo"));
   check("(C) ⭐ a course saved again since then keeps its newer save", /^Undone for 1 of 2\. The others changed since, so they stay\.$/.test(p.said()) && p.live.some((r) => r.course_id === "BIOL M1002"), p.said());
 

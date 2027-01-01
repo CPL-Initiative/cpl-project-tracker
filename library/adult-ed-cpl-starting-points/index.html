@@ -397,13 +397,18 @@ document.getElementById('ask-form').addEventListener('submit',function(e){
  if(B)B.ask(q,box);else window.location.href=SITE+'sierra/?ask='+encodeURIComponent(q);
 });
 /* One Ask Sierra at a time: her button waits while the question line is in sight, so nothing stands over the table's last
-   column, and shows once the line is out of sight or the side panel covers it. It stays while the keyboard is on it; closed
-   from a button that waits, her bar hands focus to the line's own Ask. */
-var LINE=document.getElementById('ask-form'),lineSeen=!!window.IntersectionObserver,wasOpen=false,sideCovers=function(){return false};
-function buttonWaits(){document.documentElement.classList.toggle('ask-seen',lineSeen&&!sideCovers())}
+   column, and while the search and filters are, so it never stands over a field. It shows once both are out of sight or the
+   side panel covers them. It stays while the keyboard is on it; closed from a button that waits, her bar hands focus to the
+   line's own Ask. */
+var LINE=document.getElementById('ask-form'),FIELDS=document.getElementById('q').closest('.pk').parentNode,EYE;
+var lineSeen=!!window.IntersectionObserver,fieldsSeen=false,wasOpen=false,sideCovers=function(){return false};
+function buttonWaits(){document.documentElement.classList.toggle('ask-seen',(lineSeen||fieldsSeen)&&!sideCovers())}
 buttonWaits();
 if(lineSeen){
- new IntersectionObserver(function(es){lineSeen=es[es.length-1].intersectionRatio>=.5;buttonWaits()},{threshold:.5}).observe(LINE);
+ EYE=new IntersectionObserver(function(es){
+  es.forEach(function(e){if(e.target===LINE)lineSeen=e.intersectionRatio>=.5;else fieldsSeen=e.isIntersecting});
+  buttonWaits()},{threshold:[0,.5]});
+ EYE.observe(LINE);EYE.observe(FIELDS);
  new MutationObserver(function(){
   var H=document.documentElement,on=H.classList.contains('sbar-open'),a=document.activeElement;
   if(wasOpen&&!on&&H.classList.contains('ask-seen')&&(!a||a===document.body||a.closest('#sbar')))LINE.querySelector('.ask-go').focus();

@@ -14,13 +14,17 @@ A RECORD IS REWRITTEN ONLY WHEN BOTH HOLD:
      loaded, and it is printed when the record it names is not loaded); and
   2. kb/status/commons_data.json (built on main from the live tables) counts collected courses of that kind for the
      college. A receipt alone never marks a college loaded: a load can be rolled back.
-A record a person or a ruling holds (HELD states) is never rewritten; it is printed. A read system this file does
-not know raises: nothing is guessed.
+A record a person or a ruling holds (HELD states) is never rewritten; it is printed. Nothing is guessed: a record
+whose read names a system this file does not know stays as written, is printed with that system's name, and the run
+ends with exit 1. Every other record is still brought up to date: on 2026-12-31 one such record (Hartnell's, a
+hand-over) stopped the run while the loads of 19 more colleges waited behind it (S881).
 
 WHAT IS WRITTEN: path_state, automation_level, trace, missing, last_run_date, one evidence line, and `from_receipts`
 (the receipt, its load run, the rows inserted, and the before value of every field changed, so a hand revert has
-them). A record whose method was none or unknown also takes its method, source and reader path from the read file the
-receipt names, and its blockers (why nothing could be read) move to the before values. `collected` is set to null where it read 0: the live count is the Commons' to state, never this file's.
+them). A record whose method was none or unknown, or whose reader path says "(not built)", also takes its method,
+source, reader path and refresh steps from the read file the receipt names; where the method was none or unknown its
+blockers (why nothing could be read) move to the before values. A record already marked loaded that still says "(not
+built)" takes those fields and keeps its state. `collected` is set to null where it read 0: the live count is the Commons' to state, never this file's.
 Every other hand-written field (notes, confidence, load flag, a found route's blockers) stays as it is.
 
   python3 kb/_collection_paths_from_receipts.py            rewrite the registry in place, print every change and skip
@@ -54,6 +58,9 @@ STANDARD = ["kb/_course_outline_index.py", "kb/_course_outcomes_read.py", "kb/_c
             ".github/workflows/course-outcomes-load.yml"]
 PDF_ROAD = ["kb/_course_outcomes_read.py", "kb/_course_outcomes_pdf_cut.py", "kb/_course_outcomes_load.py"]
 GUEST = ["kb/_laccd_elumen_read.py", ".github/workflows/course-outcomes-read.yml", "kb/_course_outcomes_load.py"]
+COURSE_SEARCH = ["kb/_vcccd_course_search_read.py", ".github/workflows/vcccd-course-search-read.yml",
+                 "kb/_course_outcomes_load.py"]
+DROPPED = ["scripts/cor_drop_intake.py", ".github/workflows/cor-wave-intake.yml", "kb/_course_outcomes_load.py"]
 # Read system -> (method, source words, reader path). "other" is decided by what the read parsed its rows from.
 SYSTEMS = {
     "curriqunet": ("html_reader", "currIQunet public Course Outline report", STANDARD),
@@ -63,6 +70,12 @@ SYSTEMS = {
     "pdf": ("pdf_parse", "public course outline PDFs", PDF_ROAD),
     "other:pdf": ("pdf_parse", "public course outline PDFs on the college's own site", PDF_ROAD),
     "other:html": ("html_reader", "public course outline pages on the college's own site", STANDARD),
+    "courseleaf_course_search": ("api", "CourseLeaf course search of the district's Course Outlines of Record", COURSE_SEARCH),
+    "word": ("html_reader", "public course outlines in Word files on the college's own site", DROPPED),
+    "slo_spreadsheet_pdf": ("pdf_parse", "the college's public list of SLOs (PDF)", DROPPED),
+    "oats_xlsx": ("html_reader", "the college's public SLO spreadsheets", DROPPED),
+    # A hand-over names its own parser in the read file (source.parser), and read_meta puts it first in the path.
+    "handover": ("handover_manual", "the college's own course outlines, handed over", ["kb/_course_outcomes_load.py"]),
 }
 
 
@@ -126,8 +139,10 @@ def read_meta(root, item):
         d = _load(root, rel)
         rows = [r for r in (d.get("rows") or []) if isinstance(r, dict) and r.get("parsed_from")]
         pdf = sum(1 for r in rows if r.get("parsed_from") == "pdf")
+        source = d.get("source") if isinstance(d.get("source"), dict) else {}
         return {"read": rel, "system": d.get("system"), "host": d.get("host"), "at": str(d.get("at") or "")[:10] or None,
-                "pdf_share": (pdf / len(rows)) if rows else None}
+                "pdf_share": (pdf / len(rows)) if rows else None, "file": source.get("file"),
+                "parser": source.get("parser")}
     return None
 
 
@@ -141,8 +156,14 @@ def _system_key(meta):
     return system
 
 
+def not_built(r):
+    """A reader path drafted before anyone built the reader."""
+    return any("(not built)" in str(p) for p in r.get("reader_path") or [])
+
+
 def plan(root=ROOT):
-    """(changes, left) without writing: each change is (record index, new field values, why)."""
+    """(changes, left) without writing: each change is (record index, new field values, why). An entry of left with
+    `unknown_system` waits for a line in SYSTEMS; every other one is left on purpose."""
     reg = _load(root, REGISTRY)
     newest, small = receipts(root)
     live = live_collected(root)
@@ -158,7 +179,8 @@ def plan(root=ROOT):
     for i, r in enumerate(reg.get("records") or []):
         key = (r.get("college"), r.get("data_type"))
         item = newest.get(key)
-        if item is None or r.get("path_state") in LOADED:
+        loaded = r.get("path_state") in LOADED
+        if item is None or (loaded and not not_built(r)):
             continue
         base = {"college": key[0], "data_type": key[1], "path_state": r.get("path_state"), "receipt": item["receipt"]}
         if r.get("path_state") in HELD:
@@ -170,25 +192,30 @@ def plan(root=ROOT):
             continue
         meta = read_meta(root, item)
         handover = (meta or {}).get("system") == "handover" or str(item["host"] or "").endswith("_handover")
-        new = {"path_state": "loaded_one_off" if handover else "loaded_and_repeatable",
-               "automation_level": "manual" if handover else "semi", "trace": "retraced", "missing": None}
-        if meta and meta.get("at"):
-            new["last_run_date"] = meta["at"]
-        if r.get("collected") == 0:
-            new["collected"] = None
-        if r.get("method") in NO_METHOD:
+        new = {}
+        if not loaded:
+            new = {"path_state": "loaded_one_off" if handover else "loaded_and_repeatable",
+                   "automation_level": "manual" if handover else "semi", "trace": "retraced", "missing": None}
+            if meta and meta.get("at"):
+                new["last_run_date"] = meta["at"]
+            if r.get("collected") == 0:
+                new["collected"] = None
+        if r.get("method") in NO_METHOD or not_built(r):
             sk = _system_key(meta)
             if sk not in SYSTEMS:
-                raise SystemExit("%s, %s: the receipt %s names a read system this file does not know (%r); add it to "
-                                 "SYSTEMS, nothing is guessed" % (key[0], key[1], item["receipt"], sk))
+                left.append(dict(base, unknown_system=str(sk), why="its read names a system this file does not know (%r): "
+                                 "add it to SYSTEMS; nothing is guessed" % sk))
+                continue
             method, words, path = SYSTEMS[sk]
             new["method"] = method
             new["source_system"] = words
-            new["source_url_or_location"] = "%s ; read file %s" % (meta["host"], meta["read"])
-            new["reader_path"] = [p for p in path if os.path.exists(os.path.join(root, p))]
+            new["source_url_or_location"] = "%s ; read file %s" % (meta["file"] if sk == "handover" and meta.get("file")
+                                                                   else meta["host"], meta["read"])
+            new["reader_path"] = [p for p in [meta.get("parser")] + path if p and os.path.exists(os.path.join(root, p))]
             new["refresh_steps"] = ["Repeat the read and the load the receipt names: %s." % item["receipt"]]
-            new["upgrade_path"] = []
-            new["blockers"] = []   # they said why nothing could be read; the before values keep them
+            if r.get("method") in NO_METHOD:
+                new["upgrade_path"] = []
+                new["blockers"] = []   # they said why nothing could be read; the before values keep them
         changes.append((i, new, dict(base, rows=item["rows"], load_run=item["load_run"])))
     return reg, changes, left
 
@@ -197,6 +224,7 @@ def apply(reg, changes):
     for i, new, why in changes:
         r = reg["records"][i]
         before = {k: r.get(k) for k in new if r.get(k) != new[k]}
+        before.update((r.get("from_receipts") or {}).get("before") or {})   # the first value a field held is the one kept
         r.update(new)
         line = "%s (inserted %d, load run %s)" % (why["receipt"], why["rows"], why["load_run"])
         ev = list(r.get("evidence") or [])
@@ -213,18 +241,20 @@ def main(argv):
     reg, changes, left = plan(ROOT)
     for _, new, why in changes:
         print("  %s %s, %s: %s -> %s (%s, %d rows)" % ("behind:" if check else "rewritten:", why["college"],
-              why["data_type"], why["path_state"], new["path_state"], why["receipt"], why["rows"]))
+              why["data_type"], why["path_state"], new.get("path_state") or "its reader, built", why["receipt"], why["rows"]))
     for s in left:
         print("  left %s, %s (%s): %s" % (s["college"], s["data_type"], s["path_state"], s["why"]))
+    unknown = sum(1 for s in left if s.get("unknown_system"))
     if check:
-        print("%d record(s) behind a live load, %d left as written" % (len(changes), len(left)))
-        return 1 if changes else 0
+        print("%d record(s) behind a live load, %d left as written, %d of them for an unknown system"
+              % (len(changes), len(left), unknown))
+        return 1 if changes or unknown else 0
     if changes:
         apply(reg, changes)
         with open(os.path.join(ROOT, REGISTRY), "w", encoding="utf-8") as fh:
             json.dump(reg, fh, indent=1)   # the registry's own format: indent 1, ASCII, no final newline
-    print("%d record(s) rewritten, %d left as written" % (len(changes), len(left)))
-    return 0
+    print("%d record(s) rewritten, %d left as written, %d of them for an unknown system" % (len(changes), len(left), unknown))
+    return 1 if unknown else 0
 
 
 if __name__ == "__main__":

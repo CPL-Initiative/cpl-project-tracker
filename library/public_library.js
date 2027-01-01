@@ -18,8 +18,9 @@
 (function () {
   "use strict";
   var SUPABASE_URL = "https://hvuwhnbuahrtptokpqfh.supabase.co";
-  var SUPABASE_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh2dXdobmJ1YWhydHB0b2twcWZoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU1NzI0ODEsImV4cCI6MjA5MTE0ODQ4MX0.p0q-93iTM0GkF2z8_q7Vvl1tsX9SFGMM-W7Wdx7WfmM";
   var RPC = SUPABASE_URL + "/rest/v1/rpc/cpl_library_public";
+  // The public key comes from the shared file (cpl_api.js). Without that file a call is refused, and the page says so.
+  function apiHeaders(token, extra) { var A = window.CPL_API; return A ? A.headers(token, extra) : (extra || {}); }
   var KIND = { visual: "Visual", deck: "Slides", film: "Film", document: "Document", spreadsheet: "Spreadsheet" };
   var OPEN = { visual: "Open the visual", deck: "Open the slides", film: "Watch the film", document: "Open the document", spreadsheet: "Open the spreadsheet" };
   var FOR_KIND = { colleges: "All colleges", college: "College", district: "District", agency: "Agency", vendor: "Vendor", co: "Chancellor's Office", community: "Student/Community", other: "Other" };
@@ -129,9 +130,7 @@
   }
 
   function load() {
-    return window.fetch(RPC, {
-      headers: { apikey: SUPABASE_ANON, Authorization: "Bearer " + SUPABASE_ANON }
-    }).then(function (res) {
+    return window.fetch(RPC, { headers: apiHeaders() }).then(function (res) {
       if (!res.ok) throw new Error(String(res.status));
       return res.json();
     }).then(function (rows) {

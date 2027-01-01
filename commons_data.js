@@ -980,6 +980,8 @@
   function statewideRow(o) { return o.source_system === "ccn_template"; }   // kb/_statewide_objectives.py
   /* The system an outcome was read from, in parentheses, or "" where it has no name to print (outcome_source_words.js). */
   function sourceName(o) { var N = window.CPL_OUTCOME_SOURCE, name = N ? N.word(o.source_system) : ""; return name ? " (" + name + ")" : ""; }
+  /* Its lines, numbered once and able to wrap (the same file). */
+  function outcomeLines(o) { var N = window.CPL_OUTCOME_SOURCE, items = o.outcomes || []; return N && N.lines ? N.lines(items) : items; }
   var OUT_KIND = { slo: "Student learning outcomes", objective: "Course objectives" };
   var OUT_PAGE = 500;
   var REST = (window.CPL_SUPABASE_URL || "https://hvuwhnbuahrtptokpqfh.supabase.co") + "/rest/v1";
@@ -1069,7 +1071,7 @@
     return [co.slo ? plural(co.slo, "SLO list", "SLO lists") : "no SLO list", co.obj ? plural(co.obj, "objective list", "objective lists") : "no objective list"].join(", ");
   }
   function outBlock(o) {
-    var items = o.outcomes || [], kw = OUT_KIND[o.kind] || OUT_KIND.slo;
+    var items = outcomeLines(o), kw = OUT_KIND[o.kind] || OUT_KIND.slo;
     var list = o.shape === "paragraph" && items.length === 1 ? el("p", { text: items[0] })
       : el("ol", null, items.map(function (t) { return el("li", { text: t }); }));
     return el("section", { cls: "cdd-outblock", "data-kind": o.kind || "slo" }, [el("h5", { text: kw + " (" + fmt(items.length) + ")" }),

@@ -77,10 +77,15 @@ check("(4) Hancock WEEX is noncredit only and takes no pick",
       w and not w[ix["credit_courses"]] and w[ix["noncredit_courses"]] and w[ix["common_source"]] != "cobi", got(("allan_hancock", "WEEX")))
 seeds = json.load(open(os.path.join(ROOT, "kb", "reference", "area_hunt_seeds.json"), encoding="utf-8"))
 hr = [r for r in seeds["rows"] if r["id"] == "hunt-subjects-hancock-weex-noncredit"]
-check("(4) the WEEX hold has one Subjects hunt row with an owner, a recheck date and the noncredit decision it waits on",
-      len(hr) == 1 and hr[0]["area"] == "subjects" and hr[0]["owner"].startswith("Subjects")
-      and recheck_ok(hr[0], "2026-12-14") and "SUBJ:allan_hancock|WEEX|nc:workforce-preparation" in hr[0]["reason"]
-      and "d-noncredit-four-categories-no-code-s701" in hr[0]["reason"], hr)
+# The row stood until the decision it waited on was made. Sam made it on December 31, 2026 (#6044), and the row closed with
+# that reason; a row that is gone with no such entry still fails.
+closed = [e for e in seeds.get("_row_edits", []) if e.get("kind") == "close" and e.get("id") == "hunt-subjects-hancock-weex-noncredit"]
+check("(4) the WEEX hold has one Subjects hunt row with an owner, a recheck date and the noncredit decision it waits on, or closed on that decision",
+      (len(hr) == 1 and hr[0]["area"] == "subjects" and hr[0]["owner"].startswith("Subjects")
+       and recheck_ok(hr[0], "2026-12-14") and "SUBJ:allan_hancock|WEEX|nc:workforce-preparation" in hr[0]["reason"]
+       and "d-noncredit-four-categories-no-code-s701" in hr[0]["reason"])
+      or (not hr and len(closed) == 1 and closed[0].get("reason", "").startswith("Decided by Sam")
+          and "WEEX reads Work Experience (NC)" in closed[0]["reason"] and "#6044" in closed[0]["reason"]), hr or closed)
 check("(5) every code is still its college's row", all(k in rows for k in list(B_ROWS) + list(C_ROWS)),
       sorted(set(B_ROWS) | set(C_ROWS) - set(rows)))
 

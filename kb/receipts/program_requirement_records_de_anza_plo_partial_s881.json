@@ -2,7 +2,7 @@
  "session": "S881",
  "college": "De Anza College",
  "table": "public.program_requirement_records",
- "status": "handed over, not applied",
+ "status": "applied",
  "verdicts": "kb/program_outcomes_partial.json",
  "migration": "kb/migrations/2026-12-31_s881_plo_partial.sql",
  "rollback": "kb/migrations/2026-12-31_s881_plo_partial_rollback.sql",
@@ -197,5 +197,10 @@
   "rows": 2,
   "outcomes": 10
  },
- "live_select_result": null
+ "live_select_result": {
+  "rows": 2,
+  "outcomes": 10,
+  "read_at": "2027-01-01T01:08Z",
+  "apply_run": 53066621165
+ }
 }

@@ -2,16 +2,16 @@
   "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (ruling, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
   "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
   "totals": {
-    "rows": 332,
-    "frees": 20155,
+    "rows": 331,
+    "frees": 20083,
     "frees_by_unit": {
       "CR rows": 31055,
       "addenda": 71,
       "colleges": 20,
-      "courses": 20155,
-      "credentials": 848,
-      "other": 5044,
-      "programs": 2781
+      "courses": 20083,
+      "credentials": 852,
+      "other": 5045,
+      "programs": 2767
     },
     "kinds": {
       "cr_map_cr_id": {
@@ -43,28 +43,28 @@
         "frees": 542
       },
       "credentials_review": {
-        "rows": 9,
-        "frees": 1347
+        "rows": 12,
+        "frees": 1351
       },
       "complete_pathways": {
         "rows": 1,
-        "frees": 413
+        "frees": 397
       },
       "programs_source_address_moved": {
         "rows": 1,
         "frees": 351
       },
       "outline_reread": {
-        "rows": 63,
-        "frees": 4270
+        "rows": 65,
+        "frees": 4248
       },
       "programs_lookup_held": {
         "rows": 1,
         "frees": 319
       },
       "outline_read_fault": {
-        "rows": 7,
-        "frees": 490
+        "rows": 5,
+        "frees": 457
       },
       "subject_remint_evidence_bar": {
         "rows": 1,
@@ -91,8 +91,8 @@
         "frees": 186
       },
       "outline_not_in_index": {
-        "rows": 2,
-        "frees": 217
+        "rows": 3,
+        "frees": 219
       },
       "queue_backlog": {
         "rows": 1,
@@ -242,10 +242,6 @@
         "rows": 3,
         "frees": 28
       },
-      "subject_noncredit_category": {
-        "rows": 2,
-        "frees": 12
-      },
       "capture_not_landed": {
         "rows": 1,
         "frees": 9
@@ -275,8 +271,8 @@
         "frees": 5
       },
       "outline_by_hand": {
-        "rows": 20,
-        "frees": 31
+        "rows": 17,
+        "frees": 27
       },
       "contacts_leader_changed": {
         "rows": 1,
@@ -338,7 +334,7 @@
         "rows": 1,
         "frees": 2
       },
-      "subject_reader_miss": {
+      "record_needs_reread": {
         "rows": 1,
         "frees": 2
       },
@@ -350,11 +346,11 @@
         "rows": 1,
         "frees": 2
       },
-      "subject_noncredit_decision": {
+      "programs_page_not_answered": {
         "rows": 1,
         "frees": 1
       },
-      "programs_page_not_answered": {
+      "old_title_left_map": {
         "rows": 1,
         "frees": 1
       },
@@ -952,18 +948,18 @@
       "college": "Statewide",
       "pillar": "Connect",
       "source": "kb/reference/cpl_pathways_candidates.json, built by kb/_build_cpl_pathways_candidates.py from the program, credential, adult education and transfer files",
-      "reason": "CPL Pathways features programs whose whole path is on file: high school, adult school, certificate, associate degree, bachelor's degree and career. As of December 31, 2026, 11 of 424 candidate pathways hold all six stages, and all 11 are one family, Moreno Valley College's Emergency Management. Another 58 are one stage short. Next in line are Santa Ana College's Automotive Technology, Cerritos College's Field Ironworker Supervisor and De Anza College's Automotive Technology Management, each one stage short, and West Los Angeles College's Aviation Maintenance Technology, two stages short.",
+      "reason": "CPL Pathways features programs whose whole path is on file: high school, adult school, certificate, associate degree, bachelor's degree and career. As of December 31, 2026, 27 of 424 candidate pathways hold all six stages, in four families: Moreno Valley College's Emergency Management, Cerritos College's Field Ironworker Supervisor, and Santa Ana College's Automotive Technology and Hospitality Management, the last by transfer. Another 36 are one stage short. Next in line are the bachelor's degrees of West Los Angeles College (Aviation Maintenance Technology - Avionics), De Anza College (Automotive Technology Management), Rio Hondo College (Automotive Technology) and Fullerton College (Drone and Autonomous Systems), each without a high school class on file in its own field.",
       "examples": [
-        "Santa Ana College, Automotive Technology: the adult school stage is empty, and the file names the college's adult education page to read.",
         "De Anza College, Automotive Technology Management: the high school stage is empty, and the file names the college's dual enrollment page to read.",
-        "West Los Angeles College, Aviation Maintenance Technology: the high school and adult school stages are empty."
+        "West Los Angeles College, Aviation Maintenance Technology - Avionics: the high school stage is empty, since the high school classes MAP holds there are in biology and computer science.",
+        "Chaffey College, Administration of Justice, by transfer: the adult school stage is empty."
       ],
       "found_on": "2026-12-31",
       "recheck_on": "2027-01-05",
       "owner": "COBI (Programs)",
       "frees": {
-        "n": 413,
-        "what": "programs to make complete pathways: the 424 candidates less the 11 that hold all six stages"
+        "n": 397,
+        "what": "programs to make complete pathways: the 424 candidates less the 27 that hold all six stages"
       },
       "note": "The unit is programs. The Priority List counts them as the courses of those programs and of the programs that feed them, on programs active in COCI, as it counts every job held in programs (scripts/priority_job_sizes.js). It reads both counts from the candidates file on every build, so the figures here are the day's own.",
       "leaves_when": "In kb/reference/cpl_pathways_candidates.json, every candidate pathway holds all six stages, or each stage it lacks reads none found after a search of public sources.",
@@ -1584,7 +1580,7 @@
       "kind": "outline_reread",
       "college": "Foothill College",
       "source": "Course outlines (SLOs and objectives)",
-      "reason": "SLOs are loaded with courses left, and a new-only reread would ask for 0 courses (the records name 1328 courses and the filed reads under kb/course_outcomes/foothill hold SLOs for 1206; 122 more are not asked again for now: a read by today's parser opened each page and found no outcome for the college, or no page (run 52922608470: 122))",
+      "reason": "SLOs are loaded with courses left, and a new-only reread would ask for 0 courses (the records name 1328 courses and the filed reads under kb/course_outcomes/foothill hold SLOs for 1206; 28 more are not asked again for now: a read by today's parser opened each page and found no outcome for the college, or no page (run 52922608470: 28))",
       "found_on": "2026-12-27",
       "frees": {
         "n": 167,
@@ -2220,33 +2216,6 @@
       "key": "outline_reread|Sacramento City College"
     },
     {
-      "kind": "outline_reread",
-      "college": "San Joaquin Delta College",
-      "source": "Course outlines (SLOs and objectives)",
-      "reason": "SLOs are loaded with courses left, and the census found no course outline system",
-      "found_on": "2026-12-27",
-      "frees": {
-        "n": 95,
-        "what": "courses"
-      },
-      "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-      "recheck_on": "2027-01-03",
-      "owner": "COBI (the source hunt)",
-      "pillar": "Collect",
-      "examples": [
-        "ACCT 10A",
-        "ACCT 11",
-        "ACCT 1A"
-      ],
-      "actions": [
-        "Paste a URL",
-        "Name a contact",
-        "Needs a sign-in",
-        "No source"
-      ],
-      "key": "outline_reread|San Joaquin Delta College"
-    },
-    {
       "area": "courses",
       "id": "hunt-courses-coast-district-outline-404s-s821n",
       "key": "hunt-courses-coast-district-outline-404s-s821n",
@@ -2437,7 +2406,7 @@
       "kind": "outline_reread",
       "college": "Golden West College",
       "source": "Course outlines (SLOs and objectives)",
-      "reason": "SLOs are loaded with courses left, and a new-only reread would ask for 0 courses (the records name 637 courses and the filed reads under kb/course_outcomes/cccd hold SLOs for 589; 48 more are not asked again for now: a read by today's parser opened each page and found no outcome for the college, or no page (run 52527816898: 48))",
+      "reason": "SLOs are loaded with courses left, and a new-only reread would ask for 0 courses (the records name 637 courses and the filed reads under kb/course_outcomes/cccd hold SLOs for 589; 40 more are not asked again for now: a read by today's parser opened each page and found no outcome for the college, or no page (run 52527816898: 40))",
       "found_on": "2026-12-27",
       "frees": {
         "n": 75,
@@ -2989,7 +2958,7 @@
       "kind": "outline_reread",
       "college": "Crafton Hills College",
       "source": "Course outlines (SLOs and objectives)",
-      "reason": "SLOs are loaded with courses left, and a new-only reread would ask for 0 courses (index 44477383894 of 2026-11-19 holds an outline for 633 of its record courses and the filed reads from craftonhills.curriqunet.com hold SLOs for 623; 10 more are not asked again for now: a read by today's parser opened each page and found no outcome for the college, or no page (run 52067593461: 10))",
+      "reason": "SLOs are loaded with courses left, and a new-only reread would ask for 0 courses (index 53051280762 of 2026-12-31 holds an outline for 633 of its record courses and the filed reads from craftonhills.curriqunet.com hold SLOs for 623; 10 more are not asked again for now: a read by today's parser opened each page and found no outcome for the college, or no page (run 52067593461: 10))",
       "found_on": "2026-12-27",
       "frees": {
         "n": 42,
@@ -3178,6 +3147,33 @@
           "recheck_on": "2027-01-07"
         }
       ]
+    },
+    {
+      "kind": "outline_reread",
+      "college": "Las Positas College",
+      "source": "Course outlines (SLOs and objectives)",
+      "reason": "SLOs are loaded with courses left, and a new-only reread would ask for 0 courses (index 41589640082 of 2026-11-03 holds an outline for 776 of its record courses and the filed reads from laspositas.curriqunet.com hold SLOs for 750; 26 more are not asked again for now: a read by today's parser opened each page and found no outcome for the college, or no page (run 53031430579: 26))",
+      "found_on": "2026-12-27",
+      "frees": {
+        "n": 40,
+        "what": "courses"
+      },
+      "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
+      "recheck_on": "2027-01-03",
+      "owner": "COBI (the source hunt)",
+      "pillar": "Collect",
+      "examples": [
+        "AF 1",
+        "AJ 45",
+        "AJ 50"
+      ],
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "key": "outline_reread|Las Positas College"
     },
     {
       "area": "courses",
@@ -3595,7 +3591,7 @@
       "kind": "outline_read_fault",
       "college": "Long Beach City College",
       "source": "Course outlines, read run 49326428411",
-      "reason": "a new-only reread asks for 5 courses (the records name 1370 courses and the filed reads under kb/course_outcomes/lbcc_public hold SLOs for 1340; 25 more are not asked again for now: a read by today's parser opened each page and found no outcome for the college, or no page (run 49326428411: 25)); its newest read (run 49326428411) shows a read fault, 17 pages not HTTP 200: look at the read; it is not ranked lower",
+      "reason": "a new-only reread asks for 5 courses (the records name 1370 courses and the filed reads under kb/course_outcomes/lbcc_public hold SLOs for 1340; 18 more are not asked again for now: a read by today's parser opened each page and found no outcome for the college, or no page (run 49326428411: 18)); its newest read (run 49326428411) shows a read fault, 17 pages not HTTP 200: look at the read; it is not ranked lower",
       "found_on": "2026-12-14",
       "frees": {
         "n": 30,
@@ -3950,7 +3946,7 @@
       "kind": "outline_read_fault",
       "college": "Coastline Community College",
       "source": "Course outlines, read run 52540760915",
-      "reason": "a new-only reread asks for 2 courses (the records name 567 courses and the filed reads under kb/course_outcomes/cccd hold SLOs for 549; 16 more are not asked again for now: a read by today's parser opened each page and found no outcome for the college, or no page (run 52540760915: 16)); its newest read (run 52540760915) shows a read fault, 16 pages not HTTP 200: look at the read; it is not ranked lower",
+      "reason": "a new-only reread asks for 2 courses (the records name 567 courses and the filed reads under kb/course_outcomes/cccd hold SLOs for 549; 15 more are not asked again for now: a read by today's parser opened each page and found no outcome for the college, or no page (run 52540760915: 15)); its newest read (run 52540760915) shows a read fault, 16 pages not HTTP 200: look at the read; it is not ranked lower",
       "found_on": "2026-12-29",
       "frees": {
         "n": 24,
@@ -3977,7 +3973,7 @@
       "kind": "outline_reread",
       "college": "Orange Coast College",
       "source": "Course outlines (SLOs and objectives)",
-      "reason": "SLOs are loaded with courses left, and a new-only reread would ask for 0 courses (the records name 1607 courses and the filed reads under kb/course_outcomes/cccd hold SLOs for 1551; 56 more are not asked again for now: a read by today's parser opened each page and found no outcome for the college, or no page (run 52531386556: 56))",
+      "reason": "SLOs are loaded with courses left, and a new-only reread would ask for 0 courses (the records name 1607 courses and the filed reads under kb/course_outcomes/cccd hold SLOs for 1551; 34 more are not asked again for now: a read by today's parser opened each page and found no outcome for the college, or no page (run 52531386556: 34))",
       "found_on": "2026-12-27",
       "frees": {
         "n": 24,
@@ -4188,6 +4184,33 @@
       "key": "outline_reread|Barstow Community College"
     },
     {
+      "kind": "outline_reread",
+      "college": "Fresno City College",
+      "source": "Course outlines (SLOs and objectives)",
+      "reason": "SLOs are loaded with courses left, and the census's fresno.curriqunet.com outline printed no SLO heading; index 53003062563 of 2026-12-31 holds an outline for 1157 of its record courses and the filed reads from fresno.curriqunet.com hold SLOs for 230, under half, so a reread there would find few SLOs",
+      "found_on": "2026-12-27",
+      "frees": {
+        "n": 20,
+        "what": "courses"
+      },
+      "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
+      "recheck_on": "2027-01-03",
+      "owner": "COBI (the source hunt)",
+      "pillar": "Collect",
+      "examples": [
+        "ACCTG 19",
+        "ACCTG 4A",
+        "ACCTG 4B"
+      ],
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "key": "outline_reread|Fresno City College"
+    },
+    {
       "id": "hunt-courses-madera-20-outlines-print-form-words-s880",
       "area": "courses",
       "kind": "outline_no_outcomes",
@@ -4214,30 +4237,6 @@
         "No source"
       ],
       "from": "kb/reference/area_hunt_seeds.json"
-    },
-    {
-      "kind": "outline_read_fault",
-      "college": "Mission College",
-      "source": "Course outlines, read run 52539516426",
-      "reason": "a new-only reread asks for 40 courses (the records name 770 courses and the filed reads under kb/course_outcomes/mission hold SLOs for 693; 37 more are not asked again for now: a read by today's parser opened each page and found no outcome for the college, or no page (run 52539516426: 37)); its newest read (run 52539516426) shows a read fault, no SLO or objective parsed from 38 pages: look at the read; it is not ranked lower",
-      "found_on": "2026-12-29",
-      "frees": {
-        "n": 20,
-        "what": "courses"
-      },
-      "from": "scripts/next_slo_colleges.py reread_gains() over the filed reads and load receipts",
-      "examples": [],
-      "recheck_on": "2026-12-30",
-      "owner": "COBI (reader fix)",
-      "pillar": "Build",
-      "actions": [
-        "Paste a URL",
-        "Name a contact",
-        "Needs a sign-in",
-        "No source"
-      ],
-      "key": "outline_read_fault|Mission College",
-      "examples_note": "no examples on file yet"
     },
     {
       "area": "exhibits",
@@ -4758,29 +4757,31 @@
       "key": "outline_reread|Cabrillo College"
     },
     {
-      "kind": "outline_read_fault",
+      "kind": "outline_reread",
       "college": "Evergreen Valley College",
-      "source": "Course outlines, read run 20261205122401",
-      "reason": "an index of its outlines at evc.curriqunet.com first (the preparation run), then the reread: the census's evc.curriqunet.com outline printed no SLO heading, and one page does not say what the others print; its newest read (run 20261205122401) shows a read fault, no pages read: look at the read; it is not ranked lower",
-      "found_on": "2026-12-05",
+      "source": "Course outlines (SLOs and objectives)",
+      "reason": "SLOs are loaded with courses left, and the census's evc.curriqunet.com outline printed no SLO heading; index 53003062812 of 2026-12-31 holds an outline for 420 of its record courses and the filed reads from evc.curriqunet.com hold SLOs for 0, under half, so a reread there would find few SLOs",
+      "found_on": "2026-12-27",
       "frees": {
         "n": 13,
         "what": "courses"
       },
-      "from": "scripts/next_slo_colleges.py reread_gains() over the filed reads and load receipts",
-      "examples": [],
-      "recheck_on": "2026-12-09",
-      "recheck_was": "2026-12-06",
-      "recheck_cause": "outcome not recorded: no newer read of this college has been filed since the faulted read of 2026-12-05, and the reader fix that read needs is COBI's",
-      "owner": "COBI (reader fix)",
-      "pillar": "Build",
+      "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
+      "recheck_on": "2027-01-03",
+      "owner": "COBI (the source hunt)",
+      "pillar": "Collect",
+      "examples": [
+        "ACCTG 001A",
+        "ACCTG 001B",
+        "ACCTG 022"
+      ],
       "actions": [
         "Paste a URL",
         "Name a contact",
         "Needs a sign-in",
         "No source"
       ],
-      "key": "outline_read_fault|Evergreen Valley College",
+      "key": "outline_reread|Evergreen Valley College",
       "also": [
         {
           "key": "hunt-courses-evergreen-valley-236-empty-objectives-s881",
@@ -4796,8 +4797,7 @@
           "owner": "The college (COBI rechecks)",
           "recheck_on": "2027-01-28"
         }
-      ],
-      "examples_note": "no examples on file yet"
+      ]
     },
     {
       "area": "courses",
@@ -5312,36 +5312,6 @@
       "rank": 11,
       "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
       "note": "credentials: Engineering Graphics; Forensic Photography; Forensic Science Advanced; Graphic Design for Multimedia; Homicide Investigation; Industrial Technology; Introduction to Digital Video Production; Introduction to Multimedia Computer Applications; Understanding Street and Prison Gangs; Vector Graphics"
-    },
-    {
-      "area": "subjects",
-      "id": "hunt-subjects-2",
-      "kind": "subject_noncredit_category",
-      "college": "MiraCosta College",
-      "source": "MiraCosta College catalog, noncredit NCART",
-      "reason": "ARTS (current) vs OLAD (proposed, Low): only 1 of 10 courses carries a category, Courses for Older Adults",
-      "found_on": "2026-12-01",
-      "recheck_on": "2026-12-04",
-      "owner": "Subjects (a curator rules)",
-      "examples": [
-        "Intermediate Techniques in Painting",
-        "Advanced Techniques in Painting",
-        "Acrylic Painting"
-      ],
-      "frees": {
-        "n": 10,
-        "what": "courses"
-      },
-      "actions": [
-        "OLAD for all 10",
-        "keep ARTS",
-        "read MiraCosta noncredit catalog for older-adults flag"
-      ],
-      "key": "subject_noncredit_category|hunt-subjects-2",
-      "from": "/workspace/cobix/notes/hunt_rows_subjects_20261202.csv",
-      "pillar": "Collect",
-      "rank": 2,
-      "what_is_unreachable": "Noncredit category for 9 of 10 NCART courses (blank in COCI export)"
     },
     {
       "area": "programs",
@@ -7480,31 +7450,6 @@
       "recheck_note": "S880n, 2026-12-27 (the 10:12Z firing), one live read of program_requirement_records (database time 10:14Z): 15643 and 20338 both hold run 39032865307, loaded Oct 17; neither was read again, so the swap the row describes stands."
     },
     {
-      "area": "subjects",
-      "id": "hunt-subjects-marin-h-ed-generated",
-      "key": "hunt-subjects-marin-h-ed-generated",
-      "kind": "subject_reader_miss",
-      "college": "College of Marin",
-      "source": "College of Marin 2026-27 eLumen catalog (program-and-course-descriptions); the state list's H ED",
-      "reason": "The state list carries H ED (2 credit courses) beside HED; the catalog prints only HED (Health Education), so H ED reads not_in_catalog with the generated title Health Education (88). The CPL curator's 2026-12-03 decision covers only its common code. Either H ED takes HED's printed title as a second spelling, or it stays generated (COBI's note 3 on #4202).",
-      "found_on": "2026-12-05",
-      "recheck_on": "2026-12-12",
-      "owner": "Subjects area bot",
-      "examples": [
-        "H ED (generated: Health Education, 88)"
-      ],
-      "frees": {
-        "n": 2,
-        "what": "courses"
-      },
-      "actions": [
-        "Paste a URL",
-        "No source"
-      ],
-      "from": "S775 (SkyQuokka), COBIx's note 3 on #4202",
-      "examples_note": "one item"
-    },
-    {
       "kind": "outline_reread",
       "college": "College of the Siskiyous",
       "source": "Course outlines (SLOs and objectives)",
@@ -7585,30 +7530,29 @@
       "recheck_note": "S880n, 2026-12-27 (the 10:12Z firing), one live read of program_requirement_records (database time 10:14Z): 10418 Infants and Toddlers and 05061 Preschool Children both hold run 38748833332 (loaded Dec 6 and Oct 15). Neither has a newer read; neither was bound to its own page by this firing."
     },
     {
-      "kind": "outline_by_hand",
-      "college": "Cypress College",
-      "source": "The course outline of record for MAD 136 C, AT 130 C",
-      "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (AUTO M1259, MULT M1097)",
+      "key": "hunt-programs-glendale-two-read-from-another-section-s881",
+      "college": "Glendale College",
+      "pillar": "Collect",
       "found_on": "2026-12-31",
+      "recheck_note": null,
+      "area": "programs",
+      "id": "hunt-programs-glendale-two-read-from-another-section-s881",
+      "kind": "record_needs_reread",
+      "source": "#6054, Seen and left alone",
+      "reason": "Two of Glendale's program records, control numbers 11161 and 02598, were read from another program's section of the catalog, so their course lists belong to that program. The partial learning outcomes of #6054 left both alone.",
+      "recheck_on": "2027-01-07",
+      "owner": "COBI (Programs)",
+      "leaves_when": "Both records are read again from their own catalog sections and loaded by control number, or the catalog is found to print neither program.",
       "frees": {
         "n": 2,
-        "what": "courses"
+        "what": "programs whose record holds another program's page"
       },
-      "examples": [
-        "MAD 136 C (MULT M1097)",
-        "AT 130 C (AUTO M1259)"
-      ],
-      "from": "kb/status/outline_hunt.json",
-      "recheck_on": "2027-01-07",
-      "owner": "The CPL curator's lightning round",
-      "pillar": "Collect",
       "actions": [
-        "Paste a URL",
-        "Name a contact",
-        "Needs a sign-in",
-        "No source"
+        "Read both programs' own catalog sections again and load the two records by control number"
       ],
-      "key": "outline_by_hand|Cypress College"
+      "examples": [],
+      "from": "kb/reference/area_hunt_seeds.json",
+      "examples_note": "no examples on file yet"
     },
     {
       "area": "programs",
@@ -7734,36 +7678,6 @@
       ]
     },
     {
-      "area": "subjects",
-      "id": "hunt-subjects-1",
-      "kind": "subject_noncredit_category",
-      "college": "Palomar College",
-      "source": "Palomar College catalog, noncredit N CTED",
-      "reason": "Mixed: one emergency-response course and one tutoring course; COCI category reads Career and Technical Education, statewide proposal was HLSN (Medium)",
-      "found_on": "2026-12-01",
-      "recheck_on": "2026-12-04",
-      "owner": "Subjects (a curator rules)",
-      "examples": [
-        "COMMUNITY EMERGENCY RESPONSE TEAM",
-        "BASIC TUTORING TRAINING AND CERTIFICATION"
-      ],
-      "frees": {
-        "n": 2,
-        "what": "courses"
-      },
-      "actions": [
-        "HLSN for both",
-        "split: CERT to HLSN, tutoring to BSKL",
-        "VOCE for both"
-      ],
-      "key": "subject_noncredit_category|hunt-subjects-1",
-      "from": "/workspace/cobix/notes/hunt_rows_subjects_20261202.csv",
-      "pillar": "Curate",
-      "rank": 1,
-      "what_is_unreachable": "Which noncredit category each N CTED course belongs to",
-      "note": "A Curate ruling for the CPL curator, not a source hunt"
-    },
-    {
       "kind": "outline_reread",
       "college": "Porterville College",
       "source": "Course outlines (SLOs and objectives)",
@@ -7852,6 +7766,34 @@
       "recheck_note": "S880n, 2026-12-27 (the 10:12Z firing), one live read of program_requirement_records (database time 10:14Z): 18625 holds run 44513230805 and 32493 and 33268 hold run 39006384701, all loaded Oct 17. The Dec 8 rereads (read 48010838482) are not live, and the two plans' pins were not changed by this firing."
     },
     {
+      "area": "credentials",
+      "kind": "credentials_review",
+      "pillar": "Collect",
+      "found_on": "2026-12-31",
+      "recheck_on": "2027-01-14",
+      "owner": "Credentials area bot",
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "No source"
+      ],
+      "id": "hunt-credentials-cdcr-cpost-issuer-s881",
+      "college": "Statewide",
+      "source": "kb/credentials.json issuing_agency; the certificate itself, or a page of either body that shows it",
+      "reason": "Two credentials, with eight exhibits in MAP, name two bodies as one issuer: the California Department of Corrections and Rehabilitation (CDCR) and the Commission on Correctional Peace Officer Standards and Training (CPOST). The public pages do not show whose name is on the certificate, so the label keeps its own row on Agency Issuers.",
+      "examples": [
+        "Basic Correctional Officer Academy: 6 exhibits, such as MAPICI-BCOA-1-001",
+        "Correctional Officer Core Course (CDCR/CPOST): MAPICI-COC1-1-001 and MAPICI-COCC-1-001"
+      ],
+      "leaves_when": "A certificate, or a page of CDCR or CPOST, shows whose name is on it, and kb/reference/issuer_tags.json places the label under that issuer.",
+      "frees": {
+        "n": 2,
+        "what": "credentials (8 exhibits)"
+      },
+      "from": "the four combined issuer labels, issue #3358, comment 8266941439 (2026-12-31); added in S881",
+      "key": "hunt-credentials-cdcr-cpost-issuer-s881"
+    },
+    {
       "area": "exhibits",
       "id": "hunt-exhibits-nosig-issuer-american-red-cross-american-heart-association",
       "kind": "exhibit_no_signal",
@@ -7911,6 +7853,33 @@
       "from": "S821, 2026-12-16 (COBIx's non-blocking note 3 on #4884: put the two held rows on the hunt list with a recheck date)"
     },
     {
+      "area": "courses",
+      "id": "hunt-courses-laccd-two-first-levels-not-in-library-s881",
+      "key": "hunt-courses-laccd-two-first-levels-not-in-library-s881",
+      "kind": "outline_not_in_index",
+      "college": "Statewide",
+      "pillar": "Collect",
+      "source": "kb/migrations/2026-12-31_s881_hyphen_numbers_receipt.json, applied.left_bare",
+      "reason": "On December 31, 2026 the outlines of nine Los Angeles colleges moved from another course's page to their own. Two courses had shown only another course's outline, so they hold neither SLOs nor objectives now: Los Angeles Harbor College's JOURNAL 218-1 and Los Angeles Valley College's KIN 305-1. The district's public outline library, as read, lists the later levels of each (218-2 to 218-4, 305-2 to 305-4) and not the first.",
+      "found_on": "2026-12-31",
+      "recheck_on": "2027-01-11",
+      "recheck_note": null,
+      "owner": "COBI (Courses)",
+      "leaves_when": "JOURNAL 218-1 at Los Angeles Harbor College and KIN 305-1 at Los Angeles Valley College each hold SLOs or objectives in course_outcomes, or a second look at the district's library finds no outline of theirs and both are filed as having no public outline",
+      "examples": [
+        "Los Angeles Harbor College, JOURNAL 218-1",
+        "Los Angeles Valley College, KIN 305-1"
+      ],
+      "frees": {
+        "n": 2,
+        "what": "courses"
+      },
+      "actions": [
+        "Look the two course numbers up in the Los Angeles district's public outline library and load each outline found; where none is published, file the course as having no public outline."
+      ],
+      "from": "kb/reference/area_hunt_seeds.json"
+    },
+    {
       "area": "programs",
       "id": "hunt-programs-i1read-price-refusals-s773n",
       "key": "hunt-programs-i1read-price-refusals-s773n",
@@ -7966,31 +7935,6 @@
       ],
       "pillar": "Build",
       "from": "S765 item 1 worker, 2026-12-02 (handoff 765 item 2)"
-    },
-    {
-      "area": "subjects",
-      "id": "hunt-subjects-hancock-weex-noncredit",
-      "key": "hunt-subjects-hancock-weex-noncredit",
-      "kind": "subject_noncredit_decision",
-      "college": "Allan Hancock College",
-      "source": "kb/subject_title_hunt/20261207_common_picks_sam_rulings_wexp.csv (held: Hancock WEEX); kb/status/local_subject_titles.json (allan_hancock WEEX: 1 state course, noncredit only, Workforce Preparation)",
-      "reason": "The CPL curator's WEXP cleanup (Dec 7 2026, 5:52 AM PT, Subjects' chat) maps Allan Hancock WEEX, Work Experience (NC), to WEXP in section C. Its one course is noncredit, category Workforce Preparation, so the row resolves under the noncredit band: a credit or whole pick never reaches it, and kb/subject_decisions.py refuses a noncredit pick. It waits on a noncredit category decision, SUBJ:allan_hancock|WEEX|nc:workforce-preparation, and on whether that category can take a common code at all: under d-noncredit-four-categories-no-code-s701 Workforce Preparation's noncredit MQ discipline has no common code (kb/_build_noncredit_subject_titles.py MQ), so today the decision can carry a title only, and WEXP, a credit MQ discipline, cannot be its code (r-noncredit-disciplines-separate-in-mqs-sam-2026-11-21).",
-      "found_on": "2026-12-07",
-      "recheck_on": "2026-12-14",
-      "owner": "Subjects (COBI files the noncredit decision once the category's code question is settled)",
-      "examples": [
-        "Allan Hancock College WEEX, Work Experience (NC): 1 noncredit course, Workforce Preparation"
-      ],
-      "frees": {
-        "n": 1,
-        "what": "courses"
-      },
-      "actions": [
-        "File SUBJ:allan_hancock|WEEX|nc:workforce-preparation with a title only, the code left empty as d-noncredit-four-categories-no-code-s701 requires",
-        "If Workforce Preparation gains a common code, file that code on the decision instead"
-      ],
-      "from": "S777, COBIx's blocker on #4298 (head 5e0997d2)",
-      "examples_note": "one item"
     },
     {
       "area": "programs",
@@ -8085,30 +8029,32 @@
       "recheck_note": "S880, 2026-12-30 (round s880v): the college's 2026-27 list of 95 programs was read whole. It names no program for heritage speakers, and its one Spanish program is the A.A.-T degree (40244), which prints 5 of the 8 courses the state lists for this one. The round's verdict is not in the current catalog, and the college's own gap file keeps counting the program. What is left is a person's word that the catalog does not print it. S880n, 2026-12-27 (the 10:12Z firing), one live read of program_requirement_records (database time 10:14Z): 19976 holds no live row. No page read names it yet."
     },
     {
-      "kind": "outline_by_hand",
-      "college": "Cañada College",
-      "source": "The course outline of record for CBOT 472",
-      "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (BSOT M1079)",
-      "found_on": "2026-12-31",
-      "frees": {
-        "n": 1,
-        "what": "courses"
-      },
-      "examples": [
-        "CBOT 472 (BSOT M1079)"
-      ],
-      "from": "kb/status/outline_hunt.json",
-      "recheck_on": "2027-01-07",
-      "owner": "The CPL curator's lightning round",
+      "area": "credentials",
+      "kind": "credentials_review",
       "pillar": "Collect",
+      "found_on": "2026-12-31",
+      "recheck_on": "2027-01-14",
+      "owner": "Credentials area bot",
       "actions": [
         "Paste a URL",
         "Name a contact",
-        "Needs a sign-in",
         "No source"
       ],
-      "key": "outline_by_hand|Cañada College",
-      "examples_note": "one item"
+      "id": "hunt-credentials-acoustical-installer-sponsor-s881",
+      "college": "Cabrillo College",
+      "source": "The exhibit in MAP; the college's apprenticeship page",
+      "reason": "The Acoustical Installer Apprenticeship exhibit names no sponsor. Its label joins the northern and the southern carpenters' training committees, so it cannot be placed under either. The label's four other titles are placed, and the label keeps a row on Agency Issuers for this one exhibit.",
+      "examples": [
+        "MAPICA-AIA-1-001, Acoustical Installer Apprenticeship, 1 unit"
+      ],
+      "examples_note": "one exhibit",
+      "leaves_when": "Cabrillo College or MAP names the apprenticeship's sponsor, and kb/reference/issuer_tags.json places Carpenters Apprenticeship: Acoustical Installer under it.",
+      "frees": {
+        "n": 1,
+        "what": "exhibits"
+      },
+      "from": "the four combined issuer labels, issue #3358, comment 8266941439 (2026-12-31); added in S881",
+      "key": "hunt-credentials-acoustical-installer-sponsor-s881"
     },
     {
       "area": "library",
@@ -8161,32 +8107,6 @@
         "No source"
       ],
       "key": "outline_by_hand|Cerro Coso Community College",
-      "examples_note": "one item"
-    },
-    {
-      "kind": "outline_by_hand",
-      "college": "City College of San Francisco",
-      "source": "The course outline of record for EMT 5005",
-      "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (EMST M1065)",
-      "found_on": "2026-12-31",
-      "frees": {
-        "n": 1,
-        "what": "courses"
-      },
-      "examples": [
-        "EMT 5005 (EMST M1065)"
-      ],
-      "from": "kb/status/outline_hunt.json",
-      "recheck_on": "2027-01-07",
-      "owner": "The CPL curator's lightning round",
-      "pillar": "Collect",
-      "actions": [
-        "Paste a URL",
-        "Name a contact",
-        "Needs a sign-in",
-        "No source"
-      ],
-      "key": "outline_by_hand|City College of San Francisco",
       "examples_note": "one item"
     },
     {
@@ -8295,6 +8215,32 @@
         "No source"
       ],
       "key": "outline_by_hand|Crafton Hills College",
+      "examples_note": "one item"
+    },
+    {
+      "kind": "outline_by_hand",
+      "college": "Cypress College",
+      "source": "The course outline of record for AT 130 C",
+      "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (AUTO M1259)",
+      "found_on": "2026-12-31",
+      "frees": {
+        "n": 1,
+        "what": "courses"
+      },
+      "examples": [
+        "AT 130 C (AUTO M1259)"
+      ],
+      "from": "kb/status/outline_hunt.json",
+      "recheck_on": "2027-01-07",
+      "owner": "The CPL curator's lightning round",
+      "pillar": "Collect",
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "key": "outline_by_hand|Cypress College",
       "examples_note": "one item"
     },
     {
@@ -8641,6 +8587,31 @@
       "from": "S786n night run, the 09:12Z firing of 2026-12-09"
     },
     {
+      "key": "hunt-exhibits-aag-old-title-s881",
+      "college": "Las Positas College",
+      "pillar": "Collect",
+      "found_on": "2026-12-31",
+      "recheck_note": null,
+      "area": "exhibits",
+      "id": "hunt-exhibits-aag-old-title-s881",
+      "kind": "old_title_left_map",
+      "source": "kb/migrations/2026-12-31_s881_aag_issuer_receipt.json, left_alone",
+      "reason": "The old title AAG Industry Recognized Training names no exhibit in MAP today, and its saved decision reads keep. COBI relayed on December 31, 2026 (#3358, comment 8265282373) that it is to be retired. The CPL curator's yes in session that day covers the issuer of the eight exhibits and does not name this title.",
+      "recheck_on": "2027-01-07",
+      "owner": "CPL curator",
+      "leaves_when": "Sam says to retire the title or to keep it, and its saved decision reads that way.",
+      "frees": {
+        "n": 1,
+        "what": "credentials"
+      },
+      "actions": [
+        "Ask Sam: retire the old title or keep it"
+      ],
+      "examples": [],
+      "from": "kb/reference/area_hunt_seeds.json",
+      "examples_note": "no examples on file yet"
+    },
+    {
       "kind": "outline_by_hand",
       "college": "Lassen College",
       "source": "The course outline of record for AJ 65",
@@ -8892,32 +8863,6 @@
       "pillar": "Collect",
       "what_is_unreachable": "Whether Norco College's CHI 11 row on CCC000546118 is a false copy",
       "key": "coci_cn_district_check|hunt-skyview-ccc000546118-riverside-norco"
-    },
-    {
-      "kind": "outline_by_hand",
-      "college": "Ohlone College",
-      "source": "The course outline of record for BSM 910E",
-      "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (MGMT M1011)",
-      "found_on": "2026-12-31",
-      "frees": {
-        "n": 1,
-        "what": "courses"
-      },
-      "examples": [
-        "BSM 910E (MGMT M1011)"
-      ],
-      "from": "kb/status/outline_hunt.json",
-      "recheck_on": "2027-01-07",
-      "owner": "The CPL curator's lightning round",
-      "pillar": "Collect",
-      "actions": [
-        "Paste a URL",
-        "Name a contact",
-        "Needs a sign-in",
-        "No source"
-      ],
-      "key": "outline_by_hand|Ohlone College",
-      "examples_note": "one item"
     },
     {
       "kind": "outline_by_hand",
@@ -9174,6 +9119,34 @@
       "key": "hunt-courses-membership-count-links-needs-an-mid-filter-s836n",
       "recheck_note": "S862n, 10:12Z Dec 22: read, not fixed. kb/status/commons.json reads 4,044 of 19,607 cards missing; no view lists those cards (the Courses List holds no membership filter), and tests/commons_card_goals.test.js G9 requires every measured figure to be a link, so making the figure plain fails that test. The fix is a Courses List filter that lists the cards missing from kb/coci_minted_memberships.json, with the card's link moved to it.",
       "examples_note": "one item"
+    },
+    {
+      "area": "credentials",
+      "kind": "credentials_review",
+      "pillar": "Collect",
+      "found_on": "2026-12-31",
+      "recheck_on": "2027-01-14",
+      "owner": "Credentials area bot",
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "No source"
+      ],
+      "id": "hunt-credentials-gbci-parent-s881",
+      "college": "Statewide",
+      "source": "usgbc.org and gbci.org; kb/reference/issuer_tags.json parent_organizations",
+      "reason": "LEED Green Associate counts under Green Business Certification Inc. (GBCI), which issues it. The U.S. Green Building Council (USGBC) describes GBCI as independent, so GBCI names no parent organization on Agency Issuers. Both sites are read again on the date.",
+      "examples": [
+        "LEED Green Associate, MAPICI-LGA-1-001, Santa Monica College"
+      ],
+      "examples_note": "one issuer, shown by one exhibit",
+      "leaves_when": "Both sites are read on or after 2027-01-14, and kb/reference/issuer_tags.json holds what they say of a parent organization, or still names none.",
+      "frees": {
+        "n": 1,
+        "what": "credential issuers"
+      },
+      "from": "the four combined issuer labels, issue #3358, comment 8266941439 (2026-12-31); added in S881",
+      "key": "hunt-credentials-gbci-parent-s881"
     },
     {
       "area": "exhibits",
