@@ -111,8 +111,8 @@ noncredit page follows, *"integrated and in harmony"*.
   *Copy*. Its address holds the marks, travels in the request's note and opens again from the Exhibits tab's *Requests*; nothing new is
   stored, and storing a finished review would go through Governance first. Certified Welder's best match is 44, WELD M1014
   (`r-certified-welder-review-look-sam-2026-12-31`). 21 of the 28 are compared (#5983). Seven wait: ASE MLR, ASE AST, CPC, Stukent and
-  CRCST for the issuer's own list of skills, SACA C-101 and C-103 for more than one line each. **NEXT:** `library/adopt/review_matches.json`
-  joins the nightly build, and Certified Welder gains *personal safety equipment* from the society's standard.
+  CRCST for the issuer's own list of skills, SACA C-101 and C-103 for more than one line each. The nightly job rebuilds
+  `library/adopt/review_matches.json` (#6073). **NEXT:** Certified Welder gains *personal safety equipment* from the society's standard.
 - ***Resource Links* and *CPL* in place of a vague *credit*** (#5997), on the Catalog, its evidence page and the Library's front page, and
   on every piece with the public header (#6042, from `library/piece_header.js`). *What is CPL?* and *Common terms* lead the list. A college
   *gives CPL*, a credential *earns* it: the one wording here, in the list's CSV and on the Adult Ed page (#6037).

@@ -1,2 +1,2 @@
-file=kb/migrations/2026-12-31_s881_outline_links.sql
-name=s881_outline_links
+file=kb/migrations/2026-12-31_s881_plo_partial.sql
+name=s881_plo_partial
