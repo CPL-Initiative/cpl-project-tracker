@@ -1,44 +1,98 @@
 {
- "read_at": "2027-01-01T03:36Z",
+ "read_at": "2027-01-01T04:33Z",
  "site": "https://cpl-initiative.github.io/cpl-project-tracker/",
- "pages": 2,
- "failing": 1,
+ "pages": 5,
+ "failing": 5,
  "rows": [
   {
-   "name": "Sierra, one question",
-   "at": "sierra/",
+   "name": "Riverside City, HIS 2 with HIST 2's outline",
+   "at": "#cpl-pathways/college/Riverside City College/record/18111/course/HIS%202",
    "width": 1440,
    "ok": false,
    "settled": true,
    "missing": [
-    "prior learning"
+    "for HIST 2"
    ],
    "found": [],
    "sideways": 0,
-   "words": "Hello, I'm Sierra Ask how your work, training and service can count as college credit. What is CPL? Sierra I couldn't reach COBI. Check your connection. Try again Ask New question",
+   "words": "CPL Pathways COBI CPL Pathways Riverside City College Humanities, Philosophy & Arts View as Student College Partner Resource Links Humanities, Philosophy & Arts Riverside City College, an associate degree. Ask Sierra Hide Ask Associate degree A.A. Humanities, Philosophy & Arts, 18 units in the major Up to 18 units of credit Career Administration and 4 more careers Associate degree in Humanities, Philosophy & Arts Credit for prior learning can earn up to 18 of its 18 units in the major. Certifications Adopt DLPT, Spanish Adobe Certified Professional, Visual Design See all 2 Included Disciplines and Courses, choose 18 units ASL 1 CVC 4 units American Sign Language 1 ASL 2 CVC 4 units American Sign Language 2 ASL 3 CVC 4 units American Sign Language 3 ASL 4 CVC 4 units American Sign Language 4 ASL 5 CVC 4 units American Sign Language for Interpreters ASL 10 CVC 3 units Introduction to Sign Language Interpreting ASL 11 4.5 units American Sign Language Interpreting I ASL 12 4.5 units American Sign Language Interpreting II ASL 13 4.5 units American Sign Language Interpreting III ASL 14 2 units American Sign Language Interpreting IV/Practicum ASL 20 CVC 3 units Ethical and Professional St",
    "picture": "01.jpg",
-   "ms": 7863,
+   "ms": 4704,
    "errors": [],
-   "stopped": [
-    "POST https://hvuwhnbuahrtptokpqfh.supabase.co/functions/v1/cpl-chat"
-   ],
+   "stopped": [],
    "tries": 2
   },
   {
-   "name": "CPL opportunities, Norco",
-   "at": "library/cpl-opportunity/?college=Norco%20College",
-   "width": 1440,
-   "ok": true,
+   "name": "Riverside City, ECO 7 with ECON C2002's outline, phone",
+   "at": "#cpl-pathways/college/Riverside City College/record/18108/course/ECO%207",
+   "width": 390,
+   "ok": false,
    "settled": true,
-   "missing": [],
+   "missing": [
+    "for ECON C2002"
+   ],
    "found": [],
    "sideways": 0,
-   "words": "College Norco College CPL OPPORTUNITY ANALYSIS · 2027-01-01 Norco College Where Norco College's courses already carry credit for prior learning, where a statewide credit recommendation could be adopted, and where peer colleges award credit it does not yet. Each figure below opens its courses; a course opens its detail beside the list. Download CPL Extract Shareable link: https://cpl-initiative.github.io/cpl-project-tracker/library/cpl-opportunity/?college=Norco%20College Copy link to this view At a glance 940 Courses Every course in COCI's list, and the courses its MAP exhibits name 50 Could adopt 114 statewide credit recommendations match these courses 5 High priority Courses ranked first to take to faculty 204 Carry CPL now 272 MAP exhibit lines, AP and IB left out 161 Programs active in COCI Opens the Programs view Courses Programs Programs active in COCI Each program's CPL coverage, read from the courses its catalog page lists. The link opens that page. Program Award Control number TOP CPL coverage Catalog 3D GAME Modeling and Animation A.S. Degree 40014 0614.00 Some coverage Catalog page 3D GAME Modeling and Animation Certificate of Achievement 40001 0614.00 Some coverage Cata",
+   "words": "CPL Pathways COBI CPL Pathways Riverside City College Administration & Information Systems View as Student College Partner Resource Links Administration & Information Systems Riverside City College, an associate degree. Ask Sierra Hide Ask Associate degree A.A. Administration & Information Systems, 18 units in the major Up to 18 units of credit Career Administrative support positions Associate degree in Administration & Information Systems Credit for prior learning can earn up to 18 of its 18 units in the major. Certifications McDonald's General Manager Business Leader Capstone C++ Certified Associate Programmer Adopt CompTIA Tech+ See all 6 Required courses, choose 9 units ACC 1A CVC 3 units Principles of Accounting I Adopt BUS 10 3 units Introduction to Business, or BUS 10H Adopt BUS 18A 3 units Business Law I Adopt CAT 3 3 units Computer Applications for Business CPL CIS 1A 3 units Introduction to Computer Information Systems CPL Adopt CompTIA Tech+ CIS 3 3 units Computer Applications for Business CPL Adopt ECON C2001 3 units Principles of Microeconomics, or ECON C2001H Adopt ECON C2002 3 units Principles of Macroeconomics, or ECON C2002H Adopt POLS 8 3 units Introduction To Pub",
    "picture": "02.jpg",
-   "ms": 8978,
+   "ms": 4374,
    "errors": [],
    "stopped": [],
-   "tries": 1
+   "tries": 2
+  },
+  {
+   "name": "Palomar, AP AC 701 with AC 701's outline",
+   "at": "#cpl-pathways/college/Palomar College/record/10883/course/AP%20AC%20701",
+   "width": 1440,
+   "ok": false,
+   "settled": true,
+   "missing": [
+    "for AC 701"
+   ],
+   "found": [],
+   "sideways": 0,
+   "words": "CPL Pathways COBI CPL Pathways Palomar College Apprenticeship-Drywall/Lather View as Student College Partner Resource Links Apprenticeship-Drywall/Lather Palomar College, a certificate that carries into an associate degree. Ask Sierra Hide Ask Certificate of achievement 21 to 24.5 units 46 courses Associate degree A.S. Apprenticeship-Drywall/Lather, 21 to 24.5 units in the major Every certificate course carries in Career Drywall/lather journey worker Associate degree in Apprenticeship-Drywall/Lather 21 to 24.5 units in the major. No course here has CPL yet. Units differ. The blocks add to 21.5–28.5 units; the catalog prints 21–24.5 units. Certifications Adopt Basic Lathing Carpenters Apprenticeship, Drywall and Lather Carpenters Apprenticeship, Drywall Finisher Carpenters Apprenticeship, Millwright Drywall and Acoustical Ceilings Carpenters Apprenticeship, Acoustical Installer See all 32 Program requirements, 17.5 units AP WE 712 4 units DRYWALL/ACOUSTICAL WORK EXPERIENCE AP DL 701 1.5 units ORIENTATION, or AP AC 701, AP PL 701 Adopt Carpenters Apprenticeship, Drywall Finisher Carpenters Apprenticeship, Drywall and Lather and 3 more AP DL 702 1.5 units SAFETY AND HEALTH CERTIFICATI",
+   "picture": "03.jpg",
+   "ms": 4524,
+   "errors": [],
+   "stopped": [],
+   "tries": 2
+  },
+  {
+   "name": "West Valley, KINS 7.1 with KINS7.10's outline",
+   "at": "#cpl-pathways/college/West Valley College/record/06252/course/KINS%207.1",
+   "width": 1440,
+   "ok": false,
+   "settled": true,
+   "missing": [
+    "for KINS7.10"
+   ],
+   "found": [],
+   "sideways": 0,
+   "words": "CPL Pathways COBI CPL Pathways West Valley College Kinesiology View as Student College Partner Resource Links Kinesiology West Valley College, an associate degree. Ask Sierra Hide Ask Associate degree A.A. Kinesiology, 30 units in the major Career Physical Therapist Assistant and 13 more careers Associate degree in Kinesiology 30 units in the major. No course here has CPL yet. Certifications Adopt CSCS Introduction to Chemistry Self Defense Request AFPA Senior Nutrition Specialist ISSA Senior Fitness ISSA Certified Nutritionist See all 94 Major core requirements BIOL047 CVC 5 units Human Anatomy Adopt BIOL048 CVC 5 units Human Physiology Adopt KINT030 3 units Introduction to Kinesiology Adopt KINT031 CVC 3 units Psychological Foundations of Sport KINT032 3 units Introduction to Coaching Sport NUTR015 CVC 3 units Human Nutrition Major Core Requirements: Select one CHEM002 CVC 4 units Introductory Chemistry Adopt Introduction to Chemistry CHEM030A CVC 4 units Fundamentals of Chemistry Adopt Introduction to Chemistry CHEM060 4 units Survey of General, Organic, and Biochemistry Major Electives: Kinesiology Activity, choose 4 units KINS2.02 1 unit Lifeguard Training KINS2.04 1 unit Swim",
+   "picture": "04.jpg",
+   "ms": 4561,
+   "errors": [],
+   "stopped": [],
+   "tries": 2
+  },
+  {
+   "name": "De Anza, F TV 070A with F/TVD070A's outline",
+   "at": "#cpl-pathways/college/De Anza College/record/41327/course/F%20TV%20070A",
+   "width": 1440,
+   "ok": false,
+   "settled": true,
+   "missing": [
+    "for F/TVD070A"
+   ],
+   "found": [],
+   "sideways": 0,
+   "words": "CPL Pathways COBI CPL Pathways De Anza College Film/TV: Animation View as Student College Partner Resource Links Film/TV: Animation De Anza College, a certificate that carries into an associate degree. Ask Sierra Hide Ask Certificate of achievement 25 units 8 courses to choose from Associate degree 90 units A.A., Film/TV: Animation, 48 to 49 units in the major Every certificate course carries in Career 2D and 3D animators and 5 more careers Certificate of achievement 25 units. No course here has CPL yet. Required core, 21 units F/TV 17G 4 units F/TV 17H 4 units F/TV 66A 3 units F/TV 67A 4 units F/TV 68A 3 units F/TV 70A 3 units List A, choose 4 units F/TV 6A 4 units F/TV 72G 4 units From the 2026–2027 catalog (opens in a new tab) , control number 41327. Confidence 100 of 100. Confirm your plan with a counselor. Programs sharing courses (1) Program learning outcomes (3) Credentials to adopt None match a course here yet. The record None of the 8 courses have CPL in MAP. Catalog check CPL coordinator Ask Sierra Print or save Catalog check Confidence 100 Measure Finding Score Courses All 8 the state lists 100 Units Match the printed total 100 Catalog page The page read 100 Catalog year",
+   "picture": "05.jpg",
+   "ms": 4068,
+   "errors": [],
+   "stopped": [],
+   "tries": 2
   }
  ]
 }
