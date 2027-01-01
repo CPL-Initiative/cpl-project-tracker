@@ -1,0 +1,473 @@
+{
+ "what": "course_outcomes_load: course SLOs as printed, by college and course (Sheet 70 card 3)",
+ "host": "riohondo",
+ "load_run": "53093916257",
+ "reads": [
+  "kb/course_outcomes/riohondo/read_53090925545_p1of1.json"
+ ],
+ "kind": "missing",
+ "held_back": 0,
+ "held_back_never_posted": 0,
+ "held_back_never_posted_rows": [],
+ "left_rows": [],
+ "statewide_gives_way": 0,
+ "statewide_gives_way_rows": [],
+ "family_outlines": {
+  "posted": 0,
+  "held": [],
+  "other_title": []
+ },
+ "renamed_outlines": {
+  "posted": 0,
+  "left_out": []
+ },
+ "reparsed_held": 0,
+ "reparsed_held_rows": [],
+ "older_read_held": 0,
+ "older_read_held_rows": [],
+ "beside_other_read": 0,
+ "beside_other_read_rows": [],
+ "posted": 72,
+ "inserted": 72,
+ "kept": 0,
+ "skipped": 0,
+ "skipped_rows": [],
+ "error": null,
+ "inserted_keys": [
+  {
+   "id": 233860,
+   "kind": "objective",
+   "college": "Rio Hondo College",
+   "course_code": "AUTO 300"
+  },
+  {
+   "id": 233861,
+   "kind": "slo",
+   "college": "Rio Hondo College",
+   "course_code": "AUTO 300"
+  },
+  {
+   "id": 233862,
+   "kind": "objective",
+   "college": "Rio Hondo College",
+   "course_code": "AUTO 310"
+  },
+  {
+   "id": 233863,
+   "kind": "slo",
+   "college": "Rio Hondo College",
+   "course_code": "AUTO 310"
+  },
+  {
+   "id": 233864,
+   "kind": "objective",
+   "college": "Rio Hondo College",
+   "course_code": "AUTO 320"
+  },
+  {
+   "id": 233865,
+   "kind": "slo",
+   "college": "Rio Hondo College",
+   "course_code": "AUTO 320"
+  },
+  {
+   "id": 233866,
+   "kind": "objective",
+   "college": "Rio Hondo College",
+   "course_code": "AUTO 330"
+  },
+  {
+   "id": 233867,
+   "kind": "slo",
+   "college": "Rio Hondo College",
+   "course_code": "AUTO 330"
+  },
+  {
+   "id": 233868,
+   "kind": "objective",
+   "college": "Rio Hondo College",
+   "course_code": "AUTO 340"
+  },
+  {
+   "id": 233869,
+   "kind": "slo",
+   "college": "Rio Hondo College",
+   "course_code": "AUTO 340"
+  },
+  {
+   "id": 233870,
+   "kind": "objective",
+   "college": "Rio Hondo College",
+   "course_code": "AUTO 360"
+  },
+  {
+   "id": 233871,
+   "kind": "slo",
+   "college": "Rio Hondo College",
+   "course_code": "AUTO 360"
+  },
+  {
+   "id": 233872,
+   "kind": "objective",
+   "college": "Rio Hondo College",
+   "course_code": "AUTO 375"
+  },
+  {
+   "id": 233873,
+   "kind": "slo",
+   "college": "Rio Hondo College",
+   "course_code": "AUTO 375"
+  },
+  {
+   "id": 233874,
+   "kind": "objective",
+   "college": "Rio Hondo College",
+   "course_code": "AUTO 400"
+  },
+  {
+   "id": 233875,
+   "kind": "slo",
+   "college": "Rio Hondo College",
+   "course_code": "AUTO 400"
+  },
+  {
+   "id": 233876,
+   "kind": "objective",
+   "college": "Rio Hondo College",
+   "course_code": "AUTO 410"
+  },
+  {
+   "id": 233877,
+   "kind": "slo",
+   "college": "Rio Hondo College",
+   "course_code": "AUTO 410"
+  },
+  {
+   "id": 233878,
+   "kind": "objective",
+   "college": "Rio Hondo College",
+   "course_code": "AUTO 420"
+  },
+  {
+   "id": 233879,
+   "kind": "slo",
+   "college": "Rio Hondo College",
+   "course_code": "AUTO 420"
+  },
+  {
+   "id": 233880,
+   "kind": "objective",
+   "college": "Rio Hondo College",
+   "course_code": "AUTO 435"
+  },
+  {
+   "id": 233881,
+   "kind": "slo",
+   "college": "Rio Hondo College",
+   "course_code": "AUTO 435"
+  },
+  {
+   "id": 233882,
+   "kind": "objective",
+   "college": "Rio Hondo College",
+   "course_code": "AUTO 440"
+  },
+  {
+   "id": 233883,
+   "kind": "slo",
+   "college": "Rio Hondo College",
+   "course_code": "AUTO 440"
+  },
+  {
+   "id": 233884,
+   "kind": "objective",
+   "college": "Rio Hondo College",
+   "course_code": "AUTO 480"
+  },
+  {
+   "id": 233885,
+   "kind": "slo",
+   "college": "Rio Hondo College",
+   "course_code": "AUTO 480"
+  },
+  {
+   "id": 233886,
+   "kind": "objective",
+   "college": "Rio Hondo College",
+   "course_code": "ENGL 325"
+  },
+  {
+   "id": 233887,
+   "kind": "slo",
+   "college": "Rio Hondo College",
+   "course_code": "ENGL 325"
+  },
+  {
+   "id": 233888,
+   "kind": "objective",
+   "college": "Rio Hondo College",
+   "course_code": "GEOG 310"
+  },
+  {
+   "id": 233889,
+   "kind": "slo",
+   "college": "Rio Hondo College",
+   "course_code": "GEOG 310"
+  },
+  {
+   "id": 233890,
+   "kind": "objective",
+   "college": "Rio Hondo College",
+   "course_code": "HIST 325"
+  },
+  {
+   "id": 233891,
+   "kind": "slo",
+   "college": "Rio Hondo College",
+   "course_code": "HIST 325"
+  },
+  {
+   "id": 233892,
+   "kind": "objective",
+   "college": "Rio Hondo College",
+   "course_code": "MUST 300A"
+  },
+  {
+   "id": 233893,
+   "kind": "slo",
+   "college": "Rio Hondo College",
+   "course_code": "MUST 300A"
+  },
+  {
+   "id": 233894,
+   "kind": "objective",
+   "college": "Rio Hondo College",
+   "course_code": "MUST 300B"
+  },
+  {
+   "id": 233895,
+   "kind": "slo",
+   "college": "Rio Hondo College",
+   "course_code": "MUST 300B"
+  },
+  {
+   "id": 233896,
+   "kind": "objective",
+   "college": "Rio Hondo College",
+   "course_code": "MUST 305"
+  },
+  {
+   "id": 233897,
+   "kind": "slo",
+   "college": "Rio Hondo College",
+   "course_code": "MUST 305"
+  },
+  {
+   "id": 233898,
+   "kind": "objective",
+   "college": "Rio Hondo College",
+   "course_code": "MUST 312"
+  },
+  {
+   "id": 233899,
+   "kind": "slo",
+   "college": "Rio Hondo College",
+   "course_code": "MUST 312"
+  },
+  {
+   "id": 233900,
+   "kind": "objective",
+   "college": "Rio Hondo College",
+   "course_code": "MUST 316"
+  },
+  {
+   "id": 233901,
+   "kind": "slo",
+   "college": "Rio Hondo College",
+   "course_code": "MUST 316"
+  },
+  {
+   "id": 233902,
+   "kind": "objective",
+   "college": "Rio Hondo College",
+   "course_code": "MUST 351"
+  },
+  {
+   "id": 233903,
+   "kind": "slo",
+   "college": "Rio Hondo College",
+   "course_code": "MUST 351"
+  },
+  {
+   "id": 233904,
+   "kind": "objective",
+   "college": "Rio Hondo College",
+   "course_code": "MUST 361"
+  },
+  {
+   "id": 233905,
+   "kind": "slo",
+   "college": "Rio Hondo College",
+   "course_code": "MUST 361"
+  },
+  {
+   "id": 233906,
+   "kind": "objective",
+   "college": "Rio Hondo College",
+   "course_code": "MUST 365"
+  },
+  {
+   "id": 233907,
+   "kind": "slo",
+   "college": "Rio Hondo College",
+   "course_code": "MUST 365"
+  },
+  {
+   "id": 233908,
+   "kind": "objective",
+   "college": "Rio Hondo College",
+   "course_code": "MUST 397"
+  },
+  {
+   "id": 233909,
+   "kind": "slo",
+   "college": "Rio Hondo College",
+   "course_code": "MUST 397"
+  },
+  {
+   "id": 233910,
+   "kind": "objective",
+   "college": "Rio Hondo College",
+   "course_code": "MUST 398"
+  },
+  {
+   "id": 233911,
+   "kind": "slo",
+   "college": "Rio Hondo College",
+   "course_code": "MUST 398"
+  },
+  {
+   "id": 233912,
+   "kind": "objective",
+   "college": "Rio Hondo College",
+   "course_code": "MUST 400A"
+  },
+  {
+   "id": 233913,
+   "kind": "slo",
+   "college": "Rio Hondo College",
+   "course_code": "MUST 400A"
+  },
+  {
+   "id": 233914,
+   "kind": "objective",
+   "college": "Rio Hondo College",
+   "course_code": "MUST 400B"
+  },
+  {
+   "id": 233915,
+   "kind": "slo",
+   "college": "Rio Hondo College",
+   "course_code": "MUST 400B"
+  },
+  {
+   "id": 233916,
+   "kind": "objective",
+   "college": "Rio Hondo College",
+   "course_code": "MUST 421"
+  },
+  {
+   "id": 233917,
+   "kind": "slo",
+   "college": "Rio Hondo College",
+   "course_code": "MUST 421"
+  },
+  {
+   "id": 233918,
+   "kind": "objective",
+   "college": "Rio Hondo College",
+   "course_code": "MUST 422"
+  },
+  {
+   "id": 233919,
+   "kind": "slo",
+   "college": "Rio Hondo College",
+   "course_code": "MUST 422"
+  },
+  {
+   "id": 233920,
+   "kind": "objective",
+   "college": "Rio Hondo College",
+   "course_code": "MUST 441"
+  },
+  {
+   "id": 233921,
+   "kind": "slo",
+   "college": "Rio Hondo College",
+   "course_code": "MUST 441"
+  },
+  {
+   "id": 233922,
+   "kind": "objective",
+   "college": "Rio Hondo College",
+   "course_code": "MUST 497"
+  },
+  {
+   "id": 233923,
+   "kind": "slo",
+   "college": "Rio Hondo College",
+   "course_code": "MUST 497"
+  },
+  {
+   "id": 233924,
+   "kind": "objective",
+   "college": "Rio Hondo College",
+   "course_code": "MUST 498"
+  },
+  {
+   "id": 233925,
+   "kind": "slo",
+   "college": "Rio Hondo College",
+   "course_code": "MUST 498"
+  },
+  {
+   "id": 233926,
+   "kind": "objective",
+   "college": "Rio Hondo College",
+   "course_code": "NBAS 044"
+  },
+  {
+   "id": 233927,
+   "kind": "slo",
+   "college": "Rio Hondo College",
+   "course_code": "NBAS 044"
+  },
+  {
+   "id": 233928,
+   "kind": "objective",
+   "college": "Rio Hondo College",
+   "course_code": "NBAS 045"
+  },
+  {
+   "id": 233929,
+   "kind": "slo",
+   "college": "Rio Hondo College",
+   "course_code": "NBAS 045"
+  },
+  {
+   "id": 233930,
+   "kind": "objective",
+   "college": "Rio Hondo College",
+   "course_code": "PHIL 325"
+  },
+  {
+   "id": 233931,
+   "kind": "slo",
+   "college": "Rio Hondo College",
+   "course_code": "PHIL 325"
+  }
+ ],
+ "rollback": "delete from public.course_outcomes where id in (233860, 233861, 233862, 233863, 233864, 233865, 233866, 233867, 233868, 233869, 233870, 233871, 233872, 233873, 233874, 233875, 233876, 233877, 233878, 233879, 233880, 233881, 233882, 233883, 233884, 233885, 233886, 233887, 233888, 233889, 233890, 233891, 233892, 233893, 233894, 233895, 233896, 233897, 233898, 233899, 233900, 233901, 233902, 233903, 233904, 233905, 233906, 233907, 233908, 233909, 233910, 233911, 233912, 233913, 233914, 233915, 233916, 233917, 233918, 233919, 233920, 233921, 233922, 233923, 233924, 233925, 233926, 233927, 233928, 233929, 233930, 233931);",
+ "rollback_by_key_if_error": null,
+ "rollback_note": "rollback deletes the ids the responses named. rollback_by_key_if_error is filed only when error is set: a batch may have committed without its response. It takes every row of the sent kinds and (college, read_run) pairs, including any an earlier load of the same read inserted."
+}
