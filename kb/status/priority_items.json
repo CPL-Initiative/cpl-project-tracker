@@ -90,9 +90,9 @@
     "direction": "at_most",
     "threshold": 0.2,
     "counts_manual_grabs": false,
-    "n": 426,
+    "n": 413,
     "of": 2644,
-    "value": 0.1611,
+    "value": 0.1562,
     "measured": true,
     "met": true,
     "source": "kb/status/mapped_remint_readiness.json needs_text of pool",
@@ -246,8 +246,8 @@
   ]
  },
  "about": "The CPL Commons Priority List as data, written by scripts/build_priority_items.js from the page's own code (commons_front.js jobItems, jobNote, jobStates, nextNeed, rowActs) over the committed files, on main after each merge. items is the list in the page's order: size.courses, the courses of active programs the job adds data to or connects, most first, and a job whose size is not known last. waits_on names who the work waits on and parts its shares. order_of_operations carries each gate as computed and each card's stage and edges, a label since December 31, 2026; card_items holds one entry per Commons card short of 100 percent, off the list. No live read: live_overlay names what the page adds in a browser.",
- "generated_at": "2027-01-01T07:51:54Z",
- "head": "595ed258c929d39e36474610739126e138583c47",
+ "generated_at": "2027-01-01T09:33:06Z",
+ "head": "900b301c4aabf34970e07ff9b486631a4b56cb71",
  "items": [
   {
    "id": "objectives",
@@ -255,15 +255,15 @@
    "pillar": "Collect",
    "wave": false,
    "card": "courses-data",
-   "metric": "65,265 of 88,735 courses on programs active in COCI done, read from course outlines",
-   "n": 23470,
+   "metric": "65,313 of 88,735 courses on programs active in COCI done, read from course outlines",
+   "n": 23422,
    "list": "cobi",
    "list_n": 1,
    "size": {
-    "courses": 23470,
+    "courses": 23422,
     "by": "courses",
-    "items": 23470,
-    "matched": 23470
+    "items": 23422,
+    "matched": 23422
    },
    "waits_on": "college",
    "parts": [
@@ -271,7 +271,7 @@
      "who": "cobi",
      "n": 93,
      "names": null,
-     "courses": 5671
+     "courses": 5623
     },
     {
      "who": "college",
@@ -476,14 +476,14 @@
    },
    "parked": [],
    "sam_acted": [],
-   "prompt": "COBI Courses bot, sweep: Course objectives still to collect on CPL Commons (Collect), job 1 of 22.\nNothing on this job awaits a ruling. It waits on the college.\nMetric: 65,265 of 88,735 courses on programs active in COCI done, read from course outlines.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#commons/bar/catalogs\nOwner: COBI. Recheck Jan 2, 2027.\nNext need: Collect: waiting on the college; Curate: waits on Collect; Connect: waits on Collect.\nHolds: A paid extract waits on your go.\nRead each reply when it lands, work the rest and hand back what you found. If an item turns up that needs a ruling, file it unruled; the job returns to the ruling list on its own. A recheck date passing does not bring it back.",
-   "sweep_prompt": "COBI Courses bot, sweep: job 1 of 22 on CPL Commons (Collect), Course objectives still to collect.\nState hash: f201a9ef0dbadd8eea2241bfe70756c1781952fd65ee86327ca9947550e181c7. If kb/status/priority_items.json carries a different hash for job objectives when you start, the job moved; read the new item first.\nMetric: 65,265 of 88,735 courses on programs active in COCI done, read from course outlines.\nNext need: Collect: waiting on the college; Curate: waits on Collect; Connect: waits on Collect.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#commons/bar/catalogs\nYou may: write a packet for this job, and write a hunt row (the kb/status/collect_hunts.json row shape: college, kind, source, reason, what_is_unreachable, found_on, recheck_on, frees, owner) for each source you cannot read.\nYou may not: save a ruling or any curation, contact a college, sign in anywhere, or spend money. Each of those waits on a person.\nPacket shape (JSON): { \"job\": \"objectives\", \"state_hash\": \"f201a9ef0dbadd8eea2241bfe70756c1781952fd65ee86327ca9947550e181c7\", \"written\": <UTC time, Z>, \"bot\": \"Courses\", \"items\": [{ \"item\": <the college, course, code or title>, \"evidence\": <a link or the quoted source>, \"proposal\": <what to load or change>, \"confidence\": <0-100> }], \"hunt_rows\": [<rows in the collect_hunts shape>], \"next_need\": <what is still open> }.\nHand the packet back; a person or a reviewed load files it.",
+   "prompt": "COBI Courses bot, sweep: Course objectives still to collect on CPL Commons (Collect), job 1 of 22.\nNothing on this job awaits a ruling. It waits on the college.\nMetric: 65,313 of 88,735 courses on programs active in COCI done, read from course outlines.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#commons/bar/catalogs\nOwner: COBI. Recheck Jan 2, 2027.\nNext need: Collect: waiting on the college; Curate: waits on Collect; Connect: waits on Collect.\nHolds: A paid extract waits on your go.\nRead each reply when it lands, work the rest and hand back what you found. If an item turns up that needs a ruling, file it unruled; the job returns to the ruling list on its own. A recheck date passing does not bring it back.",
+   "sweep_prompt": "COBI Courses bot, sweep: job 1 of 22 on CPL Commons (Collect), Course objectives still to collect.\nState hash: 79bbe763329871161e22f6e681a7c1bd2abe4ebfd85e427b1d1a511e86e376ac. If kb/status/priority_items.json carries a different hash for job objectives when you start, the job moved; read the new item first.\nMetric: 65,313 of 88,735 courses on programs active in COCI done, read from course outlines.\nNext need: Collect: waiting on the college; Curate: waits on Collect; Connect: waits on Collect.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#commons/bar/catalogs\nYou may: write a packet for this job, and write a hunt row (the kb/status/collect_hunts.json row shape: college, kind, source, reason, what_is_unreachable, found_on, recheck_on, frees, owner) for each source you cannot read.\nYou may not: save a ruling or any curation, contact a college, sign in anywhere, or spend money. Each of those waits on a person.\nPacket shape (JSON): { \"job\": \"objectives\", \"state_hash\": \"79bbe763329871161e22f6e681a7c1bd2abe4ebfd85e427b1d1a511e86e376ac\", \"written\": <UTC time, Z>, \"bot\": \"Courses\", \"items\": [{ \"item\": <the college, course, code or title>, \"evidence\": <a link or the quoted source>, \"proposal\": <what to load or change>, \"confidence\": <0-100> }], \"hunt_rows\": [<rows in the collect_hunts shape>], \"next_need\": <what is still open> }.\nHand the packet back; a person or a reviewed load files it.",
    "owner_bot": {
     "area": "Courses",
     "id": "443424f4-5f22-4634-ab4f-f050d97d910b"
    },
    "assist_bots": [],
-   "state_hash": "f201a9ef0dbadd8eea2241bfe70756c1781952fd65ee86327ca9947550e181c7",
+   "state_hash": "79bbe763329871161e22f6e681a7c1bd2abe4ebfd85e427b1d1a511e86e376ac",
    "live_overlay": null
   },
   {
@@ -502,7 +502,7 @@
    "list": "cobi",
    "list_n": 2,
    "size": {
-    "courses": 17322,
+    "courses": 17291,
     "by": "sources",
     "items": 330,
     "matched": 123
@@ -513,7 +513,7 @@
      "who": "cobi",
      "n": 330,
      "names": null,
-     "courses": 17322
+     "courses": 17291
     }
    ],
    "open_question": null,
@@ -562,15 +562,15 @@
    "pillar": "Collect",
    "wave": false,
    "card": "courses-data",
-   "metric": "73,705 of 88,735 courses on programs active in COCI done, read from course outlines",
-   "n": 15030,
+   "metric": "73,752 of 88,735 courses on programs active in COCI done, read from course outlines",
+   "n": 14983,
    "list": "cobi",
    "list_n": 3,
    "size": {
-    "courses": 15030,
+    "courses": 14983,
     "by": "courses",
-    "items": 15030,
-    "matched": 15030
+    "items": 14983,
+    "matched": 14983
    },
    "waits_on": "college",
    "parts": [
@@ -578,7 +578,7 @@
      "who": "cobi",
      "n": 95,
      "names": null,
-     "courses": 6491
+     "courses": 6444
     },
     {
      "who": "college",
@@ -741,14 +741,14 @@
    },
    "parked": [],
    "sam_acted": [],
-   "prompt": "COBI Courses bot, sweep: Course SLOs still to collect on CPL Commons (Collect), job 3 of 22.\nNothing on this job awaits a ruling. It waits on the college.\nMetric: 73,705 of 88,735 courses on programs active in COCI done, read from course outlines.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#commons/bar/catalogs\nOwner: COBI. Recheck Jan 2, 2027.\nNext need: Collect: waiting on the college; Curate: waits on Collect; Connect: waits on Collect.\nHolds: A paid extract waits on your go.\nRead each reply when it lands, work the rest and hand back what you found. If an item turns up that needs a ruling, file it unruled; the job returns to the ruling list on its own. A recheck date passing does not bring it back.",
-   "sweep_prompt": "COBI Courses bot, sweep: job 3 of 22 on CPL Commons (Collect), Course SLOs still to collect.\nState hash: 7f536b93655f17a5502e467677e4bc5007a786d723db22f0bb0b2b547c71818f. If kb/status/priority_items.json carries a different hash for job slos when you start, the job moved; read the new item first.\nMetric: 73,705 of 88,735 courses on programs active in COCI done, read from course outlines.\nNext need: Collect: waiting on the college; Curate: waits on Collect; Connect: waits on Collect.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#commons/bar/catalogs\nYou may: write a packet for this job, and write a hunt row (the kb/status/collect_hunts.json row shape: college, kind, source, reason, what_is_unreachable, found_on, recheck_on, frees, owner) for each source you cannot read.\nYou may not: save a ruling or any curation, contact a college, sign in anywhere, or spend money. Each of those waits on a person.\nPacket shape (JSON): { \"job\": \"slos\", \"state_hash\": \"7f536b93655f17a5502e467677e4bc5007a786d723db22f0bb0b2b547c71818f\", \"written\": <UTC time, Z>, \"bot\": \"Courses\", \"items\": [{ \"item\": <the college, course, code or title>, \"evidence\": <a link or the quoted source>, \"proposal\": <what to load or change>, \"confidence\": <0-100> }], \"hunt_rows\": [<rows in the collect_hunts shape>], \"next_need\": <what is still open> }.\nHand the packet back; a person or a reviewed load files it.",
+   "prompt": "COBI Courses bot, sweep: Course SLOs still to collect on CPL Commons (Collect), job 3 of 22.\nNothing on this job awaits a ruling. It waits on the college.\nMetric: 73,752 of 88,735 courses on programs active in COCI done, read from course outlines.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#commons/bar/catalogs\nOwner: COBI. Recheck Jan 2, 2027.\nNext need: Collect: waiting on the college; Curate: waits on Collect; Connect: waits on Collect.\nHolds: A paid extract waits on your go.\nRead each reply when it lands, work the rest and hand back what you found. If an item turns up that needs a ruling, file it unruled; the job returns to the ruling list on its own. A recheck date passing does not bring it back.",
+   "sweep_prompt": "COBI Courses bot, sweep: job 3 of 22 on CPL Commons (Collect), Course SLOs still to collect.\nState hash: 22ac53958662875e639ba2dc40c532376181ffa063603012950c9d9079652f95. If kb/status/priority_items.json carries a different hash for job slos when you start, the job moved; read the new item first.\nMetric: 73,752 of 88,735 courses on programs active in COCI done, read from course outlines.\nNext need: Collect: waiting on the college; Curate: waits on Collect; Connect: waits on Collect.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#commons/bar/catalogs\nYou may: write a packet for this job, and write a hunt row (the kb/status/collect_hunts.json row shape: college, kind, source, reason, what_is_unreachable, found_on, recheck_on, frees, owner) for each source you cannot read.\nYou may not: save a ruling or any curation, contact a college, sign in anywhere, or spend money. Each of those waits on a person.\nPacket shape (JSON): { \"job\": \"slos\", \"state_hash\": \"22ac53958662875e639ba2dc40c532376181ffa063603012950c9d9079652f95\", \"written\": <UTC time, Z>, \"bot\": \"Courses\", \"items\": [{ \"item\": <the college, course, code or title>, \"evidence\": <a link or the quoted source>, \"proposal\": <what to load or change>, \"confidence\": <0-100> }], \"hunt_rows\": [<rows in the collect_hunts shape>], \"next_need\": <what is still open> }.\nHand the packet back; a person or a reviewed load files it.",
    "owner_bot": {
     "area": "Courses",
     "id": "443424f4-5f22-4634-ab4f-f050d97d910b"
    },
    "assist_bots": [],
-   "state_hash": "7f536b93655f17a5502e467677e4bc5007a786d723db22f0bb0b2b547c71818f",
+   "state_hash": "22ac53958662875e639ba2dc40c532376181ffa063603012950c9d9079652f95",
    "live_overlay": null
   },
   {
@@ -1055,23 +1055,23 @@
    "pillar": "Curate",
    "wave": false,
    "card": "courses",
-   "metric": "962 M-IDs ready against the trigger of 300; 516 ready M-IDs are not on the list pinned Dec 9, 2026, and 118 of the 564 pinned no longer pass; the remint runs only when the CPL curator says go",
-   "n": 516,
+   "metric": "969 M-IDs ready against the trigger of 300; 515 ready M-IDs are not on the list pinned Dec 9, 2026, and 110 of the 564 pinned no longer pass; the remint runs only when the CPL curator says go",
+   "n": 515,
    "list": "sam",
    "list_n": 7,
    "size": {
-    "courses": 3778,
+    "courses": 3727,
     "by": "mids",
-    "items": 516,
-    "matched": 511
+    "items": 515,
+    "matched": 510
    },
    "waits_on": "person",
    "parts": [
     {
      "who": "person",
-     "n": 516,
+     "n": 515,
      "names": null,
-     "courses": 3778
+     "courses": 3727
     }
    ],
    "open_question": "remint_go",
@@ -1100,14 +1100,14 @@
    },
    "parked": [],
    "sam_acted": [],
-   "prompt": "COBI, lightning round: job 7 of 22 (remint) on CPL Commons (Curate).\nJob: Second mapped remint.\nMetric: 962 M-IDs ready against the trigger of 300; 516 ready M-IDs are not on the list pinned Dec 9, 2026, and 118 of the 564 pinned no longer pass; the remint runs only when the CPL curator says go.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#coci-lookup/courses\nHow it was counted: kb/status/mapped_remint_readiness.json (kb/_mid_mapped_readiness.py): ready_ids against the pinned list kb/reference/mapped_mids.json.\nStart with: ACCT M1110, ACCT M1111, ACCT M1112.\nI can rule on: Pull the trigger: pin the ready M-IDs for a second mapped remint, run under the re-mint playbook.\nHolds: A pinned M-ID that no longer passes keeps its label until the next pin; nothing is deleted.\nGo one item at a time. Give me your call and the evidence; I answer keep / change / skip. Nothing goes live without me.",
+   "prompt": "COBI, lightning round: job 7 of 22 (remint) on CPL Commons (Curate).\nJob: Second mapped remint.\nMetric: 969 M-IDs ready against the trigger of 300; 515 ready M-IDs are not on the list pinned Dec 9, 2026, and 110 of the 564 pinned no longer pass; the remint runs only when the CPL curator says go.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#coci-lookup/courses\nHow it was counted: kb/status/mapped_remint_readiness.json (kb/_mid_mapped_readiness.py): ready_ids against the pinned list kb/reference/mapped_mids.json.\nStart with: ACCT M1110, ACCT M1111, ACCT M1112.\nI can rule on: Pull the trigger: pin the ready M-IDs for a second mapped remint, run under the re-mint playbook.\nHolds: A pinned M-ID that no longer passes keeps its label until the next pin; nothing is deleted.\nGo one item at a time. Give me your call and the evidence; I answer keep / change / skip. Nothing goes live without me.",
    "sweep_prompt": null,
    "owner_bot": {
     "area": "Courses",
     "id": "443424f4-5f22-4634-ab4f-f050d97d910b"
    },
    "assist_bots": [],
-   "state_hash": "3ac5d68ce3c50bf68bd27f2ca8a6120db7d553f4299e7309f1cdc68c48ed6470",
+   "state_hash": "4f16d50dd258ba03f81a8e033b6ceb976300a3fa0ea28dfa9b6f22ac3d86497f",
    "live_overlay": null
   },
   {
@@ -1116,23 +1116,23 @@
    "pillar": "Curate",
    "wave": false,
    "card": "subjects",
-   "metric": "418 local codes at 561 college listings; COBI is 90 or more sure of 47, listed first",
-   "n": 418,
+   "metric": "408 local codes at 519 college listings; COBI is 90 or more sure of 37, listed first",
+   "n": 408,
    "list": "sam",
    "list_n": 8,
    "size": {
-    "courses": 3613,
+    "courses": 2920,
     "by": "codes",
-    "items": 561,
-    "matched": 388
+    "items": 519,
+    "matched": 348
    },
    "waits_on": "person",
    "parts": [
     {
      "who": "person",
-     "n": 418,
+     "n": 408,
      "names": null,
-     "courses": 3613
+     "courses": 2920
     }
    ],
    "open_question": "local_code_subject",
@@ -1161,14 +1161,14 @@
    },
    "parked": [],
    "sam_acted": [],
-   "prompt": "COBI, lightning round: job 8 of 22 (codes) on CPL Commons (Curate).\nJob: Local subject codes with no curated common subject.\nMetric: 418 local codes at 561 college listings; COBI is 90 or more sure of 47, listed first.\nOne answer is for one local code and the name the catalog prints for it, at every college that prints it that way.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#commons/lists/subjects/job/codes\nHow it was counted: kb/status/local_subject_titles.json: the credit codes with no common subject, or one below 90 that no person gave; a code marked as no subject is left out; they hold 5,816 credit courses, on a program active in COCI or not.\nStart with: AT, Automotive Technology: Printed as Automotive Technology at 8 colleges, 218 credit courses.\nI can rule on: The common subject for each local subject code.\nHolds: A college that saved its own answer keeps it. TOP never decides a common subject.\nGo one item at a time. Give me your call and the evidence; I answer keep / change / skip. Nothing goes live without me.",
+   "prompt": "COBI, lightning round: job 8 of 22 (codes) on CPL Commons (Curate).\nJob: Local subject codes with no curated common subject.\nMetric: 408 local codes at 519 college listings; COBI is 90 or more sure of 37, listed first.\nOne answer is for one local code and the name the catalog prints for it, at every college that prints it that way.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#commons/lists/subjects/job/codes\nHow it was counted: kb/status/local_subject_titles.json: the credit codes with no common subject, or one below 90 that no person gave; a code marked as no subject is left out; they hold 4,896 credit courses, on a program active in COCI or not.\nStart with: NS, Nursing Science: Printed as Nursing Science at 4 colleges, 99 credit courses.\nI can rule on: The common subject for each local subject code.\nHolds: A college that saved its own answer keeps it. TOP never decides a common subject.\nGo one item at a time. Give me your call and the evidence; I answer keep / change / skip. Nothing goes live without me.",
    "sweep_prompt": null,
    "owner_bot": {
     "area": "Subjects",
     "id": "fc69e60c-acc4-43ab-a643-bdcb91bc21f2"
    },
    "assist_bots": [],
-   "state_hash": "9256ca7f028224c092891a0cb03b3e45019b2acd583da26f3571d496e32d23fd",
+   "state_hash": "a7c0335263b72eb3ed0e1b7e679c8fdf0cb2fadb492a589eb4901c551c8bdc1a",
    "live_overlay": "its round reads the answers filed since the build (kb_curation, field subject_decision): an answered item leaves the round"
   },
   {
@@ -1348,7 +1348,7 @@
    "list": "cobi",
    "list_n": 10,
    "size": {
-    "courses": 2221,
+    "courses": 2223,
     "by": "credentials",
     "items": 7149,
     "matched": 104
@@ -1359,7 +1359,7 @@
      "who": "cobi",
      "n": 7149,
      "names": null,
-     "courses": 2221
+     "courses": 2223
     }
    ],
    "open_question": null,
@@ -1715,7 +1715,7 @@
    },
    "parked": [],
    "sam_acted": [],
-   "prompt": "COBI, lightning round: job 14 of 22 (codenames) on CPL Commons (Curate).\nJob: Local subject codes whose name points to another common subject.\nMetric: 57 local codes at 96 college listings; COBI is 90 or more sure of 30, listed first.\nOne statewide answer covers every college that uses the same letters. At these colleges the catalog prints a name that most colleges file under another common subject.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#commons/lists/subjects/job/codenames\nHow it was counted: kb/status/local_subject_titles.json: the credit codes under the statewide answer whose printed name at least 3 colleges, and 3 times as many as here, file under one other common subject; they hold 858 credit courses, on a program active in COCI or not.\nStart with: PS, Political Science: Printed as Political Science at 8 colleges, 65 credit courses.\nI can rule on: The common subject for each of these codes: where its name points, or where it sits now.\nHolds: A college that saved its own answer keeps it. TOP never decides a common subject.\nGo one item at a time. Give me your call and the evidence; I answer keep / change / skip. Nothing goes live without me.",
+   "prompt": "COBI, lightning round: job 14 of 22 (codenames) on CPL Commons (Curate).\nJob: Local subject codes whose name points to another common subject.\nMetric: 57 local codes at 96 college listings; COBI is 90 or more sure of 30, listed first.\nOne statewide answer covers every college that uses the same letters. At these colleges the catalog prints a name that most colleges file under another common subject.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#commons/lists/subjects/job/codenames\nHow it was counted: kb/status/local_subject_titles.json: the credit codes under the statewide answer whose printed name at least 3 colleges, and 3 times as many as here, file under one other common subject; they hold 848 credit courses, on a program active in COCI or not.\nStart with: PS, Political Science: Printed as Political Science at 8 colleges, 65 credit courses.\nI can rule on: The common subject for each of these codes: where its name points, or where it sits now.\nHolds: A college that saved its own answer keeps it. TOP never decides a common subject.\nGo one item at a time. Give me your call and the evidence; I answer keep / change / skip. Nothing goes live without me.",
    "sweep_prompt": null,
    "owner_bot": {
     "area": "Subjects",
@@ -2461,7 +2461,7 @@
    "list": "sam",
    "list_n": 16,
    "size": {
-    "courses": 68,
+    "courses": 69,
     "by": "credentials",
     "items": 22,
     "matched": 14
@@ -2472,7 +2472,7 @@
      "who": "person",
      "n": 22,
      "names": null,
-     "courses": 68
+     "courses": 69
     }
    ],
    "open_question": "credential_subject",
@@ -4081,6 +4081,67 @@
    "live_overlay": "its round reads the answers filed since the build (kb_curation, field subj_override) over kb/reference/nosubj_subject_rulings.json: an answered item leaves the round"
   },
   {
+   "id": "confirm",
+   "name": "Disciplines to confirm",
+   "pillar": "Curate",
+   "wave": false,
+   "card": "courses",
+   "metric": "4 cards to confirm under 4 common subjects; none left in batch 1 of the content remint; a confirm brings 4 to ready",
+   "n": 4,
+   "list": "sam",
+   "list_n": 17,
+   "size": {
+    "courses": 11,
+    "by": "mids",
+    "items": 4,
+    "matched": 4
+   },
+   "waits_on": "person",
+   "parts": [
+    {
+     "who": "person",
+     "n": 4,
+     "names": null,
+     "courses": 11
+    }
+   ],
+   "open_question": "common_subject",
+   "order": {
+    "card": "subjects",
+    "stage": 2,
+    "gate_job": true,
+    "gate_met": true,
+    "hopper": false,
+    "tier": "mission",
+    "stage_name": "Subjects and disciplines"
+   },
+   "to": "#coci-lookup/list/seedless",
+   "owner": "CPL curator",
+   "recheck": "2027-01-04",
+   "pillars": {
+    "Collect": "done",
+    "Curate": "needs action",
+    "Connect": "waits on Curate"
+   },
+   "next_need": "Curate: needs action; Connect: waits on Curate",
+   "needs_sam": {
+    "ruling": true,
+    "awaiting": true,
+    "why": "A person's curation: Per common subject: confirm it for its cards, or open a card and set another."
+   },
+   "parked": [],
+   "sam_acted": [],
+   "prompt": "COBI, lightning round: job 17 of 22 (confirm) on CPL Commons (Curate).\nJob: Disciplines to confirm.\nMetric: 4 cards to confirm under 4 common subjects; none left in batch 1 of the content remint; a confirm brings 4 to ready.\nOne confirm is for one common subject: you see its cards and their count first. An all cards confirm earns partial credit.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#coci-lookup/list/seedless\nHow it was counted: kb/status/commons.json course facts to_confirm (kb/_disciplines_to_confirm.py): the counted cards carrying the automatic check's seed-untouched tag in kb/row_audit/latest.json, batch 1 from kb/status/remint_evidence.json.\nStart with: Common subject AUTB Auto Body Technology: 1 card; first card AUTB M1041.\nI can rule on: Per common subject: confirm it for its cards, or open a card and set another.\nHolds: A card a person already saved keeps that save. A card waiting on a statewide subject filing is left out until COBI files it. TOP never decides a common subject.\nGo one item at a time. Give me your call and the evidence; I answer keep / change / skip. Nothing goes live without me.",
+   "sweep_prompt": null,
+   "owner_bot": {
+    "area": "Courses",
+    "id": "443424f4-5f22-4634-ab4f-f050d97d910b"
+   },
+   "assist_bots": [],
+   "state_hash": "062c2d588f8d653a31009df91200b1dbe51cf27aa9090e4100c3edad6eb1108f",
+   "live_overlay": "its round reads the answers filed since the build (kb_curation, field discipline and discipline_bulk_confirm): an answered item leaves the round"
+  },
+  {
    "id": "foldlook",
    "name": "C-ID pattern folds a person flagged",
    "pillar": "Curate",
@@ -4089,7 +4150,7 @@
    "metric": "5 courses to fold or keep",
    "n": 5,
    "list": "sam",
-   "list_n": 17,
+   "list_n": 18,
    "size": {
     "courses": 4,
     "by": "courses",
@@ -5292,7 +5353,7 @@
      "what": "kept Skyline College ART 232 in ARTS M1436"
     }
    ],
-   "prompt": "COBI, lightning round: job 17 of 22 (foldlook) on CPL Commons (Curate).\nActed on this Dec 27, 2026: kept Butte College MATH 4s in MATH M1240; kept Merced College MATH 24S in MATH M1048; kept Merced College MATH 26S in MATH M1028; kept El Camino College COMS 120H in HUMA M1119; kept Glendale Community College ENGL 123H in ENGL M1379; kept Glendale Community College LING 101H in ENGL M1439; kept Irvine Valley College MATH 26H in MATH M1330; kept Mission College COM 008H in HUMA M1052; kept Saddleback College CTVR 1H in BRDC M1015; kept Saddleback College JRN 1H in BRDC M1015; kept San Bernardino Valley College SOC 110H in SOCI M1059; kept San Bernardino Valley College SOC 141H in ETHS M1204; folded Citrus College MUSC 151 into CMUS 150 X; folded Contra Costa College CCT 275 into ITIS 150; folded Cuesta College MUS 210 into CMUS 150 X; folded El Camino College CIS 141 into ITIS 151; folded Hartnell College CIS 51 into ITIS 151; folded Hartnell College CIS 52 into ITIS 152; folded Hartnell College CSS 50 into ITIS 150; folded Moreno Valley College MUS P52A into CMUS 150 X; folded Riverside City College MUS P52A into CMUS 150 X; folded Santa Barbara City College MUS 128A into CMUS 150 X; folded Shasta College CIS 32 into ITIS 151; folded Compton College CIS 141 into ITIS 151; folded Contra Costa College CCT 276 into ITIS 151; folded Orange Coast College IT A198 into ITIS 151; folded Palo Verde College WEL 251 into WELD 103 X; folded City College of San Francisco HIT 50A into HIT 103 X; folded College of the Sequoias AJ 115 into AJ 120; folded College of the Sequoias PT 216 into HIT 107 X; folded Los Angeles Harbor College CIS 166 into ITIS 165; folded Los Angeles Harbor College ENG GEN 220 into ENGR 260; folded Los Angeles Southwest College CIS 166 into ITIS 165; folded Los Angeles Southwest College ENG GEN 220 into ENGR 260; folded Los Angeles Valley College ENG GEN 220 into ENGR 260; folded Modesto Junior College VOCNR 303 into HIT 107 X; folded Rio Hondo College AJ 107 into AJ 120; kept American River College TA 303 in THTR M1184; kept Crafton Hills College ENGL 109 in ENGL M1214; kept Crafton Hills College THART 109 in ENGL M1214; kept East Los Angeles College CHICANO 7 in ETHN M1011; kept Folsom Lake College TA 303 in THTR M1184; kept Los Angeles City College CHICANO 7 in ETHN M1011; kept Los Angeles Harbor College CHICANO 7 in ETHN M1011; kept Los Angeles Harbor College HISTORY 43 in ETHN M1011; kept Los Angeles Mission College CHICANO 7 in ETHN M1011; kept Los Angeles Pierce College CHICANO 7 in ETHN M1011; kept Los Angeles Trade Technical College CHICANO 7 in ETHN M1011; kept Los Angeles Trade Technical College HISTORY 43 in ETHN M1011; kept Los Angeles Valley College CHICANO 7 in ETHN M1011; kept Pasadena City College THRT 005B in THTR M1312; kept Sacramento City College TA 303 in THTR M1184; kept Solano Community College THEA 11 in THTR M1312; kept West Los Angeles College HISTORY 43 in ETHN M1011; folded Cerro Coso Community College BIOLC 112 into BIOL 140; folded Copper Mountain College CS  86 into ITIS 130; folded East Los Angeles College BIOLOGY 7 into BIOL 140; folded El Camino College LING 1B into ANTH 130; folded Los Angeles Southwest College BUS     5 into BUS 125; folded San Bernardino Valley College PHT 62 into HIT 107 X; folded Los Angeles Mission College JOURNAL 202 into JOUR 210; folded San Joaquin Delta College MUSIC 64B into MUS 185; kept Allan Hancock College ART 162 in ARTS M1236; kept Butte College ART 56 in ARTS M1240; kept Chabot College ART 3D in ARTS M1267; kept College of San Mateo ART 252 in ARTS M1550; kept Cuyamaca College ART 222 in ARTS M1473; kept Golden West College ART G221 in ARTS M1236; kept Golden West College ART G223 in ARTS M1240; kept Golden West College ART G250 in ARTS M1443; kept Grossmont College ART 222 in ARTS M1473; kept Grossmont College ART 226 in ARTS M1240; kept Las Positas College ARTS 3D in ARTS M1267; kept Long Beach City College ART 53 in ARTS M1240; kept Los Angeles Harbor College ART 207 in ARTS M1377; kept Los Angeles Pierce College ART 207 in ARTS M1377; kept Monterey Peninsula College ARTS 12D in ARTS M1045; kept Orange Coast College CA A126 in CULN M1165; kept Ventura College ART V13D in ARTS M1377; folded Palo Verde College MUS 127 into MUS 180; folded San Joaquin Delta College MUSIC 064A into MUS 185; folded San Joaquin Delta College MUSIC 064D into MUS 185; folded Southwestern College MUS 136A into MUS 185; kept Chabot College MTH 16 in MATH M1114; kept Rio Hondo College AJ 136 in CRIM M1160; kept Sacramento City College MUSM 350 in MUSC M1024; kept San Diego City College MATH 122 in MATH M1127; kept San Diego Mesa College MATH 122 in MATH M1127; kept San Diego Miramar College MATH 122 in MATH M1127; kept Santa Barbara City College MATH 131 in MATH M1339; kept Solano Community College CJ 070B in CRIM M1159; kept Southwestern College MATH 122 in MATH M1114; folded Citrus College MUSC 152 into CMUS 150 X; folded Cuesta College MUS 210B into CMUS 150 X; folded Diablo Valley College MUSX 282 into CMUS 150 X; folded Los Angeles Trade Technical College ECONMT 177 into EET 155 X; kept Butte College ART 18 in ARTS M1024; folded Ohlone College TD 162 into THTR 192; folded Rio Hondo College AJ 135 into AJ 150; kept Butte College ENGR 4 in INDT M1093; kept City College of San Francisco MUS 30 in MUSI M1270; kept College of the Canyons MUSIC 157 in MUSC M1022; kept College of the Desert MUS 080C in THTR M1291; kept Compton College WELD 142 in WELD M1046; kept Cypress College MUSA 243 C in MUSC M1022; kept De Anza College CHEM 030A in CHEM M1021; kept East Los Angeles College ENG SUP 221 in INDT M1093; kept El Camino College WELD 40B in WELD M1046; kept Fresno City College ART 27 in ARTS M1044; kept Los Angeles Mission College ENG SUP 221 in INDT M1093; kept Los Angeles Southwest College HISTORY 43 in ETHN M1011; kept Mendocino College THE 208B in THES M1010; kept MiraCosta College MTEC 230 in MUSI M1270; kept Modesto Junior College MUSC 122 in MUSI M1270; kept Oxnard College ADS R113B in ADDS M1063; kept Rio Hondo College MUST 146 in THTR M1291; kept Sacramento City College MUSM 344 in MUSC M1022; kept San Jose City College Music (MUSIC) 041B in MUSC M1022; kept Santa Ana College ART 233 in ARTS M1044; kept Santiago Canyon College ART 233 in ARTS M1044; kept Ventura College THA V05B in THES M1010; kept Yuba College WELD 42 in WELD M1046; folded American River College MUSM 121 into CMUS 150 X; folded College of San Mateo MUS. 130 into CMUS 150 X; folded Riverside City College MUS P52B into CMUS 150 X; folded Chabot College ART 17B into ARTS 240; folded Modesto Junior College VOCNR 307 into HIT 107 X; kept Mt. San Antonio College ARTD 25B in ARTS M1024; folded Mt. San Antonio College ARTS 30B into ARTS 230; folded San Diego Mesa College ARTF 165B into ARTS 210; folded Allan Hancock College CNET 108 into ITIS 150; kept Bakersfield College ART B14 in ARTS M1433; kept Cañada College ART 213 in ARTS M1370; kept Cerro Coso Community College ART C231 in ARTS M1024; kept Coastline Community College ART C142 in ARTS M1024; kept Coastline Community College ART C221 in ARTS M1370; kept College of San Mateo ART 213 in ARTS M1370; kept College of the Canyons ART 231 in ARTS M1235; kept Crafton Hills College ART 226 in ARTS M1024; kept Cuesta College ART 240B in ARTS M1432; kept East Los Angeles College ART 302 in ARTS M1429; kept Grossmont College ART 127 in ARTS M1235; kept Grossmont College ART 229 in ARTS M1433; kept Los Angeles City College ART 302 in ARTS M1429; kept Los Angeles Pierce College ART 302 in ARTS M1429; kept Mendocino College THE 225D in THTR M1141; kept Orange Coast College ART A151 in ARTS M1235; kept Palo Verde College WEL 253 in WELD M1149; kept Rio Hondo College ART 141 in ARTS M1235; kept Sacramento City College ART 365 in ARTS M1432; kept Saddleback College ART 51 in ARTS M1024; kept Sierra College ART 0008B in ARTS M1429; kept Sierra College ART 0009B in ARTS M1024; kept Sierra College ART 0018B in ARTS M1235; kept Sierra College ART 0040B in ARTS M1432; kept Southwestern College ART 108 in ARTS M1024; folded De Anza College CHEM 030B into CHEM 102; folded Imperial Valley College VN 124 into HIT 107 X; kept Mendocino College ART 228B in ARTS M1024; folded San Bernardino Valley College PHT 71 into HIT 107 X; folded San Jose City College Art (ART) 046B into ARTS 230; kept Ventura College ART V16B in ARTS M1024; folded Ventura College ART V51B into ARTS 230; kept Mendocino College MUS 111 in MUSC M1022; kept Allan Hancock College ART 161 in ARTS M1235; kept Allan Hancock College ART 165 in ARTS M1433; kept American River College ART 328 in ARTS M1024; kept Bakersfield College ART B11 in ARTS M1235; kept Butte College ART 52 in ARTS M1235; kept Cabrillo College ART 3B in ARTS M1370; folded Chabot College ART 3B into ARTS 200; kept Coastline Community College ART C151 in ARTS M1235; kept East Los Angeles College ART 205 in ARTS M1370; kept Evergreen Valley College ART 055B in ARTS M1370; kept Evergreen Valley College ART 060B in ARTS M1024; kept Glendale Community College ART 187 in ARTS M1235; folded Las Positas College ARTS 3B into ARTS 200; kept Los Angeles City College ART 710 in ARTS M1235; kept Los Angeles Pierce College ART 205 in ARTS M1370; kept Los Angeles Pierce College ART 710 in ARTS M1235; kept Los Angeles Valley College ART 205 in ARTS M1370; kept Mt. San Jacinto College ART 116 in ARTS M1024; kept Antelope Valley College ART 163 in ARTS M1024; kept Cerro Coso Community College ART C253 in ARTS M1433; kept College of San Mateo ART 412 in ARTS M1235; kept Contra Costa College ART 224 in ARTS M1024; kept Contra Costa College ART 240 in ARTS M1433; kept Contra Costa College ART 245 in ARTS M1235; kept Cuesta College ART 230B in ARTS M1024; kept Diablo Valley College ART 139 in ARTS M1433; kept East Los Angeles College ART 305 in ARTS M1024; kept Golden West College ART G122 in ARTS M1235; kept Golden West College ART G131 in ARTS M1024; kept Golden West College ART G143 in ARTS M1433; kept Golden West College ART G151 in ARTS M1432; kept Irvine Valley College ART 71 in ARTS M1235; kept Long Beach City College ART 51 in ARTS M1235; kept Los Angeles City College ART 205 in ARTS M1370; kept Los Angeles City College ART 305 in ARTS M1024; kept Los Angeles Harbor College ART 205 in ARTS M1370; kept Los Angeles Mission College ART    205 in ARTS M1370; kept Los Angeles Trade Technical College ECONMT 178 in ELET M1036; kept Los Angeles Valley College ART 302 in ARTS M1429; kept Moorpark College ART M44 in ARTS M1024; kept Saddleback College ART 71 in ARTS M1433; kept San Diego City College ARTF 175B in ARTS M1433; kept San Diego City College ARTF 195B in ARTS M1235; kept San Diego City College ARTF 210B in ARTS M1370; kept San Diego Mesa College ARTF 175B in ARTS M1433; kept San Diego Mesa College ARTF 195B in ARTS M1235; kept San Diego Mesa College ARTF 210B in ARTS M1370; kept San Diego Miramar College ARTF 195B in ARTS M1235; kept San Joaquin Delta College ART 40B in ARTS M1432; kept San Jose City College Art (ART) 095B in ARTS M1436; kept Ventura College ART V13B in ARTS M1370; kept Victor Valley College ART 181 in ARTS M1235; kept American River College ART 365 in ARTS M1432; kept Cañada College ART 222 in ARTS M1024; kept Evergreen Valley College ART 43 in ARTS M1433; kept Feather River College ART 134 in ARTS M1370; kept Glendale Community College ART 161 in ARTS M1024; kept MiraCosta College ART 218 in ARTS M1432; kept MiraCosta College ART 226 in ARTS M1235; kept Moorpark College ART M33 in ARTS M1370; kept Moorpark College ART M77B in ARTS M1433; kept Ohlone College ART 111B in ARTS M1024; kept Orange Coast College ART A131 in ARTS M1024; kept San Joaquin Delta College ART 007B in ARTS M1024; kept San Joaquin Delta College ART 020B in ARTS M1433; kept San Jose City College Art (ART) 055B in ARTS M1370; kept Santa Monica College ART 30B in ARTS M1429; kept Skyline College ART 232 in ARTS M1436.\nJob: C-ID pattern folds a person flagged, what is still open.\nMetric: 5 courses to fold or keep.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#coci-lookup/courses\nNext need: Curate: needs action; Connect: waits on Curate.\nStart with: Santa Rosa Junior College EMC 162 Paramedic Theory II to EMS 100 X (sequence part (II) vs single-course descriptor; different level / lab / sequence step); Palomar College WTE 272 WATER DISTRIBUTION II to WWTR 130 X (sequence part (II) vs single-course descriptor; different level / lab / sequence step); San Bernardino Valley College WST 62 Water Distribution II to WWTR 130 X (sequence part (II) vs single-course descriptor; different level / lab / sequence step).\nHolds: A With Support course stays separate from the base C-ID group.\nGo one item at a time. Give me your call and the evidence; I answer keep / change / skip. Nothing goes live without me.",
+   "prompt": "COBI, lightning round: job 18 of 22 (foldlook) on CPL Commons (Curate).\nActed on this Dec 27, 2026: kept Butte College MATH 4s in MATH M1240; kept Merced College MATH 24S in MATH M1048; kept Merced College MATH 26S in MATH M1028; kept El Camino College COMS 120H in HUMA M1119; kept Glendale Community College ENGL 123H in ENGL M1379; kept Glendale Community College LING 101H in ENGL M1439; kept Irvine Valley College MATH 26H in MATH M1330; kept Mission College COM 008H in HUMA M1052; kept Saddleback College CTVR 1H in BRDC M1015; kept Saddleback College JRN 1H in BRDC M1015; kept San Bernardino Valley College SOC 110H in SOCI M1059; kept San Bernardino Valley College SOC 141H in ETHS M1204; folded Citrus College MUSC 151 into CMUS 150 X; folded Contra Costa College CCT 275 into ITIS 150; folded Cuesta College MUS 210 into CMUS 150 X; folded El Camino College CIS 141 into ITIS 151; folded Hartnell College CIS 51 into ITIS 151; folded Hartnell College CIS 52 into ITIS 152; folded Hartnell College CSS 50 into ITIS 150; folded Moreno Valley College MUS P52A into CMUS 150 X; folded Riverside City College MUS P52A into CMUS 150 X; folded Santa Barbara City College MUS 128A into CMUS 150 X; folded Shasta College CIS 32 into ITIS 151; folded Compton College CIS 141 into ITIS 151; folded Contra Costa College CCT 276 into ITIS 151; folded Orange Coast College IT A198 into ITIS 151; folded Palo Verde College WEL 251 into WELD 103 X; folded City College of San Francisco HIT 50A into HIT 103 X; folded College of the Sequoias AJ 115 into AJ 120; folded College of the Sequoias PT 216 into HIT 107 X; folded Los Angeles Harbor College CIS 166 into ITIS 165; folded Los Angeles Harbor College ENG GEN 220 into ENGR 260; folded Los Angeles Southwest College CIS 166 into ITIS 165; folded Los Angeles Southwest College ENG GEN 220 into ENGR 260; folded Los Angeles Valley College ENG GEN 220 into ENGR 260; folded Modesto Junior College VOCNR 303 into HIT 107 X; folded Rio Hondo College AJ 107 into AJ 120; kept American River College TA 303 in THTR M1184; kept Crafton Hills College ENGL 109 in ENGL M1214; kept Crafton Hills College THART 109 in ENGL M1214; kept East Los Angeles College CHICANO 7 in ETHN M1011; kept Folsom Lake College TA 303 in THTR M1184; kept Los Angeles City College CHICANO 7 in ETHN M1011; kept Los Angeles Harbor College CHICANO 7 in ETHN M1011; kept Los Angeles Harbor College HISTORY 43 in ETHN M1011; kept Los Angeles Mission College CHICANO 7 in ETHN M1011; kept Los Angeles Pierce College CHICANO 7 in ETHN M1011; kept Los Angeles Trade Technical College CHICANO 7 in ETHN M1011; kept Los Angeles Trade Technical College HISTORY 43 in ETHN M1011; kept Los Angeles Valley College CHICANO 7 in ETHN M1011; kept Pasadena City College THRT 005B in THTR M1312; kept Sacramento City College TA 303 in THTR M1184; kept Solano Community College THEA 11 in THTR M1312; kept West Los Angeles College HISTORY 43 in ETHN M1011; folded Cerro Coso Community College BIOLC 112 into BIOL 140; folded Copper Mountain College CS  86 into ITIS 130; folded East Los Angeles College BIOLOGY 7 into BIOL 140; folded El Camino College LING 1B into ANTH 130; folded Los Angeles Southwest College BUS     5 into BUS 125; folded San Bernardino Valley College PHT 62 into HIT 107 X; folded Los Angeles Mission College JOURNAL 202 into JOUR 210; folded San Joaquin Delta College MUSIC 64B into MUS 185; kept Allan Hancock College ART 162 in ARTS M1236; kept Butte College ART 56 in ARTS M1240; kept Chabot College ART 3D in ARTS M1267; kept College of San Mateo ART 252 in ARTS M1550; kept Cuyamaca College ART 222 in ARTS M1473; kept Golden West College ART G221 in ARTS M1236; kept Golden West College ART G223 in ARTS M1240; kept Golden West College ART G250 in ARTS M1443; kept Grossmont College ART 222 in ARTS M1473; kept Grossmont College ART 226 in ARTS M1240; kept Las Positas College ARTS 3D in ARTS M1267; kept Long Beach City College ART 53 in ARTS M1240; kept Los Angeles Harbor College ART 207 in ARTS M1377; kept Los Angeles Pierce College ART 207 in ARTS M1377; kept Monterey Peninsula College ARTS 12D in ARTS M1045; kept Orange Coast College CA A126 in CULN M1165; kept Ventura College ART V13D in ARTS M1377; folded Palo Verde College MUS 127 into MUS 180; folded San Joaquin Delta College MUSIC 064A into MUS 185; folded San Joaquin Delta College MUSIC 064D into MUS 185; folded Southwestern College MUS 136A into MUS 185; kept Chabot College MTH 16 in MATH M1114; kept Rio Hondo College AJ 136 in CRIM M1160; kept Sacramento City College MUSM 350 in MUSC M1024; kept San Diego City College MATH 122 in MATH M1127; kept San Diego Mesa College MATH 122 in MATH M1127; kept San Diego Miramar College MATH 122 in MATH M1127; kept Santa Barbara City College MATH 131 in MATH M1339; kept Solano Community College CJ 070B in CRIM M1159; kept Southwestern College MATH 122 in MATH M1114; folded Citrus College MUSC 152 into CMUS 150 X; folded Cuesta College MUS 210B into CMUS 150 X; folded Diablo Valley College MUSX 282 into CMUS 150 X; folded Los Angeles Trade Technical College ECONMT 177 into EET 155 X; kept Butte College ART 18 in ARTS M1024; folded Ohlone College TD 162 into THTR 192; folded Rio Hondo College AJ 135 into AJ 150; kept Butte College ENGR 4 in INDT M1093; kept City College of San Francisco MUS 30 in MUSI M1270; kept College of the Canyons MUSIC 157 in MUSC M1022; kept College of the Desert MUS 080C in THTR M1291; kept Compton College WELD 142 in WELD M1046; kept Cypress College MUSA 243 C in MUSC M1022; kept De Anza College CHEM 030A in CHEM M1021; kept East Los Angeles College ENG SUP 221 in INDT M1093; kept El Camino College WELD 40B in WELD M1046; kept Fresno City College ART 27 in ARTS M1044; kept Los Angeles Mission College ENG SUP 221 in INDT M1093; kept Los Angeles Southwest College HISTORY 43 in ETHN M1011; kept Mendocino College THE 208B in THES M1010; kept MiraCosta College MTEC 230 in MUSI M1270; kept Modesto Junior College MUSC 122 in MUSI M1270; kept Oxnard College ADS R113B in ADDS M1063; kept Rio Hondo College MUST 146 in THTR M1291; kept Sacramento City College MUSM 344 in MUSC M1022; kept San Jose City College Music (MUSIC) 041B in MUSC M1022; kept Santa Ana College ART 233 in ARTS M1044; kept Santiago Canyon College ART 233 in ARTS M1044; kept Ventura College THA V05B in THES M1010; kept Yuba College WELD 42 in WELD M1046; folded American River College MUSM 121 into CMUS 150 X; folded College of San Mateo MUS. 130 into CMUS 150 X; folded Riverside City College MUS P52B into CMUS 150 X; folded Chabot College ART 17B into ARTS 240; folded Modesto Junior College VOCNR 307 into HIT 107 X; kept Mt. San Antonio College ARTD 25B in ARTS M1024; folded Mt. San Antonio College ARTS 30B into ARTS 230; folded San Diego Mesa College ARTF 165B into ARTS 210; folded Allan Hancock College CNET 108 into ITIS 150; kept Bakersfield College ART B14 in ARTS M1433; kept Cañada College ART 213 in ARTS M1370; kept Cerro Coso Community College ART C231 in ARTS M1024; kept Coastline Community College ART C142 in ARTS M1024; kept Coastline Community College ART C221 in ARTS M1370; kept College of San Mateo ART 213 in ARTS M1370; kept College of the Canyons ART 231 in ARTS M1235; kept Crafton Hills College ART 226 in ARTS M1024; kept Cuesta College ART 240B in ARTS M1432; kept East Los Angeles College ART 302 in ARTS M1429; kept Grossmont College ART 127 in ARTS M1235; kept Grossmont College ART 229 in ARTS M1433; kept Los Angeles City College ART 302 in ARTS M1429; kept Los Angeles Pierce College ART 302 in ARTS M1429; kept Mendocino College THE 225D in THTR M1141; kept Orange Coast College ART A151 in ARTS M1235; kept Palo Verde College WEL 253 in WELD M1149; kept Rio Hondo College ART 141 in ARTS M1235; kept Sacramento City College ART 365 in ARTS M1432; kept Saddleback College ART 51 in ARTS M1024; kept Sierra College ART 0008B in ARTS M1429; kept Sierra College ART 0009B in ARTS M1024; kept Sierra College ART 0018B in ARTS M1235; kept Sierra College ART 0040B in ARTS M1432; kept Southwestern College ART 108 in ARTS M1024; folded De Anza College CHEM 030B into CHEM 102; folded Imperial Valley College VN 124 into HIT 107 X; kept Mendocino College ART 228B in ARTS M1024; folded San Bernardino Valley College PHT 71 into HIT 107 X; folded San Jose City College Art (ART) 046B into ARTS 230; kept Ventura College ART V16B in ARTS M1024; folded Ventura College ART V51B into ARTS 230; kept Mendocino College MUS 111 in MUSC M1022; kept Allan Hancock College ART 161 in ARTS M1235; kept Allan Hancock College ART 165 in ARTS M1433; kept American River College ART 328 in ARTS M1024; kept Bakersfield College ART B11 in ARTS M1235; kept Butte College ART 52 in ARTS M1235; kept Cabrillo College ART 3B in ARTS M1370; folded Chabot College ART 3B into ARTS 200; kept Coastline Community College ART C151 in ARTS M1235; kept East Los Angeles College ART 205 in ARTS M1370; kept Evergreen Valley College ART 055B in ARTS M1370; kept Evergreen Valley College ART 060B in ARTS M1024; kept Glendale Community College ART 187 in ARTS M1235; folded Las Positas College ARTS 3B into ARTS 200; kept Los Angeles City College ART 710 in ARTS M1235; kept Los Angeles Pierce College ART 205 in ARTS M1370; kept Los Angeles Pierce College ART 710 in ARTS M1235; kept Los Angeles Valley College ART 205 in ARTS M1370; kept Mt. San Jacinto College ART 116 in ARTS M1024; kept Antelope Valley College ART 163 in ARTS M1024; kept Cerro Coso Community College ART C253 in ARTS M1433; kept College of San Mateo ART 412 in ARTS M1235; kept Contra Costa College ART 224 in ARTS M1024; kept Contra Costa College ART 240 in ARTS M1433; kept Contra Costa College ART 245 in ARTS M1235; kept Cuesta College ART 230B in ARTS M1024; kept Diablo Valley College ART 139 in ARTS M1433; kept East Los Angeles College ART 305 in ARTS M1024; kept Golden West College ART G122 in ARTS M1235; kept Golden West College ART G131 in ARTS M1024; kept Golden West College ART G143 in ARTS M1433; kept Golden West College ART G151 in ARTS M1432; kept Irvine Valley College ART 71 in ARTS M1235; kept Long Beach City College ART 51 in ARTS M1235; kept Los Angeles City College ART 205 in ARTS M1370; kept Los Angeles City College ART 305 in ARTS M1024; kept Los Angeles Harbor College ART 205 in ARTS M1370; kept Los Angeles Mission College ART    205 in ARTS M1370; kept Los Angeles Trade Technical College ECONMT 178 in ELET M1036; kept Los Angeles Valley College ART 302 in ARTS M1429; kept Moorpark College ART M44 in ARTS M1024; kept Saddleback College ART 71 in ARTS M1433; kept San Diego City College ARTF 175B in ARTS M1433; kept San Diego City College ARTF 195B in ARTS M1235; kept San Diego City College ARTF 210B in ARTS M1370; kept San Diego Mesa College ARTF 175B in ARTS M1433; kept San Diego Mesa College ARTF 195B in ARTS M1235; kept San Diego Mesa College ARTF 210B in ARTS M1370; kept San Diego Miramar College ARTF 195B in ARTS M1235; kept San Joaquin Delta College ART 40B in ARTS M1432; kept San Jose City College Art (ART) 095B in ARTS M1436; kept Ventura College ART V13B in ARTS M1370; kept Victor Valley College ART 181 in ARTS M1235; kept American River College ART 365 in ARTS M1432; kept Cañada College ART 222 in ARTS M1024; kept Evergreen Valley College ART 43 in ARTS M1433; kept Feather River College ART 134 in ARTS M1370; kept Glendale Community College ART 161 in ARTS M1024; kept MiraCosta College ART 218 in ARTS M1432; kept MiraCosta College ART 226 in ARTS M1235; kept Moorpark College ART M33 in ARTS M1370; kept Moorpark College ART M77B in ARTS M1433; kept Ohlone College ART 111B in ARTS M1024; kept Orange Coast College ART A131 in ARTS M1024; kept San Joaquin Delta College ART 007B in ARTS M1024; kept San Joaquin Delta College ART 020B in ARTS M1433; kept San Jose City College Art (ART) 055B in ARTS M1370; kept Santa Monica College ART 30B in ARTS M1429; kept Skyline College ART 232 in ARTS M1436.\nJob: C-ID pattern folds a person flagged, what is still open.\nMetric: 5 courses to fold or keep.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#coci-lookup/courses\nNext need: Curate: needs action; Connect: waits on Curate.\nStart with: Santa Rosa Junior College EMC 162 Paramedic Theory II to EMS 100 X (sequence part (II) vs single-course descriptor; different level / lab / sequence step); Palomar College WTE 272 WATER DISTRIBUTION II to WWTR 130 X (sequence part (II) vs single-course descriptor; different level / lab / sequence step); San Bernardino Valley College WST 62 Water Distribution II to WWTR 130 X (sequence part (II) vs single-course descriptor; different level / lab / sequence step).\nHolds: A With Support course stays separate from the base C-ID group.\nGo one item at a time. Give me your call and the evidence; I answer keep / change / skip. Nothing goes live without me.",
    "sweep_prompt": null,
    "owner_bot": {
     "area": "Courses",
@@ -5311,7 +5372,7 @@
    "metric": "2 M-IDs with no member left, to retire",
    "n": 2,
    "list": "sam",
-   "list_n": 18,
+   "list_n": 19,
    "size": {
     "courses": 3,
     "by": "mids",
@@ -5774,7 +5835,7 @@
      "what": "ruled THTR M1151 to retire"
     }
    ],
-   "prompt": "COBI, lightning round: job 18 of 22 (foldretire) on CPL Commons (Curate).\nActed on this Dec 27, 2026: ruled ADDS M1012 to retire; ruled ADDS M1014 to retire; ruled AGAS M1090 to retire; ruled AGPS M1029 to retire; ruled AGPS M1115 to retire; ruled ARTH M1013 to retire; ruled ARTS M1121 to retire; ruled ARTS M1165 to retire; ruled AUTO M1180 to retire; ruled BIOL M1139 to retire; ruled BIOL M1150 to retire; ruled BIOL M1170 to retire; ruled BIOT M1012 to retire; ruled BRDC M1040 to retire; ruled BSOT M1021 to retire; ruled BSOT M1071 to retire; ruled BSOT M1091 to retire; ruled BSOT M1099 to retire; ruled BSOT M1165 to retire; ruled BSOT M1187 to retire; ruled BSOT M1188 to retire; ruled BUSI M1085 to retire; ruled CDEV M1125 to retire; ruled CHEM M1018 to retire; ruled CHEM M1019 to retire; ruled COMM M1058 to retire; ruled COUN M1089 to retire; ruled CRIM M1158 to retire; ruled CULN M1125 to retire; ruled DENT M1077 to retire; ruled DENT M1078 to retire; ruled ELCT M1013 to retire; ruled ELET M1038 to retire; ruled ENGL M1004 to retire; ruled ENGL M1134 to retire; ruled ENGR M1003 to retire; ruled ENGR M1028 to retire; ruled ENGR M1051 to retire; ruled ENGR M1071 to retire; ruled ENVS M1045 to retire; ruled ETHN M1012 to retire; ruled ETHN M1013 to retire; ruled FIRE M1102 to retire; ruled FIRE M1107 to retire; ruled FIRE M1311 to retire; ruled GEOL M1017 to retire; ruled GEOL M1019 to retire; ruled GEOL M1027 to retire; ruled GEOL M1038 to retire; ruled GEOL M1043 to retire; ruled HEIT M1033 to retire; ruled HIST M1095 to retire; ruled HLTH M1085 to retire; ruled HLTH M1096 to retire; ruled HLTH M1161 to retire; ruled HORT M1018 to retire; ruled HORT M1115 to retire; ruled HUMA M1098 to retire; ruled ITIS M1100 to retire; ruled ITIS M1232 to retire; ruled ITIS M1285 to retire; ruled ITIS M1332 to retire; ruled ITIS M1346 to retire; ruled ITIS M1464 to retire; ruled JOUR M1069 to retire; ruled KINE M1476 to retire; ruled MATH M1143 to retire; kept MATH M1181; ruled MATH M1287 to retire; ruled MUSC M1014 to retire; ruled MUSI M1002 to retire; ruled MUSI M1402 to retire; ruled MUSI M1547 to retire; ruled MUSI M1583 to retire; ruled MUSI M1595 to retire; ruled PHIL M1007 to retire; ruled PHSC M1018 to retire; ruled POLS M1067 to retire; ruled POLS M1070 to retire; ruled PSYC M1012 to retire; ruled PSYC M1091 to retire; ruled THTR M1001 to retire; ruled THTR M1146 to retire; ruled THTR M1151 to retire.\nJob: M-IDs the C-ID pattern folds emptied, what is still open.\nMetric: 2 M-IDs with no member left, to retire.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#coci-lookup/courses\nNext need: Curate: needs action; Connect: waits on Curate.\nStart with: ARTS M1265 Figure and Composition 2; MUSI M1326 Instrumental Ensembles.\nHolds: Nothing is deleted. A retirement goes through the re-mint playbook.\nGo one item at a time. Give me your call and the evidence; I answer keep / change / skip. Nothing goes live without me.",
+   "prompt": "COBI, lightning round: job 19 of 22 (foldretire) on CPL Commons (Curate).\nActed on this Dec 27, 2026: ruled ADDS M1012 to retire; ruled ADDS M1014 to retire; ruled AGAS M1090 to retire; ruled AGPS M1029 to retire; ruled AGPS M1115 to retire; ruled ARTH M1013 to retire; ruled ARTS M1121 to retire; ruled ARTS M1165 to retire; ruled AUTO M1180 to retire; ruled BIOL M1139 to retire; ruled BIOL M1150 to retire; ruled BIOL M1170 to retire; ruled BIOT M1012 to retire; ruled BRDC M1040 to retire; ruled BSOT M1021 to retire; ruled BSOT M1071 to retire; ruled BSOT M1091 to retire; ruled BSOT M1099 to retire; ruled BSOT M1165 to retire; ruled BSOT M1187 to retire; ruled BSOT M1188 to retire; ruled BUSI M1085 to retire; ruled CDEV M1125 to retire; ruled CHEM M1018 to retire; ruled CHEM M1019 to retire; ruled COMM M1058 to retire; ruled COUN M1089 to retire; ruled CRIM M1158 to retire; ruled CULN M1125 to retire; ruled DENT M1077 to retire; ruled DENT M1078 to retire; ruled ELCT M1013 to retire; ruled ELET M1038 to retire; ruled ENGL M1004 to retire; ruled ENGL M1134 to retire; ruled ENGR M1003 to retire; ruled ENGR M1028 to retire; ruled ENGR M1051 to retire; ruled ENGR M1071 to retire; ruled ENVS M1045 to retire; ruled ETHN M1012 to retire; ruled ETHN M1013 to retire; ruled FIRE M1102 to retire; ruled FIRE M1107 to retire; ruled FIRE M1311 to retire; ruled GEOL M1017 to retire; ruled GEOL M1019 to retire; ruled GEOL M1027 to retire; ruled GEOL M1038 to retire; ruled GEOL M1043 to retire; ruled HEIT M1033 to retire; ruled HIST M1095 to retire; ruled HLTH M1085 to retire; ruled HLTH M1096 to retire; ruled HLTH M1161 to retire; ruled HORT M1018 to retire; ruled HORT M1115 to retire; ruled HUMA M1098 to retire; ruled ITIS M1100 to retire; ruled ITIS M1232 to retire; ruled ITIS M1285 to retire; ruled ITIS M1332 to retire; ruled ITIS M1346 to retire; ruled ITIS M1464 to retire; ruled JOUR M1069 to retire; ruled KINE M1476 to retire; ruled MATH M1143 to retire; kept MATH M1181; ruled MATH M1287 to retire; ruled MUSC M1014 to retire; ruled MUSI M1002 to retire; ruled MUSI M1402 to retire; ruled MUSI M1547 to retire; ruled MUSI M1583 to retire; ruled MUSI M1595 to retire; ruled PHIL M1007 to retire; ruled PHSC M1018 to retire; ruled POLS M1067 to retire; ruled POLS M1070 to retire; ruled PSYC M1012 to retire; ruled PSYC M1091 to retire; ruled THTR M1001 to retire; ruled THTR M1146 to retire; ruled THTR M1151 to retire.\nJob: M-IDs the C-ID pattern folds emptied, what is still open.\nMetric: 2 M-IDs with no member left, to retire.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#coci-lookup/courses\nNext need: Curate: needs action; Connect: waits on Curate.\nStart with: ARTS M1265 Figure and Composition 2; MUSI M1326 Instrumental Ensembles.\nHolds: Nothing is deleted. A retirement goes through the re-mint playbook.\nGo one item at a time. Give me your call and the evidence; I answer keep / change / skip. Nothing goes live without me.",
    "sweep_prompt": null,
    "owner_bot": {
     "area": "Courses",
@@ -5790,10 +5851,10 @@
    "pillar": "Curate",
    "wave": false,
    "card": "courses",
-   "metric": "4 cards to rule on (as of the list built Dec 30, 2026)",
+   "metric": "4 cards to rule on (as of the list built Jan 1, 2027)",
    "n": 4,
    "list": "sam",
-   "list_n": 19,
+   "list_n": 20,
    "size": {
     "courses": 2,
     "by": "mids",
@@ -5835,6 +5896,11 @@
    },
    "parked": [],
    "sam_acted": [
+    {
+     "id": "KINE M9029",
+     "date": "2026-12-27",
+     "what": "kept KINE M9029 in Kinesiology"
+    },
     {
      "id": "KINE M1108",
      "date": "2026-12-03",
@@ -5971,76 +6037,15 @@
      "what": "merged KINE M1732 into ROBO M1001"
     }
    ],
-   "prompt": "COBI, lightning round: job 19 of 22 (doubt) on CPL Commons (Curate).\nActed on this Dec 3, 2026: ruled KINE M1108 to Health; ruled KINE M1470 to Health; ruled KINE M1476 to Health; kept KINE M1801 in Kinesiology; ruled KINE M9001 to Health; ruled KINE M9026 to Health; Dec 2, 2026: ruled KINE M1656 to Health; kept KINE M1806 in Kinesiology; Nov 28, 2026: ruled KINE M1142 to Health; kept KINE M1553 in Kinesiology; ruled KINE M1568 to Physical Education Disabled Students; ruled KINE M1762 to Recreation Administration; Nov 25, 2026: kept KINE M9023 in Kinesiology; Nov 24, 2026: ruled KINE M1267 to Physical Education Disabled Students; kept KINE M1481 in Kinesiology; ruled KINE M1933 to Physical Education Disabled Students; Nov 10, 2026: kept KINE M1847 in Kinesiology; Nov 9, 2026: kept KINE M1150 in Kinesiology; kept KINE M1152 in Kinesiology; kept KINE M1524 in Kinesiology; ruled KINE M1663 to Nutritional Science/Dietetics; kept KINE M1765 in Kinesiology; ruled KINE M9020 to Health and Safety: Noncredit; Jul 12, 2026: ruled LSKL M1040 to Learning Assistance or Learning Skills; Jun 13, 2026: merged KINE M1283 into KINE M1655; Jun 12, 2026: merged KINE M1556 into KINE M1596; merged KINE M1732 into ROBO M1001.\nJob: Common subject in doubt, what is still open.\nMetric: 4 cards to rule on (as of the list built Dec 30, 2026).\nView: https://cpl-initiative.github.io/cpl-project-tracker/#coci-lookup/list/doubt\nNext need: Curate: needs action; Connect: waits on Curate.\nStart with: Card KINE M1431.\nHolds: A ruling never changes a college's local subject code.\nGo one item at a time. Give me your call and the evidence; I answer keep / change / skip. Nothing goes live without me.",
+   "prompt": "COBI, lightning round: job 20 of 22 (doubt) on CPL Commons (Curate).\nActed on this Dec 27, 2026: kept KINE M9029 in Kinesiology; Dec 3, 2026: ruled KINE M1108 to Health; ruled KINE M1470 to Health; ruled KINE M1476 to Health; kept KINE M1801 in Kinesiology; ruled KINE M9001 to Health; ruled KINE M9026 to Health; Dec 2, 2026: ruled KINE M1656 to Health; kept KINE M1806 in Kinesiology; Nov 28, 2026: ruled KINE M1142 to Health; kept KINE M1553 in Kinesiology; ruled KINE M1568 to Physical Education Disabled Students; ruled KINE M1762 to Recreation Administration; Nov 25, 2026: kept KINE M9023 in Kinesiology; Nov 24, 2026: ruled KINE M1267 to Physical Education Disabled Students; kept KINE M1481 in Kinesiology; ruled KINE M1933 to Physical Education Disabled Students; Nov 10, 2026: kept KINE M1847 in Kinesiology; Nov 9, 2026: kept KINE M1150 in Kinesiology; kept KINE M1152 in Kinesiology; kept KINE M1524 in Kinesiology; ruled KINE M1663 to Nutritional Science/Dietetics; kept KINE M1765 in Kinesiology; ruled KINE M9020 to Health and Safety: Noncredit; Jul 12, 2026: ruled LSKL M1040 to Learning Assistance or Learning Skills; Jun 13, 2026: merged KINE M1283 into KINE M1655; Jun 12, 2026: merged KINE M1556 into KINE M1596; merged KINE M1732 into ROBO M1001.\nJob: Common subject in doubt, what is still open.\nMetric: 4 cards to rule on (as of the list built Jan 1, 2027).\nView: https://cpl-initiative.github.io/cpl-project-tracker/#coci-lookup/list/doubt\nNext need: Curate: needs action; Connect: waits on Curate.\nStart with: Card KINE M1431.\nHolds: A ruling never changes a college's local subject code.\nGo one item at a time. Give me your call and the evidence; I answer keep / change / skip. Nothing goes live without me.",
    "sweep_prompt": null,
    "owner_bot": {
     "area": "Courses",
     "id": "443424f4-5f22-4634-ab4f-f050d97d910b"
    },
    "assist_bots": [],
-   "state_hash": "839b6bc89d5d4a199653f7ca4d81c026ba7e1dc3173d7d87abce508f6b671f7a",
+   "state_hash": "952b18e759337611c346fbd59825f30f950e7a8c9cfaad512e5ae18f7fa56748",
    "live_overlay": "its round reads the answers filed since the build (kb_curation, field ccr_procedure_request): an answered item leaves the round"
-  },
-  {
-   "id": "confirm",
-   "name": "Disciplines to confirm",
-   "pillar": "Curate",
-   "wave": false,
-   "card": "courses",
-   "metric": "1 card to confirm under 1 common subject; none left in batch 1 of the content remint; a confirm brings 1 to ready",
-   "n": 1,
-   "list": "sam",
-   "list_n": 20,
-   "size": {
-    "courses": 2,
-    "by": "mids",
-    "items": 1,
-    "matched": 1
-   },
-   "waits_on": "person",
-   "parts": [
-    {
-     "who": "person",
-     "n": 1,
-     "names": null,
-     "courses": 2
-    }
-   ],
-   "open_question": "common_subject",
-   "order": {
-    "card": "subjects",
-    "stage": 2,
-    "gate_job": true,
-    "gate_met": true,
-    "hopper": false,
-    "tier": "mission",
-    "stage_name": "Subjects and disciplines"
-   },
-   "to": "#coci-lookup/list/seedless",
-   "owner": "CPL curator",
-   "recheck": "2027-01-04",
-   "pillars": {
-    "Collect": "done",
-    "Curate": "needs action",
-    "Connect": "waits on Curate"
-   },
-   "next_need": "Curate: needs action; Connect: waits on Curate",
-   "needs_sam": {
-    "ruling": true,
-    "awaiting": true,
-    "why": "A person's curation: Per common subject: confirm it for its cards, or open a card and set another."
-   },
-   "parked": [],
-   "sam_acted": [],
-   "prompt": "COBI, lightning round: job 20 of 22 (confirm) on CPL Commons (Curate).\nJob: Disciplines to confirm.\nMetric: 1 card to confirm under 1 common subject; none left in batch 1 of the content remint; a confirm brings 1 to ready.\nOne confirm is for one common subject: you see its cards and their count first. An all cards confirm earns partial credit.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#coci-lookup/list/seedless\nHow it was counted: kb/status/commons.json course facts to_confirm (kb/_disciplines_to_confirm.py): the counted cards carrying the automatic check's seed-untouched tag in kb/row_audit/latest.json, batch 1 from kb/status/remint_evidence.json.\nStart with: Common subject AUTB Auto Body Technology: 1 card; first card AUTB M1041.\nI can rule on: Per common subject: confirm it for its cards, or open a card and set another.\nHolds: A card a person already saved keeps that save. A card waiting on a statewide subject filing is left out until COBI files it. TOP never decides a common subject.\nGo one item at a time. Give me your call and the evidence; I answer keep / change / skip. Nothing goes live without me.",
-   "sweep_prompt": null,
-   "owner_bot": {
-    "area": "Courses",
-    "id": "443424f4-5f22-4634-ab4f-f050d97d910b"
-   },
-   "assist_bots": [],
-   "state_hash": "5585f709684297d32e33a069e4a830d6824a8148eff5f7f6002fc98b35ea745f",
-   "live_overlay": "its round reads the answers filed since the build (kb_curation, field discipline and discipline_bulk_confirm): an answered item leaves the round"
   },
   {
    "id": "terms",
@@ -6301,17 +6306,17 @@
     {
      "label": "SLOs loaded",
      "metric": "slo_courses",
-     "n": 73705,
+     "n": 73752,
      "of": 88735,
-     "value": "73705 of 88735 courses on programs active in COCI",
+     "value": "73752 of 88735 courses on programs active in COCI",
      "met": false
     },
     {
      "label": "Objectives loaded",
      "metric": "objective_courses",
-     "n": 65265,
+     "n": 65313,
      "of": 88735,
-     "value": "65265 of 88735 courses on programs active in COCI",
+     "value": "65313 of 88735 courses on programs active in COCI",
      "met": false
     },
     {
@@ -6398,17 +6403,17 @@
     {
      "label": "Cards with a confidence score >85%",
      "metric": "cards_ready",
-     "n": 12144,
+     "n": 12140,
      "of": 16020,
-     "value": "12144 of 16020 cards",
+     "value": "12140 of 16020 cards",
      "met": false
     },
     {
      "label": "Cards waiting on a person",
      "metric": "cards_in_doubt",
-     "n": 6,
+     "n": 8,
      "of": null,
-     "value": "5 in doubt to rule on and 1 with a discipline to confirm",
+     "value": "4 in doubt to rule on and 4 with a discipline to confirm",
      "met": false
     },
     {
@@ -6474,10 +6479,10 @@
    "jobs": [
     "remint",
     "misfile",
+    "confirm",
     "foldlook",
     "foldretire",
-    "doubt",
-    "confirm"
+    "doubt"
    ],
    "pillars": {
     "Collect": "done",
@@ -6610,7 +6615,7 @@
      "label": "Issuing agency",
      "metric": "credentials_issuer",
      "of": null,
-     "value": "3059 of 3189 titles on the CPL list; 7499 of 7499 industry catalog rows",
+     "value": "3066 of 3189 titles on the CPL list; 7499 of 7499 industry catalog rows",
      "met": false
     },
     {
@@ -6759,19 +6764,19 @@
     {
      "label": "Phase 1, due January 1, 2027",
      "metric": "phase_1",
-     "value": "under way; 1 day to its date",
+     "value": "under way; 0 days to its date",
      "met": false
     },
     {
      "label": "Phase 2, due May 28, 2027",
      "metric": "phase_2",
-     "value": "under way (1 of 5 connections live); 148 days to its date",
+     "value": "under way (1 of 5 connections live); 147 days to its date",
      "met": false
     },
     {
      "label": "Phase 3, due May 28, 2027",
      "metric": "phase_3",
-     "value": "not started (0 of 5 connections live); 148 days to its date",
+     "value": "not started (0 of 5 connections live); 147 days to its date",
      "met": false
     }
    ],
@@ -6792,9 +6797,9 @@
   }
  ],
  "phase1": {
-  "census_at": "2027-01-01T07:27:00.000Z",
+  "census_at": "2027-01-01T09:04:00.000Z",
   "collect_day": "2027-01-01",
-  "curate_day": "2026-12-31",
+  "curate_day": "2027-01-01",
   "lines": [
    {
     "key": "programs",
@@ -6812,42 +6817,42 @@
     "key": "slos",
     "words": "Courses with SLOs",
     "unit": "courses",
-    "n": 73705,
+    "n": 73752,
     "of": 88735,
-    "left": 15030,
-    "done14": 13033,
-    "p7": 1385,
-    "need": 5010,
+    "left": 14983,
+    "done14": 13080,
+    "p7": 1392,
+    "need": 4994,
     "eta": "2027-01-18"
    },
    {
     "key": "objectives",
     "words": "Courses with objectives",
     "unit": "courses",
-    "n": 65265,
+    "n": 65313,
     "of": 88735,
-    "left": 23470,
-    "done14": 17071,
-    "p7": 2093,
-    "need": 7823,
+    "left": 23422,
+    "done14": 17119,
+    "p7": 2099,
+    "need": 7807,
     "eta": "2027-01-21"
    },
    {
     "key": "curate",
     "words": "Items to curate, four lists",
     "unit": "items",
-    "n": 20471,
+    "n": 20467,
     "of": 25020,
-    "left": 4549,
-    "done14": 4850,
-    "p7": 326,
-    "need": 325,
-    "eta": "2027-01-14"
+    "left": 4553,
+    "done14": 2385,
+    "p7": 333,
+    "need": 169,
+    "eta": "2027-01-28"
    }
   ],
   "notes": {
    "collect": "Set by program records: about 97 offered programs left at about 39 a day, the last 14 days' rate (544 collected, 0 added).",
-   "curate": "Date from the last 14 days: 4,850 curated, 271 added, 4,549 left at 346 items a day."
+   "curate": "Date from the last 14 days: 2,385 curated, 136 added, 4,553 left at 170 items a day."
   },
   "daily": {
    "collect": [
@@ -6974,10 +6979,6 @@
    ],
    "curate": [
     {
-     "day": "2026-12-02",
-     "n": 63
-    },
-    {
      "day": "2026-12-03",
      "n": 7
     },
@@ -7088,17 +7089,21 @@
     },
     {
      "day": "2026-12-30",
-     "n": 30
+     "n": 84
     },
     {
      "day": "2026-12-31",
+     "n": 0
+    },
+    {
+     "day": "2027-01-01",
      "n": 0
     }
    ]
   }
  },
  "on_file": {
-  "course_slos": 95739,
+  "course_slos": 95814,
   "program_plos": 19756
  },
  "coverage": {
