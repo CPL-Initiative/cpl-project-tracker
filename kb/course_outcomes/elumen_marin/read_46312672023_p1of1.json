@@ -23588,7 +23588,7 @@
    "start_term": "Fall 2026 Credit/Noncredit",
    "end_term": null,
    "description": "(No prerequisite.) Designed for court reporting students, this online course develops the grammar, punctuation, and proofreading skills necessary for professional success. Topics include punctuating spoken English, sentence structure, capitalization, paragraphing, and correct grammar usage as it pertains to transcription of legal proceedings. (CSU)",
-   "code": "COUR168A",
+   "code": "COUR168B",
    "report": "https://api-prod.elumenapp.com/curriculum/api/courses/v2/859b74d1-5268-11f1-bad4-5fccdd58e4b8?tenant=marin.elumenapp.com",
    "status": 200,
    "source_kind": "course_outline",
@@ -23613,11 +23613,12 @@
    ],
    "college": "College of Marin",
    "college_id": 34,
-   "match": "control_number",
-   "coci_title": "Spelling and Vocabulary for the Court Reporter",
-   "confidence": 95,
+   "match": "code_title",
+   "coci_title": "Grammar/Punctuation/Proofreading for the Court Reporter Part I",
+   "confidence": 70,
    "flags": [
-    "missing_objectives"
+    "missing_objectives",
+    "control_other_course"
    ],
    "why_none": null,
    "versions": 2

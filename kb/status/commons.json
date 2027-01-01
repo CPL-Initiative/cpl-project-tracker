@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2027-01-01T02:07:03Z",
+ "written_at": "2027-01-01T04:09:53Z",
  "rows": [
   {
    "key": "requirements",
@@ -496,7 +496,7 @@
    ],
    "machine": {
     "what": "the worklist build, last changed",
-    "at": "2026-12-31T19:52:37Z",
+    "at": "2026-12-31T21:39:41Z",
     "every_hours": null
    },
    "facts": {
@@ -658,9 +658,9 @@
    ],
    "pair": [
     {
-     "n": 7522,
+     "n": 7499,
      "of": null,
-     "words": "credentials from 1,502 issuers",
+     "words": "credentials from 1,526 issuers",
      "open": "#exhibits"
     }
    ],
@@ -668,20 +668,20 @@
     "issuer-published"
    ],
    "facts": {
-    "credentials": 7522,
-    "issuers": 1502,
+    "credentials": 7499,
+    "issuers": 1526,
     "in_map": 220,
     "articulated": 171,
-    "with_issuer_skills": 347,
+    "with_issuer_skills": 350,
     "in_map_with_issuer_skills": 101,
-    "tech_giant": 589,
+    "tech_giant": 592,
     "with_ctid": 51,
-    "with_issuer": 7522,
-    "with_cip": 4979,
+    "with_issuer": 7499,
+    "with_cip": 4966,
     "with_soc": 20,
     "in_map_with_ctid": 22,
     "exhibit_not_articulated": 49,
-    "not_in_map": 7302
+    "not_in_map": 7279
    },
    "machine": {
     "what": "the credential watch's catalog",
@@ -705,9 +705,9 @@
    ],
    "pair": [
     {
-     "n": 128846,
+     "n": 128920,
      "of": null,
-     "words": "outcomes read from 90,955 courses at 104 colleges",
+     "words": "outcomes read from 94,674 courses at 103 colleges",
      "open": "#coci-lookup"
     }
    ],
@@ -715,8 +715,8 @@
     "read from the public outline"
    ],
    "facts": {
-    "outcomes": 128846,
-    "courses": 90955,
+    "outcomes": 128920,
+    "courses": 94674,
     "colleges": [
      "allan_hancock",
      "american_river",
@@ -794,7 +794,6 @@
      "oxnard",
      "palo_verde",
      "palomar",
-     "pasadena_city",
      "porterville",
      "reedley",
      "rio_hondo",
@@ -823,11 +822,11 @@
      "woodland_community",
      "yuba"
     ],
-    "reads": 215
+    "reads": 221
    },
    "machine": {
     "what": "the last outline read",
-    "at": "2026-12-31T22:44:40Z",
+    "at": "2027-01-01T02:19:04Z",
     "every_hours": null
    },
    "sources": [
@@ -841,7 +840,7 @@
    "links": [],
    "pair": [
     {
-     "n": 347,
+     "n": 350,
      "of": null,
      "words": "credentials list their issuer's skills so far",
      "open": null
@@ -851,7 +850,7 @@
     "issuer-published"
    ],
    "facts": {
-    "with_issuer_skills": 347
+    "with_issuer_skills": 350
    },
    "machine": {
     "what": "the credential watch's catalog",

@@ -47,6 +47,15 @@ and one MAP side:
       It wins over the name join: in_map joins the row to the MAP title named,
       related and not_in_map keep it out of MAP.
 
+and who issues each one:
+
+  kb/reference/credential_issuers.json  (S881, 2026-12-31)
+      The issuer of a credential whose source names another body: the board
+      behind a license that names the department, the certifying body behind an
+      association, the owner behind an exam's delivery company. Applied after
+      the joins (settle_issuers); kb/reference/issuer_tags.json gives the parent
+      organization a row shows beside its issuer.
+
 Run from the repo root:
   python3 kb/_build_it_ai_credential_catalog.py            # write the JSON
   python3 kb/_build_it_ai_credential_catalog.py --xlsx PATH  # and a workbook
@@ -64,6 +73,10 @@ from collections import Counter, defaultdict
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
+import credential_issuers  # noqa: E402  (who issues a credential whose source names another body)
+from credential_key import credential_key  # noqa: E402
 COS = os.path.join(HERE, "reference", "cos_certifications.json")
 CE = os.path.join(HERE, "reference", "credential_registry_national_sample.json")
 WATCH = os.path.join(HERE, "reference", "industry_credential_watch.json")
@@ -746,6 +759,57 @@ def _add(rows, index, issuer, name, fields, source, merge=None):
     return hit
 
 
+def settle_issuers(rows, settled, parents, related):
+    """The rows with the issuer kb/reference/credential_issuers.json names for them, and each issuer's parent organization.
+
+    A license list names the department over the board. A certification list names the association over its certifying body,
+    or the company that delivers another owner's exam. This runs after the joins and the field of study, which go by the
+    issuer the source names, so a row keeps its exhibits, its skills, its CTID and its field. `source_issuer` keeps what the
+    source named.
+
+    Two sources can list one credential under two issuers. Once both carry one issuer they share one key
+    (credential_key.py) and become one row: the one that named the issuer already stays, takes what it lacks from the other,
+    and holds the other listing's own name, issuer, IDs and page in `also_listed`. related: the ids of the rows a person
+    marked as another credential than MAP's; the one row keeps the mark. Returns the rows and how many became one."""
+    kept, by_key, moved, one_row = [], {}, [], 0
+    for r in rows:
+        key = credential_key(r["issuer"], r["name"])
+        if key in settled.moves:
+            moved.append((r, settled.moves[key]))
+        else:
+            kept.append(r)
+            by_key.setdefault(key, r)
+    for r, issuer in moved:
+        r["source_issuer"], r["issuer"], r["tech_giant"] = r["issuer"], issuer, issuer in TECH_GIANTS
+        hit = by_key.setdefault(credential_key(issuer, r["name"]), r)
+        if hit is r:
+            kept.append(r)
+            continue
+        one_row += 1
+        hit.setdefault("also_listed", []).append({k: r[k] for k in ("source_issuer", "name", "acronym", "cos_id", "ctid", "url") if r.get(k)})
+        if not hit["cip"]["code"] and r["cip"]["code"]:
+            hit["cip"], hit["domain"] = r["cip"], r["domain"]
+        for k, v in r.items():
+            if k not in ("map", "source_issuer") and v not in (None, "", []) and hit.get(k) in (None, "", []):
+                hit[k] = v
+        hit["sources"] += [x for x in r["sources"] if x not in hit["sources"]]
+        m = r.get("map")
+        if m and not hit.get("map"):
+            hit["map"] = m
+        elif m and not set(m["titles"]) <= set(hit["map"]["titles"]):
+            for k in ("titles", "colleges"):
+                hit["map"][k] = sorted(set(hit["map"][k]) | set(m[k]))
+            hit["map"]["units"] += m["units"]
+            hit["map"]["articulation_lines"] += m["articulation_lines"]
+        if id(r) in related:
+            related.add(id(hit))
+    for r in kept:
+        parent = parents.get(credential_issuers.fold(r["issuer"]))
+        if parent:
+            r["parent_organization"] = parent
+    return kept, one_row
+
+
 # F6 (Sam's 103 rulings, 2026-12-14, #4791): Sam ruled these names for two Pierce College exhibits (rows 95 and 98) at
 # 9:39 AM PT. COBIx could not read either on the issuer's own page, so they carry his ruling as their source, not an
 # issuer site, and no URL. With them on file the Exhibits review stops flagging needs_official_name for both.
@@ -1169,6 +1233,10 @@ def build(root=ROOT, allow_all_merges=False):
             r["cip"] = {"code": code, "title": cip_titles[code],
                         "sector": code[:2], "sector_title": sector_title(cip_titles[code[:2]]),
                         "source": "rule (domain and name)"}
+    settled = credential_issuers.settled(root)
+    named_by_source = [credential_key(r["issuer"], r["name"]) for r in rows]
+    rows, one_row = settle_issuers(rows, settled, credential_issuers.parents(root), related_rows)
+    for r in rows:
         m = r.get("map")
         if m:
             u = m.pop("units")
@@ -1239,6 +1307,8 @@ def build(root=ROOT, allow_all_merges=False):
             "map_titles_without_registry_row": sorted(map_unmatched),
             "issuer_key_merges": len(merge["merged"]),
             "issuer_key_unlisted": len(merge["unlisted"]),
+            "issuer_settled": sum(k in settled.moves for k in named_by_source),
+            "issuer_settled_one_row": one_row,
             "industry_cer_hand_joined": jc_joined,
             "industry_cer_hand_kept_out": jc_kept_out,
             "industry_cer_checks_unmatched": jc_unmatched,

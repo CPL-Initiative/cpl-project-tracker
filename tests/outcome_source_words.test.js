@@ -54,6 +54,11 @@ check("a program page, a syllabus and a list of SLOs are named as what they are,
   [["program_page", "course_outline", "the college's program page"], ["slo_spreadsheet_pdf", "course_outline", "the college's SLO list"], ["oats_xlsx", "course_outline", "the college's SLO list"],
     ["slo_report", "other", "the college's SLO report"], ["simple_syllabus", "other", "the class syllabus"], ["handover", "other", "the college's SLO list"], ["ccn_template", "other", "the statewide course outline"]]
     .every(([s, k, w]) => from(s, k) === w));
+const OWN = ["renamed_outline", "renamed_by_control_number", "outline_of:HIST 2"], under = (course_code, flags, source_system) => api.from({ course_code, flags, source_system: source_system || "curriqunet", source_kind: "course_outline" });
+check("⭐ an outline that carries another code than the course is named with it: the college renamed the course, or one outline holds several", under("HIS 2", OWN) === "the course outline of record for HIST 2"
+  && under("HIS 2", OWN, "slo_report") === "the college's SLO report for HIST 2", under("HIS 2", OWN));
+check("the same code in another spelling, and a row with no such flag, name the outline alone", [["HIST-2", OWN], ["HIST2", OWN], ["HIS 2", ["renamed_code"]], ["HIS 2", ["outline_of:"]], ["HIS 2", []], ["HIS 2", null], ["HIS 2", undefined]]
+  .every(([c, f]) => under(c, f) === "the course outline of record"));
 check("a source not listed here is the college's page, never our code", ["a_new_reader", "constructor", "", null, undefined].every((s) => from(s, "other") === "the college's page" && from(s, "toString") === "the college's page") && api.from(null) === "the college's page");
 const linkTo = (() => { const w = {}; new Function(read("outline_links.js")).call(w); return w.CPL_OUTLINE_LINKS.page; })();
 check("a file a college sent us links nowhere, and a college's own page links as it stands", linkTo("https://github.com/CPL-Initiative/cpl-project-tracker/pull/5254") === ""
@@ -113,9 +118,12 @@ const COLLEGE = "Fresno City College", AT = { source_kind: "course_outline", rea
 const ROWS = [["elumen_public_view", "slo", ["1. Strike\u00a0an arc.", "2. Weld a joint."]], ["handover", "slo", "Set the current."], ["ccn_template", "objective", "Read a weld symbol."]].map(([source_system, kind, said], i) => Object.assign({
   course_code: "WELD 1", course_title: "Arc Welding", kind, heading: "Learning Outcomes", lead: null, outcomes: [].concat(said), maps_to: null, shape: "list", fingerprint: String(i).repeat(32), source_system }, AT));
 const answer = (body, extra) => Promise.resolve({ ok: true, status: 200, headers: { get: () => null }, json: () => Promise.resolve(JSON.parse(JSON.stringify(body))), text: () => Promise.resolve(""), ...extra });
+let CARRIES = null;   // the flags of the list a person handed over
 const live = (files) => (url) => {
   url = decodeURIComponent(String(url));
-  if (/\/course_outcomes\?/.test(url)) return answer(ROWS.filter((r) => !/kind=eq\.slo/.test(url) || r.kind === "slo"));
+  // The table answers with the columns a page asks for, so a page that leaves flags out cannot name the outline's own code.
+  if (/\/course_outcomes\?/.test(url)) return answer(ROWS.filter((r) => !/kind=eq\.slo/.test(url) || r.kind === "slo").map((r) => Object.fromEntries(
+    /select=([^&]+)/.exec(url)[1].split(",").map((k) => [k, k === "flags" ? (r.source_system === "handover" ? CARRIES : null) : r[k]]))));
   return files && files[url] ? answer(files[url]) : Promise.resolve({ ok: false, status: 404, headers: { get: () => null }, json: () => Promise.reject(new Error("404")), text: () => Promise.resolve("") });
 };
 function page(body, files, hash) {
@@ -193,6 +201,17 @@ PAGES.forEach((f) => {
     check("C " + f + " leaves the parentheses out where there is no name, and prints no code anywhere", own.length === 2 && /^As printed in the course outline of record, read [^()_]+\.$/.test(own[1])
       && !/_|handover/.test(whole), why || whole);
     if (f === "commons_data.js" || f === "cpl_pathways.js") check("C " + f + " keeps the statewide outline's own words", state.length === 1 && /^As printed in the statewide course outline, read [^()_]+\.$/.test(state[0]), why || said.join(" | "));
+  }
+  CARRIES = ["renamed_outline", "outline_of:WLD 1"];
+  for (const f of PAGES) {
+    let own = [], why = "";
+    try {
+      const [box, at] = await DRAW[f]();
+      await until(() => /As printed in/.test(txt(box())));
+      own = [...box().querySelectorAll(at)].map(txt).filter((s) => /^As printed in/.test(s) && !/statewide/.test(s));
+    } catch (e) { why = String((e && e.stack) || e).slice(0, 400); }
+    check("⭐ C " + f + " names the code an outline carries where it is another", own.length === 2 && /^As printed in the course outline of record \(eLumen\), read /.test(own[0])
+      && /^As printed in the course outline of record for WLD 1, read [^()_]+\.$/.test(own[1]), why || own.join(" | "));
   }
   const failed = results.filter((r) => !r[1]);
   results.forEach(([name, ok, why]) => console.log((ok ? "  ok   " : "  FAIL ") + name + (ok ? "" : "\n       " + (why === undefined ? "" : why))));

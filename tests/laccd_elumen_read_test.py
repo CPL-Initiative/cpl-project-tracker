@@ -95,8 +95,8 @@ ITEMS = [
          date="2025-05-01T00:00:00.000Z", seq=3),
     item(3, "pierce", "A S L", "001", outline("CCC000000002", "American Sign Language I", "A S L", "001",
                                                ["An older SLO."], ["1 - Older."]), date="2020-05-01T00:00:00.000Z"),
-    # 45: only norm_code matches (one word of the subject); no objectives.
-    item(4, "pierce", "PLNT SC", "710", outline("CCC000000004", "Plant Care", "PLNT SC", "710", ["Grow a plant."], [])),
+    # 45: only norm_code matches (the outline leaves out a word of the subject ANML SC); no objectives.
+    item(4, "pierce", "SC", "710", outline("CCC000000004", "Animal Care", "SC", "710", ["Feed an animal."], [])),
     # 30: no active-program course carries the code; kept.
     item(5, "wlac", "HIST", "099", outline("CCC000000005", "A History", "HIST", "099", ["Explain an era."],
                                             ["3-D maps of an era."])),
@@ -392,7 +392,7 @@ def _():
     for path in glob.glob(os.path.join(ROOT, "kb", "course_outcomes", "laccd", "read_46277024152_p*of9.json")):
         for r in json.load(open(path, encoding="utf-8"))["rows"]:
             for kind, fp in (("slo", r["fingerprint"]), ("objective", r["objectives_fingerprint"])):
-                printed.setdefault((r["college"], r["code"], kind, fp, r["title"]), set()).add(r["code_printed"])
+                printed.setdefault((r["college"], kind, fp, r["title"]), set()).add(r["code_printed"])
 
     def marks(code, confidence, flags):
         return "'%s', %d, %s" % (code, confidence, "array[%s]::text[]" % ",".join("'%s'" % f for f in flags) if flags else "'{}'::text[]")
@@ -401,7 +401,7 @@ def _():
         before, after = marks(code, conf, flags), marks(new, new_conf, new_flags)
         assert "(%d, '%s', '%s', %s, %s)" % (i, md5, college, before, after) in there, (i, code, new)
         assert "(%d, '%s', '%s', %s, %s)" % (i, md5, college, after, before) in undo, (i, code, new)
-        assert R.join_key(new) in {R.join_key(c) for c in printed[(college, code, kind, md5, title)]}, (i, title, code, new)
+        assert R.join_key(new) in {R.join_key(c) for c in printed[(college, kind, md5, title)]}, (i, title, code, new)
         homes.add((college, R.join_key(new), kind))
     assert len(rec["moved"]) == len(homes) == 678, (len(rec["moved"]), len(homes))
     for text in (there, undo):
@@ -906,6 +906,22 @@ def _():
     assert len(asked) >= 60 and not wrong, (len(asked), wrong[:5])
 
 
+@check("GUARD: a decimal number keeps its first part. Three West Valley outlines stand under their own course, never under the one whose "
+       "number ends the same way (S881)")
+def _():
+    # As filed before December 31: the reader read KINS 6.07 as KINS 7, and Kickboxing stood on a Pilates course.
+    ref, act = R.coci_reference(xlsx=None), R.active_courses()
+    path = os.path.join(ROOT, "kb", "course_outcomes", "elumen_westvalley", "read_46312672023_p1of1.json")
+    rows = {(r["code_printed"], r["title"]): r for r in json.load(open(path, encoding="utf-8"))["rows"]}
+    for code, title, stood in (("KINS 6.07", "Kickboxing", "KINS 11.07"), ("KINS 8.04", "Beginning Basketball", "KINS 11.04"),
+                               ("KINS 7.10", "Golf - Beginning", "KINS 11.10")):
+        assert R.join_key(code) != R.join_key(stood), (code, stood, R.join_key(code))
+        r = rows[(code, title)]
+        m = R.scored(code, title, r["control_number"], ref["info"]["west_valley"], act, ref)[1]
+        assert R.join_key(m["record_code"]) == R.join_key(r["code"]) == R.join_key(code), (code, title, m, r["code"])
+        assert (m["match"], m["confidence"], m["flags"]) == ("control_number", 95, []) and R.titles_agree(title, m["coci_title"]), (code, m)
+
+
 def _neighbors():
     """Here College with the courses of four outlines whose control number is another course's, and of two whose number is theirs."""
     info, ref, act = _two_colleges()
@@ -945,6 +961,138 @@ def _():
     assert R.settle_guest([row], {"t": info["here"]}, act, ref) == {} and "control_other_course" in R.SCORING_FLAGS
 
 
+@check("GUARD: a match on one word of the subject never outranks the outline's own control number, never changes the number and never "
+       "trades one subject for another (S881)")
+def _():
+    info, ref, act = _two_colleges()
+    here = act["here"]
+    for record, code, title, number in (("NC.KPET-212", "KPET 212", "Sports Medicine Clinical Experience", "CCC000449106"),   # College of the Canyons
+                                        ("T ART 161", "ART 161", "Painting II", "CCC000341846")):                             # Glendale
+        here["by_key"][R.join_key(record)] = here["by_norm"][R.norm_code(record)] = record
+        assert here["by_norm"].get(R.norm_code(code)) == record, (code, "the two no longer share a word and a number")
+        ref["ctrl_college"][number], ref["named"][number] = "111", (R.join_key(code), title)
+        m = R.scored(code, title, number, info["here"], act, ref)[1]
+        assert (m["record_code"], "code_norm_only" in m["flags"]) == (None, False), (code, m)
+        m = R.scored(code, title, None, info["here"], act, ref)[1]   # with no number, the word is all there is
+        assert (m["record_code"], m["flags"]) == (record, ["control_number_absent", "code_norm_only", "title_unchecked"]), (code, m)
+    # Two courses that share the last word and the first digits: Los Angeles Southwest, Pierce and Mission, and Porterville.
+    for record, code in (("POL SCI 002", "ENV SCI 002"), ("ANML SC 185", "PLNT SC 185"), ("ESL NC 125CE", "MATH NC 125CE"), ("EL2 P90Z", "EL2 P060")):
+        here["by_key"][R.join_key(record)] = here["by_norm"][R.norm_code(record)] = record
+        assert R.norm_code(code) == R.norm_code(record), (code, record)
+        assert R.confidence_of(code, "A Title", None, "here", act, ref)["record_code"] is None, (code, record)
+        assert R.confidence_of(record, "A Title", None, "here", act, ref)["record_code"] == record
+    assert R.drops_a_word("SC 710", "ANML SC 710") and R.drops_a_word("ESL PRON", "ESL 1") and not R.drops_a_word("SC 710", "ANML SC 711")
+
+
+@check("GUARD: two parts of a sequence are two courses, and a code with no number names none (S881)")
+def _():
+    info, ref, act = _two_colleges()
+    for number, code, title in (("CCC000596623", "MATH 228B", "Statistics Pathway Part II"), ("CCC000602087", "VOC ED 411CE", "Vocational English as a Second Language B")):
+        key = R.join_key(code)
+        ref["ctrl_college"][number], ref["named"][number] = "111", (key, title)
+        ref["slugs"]["here"]["controls"][number], act["here"]["by_key"][key] = key, code
+    for code, title, number in (("MATH 228A", "Statistics Pathway Part I", "CCC000596623"),                         # Los Angeles Southwest
+                                ("VOC ED 412CE", "Vocational English As A Second Language C", "CCC000602087")):     # West Los Angeles
+        _col, m, flags = R.scored(code, title, number, info["here"], act, ref)
+        assert (m["record_code"], flags) == (None, ["control_other_course"]), (code, m, flags)
+    # One part in two styles, and a course renumbered under its own title, keep the number.
+    assert not R.other_part("Futsal I", "Futsal 1") and R.other_part("Futsal I", "Futsal 2") and not R.other_part("Jazz Band", "Jazz Band II")
+    assert R.scored("MATH 128B", "Statistics Pathway Part 2", "CCC000596623", info["here"], act, ref)[1]["record_code"] == "MATH 228B"
+    # Los Angeles Harbor: the program file gives the number to JOURNAL 218-1, the list of active courses titles it as the outline does.
+    number = "CCC000598289"
+    ref["named"][number], ref["courses"] = (R.join_key("JOURNAL 218-1"), "Practical Editing I"), {"here": {number: "Practical Editing III"}}
+    assert not R.neighbors_number("JOURNAL 218-3", "Practical Editing III", number, info["here"], ref)
+    assert R.neighbors_number("JOURNAL 218-2", "Practical Editing II", number, info["here"], ref)
+    # The state's file lists VOC ED 411CE's number first as "VocationalEd", under two other titles.
+    assert R.coci_reference(xlsx=None)["named"]["CCC000602087"] == ("VOCED|411CE", "Vocational English as a Second Language B")
+
+
+@check("the move of 2026-12-31: 169 rows of 87 outlines at 15 colleges leave another course's page for the course their outline prints; the filed "
+       "reads agree, a swap never meets the unique key, and the undo is the same list backward (S881)")
+def _():
+    import glob
+    base = os.path.join(ROOT, "kb", "migrations", "2026-12-31_s881_own_course")
+    rec = json.load(open(base + "_receipt.json", encoding="utf-8"))
+    there, undo = (open(base + end, encoding="utf-8").read() for end in (".sql", "_rollback.sql"))
+    filed, outlines, before, homes, links = {}, set(), set(), set(), set()
+    for source in rec["source"]:
+        folder, run = source.rstrip(")").split(" (read ")
+        for path in glob.glob(os.path.join(ROOT, folder, "read_%s_p*.json" % run)):
+            for r in json.load(open(path, encoding="utf-8"))["rows"]:
+                for kind, fp in (("slo", r["fingerprint"]), ("objective", r["objectives_fingerprint"])):
+                    filed.setdefault((r["college"], r["code"], kind, fp, r["title"]), []).append(r)
+
+    def marks(code, confidence, flags):
+        return "'%s', %d, %s" % (code, confidence, "array[%s]::text[]" % ",".join("'%s'" % f for f in flags) if flags else "'{}'::text[]")
+    for i, kind, md5, college, title, code, conf, flags, new, new_conf, new_flags in rec["moved"]:
+        old, now = marks(code, conf, flags), marks(new, new_conf, new_flags)
+        assert "(%d, '%s', '%s', %s, %s)" % (i, md5, college, old, now) in there, (i, code, new)
+        assert "(%d, '%s', '%s', %s, %s)" % (i, md5, college, now, old) in undo, (i, code, new)
+        assert R.join_key(code) != R.join_key(new), (i, code, new)
+        [r] = filed[(college, new, kind, md5, title)]   # a load from the filed read puts the outline where the live row stands
+        assert R.join_key(new) == R.join_key(r["code_printed"]) and (r["confidence"], r["flags"]) == (new_conf, new_flags), (i, r["code_printed"], new)
+        outlines.add((college, r["course_id"]))
+        links.add((r["report"], kind, md5))
+        before.add((college, R.join_key(code), kind))
+        homes.add((college, R.join_key(new), kind))
+    assert (len(rec["moved"]), len(homes), len(outlines)) == (169, 169, 87), (len(rec["moved"]), len(homes), len(outlines))
+    # Ten rows take the place another moved row leaves (MUSIC 212 and 213 trade theirs, CIS 193, 192 and 194 pass theirs along).
+    # The unique key (college, course_code, source_url, kind, fingerprint) holds each outline's own link, so none meets another on the way.
+    assert len(before & homes) == rec["permutation"]["rows_that_take_a_place_another_moved_row_leaves"] == 10, sorted(before & homes)
+    assert len(links) == 169, len(links)
+    for text in (there, undo):
+        assert text.count("update public.course_outcomes") == 1 and "one update from one list" in text.lower() and "o.id = t.id" in text, text[:900]
+
+
+# Outlines that stand on a code they do not print, under a state title unlike their own, each opened on December 31, 2026 (S881).
+# A new read may bring one more: open the outline and the state's line, and add it here when they are one course.
+# Most took a statewide common number, which brings its own title: ART 101 and ARTH C1100.
+ONE_COURSE_TWO_TITLES = {
+    "Cerritos College": "ART 101, HIST 102, HIST 103, MATH 112S, SOC 101, "
+                        # Old outlines that print AS before the code and shorten, misspell or leave out the title.
+                        "AS ACCT100, AS ACCT 131, AS BA 101, AS CA101, AS LAW 101, AS LIBR 100, AS PHYS201",
+    "Cerro Coso Community College": "ENGL C101, HIST C132, MATH C121, MATH C121H, PSYC C101, SPCH C101",
+    "Coalinga College": "ART 016A, BIOL C1000",
+    "De Anza College": "BUS D050.",   # Nonprofit Organizations and Nonprofit Corporations
+    "Glendale Community College": "ARTH C1100, ARTH C1100H, ARTH C1200, ARTH C1200H, ENGL C1002, ENGL C1002H",
+    "Lemoore College": "HIST C1001, MATH C2220",
+    "Los Angeles Pierce College": "ARTH C1100, ARTH C1200",
+    "Los Angeles Trade Technical College": "ARTH C1100, ARTH C1200, ECON C2001, ECON C2002, ENGL C1000E, HIST C1001, HIST C1002",
+    "Mendocino College": "ANTH C1001, ARTH C1100, ASTR C1001L, BIOL C1001, EDU 100",   # the state titles EDU 200 "EDU 200"
+    "Merced College": "ART -01, BIOL -01, HIST 17B, HIST 17BH",
+    "West Los Angeles College": "ARTH C1200",   # not settled: it prints the number of ART 101, and ARTH C1100 that of ART 102
+    "Yuba College": "BIOL C1001L",
+}
+
+
+@check("EVERY filed eLumen outline stands on the code it prints or where today's reader puts it, and on a code it does not print the state's "
+       "title is the outline's. A mended reader settles the filed reads (--settle) and moves the live rows in the same change (S881)")
+def _():
+    import glob
+    import openpyxl  # noqa: F401 (the state's whole course list, as a read uses it; the lints job installs it)
+    # These two print the number of CDEV 298A and of ATEC 138. The state lists neither printed code, and the college's public view
+    # lists no outline of the other course, so the college renumbered and retitled one course.
+    stay = {("Santiago Canyon College", "CDEV 298"), ("Solano Community College", "ATEC 131B")}
+    known = {(college, code) for college, codes in ONE_COURSE_TWO_TITLES.items() for code in codes.split(", ")} | stay
+    ref, act, homes, away, other, n = R.coci_reference(), R.active_courses(), R.district_colleges(), [], [], 0
+    homes.update(R.guest_colleges(R.GUEST_TENANTS))
+    for path in sorted(glob.glob(os.path.join(ROOT, "kb", "course_outcomes", "*", "read_*.json"))):
+        folder = os.path.basename(os.path.dirname(path))
+        if folder != "laccd" and not folder.startswith("elumen_"):
+            continue
+        for r in json.load(open(path, encoding="utf-8"))["rows"]:
+            n += 1
+            col, m, _flags = R.scored(r["code_printed"], r["title"], r["control_number"], homes[r["tenant"]], act, ref)
+            me, printed, filed = (r["college"], r["code_printed"]), R.join_key(r["code_printed"]), R.join_key(r["code"])
+            line = (folder, r["college"], r["code_printed"], r["title"], "filed under", r["code"], m["coci_title"])
+            if (col["college"] != r["college"] or filed not in (printed, R.join_key(m["record_code"] or r["code_printed"]))) and me not in stay:
+                away.append(line)
+            elif filed != printed and me not in known and (not R.titles_agree(r["title"], m["coci_title"]) or R.other_part(r["title"], m["coci_title"])):
+                other.append(line)
+    assert n >= 39000 and not away, (n, len(away), away[:5])
+    assert not other, (len(other), other[:5])
+
+
 @check("GUARD: outlines that print one control number are versions of one course only where the number is that course's (S881)")
 def _():
     info, ref, act = _neighbors()
@@ -952,21 +1100,21 @@ def _():
     def made(uuid, code, title, number, day):
         return ({"uuid": uuid, "code": code, "name": title, "controlNumber": number, "publishDate": day, "csloList": [{"name": "Do a thing."}],
                  "courseObjectiveList": []}, "https://x.example.edu/" + uuid)
-    # Cerritos College: the number of CA 181 on its own two versions and on two high school courses; ADN 200C's newer outline
-    # on ADN 200B's number; a number no list knows on two courses.
+    # The number of CA 181 on its own two versions and on two art courses; ADN 200C's newer outline on ADN 200B's number; the
+    # twelve Ys that stand where the number belongs on 45 outlines of Cerritos College.
     rows = R.guest_rows([made("a1", "CA 181", "Professional Baking and Pastry", "CCC000000181", "2019-01-01"),
                          made("a2", "CA 181", "Professional Baking and Pastry", "CCC000000181", "2024-01-01"),
-                         made("b1", "AEDCR 10A", "High School English 3A", "CCC000000181", "2025-01-01"),
-                         made("b2", "AEDCR 10B", "High School English 3B", "CCC000000181", "2025-01-01"),
+                         made("b1", "ART 10A", "Drawing", "CCC000000181", "2025-01-01"),
+                         made("b2", "ART 10B", "Painting", "CCC000000181", "2025-01-01"),
                          made("c1", "ADN 200B", "Pharmacology 2", "CCC000634701", "2022-01-01"),
                          made("c2", "ADN 200C", "Pharmacology 3", "CCC000634701", "2023-01-01"),
-                         made("d1", "NC 201", "Elements of Arithmetic", "YYYYYYYYYYYY", "2023-01-01"),
-                         made("d2", "NC 202", "Elements of Algebra", "YYYYYYYYYYYY", "2023-01-01"),
+                         made("d1", "CA 180", "Introduction to Baking Skills", "YYYYYYYYYYYY", "2023-01-01"),
+                         made("d2", "LAW 104", "Advanced Legal Research", "YYYYYYYYYYYY", "2023-01-01"),
                          made("e1", "MATH 112", "Elementary Statistics", "CCC000000112", "2020-01-01"),
                          made("e2", "STAT C1000E", "Introduction to Statistics", "CCC000000112", "2025-01-01")], "t", info["here"], act, ref)
     got = {r["code"]: (r["course_id"], r["versions"]) for r in rows}
-    assert got == {"CA 181": ("a2", 2), "AEDCR 10A": ("b1", 1), "AEDCR 10B": ("b2", 1), "ADN 200B": ("c1", 1), "ADN 200C": ("c2", 1),
-                   "NC 201": ("d1", 1), "NC 202": ("d2", 1), "STAT C1000E": ("e2", 2)}, got
+    assert got == {"CA 181": ("a2", 2), "ART 10A": ("b1", 1), "ART 10B": ("b2", 1), "ADN 200B": ("c1", 1), "ADN 200C": ("c2", 1),
+                   "CA 180": ("d1", 1), "LAW 104": ("d2", 1), "STAT C1000E": ("e2", 2)}, got
 
 
 @check("SETTLE scores filed rows again in place: its words and its own flags stay, and a second pass moves nothing")

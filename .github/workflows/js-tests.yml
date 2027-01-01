@@ -3749,6 +3749,11 @@ jobs:
       - name: Agency Issuers list (kb/_build_agency_issuers.py)
         if: matrix.shard == 4
         run: python3 tests/agency_issuers_build_test.py
+      # Who issues a credential whose source names the department or association over it (S881): the file stops on two
+      # answers, the catalog loses no row, skill, exhibit or ID, and the receipt holds every line of the two mapping files.
+      - name: Issuer of each credential (kb/credential_issuers.py)
+        if: matrix.shard == 4
+        run: python3 tests/credential_issuers_test.py
       # The slide deck's paired totals, outcomes and card counts, counted at each publish; no figure typed (Sam, 2026-12-26).
       - name: Figures of the slide deck (kb/_build_deck_numbers.py)
         if: matrix.shard == 4

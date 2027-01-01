@@ -106,6 +106,11 @@ AGAIN = [row("Microsoft 365 Fundamentals", "Microsoft", code="11.0101", status="
 rows_, left_, _ = C.candidates(AGAIN, {(r["name"], r["issuer"]): {"t": r["name"], "i": r["issuer"]} for r in AGAIN}, [], {})
 check("a retired certification listed again without the flag stays out, and another issuer's of that name stays in",
       [r["row"]["issuer"] for r in rows_] == ["Another Issuer"] and left_["retired"] == 2, str([left_, [r["row"] for r in rows_]]))
+# A state board issues the license, and its name may not say California; the department above it does (S881).
+BOARD = dict(row("Structural Pest Control Field Representative", "Structural Pest Control Board"), parent_organization="California Department of Consumer Affairs")
+HELD = [C.Name("Structural Pest Control Field Representative License", "California Department of Consumer Affairs")]
+of_board = C.candidates([BOARD], {(BOARD["name"], BOARD["issuer"]): {"t": BOARD["name"], "i": BOARD["issuer"]}}, HELD, {})
+check("a license MAP holds under the state's name stays out when the catalog names its board", of_board[0] == [] and of_board[1] == {"held": 1}, str(of_board[1]))
 check("the best known comes first", names[0][0].startswith("Certified Clinical"), str(names))
 check("a training school's own program and another state's license stay out, each counted", (left.get("school"), left.get("state")) == (1, 1) and not any("Bilingual" in n or "Nurse" in n for n, _ in names), str(left))
 # ── A board that certifies doctors ── Each issuer is one the catalog holds.
@@ -355,8 +360,9 @@ STAYS = ("Psychiatric Technician", "PMH-BC", "Certified Coding Specialist - Phys
          "Certified Specialist Physician Practice Management", "Certified Pharmacy Technician Educator", "National Board Certification", "Certified Wound Care Nurse")
 gone_too = [t for t in STAYS if not any(t in n for n, _ in offered)]
 check("⭐ what a technician, a coder, a registered nurse or a teacher can earn is still offered", not gone_too, str(gone_too))
-waiting = {(C.clean(r["name"]), C.clean(r["issuer"])) for r in B.load_json(ROOT, C.GRADUATE)["stays"]}
-unlisted = sorted((set(REVIEWED) | waiting) - {(C.clean(r["name"]), C.clean(r.get("issuer"))) for r in live})
+waiting = {k for keys, _ in C.by_hand(ROOT, "stays") for k in keys}
+held_ = {(C.clean(r["name"]), C.clean(r.get("issuer"))) for r in live}
+unlisted = sorted((r["name"], r["issuer"]) for part in ("certifications", "stays") for keys, r in C.by_hand(ROOT, part) if not keys & held_)
 check("every line of the list names a certification the catalog holds", not unlisted, str(unlisted[:9]))
 check("a title in doubt is still offered until its issuer's page is read", len(waiting) > 0 and not [x for x in waiting if C.asks_first(*x, REVIEWED)], str([x for x in waiting if C.asks_first(*x, REVIEWED)][:9]))
 
