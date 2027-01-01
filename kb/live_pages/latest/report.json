@@ -1,62 +1,74 @@
 {
- "read_at": "2027-01-01T01:34Z",
+ "read_at": "2027-01-01T01:50Z",
  "site": "https://cpl-initiative.github.io/cpl-project-tracker/",
- "pages": 3,
- "failing": 3,
+ "pages": 4,
+ "failing": 0,
  "rows": [
   {
-   "name": "Fire Protection at City College of San Francisco",
-   "at": "#cpl-pathways/college/City College of San Francisco/record/37731",
+   "name": "The public Library",
+   "at": "library/",
    "width": 1440,
-   "ok": false,
+   "ok": true,
    "settled": true,
-   "missing": [
-    "Evaluate fire suppression and fire prevention systems"
-   ],
+   "missing": [],
    "found": [],
    "sideways": 0,
-   "words": "CPL Pathways COBI CPL Pathways City College of San Francisco Fire Science Technology View as Student College Partner Resource Links Fire Science Technology City College of San Francisco, 2 certificates that lead into an associate degree. Ask Sierra Hide Ask Certificates of achievement 2 certificates 21 to 34.5 units each CPL counts in each of them Associate degree A.S. Fire Science Technology, 30 to 42.5 units in the major Up to 32 units of credit Career Firefighter and 9 more careers Fire Protection In this pathway Fire Protection Firefighter 1 Academy 21 units. Credit for prior learning can earn all 7 courses. Certifications Firefighter 1 Firefighter 1A Firefighter EMT Adopt Fire Inspector 1C Fire Academy Experience Fire Fighter Paramedic Journeyperson See all 21 Required courses, 21 units F SC 50 CVC 3 units Introduction to Fire Science CPL Firefighter 1 Adopt Fire Fighter Paramedic Journeyperson and 9 more F SC 52A CVC 3 units Fire Protection Equipment & Systems CPL Fire Inspector 1 Adopt Fire Inspector 1C and 4 more F SC 53 CVC 3 units Building Construction for Fire Protection CPL Firefighter 1 Adopt Fire Fighter Paramedic Journeyperson and 5 more F SC 55 CVC 3 units Wildland ",
+   "words": "CPL Library Search For Everyone Pause photos Valencia 12 units in Juvenile corrections professional → Criminal Justice student “It’s never too late to become who you want to be.” 11 pieces Sort Most recent Visual · December 12, 2026 ELL Healthcare Pathways CPL Starting Points (opens in a new tab) For International Rescue Committee Initial meeting with the grantees to explore CPL A card per ELL Healthcare Pathways Round Three consortium (20 consortia, $60,229,029, July 2026 through June 2029), ordered by fit and shown by region: where a consortium's completers could turn healthcare training into community college credit, read from the MAP platform and COCI. Open the visual Visual · December 8, 2026 CPL Innovation Showcase (opens in a new tab) CCCCO Innovation Showcase, December 8, 2026 The CPL Initiative on one screen: students earning credit, the Veteran Sprint, apprenticeship CPL and the one-place data project. Open the visual Visual · December 8, 2026 My CPL Story (opens in a new tab) CCCCO Innovation Showcase, December 8, 2026 Students tell how the learning they already had became college credit at a California community college. Open the visual Visual · November 25, 2026 Adult ",
    "picture": "01.jpg",
-   "ms": 4455,
+   "ms": 4215,
    "errors": [],
    "stopped": [],
-   "tries": 2
+   "tries": 1
   },
   {
-   "name": "Cabrillo's ECE 32, outcomes read on eLumen",
-   "at": "#cpl-pathways/college/Cabrillo College/record/06385/course/ECE32",
+   "name": "The Credential Catalog",
+   "at": "library/adopt/",
    "width": 1440,
-   "ok": false,
-   "settled": true,
-   "missing": [
-    "eLumen"
-   ],
+   "ok": true,
+   "settled": false,
+   "missing": [],
    "found": [],
    "sideways": 0,
-   "words": "CPL Pathways COBI CPL Pathways Cabrillo College Early Childhood Education ECE32 View as Student College Partner Resource Links Early Childhood Education Cabrillo College, from noncredit classes to an associate degree. Ask Sierra Hide Ask Before college 54 to 90 hours Introduction to Infant/Toddler Development All 2 courses have CPL Certificates of achievement 3 certificates 25.5 to 49.5 units each CPL counts in 1 of them Associate degrees 60 to 62 units A.S. and A.S.-T, Early Childhood Education Up to 2 units of credit Career Preschool teacher and 16 more careers Associate degree in Early Childhood Education In this pathway Early Childhood Education, A.S. Early Childhood Education, A.S.-T 60 to 62 units with general education. Credit for prior learning can earn up to 2 units. Units differ. The blocks add to 63–65 units; the catalog prints 60–62 units. Certifications Adopt CDA Credential See all 6 Major Requirements - Core, choose 3 units ECE31 CVC 3 units Child Growth and Development Adopt CDA Credential ECE131 CVC 3 units Child Growth and Development Major Requirements - Core, choose 3 units ECE32 CVC 3 units Child, Family, and Community Adopt CDA Credential ECE142 CVC 3 units Niñ",
+   "words": "Credential Catalog 2,579 Credentials with CPL 105 Colleges 7,292 Not yet evaluated 144 Statewide recommendations 60 CPL-AI course matches Start with Certification or license Public safety academy Military service Job experience AP, IB or CLEP Search College Every college Region Every region Field Every field Type Every type CPL status Earns CPL 1 Earns CPL ✕ Pause photos Christian High school student → Chaffey College student No need to take those classes again. Ask Sierra Ask Worth a faculty review 28 credentials View Cards List No college gives CPL for these yet. These are in the most Credential Engine Registry collections. NCCER Plumbing National Center for Construction Education and Research (NCCER) PLMB M1028 Introduction to Plumbing 90 Review Certified Clinical Medical Assistant (CCMA) National Healthcareer Association (NHA) HTEC M1024 Clinical Medical Assisting 2 89 Review NCCER Carpentry National Center for Construction Education and Research (NCCER) CNST M1025 Finish Carpentry 88 Review IT Specialist: Software Development Certiport COMP M1116 C# Programming 87 Review Certified Phlebotomy Technician (CPT) National Healthcareer Association (NHA) HTEC M1086 Phlebotomy 84 Revi",
    "picture": "02.jpg",
-   "ms": 4552,
+   "ms": 38577,
    "errors": [],
-   "stopped": [],
-   "tries": 2
+   "stopped": [
+    "POST https://hvuwhnbuahrtptokpqfh.supabase.co/rest/v1/rpc/credential_submissions_verified"
+   ],
+   "tries": 1
   },
   {
-   "name": "Las Positas' EMS 10 on a phone",
-   "at": "#cpl-pathways/college/Las Positas College/record/30969/course/EMS 10",
-   "width": 390,
-   "ok": false,
+   "name": "Evidence: ASE A1 at Bakersfield College",
+   "at": "library/adopt/evidence/?credential=ASE A1: Engine Repair&college=Bakersfield College&course=AUTO B20",
+   "width": 1440,
+   "ok": true,
    "settled": true,
-   "missing": [
-    "CurriQunet"
-   ],
+   "missing": [],
    "found": [],
    "sideways": 0,
-   "words": "CPL Pathways COBI CPL Pathways Las Positas College Emergency Medical Sciences EMS 10 View as Student College Partner Resource Links Emergency Medical Sciences Las Positas College, a certificate that carries into an associate degree. Ask Sierra Hide Ask Before college Adult school and noncredit CPL for 1 course Certificate of achievement 46 units Up to 42 units of credit Associate degree 69 units A.S., Emergency Medical Sciences, 50 units in the major Every certificate course carries in Career Licensed Paramedics Associate degree in Emergency Medical Sciences Credit for prior learning can earn up to 46 of its 50 units in the major. Certifications Paramedic License Adopt Firefighter EMT Request Emergency Medical Dispatcher See all 17 Required core, 50 units BIO 50 4 units Anatomy and Physiology Adopt EMS 10 CVC 8 units Paramedic Theory I CPL Paramedic License EMS 11 8 units Paramedic Theory II CPL Paramedic License EMS 12 4 units Paramedic Laboratory 1 CPL Paramedic License EMS 13 4 units Paramedic Laboratory 2 CPL Paramedic License EMS 16 3 units Work Experience Education CPL EMS 17 9 units CPL EMS 20 7 units Emergency Medical Technician CPL Paramedic License Adopt Firefighter EMT a",
+   "words": "CPL for ASE A1: Engine Repair in AUTO B20, Engine Theory, Design and Diagnosis Bakersfield College, 4 units Print Copy link Credential Catalog In MAP Bakersfield College gives CPL for it in AUTO B21 and AUTO B20, 8 units, as of December 30, 2026. View exhibit CPL-AI found 4 of the course’s 7 skill areas in the certification. The comparison is with Automotive Service Excellence (ASE) Certification A1: Engine Repair. 27 colleges give CPL for it already. Read both in full: the course outline and the issuer’s page. Evidence by skill area Skill area In the certification In the course outline Internal combustion engine theory and design Not found in the certification Outcome “Upon successful completion of the course, the student will be able to use their understanding of engine theory to explain the operation of the internal combustion engine, including both four stroke and two stroke operation.” Technical service information “Research system operation using technical service information to determine service procedures and specifications.” Objective “Students will learn how to utilize book and computer based automotive information to find component locations, specifications and manufactu",
    "picture": "03.jpg",
-   "ms": 4381,
+   "ms": 4277,
    "errors": [],
    "stopped": [],
-   "tries": 2
+   "tries": 1
+  },
+  {
+   "name": "Evidence: PenTest+ at Allan Hancock, phone",
+   "at": "library/adopt/evidence/?credential=CompTIA PenTest%2B&issuer=CompTIA&college=Allan Hancock College&course=AJ 162",
+   "width": 390,
+   "ok": true,
+   "settled": true,
+   "missing": [],
+   "found": [],
+   "sideways": 0,
+   "words": "CPL for CompTIA PenTest+ in AJ 162, Ethical Hacking Allan Hancock College, 3 units Print Draft letter Copy link Credential Catalog CPL-AI found 7 of the course’s 9 skill areas in the certification. The outline names this certification: “This course also prepares students for the CompTIA Pentest+ certificate.” 8 colleges give CPL for it already. Read both in full: the course outline and the issuer’s page. Overall confidence 58 of 100 0 covers none of it 50 covers half of what the course asks 100 covers all of it The average of the 9 rows below. AI rated each row from its quotes. Faculty decide. Evidence by skill area Skill area In the certification In the course outline Confidence, 0 to 100 Wireless attacks “Given a scenario, research attack vectors and perform wireless attacks.” Objective “describe wireless hacking and tools used by hackers and security professionals.” 100 Covers it in full and goes deeper: the course describes the attacks, and the certification performs them. Reconnaissance and vulnerability scanning “Given a scenario, perform vulnerability scanning.” Objective “use information-gathering tools like traceroute, hping, and nmap to discover access paths through route",
+   "picture": "04.jpg",
+   "ms": 4274,
+   "errors": [],
+   "stopped": [],
+   "tries": 1
   }
  ]
 }
