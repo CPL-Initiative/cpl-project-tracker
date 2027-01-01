@@ -9,6 +9,8 @@
 //       over files where a gate, a stage or a count of credentials would have put another job first;
 //   (F) ⭐ each kind of thing is converted from the files: a credential counts the active-program courses its titles are credited
 //       toward (or the catalog matches), a program its courses, a college its own, a course held twice once;
+//   (B) ⭐ a job about a code's credit courses counts the credit ones alone, a noncredit job the noncredit ones, and a job about the
+//       whole code both (COBIx, January 1, 2027: Bakersfield's MCAG showed 27 courses where 13 are credit);
 //   (D) ⭐ the colleges with no outlines count the sum of their own active-program courses, never the statewide average;
 //   (E) ⭐ a job nothing on which awaits a person stands among the others, at its own size and with a number;
 //   (S) ⭐ the objectives and the SLOs say what COBI can do now and what waits on a college ("Label work that waits on colleges and
@@ -57,6 +59,22 @@ const sorted = (L) => L.every((x, i) => i === 0 || (courses(L[i - 1]) == null ? 
   check("(F) the course file is read (it has a header and many rows)", rows.length > 10000 && /,/.test(head), rows.length);
   const A = Z.active().programs, P1 = Object.keys(A).find((k) => new Set(A[k]).size > 3), all1 = new Set(A[P1]);
   check("(F) ⭐ a program counts as its courses, and the same program named twice as the same courses", Z.of({ programs: [P1] }).courses === all1.size && Z.of({ programs: [P1, P1] }).courses === all1.size, [P1, all1.size]);
+
+  /* ── (B) a code's bands, read here on their own: a course is in the code's count where an active program holds it ── */
+  const listed = (slug, code, marks) => { const d = J("kb/status/subject_courses/" + slug + ".json"), n = d.columns.indexOf("number"), b = d.columns.indexOf("band"), id = Z.collegeId(d.college);
+    return new Set(d.codes[code].filter((r) => !marks || marks.includes(r[b])).map((r) => id + "|" + SIZES.keyOf(SIZES.keyOf(r[n]).indexOf(SIZES.keyOf(code)) === 0 ? r[n] : code + " " + r[n])).filter((k) => Z.active().all.has(k))).size; };
+  const AT = ["Bakersfield College", "MCAG"], size = (band, more) => courses({ size: Z.of(Object.assign({ codes: [AT], zeroIsKnown: true }, band ? { band } : {}, more)) });
+  const cr = listed("bakersfield", "MCAG", ["C"]), nc = listed("bakersfield", "MCAG", ["N", "E"]), whole = listed("bakersfield", "MCAG");
+  check("(B) the code this reads holds both bands", cr > 0 && nc > 0 && whole >= cr + nc, [cr, nc, whole]);
+  check("(B) ⭐ a credit job counts the credit courses alone", size("credit") === cr, [size("credit"), cr]);
+  check("(B) ⭐ a noncredit job counts the noncredit and noncredit enhanced courses alone", size("noncredit") === nc, [size("noncredit"), nc]);
+  check("(B) a job about the whole code counts both", size() === whole, [size(), whole]);
+  const letters = (band) => Z.of({ letters: ["MCAG"], band, zeroIsKnown: true }).courses;
+  check("(B) ⭐ letters counted at every college keep to the job's band too", letters() >= letters("credit") + letters("noncredit") && letters("credit") < letters() && letters("credit") >= cr, [letters(), letters("credit"), letters("noncredit")]);
+  check("(B) a band no list has stops the build", (() => { try { size("Credit"); return false; } catch (e) { return /no such band/.test(e.message); } })());
+  /* The jobs themselves: a job whose words count credit courses asks for them, and holds no more courses than the words name. */
+  const raw = (await B.jobs({})).raw, credit = raw.filter((x) => x.covers && (x.covers.codes || x.covers.letters) && /credit codes/.test(x.counted || ""));
+  check("(B) ⭐ each job on credit codes asks for the credit courses, and its size is within the credit courses its words name", credit.length > 0 && credit.every((x) => x.covers.band === "credit" && x.size.courses <= x.frees), credit.map((x) => [x.key, x.covers.band, x.size.courses, x.frees]));
 
   /* ── (D) the colleges' real count ── */
   const stuck = by("stuck"), names = stuck ? [].concat(...stuck.parts.map((p) => p.names || [])) : [], sum = names.reduce((s, n) => s + (activeAt(n) == null ? NaN : activeAt(n)), 0);

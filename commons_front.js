@@ -1222,10 +1222,11 @@
     }
     if (TC && TC.rulings.length) {
       /* Ruled, statewide filing owed (COBIx's review of #4923): Sam ruled yes on both codes on 2026-12-16, so nothing
-         here awaits a person (x: 0). The job is COBI's, with the soonest recheck. */
+         here awaits a person (x: 0). The job is COBI's, with the soonest recheck. A statewide filing answers for credit
+         courses alone (kb/subject_decisions.py resolve), so its size is theirs. */
       var RL = TC.rulings, heldBy = RL.every(function (r) { return typeof r.remint_held === "number"; }) && TC.held != null
         ? RL.reduce(function (s, r) { return s + r.remint_held; }, 0) : null;
-      add({ key: "subjrule", pillar: "Curate", n: RL.length, covers: { letters: RL.map(function (r) { return r.local_code; }) }, to: "#commons/subjects/statewide", x: 0, owner: "COBI", recheck: owedCheck(RL) || JOB_RECHECK,
+      add({ key: "subjrule", pillar: "Curate", n: RL.length, covers: { letters: RL.map(function (r) { return r.local_code; }), band: "credit" }, to: "#commons/subjects/statewide", x: 0, owner: "COBI", recheck: owedCheck(RL) || JOB_RECHECK,
         name: "Subject rulings made, statewide filing owed: " + RL.map(function (r) { return r.local_code + " to " + r.common_code; }).join(", "),
         /* The cards holding a course under each code. */
         frees: RL.reduce(function (s, r) { return s + (r.cards || 0); }, 0),
@@ -1246,7 +1247,7 @@
       first: L && L.first ? "“" + L.first + "”." : "The first title on the view.", rule: "The unified title for each held exhibit title.",
       holds: "A title in conflict with the reference waits in its own list." });
     var LC = M.codes;
-    if (LC && LC.n > 0) add({ key: "codes", pillar: "Curate", n: LC.n, x: LC.n, covers: { codes: LC.at || [] }, awaits: { question: "local_code_subject", keys: (LC.at || []).map(function (a) { return a.join("|"); }) }, to: "#commons/lists/subjects/job/codes", frees: LC.courses,
+    if (LC && LC.n > 0) add({ key: "codes", pillar: "Curate", n: LC.n, x: LC.n, covers: { codes: LC.at || [], band: "credit" }, awaits: { question: "local_code_subject", keys: (LC.at || []).map(function (a) { return a.join("|"); }) }, to: "#commons/lists/subjects/job/codes", frees: LC.courses,
       metric: plural(LC.n, "local code", "local codes") + " at " + plural(LC.pairs, "college listing", "college listings")
         + (LC.sure ? "; COBI is 90 or more sure of " + fmt(LC.sure) + ", listed first" : ""),
       sub: "One answer is for one local code and the name the catalog prints for it, at every college that prints it that way.",
@@ -1254,7 +1255,7 @@
       first: LC.first, rule: "The common subject for each local subject code.",
       holds: "A college that saved its own answer keeps it. TOP never decides a common subject." });
     var LN = LC && LC.names;
-    if (LN && LN.n > 0) add({ key: "codenames", pillar: "Curate", n: LN.n, x: LN.n, covers: { codes: LN.at || [] }, awaits: { question: "local_code_subject", keys: (LN.at || []).map(function (a) { return a.join("|"); }) }, to: "#commons/lists/subjects/job/codenames", frees: LN.courses,
+    if (LN && LN.n > 0) add({ key: "codenames", pillar: "Curate", n: LN.n, x: LN.n, covers: { codes: LN.at || [], band: "credit" }, awaits: { question: "local_code_subject", keys: (LN.at || []).map(function (a) { return a.join("|"); }) }, to: "#commons/lists/subjects/job/codenames", frees: LN.courses,
       metric: plural(LN.n, "local code", "local codes") + " at " + plural(LN.pairs, "college listing", "college listings")
         + (LN.sure ? "; COBI is 90 or more sure of " + fmt(LN.sure) + ", listed first" : ""),
       sub: "One statewide answer covers every college that uses the same letters. At these colleges the catalog prints a name that most colleges file under another common subject.",
