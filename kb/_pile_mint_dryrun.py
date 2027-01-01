@@ -89,6 +89,7 @@ from datetime import date
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
+import course_list  # noqa: E402  (a course's own catalog description)
 import _closest_mid as cm  # noqa: E402  (load_js, the pile's definition, the ranker)
 import _seed_coci_minted_mids as seed  # noqa: E402  (STOP_PATTERNS, CODE_RE, ntitle, discipline_for_modal, ...)
 import split_codes as SC  # noqa: E402  (re-mint step 6: the one split-code test)
@@ -214,7 +215,7 @@ def numeral_base(title):
 
 
 def _noncredit_categories():
-    """{course control number: Non_Credit_Category} from the state export (kb/_build_subject_courses.py
+    """{course control number, or college and code: Non_Credit_Category} from the state export (kb/_build_subject_courses.py
     read_categories, which stops the run on an export it cannot read), so a noncredit course finds its band's save."""
     import _build_subject_courses as B
     return B.read_categories(ROOT)
@@ -222,20 +223,21 @@ def _noncredit_categories():
 
 # ── the pile (kb/_closest_mid.py's definition) ─────────────────────────────
 def lookup_courses(L):
-    """The Courses List rows as kb/_closest_mid.py reads them, plus the credit character (column 6). The TOP column
-    (7) is never read here; kb/_pile_mint_apply.py stamps it after the plan is fixed."""
+    """The Courses List rows as kb/_closest_mid.py reads them, plus the credit character (column 6). `mid` is the common
+    course the List names (column 10). The TOP column (7) is never read here; kb/_pile_mint_apply.py stamps it after the
+    plan is fixed."""
     colleges = [str(c or "").strip() for c in L["colleges"]]
-    return [{"college": colleges[r[0]], "ctrl": str(r[1] or ""), "subj": str(r[2] or ""), "num": str(r[3] or ""),
+    return [{"college": colleges[r[0]], "ctrl": course_list.numbered(r[1]), "mid": str((r[10] if len(r) > 10 else "") or "").strip(), "subj": str(r[2] or ""), "num": str(r[3] or ""),
              "title": str(r[4] or ""), "units": r[5] if isinstance(r[5], (int, float)) else None,
              "credit": str(r[6] or ""), "cid": r[8], "ccn": r[9]} for r in L["rows"]]
 
 
 def holders(members):
-    """control number -> the identity file's ids that list it (kb/_closest_mid.py by_cn)."""
+    """control number -> the identity file's ids that list it (kb/_closest_mid.py by_cn). NULL is no number."""
     by_cn = defaultdict(list)
     for mid, rows in members.items():
         for r in rows:
-            if r.get("cn"):
+            if course_list.numbered(r.get("cn")):
                 by_cn[r["cn"]].append(mid)
     return by_cn
 
@@ -244,7 +246,7 @@ def pile_of(courses, by_cn, na):
     """kb/_closest_mid.py main(), "The pile": no M-ID, no C-ID, no CCN, and not kept out of the counts. The module
     keeps the predicate inline (no helper to import), so it is mirrored here in one line and cross-checked against
     kb/coci_closest_mid.json's own count whenever both read the same identity file."""
-    return [c for c in courses if c["ctrl"] not in by_cn and not c["cid"] and not c["ccn"]
+    return [c for c in courses if not (c["ctrl"] in by_cn if c["ctrl"] else c.get("mid")) and not c["cid"] and not c["ccn"]
             and (c["college"] + "|" + c["ctrl"]) not in na]
 
 
@@ -507,7 +509,7 @@ def compute_plan(inp, today):
                                                            level="strong" if row[1] >= 5 else "possible"))
         elif TOPICS_RE.search(seed.ntitle(c["title"])):
             left["b_special_or_selected_topics"].append(tag)
-        elif ctrl_rows[c["ctrl"]] > 1:
+        elif not c["ctrl"] or ctrl_rows[c["ctrl"]] > 1:   # a record is keyed by its number, so none is minted without one
             left["c_control_number_names_several_courses"].append(dict(tag, rows=ctrl_rows[c["ctrl"]]))
         elif c["ctrl"] in cn_rehomed:
             left["d_curation_re_homes_it"].append(dict(tag, merge_into=cn_rehomed[c["ctrl"]]))
@@ -653,7 +655,7 @@ def compute_plan(inp, today):
             # S764: a noncredit course takes its college's save for the code under the course's own noncredit
             # category (the band nc:<category>), as kb/_mid_readiness.py reads it. Until now for_course answered
             # None for every noncredit course, so the 503 noncredit-band saves on main c1d8357d released none.
-            cat = nc_cats.get(c["ctrl"]) or sdec.NO_CATEGORY
+            cat = nc_cats.get(c["ctrl"]) or sdec.NO_CATEGORY   # a course with no number is never in the wave
             return decisions.for_noncredit_course(slug, c["subj"], c["credit"], cat)
         return decisions.for_course(slug, c["subj"], c["credit"])
 
@@ -976,7 +978,7 @@ def _records(new_id, g, descs, today):
     confs = [p["conf"] for p in g if p["conf"] is not None]
     dconf = min(confs) if confs else None
     shell = g[0]["kind"]
-    dl = [(descs.get(p["ctrl"]) or "").strip() for p in g]
+    dl = [course_list.text_of(descs, p["college"], p["ctrl"], p["subj"] + p["num"]).strip() for p in g]
     dl = sorted((d for d in dl if d), key=lambda d: (-len(d), d))
     description = dl[0] if dl else None
     s4 = new_id.split(" ")[0]
@@ -1085,8 +1087,11 @@ def closest_measure(plan, inp):
     recommendation of a planned shell-title record, the apply's stop, less the right answers: a course of a ruled
     kind left out of the wave (`Supervised Tutoring in Mathematics`) whose first recommendation is that kind's ruled
     record, counted apart as `strong_on_its_own_ruled_kind`."""
-    L = inp["L"]
-    col_ix = {c: i for i, c in enumerate(str(x or "").strip() for x in L["colleges"])}
+    names = [str(x or "").strip() for x in inp.get("member_colleges") or inp["L"]["colleges"]]   # a member's `c` counts in this list
+    names += [c["college"] for c in {c["college"]: c for c in inp["courses"]}.values() if c["college"] not in names]
+    col_ix = {}
+    for i, c in enumerate(names):
+        col_ix.setdefault(c, i)
     by_ctrl = {c["ctrl"]: c for c in inp["courses"]}
     members = dict(inp["members"])
     planned = dict(plan["planned"]["memberships"])
@@ -1108,7 +1113,7 @@ def closest_measure(plan, inp):
     level = lambda b: "strong" if b in (5, 6) else ("possible" if b in (3, 4) else "none")
     out = {}
     for name, mem in (("before", inp["members"]), ("after", members)):
-        ix = cm.Index(mem, inp["descs"])
+        ix = cm.Index(mem, inp["descs"], names)
         tally = Counter()
         firsts = []
         for h in rest:
@@ -1164,10 +1169,7 @@ def load_inputs(kb_dir=None):
     kb_dir = kb_dir or os.environ.get("UC_KB_DIR") or HERE
     L = cm.load_js(os.path.join(ROOT, "coci_lookup_data.js"), "window.CPL_COCI_LOOKUP")
     M = cm.load_js(os.path.join(ROOT, "unified_courses_members.js"), "window.CPL_UC_MEMBERS")
-    descs = {}
-    for f in sorted(glob.glob(os.path.join(ROOT, "coci_lookup_desc_*.js"))):
-        s = open(f, encoding="utf-8").read()
-        descs.update(json.loads(s[s.index("=", s.index('window.CPL_COCI_DESC["')) + 1:].strip().rstrip(";")))
+    descs = course_list.texts(ROOT)
     cat_doc = _load(os.path.join(kb_dir, IDENTITY_FILES[0]))
     mem_doc = _load(os.path.join(kb_dir, IDENTITY_FILES[1]))
     sing_doc = _load(os.path.join(kb_dir, IDENTITY_FILES[2]))
@@ -1178,7 +1180,7 @@ def load_inputs(kb_dir=None):
     na = _load(os.path.join(HERE, "coci_not_applicable.json")).get("courses") or {}
     memberships = mem_doc.get("memberships") or {}
     return {
-        "L": L, "courses": lookup_courses(L), "members": M["members"], "descs": descs, "na": na, "closest": closest,
+        "L": L, "courses": lookup_courses(L), "members": M["members"], "member_colleges": M["colleges"], "descs": descs, "na": na, "closest": closest,
         "catalog": cat_doc["courses"], "singletons": sing_doc["courses"], "curations": cur_doc.get("curations") or {},
         "identities": _load(zdry.ARTICULATIONS).get("identities") or {}, "common": _load(zdry.COMMON),
         "membership_keys": list(memberships),

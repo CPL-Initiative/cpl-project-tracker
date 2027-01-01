@@ -4,15 +4,15 @@
  "measured_on_titled_codes": {
   "course_joins": {
    "few or mixed": {
-    "right": 2131,
-    "asked": 4291,
+    "right": 2133,
+    "asked": 4290,
     "share": 0.497,
     "score": 50
    },
    "most courses agree": {
-    "right": 3995,
-    "asked": 4558,
-    "share": 0.876,
+    "right": 3997,
+    "asked": 4559,
+    "share": 0.877,
     "score": 88
    }
   },

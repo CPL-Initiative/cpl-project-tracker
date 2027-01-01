@@ -93,6 +93,7 @@
     "coci_list_needs_mid.test.js": 35,
     "coci_list_panel.test.js": 17,
     "coci_list_side_by_side.test.js": 27,
+    "coci_list_sources.test.js": 21,
     "coci_list_topics.test.js": 7,
     "coci_lookup.test.js": 32,
     "coci_progress.test.js": 33,

@@ -95,9 +95,10 @@ fixed, _ = gen._fix_text_encoding("IntroductionÃ‚Â ToÃ‚Â Poetry")
 fixed2, changed2 = gen._fix_text_encoding(fixed)
 check("repair is idempotent", (fixed2, changed2), (fixed, False))
 
-# The College Courses list (coci_lookup_data.js) is built by hand from the state's export, so its titles went out as the
+# The College Courses list (coci_lookup_data.js) was built by hand from the state's export, so its titles went out as the
 # export spells them ("Learnerâ€™s Permit", 396 of them), and 507 courses added to the export's rows never reached it
-# (S881, 2026-12-31). The list holds a row for every course the one reader gives, each title mended.
+# (S881, 2026-12-31). The list holds a row for every course the one reader gives, each title mended. The nightly build
+# makes it now; a course whose number the export gives as NULL has none to look for.
 import json  # noqa: E402
 import re  # noqa: E402
 import course_list  # noqa: E402
@@ -106,8 +107,8 @@ with open(os.path.join(ROOT, "coci_lookup_data.js"), encoding="utf-8") as f:
 listed = json.JSONDecoder().raw_decode(built, re.search(r'"rows":\s*\[', built).end() - 1)[0]
 odd = [r[4] for r in listed if norm.fix_mojibake(r[4]) != r[4]]
 check("no title in the College Courses list is garbled", odd[:3], [])
-want = {str(row[course_list.COLUMNS.index("CourseControlNumber")] or "").strip()
-        for row, _ in course_list.rows(os.path.join(ROOT, "kb", "reference", "coci_course_list.xlsx"))}
+want = {course_list.numbered(row[course_list.COLUMNS.index("CourseControlNumber")])
+        for row, _ in course_list.rows(os.path.join(ROOT, "kb", "reference", "coci_course_list.xlsx"))} - {""}
 missing = sorted(want - {r[1] for r in listed})
 check("every course the state's list or a program names is on the College Courses list (rebuild it: "
       "python3 kb/_build_coci_lookup.py)", (len(missing), missing[:3]), (0, []))

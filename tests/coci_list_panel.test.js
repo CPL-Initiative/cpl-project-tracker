@@ -142,7 +142,7 @@ function titleBtn(d, title) { const tr = dataRows(d).find((x) => txt(cell(x, d, 
     && /holding 3 local courses at 3 colleges/.test(txt(p)) && !!mt.querySelector("tr[aria-current='true']"), mrows.join(" | "));
   check("(3) the members table is a labelled region with th scope=col", mt.getAttribute("role") === "region" && !!mt.getAttribute("aria-label") && mt.querySelectorAll("th[scope='col']").length === 4);
   check("(3) the Title drawer moves in: the catalog description and the outcomes", !!p.querySelector("." + P + "pdrawer .cplcoci-outs"));
-  check("(3) the rest folded: the older M-ID the extract named", /named ENGL M1999; the course has moved since/.test(txt(p.querySelector("details." + P + "pn-more"))));
+  check("(3) the rest folded: the older M-ID the List's own file still holds", /Older M-ID: ENGL M1999\./.test(txt(p.querySelector("details." + P + "pn-more"))));
   Array.from(mt.querySelectorAll("tbody button")).find((b) => txt(b) === "College Composition").click(); await until(() => /ENGL 300/.test(txt(d.getElementById(P + "panel-t"))));
   check("(3) another course's title opens its panel", txt(d.getElementById(P + "panel-t")) === "Course: ENGL 300, American River College");
   titleBtn(d, "Intro to Welding").click(); await until(() => /WELD 101/.test(txt(d.getElementById(P + "panel-t"))));

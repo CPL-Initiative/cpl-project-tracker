@@ -38,7 +38,8 @@ from collections import Counter, defaultdict
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "kb"))
-from _audit_cid_claims import load_descriptions, load_js, words  # noqa: E402
+import course_list  # noqa: E402
+from _audit_cid_claims import load_js, member_text, words  # noqa: E402
 
 READ = os.path.join(ROOT, "kb", "reference", "cid_group_followers_read.json")
 OURS = re.compile(r"^[A-Z]{1,5} [MNZ][0-9A-Z]{3,}$")   # an M-ID; every other member key is a C-ID or a CCN
@@ -147,7 +148,7 @@ def score(groups, model, desc, titles, names, published):
     for (mid, cid), xs in groups.items():
         if cid not in published:
             continue
-        vs = [model.vector(tokens(x["t"], desc.get(x["cn"]))) for x in xs]
+        vs = [model.vector(tokens(x["t"], member_text(desc, names, x))) for x in xs]
         s = model.scores(model.vector({}) if not vs else _mean(vs))
         rank = pct = None
         if cid in model.sums:
@@ -195,16 +196,20 @@ def main(argv):
         doc = json.load(f)
     descriptors = doc if isinstance(doc, list) else next(v for v in doc.values() if isinstance(v, list))
     published = {r["descriptor"]: re.sub(r"\(archived.*", "", r["title"], flags=re.I).strip() for r in descriptors}
-    desc = load_descriptions()
-    model = Content([(j["cid"], j["college"], tokens(j["local_title"], desc[j["control_number"]])) for j in joins
-                     if desc.get(j["control_number"]) and j.get("disposition") != "coci_conflict"])
+    desc = course_list.texts(ROOT)
+    read_as = [(j, course_list.text_of(desc, j["college"], j["control_number"], "%s%s" % (j.get("subject") or "", j.get("number") or "")))
+               for j in joins if j.get("disposition") != "coci_conflict"]
+    model = Content([(j["cid"], j["college"], tokens(j["local_title"], text)) for j, text in read_as if text])
     if "--validate" in argv:
         print("approved courses tested %d, the right C-ID first %.1f%%, in the first three %.1f%%" % validate(model))
         return 0
     titles = defaultdict(lambda: defaultdict(set))
     for j in joins:
         titles[j["cid"]][j["college"]].add(bare(j["local_title"]))
-    claims = {r[1]: (r[8], r[9], r[10]) for r in look["rows"]}
+    # the minted M-ID, not the List's own column: that one names the common course the group already stands on
+    minted = course_list.minted_ids(ROOT)
+    claims = {r[1]: (r[8], r[9], course_list.minted_of(minted, look["colleges"][r[0]], r[1], "%s%s" % (r[2], r[3])))
+              for r in look["rows"] if course_list.numbered(r[1])}
     groups = follower_groups(mem["members"], claims, {(j["control_number"], j["cid"]) for j in joins})
     rows = score(groups, model, desc, titles, mem["colleges"], published)
     with open(READ, encoding="utf-8") as f:

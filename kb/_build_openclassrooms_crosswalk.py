@@ -43,7 +43,6 @@ Run:  python3 kb/_build_openclassrooms_crosswalk.py
 """
 import collections
 import csv
-import glob
 import json
 import os
 import re
@@ -51,6 +50,7 @@ import re
 HERE = os.path.dirname(os.path.abspath(__file__))
 import sys
 sys.path.insert(0, HERE)
+import course_list  # noqa: E402
 from _college_identity_latest import latest_crosswalk_path  # noqa: E402
 REPO = os.path.dirname(HERE)
 OUT = os.path.join(HERE, "openclassrooms_out")
@@ -261,11 +261,10 @@ def main():
 
     L = loadjs(os.path.join(REPO, "coci_lookup_data.js"))
     colleges = L["colleges"]
-    D = {}
-    for p in glob.glob(os.path.join(REPO, "coci_lookup_desc_*.js")):
-        s = open(p, encoding="utf-8").read()
-        i = s.index("= {") + 2
-        D.update(json.loads(s[i:s.rstrip().rstrip(";").rindex("}") + 1]))
+    D = course_list.texts(REPO)
+
+    def text_of(r):
+        return course_list.text_of(D, colleges[r[0]], r[1], f"{r[2]}{r[3]}")
 
     coci_by_key = {}   # (college, normcourse) -> row
     for r in L["rows"]:
@@ -324,7 +323,7 @@ def main():
         top4 = (top or "")[:4].replace(".", "")
         if NOISE.search(title) or not top_ok(top4):
             continue
-        desc = D.get(ctrl, "") or ""
+        desc = text_of(r)
         lens = core = None
         evidence = "Course title"
         for name, pat, c in LENSES:

@@ -29,6 +29,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import _flags as F  # noqa: E402
 import alias_chain  # noqa: E402
+import course_list  # noqa: E402
 import _not_applicable_rule as R  # noqa: E402
 
 ROOT = os.path.dirname(HERE)
@@ -41,7 +42,7 @@ INPUTS = {
     "one_course_cards": "kb/coci_minted_singletons.json",
 }
 # coci_lookup_data.js row layout (coci_lookup.js ROW).
-COLLEGE, CTRL, SUBJ, NUM, TITLE, CID, CCN = 0, 1, 2, 3, 4, 8, 9
+COLLEGE, CTRL, SUBJ, NUM, TITLE, CID, CCN, MID = 0, 1, 2, 3, 4, 8, 9, 10
 
 
 def person_curated(curation, cn):
@@ -63,14 +64,17 @@ def build(coci, list_members, curation, universe=None, stats=None):
     by_key, by_cn = set(), set()
     for rows in members.values():
         for m in rows or []:
-            if m.get("cn"):
+            if course_list.numbered(m.get("cn")):
                 c = m.get("c")
                 by_key.add(F.course_key(names[c] if isinstance(c, int) and c < len(names) else "", m["cn"]))
                 by_cn.add(str(m["cn"]))
     colleges = [str(c or "").strip() for c in (coci.get("colleges") or [])]
     courses, gaps = {}, Counter()
     for r in coci.get("rows") or []:
-        college, cn = colleges[r[COLLEGE]] if r[COLLEGE] < len(colleges) else "", str(r[CTRL] or "")
+        college, cn = colleges[r[COLLEGE]] if r[COLLEGE] < len(colleges) else "", course_list.numbered(r[CTRL])
+        if not cn:                          # no number, so no key to file a flag under: the List's own common course decides
+            gaps["real_gap"] += not (len(r) > MID and r[MID])
+            continue
         k = F.course_key(college, cn)
         if k in by_key or cn in by_cn:      # the List's join: college and control number, else control number alone
             continue

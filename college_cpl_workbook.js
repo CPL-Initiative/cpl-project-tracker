@@ -13,10 +13,11 @@
  *
  * WHAT IT READS — files COBI already publishes, loaded on first use:
  *   coci_lookup_data.js        every college's COCI course list (title, units, TOP, C-ID)
- *   unified_courses_members.js the CURRENT course identity (M-ID / C-ID) of each control
- *                              number. ⚠ Never the identity column of coci_lookup_data.js:
- *                              it is built 2026-07-09 and predates later re-mints (measured
- *                              2026-10-20: 741 of American River's 2,461 courses differ).
+ *   unified_courses_members.js the CURRENT course identity (M-ID / C-ID) of each course,
+ *                              by its control number, or by its own code where a number
+ *                              names several courses. coci_lookup_data.js's own identity
+ *                              column answers only for a course with no control number,
+ *                              which this file leaves out.
  *   unified_courses_aligned.js the Commons' inverse view: per identity, the exhibits peer
  *                              colleges articulate to it (the identities the Commons curates)
  *   statewide_data.js          MAP exhibits, adopters, credit-recommendation lines, IDs
@@ -211,18 +212,25 @@
     var li = (lookup.colleges || []).map(fixName).indexOf(college);
     var mi = (members.colleges || []).map(fixName).indexOf(findName(members.colleges, asked));
     if (li < 0) notes.push("No COCI course list rows matched this college's name.");
-    var ident = {};
+    // The word NULL is no control number: read as one, it put 44 courses on one course's identity (S881).
+    function numberOf(v) { v = String(v || "").trim().toUpperCase(); return /^(NULL|N\/A|NA|NONE)$/.test(v) ? "" : v; }
+    function ownOf(cn, code) { return numberOf(cn) + "|" + String(code || "").toUpperCase().replace(/[^A-Z0-9]/g, ""); }
+    var ident = {}, own = {};
     if (mi >= 0) {
       Object.keys(members.members || {}).forEach(function (id) {
-        members.members[id].forEach(function (r) { if (r.c === mi && r.cn) ident[r.cn] = id; });
+        members.members[id].forEach(function (r) {
+          if (r.c !== mi) return;
+          if (numberOf(r.cn)) ident[numberOf(r.cn)] = id;
+          own[ownOf(r.cn, r.n)] = id;
+        });
       });
     }
     var courses = (lookup.rows || []).filter(function (r) { return r[0] === li; }).map(function (r) {
       var top = String(r[7] || ""), k = top.indexOf(":");
-      return { cn: r[1], subj: r[2], num: String(r[3]), id: codeKey(r[2], r[3]), title: r[4], units: r[5],
+      return { cn: numberOf(r[1]), subj: r[2], num: String(r[3]), id: codeKey(r[2], r[3]), title: r[4], units: r[5],
                credit: r[6] === "N" ? "Noncredit" : r[6] === "C" ? "Credit" : (r[6] || ""),
                top: k >= 0 ? top.slice(0, k).trim() : top.trim(), topTitle: k >= 0 ? top.slice(k + 1).trim() : "",
-               cid: r[8] || "", ident: ident[r[1]] || "" };
+               cid: r[8] || "", ident: own[ownOf(r[1], String(r[2]) + r[3])] || ident[numberOf(r[1])] || (r[1] ? "" : r[10]) || "" };
     });
     var byId = {};
     courses.forEach(function (c) { byId[c.id] = c; });

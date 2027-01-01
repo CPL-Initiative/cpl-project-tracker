@@ -173,13 +173,15 @@ C-ID, re-key it from its M-ID and set `id_system` accordingly.
 
 ## COCI Lookup tab data (added Session 110)
 
-`kb/_build_coci_lookup.py` builds the **COCI Lookup** tab's static files from
-`kb/reference/coci_course_list.xlsx` ⊕ the minted M-ID join
-(`coci_minted_memberships.json` + `coci_minted_singletons.json`, keyed by
-`control_number`): root `coci_lookup_data.js` (compact row array, ~17 MB,
-lazy on first tab open) + 25 `coci_lookup_desc_<A-Z>.js` description shards
-(fetched per expanded row). STATIC — rebuild on a fresh COCI extract; NOT
-daily-cron artifacts. The tab renderer is root `coci_lookup.js`.
+`kb/_build_coci_lookup.py` builds the **COCI Lookup** tab's files from
+`kb/reference/coci_course_list.xlsx` and the courses programs name that it lacks
+(`kb/course_list.py`), each with the common course the site shows
+(`unified_courses_members.js`; a course that file leaves out takes its minted
+M-ID): root `coci_lookup_data.js` (compact row array, ~17 MB, lazy on first tab
+open) + 25 `coci_lookup_desc_<A-Z>.js` description shards (fetched per expanded
+row) + `cpl_coci_course_keys.js`. The daily build runs it right after the
+pipeline (S881) and it writes only the files whose rows changed, so a pull
+request leaves them out. The tab renderer is root `coci_lookup.js`.
 Since S744 (#3908) the build folds Cerro Coso's and Porterville's glued campus
 letter (`PHEDC 103` to `PHED C103`) from the explicit lists in
 `kb/coci_campus_letter.py`, dropping the twins the fold exposes.

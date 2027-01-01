@@ -27,18 +27,18 @@
 // moves a course; this List links there.
 //
 // ⚠ The M-ID is TODAY'S, from unified_courses_members.js (the daily build), joined
-// on college and control number. coci_lookup_data.js's own identity column was
-// built 2026-07-09 and predates the re-mints since (cpl_memory
-// coci-lookup-identity-column-predates-remints-2026-10-20; measured again
-// 2026-11-01: 53,382 of the 119,977 courses carrying one name another than today's), so
-// the List never shows or bands by it; a drawer names it only where it moved.
+// on college and control number; where one number covers several courses, on the
+// course's own code too. A course with no number joins by college and code alone:
+// the word NULL, read as a number, once put 44 courses on Work Experience (S881).
+// coci_lookup_data.js carries the same ids, since the same nightly build writes
+// both; a drawer names the List's own id only where the two differ.
 //
-// Data: coci_lookup_data.js (window.CPL_COCI_LOOKUP — 141,738 rows, ~17 MB,
+// Data: coci_lookup_data.js (window.CPL_COCI_LOOKUP — 142,084 rows, ~17 MB,
 // loaded on first tab open) + 25 lazy description shards
-// (coci_lookup_desc_<A-Z>.js, keyed by the subject's first letter — fetched
-// only when a Title drawer opens). All built one-shot by kb/_build_coci_lookup.py
-// from kb/reference/coci_course_list.xlsx. Rebuild on a fresh COCI extract; NOT
-// daily-cron artifacts. Programs: coci_programs_data.js (kb/_build_coci_programs.py).
+// (coci_lookup_desc_<A-Z>.js, by the subject's first letter — fetched
+// only when a Title drawer opens). The daily build writes them all
+// (kb/_build_coci_lookup.py, after the pipeline), each only when its rows changed.
+// Programs: coci_programs_data.js (kb/_build_coci_programs.py).
 //
 // Self-contained (the cpl_news.js / map_users.js pattern). Scoped CSS injected
 // from JS so both HTMLs are covered without a Rule-4 mirror. All DOM via
@@ -227,14 +227,21 @@
     var c = (subject || "0").charAt(0).toUpperCase();
     return (c >= "A" && c <= "Z") ? c : "0";
   }
-  function withDesc(subject, ctrl, cb) {
-    var key = shardKey(subject);
+  /* A control number, or "" where the state's list gives none (blank, or the word NULL): "" is never a key. */
+  function numberOf(ctrl) { return noControlNumber(ctrl) ? "" : assignKey(ctrl); }
+  function compactCode(code) { return String(code || "").toUpperCase().replace(/[^A-Z0-9]/g, ""); }
+  /* A course's own description first (its number, its college and its code), then the one under its number. Own keys
+     stand where courses share a number and their texts differ, so a course with no text shows none, never another's.
+     kb/course_list.py own_key() writes the same key, and cpl_pathways.js asks the same way. */
+  function descOf(shard, r) {
+    var n = numberOf(r.ctrl);
+    return (shard && (shard[n + "|" + collegeName(r.college) + "|" + compactCode(r.subj + r.num)] || (n && shard[n]))) || "";
+  }
+  function withDesc(r, cb) {
+    var key = shardKey(r.subj);
     var have = window.CPL_COCI_DESC && window.CPL_COCI_DESC[key];
-    if (have) { cb(have[ctrl] || ""); return; }
-    var run = function () {
-      var d = window.CPL_COCI_DESC && window.CPL_COCI_DESC[key];
-      cb((d && d[ctrl]) || "");
-    };
+    if (have) { cb(descOf(have, r)); return; }
+    var run = function () { cb(descOf(window.CPL_COCI_DESC && window.CPL_COCI_DESC[key], r)); };
     if (window.CPL_TABS && window.CPL_TABS.loadScript) {
       // globalName deliberately null — CPL_COCI_DESC exists once ANY shard has
       // loaded, so key presence (not the global) is the real signal.
@@ -249,10 +256,10 @@
   function titleHover(e) {
     var t = e.target && e.target.closest ? e.target.closest(".ccl-title-t") || (e.target.querySelector && e.target.querySelector(".ccl-title-t")) : null;
     if (!t || t.getAttribute("data-desc-read")) return;
-    var host = t.closest("button, a") || t, ctrl = t.getAttribute("data-ctrl"), subj = t.getAttribute("data-subj");
-    if (!ctrl) return;
+    var host = t.closest("button, a") || t, at = function (k) { return t.getAttribute("data-" + k) || ""; };
+    if (!at("subj")) return;
     t.setAttribute("data-desc-read", "1");
-    withDesc(subj, ctrl, function (d) {
+    withDesc({ college: at("college"), ctrl: at("ctrl"), subj: at("subj"), num: at("num") }, function (d) {
       var words = d ? String(d).replace(/\s+/g, " ").trim() : "No catalog description is on file for this course.";
       host.setAttribute("title", words.length > 900 ? words.slice(0, 900) + "…" : words);
     });
@@ -435,7 +442,7 @@
      kb/coci_articulations.json on that M-ID), counted at a strong or possible match only. A course with no strong match
      counts none from its candidate: that candidate is right about one time in five, and the course needs a new M-ID. */
   function closestOf(row) {
-    if (!CLOSEST.f || row.mid || row.cid || row.ccn || row.kept) return null;
+    if (!CLOSEST.f || !row.ctrl || row.mid || row.cid || row.ccn || row.kept) return null;
     var e = CLOSEST.f.rows[row.ctrl], L = CLOSEST.f.levels, none = L[L.length - 1] || null;
     if (!e || !e[2] || !e[2].length) return none ? { mid: "", level: none, top: [], links: 0 } : null;
     var lv = L.filter(function (x) { return (x.bands || []).indexOf(e[1]) >= 0; })[0] || none;
@@ -631,52 +638,64 @@
     return el("a", { href: skyHref(id), target: "_blank", rel: "noopener", "aria-label": (text || "Open in SkyView") + ": " + id + " (opens a new tab)" },
       [text || "Open in SkyView"]);
   }
-  /* Today's identity of each course: college and control number to its identities, A to Z. A course
-     whose college the identity file spells another way joins on its control number alone. */
-  function identityIndex(M) {
-    var byKey = new Map(), byCn = new Map(), size = new Map();
+  /* Today's identity of each course: college and control number to its identities, A to Z. Where a number names several
+     courses (`named`), a course takes the identities that list its own code. A course whose college the identity file
+     spells another way joins on its control number alone; one with no number joins by college and code alone. */
+  function identityIndex(M, named) {
+    var byKey = new Map(), byCn = new Map(), byCode = new Map(), size = new Map();
     if (!M || !M.members) return null;
     var names = (M.colleges || []).map(collegeName);
+    function put(map, k, id) { var a = map.get(k); if (!a) map.set(k, a = []); if (a.indexOf(id) < 0) a.push(id); }
     Object.keys(M.members).forEach(function (id) {
       var list = M.members[id] || [];
       size.set(id, list.length);
       list.forEach(function (m) {
-        if (!m || !m.cn) return;
-        var k = names[m.c] + "|" + m.cn, a = byKey.get(k), b = byCn.get(m.cn);
-        if (!a) byKey.set(k, a = []);
-        if (a.indexOf(id) < 0) a.push(id);
-        if (!b) byCn.set(m.cn, b = []);
-        if (b.indexOf(id) < 0) b.push(id);
+        if (!m) return;
+        var cn = numberOf(m.cn), college = names[m.c];
+        if (!cn) { put(byCode, college + "|" + compactCode(m.n), id); return; }
+        put(byKey, college + "|" + cn, id);
+        put(byCn, cn, id);
+        if (named[cn] > 1) put(byKey, college + "|" + cn + "|" + compactCode(m.n), id);
       });
     });
-    return { byKey: byKey, byCn: byCn, size: size, at: M.generated_at || "" };
+    return { byCode: byCode, size: size, at: M.generated_at || "",
+      of: function (college, ctrl, code) {
+        var k = college + "|" + ctrl;
+        return (named[ctrl] > 1 && byKey.get(k + "|" + code)) || byKey.get(k) || byCn.get(ctrl) || [];
+      } };
   }
   /* Every course, built once per extract and identity file (the engine asks for the rows on every
      keystroke), with the filters' counts. */
   function listBuild() {
     var D = state.data, M = window.CPL_UC_MEMBERS || null, memo = LIST.memo;
     if (memo && memo.D === D && memo.M === M && memo.K === KEPT.na && memo.R === CLOSEST.f && memo.A === ASSIGN.rows) return memo;
-    var X = identityIndex(M), colleges = (D.colleges || []).map(collegeName);
+    var colleges = (D.colleges || []).map(collegeName);
     var n = { "": 0, mid: 0, nomid: 0, cid: 0, ccn: 0, any: 0, C: 0, N: 0, E: 0, kept: 0 }, moved = 0, mids = {};
     // How many courses each control number names: a number naming two cannot be assigned (the save could not say which).
     var named = {};
-    D.rows.forEach(function (r) { var k = assignKey(r[ROW.CTRL]); named[k] = (named[k] || 0) + 1; });
+    D.rows.forEach(function (r) { var k = numberOf(r[ROW.CTRL]); if (k) named[k] = (named[k] || 0) + 1; });
+    var X = identityIndex(M, named);
     var rows = D.rows.map(function (r, i) {
-      var college = colleges[r[ROW.COLLEGE]] || "", ctrl = String(r[ROW.CTRL] || ""), subj = String(r[ROW.SUBJ] || ""), num = String(r[ROW.NUM] || "");
-      // A course in two M-IDs bands under the larger (the most local courses), then the first A to Z.
-      var ids = X ? (X.byKey.get(college + "|" + ctrl) || X.byCn.get(ctrl) || []).slice().sort(function (a, b) {
-        return (X.size.get(b) || 0) - (X.size.get(a) || 0) || (a < b ? -1 : a > b ? 1 : 0); }) : [];
+      var college = colleges[r[ROW.COLLEGE]] || "", ctrl = numberOf(r[ROW.CTRL]), subj = String(r[ROW.SUBJ] || ""), num = String(r[ROW.NUM] || "");
       var cid = String(r[ROW.CID] || ""), ccn = String(r[ROW.CCN] || ""), was = String(r[ROW.MID] || ""), code = r[ROW.CREDIT] || "";
+      // The identity file lists few courses with no number. For the rest the List's own id stands: its builder found it by
+      // college and code too, and leaves the number blank. A file built before that says NULL there, and its id is one
+      // course's for all of them.
+      var found = !X ? [] : ctrl ? X.of(college, ctrl, compactCode(subj + num))
+        : X.byCode.get(college + "|" + compactCode(subj + num)) || (was && !r[ROW.CTRL] ? [was] : []);
+      // A course in two M-IDs bands under the larger (the most local courses), then the first A to Z.
+      var ids = found.slice().sort(function (a, b) {
+        return (X.size.get(b) || 0) - (X.size.get(a) || 0) || (a < b ? -1 : a > b ? 1 : 0); });
       var row = { ut: String(i), college: college, ctrl: ctrl, subj: subj, num: num, title: String(r[ROW.TITLE] || ""),
         units: r[ROW.UNITS] == null ? null : r[ROW.UNITS], code: code, credit: CREDIT_LABEL[code] || code, top: String(r[ROW.TOP] || ""),
-        cid: cid, ccn: ccn, mid: ids[0] || "", mids: ids, was: X && was && ids.indexOf(was) < 0 ? was : "" };
+        cid: cid, ccn: ccn, mid: ids[0] || "", mids: ids, was: X && ctrl && was && ids.indexOf(was) < 0 ? was : "" };
       row.ids = ids.concat(cid ? ["C-ID " + cid] : [], ccn ? [ccn] : []).join(", ");
       var kn = keptNote(college, ctrl, row.mid);
       row.kept = !!(kn && kn.kept);
       row.note = kn ? kn.note : "";
       row.rec = closestOf(row);
       row.assigned = assignedOf(ctrl);
-      row.named = named[assignKey(ctrl)] || 1;
+      row.named = named[ctrl] || 1;
       row.hay = listFold([row.title, college, ctrl, subj, num, subj + " " + num, subj + num, row.top, cid, ccn, ids.join(" "), row.credit].join(" "));
       n[""]++;
       if (row.kept) n.kept++;
@@ -705,7 +724,7 @@
     return LIST.cols || (LIST.cols = [
       { h: "Title", w: 17, v: function (r) { return r.title; },
         // The title carries its course's keys, so a hover can show the catalog description (titleHover).
-        cell: function (r, mk) { return [mk("span", { cls: "ccl-title-t", "data-subj": r.subj || "", "data-ctrl": r.ctrl || "" }, [r.title || ""])]; } },
+        cell: function (r, mk) { return [mk("span", { cls: "ccl-title-t", "data-subj": r.subj || "", "data-num": r.num || "", "data-ctrl": r.ctrl || "", "data-college": r.college || "" }, [r.title || ""])]; } },
       { h: "College", w: 11, v: function (r) { return r.college; } },
       { h: "Local subject", w: 5, v: function (r) { return r.subj; } },   // a college's own subject code, never the common subject (Sam, S723)
       { h: "Number", w: 5, v: function (r) { return r.num; } },
@@ -1250,7 +1269,7 @@
   /* Catalog: the course's own description and learning outcomes, and where its local subject is curated. */
   function catalogTab(r, h) {
     var box = el("div", {}, []);
-    var out = [h.title(r.subj + " " + r.num + ", " + r.title), h.meta([r.college, r.units == null ? "units not listed" : fmt(r.units) + (r.units === 1 ? " unit" : " units"), r.top ? "TOP " + r.top : "", "COCI control number " + r.ctrl]), box];
+    var out = [h.title(r.subj + " " + r.num + ", " + r.title), h.meta([r.college, r.units == null ? "units not listed" : fmt(r.units) + (r.units === 1 ? " unit" : " units"), r.top ? "TOP " + r.top : "", numberWords(r.ctrl)]), box];
     titleDrawer(r, { box: box });
     var c = r.mid && CC.byId && CC.byId.get(r.mid), code = c && CC.code && CC.code[c.disc];
     var acts = el("p", { "class": "ccl-move-acts" }, []);
@@ -1599,10 +1618,10 @@
   }
   function sbsDesc(x) {
     var cell = el("td", { "class": "ccl-sbs-desc" }, [el("span", { "class": "muted" }, ["reading…"])]);
-    withDesc(x.subj, x.ctrl, function (desc) {
+    withDesc(x, function (desc) {
       clearNode(cell);
       if (!desc) { cell.appendChild(document.createTextNode("none in the extract")); return; }
-      var key = x.ctrl, long = desc.length > 200;
+      var key = x.ut, long = desc.length > 200;
       cell.appendChild(document.createTextNode(long && !SBS.more[key] ? desc.slice(0, 200) + "…" : desc));
       if (long) {
         var b = el("button", { type: "button", "class": "ccl-sbs-more", "aria-expanded": SBS.more[key] ? "true" : "false",
@@ -1657,7 +1676,7 @@
       var t = tops[tc] || [], only = read && !inRead[x.ctrl];
       return el("tr", null, [
         el("td", null, [x.college + (only ? " (List file only)" : "")]),
-        el("td", null, [x.subj + " " + x.num + ", " + x.ctrl]),
+        el("td", null, [x.subj + " " + x.num + ", " + (x.ctrl || "no control number")]),
         el("td", null, [x.title]),
         el("td", null, [tc ? tc + ((t[0] || tt) ? " (" + (t[0] || tt) + ")" : "") : "none"]),
         el("td", null, [tc ? (t[1] || "not in our TOP table") : "no TOP code"]),
@@ -1849,8 +1868,8 @@
       (lv.key === "possible" ? " Check it before joining; a new M-ID may fit better." : lv.key === "none" && rec.top.length ? " The closest are listed for reference." : "") + measured]));
     // Assign (a reviewer's save): offered when nothing stands for the course yet, its control number names one course,
     // and the common course is in today's identity file.
-    var sess = ccSession(), X = listBuild().X, stands = assignedOf(r.ctrl), known = !!ASSIGN.rows, noKey = noControlNumber(r.ctrl);
-    var can = !!sess && known && !stands && !noKey && r.named === 1;
+    var sess = ccSession(), X = listBuild().X, stands = assignedOf(r.ctrl), known = !!ASSIGN.rows;
+    var can = !!sess && known && !stands && r.named === 1;
     function listed(id) { return !!(X && X.size.has(id)); }
     function assignWord(id) {
       return h.word(ASSIGN.busy ? "Saving…" : "Assign to " + id, function () { assignSave(r, id); },
@@ -1872,7 +1891,6 @@
       (ASSIGN.loading ? "Reading which courses are already assigned…" : "The list of assigned courses did not load (" + (ASSIGN.failed || "no answer from the service") +
         "), so this panel cannot tell whether a reviewer already assigned this course, and it offers no Assign. ")].concat(
       ASSIGN.loading ? [] : [h.word("Read it again", assignRetry, { "aria-label": "Read the assigned courses again" })])));
-    else if (noKey) out.push(el("p", { "class": "cplcoci-meta", "data-assign-blocked": "nokey" }, ["The state's course list gives this course no control number, so there is no key to save an assignment under. It cannot be assigned here."]));
     else if (r.named > 1) out.push(el("p", { "class": "cplcoci-meta", "data-assign-blocked": "shared" }, ["This control number names " + fmt(r.named) +
       " courses in the state's course list, so a save could not say which one. It cannot be assigned until the college's record is corrected."]));
     else if (can) {
@@ -1895,7 +1913,7 @@
     var m = listBuild(), out = [];
     out.push(h.title(r.subj + " " + r.num + ", " + r.title));
     out.push(h.meta([r.college, r.units == null ? "No units listed" : fmt(r.units) + (r.units === 1 ? " unit" : " units"), r.credit,
-      r.cid ? "C-ID " + r.cid : "", r.ccn ? "CCN " + r.ccn : "", "Control number " + r.ctrl]));
+      r.cid ? "C-ID " + r.cid : "", r.ccn ? "CCN " + r.ccn : "", numberWords(r.ctrl)]));
     // A flagged record keeps its note (kb/coci_not_applicable.json), above what holds it.
     if (r.note) out.push(el("p", { "class": "cplcoci-meta ccl-kept-note" }, [r.note]));
     if (!m.X) {
@@ -1904,7 +1922,8 @@
       if (r.cid || r.ccn) out.push(el("p", { "class": "cplcoci-meta" }, ["No M-ID is needed: this course carries " + [r.cid ? "C-ID " + r.cid : "", r.ccn ? "CCN " + r.ccn : ""].filter(Boolean).join(" and ") + ", which is its common identity."]));
       else if (!r.kept) {
         out.push(el("p", { "class": "cplcoci-meta" }, ["No M-ID: the Common Course Reference holds this course in no common course today."]));
-        closestPanel(r, h).forEach(function (n) { out.push(n); });
+        if (r.ctrl) closestPanel(r, h).forEach(function (n) { out.push(n); });
+        else out.push(el("p", { "class": "cplcoci-meta", "data-assign-blocked": "nokey" }, ["The state's course list gives this course no control number, so there is no key to save an assignment under. It cannot be assigned here."]));
       }
     } else {
       var members = listByMid(m).get(r.mid) || [], seenCol = {};
@@ -1932,7 +1951,7 @@
     }
     var more = [];
     if (r.mids.length > 1) more.push(el("p", null, ["Its M-IDs: " + r.mids.join(", ") + "."]));
-    if (r.was) more.push(el("p", null, ["COCI's " + (state.data._built_at || "") + " extract named " + r.was + "; the course has moved since."]));
+    if (r.was) more.push(el("p", null, ["Older M-ID: " + r.was + "."]));
     more.push(el("p", null, [r.cid ? "A transfer-model course: it carries C-ID " + r.cid + " (a floor, not full CSU or UC transferability)." : "No C-ID on record in COCI."]));
     if (r.ccn) more.push(el("p", null, ["CCN " + r.ccn + ", the AB 1111 Common Course Number COCI records."]));
     more.push(el("p", null, [r.top ? "TOP code " + r.top + ", as the college entered it in COCI. The finder reads it; it decides nothing here (a TOP code is a last-in-line signal)." : "COCI holds no TOP code for this course."]));
@@ -1940,18 +1959,25 @@
     out.push(h.fold("more", "More about this course: its identities and codes", more));
     return out;
   }
+  function numberWords(ctrl) { return ctrl ? "Control number " + ctrl : "No control number"; }
+  /* The day of COCI's export, never the day the List was built; nothing where the file does not carry it. */
+  function asOf(D) {
+    var p = /^(\d{4})-(\d\d)-(\d\d)$/.exec(D._as_of || ""), month = p && ["January", "February", "March", "April", "May", "June", "July", "August",
+      "September", "October", "November", "December"][p[2] - 1];
+    return month ? " as of " + month + " " + (+p[3]) + ", " + p[1] : "";
+  }
   function listHead(wrap, api) {
     listLine(wrap, api);
     var m = listBuild(), c = m.counts, D = state.data;
-    wrap.appendChild(el("p", { "class": "cplcoci-lede" }, ["Every local course in COCI, one row each: " + fmt(c[""]) + " at " + m.colleges +
-      " colleges, from COCI's " + (D._built_at || "") + " extract. " + (m.X
+    wrap.appendChild(el("p", { "class": "cplcoci-lede" }, ["Every local course in COCI" + asOf(D) + ", one row each: " + fmt(c[""]) + " at " + m.colleges +
+      " colleges. " + (m.X
         ? fmt(c.mid) + " sit in " + fmt(m.mids) + " common courses of the Common Course Reference, each named by its M-ID, and each common course holding two or more of them is a band. "
         : "") + "A course's panel shows its common course; a signed-in reviewer renames it, sets its discipline or confirms it there. A course moves to another M-ID in SkyView, under the re-mint playbook."]));
     var notes = [];
     if (!m.X) notes.push("Today's identity file (unified_courses_members.js) did not arrive, so no course shows its M-ID and the List has no bands. Reload the tab to try again.");
     else {
       notes.push("Each M-ID is today's, from the identity file built " + m.X.at + ".");
-      if (m.moved) notes.push("COCI's extract names an older M-ID for " + fmt(m.moved) + " courses; a course's Identities drawer names it.");
+      if (m.moved) notes.push(fmt(m.moved) + (m.moved === 1 ? " course also carries" : " courses also carry") + " an older M-ID, named in the course's Identities drawer.");
     }
     wrap.appendChild(el("p", { "class": "cplcoci-meta" }, [notes.join(" ")]));
     var L = listState();
@@ -1991,7 +2017,7 @@
     var outs = el("div", { "class": "cplcoci-outs" }, [el("span", { "class": "lbl" }, ["Learning outcomes"]), el("span", { "class": "muted" }, ["loading…"])]);
     h.box.appendChild(dd);
     h.box.appendChild(outs);
-    withDesc(r.subj, r.ctrl, function (desc) {
+    withDesc(r, function (desc) {
       clearNode(dd);
       dd.appendChild(el("span", { "class": "lbl" }, ["Catalog description"]));
       dd.appendChild(desc ? document.createTextNode(desc) : el("span", { "class": "muted" }, ["No catalog description in the COCI extract for this course."]));
@@ -2010,7 +2036,7 @@
     var m = listBuild();
     if (name === "Title") {
       h.line(r.subj + " " + r.num + ", " + r.title + ", at " + r.college + ": " + (r.units == null ? "no units listed" : fmt(r.units) + (r.units === 1 ? " unit" : " units")) +
-        (r.credit ? ", " + r.credit.toLowerCase() : "") + ". COCI control number " + r.ctrl + ".");
+        (r.credit ? ", " + r.credit.toLowerCase() : "") + ". " + numberWords(r.ctrl) + ".");
       titleDrawer(r, h);
       if (r.mid) h.box.appendChild(skyLink(r.mid, "Open " + r.mid + " in SkyView"));
     } else if (name === "College") {
@@ -2024,12 +2050,12 @@
       if (r.note) h.line(r.note);
       else if (m.X && !r.mids.length) h.line("No M-ID: the Common Course Reference holds this course in no common course today.");
       r.mids.forEach(function (id) {
-        var nAll = m.X.size.get(id) || 0;
+        var nAll = Math.max(m.X.size.get(id) || 0, (listByMid(m).get(id) || []).length);   // the identity file leaves out a course with no number
         h.line(idWords(id) + ": a common course in the Common Course Reference, holding " + fmt(nAll) + (nAll === 1 ? " local course." : " local courses."));
         h.box.appendChild(el("p", { "class": "ccl-dl" }, [skyLink(id), " ", h.word("Show every course in " + id, function () { h.filterBy(h.colIndex("Identities (M-ID, C-ID, CCN)"), id); })]));
       });
       if (r.mids.length > 1) h.line("The course sits in " + r.mids.length + " M-IDs; the List bands it under the one with the most local courses, " + r.mid + ".");
-      if (r.was) h.line("COCI's " + (state.data._built_at || "") + " extract named " + r.was + "; the course has moved since.");
+      if (r.was) h.line("Older M-ID: " + r.was + ".");
       if (r.cid) h.line("C-ID " + r.cid + ", as COCI records it.");
       if (r.ccn) h.line("CCN " + r.ccn + ", the AB 1111 Common Course Number COCI records.");
       h.line("Moving a course to another M-ID is a re-mint: it happens in SkyView, under the playbook.");
