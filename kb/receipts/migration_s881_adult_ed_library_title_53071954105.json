@@ -23,5 +23,9 @@
  "status": 201,
  "response": "[]",
  "ledger_status": 201,
- "ledger_response": "[]"
+ "ledger_response": "[]",
+ "live_check": {
+  "read_at": "2027-01-01T01:54:33Z",
+  "result": "The record shows its new title, saved by library-title-s881@bot, with status approved; the public list shows it, and no record holds the old title."
+ }
 }
