@@ -41,7 +41,8 @@
   "use strict";
 
   var SUPABASE_URL = "https://hvuwhnbuahrtptokpqfh.supabase.co";
-  var SUPABASE_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh2dXdobmJ1YWhydHB0b2twcWZoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU1NzI0ODEsImV4cCI6MjA5MTE0ODQ4MX0.p0q-93iTM0GkF2z8_q7Vvl1tsX9SFGMM-W7Wdx7WfmM";
+  // The public key comes from cpl_api.js, which the page loads first. Without that file a call carries no key and is refused.
+  function apiHeaders(token, extra) { var A = window.CPL_API; return A ? A.headers(token, extra) : (extra || {}); }
 
   // ── Pure helpers (exported for tests) ───────────────────────────────────────
   function escapeHtml(s) {
@@ -129,7 +130,7 @@
   function keeper() { var K = window.CPL_SESSION; return K && typeof K.ensureFresh === "function" ? K : null; }
   function refreshToken(rt) {
     return fetch(SUPABASE_URL + "/auth/v1/token?grant_type=refresh_token", {
-      method: "POST", headers: { apikey: SUPABASE_ANON, "Content-Type": "application/json" },
+      method: "POST", headers: apiHeaders(null, { "Content-Type": "application/json" }),
       body: JSON.stringify({ refresh_token: rt })
     }).then(function (r) { return r.ok ? r.json() : Promise.reject(new Error("refresh " + r.status)); });
   }
@@ -154,17 +155,16 @@
     return Promise.resolve(s);
   }
   // ── Supabase REST ────────────────────────────────────────────────────────────
-  // Bearer = the reviewer's JWT, else the ANON key (NEVER an empty "Bearer " —
+  // Bearer = the reviewer's JWT, and none without one (NEVER an empty "Bearer " —
   // PostgREST 401s that at the auth layer before RLS). No x-team-pass header: the
   // write policies name is_allowed_reviewer() alone (Sheet 77 card 2).
   function headersFor(s, prefer) {
-    var token = (s && s.access_token) || SUPABASE_ANON;
-    var h = { apikey: SUPABASE_ANON, "Content-Type": "application/json", Authorization: "Bearer " + token };
+    var h = apiHeaders(s && s.access_token, { "Content-Type": "application/json" });
     if (prefer) h.Prefer = prefer;
     return h;
   }
   function sbGet(path) {
-    return fetch(SUPABASE_URL + "/rest/v1/" + path, { headers: { apikey: SUPABASE_ANON } })
+    return fetch(SUPABASE_URL + "/rest/v1/" + path, { headers: apiHeaders() })
       .then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; });
   }
   function upsertLifecycle(pid, state, reason, s) {

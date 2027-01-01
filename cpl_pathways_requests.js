@@ -32,7 +32,7 @@
   function signed() { var S = window.CPL_SESSION; try { return !!(S && S.isFresh && S.isFresh()); } catch (e) { return false; } }
   function open() { return !!phrase() || signed(); }
   function heads(ctx, words) {
-    var h = signed() ? Object.assign({}, window.CPL_SESSION.authHeaders()) : { apikey: ctx.db.key, Authorization: "Bearer " + ctx.db.key }, p = words === undefined ? phrase() : words;
+    var h = signed() ? Object.assign({}, window.CPL_SESSION.authHeaders()) : ctx.db.headers(), p = words === undefined ? phrase() : words;
     if (p) h["x-team-pass"] = p;
     return h;
   }

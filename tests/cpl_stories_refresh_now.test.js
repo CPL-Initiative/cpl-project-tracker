@@ -65,6 +65,7 @@ function load(hash, opts) {
   const dom = new JSDOM('<!doctype html><html><head></head><body><div id="cpl-stories-root"></div></body></html>',
     { url: "https://example.org/cpl-project-tracker/" + hash, runScripts: "dangerously", pretendToBeVisual: true });
   const w = dom.window, sent = [];
+  w.CPL_API = require("../cpl_api.js");   // the page loads it first
   const c = clock(w);
   const T0 = Date.parse("2026-12-18T15:00:00Z");
   w.Date.now = () => T0 + c.now();

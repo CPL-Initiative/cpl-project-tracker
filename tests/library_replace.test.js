@@ -23,7 +23,7 @@ const LIST = fs.readFileSync("commons_list.js", "utf8");
 const CFG = JSON.parse(fs.readFileSync("kb/reference/library_replace_config.json", "utf8"));
 const MIG = fs.readFileSync("kb/migrations/2026-12-08_library_replace_version.sql", "utf8");
 const GOV = JSON.parse(fs.readFileSync("kb/governance_surface_map.json", "utf8"));
-const ANON = (/var SUPABASE_ANON = "([^"]+)"/.exec(SRC) || [])[1];
+const ANON = require("../cpl_api.js").key;
 
 const FIM = "8b406c1c-5834-4018-ab10-b7b54e363bf0";
 const PINNED = "https://github.com/CPL-Initiative/cpl-project-tracker/blob/0123456789abcdef0123456789abcdef01234567/prototype/funding_video/funding_in_motion_v13.mp4?raw=true";
@@ -63,6 +63,7 @@ function load(opts) {
   const dom = new JSDOM('<!doctype html><html><head></head><body><div id="library-root"></div></body></html>',
     { url: "https://example.org/cpl-project-tracker/#library", runScripts: "dangerously", pretendToBeVisual: true });
   const w = dom.window, calls = [], rows = rows0();
+  w.CPL_API = require("../cpl_api.js");   // the page loads it first
   w.localStorage.setItem("cpl_team_pass", "p");
   if (opts.author !== false) w.localStorage.setItem("cpl_library_author", "Sam");
   if (opts.reviewer) w.CPL_REVIEWER_SIGNIN = { getSession: function () { return { access_token: "tok", user: { email: opts.reviewer } }; } };

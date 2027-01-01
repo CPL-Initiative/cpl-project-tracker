@@ -53,6 +53,7 @@ function loadModule(opts) {
   const dom = new JSDOM('<!doctype html><html><head></head><body><div id="library-root">Loading</div></body></html>',
     { url: "https://example.org/#library/cards", runScripts: "dangerously" });
   const w = dom.window, calls = [];
+  w.CPL_API = require("../cpl_api.js");   // the page loads it first
   const data = JSON.parse(JSON.stringify(opts.rows || ROWS));
   w.fetch = function (url, init) {
     init = init || {};

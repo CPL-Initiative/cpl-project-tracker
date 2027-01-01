@@ -59,6 +59,7 @@ function load(seed) {
     { url: "https://example.org/", runScripts: "dangerously" }
   );
   const w = dom.window;
+  w.CPL_API = require("../cpl_api.js");   // the page loads it first
   const calls = [];
   w.fetch = function (url, opts) {
     calls.push({ url: String(url), headers: (opts && opts.headers) || {} });
@@ -105,10 +106,9 @@ block("team phrase", function () {
   check("phrase holder is signed in", !!s && s.teamPass === "open sesame");
   const h = M._authHeaders();
   check("⭐ phrase holder's reads carry x-team-pass", h["x-team-pass"] === "open sesame");
-  // The bearer must stay the ANON key: PostgREST 401s on a garbled Bearer, and
+  // No bearer at all: PostgREST 401s on a garbled Bearer, and
   // "Bearer <phrase>" is the classic version of this mistake.
-  check("phrase holder's bearer is the anon key, not the phrase",
-    h.Authorization.indexOf("open sesame") === -1 && h.Authorization.indexOf("Bearer ") === 0);
+  check("a phrase holder sends no bearer, so the phrase is never one", !("Authorization" in h));
   check("apikey is always sent", !!h.apikey);
 });
 

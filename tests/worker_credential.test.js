@@ -17,7 +17,7 @@
 // Run from repo root: `npm test` (or `node tests/worker_credential.test.js`).
 const path = require("path");
 
-const ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh2dXdobmJ1YWhydHB0b2twcWZoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU1NzI0ODEsImV4cCI6MjA5MTE0ODQ4MX0.p0q-93iTM0GkF2z8_q7Vvl1tsX9SFGMM-W7Wdx7WfmM";
+const ANON = require("../cpl_api.js").key;   // the public key
 const ORIGIN = "https://cpl-initiative.github.io";
 const ENV = { ANTHROPIC_API_KEY: "sk-ant-test", SCRAPE_SECRET: "worker-only-value", GITHUB_TOKEN: "ghp_test" };
 const REVIEWER_JWT = "aaa.bbb.ccc";
@@ -82,7 +82,7 @@ const hit = (re) => calls.filter((c) => re.test(c.url));
   r = await worker.fetch(req("/trigger", { headers: { "x-team-pass": PHRASE } }), ENV);
   let d = await r.json();
   check("trigger: team phrase → dispatch with the PAT", d.success === true && hit(/dispatches/).length === 1 && hit(/dispatches/)[0].h.authorization === "Bearer ghp_test");
-  check("trigger: phrase verified by rpc/team_pass_ok under the anon key", hit(/team_pass_ok/).length === 1 && hit(/team_pass_ok/)[0].h.authorization === "Bearer " + ANON && hit(/team_pass_ok/)[0].h.apikey === ANON);
+  check("trigger: phrase verified by rpc/team_pass_ok with the public key and no bearer", hit(/team_pass_ok/).length === 1 && !hit(/team_pass_ok/)[0].h.authorization && hit(/team_pass_ok/)[0].h.apikey === ANON);
   check("trigger: phrase never reaches GitHub", !hit(/dispatches/)[0].h["x-team-pass"]);
 
   reset();
@@ -97,7 +97,7 @@ const hit = (re) => calls.filter((c) => re.test(c.url));
 
   reset();
   r = await worker.fetch(req("/trigger", { headers: { Authorization: "Bearer " + ANON } }), ENV);
-  check("trigger: the anon key as bearer is no credential (no reviewer RPC, 403)", r.status === 403 && hit(/is_allowed_reviewer/).length === 0);
+  check("trigger: the public key as bearer is no credential (no reviewer RPC, 403)", r.status === 403 && hit(/is_allowed_reviewer/).length === 0);
 
   reset();
   r = await worker.fetch(req("/trigger", { body: JSON.stringify({ secret: ENV.SCRAPE_SECRET }) }), ENV);

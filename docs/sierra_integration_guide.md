@@ -143,8 +143,7 @@ date.
 ```
 POST https://hvuwhnbuahrtptokpqfh.supabase.co/functions/v1/cpl-chat
 Headers: Content-Type: application/json
-         apikey: <anon key>            ← public key; get it from the CPL team
-         Authorization: Bearer <anon key>
+         apikey: <public key>          ← get it from the CPL team; send no Authorization
 Body:    { "query":      "<user question, ≤1000 chars>",
            "session_id": "vendorname-<uuid>",          ← prefix please (attribution)
            "history":    [ {"role":"user","content":"…"},
@@ -170,7 +169,7 @@ Full contract details (validation, caps, CORS, rate limits):
 
 ```js
 const CHAT_URL = 'https://hvuwhnbuahrtptokpqfh.supabase.co/functions/v1/cpl-chat';
-const ANON = '<anon key from CPL team>';
+const KEY = '<public key from the CPL team>';
 const convo = [];                       // [{role, content}…], keep last 8
 const sessionId = 'vendorname-' + crypto.randomUUID();
 
@@ -178,8 +177,7 @@ async function ask(query, onDelta, onDone, onError) {
   try {
     const resp = await fetch(CHAT_URL, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json',
-                 'apikey': ANON, 'Authorization': 'Bearer ' + ANON },
+      headers: { 'Content-Type': 'application/json', 'apikey': KEY },
       body: JSON.stringify({ query, session_id: sessionId,
                              history: convo.slice(), audience: 'student',
                              ctx: 'external' })   // external embeds: suppress staff contacts (v27)
@@ -343,7 +341,7 @@ Works today with no CORS change (CORS doesn't apply server-to-server).
 | Item | Value |
 |---|---|
 | Endpoint | `POST https://hvuwhnbuahrtptokpqfh.supabase.co/functions/v1/cpl-chat` |
-| Auth | Public anon key in `apikey` + `Authorization: Bearer` (from CPL team) |
+| Auth | Public key in `apikey` (from the CPL team); no `Authorization` |
 | Rate limit | 20 requests/min/IP |
 | Query cap | 1,000 chars (silent truncation) |
 | History | opt-in; last 6 turns used; 2,000 chars/turn |

@@ -77,6 +77,7 @@ function load(hash, data, extra, rest) {
   const dom = new JSDOM('<!doctype html><html><head></head><body><div id="tab-commons"><div id="commons-root">Loading</div></div></body></html>',
     { url: "https://example.org/index.html" + (hash || ""), runScripts: "dangerously" });
   const w = dom.window;
+  w.CPL_API = require("../cpl_api.js");   // the page loads it first
   const bag = () => { const o = {}; return { getItem: (k) => (k in o ? o[k] : null), setItem: (k, v) => { o[k] = String(v); }, removeItem: (k) => { delete o[k]; } }; };
   Object.defineProperty(w, "localStorage", { value: bag(), configurable: true });
   Object.defineProperty(w, "sessionStorage", { value: bag(), configurable: true });
@@ -528,9 +529,9 @@ function audit(x, where, bad, seen) {
         sb.getAttribute("aria-expanded") === "true" && !more.hasAttribute("hidden") && cb && /Financial Accounting/.test(txt(cb))
         && /1 SLO list, 1 objective list/.test(txt(cb.closest("li"))) && more.querySelectorAll("li[data-course-row]").length === 2, more && txt(more).slice(0, 200));
       const reads = (z.w.__rest || []);
-      check("drill 2 ⭐: the read is the public course_outcomes table under the anon key, the course fields, two 500-row pages when the first is full",
+      check("drill 2 ⭐: the read is the public course_outcomes table under the public key and no Authorization, the course fields, two 500-row pages when the first is full",
         reads.length === 2 && reads[0].range === "0-499" && reads[1].range === "500-999" && /select=course_code,course_title,kind,heading,lead,outcomes/.test(reads[0].url)
-        && /kind=in\.\(slo,objective\)/.test(reads[0].url) && reads[0].auth === "Bearer " + reads[0].apikey && !!reads[0].apikey, reads.map((r) => r.range));
+        && /kind=in\.\(slo,objective\)/.test(reads[0].url) && !reads[0].auth && !!reads[0].apikey && reads[0].apikey === z.w.CPL_SESSION.authHeaders().apikey, reads.map((r) => r.range));
       const nReads = reads.length;
       cb.click(); await settle();
       const tx = z.d.getElementById(cb.getAttribute("aria-controls"));

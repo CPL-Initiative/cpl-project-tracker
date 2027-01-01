@@ -76,6 +76,7 @@ function freshWindow() {
   const dom = new JSDOM(`<body><div id="cpl-pathways-root" style="border:1px dashed"></div></body>`, {
     runScripts: "outside-only", url: "https://example.test/",
   });
+    dom.window.CPL_API = require("../cpl_api.js");   // the page loads it first
   dom.window.eval(ADOPT_SRC);
   // The Credential Catalog read as already in, so the Adopt panel paints at once (its own tests cover the wait).
   dom.window.CPL_ADOPT_PANEL.setCatalog({ credentials: [], colleges: [] });
@@ -418,7 +419,7 @@ const PROGRAM_STUB = {
       body.program_id === "test-prog" && /Registered Dental Hygienist/.test(body.credentials) &&
       /West Los Angeles/.test(body.precedent) && body.course_code === "DH 300", body);
     check("payload carries the requester", body.adopter_college === "Foothill College" && body.contact_email === "dean@foothill.edu");
-    check("POST uses the anon key + minimal return", calls[0].opts.headers.apikey && calls[0].opts.headers.Prefer === "return=minimal");
+    check("POST uses the public key + minimal return", calls[0].opts.headers.apikey === w.CPL_API.key && !calls[0].opts.headers.Authorization && calls[0].opts.headers.Prefer === "return=minimal");
   }
   Promise.resolve().then(() => {}).then(() => {
     check("success message replaces the form", /Request recorded/.test(side.textContent) && !side.contains(form));

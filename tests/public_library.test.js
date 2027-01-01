@@ -216,6 +216,7 @@ const PASS = { library_id: "r1", version_key: "page", url: "https://claude.ai/ar
 function loadLib(opts) {
   const dom = new JSDOM('<!doctype html><html><body><div id="library-root"></div></body></html>', { url: "https://example.org/#library/cards", runScripts: "dangerously" });
   const w = dom.window, calls = [];
+  w.CPL_API = require("../cpl_api.js");   // the page loads it first
   w.fetch = function (url, init) {
     calls.push({ url: String(url), init: init || {} });
     if (/cpl_library_checks/.test(String(url))) return opts.checks === 404 ? response(404, { code: "PGRST205" }) : response(200, opts.checks || [PASS]);
@@ -264,7 +265,7 @@ block("(3b)", function () {
     const call = m.calls.filter(function (c) { return /rpc\/cpl_library_set_public$/.test(c.url); })[0];
     check("(3b) with the phrase and no sign-in the call is sent", !!call);
     const h = call ? call.init.headers : {};
-    check("(3b) with the phrase and the anon key, never a reviewer token", h["x-team-pass"] === "phrase" && h.Authorization === "Bearer " + h.apikey);
+    check("(3b) with the phrase and the public key, never a reviewer token", h["x-team-pass"] === "phrase" && h.apikey === require("../cpl_api.js").key && !("Authorization" in h));
     check("(3b) and it does not ask for a sign-in", !/needs the team phrase or your reviewer sign-in/.test(m.root.textContent));
   });
 });

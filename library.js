@@ -84,7 +84,8 @@
   "use strict";
 
   var SUPABASE_URL = "https://hvuwhnbuahrtptokpqfh.supabase.co";
-  var SUPABASE_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh2dXdobmJ1YWhydHB0b2twcWZoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU1NzI0ODEsImV4cCI6MjA5MTE0ODQ4MX0.p0q-93iTM0GkF2z8_q7Vvl1tsX9SFGMM-W7Wdx7WfmM";
+  // The public key comes from cpl_api.js, which the page loads first. Without that file a call carries no key and is refused.
+  function apiHeaders(token, extra) { var A = window.CPL_API; return A ? A.headers(token, extra) : (extra || {}); }
   var TABLE_URL = SUPABASE_URL + "/rest/v1/cpl_library";
   var ALT_DRAFT_URL = SUPABASE_URL + "/functions/v1/alt-text-draft";
   var SCRIPT_DRAFT_URL = SUPABASE_URL + "/functions/v1/slide-script-draft";
@@ -249,7 +250,7 @@
     try { if (name) window.localStorage.setItem(AUTHOR_KEY, name); } catch (e) { /* private window */ }
   }
   function headers(extra) {
-    var h = { apikey: SUPABASE_ANON, Authorization: "Bearer " + SUPABASE_ANON };
+    var h = apiHeaders();
     var p = teamPhrase();
     if (p) h["x-team-pass"] = p;
     else { var rt = reviewerToken(); if (rt) h.Authorization = "Bearer " + rt; }  // a reviewer sign-in alone
@@ -3531,7 +3532,7 @@
       if (!tok) return { status: 401, j: {} };
       return window.fetch(PUBLISH_NOW_URL, {
         method: "POST",
-        headers: { apikey: SUPABASE_ANON, Authorization: "Bearer " + tok, "Content-Type": "application/json" },
+        headers: apiHeaders(tok, { "Content-Type": "application/json" }),
         body: "{}"
       }).then(function (res) {
         return res.json().catch(function () { return {}; }).then(function (j) { return { status: res.status, j: j || {} }; });
@@ -5101,7 +5102,7 @@
     var before = (rm.answers[id] || {}).text || "";
     rm.ai[id] = "busy"; if (!quiet) render();
     return f.async("uint8array").then(function (u8) { return shrink(new Blob([u8], { type: mt }), mt); }).then(function (img) {
-      var h = { "Content-Type": "application/json", apikey: SUPABASE_ANON, Authorization: "Bearer " + SUPABASE_ANON };
+      var h = apiHeaders(null, { "Content-Type": "application/json" });
       var tp = teamPhrase(); if (tp) h["x-team-pass"] = tp;
       var tok = reviewerToken(); if (tok) h.Authorization = "Bearer " + tok;
       return window.fetch(ALT_DRAFT_URL, { method: "POST", headers: h,
@@ -5178,7 +5179,7 @@
     var title = (rm.answers["t" + k] || {}).text || (sl && sl.title) || "";
     var pics = rep.needs.filter(function (n) { return n.type === "alt" && n.slide === k; }).map(function (n) { var a = rm.answers[n.id] || {}; return a.decorative ? "" : a.text || ""; }).filter(Boolean);
     rm.scriptAi[k] = "busy"; if (!quiet) remRefresh();
-    var h = { "Content-Type": "application/json", apikey: SUPABASE_ANON, Authorization: "Bearer " + SUPABASE_ANON };
+    var h = apiHeaders(null, { "Content-Type": "application/json" });
     var tp = teamPhrase(); if (tp) h["x-team-pass"] = tp;
     var tok = reviewerToken(); if (tok) h.Authorization = "Bearer " + tok;
     return window.fetch(SCRIPT_DRAFT_URL, { method: "POST", headers: h, body: JSON.stringify({ deck: titleFromName(rm.name), slide: k, of: rep.slides.length, title: title,
@@ -5917,7 +5918,7 @@
     var token = reviewerToken();
     return window.fetch(SET_PUBLIC_URL, {
       method: "POST",
-      headers: token ? { apikey: SUPABASE_ANON, Authorization: "Bearer " + token, "Content-Type": "application/json" }
+      headers: token ? apiHeaders(token, { "Content-Type": "application/json" })
                      : headers({ "Content-Type": "application/json" }),
       body: JSON.stringify({ p_slug: r.slug, p_listed: !!r.public_listed, p_topics: list.slice(0, KW_MAX), p_by: by || null })
     }).then(function (res) {
@@ -6470,7 +6471,7 @@
     state.busy = true; render();
     return window.fetch(url, {
       method: "POST",
-      headers: token ? { apikey: SUPABASE_ANON, Authorization: "Bearer " + token, "Content-Type": "application/json" }
+      headers: token ? apiHeaders(token, { "Content-Type": "application/json" })
                      : headers({ "Content-Type": "application/json" }),
       body: JSON.stringify(body)
     }).then(function (res) {
@@ -7598,7 +7599,7 @@
       if (!pf.sum || (!token && !teamPhrase())) return;
       return window.fetch(SET_PUBLIC_URL, {
         method: "POST",
-        headers: token ? { apikey: SUPABASE_ANON, Authorization: "Bearer " + token, "Content-Type": "application/json" }
+        headers: token ? apiHeaders(token, { "Content-Type": "application/json" })
                        : headers({ "Content-Type": "application/json" }),
         body: JSON.stringify({ p_slug: r.slug, p_listed: false, p_summary: pf.sum, p_topics: pf.topics, p_by: by })
       }).then(function (res) {
@@ -7635,7 +7636,7 @@
       state.busy = true; render();
       return window.fetch(SET_PUBLIC_URL, {
         method: "POST",
-        headers: token ? { apikey: SUPABASE_ANON, Authorization: "Bearer " + token, "Content-Type": "application/json" }
+        headers: token ? apiHeaders(token, { "Content-Type": "application/json" })
                        : headers({ "Content-Type": "application/json" }),
         body: JSON.stringify(body)
       });
@@ -7665,7 +7666,7 @@
       var token = reviewerToken();
       return window.fetch(SET_PUBLIC_URL, {
         method: "POST",
-        headers: token ? { apikey: SUPABASE_ANON, Authorization: "Bearer " + token, "Content-Type": "application/json" }
+        headers: token ? apiHeaders(token, { "Content-Type": "application/json" })
                        : headers({ "Content-Type": "application/json" }),
         body: JSON.stringify({ p_slug: r.slug, p_listed: false, p_by: by })
       }).then(function (res) {

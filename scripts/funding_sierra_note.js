@@ -60,15 +60,13 @@ function renderPage(cfg, pub) {
 }
 
 // The public reads the page makes on load (cpl_funding.js loadEligibility),
-// with the page's own address and anon key, so the note holds what any visitor
+// with the page's own address and key (cpl_api.js), so the note holds what any visitor
 // sees and nothing a reviewer alone sees: the coordinator summary (yes or no per
 // college), participation status, the published contacts, and the noncredit
 // attestations' published view. A failed read is null, as on the page.
 async function fetchPublic() {
-  const src = read("cpl_funding.js");
-  const url = /var SUPABASE_URL = "([^"]+)"/.exec(src)[1], anon = /var SUPABASE_ANON = "([^"]+)"/.exec(src)[1];
-  const h = { apikey: anon, Authorization: "Bearer " + anon, "Content-Type": "application/json" };
-  const get = (u, o) => fetch(url + u, Object.assign({ headers: h }, o || {}))
+  const api = require("../cpl_api.js"), h = api.headers(null, { "Content-Type": "application/json" });
+  const get = (u, o) => fetch(api.url + u, Object.assign({ headers: h }, o || {}))
     .then((r) => (r.ok ? r.json() : null)).catch(() => null);
   const [coord, part, contacts, attest] = await Promise.all([
     get("/rest/v1/rpc/map_coordinator_summary", { method: "POST", body: "{}" }),

@@ -31,7 +31,8 @@
   "use strict";
 
   var SUPABASE_URL = "https://hvuwhnbuahrtptokpqfh.supabase.co";
-  var SUPABASE_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh2dXdobmJ1YWhydHB0b2twcWZoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU1NzI0ODEsImV4cCI6MjA5MTE0ODQ4MX0.p0q-93iTM0GkF2z8_q7Vvl1tsX9SFGMM-W7Wdx7WfmM";
+  // The public key comes from cpl_api.js, which the page loads first. Without that file a call carries no key and is refused.
+  function apiHeaders(token, extra) { var A = window.CPL_API; return A ? A.headers(token, extra) : (extra || {}); }
   var REST = SUPABASE_URL + "/rest/v1";
 
   // Sam's answer, 2026-08-09: Scenario 1, Year 1. Kept as parameters rather
@@ -311,7 +312,7 @@
         return { access_token: s.access_token, email: s.email || "(reviewer)" };
       }
     } catch (e) { /* ignore */ }
-    // 2. Shared team phrase. A pseudo-session: the bearer stays the anon key and
+    // 2. Shared team phrase. A pseudo-session: it sends no bearer, and
     //    the phrase rides in the header (a "Bearer <phrase>" is the classic bug).
     try {
       var p = localStorage.getItem(TEAM_PASS_KEY);
@@ -381,10 +382,9 @@
   }
   function authHeaders() {
     var s = getSession();
-    // PostgREST 401s on an empty/garbled Bearer, so a phrase session keeps the
-    // anon key as its bearer and unlocks via the header instead.
-    var token = (s && s.access_token) || SUPABASE_ANON;
-    var h = { apikey: SUPABASE_ANON, Authorization: "Bearer " + token };
+    // PostgREST 401s on an empty/garbled Bearer, so a phrase session sends
+    // none and unlocks via the header instead.
+    var h = apiHeaders(s && s.access_token);
     // team_pass_ok() reads the x-team-pass REQUEST HEADER server-side. The stored
     // phrase rides along even for a JWT session: the gates are OR-predicates, so
     // it is harmless for a reviewer and it un-shadows the phrase for a signed-in
@@ -4760,8 +4760,9 @@
     if (!s) { state.myReports = "signedout"; state.myRows = null; state.myToken = null; state.myEmail = null; return; }
     if (state.myToken === s.access_token && state.myReports !== "error" && state.myReports !== "signedout") return;
     state.myReports = "loading"; state.myToken = s.access_token; state.myEmail = s.email || null;
-    return fetch(MY_REPORTS_RPC, { method: "POST", body: "{}", headers: { apikey: SUPABASE_ANON,
-        Authorization: "Bearer " + s.access_token, "Content-Type": "application/json" } })
+    return fetch(MY_REPORTS_RPC, { method: "POST", body: "{}", headers: apiHeaders(s.access_token, {
+      "Content-Type": "application/json"
+    }) })
       .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
       .then(function (rows) { state.myRows = Array.isArray(rows) ? rows : []; state.myReports = "ready"; })
       .catch(function () { state.myRows = null; state.myReports = "error"; })

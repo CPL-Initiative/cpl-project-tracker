@@ -755,8 +755,8 @@ with tempfile.TemporaryDirectory() as root4:
             {"course_id": "_UNCLASSIFIED::" + SAVED, "field": "unified_title_assignment", "value": "  "}]
     try:
         os.environ.pop("SUPABASE_ANON_KEY", None)
-        check("the key is the anon key the tab ships (cpl_session.js), never the service key",
-              json.loads(__import__("base64").urlsafe_b64decode(B.anon_key().split(".")[1] + "==")).get("role") == "anon")
+        check("the key is the public key the tab reads (cpl_api.js), never the service key",
+              B.anon_key().startswith("sb_publishable_") and B.anon_key() in open(os.path.join(ROOT, "cpl_api.js"), encoding="utf-8").read())
         check("without --live, no read", B.live_assignments(False) == (None, None))
         seen = []
         B.live_rows = lambda key: (seen.append(key), rows)[1]
@@ -871,16 +871,19 @@ with tempfile.TemporaryDirectory() as root5:
           r_fresh.returncode == 0 and DM in {h["raw"] for h in wrote5["held"]}
           and wrote5["sources"]["assignments"]["read"] == "overlay", (r_fresh.returncode, r_fresh.stdout[-300:]))
 
-# The anon key is read whatever quote style or declaration the script uses.
-check("the anon key parses from var, let or const, in double, single or back quotes",
-      B.anon_key_in('var SUPABASE_ANON = "a.b.c";') == "a.b.c" and B.anon_key_in("const SUPABASE_ANON='a.b.c'") == "a.b.c"
-      and B.anon_key_in("  let SUPABASE_ANON =\n `a.b.c`;") == "a.b.c")
-try:
-    B.anon_key_in("var SUPABASE_URL = 'x';")
-    no_key = ""
-except ValueError as e:
-    no_key = str(e)
-check("a script with no anon key raises, so the build falls back to the overlay", no_key == "no anon key in cpl_session.js")
+# The address and the key come from the shared file, and a shared file with no key raises.
+with tempfile.TemporaryDirectory() as tmp:
+    with open(os.path.join(tmp, "cpl_api.js"), "w", encoding="utf-8") as fh:
+        fh.write('var KEY = "k_1";\nreturn { url: "https://x.example", key: KEY };\n')
+    check("the address and the key are the ones cpl_api.js declares", B.public_key.public_api(tmp) == ("https://x.example", "k_1"))
+    with open(os.path.join(tmp, "cpl_api.js"), "w", encoding="utf-8") as fh:
+        fh.write('return { url: "https://x.example" };\n')
+    try:
+        B.public_key.public_api(tmp)
+        no_key = ""
+    except ValueError as e:
+        no_key = str(e)
+check("a shared file with no key raises, so the build falls back to the overlay", no_key == "no address or public key in cpl_api.js")
 
 # Both runs that rebuild the Review file read live with --live, take no secret for it, and read exit 3 as the
 # builder's own refusal.

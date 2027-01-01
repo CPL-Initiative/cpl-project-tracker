@@ -39,6 +39,7 @@ function makeWin(opts) {
   const dom = new JSDOM('<!doctype html><html><head></head><body><div id="map-users-root"></div></body></html>',
     { url: "https://example.org/", runScripts: "dangerously" });
   const w = dom.window;
+  w.CPL_API = require("../cpl_api.js");   // the page loads it first
   // session/team-pass fixtures
   if (opts.reviewerToken) {
     w.sessionStorage.setItem("cpl_sb", JSON.stringify({ access_token: opts.reviewerToken, email: "rev@x.edu" }));
@@ -68,12 +69,12 @@ function makeWin(opts) {
   check("roleChips: escapes role text", chips.indexOf("&lt;b&gt;x") >= 0 && chips.indexOf("<b>x") < 0);
 })();
 
-// authHeaders: logged-out → anon Bearer, no team-pass, never empty Bearer
+// authHeaders: logged-out → the public key alone: no team-pass, and no Bearer, empty or not
 (function () {
   const w = makeWin();
   const h = w.CPL_MAP_USERS_TAB._authHeaders();
-  check("authHeaders logged-out: Bearer is the anon key (not empty)",
-    /^Bearer .{40,}/.test(h.Authorization));
+  check("authHeaders logged-out: the public key on apikey, and no Bearer",
+    h.apikey === w.CPL_API.key && !("Authorization" in h));
   check("authHeaders logged-out: no x-team-pass", !("x-team-pass" in h));
 })();
 

@@ -39,13 +39,14 @@ const DATA = fs.readFileSync("cpl_pathways_data.js", "utf8");
 const ROEP = fs.readFileSync("cpl_pathways_roep_data.js", "utf8");
 const SRC = fs.readFileSync("cpl_pathways.js", "utf8");
 
-const ANON = /eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+/.exec(SRC)[0];
+const API = require("../cpl_api.js");
 const tick = () => new Promise((r) => setTimeout(r, 0));
 async function settle(n) { for (let i = 0; i < (n || 6); i++) await tick(); }
 
 function freshWindow(fetchImpl, session) {
   const dom = new JSDOM(`<body><div id="cpl-pathways-root"></div></body>`, { runScripts: "outside-only", url: "https://example.org/#cpl-pathways" });
   const w = dom.window;
+  w.CPL_API = API;
   w.eval(DATA);
   w.eval(ROEP);
   w.Element.prototype.scrollIntoView = function () {};
@@ -54,7 +55,7 @@ function freshWindow(fetchImpl, session) {
       get: () => session.current,
       isFresh: (s) => !!(s && s.access_token),
       ensureFresh: () => Promise.resolve(session.current),
-      authHeaders: (extra) => Object.assign({ apikey: ANON, Authorization: "Bearer " + ((session.current && session.current.access_token) || ANON) }, extra || {}),
+      authHeaders: (extra) => API.headers(session.current && session.current.access_token, extra),
     };
   }
   if (fetchImpl) w.fetch = fetchImpl;
@@ -91,7 +92,7 @@ function tableStub(opts) {
   }
   const f = function (url, init) {
     const auth = (init && init.headers && init.headers.Authorization) || "";
-    const reviewer = auth !== "Bearer " + ANON;
+    const reviewer = !!auth;
     calls.push({ url, auth, reviewer });
     if (/program_source_registry/.test(url)) return reply([{ college: "Norco College", catalog_platform: "courseleaf" }]);
     // The college's own read for its List figures and status line (no control number): answered empty.

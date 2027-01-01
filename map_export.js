@@ -25,9 +25,10 @@
 (function () {
   "use strict";
 
-  // ── Config (anon key is public + RLS-gated) ──
+  // ── Config ──
   var SUPABASE_URL = "https://hvuwhnbuahrtptokpqfh.supabase.co";
-  var SUPABASE_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh2dXdobmJ1YWhydHB0b2twcWZoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU1NzI0ODEsImV4cCI6MjA5MTE0ODQ4MX0.p0q-93iTM0GkF2z8_q7Vvl1tsX9SFGMM-W7Wdx7WfmM";
+  // The public key comes from cpl_api.js, which the page loads first. Without that file a call carries no key and is refused.
+  function apiHeaders(token, extra) { var A = window.CPL_API; return A ? A.headers(token, extra) : (extra || {}); }
   var REST = SUPABASE_URL + "/rest/v1";
   // The exhibit titles' curation namespace in kb_curation.
   var KEY_PREFIX = "_CREDENTIAL_REVIEW::";
@@ -105,11 +106,10 @@
       + "&order=course_id.asc,field.asc";
     var out = [];
     function page(from) {
-      return fetch(url, { headers: {
-        "apikey": SUPABASE_ANON,
+      return fetch(url, { headers: apiHeaders(null, {
         "Range-Unit": "items",
         "Range": from + "-" + (from + PAGE - 1)
-      } }).then(function (r) {
+      }) }).then(function (r) {
         if (!r.ok) throw new Error("overlay " + r.status);
         return r.json();
       }).then(function (arr) {

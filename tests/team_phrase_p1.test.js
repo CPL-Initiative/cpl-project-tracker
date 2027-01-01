@@ -7,7 +7,7 @@
 //      shared localStorage key `cpl_team_pass`, header decoration, and the
 //      stale-phrase drop on 401/403;
 //  (b) workplan_goals.js + budget_editor.js: a phrase session lights the edit
-//      affordances AND writes carry `Bearer <ANON>` + `x-team-pass` (never
+//      affordances AND writes carry `x-team-pass` and no Authorization (never
 //      "Bearer undefined" — PostgREST would 401 before RLS runs);
 //  (c) tmc_builder.js (source-pinned): the x-team-pass header is injected in
 //      authHeaders (curator notes ONLY — never the base sbHeaders used by the
@@ -34,6 +34,7 @@ function makeWin(html, opts) {
   const dom = new JSDOM(html || "<!doctype html><html><body></body></html>",
     { url: "https://cpl-initiative.github.io/cpl-project-tracker/", runScripts: "dangerously" });
   const w = dom.window;
+  w.CPL_API = require("../cpl_api.js");   // the page loads it first
   w.__fetches = [];
   w.fetch = function (url, init) {
     w.__fetches.push({ url: String(url), init: init || {} });
@@ -79,10 +80,10 @@ function makeWin(html, opts) {
       && w.localStorage.getItem("cpl_team_pass") === null);
     check("handleWriteFailure ignores non-auth statuses",
       TP.handleWriteFailure({ teamPass: "x" }, 500) === false);
-    // the verify POST carried the anon bearer + the candidate phrase
+    // the verify POST carried the public key + the candidate phrase
     const rpc = w.__fetches.find(f => /team_pass_verify/.test(f.url));
-    check("verify POST sends anon bearer + candidate header",
-      /^Bearer ey/.test(rpc.init.headers.Authorization) && !!rpc.init.headers["x-team-pass"]);
+    check("verify POST sends the public key, no Authorization, and the candidate header",
+      rpc.init.headers.apikey === w.CPL_API.key && !("Authorization" in rpc.init.headers) && !!rpc.init.headers["x-team-pass"]);
   }
 
   // ── (b) workplan_goals.js under a phrase session ──
@@ -106,8 +107,8 @@ function makeWin(html, opts) {
     const wpg = fs.readFileSync("workplan_goals.js", "utf8");
     const bud = fs.readFileSync("budget_editor.js", "utf8");
     for (const [name, src] of [["workplan_goals", wpg], ["budget_editor", bud]]) {
-      check(name + ": bearer falls back to ANON (never undefined)",
-        src.indexOf('(sess && sess.access_token) || SUPABASE_ANON') >= 0);
+      check(name + ": the person's own token or none (never undefined)",
+        src.indexOf('apiHeaders(sess && sess.access_token,') >= 0);
       check(name + ": headers decorated with x-team-pass",
         /decorateHeaders\(h, sess\)/.test(src));
       check(name + ": no raw Bearer sess.access_token write blocks remain",
@@ -167,7 +168,7 @@ function makeWin(html, opts) {
     check("assoc: write errors thread the real HTTP status",
       /err\.status = r\.status/.test(a));
     check("assoc: read-only column probe does NOT carry the phrase",
-      /_primaryColPromise = fetch\([\s\S]{0,220}Bearer " \+ SUPABASE_ANON/.test(a)
+      /_primaryColPromise = fetch\([\s\S]{0,220}headers: apiHeaders\(\)/.test(a)
       && !/_primaryColPromise = fetch\([\s\S]{0,220}assocHeaders/.test(a));
     check("assoc: listens for sibling phrase drops",
       /addEventListener\("cpl-team-pass-dropped", paintEditability\)/.test(a));
@@ -266,8 +267,8 @@ function makeWin(html, opts) {
 
     // tmc round-2 pins
     const tmc = fs.readFileSync("tmc_builder.js", "utf8");
-    check("tmc: team-mode note save carries the anon bearer (raci shape)",
-      /else if \(teamMode\(\)\) \{[\s\S]{0,260}Bearer " \+ SUPABASE_ANON[\s\S]{0,220}x-team-pass/.test(tmc));
+    check("tmc: team-mode note save carries the phrase and no bearer (raci shape)",
+      /h\["Authorization"\] = "Bearer " \+ state\.session\.access_token;\s*else if \(teamMode\(\)\) h\["x-team-pass"\] = /.test(tmc));
     check("tmc: phrase drop broadcasts cpl-team-pass-dropped + refreshes the body",
       /CPL_TEAM_PHRASE\.clear\(\);[\s\S]{0,300}cpl-team-pass-dropped[\s\S]{0,600}setTimeout\(function \(\) \{ renderBody\(\); \}/.test(tmc));
     check("tmc: listens for sibling phrase drops",

@@ -52,6 +52,7 @@ function loadDom(opts) {
   const dom = new JSDOM(HTML, { runScripts: "outside-only",
     url: "https://cpl-initiative.github.io/cpl-project-tracker/sierra/" });
   const w = dom.window;
+  w.CPL_API = require("../cpl_api.js");   // the page loads it first
   const requests = [];
   w.TextEncoder = TextEncoder; w.TextDecoder = TextDecoder;
   w.requestAnimationFrame = function (cb) { return setTimeout(cb, 0); };
@@ -142,8 +143,8 @@ check("standalone — no COBI tab nav present", !/data-tab=/.test(HTML) && !/cpl
     await drain(14);
     check("submit POSTs exactly to the shared cpl-chat function",
       requests.length === 1 && /\/functions\/v1\/cpl-chat$/.test(requests[0].url) && requests[0].init.method === "POST");
-    check("request carries the anon apikey + Authorization",
-      requests[0].init.headers.apikey && /^Bearer /.test(requests[0].init.headers.Authorization));
+    check("request carries the public key on apikey and no Authorization",
+      requests[0].init.headers.apikey === w.CPL_API.key && !("Authorization" in requests[0].init.headers));
     check("body = {query, session_id, history(array)} (opts into multi-turn)",
       requests[0].body.query === "How many students has CPL served?" &&
       typeof requests[0].body.session_id === "string" && Array.isArray(requests[0].body.history) &&

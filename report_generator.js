@@ -24,9 +24,9 @@
     var W = ((typeof window !== 'undefined') ? window : globalThis).CPL_WRITER;
     if (!W) throw new Error('report_generator.js needs cpl_writer.js loaded first (window.CPL_WRITER)');
 
-    // Public anon key — same one committed in card_updates.js / card_raci.js.
     var SUPABASE_URL = 'https://hvuwhnbuahrtptokpqfh.supabase.co';
-    var SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh2dXdobmJ1YWhydHB0b2twcWZoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU1NzI0ODEsImV4cCI6MjA5MTE0ODQ4MX0.p0q-93iTM0GkF2z8_q7Vvl1tsX9SFGMM-W7Wdx7WfmM';
+    // The public key comes from cpl_api.js, which the page loads first. Without that file a call carries no key and is refused.
+    function apiHeaders(token, extra) { var A = window.CPL_API; return A ? A.headers(token, extra) : (extra || {}); }
 
     // ── Live overlay helpers (pure — exported for tests) ──
     // Newest item_updates row per `item_type:item_id` (mirrors card_updates.js).
@@ -97,7 +97,7 @@
     function fetchLiveOverlay() {
         // `before` is what to ask while the database does not have the first (404).
         function get(path, before) {
-            return fetch(SUPABASE_URL + '/rest/v1/' + path, { headers: { apikey: SUPABASE_ANON } })
+            return fetch(SUPABASE_URL + '/rest/v1/' + path, { headers: apiHeaders() })
                 .then(function (r) { return r.ok ? r.json() : r.status === 404 && before ? get(before) : []; })
                 .catch(function () { return []; });
         }

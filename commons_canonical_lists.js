@@ -19,9 +19,9 @@
   "use strict";
 
   var REST = "https://hvuwhnbuahrtptokpqfh.supabase.co/rest/v1/";
-  /* Public anon key, the same one cpl_session.js already sends. Used only when
-     that helper has not loaded (a bare test). */
-  var ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh2dXdobmJ1YWhydHB0b2twcWZoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU1NzI0ODEsImV4cCI6MjA5MTE0ODQ4MX0.p0q-93iTM0GkF2z8_q7Vvl1tsX9SFGMM-W7Wdx7WfmM";
+  /* Used only when cpl_session.js has not loaded (a bare test). */
+  // The public key comes from cpl_api.js, which the page loads first. Without that file a call carries no key and is refused.
+  function apiHeaders(token, extra) { var A = window.CPL_API; return A ? A.headers(token, extra) : (extra || {}); }
   var PAGE = 40;
   /* The cards in their standard order: Programs before Subjects, Exhibits before Credit Recs, Connections last
      (Sam, 2026-12-24). Learning partner offerings opens inside the Credentials card (Sam, same day), at its own address, and the
@@ -504,8 +504,8 @@
     var h;
     if (window.CPL_SESSION && typeof CPL_SESSION.authHeaders === "function") h = CPL_SESSION.authHeaders(extra || {});
     else {
-      var tok = (session() && session().magic && session().magic.access_token) || ANON;
-      h = { apikey: ANON, Authorization: "Bearer " + tok };
+      var tok = session() && session().magic && session().magic.access_token;
+      h = apiHeaders(tok);
       if (extra) Object.keys(extra).forEach(function (k) { h[k] = extra[k]; });
     }
     if (window.CPL_TEAM_PHRASE && typeof CPL_TEAM_PHRASE.decorateHeaders === "function") {

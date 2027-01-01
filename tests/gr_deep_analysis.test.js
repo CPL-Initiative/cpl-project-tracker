@@ -316,7 +316,8 @@ block("(6)", () => {
 // exactly that, so the reporter is not allowed to be skippable.
 (async () => {
   try {
-  const realFetch = global.fetch;
+  const realFetch = global.fetch, realWindow = global.window;
+  global.window = { CPL_API: require("../cpl_api.js") };   // the page loads it first
   global.fetch = async () => ({
     ok: true,
     text: async () => "Credit for Prior Learning lets students earn credit for what they know.",
@@ -349,6 +350,7 @@ block("(6)", () => {
       /Shorten the Approach/.test(String(e.message)));
   }
   global.fetch = realFetch;
+  if (realWindow === undefined) delete global.window; else global.window = realWindow;
   } catch (e) {
     check("(7) — driver threw: " + (e && e.message), false);
   } finally {
