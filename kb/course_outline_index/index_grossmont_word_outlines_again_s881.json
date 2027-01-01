@@ -1,5 +1,5 @@
 {
- "_about": "Grossmont College: 12 of the 134 Word outlines of read 53139252277, asked for once more after three repairs of the reader (a heading that names several courses, a wrapped line, a .docx of the strict kind) and to see the lines that name objectives on CSIS 70 and 71 (S881).",
+ "_about": "Grossmont College: 12 of the 134 Word outlines of read 53139252277, asked for once more after three repairs of the reader (a heading that names several courses, a wrapped line, a .docx of the strict kind) and to see the lines that name objectives on CSIS 70 and 71 (S881). And 6 courses the page links to no file of their own, at the file a sister number links: one outline names several courses (MUS 170-171-270-271, 164-165-264-265), and the link of PHYC 202 opens 203's.",
  "url": "https://www.grossmont.edu/faculty-staff/curriculum-committee/course-outlines/",
  "client": null,
  "host": "grossmont",
@@ -115,6 +115,60 @@
      "https://www.grossmont.edu/faculty-staff/curriculum-committee/course-outlines/_discipline/psc/_outlines/100-psc.doc"
     ]
    }
+  ],
+  "MUS 171": [
+   {
+    "title": "Class Voice",
+    "course_id": null,
+    "reports": [
+     "https://www.grossmont.edu/faculty-staff/curriculum-committee/course-outlines/_discipline/mus/170-mus-170-171-270-271.doc"
+    ]
+   }
+  ],
+  "MUS 270": [
+   {
+    "title": "Class Voice",
+    "course_id": null,
+    "reports": [
+     "https://www.grossmont.edu/faculty-staff/curriculum-committee/course-outlines/_discipline/mus/170-mus-170-171-270-271.doc"
+    ]
+   }
+  ],
+  "MUS 271": [
+   {
+    "title": "Class Voice",
+    "course_id": null,
+    "reports": [
+     "https://www.grossmont.edu/faculty-staff/curriculum-committee/course-outlines/_discipline/mus/170-mus-170-171-270-271.doc"
+    ]
+   }
+  ],
+  "MUS 265": [
+   {
+    "title": "Musical Theatre Orchestra",
+    "course_id": null,
+    "reports": [
+     "https://www.grossmont.edu/faculty-staff/curriculum-committee/course-outlines/_discipline/mus/_outlines/264-mus-2018-12-11.doc"
+    ]
+   }
+  ],
+  "PHYC 203": [
+   {
+    "title": "Light, Optics, and Modern Physics",
+    "course_id": null,
+    "reports": [
+     "https://www.grossmont.edu/faculty-staff/curriculum-committee/course-outlines/_discipline/phyc/_outlines/203-phyc-final-2020-05-19.doc"
+    ]
+   }
+  ],
+  "MUS 148": [
+   {
+    "title": "Classical Guitar Ensemble",
+    "course_id": null,
+    "reports": [
+     "https://www.grossmont.edu/faculty-staff/curriculum-committee/course-outlines/_discipline/mus/149-mus-final-2018-12-11.docx"
+    ]
+   }
   ]
  },
  "courses": [
@@ -222,6 +276,60 @@
    "title": "Physical Science for Elementary Education",
    "course_id": null,
    "report": "https://www.grossmont.edu/faculty-staff/curriculum-committee/course-outlines/_discipline/psc/_outlines/100-psc.doc",
+   "named_by": [
+    "grossmont"
+   ]
+  },
+  {
+   "code": "MUS 171",
+   "title": "Class Voice",
+   "course_id": null,
+   "report": "https://www.grossmont.edu/faculty-staff/curriculum-committee/course-outlines/_discipline/mus/170-mus-170-171-270-271.doc",
+   "named_by": [
+    "grossmont"
+   ]
+  },
+  {
+   "code": "MUS 270",
+   "title": "Class Voice",
+   "course_id": null,
+   "report": "https://www.grossmont.edu/faculty-staff/curriculum-committee/course-outlines/_discipline/mus/170-mus-170-171-270-271.doc",
+   "named_by": [
+    "grossmont"
+   ]
+  },
+  {
+   "code": "MUS 271",
+   "title": "Class Voice",
+   "course_id": null,
+   "report": "https://www.grossmont.edu/faculty-staff/curriculum-committee/course-outlines/_discipline/mus/170-mus-170-171-270-271.doc",
+   "named_by": [
+    "grossmont"
+   ]
+  },
+  {
+   "code": "MUS 265",
+   "title": "Musical Theatre Orchestra",
+   "course_id": null,
+   "report": "https://www.grossmont.edu/faculty-staff/curriculum-committee/course-outlines/_discipline/mus/_outlines/264-mus-2018-12-11.doc",
+   "named_by": [
+    "grossmont"
+   ]
+  },
+  {
+   "code": "PHYC 203",
+   "title": "Light, Optics, and Modern Physics",
+   "course_id": null,
+   "report": "https://www.grossmont.edu/faculty-staff/curriculum-committee/course-outlines/_discipline/phyc/_outlines/203-phyc-final-2020-05-19.doc",
+   "named_by": [
+    "grossmont"
+   ]
+  },
+  {
+   "code": "MUS 148",
+   "title": "Classical Guitar Ensemble",
+   "course_id": null,
+   "report": "https://www.grossmont.edu/faculty-staff/curriculum-committee/course-outlines/_discipline/mus/149-mus-final-2018-12-11.docx",
    "named_by": [
     "grossmont"
    ]
