@@ -1,0 +1,8440 @@
+{
+ "what": "course_outcomes_load: course SLOs as printed, by college and course (Sheet 70 card 3)",
+ "host": "craftonhills",
+ "load_run": "53186535028",
+ "reads": [
+  "kb/course_outcomes/craftonhills/read_53168039907_p1of3.json",
+  "kb/course_outcomes/craftonhills/read_53168039907_p2of3.json",
+  "kb/course_outcomes/craftonhills/read_53168039907_p3of3.json",
+  "kb/course_outcomes/craftonhills/read_53175995400_p1of1.json"
+ ],
+ "kind": "missing",
+ "held_back": 802,
+ "held_back_never_posted": 0,
+ "held_back_never_posted_rows": [],
+ "left_rows": [
+  {
+   "college": "San Bernardino Valley College",
+   "kind": "slo",
+   "why": "the college's own SLOs are on file and stay the current ones",
+   "courses": [
+    "ACCT 010",
+    "ACCT 030",
+    "ACCT 047",
+    "ACCT 090",
+    "ACCT 200",
+    "ACCT 201",
+    "ACR 020",
+    "ACR 022",
+    "ACR 024",
+    "ACR 026",
+    "ACR 030",
+    "ACR 040",
+    "ACR 041",
+    "ACR 050",
+    "ACR 060",
+    "ACR 620",
+    "ACR 640",
+    "ACR 641",
+    "ACR 650",
+    "ACR 660",
+    "ADJUS 101",
+    "ADJUS 102",
+    "ADJUS 103",
+    "ADJUS 104",
+    "ADJUS 105",
+    "ADJUS 106",
+    "ADJUS 107",
+    "ADJUS 108",
+    "ADJUS 151",
+    "ADJUS 152",
+    "ADJUS 153",
+    "ADJUS 154",
+    "ADJUS 155",
+    "ADJUS 156",
+    "AERO 015",
+    "AERO 021",
+    "AERO 022",
+    "AERO 022L",
+    "AERO 024",
+    "AERO 025",
+    "AERO 026",
+    "AERO 027",
+    "AERO 034",
+    "AERO 040",
+    "AERO 041L",
+    "AERO 046",
+    "AERO 050",
+    "AERO 050L",
+    "AERO 051",
+    "AERO 051L",
+    "AERO 052",
+    "AERO 052L",
+    "AERO 053",
+    "AERO 053L",
+    "AERO 054",
+    "AERO 054L",
+    "AERO 055",
+    "AERO 055L",
+    "AERO 070",
+    "AERO 071",
+    "AERO 621",
+    "AERO 622",
+    "AERO 624",
+    "AERO 625",
+    "AERO 626",
+    "AERO 640",
+    "AERO 646",
+    "ANTH 100",
+    "ANTH 102",
+    "ANTH 102H",
+    "ANTH 103",
+    "ANTH 108",
+    "ANTH 109",
+    "ANTH 111",
+    "ANTH 111H",
+    "ANTH 125",
+    "ARAB 101",
+    "ARAB 102",
+    "ARCH 102",
+    "ARCH 103",
+    "ARCH 104",
+    "ARCH 105",
+    "ARCH 106",
+    "ARCH 112",
+    "ARCH 113",
+    "ARCH 145",
+    "ARCH 145H",
+    "ARCH 146",
+    "ARCH 146H",
+    "ARCH 202",
+    "ARCH 203",
+    "ARCH 212",
+    "ARCH 213",
+    "ART 120",
+    "ART 121",
+    "ART 124A",
+    "ART 124B",
+    "ART 126A",
+    "ART 132A",
+    "ART 144",
+    "ART 145",
+    "ART 148",
+    "ART 149",
+    "ART 161",
+    "ART 175A",
+    "ART 185",
+    "ART 186",
+    "ART 212A",
+    "ART 240A",
+    "ART 240B",
+    "ART 240C",
+    "ART 240D",
+    "ART 270A",
+    "ART 270B",
+    "ART 270C",
+    "ART 270D",
+    "ART 280",
+    "ARTH 103",
+    "ARTH 105",
+    "ARTH 107",
+    "ARTH 108",
+    "ASL 109",
+    "ASL 110",
+    "ASL 111",
+    "ASL 112",
+    "ASL 120",
+    "AUTO 010",
+    "AUTO 011",
+    "AUTO 011L",
+    "AUTO 050",
+    "AUTO 050L",
+    "AUTO 052",
+    "AUTO 052L",
+    "AUTO 056",
+    "AUTO 062",
+    "AUTO 062L",
+    "AUTO 064",
+    "AUTO 065",
+    "AUTO 075",
+    "AUTO 075L",
+    "AUTO 077",
+    "AUTO 077L",
+    "AUTO 084",
+    "AUTO 084L",
+    "AUTO 090",
+    "AUTO 090L",
+    "BIOL 104",
+    "BIOL 141",
+    "BIOL 155",
+    "BIOL 205",
+    "BIOL 206",
+    "BIOL 207",
+    "BIOL 250",
+    "BIOL 251",
+    "BIOL 260",
+    "BIOL 261",
+    "BIOL 270",
+    "BUSAD 050",
+    "BUSAD 100",
+    "BUSAD 103",
+    "BUSAD 105",
+    "BUSAD 106",
+    "BUSAD 108",
+    "BUSAD 110",
+    "BUSAD 112",
+    "BUSAD 120",
+    "BUSAD 127",
+    "BUSAD 151",
+    "BUSAD 210",
+    "BUSAD 600",
+    "BUSAD 601",
+    "BUSAD 602",
+    "BUSAD 603",
+    "BUSAD 604",
+    "BUSAD 611",
+    "BUSAD 612",
+    "BUSAD 613",
+    "BUSAD 614",
+    "BUSAD 615",
+    "CDEV 061",
+    "CDEV 075",
+    "CDEV 100",
+    "CDEV 108",
+    "CDEV 109",
+    "CDEV 111",
+    "CDEV 113",
+    "CDEV 114",
+    "CDEV 115",
+    "CDEV 126",
+    "CDEV 127",
+    "CDEV 130",
+    "CDEV 133",
+    "CDEV 134",
+    "CDEV 136",
+    "CDEV 137",
+    "CDEV 138",
+    "CDEV 160",
+    "CDEV 185",
+    "CDEV 186",
+    "CDEV 205",
+    "CDEV 215",
+    "CDEV 244",
+    "CDEV 245",
+    "CDEV 270",
+    "CDEV 271",
+    "CDEV 272",
+    "CHEM 101",
+    "CHEM 104",
+    "CHEM 105",
+    "CHEM 150",
+    "CHEM 151",
+    "CHEM 205",
+    "CHEM 212",
+    "CHEM 213",
+    "CHIN 101",
+    "CHIN 102",
+    "CIT 010",
+    "CIT 013",
+    "CIT 021",
+    "CIT 031",
+    "CIT 045",
+    "CIT 048",
+    "CIT 051",
+    "CIT 088",
+    "CIT 089",
+    "CIT 090",
+    "CIT 091",
+    "CIT 092",
+    "CIT 093",
+    "CIT 099",
+    "CIT 100",
+    "CIT 101",
+    "CIT 102",
+    "CIT 103",
+    "CIT 104",
+    "CIT 110",
+    "CIT 114",
+    "CIT 116",
+    "CIT 118",
+    "CIT 127",
+    "CIT 128",
+    "CIT 140",
+    "CIT 144",
+    "CIT 155",
+    "CIT 160",
+    "CIT 215",
+    "CIT 232",
+    "CIT 601",
+    "CIT 602",
+    "CIT 603",
+    "CIT 604",
+    "CIT 605",
+    "CIT 606",
+    "COMM 125",
+    "COMM 135",
+    "COMM 140",
+    "COMM 174",
+    "COMM 176",
+    "CS 074",
+    "CS 075",
+    "CS 076",
+    "CS 077",
+    "CS 100",
+    "CS 102",
+    "CS 110",
+    "CS 120",
+    "CS 130",
+    "CS 150",
+    "CS 170",
+    "CS 190",
+    "CS 215",
+    "CS 220",
+    "CS 265",
+    "CULART 044",
+    "CULART 050",
+    "CULART 080",
+    "CULART 161",
+    "CULART 205",
+    "CULART 225",
+    "CULART 240",
+    "CULART 250",
+    "DANCE 100",
+    "DANCE 101A",
+    "DANCE 101B",
+    "DANCE 102A",
+    "DANCE 102B",
+    "DANCE 103A",
+    "DANCE 103B",
+    "DANCE 105A",
+    "DANCE 105B",
+    "DANCE 106A",
+    "DANCE 106B",
+    "ECON 100",
+    "ECON 208",
+    "EDUC 200",
+    "ELEC 021",
+    "ELEC 050",
+    "ELEC 101",
+    "ELEC 215C",
+    "ELEC 216C",
+    "ELEC 217C",
+    "ELEC 218C",
+    "ELEC 219C",
+    "ELECTR 110",
+    "ELECTR 111",
+    "ELECTR 115",
+    "ELECTR 116",
+    "ELECTR 155",
+    "ELECTR 220C",
+    "ELECTR 235",
+    "ELECTR 250C",
+    "ELECTR 255C",
+    "ELECTR 257C",
+    "ELECTR 265",
+    "ELECTR 266",
+    "ELECTR 270",
+    "ELECTR 280C",
+    "ELECTR 620",
+    "ELECTR 621",
+    "ELECTR 622",
+    "ELECTR 623",
+    "ENGL 122",
+    "ENGL 123",
+    "ENGL 125",
+    "ENGL 140",
+    "ENGL 141",
+    "ENGL 153",
+    "ENGL 161",
+    "ENGL 163",
+    "ENGL 165",
+    "ENGL 175",
+    "ENGL 232",
+    "ENGL 260",
+    "ENGL 261",
+    "ENGL 270",
+    "ENGL 270H",
+    "ENGL 271",
+    "ENGL 271H",
+    "ENVSCI 100",
+    "ESL 602",
+    "ESL 603",
+    "ESL 604",
+    "ETHS 100",
+    "ETHS 103",
+    "ETHS 104",
+    "ETHS 105",
+    "ETHS 106",
+    "ETHS 107",
+    "ETHS 107H",
+    "ETHS 108",
+    "ETHS 141",
+    "ETHS 141H",
+    "ETHS 163",
+    "ETHS 165",
+    "FN 060",
+    "FN 064",
+    "FN 066",
+    "FN 162",
+    "FRENCH 101",
+    "FRENCH 102",
+    "FTVM 098",
+    "FTVM 101",
+    "FTVM 102",
+    "FTVM 103",
+    "FTVM 110",
+    "FTVM 111",
+    "FTVM 112",
+    "FTVM 114",
+    "FTVM 120",
+    "FTVM 121",
+    "FTVM 122",
+    "FTVM 130",
+    "FTVM 131",
+    "FTVM 132",
+    "FTVM 133",
+    "FTVM 134",
+    "FTVM 198",
+    "FTVM 213",
+    "FTVM 215",
+    "FTVM 216",
+    "FTVM 233",
+    "FTVM 234",
+    "FTVM 235",
+    "GEOG 100",
+    "GEOG 102",
+    "GEOG 106",
+    "GEOG 110",
+    "GEOG 111",
+    "GEOG 111H",
+    "GEOG 114",
+    "GEOG 118",
+    "GEOG 120",
+    "GEOG 130",
+    "GEOL 101",
+    "GEOL 111",
+    "GEOL 112",
+    "GEOL 122",
+    "GEOL 140",
+    "GEOL 141",
+    "GEOL 250",
+    "GEOL 251",
+    "GIS 098",
+    "GIS 100",
+    "GIS 130",
+    "GIS 133",
+    "GIS 134",
+    "GIS 135",
+    "GIS 137",
+    "GIS 222",
+    "GLST 101",
+    "GLST 102",
+    "HEALTH 100",
+    "HEALTH 101",
+    "HEALTH 103",
+    "HEALTH 104",
+    "HIST 107",
+    "HIST 107H",
+    "HIST 137",
+    "HIST 138",
+    "HIST 139",
+    "HIST 140",
+    "HIST 140H",
+    "HIST 142",
+    "HIST 145",
+    "HIST 145H",
+    "HIST 150",
+    "HIST 170",
+    "HIST 171",
+    "HIST 176",
+    "HIST 185",
+    "HMDT 021",
+    "HMDT 022",
+    "HMDT 023",
+    "HMDT 024",
+    "HMDT 026",
+    "HMDT 028",
+    "HMDT 034",
+    "HMDT 035",
+    "HMDT 040",
+    "HMDT 041",
+    "HMDT 042",
+    "HMDT 064",
+    "HMDT 098",
+    "HMDT 621",
+    "HMDT 624",
+    "HMDT 628",
+    "HMDT 634",
+    "HMDT 664",
+    "HOSP 100",
+    "HOSP 120",
+    "HOSP 130",
+    "HOSP 140",
+    "HOSP 160",
+    "HUMSV 130",
+    "HUMSV 131",
+    "HUMSV 132",
+    "HUMSV 133",
+    "HUMSV 134",
+    "HUMSV 135",
+    "HUMSV 136",
+    "HUMSV 137",
+    "HUMSV 140",
+    "HUMSV 147",
+    "HUMSV 167",
+    "HUMSV 170",
+    "HUMSV 172",
+    "HUMSV 173",
+    "HUMSV 179",
+    "HUMSV 195A",
+    "HUMSV 195B",
+    "HUMSV 198C",
+    "HUMSV 198D",
+    "HUMSV 230",
+    "HUMSV 231",
+    "HUMSV 232",
+    "HUMSV 233",
+    "INSPEC 011",
+    "INSPEC 012",
+    "INSPEC 013",
+    "INSPEC 014",
+    "INSPEC 015",
+    "INSPEC 016",
+    "INSPEC 017",
+    "INSPEC 018",
+    "INSPEC 026",
+    "INSPEC 027",
+    "INSPEC 028",
+    "INSPEC 029",
+    "INSPEC 030",
+    "INSPEC 611",
+    "INSPEC 612",
+    "INSPEC 613",
+    "INSPEC 614",
+    "INSPEC 615",
+    "INSPEC 616",
+    "INSPEC 617",
+    "INSPEC 618",
+    "INSPEC 626",
+    "INSPEC 627",
+    "INSPEC 628",
+    "INSPEC 629",
+    "INSPEC 630",
+    "KIN 080",
+    "KIN 081",
+    "KIN 098",
+    "KIN 101",
+    "KIN 104",
+    "KIN 106",
+    "KIN 200",
+    "KIN 202",
+    "KIN 203",
+    "KIN 205",
+    "KIN 231",
+    "KIN 232",
+    "KIN 236",
+    "KINF 100A",
+    "KINF 100B",
+    "KINF 100C",
+    "KINF 101A",
+    "KINF 101B",
+    "KINF 101C",
+    "KINF 102A",
+    "KINF 102B",
+    "KINF 102C",
+    "KINF 105A",
+    "KINF 105B",
+    "KINF 105C",
+    "KINF 108A",
+    "KINF 108B",
+    "KINF 108C",
+    "KINF 112A",
+    "KINF 112B",
+    "KINF 112C",
+    "KINF 115A",
+    "KINF 115B",
+    "KINF 115C",
+    "KINF 127A",
+    "KINF 127B",
+    "KINF 127C",
+    "KINF 132A",
+    "KINF 132B",
+    "KINF 132C",
+    "KINF 138A",
+    "KINF 138B",
+    "KINF 138C",
+    "KINF 142A",
+    "KINF 142B",
+    "KINF 142C",
+    "KINF 154A",
+    "KINF 154B",
+    "KINF 154C",
+    "KINF 168A",
+    "KINF 168B",
+    "KINF 168C",
+    "KINF 184A",
+    "KINF 184B",
+    "KINF 184C",
+    "KINF 190A",
+    "KINF 190B",
+    "KINF 190C",
+    "KINS 100A",
+    "KINS 100B",
+    "KINS 100C",
+    "KINS 103A",
+    "KINS 103B",
+    "KINS 103C",
+    "KINS 104A",
+    "KINS 104B",
+    "KINS 104C",
+    "KINS 107A",
+    "KINS 107B",
+    "KINS 107C",
+    "KINS 108A",
+    "KINS 108B",
+    "KINS 108C",
+    "KINS 110A",
+    "KINS 110B",
+    "KINS 110C",
+    "KINS 112A",
+    "KINS 112B",
+    "KINS 112C",
+    "KINS 116A",
+    "KINS 116B",
+    "KINS 116C",
+    "KINS 120A",
+    "KINS 120B",
+    "KINS 120C",
+    "KINS 124A",
+    "KINS 124B",
+    "KINS 124C",
+    "KINS 150A",
+    "KINS 150B",
+    "KINS 150C",
+    "LIB 062",
+    "LIB 063",
+    "LIB 064",
+    "LIB 065",
+    "LIB 066",
+    "LIB 067",
+    "LIB 070",
+    "LIB 071",
+    "LIB 072",
+    "LIB 073",
+    "LIB 098",
+    "LIB 110",
+    "MACH 021",
+    "MACH 022",
+    "MACH 070",
+    "MACH 071",
+    "MACH 075",
+    "MACH 090",
+    "MACH 129",
+    "MATH 102",
+    "MATH 103",
+    "MATH 115",
+    "MATH 141",
+    "MATH 151",
+    "MATH 180",
+    "MATH 252",
+    "MATH 265",
+    "MATH 266",
+    "MATH 601",
+    "MUS 100",
+    "MUS 100H",
+    "MUS 101",
+    "MUS 101L",
+    "MUS 102",
+    "MUS 102L",
+    "MUS 104",
+    "MUS 105",
+    "MUS 106",
+    "MUS 107",
+    "MUS 108",
+    "MUS 117A",
+    "MUS 117B",
+    "MUS 117C",
+    "MUS 117D",
+    "MUS 121",
+    "MUS 121H",
+    "MUS 122",
+    "MUS 122H",
+    "MUS 123",
+    "MUS 124",
+    "MUS 130",
+    "MUS 131",
+    "MUS 133",
+    "MUS 134",
+    "MUS 135",
+    "MUS 201",
+    "MUS 201L",
+    "MUS 202",
+    "MUS 202L",
+    "MUS 210",
+    "NURS 140",
+    "NURS 150",
+    "NURS 151",
+    "NURS 160",
+    "NURS 161",
+    "NURS 250",
+    "NURS 251",
+    "NURS 260",
+    "NURS 261",
+    "OCEAN 101",
+    "OCEAN 111",
+    "OSHA 030",
+    "OSHA 035",
+    "PHIL 101",
+    "PHIL 101H",
+    "PHIL 102",
+    "PHIL 103",
+    "PHIL 105",
+    "PHIL 109",
+    "PHIL 180",
+    "PHT 060",
+    "PHT 062",
+    "PHT 064",
+    "PHT 070",
+    "PHT 071",
+    "PHT 072",
+    "PHT 074",
+    "PHYSIC 101",
+    "PHYSIC 151",
+    "PHYSIC 152",
+    "PHYSIC 202",
+    "PHYSIC 203",
+    "PHYSIC 204",
+    "PHYSIC 210",
+    "POLICE 001",
+    "POLICE 002",
+    "POLICE 100",
+    "POLICE 101",
+    "POLICE 102",
+    "POLICE 103",
+    "PSYC 102",
+    "PSYC 105",
+    "PSYC 110",
+    "PSYC 111",
+    "PSYC 112",
+    "PSYC 118",
+    "PSYC 119",
+    "PSYC 141",
+    "PSYC 201",
+    "READ 102",
+    "READ 104",
+    "REALST 062",
+    "REALST 063",
+    "REALST 068",
+    "REALST 070",
+    "REALST 074",
+    "REALST 076",
+    "REALST 078",
+    "REALST 080",
+    "REALST 100",
+    "RELIG 100",
+    "RELIG 100H",
+    "RELIG 101",
+    "RELIG 115",
+    "RELIG 135",
+    "RELIG 150",
+    "RELIG 175",
+    "RELIG 176",
+    "RELIG 180",
+    "SDEV 103",
+    "SDEV 103H",
+    "SOCI 110",
+    "SOCI 110H",
+    "SOCI 120",
+    "SOCI 130",
+    "SOCI 135",
+    "SOCI 141",
+    "SOCI 141H",
+    "SOCI 145",
+    "SOCI 150",
+    "SPAN 101",
+    "SPAN 101H",
+    "SPAN 102",
+    "SPAN 102H",
+    "SPAN 103",
+    "SPAN 103H",
+    "SPAN 104",
+    "SPAN 157",
+    "SPAN 158",
+    "TECALC 087",
+    "THART 100",
+    "THART 105",
+    "THART 110",
+    "THART 120",
+    "THART 121",
+    "THART 131",
+    "THART 132",
+    "THART 135",
+    "THART 136",
+    "THART 139",
+    "THART 147",
+    "THART 165",
+    "THART 166",
+    "VOCED 600",
+    "VOCED 601",
+    "VOCED 602",
+    "VOCED 603",
+    "VOCED 631",
+    "WELD 010",
+    "WELD 012",
+    "WELD 015",
+    "WELD 016",
+    "WELD 017",
+    "WELD 027",
+    "WELD 028",
+    "WELD 045",
+    "WELD 046",
+    "WELD 047",
+    "WELD 048",
+    "WELD 060",
+    "WELD 065",
+    "WELD 066",
+    "WELD 067",
+    "WELD 080",
+    "WELD 081",
+    "WELD 082",
+    "WELD 090",
+    "WELD 091",
+    "WELD 092",
+    "WELD 645",
+    "WELD 646",
+    "WELD 660",
+    "WELD 666",
+    "WELD 680",
+    "WELD 681",
+    "WELD 690",
+    "WELD 691",
+    "WKEXP 099",
+    "WST 601",
+    "WST 611",
+    "WST 625",
+    "WST 629",
+    "WST 631",
+    "WST 652",
+    "WST 653",
+    "WST 661",
+    "WST 671",
+    "WST 681",
+    "WST 691"
+   ]
+  }
+ ],
+ "statewide_gives_way": 36,
+ "statewide_gives_way_rows": [
+  {
+   "college": "San Bernardino Valley College",
+   "course_code": "ANTH C1001",
+   "kind": "objective",
+   "live_ids": [
+    216023
+   ]
+  },
+  {
+   "college": "San Bernardino Valley College",
+   "course_code": "ANTH C1001H",
+   "kind": "objective",
+   "live_ids": [
+    216024
+   ]
+  },
+  {
+   "college": "San Bernardino Valley College",
+   "course_code": "ANTH C1001L",
+   "kind": "objective",
+   "live_ids": [
+    216025
+   ]
+  },
+  {
+   "college": "San Bernardino Valley College",
+   "course_code": "ARTH C1100",
+   "kind": "objective",
+   "live_ids": [
+    216026
+   ]
+  },
+  {
+   "college": "San Bernardino Valley College",
+   "course_code": "ARTH C1200",
+   "kind": "objective",
+   "live_ids": [
+    216027
+   ]
+  },
+  {
+   "college": "San Bernardino Valley College",
+   "course_code": "ARTH C1200H",
+   "kind": "objective",
+   "live_ids": [
+    216028
+   ]
+  },
+  {
+   "college": "San Bernardino Valley College",
+   "course_code": "ASTR C1001",
+   "kind": "objective",
+   "live_ids": [
+    216029
+   ]
+  },
+  {
+   "college": "San Bernardino Valley College",
+   "course_code": "ASTR C1001L",
+   "kind": "objective",
+   "live_ids": [
+    216030
+   ]
+  },
+  {
+   "college": "San Bernardino Valley College",
+   "course_code": "BIOL C1000",
+   "kind": "objective",
+   "live_ids": [
+    216031
+   ]
+  },
+  {
+   "college": "San Bernardino Valley College",
+   "course_code": "CDEV C1000",
+   "kind": "objective",
+   "live_ids": [
+    216032
+   ]
+  },
+  {
+   "college": "San Bernardino Valley College",
+   "course_code": "CDEV C1000H",
+   "kind": "objective",
+   "live_ids": [
+    216033
+   ]
+  },
+  {
+   "college": "San Bernardino Valley College",
+   "course_code": "COMM C1000",
+   "kind": "objective",
+   "live_ids": [
+    216034
+   ]
+  },
+  {
+   "college": "San Bernardino Valley College",
+   "course_code": "COMM C1000H",
+   "kind": "objective",
+   "live_ids": [
+    216035
+   ]
+  },
+  {
+   "college": "San Bernardino Valley College",
+   "course_code": "ECON C2001",
+   "kind": "objective",
+   "live_ids": [
+    216038
+   ]
+  },
+  {
+   "college": "San Bernardino Valley College",
+   "course_code": "ECON C2001H",
+   "kind": "objective",
+   "live_ids": [
+    216039
+   ]
+  },
+  {
+   "college": "San Bernardino Valley College",
+   "course_code": "ECON C2002",
+   "kind": "objective",
+   "live_ids": [
+    216040
+   ]
+  },
+  {
+   "college": "San Bernardino Valley College",
+   "course_code": "ECON C2002H",
+   "kind": "objective",
+   "live_ids": [
+    216041
+   ]
+  },
+  {
+   "college": "San Bernardino Valley College",
+   "course_code": "ENGL C1000",
+   "kind": "objective",
+   "live_ids": [
+    216042
+   ]
+  },
+  {
+   "college": "San Bernardino Valley College",
+   "course_code": "ENGL C1000H",
+   "kind": "objective",
+   "live_ids": [
+    216043
+   ]
+  },
+  {
+   "college": "San Bernardino Valley College",
+   "course_code": "ENGL C1001",
+   "kind": "objective",
+   "live_ids": [
+    216044
+   ]
+  },
+  {
+   "college": "San Bernardino Valley College",
+   "course_code": "ENGL C1001H",
+   "kind": "objective",
+   "live_ids": [
+    216045
+   ]
+  },
+  {
+   "college": "San Bernardino Valley College",
+   "course_code": "ENGL C1002",
+   "kind": "objective",
+   "live_ids": [
+    216046
+   ]
+  },
+  {
+   "college": "San Bernardino Valley College",
+   "course_code": "ENGL C1002H",
+   "kind": "objective",
+   "live_ids": [
+    216047
+   ]
+  },
+  {
+   "college": "San Bernardino Valley College",
+   "course_code": "HIST C1001H",
+   "kind": "objective",
+   "live_ids": [
+    216049
+   ]
+  },
+  {
+   "college": "San Bernardino Valley College",
+   "course_code": "HIST C1002",
+   "kind": "objective",
+   "live_ids": [
+    216050
+   ]
+  },
+  {
+   "college": "San Bernardino Valley College",
+   "course_code": "HIST C1002H",
+   "kind": "objective",
+   "live_ids": [
+    216051
+   ]
+  },
+  {
+   "college": "San Bernardino Valley College",
+   "course_code": "MATH C2210",
+   "kind": "objective",
+   "live_ids": [
+    216052
+   ]
+  },
+  {
+   "college": "San Bernardino Valley College",
+   "course_code": "MATH C2220",
+   "kind": "objective",
+   "live_ids": [
+    216053
+   ]
+  },
+  {
+   "college": "San Bernardino Valley College",
+   "course_code": "POLS C1000",
+   "kind": "objective",
+   "live_ids": [
+    216054
+   ]
+  },
+  {
+   "college": "San Bernardino Valley College",
+   "course_code": "POLS C1000H",
+   "kind": "objective",
+   "live_ids": [
+    216055
+   ]
+  },
+  {
+   "college": "San Bernardino Valley College",
+   "course_code": "PSYC C1000",
+   "kind": "objective",
+   "live_ids": [
+    216056
+   ]
+  },
+  {
+   "college": "San Bernardino Valley College",
+   "course_code": "PSYC C1000H",
+   "kind": "objective",
+   "live_ids": [
+    216057
+   ]
+  },
+  {
+   "college": "San Bernardino Valley College",
+   "course_code": "SOCI C1000",
+   "kind": "objective",
+   "live_ids": [
+    216058
+   ]
+  },
+  {
+   "college": "San Bernardino Valley College",
+   "course_code": "SOCI C1000H",
+   "kind": "objective",
+   "live_ids": [
+    216059
+   ]
+  },
+  {
+   "college": "San Bernardino Valley College",
+   "course_code": "STAT C1000",
+   "kind": "objective",
+   "live_ids": [
+    216060
+   ]
+  },
+  {
+   "college": "San Bernardino Valley College",
+   "course_code": "STAT C1000H",
+   "kind": "objective",
+   "live_ids": [
+    216061
+   ]
+  }
+ ],
+ "family_outlines": {
+  "posted": 0,
+  "held": [],
+  "other_title": []
+ },
+ "renamed_outlines": {
+  "posted": 0,
+  "left_out": [
+   {
+    "college": "San Bernardino Valley College",
+    "course_code": "ART 108",
+    "kind": "slo",
+    "outline": "ARTH 108",
+    "why": "the outline's code is another course's, by its control number"
+   },
+   {
+    "college": "San Bernardino Valley College",
+    "course_code": "CD 114",
+    "kind": "slo",
+    "outline": "CDEV 114",
+    "why": "the outline's code is another course's, by its control number"
+   },
+   {
+    "college": "San Bernardino Valley College",
+    "course_code": "CD 138",
+    "kind": "slo",
+    "outline": "CDEV 138",
+    "why": "the outline's code is another course's, by its control number"
+   },
+   {
+    "college": "San Bernardino Valley College",
+    "course_code": "SOC 130",
+    "kind": "slo",
+    "outline": "SOCI 130",
+    "why": "the outline's code is another course's, by its control number"
+   },
+   {
+    "college": "San Bernardino Valley College",
+    "course_code": "ART 105",
+    "kind": "slo",
+    "outline": "ARTH 105",
+    "why": "the outline's code is another course's, by its control number"
+   },
+   {
+    "college": "San Bernardino Valley College",
+    "course_code": "CD 111",
+    "kind": "slo",
+    "outline": "CDEV 111",
+    "why": "the outline's code is another course's, by its control number"
+   },
+   {
+    "college": "San Bernardino Valley College",
+    "course_code": "CD 115",
+    "kind": "slo",
+    "outline": "CDEV 115",
+    "why": "the outline's code is another course's, by its control number"
+   },
+   {
+    "college": "San Bernardino Valley College",
+    "course_code": "CD 160",
+    "kind": "slo",
+    "outline": "CDEV 160",
+    "why": "the outline's code is another course's, by its control number"
+   },
+   {
+    "college": "San Bernardino Valley College",
+    "course_code": "CD 205",
+    "kind": "slo",
+    "outline": "CDEV 205",
+    "why": "the outline's code is another course's, by its control number"
+   },
+   {
+    "college": "San Bernardino Valley College",
+    "course_code": "ART 107",
+    "kind": "slo",
+    "outline": "ARTH 107",
+    "why": "the outline's code is another course's, by its control number"
+   },
+   {
+    "college": "San Bernardino Valley College",
+    "course_code": "CD 108",
+    "kind": "slo",
+    "outline": "CDEV 108",
+    "why": "the outline's code is another course's, by its control number"
+   },
+   {
+    "college": "San Bernardino Valley College",
+    "course_code": "CD 113",
+    "kind": "slo",
+    "outline": "CDEV 113",
+    "why": "the outline's code is another course's, by its control number"
+   },
+   {
+    "college": "San Bernardino Valley College",
+    "course_code": "CD 185",
+    "kind": "slo",
+    "outline": "CDEV 185",
+    "why": "the outline's code is another course's, by its control number"
+   },
+   {
+    "college": "San Bernardino Valley College",
+    "course_code": "ANTHRO 102H",
+    "kind": "objective",
+    "outline": "ANTH 102H",
+    "why": "the outline's code is another course's, by its control number"
+   },
+   {
+    "college": "San Bernardino Valley College",
+    "course_code": "ANTHRO 125",
+    "kind": "objective",
+    "outline": "ANTH 125",
+    "why": "the outline's code is another course's, by its control number"
+   },
+   {
+    "college": "San Bernardino Valley College",
+    "course_code": "ART 108",
+    "kind": "objective",
+    "outline": "ARTH 108",
+    "why": "the outline's code is another course's, by its control number"
+   },
+   {
+    "college": "San Bernardino Valley College",
+    "course_code": "CD 114",
+    "kind": "objective",
+    "outline": "CDEV 114",
+    "why": "the outline's code is another course's, by its control number"
+   },
+   {
+    "college": "San Bernardino Valley College",
+    "course_code": "CD 138",
+    "kind": "objective",
+    "outline": "CDEV 138",
+    "why": "the outline's code is another course's, by its control number"
+   },
+   {
+    "college": "San Bernardino Valley College",
+    "course_code": "SOC 141",
+    "kind": "objective",
+    "outline": "ETHS 141",
+    "why": "the outline's code is another course's, by its control number"
+   },
+   {
+    "college": "San Bernardino Valley College",
+    "course_code": "SOC 110",
+    "kind": "objective",
+    "outline": "SOCI 110",
+    "why": "the outline's code is another course's, by its control number"
+   },
+   {
+    "college": "San Bernardino Valley College",
+    "course_code": "SOC 130",
+    "kind": "objective",
+    "outline": "SOCI 130",
+    "why": "the outline's code is another course's, by its control number"
+   },
+   {
+    "college": "San Bernardino Valley College",
+    "course_code": "SOC 141H",
+    "kind": "objective",
+    "outline": "SOCI 141H",
+    "why": "the outline's code is another course's, by its control number"
+   },
+   {
+    "college": "San Bernardino Valley College",
+    "course_code": "ART 105",
+    "kind": "objective",
+    "outline": "ARTH 105",
+    "why": "the outline's code is another course's, by its control number"
+   },
+   {
+    "college": "San Bernardino Valley College",
+    "course_code": "CD 111",
+    "kind": "objective",
+    "outline": "CDEV 111",
+    "why": "the outline's code is another course's, by its control number"
+   },
+   {
+    "college": "San Bernardino Valley College",
+    "course_code": "CD 115",
+    "kind": "objective",
+    "outline": "CDEV 115",
+    "why": "the outline's code is another course's, by its control number"
+   },
+   {
+    "college": "San Bernardino Valley College",
+    "course_code": "CD 160",
+    "kind": "objective",
+    "outline": "CDEV 160",
+    "why": "the outline's code is another course's, by its control number"
+   },
+   {
+    "college": "San Bernardino Valley College",
+    "course_code": "CD 205",
+    "kind": "objective",
+    "outline": "CDEV 205",
+    "why": "the outline's code is another course's, by its control number"
+   },
+   {
+    "college": "San Bernardino Valley College",
+    "course_code": "SOC 141H",
+    "kind": "objective",
+    "outline": "ETHS 141H",
+    "why": "the outline's code is another course's, by its control number"
+   },
+   {
+    "college": "San Bernardino Valley College",
+    "course_code": "SOC 110H",
+    "kind": "objective",
+    "outline": "SOCI 110H",
+    "why": "the outline's code is another course's, by its control number"
+   },
+   {
+    "college": "San Bernardino Valley College",
+    "course_code": "ANTHRO 102",
+    "kind": "objective",
+    "outline": "ANTH 102",
+    "why": "the outline's code is another course's, by its control number"
+   },
+   {
+    "college": "San Bernardino Valley College",
+    "course_code": "ART 107",
+    "kind": "objective",
+    "outline": "ARTH 107",
+    "why": "the outline's code is another course's, by its control number"
+   },
+   {
+    "college": "San Bernardino Valley College",
+    "course_code": "CD 108",
+    "kind": "objective",
+    "outline": "CDEV 108",
+    "why": "the outline's code is another course's, by its control number"
+   },
+   {
+    "college": "San Bernardino Valley College",
+    "course_code": "CD 113",
+    "kind": "objective",
+    "outline": "CDEV 113",
+    "why": "the outline's code is another course's, by its control number"
+   },
+   {
+    "college": "San Bernardino Valley College",
+    "course_code": "CD 126",
+    "kind": "objective",
+    "outline": "CDEV 126",
+    "why": "the outline's code is another course's, by its control number"
+   },
+   {
+    "college": "San Bernardino Valley College",
+    "course_code": "CD 185",
+    "kind": "objective",
+    "outline": "CDEV 185",
+    "why": "the outline's code is another course's, by its control number"
+   },
+   {
+    "college": "San Bernardino Valley College",
+    "course_code": "SOC 141",
+    "kind": "objective",
+    "outline": "SOCI 141",
+    "why": "the outline's code is another course's, by its control number"
+   }
+  ]
+ },
+ "reparsed_held": 0,
+ "reparsed_held_rows": [],
+ "older_read_held": 0,
+ "older_read_held_rows": [],
+ "beside_other_read": 0,
+ "beside_other_read_rows": [],
+ "posted": 1174,
+ "inserted": 1174,
+ "kept": 0,
+ "skipped": 0,
+ "skipped_rows": [],
+ "error": null,
+ "inserted_keys": [
+  {
+   "id": 239164,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ACCT 030"
+  },
+  {
+   "id": 239165,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ACCT 200"
+  },
+  {
+   "id": 239166,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ACR 024"
+  },
+  {
+   "id": 239167,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ACR 040"
+  },
+  {
+   "id": 239168,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ACR 060"
+  },
+  {
+   "id": 239169,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ACR 641"
+  },
+  {
+   "id": 239170,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ADJUS 102"
+  },
+  {
+   "id": 239171,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ADJUS 105"
+  },
+  {
+   "id": 239172,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ADJUS 108"
+  },
+  {
+   "id": 239173,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ADJUS 153"
+  },
+  {
+   "id": 239174,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ADJUS 156"
+  },
+  {
+   "id": 239175,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "AERO 022"
+  },
+  {
+   "id": 239176,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "AERO 025"
+  },
+  {
+   "id": 239177,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "AERO 034"
+  },
+  {
+   "id": 239178,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "AERO 046"
+  },
+  {
+   "id": 239179,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "AERO 051"
+  },
+  {
+   "id": 239180,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "AERO 052L"
+  },
+  {
+   "id": 239181,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "AERO 054"
+  },
+  {
+   "id": 239182,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "AERO 055L"
+  },
+  {
+   "id": 239183,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "AERO 621"
+  },
+  {
+   "id": 239184,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "AERO 625"
+  },
+  {
+   "id": 239185,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "AERO 646"
+  },
+  {
+   "id": 239186,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ANTH 102H"
+  },
+  {
+   "id": 239187,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ANTH 109"
+  },
+  {
+   "id": 239188,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ANTH 125"
+  },
+  {
+   "id": 239189,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ARCH 102"
+  },
+  {
+   "id": 239190,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ARCH 105"
+  },
+  {
+   "id": 239191,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ARCH 113"
+  },
+  {
+   "id": 239192,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ARCH 146"
+  },
+  {
+   "id": 239193,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ARCH 203"
+  },
+  {
+   "id": 239194,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ART 120"
+  },
+  {
+   "id": 239195,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ART 124B"
+  },
+  {
+   "id": 239196,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ART 145"
+  },
+  {
+   "id": 239197,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ART 175A"
+  },
+  {
+   "id": 239198,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ART 240A"
+  },
+  {
+   "id": 239199,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ART 240D"
+  },
+  {
+   "id": 239200,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ART 262"
+  },
+  {
+   "id": 239201,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "ART 262"
+  },
+  {
+   "id": 239202,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ART 270B"
+  },
+  {
+   "id": 239203,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ARTH 103"
+  },
+  {
+   "id": 239204,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ARTH 108"
+  },
+  {
+   "id": 239205,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "AUTO 011L"
+  },
+  {
+   "id": 239206,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "AUTO 052L"
+  },
+  {
+   "id": 239207,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "AUTO 062L"
+  },
+  {
+   "id": 239208,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "AUTO 075L"
+  },
+  {
+   "id": 239209,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "AUTO 090L"
+  },
+  {
+   "id": 239210,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "BIOL 155"
+  },
+  {
+   "id": 239211,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "BIOL 207"
+  },
+  {
+   "id": 239212,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "BIOL 260"
+  },
+  {
+   "id": 239213,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "BUSAD 100"
+  },
+  {
+   "id": 239214,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "BUSAD 106"
+  },
+  {
+   "id": 239215,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "BUSAD 112"
+  },
+  {
+   "id": 239216,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "BUSAD 151"
+  },
+  {
+   "id": 239217,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CDEV 075"
+  },
+  {
+   "id": 239218,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CDEV 109"
+  },
+  {
+   "id": 239219,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CDEV 114"
+  },
+  {
+   "id": 239220,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CDEV 127"
+  },
+  {
+   "id": 239221,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CDEV 134"
+  },
+  {
+   "id": 239222,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CDEV 138"
+  },
+  {
+   "id": 239223,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CDEV 186"
+  },
+  {
+   "id": 239224,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CDEV 244"
+  },
+  {
+   "id": 239225,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CDEV 271"
+  },
+  {
+   "id": 239226,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CHEM 104"
+  },
+  {
+   "id": 239227,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CHEM 151"
+  },
+  {
+   "id": 239228,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CHEM 213"
+  },
+  {
+   "id": 239229,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CIT 013"
+  },
+  {
+   "id": 239230,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CIT 045"
+  },
+  {
+   "id": 239231,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CIT 090"
+  },
+  {
+   "id": 239232,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CIT 103"
+  },
+  {
+   "id": 239233,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CIT 114"
+  },
+  {
+   "id": 239234,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CIT 215"
+  },
+  {
+   "id": 239235,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CIT 603"
+  },
+  {
+   "id": 239236,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CIT 606"
+  },
+  {
+   "id": 239237,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "COMM 140"
+  },
+  {
+   "id": 239238,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "COMM 176"
+  },
+  {
+   "id": 239239,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CS 120"
+  },
+  {
+   "id": 239240,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CS 188"
+  },
+  {
+   "id": 239241,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "CS 188"
+  },
+  {
+   "id": 239242,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CS 265"
+  },
+  {
+   "id": 239243,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CULART 050"
+  },
+  {
+   "id": 239244,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CULART 205"
+  },
+  {
+   "id": 239245,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "DANCE 100"
+  },
+  {
+   "id": 239246,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "DANCE 102A"
+  },
+  {
+   "id": 239247,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "DANCE 103B"
+  },
+  {
+   "id": 239248,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "DANCE 106A"
+  },
+  {
+   "id": 239249,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "EDUC 200"
+  },
+  {
+   "id": 239250,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ELEC 101"
+  },
+  {
+   "id": 239251,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ELEC 217C"
+  },
+  {
+   "id": 239252,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ELECTR 110"
+  },
+  {
+   "id": 239253,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ELECTR 116"
+  },
+  {
+   "id": 239254,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ELECTR 235"
+  },
+  {
+   "id": 239255,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ELECTR 257C"
+  },
+  {
+   "id": 239256,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ELECTR 270"
+  },
+  {
+   "id": 239257,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ELECTR 621"
+  },
+  {
+   "id": 239258,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ENGL 122"
+  },
+  {
+   "id": 239259,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ENGL 140"
+  },
+  {
+   "id": 239260,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ENGL 161"
+  },
+  {
+   "id": 239261,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ENGL 175"
+  },
+  {
+   "id": 239262,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ENGL 261"
+  },
+  {
+   "id": 239263,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ENGL 271"
+  },
+  {
+   "id": 239264,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ENVSCI 100"
+  },
+  {
+   "id": 239265,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ESL 604"
+  },
+  {
+   "id": 239266,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ETHS 104"
+  },
+  {
+   "id": 239267,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ETHS 107"
+  },
+  {
+   "id": 239268,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ETHS 141"
+  },
+  {
+   "id": 239269,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ETHS 165"
+  },
+  {
+   "id": 239270,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "FRENCH 102"
+  },
+  {
+   "id": 239271,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "FTVM 102"
+  },
+  {
+   "id": 239272,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "FTVM 111"
+  },
+  {
+   "id": 239273,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "FTVM 120"
+  },
+  {
+   "id": 239274,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "FTVM 130"
+  },
+  {
+   "id": 239275,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "FTVM 133"
+  },
+  {
+   "id": 239276,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "FTVM 213"
+  },
+  {
+   "id": 239277,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "FTVM 233"
+  },
+  {
+   "id": 239278,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "GEOG 100"
+  },
+  {
+   "id": 239279,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "GEOG 110"
+  },
+  {
+   "id": 239280,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "GEOG 114"
+  },
+  {
+   "id": 239281,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "GEOG 130"
+  },
+  {
+   "id": 239282,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "GEOL 112"
+  },
+  {
+   "id": 239283,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "GEOL 141"
+  },
+  {
+   "id": 239284,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "GIS 098"
+  },
+  {
+   "id": 239285,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "GIS 133"
+  },
+  {
+   "id": 239286,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "GIS 137"
+  },
+  {
+   "id": 239287,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "HEALTH 100"
+  },
+  {
+   "id": 239288,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "HEALTH 104"
+  },
+  {
+   "id": 239289,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "HIST 137"
+  },
+  {
+   "id": 239290,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "HIST 140"
+  },
+  {
+   "id": 239291,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "HIST 145"
+  },
+  {
+   "id": 239292,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "HIST 170"
+  },
+  {
+   "id": 239293,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "HIST 185"
+  },
+  {
+   "id": 239294,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "HMDT 023"
+  },
+  {
+   "id": 239295,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "HMDT 028"
+  },
+  {
+   "id": 239296,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "HMDT 040"
+  },
+  {
+   "id": 239297,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "HMDT 064"
+  },
+  {
+   "id": 239298,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "HMDT 624"
+  },
+  {
+   "id": 239299,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "HMDT 664"
+  },
+  {
+   "id": 239300,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "HUMSV 131"
+  },
+  {
+   "id": 239301,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "HUMSV 135"
+  },
+  {
+   "id": 239302,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "HUMSV 140"
+  },
+  {
+   "id": 239303,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "HUMSV 170"
+  },
+  {
+   "id": 239304,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "HUMSV 179"
+  },
+  {
+   "id": 239305,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "HUMSV 198C"
+  },
+  {
+   "id": 239306,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "HUMSV 231"
+  },
+  {
+   "id": 239307,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "INSPEC 011"
+  },
+  {
+   "id": 239308,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "INSPEC 014"
+  },
+  {
+   "id": 239309,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "INSPEC 017"
+  },
+  {
+   "id": 239310,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "INSPEC 027"
+  },
+  {
+   "id": 239311,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "INSPEC 030"
+  },
+  {
+   "id": 239312,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "INSPEC 613"
+  },
+  {
+   "id": 239313,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "INSPEC 616"
+  },
+  {
+   "id": 239314,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "INSPEC 626"
+  },
+  {
+   "id": 239315,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "INSPEC 629"
+  },
+  {
+   "id": 239316,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "KIN 081"
+  },
+  {
+   "id": 239317,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "KIN 104"
+  },
+  {
+   "id": 239318,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "KIN 202"
+  },
+  {
+   "id": 239319,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "KIN 232"
+  },
+  {
+   "id": 239320,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "KINF 100B"
+  },
+  {
+   "id": 239321,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "KINF 101B"
+  },
+  {
+   "id": 239322,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "KINF 102B"
+  },
+  {
+   "id": 239323,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "KINF 105B"
+  },
+  {
+   "id": 239324,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "KINF 108B"
+  },
+  {
+   "id": 239325,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "KINF 112B"
+  },
+  {
+   "id": 239326,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "KINF 115B"
+  },
+  {
+   "id": 239327,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "KINF 127B"
+  },
+  {
+   "id": 239328,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "KINF 132B"
+  },
+  {
+   "id": 239329,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "KINF 138B"
+  },
+  {
+   "id": 239330,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "KINF 142B"
+  },
+  {
+   "id": 239331,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "KINF 154B"
+  },
+  {
+   "id": 239332,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "KINF 168B"
+  },
+  {
+   "id": 239333,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "KINF 184B"
+  },
+  {
+   "id": 239334,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "KINF 190B"
+  },
+  {
+   "id": 239335,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "KINS 100B"
+  },
+  {
+   "id": 239336,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "KINS 103B"
+  },
+  {
+   "id": 239337,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "KINS 104B"
+  },
+  {
+   "id": 239338,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "KINS 107B"
+  },
+  {
+   "id": 239339,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "KINS 108B"
+  },
+  {
+   "id": 239340,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "KINS 110B"
+  },
+  {
+   "id": 239341,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "KINS 112B"
+  },
+  {
+   "id": 239342,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "KINS 116B"
+  },
+  {
+   "id": 239343,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "KINS 120B"
+  },
+  {
+   "id": 239344,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "KINS 124B"
+  },
+  {
+   "id": 239345,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "KINS 150B"
+  },
+  {
+   "id": 239346,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "LIB 063"
+  },
+  {
+   "id": 239347,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "LIB 066"
+  },
+  {
+   "id": 239348,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "LIB 071"
+  },
+  {
+   "id": 239349,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "LIB 098"
+  },
+  {
+   "id": 239350,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "MACH 022"
+  },
+  {
+   "id": 239351,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "MACH 075"
+  },
+  {
+   "id": 239352,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "MATH 102"
+  },
+  {
+   "id": 239353,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "MATH 141"
+  },
+  {
+   "id": 239354,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "MATH 252"
+  },
+  {
+   "id": 239355,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "MUS 100"
+  },
+  {
+   "id": 239356,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "MUS 101L"
+  },
+  {
+   "id": 239357,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "MUS 104"
+  },
+  {
+   "id": 239358,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "MUS 107"
+  },
+  {
+   "id": 239359,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "MUS 117B"
+  },
+  {
+   "id": 239360,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "MUS 121"
+  },
+  {
+   "id": 239361,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "MUS 122H"
+  },
+  {
+   "id": 239362,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "MUS 130"
+  },
+  {
+   "id": 239363,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "MUS 134"
+  },
+  {
+   "id": 239364,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "MUS 201L"
+  },
+  {
+   "id": 239365,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "MUS 210"
+  },
+  {
+   "id": 239366,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "NURS 151"
+  },
+  {
+   "id": 239367,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "NURS 250"
+  },
+  {
+   "id": 239368,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "NURS 261"
+  },
+  {
+   "id": 239369,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "OSHA 035"
+  },
+  {
+   "id": 239370,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "PHIL 102"
+  },
+  {
+   "id": 239371,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "PHIL 109"
+  },
+  {
+   "id": 239372,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "PHT 071"
+  },
+  {
+   "id": 239373,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "PHYSIC 151"
+  },
+  {
+   "id": 239374,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "PHYSIC 203"
+  },
+  {
+   "id": 239375,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "POLICE 001"
+  },
+  {
+   "id": 239376,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "POLICE 101"
+  },
+  {
+   "id": 239377,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "PSYC 102"
+  },
+  {
+   "id": 239378,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "PSYC 111"
+  },
+  {
+   "id": 239379,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "PSYC 119"
+  },
+  {
+   "id": 239380,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "READ 104"
+  },
+  {
+   "id": 239381,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "REALST 068"
+  },
+  {
+   "id": 239382,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "REALST 076"
+  },
+  {
+   "id": 239383,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "REALST 100"
+  },
+  {
+   "id": 239384,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "RELIG 101"
+  },
+  {
+   "id": 239385,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "RELIG 150"
+  },
+  {
+   "id": 239386,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "RELIG 180"
+  },
+  {
+   "id": 239387,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "SOCI 110"
+  },
+  {
+   "id": 239388,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "SOCI 130"
+  },
+  {
+   "id": 239389,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "SOCI 141H"
+  },
+  {
+   "id": 239390,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "SOCI 601"
+  },
+  {
+   "id": 239391,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "SOCI 601"
+  },
+  {
+   "id": 239392,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "SPAN 102"
+  },
+  {
+   "id": 239393,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "SPAN 103H"
+  },
+  {
+   "id": 239394,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "SPAN 158"
+  },
+  {
+   "id": 239395,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "THART 100"
+  },
+  {
+   "id": 239396,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "VOCED 600"
+  },
+  {
+   "id": 239397,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "VOCED 603"
+  },
+  {
+   "id": 239398,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "WELD 012"
+  },
+  {
+   "id": 239399,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "WELD 017"
+  },
+  {
+   "id": 239400,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "WELD 045"
+  },
+  {
+   "id": 239401,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "WELD 048"
+  },
+  {
+   "id": 239402,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "WELD 066"
+  },
+  {
+   "id": 239403,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "WELD 081"
+  },
+  {
+   "id": 239404,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "WELD 091"
+  },
+  {
+   "id": 239405,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "WELD 646"
+  },
+  {
+   "id": 239406,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "WELD 680"
+  },
+  {
+   "id": 239407,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "WELD 691"
+  },
+  {
+   "id": 239408,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "WRM 302"
+  },
+  {
+   "id": 239409,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "WRM 302"
+  },
+  {
+   "id": 239410,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "WRM 320"
+  },
+  {
+   "id": 239411,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "WRM 320"
+  },
+  {
+   "id": 239412,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "WRM 335"
+  },
+  {
+   "id": 239413,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "WRM 335"
+  },
+  {
+   "id": 239414,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "WRM 402"
+  },
+  {
+   "id": 239415,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "WRM 402"
+  },
+  {
+   "id": 239416,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "WRM 440"
+  },
+  {
+   "id": 239417,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "WRM 440"
+  },
+  {
+   "id": 239418,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "WRM 498"
+  },
+  {
+   "id": 239419,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "WRM 498"
+  },
+  {
+   "id": 239420,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "WST 601"
+  },
+  {
+   "id": 239421,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "WST 629"
+  },
+  {
+   "id": 239422,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "WST 653"
+  },
+  {
+   "id": 239423,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "WST 681"
+  },
+  {
+   "id": 239424,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "GEOL 270"
+  },
+  {
+   "id": 239425,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "GEOL 270"
+  },
+  {
+   "id": 239426,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "MACH 074"
+  },
+  {
+   "id": 239427,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "MACH 074"
+  },
+  {
+   "id": 239428,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ART 149"
+  },
+  {
+   "id": 239429,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ASL 109"
+  },
+  {
+   "id": 239430,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ASL 112"
+  },
+  {
+   "id": 239431,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "AUTO 075"
+  },
+  {
+   "id": 239432,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "AUTO 090"
+  },
+  {
+   "id": 239433,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "BUSAD 601"
+  },
+  {
+   "id": 239434,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "BUSAD 604"
+  },
+  {
+   "id": 239435,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "BUSAD 613"
+  },
+  {
+   "id": 239436,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CHIN 101"
+  },
+  {
+   "id": 239437,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CIT 127"
+  },
+  {
+   "id": 239438,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CIT 144"
+  },
+  {
+   "id": 239439,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CIT 232"
+  },
+  {
+   "id": 239440,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CIT 091"
+  },
+  {
+   "id": 239441,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CS 100"
+  },
+  {
+   "id": 239442,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CS 170"
+  },
+  {
+   "id": 239443,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CS 074"
+  },
+  {
+   "id": 239444,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CULART 250"
+  },
+  {
+   "id": 239445,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "FN 060"
+  },
+  {
+   "id": 239446,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "GEOL 260"
+  },
+  {
+   "id": 239447,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "GEOL 260"
+  },
+  {
+   "id": 239448,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "HOSP 100"
+  },
+  {
+   "id": 239449,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "HOSP 140"
+  },
+  {
+   "id": 239450,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "MATH 601"
+  },
+  {
+   "id": 239451,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "PHT 064"
+  },
+  {
+   "id": 239452,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "READ 102"
+  },
+  {
+   "id": 239453,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "THART 120"
+  },
+  {
+   "id": 239454,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "THART 132"
+  },
+  {
+   "id": 239455,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "THART 147"
+  },
+  {
+   "id": 239456,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ACCT 047"
+  },
+  {
+   "id": 239457,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ACCT 201"
+  },
+  {
+   "id": 239458,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ACR 026"
+  },
+  {
+   "id": 239459,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ACR 041"
+  },
+  {
+   "id": 239460,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ACR 620"
+  },
+  {
+   "id": 239461,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ACR 650"
+  },
+  {
+   "id": 239462,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ADJUS 103"
+  },
+  {
+   "id": 239463,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ADJUS 106"
+  },
+  {
+   "id": 239464,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ADJUS 151"
+  },
+  {
+   "id": 239465,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ADJUS 154"
+  },
+  {
+   "id": 239466,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "AERO 015"
+  },
+  {
+   "id": 239467,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "AERO 022L"
+  },
+  {
+   "id": 239468,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "AERO 026"
+  },
+  {
+   "id": 239469,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "AERO 040"
+  },
+  {
+   "id": 239470,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "AERO 050"
+  },
+  {
+   "id": 239471,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "AERO 051L"
+  },
+  {
+   "id": 239472,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "AERO 053"
+  },
+  {
+   "id": 239473,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "AERO 054L"
+  },
+  {
+   "id": 239474,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "AERO 070"
+  },
+  {
+   "id": 239475,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "AERO 622"
+  },
+  {
+   "id": 239476,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "AERO 626"
+  },
+  {
+   "id": 239477,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ANTH 100"
+  },
+  {
+   "id": 239478,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ANTH 103"
+  },
+  {
+   "id": 239479,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ANTH 111"
+  },
+  {
+   "id": 239480,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ARAB 101"
+  },
+  {
+   "id": 239481,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ARCH 103"
+  },
+  {
+   "id": 239482,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ARCH 106"
+  },
+  {
+   "id": 239483,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ARCH 145"
+  },
+  {
+   "id": 239484,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ARCH 146H"
+  },
+  {
+   "id": 239485,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ARCH 212"
+  },
+  {
+   "id": 239486,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ART 121"
+  },
+  {
+   "id": 239487,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ART 126A"
+  },
+  {
+   "id": 239488,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ART 148"
+  },
+  {
+   "id": 239489,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ART 185"
+  },
+  {
+   "id": 239490,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ART 240B"
+  },
+  {
+   "id": 239491,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ART 260"
+  },
+  {
+   "id": 239492,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "ART 260"
+  },
+  {
+   "id": 239493,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ART 264"
+  },
+  {
+   "id": 239494,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "ART 264"
+  },
+  {
+   "id": 239495,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ART 270C"
+  },
+  {
+   "id": 239496,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ARTH 105"
+  },
+  {
+   "id": 239497,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ASL 120"
+  },
+  {
+   "id": 239498,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "AUTO 050"
+  },
+  {
+   "id": 239499,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "AUTO 056"
+  },
+  {
+   "id": 239500,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "AUTO 064"
+  },
+  {
+   "id": 239501,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "AUTO 077L"
+  },
+  {
+   "id": 239502,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "BIOL 104"
+  },
+  {
+   "id": 239503,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "BIOL 205"
+  },
+  {
+   "id": 239504,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "BIOL 250"
+  },
+  {
+   "id": 239505,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "BIOL 261"
+  },
+  {
+   "id": 239506,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "BUSAD 103"
+  },
+  {
+   "id": 239507,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "BUSAD 108"
+  },
+  {
+   "id": 239508,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "BUSAD 120"
+  },
+  {
+   "id": 239509,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "BUSAD 210"
+  },
+  {
+   "id": 239510,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CDEV 100"
+  },
+  {
+   "id": 239511,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CDEV 111"
+  },
+  {
+   "id": 239512,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CDEV 115"
+  },
+  {
+   "id": 239513,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CDEV 130"
+  },
+  {
+   "id": 239514,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CDEV 136"
+  },
+  {
+   "id": 239515,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CDEV 160"
+  },
+  {
+   "id": 239516,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CDEV 205"
+  },
+  {
+   "id": 239517,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CDEV 245"
+  },
+  {
+   "id": 239518,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CDEV 272"
+  },
+  {
+   "id": 239519,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CHEM 105"
+  },
+  {
+   "id": 239520,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CHEM 205"
+  },
+  {
+   "id": 239521,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CHIN 102"
+  },
+  {
+   "id": 239522,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CIT 021"
+  },
+  {
+   "id": 239523,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CIT 048"
+  },
+  {
+   "id": 239524,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CIT 093"
+  },
+  {
+   "id": 239525,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CIT 104"
+  },
+  {
+   "id": 239526,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CIT 116"
+  },
+  {
+   "id": 239527,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CIT 601"
+  },
+  {
+   "id": 239528,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CIT 604"
+  },
+  {
+   "id": 239529,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "COMM 125"
+  },
+  {
+   "id": 239530,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "COMM 140H"
+  },
+  {
+   "id": 239531,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "COMM 140H"
+  },
+  {
+   "id": 239532,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CS 077"
+  },
+  {
+   "id": 239533,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CS 150"
+  },
+  {
+   "id": 239534,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CS 189"
+  },
+  {
+   "id": 239535,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "CS 189"
+  },
+  {
+   "id": 239536,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CS 265H"
+  },
+  {
+   "id": 239537,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "CS 265H"
+  },
+  {
+   "id": 239538,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CULART 080"
+  },
+  {
+   "id": 239539,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CULART 225"
+  },
+  {
+   "id": 239540,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "DANCE 101A"
+  },
+  {
+   "id": 239541,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "DANCE 102B"
+  },
+  {
+   "id": 239542,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "DANCE 105A"
+  },
+  {
+   "id": 239543,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "DANCE 106B"
+  },
+  {
+   "id": 239544,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ELEC 021"
+  },
+  {
+   "id": 239545,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ELEC 215C"
+  },
+  {
+   "id": 239546,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ELEC 218C"
+  },
+  {
+   "id": 239547,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ELECTR 111"
+  },
+  {
+   "id": 239548,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ELECTR 155"
+  },
+  {
+   "id": 239549,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ELECTR 250C"
+  },
+  {
+   "id": 239550,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ELECTR 265"
+  },
+  {
+   "id": 239551,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ELECTR 280C"
+  },
+  {
+   "id": 239552,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ELECTR 622"
+  },
+  {
+   "id": 239553,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ENGL 123"
+  },
+  {
+   "id": 239554,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ENGL 141"
+  },
+  {
+   "id": 239555,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ENGL 163"
+  },
+  {
+   "id": 239556,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ENGL 232"
+  },
+  {
+   "id": 239557,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ENGL 270"
+  },
+  {
+   "id": 239558,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ENGL 271H"
+  },
+  {
+   "id": 239559,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ESL 602"
+  },
+  {
+   "id": 239560,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ETHS 100"
+  },
+  {
+   "id": 239561,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ETHS 105"
+  },
+  {
+   "id": 239562,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ETHS 107H"
+  },
+  {
+   "id": 239563,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ETHS 141H"
+  },
+  {
+   "id": 239564,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "FN 162"
+  },
+  {
+   "id": 239565,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "FTVM 098"
+  },
+  {
+   "id": 239566,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "FTVM 103"
+  },
+  {
+   "id": 239567,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "FTVM 112"
+  },
+  {
+   "id": 239568,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "FTVM 121"
+  },
+  {
+   "id": 239569,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "FTVM 131"
+  },
+  {
+   "id": 239570,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "FTVM 134"
+  },
+  {
+   "id": 239571,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "FTVM 215"
+  },
+  {
+   "id": 239572,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "FTVM 234"
+  },
+  {
+   "id": 239573,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "GEOG 102"
+  },
+  {
+   "id": 239574,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "GEOG 111"
+  },
+  {
+   "id": 239575,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "GEOG 118"
+  },
+  {
+   "id": 239576,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "GEOL 101"
+  },
+  {
+   "id": 239577,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "GEOL 122"
+  },
+  {
+   "id": 239578,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "GEOL 250"
+  },
+  {
+   "id": 239579,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "GIS 100"
+  },
+  {
+   "id": 239580,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "GIS 134"
+  },
+  {
+   "id": 239581,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "GIS 222"
+  },
+  {
+   "id": 239582,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "HEALTH 101"
+  },
+  {
+   "id": 239583,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "HIST 107"
+  },
+  {
+   "id": 239584,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "HIST 138"
+  },
+  {
+   "id": 239585,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "HIST 140H"
+  },
+  {
+   "id": 239586,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "HIST 145H"
+  },
+  {
+   "id": 239587,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "HIST 171"
+  },
+  {
+   "id": 239588,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "HMDT 021"
+  },
+  {
+   "id": 239589,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "HMDT 024"
+  },
+  {
+   "id": 239590,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "HMDT 034"
+  },
+  {
+   "id": 239591,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "HMDT 041"
+  },
+  {
+   "id": 239592,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "HMDT 098"
+  },
+  {
+   "id": 239593,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "HMDT 628"
+  },
+  {
+   "id": 239594,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "HOSP 160"
+  },
+  {
+   "id": 239595,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "HUMSV 132"
+  },
+  {
+   "id": 239596,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "HUMSV 136"
+  },
+  {
+   "id": 239597,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "HUMSV 147"
+  },
+  {
+   "id": 239598,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "HUMSV 172"
+  },
+  {
+   "id": 239599,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "HUMSV 195A"
+  },
+  {
+   "id": 239600,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "HUMSV 198D"
+  },
+  {
+   "id": 239601,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "HUMSV 232"
+  },
+  {
+   "id": 239602,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "INSPEC 012"
+  },
+  {
+   "id": 239603,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "INSPEC 015"
+  },
+  {
+   "id": 239604,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "INSPEC 018"
+  },
+  {
+   "id": 239605,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "INSPEC 028"
+  },
+  {
+   "id": 239606,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "INSPEC 611"
+  },
+  {
+   "id": 239607,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "INSPEC 614"
+  },
+  {
+   "id": 239608,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "INSPEC 617"
+  },
+  {
+   "id": 239609,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "INSPEC 627"
+  },
+  {
+   "id": 239610,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "INSPEC 630"
+  },
+  {
+   "id": 239611,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "KIN 098"
+  },
+  {
+   "id": 239612,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "KIN 106"
+  },
+  {
+   "id": 239613,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "KIN 203"
+  },
+  {
+   "id": 239614,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "KIN 236"
+  },
+  {
+   "id": 239615,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "KINF 100C"
+  },
+  {
+   "id": 239616,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "KINF 101C"
+  },
+  {
+   "id": 239617,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "KINF 102C"
+  },
+  {
+   "id": 239618,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "KINF 105C"
+  },
+  {
+   "id": 239619,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "KINF 108C"
+  },
+  {
+   "id": 239620,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "KINF 112C"
+  },
+  {
+   "id": 239621,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "KINF 115C"
+  },
+  {
+   "id": 239622,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "KINF 127C"
+  },
+  {
+   "id": 239623,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "KINF 132C"
+  },
+  {
+   "id": 239624,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "KINF 138C"
+  },
+  {
+   "id": 239625,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "KINF 142C"
+  },
+  {
+   "id": 239626,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "KINF 154C"
+  },
+  {
+   "id": 239627,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "KINF 168C"
+  },
+  {
+   "id": 239628,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "KINF 184C"
+  },
+  {
+   "id": 239629,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "KINF 190C"
+  },
+  {
+   "id": 239630,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "KINS 100C"
+  },
+  {
+   "id": 239631,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "KINS 103C"
+  },
+  {
+   "id": 239632,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "KINS 104C"
+  },
+  {
+   "id": 239633,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "KINS 107C"
+  },
+  {
+   "id": 239634,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "KINS 108C"
+  },
+  {
+   "id": 239635,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "KINS 110C"
+  },
+  {
+   "id": 239636,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "KINS 112C"
+  },
+  {
+   "id": 239637,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "KINS 116C"
+  },
+  {
+   "id": 239638,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "KINS 120C"
+  },
+  {
+   "id": 239639,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "KINS 124C"
+  },
+  {
+   "id": 239640,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "KINS 150C"
+  },
+  {
+   "id": 239641,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "LIB 064"
+  },
+  {
+   "id": 239642,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "LIB 067"
+  },
+  {
+   "id": 239643,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "LIB 072"
+  },
+  {
+   "id": 239644,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "LIB 110"
+  },
+  {
+   "id": 239645,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "MACH 070"
+  },
+  {
+   "id": 239646,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "MACH 090"
+  },
+  {
+   "id": 239647,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "MATH 103"
+  },
+  {
+   "id": 239648,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "MATH 151"
+  },
+  {
+   "id": 239649,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "MATH 265"
+  },
+  {
+   "id": 239650,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "MUS 100H"
+  },
+  {
+   "id": 239651,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "MUS 102"
+  },
+  {
+   "id": 239652,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "MUS 105"
+  },
+  {
+   "id": 239653,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "MUS 108"
+  },
+  {
+   "id": 239654,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "MUS 117C"
+  },
+  {
+   "id": 239655,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "MUS 121H"
+  },
+  {
+   "id": 239656,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "MUS 123"
+  },
+  {
+   "id": 239657,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "MUS 131"
+  },
+  {
+   "id": 239658,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "MUS 135"
+  },
+  {
+   "id": 239659,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "MUS 202"
+  },
+  {
+   "id": 239660,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "NURS 140"
+  },
+  {
+   "id": 239661,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "NURS 160"
+  },
+  {
+   "id": 239662,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "NURS 251"
+  },
+  {
+   "id": 239663,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "OCEAN 101"
+  },
+  {
+   "id": 239664,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "PHIL 101"
+  },
+  {
+   "id": 239665,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "PHIL 103"
+  },
+  {
+   "id": 239666,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "PHIL 180"
+  },
+  {
+   "id": 239667,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "PHT 072"
+  },
+  {
+   "id": 239668,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "PHYSIC 152"
+  },
+  {
+   "id": 239669,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "PHYSIC 204"
+  },
+  {
+   "id": 239670,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "POLICE 002"
+  },
+  {
+   "id": 239671,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "POLICE 102"
+  },
+  {
+   "id": 239672,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "PSYC 105"
+  },
+  {
+   "id": 239673,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "PSYC 112"
+  },
+  {
+   "id": 239674,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "PSYC 141"
+  },
+  {
+   "id": 239675,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "REALST 062"
+  },
+  {
+   "id": 239676,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "REALST 070"
+  },
+  {
+   "id": 239677,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "REALST 078"
+  },
+  {
+   "id": 239678,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "RELIG 100"
+  },
+  {
+   "id": 239679,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "RELIG 115"
+  },
+  {
+   "id": 239680,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "RELIG 175"
+  },
+  {
+   "id": 239681,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "SDEV 103"
+  },
+  {
+   "id": 239682,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "SOCI 110H"
+  },
+  {
+   "id": 239683,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "SOCI 135"
+  },
+  {
+   "id": 239684,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "SOCI 145"
+  },
+  {
+   "id": 239685,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "SOCI 602"
+  },
+  {
+   "id": 239686,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "SOCI 602"
+  },
+  {
+   "id": 239687,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "SPAN 102H"
+  },
+  {
+   "id": 239688,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "SPAN 104"
+  },
+  {
+   "id": 239689,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "STAT 300"
+  },
+  {
+   "id": 239690,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "STAT 300"
+  },
+  {
+   "id": 239691,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "THART 110"
+  },
+  {
+   "id": 239692,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "VOCED 601"
+  },
+  {
+   "id": 239693,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "VOCED 631"
+  },
+  {
+   "id": 239694,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "WELD 015"
+  },
+  {
+   "id": 239695,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "WELD 027"
+  },
+  {
+   "id": 239696,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "WELD 046"
+  },
+  {
+   "id": 239697,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "WELD 060"
+  },
+  {
+   "id": 239698,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "WELD 067"
+  },
+  {
+   "id": 239699,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "WELD 082"
+  },
+  {
+   "id": 239700,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "WELD 092"
+  },
+  {
+   "id": 239701,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "WELD 660"
+  },
+  {
+   "id": 239702,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "WELD 681"
+  },
+  {
+   "id": 239703,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "WKEXP 099"
+  },
+  {
+   "id": 239704,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "WRM 310"
+  },
+  {
+   "id": 239705,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "WRM 310"
+  },
+  {
+   "id": 239706,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "WRM 325"
+  },
+  {
+   "id": 239707,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "WRM 325"
+  },
+  {
+   "id": 239708,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "WRM 340"
+  },
+  {
+   "id": 239709,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "WRM 340"
+  },
+  {
+   "id": 239710,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "WRM 420"
+  },
+  {
+   "id": 239711,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "WRM 420"
+  },
+  {
+   "id": 239712,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "WRM 460"
+  },
+  {
+   "id": 239713,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "WRM 460"
+  },
+  {
+   "id": 239714,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "WRM 499A"
+  },
+  {
+   "id": 239715,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "WRM 499A"
+  },
+  {
+   "id": 239716,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "WST 611"
+  },
+  {
+   "id": 239717,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "WST 631"
+  },
+  {
+   "id": 239718,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "WST 661"
+  },
+  {
+   "id": 239719,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "WST 691"
+  },
+  {
+   "id": 239720,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "MACH 072"
+  },
+  {
+   "id": 239721,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "MACH 072"
+  },
+  {
+   "id": 239722,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "MACH 098"
+  },
+  {
+   "id": 239723,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "MACH 098"
+  },
+  {
+   "id": 239724,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ART 186"
+  },
+  {
+   "id": 239725,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ASL 110"
+  },
+  {
+   "id": 239726,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "AUTO 011"
+  },
+  {
+   "id": 239727,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "AUTO 077"
+  },
+  {
+   "id": 239728,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "BUSAD 050"
+  },
+  {
+   "id": 239729,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "BUSAD 602"
+  },
+  {
+   "id": 239730,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "BUSAD 611"
+  },
+  {
+   "id": 239731,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "BUSAD 614"
+  },
+  {
+   "id": 239732,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CIT 101"
+  },
+  {
+   "id": 239733,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CIT 128"
+  },
+  {
+   "id": 239734,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CIT 155"
+  },
+  {
+   "id": 239735,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CIT 088"
+  },
+  {
+   "id": 239736,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CIT 092"
+  },
+  {
+   "id": 239737,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CS 110"
+  },
+  {
+   "id": 239738,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CS 190"
+  },
+  {
+   "id": 239739,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CS 075"
+  },
+  {
+   "id": 239740,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ECON 100"
+  },
+  {
+   "id": 239741,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "FN 064"
+  },
+  {
+   "id": 239742,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "GLST 101"
+  },
+  {
+   "id": 239743,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "HOSP 120"
+  },
+  {
+   "id": 239744,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "HUMSV 133"
+  },
+  {
+   "id": 239745,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "OCEAN 111"
+  },
+  {
+   "id": 239746,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "PHT 070"
+  },
+  {
+   "id": 239747,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "SPAN 101"
+  },
+  {
+   "id": 239748,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "THART 121"
+  },
+  {
+   "id": 239749,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "THART 136"
+  },
+  {
+   "id": 239750,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "THART 165"
+  },
+  {
+   "id": 239751,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ACCT 090"
+  },
+  {
+   "id": 239752,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ACR 022"
+  },
+  {
+   "id": 239753,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ACR 030"
+  },
+  {
+   "id": 239754,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ACR 050"
+  },
+  {
+   "id": 239755,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ACR 640"
+  },
+  {
+   "id": 239756,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ACR 660"
+  },
+  {
+   "id": 239757,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ADJUS 104"
+  },
+  {
+   "id": 239758,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ADJUS 107"
+  },
+  {
+   "id": 239759,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ADJUS 152"
+  },
+  {
+   "id": 239760,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ADJUS 155"
+  },
+  {
+   "id": 239761,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "AERO 021"
+  },
+  {
+   "id": 239762,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "AERO 024"
+  },
+  {
+   "id": 239763,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "AERO 027"
+  },
+  {
+   "id": 239764,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "AERO 041L"
+  },
+  {
+   "id": 239765,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "AERO 050L"
+  },
+  {
+   "id": 239766,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "AERO 052"
+  },
+  {
+   "id": 239767,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "AERO 053L"
+  },
+  {
+   "id": 239768,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "AERO 055"
+  },
+  {
+   "id": 239769,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "AERO 071"
+  },
+  {
+   "id": 239770,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "AERO 624"
+  },
+  {
+   "id": 239771,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "AERO 640"
+  },
+  {
+   "id": 239772,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ANTH 102"
+  },
+  {
+   "id": 239773,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ANTH 108"
+  },
+  {
+   "id": 239774,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ANTH 111H"
+  },
+  {
+   "id": 239775,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ARAB 102"
+  },
+  {
+   "id": 239776,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ARCH 104"
+  },
+  {
+   "id": 239777,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ARCH 112"
+  },
+  {
+   "id": 239778,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ARCH 145H"
+  },
+  {
+   "id": 239779,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ARCH 202"
+  },
+  {
+   "id": 239780,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ARCH 213"
+  },
+  {
+   "id": 239781,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ART 124A"
+  },
+  {
+   "id": 239782,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ART 132A"
+  },
+  {
+   "id": 239783,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ART 161"
+  },
+  {
+   "id": 239784,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ART 212A"
+  },
+  {
+   "id": 239785,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ART 240C"
+  },
+  {
+   "id": 239786,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ART 261"
+  },
+  {
+   "id": 239787,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "ART 261"
+  },
+  {
+   "id": 239788,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ART 270A"
+  },
+  {
+   "id": 239789,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ART 270D"
+  },
+  {
+   "id": 239790,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ARTH 107"
+  },
+  {
+   "id": 239791,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "AUTO 010"
+  },
+  {
+   "id": 239792,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "AUTO 050L"
+  },
+  {
+   "id": 239793,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "AUTO 062"
+  },
+  {
+   "id": 239794,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "AUTO 065"
+  },
+  {
+   "id": 239795,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "AUTO 084L"
+  },
+  {
+   "id": 239796,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "BIOL 141"
+  },
+  {
+   "id": 239797,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "BIOL 206"
+  },
+  {
+   "id": 239798,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "BIOL 251"
+  },
+  {
+   "id": 239799,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "BIOL 270"
+  },
+  {
+   "id": 239800,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "BUSAD 105"
+  },
+  {
+   "id": 239801,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "BUSAD 110"
+  },
+  {
+   "id": 239802,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "BUSAD 127"
+  },
+  {
+   "id": 239803,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CDEV 061"
+  },
+  {
+   "id": 239804,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CDEV 108"
+  },
+  {
+   "id": 239805,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CDEV 113"
+  },
+  {
+   "id": 239806,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CDEV 126"
+  },
+  {
+   "id": 239807,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CDEV 133"
+  },
+  {
+   "id": 239808,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CDEV 137"
+  },
+  {
+   "id": 239809,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CDEV 185"
+  },
+  {
+   "id": 239810,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CDEV 215"
+  },
+  {
+   "id": 239811,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CDEV 270"
+  },
+  {
+   "id": 239812,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CHEM 101"
+  },
+  {
+   "id": 239813,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CHEM 150"
+  },
+  {
+   "id": 239814,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CHEM 212"
+  },
+  {
+   "id": 239815,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CIT 010"
+  },
+  {
+   "id": 239816,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CIT 031"
+  },
+  {
+   "id": 239817,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CIT 051"
+  },
+  {
+   "id": 239818,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CIT 100"
+  },
+  {
+   "id": 239819,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CIT 110"
+  },
+  {
+   "id": 239820,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CIT 118"
+  },
+  {
+   "id": 239821,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CIT 602"
+  },
+  {
+   "id": 239822,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CIT 605"
+  },
+  {
+   "id": 239823,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "COMM 135"
+  },
+  {
+   "id": 239824,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "COMM 174"
+  },
+  {
+   "id": 239825,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CS 102"
+  },
+  {
+   "id": 239826,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CS 160"
+  },
+  {
+   "id": 239827,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "CS 160"
+  },
+  {
+   "id": 239828,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CS 215"
+  },
+  {
+   "id": 239829,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CULART 044"
+  },
+  {
+   "id": 239830,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CULART 161"
+  },
+  {
+   "id": 239831,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CULART 240"
+  },
+  {
+   "id": 239832,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "DANCE 101B"
+  },
+  {
+   "id": 239833,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "DANCE 103A"
+  },
+  {
+   "id": 239834,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "DANCE 105B"
+  },
+  {
+   "id": 239835,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ECON 208"
+  },
+  {
+   "id": 239836,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ELEC 050"
+  },
+  {
+   "id": 239837,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ELEC 216C"
+  },
+  {
+   "id": 239838,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ELEC 219C"
+  },
+  {
+   "id": 239839,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ELECTR 115"
+  },
+  {
+   "id": 239840,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ELECTR 220C"
+  },
+  {
+   "id": 239841,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ELECTR 255C"
+  },
+  {
+   "id": 239842,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ELECTR 266"
+  },
+  {
+   "id": 239843,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ELECTR 620"
+  },
+  {
+   "id": 239844,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ELECTR 623"
+  },
+  {
+   "id": 239845,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ENGL 125"
+  },
+  {
+   "id": 239846,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ENGL 153"
+  },
+  {
+   "id": 239847,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ENGL 165"
+  },
+  {
+   "id": 239848,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ENGL 260"
+  },
+  {
+   "id": 239849,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ENGL 270H"
+  },
+  {
+   "id": 239850,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ENGL 300"
+  },
+  {
+   "id": 239851,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "ENGL 300"
+  },
+  {
+   "id": 239852,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ESL 603"
+  },
+  {
+   "id": 239853,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ETHS 103"
+  },
+  {
+   "id": 239854,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ETHS 106"
+  },
+  {
+   "id": 239855,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ETHS 108"
+  },
+  {
+   "id": 239856,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ETHS 163"
+  },
+  {
+   "id": 239857,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "FRENCH 101"
+  },
+  {
+   "id": 239858,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "FTVM 101"
+  },
+  {
+   "id": 239859,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "FTVM 110"
+  },
+  {
+   "id": 239860,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "FTVM 114"
+  },
+  {
+   "id": 239861,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "FTVM 122"
+  },
+  {
+   "id": 239862,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "FTVM 132"
+  },
+  {
+   "id": 239863,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "FTVM 198"
+  },
+  {
+   "id": 239864,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "FTVM 216"
+  },
+  {
+   "id": 239865,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "FTVM 235"
+  },
+  {
+   "id": 239866,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "GEOG 106"
+  },
+  {
+   "id": 239867,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "GEOG 111H"
+  },
+  {
+   "id": 239868,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "GEOG 120"
+  },
+  {
+   "id": 239869,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "GEOL 111"
+  },
+  {
+   "id": 239870,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "GEOL 140"
+  },
+  {
+   "id": 239871,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "GEOL 251"
+  },
+  {
+   "id": 239872,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "GIS 130"
+  },
+  {
+   "id": 239873,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "GIS 135"
+  },
+  {
+   "id": 239874,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "GIS 400"
+  },
+  {
+   "id": 239875,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "GIS 400"
+  },
+  {
+   "id": 239876,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "HEALTH 103"
+  },
+  {
+   "id": 239877,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "HIST 107H"
+  },
+  {
+   "id": 239878,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "HIST 139"
+  },
+  {
+   "id": 239879,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "HIST 142"
+  },
+  {
+   "id": 239880,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "HIST 150"
+  },
+  {
+   "id": 239881,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "HIST 176"
+  },
+  {
+   "id": 239882,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "HMDT 022"
+  },
+  {
+   "id": 239883,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "HMDT 026"
+  },
+  {
+   "id": 239884,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "HMDT 035"
+  },
+  {
+   "id": 239885,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "HMDT 042"
+  },
+  {
+   "id": 239886,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "HMDT 621"
+  },
+  {
+   "id": 239887,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "HMDT 634"
+  },
+  {
+   "id": 239888,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "HUMSV 130"
+  },
+  {
+   "id": 239889,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "HUMSV 134"
+  },
+  {
+   "id": 239890,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "HUMSV 137"
+  },
+  {
+   "id": 239891,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "HUMSV 167"
+  },
+  {
+   "id": 239892,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "HUMSV 173"
+  },
+  {
+   "id": 239893,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "HUMSV 195B"
+  },
+  {
+   "id": 239894,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "HUMSV 230"
+  },
+  {
+   "id": 239895,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "HUMSV 233"
+  },
+  {
+   "id": 239896,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "INSPEC 013"
+  },
+  {
+   "id": 239897,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "INSPEC 016"
+  },
+  {
+   "id": 239898,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "INSPEC 026"
+  },
+  {
+   "id": 239899,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "INSPEC 029"
+  },
+  {
+   "id": 239900,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "INSPEC 612"
+  },
+  {
+   "id": 239901,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "INSPEC 615"
+  },
+  {
+   "id": 239902,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "INSPEC 618"
+  },
+  {
+   "id": 239903,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "INSPEC 628"
+  },
+  {
+   "id": 239904,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "KIN 080"
+  },
+  {
+   "id": 239905,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "KIN 101"
+  },
+  {
+   "id": 239906,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "KIN 200"
+  },
+  {
+   "id": 239907,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "KIN 205"
+  },
+  {
+   "id": 239908,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "KINF 100A"
+  },
+  {
+   "id": 239909,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "KINF 101A"
+  },
+  {
+   "id": 239910,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "KINF 102A"
+  },
+  {
+   "id": 239911,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "KINF 105A"
+  },
+  {
+   "id": 239912,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "KINF 108A"
+  },
+  {
+   "id": 239913,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "KINF 112A"
+  },
+  {
+   "id": 239914,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "KINF 115A"
+  },
+  {
+   "id": 239915,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "KINF 127A"
+  },
+  {
+   "id": 239916,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "KINF 132A"
+  },
+  {
+   "id": 239917,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "KINF 138A"
+  },
+  {
+   "id": 239918,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "KINF 142A"
+  },
+  {
+   "id": 239919,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "KINF 154A"
+  },
+  {
+   "id": 239920,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "KINF 168A"
+  },
+  {
+   "id": 239921,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "KINF 184A"
+  },
+  {
+   "id": 239922,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "KINF 190A"
+  },
+  {
+   "id": 239923,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "KINS 100A"
+  },
+  {
+   "id": 239924,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "KINS 103A"
+  },
+  {
+   "id": 239925,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "KINS 104A"
+  },
+  {
+   "id": 239926,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "KINS 107A"
+  },
+  {
+   "id": 239927,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "KINS 108A"
+  },
+  {
+   "id": 239928,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "KINS 110A"
+  },
+  {
+   "id": 239929,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "KINS 112A"
+  },
+  {
+   "id": 239930,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "KINS 116A"
+  },
+  {
+   "id": 239931,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "KINS 120A"
+  },
+  {
+   "id": 239932,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "KINS 124A"
+  },
+  {
+   "id": 239933,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "KINS 150A"
+  },
+  {
+   "id": 239934,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "LIB 062"
+  },
+  {
+   "id": 239935,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "LIB 065"
+  },
+  {
+   "id": 239936,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "LIB 070"
+  },
+  {
+   "id": 239937,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "LIB 073"
+  },
+  {
+   "id": 239938,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "MACH 021"
+  },
+  {
+   "id": 239939,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "MACH 071"
+  },
+  {
+   "id": 239940,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "MACH 129"
+  },
+  {
+   "id": 239941,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "MATH 115"
+  },
+  {
+   "id": 239942,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "MATH 180"
+  },
+  {
+   "id": 239943,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "MATH 266"
+  },
+  {
+   "id": 239944,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "MUS 101"
+  },
+  {
+   "id": 239945,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "MUS 102L"
+  },
+  {
+   "id": 239946,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "MUS 106"
+  },
+  {
+   "id": 239947,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "MUS 117A"
+  },
+  {
+   "id": 239948,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "MUS 117D"
+  },
+  {
+   "id": 239949,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "MUS 122"
+  },
+  {
+   "id": 239950,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "MUS 124"
+  },
+  {
+   "id": 239951,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "MUS 133"
+  },
+  {
+   "id": 239952,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "MUS 201"
+  },
+  {
+   "id": 239953,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "MUS 202L"
+  },
+  {
+   "id": 239954,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "NURS 150"
+  },
+  {
+   "id": 239955,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "NURS 161"
+  },
+  {
+   "id": 239956,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "NURS 260"
+  },
+  {
+   "id": 239957,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "OSHA 030"
+  },
+  {
+   "id": 239958,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "PHIL 101H"
+  },
+  {
+   "id": 239959,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "PHIL 105"
+  },
+  {
+   "id": 239960,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "PHT 062"
+  },
+  {
+   "id": 239961,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "PHYSIC 101"
+  },
+  {
+   "id": 239962,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "PHYSIC 202"
+  },
+  {
+   "id": 239963,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "PHYSIC 210"
+  },
+  {
+   "id": 239964,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "POLICE 100"
+  },
+  {
+   "id": 239965,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "POLICE 103"
+  },
+  {
+   "id": 239966,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "PSYC 110"
+  },
+  {
+   "id": 239967,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "PSYC 118"
+  },
+  {
+   "id": 239968,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "PSYC 201"
+  },
+  {
+   "id": 239969,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "REALST 063"
+  },
+  {
+   "id": 239970,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "REALST 074"
+  },
+  {
+   "id": 239971,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "REALST 080"
+  },
+  {
+   "id": 239972,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "RELIG 100H"
+  },
+  {
+   "id": 239973,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "RELIG 135"
+  },
+  {
+   "id": 239974,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "RELIG 176"
+  },
+  {
+   "id": 239975,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "SDEV 103H"
+  },
+  {
+   "id": 239976,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "SOCI 120"
+  },
+  {
+   "id": 239977,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "SOCI 141"
+  },
+  {
+   "id": 239978,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "SOCI 150"
+  },
+  {
+   "id": 239979,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "SPAN 101H"
+  },
+  {
+   "id": 239980,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "SPAN 103"
+  },
+  {
+   "id": 239981,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "SPAN 157"
+  },
+  {
+   "id": 239982,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "TECALC 087"
+  },
+  {
+   "id": 239983,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "THART 135"
+  },
+  {
+   "id": 239984,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "VOCED 602"
+  },
+  {
+   "id": 239985,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "WELD 010"
+  },
+  {
+   "id": 239986,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "WELD 016"
+  },
+  {
+   "id": 239987,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "WELD 028"
+  },
+  {
+   "id": 239988,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "WELD 047"
+  },
+  {
+   "id": 239989,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "WELD 065"
+  },
+  {
+   "id": 239990,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "WELD 080"
+  },
+  {
+   "id": 239991,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "WELD 090"
+  },
+  {
+   "id": 239992,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "WELD 645"
+  },
+  {
+   "id": 239993,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "WELD 666"
+  },
+  {
+   "id": 239994,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "WELD 690"
+  },
+  {
+   "id": 239995,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "WRM 301"
+  },
+  {
+   "id": 239996,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "WRM 301"
+  },
+  {
+   "id": 239997,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "WRM 315"
+  },
+  {
+   "id": 239998,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "WRM 315"
+  },
+  {
+   "id": 239999,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "WRM 330"
+  },
+  {
+   "id": 240000,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "WRM 330"
+  },
+  {
+   "id": 240001,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "WRM 401"
+  },
+  {
+   "id": 240002,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "WRM 401"
+  },
+  {
+   "id": 240003,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "WRM 430"
+  },
+  {
+   "id": 240004,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "WRM 430"
+  },
+  {
+   "id": 240005,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "WRM 495"
+  },
+  {
+   "id": 240006,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "WRM 495"
+  },
+  {
+   "id": 240007,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "WRM 499B"
+  },
+  {
+   "id": 240008,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "WRM 499B"
+  },
+  {
+   "id": 240009,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "WST 625"
+  },
+  {
+   "id": 240010,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "WST 652"
+  },
+  {
+   "id": 240011,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "WST 671"
+  },
+  {
+   "id": 240012,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "GEOL 170"
+  },
+  {
+   "id": 240013,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "GEOL 170"
+  },
+  {
+   "id": 240014,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "MACH 073"
+  },
+  {
+   "id": 240015,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "MACH 073"
+  },
+  {
+   "id": 240016,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ART 144"
+  },
+  {
+   "id": 240017,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ART 280"
+  },
+  {
+   "id": 240018,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ASL 111"
+  },
+  {
+   "id": 240019,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "AUTO 052"
+  },
+  {
+   "id": 240020,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "AUTO 084"
+  },
+  {
+   "id": 240021,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "BUSAD 600"
+  },
+  {
+   "id": 240022,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "BUSAD 603"
+  },
+  {
+   "id": 240023,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "BUSAD 612"
+  },
+  {
+   "id": 240024,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "BUSAD 615"
+  },
+  {
+   "id": 240025,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CIT 102"
+  },
+  {
+   "id": 240026,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CIT 140"
+  },
+  {
+   "id": 240027,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CIT 160"
+  },
+  {
+   "id": 240028,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CIT 089"
+  },
+  {
+   "id": 240029,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CIT 099"
+  },
+  {
+   "id": 240030,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CS 130"
+  },
+  {
+   "id": 240031,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CS 220"
+  },
+  {
+   "id": 240032,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CS 076"
+  },
+  {
+   "id": 240033,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ENGL 15"
+  },
+  {
+   "id": 240034,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "ENGL 15"
+  },
+  {
+   "id": 240035,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "FN 066"
+  },
+  {
+   "id": 240036,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "GLST 102"
+  },
+  {
+   "id": 240037,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "HOSP 130"
+  },
+  {
+   "id": 240038,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "KIN 231"
+  },
+  {
+   "id": 240039,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "PHT 060"
+  },
+  {
+   "id": 240040,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "PHT 074"
+  },
+  {
+   "id": 240041,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "THART 105"
+  },
+  {
+   "id": 240042,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "THART 131"
+  },
+  {
+   "id": 240043,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "THART 139"
+  },
+  {
+   "id": 240044,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "THART 166"
+  },
+  {
+   "id": 240045,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ASTR C1001"
+  },
+  {
+   "id": 240046,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "ASTR C1001"
+  },
+  {
+   "id": 240047,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ENGL C1000H"
+  },
+  {
+   "id": 240048,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "ENGL C1000H"
+  },
+  {
+   "id": 240049,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "WST 110"
+  },
+  {
+   "id": 240050,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "WST 110"
+  },
+  {
+   "id": 240051,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "KINX 090X4"
+  },
+  {
+   "id": 240052,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "KINX 090X4"
+  },
+  {
+   "id": 240053,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CIT 610"
+  },
+  {
+   "id": 240054,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "CIT 610"
+  },
+  {
+   "id": 240055,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "HVAC/R 001"
+  },
+  {
+   "id": 240056,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "HVAC/R 001"
+  },
+  {
+   "id": 240057,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "BUSAD 620"
+  },
+  {
+   "id": 240058,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "BUSAD 620"
+  },
+  {
+   "id": 240059,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "MUS 150X4"
+  },
+  {
+   "id": 240060,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "MUS 150X4"
+  },
+  {
+   "id": 240061,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "POLS 140"
+  },
+  {
+   "id": 240062,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "POLS 140"
+  },
+  {
+   "id": 240063,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ACCT 010"
+  },
+  {
+   "id": 240064,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ACR 020"
+  },
+  {
+   "id": 240065,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ADJUS 101"
+  },
+  {
+   "id": 240066,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "AERO 047"
+  },
+  {
+   "id": 240067,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "AERO 047"
+  },
+  {
+   "id": 240068,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "AERO 047L"
+  },
+  {
+   "id": 240069,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "AERO 047L"
+  },
+  {
+   "id": 240070,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ANTH 108H"
+  },
+  {
+   "id": 240071,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "ANTH 108H"
+  },
+  {
+   "id": 240072,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ANTH C1001"
+  },
+  {
+   "id": 240073,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "ANTH C1001"
+  },
+  {
+   "id": 240074,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ANTH C1001H"
+  },
+  {
+   "id": 240075,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "ANTH C1001H"
+  },
+  {
+   "id": 240076,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ANTH C1001L"
+  },
+  {
+   "id": 240077,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "ANTH C1001L"
+  },
+  {
+   "id": 240078,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ARCH 107"
+  },
+  {
+   "id": 240079,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "ARCH 107"
+  },
+  {
+   "id": 240080,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ART 263"
+  },
+  {
+   "id": 240081,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "ART 263"
+  },
+  {
+   "id": 240082,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ARTH C1100"
+  },
+  {
+   "id": 240083,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "ARTH C1100"
+  },
+  {
+   "id": 240084,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ARTH C1200"
+  },
+  {
+   "id": 240085,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "ARTH C1200"
+  },
+  {
+   "id": 240086,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ARTH C1200H"
+  },
+  {
+   "id": 240087,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "ARTH C1200H"
+  },
+  {
+   "id": 240088,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ASTR C1001L"
+  },
+  {
+   "id": 240089,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "ASTR C1001L"
+  },
+  {
+   "id": 240090,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "BIOL C1000"
+  },
+  {
+   "id": 240091,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "BIOL C1000"
+  },
+  {
+   "id": 240092,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "BUSAD 616"
+  },
+  {
+   "id": 240093,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "BUSAD 616"
+  },
+  {
+   "id": 240094,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CDEV C1000"
+  },
+  {
+   "id": 240095,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "CDEV C1000"
+  },
+  {
+   "id": 240096,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CDEV C1000H"
+  },
+  {
+   "id": 240097,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "CDEV C1000H"
+  },
+  {
+   "id": 240098,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CIT 611"
+  },
+  {
+   "id": 240099,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "CIT 611"
+  },
+  {
+   "id": 240100,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CIT 612"
+  },
+  {
+   "id": 240101,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "CIT 612"
+  },
+  {
+   "id": 240102,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CIT 613"
+  },
+  {
+   "id": 240103,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "CIT 613"
+  },
+  {
+   "id": 240104,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "COMM 136"
+  },
+  {
+   "id": 240105,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "COMM 136"
+  },
+  {
+   "id": 240106,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "COMM C1000"
+  },
+  {
+   "id": 240107,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "COMM C1000"
+  },
+  {
+   "id": 240108,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "COMM C1000H"
+  },
+  {
+   "id": 240109,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "COMM C1000H"
+  },
+  {
+   "id": 240110,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CS 102H"
+  },
+  {
+   "id": 240111,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "CS 102H"
+  },
+  {
+   "id": 240112,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CS 104"
+  },
+  {
+   "id": 240113,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "CS 104"
+  },
+  {
+   "id": 240114,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "DANCE 107X2"
+  },
+  {
+   "id": 240115,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "DANCE 107X2"
+  },
+  {
+   "id": 240116,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ECON C2001"
+  },
+  {
+   "id": 240117,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "ECON C2001"
+  },
+  {
+   "id": 240118,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ECON C2001H"
+  },
+  {
+   "id": 240119,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "ECON C2001H"
+  },
+  {
+   "id": 240120,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ECON C2002"
+  },
+  {
+   "id": 240121,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "ECON C2002"
+  },
+  {
+   "id": 240122,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ECON C2002H"
+  },
+  {
+   "id": 240123,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "ECON C2002H"
+  },
+  {
+   "id": 240124,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "EDUC 100"
+  },
+  {
+   "id": 240125,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "EDUC 100"
+  },
+  {
+   "id": 240126,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "EDUC 101"
+  },
+  {
+   "id": 240127,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "EDUC 101"
+  },
+  {
+   "id": 240128,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "EDUC 102"
+  },
+  {
+   "id": 240129,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "EDUC 102"
+  },
+  {
+   "id": 240130,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "EDUC 103"
+  },
+  {
+   "id": 240131,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "EDUC 103"
+  },
+  {
+   "id": 240132,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "EDUC 201"
+  },
+  {
+   "id": 240133,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "EDUC 201"
+  },
+  {
+   "id": 240134,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ENGL 260H"
+  },
+  {
+   "id": 240135,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "ENGL 260H"
+  },
+  {
+   "id": 240136,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ENGL C1000"
+  },
+  {
+   "id": 240137,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "ENGL C1000"
+  },
+  {
+   "id": 240138,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ENGL C1001"
+  },
+  {
+   "id": 240139,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "ENGL C1001"
+  },
+  {
+   "id": 240140,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ENGL C1001H"
+  },
+  {
+   "id": 240141,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "ENGL C1001H"
+  },
+  {
+   "id": 240142,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ENGL C1002"
+  },
+  {
+   "id": 240143,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "ENGL C1002"
+  },
+  {
+   "id": 240144,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ENGL C1002H"
+  },
+  {
+   "id": 240145,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "ENGL C1002H"
+  },
+  {
+   "id": 240146,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ETHS 109"
+  },
+  {
+   "id": 240147,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "ETHS 109"
+  },
+  {
+   "id": 240148,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "FTVM 104"
+  },
+  {
+   "id": 240149,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "FTVM 104"
+  },
+  {
+   "id": 240150,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "FTVM 162"
+  },
+  {
+   "id": 240151,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "FTVM 162"
+  },
+  {
+   "id": 240152,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "HEALTH 113"
+  },
+  {
+   "id": 240153,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "HEALTH 113"
+  },
+  {
+   "id": 240154,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "HIST C1001H"
+  },
+  {
+   "id": 240155,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "HIST C1001H"
+  },
+  {
+   "id": 240156,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "HIST C1002"
+  },
+  {
+   "id": 240157,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "HIST C1002"
+  },
+  {
+   "id": 240158,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "HIST C1002H"
+  },
+  {
+   "id": 240159,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "HIST C1002H"
+  },
+  {
+   "id": 240160,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "HUMSV 242"
+  },
+  {
+   "id": 240161,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "HUMSV 242"
+  },
+  {
+   "id": 240162,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "HVAC/R 003"
+  },
+  {
+   "id": 240163,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "HVAC/R 003"
+  },
+  {
+   "id": 240164,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "KINS 101A"
+  },
+  {
+   "id": 240165,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "KINS 101A"
+  },
+  {
+   "id": 240166,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "KINS 101B"
+  },
+  {
+   "id": 240167,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "KINS 101B"
+  },
+  {
+   "id": 240168,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "KINS 101C"
+  },
+  {
+   "id": 240169,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "KINS 101C"
+  },
+  {
+   "id": 240170,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "KINX 092X4"
+  },
+  {
+   "id": 240171,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "KINX 092X4"
+  },
+  {
+   "id": 240172,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "KINX 110X3"
+  },
+  {
+   "id": 240173,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "KINX 110X3"
+  },
+  {
+   "id": 240174,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "KINX 111X3"
+  },
+  {
+   "id": 240175,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "KINX 111X3"
+  },
+  {
+   "id": 240176,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "KINX 112X3"
+  },
+  {
+   "id": 240177,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "KINX 112X3"
+  },
+  {
+   "id": 240178,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "KINX 113X3"
+  },
+  {
+   "id": 240179,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "KINX 113X3"
+  },
+  {
+   "id": 240180,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "KINX 114X3"
+  },
+  {
+   "id": 240181,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "KINX 114X3"
+  },
+  {
+   "id": 240182,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "KINX 115X3"
+  },
+  {
+   "id": 240183,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "KINX 115X3"
+  },
+  {
+   "id": 240184,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "KINX 116X3"
+  },
+  {
+   "id": 240185,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "KINX 116X3"
+  },
+  {
+   "id": 240186,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "KINX 120X4"
+  },
+  {
+   "id": 240187,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "KINX 120X4"
+  },
+  {
+   "id": 240188,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "KINX 121X4"
+  },
+  {
+   "id": 240189,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "KINX 121X4"
+  },
+  {
+   "id": 240190,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "KINX 130X3"
+  },
+  {
+   "id": 240191,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "KINX 130X3"
+  },
+  {
+   "id": 240192,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "KINX 131X3"
+  },
+  {
+   "id": 240193,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "KINX 131X3"
+  },
+  {
+   "id": 240194,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "KINX 132X3"
+  },
+  {
+   "id": 240195,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "KINX 132X3"
+  },
+  {
+   "id": 240196,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "KINX 133X3"
+  },
+  {
+   "id": 240197,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "KINX 133X3"
+  },
+  {
+   "id": 240198,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "LPPS 110"
+  },
+  {
+   "id": 240199,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "LPPS 110"
+  },
+  {
+   "id": 240200,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "MATH C2210"
+  },
+  {
+   "id": 240201,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "MATH C2210"
+  },
+  {
+   "id": 240202,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "MATH C2220"
+  },
+  {
+   "id": 240203,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "MATH C2220"
+  },
+  {
+   "id": 240204,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "MUS 103"
+  },
+  {
+   "id": 240205,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "MUS 103"
+  },
+  {
+   "id": 240206,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "MUS 120"
+  },
+  {
+   "id": 240207,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "MUS 120"
+  },
+  {
+   "id": 240208,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "MUS 141X2"
+  },
+  {
+   "id": 240209,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "MUS 152X4"
+  },
+  {
+   "id": 240210,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "MUS 152X4"
+  },
+  {
+   "id": 240211,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "MUS 153X4"
+  },
+  {
+   "id": 240212,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "MUS 153X4"
+  },
+  {
+   "id": 240213,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "MUS 154X4"
+  },
+  {
+   "id": 240214,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "MUS 154X4"
+  },
+  {
+   "id": 240215,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "MUS 156X4"
+  },
+  {
+   "id": 240216,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "MUS 156X4"
+  },
+  {
+   "id": 240217,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "MUS 158X4"
+  },
+  {
+   "id": 240218,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "MUS 158X4"
+  },
+  {
+   "id": 240219,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "MUS 159X4"
+  },
+  {
+   "id": 240220,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "MUS 159X4"
+  },
+  {
+   "id": 240221,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "MUS 160X4"
+  },
+  {
+   "id": 240222,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "MUS 160X4"
+  },
+  {
+   "id": 240223,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "MUS 162X4"
+  },
+  {
+   "id": 240224,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "MUS 162X4"
+  },
+  {
+   "id": 240225,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "MUS 166X4"
+  },
+  {
+   "id": 240226,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "MUS 166X4"
+  },
+  {
+   "id": 240227,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "MUS 167X4"
+  },
+  {
+   "id": 240228,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "MUS 167X4"
+  },
+  {
+   "id": 240229,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "MUS 168X4"
+  },
+  {
+   "id": 240230,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "MUS 168X4"
+  },
+  {
+   "id": 240231,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "MUS 170X2"
+  },
+  {
+   "id": 240232,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "MUS 170X2"
+  },
+  {
+   "id": 240233,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "MUS 171X2"
+  },
+  {
+   "id": 240234,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "MUS 171X2"
+  },
+  {
+   "id": 240235,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "MUS 180X4"
+  },
+  {
+   "id": 240236,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "MUS 180X4"
+  },
+  {
+   "id": 240237,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "MUS 241X2"
+  },
+  {
+   "id": 240238,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "POLS 103"
+  },
+  {
+   "id": 240239,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "POLS 103"
+  },
+  {
+   "id": 240240,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "POLS 110"
+  },
+  {
+   "id": 240241,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "POLS 110"
+  },
+  {
+   "id": 240242,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "POLS 110H"
+  },
+  {
+   "id": 240243,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "POLS 110H"
+  },
+  {
+   "id": 240244,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "POLS 139"
+  },
+  {
+   "id": 240245,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "POLS 139"
+  },
+  {
+   "id": 240246,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "POLS 139H"
+  },
+  {
+   "id": 240247,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "POLS 139H"
+  },
+  {
+   "id": 240248,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "POLS 141"
+  },
+  {
+   "id": 240249,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "POLS 141"
+  },
+  {
+   "id": 240250,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "POLS 141H"
+  },
+  {
+   "id": 240251,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "POLS 141H"
+  },
+  {
+   "id": 240252,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "POLS 150"
+  },
+  {
+   "id": 240253,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "POLS 150"
+  },
+  {
+   "id": 240254,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "POLS 170"
+  },
+  {
+   "id": 240255,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "POLS 170"
+  },
+  {
+   "id": 240256,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "POLS C1000"
+  },
+  {
+   "id": 240257,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "POLS C1000"
+  },
+  {
+   "id": 240258,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "POLS C1000H"
+  },
+  {
+   "id": 240259,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "POLS C1000H"
+  },
+  {
+   "id": 240260,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "PSYC C1000"
+  },
+  {
+   "id": 240261,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "PSYC C1000"
+  },
+  {
+   "id": 240262,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "PSYC C1000H"
+  },
+  {
+   "id": 240263,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "PSYC C1000H"
+  },
+  {
+   "id": 240264,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "SOCI C1000"
+  },
+  {
+   "id": 240265,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "SOCI C1000"
+  },
+  {
+   "id": 240266,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "SOCI C1000H"
+  },
+  {
+   "id": 240267,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "SOCI C1000H"
+  },
+  {
+   "id": 240268,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "SPAN 109"
+  },
+  {
+   "id": 240269,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "SPAN 109"
+  },
+  {
+   "id": 240270,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "SPAN 110"
+  },
+  {
+   "id": 240271,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "SPAN 110"
+  },
+  {
+   "id": 240272,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "STAT C1000"
+  },
+  {
+   "id": 240273,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "STAT C1000"
+  },
+  {
+   "id": 240274,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "STAT C1000H"
+  },
+  {
+   "id": 240275,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "STAT C1000H"
+  },
+  {
+   "id": 240276,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "THART 100H"
+  },
+  {
+   "id": 240277,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "THART 100H"
+  },
+  {
+   "id": 240278,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "WST 100"
+  },
+  {
+   "id": 240279,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "WST 100"
+  },
+  {
+   "id": 240280,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "WST 101"
+  },
+  {
+   "id": 240281,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "WST 101"
+  },
+  {
+   "id": 240282,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "WST 111"
+  },
+  {
+   "id": 240283,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "WST 111"
+  },
+  {
+   "id": 240284,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "WST 120"
+  },
+  {
+   "id": 240285,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "WST 120"
+  },
+  {
+   "id": 240286,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "WST 121"
+  },
+  {
+   "id": 240287,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "WST 121"
+  },
+  {
+   "id": 240288,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "WST 130"
+  },
+  {
+   "id": 240289,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "WST 130"
+  },
+  {
+   "id": 240290,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "WST 131"
+  },
+  {
+   "id": 240291,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "WST 131"
+  },
+  {
+   "id": 240292,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "WST 137"
+  },
+  {
+   "id": 240293,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "WST 137"
+  },
+  {
+   "id": 240294,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "WST 140"
+  },
+  {
+   "id": 240295,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "WST 140"
+  },
+  {
+   "id": 240296,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "WST 145"
+  },
+  {
+   "id": 240297,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "WST 145"
+  },
+  {
+   "id": 240298,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "WST 148"
+  },
+  {
+   "id": 240299,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "WST 148"
+  },
+  {
+   "id": 240300,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "WST 150"
+  },
+  {
+   "id": 240301,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "WST 150"
+  },
+  {
+   "id": 240302,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "WST 160"
+  },
+  {
+   "id": 240303,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "WST 160"
+  },
+  {
+   "id": 240304,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "WST 186"
+  },
+  {
+   "id": 240305,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "WST 186"
+  },
+  {
+   "id": 240306,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "WST 188"
+  },
+  {
+   "id": 240307,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "WST 188"
+  },
+  {
+   "id": 240308,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "WST 235"
+  },
+  {
+   "id": 240309,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "WST 235"
+  },
+  {
+   "id": 240310,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "WST 238"
+  },
+  {
+   "id": 240311,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "WST 238"
+  },
+  {
+   "id": 240312,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "WST 275"
+  },
+  {
+   "id": 240313,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "WST 275"
+  },
+  {
+   "id": 240314,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "BUSAD 621"
+  },
+  {
+   "id": 240315,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "BUSAD 621"
+  },
+  {
+   "id": 240316,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "BUSAD 622"
+  },
+  {
+   "id": 240317,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "BUSAD 622"
+  },
+  {
+   "id": 240318,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "BUSAD 623"
+  },
+  {
+   "id": 240319,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "BUSAD 623"
+  },
+  {
+   "id": 240320,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "BUSAD 624"
+  },
+  {
+   "id": 240321,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "BUSAD 624"
+  },
+  {
+   "id": 240322,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "BUSAD 625"
+  },
+  {
+   "id": 240323,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "BUSAD 625"
+  },
+  {
+   "id": 240324,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "HVAC/R 002"
+  },
+  {
+   "id": 240325,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "HVAC/R 002"
+  },
+  {
+   "id": 240326,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "HVAC/R 004"
+  },
+  {
+   "id": 240327,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "HVAC/R 004"
+  },
+  {
+   "id": 240328,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "HVAC/R 005"
+  },
+  {
+   "id": 240329,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "HVAC/R 005"
+  },
+  {
+   "id": 240330,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "HVAC/R 006"
+  },
+  {
+   "id": 240331,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "HVAC/R 006"
+  },
+  {
+   "id": 240332,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "HVAC/R 007"
+  },
+  {
+   "id": 240333,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "HVAC/R 007"
+  },
+  {
+   "id": 240334,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "THART 114X4"
+  },
+  {
+   "id": 240335,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "THART 114X4"
+  },
+  {
+   "id": 240336,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "THART 160X4"
+  },
+  {
+   "id": 240337,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "THART 160X4"
+  }
+ ],
+ "rollback": "delete from public.course_outcomes where id in (239164, 239165, 239166, 239167, 239168, 239169, 239170, 239171, 239172, 239173, 239174, 239175, 239176, 239177, 239178, 239179, 239180, 239181, 239182, 239183, 239184, 239185, 239186, 239187, 239188, 239189, 239190, 239191, 239192, 239193, 239194, 239195, 239196, 239197, 239198, 239199, 239200, 239201, 239202, 239203, 239204, 239205, 239206, 239207, 239208, 239209, 239210, 239211, 239212, 239213, 239214, 239215, 239216, 239217, 239218, 239219, 239220, 239221, 239222, 239223, 239224, 239225, 239226, 239227, 239228, 239229, 239230, 239231, 239232, 239233, 239234, 239235, 239236, 239237, 239238, 239239, 239240, 239241, 239242, 239243, 239244, 239245, 239246, 239247, 239248, 239249, 239250, 239251, 239252, 239253, 239254, 239255, 239256, 239257, 239258, 239259, 239260, 239261, 239262, 239263, 239264, 239265, 239266, 239267, 239268, 239269, 239270, 239271, 239272, 239273, 239274, 239275, 239276, 239277, 239278, 239279, 239280, 239281, 239282, 239283, 239284, 239285, 239286, 239287, 239288, 239289, 239290, 239291, 239292, 239293, 239294, 239295, 239296, 239297, 239298, 239299, 239300, 239301, 239302, 239303, 239304, 239305, 239306, 239307, 239308, 239309, 239310, 239311, 239312, 239313, 239314, 239315, 239316, 239317, 239318, 239319, 239320, 239321, 239322, 239323, 239324, 239325, 239326, 239327, 239328, 239329, 239330, 239331, 239332, 239333, 239334, 239335, 239336, 239337, 239338, 239339, 239340, 239341, 239342, 239343, 239344, 239345, 239346, 239347, 239348, 239349, 239350, 239351, 239352, 239353, 239354, 239355, 239356, 239357, 239358, 239359, 239360, 239361, 239362, 239363, 239364, 239365, 239366, 239367, 239368, 239369, 239370, 239371, 239372, 239373, 239374, 239375, 239376, 239377, 239378, 239379, 239380, 239381, 239382, 239383, 239384, 239385, 239386, 239387, 239388, 239389, 239390, 239391, 239392, 239393, 239394, 239395, 239396, 239397, 239398, 239399, 239400, 239401, 239402, 239403, 239404, 239405, 239406, 239407, 239408, 239409, 239410, 239411, 239412, 239413, 239414, 239415, 239416, 239417, 239418, 239419, 239420, 239421, 239422, 239423, 239424, 239425, 239426, 239427, 239428, 239429, 239430, 239431, 239432, 239433, 239434, 239435, 239436, 239437, 239438, 239439, 239440, 239441, 239442, 239443, 239444, 239445, 239446, 239447, 239448, 239449, 239450, 239451, 239452, 239453, 239454, 239455, 239456, 239457, 239458, 239459, 239460, 239461, 239462, 239463, 239464, 239465, 239466, 239467, 239468, 239469, 239470, 239471, 239472, 239473, 239474, 239475, 239476, 239477, 239478, 239479, 239480, 239481, 239482, 239483, 239484, 239485, 239486, 239487, 239488, 239489, 239490, 239491, 239492, 239493, 239494, 239495, 239496, 239497, 239498, 239499, 239500, 239501, 239502, 239503, 239504, 239505, 239506, 239507, 239508, 239509, 239510, 239511, 239512, 239513, 239514, 239515, 239516, 239517, 239518, 239519, 239520, 239521, 239522, 239523, 239524, 239525, 239526, 239527, 239528, 239529, 239530, 239531, 239532, 239533, 239534, 239535, 239536, 239537, 239538, 239539, 239540, 239541, 239542, 239543, 239544, 239545, 239546, 239547, 239548, 239549, 239550, 239551, 239552, 239553, 239554, 239555, 239556, 239557, 239558, 239559, 239560, 239561, 239562, 239563, 239564, 239565, 239566, 239567, 239568, 239569, 239570, 239571, 239572, 239573, 239574, 239575, 239576, 239577, 239578, 239579, 239580, 239581, 239582, 239583, 239584, 239585, 239586, 239587, 239588, 239589, 239590, 239591, 239592, 239593, 239594, 239595, 239596, 239597, 239598, 239599, 239600, 239601, 239602, 239603, 239604, 239605, 239606, 239607, 239608, 239609, 239610, 239611, 239612, 239613, 239614, 239615, 239616, 239617, 239618, 239619, 239620, 239621, 239622, 239623, 239624, 239625, 239626, 239627, 239628, 239629, 239630, 239631, 239632, 239633, 239634, 239635, 239636, 239637, 239638, 239639, 239640, 239641, 239642, 239643, 239644, 239645, 239646, 239647, 239648, 239649, 239650, 239651, 239652, 239653, 239654, 239655, 239656, 239657, 239658, 239659, 239660, 239661, 239662, 239663, 239664, 239665, 239666, 239667, 239668, 239669, 239670, 239671, 239672, 239673, 239674, 239675, 239676, 239677, 239678, 239679, 239680, 239681, 239682, 239683, 239684, 239685, 239686, 239687, 239688, 239689, 239690, 239691, 239692, 239693, 239694, 239695, 239696, 239697, 239698, 239699, 239700, 239701, 239702, 239703, 239704, 239705, 239706, 239707, 239708, 239709, 239710, 239711, 239712, 239713, 239714, 239715, 239716, 239717, 239718, 239719, 239720, 239721, 239722, 239723, 239724, 239725, 239726, 239727, 239728, 239729, 239730, 239731, 239732, 239733, 239734, 239735, 239736, 239737, 239738, 239739, 239740, 239741, 239742, 239743, 239744, 239745, 239746, 239747, 239748, 239749, 239750, 239751, 239752, 239753, 239754, 239755, 239756, 239757, 239758, 239759, 239760, 239761, 239762, 239763, 239764, 239765, 239766, 239767, 239768, 239769, 239770, 239771, 239772, 239773, 239774, 239775, 239776, 239777, 239778, 239779, 239780, 239781, 239782, 239783, 239784, 239785, 239786, 239787, 239788, 239789, 239790, 239791, 239792, 239793, 239794, 239795, 239796, 239797, 239798, 239799, 239800, 239801, 239802, 239803, 239804, 239805, 239806, 239807, 239808, 239809, 239810, 239811, 239812, 239813, 239814, 239815, 239816, 239817, 239818, 239819, 239820, 239821, 239822, 239823, 239824, 239825, 239826, 239827, 239828, 239829, 239830, 239831, 239832, 239833, 239834, 239835, 239836, 239837, 239838, 239839, 239840, 239841, 239842, 239843, 239844, 239845, 239846, 239847, 239848, 239849, 239850, 239851, 239852, 239853, 239854, 239855, 239856, 239857, 239858, 239859, 239860, 239861, 239862, 239863, 239864, 239865, 239866, 239867, 239868, 239869, 239870, 239871, 239872, 239873, 239874, 239875, 239876, 239877, 239878, 239879, 239880, 239881, 239882, 239883, 239884, 239885, 239886, 239887, 239888, 239889, 239890, 239891, 239892, 239893, 239894, 239895, 239896, 239897, 239898, 239899, 239900, 239901, 239902, 239903, 239904, 239905, 239906, 239907, 239908, 239909, 239910, 239911, 239912, 239913, 239914, 239915, 239916, 239917, 239918, 239919, 239920, 239921, 239922, 239923, 239924, 239925, 239926, 239927, 239928, 239929, 239930, 239931, 239932, 239933, 239934, 239935, 239936, 239937, 239938, 239939, 239940, 239941, 239942, 239943, 239944, 239945, 239946, 239947, 239948, 239949, 239950, 239951, 239952, 239953, 239954, 239955, 239956, 239957, 239958, 239959, 239960, 239961, 239962, 239963, 239964, 239965, 239966, 239967, 239968, 239969, 239970, 239971, 239972, 239973, 239974, 239975, 239976, 239977, 239978, 239979, 239980, 239981, 239982, 239983, 239984, 239985, 239986, 239987, 239988, 239989, 239990, 239991, 239992, 239993, 239994, 239995, 239996, 239997, 239998, 239999, 240000, 240001, 240002, 240003, 240004, 240005, 240006, 240007, 240008, 240009, 240010, 240011, 240012, 240013, 240014, 240015, 240016, 240017, 240018, 240019, 240020, 240021, 240022, 240023, 240024, 240025, 240026, 240027, 240028, 240029, 240030, 240031, 240032, 240033, 240034, 240035, 240036, 240037, 240038, 240039, 240040, 240041, 240042, 240043, 240044, 240045, 240046, 240047, 240048, 240049, 240050, 240051, 240052, 240053, 240054, 240055, 240056, 240057, 240058, 240059, 240060, 240061, 240062, 240063, 240064, 240065, 240066, 240067, 240068, 240069, 240070, 240071, 240072, 240073, 240074, 240075, 240076, 240077, 240078, 240079, 240080, 240081, 240082, 240083, 240084, 240085, 240086, 240087, 240088, 240089, 240090, 240091, 240092, 240093, 240094, 240095, 240096, 240097, 240098, 240099, 240100, 240101, 240102, 240103, 240104, 240105, 240106, 240107, 240108, 240109, 240110, 240111, 240112, 240113, 240114, 240115, 240116, 240117, 240118, 240119, 240120, 240121, 240122, 240123, 240124, 240125, 240126, 240127, 240128, 240129, 240130, 240131, 240132, 240133, 240134, 240135, 240136, 240137, 240138, 240139, 240140, 240141, 240142, 240143, 240144, 240145, 240146, 240147, 240148, 240149, 240150, 240151, 240152, 240153, 240154, 240155, 240156, 240157, 240158, 240159, 240160, 240161, 240162, 240163, 240164, 240165, 240166, 240167, 240168, 240169, 240170, 240171, 240172, 240173, 240174, 240175, 240176, 240177, 240178, 240179, 240180, 240181, 240182, 240183, 240184, 240185, 240186, 240187, 240188, 240189, 240190, 240191, 240192, 240193, 240194, 240195, 240196, 240197, 240198, 240199, 240200, 240201, 240202, 240203, 240204, 240205, 240206, 240207, 240208, 240209, 240210, 240211, 240212, 240213, 240214, 240215, 240216, 240217, 240218, 240219, 240220, 240221, 240222, 240223, 240224, 240225, 240226, 240227, 240228, 240229, 240230, 240231, 240232, 240233, 240234, 240235, 240236, 240237, 240238, 240239, 240240, 240241, 240242, 240243, 240244, 240245, 240246, 240247, 240248, 240249, 240250, 240251, 240252, 240253, 240254, 240255, 240256, 240257, 240258, 240259, 240260, 240261, 240262, 240263, 240264, 240265, 240266, 240267, 240268, 240269, 240270, 240271, 240272, 240273, 240274, 240275, 240276, 240277, 240278, 240279, 240280, 240281, 240282, 240283, 240284, 240285, 240286, 240287, 240288, 240289, 240290, 240291, 240292, 240293, 240294, 240295, 240296, 240297, 240298, 240299, 240300, 240301, 240302, 240303, 240304, 240305, 240306, 240307, 240308, 240309, 240310, 240311, 240312, 240313, 240314, 240315, 240316, 240317, 240318, 240319, 240320, 240321, 240322, 240323, 240324, 240325, 240326, 240327, 240328, 240329, 240330, 240331, 240332, 240333, 240334, 240335, 240336, 240337);",
+ "rollback_by_key_if_error": null,
+ "rollback_note": "rollback deletes the ids the responses named. rollback_by_key_if_error is filed only when error is set: a batch may have committed without its response. It takes every row of the sent kinds and (college, read_run) pairs, including any an earlier load of the same read inserted."
+}
