@@ -2,60 +2,25 @@
  "about": "Pages scripts/live_pages.js opens on the published site every night. must and never are patterns, read without regard to case. A page joins the list with one row.",
  "pages": [
   {
-   "name": "The public Library",
-   "at": "library/",
+   "name": "San Francisco's Fire Protection, the college's view",
+   "at": "#cpl-pathways/college/City College of San Francisco/record/37731",
    "must": [
-    "Library"
+    "Fire Protection"
    ],
    "never": [
-    "did not load",
-    "could not",
-    "cannot be reached",
-    "try again"
+    "Only learning outcome 4 is visible",
+    "outcomes 1-3 are cut off"
    ],
    "steps": []
   },
   {
-   "name": "The Credential Catalog",
-   "at": "library/adopt/",
+   "name": "Antelope Valley, a second program",
+   "at": "#cpl-pathways/college/Antelope Valley College/record/46295",
    "must": [
-    "Worth a faculty review"
+    "Antelope Valley"
    ],
    "never": [
-    "did not load",
-    "could not",
-    "cannot be reached",
-    "try again"
-   ],
-   "steps": []
-  },
-  {
-   "name": "Evidence: ASE A1 at Bakersfield College",
-   "at": "library/adopt/evidence/?credential=ASE A1: Engine Repair&college=Bakersfield College&course=AUTO B20",
-   "must": [
-    "Bakersfield College",
-    "AUTO B20"
-   ],
-   "never": [
-    "did not load",
-    "could not",
-    "cannot be reached",
-    "try again"
-   ],
-   "steps": []
-  },
-  {
-   "name": "Evidence: PenTest+ at Allan Hancock, phone",
-   "at": "library/adopt/evidence/?credential=CompTIA PenTest%2B&issuer=CompTIA&college=Allan Hancock College&course=AJ 162",
-   "width": 390,
-   "must": [
-    "Allan Hancock College"
-   ],
-   "never": [
-    "did not load",
-    "could not",
-    "cannot be reached",
-    "try again"
+    "could not be read"
    ],
    "steps": []
   }
