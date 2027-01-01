@@ -224,6 +224,15 @@
    "wanted": 69,
    "slice": 69,
    "trial": false,
+   "branch": "claude/neither-reads-s881",
+   "slugs": "foothill"
+  },
+  {
+   "path": "kb/course_outcomes/foothill/read_53135567268_p1of1.json",
+   "at": "2027-01-01T12:08:56Z",
+   "wanted": 69,
+   "slice": 69,
+   "trial": false,
    "branch": "claude/neither-sources-s881",
    "slugs": "foothill"
   },
@@ -253,60 +262,6 @@
    "trial": true,
    "branch": "claude/trial-fresno-s881",
    "slugs": "fresno_city"
-  },
-  {
-   "path": "kb/course_outcomes/grossmont/read_53139252277_p1of1.json",
-   "at": "2027-01-01T12:45:11Z",
-   "wanted": 134,
-   "slice": 134,
-   "trial": false,
-   "branch": "claude/grossmont-word-outlines-s881",
-   "slugs": "grossmont"
-  },
-  {
-   "path": "kb/course_outcomes/grossmont/read_53139252277_p1of1.json",
-   "at": "2027-01-01T12:45:11Z",
-   "wanted": 134,
-   "slice": 134,
-   "trial": false,
-   "branch": "claude/neither-sources-s881",
-   "slugs": "grossmont"
-  },
-  {
-   "path": "kb/course_outcomes/grossmont/read_53140831122_p1of1.json",
-   "at": "2027-01-01T12:53:50Z",
-   "wanted": 18,
-   "slice": 18,
-   "trial": false,
-   "branch": "claude/grossmont-word-outlines-s881",
-   "slugs": "grossmont"
-  },
-  {
-   "path": "kb/course_outcomes/grossmont/read_53140831122_p1of1.json",
-   "at": "2027-01-01T12:53:50Z",
-   "wanted": 18,
-   "slice": 18,
-   "trial": false,
-   "branch": "claude/neither-sources-s881",
-   "slugs": "grossmont"
-  },
-  {
-   "path": "kb/course_outcomes/grossmont/read_53141382181_p1of1.json",
-   "at": "2027-01-01T12:58:01Z",
-   "wanted": 2,
-   "slice": 2,
-   "trial": false,
-   "branch": "claude/grossmont-word-outlines-s881",
-   "slugs": "grossmont"
-  },
-  {
-   "path": "kb/course_outcomes/grossmont/read_53141382181_p1of1.json",
-   "at": "2027-01-01T12:58:01Z",
-   "wanted": 2,
-   "slice": 2,
-   "trial": false,
-   "branch": "claude/neither-sources-s881",
-   "slugs": "grossmont"
   },
   {
    "path": "kb/course_outcomes/trial_52115200890/read.json",
@@ -361,6 +316,24 @@
    "trial": false,
    "branch": "claude/trial-delta2-s881",
    "slugs": "lake_tahoe_community"
+  },
+  {
+   "path": "kb/course_outcomes/laney_slo_sheet/read_53135403543_p1of1.json",
+   "at": "2027-01-01T12:02:02Z",
+   "wanted": 109,
+   "slice": 109,
+   "trial": false,
+   "branch": "claude/neither-reads-s881",
+   "slugs": "laney"
+  },
+  {
+   "path": "kb/course_outcomes/lan/read_53138420749_p1of1.json",
+   "at": "2027-01-01T12:32:59Z",
+   "wanted": 31,
+   "slice": 31,
+   "trial": false,
+   "branch": "claude/neither-reads-s881",
+   "slugs": "laney,merritt,college_of_alameda,berkeley_city"
   },
   {
    "path": "kb/course_outcomes/lan/read_53138420749_p1of1.json",
@@ -539,6 +512,15 @@
    "wanted": 229,
    "slice": 229,
    "trial": false,
+   "branch": "claude/palomar-left-out-outlines-s881",
+   "slugs": "palomar"
+  },
+  {
+   "path": "kb/course_outcomes/palomar/read_53140514091_p1of1.json",
+   "at": "2027-01-01T13:04:57Z",
+   "wanted": 229,
+   "slice": 229,
+   "trial": false,
    "branch": "claude/palomar-whole-read-s881",
    "slugs": "palomar"
   },
@@ -559,6 +541,15 @@
    "trial": true,
    "branch": "claude/trial-delta2-s881",
    "slugs": "san_joaquin_delta"
+  },
+  {
+   "path": "kb/course_outcomes/sac/read_53139312054_p1of1.json",
+   "at": "2027-01-01T12:49:47Z",
+   "wanted": 23,
+   "slice": 23,
+   "trial": false,
+   "branch": "claude/neither-reads-s881",
+   "slugs": "santa_ana"
   },
   {
    "path": "kb/course_outcomes/sac/read_53139312054_p1of1.json",

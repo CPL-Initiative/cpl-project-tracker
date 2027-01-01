@@ -877,8 +877,10 @@
    "source": "https://github.com/CPL-Initiative/cpl-project-tracker/issues/4469#issuecomment-7572608474",
    "said_in": "Sam, Dec 9, 2026, relayed by COBIx on #4469 (10 Dec 02:15Z, 6:15 PM PT Dec 9); also #4511 item 4",
    "applies_in": "Cañada College's reply to the curator's export request (hunt key outline_source|Cañada College)",
-   "done_at": null,
-   "done_in": null,
+   "done_at": "2027-01-01T13:38:48Z",
+   "done_in": [
+    "course outlines loaded at Cañada College"
+   ],
    "replaces": null,
    "college": "Cañada College",
    "slug": "ca_ada",
