@@ -99,7 +99,7 @@ check("⭐ nor when it was written before the marks, so the first publish after 
 
 url, key = b.page_key()
 js = open(os.path.join(ROOT, "cpl_pathways.js"), encoding="utf-8").read()
-check("it reads with the page's own public key", url.startswith("https://") and key in js)
+check("it reads with the page's own public key", url.startswith("https://") and key in open(os.path.join(ROOT, "cpl_api.js"), encoding="utf-8").read())
 check("the page reads the row in the order the file writes it", "counts = { here: r[5], adopt: r[6], consider: r[7], courses: r[8] }" in js and b.COUNTS == ("here", "adopt", "consider", "courses"))
 check("⭐ and each list of marks, by its key and its own order", all(line in js for line in (
     "(f.ge || []).forEach(function (i) { index[i].ge = true; });",

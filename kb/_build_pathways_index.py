@@ -53,6 +53,7 @@ sys.path.insert(0, os.path.join(ROOT, "kb"))
 import _build_roep_display as D  # noqa: E402
 import _harvest_gap_census as G  # noqa: E402
 import _program_confidence_bar as B  # noqa: E402
+import public_key  # noqa: E402
 
 PAGE, KEEP_MINUTES = 500, 60
 SELECT = ("college,control_number,program_title,award,counts:display->counts,"
@@ -65,9 +66,8 @@ MEMBERS = "unified_courses_members.js"
 
 
 def page_key(root: str = ROOT) -> tuple[str, str]:
-    """The address and the public key cpl_pathways.js itself reads with."""
-    src = open(os.path.join(root, "cpl_pathways.js"), encoding="utf-8").read()
-    return tuple(re.search(r'var %s = "([^"]+)"' % n, src).group(1) for n in ("SUPABASE_URL", "SUPABASE_ANON"))
+    """The address and the public key cpl_pathways.js itself reads with (cpl_api.js)."""
+    return public_key.public_api(root)
 
 
 def quoted(v: str) -> str:
@@ -84,7 +84,7 @@ def query(after: tuple[str, str] | None) -> str:
 
 def reader(url: str, key: str):
     def get(path: str, count: bool = False):
-        head = {"apikey": key, "Authorization": "Bearer " + key}
+        head = {"apikey": key}
         if count:
             head["Prefer"] = "count=exact"
         for turn in range(3):

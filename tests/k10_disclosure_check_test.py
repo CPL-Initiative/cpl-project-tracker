@@ -49,7 +49,7 @@ check("the same cell passes when the total is withheld",
       k10.evaluate(lone, [{"unified_title": "G", "students": None, "potential_units": None}])["failures"] == [])
 
 src = open(os.path.join(os.path.dirname(k10.__file__), "k10_disclosure_check.py"), encoding="utf-8").read()
-check("the checker reads the key from cpl_funding.js, never a pasted copy", "eyJ" not in src)
+check("the checker reads the key from cpl_api.js, never a pasted copy", "public_key.public_api()" in src and "eyJ" not in src and "sb_publishable_" not in src)
 check("the checker pages its reads", "Range" in src)
 
 for name, ok in results:
