@@ -1,0 +1,37 @@
+{
+  "_about": "Library check receipt (scripts/library_check.py): the cpl_library_checks rows this run inserted and each listing's before-values, written before the listing's update. Roll back a listing by writing its before-values with the service key; roll back the rows with: delete from public.cpl_library_checks where created_by = '<created_by>' (the table's owner; no role may delete a check).",
+  "at": "2027-01-01T07:39:45.547336+00:00",
+  "created_by": "library-publish.yml run 53108013694 attempt 1",
+  "checks": [
+    {
+      "id": "1be735c4-e11d-4ed5-84bc-66ebd1ff2541",
+      "library_id": "bc20bfc0-292c-4dec-9187-a2726345fed7",
+      "version_key": "version:1",
+      "url": "https://cpl-initiative.github.io/cpl-project-tracker/library/adult-ed-cpl-starting-points/",
+      "result": "pass",
+      "findings": 0,
+      "checked_at": "2027-01-01T07:40:02.470112+00:00",
+      "report_url": "https://cpl-initiative.github.io/cpl-project-tracker/library/adult-ed-cpl-starting-points/accessibility/20270101-073945Z.txt"
+    }
+  ],
+  "listed": [],
+  "unlisted": [
+    {
+      "record_id": "bc20bfc0-292c-4dec-9187-a2726345fed7",
+      "slug": "adult-ed-cpl-starting-points",
+      "why": "its page changed since its last passing check",
+      "unlisted": true,
+      "before": {
+        "public_listed": true,
+        "publish_target": "public",
+        "updated_by": "library-title-s881@bot",
+        "updated_at": "2027-01-01T01:54:09.586273+00:00"
+      },
+      "update": {
+        "public_listed": false,
+        "updated_by": "library-check@bot"
+      },
+      "publish_target_restored": true
+    }
+  ]
+}
