@@ -199,9 +199,10 @@ Two more need a look. The outline of Redwoods' RESP 21 prints the number of RESP
 set aside as an older version of it. West Los Angeles prints ART 101's number on the outline of ARTH C1200, the second half of
 the survey, so ART 101 may show the wrong half.
 
-A short read brings these courses, one college at a time. The Los Angeles colleges share one reader, and it still keeps one
-outline for each control number, so the outline of DANCETQ 122 may have set aside the one of DANCETQ 121. It needs the rule
-the guest reader has (#6079) before it reads again.
+A short read brings these courses, one college at a time. The nine Los Angeles colleges share one reader and one public
+library. Since #6101 the reader keeps each course's own outline where two courses print one control number, so one new read
+of the library brings the seven Los Angeles courses back. It also brings every outline approved since the last read, on
+November 29: between 100 and 500, for 515 were approved in the same five weeks a year before.
 
 ## SLOs: what is left
 
