@@ -15,7 +15,7 @@ const fam = (id, name, cip) => ({ id, name, builders: [], catalog: [], progs: [p
 const CORE = { fams: [fam("dental-assistant-rda", "Dental assistant (RDA)", "51.0601"), fam("medical-assistant-ccma", "Medical assistant (CCMA)", "51.0801"), fam("medical-assistant-cma", "Medical assistant (CMA)", "51.0801")] };
 (async () => {
   async function say(words, more) {
-    const p = await open(Object.assign({ hash: "#cpl-pathways/search/welding", credentials: CREDENTIALS, taught: CORE }, more)), form = p.root.querySelector(more && more.hash ? ".cplpf-row" : ".cplpf-gask");
+    const p = await open(Object.assign({ hash: "#cpl-pathways/search/welding", credentials: CREDENTIALS, taught: CORE }, more)), form = p.root.querySelector(more && more.hash ? ".cplpf-row" : ".cplpf-find");
     p.w.CPL_SIERRA_BAR = { setChip() {}, ask() {}, isOpen: () => false, close() {} };
     form.querySelector("input").value = words; form.dispatchEvent(new p.w.Event("submit", { bubbles: true, cancelable: true }));
     for (let i = 0; i < 6; i++) await p.settle();

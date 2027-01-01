@@ -258,8 +258,9 @@ const count = (t) => Number((/\d[\d,]*/.exec(t) || ["NaN"])[0].replace(/,/g, "")
   check("(j) no heading opens on How, What, Where, When, Why, Who or Which", [...p.root.querySelectorAll("h1,h2,h3,h4,summary")].every((h) => !/^(How|What|Where|When|Why|Who|Which)\b/.test(txt(h))));
   check("(j) one title, then headings a level down", p.root.querySelectorAll("h2").length === 1 && [...p.root.querySelectorAll(".cplpc h1, .cplpc h2")].length === 0);
   check("⭐ (j) a control's spoken name starts with the words on it", p.buttons().every((b) => !b.getAttribute("aria-label") || b.getAttribute("aria-label").startsWith(txt(b))), p.buttons().filter((b) => b.getAttribute("aria-label") && !b.getAttribute("aria-label").startsWith(txt(b))).map((b) => [txt(b), b.getAttribute("aria-label")]));
-  const HERS = /^Ask Sierra ?Hide ?Ask$/, hers = () => txt(p.root.querySelector(".cplpc .cplpf-guide"));
-  check("(j) Sierra stands beside each side, her box and nothing to read", HERS.test(hers()) && (await p.press("Student"), HERS.test(hers())), hers());
+  const sides = [p.barAlone()];
+  await p.press("Student"); sides.push(p.barAlone());
+  check("(j) the one bar stands in each side's header, with nothing of hers under it", sides.join() === "true,true", sides);
   check("(j) the site's file list serves it", fs.readFileSync(".github/pages_allowlist.txt", "utf8").includes("publish cpl_pathways_college.js"));
   p.w.close();
 

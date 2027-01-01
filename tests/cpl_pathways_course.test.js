@@ -322,15 +322,18 @@ const collected = /collected/i;
   await click(p, word(panel(p), "Get credit")); pages.credit = floats();
   await click(p, word(bar(p), "Open the list")); pages.list = floats();
   check("⭐ (h) no floating button over a pathway, a course, Get credit or the list", Object.values(pages).every((x) => x === false) && p.at() === iron("/list/public"), [pages, p.at()]);
-  check("(h) her line stands on the page, with a field to ask her (Sam, 2026-12-29)", !!p.root.querySelector(".cplpf-guide .cplpf-gask input"));
+  check("(h) her line stands on the page, and the bar that asks her in its header (Sam, 2026-12-29 and 2027-01-01)", !!p.root.querySelector(".cplpf-guide .cplpf-gline") && !!p.root.querySelector(".cplpf-band .cplpf-find input"));
   await p.back(); await p.back(); await p.back();
   p.w.location.hash = "#cpl-pathways/college/Cerritos%20College"; await V.tick(30); await p.settle();
   const onList = floats();
   p.w.location.hash = "#cpl-pathways"; await V.tick(30); await p.settle();
   check("⭐ (h) nor over a page that holds her line, or her box", onList === false && floats() === false, [onList, floats(), p.chips]);
   p.w.location.hash = "#cpl-pathways/college/Cerritos%20College"; await V.tick(30); await p.settle();
+  p.w.location.hash = iron("/list/public"); await V.tick(30); await p.settle();
   [...p.root.querySelectorAll(".cplpf-guide button")].find((b) => txt(b) === "Hide").click(); await p.settle();
-  check("⭐ (h) it returns to a list once her line is hidden", floats() === true, p.chips);
+  const hid = [floats(), !!p.bar(), !!p.root.querySelector(".cplpf-guide")];
+  p.w.location.hash = "#cpl-pathways/college/Cerritos%20College"; await V.tick(30); await p.settle();
+  check("⭐ (h) nor once her line is hidden: the bar in the header asks her (Sam, 2027-01-01)", hid.join() === "false,true,false" && floats() === false && !!p.bar(), [hid, p.chips]);
   p.w.close();
 
   // ── (i) the look and the words ──

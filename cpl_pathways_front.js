@@ -42,7 +42,6 @@
     BAND + " .cplpf-side b { display:block; font-size:1.2rem; line-height:1.35; } " + BAND + " .cplpf-side span { display:block; font-size:.95rem; line-height:1.4; }",
     BAND + " .cplpf-side:hover b, " + BAND + " .cplpf-side:focus-visible b { text-decoration:underline; text-underline-offset:.2em; }",
     BAND + " .cplpf-row { display:grid; grid-template-columns:minmax(0, 1fr) minmax(170px, 260px) auto; gap:10px; margin:0; }",
-    BAND + " .cplpf-askl { display:flex; align-items:center; gap:8px; width:fit-content; margin:0 0 8px; font-weight:600; } " + BAND + " .cplpf-askl .cplpf-face { width:28px; height:28px; } " + BAND + " .cplpf-askl svg { width:19px; }",
     BAND + " .cplpf-row :is(input, select) { box-sizing:border-box; width:100%; min-width:0; min-height:46px; padding:8px 14px; border:1px solid var(--surface-opaque); border-radius:10px; font:inherit; font-size:1.03rem; color:var(--text-body); background-color:var(--surface-opaque); }",
     BAND + " .cplpf-row input::placeholder { color:var(--text-muted); opacity:1; }",
     BAND + " .cplpf-row button { min-height:46px; padding:8px 20px; border:1px solid var(--surface-opaque); border-radius:10px; font-weight:700; color:var(--seal-blue-text); background:var(--surface-opaque); }",

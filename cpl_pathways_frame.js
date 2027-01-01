@@ -89,6 +89,10 @@
     BAND + " .cplpf-tools select { width:max(250px, calc(var(--cplpf-name, 0) * .54em + 48px)); max-width:100%; text-overflow:ellipsis; min-height:40px; padding:7px 10px; font:600 1rem/1.4 " + SANS + "; color:var(--text-strong); background:var(--surface-opaque); border:1px solid var(--text-muted); border-radius:8px; }",
     BAND + " .cplpf-tools p:not([hidden]) { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:2px 18px; margin:0 -12px 0 0; padding:1px 12px; border-radius:14px; background:color-mix(in srgb, var(--band, var(--seal-blue)) 38%, transparent); }",
     "@container cplpfb (max-width:960px) { " + BAND + " .cplpf-head.has-tools { grid-template-columns:minmax(0, 1fr); } " + BAND + " .cplpf-tools { grid-column:1; grid-row:auto; justify-items:start; max-width:none; margin-top:12px; } " + BAND + " .cplpf-tools p:not([hidden]) { justify-content:flex-start; margin:0 0 0 -12px; } }",
+    BAND + " .cplpf-askl { display:flex; align-items:center; gap:8px; width:fit-content; margin:0 0 8px; font-weight:600; } " + BAND + " .cplpf-askl .cplpf-face { width:28px; height:28px; } " + BAND + " .cplpf-askl svg { width:19px; }",
+    BAND + " .cplpf-find button { min-height:48px; padding:8px 20px; border:1px solid var(--surface-opaque); border-radius:10px; font-weight:700; color:var(--seal-blue-text); background:var(--surface-opaque); }",
+    BAND + " .cplpf-find { grid-column:1 / -1; display:grid; grid-template-columns:minmax(0, 1fr) auto; gap:8px 12px; margin:16px 0 0; } " + BAND + " .cplpf-find .cplpf-askl { grid-column:1 / -1; margin:0; }",
+    BAND + " .cplpf-find input { min-width:0; min-height:48px; box-sizing:border-box; padding:9px 14px; border:1px solid var(--text-muted); border-radius:8px; background:var(--surface-opaque); color:var(--text-strong); font:inherit; } " + BAND + " .cplpf-find input::placeholder { color:var(--text-muted); opacity:1; }",
     BAND + ".is-slim .cplpf-bar { padding-bottom:12px; padding-top:12px; }",
     BAND + ".is-small + * { position:relative; z-index:3; margin-top:-52px; }",
     BAND + ".is-tall + * { position:relative; z-index:3; margin-top:26px; }",
@@ -277,7 +281,7 @@
   }
   function paint() {
     var p = parts();
-    p.ask.hidden = !(now && now.ask) || say.guided;
+    p.ask.hidden = !(now && now.ask) || say.guided || p.head.classList.contains("has-find");   // the bar asks her
     p.as.hidden = !(now && now.views) || !!(now.door && !say.chosen);   // the front page's own question comes first
     p.who.hidden = p.ask.hidden && p.as.hidden;
     p.student.setAttribute("aria-pressed", say.view === "student" ? "true" : "false");
@@ -371,6 +375,38 @@
     if (typeof window.scrollTo !== "function") return;
     try { window.scrollTo(0, there ? Math.max(0, at.getBoundingClientRect().top + window.pageYOffset - 16) : 0); } catch (e) { /* a page with no layout */ }
   }
+  /* One bar in the header of every view, the front page's own (Sam, 2027-01-01: "one search/question/anything bar and sierra
+     handles the navigation and response"). o.ask(text, from) takes what was typed, and false from it leaves the words where
+     they stand; o.narrow(text) hears each letter, for a page that holds a list; o.hint is the box's example. bar() with
+     nothing takes it out. What is being typed is never touched. */
+  function bar(o) {
+    if (!P) return null;
+    var b = P.find;
+    if (!o) {
+      if (b && b.parentNode) { b.parentNode.removeChild(b); b.querySelector("input").value = ""; }
+      if (P.head.classList.contains("has-find")) { P.head.classList.remove("has-find"); paint(); }
+      return null;
+    }
+    if (!b) {
+      var field = el("input"), go = el("button", "cplpf-go", "Search");
+      b = P.find = el("form", "cplpf-find", [el("p", "cplpf-askl", [face(), el("span", null, "Search or ask Sierra")]), field, go]);
+      b.setAttribute("role", "search"); b.setAttribute("aria-label", "Search or ask Sierra"); b.tabIndex = -1;   // where the keyboard lands once her line is hidden, with no phone keyboard opening
+      field.type = "text"; field.autocomplete = "off"; field.maxLength = 300; field.setAttribute("aria-label", "Search or ask Sierra");
+      go.type = "submit";
+      field.addEventListener("input", function () { if (b.narrow) b.narrow(field.value); });
+      b.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var text = field.value.trim();
+        if (!text) { field.focus(); return; }
+        if (!b.ask || b.ask(text, field) !== false) field.value = "";
+      });
+    }
+    b.ask = o.ask || null; b.narrow = o.narrow || null;
+    b.querySelector("input").placeholder = o.hint || "A certificate, a program, a college or a question";
+    if (b.parentNode !== P.head) P.head.appendChild(b);
+    if (!P.head.classList.contains("has-find")) { P.head.classList.add("has-find"); paint(); }
+    return b;
+  }
   /* Sierra beside a view, at every step (Sam, 2026-12-29: "You can always ask Sierra for help along the way ... allow the
      user to add a note or questions for Sierra at each step"): a field to ask her, Hide, and a line only where it changes
      what a reader does next; with none, the bold words name the field. Given the strip already on the page, it changes that
@@ -380,26 +416,13 @@
   function strip(line, s, o) {
     o = o || {};
     if (!s) {
-      var field = el("input"), go = el("button", "cplpf-go second", "Ask"), form = el("form", "cplpf-gask", [field, go]);
-      field.type = "text"; field.autocomplete = "off"; field.maxLength = 300;
-      field.setAttribute("aria-label", "Ask Sierra about this page"); field.placeholder = "Ask about this page";
-      go.type = "submit"; go.setAttribute("aria-label", "Ask Sierra");
-      form.addEventListener("submit", function (e) {
-        e.preventDefault();
-        var text = field.value.trim();
-        if (!text) { field.focus(); return; }
-        field.value = "";
-        if (s.ask) s.ask(text, field);
-      });
-      s = el("section", "cplpf-guide", [face(), el("p", "cplpf-gline", [el("b"), " "]), word("Hide", function () { guided(false); }), form, el("p", "cplpf-goffer")]);
+      s = el("section", "cplpf-guide", [face(), el("p", "cplpf-gline", [el("b"), " "]), word("Hide", function () { guided(false); }), el("p", "cplpf-goffer")]);
       s.querySelector(".cplpf-word").setAttribute("aria-label", "Hide Sierra");
       s.setAttribute("aria-label", "Sierra, your guide");
       s.tabIndex = -1;
     }
-    s.ask = o.ask || null;
-    s.querySelector(".cplpf-gask").hidden = !o.ask;
     var who = s.querySelector("b"), said = s.querySelector("p").lastChild, offer = s.querySelector(".cplpf-goffer"), key = o.offer ? o.offer.said + "|" + (o.offer.answer || "") + o.offer.label : "";
-    if (said.nodeValue !== " " + line || !who.firstChild) { who.textContent = line ? "Sierra." : "Ask Sierra"; said.nodeValue = " " + line; }
+    if (said.nodeValue !== " " + line || !who.firstChild) { who.textContent = "Sierra."; said.nodeValue = " " + line; }
     if (offer.key !== key) {
       offer.key = key; offer.textContent = "";
       if (o.offer) offer.appendChild(document.createTextNode(o.offer.answer ? o.offer.answer + " " : "You said: \u201C" + o.offer.said + "\u201D "));
@@ -472,6 +495,7 @@
   }
 
   F.seek = seek; F.wordsOf = wordsOf; F.sameWork = named;
+  F.bar = bar;
   F.set = set; F.seat = seat; F.arriveAt = arriveAt; F.strip = strip; F.parts = parts; F.ensureCss = ensureCss;
   F.view = view; F.el = el; F.clear = clear; F.slashed = slashed; F.word = word; F.next = next; F.box = box; F.card = card; F.peak = peak; F.face = face;
   F.onScreen = function (page) { return !!(P && P.band.isConnected && page && page.parentNode === P.band.parentNode); };
