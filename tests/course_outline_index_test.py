@@ -397,6 +397,15 @@ check("11 Victor Valley's records name AUTO 79.1 as its own code, and folded the
       "AUTO 79.1" in vv and "AUTO 79" in vv and "AUTO 79.1" not in vv_old and len(vv) > len(vv_old),
       (len(vv), len(vv_old)))
 
+# S881: a record prints a subject with periods as its college's links do, and the two meet on one code.
+sm = idx.record_codes(["college_of_san_mateo"])["college_of_san_mateo"]
+check("11b a record's MUS. 100 and P.E. 102 read MUS 100 and PE 102, as link_code reads the link; a number keeps its "
+      "period, and a subject with none reads as before",
+      [idx.undotted(t) for t in ("MUS. 100", "P.E. 102", "E.S.L. 006A", "AQUA 109.1", "NC.ADMJ 199A", "ACC-1A", "")]
+      == ["MUS 100", "PE 102", "ESL 006A", "AQUA 109.1", "NC.ADMJ 199A", "ACC-1A", ""]
+      and all(idx.norm_code(idx.undotted(t)) == idx.link_code(t) for t in ("MUS. 100", "P.E. 102", "R.E. 100"))
+      and {"MUS 100", "PE 102", "RE 100", "AQUA 109.1"} <= set(sm), len(sm))
+
 # S866n: a subject of two letter runs keys whole for a listed college (City College of San Francisco's F SC 106 was
 # live as SC 106, and O H 50 was never keyed), and nothing changes without the list.
 subs = tuple(idx.two_part_subjects(["city_of_san_francisco"]))
