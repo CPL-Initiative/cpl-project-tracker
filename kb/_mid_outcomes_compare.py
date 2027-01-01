@@ -1534,7 +1534,7 @@ def main(argv=None):
         rows = outcome_rows_live()
         want = {course_key(c, k) for c, k in json.load(open(os.path.join(ROOT, "kb", "reference", "recheck551_keys.json"), encoding="utf-8"))}
         got = [{k: r.get(k) for k in ("college", "course_code", "course_title", "kind", "outcomes", "source_url")} for r in rows if course_key(r["college"], r["course_code"]) in want]
-        with open(os.path.join(ROOT, "kb", "status", "mid_outcomes_compare_recheck551.json"), "w", encoding="utf-8") as fh:
+        with open(os.path.join(ROOT, "kb", "status", "mid_outcomes_compare_recheck551.txt"), "w", encoding="utf-8") as fh:
             json.dump(got, fh, ensure_ascii=False, indent=0)
         print("recheck551: %d classes asked, %d rows found" % (len(want), len(got)))
         label = ("the live `course_outcomes` table (source: live; PostgREST with the anon key, read-only, %d rows "
