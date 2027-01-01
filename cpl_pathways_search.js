@@ -172,14 +172,15 @@
     if (n) return [F.el("b", null, courses(n, r.courses)), key === "here" ? (n === 1 ? " has CPL" : " have CPL") : key === "there" ? (n === 1 ? " has" : " have") + " CPL at another college" : (r.here * 2 > r.courses ? " could take another credential" : " could take CPL")];
     return key === "adopt" && r.here ? credit(p, "here", counting) : ["No course has CPL yet"];
   }
-  /* A record whose confidence bar is low says so on its row, with what its checks found (Sam, 2026-11-28: a bar and a
-     public flag, nothing hidden). A pathway shows its lowest, by the program's own title, or its award where that is the
-     pathway's title too. */
+  /* A record whose confidence bar is low says so on its row (Sam, 2026-11-28: a bar and a public flag). A pathway shows its
+     lowest, by the program's own title, or its award where that is the pathway's title too. What the checks found is the
+     college's to read; a student or a partner reads who has the final word (Sam, 2026-12-31: "so they consult their college
+     catalog and counselors for authoritative info"). */
   function low(p) {
     var F = kit(), at = null;
     p.stops.forEach(function (s) { if (s.row && s.row.low && (!at || s.row.low.bar < at.row.low.bar)) at = s; });
     if (!at) return null;
-    var says = at.row.low.says.join(" ");
+    var says = F.say.view === "college" && !F.say.partner ? at.row.low.says.join(" ") : "Confirm with the college's catalog and a counselor.";
     return F.el("p", "cplps-low", [p.stops.length > 1 ? (at.title === p.title ? words().upper(ONE[at.level]) : at.title) + ": " : null, bar(at.row.low.bar), says ? ". " + says : null]);
   }
   function bar(n) { return window.CPL_PATHWAYS_TAB.parts.confidence(n); }

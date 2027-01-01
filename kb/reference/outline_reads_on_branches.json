@@ -147,6 +147,15 @@
    "slugs": "compton"
   },
   {
+   "path": "kb/course_outcomes/compton/read_53173824932_p1of1.json",
+   "at": "2027-01-01T18:13:08Z",
+   "wanted": 530,
+   "slice": 530,
+   "trial": false,
+   "branch": "claude/lecture-lab-labels-s881",
+   "slugs": "compton"
+  },
+  {
    "path": "kb/course_outcomes/trial_53173212154/read.json",
    "at": "2027-01-01T17:31:27Z",
    "wanted": 530,
@@ -163,24 +172,6 @@
    "trial": false,
    "branch": "claude/elumen-scan-s881",
    "slugs": "contra_costa"
-  },
-  {
-   "path": "kb/course_outcomes/cuesta/read_53168752047_p1of1.json",
-   "at": "2027-01-01T16:58:31Z",
-   "wanted": 61,
-   "slice": 61,
-   "trial": false,
-   "branch": "claude/outlines-passed-over-reads-s881",
-   "slugs": "cuesta"
-  },
-  {
-   "path": "kb/course_outcomes/cuesta/read_53168752047_p1of1.json",
-   "at": "2027-01-01T16:58:31Z",
-   "wanted": 61,
-   "slice": 61,
-   "trial": false,
-   "branch": "claude/outlines-passed-over-s881",
-   "slugs": "cuesta"
   },
   {
    "path": "kb/course_outcomes/elumen_trial_dvc_53002974932/read.json",
@@ -525,42 +516,6 @@
    "slugs": "rio_hondo"
   },
   {
-   "path": "kb/course_outcomes/riohondo/read_53170464280_p1of1.json",
-   "at": "2027-01-01T17:12:11Z",
-   "wanted": 52,
-   "slice": 52,
-   "trial": false,
-   "branch": "claude/outlines-passed-over-reads-s881",
-   "slugs": "rio_hondo"
-  },
-  {
-   "path": "kb/course_outcomes/riohondo/read_53170464280_p1of1.json",
-   "at": "2027-01-01T17:12:11Z",
-   "wanted": 52,
-   "slice": 52,
-   "trial": false,
-   "branch": "claude/outlines-passed-over-s881",
-   "slugs": "rio_hondo"
-  },
-  {
-   "path": "kb/course_outcomes/saddleback/read_53172416829_p1of1.json",
-   "at": "2027-01-01T17:25:11Z",
-   "wanted": 14,
-   "slice": 14,
-   "trial": false,
-   "branch": "claude/outlines-passed-over-reads-s881",
-   "slugs": "saddleback"
-  },
-  {
-   "path": "kb/course_outcomes/saddleback/read_53172416829_p1of1.json",
-   "at": "2027-01-01T17:25:11Z",
-   "wanted": 14,
-   "slice": 14,
-   "trial": false,
-   "branch": "claude/outlines-passed-over-s881",
-   "slugs": "saddleback"
-  },
-  {
    "path": "kb/course_outcomes/craftonhills/read_53165760430_p1of1.json",
    "at": "2027-01-01T16:30:44Z",
    "wanted": 12,
@@ -579,60 +534,6 @@
    "slugs": "san_bernardino_valley"
   },
   {
-   "path": "kb/course_outcomes/craftonhills/read_53168039907_p1of3.json",
-   "at": "2027-01-01T17:07:25Z",
-   "wanted": 840,
-   "slice": 280,
-   "trial": false,
-   "branch": "claude/san-bernardino-valley-reads-s881",
-   "slugs": "san_bernardino_valley"
-  },
-  {
-   "path": "kb/course_outcomes/craftonhills/read_53168039907_p2of3.json",
-   "at": "2027-01-01T17:27:43Z",
-   "wanted": 840,
-   "slice": 280,
-   "trial": false,
-   "branch": "claude/san-bernardino-valley-reads-s881",
-   "slugs": "san_bernardino_valley"
-  },
-  {
-   "path": "kb/course_outcomes/craftonhills/read_53168039907_p3of3.json",
-   "at": "2027-01-01T17:48:34Z",
-   "wanted": 840,
-   "slice": 280,
-   "trial": false,
-   "branch": "claude/san-bernardino-valley-reads-s881",
-   "slugs": "san_bernardino_valley"
-  },
-  {
-   "path": "kb/course_outcomes/craftonhills/read_53175995400_p1of1.json",
-   "at": "2027-01-01T18:03:49Z",
-   "wanted": 149,
-   "slice": 149,
-   "trial": false,
-   "branch": "claude/san-bernardino-valley-reads-s881",
-   "slugs": "san_bernardino_valley"
-  },
-  {
-   "path": "kb/course_outcomes/delta/read_53171400591_p1of1.json",
-   "at": "2027-01-01T17:19:37Z",
-   "wanted": 58,
-   "slice": 58,
-   "trial": false,
-   "branch": "claude/outlines-passed-over-reads-s881",
-   "slugs": "san_joaquin_delta"
-  },
-  {
-   "path": "kb/course_outcomes/delta/read_53171400591_p1of1.json",
-   "at": "2027-01-01T17:19:37Z",
-   "wanted": 58,
-   "slice": 58,
-   "trial": false,
-   "branch": "claude/outlines-passed-over-s881",
-   "slugs": "san_joaquin_delta"
-  },
-  {
    "path": "kb/course_outcomes/trial_53031359939/read.json",
    "at": "2026-12-31T20:16:29Z",
    "wanted": 977,
@@ -649,24 +550,6 @@
    "trial": true,
    "branch": "claude/trial-delta2-s881",
    "slugs": "san_joaquin_delta"
-  },
-  {
-   "path": "kb/course_outcomes/sac/read_53167730136_p1of1.json",
-   "at": "2027-01-01T16:50:19Z",
-   "wanted": 74,
-   "slice": 74,
-   "trial": false,
-   "branch": "claude/outlines-passed-over-reads-s881",
-   "slugs": "santa_ana"
-  },
-  {
-   "path": "kb/course_outcomes/sac/read_53167730136_p1of1.json",
-   "at": "2027-01-01T16:50:19Z",
-   "wanted": 74,
-   "slice": 74,
-   "trial": false,
-   "branch": "claude/outlines-passed-over-s881",
-   "slugs": "santa_ana"
   }
  ],
  "skipped": []

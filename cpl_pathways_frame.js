@@ -151,6 +151,8 @@
     TAB + " .cplpf-guide p { margin:0; }",
     TAB + " .cplpf-guide b { color:var(--text-strong); }",
     TAB + " .cplpf-face { display:grid; place-items:center; width:44px; height:44px; border-radius:50%; background:var(--seal-blue); color:var(--on-seal-blue, var(--white)); }",
+    TAB + " .cplpf-point { position:absolute; left:0; top:0; z-index:4; width:36px; height:31px; pointer-events:none; transition:transform .75s cubic-bezier(.45, .05, .25, 1); } @media (prefers-reduced-motion: reduce) { " + TAB + " .cplpf-point { transition:none; } } " + TAB + " .cplpf-point svg { display:block; width:36px; height:31px; overflow:visible; }",
+    TAB + " .cplpf-point path { fill:var(--map-crimson); stroke:var(--white); stroke-width:11; stroke-linejoin:round; paint-order:stroke; }",
     TAB + " .cplpf-face svg { width:30px; height:auto; overflow:visible; }",
     TAB + " .cplpf-gask { grid-column:2 / -1; display:grid; grid-template-columns:minmax(0, 1fr) auto; gap:10px; margin:4px 0 0; }",
     TAB + " .cplpf-gask[hidden], " + TAB + " .cplpf-goffer[hidden] { display:none; }",
@@ -472,6 +474,59 @@
   }
 
   F.seek = seek; F.wordsOf = wordsOf; F.sameWork = named;
+  /* The MAP pointer shows the next step (Sam, 2027-01-01: "should we have our little crimson map directional pointer friend
+     playfully prompt for it? and anywhere else user needs to take a next step?"). One on a page at a time, always beside
+     words that say the same. It appears by the last choice and glides past each of them to the words, in one sweep with no
+     hop (his words on the first version: "it hops pretty quickly...maybe smooth it out a bit"): under five seconds of
+     motion, and none for a reader who asked for less. A choice under the mouse or the keyboard draws it near, and it leaves
+     once the step is taken.
+     point(host, seat, choices): host holds it, seat is the words it rests by. point() sends it away. */
+  var PT = null;
+  function point(host, seat, choices) {
+    var was = PT && PT.node.isConnected ? PT.node.getBoundingClientRect() : null;
+    if (PT) { PT.off(); PT = null; }
+    if (!host || !seat) return;
+    var NS = "http://www.w3.org/2000/svg", svg = document.createElementNS(NS, "svg"), path = document.createElementNS(NS, "path"), node = el("span", "cplpf-point", [svg]), watch = null, ends = [], flight = null, later = 0, on = null;
+    svg.setAttribute("viewBox", "0 0 141 121"); path.setAttribute("d", "M70.5 6 135 116 70.5 79 6 116Z"); svg.appendChild(path);
+    node.setAttribute("aria-hidden", "true");
+    host.appendChild(node);
+    var still = typeof node.animate !== "function" || window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function pose(x, y, turn) { return "translate(" + x.toFixed(1) + "px, " + y.toFixed(1) + "px) rotate(" + (turn || 180).toFixed(1) + "deg)"; }
+    function spot(t) {   // over the top edge of a choice, or at the end of the words
+      var h = host.getBoundingClientRect(), r = t.getBoundingClientRect(), x = r.left - h.left, y = r.top - h.top;
+      return t === seat ? [x + r.width + 12, y + r.height / 2 - 15] : [x + Math.min(r.width / 2, 130) - 18, y - 24];
+    }
+    function rest(t) { var s = spot(on = t); node.style.transform = pose(s[0], s[1]); }
+    function go(t) {   // the style's own transition carries it, from wherever it is
+      clearTimeout(later);
+      if (t === on) return;
+      if (flight) {
+        node.style.transition = "none"; node.style.transform = window.getComputedStyle(node).transform; node.getBoundingClientRect();
+        flight.cancel(); flight = null; node.style.transition = "";
+      }
+      rest(t);
+    }
+    function heard(t, name, f) { t.addEventListener(name, f); ends.push(function () { t.removeEventListener(name, f); }); }
+    rest(seat);
+    (choices || []).forEach(function (t) { ["pointerenter", "focus"].forEach(function (n) { heard(t, n, function () { go(t); }); }); ["pointerleave", "blur"].forEach(function (n) { heard(t, n, function () { clearTimeout(later); later = setTimeout(function () { go(seat); }, 260); }); }); });
+    if (typeof window.ResizeObserver === "function") { watch = new window.ResizeObserver(function () { rest(on); }); watch.observe(host); }
+    PT = { node: node, off: function () { clearTimeout(later); ends.forEach(function (f) { f(); }); if (watch) watch.disconnect(); if (node.parentNode) node.parentNode.removeChild(node); } };
+    if (still) return;
+    /* The sweep: one leg to each choice, last to first, and one to the words. It slows at a choice and never stops there, rises
+       a little between two of them, and leans the way it goes. */
+    var h = host.getBoundingClientRect(), stops = (choices || []).map(spot).reverse(), first = stops[0] || spot(seat), at = [was ? [was.left - h.left, was.top - h.top] : [Math.min(first[0] + 80, h.width - 40), first[1] - 56]].concat(stops, [spot(seat)]), k = [], ms = 0;
+    for (var i = 1; i < at.length; i++) {
+      var p = at[i - 1], q = at[i], dx = q[0] - p[0], dy = q[1] - p[1], far = Math.sqrt(dx * dx + dy * dy), took = Math.max(650, Math.min(was && i === 1 ? 2200 : 1300, 350 + far * 2.8)), steps = Math.ceil(took / 40), lift = i === 1 && was ? 18 : i > 1 && i < at.length - 1 ? 12 : 0, across = Math.abs(dx) > Math.abs(dy);
+      for (var n = i > 1 ? 1 : 0; n <= steps; n++) {
+        var t = n / steps, go1 = i === 1 || i === at.length - 1 ? i === 1 && at.length > 2 ? t * (2 - t) * .85 + t * .15 : t * t * (3 - 2 * t) : t - .7 * Math.sin(2 * Math.PI * t) / (2 * Math.PI), up = lift * (1 - Math.cos(2 * Math.PI * go1)) / 2;
+        k.push({ t: ms + took * t, transform: pose(p[0] + dx * go1 + (across ? 0 : up), p[1] + dy * go1 - (across ? up : 0), 180 - Math.max(-9, Math.min(9, dx / 30)) * Math.sin(Math.PI * go1)), opacity: was || i > 1 ? 1 : Math.min(1, t * 2.5) });
+      }
+      ms += took;
+    }
+    flight = node.animate(k.map(function (x) { return { offset: Math.min(1, x.t / ms), transform: x.transform, opacity: x.opacity }; }), { duration: ms });
+    flight.onfinish = function () { flight = null; };
+  }
+  F.point = point;
   F.set = set; F.seat = seat; F.arriveAt = arriveAt; F.strip = strip; F.parts = parts; F.ensureCss = ensureCss;
   F.view = view; F.el = el; F.clear = clear; F.slashed = slashed; F.word = word; F.next = next; F.box = box; F.card = card; F.peak = peak; F.face = face;
   F.onScreen = function (page) { return !!(P && P.band.isConnected && page && page.parentNode === P.band.parentNode); };

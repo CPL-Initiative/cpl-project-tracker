@@ -3,12 +3,12 @@
   "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
   "totals": {
     "rows": 333,
-    "frees": 21375,
+    "frees": 22209,
     "frees_by_unit": {
       "CR rows": 31055,
       "addenda": 71,
       "colleges": 20,
-      "courses": 21375,
+      "courses": 22209,
       "credentials": 852,
       "other": 4724,
       "programs": 2767
@@ -32,7 +32,7 @@
       },
       "outline_reread": {
         "rows": 66,
-        "frees": 4556
+        "frees": 4429
       },
       "programs_tool_gap": {
         "rows": 7,
@@ -45,6 +45,10 @@
       "outline_no_objectives": {
         "rows": 5,
         "frees": 2052
+      },
+      "outline_source_blocked": {
+        "rows": 2,
+        "frees": 1036
       },
       "outline_reader_not_run": {
         "rows": 3,
@@ -91,12 +95,12 @@
         "frees": 189
       },
       "outline_read_remainder": {
-        "rows": 2,
-        "frees": 186
+        "rows": 1,
+        "frees": 184
       },
       "outline_not_in_index": {
         "rows": 5,
-        "frees": 283
+        "frees": 278
       },
       "queue_backlog": {
         "rows": 1,
@@ -145,10 +149,6 @@
       "programs_addenda_unread": {
         "rows": 1,
         "frees": 71
-      },
-      "outline_source_blocked": {
-        "rows": 1,
-        "frees": 68
       },
       "pile_mint_course_moves": {
         "rows": 1,
@@ -710,6 +710,37 @@
       "pillar": "Collect",
       "from": "S881, the course objectives and SLOs push (docs/plans/objectives_slos_push_plan.md)",
       "leaves_when": "The college's objectives load, from outlines it fills in or from a list it hands over"
+    },
+    {
+      "area": "courses",
+      "id": "hunt-courses-san-bernardino-valley-objectives-wait-on-college-s881",
+      "key": "hunt-courses-san-bernardino-valley-objectives-wait-on-college-s881",
+      "kind": "outline_source_blocked",
+      "college": "San Bernardino Valley College",
+      "rewords": "outline_reread|San Bernardino Valley College",
+      "source": "The college's public list of outcomes, a PDF of October 2024 (kb/course_outcomes/grok_san_bernardino_valley); valleycollege.curriqunet.com, which asks for a sign-in",
+      "reason": "968 courses on Active programs hold no objectives, and 159 of them hold no outcomes either. Its public list of outcomes, a PDF of October 2024, prints no objectives. Its course outlines stand behind a sign-in. A list or an export from the college's curriculum office brings both.",
+      "examples": [
+        "ACCT 010 Bookkeeping: 4 outcomes on file, no objectives printed, https://www.valleycollege.edu/accreditation/comprehensive_slo_spreadsheet.pdf",
+        "ACR 020 Non-Structural Body Repair: 2 outcomes on file, no objectives printed, https://www.valleycollege.edu/accreditation/comprehensive_slo_spreadsheet.pdf",
+        "ADJUS 101 Introduction to Administration of Justice: 3 outcomes on file, no objectives printed, https://www.valleycollege.edu/accreditation/comprehensive_slo_spreadsheet.pdf"
+      ],
+      "found_on": "2026-12-31",
+      "recheck_on": "2027-01-02",
+      "owner": "The college (COBI rechecks)",
+      "frees": {
+        "n": 968,
+        "what": "courses with no objectives"
+      },
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "No source"
+      ],
+      "pillar": "Collect",
+      "from": "S881, the course objectives and SLOs push (docs/plans/objectives_slos_push_plan.md)",
+      "leaves_when": "The college hands over its outlines or a list, or opens a public page that prints them, and its objectives load",
+      "recheck_note": "S881, 2027-01-01, 10:08 AM PT: the college's outlines stand on a public list it shares with Crafton Hills College, craftonhills.curriqunet.com, where each row names its college. The CPL curator asked for the read that morning. All 989 outlines of its courses on Active programs answered: every one prints outcomes and 987 print objectives (reads 53168039907 and 53175995400). Nothing waits on the college. The row closes when the load (host=craftonhills, kind=missing, slugs=san_bernardino_valley) is live. The college's own site still asks for a sign-in and is not read."
     },
     {
       "kind": "outline_source",
@@ -1701,39 +1732,6 @@
       ]
     },
     {
-      "kind": "outline_reread",
-      "college": "San Bernardino Valley College",
-      "source": "The college's public list of outcomes, a PDF of October 2024 (kb/course_outcomes/grok_san_bernardino_valley); valleycollege.curriqunet.com, which asks for a sign-in",
-      "reason": "968 courses on Active programs hold no objectives, and 159 of them hold no outcomes either. Its public list of outcomes, a PDF of October 2024, prints no objectives. Its course outlines stand behind a sign-in. A list or an export from the college's curriculum office brings both.",
-      "found_on": "2026-12-31",
-      "frees": {
-        "n": 159,
-        "what": "courses"
-      },
-      "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-      "recheck_on": "2027-01-28",
-      "owner": "The college (COBI rechecks)",
-      "pillar": "Collect",
-      "examples": [
-        "ACCT 010",
-        "ACCT 030",
-        "ACCT 047"
-      ],
-      "actions": [
-        "Paste a URL",
-        "Name a contact",
-        "Needs a sign-in",
-        "No source"
-      ],
-      "key": "outline_reread|San Bernardino Valley College",
-      "awaits_college": [
-        "objectives",
-        "slos"
-      ],
-      "awaits_why": "outlines behind a sign-in",
-      "reworded_by": "hunt-courses-san-bernardino-valley-objectives-wait-on-college-s881"
-    },
-    {
       "area": "courses",
       "id": "hunt-courses-blank-desc-peralta-historical-s811",
       "key": "hunt-courses-blank-desc-peralta-historical-s811",
@@ -2533,8 +2531,8 @@
     {
       "kind": "outline_read_fault",
       "college": "San Joaquin Delta College",
-      "source": "Course outlines, read run 53152652955",
-      "reason": "a new-only reread asks for 4 courses (index 53007429947 of 2026-12-31 holds an outline for 978 of its record courses and the filed reads from delta.curricunet.com hold SLOs for 974); the filed reads outrank the census here (the census found no course outline system); its newest read (run 53152652955) shows a read fault, 4 pages not HTTP 200: look at the read; it is not ranked lower",
+      "source": "Course outlines, read run 53171400591",
+      "reason": "a new-only reread asks for 12 courses (index 53160788817 of 2027-01-01 holds an outline for 1040 of its record courses and the filed reads from delta.curricunet.com hold SLOs for 1028); the filed reads outrank the census here (the census found no course outline system); its newest read (run 53171400591) shows a read fault, 4 pages not HTTP 200: look at the read; it is not ranked lower",
       "found_on": "2027-01-01",
       "frees": {
         "n": 63,
@@ -2819,7 +2817,7 @@
       "kind": "outline_reread",
       "college": "Chaffey College",
       "source": "Course outlines (SLOs and objectives)",
-      "reason": "SLOs are loaded with courses left, and a new-only reread would ask for 0 courses (index 53003061785 of 2026-12-31 holds an outline for 790 of its record courses and the filed reads from chaffey.curriqunet.com hold SLOs for 782; 8 more are not asked again for now: a read by today's parser opened each page and found no outcome for the college, or no page (run 48755220313: 8))",
+      "reason": "SLOs are loaded with courses left, and a new-only reread would ask for 0 courses (index 53161994087 of 2027-01-01 holds an outline for 792 of its record courses and the filed reads from chaffey.curriqunet.com hold SLOs for 784; 8 more are not asked again for now: a read by today's parser opened each page and found no outcome for the college, or no page (run 48755220313: 8))",
       "found_on": "2026-12-27",
       "frees": {
         "n": 45,
@@ -3342,6 +3340,49 @@
         "No source"
       ],
       "key": "outline_reread|Las Positas College"
+    },
+    {
+      "kind": "outline_reread",
+      "college": "Santiago Canyon College",
+      "source": "Course outlines (SLOs and objectives)",
+      "reason": "SLOs are loaded with courses left, and index 53158017904: sac.curriqunet.com lists its outlines under Santa Ana and none under santiago_canyon",
+      "found_on": "2026-12-27",
+      "frees": {
+        "n": 32,
+        "what": "courses"
+      },
+      "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
+      "recheck_on": "2027-01-03",
+      "owner": "COBI (the source hunt)",
+      "pillar": "Collect",
+      "examples": [
+        "ABE 009",
+        "ABE 023",
+        "ABE 024"
+      ],
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "key": "outline_reread|Santiago Canyon College",
+      "also": [
+        {
+          "key": "hunt-courses-santiago-canyon-outline-host",
+          "source": "eLumen guest read 47765423972 (sccollege.elumenapp.com), load 47779809808, #4287",
+          "reason": "The college's own outlines are read and live: the full guest read 47765423972 listed 1,446 courses at 108 departments and read 1,445; load 47779809808 inserted 2,883 rows (1,441 SLO, 1,442 objective), course_outcomes 100,173 to 103,056 by live read, and #4287 merged on 2026-12-07. Two courses remain. The walk counts 1 listed course unread and does not name it, so the reader is to file the unread course's code and reason. PBLC 115 Plan Interpretation and Cost Estimating answered 200 and prints objectives and no SLOs (the load's one skipped row). 931 rows carry no_code_match at confidence 30 because no loaded Santiago Canyon program record names their code (ABE 010, ABE 011, ACCT 135, ACCT 136 and ACCT 209 among them); they are loaded and flagged, and clear as program records name them. It leaves when the unread course is named and read, and PBLC 115 is read again or recorded as printing no SLOs.",
+          "owner": "The CPL queue (nightly)",
+          "recheck_on": "2027-01-03"
+        },
+        {
+          "key": "hunt-courses-santiago-canyon-12-not-on-own-list-s881",
+          "source": "The college's own course list at sccollege.elumenapp.com, 1,446 courses, read on December 7, 2026 (kb/course_outcomes/elumen_walk_47765423972.json)",
+          "reason": "12 courses on the college's Active programs have no outline under their own code on the college's course list: ASL 114, BIOL 212, BIOL 214, ENGL 220, ENGL 233A, ENGL 233B, ENGL 241, ENGL 242, ENGL 243, MATH 170, MUS 114B, SOC 150. Until the correction of January 1, 2027 they held Santa Ana College's outlines, which stand on another list under the same numbers. They now hold no outcomes and no objectives. Three of them may have taken a new number. For BIOL 212 the list shows BIOL 213 and BIOL 221 Animal Diversity and Evolution; for BIOL 214, BIOL 215 and BIOL 231 Plant Diversity and Ecology; for MATH 170, MATH 171 Precalculus and Trigonometry. A near title is no proof, so nothing is filed from them.",
+          "owner": "COBI",
+          "recheck_on": "2027-01-15"
+        }
+      ]
     },
     {
       "area": "courses",
@@ -4900,35 +4941,6 @@
       "key": "outline_reread|Coastline Community College"
     },
     {
-      "area": "courses",
-      "id": "hunt-courses-santiago-canyon-12-not-on-own-list-s881",
-      "key": "hunt-courses-santiago-canyon-12-not-on-own-list-s881",
-      "kind": "outline_not_in_index",
-      "college": "Santiago Canyon College",
-      "source": "The college's own course list at sccollege.elumenapp.com, 1,446 courses, read on December 7, 2026 (kb/course_outcomes/elumen_walk_47765423972.json)",
-      "reason": "12 courses on the college's Active programs have no outline under their own code on the college's course list: ASL 114, BIOL 212, BIOL 214, ENGL 220, ENGL 233A, ENGL 233B, ENGL 241, ENGL 242, ENGL 243, MATH 170, MUS 114B, SOC 150. Until the correction of January 1, 2027 they held Santa Ana College's outlines, which stand on another list under the same numbers. They now hold no outcomes and no objectives. Three of them may have taken a new number. For BIOL 212 the list shows BIOL 213 and BIOL 221 Animal Diversity and Evolution; for BIOL 214, BIOL 215 and BIOL 231 Plant Diversity and Ecology; for MATH 170, MATH 171 Precalculus and Trigonometry. A near title is no proof, so nothing is filed from them.",
-      "examples": [
-        "BIOL 212 Animal Diversity and Ecology: no outline under this code; the list shows BIOL 213 and BIOL 221 Animal Diversity and Evolution",
-        "MATH 170 Pre-Calculus Mathematics: no outline under this code; the list shows MATH 171 Precalculus and Trigonometry",
-        "ENGL 241 Survey of American Literature, 1600-1865: no outline under this code, and none for ENGL 242 or ENGL 243"
-      ],
-      "found_on": "2027-01-01",
-      "recheck_on": "2027-01-15",
-      "owner": "COBI",
-      "frees": {
-        "n": 12,
-        "what": "courses"
-      },
-      "actions": [
-        "Paste a URL",
-        "Name a contact",
-        "No source"
-      ],
-      "pillar": "Collect",
-      "from": "S881, the course objectives and SLOs push (docs/plans/objectives_slos_push_plan.md)",
-      "leaves_when": "Each of the 12 courses holds the college's own outcomes and objectives, or the college's list or catalog shows that the course has a new number or is no longer offered, and that is recorded"
-    },
-    {
       "area": "programs",
       "id": "hunt-programs-e",
       "kind": "programs_held_for_person",
@@ -5895,6 +5907,35 @@
         "No source"
       ],
       "key": "outline_reread|Napa Valley College"
+    },
+    {
+      "area": "courses",
+      "id": "hunt-courses-san-bernardino-valley-seven-not-on-shared-list-s881",
+      "key": "hunt-courses-san-bernardino-valley-seven-not-on-shared-list-s881",
+      "kind": "outline_not_in_index",
+      "college": "San Bernardino Valley College",
+      "source": "The public list the college shares with Crafton Hills College, craftonhills.curriqunet.com, read on January 1, 2027 (kb/course_outline_index/index_53161185690.json); each row names its college",
+      "reason": "7 courses on the college's Active programs hold SLOs from its list of October 2024 and no objectives, and no outline under their own code stands on the public list. Three stand there under a State common number with the same title, which no Active program of the college names yet: COMM 111 and COMM 111H as COMM C1004 and COMM C1004H, and HIST 100 as HIST C1001. SOC 141H has two outlines of its title there, ETHS 141H and SOCI 141H, and their lists differ. Three have no outline there: PSYTCH 084, PSYTCH 085 and PSYTCH 086. Another 20 courses stand on the list under a newer subject code with the same title (CD 111 is CDEV 111), and the load of same-title outlines serves them.",
+      "examples": [
+        "COMM 111 Interpersonal Communication: the list shows COMM C1004 Interpersonal Communication",
+        "HIST 100 United States History to 1877: the list shows HIST C1001 United States History to 1877",
+        "PSYTCH 084 Introduction to Psychiatric Technology: no outline on the list under this code or title"
+      ],
+      "found_on": "2027-01-01",
+      "recheck_on": "2027-01-15",
+      "owner": "COBI",
+      "frees": {
+        "n": 7,
+        "what": "courses with no objectives"
+      },
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "No source"
+      ],
+      "pillar": "Collect",
+      "from": "S881, the course objectives and SLOs push (docs/plans/objectives_slos_push_plan.md)",
+      "leaves_when": "Each of the 7 courses holds the college's own objectives, or the college's programs name the newer code, or the college no longer offers it, and that is recorded"
     },
     {
       "area": "courses",
@@ -7862,36 +7903,6 @@
         "No source"
       ],
       "key": "outline_reread|Porterville College"
-    },
-    {
-      "area": "courses",
-      "id": "hunt-courses-santiago-canyon-outline-host",
-      "key": "hunt-courses-santiago-canyon-outline-host",
-      "kind": "outline_read_remainder",
-      "college": "Santiago Canyon College",
-      "source": "eLumen guest read 47765423972 (sccollege.elumenapp.com), load 47779809808, #4287",
-      "reason": "The college's own outlines are read and live: the full guest read 47765423972 listed 1,446 courses at 108 departments and read 1,445; load 47779809808 inserted 2,883 rows (1,441 SLO, 1,442 objective), course_outcomes 100,173 to 103,056 by live read, and #4287 merged on 2026-12-07. Two courses remain. The walk counts 1 listed course unread and does not name it, so the reader is to file the unread course's code and reason. PBLC 115 Plan Interpretation and Cost Estimating answered 200 and prints objectives and no SLOs (the load's one skipped row). 931 rows carry no_code_match at confidence 30 because no loaded Santiago Canyon program record names their code (ABE 010, ABE 011, ACCT 135, ACCT 136 and ACCT 209 among them); they are loaded and flagged, and clear as program records name them. It leaves when the unread course is named and read, and PBLC 115 is read again or recorded as printing no SLOs.",
-      "examples": [
-        "PBLC 115 Plan Interpretation and Cost Estimating: HTTP 200, objectives printed, no SLOs",
-        "walk of run 47765423972: listed 1,446, read 1,445, unread 1 (not named in kb/course_outcomes/elumen_walk_47765423972.json)",
-        "CINE 122, CINE 124 and WKPR600 fold two versions each, so 1,445 courses file as 1,442 rows"
-      ],
-      "found_on": "2026-12-05",
-      "recheck_on": "2027-01-03",
-      "owner": "The CPL queue (nightly)",
-      "frees": {
-        "n": 2,
-        "what": "courses"
-      },
-      "actions": [
-        "Paste a URL",
-        "Name a contact",
-        "Needs a sign-in",
-        "No source"
-      ],
-      "pillar": "Collect",
-      "from": "S776n night run, the 08:12Z firing, 2026-12-07 (first filed 2026-12-05)",
-      "recheck_note": "S866n, 2026-12-23 (the 08:12Z firing): no run sent. The UTC day's outline runs were used at 06:12Z (Orange Coast's reread, Palomar's index) and Golden West holds Dec 24's read. Outcome not recorded. Still owed first: the guest reader files the unread course's code (a build item), then one new-only guest read. S880n, 2026-12-27 (the 11:12Z firing; live read of course_outcomes at database time 11:23Z, outline queue's live count of 08:22Z): unchanged: Santiago Canyon holds 1,691 SLO and 1,690 objective rows, newest load Dec 7; SLOs on 900 of 943, 43 left; the queue's new-only reread on sac.curriqunet.com asks for 1 course."
     },
     {
       "area": "programs",
