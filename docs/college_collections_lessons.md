@@ -35,7 +35,7 @@ One view for the Commons, built in small steps from Sam's approved mock (2026-12
 ## Steps 5b to 7 (S879, 2026-12-25)
 - **Open the items before building the round for them.** The plan asked for a round on 415 held subject codes. Every one waited on a shell title, so it would have asked a person nothing. The codes that did need an answer were elsewhere: 414 with no
   curated common subject. Two or three real records, opened first, would have shown it on day one.
-- **Pick the grain that has one answer.** A local code alone can mean two things: GSS is Gunsmithing at Lassen and Gender and Sexuality Studies at Saddleback. A code with the name a catalog prints for it has one.
+- **Pick the grain that has one answer.** A local code alone can mean two things: GSS is Gunsmithing at Lassen and Gender and Sexuality Studies at Saddleback. A code with the name a catalog prints for it has one. That was still too wide for the evidence: on January 1, 2027, Chabot's APTE read Multimedia, a statewide reading of titles taught at Santa Rosa, while 7 of Chabot's own 10 courses sit under Industrial Technology. An item is now one code at one college, and its pick and its reason are that college's own.
 - **A save that replaces a row carries the time of the row it read.** `swap` changes a row only while that time still matches, so an answer someone gave meanwhile stands. Undo puts the earlier answer back the same way, and only once every added row
   came back.
 - **Test what a save holds, not only that it saved.** A reason typed in the form was dropped until #5486. Nobody had typed one by then.
