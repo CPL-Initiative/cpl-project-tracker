@@ -1969,9 +1969,31 @@
    "removed_still_there": 0
   }
  },
- "undo": "The rollback file carries the 220 rows (`removed` and `images`) and brings each back with its id and every column; the function takes its first text again. The runner's own copy of the rows is the table course_outcomes_backup_m<version> that its receipt names.",
+ "undo": "The rollback file carries the 220 rows (`removed` and `images`) and brings each back with its id and every column; the function takes its first text again. The runner's own copy of the rows is the table course_outcomes_backup_m<version> that its receipt names. The one row still beside a college's own list (id 215308, Butte College, ANTH C1001L) leaves at the function's next run; its only copy will then stand in course_outcomes_flag_backup.",
  "proof": [
   "tests/statewide_objectives_sql_proof.py"
  ],
- "applied": null
+ "applied": {
+  "at": "2027-01-01T14:36Z (6:36 AM PT)",
+  "by": "supabase-migrate.yml on main, attempt 4 of the run; attempts 1 to 3 were refused before any write, because the access token had ended",
+  "run": "53128444733",
+  "receipt": "kb/receipts/migration_s881_statewide_objectives_give_way_53128444733.json",
+  "receipt_note": "The run ends in failure at its last step only: attempt 4's receipt met the refused attempt's file of the same name. This file now holds attempt 4's receipt, taken from the job's log.",
+  "live": {
+   "at": "2027-01-01T14:39:04Z",
+   "course_outcomes_rows": 184987,
+   "statewide": 678,
+   "beside_own": 1,
+   "function_md5": "fa1a648c3e256e6ecd47218e9a8e2148",
+   "again": {
+    "at": "2027-01-01T15:08:11Z",
+    "backed_up": 220,
+    "removed_still_there": 0,
+    "statewide": 677,
+    "beside_own": 1,
+    "why_677": "The Los Angeles correction (#6152, 7:05 AM PT) took out one more statewide list, id 216180, West Los Angeles College ARTH C1200, which now has its own outline's list."
+   },
+   "the_one_beside_its_own": "id 215308, Butte College, ANTH C1001L: the college's own list was loaded after this plan was written. The function takes the row away at its next run."
+  }
+ }
 }
