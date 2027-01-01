@@ -3,12 +3,12 @@
   "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
   "totals": {
     "rows": 333,
-    "frees": 23096,
+    "frees": 21375,
     "frees_by_unit": {
       "CR rows": 31055,
       "addenda": 71,
       "colleges": 20,
-      "courses": 23096,
+      "courses": 21375,
       "credentials": 852,
       "other": 4724,
       "programs": 2767
@@ -26,17 +26,13 @@
         "rows": 11,
         "frees": 1836
       },
-      "outline_no_objectives": {
-        "rows": 6,
-        "frees": 3615
-      },
       "outline_source": {
         "rows": 10,
         "frees": 7328
       },
       "outline_reread": {
         "rows": 66,
-        "frees": 4608
+        "frees": 4556
       },
       "programs_tool_gap": {
         "rows": 7,
@@ -45,6 +41,10 @@
       "outline_waits_on_api": {
         "rows": 1,
         "frees": 1007
+      },
+      "outline_no_objectives": {
+        "rows": 5,
+        "frees": 2052
       },
       "outline_reader_not_run": {
         "rows": 3,
@@ -78,10 +78,6 @@
         "rows": 3,
         "frees": 252
       },
-      "outline_gap_split": {
-        "rows": 2,
-        "frees": 287
-      },
       "programs_old_edition": {
         "rows": 1,
         "frees": 235
@@ -99,8 +95,8 @@
         "frees": 186
       },
       "outline_not_in_index": {
-        "rows": 4,
-        "frees": 271
+        "rows": 5,
+        "frees": 283
       },
       "queue_backlog": {
         "rows": 1,
@@ -143,12 +139,16 @@
         "frees": 113
       },
       "outline_read_fault": {
-        "rows": 5,
-        "frees": 181
+        "rows": 6,
+        "frees": 244
       },
       "programs_addenda_unread": {
         "rows": 1,
         "frees": 71
+      },
+      "outline_source_blocked": {
+        "rows": 1,
+        "frees": 68
       },
       "pile_mint_course_moves": {
         "rows": 1,
@@ -169,6 +169,10 @@
       "programs_record_from_another_page": {
         "rows": 5,
         "frees": 71
+      },
+      "outline_gap_split": {
+        "rows": 1,
+        "frees": 39
       },
       "programs_item1_page_not_found": {
         "rows": 18,
@@ -267,8 +271,8 @@
         "frees": 5
       },
       "outline_by_hand": {
-        "rows": 16,
-        "frees": 25
+        "rows": 15,
+        "frees": 24
       },
       "contacts_leader_changed": {
         "rows": 1,
@@ -504,39 +508,6 @@
       "pillar": "Build",
       "from": "Sky, the S782n night run (2026-12-08)",
       "leaves_when": "the rollback file carries the extra test, or the runner's backup table is named the only undo"
-    },
-    {
-      "area": "courses",
-      "id": "hunt-courses-san-francisco-objectives-wait-on-college-s881",
-      "key": "hunt-courses-san-francisco-objectives-wait-on-college-s881",
-      "kind": "outline_no_objectives",
-      "college": "City College of San Francisco",
-      "rewords": "outline_reread|City College of San Francisco",
-      "source": "The college's public outline report, ccsf.curricunet.com report 28 (kb/course_outcomes/ccsf, reads 44748015052 and 45128775065, November 2026)",
-      "reason": "1,563 courses on Active programs hold no objectives, and 117 of them hold no outcomes either. The college's public outlines print outcomes and no objectives: none of the 2,837 read in November carries an objectives section.",
-      "examples": [
-        "ACCT 1 Financial Accounting: 4 outcomes on file, no objectives printed, https://ccsf.curricunet.com/DynamicReports/AllFieldsReportByEntity/8920?entityType=Course&reportId=28",
-        "ADMJ 51 Juvenile Procedures: 5 outcomes on file, no objectives printed, https://ccsf.curricunet.com/DynamicReports/AllFieldsReportByEntity/13145?entityType=Course&reportId=28",
-        "AFAM 42 The Origins and History of Race Theory and Modern Racism: 6 outcomes on file, no objectives printed, https://ccsf.curricunet.com/DynamicReports/AllFieldsReportByEntity/15049?entityType=Course&reportId=28"
-      ],
-      "found_on": "2026-12-31",
-      "recheck_on": "2027-01-28",
-      "owner": "The college (COBI rechecks)",
-      "awaits_college": [
-        "objectives"
-      ],
-      "frees": {
-        "n": 1563,
-        "what": "courses with no objectives"
-      },
-      "actions": [
-        "Paste a URL",
-        "Name a contact",
-        "No source"
-      ],
-      "pillar": "Collect",
-      "from": "S881, the course objectives and SLOs push (docs/plans/objectives_slos_push_plan.md)",
-      "leaves_when": "The college's objectives load, from outlines that print them or from a list it hands over"
     },
     {
       "kind": "outline_source",
@@ -1417,294 +1388,6 @@
     },
     {
       "area": "courses",
-      "id": "hunt-courses-ccsf-248-no-slo-split",
-      "key": "hunt-courses-ccsf-248-no-slo-split",
-      "kind": "outline_gap_split",
-      "college": "City College of San Francisco",
-      "source": "Live read 2026-12-08, 10:20 PM PT (coci_program_courses on Active programs against course_outcomes, kind slo: 1,563 courses, 1,315 with SLOs, 248 without), set against kb/course_outline_index/index_44696736058.json (built Nov 20) and read 45128775065 (Nov 23); COBI on #4365",
-      "reason": "City College of San Francisco's 248 Active-program courses with no SLOs, split by cause. 154 are not in the Nov 20 outline index under that code at all (AIRC 103, AIRC 104, AIRC 105, AIRC 106). 49 are on the index's own missing list: wanted, with no outline found (BCST 163, BSEN 74, BTEC 21A, BTEC 21B). 44 are in the index and were never asked for, because the read takes its wanted list from the loaded program records and the state's course list names more (ACCT 57, AMS 5, AMSL 2A, ART 140D). 1 was read and prints an empty SLO section (ENGL 1B). A reread on the same index repeats the Nov 23 read (#4365: four slices, two new courses), so none of the four groups leaves by a reread. It leaves when the index is rebuilt and the read's wanted list takes the state's Active-program courses, or each group has a recorded reason.",
-      "examples": [
-        "Not in the index: AIRC 103, AIRC 104, AIRC 105",
-        "No outline in the index: BCST 163, BSEN 74, BTEC 21A",
-        "In the index, never asked for: ACCT 57, AMS 5, AMSL 2A"
-      ],
-      "found_on": "2026-12-09",
-      "recheck_on": "2027-01-03",
-      "owner": "COBI (Courses)",
-      "frees": {
-        "n": 248,
-        "what": "courses"
-      },
-      "actions": [
-        "Paste a URL",
-        "Name a contact",
-        "Needs a sign-in",
-        "No source"
-      ],
-      "pillar": "Collect",
-      "from": "S785n night run, the 06:12Z firing of 2026-12-09 (#4365 closed with this row)",
-      "split": {
-        "in_index_not_in_read": [
-          "ACCT 57",
-          "AMS 5",
-          "AMSL 2A",
-          "ART 140D",
-          "ART 145C",
-          "ART 150D",
-          "ART 180D",
-          "BIO 32L",
-          "BIO 51L",
-          "BOSS 4510",
-          "CDEV 8100",
-          "CDEV 8101",
-          "CHIN 39",
-          "COMP 9900",
-          "COMP 9904",
-          "COMP 9905",
-          "COMP 9909",
-          "COMP 9910",
-          "COMP 9921",
-          "COMP 9928",
-          "CRER 62",
-          "ENGN 48L",
-          "ETHN 45",
-          "FIN 133",
-          "FIN 136",
-          "GNBS 120",
-          "IDST 7",
-          "LERN 50",
-          "MABS 150",
-          "MABS 35",
-          "MABS 70",
-          "MABS 75",
-          "MAKR 400",
-          "PHST 39A",
-          "PHST 39B",
-          "TRST 1322",
-          "TRST 2322",
-          "TRST 2323",
-          "TRST 2422",
-          "TRST 2731",
-          "TRST 3347",
-          "TRST 3531",
-          "TRST 3537",
-          "WELD 144A"
-        ],
-        "not_in_index": [
-          "AIRC 103",
-          "AIRC 104",
-          "AIRC 105",
-          "AIRC 106",
-          "AIRC 107",
-          "AIRC 108",
-          "BSMA 68",
-          "CNIT 133l",
-          "COMP 9922",
-          "COMP 9941",
-          "CS 155B",
-          "CS 178",
-          "CS 212",
-          "ESLF3584",
-          "ESLF5345",
-          "ESLV 3800",
-          "ESLV 3813",
-          "ESLV 3836",
-          "ESLV 3837",
-          "ESLV 3838",
-          "ESLV 3839",
-          "ESLV 3842",
-          "ESLV 4837",
-          "ESLV 4838",
-          "ESLV4816",
-          "F SC 106",
-          "F SC 107A",
-          "F SC 107B",
-          "F SC 108",
-          "F SC 110",
-          "F SC 111",
-          "F SC 145",
-          "F SC 150",
-          "F SC 17",
-          "F SC 50",
-          "F SC 51A",
-          "F SC 52A",
-          "F SC 53",
-          "F SC 55",
-          "F SC 57",
-          "F SC 61A",
-          "F SC 62",
-          "F SC 63",
-          "F SC 64",
-          "F SC 65",
-          "F SC 75A",
-          "F SC 75B",
-          "F SC 75C",
-          "F SC 75D",
-          "F SC 75E",
-          "F SC 75F",
-          "FASH 6006",
-          "FASH 6007",
-          "FASH 6008",
-          "FASH 6025",
-          "FASH 6027",
-          "FASH 71",
-          "FASH A",
-          "FASH64",
-          "FIN 138",
-          "FREN 15B",
-          "LALS/LGBT 9",
-          "LI S 10",
-          "MABS 410",
-          "MGT 238",
-          "O H 111D",
-          "O H 53A",
-          "O H 53B",
-          "O H 58",
-          "O H 60",
-          "O H 63",
-          "O H 65",
-          "O H 66",
-          "O H 70A",
-          "O H 70B",
-          "O H 71B",
-          "O H 76",
-          "O H 77",
-          "O H 97",
-          "P SC 11",
-          "P SC 11L",
-          "PE A 60",
-          "PE A 61",
-          "PE A 62",
-          "PE A 63",
-          "PE A 65",
-          "PE A 66",
-          "PE A 67",
-          "PE A 68",
-          "PE A 69",
-          "PE A 80",
-          "PE A 81",
-          "PE A 82",
-          "PE A 83",
-          "PE A 85",
-          "PE A 88",
-          "PE A 89",
-          "PHYC 20",
-          "R E 181",
-          "R E 182",
-          "R E 183",
-          "R E 184",
-          "R E 185",
-          "R E 186",
-          "R E 187",
-          "R E 189",
-          "R E 191",
-          "R E 192",
-          "R F 80A",
-          "R F 80B",
-          "R F 80C",
-          "R F 81A",
-          "R F 81B",
-          "R F 82",
-          "R F 84",
-          "R F 85A",
-          "R F 85B",
-          "R F 85C",
-          "R F 85D",
-          "R F 86A",
-          "R F 86B",
-          "R F 86C",
-          "R F 86D",
-          "R F 88",
-          "R F 98",
-          "TH A 105",
-          "TH A 107A",
-          "TH A 150A",
-          "TH A 150B",
-          "TH A 152C",
-          "TH A 153A",
-          "TH A 154A",
-          "TH A 160A",
-          "TH A 170A",
-          "TH A 201A",
-          "TH A 201B",
-          "TH A 201C",
-          "TH A 202A",
-          "TH A 202B",
-          "TH A 202C",
-          "TH A 203A",
-          "TH A 203B",
-          "TH A 203C",
-          "TH A 204A",
-          "TH A 204B",
-          "TH A 204C",
-          "TH A 31",
-          "TH A 33",
-          "TH A 60",
-          "TH A 61",
-          "TH A 62",
-          "TH A 63",
-          "TH A 80",
-          "TH A 81"
-        ],
-        "wanted_no_outline_in_index": [
-          "BCST 163",
-          "BSEN 74",
-          "BTEC 21A",
-          "BTEC 21B",
-          "CDEV 106",
-          "CMST 12",
-          "CMST 2",
-          "CMST 20",
-          "CMST 3",
-          "CMST 4",
-          "CMST 5",
-          "CMST 6",
-          "CMST 7",
-          "CMST 8",
-          "CS 185",
-          "CS 211E",
-          "CS 214U",
-          "DANC 141A",
-          "DANC 141B",
-          "DANC 149A",
-          "DANC 149B",
-          "ECON 1",
-          "ECON 3",
-          "ESL 66",
-          "FASH 54B",
-          "HCT 82",
-          "HIST 17A",
-          "HIST 17B",
-          "HIT 74",
-          "HLTH 176",
-          "HLTH 87",
-          "HUM 41A",
-          "HUM 41B",
-          "JOUR 24",
-          "MGT 236",
-          "MUS 22A",
-          "MUS 27Q",
-          "MUS 27R",
-          "MUS 5A",
-          "O H 50",
-          "O H 56",
-          "O H 71A",
-          "PE 230A",
-          "PE 230B",
-          "PE 232A",
-          "PE 232B",
-          "PE 239A",
-          "PE 239B",
-          "STAT 1000E"
-        ],
-        "outline_read_no_slo_row": [
-          "ENGL 1B"
-        ]
-      },
-      "recheck_note": "S847n, 2026-12-20 (the 06:12Z firing): the queue offered the new-only reread and it was sent (read 50590147000: 8 courses asked, 8 answered 200, 7 print SLOs, ENGL 1B prints an empty SLO section; load 50590691793 inserted 7, #5167). Live at 06:28Z: 1,428 SLO rows for the college, up from 1,421. AMS 5 is one of the 44 this row lists as never asked for, and ENGL 1B is its one empty section; why the read's wanted list grew from 3 on Dec 14 to 8 was not traced. The 154 absent from the host's Active list and the 49 with no outline are as they were. S880n, 2026-12-27 (the 11:12Z firing; live read of course_outcomes at database time 11:23Z, outline queue's live count of 08:22Z): the count moved: SLOs on 1,433 of 1,563 Active-program courses, 130 left (248 when filed), after the re-key of Dec 23 and the reread of Dec 25 (load 51739812474); 1,518 SLO rows live. The new-only reread now asks for 1 course on index 51527791427. The four groups above describe the 248 and are not re-split against the 130: outcome not recorded. S880, 2026-12-29: the new-only reread (read 52535582937) asked 46 and 45 print SLOs, 13 of them from the 44 this row lists as in the index and never asked for (AMSL 2A, BIO 51L, CHIN 39). 27 of the 44 still have no filed list (ACCT 57, ART 140D, BOSS 4510), because no loaded program record names them, so no reread asks for them yet. ENGL 1B's page prints the heading and the words before a list, and no outcome under them (page read 52542965610)."
-    },
-    {
-      "area": "courses",
       "pillar": "Collect",
       "found_on": "2026-12-21",
       "actions": [
@@ -2081,43 +1764,6 @@
       "recheck_note": "S881, 2027-01-01: the earlier sample opened report 4, which lan.curriqunet.com does not mark public, so it is not read again. 314 and 416 are public, and 416 printed no description on the pages tried. One Historical outline (12653) on report 314 is in the 6-page sample; a list of the Historical rows is worth its run only where that page prints a description. None of the 155 is on an Active program."
     },
     {
-      "kind": "outline_reread",
-      "college": "El Camino College",
-      "source": "The college's ten lists of course outlines, https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/ (kb/course_outline_index/index_52550676530.json), and the two reads of 2026-12-29 (kb/course_outcomes/el_camino/read_52555058458_p1of1.json and read_52564981940_p1of1.json)",
-      "reason": "156 courses on El Camino College's Active programs held no outcome on December 29, and 155 on December 31; 150 hold no objectives. The college holds most of them: its links are broken, its lists leave the course out, or its outline prints none. COBI can still work on 35: 25 renumbered courses, 9 scanned or unreadable PDFs and 1 Word file. Every outline the college links for them was asked for on 2026-12-29, and each one that gave no outcome was asked for once more. The links of 57 answer 404. 46 stand on none of the ten lists (ANTH 12, BUS 2A, HIST 145). 25 have their title on the lists under another number (BUS 1A is printed as BUS 150) and were left out, because no source says the two are one course. 8 outlines of cooperative work and independent study print a note where the outcomes belong. 5 print none (ARCH 199, ASTR 20, LAW 95, PE 57ABC, PE 58ABC). 9 PDFs hold no text a reader can decode: the fonts of 7 name no letters and 2 are scans. Those 9 need character recognition from the page image, and this repository has no route for it. 3 links open another course's outline (CHEM 21A, ECHT 142, RE 13), 2 open no file (HDEV 506, PHYS 1A), and CIS 11 is a Word document the reader does not open.",
-      "found_on": "2026-12-29",
-      "frees": {
-        "n": 154,
-        "what": "courses"
-      },
-      "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-      "recheck_on": "2027-01-26",
-      "owner": "COBI",
-      "pillar": "Collect",
-      "examples": [
-        "ACR 21",
-        "ACR 23",
-        "ACR 25"
-      ],
-      "actions": [
-        "Paste a URL",
-        "Name a contact",
-        "Needs a sign-in",
-        "No source"
-      ],
-      "key": "outline_reread|El Camino College",
-      "awaits_college": [
-        "slos",
-        "objectives"
-      ],
-      "awaits_why": "outline links broken or missing",
-      "awaits_n": {
-        "slos": 120,
-        "objectives": 115
-      },
-      "reworded_by": "hunt-courses-el-camino-outlines-left-156-s880"
-    },
-    {
       "area": "courses",
       "id": "hunt-courses-reread-repeats-loaded-read",
       "key": "hunt-courses-reread-repeats-loaded-read",
@@ -2396,13 +2042,43 @@
       "reworded_by": "hunt-courses-cosumnes-river-objectives-wait-on-college-s881"
     },
     {
+      "area": "programs",
+      "id": "hunt-programs-item1-page-held",
+      "key": "programs_item1_page_held|statewide",
+      "kind": "programs_item1_page_held",
+      "college": "Statewide",
+      "source": "Item 1 bucket a, page held by another program (kb/reference/programs/item1_round_a_2026-12-02.json)",
+      "reason": "98 candidate pages are already another program's filed source at the college, usually a sister award (25 colleges; Mt. San Antonio College 18, Pasadena City College 14, Rio Hondo College 11). Each needs its own page found, or a call that it shares one. Mt. San Antonio 24088 Landscape Irrigation is on 08049's page with the same title and award: it looks like a duplicate control number, not a sister award.",
+      "examples": [
+        "Mt. San Antonio 24088 Landscape Irrigation on 08049's page",
+        "Rio Hondo 45631 Electronic Digital Instrument on 45795's page",
+        "Rio Hondo 30039 Heavy Equipment Service Technician on 39467's page"
+      ],
+      "found_on": "2026-12-02",
+      "recheck_on": "2026-12-31",
+      "owner": "Programs",
+      "frees": {
+        "n": 98,
+        "what": "programs"
+      },
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "pillar": "Collect",
+      "from": "kb/_item1_round.py (S765, COBIx's review of #4094, comment 7360780518)",
+      "recheck_note": "Rechecked 2026-12-24 (S872n, the 14:12Z firing), live read of program_requirement_records at 14:15Z: 20 of the 98 hold a live record, 78 hold none, none checked by a person. Live: Allan Hancock 24217; College of Marin 21933, 21961; Foothill 06044, 06046, 06057, 06097, 06099, 06100, 19484; Mt. San Antonio 24223, 24284, 24379, 24380, 24406; Pasadena City 14689, 22595; San Diego City 05238, 05287, 09476. Mt. San Antonio 24088 Landscape Irrigation holds none, and 08049 is live from the Landscape Irrigation certificate page (loaded Dec 1): the duplicate-control-number question is still open."
+    },
+    {
       "kind": "outline_reread",
       "college": "Foothill College",
       "source": "Course outlines (SLOs and objectives)",
-      "reason": "SLOs are loaded with courses left, and a new-only reread would ask for 0 courses (the records name 1328 courses and the filed reads under kb/course_outcomes/foothill hold SLOs for 1206; 28 more are not asked again for now: a read by today's parser opened each page and found no outcome for the college, or no page (run 52922608470: 28))",
+      "reason": "SLOs are loaded with courses left, and a new-only reread would ask for 0 courses (the records name 1328 courses and the filed reads under kb/course_outcomes/foothill hold SLOs for 1206; 26 more are not asked again for now: a read by today's parser opened each page and found no outcome for the college, or no page (run 52922608470: 26))",
       "found_on": "2026-12-27",
       "frees": {
-        "n": 98,
+        "n": 96,
         "what": "courses"
       },
       "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
@@ -2437,36 +2113,6 @@
           "recheck_on": "2027-01-07"
         }
       ]
-    },
-    {
-      "area": "programs",
-      "id": "hunt-programs-item1-page-held",
-      "key": "programs_item1_page_held|statewide",
-      "kind": "programs_item1_page_held",
-      "college": "Statewide",
-      "source": "Item 1 bucket a, page held by another program (kb/reference/programs/item1_round_a_2026-12-02.json)",
-      "reason": "98 candidate pages are already another program's filed source at the college, usually a sister award (25 colleges; Mt. San Antonio College 18, Pasadena City College 14, Rio Hondo College 11). Each needs its own page found, or a call that it shares one. Mt. San Antonio 24088 Landscape Irrigation is on 08049's page with the same title and award: it looks like a duplicate control number, not a sister award.",
-      "examples": [
-        "Mt. San Antonio 24088 Landscape Irrigation on 08049's page",
-        "Rio Hondo 45631 Electronic Digital Instrument on 45795's page",
-        "Rio Hondo 30039 Heavy Equipment Service Technician on 39467's page"
-      ],
-      "found_on": "2026-12-02",
-      "recheck_on": "2026-12-31",
-      "owner": "Programs",
-      "frees": {
-        "n": 98,
-        "what": "programs"
-      },
-      "actions": [
-        "Paste a URL",
-        "Name a contact",
-        "Needs a sign-in",
-        "No source"
-      ],
-      "pillar": "Collect",
-      "from": "kb/_item1_round.py (S765, COBIx's review of #4094, comment 7360780518)",
-      "recheck_note": "Rechecked 2026-12-24 (S872n, the 14:12Z firing), live read of program_requirement_records at 14:15Z: 20 of the 98 hold a live record, 78 hold none, none checked by a person. Live: Allan Hancock 24217; College of Marin 21933, 21961; Foothill 06044, 06046, 06057, 06097, 06099, 06100, 19484; Mt. San Antonio 24223, 24284, 24379, 24380, 24406; Pasadena City 14689, 22595; San Diego City 05238, 05287, 09476. Mt. San Antonio 24088 Landscape Irrigation holds none, and 08049 is live from the Landscape Irrigation certificate page (loaded Dec 1): the duplicate-control-number question is still open."
     },
     {
       "area": "courses",
@@ -2659,6 +2305,46 @@
       "key": "outline_reread|College of San Mateo"
     },
     {
+      "kind": "outline_reread",
+      "college": "City College of San Francisco",
+      "source": "The college's public outline report, ccsf.curricunet.com report 28 (kb/course_outcomes/ccsf, reads 44748015052 and 45128775065, November 2026)",
+      "reason": "1,563 courses on Active programs hold no objectives, and 117 of them hold no outcomes either. The college's public outlines print outcomes and no objectives: none of the 2,837 read in November carries an objectives section.",
+      "found_on": "2026-12-31",
+      "frees": {
+        "n": 77,
+        "what": "courses"
+      },
+      "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
+      "recheck_on": "2027-01-28",
+      "owner": "The college (COBI rechecks)",
+      "pillar": "Collect",
+      "examples": [
+        "AAPS 100",
+        "ACCT 1",
+        "ACCT 2"
+      ],
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "key": "outline_reread|City College of San Francisco",
+      "also": [
+        {
+          "key": "hunt-courses-ccsf-248-no-slo-split",
+          "source": "Live read 2026-12-08, 10:20 PM PT (coci_program_courses on Active programs against course_outcomes, kind slo: 1,563 courses, 1,315 with SLOs, 248 without), set against kb/course_outline_index/index_44696736058.json (built Nov 20) and read 45128775065 (Nov 23); COBI on #4365",
+          "reason": "City College of San Francisco's 248 Active-program courses with no SLOs, split by cause. 154 are not in the Nov 20 outline index under that code at all (AIRC 103, AIRC 104, AIRC 105, AIRC 106). 49 are on the index's own missing list: wanted, with no outline found (BCST 163, BSEN 74, BTEC 21A, BTEC 21B). 44 are in the index and were never asked for, because the read takes its wanted list from the loaded program records and the state's course list names more (ACCT 57, AMS 5, AMSL 2A, ART 140D). 1 was read and prints an empty SLO section (ENGL 1B). A reread on the same index repeats the Nov 23 read (#4365: four slices, two new courses), so none of the four groups leaves by a reread. It leaves when the index is rebuilt and the read's wanted list takes the state's Active-program courses, or each group has a recorded reason.",
+          "owner": "COBI (Courses)",
+          "recheck_on": "2027-01-03"
+        }
+      ],
+      "awaits_college": [
+        "objectives"
+      ],
+      "reworded_by": "hunt-courses-san-francisco-objectives-wait-on-college-s881"
+    },
+    {
       "kind": "outline_read_fault",
       "college": "Golden West College",
       "source": "Course outlines, read run 52527816898",
@@ -2751,6 +2437,35 @@
       "reworded_by": "hunt-courses-sacramento-city-objectives-wait-on-college-s881"
     },
     {
+      "area": "courses",
+      "id": "hunt-courses-internet-archive-refused-68-outlines-s881",
+      "key": "hunt-courses-internet-archive-refused-68-outlines-s881",
+      "kind": "outline_source_blocked",
+      "college": "El Camino College, Foothill College",
+      "pillar": "Collect",
+      "source": "The Internet Archive's dated copies of course outlines that the two colleges have taken down, https://web.archive.org/ (runs 53151679415 and 53152642562, January 1, 2027)",
+      "reason": "84 courses at El Camino and Foothill have no outline on their college's site: 75 links answer 404 (December 29 to January 1), and 9 courses are on no list. The Internet Archive lists dated copies for 81 of them. On January 1, 2027 it gave 16, then refused the connection, after 11 files at about 4 requests a minute. COBI stopped there and asks it nothing more: a second run would only reach it from another address. 68 outlines are not read, 48 at El Camino and 20 at Foothill. 27 of the 48 courses take SLOs from El Camino's older SLO lists and still need objectives. The other 21, and all 20 at Foothill, hold neither list.",
+      "examples": [
+        "NESL 07A ESL for Math I at El Camino: neither list; the link answers 404, https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/huma/docs/NESL%2007A.pdf",
+        "ART 133 Graphic Design at El Camino: SLOs from the college's reports, no objectives; the archive refused its copy of June 13, 2025",
+        "DANC 002B Intermediate Modern Dance at Foothill: neither list; the page answers 404, https://catalog.foothill.edu/course-outlines/DANC-002B/"
+      ],
+      "found_on": "2027-01-01",
+      "recheck_on": "2027-01-15",
+      "owner": "COBI (Courses)",
+      "frees": {
+        "n": 68,
+        "what": "course outlines"
+      },
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "No source"
+      ],
+      "from": "S881, the course objectives and SLOs push (docs/plans/objectives_slos_push_plan.md)",
+      "leaves_when": "The 68 outlines are read, from the colleges' own pages once their links open again or from files the colleges hand over, or each course is recorded as one its college no longer offers. The recheck asks the colleges' links first. Any new read at the archive needs a person's yes."
+    },
+    {
       "area": "credentials",
       "id": "hunt-credentials-issuer-missing",
       "key": "hunt-credentials-issuer-missing",
@@ -2816,6 +2531,42 @@
       "key": "outline_reread|Los Angeles Trade Technical College"
     },
     {
+      "kind": "outline_read_fault",
+      "college": "San Joaquin Delta College",
+      "source": "Course outlines, read run 53152652955",
+      "reason": "a new-only reread asks for 4 courses (index 53007429947 of 2026-12-31 holds an outline for 978 of its record courses and the filed reads from delta.curricunet.com hold SLOs for 974); the filed reads outrank the census here (the census found no course outline system); its newest read (run 53152652955) shows a read fault, 4 pages not HTTP 200: look at the read; it is not ranked lower",
+      "found_on": "2027-01-01",
+      "frees": {
+        "n": 63,
+        "what": "courses"
+      },
+      "from": "scripts/next_slo_colleges.py reread_gains() over the filed reads and load receipts",
+      "examples": [
+        "ETHNS 30 (HTTP 500)",
+        "MUSIC 40B (HTTP 500)",
+        "MUSIC 40C (HTTP 500)"
+      ],
+      "recheck_on": "2027-01-02",
+      "owner": "COBI (reader fix)",
+      "pillar": "Build",
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "key": "outline_read_fault|San Joaquin Delta College",
+      "also": [
+        {
+          "key": "hunt-courses-san-joaquin-delta-four-outlines-server-error-s881",
+          "source": "The college's public course outline reports, https://delta.curricunet.com/ (runs 53032950678 and 53152652955, December 31, 2026 and January 1, 2027)",
+          "reason": "Four courses on Active programs hold SLOs and no objectives. Each one's public outline answered with a server error (500) twice, on December 31 and January 1. The college's other outlines open.",
+          "owner": "COBI (Courses)",
+          "recheck_on": "2027-01-08"
+        }
+      ]
+    },
+    {
       "kind": "outline_reread",
       "college": "American River College",
       "source": "https://cor.losrios.edu/robots.txt, the district's outline site, read December 31, 2026 (page read 53014714296); the program pages at arc.losrios.edu (kb/course_outcomes/grok_american_river)",
@@ -2876,6 +2627,43 @@
       "pillar": "Collect",
       "from": "COBIx's credential audit, 2026-12-02 (re-derived on main 24fa1204 and live Supabase); added in S766",
       "recheck_note": "Rechecked 2026-12-16 (S823, on Sam's ruling of that day), a week past its date. Not re-measured: the count needs the ghost titles of chatbox_credentials (chatbox-ghost-delete.yml mode=plan computes them) joined to live chatbox_credential_recs, and this run dispatched nothing. A plain live read on Dec 16 found 6,325 recs rows and 3,858 credential rows, which does not give the ghost count. Outcome not recorded."
+    },
+    {
+      "kind": "outline_reread",
+      "college": "El Camino College",
+      "source": "The college's ten lists of course outlines, https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/ (kb/course_outline_index/index_52550676530.json), and the two reads of 2026-12-29 (kb/course_outcomes/el_camino/read_52555058458_p1of1.json and read_52564981940_p1of1.json)",
+      "reason": "156 courses on El Camino College's Active programs held no outcome on December 29, and 155 on December 31; 150 hold no objectives. The college holds most of them: its links are broken, its lists leave the course out, or its outline prints none. COBI can still work on 35: 25 renumbered courses, 9 scanned or unreadable PDFs and 1 Word file. Every outline the college links for them was asked for on 2026-12-29, and each one that gave no outcome was asked for once more. The links of 57 answer 404. 46 stand on none of the ten lists (ANTH 12, BUS 2A, HIST 145). 25 have their title on the lists under another number (BUS 1A is printed as BUS 150) and were left out, because no source says the two are one course. 8 outlines of cooperative work and independent study print a note where the outcomes belong. 5 print none (ARCH 199, ASTR 20, LAW 95, PE 57ABC, PE 58ABC). 9 PDFs hold no text a reader can decode: the fonts of 7 name no letters and 2 are scans. Those 9 need character recognition from the page image, and this repository has no route for it. 3 links open another course's outline (CHEM 21A, ECHT 142, RE 13), 2 open no file (HDEV 506, PHYS 1A), and CIS 11 is a Word document the reader does not open.",
+      "found_on": "2026-12-29",
+      "frees": {
+        "n": 55,
+        "what": "courses"
+      },
+      "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
+      "recheck_on": "2027-01-26",
+      "owner": "COBI",
+      "pillar": "Collect",
+      "examples": [
+        "ACR 21",
+        "ACR 23",
+        "ACR 25"
+      ],
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "key": "outline_reread|El Camino College",
+      "awaits_college": [
+        "slos",
+        "objectives"
+      ],
+      "awaits_why": "outline links broken or missing",
+      "awaits_n": {
+        "slos": 120,
+        "objectives": 115
+      },
+      "reworded_by": "hunt-courses-el-camino-outlines-left-156-s880"
     },
     {
       "kind": "outline_reread",
@@ -3173,7 +2961,7 @@
       "kind": "outline_read_fault",
       "college": "San Diego Miramar College",
       "source": "Course outlines, read run 43566273142",
-      "reason": "a new-only reread asks for 87 courses (index 38350560193 of 2026-10-13 holds an outline for 670 of its record courses and the filed reads from sdccd.curriqunet.com hold SLOs for 583); the read serves the 3 colleges of that index and asks for 426 courses in all; its newest read (run 43566273142) shows a read fault, 1 pages not HTTP 200: look at the read; it is not ranked lower",
+      "reason": "a new-only reread asks for 87 courses (index 38350560193 of 2026-10-13 holds an outline for 670 of its record courses and the filed reads from sdccd.curriqunet.com hold SLOs for 583); the read serves the 3 colleges of that index and asks for 425 courses in all; its newest read (run 43566273142) shows a read fault, 1 pages not HTTP 200: look at the read; it is not ranked lower",
       "found_on": "2026-11-14",
       "frees": {
         "n": 42,
@@ -3718,42 +3506,6 @@
     },
     {
       "kind": "outline_reread",
-      "college": "Crafton Hills College",
-      "source": "Course outlines (SLOs and objectives)",
-      "reason": "SLOs are loaded with courses left, and a new-only reread would ask for 0 courses (index 53051280762 of 2026-12-31 holds an outline for 635 of its record courses and the filed reads from craftonhills.curriqunet.com hold SLOs for 625; 10 more are not asked again for now: a read by today's parser opened each page and found no outcome for the college, or no page (run 52067593461: 10))",
-      "found_on": "2026-12-27",
-      "frees": {
-        "n": 29,
-        "what": "courses"
-      },
-      "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-      "recheck_on": "2027-01-03",
-      "owner": "COBI (the source hunt)",
-      "pillar": "Collect",
-      "examples": [
-        "ACCT 105",
-        "ACCT 208",
-        "ACCT 209"
-      ],
-      "actions": [
-        "Paste a URL",
-        "Name a contact",
-        "Needs a sign-in",
-        "No source"
-      ],
-      "key": "outline_reread|Crafton Hills College",
-      "also": [
-        {
-          "key": "hunt-courses-crafton-hills-ten-outlines-no-slo-parsed-s880n",
-          "source": "New-only reread 52067593461 of 2026-12-27 at craftonhills.curriqunet.com (the All Fields report; kb/course_outcomes/craftonhills/read_52067593461_p1of1.json); load 52080307239 (kb/receipts/course_outcomes_craftonhills_52080307239.json, skipped_rows)",
-          "reason": "The reread asked for 76 outlines and all 76 answered HTTP 200. On 66 the reader parsed an SLO list; on 10 it parsed course objectives under 'Course Objectives' and no SLO heading (shape none), so the load inserted their objectives and skipped their SLO rows, each named on the receipt. Whether those ten pages print SLOs under a heading the reader does not know, or print none, is not read: the read files no page text, and this session's network settings refuse craftonhills.curriqunet.com. The outline queue asks for the same ten again on each night's listing. It leaves when a trial read from an Actions runner files the ten pages' text and either a reader item names the heading or a queue.json row records that they print none.",
-          "owner": "COBI (Courses)",
-          "recheck_on": "2027-01-04"
-        }
-      ]
-    },
-    {
-      "kind": "outline_reread",
       "college": "Long Beach City College",
       "source": "Course outlines (SLOs and objectives)",
       "reason": "SLOs are loaded with courses left, and a new-only reread would ask for 0 courses (the records name 1370 courses and the filed reads under kb/course_outcomes/lbcc_public hold SLOs for 1345; 18 more are not asked again for now: a read by today's parser opened each page and found no outcome for the college, or no page (run 49326428411: 18))",
@@ -4132,6 +3884,33 @@
       "from": "COBIx on #4148 (PR B of the noncredit mirror chip), 2026-12-03"
     },
     {
+      "kind": "outline_reread",
+      "college": "West Los Angeles College",
+      "source": "Course outlines (SLOs and objectives)",
+      "reason": "SLOs are loaded with courses left, and the census found no course outline system",
+      "found_on": "2026-12-27",
+      "frees": {
+        "n": 25,
+        "what": "courses"
+      },
+      "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
+      "recheck_on": "2027-01-03",
+      "owner": "COBI (the source hunt)",
+      "pillar": "Collect",
+      "examples": [
+        "ACCTG 001",
+        "ACCTG 002",
+        "ACCTG 015"
+      ],
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "key": "outline_reread|West Los Angeles College"
+    },
+    {
       "kind": "outline_read_fault",
       "college": "College of Alameda",
       "source": "Course outlines, read run 53138420749",
@@ -4221,33 +4000,6 @@
       "key": "hunt-courses-san-jose-city-membership-only-codes-cut-at-12-s856",
       "pillar": "Collect",
       "found_on": "2026-12-21"
-    },
-    {
-      "kind": "outline_reread",
-      "college": "West Los Angeles College",
-      "source": "Course outlines (SLOs and objectives)",
-      "reason": "SLOs are loaded with courses left, and the census found no course outline system",
-      "found_on": "2026-12-27",
-      "frees": {
-        "n": 24,
-        "what": "courses"
-      },
-      "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-      "recheck_on": "2027-01-03",
-      "owner": "COBI (the source hunt)",
-      "pillar": "Collect",
-      "examples": [
-        "ACCTG 001",
-        "ACCTG 002",
-        "ACCTG 015"
-      ],
-      "actions": [
-        "Paste a URL",
-        "Name a contact",
-        "Needs a sign-in",
-        "No source"
-      ],
-      "key": "outline_reread|West Los Angeles College"
     },
     {
       "area": "courses",
@@ -5146,6 +4898,35 @@
         "No source"
       ],
       "key": "outline_reread|Coastline Community College"
+    },
+    {
+      "area": "courses",
+      "id": "hunt-courses-santiago-canyon-12-not-on-own-list-s881",
+      "key": "hunt-courses-santiago-canyon-12-not-on-own-list-s881",
+      "kind": "outline_not_in_index",
+      "college": "Santiago Canyon College",
+      "source": "The college's own course list at sccollege.elumenapp.com, 1,446 courses, read on December 7, 2026 (kb/course_outcomes/elumen_walk_47765423972.json)",
+      "reason": "12 courses on the college's Active programs have no outline under their own code on the college's course list: ASL 114, BIOL 212, BIOL 214, ENGL 220, ENGL 233A, ENGL 233B, ENGL 241, ENGL 242, ENGL 243, MATH 170, MUS 114B, SOC 150. Until the correction of January 1, 2027 they held Santa Ana College's outlines, which stand on another list under the same numbers. They now hold no outcomes and no objectives. Three of them may have taken a new number. For BIOL 212 the list shows BIOL 213 and BIOL 221 Animal Diversity and Evolution; for BIOL 214, BIOL 215 and BIOL 231 Plant Diversity and Ecology; for MATH 170, MATH 171 Precalculus and Trigonometry. A near title is no proof, so nothing is filed from them.",
+      "examples": [
+        "BIOL 212 Animal Diversity and Ecology: no outline under this code; the list shows BIOL 213 and BIOL 221 Animal Diversity and Evolution",
+        "MATH 170 Pre-Calculus Mathematics: no outline under this code; the list shows MATH 171 Precalculus and Trigonometry",
+        "ENGL 241 Survey of American Literature, 1600-1865: no outline under this code, and none for ENGL 242 or ENGL 243"
+      ],
+      "found_on": "2027-01-01",
+      "recheck_on": "2027-01-15",
+      "owner": "COBI",
+      "frees": {
+        "n": 12,
+        "what": "courses"
+      },
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "No source"
+      ],
+      "pillar": "Collect",
+      "from": "S881, the course objectives and SLOs push (docs/plans/objectives_slos_push_plan.md)",
+      "leaves_when": "Each of the 12 courses holds the college's own outcomes and objectives, or the college's list or catalog shows that the course has a new number or is no longer offered, and that is recorded"
     },
     {
       "area": "programs",
@@ -8637,7 +8418,7 @@
         "FIRET 31 (FIRE M1053)"
       ],
       "from": "kb/status/outline_hunt.json",
-      "recheck_on": "2027-01-08",
+      "recheck_on": "2027-01-04",
       "owner": "The CPL curator's lightning round",
       "pillar": "Collect",
       "actions": [
@@ -8647,6 +8428,15 @@
         "No source"
       ],
       "key": "outline_by_hand|Crafton Hills College",
+      "also": [
+        {
+          "key": "hunt-courses-crafton-hills-ten-outlines-no-slo-parsed-s880n",
+          "source": "New-only reread 52067593461 of 2026-12-27 at craftonhills.curriqunet.com (the All Fields report; kb/course_outcomes/craftonhills/read_52067593461_p1of1.json); load 52080307239 (kb/receipts/course_outcomes_craftonhills_52080307239.json, skipped_rows)",
+          "reason": "The reread asked for 76 outlines and all 76 answered HTTP 200. On 66 the reader parsed an SLO list; on 10 it parsed course objectives under 'Course Objectives' and no SLO heading (shape none), so the load inserted their objectives and skipped their SLO rows, each named on the receipt. Whether those ten pages print SLOs under a heading the reader does not know, or print none, is not read: the read files no page text, and this session's network settings refuse craftonhills.curriqunet.com. The outline queue asks for the same ten again on each night's listing. It leaves when a trial read from an Actions runner files the ten pages' text and either a reader item names the heading or a queue.json row records that they print none.",
+          "owner": "COBI (Courses)",
+          "recheck_on": "2027-01-04"
+        }
+      ],
       "examples_note": "one item"
     },
     {
@@ -8820,32 +8610,6 @@
         "No source"
       ],
       "from": "S880, the missing-records round of 2026-12-30 (noncredit programs whose totals read as units)",
-      "examples_note": "one item"
-    },
-    {
-      "kind": "outline_by_hand",
-      "college": "Foothill College",
-      "source": "The course outline of record for C S 030A",
-      "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (ITIS M1490)",
-      "found_on": "2027-01-01",
-      "frees": {
-        "n": 1,
-        "what": "courses"
-      },
-      "examples": [
-        "C S 030A (ITIS M1490)"
-      ],
-      "from": "kb/status/outline_hunt.json",
-      "recheck_on": "2027-01-08",
-      "owner": "The CPL curator's lightning round",
-      "pillar": "Collect",
-      "actions": [
-        "Paste a URL",
-        "Name a contact",
-        "Needs a sign-in",
-        "No source"
-      ],
-      "key": "outline_by_hand|Foothill College",
       "examples_note": "one item"
     },
     {
