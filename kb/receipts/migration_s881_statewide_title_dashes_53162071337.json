@@ -1,0 +1,25 @@
+{
+ "what": "supabase-migrate: one committed SQL file applied through the Management API",
+ "file": "kb/migrations/2027-01-01_s881_statewide_title_dashes.sql",
+ "name": "s881_statewide_title_dashes",
+ "version": "20270101155707",
+ "sha256": "6ebc23eba3b9559be6017efe127c68f08478a24c2a8ff1b517d243a924759783",
+ "run": "53162071337",
+ "project": "work-plan",
+ "project_ref": "hvuwhnbuahrtptokpqfh",
+ "nets": {
+  "one_transaction": true,
+  "declared_rows": {
+   "public.course_outcomes": 3
+  },
+  "rewrites": [],
+  "backup_tables": {
+   "public.course_outcomes": "public.course_outcomes_backup_m20270101155707"
+  },
+  "note": "a backup table with no rows is dropped; one that holds rows is the undo's source"
+ },
+ "status": 201,
+ "response": "[{\"result\":{\"titled\":3}}]",
+ "ledger_status": 201,
+ "ledger_response": "[]"
+}
