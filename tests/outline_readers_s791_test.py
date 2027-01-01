@@ -320,6 +320,22 @@ for url in ("https://www.cuyamaca.edu/committees/curriculum/outlines/files/soc/s
     check("%s: a 403 stops the read, and a 200 does not" % host,
           R.refused({"report": url, "status": 403}) and R.refused({"report": url, "access": "challenge"})
           and not R.refused({"report": url, "status": 200}), url)
+# The S881 SLO rereads, by what the browser's own classifier says of a page: a 403, a robots rule and a sign-in page stop
+# the read; an outline does not, and neither does a page that timed out. A front page that lists outlines beside its
+# sign-in form reads as public, so the address it landed on says it.
+for host in ("sac", "rccd", "riohondo", "frc", "lan"):
+    site = "https://%s.curriqunet.com/" % host
+    url = site + "DynamicReports/AllFieldsReportByEntity/1?entityType=Course&reportId=1"
+    front = {"status": 200, "title": "Dashboard", "final_url": site + "?ReturnUrl=%2fReport%2fCourse%2fReportNotFound%2f1",
+             "html": '<input type="password">', "body": "Log in"}
+    met = {name: R.refused({"report": url, "status": page.get("status"), "final_url": page.get("final_url"),
+                            "access": R.cor.access_of(page)}) for name, page in {
+        "403": {"status": 403, "final_url": url}, "robots": {"access": "robots_disallow"}, "sign-in": front,
+        "sign-in beside a list": dict(front, links=[{"href": url}]), "sign-in at the address asked": dict(front, final_url=url),
+        "outline": {"status": 200, "final_url": url.upper()}, "timeout": {"access": "unreachable"}}.items()}
+    check("%s: the read stops at a 403, a robots rule or a sign-in page, and goes on past an outline or a timeout" % host,
+          all(met.pop(k) for k in ("403", "robots", "sign-in", "sign-in beside a list", "sign-in at the address asked"))
+          and not any(met.values()), met)
 
 # 8. The gaps the S791 trials found (trials 48627014345 and 48627858195), each counted by eye (expect.json trial_gaps).
 print("trial gaps (parse against the count by eye; the trial filed 0 objectives on each):")
