@@ -1,0 +1,1416 @@
+{
+ "_about": "San Bernardino Valley College: the other 137 courses on Active programs with neither list on file that its list holds, each at the address the public list the college shares with Crafton Hills College gives under its own name (S881).",
+ "url": "https://craftonhills.curriqunet.com/",
+ "client": "^San Bernardino Valley College$",
+ "report_title": "outline",
+ "report_ids": null,
+ "status_keep": "Active",
+ "decimal_codes": true,
+ "rows_seen": {
+  "client_labels": {
+   "San Bernardino Valley College": 6273,
+   "Crafton Hills College": 4101
+  }
+ },
+ "host": "craftonhills",
+ "source": [
+  "kb/course_outline_index/index_53161185690.json"
+ ],
+ "index": {},
+ "courses": [
+  {
+   "code": "AERO 047",
+   "title": "Commercial Pilot Ground School",
+   "course_id": 11117,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11117?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "AERO 047L",
+   "title": "Commercial Pilot Flight Lab",
+   "course_id": 9861,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/9861?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "ANTH 108H",
+   "title": "Introduction to Native American Studies - Honors",
+   "course_id": 11518,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11518?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "ANTH C1001",
+   "title": "Introduction to Biological Anthropology",
+   "course_id": 11944,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11944?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "ANTH C1001H",
+   "title": "Introduction to Biological Anthropology - Honors",
+   "course_id": 11946,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11946?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "ANTH C1001L",
+   "title": "Biological Anthropology Lab",
+   "course_id": 11947,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11947?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "ARCH 107",
+   "title": "Urban Planning: Shaping Communities through Design",
+   "course_id": 10912,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10912?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "ART 263",
+   "title": "Global Cultures: Seeing the World",
+   "course_id": 11793,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11793?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "ARTH C1100",
+   "title": " Survey of Art from Prehistory to the Medieval Era",
+   "course_id": 11781,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11781?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "ARTH C1200",
+   "title": "Survey of Art from the Renaissance to Contemporary",
+   "course_id": 11788,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11788?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "ARTH C1200H",
+   "title": "Survey of Art from the Renaissance to Contemporary - Honors",
+   "course_id": 11799,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11799?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "ASTR C1001L",
+   "title": "Introduction to Astronomy Lab",
+   "course_id": 11949,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11949?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "BIOL C1000",
+   "title": "Introduction to Biology with Lab",
+   "course_id": 11950,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11950?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "BUSAD 616",
+   "title": "Everyday Essential Business Math Skills",
+   "course_id": 11064,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11064?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "CDEV C1000",
+   "title": "Child Growth and Development ",
+   "course_id": 11951,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11951?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "CDEV C1000H",
+   "title": "Child Growth and Development - Honors",
+   "course_id": 11952,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11952?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "CIT 611",
+   "title": "Introduction to AI Tools",
+   "course_id": 11525,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11525?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "CIT 612",
+   "title": "Machine Learning (ML) Basics",
+   "course_id": 11527,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11527?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "CIT 613",
+   "title": "Artificial Intelligence (AI) in Action",
+   "course_id": 11528,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11528?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "COMM 136",
+   "title": "Introduction to Public Relations ",
+   "course_id": 10954,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10954?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "COMM C1000",
+   "title": "Introduction to Public Speaking",
+   "course_id": 10955,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10955?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "COMM C1000H",
+   "title": "Introduction to Public Speaking - Honors",
+   "course_id": 10958,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10958?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "CS 102H",
+   "title": "Introduction to Python Programming - Honors",
+   "course_id": 11750,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11750?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "CS 104",
+   "title": "Data Programming with Python",
+   "course_id": 9600,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/9600?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "DANCE 107X2",
+   "title": "Beginning Tap Dance",
+   "course_id": 2171,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/2171?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "ECON C2001",
+   "title": "Principles of Microeconomics",
+   "course_id": 11783,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11783?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "ECON C2001H",
+   "title": "Principles of Microeconomics - Honors ",
+   "course_id": 11789,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11789?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "ECON C2002",
+   "title": "Principles of Macroeconomics",
+   "course_id": 11774,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11774?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "ECON C2002H",
+   "title": "Principles of Macroeconomics - Honors",
+   "course_id": 11775,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11775?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "EDUC 100",
+   "title": "Introduction to Education Studies",
+   "course_id": 9762,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/9762?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "EDUC 101",
+   "title": "Principles of Learning Strategies ",
+   "course_id": 9763,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/9763?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "EDUC 102",
+   "title": "Introduction to Education Policy",
+   "course_id": 9764,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/9764?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "EDUC 103",
+   "title": "Education, Society, and Culture",
+   "course_id": 9765,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/9765?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "EDUC 201",
+   "title": "Looking into Classrooms:  Secondary Education",
+   "course_id": 9739,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/9739?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "ENGL 260H",
+   "title": "American Literature to 1865 - Honors",
+   "course_id": 10913,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10913?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "ENGL C1000",
+   "title": "Academic Reading and Writing",
+   "course_id": 11014,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11014?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "ENGL C1001",
+   "title": "Critical Thinking and Writing",
+   "course_id": 10823,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10823?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "ENGL C1001H",
+   "title": "Critical Thinking and Writing - Honors",
+   "course_id": 10824,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10824?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "ENGL C1002",
+   "title": "Introduction to Literature",
+   "course_id": 11797,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11797?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "ENGL C1002H",
+   "title": "Introduction to Literature - Honors",
+   "course_id": 11786,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11786?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "ETHS 109",
+   "title": "Introduction to Oceania and Pacific Islander Studies",
+   "course_id": 11865,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11865?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "FTVM 104",
+   "title": "Women in Cinema ",
+   "course_id": 11122,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11122?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "FTVM 162",
+   "title": "Film Photography",
+   "course_id": 11679,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11679?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "HEALTH 113",
+   "title": "Social Determinants of Health, Disparities and Equities",
+   "course_id": 10987,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10987?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "HIST C1001H",
+   "title": "United States History to 1877 - Honors",
+   "course_id": 11787,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11787?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "HIST C1002",
+   "title": "United States History Since 1865",
+   "course_id": 11790,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11790?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "HIST C1002H",
+   "title": "United States History Since 1865 - Honors",
+   "course_id": 11791,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11791?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "HUMSV 242",
+   "title": "Case Management Fieldwork",
+   "course_id": 11698,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11698?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "HVAC/R 003",
+   "title": "Commercial Mechanical Refrigeration",
+   "course_id": 9358,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/9358?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "KINS 101A",
+   "title": "Beginning Flag Football - Women's",
+   "course_id": 11850,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11850?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "KINS 101B",
+   "title": "Intermediate Flag Football - Women's",
+   "course_id": 11851,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11851?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "KINS 101C",
+   "title": "Advanced Flag Football - Women's",
+   "course_id": 11852,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11852?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "KINX 092X4",
+   "title": "Resistance Training",
+   "course_id": 12210,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12210?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "KINX 110X3",
+   "title": "Intercollegiate Cross-Country - Men ",
+   "course_id": 10865,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10865?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "KINX 111X3",
+   "title": "Intercollegiate Cross-Country - Women ",
+   "course_id": 10868,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10868?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "KINX 112X3",
+   "title": "Intercollegiate Football - Offense",
+   "course_id": 10871,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10871?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "KINX 113X3",
+   "title": "Intercollegiate Football - Defense",
+   "course_id": 10874,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10874?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "KINX 114X3",
+   "title": "Intercollegiate Soccer - Men ",
+   "course_id": 10877,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10877?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "KINX 115X3",
+   "title": "Intercollegiate Soccer - Women",
+   "course_id": 10878,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10878?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "KINX 116X3",
+   "title": "Intercollegiate Volleyball - Women",
+   "course_id": 10887,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10887?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "KINX 120X4",
+   "title": "Intercollegiate Basketball - Men",
+   "course_id": 10890,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10890?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "KINX 121X4",
+   "title": "Intercollegiate Basketball - Women",
+   "course_id": 10894,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10894?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "KINX 130X3",
+   "title": "Intercollegiate Baseball",
+   "course_id": 10898,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10898?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "KINX 131X3",
+   "title": "Intercollegiate Softball ",
+   "course_id": 10901,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10901?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "KINX 132X3",
+   "title": "Intercollegiate Track and Field - Men ",
+   "course_id": 10904,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10904?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "KINX 133X3",
+   "title": "Intercollegiate Track and Field - Women ",
+   "course_id": 10907,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10907?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "LPPS 110",
+   "title": "Introduction to Law and Society",
+   "course_id": 10864,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10864?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "MATH C2210",
+   "title": "Calculus I: Early Transcendentals",
+   "course_id": 11955,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11955?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "MATH C2220",
+   "title": "Calculus II: Early Transcendentals",
+   "course_id": 11956,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11956?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "MUS 103",
+   "title": "Introduction to the Music Industry",
+   "course_id": 11800,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11800?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "MUS 120",
+   "title": "Songwriting",
+   "course_id": 11801,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11801?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "MUS 141X2",
+   "title": "Applied Music I",
+   "course_id": 11462,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11462?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "MUS 152X4",
+   "title": "Chamber Singers",
+   "course_id": 11464,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11464?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "MUS 153X4",
+   "title": "Chamber Chorale",
+   "course_id": 11465,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11465?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "MUS 154X4",
+   "title": "College Singers",
+   "course_id": 11466,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11466?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "MUS 156X4",
+   "title": "Concert Choir",
+   "course_id": 11467,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11467?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "MUS 158X4",
+   "title": "Gospel Choir",
+   "course_id": 11468,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11468?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "MUS 159X4",
+   "title": "Theatrical Music Workshop",
+   "course_id": 9376,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/9376?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "MUS 160X4",
+   "title": "Commercial Music Ensemble",
+   "course_id": 11728,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11728?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "MUS 162X4",
+   "title": "Wind Ensemble",
+   "course_id": 11469,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11469?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "MUS 166X4",
+   "title": "Concert Band",
+   "course_id": 11470,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11470?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "MUS 167X4",
+   "title": "Jazz Combo",
+   "course_id": 11471,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11471?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "MUS 168X4",
+   "title": "Jazz Band",
+   "course_id": 11472,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11472?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "MUS 170X2",
+   "title": "Jazz Improvisation and Theory I",
+   "course_id": 11473,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11473?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "MUS 171X2",
+   "title": "Jazz Improvisation and Theory II",
+   "course_id": 11474,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11474?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "MUS 180X4",
+   "title": "Instrumental Chamber Music",
+   "course_id": 11475,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11475?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "MUS 241X2",
+   "title": "Applied Music II",
+   "course_id": 11477,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11477?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "POLS 103",
+   "title": "Native American Politics and Policy",
+   "course_id": 11221,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11221?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "POLS 110",
+   "title": "Introduction to Political Theory",
+   "course_id": 10991,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10991?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "POLS 110H",
+   "title": "Introduction to Political Theory - Honors",
+   "course_id": 11000,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11000?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "POLS 139",
+   "title": "Service Learning: Community Leadership",
+   "course_id": 10994,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10994?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "POLS 139H",
+   "title": "Service Learning: Community Leadership - Honors",
+   "course_id": 10995,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10995?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "POLS 141",
+   "title": "Introduction to World Politics",
+   "course_id": 10997,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10997?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "POLS 141H",
+   "title": "Introduction to World Politics - Honors",
+   "course_id": 10998,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10998?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "POLS 150",
+   "title": "Introduction to Public Policy",
+   "course_id": 11053,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11053?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "POLS 170",
+   "title": "Introduction to the Politics of Race and Gender",
+   "course_id": 11055,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11055?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "POLS C1000",
+   "title": "American Government and Politics",
+   "course_id": 10990,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10990?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "POLS C1000H",
+   "title": "American Government and Politics - Honors",
+   "course_id": 11246,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11246?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "PSYC C1000",
+   "title": "Introduction to Psychology",
+   "course_id": 11227,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11227?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "PSYC C1000H",
+   "title": "Introduction to Psychology - Honors",
+   "course_id": 11228,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11228?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "SOCI C1000",
+   "title": "Introduction to Sociology",
+   "course_id": 11957,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11957?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "SOCI C1000H",
+   "title": "Introduction to Sociology - Honors",
+   "course_id": 11958,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11958?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "SPAN 109",
+   "title": "Spanish Civilization and Culture",
+   "course_id": 10920,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10920?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "SPAN 110",
+   "title": "Latin American Civilization and Culture",
+   "course_id": 10916,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10916?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "STAT C1000",
+   "title": "Introduction to Statistics",
+   "course_id": 11229,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11229?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "STAT C1000H",
+   "title": "Introduction to Statistics - Honors",
+   "course_id": 11230,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11230?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "THART 100H",
+   "title": "Introduction to the Theatre - Honors",
+   "course_id": 11690,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11690?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "WST 100",
+   "title": "Water Technology Math",
+   "course_id": 11685,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11685?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "WST 101",
+   "title": "Wastewater Technology Math",
+   "course_id": 11746,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11746?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "WST 111",
+   "title": "Wastewater Collection I",
+   "course_id": 11747,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11747?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "WST 120",
+   "title": "Wastewater Treatment II",
+   "course_id": 11730,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11730?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "WST 121",
+   "title": "Wastewater Collection II",
+   "course_id": 11748,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11748?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "WST 130",
+   "title": "Water Distribution Operator I",
+   "course_id": 11596,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11596?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "WST 131",
+   "title": "Water Use Efficiency Practitioner I",
+   "course_id": 11478,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11478?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "WST 137",
+   "title": "Environmental Laws and Regulations",
+   "course_id": 10975,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10975?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "WST 140",
+   "title": "Water Distribution Operator II",
+   "course_id": 11744,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11744?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "WST 145",
+   "title": "Backflow Prevention Devices",
+   "course_id": 10961,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10961?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "WST 148",
+   "title": "Cross-Connection Control",
+   "course_id": 10962,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10962?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "WST 150",
+   "title": "Water Treatment I",
+   "course_id": 11598,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11598?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "WST 160",
+   "title": "Water Treatment II",
+   "course_id": 11742,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11742?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "WST 186",
+   "title": "Electrical Instrumentation for Water and Wastewater Operations",
+   "course_id": 11723,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11723?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "WST 188",
+   "title": "Pumps and Motors",
+   "course_id": 11743,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11743?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "WST 235",
+   "title": "Advanced Water Treatment Operator",
+   "course_id": 11707,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11707?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "WST 238",
+   "title": "Geographic Information Systems (GIS) in Water Resources                   ",
+   "course_id": 11603,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11603?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "WST 275",
+   "title": "Water/Wastewater Chemistry and Analysis ",
+   "course_id": 11722,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11722?entityType=Course&reportId=343",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "BUSAD 621",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "title": "Strategic Marketing for Entrepreneurs",
+   "course_id": 5106,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/5106?entityType=Course&reportId=343",
+   "proposal_type": "Noncredit: Course Modification with Distance Education",
+   "passed_over_as": "a distance education row",
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "BUSAD 622",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "title": "Funding and Financing for Entrepreneurs",
+   "course_id": 5108,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/5108?entityType=Course&reportId=343",
+   "proposal_type": "Noncredit: Course Modification with Distance Education",
+   "passed_over_as": "a distance education row",
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "BUSAD 623",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "title": "Legal Issues for Entrepreneurs",
+   "course_id": 5107,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/5107?entityType=Course&reportId=343",
+   "proposal_type": "Noncredit: Course Modification with Distance Education",
+   "passed_over_as": "a distance education row",
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "BUSAD 624",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "title": "Accounting for Entrepreneurs",
+   "course_id": 5109,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/5109?entityType=Course&reportId=343",
+   "proposal_type": "Noncredit: Course Modification with Distance Education",
+   "passed_over_as": "a distance education row",
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "BUSAD 625",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "title": "Leadership and Management for Entrepreneurs",
+   "course_id": 5110,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/5110?entityType=Course&reportId=343",
+   "proposal_type": "Noncredit: Course Modification with Distance Education",
+   "passed_over_as": "a distance education row",
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "HVAC/R 002",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "title": "Domestic Mechanical Refrigeration",
+   "course_id": 5018,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/5018?entityType=Course&reportId=343",
+   "proposal_type": "Course Modification with Distance Education",
+   "passed_over_as": "a distance education row",
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "HVAC/R 004",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "title": "Electrical Fundamentals for HVAC/R",
+   "course_id": 5020,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/5020?entityType=Course&reportId=343",
+   "proposal_type": "Course Modification with Distance Education",
+   "passed_over_as": "a distance education row",
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "HVAC/R 005",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "title": "Commercial Electric for HVAC/R",
+   "course_id": 5021,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/5021?entityType=Course&reportId=343",
+   "proposal_type": "Course Modification with Distance Education",
+   "passed_over_as": "a distance education row",
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "HVAC/R 006",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "title": "HVAC/R Air Distribution Systems",
+   "course_id": 5022,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/5022?entityType=Course&reportId=343",
+   "proposal_type": "Course Modification with Distance Education",
+   "passed_over_as": "a distance education row",
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "HVAC/R 007",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "title": "Welding for HVAC/R",
+   "course_id": 5023,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/5023?entityType=Course&reportId=343",
+   "proposal_type": "Course Modification with Distance Education",
+   "passed_over_as": "a distance education row",
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "THART 114X4",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "title": "Rehearsal and Performance ",
+   "course_id": 4757,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4757?entityType=Course&reportId=343",
+   "proposal_type": "Course Modification with Distance Education",
+   "passed_over_as": "a distance education row",
+   "list_college": "San Bernardino Valley College"
+  },
+  {
+   "code": "THART 160X4",
+   "named_by": [
+    "san_bernardino_valley"
+   ],
+   "title": "Technical Theatre in Production ",
+   "course_id": 4766,
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4766?entityType=Course&reportId=343",
+   "proposal_type": "Course Modification with Distance Education",
+   "passed_over_as": "a distance education row",
+   "list_college": "San Bernardino Valley College"
+  }
+ ]
+}
