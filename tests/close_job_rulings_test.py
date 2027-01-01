@@ -14,6 +14,9 @@ WHAT THIS GUARDS (each failed on main a11cadb5c, where the script did not exist)
        (COBIx on #4313, 2026-12-07: fetch-depth 100 sees about 30 hours of main);
   (C7) an entry that waits on a college ends only when the college's course outlines are loaded, never because its hunt
        key left a build, and one a build ended that way is reopened (Sam, Dec 31, 2026: Pasadena City, Dec 19);
+  (C9) the outlines are the college's own: an SLO report, a program page, a list of SLOs, a catalog page, one outline
+       found elsewhere or a load taken back ends nothing, and an entry that ended on one is reopened (Jan 1, 2027: Cañada
+       College's SLO report ended Sam's request for its outlines);
   (C8) every job ruling carries its question key, and a request to a college says export or access.
 
 Run from repo root: python3 tests/close_job_rulings_test.py
@@ -23,6 +26,7 @@ import io
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -66,12 +70,28 @@ with tempfile.TemporaryDirectory() as d:
         json.dump({"rows": [{"id": "hunt-sample-open", "key": "sample|hunt-sample-open"}, {"key": "outline_source|Sample College"}]}, f)
     with open(os.path.join(work, "kb", "reference", "area_hunt_seeds.json"), "w") as f:
         json.dump({"rows": [{"id": "hunt-sample-seeded", "key": "hunt-sample-seeded"}]}, f)
-    # The live counts: Loaded College has an SLO on a course of an active program; Gone College, whose hunt row is on no
-    # build, has nothing (Pasadena City College on Dec 19, 2026).
+    # Each college with what its load took, how many courses it gave, and how many the live counts show. Loaded College
+    # handed over outlines that print SLOs alone (Hartnell College, Dec 21, 2026). Gone College, whose hunt row is on no
+    # build, has nothing live (Pasadena City College, Dec 19, 2026), though a load of its outlines left a receipt.
+    LOADS = [("Loaded College", {"system": "handover", "source_kind": "course_outline"}, 30, 3),
+             ("Gone College", {"system": "curriqunet", "source_kind": "course_outline"}, 30, 0),
+             ("Report College", {"system": "slo_report", "source_kind": "other"}, 307, 204),
+             ("List College", {"system": "slo_spreadsheet_pdf", "source_kind": "course_outline"}, 300, 200),
+             ("Page College", {"system": "program_page"}, 300, 200),
+             ("Catalog College", {"system": "elumen", "source_kind": "catalog"}, 300, 200),
+             ("One Outline College", {"system": "pdf", "source_kind": "course_outline"}, 1, 1),
+             ("Older Read College", {"collects": ["slo", "objective"]}, 300, 200)]
+    os.makedirs(os.path.join(work, "kb", "receipts"))
+    for i, (college, head, n, _) in enumerate(LOADS):
+        read = "kb/course_outcomes/sample_%d/read_1_p1of1.json" % i
+        os.makedirs(os.path.dirname(os.path.join(work, read)))
+        with open(os.path.join(work, read), "w") as f:
+            json.dump(dict(head, run="1", rows=[]), f)
+        with open(os.path.join(work, "kb", "receipts", "course_outcomes_sample_%d_1.json" % i), "w") as f:
+            json.dump({"reads": [read], "inserted_keys": [{"college": college, "kind": "slo", "course_code": "SAMP %d" % c} for c in range(n)]}, f)
     with open(os.path.join(work, "kb", "status", "commons_data.json"), "w") as f:
-        json.dump({"live": {"colleges": {
-            "1": {"names": ["Loaded College"], "outcomes": {"slo_courses_on_active": 3, "objective_courses_on_active": 0}},
-            "2": {"names": ["Gone College"], "outcomes": {"slo_courses_on_active": 0, "objective_courses_on_active": 0}}}}}, f)
+        json.dump({"live": {"colleges": {str(i): {"names": [college], "outcomes": {"slo_courses_on_active": live, "objective_courses_on_active": 0}}
+                                         for i, (college, _, _, live) in enumerate(LOADS)}}}, f)
     rulings = {"rulings": [
         entry("hunt-seeded", "hunt-sample-seeded"),
         entry("pr-merged", "#9001"),
@@ -86,11 +106,13 @@ with tempfile.TemporaryDirectory() as d:
         entry("hunt-key-loaded", "reply (hunt key outline_source|Loaded College)"),
         entry("ended-by-key", "reply (hunt key outline_source|Gone College)", done_at="2026-12-20T07:58:16Z", done_in=["hunt row outline_source|Gone College closed"]),
         entry("ended-by-key-loaded", "reply (hunt key outline_source|Loaded College)", done_at="2026-12-20T07:58:16Z", done_in=["hunt row outline_source|Loaded College closed"]),
+        entry("ended-by-outlines", "reply (hunt key outline_source|Loaded College)", done_at="2026-12-21T22:08:03Z", done_in=["course outlines loaded at Loaded College"]),
+        entry("ended-by-report", "reply (hunt key outline_source|Report College)", done_at="2027-01-01T13:38:48Z", done_in=["course outlines loaded at Report College"]),
         entry("mixed-open", "#9001, hunt-sample-open"),
         entry("words", "Sample College's reply to Sam's access request"),
         entry("ended", "#9002", done_at="2026-12-01T00:00:00Z", done_in=["#9000"]),
         {"job": "held", "item_key": "SUBJ:sample|X|credit", "field": "subject_decision", "applies_in": "#9001"},
-    ]}
+    ] + [entry(college, "reply (hunt key outline_source|%s)" % college) for college, _, _, _ in LOADS]}
     with open(os.path.join(work, "kb", "reference", "rulings_waiting.json"), "w") as f:
         json.dump(rulings, f)
     git(work, "add", "-A")
@@ -124,6 +146,20 @@ with tempfile.TemporaryDirectory() as d:
     check("(C7) ⭐ an entry a build ended because the key was missing is reopened while nothing is loaded; a loaded college's stays ended",
           out[k("ended-by-key")]["done_at"] is None and out[k("ended-by-key")]["done_in"] is None
           and out[k("ended-by-key-loaded")]["done_at"] == "2026-12-20T07:58:16Z", [out[k("ended-by-key")], out[k("ended-by-key-loaded")]])
+    for college, why in (("Report College", "an SLO report loaded (Cañada College, Jan 1, 2027)"),
+                         ("List College", "a list of SLOs loaded, filed as course_outline (San Bernardino Valley College)"),
+                         ("Page College", "its program pages loaded (American River College)"),
+                         ("Catalog College", "its catalog's course pages loaded (College of the Siskiyous)"),
+                         ("One Outline College", "one outline found elsewhere loaded"),
+                         ("Gone College", "a load of its outlines was taken back, and its receipt stays")):
+        check("(C9) ⭐ a request for outlines stays open when " + why,
+              out[k(college)]["done_at"] is None and out[k(college)]["done_in"] is None, out[k(college)])
+    check("(C9) ⭐ one that ended on an SLO report is reopened; one that ended on outlines stays ended",
+          out[k("ended-by-report")]["done_at"] is None and out[k("ended-by-report")]["done_in"] is None
+          and out[k("ended-by-outlines")]["done_at"] == "2026-12-21T22:08:03Z", [out[k("ended-by-report")], out[k("ended-by-outlines")]])
+    check("(C9) outlines end it, whether they print SLOs alone or come from a read that names no system or kind",
+          all(out[k(c)]["done_in"] == ["course outlines loaded at " + c] for c in ("Loaded College", "Older Read College")),
+          [out[k("Loaded College")], out[k("Older Read College")]])
     for s in ("pr-open", "branch-open", "hunt-open", "hunt-key-open", "mixed-open", "words"):
         check("(C2) %s stays open" % s, out[k(s)]["done_at"] is None and out[k(s)]["done_in"] is None, out[k(s)])
     check("(C2) nothing is deleted", len(out) == len(rulings["rulings"]), len(out))
@@ -152,12 +188,18 @@ with tempfile.TemporaryDirectory() as d:
     check("(C6) an entry ruled after the floor, and every entry on a whole history, get none",
           "new-wait" not in said and whole == [], [said, whole])
 
-    # Live counts that cannot be read end nothing and reopen nothing.
+    # Files that cannot be read end nothing and reopen nothing: a read a receipt names, the receipts, the live counts.
+    def nothing_moves():
+        doc = {"rulings": [entry("unread", "reply (hunt key outline_source|Loaded College)"),
+                           entry("unread-ended", "x", done_at="2026-12-20T07:58:16Z", done_in=["hunt row outline_source|Loaded College closed"])]}
+        return C.reopen(doc, work) == [] and C.close(doc, work, now="2026-12-08T15:00:00Z") == [] and doc["rulings"][1]["done_at"]
+
+    os.remove(os.path.join(work, "kb", "course_outcomes", "sample_0", "read_1_p1of1.json"))
+    check("(C9) with a read gone, its college's entry neither ends nor reopens", nothing_moves())
+    shutil.rmtree(os.path.join(work, "kb", "receipts"))
+    check("(C9) with no receipt on file, a college's entry neither ends nor reopens", nothing_moves())
     os.remove(os.path.join(work, "kb", "status", "commons_data.json"))
-    doc = {"rulings": [entry("no-count", "reply (hunt key outline_source|Loaded College)"),
-                       entry("no-count-ended", "x", done_at="2026-12-20T07:58:16Z", done_in=["hunt row outline_source|Gone College closed"])]}
-    check("(C7) with no live count on file, a college's entry neither ends nor reopens",
-          C.reopen(doc, work) == [] and C.close(doc, work, now="2026-12-08T15:00:00Z") == [] and doc["rulings"][1]["done_at"], doc)
+    check("(C7) with no live count on file, a college's entry neither ends nor reopens", nothing_moves())
 
     # A remote that cannot be read counts as not done.
     git(work, "remote", "set-url", "origin", os.path.join(d, "missing.git"))
@@ -186,8 +228,23 @@ check("(C4) an entry that names no reference says its wait in words with no pull
 check("(C4) an ended committed entry names where it was done", all(e.get("done_in") for e in jr if e.get("done_at")),
       [e["item_key"] for e in jr if e.get("done_at") and not e.get("done_in")])
 
-check("(C7) no committed entry is ended by a missing hunt key while its college has nothing loaded", C.reopen(json.loads(json.dumps(R)), ROOT) == [],
-      [e["item_key"] for e in C.reopen(json.loads(json.dumps(R)), ROOT)])
+again = [e["item_key"] for e in C.reopen(json.loads(json.dumps(R)), ROOT)]
+check("(C7) (C9) ⭐ no committed entry is ended while its college's own outlines are not loaded", again == [], again)
+
+
+def committed(name):
+    with open(os.path.join(ROOT, "kb", "receipts", name), encoding="utf-8") as f:
+        return json.load(f)["reads"]
+
+
+check("(C9) the committed loads read as they are: Hartnell's outlines of Dec 21, 2026 and Cañada's SLO report of Jan 1, 2027",
+      C.read_outlines(ROOT, committed("course_outcomes_hartnell_handover_50896956682.json")) is True
+      and C.read_outlines(ROOT, committed("course_outcomes_canada_slo_reports_53143124465.json")) is False)
+check("(C9) a load that names no read is no load of outlines", C.read_outlines(ROOT, []) is False and C.read_outlines(ROOT, None) is False)
+with open(os.path.join(ROOT, "outcome_source_words.js"), encoding="utf-8") as f:
+    printed = set(re.findall(r"(\w+):", re.search(r"var PRINTED = \{(.*?)\};", f.read(), re.S).group(1)))
+check("(C9) the systems that are no outline are the ones the pages name as such (outcome_source_words.js PRINTED)",
+      C.NOT_OUTLINES == printed, sorted(C.NOT_OUTLINES ^ printed))
 check("(C8) every job ruling carries its question key, and every request to a college says which it is",
       all(e.get("question") for e in jr) and all(e.get("request") in ("export", "access") for e in jr if e["job"] == "cor"),
       [e["item_key"] for e in jr if not e.get("question") or (e["job"] == "cor" and not e.get("request"))])
