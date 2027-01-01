@@ -482,7 +482,9 @@ one batched fetch (#3543), so the size check needs nothing more.
      and the fix is a lane item, tested on the filed pages (`--reparse`). A curriQunet host whose index read another
      report while it lists *All Fields*, and marks it public, gets one more index run with `report=^All Fields$` first
      (SDCCD printed its SLOs only there). Only a report the host's own list marks public is ever asked for (S881,
-     `kb/public_outline_reports.py`): where none is, the queue's row waits on the college.
+     `kb/public_outline_reports.py`): where none is, the queue's row waits on the college. A read takes only the rows the
+     list names for its college (S881, `kb/outline_colleges.py`): where an index does not say whose a row is, the queue
+     offers a fresh index first.
    - **Then the next, once a UTC day: at most one full read and one preparation run** (a trial or an index), on two
      hosts, never two runs on one host. On a funded night (S680, 2026-11-18, the conductor's decision under Sam's
      *"my priority is completion"*) the limit is one full read per host instead of one a UTC day, since a read costs
@@ -493,7 +495,8 @@ one batched fetch (#3543), so the size check needs nothing more.
      takes the date), commit with a message that does not start with *Merge*, push, and open a draft PR. A workflow
      runs only when the pushed file differs from `main`'s. **read**: `.run` names `catalog=<slug>` (an eLumen catalog,
      or the Coast district's outlines) or `index=<file>` with `slugs=` (a curriQunet host; the line names every college
-     the index lists, so colleges that share a host share one read, S881), and `parts=` (about 400
+     one read serves, so a district's colleges share a read, and a list that names two colleges apart takes a read each,
+     S881), and `parts=` (about 400
      course pages a slice, about 40 minutes each, one at a time). **trial**: the same with `trial=12`, where no load
      has proved the host (each eLumen college prints its own template). **index**, **reindex**:
      `kb/course_outline_index/.run`, for a curriQunet host with no index naming the college, or one that read another

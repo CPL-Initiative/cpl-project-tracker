@@ -33,6 +33,8 @@ the page's own NewSearch request, and replays it from inside the page with a lar
 page size, the census's delay between pages, robots read first. It keeps Active rows
 that are not a distance education addendum (ACC-1ADE), keyed by norm_code, and
 measures how many of the loaded records' courses have an active outline report.
+A list can hold two colleges' outlines: each row keeps the college its list names
+(list_college, kb/outline_colleges.py), and each college's count is of its own rows.
 Output: kb/course_outline_index/index_<run>.json.
 
 The report's address form is the host's own. Discovery run 38347883491 found SDCCD's
@@ -84,9 +86,10 @@ _spec = importlib.util.spec_from_file_location(
 elcamino = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(elcamino)
 # The one course key, and a college's Active courses as its own list spells them.
-_spec = importlib.util.spec_from_file_location("state_courses", os.path.join(HERE, "state_courses.py"))
-states = importlib.util.module_from_spec(_spec)
-_spec.loader.exec_module(states)
+_spec = importlib.util.spec_from_file_location("outline_colleges", os.path.join(HERE, "outline_colleges.py"))
+outline_colleges = importlib.util.module_from_spec(_spec)  # whose outline each row of a shared list is (S881)
+_spec.loader.exec_module(outline_colleges)
+states = outline_colleges.states()
 
 # A course code as catalogs and outline lists print it: a one-word subject of
 # letters (& and / allowed), then a number with an optional letter
@@ -443,6 +446,14 @@ def client_of(row: dict) -> str:
     return "client " + ",".join(ids) if ids else ""
 
 
+def list_college(row: dict) -> dict:
+    """{"list_college": the college the row's own list names for it} (kb/outline_colleges.py): its client field, or the
+    prefix of its proposal type where that is a college's name. Empty where the list names none."""
+    label = client_of(row)
+    named = any(isinstance(row.get(k), str) and row[k].strip() for k in CLIENT_KEYS)
+    return {outline_colleges.KEY: label} if label and (named or outline_colleges.colleges_of(label)) else {}
+
+
 DISTANCE = re.compile(r"distance education", re.I)
 
 
@@ -595,7 +606,8 @@ def report_titles(rows: list[dict], title: str = REPORT_TITLE, ids=None) -> list
 
 def build_index(rows: list[dict], base: str, form: str = LEGACY_FORM, title: str = REPORT_TITLE, ids=None,
                 status: str = STATUS_KEEP, client: str = "", subjects=()) -> dict:
-    """norm_code -> the current outline rows for it (keep_row: the host's status words, the .run's client).
+    """norm_code -> the current outline rows for it (keep_row: the host's status words, the .run's client), each with the
+    college its list names for it: one code can hold two colleges' outlines (S881).
     subjects: the college's two-part subjects (two_part_subjects), so F SC 106 keys whole."""
     index = {}
     for row in rows:
@@ -605,7 +617,8 @@ def build_index(rows: list[dict], base: str, form: str = LEGACY_FORM, title: str
         if not code:
             continue
         entry = {"course_id": row.get("CourseId"), "title": row.get("Title"),
-                 "proposal_type": row.get("ProposalTypeTitle"), "reports": outline_reports(row, base, form, title, ids)}
+                 "proposal_type": row.get("ProposalTypeTitle"), "reports": outline_reports(row, base, form, title, ids),
+                 **list_college(row)}
         held = [rep.get("Id") for rep in row.get("MetaReports") or []
                 if fits(rep, title, ids) and not public_reports.is_public(rep)]
         if held:  # a report whose title fits and whose mark does not: named here, never addressed
@@ -649,12 +662,14 @@ def courses_today(slugs: list[str]) -> dict[str, dict]:
 def joined_codes(today: dict[str, dict], index: dict) -> set[str]:
     """The keys of today's courses (courses_today) whose outline the index holds under the code without the college's program
     prefix, where the counts read the two as one course (prefix_aliases in kb/course_key.py)."""
-    held, of = {states.key(c) for c in index}, {}
+    of = {}
     for k, c in today.items():
         for slug in c["named_by"] or [c["college_slug"]]:
             of.setdefault(slug, set()).add(k)
+    held = {slug: {states.key(c) for c, rows in index.items() if not rows or any(outline_colleges.serves(r, [slug]) for r in rows)}
+            for slug in of}
     return {k for slug, mine in of.items() for k in
-            states.course_key.prefix_aliases([(states._names().get(slug) or ("",))[0]], mine, held)}
+            states.course_key.prefix_aliases([(states._names().get(slug) or ("",))[0]], mine, held[slug])}
 
 
 def passed_over(rows: list[dict], index: dict, today: dict[str, dict], base: str, form: str = LEGACY_FORM,
@@ -662,12 +677,17 @@ def passed_over(rows: list[dict], index: dict, today: dict[str, dict], base: str
                 joined=frozenset()) -> dict:
     """The current rows build_index passes over: how many for which reason, the courses a read asks for because the row is
     their only current outline (today: courses_today), and every other row with why it is not asked for. joined: the courses
-    the index holds under a shorter code that is as good as their own (joined_codes)."""
-    held = {states.key(code) for code, entries in index.items() if any(e.get("reports") for e in entries)}
+    the index holds under a shorter code that is as good as their own (joined_codes). A row counts, and an outline is a
+    course's own, only for the college the list names (kb/outline_colleges.py)."""
+    asked = {k: c["named_by"] or [c["college_slug"]] for k, c in today.items()}
+    slugs = sorted({s for names in asked.values() for s in names})
+    held = {(states.key(code), s) for code, entries in index.items() for e in entries if e.get("reports")
+            for s in outline_colleges.serves(e, slugs)}
     why: dict[str, int] = {}
     courses, rest = {}, []
     for row in sorted(rows, key=lambda r: -int(r.get("CourseId") or 0)):      # the newest proposal of a course speaks for it
-        if not is_current(row, status, client):
+        theirs = outline_colleges.serves(list_college(row), slugs)
+        if not is_current(row, status, client) or slugs and not theirs:
             continue                                  # an older status, or another college's row (counted in rows_seen)
         distance = bool(DISTANCE.search(row.get("ProposalTypeTitle") or ""))
         printed = " ".join(("%s %s" % (row.get("SubjectCode") or "", row.get("CourseNumber") or "")).upper().split())
@@ -677,15 +697,17 @@ def passed_over(rows: list[dict], index: dict, today: dict[str, dict], base: str
         if not reason:
             continue
         why[NOT_READ[reason]] = why.get(NOT_READ[reason], 0) + 1
-        course, reports = today.get(k), outline_reports(row, base, form, title, ids)
+        names = [s for s in asked.get(k) or [] if s in theirs]
+        course, reports = today.get(k) if names else None, outline_reports(row, base, form, title, ids)
         closed = [r.get("Id") for r in row.get("MetaReports") or [] if fits(r, title, ids)]      # where none is public
-        stop = (NOT_ASKED["held"] if k in held or k in courses else NOT_ASKED["none"] if not course else
+        stop = (NOT_ASKED["held"] if any((k, s) in held for s in names or theirs) or k in courses else NOT_ASKED["none"] if not course else
                 public_reports.why_held([{"withheld": {public_reports.NOT_PUBLIC: closed}}]) or NOT_ASKED["no_report"] if not reports else
                 NOT_ASKED["title"] if states.same_title(row.get("Title"), course.get("title")) is False else None)
         if stop:
             rest.append([printed, row.get("Title"), NOT_READ[reason], stop])
         else:
-            courses[k] = {**course, "title": row.get("Title") or course.get("title"), "course_id": row.get("CourseId"),
+            courses[k] = {**course, **({"named_by": names} if course["named_by"] else {}), **list_college(row),
+                          "title": row.get("Title") or course.get("title"), "course_id": row.get("CourseId"),
                           "report": reports[0], "proposal_type": row.get("ProposalTypeTitle"), "passed_over_as": NOT_READ[reason]}
     return {"rows": sum(why.values()), "why": dict(sorted(why.items())), "courses": [c for _, c in sorted(courses.items())],
             "not_asked": {w: sum(1 for r in rest if r[3] == w) for w in sorted({r[3] for r in rest})}, "not_asked_rows": sorted(rest, key=str)}
@@ -796,9 +818,11 @@ def write_index(url: str, searched: dict, wanted: dict, loads: int, title: str =
     left = passed_over(rows, index, today, base, form, title, ids, status, client, subjects, joined_codes(today, index))
     # The records' key of such a course can be a cut one too ("AP SC 702" reads SC 702).
     found = {states.key(k) for c in left["courses"] for k in (c["code"], norm_code(undotted(c["code"]), subjects=subjects))}
-    reached = with_report | {c for c in union if states.key(c) in found}
-    coverage = {slug: {"courses": len(codes), "with_outline": sum(1 for c in codes if c in reached)}
-                for slug, codes in wanted.items()}
+    # Each college's own rows alone: on a list two colleges share, the other's outline is no cover for it (S881).
+    with_own = {slug: {c for c in codes if states.key(c) in found or any(
+        x["reports"] and outline_colleges.serves(x, [slug]) for x in index.get(c) or [])} for slug, codes in wanted.items()}
+    reached = set().union(*with_own.values()) if with_own else set()
+    coverage = {slug: {"courses": len(codes), "with_outline": len(with_own[slug])} for slug, codes in wanted.items()}
     run = os.environ.get("GITHUB_RUN_ID", "local")
     out = {"run": run, "at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "url": url,
            "search": searched, "loads": loads, "status_keep": status, "client": client or None,

@@ -152,6 +152,7 @@ def listed_in(index: dict, slugs: list[str], record_codes: dict[str, list[str]],
             asked.add(k)
             out.append({**c, "code": code, "title": entry.get("title") or c["title"], "course_id": entry.get("course_id"),
                         "report": entry["reports"][0], "college_slug": slug,
+                        **({"list_college": entry["list_college"]} if entry.get("list_college") else {}),
                         **({"alt_reports": entry["alt_reports"]} if entry.get("alt_reports") else {})})
     return out, left
 
