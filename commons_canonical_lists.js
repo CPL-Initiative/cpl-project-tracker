@@ -19,9 +19,9 @@
   "use strict";
 
   var REST = "https://hvuwhnbuahrtptokpqfh.supabase.co/rest/v1/";
-  /* Public anon key, the same one cpl_session.js already sends. Used only when
-     that helper has not loaded (a bare test). */
-  var ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh2dXdobmJ1YWhydHB0b2twcWZoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU1NzI0ODEsImV4cCI6MjA5MTE0ODQ4MX0.p0q-93iTM0GkF2z8_q7Vvl1tsX9SFGMM-W7Wdx7WfmM";
+  /* Used only when cpl_session.js has not loaded (a bare test). */
+  // The public key comes from cpl_api.js, which the page loads first. Without that file a call carries no key and is refused.
+  function apiHeaders(token, extra) { var A = window.CPL_API; return A ? A.headers(token, extra) : (extra || {}); }
   var PAGE = 40;
   /* The cards in their standard order: Programs before Subjects, Exhibits before Credit Recs, Connections last
      (Sam, 2026-12-24). Learning partner offerings opens inside the Credentials card (Sam, same day), at its own address, and the
@@ -504,8 +504,8 @@
     var h;
     if (window.CPL_SESSION && typeof CPL_SESSION.authHeaders === "function") h = CPL_SESSION.authHeaders(extra || {});
     else {
-      var tok = (session() && session().magic && session().magic.access_token) || ANON;
-      h = { apikey: ANON, Authorization: "Bearer " + tok };
+      var tok = session() && session().magic && session().magic.access_token;
+      h = apiHeaders(tok);
       if (extra) Object.keys(extra).forEach(function (k) { h[k] = extra[k]; });
     }
     if (window.CPL_TEAM_PHRASE && typeof CPL_TEAM_PHRASE.decorateHeaders === "function") {
@@ -1802,6 +1802,7 @@
           fields: fieldsOf([
             ["Catalog ID", c.id || ""],
             ["Issuer", c.issuer || ""],
+            ["Parent organization", c.parent_organization || ""],
             ["Kind", c.kind || ""],
             ["Domain", c.domain || ""],
             ["CIP", c.cip && c.cip.code ? (c.cip.code + " " + (c.cip.title || "")) : ""],
@@ -2390,13 +2391,20 @@
   function loadRegistry(key) {
     return registry().then(function (j) {
       var part = j[key] || { L: [], R: [] }, rows = fromArrays(part);
-      return { rows: rows, total: rows.length, asOf: part.as_of || "" };
+      return { rows: rows, total: rows.length, asOf: part.as_of || "", waiting: part.waiting || {} };
     });
   }
   /* The day of the data a built list was read from, before its caption. A list compiled by hand says its day in the caption. */
   function asOfDay(iso) {
     var t = new Date(iso || NaN);
     return isNaN(t) ? "" : "As of " + t.toLocaleString("en-US", { timeZone: "America/Los_Angeles", month: "long", day: "numeric", year: "numeric" }) + ". ";
+  }
+  /* The credentials whose source names a parent organization alone, once each organization, after the caption; "" for none. */
+  function waitingWords(waiting) {
+    return Object.keys(waiting || {}).filter(function (org) { return waiting[org] > 0; }).map(function (org) {
+      var n = waiting[org];
+      return " " + fmt(n) + (n === 1 ? " credential" : " credentials") + " of the " + org + (n === 1 ? " has" : " have") + " no issuer yet.";
+    }).join("");
   }
   function loadColleges() {
     if (state.colleges) return Promise.resolve(state.colleges);
@@ -2507,6 +2515,7 @@
       bag.offset += SERVER[tab] ? res.step || PAGE : (res.rows || []).length;
       if (res.total != null) bag.total = res.total;
       bag.asOf = res.asOf || "";
+      bag.waiting = res.waiting || null;
       if (res.inList != null) bag.inList = res.inList;
       else if (!SERVER[tab]) bag.total = bag.rows.length;
       if (tab === "exhibits" && bag.total != null) bag.total = bag.rows.filter(function (r) { return !pastName(tab, r); }).length;
@@ -3711,12 +3720,13 @@
   function assistItems(scope, pillar, who) {
     var out = [], unread = 0, seen = {}, held = {}, J = jobTable();
     ((PRIO.data || {}).items || []).forEach(function (it) {
-      var on = jobLists(it), waits = J ? J.waitsOn(it) : "";
+      /* A job two parties share counts and lists under each, and under one of them it says that party's courses (Sam, 2026-12-31). */
+      var on = jobLists(it), by = J ? J.holders(it) : [], waits = who || by[0] || "";
       if ((scope && on.indexOf(scope) < 0) || (pillar && it.pillar !== pillar)) return;
-      held[waits] = (held[waits] || 0) + 1;
-      if (who && waits !== who) return;
+      by.forEach(function (w) { held[w] = (held[w] || 0) + 1; });
+      if (who && by.indexOf(who) < 0) return;
       out.push({ kind: "job", id: it.id, n: it.list_n, name: it.name, metric: it.metric, lines: it.metric_lines, pillar: it.pillar, lists: on, acts: it.sam_acted || [], parked: it.parked || [], waits: waits,
-        who: J && J.WAITS[waits] || "", size: J ? J.sizeSaid(it) : "", from: J ? J.sizeFrom(it) : "", shares: J ? J.shares(it) : [], why: "", stage: stageOf(it), href: J ? J.address(it.id) : "", bot: J ? J.bot(it).area : "" });
+        who: J && J.WAITS[waits] || "", size: J ? (who ? J.sizeFor(it, who) : J.sizeSaid(it)) : "", from: J ? J.sizeFrom(it) : "", shares: J ? J.shares(it) : [], why: "", stage: stageOf(it), href: J ? J.address(it.id) : "", bot: J ? J.bot(it).area : "" });
     });
     if (who) return { items: out, unread: 0, held: held };   /* a key number waits on nobody yet */
     layout().order.forEach(function (k) {
@@ -4596,7 +4606,7 @@
       b.addEventListener("click", function () { openList(k); var n = state.host.querySelector('[data-part="' + k + '"]'); if (n) n.focus(); });
       return b;
     })));
-    if (meta.caption) panel.appendChild(el("p", { class: "ccol-cap" }, [glossaryNode(asOfDay(bag.asOf) + meta.caption)]));
+    if (meta.caption) panel.appendChild(el("p", { class: "ccol-cap" }, [glossaryNode(asOfDay(bag.asOf) + meta.caption + waitingWords(bag.waiting))]));
     if (perRow(tab)) panel.appendChild(el("p", { class: "ccol-cap", text: "One row per " + meta.read.slice(0, -1) + ", so a statement can repeat." }));
     panel.appendChild(forNode(tab));
     if (bag.error || !bag.ready && !bag.loading) {

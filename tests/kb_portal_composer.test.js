@@ -20,6 +20,9 @@ const results = [];
 function check(name, cond) { results.push([name, !!cond]); }
 
 const src = fs.readFileSync("kb-portal/composer_util.js", "utf8");
+// The page loads cpl_api.js first, and the phrase check reads its headers from it.
+globalThis.window = globalThis;
+globalThis.CPL_API = require("../cpl_api.js");
 (0, eval)(src); // indirect eval → runs in global scope → attaches globalThis.KBComposer
 const K = globalThis.KBComposer;
 
@@ -127,7 +130,7 @@ check("buildPolishContent: mixed -> text block then image block", cMix.length ==
 // ── teamPassRequest: the team-phrase server-check contract (Session 86) ──
 // The phrase must ride ONLY in the x-team-pass header (never the URL/body, so it
 // isn't logged), POST {} to the team_pass_ok() RPC on the MAIN dashboard project.
-const tpr = K.teamPassRequest("https://hvuwhnbuahrtptokpqfh.supabase.co/", "ANON_KEY", "  hunter2 ");
+const tpr = K.teamPassRequest("https://hvuwhnbuahrtptokpqfh.supabase.co/", "  hunter2 ");
 check("teamPassRequest hits the team_pass_verify RPC (trailing slash normalized)",
   tpr.url === "https://hvuwhnbuahrtptokpqfh.supabase.co/rest/v1/rpc/team_pass_verify");
 check("teamPassRequest POSTs only the site", tpr.method === "POST" && tpr.body === '{"p_site":"team"}');
@@ -135,10 +138,10 @@ check("teamPassRequest puts the TRIMMED phrase only in x-team-pass",
   tpr.headers["x-team-pass"] === "hunter2");
 check("teamPassRequest never leaks the phrase into url/body",
   tpr.url.indexOf("hunter2") === -1 && tpr.body.indexOf("hunter2") === -1);
-check("teamPassRequest sends the anon key as apikey + bearer",
-  tpr.headers.apikey === "ANON_KEY" && tpr.headers.Authorization === "Bearer ANON_KEY");
+check("teamPassRequest sends the public key on apikey, and no bearer",
+  tpr.headers.apikey === globalThis.CPL_API.key && !("Authorization" in tpr.headers));
 check("teamPassRequest tolerates a null phrase (empty header)",
-  K.teamPassRequest("https://x.co", "k", null).headers["x-team-pass"] === "");
+  K.teamPassRequest("https://x.co", null).headers["x-team-pass"] === "");
 
 // ── portal shell: back-to-tracker link ──
 // The portal runs inside the dashboard's iframe; the back link MUST target _top so

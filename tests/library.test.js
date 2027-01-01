@@ -83,6 +83,7 @@ function loadModule(opts) {
   const dom = new JSDOM('<!doctype html><html><head></head><body><div id="library-root">Loading</div></body></html>',
     { url: "https://example.org/#library/cards", runScripts: "dangerously" });
   const w = dom.window;
+  w.CPL_API = require("../cpl_api.js");   // the page loads it first
   const calls = [];
   w.fetch = function (url, init) {
     // The Team Library hero reads the public My CPL Story page for its photos; it is not a Library data read.

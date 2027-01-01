@@ -5,6 +5,8 @@
      (N) each count on the page equals the rows its button shows, and the rows the file holds with that status;
      (A) the address of the filter that came out opens the whole list, not an empty one;
      (C) the day in the caption comes from the data, so it moves when the list is rebuilt;
+     (W) a credential whose source names a parent organization alone is told once, with its count, and nothing is said when none waits;
+     (P) a credential's side panel names its issuer's parent organization, and only where it has one;
      (T) the training agencies keep their own line about credit. */
 const fs = require("fs"), path = require("path"), { JSDOM } = require("jsdom");
 const ROOT = path.resolve(__dirname, ".."), read = (f) => fs.readFileSync(path.join(ROOT, f), "utf8");
@@ -13,17 +15,18 @@ const FILE = "kb/status/canonical_lists_registry.json", REG = JSON.parse(read(FI
 const CREDIT = /not yet articulated|no credit/i, text = (e) => ((e && e.textContent) || "").replace(/\s+/g, " ").trim();
 const ADDRESSES = require("../commons_addresses.js");
 
-function mount(registry) {
+const CATALOG = "kb/it_ai_credential_catalog.json";
+function mount(registry, catalog) {
   const w = new JSDOM('<!doctype html><html><head></head><body><div id="commons-root"></div></body></html>', { url: "https://example.org/index.html#commons/lists", runScripts: "dangerously" }).window;
   const store = { cpl_team_pass: "phrase" };
   Object.defineProperty(w, "localStorage", { value: { getItem: (k) => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); }, removeItem: (k) => { store[k] = null; } }, configurable: true });
   w.fetch = (url) => {
     const p = String(url).replace(/^https?:\/\/[^/]+/, "").replace(/^\//, "").split("?")[0];
-    const t = p === FILE && registry ? JSON.stringify(registry) : !/supabase/.test(url) && fs.existsSync(path.join(ROOT, p)) ? read(p) : null;
+    const t = p === FILE && registry ? JSON.stringify(registry) : p === CATALOG && catalog ? JSON.stringify({ credentials: catalog }) : !/supabase/.test(url) && fs.existsSync(path.join(ROOT, p)) ? read(p) : null;
     return Promise.resolve({ ok: t != null, status: t == null ? 404 : 200, headers: { get: () => null }, text: () => Promise.resolve(t || ""),
       json: () => (t == null ? Promise.reject(new Error("404")) : Promise.resolve().then(() => JSON.parse(t))) });
   };
-  const s = w.document.createElement("script"); s.textContent = read("commons_canonical_lists.js"); w.document.body.appendChild(s);
+  ["credential_key.js", "commons_canonical_lists.js"].forEach((f) => { const s = w.document.createElement("script"); s.textContent = read(f); w.document.body.appendChild(s); });
   const $ = (q) => w.document.querySelector(q), $$ = (q) => Array.from(w.document.querySelectorAll(q)), L = w.CPL_CANONICAL_LISTS;
   const shown = () => { const m = /Showing [\d,]+ of ([\d,]+) loaded/.exec(text($("#commons-root .ccol-note"))); return m ? Number(m[1].replace(/,/g, "")) : null; };
   const wait = async () => { for (let i = 0; i < 400 && (shown() == null || i < 20); i++) await new Promise((r) => setTimeout(r, 5)); };
@@ -67,10 +70,36 @@ function mount(registry) {
   await again.go(old);
   check("(S) the page knows no filter on credit for this list, shown or hidden", known === "notinmap" && again.L.opened().filter === "", [known, again.L.opened()]);
 
-  const caption = async (asOf) => { const x = mount(Object.assign({}, REG, { agency_issuers: Object.assign({}, REG.agency_issuers, { as_of: asOf }) })); await x.go("agency_issuers"); return text(x.$("#ccol-panel .ccol-cap")); };
+  const caption = async (asOf) => { const x = mount(Object.assign({}, REG, { agency_issuers: Object.assign({}, REG.agency_issuers, { as_of: asOf, waiting: {} }) })); await x.go("agency_issuers"); return text(x.$("#ccol-panel .ccol-cap")); };
   const may = await caption("2027-05-06T05:00:00+00:00"), none = await caption("");
   check("(C) the caption's day is the data's, in Pacific time", may === "As of May 5, 2027. Schools and districts are left out.", may);
   check("(C) a list with no day shows none", none === "Schools and districts are left out.", none);
+
+  const told = async (waiting) => { const x = mount(Object.assign({}, REG, { agency_issuers: Object.assign({}, REG.agency_issuers, { as_of: "", waiting }) })); await x.go("agency_issuers"); return [text(x.$("#ccol-panel .ccol-cap")), x]; };
+  const HEAD = "Schools and districts are left out.";
+  const [one, first] = await told({ "Department of Licenses": 1 }), [more] = await told({ "Department of Licenses": 1234 });
+  check("(W) one credential waiting is told in the caption", one === HEAD + " 1 credential of the Department of Licenses has no issuer yet.", one);
+  check("(W) and several, with their count", more === HEAD + " 1,234 credentials of the Department of Licenses have no issuer yet.", more);
+  for (const [what, waiting] of [["an empty count", {}], ["a count of zero", { "Department of Licenses": 0 }], ["a file with no count", undefined]]) {
+    const [said] = await told(waiting);
+    check("(W) " + what + " says nothing", said === HEAD, said);
+  }
+  await first.go("training_agencies");
+  check("(W) the words stay with their own list", !/no issuer yet/.test(text(first.$("#ccol-panel .ccol-cap"))), text(first.$("#ccol-panel .ccol-cap")));
+
+  const cred = (id, name, issuer, more) => Object.assign({ id, name, issuer, map_status: "not in MAP", kind: "license", domain: "Healthcare" }, more);
+  const child = cred("ITC0001", "Barber", "Board of Barbers", { parent_organization: "Department of Licenses" }), alone = cred("ITC0002", "Barber Instructor", "Barbers Guild");
+  const panel = async (c) => {
+    const two = mount(null, [child, alone]);
+    await two.go("credentials");
+    const b = two.$$("#ccol-panel .ccol-table tbody tr button").find((x) => text(x) === c.name);
+    if (!b) return "no row for " + c.name;
+    b.click(); await two.wait();
+    return two.$$("aside").map(text).join(" ");
+  };
+  const ofChild = await panel(child), ofAlone = await panel(alone);
+  check("(P) a credential names its issuer and the parent organization", ofChild.indexOf("Issuer" + child.issuer) > 0 && ofChild.indexOf("Parent organization" + child.parent_organization) > 0, ofChild.slice(0, 500));
+  check("(P) one whose issuer has none shows no such line", ofAlone.indexOf("Issuer" + alone.issuer) > 0 && !/Parent organization/.test(ofAlone), ofAlone.slice(0, 500));
 
   await m.go("training_agencies");
   check("(T) the training agencies keep their filter and their key number on credit", !!m.button("No credit yet") && m.L.KEYS.training_agencies.some((k) => /no credit yet/.test(k.w)), m.$$("#ccol-panel .ccol-tools").map(text));

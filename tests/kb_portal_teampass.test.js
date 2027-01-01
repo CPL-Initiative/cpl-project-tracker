@@ -24,7 +24,8 @@ const util = fs.readFileSync("kb-portal/composer_util.js", "utf8");
 // ── config.js: the team-phrase consts point at the MAIN dashboard project ──
 check("config exports TEAM_SUPABASE_URL = main dashboard project",
   /export const TEAM_SUPABASE_URL\s*=\s*"https:\/\/hvuwhnbuahrtptokpqfh\.supabase\.co"/.test(cfg));
-check("config exports a TEAM_SUPABASE_ANON publishable key", /export const TEAM_SUPABASE_ANON\s*=\s*"eyJ/.test(cfg));
+check("config holds no copy of the site's key: the page loads cpl_api.js before the request builder",
+  !/TEAM_SUPABASE_ANON/.test(cfg) && html.indexOf('src="../cpl_api.js"') > 0 && html.indexOf('src="../cpl_api.js"') < html.indexOf('src="./composer_util.js"'));
 check("config exports TEAM_PASS_KEY = the shared localStorage key 'cpl_team_pass'",
   /export const TEAM_PASS_KEY\s*=\s*"cpl_team_pass"/.test(cfg));
 
@@ -40,10 +41,10 @@ check("copy explains the phrase is shared with the Team & RACI tab", /Team &amp;
 
 // ── app.js: imports + verify + unlock + render gating + signout clears phrase ──
 check("app imports the team consts",
-  /TEAM_SUPABASE_URL,\s*TEAM_SUPABASE_ANON,\s*TEAM_PASS_KEY/.test(app));
+  /TEAM_SUPABASE_URL,\s*TEAM_PASS_KEY/.test(app));
 check("app has a teamUnlocked state", /let teamUnlocked\s*=\s*false/.test(app));
 check("app verifies a phrase via the pure builder + fetch",
-  /window\.KBComposer\.teamPassRequest\(TEAM_SUPABASE_URL, TEAM_SUPABASE_ANON/.test(app) &&
+  /window\.KBComposer\.teamPassRequest\(TEAM_SUPABASE_URL, phrase\)/.test(app) &&
   /function verifyPhrase/.test(app));
 check("app re-validates a stored phrase on boot (maybeTeamUnlock)",
   /maybeTeamUnlock/.test(app) && /localStorage\.getItem\(TEAM_PASS_KEY\)/.test(app));

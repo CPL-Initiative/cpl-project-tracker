@@ -33,6 +33,7 @@ function makeDom(members, raciRows, opts) {
     "<!doctype html><html><head></head><body><div id='raci-root'></div></body></html>",
     { runScripts: "outside-only", url: "https://cpl-initiative.github.io/cpl-project-tracker/" });
   const w = dom.window;
+  w.CPL_API = require("../cpl_api.js");   // the page loads it first
   dom._writes = [];
   if (opts.session) w.sessionStorage.setItem("cpl_sb", JSON.stringify(opts.session));
   // Mock the items source + Supabase REST.

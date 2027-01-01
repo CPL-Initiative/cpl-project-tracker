@@ -74,7 +74,8 @@
 
   var ROOT_ID = "program-requirements-root";
   var REST = (window.CPL_SUPABASE_URL || "https://hvuwhnbuahrtptokpqfh.supabase.co") + "/rest/v1";
-  var SUPABASE_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh2dXdobmJ1YWhydHB0b2twcWZoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU1NzI0ODEsImV4cCI6MjA5MTE0ODQ4MX0.p0q-93iTM0GkF2z8_q7Vvl1tsX9SFGMM-W7Wdx7WfmM";
+  // The public key comes from cpl_api.js, which the page loads first. Without that file a call carries no key and is refused.
+  function apiHeaders(token, extra) { var A = window.CPL_API; return A ? A.headers(token, extra) : (extra || {}); }
   /* The tab opens on Progress every time (Sam, 2026-10-14: "Show the Progress view as initial
      view first"); a view chosen in the tab holds until the page reloads. */
   /* Which sections are open (Sam, 2026-10-07: "make sure every section is collapsible and
@@ -470,7 +471,7 @@
   }
 
   /* ── reads ── */
-  function headers() { return { apikey: SUPABASE_ANON, Authorization: "Bearer " + SUPABASE_ANON }; }
+  function headers() { return apiHeaders(); }
   function getJson(url) {
     return fetch(url, { headers: headers() }).then(function (r) {
       if (!r.ok) throw new Error(url.split("?")[0].split("/").pop() + " answered " + r.status);
@@ -1864,7 +1865,7 @@
    * as an index, when one of its records opens; a course's outcomes when its link is clicked.
    * The two sides print a code with or without its space or hyphen (PSYCH35, PSYCH 35, BUS-47),
    * so they meet on codeKey. A failed read says so in the record; it never passes for no outcomes. */
-  var OUTCOME_SELECT = "course_code,course_title,heading,lead,outcomes,maps_to,shape,fingerprint," +
+  var OUTCOME_SELECT = "course_code,course_title,heading,lead,outcomes,maps_to,shape,fingerprint,flags," +
     "source_url,source_kind,source_system,read_run,loaded_at";
   function outcomeFrom(o) { var N = window.CPL_OUTCOME_SOURCE; return N && N.from ? N.from(o) : "the college's page"; }
   /* The address of an outcome's source where any reader may open it, else "" and the source is named without a link

@@ -66,7 +66,7 @@ jobs:
       - name: The reader of the state's course list
         # A course its college renamed takes the outline on file under the newer code; the state's course list, a
         # spreadsheet, says which (_state_codes in kb/_course_outcomes_load.py).
-        run: pip install --quiet openpyxl
+        run: pip install --quiet openpyxl==3.1.5
 
       - name: Load the filed read, insert-only
         env:

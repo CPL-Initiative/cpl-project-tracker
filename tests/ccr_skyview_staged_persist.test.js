@@ -89,6 +89,7 @@ const dom = new JSDOM(html, {
   url: "https://example.org/prototype/skyview.html",
   beforeParse(window) {
     window.localStorage.setItem(KEY, JSON.stringify(SEED));
+    window.CPL_API = require("../cpl_api.js");   // the page loads it first
     window.CPL_TEAM_PHRASE = { get: () => "fixture-team-phrase" };
     // Rung 2, so Save is offered. The write itself is answered by the fetch below.
     window.CPL_SESSION = { get: () => ({ email: "curator@example.org" }),
@@ -159,7 +160,7 @@ const CX = 480, CY = 300, K = 3;
   const get = fetches.find((f) => /\/rest\/v1\/kb_curation\?/.test(f.url) && !(f.opts.method));
   check("(8) one anon GET reads the saved SkyView merges, Range-paginated",
     !!get && /select=course_id,value&field=eq\.merge_into&course_id=like\.CN:\*/.test(get.url) &&
-    get.opts.headers && /^0-\d+$/.test(get.opts.headers.Range || "") && get.opts.headers.apikey &&
+    get.opts.headers && /^0-\d+$/.test(get.opts.headers.Range || "") && get.opts.headers.apikey === w.CPL_API.key && !get.opts.headers.Authorization &&
     fetches.filter((f) => /\/rest\/v1\/kb_curation\?/.test(f.url)).length === 1, get && get.url);
   const sv = st().saved;
   check("(9) ⭐ the overlay applies a live row: WELD 205 shows at WELD M1200",

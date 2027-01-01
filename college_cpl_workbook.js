@@ -1106,9 +1106,10 @@
    * Program Requirements tab reads them): the registry names the college the
    * harvest's way, so the name resolves through it first. */
   var REST = "https://hvuwhnbuahrtptokpqfh.supabase.co/rest/v1";
-  var ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh2dXdobmJ1YWhydHB0b2twcWZoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU1NzI0ODEsImV4cCI6MjA5MTE0ODQ4MX0.p0q-93iTM0GkF2z8_q7Vvl1tsX9SFGMM-W7Wdx7WfmM";
+  // The public key comes from cpl_api.js, which the page loads first. Without that file a call carries no key and is refused.
+  function apiHeaders(token, extra) { var A = window.CPL_API; return A ? A.headers(token, extra) : (extra || {}); }
   function catalogFor(college) {
-    var h = { apikey: ANON, Authorization: "Bearer " + ANON };
+    var h = apiHeaders();
     function get(url, range) {
       var hh = Object.assign({}, h);
       if (range) { hh["Range-Unit"] = "items"; hh.Range = range; }

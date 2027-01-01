@@ -31,7 +31,8 @@
   "use strict";
 
   var SUPABASE_URL = "https://hvuwhnbuahrtptokpqfh.supabase.co";
-  var SUPABASE_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh2dXdobmJ1YWhydHB0b2twcWZoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU1NzI0ODEsImV4cCI6MjA5MTE0ODQ4MX0.p0q-93iTM0GkF2z8_q7Vvl1tsX9SFGMM-W7Wdx7WfmM";
+  // The public key comes from cpl_api.js, which the page loads first. Without that file a call carries no key and is refused.
+  function apiHeaders(token, extra) { var A = window.CPL_API; return A ? A.headers(token, extra) : (extra || {}); }
 
   // ─── DOM helpers ─────────────────────────────────────────────────────────
   function el(tag, attrs, kids) {
@@ -79,7 +80,7 @@
     var redirect = encodeURIComponent(location.origin + location.pathname);
     return fetch(SUPABASE_URL + "/auth/v1/otp?redirect_to=" + redirect, {
       method: "POST",
-      headers: { "apikey": SUPABASE_ANON, "Content-Type": "application/json" },
+      headers: apiHeaders(null, { "Content-Type": "application/json" }),
       body: JSON.stringify({ email: email, create_user: true })
     });
   }
@@ -98,15 +99,11 @@
   }
 
   // One header builder for every write: phrase sessions have no access_token,
-  // so the bearer falls back to the ANON key and x-team-pass rides along
+  // so they send no bearer and x-team-pass rides along
   // (RLS's team_pass_ok() reads the header; "Bearer undefined" would 401
   // before RLS even ran).
   function authHeaders(sess, prefer) {
-    var h = {
-      "apikey": SUPABASE_ANON,
-      "Authorization": "Bearer " + ((sess && sess.access_token) || SUPABASE_ANON),
-      "Content-Type": "application/json"
-    };
+    var h = apiHeaders(sess && sess.access_token, { "Content-Type": "application/json" });
     if (prefer) h.Prefer = prefer;
     if (window.CPL_TEAM_PHRASE) window.CPL_TEAM_PHRASE.decorateHeaders(h, sess);
     else if (sess && sess.teamPass) h["x-team-pass"] = sess.teamPass;
@@ -133,7 +130,7 @@
     var host = document.getElementById("tab-workplan-goals");
     // An editor's own change shows at once; a reader sees it when the queued build lands.
     if (!host || !state || !state.sess) return Promise.resolve();
-    var h = { headers: { "apikey": SUPABASE_ANON } };
+    var h = { headers: apiHeaders() };
     function rows(url) {
       return fetch(url, h).then(function (r) { return r.ok ? r.json() : []; })
         .then(function (x) { return Array.isArray(x) ? x : []; }).catch(function () { return []; });
@@ -568,7 +565,7 @@
   // leaves the table at once and, after the rebuild, from the build itself, so this
   // list is where it comes back from (the Activities tab's Tabled & Archived lists it too).
   function fetchTabled() {
-    var h = { headers: { "apikey": SUPABASE_ANON } };
+    var h = { headers: apiHeaders() };
     function rows(url) {
       return fetch(url, h).then(function (r) { return r.ok ? r.json() : []; })
         .then(function (x) { return Array.isArray(x) ? x : []; })
@@ -1259,7 +1256,7 @@
   // list (public read) before it accepts a new id; the primary key refuses a
   // duplicate anyway, this just says so before the save.
   function fetchProjectIds() {
-    return fetch(SUPABASE_URL + "/rest/v1/projects?select=id", { headers: { "apikey": SUPABASE_ANON } })
+    return fetch(SUPABASE_URL + "/rest/v1/projects?select=id", { headers: apiHeaders() })
       .then(function (r) { return r.ok ? r.json() : []; })
       .then(function (rows) { return (rows || []).map(function (r) { return String(r.id); }); })
       .catch(function () { return []; });
@@ -1272,7 +1269,7 @@
   // show yet, less a tabled or archived one (project_lifecycle hides those from
   // the table) and the D.* helper rows the table leaves out.
   function fetchLiveProjects() {
-    var h = { headers: { "apikey": SUPABASE_ANON } };
+    var h = { headers: apiHeaders() };
     function rows(url) {
       return fetch(url, h).then(function (r) { return r.ok ? r.json() : []; })
         .then(function (x) { return Array.isArray(x) ? x : []; })
@@ -1905,7 +1902,7 @@
       // GOAL and four STRETCH rows after 2026-10-14), because the row kept its Set
       // targets control until the nightly rebuild; activateLadder below removes it.
       return fetch(SUPABASE_URL + "/rest/v1/workplan_goals?select=id,row_type&activity_id=eq."
-          + encodeURIComponent(ladderId) + "&kind=eq.project", { headers: { "apikey": SUPABASE_ANON } })
+          + encodeURIComponent(ladderId) + "&kind=eq.project", { headers: apiHeaders() })
         .then(function (r) { return r.ok ? r.json() : []; }).then(null, function () { return []; })
         .then(function (have) {
           var present = {};

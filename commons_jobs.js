@@ -80,10 +80,10 @@
   }
   /* Every kb_curation row one query answers, 1,000 a page, through the key the page already holds. */
   function curationRows(query) {
-    var S = root && root.CPL_SESSION, base = S && typeof S.authHeaders === "function" ? S.authHeaders() : null, key = (base && base.apikey) || "";
-    if (!key) return Promise.reject(new Error("COBI could not be reached from this page"));
+    var S = root && root.CPL_SESSION, base = S && typeof S.authHeaders === "function" ? S.authHeaders() : null;
+    if (!base || !base.apikey) return Promise.reject(new Error("COBI could not be reached from this page"));
     function page(from, acc) {
-      var h = { "apikey": key, "Authorization": base.Authorization || "Bearer " + key, "Range-Unit": "items", "Range": from + "-" + (from + ROWS - 1) };
+      var h = Object.assign({}, base, { "Range-Unit": "items", "Range": from + "-" + (from + ROWS - 1) });
       return fetch(CURATION + "?" + query, { headers: h })
         .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
         .then(function (rows) { rows = rows || []; acc = acc.concat(rows); return rows.length < ROWS ? acc : page(from + ROWS, acc); });
@@ -1131,10 +1131,20 @@
   var WAITS = { person: "Needs a person", college: "Waiting on the college", cobi: "COBI can do it" };
   /* A file built before the job carried its own word says it by its list. */
   function waitsOn(it) { return (it && (it.waits_on || (it.list === "sam" ? "person" : it.list ? "cobi" : ""))) || ""; }
+  /* Each party that holds a share of a job, the one that names it first (Sam, 2026-12-31): a filter on one of them finds the job. */
+  function holders(it) {
+    var w = waitsOn(it), P = (it && it.parts || []).map(function (p) { return p.who; });
+    return w ? [w].concat(P.filter(function (x, i) { return x !== w && P.indexOf(x) === i; })) : [];
+  }
   /* A job's size: the courses on programs active in COCI it adds data to or connects. No word where the file carries no size yet. */
   var SIZED = { courses: ["course", "courses"], colleges: ["college", "colleges"], programs: ["program", "programs"], codes: ["college listing", "college listings"],
     mids: ["M-ID", "M-IDs"], credentials: ["credential", "credentials"], sources: ["source", "sources"] };
   function sizeSaid(it) { return !it || it.size === undefined ? "" : it.size ? count(it.size.courses, "course", "courses") : "Size not known"; }
+  /* One party's share in the same words; the job's own size where no other party holds any of it. */
+  function sizeFor(it, who) {
+    var P = (it && it.parts) || [], p = P.length > 1 ? P.filter(function (x) { return x.who === who; })[0] : null, u = PARK_UNIT[it && it.id] || ["item", "items"];
+    return !p ? sizeSaid(it) : p.courses == null ? count(p.n, u[0], u[1]) : count(p.courses, "course", "courses");
+  }
   /* What the size was counted from, where part of the job has no course on file. */
   function sizeFrom(it) {
     var z = it && it.size, u = z && SIZED[z.by];
@@ -1146,13 +1156,22 @@
     return m ? M[+m[2] - 1] + " " + +m[3] + (+m[1] === new Date().getFullYear() ? "" : ", " + m[1]) : String(d || "");
   }
   function askSaid(a) { return [a && a.access ? "access requested " + askDay(a.access) : "", a && a.export ? "export requested " + askDay(a.export) : ""].filter(Boolean).join(", "); }
-  function asksOf(groups) { var by = {}; (groups || []).forEach(function (g) { (g.asks || []).forEach(function (a) { by[a.name] = a; }); }); return by; }
-  /* Colleges in lines, the ones with the same requests together, the oldest request first and the ones with none last; each with its own
-     count where the share carries one. */
+  /* What is on record for each college a job waits on: the requests sent, or the group's own reason where none is dated. */
+  function asksOf(groups) {
+    var by = {};
+    (groups || []).forEach(function (g) {
+      (g.asks || []).forEach(function (a) { by[a.name] = a; });
+      if (g.status === "outside" && !g.asks) (g.names || []).forEach(function (n) { by[n] = by[n] || { name: n, why: g.reason }; });
+    });
+    return by;
+  }
+  function lowerFirst(s) { return String(s || "").replace(/^[A-Z](?=[a-z ])/, function (c) { return c.toLowerCase(); }); }
+  /* Colleges in lines, the ones with the same requests or the same reason together, the oldest request first and the reasons last; each
+     with its own count where the share carries one. */
   function askLines(names, asks, each) {
     var by = {}, L = [];
     (names || []).forEach(function (n) {
-      var a = asks[n], said = askSaid(a);
+      var a = asks[n], said = askSaid(a) || lowerFirst(a && a.why);
       if (!by[said]) L.push(by[said] = { said: said, at: [a && a.access, a && a.export].filter(Boolean).sort()[0] || "9999", names: [] });
       by[said].names.push(n + (each && each[n] != null ? " (" + Number(each[n]).toLocaleString("en-US") + ")" : ""));
     });
@@ -1220,7 +1239,7 @@
     return out.map(function (l) { return l.replace(/ +$/, ""); }).join("\n");
   }
 
-  var api = { JOBS: JOBS, RENAMED: RENAMED, current: current, WAITS: WAITS, waitsOn: waitsOn, sizeSaid: sizeSaid, sizeFrom: sizeFrom, shares: shares, entry: entry, address: address, read: read, parked: parked, bot: bot, listBot: listBot, BOTS: BOTS, said: said, stage: stage, prompt: prompt,
+  var api = { JOBS: JOBS, RENAMED: RENAMED, current: current, WAITS: WAITS, waitsOn: waitsOn, holders: holders, sizeSaid: sizeSaid, sizeFor: sizeFor, sizeFrom: sizeFrom, shares: shares, entry: entry, address: address, read: read, parked: parked, bot: bot, listBot: listBot, BOTS: BOTS, said: said, stage: stage, prompt: prompt,
     rules: { jobs: RULINGS, merge: mergeRulings, ruled: isRuled, file: fileRulings, live: liveRulings, foldlookKey: foldlookKey },
     rounds: ROUNDS, courses: { match: courseMatch, item: courseItem, named: courseNamed }, titles: { match: titleMatch, item: titleItem, sites: savedSites, apart: joinStop, swap: { items: swapItems, rows: swapRows, stands: titleStands, check: titleCheck, said: titleSaid } }, localCodes: { files: [LOCAL, CALLS, SUBJECT_NAMES], rows: localCodeRows } };
   if (typeof module !== "undefined" && module.exports) module.exports = api;

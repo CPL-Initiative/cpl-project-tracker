@@ -5,7 +5,9 @@
 // ask here. tests/outcome_source_words.test.js holds the four, and every committed read, to it.
 //
 // from(row) says where the outcomes were printed, after "As printed in": a program page, a class syllabus or a list of SLOs by
-// what it is, though its rows may be filed as an outline's, then an outline or a catalog page by its kind.
+// what it is, though its rows may be filed as an outline's, then an outline or a catalog page by its kind. Where the outline
+// carries another code than the course (a course its college renamed, or several courses in one outline: the flag
+// outline_of:HIST 2 of kb/_course_outcomes_load.py), it names that code: the course outline of record for HIST 2.
 //
 // lines(items) gives the list as those pages show it. An outline often carries its own numbers ("1. ", "SLO #2: ") or letters
 // ("A. "), and the page numbers the list too, so a line read "1. 1. Assess". Where every line opens with the very number the
@@ -43,9 +45,15 @@
   };
   var KINDS = { course_outline: "the course outline of record", catalog: "the catalog's course page" };
   function named(map, key) { return Object.prototype.hasOwnProperty.call(map, key) ? map[key] : ""; }
+  function bare(code) { return String(code || "").toUpperCase().replace(/[\s-]+/g, ""); }
+  function ownCode(row) {
+    var flag = ((row && row.flags) || []).filter(function (f) { return String(f).indexOf("outline_of:") === 0; })[0], code = flag ? flag.slice(11).trim() : "";
+    return code && bare(code) !== bare(row.course_code) ? " for " + code : "";
+  }
   function from(row) {
     var system = row && row.source_system;
-    return named(PRINTED, system) || named(KINDS, row && row.source_kind) || (system === "handover" ? "the college's SLO list" : "the college's page");
+    return (named(PRINTED, system) || named(KINDS, row && row.source_kind) || (system === "handover" ? "the college's SLO list" : "the college's page"))
+      + ownCode(row);
   }
   return { word: function (system) { return named(WORDS, system); }, from: from, lines: lines };
 });

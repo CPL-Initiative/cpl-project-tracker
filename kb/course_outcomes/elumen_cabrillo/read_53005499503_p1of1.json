@@ -52370,7 +52370,7 @@
    "start_term": "Spring 2018",
    "end_term": null,
    "description": "Introduces design techniques and software to produce page layouts for the college newspaper, focusing on editing. May be offered in a distance-learning format.",
-   "code": "JOURN 54A",
+   "code": "JOURN 54B",
    "report": "https://api-prod.elumenapp.com/curriculum/api/courses/v2/ed322f32-a719-11e8-9d31-3d867c8e3ead?tenant=cabrillo.elumenapp.com",
    "status": 200,
    "source_kind": "course_outline",
@@ -52398,10 +52398,12 @@
    ],
    "college": "Cabrillo College",
    "college_id": 23,
-   "match": "control_number",
-   "coci_title": "Newspaper Production: Reporting and Photography",
-   "confidence": 95,
-   "flags": [],
+   "match": "code_title",
+   "coci_title": "Newspaper Production: Editing",
+   "confidence": 70,
+   "flags": [
+    "control_other_course"
+   ],
    "why_none": null,
    "versions": 1
   },
@@ -52417,7 +52419,7 @@
    "start_term": "Spring 2018",
    "end_term": null,
    "description": "Introduces design techniques and software to produce page layouts for the college newspaper, focusing on reporting and photography. May be offered in a distance-learning format.",
-   "code": "JOURN 54B",
+   "code": "JOURN 54A",
    "report": "https://api-prod.elumenapp.com/curriculum/api/courses/v2/2e0de21b-a71a-11e8-9d31-e594e3fd4063?tenant=cabrillo.elumenapp.com",
    "status": 200,
    "source_kind": "course_outline",
@@ -52443,10 +52445,12 @@
    ],
    "college": "Cabrillo College",
    "college_id": 23,
-   "match": "control_number",
-   "coci_title": "Newspaper Production: Editing",
-   "confidence": 95,
-   "flags": [],
+   "match": "code_title",
+   "coci_title": "Newspaper Production: Reporting and Photography",
+   "confidence": 70,
+   "flags": [
+    "control_other_course"
+   ],
    "why_none": null,
    "versions": 1
   },

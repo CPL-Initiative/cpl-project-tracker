@@ -629,7 +629,7 @@ def clean_key(raw: str | None) -> tuple[str | None, str | None]:
 # of the payload, so a run from those parts matches every JWT in the repo (COBIx, 6857150335). The secret part of a
 # JWT is its signature, after the second dot; the scrub tests runs from there alone, and skips any run that also sits
 # in a committed anon key (ANON_SOURCES), which is public by design.
-ANON_SOURCES = ("reviewer_signin.js", "team_phrase.js", "kb/_program_requirements_pilot.py")
+ANON_SOURCES = ("kb/_program_requirements_pilot.py",)
 _JWT = re.compile(r"eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+")
 
 

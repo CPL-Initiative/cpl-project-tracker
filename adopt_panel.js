@@ -27,7 +27,8 @@
   "use strict";
 
   var SUPABASE_URL = "https://hvuwhnbuahrtptokpqfh.supabase.co";
-  var SUPABASE_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh2dXdobmJ1YWhydHB0b2twcWZoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU1NzI0ODEsImV4cCI6MjA5MTE0ODQ4MX0.p0q-93iTM0GkF2z8_q7Vvl1tsX9SFGMM-W7Wdx7WfmM";
+  // The public key comes from cpl_api.js, which the page loads first. Without that file a call carries no key and is refused.
+  function apiHeaders(token, extra) { var A = window.CPL_API; return A ? A.headers(token, extra) : (extra || {}); }
   var INTAKE = SUPABASE_URL + "/rest/v1/cpl_adoption_interest";
   // The intake's column limits (kb/supabase_adoption_interest.sql).
   var MAX = { credentials: 600, precedent: 1200, note: 2000, program_id: 120, program_label: 200, course_title: 200, course_code: 40 };
@@ -392,7 +393,7 @@
   function send(body) {
     return window.fetch(INTAKE, {
       method: "POST",
-      headers: { "apikey": SUPABASE_ANON, "Authorization": "Bearer " + SUPABASE_ANON, "Content-Type": "application/json", "Prefer": "return=minimal" },
+      headers: apiHeaders(null, { "Content-Type": "application/json", "Prefer": "return=minimal" }),
       body: JSON.stringify(body),
     }).then(function (r) { if (!r.ok) throw new Error("intake " + r.status); return r; });
   }

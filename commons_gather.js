@@ -165,7 +165,7 @@
 
   /* create(D): D.commons() the common courses [{id,title,disc,units,umin,umax,members}], D.locals() the Courses List's
      rows [{ctrl,college,subj,num,title,units,top,mid,mids,named}], D.fresh() a renewed session or null, D.rest and
-     D.anon the service, D.tab the tab key, D.desc(subj, ctrl, cb), D.ccDesc(id, cb), D.outcomes(college, subj, num, cb),
+     D.headers(token, extra) the service, D.tab the tab key, D.desc(subj, ctrl, cb), D.ccDesc(id, cb), D.outcomes(college, subj, num, cb),
      D.signIn(mount) the sign-in box, D.onAddress(addr) when the view's address changes. */
   function create(D) {
     var Q = readAddress(D.hash ? D.hash() : (typeof location !== "undefined" ? location.hash : ""));
@@ -377,7 +377,7 @@
       S.decSig = sig; S.decisions = null;
       var sess = D.session ? D.session() : null, token = sess && sess.access_token;
       var sel = "select=course_id,field,value,reviewed_at" + (token ? ",reviewer_email" : "");
-      var hd = { apikey: D.anon, Authorization: "Bearer " + (token || D.anon) };
+      var hd = D.headers(token);
       var reads = chunks(ids, 80).map(function (part) {
         return Promise.all([
           fetch(D.rest + "/kb_curation?" + sel + "&field=in.(discipline,unified_title,cross_listed_disciplines)&course_id=" + inList(part), { headers: hd }),
@@ -408,7 +408,7 @@
       function end(words) { S.busy = false; S.said = words; draw(); }
       Promise.resolve(D.fresh()).then(function (sess) {
         if (!sess) { end("Your sign-in has ended. Sign in again, then gather."); return null; }
-        var auth = { apikey: D.anon, Authorization: "Bearer " + sess.access_token };
+        var auth = D.headers(sess.access_token);
         var keys = rows.map(function (r) { return r.course_id; });
         // The rows that stand for these keys are read first and left alone: a save never replaces one.
         // Who saved a standing row is asked for only with the reviewer's token (tests/kb_curation_no_anon_email.test.js).
@@ -455,7 +455,7 @@
         var gone = 0;
         return Promise.all(chunks(sv.keys, 80).map(function (part) {
           return fetch(D.rest + "/kb_curation?field=eq.merge_into&value=eq." + encodeURIComponent(sv.to) + "&course_id=" + inList(part),
-            { method: "DELETE", headers: { apikey: D.anon, Authorization: "Bearer " + sess.access_token, Prefer: "return=representation" } })
+            { method: "DELETE", headers: D.headers(sess.access_token, { Prefer: "return=representation" }) })
             .then(function (res) { if (!res.ok) throw new Error("the service answered " + res.status); return res.json(); })
             .then(function (back) { gone += (back || []).length; });
         })).then(function () {
@@ -474,7 +474,7 @@
       return Promise.resolve(D.fresh()).then(function (sess) {
         if (!sess) throw new Error("your sign-in has ended; sign in again");
         return fetch(D.rest + "/rpc/" + name, { method: "POST",
-          headers: { apikey: D.anon, Authorization: "Bearer " + sess.access_token, "Content-Type": "application/json" },
+          headers: D.headers(sess.access_token, { "Content-Type": "application/json" }),
           body: JSON.stringify(body) }).then(function (res) {
           return res.json().catch(function () { return null; }).then(function (j) {
             if (!res.ok) throw new Error(String((j && j.message) || ("the service answered " + res.status)).replace(/^gather_filter_\w+: /, ""));
@@ -489,7 +489,7 @@
       Promise.resolve(D.fresh()).then(function (sess) {
         if (!sess) throw new Error("your sign-in has ended");
         return fetch(D.rest + "/gather_filters?select=slug,name,query,note,saved_by,saved_at,changed_at&retired_at=is.null&order=name.asc",
-          { headers: { apikey: D.anon, Authorization: "Bearer " + sess.access_token } })
+          { headers: D.headers(sess.access_token) })
           .then(function (res) { if (!res.ok) throw new Error("the service answered " + res.status); return res.json(); });
       }).then(function (rows) { S.fload = false; S.filters = rows || []; applyAddressFilter(); draw(); },
         function (e) { S.fload = false; S.filters = { failed: String(e && e.message || e) }; draw(); });

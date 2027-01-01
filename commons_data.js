@@ -975,9 +975,9 @@
      time as its roepGetAll pages. The college's rows are read once, when its first subject opens, and kept for the
      visit; nothing is written, and no outcome text reaches a committed file. A course meets its subject by the
      builder's own key (kb/_build_commons_data_status.py course_key, subject_of). ── */
-  var OUT_SELECT = "course_code,course_title,kind,heading,lead,outcomes,shape,fingerprint,source_url,source_kind,source_system,read_run,loaded_at";
-  var OUT_SOURCE = { course_outline: "the course outline of record", catalog: "the catalog's course page" };
-  function statewideRow(o) { return o.source_system === "ccn_template"; }   // kb/_statewide_objectives.py
+  var OUT_SELECT = "course_code,course_title,kind,heading,lead,outcomes,shape,fingerprint,flags,source_url,source_kind,source_system,read_run,loaded_at";
+  /* Where an outcome was printed, and the code its outline carries where that is another (outcome_source_words.js). */
+  function outcomeFrom(o) { var N = window.CPL_OUTCOME_SOURCE; return N && N.from ? N.from(o) : "the college's page"; }
   /* The system an outcome was read from, in parentheses, or "" where it has no name to print (outcome_source_words.js). */
   function sourceName(o) { var N = window.CPL_OUTCOME_SOURCE, name = N ? N.word(o.source_system) : ""; return name ? " (" + name + ")" : ""; }
   /* Its lines, numbered once and able to wrap (the same file). */
@@ -992,10 +992,10 @@
     return String(code || "").replace(/[\s-]+/g, "").toUpperCase().replace(/^([A-Z]+)\.([A-Z]*)\.?([A-Z]*)\.?/, "$1$2$3");
   }
   function subjectOf(key) { var m = /^[A-Z&/]+/.exec(key); return m ? m[0] : "(no subject)"; }
-  /* A public read: the anon key, from the one session module, whatever the session holds. */
+  /* A public read goes as a visitor's, whatever the session holds: the key from the one session module, and no sign-in. */
   function restHeaders(extra) {
     var Sx = window.CPL_SESSION, h = Sx && typeof Sx.authHeaders === "function" ? Sx.authHeaders(extra) : (extra || {});
-    if (h.apikey) h.Authorization = "Bearer " + h.apikey;
+    delete h.Authorization;
     return h;
   }
   function restGetAll(path) {
@@ -1081,7 +1081,7 @@
     return el("section", { cls: "cdd-outblock", "data-kind": o.kind || "slo" }, [el("h5", { text: kw + " (" + fmt(items.length) + ")" }),
       o.heading && String(o.heading).toLowerCase() !== kw.toLowerCase() ? el("p", { cls: "cdd-of", text: "Printed under " + o.heading }) : null,
       o.lead ? el("p", { text: o.lead }) : null, list,
-      el("p", { cls: "cdd-of", text: "As printed in " + (statewideRow(o) ? "the statewide course outline" : (OUT_SOURCE[o.source_kind] || "the college's page") + sourceName(o)) + (o.loaded_at ? ", read " + day(o.loaded_at) : "") + "." })]);
+      el("p", { cls: "cdd-of", text: "As printed in " + outcomeFrom(o) + sourceName(o) + (o.loaded_at ? ", read " + day(o.loaded_at) : "") + "." })]);
   }
   function courseText(co) {
     return co.cur.length ? co.cur.map(outBlock) : [el("p", { cls: "cdd-of", "data-drill-empty": "course", text: "No SLO or objective text is collected for " + co.code + " yet." })];

@@ -6,7 +6,7 @@ the old Subjects page did until December 2026, and the Local subjects List (csr_
 discipline statewide. The round shows its saves at once in the browser; this daily step commits them, so the builders honor them (kb/subject_decisions.py reads the file):
 kb/_build_local_subject_titles.py, kb/_held_subject_codes.py and the pile mint dry run (kb/_pile_mint_dryrun.py).
 
-THE READ. PostgREST with the public anon key the page ships (cpl_session.js; SUPABASE_ANON_KEY overrides), asking
+THE READ. PostgREST with the public key the page reads (cpl_api.js; SUPABASE_ANON_KEY overrides), asking
 course_id, value, reviewed_at and reviewer_label, never reviewer_email (anon cannot read it:
 kb/migrations/2026-11-09_kb_curation_hide_reviewer_email.sql). Range-paginated (Rule 10 b), each read checked complete
 against the first page's exact count. Three reads:
@@ -44,6 +44,7 @@ import urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
+import public_key  # noqa: E402
 import subject_decisions as sd  # noqa: E402
 
 OUT = os.path.join(ROOT, sd.STATUS)
@@ -57,15 +58,8 @@ PERSON = "a reviewer"
 
 
 def anon_key():
-    """The public anon key the page reads with (cpl_session.js), or SUPABASE_ANON_KEY."""
-    key = os.environ.get("SUPABASE_ANON_KEY")
-    if key:
-        return key
-    with open(os.path.join(ROOT, "cpl_session.js"), encoding="utf-8") as f:
-        m = re.search(r"""\b(?:var|let|const)\s+SUPABASE_ANON\s*=\s*(["'`])([^"'`\s]+)\1""", f.read())
-    if not m:
-        raise ValueError("no anon key in cpl_session.js")
-    return m.group(2)
+    """The public key the page reads with (cpl_api.js), or SUPABASE_ANON_KEY."""
+    return os.environ.get("SUPABASE_ANON_KEY") or public_key.public_api()[1]
 
 
 def open_page(req, attempts=4):
@@ -90,7 +84,7 @@ def fetch(field, prefix, key, opener=None):
            + "&course_id=like." + urllib.parse.quote(prefix, safe="") + "*&order=course_id.asc")
     rows, start, total = [], 0, None
     while True:
-        headers = {"apikey": key, "Authorization": "Bearer " + key, "Accept": "application/json",
+        headers = {"apikey": key, "Accept": "application/json",
                    "Range-Unit": "items", "Range": "%d-%d" % (start, start + PAGE - 1), "Prefer": "count=exact"}
         batch, span = (opener or open_page)(urllib.request.Request(url, headers=headers))
         if not isinstance(batch, list):

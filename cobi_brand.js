@@ -365,7 +365,8 @@
    * fetch that does not answer all render nothing. */
   var LIVE_URL = "https://hvuwhnbuahrtptokpqfh.supabase.co/rest/v1/cobi_live_session"
                + "?id=eq.1&select=active,session_url,note,expires_at";
-  var LIVE_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh2dXdobmJ1YWhydHB0b2twcWZoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU1NzI0ODEsImV4cCI6MjA5MTE0ODQ4MX0.p0q-93iTM0GkF2z8_q7Vvl1tsX9SFGMM-W7Wdx7WfmM";
+  // The public key comes from cpl_api.js, which the page loads first. Without that file a call carries no key and is refused.
+  function apiHeaders(token, extra) { var A = window.CPL_API; return A ? A.headers(token, extra) : (extra || {}); }
   var LIVE_DISMISS = "cobi_live_dismissed";
   /* ⚠️ A SEPARATE KEY, ON PURPOSE. Dismissing the expired-row diagnostic must
    * not hide the real banner a fresh row produces, and the two are keyed on
@@ -403,7 +404,7 @@
    * somewhere.
    *
    * ⚠️ PostgREST rejects an empty or garbled Bearer with 401, so with no
-   * reviewer token the anon key rides in its place and the phrase header is
+   * reviewer token the call sends no Authorization, and the phrase header is
    * what opens the row. With neither we do not ask at all: the row is
    * unreadable, and a guaranteed empty request on every page load is noise for
    * anyone reading a network panel. */
@@ -418,7 +419,7 @@
     } catch (e) {}
     try { pass = localStorage.getItem("cpl_team_pass") || null; } catch (e) {}
     if (!tok && !pass) return null;
-    var h = { apikey: LIVE_ANON, Authorization: "Bearer " + (tok || LIVE_ANON) };
+    var h = apiHeaders(tok);
     if (pass) h["x-team-pass"] = pass;
     return h;
   }

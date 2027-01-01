@@ -213,16 +213,16 @@
   // not logged); the server compares it against public.team_access inside Postgres
   // and returns a boolean. The actual fetch + portal-unlock lives in app.js; this
   // pure builder keeps the URL/header contract unit-testable.
-  function teamPassRequest(url, anon, phrase) {
+  // The public key comes from cpl_api.js, which the page loads first. Without that file a call carries no key and is refused.
+  function apiHeaders(token, extra) { var A = window.CPL_API; return A ? A.headers(token, extra) : (extra || {}); }
+  function teamPassRequest(url, phrase) {
     return {
       url: String(url || "").replace(/\/+$/, "") + "/rest/v1/rpc/team_pass_verify",
       method: "POST",
-      headers: {
-        apikey: anon,
-        Authorization: "Bearer " + anon,
+      headers: apiHeaders(null, {
         "Content-Type": "application/json",
         "x-team-pass": String(phrase == null ? "" : phrase).trim()
-      },
+      }),
       body: JSON.stringify({ p_site: "team" })
     };
   }

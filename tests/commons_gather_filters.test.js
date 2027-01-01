@@ -41,7 +41,7 @@ function boot(sess, hash) {
   };
   w.eval(SRC);
   const addrs = [];
-  const api = w.CPL_COMMONS_GATHER.create({ tab: "commons/bar/more", rest: "https://db/rest/v1", anon: "anon", hash: () => w.location.hash,
+  const api = w.CPL_COMMONS_GATHER.create({ tab: "commons/bar/more", rest: "https://db/rest/v1", headers: require("../cpl_api.js").headers, hash: () => w.location.hash,
     commons: () => COMMONS.map((c) => Object.assign({}, c)), locals: () => [],
     session: () => sess, fresh: () => Promise.resolve(sess), signIn: (m) => { m.textContent = "SIGN-IN BOX"; },
     onAddress: (a) => addrs.push(a) });

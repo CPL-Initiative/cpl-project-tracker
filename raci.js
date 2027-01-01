@@ -20,7 +20,8 @@
   "use strict";
 
   var SUPABASE_URL = "https://hvuwhnbuahrtptokpqfh.supabase.co";
-  var SUPABASE_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh2dXdobmJ1YWhydHB0b2twcWZoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU1NzI0ODEsImV4cCI6MjA5MTE0ODQ4MX0.p0q-93iTM0GkF2z8_q7Vvl1tsX9SFGMM-W7Wdx7WfmM";
+  // The public key comes from cpl_api.js, which the page loads first. Without that file a call carries no key and is refused.
+  function apiHeaders(token, extra) { var A = window.CPL_API; return A ? A.headers(token, extra) : (extra || {}); }
 
   var ROLES = [
     { k: "R", label: "Responsible", desc: "Does the work" },
@@ -193,7 +194,7 @@
   function keeper() { var K = window.CPL_SESSION; return K && typeof K.ensureFresh === "function" ? K : null; }
   function refreshToken(rt) {
     return fetch(SUPABASE_URL + "/auth/v1/token?grant_type=refresh_token", {
-      method: "POST", headers: { apikey: SUPABASE_ANON, "Content-Type": "application/json" },
+      method: "POST", headers: apiHeaders(null, { "Content-Type": "application/json" }),
       body: JSON.stringify({ refresh_token: rt })
     }).then(function (r) { return r.ok ? r.json() : Promise.reject(new Error("refresh " + r.status)); });
   }
@@ -268,8 +269,7 @@
   function verifyPhrase(p) {
     return fetch(SUPABASE_URL + "/rest/v1/rpc/team_pass_verify", {   // records failures (security step 2)
       method: "POST",
-      headers: { apikey: SUPABASE_ANON, Authorization: "Bearer " + SUPABASE_ANON,
-        "Content-Type": "application/json", "x-team-pass": p },
+      headers: apiHeaders(null, { "Content-Type": "application/json", "x-team-pass": p }),
       body: JSON.stringify({ p_site: "team" })
     }).then(function (r) { return r.ok ? r.json() : false; })
       .then(function (v) { return v === true; }).catch(function () { return false; });
@@ -319,7 +319,7 @@
   // ─── Supabase REST ─────────────────────────────────────────────────────────
   // A read under the reader's credential (s), or under the page's key alone.
   function sbRead(path, s) {
-    return fetch(SUPABASE_URL + "/rest/v1/" + path, { headers: s ? headersFor(s) : { apikey: SUPABASE_ANON } })
+    return fetch(SUPABASE_URL + "/rest/v1/" + path, { headers: s ? headersFor(s) : apiHeaders() })
       .then(function (r) {
         if (!r.ok) return { ok: false, status: r.status, rows: [] };
         return r.json().then(function (rows) { return { ok: true, status: r.status, rows: rows || [] }; });
@@ -331,12 +331,11 @@
   // caller reports — no silent optimistic "save".
   function headersFor(s, prefer) {
     // A real magic-link session sends its user JWT; a team-phrase (or anonymous)
-    // session has NO user token — so fall back to the anon key as the bearer, NOT
+    // session has NO user token — so it sends no Authorization at all, NOT
     // an empty "Bearer " (PostgREST rejects a malformed/empty JWT with 401 at the
     // auth layer BEFORE RLS runs, which is why a phrase-unlocked save 401'd even
     // though team_pass_ok() would have authorized it — Sam/Malone, 2026-06-29).
-    var token = (s && s.access_token) || SUPABASE_ANON;
-    var h = { apikey: SUPABASE_ANON, "Content-Type": "application/json", Authorization: "Bearer " + token };
+    var h = apiHeaders(s && s.access_token, { "Content-Type": "application/json" });
     // Shared-phrase gate → RLS team_pass_ok(). A stored phrase rides along with a sign-in too, as on the other gated tabs
     // (team_phrase.js), so a signed-in teammate who is not a reviewer edits with it.
     var phrase = s && (s.teamPass || (teamSession() || {}).teamPass);

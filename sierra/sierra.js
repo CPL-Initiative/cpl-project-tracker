@@ -26,9 +26,10 @@
 (function () {
   'use strict';
 
-  // ── Config ── (anon key is public + RLS-gated; mirrors cpl_chat.js)
+  // ── Config ──
   var SUPABASE_URL = 'https://hvuwhnbuahrtptokpqfh.supabase.co';
-  var SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh2dXdobmJ1YWhydHB0b2twcWZoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU1NzI0ODEsImV4cCI6MjA5MTE0ODQ4MX0.p0q-93iTM0GkF2z8_q7Vvl1tsX9SFGMM-W7Wdx7WfmM';
+  // The public key comes from cpl_api.js, which the page loads first. Without that file a call carries no key and is refused.
+  function apiHeaders(token, extra) { var A = window.CPL_API; return A ? A.headers(token, extra) : (extra || {}); }
   var CHAT_URL = SUPABASE_URL + '/functions/v1/cpl-chat';
 
   // Starter questions — a mix that shows off the offerings/adoption reasoning
@@ -245,11 +246,7 @@
     try {
       return fetch(SUPABASE_URL + '/rest/v1/rpc/sierra_feedback_upsert', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'apikey': SUPABASE_ANON,
-          'Authorization': 'Bearer ' + SUPABASE_ANON,
-        },
+        headers: apiHeaders(null, { 'Content-Type': 'application/json' }),
         body: JSON.stringify(payload),
       }).then(function (res) { return !!(res && res.ok); },
               function () { return false; });
@@ -621,11 +618,7 @@
     try {
       resp = await inTime(fetch(CHAT_URL, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'apikey': SUPABASE_ANON,
-          'Authorization': 'Bearer ' + SUPABASE_ANON,
-        },
+        headers: apiHeaders(null, { 'Content-Type': 'application/json' }),
         body: JSON.stringify(buildPayload(query)),
         signal: stop ? stop.signal : undefined,
       }), FIRST_WORD_MS);

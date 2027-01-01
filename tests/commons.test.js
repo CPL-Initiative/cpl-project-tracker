@@ -80,6 +80,7 @@ async function open(hash, o) {
   const dom = new JSDOM('<!doctype html><html><head></head><body><div id="tab-commons"><div class="main-container"><div id="commons-root" style="padding:28px;">Loading</div></div></div></body></html>',
     { url: "https://example.org/index.html" + hash, runScripts: "dangerously", pretendToBeVisual: true });
   const w = dom.window, calls = [], files = o.files || {};
+  w.CPL_API = require("../cpl_api.js");   // the page loads it first
   w.Element.prototype.scrollIntoView = function () {};
   w.HTMLCanvasElement.prototype.getContext = function () { return null; };
   w.fetch = function (url, init) {

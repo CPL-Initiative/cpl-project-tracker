@@ -41319,7 +41319,7 @@
    "start_term": "Summer 2017",
    "end_term": null,
    "description": "HIST 140 is a general survey of the world from earliest times up to 1500 with emphasis on the development of human ideas, arts, and institutions. Emphasis is placed upon the development of major civilizations, migration and settlement patterns, religion, philosophy, and technology.",
-   "code": "HIST 141",
+   "code": "HIST 140",
    "report": "https://api-prod.elumenapp.com/curriculum/api/courses/v2/f1cbdba6-af63-11e8-bae7-0a19f5453fae?tenant=glendale.elumenapp.com",
    "status": 200,
    "source_kind": "course_outline",
@@ -41343,11 +41343,12 @@
    ],
    "college": "Glendale Community College",
    "college_id": 58,
-   "match": "control_number",
-   "coci_title": "World History from 1500 to Present",
-   "confidence": 95,
+   "match": "code_title",
+   "coci_title": "World History to 1500",
+   "confidence": 70,
    "flags": [
-    "missing_objectives"
+    "missing_objectives",
+    "control_other_course"
    ],
    "why_none": null,
    "versions": 1
@@ -42219,7 +42220,7 @@
    "start_term": "Fall 2024",
    "end_term": null,
    "description": "FTVM 49 provides well-qualified students with an opportunity to explore a subject in greater depth than usual, to familiarize students with some basic research techniques, to interest students in possible career areas, and to take advantage of special academic interests. Emphasis shall be on individual research projects, library research and preparation of research papers. There is no prescribed course content. Students develop a research project, have it approved by the sponsoring instructor and appropriate division chairperson, then submit the finished project, which may be library research, or perhaps a supervised experimental program related to a specific course of instruction. Registration is open to any student at GCC who is currently registered for 6 or more units and who is admitted to Independent Study by the instructor. A student is limited to one Independent Study per semester and no more than 12 units credit toward the AA Degree or Certificate, and no more than 6 units per division. The units received may be acceptable for college transfer subject to the approval of the individual college. Note: Independent Study are arranged by faculty in the Visual and Performing Arts Division. This course may be taken 3 times; a maximum of 9 units may be earned. Note: Students who have taken MEDIA 49 may have limited repeats and units.",
-   "code": "HORT 112",
+   "code": "FTVM 49",
    "report": "https://api-prod.elumenapp.com/curriculum/api/courses/v2/4cd0f340-5ef3-11ee-a039-9bd43e380866?tenant=glendale.elumenapp.com",
    "status": 200,
    "source_kind": "course_outline",
@@ -42239,15 +42240,16 @@
    "objectives_lead": null,
    "objectives_fingerprint": "0b94948106d44f8aeacbd8483e05ceef",
    "named_by": [
-    "diablo_valley"
+    "glendale_community"
    ],
-   "college": "Diablo Valley College",
-   "college_id": 48,
-   "match": "control_number",
-   "coci_title": "Plant Propagation and Production: Summer and Fall",
-   "confidence": 95,
+   "college": "Glendale Community College",
+   "college_id": 58,
+   "match": "code_title",
+   "coci_title": "Film, Television and Media Arts Independent Study",
+   "confidence": 70,
    "flags": [
-    "tenant_college_differs"
+    "coci_control_elsewhere",
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -45392,7 +45394,7 @@
    "start_term": "Fall 2025",
    "end_term": null,
    "description": "JOURN 106 covers the process of gathering, writing, editing, and presenting the news on radio and television. Students learn writing for broadcast, news judgment, visual considerations versus sound, interviewing techniques, ethics, scripting, and news organizations' infrastructure.",
-   "code": "KIN ATH 513",
+   "code": "JOURN 106",
    "report": "https://api-prod.elumenapp.com/curriculum/api/courses/v2/6261f1d4-4641-11f0-9c6a-5b69707b0a6f?tenant=glendale.elumenapp.com",
    "status": 200,
    "source_kind": "course_outline",
@@ -45417,15 +45419,16 @@
    "objectives_lead": null,
    "objectives_fingerprint": "4322df802d655d0bf2601c2de8a83d9b",
    "named_by": [
-    "east_los_angeles"
+    "glendale_community"
    ],
-   "college": "East Los Angeles College",
-   "college_id": 49,
-   "match": "control_number",
-   "coci_title": "Intercollegiate Athletics - Swimming and Diving",
-   "confidence": 95,
+   "college": "Glendale Community College",
+   "college_id": 58,
+   "match": "code_title",
+   "coci_title": "Introduction To Broadcast Journalism",
+   "confidence": 70,
    "flags": [
-    "tenant_college_differs"
+    "coci_control_elsewhere",
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -60412,7 +60415,7 @@
    "start_term": "Spring 2026",
    "end_term": null,
    "description": "BIOL 123H examines the history of life on earth and the mechanisms that have led to the diversity we see today. Students study a brief history of evolutionary thought, adaptive vs. neutral evolution (natural selection and genetic drift), biogeography, the origin of life, population genetics and speciation, an exploration of the fossil record and modern systematics, and recent work in the fields of sexual selection, behavior, development, and human evolution. The Honors course will be enhanced in one or more of the following ways: students will complete a research paper and/or presentation on a topic in evolutionary biology not covered in lecture, and/or essay questions on exams based on supplemental readings.",
-   "code": "PHOT 101",
+   "code": "BIOL 123H",
    "report": "https://api-prod.elumenapp.com/curriculum/api/courses/v2/386500f6-8ff8-11f0-bb4e-73bf3b09bb8d?tenant=glendale.elumenapp.com",
    "status": 200,
    "source_kind": "course_outline",
@@ -60439,15 +60442,15 @@
    "objectives_lead": null,
    "objectives_fingerprint": "3d3a095ccf0c327c7d3672f17e45d64d",
    "named_by": [
-    "pasadena_city"
+    "glendale_community"
    ],
-   "college": "Pasadena City College",
-   "college_id": 91,
-   "match": "control_number",
-   "coci_title": "Film Photography II",
-   "confidence": 95,
+   "college": "Glendale Community College",
+   "college_id": 58,
+   "match": "code_title",
+   "coci_title": "Honors Evolution",
+   "confidence": 70,
    "flags": [
-    "tenant_college_differs"
+    "coci_control_elsewhere"
    ],
    "why_none": null,
    "versions": 1
@@ -70474,7 +70477,7 @@
    "start_term": "Fall 2022",
    "end_term": null,
    "description": "ART 161 is the application of principles, theories and techniques of drawing and painting to problems of still life, figure, landscape, and non-objective painting.",
-   "code": "T ART 161",
+   "code": "ART 161",
    "report": "https://api-prod.elumenapp.com/curriculum/api/courses/v2/4bef6df1-b8bf-11ed-811c-23f25ed018b5?tenant=glendale.elumenapp.com",
    "status": 200,
    "source_kind": "course_outline",
@@ -70503,12 +70506,11 @@
    ],
    "college": "Glendale Community College",
    "college_id": 58,
-   "match": "norm_code",
-   "coci_title": null,
-   "confidence": 45,
+   "match": "control_number_coci",
+   "coci_title": "PAINTING II",
+   "confidence": 90,
    "flags": [
-    "code_norm_only",
-    "title_unchecked"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -70525,7 +70527,7 @@
    "start_term": "Fall 2022",
    "end_term": null,
    "description": "ART 171 is an intermediate study of diverse printmaking processes and relief printing (linoleum cut, woodcut), intaglio (drypoint, etching, and aquatint) and stencil-based processes (screenprint), and experimental processes. This course also addresses conceptual elements and historical aspects of printmaking. Students will also consider intermediate topics in printmaking and registration, color separation, and series printing.",
-   "code": "T ART 171",
+   "code": "ART 171",
    "report": "https://api-prod.elumenapp.com/curriculum/api/courses/v2/a0b5366b-b8c2-11ed-811c-513afed051fe?tenant=glendale.elumenapp.com",
    "status": 200,
    "source_kind": "course_outline",
@@ -70556,12 +70558,11 @@
    ],
    "college": "Glendale Community College",
    "college_id": 58,
-   "match": "norm_code",
-   "coci_title": null,
-   "confidence": 45,
+   "match": "control_number_coci",
+   "coci_title": "Intermediate Printmaking",
+   "confidence": 90,
    "flags": [
-    "code_norm_only",
-    "title_unchecked"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1

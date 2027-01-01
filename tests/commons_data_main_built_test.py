@@ -177,7 +177,8 @@ check("stages the Commons files the cards read, and nothing else",
                               "git add kb/status/commons_data.json", "git add kb/status/priority_items.json",
                               "git add kb/status/local_subject_titles.json", "git add kb/status/held_subject_codes.json",
                               "git add " + " ".join(EXHIBIT_FILES), "git add kb/status/commons.json", "git add $staged",
-                              "git add kb/status/canonical_lists_registry.json",  # S881: the Agency Issuers list
+                              # S881: the Agency Issuers list, and what it leaves out.
+                              "git add kb/status/canonical_lists_registry.json kb/status/agency_issuers_left_off.json",
                               "git add kb/reference/rulings_waiting.json", "git add kb/coci_minted_courses.json",
                               "git add kb/reference/outline_reads_on_branches.json",
                               # S819: the course card scores, the seed re-check's verdicts and the audit they feed.
@@ -312,19 +313,20 @@ out.write_text(text)
 
 
 # Stand-ins for the other Commons builders. A "src" builder's files follow the merged tree, so a merge moves them; a
-# fixed one writes the same bytes each run. FAIL names an environment variable that makes the stand-in fail.
+# fixed one writes the same bytes each run. FAIL names an environment variable that makes the stand-in fail once its files
+# are written, so a job that leaves them in the tree is caught.
 def stand_in(outs, src=False, fail=None):
     return r'''import json, os, pathlib, sys
 r = pathlib.Path(__file__).resolve().parents[1]
-if %r and os.environ.get(%r):
-    sys.exit(1)
 body = json.dumps({"src": sorted(p.stem for p in (r / "src").glob("*.txt"))} if %r else {"fixed": 1}, sort_keys=True) + "\n"
 for rel in %r:
     p = r / rel
     p.parent.mkdir(parents=True, exist_ok=True)
     if not p.exists() or p.read_text() != body:
         p.write_text(body)
-''' % (fail, fail, src, outs)
+if %r and os.environ.get(%r):
+    sys.exit(1)
+''' % (src, outs, fail, fail)
 
 
 # A stand-in for kb/_build_commons_status.py: the status follows the Commons data; --out writes no history, and
@@ -351,7 +353,8 @@ STAND_INS = {
                                                        "kb/reference/issuer_review_groups.json"]),
     "kb/_build_exhibit_cert_links.py": stand_in(["kb/exhibit_cert_links.json"]),
     "kb/_build_side_by_side.py": stand_in(["kb/exhibit_side_by_side.json", "kb/side_by_side.json"], fail="SBS_FAIL"),
-    "kb/_build_agency_issuers.py": stand_in(["kb/status/canonical_lists_registry.json"], src=True, fail="ISSUERS_FAIL"),
+    "kb/_build_agency_issuers.py": stand_in(["kb/status/canonical_lists_registry.json", "kb/status/agency_issuers_left_off.json"],
+                                            src=True, fail="ISSUERS_FAIL"),
     "kb/_build_commons_status.py": STATUS,
 }
 SEED_ORDER = ["kb/_build_local_subject_titles.py", "kb/_held_subject_codes.py", "kb/_build_exhibits_review.py",
@@ -455,6 +458,7 @@ if shutil.which("git") and script:
           and (main_json(remote) or {}).get("colleges") == ["a", "b"]
           and last_files(remote) == ["kb/exhibits_adoption.json", "kb/exhibits_review.json",
                                      "kb/exhibits_review_courses.json", "kb/exhibits_review_subjects.json",
+                                     "kb/status/agency_issuers_left_off.json",
                                      "kb/status/canonical_lists_registry.json",
                                      "kb/status/collect_hunts.json", "kb/status/commons.json",
                                      "kb/status/commons_data.json", "kb/status/commons_data_programs/b.json",
@@ -511,8 +515,11 @@ if shutil.which("git") and script:
           r.returncode == 0 and "::warning title=Agency Issuers not rebuilt" in r.stdout
           and (main_json(remote) or {}).get("colleges") == ["a", "b"]
           and (main_json(remote, "kb/status/canonical_lists_registry.json") or {}).get("src") == ["a"]
+          and (main_json(remote, "kb/status/agency_issuers_left_off.json") or {}).get("src") == ["a"]
           and "kb/exhibits_review.json" in last_files(remote)
-          and "kb/status/canonical_lists_registry.json" not in last_files(remote), (last_files(remote), r.stdout[-400:]))
+          and not {"kb/status/canonical_lists_registry.json", "kb/status/agency_issuers_left_off.json"} & set(last_files(remote))
+          and not git(runner, "status", "--porcelain", "--", "kb/status/canonical_lists_registry.json", "kb/status/agency_issuers_left_off.json"),
+          (last_files(remote), r.stdout[-400:]))
     shutil.rmtree(d)
 
     # (e) a census run on main is filing: the job leaves the files to it

@@ -180,7 +180,9 @@ class JoinCheck(unittest.TestCase):
             self.assertIn(now(title), (r.get("map") or {}).get("titles", []), (issuer, title, alias))
 
     def rows_for(self, c):
-        return [r for r in self.rows if b.issuer_key(r["issuer"]) == b.issuer_key(c["issuer"])
+        # A check names the issuer its source names; the row keeps that name where another body issues it (S881).
+        named = lambda r: [r["issuer"], r.get("source_issuer")] + [o["source_issuer"] for o in r.get("also_listed") or []]  # noqa: E731
+        return [r for r in self.rows if b.issuer_key(c["issuer"]) in [b.issuer_key(i) for i in named(r) if i]
                 and b.name_key(r["name"]) == b.name_key(c["name"])] or \
                [r for r in self.rows if b.name_key(r["name"]) == b.name_key(c["name"])
                 and r["map_status"] != "not in MAP" and c["map_title"] in (r.get("map") or {}).get("titles", [])
@@ -217,7 +219,9 @@ class JoinCheck(unittest.TestCase):
             if c["verdict"] != "person":
                 continue
             for r in self.rows_for(c):
-                self.assertEqual(r["map_status"], "not in MAP", c)
+                # Two listings of one credential are one row since its issuer was ruled, and MAP may hold the other (S881).
+                if not r.get("also_listed"):
+                    self.assertEqual(r["map_status"], "not in MAP", c)
 
 
 def titles_assigned(x):

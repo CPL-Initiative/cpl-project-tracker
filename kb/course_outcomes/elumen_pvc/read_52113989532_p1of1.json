@@ -9865,7 +9865,7 @@
    "start_term": "2021-22 Summer (2022SU)",
    "end_term": null,
    "description": "This course will provide the student with the knowledge and skills necessary to respond to an emergency medical event as an emergency medical responder (EMR), and to help sustain life, reduce pain, and minimize the consequences of injury or sudden illness until more advanced medical personnel take over. This course content and activities will prepare you to make appropriate decisions about the proper medical care to provide victims in a medical emergency. The course teaches the skills an EMR needs in order to act as a crucial link in the emergency medical services (EMS) system. This course is repeatable.* *Per the “California Community Colleges Guidelines for Title 5 Regulations on Repeats and Withdrawals”, Legally Mandated Training [55041(b)] courses may be repeated for credit any number of times, “if necessary to meet legally mandated training requirements as a condition of paid or volunteered employment.” [55041(b)]",
-   "code": "FST 090",
+   "code": "FST 100",
    "report": "https://api-prod.elumenapp.com/curriculum/api/courses/v2/0ce3d63a-7a16-11ec-ac34-ed5c25675783?tenant=pvc.elumenapp.com",
    "status": 200,
    "source_kind": "course_outline",
@@ -9896,10 +9896,12 @@
    ],
    "college": "Palo Verde College",
    "college_id": 13,
-   "match": "control_number",
-   "coci_title": "Pre-Service Academy",
-   "confidence": 95,
-   "flags": [],
+   "match": "code_title",
+   "coci_title": "American Red Cross - Emergency Medical Response",
+   "confidence": 70,
+   "flags": [
+    "control_other_course"
+   ],
    "why_none": null,
    "versions": 2
   },
