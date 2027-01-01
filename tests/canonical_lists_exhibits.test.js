@@ -315,7 +315,7 @@ const fresh = function (r) { return r.reviewed_at && Math.abs(Date.now() - Date.
   m = mount({ related: REL });
   await open(m, "/renamed");
   check("(10) ⭐ a past name is a record: its own rows, its name in use today beside it, nothing to curate and no button that says so",
-    m.d.querySelectorAll(".ccol-table tbody tr").length === 2 && /Old Welding\s*WeldingPast name/.test(m.d.querySelector(".ccol-table tbody").textContent)
+    m.d.querySelectorAll(".ccol-table tbody tr").length === 2 && /Old Welding\s*Past name\s*Welding/.test(m.d.querySelector(".ccol-table tbody").textContent)
     && /Name in use today/.test(m.d.querySelector(".ccol-table thead").textContent) && !/Common subject/.test(m.d.querySelector(".ccol-table thead").textContent)
     && !!m.d.querySelector("#ccol-past") && !m.d.querySelector(".ccol-curate") && !/urated/.test(m.d.querySelector(".ccol-table tbody").textContent),
     m.d.querySelector(".ccol-table").textContent.slice(0, 300));
