@@ -1,0 +1,53 @@
+{
+ "_readme": "S881, 2027-01-01, courses with neither SLOs nor objectives (the objectives and SLOs push, step 1). robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read. Twenty-two courses on Active programs stand on no line of the college's list of current outlines and answer 404. The catalog keeps its earlier editions online and a PDF beside each outline. This read looks for the editions' addresses and for three of the twenty-two.",
+ "college": "Foothill College",
+ "questions": {
+  "archive": "The address of each earlier online edition.",
+  "outline": "Whether the PDF beside an outline is still there when its page is not."
+ },
+ "keywords": [
+  "Student Learning Outcomes",
+  "Edition"
+ ],
+ "stop_on_refusal": true,
+ "pages": [
+  {
+   "url": "https://catalog.foothill.edu/catalog-archives/",
+   "answers": [
+    "archive"
+   ],
+   "links": "(?i)edition|archive|20\\d\\d",
+   "links_cap": 80,
+   "why": "the editions"
+  },
+  {
+   "url": "https://catalog.foothill.edu/course-outlines/APPT-190/APPT-190.pdf",
+   "answers": [
+    "outline"
+   ],
+   "why": "APPT 190"
+  },
+  {
+   "url": "https://catalog.foothill.edu/course-outlines/KINS-81/KINS-81.pdf",
+   "answers": [
+    "outline"
+   ],
+   "why": "a current outline's PDF, to compare"
+  },
+  {
+   "url": "https://catalog.foothill.edu/course-outlines/DANC-2A/DANC-2A.pdf",
+   "answers": [
+    "outline"
+   ],
+   "why": "DANC 2A"
+  },
+  {
+   "url": "https://catalog.foothill.edu/courses-az/",
+   "answers": [
+    "archive"
+   ],
+   "links": "(?i)archive|20\\d\\d-20\\d\\d",
+   "why": "the current edition's own menu"
+  }
+ ]
+}
