@@ -237,6 +237,32 @@ try:
           d3["rows"] == [] and sum(1 for e in d3["not_read"] if e["why"] == "robots.txt disallows the outline") == 4
           and not any("AllFieldsReportByEntity" in u for u in get.seen))
 
+    # A short list (the queue's reread of a few courses): main() sends it down the same road, and asks for no catalog page.
+    listed = [{"code": "ACCTG 1A", "title": "Financial Accounting", "course_id": 8650, "report": R.CHAFFEY_REPORT % 8650,
+               "named_by": ["chaffey"]},
+              {"code": "IET 484ABCD", "title": "Work Experience", "course_id": 8723, "report": R.CHAFFEY_REPORT % 8723, "named_by": [],
+               "college_from_file": True, "college": "Chaffey College", "college_slug": "chaffey"}]
+    short = os.path.join(tmp, "index_short.json")
+    json.dump({"url": "https://chaffey.curriqunet.com/", "host": "chaffey", "index": {}, "courses": listed}, open(short, "w"))
+    road, out_was = R.chaffey_get, R.OUT_DIR
+    for run, robots, asked, filed in (("4411005", 404, [8650, 8723], ["ACCTG 1A", "IET 484ABCD"]), ("4411006", 200, [], [])):
+        os.environ["GITHUB_RUN_ID"], get = run, fake_get(robots=robots)
+        R.chaffey_get, R.OUT_DIR = (lambda u, delay=0, get=get: get(u)), tmp
+        try:
+            R.main(["--index", short, "--slugs", "chaffey", "--delay", "0"])
+        finally:
+            R.chaffey_get, R.OUT_DIR = road, out_was
+        d5 = json.load(open(os.path.join(tmp, "chaffey", "read_%s_p1of1.json" % run)))
+        rows5 = {r["code"]: r for r in d5["rows"]}
+        check("a short list reads its own outlines alone by plain GETs%s" % (", and none that robots.txt disallows" if robots == 200 else
+                                                                             ", the ACES-ILO lines split out"),
+              get.seen == ["https://chaffey.curriqunet.com/robots.txt"] + [R.CHAFFEY_REPORT % i for i in asked]
+              and sorted(rows5) == filed and d5["complete"] and d5["index"].endswith("index_short.json") and d5["wanted"] == len(filed)
+              and all(rows5[c]["outcomes"] == rows[c]["outcomes"] and rows5[c]["institutional_outcomes"]
+                      == rows[c]["institutional_outcomes"] and rows5[c]["flags"] == rows[c]["flags"] for c in filed)
+              and [e["why"] for e in d5["not_read"]] == ["robots.txt disallows the outline"] * (2 - len(filed)),
+              (get.seen, sorted(rows5), d5["not_read"]))
+
     # chaffey_get: a 403 from the host raises the stop.
     import urllib.error
     import urllib.request
