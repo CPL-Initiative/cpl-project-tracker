@@ -49,10 +49,12 @@ const ROWS = ["slo", "objective"].map((kind) => ({ course_code: "AJ 162", course
 
 const CATALOG_FILES = { "adopt_data.json": DATA, "adopt_more.json": MORE, "adopt_ai.json": AI, "credential_skills.json": json("library/adopt/credential_skills.json"), "ratings.json": RATED };
 // opts.no: a pattern of addresses that cannot be read. opts.files: other contents for a file.
+const SENT = [];  // the headers of every call to the database, in every page this file opens
 function serve(w, opts, asked) {
   w.TextDecoder = TextDecoder;
   w.fetch = function (url, init) {
     asked.push((init && init.method) || "GET", String(url));
+    if (/supabase\.co/.test(url)) SENT.push((init && init.headers) || {});
     const name = new URL(String(url), BASE).pathname.split("/").pop();
     if (opts.no && opts.no.test(url)) return Promise.resolve({ ok: false, status: 503, json: () => Promise.reject(new Error("503")) });
     if (/map_college_contacts_pub/.test(url)) return Promise.resolve({ ok: true, json: () => Promise.resolve([{ college: "Allan Hancock College", cpl_coordinator_email: "cpl@example.edu,\nsecond@example.edu" }, { college: "Mt. San Antonio College", cpl_coordinator_email: "ask in person" }]) });
@@ -63,7 +65,7 @@ function serve(w, opts, asked) {
     return Promise.resolve(body ? { ok: true, json: () => Promise.resolve(body) } : { ok: false, status: 404, json: () => Promise.reject(new Error("404")) });
   };
 }
-const LETTER = read("cpl_letter.js"), LINKS = read("outline_links.js");  // the page loads both (evidence/index.html)
+const LETTER = read("cpl_letter.js"), LINKS = read("outline_links.js"), KEY = read("cpl_api.js");  // the page loads all three (evidence/index.html)
 const FROM = "Object.defineProperty(document, 'currentScript', { value: { src: '" + BASE + "evidence.js' }, configurable: true });";
 const txt = (n) => (n ? n.textContent.replace(/\s+/g, " ").trim() : "");
 const q = (credential, issuer, course, college) => ({ credential, issuer, college: college || "Allan Hancock College", course: course === undefined ? "AJ 162" : course });
@@ -72,7 +74,7 @@ async function open(ask, opts) {
   const asked = [], w = new JSDOM(PAGE, { url: BASE + "evidence/" + address(ask), runScripts: "outside-only", pretendToBeVisual: true }).window;
   serve(w, opts || {}, asked);
   if (opts && opts.clip) Object.defineProperty(w.navigator, "clipboard", { value: opts.clip, configurable: true });
-  w.eval(DRAFT); w.eval(LETTER); w.eval(LINKS); w.eval(FROM + JS);
+  w.eval(KEY); w.eval(DRAFT); w.eval(LETTER); w.eval(LINKS); w.eval(FROM + JS);
   const m = await w.CPL_EVIDENCE.start();
   return { w, d: w.document, m, asked, E: w.CPL_EVIDENCE, body: w.document.getElementById("ev-body") };
 }
@@ -264,7 +266,7 @@ const PARTS = ["Outcome", "Objective", "Description", "Assignment", "Elsewhere i
   async function form(ask) {
     const asked = [], w = new JSDOM(read("library/adopt/index.html"), { url: BASE + address(ask), runScripts: "outside-only", pretendToBeVisual: true }).window;
     serve(w, { files }, asked);
-    w.eval(FROM + JS); w.eval(read("credential_key.js")); w.eval(read("library/adopt/adopt.js"));
+    w.eval(KEY); w.eval(FROM + JS); w.eval(read("credential_key.js")); w.eval(read("library/adopt/adopt.js"));
     for (let i = 0; i < 80 && !w.document.querySelector("#pn-see .ev-mini"); i++) await new Promise((r) => setTimeout(r, 25));
     return { w, d: w.document, asked, see: w.document.getElementById("pn-see") };
   }
@@ -390,6 +392,8 @@ const PARTS = ["Outcome", "Objective", "Description", "Assignment", "Elsewhere i
     check("⭐ I a link that names nothing offers no letter", go(z).hidden && at(z).hidden);
     check("I it stays on screen: paper leaves it out, and the Catalog's bar keeps its control", /html :is\([^)]*#ev-letter-box\) \{ display: none; \}/.test(PAGE) && /\.ev-acts > :not\(#ev-print, #ev-letter:not\(\[hidden\]\)\)/.test(PAGE));
   }
+
+  check("⭐ J every call to the database goes as a visitor's: the public key, and no Authorization", SENT.length > 20 && SENT.every((h) => h.apikey === require("../cpl_api.js").key && !h.Authorization), SENT.length + " calls");
 
   let failed = 0;
   results.forEach((r) => { if (!r[1]) failed++; console.log((r[1] ? "ok   " : "FAIL ") + r[0] + (r[1] || !r[2] ? "" : "\n       " + r[2])); });

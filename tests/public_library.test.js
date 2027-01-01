@@ -45,6 +45,7 @@ const PAGE = fs.readFileSync("library/index.html", "utf8");
 const ONE = PAGE;
 const SH_JS = fs.readFileSync("library/story_hero.js", "utf8");
 const PAGE_JS = fs.readFileSync("library/public_library.js", "utf8");
+const API_JS = fs.readFileSync("cpl_api.js", "utf8");   // the page loads it first, for the public key
 const LIB = fs.readFileSync("library.js", "utf8");
 const ADMIN = fs.readFileSync("admin.js", "utf8");
 const A11Y = fs.readFileSync("a11y.config.js", "utf8");
@@ -99,13 +100,15 @@ function loadPage(fetcher) {
   const dom = new JSDOM(ONE.replace('<script src="./public_library.js"></script>', ""), { url: "https://example.org/library/", runScripts: "dangerously" });
   const w = dom.window, calls = [];
   w.fetch = function (url, init) { calls.push({ url: String(url), init: init || {} }); return fetcher(String(url), init || {}); };
-  const s = w.document.createElement("script"); s.textContent = PAGE_JS; w.document.body.appendChild(s);
+  const s = w.document.createElement("script"); s.textContent = API_JS + PAGE_JS; w.document.body.appendChild(s);
   return { w: w, calls: calls, d: w.document };
 }
 block("(2)", function () {
   const m = loadPage(function () { return response(200, LISTED); });
   return settle().then(function () {
-    check("(2) it reads the public function with a GET and the anon key", m.calls.length === 1 && /rpc\/cpl_library_public$/.test(m.calls[0].url) && !m.calls[0].init.method);
+    const sent = m.calls[0].init.headers;
+    check("(2) it reads the public function with a GET and the public key, and no Authorization", m.calls.length === 1 && /rpc\/cpl_library_public$/.test(m.calls[0].url) && !m.calls[0].init.method
+      && sent.apikey === require("../cpl_api.js").key && !sent.Authorization);
     const cards = m.d.querySelectorAll("#lib-grid .piece");
     check("(2) it paints each listed piece", cards.length === 2, String(cards.length));
     check("(2) an https link opens", !!m.d.querySelector('#lib-grid a[href="https://claude.ai/artifact/x"]'));
@@ -467,7 +470,7 @@ function loadThemed(opts) {
   });
   const w = dom.window;
   w.fetch = function () { return response(200, opts.rows || LISTED); };
-  const s = w.document.createElement("script"); s.textContent = PAGE_JS; w.document.body.appendChild(s);
+  const s = w.document.createElement("script"); s.textContent = API_JS + PAGE_JS; w.document.body.appendChild(s);
   return { w: w, d: w.document };
 }
 block("(6a)", function () {
@@ -578,7 +581,7 @@ function loadHero(opts) {
     if (/my-cpl-story\/index\.html$/.test(String(url))) return response(200, opts.page != null ? opts.page : storyPage(opts.stories || []));
     return response(200, LISTED);
   };
-  [SH_JS, PAGE_JS].forEach(function (src) { const s = w.document.createElement("script"); s.textContent = src; w.document.body.appendChild(s); });
+  [API_JS, SH_JS, PAGE_JS].forEach(function (src) { const s = w.document.createElement("script"); s.textContent = src; w.document.body.appendChild(s); });
   return { w: w, d: w.document, calls: calls };
 }
 block("(6e)", function () {
