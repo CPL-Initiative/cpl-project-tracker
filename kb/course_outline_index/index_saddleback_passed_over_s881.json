@@ -1,0 +1,176 @@
+{
+ "_about": "Saddleback College: 14 courses on Active programs with neither list on file, whose outline no read had opened, each at the address the college's own list gives it (S881).",
+ "url": "https://saddleback.curriqunet.com/",
+ "client": "^Saddleback College$",
+ "report_title": "^Course Outline$",
+ "report_ids": null,
+ "status_keep": "Active \\(Fully Approved\\)",
+ "decimal_codes": true,
+ "rows_seen": {
+  "client_labels": {
+   "Saddleback College": 18890,
+   "Irvine Valley College": 8018
+  }
+ },
+ "host": "saddleback",
+ "source": [
+  "kb/course_outline_index/index_53162815695.json"
+ ],
+ "index": {},
+ "courses": [
+  {
+   "code": "CHEM 3",
+   "named_by": [
+    "saddleback"
+   ],
+   "title": "FUNDAMENTAL CHEMISTRY",
+   "course_id": 30118,
+   "report": "https://saddleback.curriqunet.com/DynamicReports/AllFieldsReportByEntity/30118?entityType=Course&reportId=201",
+   "proposal_type": "Saddleback - Add Distance Education Addendum",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "HORT 142",
+   "named_by": [
+    "saddleback"
+   ],
+   "title": "INTRODUCTION TO DESIGN TECHNOLOGY",
+   "course_id": 29031,
+   "report": "https://saddleback.curriqunet.com/DynamicReports/AllFieldsReportByEntity/29031?entityType=Course&reportId=201",
+   "proposal_type": "Saddleback - Add Distance Education Addendum",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "N 160",
+   "named_by": [
+    "saddleback"
+   ],
+   "title": "PHARMACOLOGY FOR NURSING",
+   "course_id": 23765,
+   "report": "https://saddleback.curriqunet.com/DynamicReports/AllFieldsReportByEntity/23765?entityType=Course&reportId=201",
+   "proposal_type": "Saddleback - Course Modification",
+   "passed_over_as": "no course code read"
+  },
+  {
+   "code": "N 161",
+   "named_by": [
+    "saddleback"
+   ],
+   "title": "LIFECYCLE 2, GROWTH AND DEVELOPMENT",
+   "course_id": 29141,
+   "report": "https://saddleback.curriqunet.com/DynamicReports/AllFieldsReportByEntity/29141?entityType=Course&reportId=201",
+   "proposal_type": "Saddleback - SLO Revision",
+   "passed_over_as": "no course code read"
+  },
+  {
+   "code": "N 162",
+   "named_by": [
+    "saddleback"
+   ],
+   "title": "SUCCESSFUL TRANSITION TO PROFESSIONAL NURSING",
+   "course_id": 29462,
+   "report": "https://saddleback.curriqunet.com/DynamicReports/AllFieldsReportByEntity/29462?entityType=Course&reportId=201",
+   "proposal_type": "Saddleback - Course Modification",
+   "passed_over_as": "no course code read"
+  },
+  {
+   "code": "N 165",
+   "named_by": [
+    "saddleback"
+   ],
+   "title": "LIFECYCLE 1,  FUNDAMENTALS OF AGING",
+   "course_id": 26283,
+   "report": "https://saddleback.curriqunet.com/DynamicReports/AllFieldsReportByEntity/26283?entityType=Course&reportId=201",
+   "proposal_type": "Saddleback - Course Modification",
+   "passed_over_as": "no course code read"
+  },
+  {
+   "code": "N 170",
+   "named_by": [
+    "saddleback"
+   ],
+   "title": "NURSING PROCESS LAB",
+   "course_id": 29464,
+   "report": "https://saddleback.curriqunet.com/DynamicReports/AllFieldsReportByEntity/29464?entityType=Course&reportId=201",
+   "proposal_type": "Saddleback - Course Modification",
+   "passed_over_as": "no course code read"
+  },
+  {
+   "code": "N 171",
+   "named_by": [
+    "saddleback"
+   ],
+   "title": "MENTAL HEALTH NURSING LAB",
+   "course_id": 29466,
+   "report": "https://saddleback.curriqunet.com/DynamicReports/AllFieldsReportByEntity/29466?entityType=Course&reportId=201",
+   "proposal_type": "Saddleback - Course Modification",
+   "passed_over_as": "no course code read"
+  },
+  {
+   "code": "N 172",
+   "named_by": [
+    "saddleback"
+   ],
+   "title": "MEDICAL-SURGICAL NURSING LAB",
+   "course_id": 29471,
+   "report": "https://saddleback.curriqunet.com/DynamicReports/AllFieldsReportByEntity/29471?entityType=Course&reportId=201",
+   "proposal_type": "Saddleback - Course Modification",
+   "passed_over_as": "no course code read"
+  },
+  {
+   "code": "N 173",
+   "named_by": [
+    "saddleback"
+   ],
+   "title": "NURSING CARE OF CHILDREN AND FAMILIES LAB",
+   "course_id": 29472,
+   "report": "https://saddleback.curriqunet.com/DynamicReports/AllFieldsReportByEntity/29472?entityType=Course&reportId=201",
+   "proposal_type": "Saddleback - Course Modification",
+   "passed_over_as": "no course code read"
+  },
+  {
+   "code": "N 174",
+   "named_by": [
+    "saddleback"
+   ],
+   "title": "WOMEN'S HEALTH NURSING LAB",
+   "course_id": 29473,
+   "report": "https://saddleback.curriqunet.com/DynamicReports/AllFieldsReportByEntity/29473?entityType=Course&reportId=201",
+   "proposal_type": "Saddleback - Course Modification",
+   "passed_over_as": "no course code read"
+  },
+  {
+   "code": "N 176",
+   "named_by": [
+    "saddleback"
+   ],
+   "title": "ADVANCED NURSING LAB",
+   "course_id": 29474,
+   "report": "https://saddleback.curriqunet.com/DynamicReports/AllFieldsReportByEntity/29474?entityType=Course&reportId=201",
+   "proposal_type": "Saddleback - Course Modification",
+   "passed_over_as": "no course code read"
+  },
+  {
+   "code": "N 204",
+   "named_by": [
+    "saddleback"
+   ],
+   "title": "BEGINNING NURSING CONCEPTS",
+   "course_id": 23405,
+   "report": "https://saddleback.curriqunet.com/DynamicReports/AllFieldsReportByEntity/23405?entityType=Course&reportId=201",
+   "proposal_type": "Saddleback - Course Modification",
+   "passed_over_as": "no course code read"
+  },
+  {
+   "code": "N 212",
+   "named_by": [
+    "saddleback"
+   ],
+   "title": "LABORATORY VALUES, INTERPRETATION AND APPLICATION",
+   "course_id": 23471,
+   "report": "https://saddleback.curriqunet.com/DynamicReports/AllFieldsReportByEntity/23471?entityType=Course&reportId=201",
+   "proposal_type": "Saddleback - Course Modification",
+   "passed_over_as": "no course code read"
+  }
+ ]
+}

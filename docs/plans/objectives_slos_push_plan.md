@@ -324,10 +324,27 @@ no objectives. DA 91 and N ESL 912 have no outline on the list.
 **105 more of its outlines print objectives alone,** and each list had been filed under both kinds. The reader now files it once. A
 migration takes the SLO copies out, 194 live rows, and then 97 courses COBI counts show what their outlines print.
 
-**The same two rules reach other colleges** when their indexes run again. Rows their newest index did not keep: Riverside's
-district up to 2,188, San Bernardino's 114, San Joaquin Delta 70, Rio Hondo 49, Saddleback and Irvine Valley 45, Peralta 40,
-Chaffey 22, Imperial Valley 14 and seven more colleges 26. And a read may now ask for a course on an approved program or one in
-teach-out, as COBI's count does.
+**The same two rules reached five more colleges** (January 1, 2027). The files say where a fresh index could serve 20 courses or
+more on Active programs that lack a list: Santa Ana, Cuesta, Rio Hondo, San Joaquin Delta, Chaffey, and Saddleback with Irvine
+Valley. Each of those seven public lists was read once more, and five reads opened the outlines that no read had opened:
+
+| College | Outlines read | SLO rows | Objective rows | Why the older index passed them over |
+|---|---|---|---|---|
+| Santa Ana | 74 | 74 | 69 | A distance education proposal, 73; a code cut short, 1 |
+| Cuesta | 61 | 61 | 61 | A distance education proposal |
+| Rio Hondo | 52 | 45 | 45 | A distance education proposal, 44; the list's newer rows, 7; a code cut short, 1 |
+| San Joaquin Delta | 58 | 0 | 54 | No course code read from the row, 54; the list's newer rows, 4 |
+| Saddleback | 14 | 14 | 14 | No course code read from the row, 12; a distance education proposal, 2 |
+
+The loads add 437 rows for 248 courses. Chaffey's and Irvine Valley's fresh lists hold no outline that a read had not opened.
+At every other host a fresh index would serve fewer than 20 courses, so none ran: Las Positas 19, Shasta 18, Riverside's district
+15, Imperial Valley 14, Chabot 13, City College of San Francisco 8, Butte 7, Clovis and Evergreen Valley 4 each, and one each at
+Peralta, Crafton Hills, Santa Barbara, Victor Valley, Reedley and Feather River. A read may now ask for a course on an approved
+program or one in teach-out, as COBI's count does.
+
+**One report has two addresses** on these systems. Rio Hondo answered the older form at the newer one, and the first read there
+took that outline for a no and stopped after one course of 52. The reader now knows the two forms, and an index whose page shows
+no outline link takes the form of the host's last index that did.
 
 **The fourth round of rereads ended on January 1, 2027.** It asked ten hosts for 118 outlines that no read had opened: 113 of
 courses with neither list, and five of Delta's with no objectives. Most of these courses stand outside the Active programs: 62
@@ -396,16 +413,17 @@ its curriculum committee's page.
 ## Six colleges where most courses hold neither list (January 1, 2027)
 
 At 3:00 AM PT, 850 courses on Active programs at six colleges held neither SLOs nor objectives. COBI looked at each one for a
-public source. 255 of them had a public outline that COBI had not read, and those are read now. 15 more are read from dated
+public source. 390 of them had a public outline that COBI had not read, and those are read now: 135 of them, at Santa Ana and Cuesta, stood
+among the rows that an older index had passed over (above). 15 more are read from dated
 copies in the Internet Archive, of outlines their college has taken down. Two colleges' own lists of SLOs cover 162 more:
 
 | College | Neither list | Read now | The college's own SLO list | Left | Why they are left |
 |---|---|---|---|---|---|
 | Grossmont | 257 | 132, both lists | | 125 | 72 have no outline on the curriculum committee's page (CSIS 20, OTA 11, PHIL 7). Links to 46 answer "not found" (BOT 40, GEOL 6). 7 links open another course's outline: BUS 258, ES 4, PHIL 155, PHYC 202, PSY 125, THTR 112B and THTR 112D |
-| Santa Ana | 158 | 23: 22 both lists, 1 SLOs alone | | 135 | 128 are not on the college's public list of 1,902 outlines (ART 27, OTA 11, KNPR 8). 7 outlines print neither list: ART 150, ART 154, HSRDG 93, HSS 90, HSS 92, PSC 117 and PSC 118 |
+| Santa Ana | 158 | 97: 91 both lists, 6 SLOs alone | | 61 | 54 are not on the college's public list (ART 10, AUTO 7, ENTR 7, KNPR 6, MATH 5). 7 outlines print neither list: ART 150, ART 154, HSRDG 93, HSS 90, HSS 92, PSC 117 and PSC 118 |
 | El Camino | 143 | 13, from archived copies: 12 both lists, 1 SLOs alone | 84: 16 in lists of October 2019, 68 in reports of 2013 to 2017 | 46 | 21 have an archived copy that is not read, because the archive refused (NESL 9, ATEC 4). Links to ASL 130 and NESL 53C answer "not found". 5 outlines print neither list: ACR 21, CHEM 4H, ECHT 142, LAW 95 and PE 2A. The rest are on no list of outlines (HIST 4, SLAN 4, ESL 3), and the list of October 2019 marks the one SLO of HIST 163, 175 and 178 inactive. These causes add to 47: the filed reads count 144 courses where the live table counts 143 |
 | Laney | 109 | 31, both lists | 78, in the sheet of fall 2025 | 0 | |
-| Cuesta | 92 | | | 92 | None is on the college's public list of 1,041 outlines (WKFP 22, CNET 8, LIBT 7, PLGL 7) |
+| Cuesta | 92 | 61, both lists | | 31 | None of these is on the college's public list (WKFP 22, CNET 4, VOCE 3) |
 | Foothill | 91 | 71, both lists: 69 from its pages, 2 from archived copies | | 20 | None has an outline page (DANC 8, APSM 7, KINS 2, three more subjects with 1). 17 have an archived copy that is not read, because the archive refused. robots.txt closes the archived catalogs |
 
 Earlier reads had covered all six, and these courses stood outside them:
@@ -415,8 +433,8 @@ Earlier reads had covered all six, and these courses stood outside them:
 - **Foothill** prints some subjects with a space in them (C S, D A, R T). The tool that builds the list of outlines does not
   join them, so 69 outlines never reached a read. 17 of its Dental Assisting lists keep the outline's group headings among
   their objectives ("Ethical and Legal Principles").
-- **Santa Ana** shares its outline system with Santiago Canyon. 22 high school courses had been filed for Santiago Canyon
-  alone, and no read had asked for CTZN 20. Four objective lists open with the form's words "Students learn how to".
+- **Santa Ana**'s public list holds its own outlines alone. The read of November had filed 22 of its high school courses for
+  Santiago Canyon, by the mistake told below, and no read had asked for CTZN 20. Four objective lists open with the form's words "Students learn how to".
 - **Laney** has 31 outlines that no read had asked for. Of the other 78, 38 have only a retired outline on the district's list,
   CIS 25 has only Berkeley City's, and 39 folk dance courses have none. The college's SLO sheet for fall 2025 prints SLOs for
   all 78. For the 25 courses that have both, the sheet and the outline give the same SLOs, word for word.

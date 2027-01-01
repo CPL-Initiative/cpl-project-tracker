@@ -1,0 +1,664 @@
+{
+ "_about": "San Joaquin Delta College: 58 courses on Active programs with no objectives on file, whose outline no read had opened, each at the address the college's own list gives it (S881).",
+ "url": "https://delta.curricunet.com/",
+ "client": null,
+ "report_title": "outline",
+ "report_ids": null,
+ "status_keep": "Active",
+ "decimal_codes": true,
+ "rows_seen": {
+  "client_labels": {
+   "San Joaquin Delta College": 1470
+  }
+ },
+ "host": "delta",
+ "source": [
+  "kb/course_outline_index/index_53160788817.json"
+ ],
+ "index": {},
+ "courses": [
+  {
+   "code": "ETHNS 30",
+   "title": "Introduction to Ethnic Studies",
+   "course_id": 11088,
+   "report": "https://delta.curricunet.com/DynamicReports/AllFieldsReportByEntity/11088?entityType=Course&reportId=248",
+   "named_by": [
+    "san_joaquin_delta"
+   ]
+  },
+  {
+   "code": "MUSIC 40B",
+   "title": "Applied Music II",
+   "course_id": 11464,
+   "report": "https://delta.curricunet.com/DynamicReports/AllFieldsReportByEntity/11464?entityType=Course&reportId=248",
+   "named_by": [
+    "san_joaquin_delta"
+   ]
+  },
+  {
+   "code": "MUSIC 40C",
+   "title": "Applied Music III",
+   "course_id": 11465,
+   "report": "https://delta.curricunet.com/DynamicReports/AllFieldsReportByEntity/11465?entityType=Course&reportId=248",
+   "named_by": [
+    "san_joaquin_delta"
+   ]
+  },
+  {
+   "code": "MUSIC 40D",
+   "title": "Applied Music IV",
+   "course_id": 11466,
+   "report": "https://delta.curricunet.com/DynamicReports/AllFieldsReportByEntity/11466?entityType=Course&reportId=248",
+   "named_by": [
+    "san_joaquin_delta"
+   ]
+  },
+  {
+   "code": "AUTOBODY 84A",
+   "named_by": [
+    "san_joaquin_delta"
+   ],
+   "title": "Introductory Auto Collision Repair",
+   "course_id": 11296,
+   "report": "https://delta.curricunet.com/DynamicReports/AllFieldsReportByEntity/11296?entityType=Course&reportId=248",
+   "proposal_type": "Course Revision",
+   "passed_over_as": "no course code read"
+  },
+  {
+   "code": "AUTOBODY 84B",
+   "named_by": [
+    "san_joaquin_delta"
+   ],
+   "title": "Beginning Auto Collision Repair",
+   "course_id": 11297,
+   "report": "https://delta.curricunet.com/DynamicReports/AllFieldsReportByEntity/11297?entityType=Course&reportId=248",
+   "proposal_type": "Course Revision",
+   "passed_over_as": "no course code read"
+  },
+  {
+   "code": "AUTOBODY 84C",
+   "named_by": [
+    "san_joaquin_delta"
+   ],
+   "title": "Intermediate Auto Collision Repair",
+   "course_id": 11298,
+   "report": "https://delta.curricunet.com/DynamicReports/AllFieldsReportByEntity/11298?entityType=Course&reportId=248",
+   "proposal_type": "Course Revision",
+   "passed_over_as": "no course code read"
+  },
+  {
+   "code": "AUTOBODY 84D",
+   "named_by": [
+    "san_joaquin_delta"
+   ],
+   "title": "Advanced Auto Collision Repair",
+   "course_id": 11299,
+   "report": "https://delta.curricunet.com/DynamicReports/AllFieldsReportByEntity/11299?entityType=Course&reportId=248",
+   "proposal_type": "Course Revision",
+   "passed_over_as": "no course code read"
+  },
+  {
+   "code": "AUTOBODY 88A",
+   "named_by": [
+    "san_joaquin_delta"
+   ],
+   "title": "Master Auto Body Technician",
+   "course_id": 11300,
+   "report": "https://delta.curricunet.com/DynamicReports/AllFieldsReportByEntity/11300?entityType=Course&reportId=248",
+   "proposal_type": "Course Revision",
+   "passed_over_as": "no course code read"
+  },
+  {
+   "code": "AUTOBODY 88B",
+   "named_by": [
+    "san_joaquin_delta"
+   ],
+   "title": "Master Auto Body/Refinish Technician",
+   "course_id": 11301,
+   "report": "https://delta.curricunet.com/DynamicReports/AllFieldsReportByEntity/11301?entityType=Course&reportId=248",
+   "proposal_type": "Course Revision",
+   "passed_over_as": "no course code read"
+  },
+  {
+   "code": "AUTOMECH 60",
+   "named_by": [
+    "san_joaquin_delta"
+   ],
+   "title": "Hybrid Electric Alternative Fuel Vehicle Technology L3",
+   "course_id": 7809,
+   "report": "https://delta.curricunet.com/DynamicReports/AllFieldsReportByEntity/7809?entityType=Course&reportId=248",
+   "proposal_type": "New Course",
+   "passed_over_as": "no course code read"
+  },
+  {
+   "code": "AUTOMECH 72",
+   "named_by": [
+    "san_joaquin_delta"
+   ],
+   "title": "Basic Brakes, Suspensions, Wheel Alignment, and Maintenance",
+   "course_id": 11615,
+   "report": "https://delta.curricunet.com/DynamicReports/AllFieldsReportByEntity/11615?entityType=Course&reportId=248",
+   "proposal_type": "Course Revision",
+   "passed_over_as": "no course code read"
+  },
+  {
+   "code": "AUTOMECH 73",
+   "named_by": [
+    "san_joaquin_delta"
+   ],
+   "title": "Basic Engine Performance and Electrical Systems A6",
+   "course_id": 7091,
+   "report": "https://delta.curricunet.com/DynamicReports/AllFieldsReportByEntity/7091?entityType=Course&reportId=248",
+   "proposal_type": "Course Revision",
+   "passed_over_as": "no course code read"
+  },
+  {
+   "code": "AUTOMECH 74",
+   "named_by": [
+    "san_joaquin_delta"
+   ],
+   "title": "Basic Engines",
+   "course_id": 10497,
+   "report": "https://delta.curricunet.com/DynamicReports/AllFieldsReportByEntity/10497?entityType=Course&reportId=248",
+   "proposal_type": "Course Revision",
+   "passed_over_as": "no course code read"
+  },
+  {
+   "code": "AUTOMECH 90A",
+   "named_by": [
+    "san_joaquin_delta"
+   ],
+   "title": " Emission Control Training Level 1",
+   "course_id": 11654,
+   "report": "https://delta.curricunet.com/DynamicReports/AllFieldsReportByEntity/11654?entityType=Course&reportId=248",
+   "proposal_type": "Course Revision",
+   "passed_over_as": "no course code read"
+  },
+  {
+   "code": "AUTOMECH 90B",
+   "named_by": [
+    "san_joaquin_delta"
+   ],
+   "title": "Emissions Diagnosis and Repair Level 2",
+   "course_id": 11655,
+   "report": "https://delta.curricunet.com/DynamicReports/AllFieldsReportByEntity/11655?entityType=Course&reportId=248",
+   "proposal_type": "Course Revision",
+   "passed_over_as": "no course code read"
+  },
+  {
+   "code": "AUTOMECH 91",
+   "named_by": [
+    "san_joaquin_delta"
+   ],
+   "title": "Starting, Charging, and Electrical Systems A6",
+   "course_id": 7579,
+   "report": "https://delta.curricunet.com/DynamicReports/AllFieldsReportByEntity/7579?entityType=Course&reportId=248",
+   "proposal_type": "Course Revision",
+   "passed_over_as": "no course code read"
+  },
+  {
+   "code": "AUTOMECH 92",
+   "named_by": [
+    "san_joaquin_delta"
+   ],
+   "title": "Brakes, Suspension, and Steering",
+   "course_id": 11526,
+   "report": "https://delta.curricunet.com/DynamicReports/AllFieldsReportByEntity/11526?entityType=Course&reportId=248",
+   "proposal_type": "Course Revision",
+   "passed_over_as": "no course code read"
+  },
+  {
+   "code": "AUTOMECH 93",
+   "named_by": [
+    "san_joaquin_delta"
+   ],
+   "title": "Engine Rebuilding",
+   "course_id": 10848,
+   "report": "https://delta.curricunet.com/DynamicReports/AllFieldsReportByEntity/10848?entityType=Course&reportId=248",
+   "proposal_type": "Course Revision",
+   "passed_over_as": "no course code read"
+  },
+  {
+   "code": "AUTOMECH 94",
+   "named_by": [
+    "san_joaquin_delta"
+   ],
+   "title": "Manual Drivetrain and Axles",
+   "course_id": 10849,
+   "report": "https://delta.curricunet.com/DynamicReports/AllFieldsReportByEntity/10849?entityType=Course&reportId=248",
+   "proposal_type": "Course Revision",
+   "passed_over_as": "no course code read"
+  },
+  {
+   "code": "AUTOMECH 95",
+   "named_by": [
+    "san_joaquin_delta"
+   ],
+   "title": "Air Conditioning, Heating, and Electrical Systems A7",
+   "course_id": 11656,
+   "report": "https://delta.curricunet.com/DynamicReports/AllFieldsReportByEntity/11656?entityType=Course&reportId=248",
+   "proposal_type": "Course Revision",
+   "passed_over_as": "no course code read"
+  },
+  {
+   "code": "AUTOMECH 96A",
+   "named_by": [
+    "san_joaquin_delta"
+   ],
+   "title": "Fuel Management and Computer Controls",
+   "course_id": 11657,
+   "report": "https://delta.curricunet.com/DynamicReports/AllFieldsReportByEntity/11657?entityType=Course&reportId=248",
+   "proposal_type": "Course Revision",
+   "passed_over_as": "no course code read"
+  },
+  {
+   "code": "AUTOMECH 96B",
+   "named_by": [
+    "san_joaquin_delta"
+   ],
+   "title": "Ignition Systems and Electronic Engine Controls",
+   "course_id": 11658,
+   "report": "https://delta.curricunet.com/DynamicReports/AllFieldsReportByEntity/11658?entityType=Course&reportId=248",
+   "proposal_type": "Course Revision",
+   "passed_over_as": "no course code read"
+  },
+  {
+   "code": "AUTOMECH 97",
+   "named_by": [
+    "san_joaquin_delta"
+   ],
+   "title": "Automatic Transmissions and Transaxles",
+   "course_id": 11623,
+   "report": "https://delta.curricunet.com/DynamicReports/AllFieldsReportByEntity/11623?entityType=Course&reportId=248",
+   "proposal_type": "Course Revision",
+   "passed_over_as": "no course code read"
+  },
+  {
+   "code": "AUTOMECH 98V",
+   "named_by": [
+    "san_joaquin_delta"
+   ],
+   "title": "Work Experience: Auto Mechanics",
+   "course_id": 10498,
+   "report": "https://delta.curricunet.com/DynamicReports/AllFieldsReportByEntity/10498?entityType=Course&reportId=248",
+   "proposal_type": "Course Revision",
+   "passed_over_as": "no course code read"
+  },
+  {
+   "code": "AUTOMECH 99",
+   "named_by": [
+    "san_joaquin_delta"
+   ],
+   "title": "Advanced Performance and Data Collecting ",
+   "course_id": 10623,
+   "report": "https://delta.curricunet.com/DynamicReports/AllFieldsReportByEntity/10623?entityType=Course&reportId=248",
+   "proposal_type": "Course Revision",
+   "passed_over_as": "no course code read"
+  },
+  {
+   "code": "PETHEORY 40",
+   "named_by": [
+    "san_joaquin_delta"
+   ],
+   "title": "Introduction to Kinesiology",
+   "course_id": 11680,
+   "report": "https://delta.curricunet.com/DynamicReports/AllFieldsReportByEntity/11680?entityType=Course&reportId=248",
+   "proposal_type": "Course Revision",
+   "passed_over_as": "no course code read"
+  },
+  {
+   "code": "PETHEORY 41",
+   "named_by": [
+    "san_joaquin_delta"
+   ],
+   "title": "Sport in Society",
+   "course_id": 11528,
+   "report": "https://delta.curricunet.com/DynamicReports/AllFieldsReportByEntity/11528?entityType=Course&reportId=248",
+   "proposal_type": "Course Revision",
+   "passed_over_as": "no course code read"
+  },
+  {
+   "code": "PETHEORY 42A",
+   "named_by": [
+    "san_joaquin_delta"
+   ],
+   "title": "Beginning Theory of Basketball",
+   "course_id": 11722,
+   "report": "https://delta.curricunet.com/DynamicReports/AllFieldsReportByEntity/11722?entityType=Course&reportId=248",
+   "proposal_type": "Course Revision",
+   "passed_over_as": "no course code read"
+  },
+  {
+   "code": "PETHEORY 42B",
+   "named_by": [
+    "san_joaquin_delta"
+   ],
+   "title": "Advanced Theory of Basketball",
+   "course_id": 11723,
+   "report": "https://delta.curricunet.com/DynamicReports/AllFieldsReportByEntity/11723?entityType=Course&reportId=248",
+   "proposal_type": "Course Revision",
+   "passed_over_as": "no course code read"
+  },
+  {
+   "code": "PETHEORY 42J",
+   "named_by": [
+    "san_joaquin_delta"
+   ],
+   "title": "Theory of Track and Field",
+   "course_id": 11724,
+   "report": "https://delta.curricunet.com/DynamicReports/AllFieldsReportByEntity/11724?entityType=Course&reportId=248",
+   "proposal_type": "Course Revision",
+   "passed_over_as": "no course code read"
+  },
+  {
+   "code": "PETHEORY 42K",
+   "named_by": [
+    "san_joaquin_delta"
+   ],
+   "title": "Theory of Baseball Offense",
+   "course_id": 10652,
+   "report": "https://delta.curricunet.com/DynamicReports/AllFieldsReportByEntity/10652?entityType=Course&reportId=248",
+   "proposal_type": "Course Revision",
+   "passed_over_as": "no course code read"
+  },
+  {
+   "code": "PETHEORY 42L",
+   "named_by": [
+    "san_joaquin_delta"
+   ],
+   "title": "Theory of Baseball Defense",
+   "course_id": 8941,
+   "report": "https://delta.curricunet.com/DynamicReports/AllFieldsReportByEntity/8941?entityType=Course&reportId=248",
+   "proposal_type": "Course Revision",
+   "passed_over_as": "no course code read"
+  },
+  {
+   "code": "PETHEORY 42M",
+   "named_by": [
+    "san_joaquin_delta"
+   ],
+   "title": "Beginning Theory of Offensive Football",
+   "course_id": 10653,
+   "report": "https://delta.curricunet.com/DynamicReports/AllFieldsReportByEntity/10653?entityType=Course&reportId=248",
+   "proposal_type": "Course Revision",
+   "passed_over_as": "no course code read"
+  },
+  {
+   "code": "PETHEORY 42N",
+   "named_by": [
+    "san_joaquin_delta"
+   ],
+   "title": "Advanced Theory of Offensive Football",
+   "course_id": 10654,
+   "report": "https://delta.curricunet.com/DynamicReports/AllFieldsReportByEntity/10654?entityType=Course&reportId=248",
+   "proposal_type": "Course Revision",
+   "passed_over_as": "no course code read"
+  },
+  {
+   "code": "PETHEORY 42O",
+   "named_by": [
+    "san_joaquin_delta"
+   ],
+   "title": "Beginning Theory of Defensive Football",
+   "course_id": 10655,
+   "report": "https://delta.curricunet.com/DynamicReports/AllFieldsReportByEntity/10655?entityType=Course&reportId=248",
+   "proposal_type": "Course Revision",
+   "passed_over_as": "no course code read"
+  },
+  {
+   "code": "PETHEORY 42P",
+   "named_by": [
+    "san_joaquin_delta"
+   ],
+   "title": "Advanced Theory of Defensive Football",
+   "course_id": 10656,
+   "report": "https://delta.curricunet.com/DynamicReports/AllFieldsReportByEntity/10656?entityType=Course&reportId=248",
+   "proposal_type": "Course Revision",
+   "passed_over_as": "no course code read"
+  },
+  {
+   "code": "PETHEORY 42Q",
+   "named_by": [
+    "san_joaquin_delta"
+   ],
+   "title": "Beginning Coaching of Offensive Football",
+   "course_id": 12315,
+   "report": "https://delta.curricunet.com/DynamicReports/AllFieldsReportByEntity/12315?entityType=Course&reportId=248",
+   "proposal_type": "Administrative Revision Only",
+   "passed_over_as": "no course code read"
+  },
+  {
+   "code": "PETHEORY 42R",
+   "named_by": [
+    "san_joaquin_delta"
+   ],
+   "title": "Intermediate Coaching of Offensive Football",
+   "course_id": 12316,
+   "report": "https://delta.curricunet.com/DynamicReports/AllFieldsReportByEntity/12316?entityType=Course&reportId=248",
+   "proposal_type": "Administrative Revision Only",
+   "passed_over_as": "no course code read"
+  },
+  {
+   "code": "PETHEORY 42T",
+   "named_by": [
+    "san_joaquin_delta"
+   ],
+   "title": "Beginning Coaching of Defensive Football",
+   "course_id": 12317,
+   "report": "https://delta.curricunet.com/DynamicReports/AllFieldsReportByEntity/12317?entityType=Course&reportId=248",
+   "proposal_type": "Administrative Revision Only",
+   "passed_over_as": "no course code read"
+  },
+  {
+   "code": "PETHEORY 42U",
+   "named_by": [
+    "san_joaquin_delta"
+   ],
+   "title": "Intermediate Coaching of Defensive Football",
+   "course_id": 12318,
+   "report": "https://delta.curricunet.com/DynamicReports/AllFieldsReportByEntity/12318?entityType=Course&reportId=248",
+   "proposal_type": "Administrative Revision Only",
+   "passed_over_as": "no course code read"
+  },
+  {
+   "code": "PETHEORY 42V",
+   "named_by": [
+    "san_joaquin_delta"
+   ],
+   "title": "Theory and Application of Weight Training",
+   "course_id": 12319,
+   "report": "https://delta.curricunet.com/DynamicReports/AllFieldsReportByEntity/12319?entityType=Course&reportId=248",
+   "proposal_type": "Administrative Revision Only",
+   "passed_over_as": "no course code read"
+  },
+  {
+   "code": "PETHEORY 42W",
+   "named_by": [
+    "san_joaquin_delta"
+   ],
+   "title": "Beginning Theory of Softball",
+   "course_id": 11031,
+   "report": "https://delta.curricunet.com/DynamicReports/AllFieldsReportByEntity/11031?entityType=Course&reportId=248",
+   "proposal_type": "Course Revision",
+   "passed_over_as": "no course code read"
+  },
+  {
+   "code": "PETHEORY 44A",
+   "named_by": [
+    "san_joaquin_delta"
+   ],
+   "title": "Beginning Theory of Soccer",
+   "course_id": 11725,
+   "report": "https://delta.curricunet.com/DynamicReports/AllFieldsReportByEntity/11725?entityType=Course&reportId=248",
+   "proposal_type": "Course Revision",
+   "passed_over_as": "no course code read"
+  },
+  {
+   "code": "PETHEORY 44B",
+   "named_by": [
+    "san_joaquin_delta"
+   ],
+   "title": "Advanced Theory of Soccer",
+   "course_id": 11726,
+   "report": "https://delta.curricunet.com/DynamicReports/AllFieldsReportByEntity/11726?entityType=Course&reportId=248",
+   "proposal_type": "Course Revision",
+   "passed_over_as": "no course code read"
+  },
+  {
+   "code": "PETHEORY 45",
+   "named_by": [
+    "san_joaquin_delta"
+   ],
+   "title": "Women in Sport",
+   "course_id": 11810,
+   "report": "https://delta.curricunet.com/DynamicReports/AllFieldsReportByEntity/11810?entityType=Course&reportId=248",
+   "proposal_type": "Course Revision",
+   "passed_over_as": "no course code read"
+  },
+  {
+   "code": "PETHEORY 48",
+   "named_by": [
+    "san_joaquin_delta"
+   ],
+   "title": "Physiology of Fitness and Sport Performance",
+   "course_id": 8962,
+   "report": "https://delta.curricunet.com/DynamicReports/AllFieldsReportByEntity/8962?entityType=Course&reportId=248",
+   "proposal_type": "Course Revision",
+   "passed_over_as": "no course code read"
+  },
+  {
+   "code": "PETHEORY 49",
+   "named_by": [
+    "san_joaquin_delta"
+   ],
+   "title": "Psychology of Fitness and Sport Performance",
+   "course_id": 11707,
+   "report": "https://delta.curricunet.com/DynamicReports/AllFieldsReportByEntity/11707?entityType=Course&reportId=248",
+   "proposal_type": "Course Revision",
+   "passed_over_as": "no course code read"
+  },
+  {
+   "code": "PETHEORY 50SS",
+   "named_by": [
+    "san_joaquin_delta"
+   ],
+   "title": "Special Studies: Physical Education",
+   "course_id": 11755,
+   "report": "https://delta.curricunet.com/DynamicReports/AllFieldsReportByEntity/11755?entityType=Course&reportId=248",
+   "proposal_type": "Course Revision",
+   "passed_over_as": "no course code read"
+  },
+  {
+   "code": "PETHEORY 51",
+   "named_by": [
+    "san_joaquin_delta"
+   ],
+   "title": "Fitness Assessment ",
+   "course_id": 11756,
+   "report": "https://delta.curricunet.com/DynamicReports/AllFieldsReportByEntity/11756?entityType=Course&reportId=248",
+   "proposal_type": "Course Revision",
+   "passed_over_as": "no course code read"
+  },
+  {
+   "code": "PETHEORY 52",
+   "named_by": [
+    "san_joaquin_delta"
+   ],
+   "title": "Nutrition for Fitness and Sport Performance",
+   "course_id": 11022,
+   "report": "https://delta.curricunet.com/DynamicReports/AllFieldsReportByEntity/11022?entityType=Course&reportId=248",
+   "proposal_type": "Course Revision",
+   "passed_over_as": "no course code read"
+  },
+  {
+   "code": "PETHEORY 53A",
+   "named_by": [
+    "san_joaquin_delta"
+   ],
+   "title": "Beginning Theory of Swimming and Diving ",
+   "course_id": 10903,
+   "report": "https://delta.curricunet.com/DynamicReports/AllFieldsReportByEntity/10903?entityType=Course&reportId=248",
+   "proposal_type": "New Course",
+   "passed_over_as": "no course code read"
+  },
+  {
+   "code": "PETHEORY 54A",
+   "named_by": [
+    "san_joaquin_delta"
+   ],
+   "title": "Beginning Theory and Strategies of Water Polo",
+   "course_id": 10922,
+   "report": "https://delta.curricunet.com/DynamicReports/AllFieldsReportByEntity/10922?entityType=Course&reportId=248",
+   "proposal_type": "New Course",
+   "passed_over_as": "no course code read"
+  },
+  {
+   "code": "PETHEORY 55A",
+   "named_by": [
+    "san_joaquin_delta"
+   ],
+   "title": " Beginning Theory and Strategies of Beach Volleyball ",
+   "course_id": 10916,
+   "report": "https://delta.curricunet.com/DynamicReports/AllFieldsReportByEntity/10916?entityType=Course&reportId=248",
+   "proposal_type": "New Course",
+   "passed_over_as": "no course code read"
+  },
+  {
+   "code": "PETHEORY 56A",
+   "named_by": [
+    "san_joaquin_delta"
+   ],
+   "title": "Beginning Theory and Strategies of Intercollegiate Volleyball ",
+   "course_id": 10901,
+   "report": "https://delta.curricunet.com/DynamicReports/AllFieldsReportByEntity/10901?entityType=Course&reportId=248",
+   "proposal_type": "New Course",
+   "passed_over_as": "no course code read"
+  },
+  {
+   "code": "PETHEORY 69V",
+   "named_by": [
+    "san_joaquin_delta"
+   ],
+   "title": "Internship: PE Theory ",
+   "course_id": 11757,
+   "report": "https://delta.curricunet.com/DynamicReports/AllFieldsReportByEntity/11757?entityType=Course&reportId=248",
+   "proposal_type": "Course Revision",
+   "passed_over_as": "no course code read"
+  },
+  {
+   "code": "PETHEORY 70",
+   "named_by": [
+    "san_joaquin_delta"
+   ],
+   "title": "Study Skills for Student Athletes: First Year",
+   "course_id": 11036,
+   "report": "https://delta.curricunet.com/DynamicReports/AllFieldsReportByEntity/11036?entityType=Course&reportId=248",
+   "proposal_type": "New Course",
+   "passed_over_as": "no course code read"
+  },
+  {
+   "code": "PETHEORY 87A",
+   "named_by": [
+    "san_joaquin_delta"
+   ],
+   "title": "Beginning Theory of Wrestling",
+   "course_id": 11029,
+   "report": "https://delta.curricunet.com/DynamicReports/AllFieldsReportByEntity/11029?entityType=Course&reportId=248",
+   "proposal_type": "New Course",
+   "passed_over_as": "no course code read"
+  }
+ ],
+ "two_part_subjects": [
+  "A ELE",
+  "A IND",
+  "A MEC",
+  "COM ST",
+  "COMM DIS",
+  "CUL ART",
+  "E M",
+  "E TECH",
+  "H ED",
+  "H S",
+  "N R"
+ ]
+}
