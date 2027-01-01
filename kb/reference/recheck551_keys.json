@@ -109,6 +109,10 @@
 ],
 [
 "Allan Hancock College",
+"CS 189"
+],
+[
+"Allan Hancock College",
 "DA 326"
 ],
 [
@@ -181,6 +185,10 @@
 ],
 [
 "Allan Hancock College",
+"HEAL 7104"
+],
+[
+"Allan Hancock College",
 "HIST 189"
 ],
 [
@@ -198,6 +206,10 @@
 [
 "Allan Hancock College",
 "MMAC 189"
+],
+[
+"Allan Hancock College",
+"MT 189"
 ],
 [
 "Allan Hancock College",
@@ -221,6 +233,10 @@
 ],
 [
 "Allan Hancock College",
+"NURS 310"
+],
+[
+"Allan Hancock College",
 "NURS 311"
 ],
 [
@@ -233,11 +249,19 @@
 ],
 [
 "Allan Hancock College",
+"POLS 189"
+],
+[
+"Allan Hancock College",
 "RT 101"
 ],
 [
 "Allan Hancock College",
 "WLDT 370"
+],
+[
+"Allan Hancock College",
+"WLDT 389"
 ],
 [
 "American River College",
@@ -397,6 +421,10 @@
 ],
 [
 "Antelope Valley College",
+"HE 120"
+],
+[
+"Antelope Valley College",
 "NF 150"
 ],
 [
@@ -454,6 +482,10 @@
 [
 "Bakersfield College",
 "MCAG B9"
+],
+[
+"Bakersfield College",
+"MEDS B37"
 ],
 [
 "Bakersfield College",
@@ -525,6 +557,10 @@
 ],
 [
 "Butte College",
+"ALH 104"
+],
+[
+"Butte College",
 "BUS 25"
 ],
 [
@@ -541,6 +577,10 @@
 ],
 [
 "Butte College",
+"NSG 61"
+],
+[
+"Butte College",
 "OLS 324"
 ],
 [
@@ -550,6 +590,10 @@
 [
 "Cabrillo College",
 "BIO 31"
+],
+[
+"Cabrillo College",
+"CABT 31"
 ],
 [
 "Cabrillo College",
@@ -585,7 +629,47 @@
 ],
 [
 "Cabrillo College",
+"MA 70"
+],
+[
+"Cabrillo College",
 "RT 83"
+],
+[
+"CaÃ±ada College",
+"FASH 195"
+],
+[
+"CaÃ±ada College",
+"FASH 226"
+],
+[
+"CaÃ±ada College",
+"INTD 300"
+],
+[
+"CaÃ±ada College",
+"INTD 301"
+],
+[
+"CaÃ±ada College",
+"KINE 105"
+],
+[
+"CaÃ±ada College",
+"MART 418"
+],
+[
+"CaÃ±ada College",
+"MEDA 110"
+],
+[
+"CaÃ±ada College",
+"MEDA 166"
+],
+[
+"CaÃ±ada College",
+"RADT 440"
 ],
 [
 "Cañada College",
@@ -649,6 +733,14 @@
 ],
 [
 "Cerritos College",
+"BCOT 112"
+],
+[
+"Cerritos College",
+"BCOT 113"
+],
+[
+"Cerritos College",
 "BCOT 97"
 ],
 [
@@ -658,6 +750,10 @@
 [
 "Cerritos College",
 "DH 112"
+],
+[
+"Cerritos College",
+"DH 127"
 ],
 [
 "Cerritos College",
@@ -674,6 +770,10 @@
 [
 "Cerritos College",
 "ENGT 259"
+],
+[
+"Cerritos College",
+"HED 101"
 ],
 [
 "Cerritos College",
@@ -773,6 +873,10 @@
 ],
 [
 "Cerritos College",
+"MA 161"
+],
+[
+"Cerritos College",
 "NRSG 200"
 ],
 [
@@ -789,6 +893,10 @@
 ],
 [
 "Cerro Coso Community College",
+"BSOT C129"
+],
+[
+"Cerro Coso Community College",
 "HCRS C138"
 ],
 [
@@ -802,6 +910,18 @@
 [
 "Cerro Coso Community College",
 "IT C292"
+],
+[
+"Chabot College",
+"CAS 54"
+],
+[
+"Chabot College",
+"CAS 88"
+],
+[
+"Chabot College",
+"DHYG 54"
 ],
 [
 "Chabot College",
@@ -877,7 +997,15 @@
 ],
 [
 "Citrus College",
+"OFF 120"
+],
+[
+"Citrus College",
 "OFF 215"
+],
+[
+"Citrus College",
+"OFF 294"
 ],
 [
 "Citrus College",
@@ -933,6 +1061,10 @@
 ],
 [
 "City College of San Francisco",
+"CAHS 100"
+],
+[
+"City College of San Francisco",
 "CAHS 247"
 ],
 [
@@ -985,7 +1117,15 @@
 ],
 [
 "City College of San Francisco",
+"MABS 101"
+],
+[
+"City College of San Francisco",
 "VOCN 24"
+],
+[
+"City College of San Francisco",
+"VOCN 51D"
 ],
 [
 "Clovis Community College",
@@ -1022,6 +1162,10 @@
 [
 "Clovis Community College",
 "IS 50A"
+],
+[
+"Clovis Community College",
+"OT 10"
 ],
 [
 "Coalinga College",
@@ -1097,6 +1241,10 @@
 ],
 [
 "College of the Canyons",
+"HLHSCI 249"
+],
+[
+"College of the Canyons",
 "ID 190"
 ],
 [
@@ -1117,6 +1265,10 @@
 ],
 [
 "College of the Canyons",
+"NC.HLTH 249"
+],
+[
+"College of the Canyons",
 "NURSNG 50"
 ],
 [
@@ -1130,6 +1282,10 @@
 [
 "College of the Desert",
 "ACR 83"
+],
+[
+"College of the Desert",
+"AIS 72"
 ],
 [
 "College of the Desert",
@@ -1225,7 +1381,19 @@
 ],
 [
 "College of the Redwoods",
+"HO 51"
+],
+[
+"College of the Redwoods",
 "IT 60"
+],
+[
+"College of the Redwoods",
+"MA 152"
+],
+[
+"College of the Redwoods",
+"WORK 221"
 ],
 [
 "College of the Sequoias",
@@ -1253,11 +1421,19 @@
 ],
 [
 "College of the Sequoias",
+"ITEC 120"
+],
+[
+"College of the Sequoias",
 "ITEC 174"
 ],
 [
 "College of the Sequoias",
 "ITEC 270"
+],
+[
+"College of the Sequoias",
+"NURS 256"
 ],
 [
 "College of the Sequoias",
@@ -1297,6 +1473,14 @@
 ],
 [
 "College of the Siskiyous",
+"HEA 521"
+],
+[
+"College of the Siskiyous",
+"NURS 1045"
+],
+[
+"College of the Siskiyous",
 "NURS 9062"
 ],
 [
@@ -1320,6 +1504,14 @@
 "NURSE 300"
 ],
 [
+"Columbia College",
+"PSYCH 40"
+],
+[
+"Compton College",
+"MEDT 101"
+],
+[
 "Compton College",
 "NURS 103"
 ],
@@ -1334,6 +1526,18 @@
 [
 "Contra Costa College",
 "AUSER 117"
+],
+[
+"Contra Costa College",
+"COMP 112"
+],
+[
+"Contra Costa College",
+"CULIN 251"
+],
+[
+"Contra Costa College",
+"MEDIC 150"
 ],
 [
 "Contra Costa College",
@@ -1397,6 +1601,10 @@
 ],
 [
 "Crafton Hills College",
+"HIT 101"
+],
+[
+"Crafton Hills College",
 "MULTI 151"
 ],
 [
@@ -1425,6 +1633,18 @@
 ],
 [
 "Cuesta College",
+"HOSP 700"
+],
+[
+"Cuesta College",
+"NRAD 222"
+],
+[
+"Cuesta College",
+"PDS 177"
+],
+[
+"Cuesta College",
 "WELD 280A"
 ],
 [
@@ -1450,6 +1670,14 @@
 [
 "Cypress College",
 "AT 120 C"
+],
+[
+"Cypress College",
+"DH 250 C"
+],
+[
+"Cypress College",
+"DH 423 C"
 ],
 [
 "Cypress College",
@@ -1773,6 +2001,10 @@
 ],
 [
 "Diablo Valley College",
+"PH 128"
+],
+[
+"Diablo Valley College",
 "STMFT 126"
 ],
 [
@@ -1789,6 +2021,10 @@
 ],
 [
 "East Los Angeles College",
+"CAOT 84"
+],
+[
+"East Los Angeles College",
 "ENG TEK 111"
 ],
 [
@@ -1798,6 +2034,10 @@
 [
 "East Los Angeles College",
 "HTHTEK 110"
+],
+[
+"East Los Angeles College",
+"HTHTEK 133"
 ],
 [
 "East Los Angeles College",
@@ -1837,6 +2077,10 @@
 ],
 [
 "El Camino College",
+"MEDT 1"
+],
+[
+"El Camino College",
 "NURS 127"
 ],
 [
@@ -1862,6 +2106,14 @@
 [
 "Evergreen Valley College",
 "AUTO 170"
+],
+[
+"Evergreen Valley College",
+"BIS 102"
+],
+[
+"Evergreen Valley College",
+"BIS 17"
 ],
 [
 "Evergreen Valley College",
@@ -1896,6 +2148,10 @@
 "NURS 102"
 ],
 [
+"Feather River College",
+"NURS 118"
+],
+[
 "Folsom Lake College",
 "CISD 307"
 ],
@@ -1910,6 +2166,14 @@
 [
 "Folsom Lake College",
 "NURSE 100"
+],
+[
+"Foothill College",
+"AHS 52"
+],
+[
+"Foothill College",
+"ALCB 414Y"
 ],
 [
 "Foothill College",
@@ -1989,11 +2253,19 @@
 ],
 [
 "Foothill College",
+"PSYC 40"
+],
+[
+"Foothill College",
 "R T 062A"
 ],
 [
 "Foothill College",
 "RSPT 070C"
+],
+[
+"Fresno City College",
+"AHLTH 12"
 ],
 [
 "Fresno City College",
@@ -2026,6 +2298,14 @@
 [
 "Fresno City College",
 "CIT 99"
+],
+[
+"Fresno City College",
+"DH 6B"
+],
+[
+"Fresno City College",
+"DH 716"
 ],
 [
 "Fresno City College",
@@ -2112,6 +2392,10 @@
 "MACH 142 F"
 ],
 [
+"Fullerton College",
+"PE 243 F"
+],
+[
 "Gavilan College",
 "CMUN 6"
 ],
@@ -2146,6 +2430,10 @@
 [
 "Glendale Community College",
 "HIT 193"
+],
+[
+"Glendale Community College",
+"HRM 115"
 ],
 [
 "Glendale Community College",
@@ -2241,7 +2529,23 @@
 ],
 [
 "Glendale Community College",
+"OBT 90"
+],
+[
+"Glendale Community College",
+"OSC 05150CA"
+],
+[
+"Glendale Community College",
+"ST DV165"
+],
+[
+"Glendale Community College",
 "STV 138"
+],
+[
+"Glendale Community College",
+"STV 90"
 ],
 [
 "Golden West College",
@@ -2269,6 +2573,10 @@
 ],
 [
 "Grossmont College",
+"BOT 161"
+],
+[
+"Grossmont College",
 "CA 166"
 ],
 [
@@ -2281,7 +2589,51 @@
 ],
 [
 "Grossmont College",
+"FS 120"
+],
+[
+"Grossmont College",
 "MCOM 119C"
+],
+[
+"Hartnell College",
+"BUS 150.15"
+],
+[
+"Hartnell College",
+"CID 86"
+],
+[
+"Hartnell College",
+"CMA 64"
+],
+[
+"Hartnell College",
+"HES 80"
+],
+[
+"Hartnell College",
+"MFGT 70"
+],
+[
+"Hartnell College",
+"NRN 49"
+],
+[
+"Hartnell College",
+"NVN 130A"
+],
+[
+"Hartnell College",
+"RCP 51"
+],
+[
+"Imperial Valley College",
+"ACCT 99"
+],
+[
+"Imperial Valley College",
+"AHP 100"
 ],
 [
 "Imperial Valley College",
@@ -2321,6 +2673,10 @@
 ],
 [
 "Irvine Valley College",
+"COUN 4"
+],
+[
+"Irvine Valley College",
 "DMA 91"
 ],
 [
@@ -2346,6 +2702,10 @@
 [
 "Lake Tahoe Community College",
 "MOA 236B"
+],
+[
+"Lake Tahoe Community College",
+"MOA 241"
 ],
 [
 "Laney College",
@@ -2401,6 +2761,10 @@
 ],
 [
 "Lassen College",
+"HO 3"
+],
+[
+"Lassen College",
 "HO 71"
 ],
 [
@@ -2416,12 +2780,20 @@
 "IT 72"
 ],
 [
+"Lassen College",
+"NURS 1"
+],
+[
 "Lemoore College",
 "ASF 3"
 ],
 [
 "Lemoore College",
 "BUS 7"
+],
+[
+"Lemoore College",
+"ELET 3"
 ],
 [
 "Lemoore College",
@@ -2449,6 +2821,14 @@
 ],
 [
 "Long Beach City College",
+"ADN 225"
+],
+[
+"Long Beach City College",
+"AH 60"
+],
+[
+"Long Beach City College",
 "ARCHT 37"
 ],
 [
@@ -2469,6 +2849,10 @@
 ],
 [
 "Long Beach City College",
+"CULAR 610"
+],
+[
+"Long Beach City College",
 "ELECT 435B"
 ],
 [
@@ -2480,12 +2864,24 @@
 "VN 216"
 ],
 [
+"Long Beach City College",
+"VN 225"
+],
+[
 "Los Angeles City College",
 "ANIMATN 118"
 ],
 [
 "Los Angeles City College",
+"CAOT 84"
+],
+[
+"Los Angeles City College",
 "NRS HCA 399A"
+],
+[
+"Los Angeles City College",
+"VOC ED 228CE"
 ],
 [
 "Los Angeles Harbor College",
@@ -2497,11 +2893,31 @@
 ],
 [
 "Los Angeles Harbor College",
+"BIOLOGY 33"
+],
+[
+"Los Angeles Harbor College",
+"CLN ART 136"
+],
+[
+"Los Angeles Harbor College",
 "NRS HCA 399A"
 ],
 [
 "Los Angeles Harbor College",
+"NURSING 364"
+],
+[
+"Los Angeles Harbor College",
 "VOC ED 106CE"
+],
+[
+"Los Angeles Mission College",
+"BIOLOGY 33"
+],
+[
+"Los Angeles Mission College",
+"BIOLOGY 408"
 ],
 [
 "Los Angeles Mission College",
@@ -2536,6 +2952,14 @@
 "MULTIMD 110"
 ],
 [
+"Los Angeles Pierce College",
+"PSYCH 60"
+],
+[
+"Los Angeles Southwest College",
+"BIOLOGY 33"
+],
+[
 "Los Angeles Southwest College",
 "CS 160"
 ],
@@ -2546,6 +2970,66 @@
 [
 "Los Angeles Southwest College",
 "NURSING 399A"
+],
+[
+"Los Angeles Southwest College",
+"NURSING 523"
+],
+[
+"Los Angeles Trade Technical College",
+"BLDGCTQ 14"
+],
+[
+"Los Angeles Trade Technical College",
+"DIESLTK 122C"
+],
+[
+"Los Angeles Trade Technical College",
+"ECONMT 110"
+],
+[
+"Los Angeles Trade Technical College",
+"ECONMT 129"
+],
+[
+"Los Angeles Trade Technical College",
+"ECONMT 169"
+],
+[
+"Los Angeles Trade Technical College",
+"ECONMT 193"
+],
+[
+"Los Angeles Trade Technical College",
+"ETNTLGY 151"
+],
+[
+"Los Angeles Trade Technical College",
+"ETNTLGY 154"
+],
+[
+"Los Angeles Trade Technical College",
+"FASHDSN 16"
+],
+[
+"Los Angeles Trade Technical College",
+"FASHMER 15"
+],
+[
+"Los Angeles Trade Technical College",
+"PLUMBNG 142"
+],
+[
+"Los Angeles Trade Technical College",
+"RESTMGT 100"
+],
+[
+"Los Angeles Trade Technical College",
+"SUPV 3"
+],
+[
+"Los Angeles Trade Technical College",
+"VOC ED 478CE"
 ],
 [
 "Los Angeles Trade-Technical College",
@@ -2605,7 +3089,19 @@
 ],
 [
 "Los Angeles Valley College",
+"BIOLOGY 33"
+],
+[
+"Los Angeles Valley College",
+"BIOLOGY 408"
+],
+[
+"Los Angeles Valley College",
 "BRDCSTG 24"
+],
+[
+"Los Angeles Valley College",
+"CAOT 84"
 ],
 [
 "Los Angeles Valley College",
@@ -2621,7 +3117,19 @@
 ],
 [
 "Los Angeles Valley College",
+"PSYCH 60"
+],
+[
+"Los Angeles Valley College",
 "VOC ED 342CE"
+],
+[
+"Los Medanos College",
+"BUS 035A"
+],
+[
+"Los Medanos College",
+"BUS 035B"
 ],
 [
 "Los Medanos College",
@@ -2689,6 +3197,10 @@
 ],
 [
 "Madera College",
+"LVN 140"
+],
+[
+"Madera College",
 "LVN 200"
 ],
 [
@@ -2705,6 +3217,10 @@
 ],
 [
 "Mendocino College",
+"HLH 104"
+],
+[
+"Mendocino College",
 "SCT 194"
 ],
 [
@@ -2718,6 +3234,10 @@
 [
 "Merced College",
 "ALLH 63"
+],
+[
+"Merced College",
+"ALLH 67"
 ],
 [
 "Merced College",
@@ -2817,6 +3337,10 @@
 ],
 [
 "Merritt College",
+"HLTOC 101"
+],
+[
+"Merritt College",
 "RADSC 009A"
 ],
 [
@@ -2830,6 +3354,10 @@
 [
 "MiraCosta College",
 "ACCT 101"
+],
+[
+"MiraCosta College",
+"HEAL 222"
 ],
 [
 "MiraCosta College",
@@ -2858,6 +3386,10 @@
 [
 "Mission College",
 "CIS 53"
+],
+[
+"Mission College",
+"HOC 1"
 ],
 [
 "Mission College",
@@ -2897,6 +3429,10 @@
 ],
 [
 "Modesto Junior College",
+"MDAST 321"
+],
+[
+"Modesto Junior College",
 "VETT 201"
 ],
 [
@@ -2914,6 +3450,10 @@
 [
 "Monterey Peninsula College",
 "LETP 108"
+],
+[
+"Monterey Peninsula College",
+"MEDA 105"
 ],
 [
 "Monterey Peninsula College",
@@ -3085,6 +3625,10 @@
 ],
 [
 "Moorpark College",
+"HS M15"
+],
+[
+"Moorpark College",
 "NS M15"
 ],
 [
@@ -3094,6 +3638,10 @@
 [
 "Moorpark College",
 "NS M20"
+],
+[
+"Moreno Valley College",
+"CAT 90"
 ],
 [
 "Moreno Valley College",
@@ -3121,6 +3669,10 @@
 ],
 [
 "Moreno Valley College",
+"MDA 10"
+],
+[
+"Moreno Valley College",
 "MDA 62"
 ],
 [
@@ -3130,6 +3682,14 @@
 [
 "Mt. San Antonio College",
 "ASCI 51"
+],
+[
+"Mt. San Antonio College",
+"CISB 21"
+],
+[
+"Mt. San Antonio College",
+"CISB 31"
 ],
 [
 "Mt. San Antonio College",
@@ -3157,11 +3717,35 @@
 ],
 [
 "Mt. San Antonio College",
+"HRM 51"
+],
+[
+"Mt. San Antonio College",
+"HRM 56"
+],
+[
+"Mt. San Antonio College",
+"MEDI 90"
+],
+[
+"Mt. San Antonio College",
+"NURS 102"
+],
+[
+"Mt. San Antonio College",
 "R-TV 17"
 ],
 [
 "Mt. San Antonio College",
 "R-TV 24"
+],
+[
+"Mt. San Antonio College",
+"VOC CSB21"
+],
+[
+"Mt. San Antonio College",
+"VOC CSB31"
 ],
 [
 "Mt. San Antonio College",
@@ -3188,6 +3772,14 @@
 "VOC HHA"
 ],
 [
+"Mt. San Antonio College",
+"VOC HTH12"
+],
+[
+"Mt. San Jacinto College",
+"AH 105"
+],
+[
 "Mt. San Jacinto College",
 "CSIS 502"
 ],
@@ -3209,7 +3801,23 @@
 ],
 [
 "Napa Valley College",
+"COMS 165"
+],
+[
+"Napa Valley College",
+"HEOC 101"
+],
+[
+"Napa Valley College",
+"HEOC 171"
+],
+[
+"Napa Valley College",
 "VWT 241"
+],
+[
+"Norco College",
+"CAT 90"
 ],
 [
 "Norco College",
@@ -3249,6 +3857,10 @@
 ],
 [
 "Norco College",
+"KIN 38"
+],
+[
+"Norco College",
 "MAG 53"
 ],
 [
@@ -3282,6 +3894,18 @@
 [
 "North Orange Continuing Education",
 "DIG 114"
+],
+[
+"North Orange Continuing Education",
+"MEDO 105"
+],
+[
+"North Orange Continuing Education",
+"MEOC 104"
+],
+[
+"Ohlone College",
+"AH 110"
 ],
 [
 "Ohlone College",
@@ -3318,6 +3942,10 @@
 [
 "Ohlone College",
 "ETEC 110"
+],
+[
+"Ohlone College",
+"HLTH 125"
 ],
 [
 "Ohlone College",
@@ -3358,6 +3986,10 @@
 [
 "Ohlone College",
 "RT 340"
+],
+[
+"Orange Coast College",
+"ALH A111"
 ],
 [
 "Orange Coast College",
@@ -3418,6 +4050,10 @@
 [
 "Orange Coast College",
 "ID A245"
+],
+[
+"Orange Coast College",
+"KIN A102"
 ],
 [
 "Orange Coast College",
@@ -3513,6 +4149,10 @@
 ],
 [
 "Oxnard College",
+"BIS R123"
+],
+[
+"Oxnard College",
 "BUS R100"
 ],
 [
@@ -3521,7 +4161,15 @@
 ],
 [
 "Oxnard College",
+"DH R322"
+],
+[
+"Oxnard College",
 "FTVE R115"
+],
+[
+"Oxnard College",
+"HED R120"
 ],
 [
 "Palo Verde College",
@@ -3717,6 +4365,10 @@
 ],
 [
 "Pasadena City College",
+"DH 108"
+],
+[
+"Pasadena City College",
 "ELTN 131"
 ],
 [
@@ -3726,6 +4378,14 @@
 [
 "Pasadena City College",
 "ELTY 248D"
+],
+[
+"Pasadena City College",
+"HLSC 115"
+],
+[
+"Pasadena City College",
+"MA 115"
 ],
 [
 "Pasadena City College",
@@ -3816,6 +4476,18 @@
 "MFGT 93"
 ],
 [
+"Reedley College",
+"OT 10"
+],
+[
+"Reedley College",
+"OT 310"
+],
+[
+"Rio Hondo College",
+"ADN 154"
+],
+[
 "Rio Hondo College",
 "AET 181"
 ],
@@ -3842,6 +4514,14 @@
 [
 "Rio Hondo College",
 "CARP 040L"
+],
+[
+"Rio Hondo College",
+"CIT 103"
+],
+[
+"Rio Hondo College",
+"CIT 117"
 ],
 [
 "Rio Hondo College",
@@ -3949,6 +4629,10 @@
 ],
 [
 "Riverside City College",
+"CAT 90"
+],
+[
+"Riverside City College",
 "CIS 68A"
 ],
 [
@@ -3973,11 +4657,19 @@
 ],
 [
 "Riverside City College",
+"KIN 38"
+],
+[
+"Riverside City College",
 "MAG 53"
 ],
 [
 "Riverside City College",
 "NVN 55B"
+],
+[
+"Sacramento City College",
+"DHYG 139"
 ],
 [
 "Sacramento City College",
@@ -4109,7 +4801,15 @@
 ],
 [
 "Saddleback College",
+"HSC 104"
+],
+[
+"Saddleback College",
 "HSC 228"
+],
+[
+"Saddleback College",
+"HSC 404NC"
 ],
 [
 "Saddleback College",
@@ -4130,6 +4830,10 @@
 [
 "San Bernardino Valley College",
 "BUSAD 151"
+],
+[
+"San Bernardino Valley College",
+"CIT 144"
 ],
 [
 "San Bernardino Valley College",
@@ -4228,6 +4932,10 @@
 "HLTH 606"
 ],
 [
+"San Diego College of Continuing Education",
+"HLTH 612"
+],
+[
 "San Diego Mesa College",
 "BUSE 129"
 ],
@@ -4250,6 +4958,10 @@
 [
 "San Diego Mesa College",
 "HEIT 155"
+],
+[
+"San Diego Mesa College",
+"MEDA 110"
 ],
 [
 "San Diego Mesa College",
@@ -4433,6 +5145,10 @@
 ],
 [
 "San Joaquin Delta College",
+"FCS 19"
+],
+[
+"San Joaquin Delta College",
 "H S 170"
 ],
 [
@@ -4477,11 +5193,31 @@
 ],
 [
 "San Jose City College",
+"Computer Applications (CA) 080D"
+],
+[
+"San Jose City College",
+"Computer Applications (CA) 580"
+],
+[
+"San Jose City College",
+"Computer Information Systems (CIS) 120"
+],
+[
+"San Jose City College",
+"Construction (CNSTR) 105"
+],
+[
+"San Jose City College",
 "FMT 100"
 ],
 [
 "San Jose City College",
 "FMT 104"
+],
+[
+"San Jose City College",
+"Health Sciences (HSCI) 8"
 ],
 [
 "San Jose City College",
@@ -4510,6 +5246,34 @@
 [
 "San Jose City College",
 "IRONWORKER APPRENTICESHIP (IRON) 195"
+],
+[
+"San Jose City College",
+"Ironworker Apprenticeship (IRON) 110"
+],
+[
+"San Jose City College",
+"Ironworker Apprenticeship (IRON) 120"
+],
+[
+"San Jose City College",
+"Ironworker Apprenticeship (IRON) 140"
+],
+[
+"San Jose City College",
+"Ironworker Apprenticeship (IRON) 160"
+],
+[
+"San Jose City College",
+"Ironworker Apprenticeship (IRON) 170"
+],
+[
+"San Jose City College",
+"Ironworker Apprenticeship (IRON) 171"
+],
+[
+"San Jose City College",
+"Ironworker Apprenticeship (IRON) 195"
 ],
 [
 "Santa Ana College",
@@ -4621,6 +5385,10 @@
 ],
 [
 "Santa Ana College",
+"CMPR 163"
+],
+[
+"Santa Ana College",
 "DETT 171"
 ],
 [
@@ -4661,6 +5429,10 @@
 ],
 [
 "Santa Ana College",
+"KNHE 108"
+],
+[
+"Santa Ana College",
 "MA 55"
 ],
 [
@@ -4685,6 +5457,10 @@
 ],
 [
 "Santa Barbara City College",
+"AH 120"
+],
+[
+"Santa Barbara City College",
 "CA 134"
 ],
 [
@@ -4698,6 +5474,14 @@
 [
 "Santa Barbara City College",
 "CNA 102"
+],
+[
+"Santa Barbara City College",
+"COMP 107"
+],
+[
+"Santa Barbara City College",
+"COMP 109"
 ],
 [
 "Santa Barbara City College",
@@ -4841,11 +5625,27 @@
 ],
 [
 "Santa Monica College",
+"CIS 30"
+],
+[
+"Santa Monica College",
+"CIS 36J"
+],
+[
+"Santa Monica College",
+"CIS 37"
+],
+[
+"Santa Monica College",
 "CIS 67"
 ],
 [
 "Santa Monica College",
 "ET 85C"
+],
+[
+"Santa Monica College",
+"HEALTH 61"
 ],
 [
 "Santa Monica College",
@@ -4914,6 +5714,10 @@
 [
 "Santa Rosa Junior College",
 "FASH 52.2"
+],
+[
+"Santa Rosa Junior College",
+"HLC 160"
 ],
 [
 "Santa Rosa Junior College",
@@ -5025,6 +5829,18 @@
 ],
 [
 "Santiago Canyon College",
+"CIS 103"
+],
+[
+"Santiago Canyon College",
+"CIS 106"
+],
+[
+"Santiago Canyon College",
+"CMPR 120"
+],
+[
+"Santiago Canyon College",
 "ELCT 102"
 ],
 [
@@ -5121,6 +5937,10 @@
 ],
 [
 "Santiago Canyon College",
+"KIN 106"
+],
+[
+"Santiago Canyon College",
 "NUTR 120"
 ],
 [
@@ -5141,11 +5961,27 @@
 ],
 [
 "Shasta College",
+"DNTL 31"
+],
+[
+"Shasta College",
+"ECE 1"
+],
+[
+"Shasta College",
+"HEOC 11"
+],
+[
+"Shasta College",
 "HEOC 130"
 ],
 [
 "Shasta College",
 "HEOC 131"
+],
+[
+"Shasta College",
+"HEOC 311"
 ],
 [
 "Shasta College",
@@ -5189,6 +6025,10 @@
 ],
 [
 "Sierra College",
+"HSCI 3"
+],
+[
+"Sierra College",
 "IT 65"
 ],
 [
@@ -5209,7 +6049,15 @@
 ],
 [
 "Skyline College",
+"HSCI 484"
+],
+[
+"Skyline College",
 "HTM. 125"
+],
+[
+"Skyline College",
+"MEDA 484"
 ],
 [
 "Solano Community College",
@@ -5218,6 +6066,14 @@
 [
 "Solano Community College",
 "ADVM 164"
+],
+[
+"Solano Community College",
+"CIS 66"
+],
+[
+"Solano Community College",
+"CIS 73"
 ],
 [
 "Solano Community College",
@@ -5245,7 +6101,15 @@
 ],
 [
 "Solano Community College",
+"NURS 111"
+],
+[
+"Solano Community College",
 "NURS 504"
+],
+[
+"Solano Community College",
+"NURS 511"
 ],
 [
 "Solano Community College",
@@ -5305,7 +6169,15 @@
 ],
 [
 "Southwestern College",
+"MEDOP 230"
+],
+[
+"Southwestern College",
 "NC 351"
+],
+[
+"Southwestern College",
+"ST 101"
 ],
 [
 "Southwestern College",
@@ -5317,11 +6189,23 @@
 ],
 [
 "Taft College",
+"DNTL 2131"
+],
+[
+"Taft College",
 "ENER 1540"
 ],
 [
 "Taft College",
+"HLED 1541"
+],
+[
+"Taft College",
 "MEDA 608"
+],
+[
+"Taft College",
+"MGMT 1555"
 ],
 [
 "Taft College",
@@ -5338,6 +6222,14 @@
 [
 "Ventura College",
 "ART V20C"
+],
+[
+"Ventura College",
+"BUS V61"
+],
+[
+"Ventura College",
+"BUS V62"
 ],
 [
 "Ventura College",
@@ -5373,7 +6265,15 @@
 ],
 [
 "Victor Valley College",
+"ALDH 139"
+],
+[
+"Victor Valley College",
 "ALDH 61"
+],
+[
+"Victor Valley College",
+"ALDH 80"
 ],
 [
 "Victor Valley College",
@@ -5465,11 +6365,23 @@
 ],
 [
 "West Los Angeles College",
+"ALD HTH 33"
+],
+[
+"West Los Angeles College",
+"BIOLOGY 408"
+],
+[
+"West Los Angeles College",
 "HISTORY 40"
 ],
 [
 "West Los Angeles College",
 "NRS HCA 399A"
+],
+[
+"West Los Angeles College",
+"VOC ED 476CE"
 ],
 [
 "West Los Angeles College",
@@ -5492,6 +6404,14 @@
 "HTCH 63"
 ],
 [
+"West Valley College",
+"NCCC 33"
+],
+[
+"West Valley College",
+"NCWP 210"
+],
+[
 "Woodland Community College",
 "BCA 20"
 ],
@@ -5506,6 +6426,18 @@
 [
 "Yuba College",
 "GNBUS 51"
+],
+[
+"Yuba College",
+"NURS 26"
+],
+[
+"Yuba College",
+"NURS 51"
+],
+[
+"Yuba College",
+"PSYCT 51"
 ],
 [
 "Yuba College",
