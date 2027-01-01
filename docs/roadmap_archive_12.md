@@ -835,3 +835,7 @@ Four lines of the lane, as they stood on December 30, 2026:
 ## Moved from INDEX.md, *Update history* (S881, sixteenth checkpoint)
 
 - **2026-12-30 UTC (Sky 881, a first checkpoint, full, that saves):** CPL Pathways as one pathway for every view, with a page for each credential and its evidence; 165 programs that show the state's course list where the catalog record held none; the Adult Ed page that follows MAP each night; each unique learning outcome once, on its way. The handoff is [`session_882_handoff.md`](session_882_handoff.md).
+
+## Moved from INDEX.md, *Update history* (S881, seventeenth checkpoint)
+
+- **2026-12-31 UTC (Sky 881, a fourth checkpoint, full, that saves):** a program with no catalog record shows the state's course list; the statewide outline's objectives on 898 common courses at 72 colleges; outcomes for 128 programs at 28 colleges; 43 more catalog records; 125 records read from another program's page, one verdict each. The handoff is [`session_882_handoff.md`](session_882_handoff.md).

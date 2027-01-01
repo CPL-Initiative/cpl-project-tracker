@@ -449,6 +449,22 @@ for host in [h + ".curriqunet.com" for h in ("sac", "rccd", "riohondo", "frc", "
     check("%s: the read stops at a 403, a robots rule or a sign-in page, and goes on past an outline or a timeout" % host,
           all(met.pop(k) for k in ("403", "robots", "sign-in", "sign-in beside a list", "sign-in at the address asked"))
           and not any(met.values()), met)
+# One report has two address forms there. Rio Hondo answered GetReport/6758 at AllFieldsReportByEntity/6758, and read 53169692961
+# took that outline for a no and stopped after one course of 52.
+RH = "https://riohondo.curriqunet.com/"
+AT = "DynamicReports/AllFieldsReportByEntity/%s?entityType=Course&reportId=%s"
+
+
+def sent_to(landed, **kw):
+    return R.refused({"report": RH + "Report/Course/GetReport/6758?reportId=358", "status": 200, "access": "public", "final_url": landed, **kw})
+
+
+met = {"itself": sent_to(RH + AT % (6758, 358)), "another course": sent_to(RH + AT % (6759, 358)), "another report": sent_to(RH + AT % (6758, 359)),
+       "another host": sent_to("https://frc.curriqunet.com/" + AT % (6758, 358)), "no report": sent_to(RH + "DynamicReports/AllFieldsReportByEntity/6758"),
+       "the front page": sent_to(RH + "?ReturnUrl=%2fReport%2fCourse%2fReportNotFound%2f6758"),
+       "a sign-in there": sent_to(RH + AT % (6758, 358), access="sign_in"), "a 403 there": sent_to(RH + AT % (6758, 358), status=403)}
+check("the report asked for, answered at the host's other address form, is an answer; any other page is a no",
+      not met.pop("itself") and len(met) == 7 and all(met.values()), met)
 # The three catalog hosts of the second round answer 404 for a course page that is not there: that stops nothing, a 403 does.
 for url in ("https://catalog.cccd.edu/coastline/outlines/2025-2026/art-c152/", "https://lbcc-public.courseleaf.com/courseadmin/1/",
             "https://api-prod.elumenapp.com/catalog/sites/publish/content/1,course,1?tenant=missioncollege"):

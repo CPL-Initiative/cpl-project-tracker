@@ -1,0 +1,692 @@
+{
+ "_about": "Cuesta College: 61 courses on Active programs with neither list on file, whose current outline is a distance education proposal, each at the address the college's own list gives it (S881).",
+ "url": "https://cuesta.curriqunet.com/",
+ "client": null,
+ "report_title": "outline",
+ "report_ids": null,
+ "status_keep": "Active",
+ "decimal_codes": true,
+ "rows_seen": {
+  "client_labels": {
+   "Cuesta College": 1041
+  }
+ },
+ "host": "cuesta",
+ "source": [
+  "kb/course_outline_index/index_53158534320.json"
+ ],
+ "index": {},
+ "courses": [
+  {
+   "code": "AGB 202",
+   "named_by": [
+    "cuesta"
+   ],
+   "title": "INTRODUCTION TO AGRICULTURAL BUSINESS",
+   "course_id": 7271,
+   "report": "https://cuesta.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7271?entityType=Course&reportId=441",
+   "proposal_type": "Distance Education Only  Course Proposal",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "AGB 204",
+   "named_by": [
+    "cuesta"
+   ],
+   "title": "AGRICULTURAL SALES AND COMMUNICATION",
+   "course_id": 7282,
+   "report": "https://cuesta.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7282?entityType=Course&reportId=441",
+   "proposal_type": "Distance Education Only  Course Proposal",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "AGB 210",
+   "named_by": [
+    "cuesta"
+   ],
+   "title": "INTRODUCTION TO AGRICULTURAL COMPUTER APPLICATIONS",
+   "course_id": 7275,
+   "report": "https://cuesta.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7275?entityType=Course&reportId=441",
+   "proposal_type": "Distance Education Only  Course Proposal",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "AGPS 241",
+   "named_by": [
+    "cuesta"
+   ],
+   "title": "INTRODUCTION TO SOIL SCIENCE",
+   "course_id": 7921,
+   "report": "https://cuesta.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7921?entityType=Course&reportId=441",
+   "proposal_type": "Distance Education Only  Course Proposal",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "AGPS 242",
+   "named_by": [
+    "cuesta"
+   ],
+   "title": "INTRODUCTION TO PLANT SCIENCE",
+   "course_id": 7922,
+   "report": "https://cuesta.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7922?entityType=Course&reportId=441",
+   "proposal_type": "Distance Education Only  Course Proposal",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "AGPS 243",
+   "named_by": [
+    "cuesta"
+   ],
+   "title": "PLANT PROPAGATION AND PRODUCTION",
+   "course_id": 7923,
+   "report": "https://cuesta.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7923?entityType=Course&reportId=441",
+   "proposal_type": "Distance Education Only  Course Proposal",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "ANTH 203",
+   "named_by": [
+    "cuesta"
+   ],
+   "title": "CULTURAL ANTHROPOLOGY",
+   "course_id": 7283,
+   "report": "https://cuesta.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7283?entityType=Course&reportId=441",
+   "proposal_type": "Distance Education Only  Course Proposal",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "ANTH 225",
+   "named_by": [
+    "cuesta"
+   ],
+   "title": "CONTEMPORARY CULTURES OF THE WORLD",
+   "course_id": 7284,
+   "report": "https://cuesta.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7284?entityType=Course&reportId=441",
+   "proposal_type": "Distance Education Only  Course Proposal",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "ASL 201",
+   "named_by": [
+    "cuesta"
+   ],
+   "title": "AMERICAN SIGN LANGUAGE I",
+   "course_id": 7958,
+   "report": "https://cuesta.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7958?entityType=Course&reportId=441",
+   "proposal_type": "Distance Education Only  Course Proposal",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "BUS 218",
+   "named_by": [
+    "cuesta"
+   ],
+   "title": "BUSINESS LAW",
+   "course_id": 7382,
+   "report": "https://cuesta.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7382?entityType=Course&reportId=441",
+   "proposal_type": "Distance Education Only  Course Proposal",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "BUS 245",
+   "named_by": [
+    "cuesta"
+   ],
+   "title": "INTRODUCTION TO BUSINESS",
+   "course_id": 7312,
+   "report": "https://cuesta.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7312?entityType=Course&reportId=441",
+   "proposal_type": "Distance Education Only  Course Proposal",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "BUS 248",
+   "named_by": [
+    "cuesta"
+   ],
+   "title": "SMALL BUSINESS MANAGEMENT",
+   "course_id": 7311,
+   "report": "https://cuesta.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7311?entityType=Course&reportId=441",
+   "proposal_type": "Distance Education Only  Course Proposal",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "CIS 154",
+   "named_by": [
+    "cuesta"
+   ],
+   "title": "ESSENTIALS OF MS OUTLOOK",
+   "course_id": 7340,
+   "report": "https://cuesta.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7340?entityType=Course&reportId=441",
+   "proposal_type": "Distance Education Only  Course Proposal",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "CIS 173",
+   "named_by": [
+    "cuesta"
+   ],
+   "title": "ADOBE ACROBAT",
+   "course_id": 7339,
+   "report": "https://cuesta.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7339?entityType=Course&reportId=441",
+   "proposal_type": "Distance Education Only  Course Proposal",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "CIS 210",
+   "named_by": [
+    "cuesta"
+   ],
+   "title": "INTRODUCTION TO COMPUTER APPLICATIONS",
+   "course_id": 7055,
+   "report": "https://cuesta.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7055?entityType=Course&reportId=441",
+   "proposal_type": "Distance Education Only  Course Proposal",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "CNET 221",
+   "named_by": [
+    "cuesta"
+   ],
+   "title": "COMPUTER WORKSTATION ADMINISTRATION",
+   "course_id": 7760,
+   "report": "https://cuesta.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7760?entityType=Course&reportId=441",
+   "proposal_type": "Distance Education Only  Course Proposal",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "CNET 254",
+   "named_by": [
+    "cuesta"
+   ],
+   "title": "SERVER MAINTENANCE AND ADMINISTRATION",
+   "course_id": 7761,
+   "report": "https://cuesta.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7761?entityType=Course&reportId=441",
+   "proposal_type": "Distance Education Only  Course Proposal",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "CNET 260",
+   "named_by": [
+    "cuesta"
+   ],
+   "title": "NETWORKING FUNDAMENTALS",
+   "course_id": 7302,
+   "report": "https://cuesta.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7302?entityType=Course&reportId=441",
+   "proposal_type": "Distance Education Only  Course Proposal",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "CNET 261",
+   "named_by": [
+    "cuesta"
+   ],
+   "title": "ROUTER THEORY AND TECHNOLOGY",
+   "course_id": 7304,
+   "report": "https://cuesta.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7304?entityType=Course&reportId=441",
+   "proposal_type": "Distance Education Only  Course Proposal",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "CTCH 180A",
+   "named_by": [
+    "cuesta"
+   ],
+   "title": "BUILDING CODE I, ARCHITECTURAL DESIGN PROVISIONS",
+   "course_id": 7636,
+   "report": "https://cuesta.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7636?entityType=Course&reportId=441",
+   "proposal_type": "Distance Education Only  Course Proposal",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "CTCH 250",
+   "named_by": [
+    "cuesta"
+   ],
+   "title": "MATERIALS OF CONSTRUCTION",
+   "course_id": 7633,
+   "report": "https://cuesta.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7633?entityType=Course&reportId=441",
+   "proposal_type": "Distance Education Only  Course Proposal",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "CUL 261",
+   "named_by": [
+    "cuesta"
+   ],
+   "title": "FOOD PRODUCTION - BAKING AND PASTRY",
+   "course_id": 9452,
+   "report": "https://cuesta.curriqunet.com/DynamicReports/AllFieldsReportByEntity/9452?entityType=Course&reportId=441",
+   "proposal_type": "Distance Education Only  Course Proposal",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "DRA 207",
+   "named_by": [
+    "cuesta"
+   ],
+   "title": "INTRODUCTION TO THEATRE",
+   "course_id": 7351,
+   "report": "https://cuesta.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7351?entityType=Course&reportId=441",
+   "proposal_type": "Distance Education Only  Course Proposal",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "ETHN 230",
+   "named_by": [
+    "cuesta"
+   ],
+   "title": "INTRODUCTION TO SOCIAL JUSTICE AND ETHNIC STUDIES",
+   "course_id": 8536,
+   "report": "https://cuesta.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8536?entityType=Course&reportId=441",
+   "proposal_type": "Distance Education Only  Course Proposal",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "FTVE 212",
+   "named_by": [
+    "cuesta"
+   ],
+   "title": "BEGINNING RADIO PRODUCTION",
+   "course_id": 8126,
+   "report": "https://cuesta.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8126?entityType=Course&reportId=441",
+   "proposal_type": "Distance Education Only  Course Proposal",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "FTVE 221",
+   "named_by": [
+    "cuesta"
+   ],
+   "title": "INTRODUCTION TO ELECTRONIC MEDIA",
+   "course_id": 8127,
+   "report": "https://cuesta.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8127?entityType=Course&reportId=441",
+   "proposal_type": "Distance Education Only  Course Proposal",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "FTVE 227",
+   "named_by": [
+    "cuesta"
+   ],
+   "title": "PRINCIPLES OF BROADCAST PERFORMANCE FOR RADIO AND PODCASTING",
+   "course_id": 8128,
+   "report": "https://cuesta.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8128?entityType=Course&reportId=441",
+   "proposal_type": "Distance Education Only  Course Proposal",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "GEOG 202",
+   "named_by": [
+    "cuesta"
+   ],
+   "title": "CULTURAL GEOGRAPHY",
+   "course_id": 7288,
+   "report": "https://cuesta.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7288?entityType=Course&reportId=441",
+   "proposal_type": "Distance Education Only  Course Proposal",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "HIST 204A",
+   "named_by": [
+    "cuesta"
+   ],
+   "title": "HISTORY OF WESTERN CIVILIZATION",
+   "course_id": 7826,
+   "report": "https://cuesta.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7826?entityType=Course&reportId=441",
+   "proposal_type": "Distance Education Only  Course Proposal",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "HIST 204B",
+   "named_by": [
+    "cuesta"
+   ],
+   "title": "HISTORY OF WESTERN CIVILIZATION",
+   "course_id": 7827,
+   "report": "https://cuesta.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7827?entityType=Course&reportId=441",
+   "proposal_type": "Distance Education Only  Course Proposal",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "HIST 210",
+   "named_by": [
+    "cuesta"
+   ],
+   "title": "HISTORY OF CALIFORNIA",
+   "course_id": 7412,
+   "report": "https://cuesta.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7412?entityType=Course&reportId=441",
+   "proposal_type": "Distance Education Only  Course Proposal",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "JOUR 200",
+   "named_by": [
+    "cuesta"
+   ],
+   "title": "INTRODUCTION TO MASS COMMUNICATION",
+   "course_id": 7661,
+   "report": "https://cuesta.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7661?entityType=Course&reportId=441",
+   "proposal_type": "Distance Education Only  Course Proposal",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "JOUR 205",
+   "named_by": [
+    "cuesta"
+   ],
+   "title": "MULTIMEDIA JOURNALISM",
+   "course_id": 7279,
+   "report": "https://cuesta.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7279?entityType=Course&reportId=441",
+   "proposal_type": "Distance Education Only  Course Proposal",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "KINA 228",
+   "named_by": [
+    "cuesta"
+   ],
+   "title": "INDOOR CYCLING FOR CROSS TRAINING",
+   "course_id": 8548,
+   "report": "https://cuesta.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8548?entityType=Course&reportId=441",
+   "proposal_type": "Distance Education Only  Course Proposal",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "KINA 239",
+   "named_by": [
+    "cuesta"
+   ],
+   "title": "PICKLEBALL II",
+   "course_id": 9567,
+   "report": "https://cuesta.curriqunet.com/DynamicReports/AllFieldsReportByEntity/9567?entityType=Course&reportId=441",
+   "proposal_type": "Distance Education Only  Course Proposal",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "KINE 224",
+   "named_by": [
+    "cuesta"
+   ],
+   "title": "CERTIFIED PERSONAL TRAINER",
+   "course_id": 8434,
+   "report": "https://cuesta.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8434?entityType=Course&reportId=441",
+   "proposal_type": "Distance Education Only  Course Proposal",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "LGL 217",
+   "named_by": [
+    "cuesta"
+   ],
+   "title": "INTRODUCTION TO LAW",
+   "course_id": 7337,
+   "report": "https://cuesta.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7337?entityType=Course&reportId=441",
+   "proposal_type": "Distance Education Only  Course Proposal",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "LIBT 201",
+   "named_by": [
+    "cuesta"
+   ],
+   "title": "INTRODUCTION TO LIBRARY SERVICES",
+   "course_id": 7073,
+   "report": "https://cuesta.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7073?entityType=Course&reportId=441",
+   "proposal_type": "Distance Education Only  Course Proposal",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "LIBT 204",
+   "named_by": [
+    "cuesta"
+   ],
+   "title": "ORGANIZING INFORMATION",
+   "course_id": 7076,
+   "report": "https://cuesta.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7076?entityType=Course&reportId=441",
+   "proposal_type": "Distance Education Only  Course Proposal",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "LIBT 205",
+   "named_by": [
+    "cuesta"
+   ],
+   "title": "LIBRARY/INFORMATION CENTER COLLECTIONS",
+   "course_id": 7078,
+   "report": "https://cuesta.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7078?entityType=Course&reportId=441",
+   "proposal_type": "Distance Education Only  Course Proposal",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "LIBT 210",
+   "named_by": [
+    "cuesta"
+   ],
+   "title": "SCHOOL LIBRARY/MEDIA CENTER SERVICES",
+   "course_id": 7083,
+   "report": "https://cuesta.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7083?entityType=Course&reportId=441",
+   "proposal_type": "Distance Education Only  Course Proposal",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "LIBT 212",
+   "named_by": [
+    "cuesta"
+   ],
+   "title": "RESEARCH SKILLS FOR INFORMATION AGE",
+   "course_id": 7084,
+   "report": "https://cuesta.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7084?entityType=Course&reportId=441",
+   "proposal_type": "Distance Education Only  Course Proposal",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "LIBT 217",
+   "named_by": [
+    "cuesta"
+   ],
+   "title": "ETHICS IN THE INFORMATION AGE",
+   "course_id": 7088,
+   "report": "https://cuesta.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7088?entityType=Course&reportId=441",
+   "proposal_type": "Distance Education Only  Course Proposal",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "LIBT 218",
+   "named_by": [
+    "cuesta"
+   ],
+   "title": "CONNECTING ADOLESCENTS WITH LITERATURE AND LIBRARIES",
+   "course_id": 7090,
+   "report": "https://cuesta.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7090?entityType=Course&reportId=441",
+   "proposal_type": "Distance Education Only  Course Proposal",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "MATH 265B",
+   "named_by": [
+    "cuesta"
+   ],
+   "title": "CALCULUS II",
+   "course_id": 7872,
+   "report": "https://cuesta.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7872?entityType=Course&reportId=441",
+   "proposal_type": "Distance Education Only  Course Proposal",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "MUS 236",
+   "named_by": [
+    "cuesta"
+   ],
+   "title": "MUSIC APPRECIATION: WORLD MUSIC",
+   "course_id": 7093,
+   "report": "https://cuesta.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7093?entityType=Course&reportId=441",
+   "proposal_type": "Distance Education Only  Course Proposal",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "MUS 238",
+   "named_by": [
+    "cuesta"
+   ],
+   "title": "MUSIC APPRECIATION:  JAZZ HISTORY",
+   "course_id": 7190,
+   "report": "https://cuesta.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7190?entityType=Course&reportId=441",
+   "proposal_type": "Distance Education Only  Course Proposal",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "NUTR 218",
+   "named_by": [
+    "cuesta"
+   ],
+   "title": "MATERNAL AND CHILD NUTRITION",
+   "course_id": 7342,
+   "report": "https://cuesta.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7342?entityType=Course&reportId=441",
+   "proposal_type": "Distance Education Only  Course Proposal",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "NUTR 222",
+   "named_by": [
+    "cuesta"
+   ],
+   "title": "CULTURAL ASPECTS OF FOOD",
+   "course_id": 7044,
+   "report": "https://cuesta.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7044?entityType=Course&reportId=441",
+   "proposal_type": "Distance Education Only  Course Proposal",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "NUTR 232",
+   "named_by": [
+    "cuesta"
+   ],
+   "title": "PRINCIPLES OF FOOD WITH LAB",
+   "course_id": 9020,
+   "report": "https://cuesta.curriqunet.com/DynamicReports/AllFieldsReportByEntity/9020?entityType=Course&reportId=441",
+   "proposal_type": "Distance Education Only  Course Proposal",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "PHIL 205",
+   "named_by": [
+    "cuesta"
+   ],
+   "title": "INTRODUCTION TO THE BIBLE",
+   "course_id": 8565,
+   "report": "https://cuesta.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8565?entityType=Course&reportId=441",
+   "proposal_type": "Distance Education Only  Course Proposal",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "PHYS 205A",
+   "named_by": [
+    "cuesta"
+   ],
+   "title": "GENERAL PHYSICS",
+   "course_id": 7371,
+   "report": "https://cuesta.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7371?entityType=Course&reportId=441",
+   "proposal_type": "Distance Education Only  Course Proposal",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "PHYS 205B",
+   "named_by": [
+    "cuesta"
+   ],
+   "title": "GENERAL PHYSICS",
+   "course_id": 7372,
+   "report": "https://cuesta.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7372?entityType=Course&reportId=441",
+   "proposal_type": "Distance Education Only  Course Proposal",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "PLGL 131",
+   "named_by": [
+    "cuesta"
+   ],
+   "title": "CURRENT ETHICAL ISSUES FOR PARALEGALS",
+   "course_id": 7320,
+   "report": "https://cuesta.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7320?entityType=Course&reportId=441",
+   "proposal_type": "Distance Education Only  Course Proposal",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "PLGL 201",
+   "named_by": [
+    "cuesta"
+   ],
+   "title": "INTRODUCTION TO PARALEGAL STUDIES",
+   "course_id": 7384,
+   "report": "https://cuesta.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7384?entityType=Course&reportId=441",
+   "proposal_type": "Distance Education Only  Course Proposal",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "PLGL 205",
+   "named_by": [
+    "cuesta"
+   ],
+   "title": "CIVIL PROCEDURE AND LITIGATION",
+   "course_id": 7322,
+   "report": "https://cuesta.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7322?entityType=Course&reportId=441",
+   "proposal_type": "Distance Education Only  Course Proposal",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "PLGL 206",
+   "named_by": [
+    "cuesta"
+   ],
+   "title": "BUSINESS ORGANIZATIONS",
+   "course_id": 7323,
+   "report": "https://cuesta.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7323?entityType=Course&reportId=441",
+   "proposal_type": "Distance Education Only  Course Proposal",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "PLGL 207",
+   "named_by": [
+    "cuesta"
+   ],
+   "title": "FAMILY LAW",
+   "course_id": 7373,
+   "report": "https://cuesta.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7373?entityType=Course&reportId=441",
+   "proposal_type": "Distance Education Only  Course Proposal",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "PLGL 208",
+   "named_by": [
+    "cuesta"
+   ],
+   "title": "ESTATE PLANNING AND ADMINISTRATION",
+   "course_id": 7374,
+   "report": "https://cuesta.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7374?entityType=Course&reportId=441",
+   "proposal_type": "Distance Education Only  Course Proposal",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "PLGL 209",
+   "named_by": [
+    "cuesta"
+   ],
+   "title": "TECHNOLOGY IN THE LAW OFFICE",
+   "course_id": 7034,
+   "report": "https://cuesta.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7034?entityType=Course&reportId=441",
+   "proposal_type": "Distance Education Only  Course Proposal",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "POLS 201",
+   "named_by": [
+    "cuesta"
+   ],
+   "title": "INTRODUCTION TO POLITICAL SCIENCE",
+   "course_id": 7895,
+   "report": "https://cuesta.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7895?entityType=Course&reportId=441",
+   "proposal_type": "Distance Education Only  Course Proposal",
+   "passed_over_as": "a distance education row"
+  }
+ ]
+}

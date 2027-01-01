@@ -1,0 +1,26 @@
+{
+ "what": "supabase-migrate: one committed SQL file applied through the Management API",
+ "file": "kb/migrations/2027-01-01_s881_objectives_filed_as_slos.sql",
+ "name": "s881_objectives_filed_as_slos",
+ "version": "20270101192238",
+ "sha256": "248e1501a4b062fea033da762724d89558b14a838bfb2ba4d079b4b952afd6d1",
+ "run": "53187054279",
+ "attempt": "1",
+ "project": "work-plan",
+ "project_ref": "hvuwhnbuahrtptokpqfh",
+ "nets": {
+  "one_transaction": true,
+  "declared_rows": {
+   "public.course_outcomes": 194
+  },
+  "rewrites": [],
+  "backup_tables": {
+   "public.course_outcomes": "public.course_outcomes_backup_m20270101192238"
+  },
+  "note": "a backup table with no rows is dropped; one that holds rows is the undo's source"
+ },
+ "status": 201,
+ "response": "[{\"result\":{\"removed\":194}}]",
+ "ledger_status": 201,
+ "ledger_response": "[]"
+}

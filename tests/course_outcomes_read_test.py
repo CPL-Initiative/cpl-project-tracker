@@ -607,12 +607,15 @@ def _():
     stand_in.sync_playwright = opens        # so no site is asked for a page even where the guard is gone
     sys.modules.update({"playwright": ModuleType("playwright"), "playwright.sync_api": stand_in})
     try:
-        for name, slug in (("index_44477383894.json", "crafton_hills"), ("index_44253588454.json", "santiago_canyon")):
+        # Crafton Hills' list names two colleges, and its November index does not say whose each row is. The list at
+        # sac.curriqunet.com names Santa Ana alone, as the index of January 1, 2027 shows.
+        for name, slug, why in (("index_44477383894.json", "crafton_hills", reader.outline_colleges.FRESH),
+                                ("index_44253588454.json", "santiago_canyon", "lists its outlines under Santa Ana and none under santiago_canyon")):
             try:
                 with contextlib.redirect_stdout(io.StringIO()):
                     reader.main(["--index", os.path.join(ROOT, "kb", "course_outline_index", name), "--slugs", slug, "--part", "9000", "--of", "9000"])
             except SystemExit as stop:
-                assert "no read" in str(stop) and reader.outline_colleges.FRESH in str(stop), (name, str(stop))
+                assert "no read" in str(stop) and why in str(stop), (name, str(stop))
             else:
                 raise AssertionError("%s was read for %s" % (name, slug))
     finally:
@@ -2292,7 +2295,7 @@ def form_misses():
     want = [(line, "lead_in") for line, _ in LEAD_INS] + FORM_WORDS + [(line, None) for line in SAYS_MORE]
     return [line for line, why in want for kind in ("slo", "objective") if form(line, kind) != [why] * bool(why)] + [
         line for line, lead in LEAD_INS if reader._headings.lead_in(line) != (lead or line)] + [
-        line for line in ("Lab", "Lecture", "LAB:") if [form(line, "slo"), form(line, "objective")] != [["lecture_lab"], []]] + [
+        line for line in ("Lab", "Lecture", "LAB:", "Laboratory") if [form(line, "slo"), form(line, "objective")] != [["lecture_lab"], []]] + [
         RUBRIC[0]] * (reader._headings.form_lines(["Weld a joint."] + RUBRIC, OTHER_URL, "slo") != dict.fromkeys(range(1, 6), "rubric"))
 
 
@@ -2316,7 +2319,8 @@ def _():
         assert got["outcomes"] == got["objectives"] == [weld] and got["shape"] == "paragraph", (line, got)
         assert got["page_words"] == {k: {why: [line]} for k in ("slo", "objective")} and got["lead"] is None, (line, got)
     # "Lecture" and "Lab" part a long objective list, and Madera's form goes on after its SLOs alone.
-    for line, url, why in (("Lab", OTHER_URL, "lecture_lab"), ("Lecture", OTHER_URL, "lecture_lab"), ("Specifications", MADERA_URL, "section")):
+    for line, url, why in (("Lab", OTHER_URL, "lecture_lab"), ("Laboratory", OTHER_URL, "lecture_lab"), ("Lecture", OTHER_URL, "lecture_lab"),
+                           ("Specifications", MADERA_URL, "section")):
         assert lists_after([weld, line], [weld, line], url) == ([weld], [weld, line], {"slo": {why: [line]}}), line
     assert lists_after([weld, "Specifications"], (), OTHER_URL)[2] is None
     # The first lead-in is the lead wherever it stands, and what each outcome maps to moves with it.

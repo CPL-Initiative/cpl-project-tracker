@@ -1,2 +1,2 @@
-file=kb/migrations/2027-01-01_s881_santiago_canyon_own_outlines.sql
-name=s881_santiago_canyon_own_outlines
+file=kb/migrations/2027-01-01_s881_objectives_filed_as_slos.sql
+name=s881_objectives_filed_as_slos

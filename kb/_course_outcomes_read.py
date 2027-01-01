@@ -3514,10 +3514,24 @@ STOP_AT_REFUSAL_HOSTS |= {"evc.curriqunet.com", "sbcc.curriqunet.com", "palomar.
 REFUSED_ACCESS = ("blocked", "challenge", "robots_disallow", "refused", "sign_in")
 
 
+# One outline report has two address forms on a curriQunet host: Report/Course/GetReport/6758?reportId=358 and
+# DynamicReports/AllFieldsReportByEntity/6758?entityType=Course&reportId=358.
+OUTLINE_REPORT = re.compile(r"/(?:report/course/getreport|dynamicreports/allfieldsreportbyentity)/(\d+)$")
+
+
+def same_report(asked, landed) -> bool:
+    """Whether the host answered with the very report asked for at its other address form: the same course and report ids
+    on the same host (Rio Hondo, read 53169692961: the outline of KINA 151 answered 200, and the read took it for a no)."""
+    one, other = (OUTLINE_REPORT.search(u.path) for u in (asked, landed))
+    ids = [urllib.parse.parse_qs(u.query).get("reportid") for u in (asked, landed)]
+    return bool(one and other and one.group(1) == other.group(1) and ids[0] and ids[0] == ids[1] and asked.netloc == landed.netloc)
+
+
 def refused(row: dict) -> bool:
     asked, landed = (urllib.parse.urlparse((row.get(k) or "").lower()) for k in ("report", "final_url"))
     # A curriQunet host sends an outline the public may not read to its front page, where the sign-in form is.
-    sent_away = asked.netloc.endswith((".curriqunet.com", ".curricunet.com")) and bool(landed.path) and landed.path != asked.path
+    sent_away = (asked.netloc.endswith((".curriqunet.com", ".curricunet.com")) and bool(landed.path) and landed.path != asked.path
+                 and not same_report(asked, landed))
     return asked.netloc in STOP_AT_REFUSAL_HOSTS and (row.get("status") in REFUSALS or sent_away
                                                       or row.get("access") in REFUSED_ACCESS)
 
