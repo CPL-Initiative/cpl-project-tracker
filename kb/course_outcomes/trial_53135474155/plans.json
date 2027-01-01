@@ -1,0 +1,514 @@
+{
+ "run": "53135474155",
+ "at": "2027-01-01T12:06:17Z",
+ "system": "assessment_plans",
+ "loads": 43,
+ "linked": 42,
+ "plans": [
+  {
+   "url": "https://canadacollege.edu/assessmentsloplo/docs/2629/learning-center-3-year-cycle-26-29.pdf",
+   "status": 200,
+   "access": "ok",
+   "pages": 1,
+   "lines": 42,
+   "codes": 8,
+   "say_able_to": 0,
+   "text": [
+    "[42]\n[32]\n[35]\n[4]\n[8]\nLCTR 140 LCTR 810\nLCTR 151\nLCTR 840\n[6]\n[8]\nLCTR 100 LCTR 822 LCTR 139\n[5]\nPlan to bank: LCTR 841,842, 843, &\n[3]\n[13]\n(Identify at least 1\nPLO; identify the year\n[19]\nPLO will be\nassessed)\nPLO 1 PLO 2\n[13]\n[21]\n[21]\n[15]\n[11]\nassessment)\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity"
+   ]
+  },
+  {
+   "url": "https://canadacollege.edu/assessmentsloplo/docs/2629/library-3-year-cycle-26-29.pdf",
+   "status": 200,
+   "access": "ok",
+   "pages": 1,
+   "lines": 44,
+   "codes": 1,
+   "say_able_to": 0,
+   "text": [
+    "[42]\n[24]\n[35]\n[4]\n[8]\nLIBR 100 LIBR 100 LIBR 100\n[6]\n[8]\nLIBR 100 LIBR 100 LIBR 100\n[5]\n[13]\n(Identify at least 1\nPLO; identify the year\n[19]\nPLO will be\nassessed)\n[41]\n[36]\n[41]\n[33]\n[31]\n[31]\n[11]\n[13]\n[21]\n[21]\n[15]\n[11]\nassessment)\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity"
+   ]
+  },
+  {
+   "url": "https://canadacollege.edu/assessmentsloplo/docs/2629/accounting-3-year-cycle-26-29.pdf",
+   "status": 200,
+   "access": "ok",
+   "pages": 1,
+   "lines": 49,
+   "codes": 6,
+   "say_able_to": 0,
+   "text": [
+    "[42]\n[27]\n[35]\n[4]\n[8]\nACTG 100 ACTG 121 ACTG 131\n[6]\n[8]\nACTG 180 ACTG 200 ACTG100\n[5]\n[32]\n[29]\n[32]\n[29]\n[32]\n[29]\n[13]\n(Identify at least 1\nPLO; identify the year\n[19]\nPLO will be\nassessed)\nPLO #3\n[11]\nPLO #4\n[11]\nPLO #1\n[11]\n[13]\n[21]\n[21]\n[15]\n[11]\nassessment)\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity"
+   ]
+  },
+  {
+   "url": "https://canadacollege.edu/assessmentsloplo/docs/2629/business-3-year-slo--cycle-26-29.pdf",
+   "status": 200,
+   "access": "ok",
+   "pages": 1,
+   "lines": 41,
+   "codes": 9,
+   "say_able_to": 0,
+   "text": [
+    "[42]\n[25]\n[35]\nBUS 100 BUS 103 BUS 101\n[4]\n[8]\nBUS 180\nBUS 113\nBUS 125 BUS 150 MGMT 100\n[6]\n[8]\nBUS 230\n[5]\n[13]\n(Identify at least 1\nPLO; identify the year\n[19]\nPLO will be\nassessed)\nPLO #1 PLO #2 PLO #3\n[13]\n[21]\n[21]\n[15]\n[11]\nassessment)\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity"
+   ]
+  },
+  {
+   "url": "https://canadacollege.edu/assessmentsloplo/docs/2629/cbot-3-year-cycle-26-29.pdf",
+   "status": 200,
+   "access": "ok",
+   "pages": 1,
+   "lines": 40,
+   "codes": 11,
+   "say_able_to": 0,
+   "text": [
+    "[42]\n[21]\n[35]\nFall Semester CBOT 448 CBOT 415\nCBOT 457\nCBOT 435\nCBOT 417\nSpring Semester CBOT 472\nCBOT 474\nCBOT 432\nCBOT 470\nCBOT 476\nCBOT 475\n[5]\n[13]\n(Identify at least 1 PLO;\nidentify the year & semester\n[8]\nPLO will be assessed)\nPLO #1 PLO #2 PLO #3\n[19]\n[20]\n[25]\n[18]\nassessment)\n[19]\n[11]\n[15]\n[24]\n☐ Creativity\n[19]\n[11]\n[15]\n[24]\n[12]\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n[12]"
+   ]
+  },
+  {
+   "url": "https://canadacollege.edu/assessmentsloplo/docs/2629/cooperativeeducation-3-year-cycle-26-29.pdf",
+   "status": 200,
+   "access": "ok",
+   "pages": 1,
+   "lines": 43,
+   "codes": 7,
+   "say_able_to": 0,
+   "text": [
+    "[42]\n[38]\n[35]\n[4]\n[8]\nCOOP 670 COOP 670\nLEGL 672\nCOOP 670\n[6]\n[8]\nMEDA 672 HMSV 672\nDANC 672\nFASH 672\nINTD 672\n[5]\n[13]\n(Identify at least 1\nPLO; identify the year\n[19]\nPLO will be\nassessed)\n[11]\n[13]\n[21]\n[21]\n[15]\n[11]\nassessment)\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity"
+   ]
+  },
+  {
+   "url": "https://canadacollege.edu/assessmentsloplo/docs/2629/digital-art-anim-mart-3-year-cycle-26-29.pdf",
+   "status": 200,
+   "access": "ok",
+   "pages": 1,
+   "lines": 43,
+   "codes": 0,
+   "say_able_to": 0,
+   "text": [
+    "[42]\n[40]\n[35]\n[46]\n[4]\n[8]\n[13]\n[8]\n[3]\n[51]\n[6]\n[8]\n[3]\n[5]\n[13]\n(Identify at least 1\nPLO; identify the year\n[19]\nPLO will be\nassessed)\n[26]\n[11]\n[13]\n[21]\n[21]\n[15]\n[11]\nassessment)\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity"
+   ]
+  },
+  {
+   "url": "https://canadacollege.edu/assessmentsloplo/docs/2629/economics-3-year-cycle-26-29.pdf",
+   "status": 200,
+   "access": "ok",
+   "pages": 1,
+   "lines": 41,
+   "codes": 3,
+   "say_able_to": 0,
+   "text": [
+    "[42]\n[26]\n[35]\n[35]\n[23]\n[4]\n[8]\nECON 100 ECON 100 ECON 100\n[6]\n[8]\nECON 102 ECON 230 ECON 102\n[5]\n[13]\n(Identify at least 1\nPLO; identify the year\n[19]\nPLO will be\nassessed)\nPLO #2\n[11]\n[13]\n[21]\n[21]\n[15]\n[11]\nassessment)\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity"
+   ]
+  },
+  {
+   "url": "https://canadacollege.edu/assessmentsloplo/docs/2629/edu-human-develp-3-year-cycle-26-29.pdf",
+   "status": 200,
+   "access": "ok",
+   "pages": 1,
+   "lines": 55,
+   "codes": 29,
+   "say_able_to": 0,
+   "text": [
+    "[42]\n[46]\n[35]\n[35]\n[23]\nECE 210, ECE 211 ECE 254, ECE 260 ECE 263\n[4]\n[8]\nECE 362, ECE 240\nECE 223, ECE 225\nEDUC 200, ECE 191\nECE 255 EDUC 300, ECE 364 ECE 273 (to replace ECE 275)\nECE 201 ECE 313 ECE 366\n[6]\n[8]\nECE 213\nECE 333\nECE 247\nECE 241, ECE 242, ECE 280 ECE 212, ECE 271 ECE 244 (to be banked), EDUC 265\n[5]\nNew MLTC classes added: ECE 255,\n[18]\n[13]\n(Identify at least 1\nPLO; identify the year\n[19]\nPLO will be\nassessed)\nPLO #1\n[11]\nPLO #2\n[11]\nPLO #3\n[11]\n[13]\n[21]\n[21]\n[15]\n[11]\nassessment)\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity"
+   ]
+  },
+  {
+   "url": "https://canadacollege.edu/assessmentsloplo/docs/2629/fashion-3-year-cycle-26-29.pdf",
+   "status": 200,
+   "access": "ok",
+   "pages": 1,
+   "lines": 62,
+   "codes": 24,
+   "say_able_to": 0,
+   "text": [
+    "[42]\n[47]\n[35]\n[35]\n[23]\n[35]\n[23]\n[11]\n[23]\n[11]\n[4]\n[8]\nFASH 100\nFASH 110\nFASH 113, FASH 164\nFASH 111\nFASH 150\nFASH 178, FASH 180\nFASH 116\nFASH 134\nFASH 195, FASH 196\n[6]\n[8]\nFASH 115\nFASH 118\nFASH 146, FASH 163\nFASH 123\nFASH 162\nFASH 168, FASH 175\nFASH 170\nFASH 171\nFASH 197, FASH 672\n[5]\n[13]\n(Identify at least 1\nPLO; identify the year\n[19]\nPLO will be\nassessed)\nPLO #1 (Culminating Project)\n[11]\n[13]\n[21]\n[21]\n[15]\n[11]\nassessment)\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity"
+   ]
+  },
+  {
+   "url": "https://canadacollege.edu/assessmentsloplo/docs/2629/human-serv-3-year-cycle-23-26.pdf",
+   "status": 200,
+   "access": "ok",
+   "pages": 1,
+   "lines": 55,
+   "codes": 3,
+   "say_able_to": 0,
+   "text": [
+    "[42]\n[38]\n[35]\n[35]\n[23]\n[35]\n[23]\n[11]\n[23]\n[11]\n[4]\n[8]\nHMSV 100 HMSV 100 HMSV 100\n[6]\n[8]\nHMSV 121\nHMSV 122\nHMSV 121\nHMSV 122\nHMSV 121\nHMSV 122\n[5]\n[13]\n(Identify at least 1\nPLO; identify the year\n[19]\nPLO will be\nassessed)\nPLO #1 & 4\n[11]\nPLO #2\n[11]\nPLO #3 & 5\n[11]\n[13]\n[21]\n[21]\n[15]\n[11]\nassessment)\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity"
+   ]
+  },
+  {
+   "url": "https://canadacollege.edu/assessmentsloplo/docs/2629/interior-design-3-year-cycle-26-29.pdf",
+   "status": 200,
+   "access": "ok",
+   "pages": 1,
+   "lines": 65,
+   "codes": 18,
+   "say_able_to": 0,
+   "text": [
+    "[1]\n[1]\n[1]\n[1]\n[1]\n[42]\n[32]\n[35]\n[4]\n[8]\nARCH 110\nINTD 148\nINTD 360\nINTD 128\nINTD 150\nINTD 175\nINTD 400\nINTD 450\nINTD 357\n[6]\n[8]\nINTD 115\nINTD 126\nINTD 272\nINTD 151\nINTD 260\nINTD 276\nINTD 250\nINTD 367\nINTD 672\n[5]\n[4]\nAssessed\n(Identify at least 1\nPLO; identify the year\n[19]\nPLO will be\nassessed)\nPLO#1\n[11]\nPLO#3\n[11]\nPLO#2\n[11]\n[13]\n[21]\n[21]\n[15]\n[11]\nassessment)\nCritical Thinking\n[11]\nCommunication\n[24]\nCreativity\n☐ Critical Thinking\n[9]\n☐ Communication\n[24]\nCreativity\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity"
+   ]
+  },
+  {
+   "url": "https://canadacollege.edu/assessmentsloplo/docs/2629/meda-asst-3-year-cycle-26-29.pdf",
+   "status": 200,
+   "access": "ok",
+   "pages": 1,
+   "lines": 58,
+   "codes": 16,
+   "say_able_to": 0,
+   "text": [
+    "[42]\n[21]\n[35]\n[35]\n[23]\n[35]\n[23]\n[11]\n[23]\n[11]\n[4]\n[8]\nMEDA 100\nMEDA 110\nMEDA 120\nMEDA 121\nMEDA 115\nMEDA 140\nMEDA 150, MEDA 160\n[6]\n[8]\nMEDA 672\nMEDA 190\nMEDA 167\nMEDA 168\nMEDA 169\nMEDA 164\nMEDA 165\nMEDA 166\n[5]\n[13]\n(Identify at least 1\nPLO; identify the year\n[19]\nPLO will be\nassessed)\nPLO #2 (Job Skills)\n[13]\n[21]\n[21]\n[15]\n[11]\nassessment)\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity"
+   ]
+  },
+  {
+   "url": "https://canadacollege.edu/assessmentsloplo/docs/2629/paralegal-3-year-cycle-26-29.pdf",
+   "status": 200,
+   "access": "ok",
+   "pages": 1,
+   "lines": 63,
+   "codes": 15,
+   "say_able_to": 0,
+   "text": [
+    "[42]\n[26]\n[35]\n[35]\n[23]\n[35]\n[23]\n[11]\n[23]\n[11]\n[4]\n[8]\nLEGL 249\nLEGL 250\nLEGL 251\nLEGL 252\nLEGL 672\nLEGL 254\nLEGL 260\nLEGL 269\n[6]\n[8]\nLEGL 261\nLEGL 264\nLEGL 272\nLEGL 276\nLEGL 241\nLEGL 263\nLEGL 267\n[5]\n[13]\n(Identify at least 1\nPLO; identify the year\n[19]\nPLO will be\nassessed)\nPLO #1\n[11]\nPLO #2\n[11]\nPLO #3\n[11]\n[13]\n[21]\n[21]\n[15]\n[11]\nassessment)\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity"
+   ]
+  },
+  {
+   "url": "https://canadacollege.edu/assessmentsloplo/docs/2629/counseling-crer-3-year-cycle-26-29.pdf",
+   "status": 200,
+   "access": "ok",
+   "pages": 1,
+   "lines": 47,
+   "codes": 6,
+   "say_able_to": 0,
+   "text": [
+    "[42]\n[34]\n[35]\n[35]\n[23]\n[35]\n[23]\n[11]\n[23]\n[11]\n[4]\n[8]\nCRER 430\nCRER 110\nCRER 137 CRER 407\n[6]\n[8]\nCRER 300 CRER 110 CRER 401\n[5]\n[13]\n(Identify at least 1\nPLO; identify the year\n[19]\nPLO will be\nassessed)\n[11]\n[13]\n[21]\n[21]\n[15]\n[11]\nassessment)\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity"
+   ]
+  },
+  {
+   "url": "https://canadacollege.edu/assessmentsloplo/docs/2629/developmentallearningskills-3-year-cycle-26-29.pdf",
+   "status": 200,
+   "access": "ok",
+   "pages": 1,
+   "lines": 45,
+   "codes": 3,
+   "say_able_to": 0,
+   "text": [
+    "[42]\n[53]\n[35]\n[35]\n[23]\n[35]\n[23]\n[11]\n[23]\n[11]\n[4]\n[8]\nDSKL 822 DSKL 827 DSKL 827\n[6]\n[8]\nDSKL 829 DSKL 822 DSKL 829\n[5]\n[13]\n(Identify at least 1\nPLO; identify the year\n[19]\nPLO will be\nassessed)\n[11]\n[13]\n[21]\n[21]\n[15]\n[11]\nassessment)\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity"
+   ]
+  },
+  {
+   "url": "https://canadacollege.edu/assessmentsloplo/docs/2629/anthropology-3-year-cycle-26-29.pdf",
+   "status": 200,
+   "access": "ok",
+   "pages": 1,
+   "lines": 48,
+   "codes": 4,
+   "say_able_to": 0,
+   "text": [
+    "[42]\n[29]\n[35]\n[35]\n[23]\n[35]\n[23]\n[11]\n[23]\n[11]\n[4]\n[8]\nANTH 351 (ONLINE)\n[6]\n[8]\nANTH 110 (HYBRID)\nANTH 126 (ONLINE)\nANTH 110 (ONLINE)\nANTH 125 (HYBRID)\n[5]\n[13]\n(Identify at least 1\nPLO; identify the year\n[19]\nPLO will be\nassessed)\nPLO #1\n[13]\n[21]\n[21]\n[15]\n[11]\nassessment)\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity"
+   ]
+  },
+  {
+   "url": "https://canadacollege.edu/assessmentsloplo/docs/2629/art-history-3-year-cycle-26-29.pdf",
+   "status": 200,
+   "access": "ok",
+   "pages": 1,
+   "lines": 46,
+   "codes": 6,
+   "say_able_to": 0,
+   "text": [
+    "[42]\n[28]\n[35]\n[35]\n[23]\n[35]\n[23]\n[11]\n[23]\n[11]\n[4]\n[8]\nART 102 ART 103 ART 101\n[6]\n[8]\nART 250 ART 104 ART 131\n[5]\n[13]\n(Identify at least 1\nPLO; identify the year\n[19]\nPLO will be\nassessed)\nPLO #4\n[9]\n[13]\n[21]\n[21]\n[15]\n[11]\nassessment)\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity"
+   ]
+  },
+  {
+   "url": "https://canadacollege.edu/assessmentsloplo/docs/2629/art-3-year-cycle-26-29.pdf",
+   "status": 200,
+   "access": "ok",
+   "pages": 1,
+   "lines": 52,
+   "codes": 7,
+   "say_able_to": 0,
+   "text": [
+    "[42]\n[20]\n[35]\n[35]\n[23]\n[35]\n[23]\n[11]\n[23]\n[11]\n[4]\n[8]\nART 204\nART 214\nART 221\nART 222\nART 301\n[6]\n[8]\nART 207 ART 213 ART 213\n[5]\n[13]\n(Identify at least 1\nPLO; identify the year\n[19]\nPLO will be\nassessed)\nPLO #2\n[11]\nPLO #1\n[11]\n[13]\n[21]\n[21]\n[15]\n[11]\nassessment)\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity"
+   ]
+  },
+  {
+   "url": "https://canadacollege.edu/assessmentsloplo/docs/2629/communications-3-year-cycle-26-29.pdf",
+   "status": 200,
+   "access": "ok",
+   "pages": 1,
+   "lines": 46,
+   "codes": 6,
+   "say_able_to": 0,
+   "text": [
+    "[42]\n[38]\n[35]\n[35]\n[23]\n[35]\n[23]\n[11]\n[23]\n[11]\n[4]\n[8]\nCOMM 110 COMM 127 COMM 150\n[6]\n[8]\nCOMM 140 COMM 130 COMM 180\n[5]\n[13]\n(Identify at least 1\nPLO; identify the year\n[19]\nPLO will be\nassessed)\nPLO #2\n[11]\n[13]\n[21]\n[21]\n[15]\n[11]\nassessment)\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity"
+   ]
+  },
+  {
+   "url": "https://canadacollege.edu/assessmentsloplo/docs/2629/english-3-year-cycle-26-29.pdf",
+   "status": 200,
+   "access": "ok",
+   "pages": 1,
+   "lines": 62,
+   "codes": 16,
+   "say_able_to": 0,
+   "text": [
+    "[42]\n[24]\n[35]\n[35]\n[23]\n[35]\n[23]\n[11]\n[23]\n[11]\n[4]\n[8]\nENGL 105\nLIT 200\nENGL 164\nLIT 232 (Brit Lit II)\nLIT 266 (Black Lit)\nENGL 161\nENGL 162\nLIT 205 (World Lit)\nLIT 151\n[6]\n[8]\nENGL 100\nLIT 205 (World)\nLIT 442\nENGL 110\nLIT 200 (AM Lit)\nLIT 373 (Myth and Folklore La Raza)\nENGL 165\nLIT 232 (Brit Lit II)\nLIT 441\n[5]\n[13]\n(Identify at least 1\nPLO; identify the year\n[19]\nPLO will be\nassessed)\nPLO #2\nFALL 2027\n[13]\n[21]\n[21]\n[15]\n[11]\nassessment)\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity"
+   ]
+  },
+  {
+   "url": "https://canadacollege.edu/assessmentsloplo/docs/2629/esl-3-year-cycle-26-29.pdf",
+   "status": 200,
+   "access": "ok",
+   "pages": 1,
+   "lines": 43,
+   "codes": 12,
+   "say_able_to": 0,
+   "text": [
+    "[42]\n[51]\n[35]\n[35]\n[23]\n[35]\n[23]\n[11]\n[23]\n[11]\n[13]\nSpring Semester ESL 400, ESL 914, ESL 924, ESL 913, ESL\n923, ESL 912, ESL 922, ESL 911, ESL 921,\nESL 836, ESL 837 ESL 800, ESL 808\nNotes ESL 808 will be assessed in the summer of 2025.\nSLO #1 will be assessed in all courses this cycle.\n[13]\n(Identify at least 1 PLO;\nidentify the year & semester\n[8]\nPLO will be assessed)\n[51]\n[5]\n[19]\n[20]\n[25]\n[18]\nassessment)\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity\n[19]\n[11]\n[15]\n[24]\n☐ Creativity\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity"
+   ]
+  },
+  {
+   "url": "https://canadacollege.edu/assessmentsloplo/docs/2629/ethnic-studies-3-year-cycle-26-29.pdf",
+   "status": 200,
+   "access": "ok",
+   "pages": 1,
+   "lines": 52,
+   "codes": 8,
+   "say_able_to": 0,
+   "text": [
+    "[42]\n[31]\n[35]\n[35]\n[23]\n[35]\n[23]\n[11]\n[23]\n[11]\n[4]\n[8]\nENTH 105\nETHN 107\nENTH 108\nETHN 288\nENTH 109\nETHN 103\n[6]\n[8]\nETHN 105 ENTH 108 ENTH 109\nENTH 265\n[5]\n[13]\n(Identify at least 1\nPLO; identify the year\n[19]\nPLO will be\nassessed)\nPLO #1\n[11]\n[13]\n[21]\n[21]\n[15]\n[11]\nassessment)\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity"
+   ]
+  },
+  {
+   "url": "https://canadacollege.edu/assessmentsloplo/docs/2629/history-3-year-cycle-26-29.pdf",
+   "status": 200,
+   "access": "ok",
+   "pages": 1,
+   "lines": 50,
+   "codes": 0,
+   "say_able_to": 0,
+   "text": [
+    "[42]\n[24]\n[35]\n[35]\n[23]\n[35]\n[23]\n[11]\n[23]\n[11]\n[21]\n[4]\n[8]\n[3]\n[3]\n[3]\n[11]\n[6]\n[8]\n[3]\n[3]\n[5]\n[13]\n(Identify at least 1\nPLO; identify the year\n[19]\nPLO will be\nassessed)\nPLO #1 PLO #2\n[13]\n[21]\n[21]\n[15]\n[11]\nassessment)\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity"
+   ]
+  },
+  {
+   "url": "https://canadacollege.edu/assessmentsloplo/docs/2629/music-3-year-cycle-26-29.pdf",
+   "status": 200,
+   "access": "ok",
+   "pages": 1,
+   "lines": 54,
+   "codes": 12,
+   "say_able_to": 0,
+   "text": [
+    "[42]\n[22]\n[35]\n[35]\n[23]\n[35]\n[23]\n[11]\n[23]\n[11]\nMUS 100 MUS 160 MUS 100\n[4]\n[8]\nMUS 240\nMUS 250\nMUS 240\nMUS 115 & MUS 301-4 MUS 210 & MUS 470-1 MUS 115 & MUS 301-4\nMUS 120 MUS 401 MUS 120\n[6]\n[8]\nMUS 317-4\nMUS 275\nMUS 317-4\nMUS 401 & MUS 275\n[5]\n[13]\n(Identify at least 1\nPLO; identify the year\n[19]\nPLO will be\nassessed)\nCritical Thinking\n[11]\n[13]\n[21]\n[21]\n[15]\n[11]\nassessment)\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity"
+   ]
+  },
+  {
+   "url": "https://canadacollege.edu/assessmentsloplo/docs/2629/philosophy-3-year-cycle-26-29.pdf",
+   "status": 200,
+   "access": "ok",
+   "pages": 1,
+   "lines": 49,
+   "codes": 8,
+   "say_able_to": 0,
+   "text": [
+    "[42]\n[27]\n[35]\n[35]\n[23]\n[35]\n[23]\n[11]\n[23]\n[11]\n[4]\n[8]\nPHIL 100 PHIL 200 PHIL 240\n[6]\n[8]\nPHIL 175\nPHIL 103\nPHIL 190\nPHIL 160\nPHIL 312\n[5]\nPLO#1 PLO #2 PLO #3\n[13]\n(Identify at least 1\nPLO; identify the year\n[19]\nPLO will be\nassessed)\n[13]\n[21]\n[21]\n[15]\n[11]\nassessment)\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity"
+   ]
+  },
+  {
+   "url": "https://canadacollege.edu/assessmentsloplo/docs/2629/political-science-3-year-cycle-26-29.pdf",
+   "status": 200,
+   "access": "ok",
+   "pages": 1,
+   "lines": 46,
+   "codes": 6,
+   "say_able_to": 0,
+   "text": [
+    "[42]\n[34]\n[35]\n[35]\n[23]\n[35]\n[23]\n[11]\n[23]\n[11]\n[4]\n[8]\nPLSC 130 PLSC 170 PLSC 150\n[6]\n[8]\nPLSC 210 PLSC 310 PLSC 325\n[5]\n[13]\n(Identify at least 1\nPLO; identify the year\n[19]\nPLO will be\nassessed)\nPLO #2\n[11]\n[13]\n[21]\n[21]\n[15]\n[11]\nassessment)\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity"
+   ]
+  },
+  {
+   "url": "https://canadacollege.edu/assessmentsloplo/docs/2629/psychology-3-year-cycle-26-29.pdf",
+   "status": 200,
+   "access": "ok",
+   "pages": 1,
+   "lines": 53,
+   "codes": 7,
+   "say_able_to": 0,
+   "text": [
+    "[42]\n[27]\n[35]\n[35]\n[23]\n[35]\n[23]\n[11]\n[23]\n[11]\n[4]\n[8]\nPSYC 410\nPSYC 200\nPSYC 300\nPSYC 100 PSYC 340\n[6]\n[8]\nPSYC 106\nPSYC 340\nPSYC 410\nPSYC/SOCI 205\nPSYC 100\n[5]\n[13]\n(Identify at least 1\nPLO; identify the year\n[19]\nPLO will be\nassessed)\nPLO #2\n[11]\n[13]\n[21]\n[21]\n[15]\n[11]\nassessment)\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity"
+   ]
+  },
+  {
+   "url": "https://canadacollege.edu/assessmentsloplo/docs/2629/sociology-3-year-cycle-26-29.pdf",
+   "status": 200,
+   "access": "ok",
+   "pages": 1,
+   "lines": 46,
+   "codes": 5,
+   "say_able_to": 0,
+   "text": [
+    "[42]\n[26]\n[35]\n[35]\n[23]\n[35]\n[23]\n[11]\n[23]\n[11]\n[4]\n[8]\nSOCI 100 SOCI 141 SOCI 100\n[6]\n[8]\nSOCI 105 SOCI/PSYC 205 SOCI 105\n[5]\n[13]\n(Identify at least 1\nPLO; identify the year\n[19]\nPLO will be\nassessed)\nPLO #2\nFALL 2027\n[13]\n[21]\n[21]\n[15]\n[11]\nassessment)\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity"
+   ]
+  },
+  {
+   "url": "https://canadacollege.edu/assessmentsloplo/docs/2629/spanish-3-year-cycle-26-29-updated.pdf",
+   "status": 200,
+   "access": "ok",
+   "pages": 2,
+   "lines": 57,
+   "codes": 9,
+   "say_able_to": 0,
+   "text": [
+    "[29]\n[42]\n[24]\n[35]\n[4]\n[8]\nSPAN 130/140\nSPAN 220/230\nSPAN 130/140\nSPAN 220/230\nSPAN 130/140\nSPAN 220/230\n[6]\n[8]\nSPAN 110/111/112\nSPAN 120/121/122\nSPAN 162\nSPAN 110/111/112\nSPAN 120/121/122\nSPAN 145\nSPAN 110/111/112\nSPAN 120/121/122\nSPAN 162\n[5]\n[13]\n(Identify at least 1\nPLO; identify the year\n[19]\nPLO will be\nassessed)\nPLO 1 & 2\nFALL 2027\nPLO 3 & 4\nFALL 2028\nPLO 1 & 2\nFALL 2029",
+    "[13]\n[21]\n[21]\n[15]\n[11]\nassessment)\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity"
+   ]
+  },
+  {
+   "url": "https://canadacollege.edu/assessmentsloplo/docs/2629/theatre-arts-3-year-cycle-26-29.pdf",
+   "status": 200,
+   "access": "ok",
+   "pages": 1,
+   "lines": 50,
+   "codes": 6,
+   "say_able_to": 0,
+   "text": [
+    "[42]\n[29]\n[35]\n[35]\n[23]\n[35]\n[23]\n[11]\n[23]\n[11]\n[4]\n[8]\nDRAM 140 DRAM 200 DRAM 101\n[6]\n[8]\nDRAM 150 DRAM 300 DRAM 151\n[5]\n[13]\n(Identify at least 1\nPLO; identify the year\n[19]\nPLO will be\nassessed)\nPLO #4\n[11]\nPLO #2\n[11]\nPLO #1\n[11]\n[13]\n[21]\n[21]\n[15]\n[11]\nassessment)\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity"
+   ]
+  },
+  {
+   "url": "https://canadacollege.edu/assessmentsloplo/docs/2629/kad-3-year-cycle-26-29.pdf",
+   "status": 200,
+   "access": "ok",
+   "pages": 1,
+   "lines": 70,
+   "codes": 33,
+   "say_able_to": 0,
+   "text": [
+    "[42]\n[46]\n[35]\n[4]\n[8]\n[6]\n[8]\n[5]\n[13]\n(Identify at least 1\nPLO; identify the year\n[19]\nPLO will be\nassessed)\n[13]\n[21]\n[21]\n[15]\n[11]\nassessment)\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity\n[30]\nDANC 100\n[35]\nFITN 210\nVARS 114 (basketball)\nKINE 109\nAQUA 127.1-4\nFITN 128.1-2\nFITN 301.1-4\nFITN 227.1-4\nKINE 137 & 138\nFITN 304.1-4\nTEAM 111.1-4/186 (basketball)\nVARS 154 (soccer) TEAM 187 (tennis) / TEAM 104\n[10]\nVARS 114 (basketball)\nKINE 105\nFITN 334.1-4\nFITN 335.1-4\nKINE 101 / VARS 104 (baseball)\nDANC 125.1-4\nDANC 121.1-4\nDANC 140.1-4\nTEAM 141.1-4/148.1-4/183 (tennis)\nTEAM 184 (soccer)\nFITN 117/118/119\nFITN 122/235\nKINE 119 (summer 2028)\nDANC 150.1-4 /\nDANC 130.1-4 / DANC 400.1-4\nVARS 170 (tennis)\nDANC 161.1-4\nDANC115.1--4\n[63]\n[67]"
+   ]
+  },
+  {
+   "url": "https://canadacollege.edu/assessmentsloplo/docs/2629/astronomy-3-year-cycle-26-29.pdf",
+   "status": 200,
+   "access": "ok",
+   "pages": 1,
+   "lines": 41,
+   "codes": 2,
+   "say_able_to": 0,
+   "text": [
+    "[42]\n[26]\n[35]\n[4]\n[8]\nAST 100 AST 100 AST 100\n[6]\n[8]\nAST 101 AST 101 AST 101\n[5]\n[31]\n[15]\n[13]\n(Identify at least 1\nPLO; identify the year\n[19]\nPLO will be\nassessed)\nPLO #2\n[11]\n[13]\n[21]\n[21]\n[15]\n[11]\nassessment)\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity"
+   ]
+  },
+  {
+   "url": "https://canadacollege.edu/assessmentsloplo/docs/2629/biology-and-health-sciences-3-year-cycle-26-29.pdf",
+   "status": 200,
+   "access": "ok",
+   "pages": 1,
+   "lines": 57,
+   "codes": 11,
+   "say_able_to": 0,
+   "text": [
+    "[42]\n[42]\n[35]\n[4]\n[8]\nBIOL 230\nBIOL 240\nBIOL 250\nBIOL 110\nBIOL 132\nBIOL 230\nBIOL 240\nBIOL 225\n[6]\n[8]\nBIOL 230\nBIOL 240\nBIOL 130 & BIOL 260\nBIOL 100\nBIOL 310\nHSCI 100\nBIOL 230\nBIOL 240\n[5]\n[13]\n(Identify at least 1\nPLO; identify the year\n[19]\nPLO will be\nassessed)\nPLO #1\n[11]\nPLO #2\n[11]\nPLO #3\n[11]\n[13]\n[21]\n[21]\n[15]\n[11]\nassessment)\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity"
+   ]
+  },
+  {
+   "url": "https://canadacollege.edu/assessmentsloplo/docs/2629/chemistry-3-year-cycle-26-29.pdf",
+   "status": 200,
+   "access": "ok",
+   "pages": 1,
+   "lines": 49,
+   "codes": 6,
+   "say_able_to": 0,
+   "text": [
+    "[42]\n[26]\n[35]\n[4]\n[8]\nCHEM 193\nCHEM 210 (all sections)\nCHEM 410 (all sections)\nCHEM 231\nCHEM 410\n[6]\n[8]\nCHEM 410 CHEM 220 (all sections)\nCHEM 232\nCHEM 210\n[5]\n[13]\n(Identify at least 1\nPLO; identify the year\n[19]\nPLO will be\nassessed)\nPLO #1 Scientific Method\n[11]\nPLO #2 & 3\n[11]\nPLO #1 Scientific Method\n[11]\n[13]\n[21]\n[21]\n[15]\n[11]\nassessment)\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity"
+   ]
+  },
+  {
+   "url": "https://canadacollege.edu/assessmentsloplo/docs/2629/computerscience-3-year-cycle-26-29.pdf",
+   "status": 200,
+   "access": "ok",
+   "pages": 1,
+   "lines": 50,
+   "codes": 11,
+   "say_able_to": 0,
+   "text": [
+    "[42]\n[39]\n[35]\n[4]\n[8]\nCIS 250 (SLO 1, write class) CIS 242 (SLO 1, def 5 parts OS)\nCIS 252 (SLO 1, ADT tree recursion)\nCIS 286 (SLO 3, BTS, Hoffman)\nCIS 321\n[6]\n[8]\nCIS 118 (SLO 2, write program)\nCIS 262 (SLO 4, quiz)\nCIS 284 (SLO 4, inherit, Hoffman) CIS 294\nCIS 122\nCIS 680 CF\n[5]\n[13]\n(Identify at least 1\nPLO; identify the year\n[19]\nPLO will be\nassessed)\nPLO #1\n[11]\nPLO #5\n[11]\nPLO #4\n[11]\n[13]\n[21]\n[21]\n[15]\n[11]\nassessment)\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity"
+   ]
+  },
+  {
+   "url": "https://canadacollege.edu/assessmentsloplo/docs/2629/earth-science-3-year-cycle-26-29.pdf",
+   "status": 200,
+   "access": "ok",
+   "pages": 1,
+   "lines": 56,
+   "codes": 10,
+   "say_able_to": 0,
+   "text": [
+    "[42]\n[30]\n[35]\n[4]\n[8]\nOCEN 100\nOCEN 101\nENVS 115\nENVS 130\nOCEN 100\nOCEN 101\n[6]\n[8]\nGEOL 100\nGEOL 101\nMETE 100 (summer)\nGEOG 100\nGEOG 110 (summer)\nGEOG 150\nGEOL 100\nGEOL 101\nMETE 100 (summer)\n[5]\n[13]\n(Identify at least 1\nPLO; identify the year\n[19]\nPLO will be\nassessed)\nPLO #1 (Scientific Method)\n[11]\nPLO #2 (Communication)\n[11]\nPLO #1 (Critical Thinking)\n[11]\n[13]\n[21]\n[21]\n[15]\n[11]\nassessment)\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity"
+   ]
+  },
+  {
+   "url": "https://canadacollege.edu/assessmentsloplo/docs/2629/engineering-3-year-cycle-26-29.pdf",
+   "status": 200,
+   "access": "ok",
+   "pages": 1,
+   "lines": 46,
+   "codes": 9,
+   "say_able_to": 0,
+   "text": [
+    "[42]\n[28]\n[35]\n[4]\n[8]\nENGR 111\nENGR 210\nENGR 240\nENGR 270 ENGR 270\nENGR 100\n[6]\n[8]\nENGR 215 ENGR 230\nENGR 261\nENGR 230\nENGR 260\n[5]\n[13]\n(Identify at least 1\nPLO; identify the year\n[19]\nPLO will be\nassessed)\nPLO #1\n[11]\n[13]\n[21]\n[21]\n[15]\n[11]\nassessment)\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity"
+   ]
+  },
+  {
+   "url": "https://canadacollege.edu/assessmentsloplo/docs/2629/math-3-year-cycle-26-29.pdf",
+   "status": 200,
+   "access": "ok",
+   "pages": 1,
+   "lines": 58,
+   "codes": 20,
+   "say_able_to": 0,
+   "text": [
+    "[42]\n[21]\n[35]\n[4]\n[8]\nMATH 200 and MATH 800\nMATH 251\nMATH 110*\nMATH 241 and MATH 841\nMATH 252\nMATH 811*\nMATH 120\nMATH 145\nMATH 253\n[6]\n[8]\nMATH 225 and MATH 825\nMATH 270\nMATH 818*\nMATH 130**\nMATH 243\nMATH 190*\nMATH 150**\nMATH 275\n[5]\n[13]\n(Identify at least 1\nPLO; identify the year\n[19]\nPLO will be\nassessed)\n[15]\n[11]\nGraphical Representations\n[11]\n[15]\n[11]\n[13]\n[21]\n[21]\n[15]\n[11]\nassessment)\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity"
+   ]
+  },
+  {
+   "url": "https://canadacollege.edu/assessmentsloplo/docs/2629/photonics-and-laser-techn-3-year-cycle-26-29.pdf",
+   "status": 200,
+   "access": "ok",
+   "pages": 1,
+   "lines": 42,
+   "codes": 8,
+   "say_able_to": 0,
+   "text": [
+    "[42]\n[52]\n[35]\n[4]\n[8]\nPALT 401 PALT 402 PALT 407\n[6]\n[8]\nPALT 403 PALT 404\nPALT 406\nPALT 405\nPALT 409\n[5]\n[13]\n(Identify at least 1\nPLO; identify the year\n[19]\nPLO will be\nassessed)\nPLO #1\n[11]\n[13]\n[21]\n[21]\n[15]\n[11]\nassessment)\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity"
+   ]
+  },
+  {
+   "url": "https://canadacollege.edu/assessmentsloplo/docs/2629/physics-3-year-cycle-26-29.pdf",
+   "status": 200,
+   "access": "ok",
+   "pages": 1,
+   "lines": 46,
+   "codes": 6,
+   "say_able_to": 0,
+   "text": [
+    "[42]\n[24]\n[35]\n[4]\n[8]\nPHYS 405 PHYS 260 PHYS 210\n[6]\n[8]\nPHYS 270\nPHYS 220\nPHYS 250\nPHYS 250 PHYS 250\n[5]\n[13]\n(Identify at least 1\nPLO; identify the year\n[19]\nPLO will be\nassessed)\nPLO #1\n[11]\nPLO #2\n[11]\nPLO #3\n[11]\n[13]\n[21]\n[21]\n[15]\n[11]\nassessment)\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity"
+   ]
+  },
+  {
+   "url": "https://canadacollege.edu/assessmentsloplo/docs/2629/rad-tech-3-year-cycle-26-29.pdf",
+   "status": 200,
+   "access": "ok",
+   "pages": 1,
+   "lines": 48,
+   "codes": 7,
+   "say_able_to": 0,
+   "text": [
+    "[42]\n[38]\n[35]\n[4]\n[8]\nRADT 440 RADT 430\nRADT 440\nRADT 420\n[6]\n[8]\nRADT 410\nRADT 420\nRADT 442 RADT 415\nRADT 468\n[5]\n[13]\n(Identify at least 1\nPLO; identify the year\n[19]\nPLO will be\nassessed)\nPLO #1\n[11]\nPLO #2\n[11]\nPLO #3\n[11]\n[13]\n[21]\n[21]\n[15]\n[11]\nassessment)\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity\n☐ Critical Thinking\n[11]\n☐ Communication\n[24]\n☐ Creativity"
+   ]
+  }
+ ]
+}
