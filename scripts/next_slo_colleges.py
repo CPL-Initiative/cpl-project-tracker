@@ -134,6 +134,9 @@ CCCD = "catalog.cccd.edu"
 _spec = importlib.util.spec_from_file_location("public_outline_reports", os.path.join(KB, "public_outline_reports.py"))
 PUBLIC = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(PUBLIC)
+_spec = importlib.util.spec_from_file_location("outline_colleges", os.path.join(KB, "outline_colleges.py"))
+WHOSE = importlib.util.module_from_spec(_spec)      # whose outline a row of a shared list is (S881)
+_spec.loader.exec_module(WHOSE)
 
 
 def _json(path):
@@ -447,7 +450,7 @@ def indexes(root=KB):
     index of it needs: the report pattern, the status words and the client it was built with. Each entry counts its
     course codes by what the host lets anyone read (PUBLIC.standing: public, not_public, no_mark), and an index that
     asked for a report the host marks not public never replaces one that lists a public report. slugs: the line a read or a
-    trial of it carries (index_slugs)."""
+    trial of it carries (index_slugs). whose: {slug: why the index does not say which outlines are its own} (WHOSE)."""
     out, filed = {}, {}
     paths = sorted(glob.glob(os.path.join(root, "course_outline_index", "index_*.json")), key=_run_of)
     docs = [(path, _json(path)) for path in paths]
@@ -460,6 +463,7 @@ def indexes(root=KB):
                "wanted_with_outline": d.get("wanted_with_outline"), "run": str(d.get("run") or _run_of(path)),
                "at": d.get("at") or "", "report_title": d.get("report_title"), "status": d.get("status_keep"),
                "client": d.get("client"), "marks": PUBLIC.marks_of(d), "slugs": index_slugs(host, d.get("coverage") or {}),
+               "whose": {s: why for s in d.get("coverage") or {} for why in [WHOSE.why_not(d, [s], filed[PUBLIC.host_of(d)])] if why},
                **PUBLIC.standing(PUBLIC.public_only(d, filed[PUBLIC.host_of(d)]))}
         by_slug = dict((out.get(host) or {}).get("by_slug") or {})
         for s in one["coverage"]:
@@ -611,8 +615,12 @@ def reread_asks(root=KB):
         if (slug, index_rel) not in cache:
             rd = state.get("rd") or state.setdefault("rd", _reader(root))
             filed_index = rd.catalog_index(slug) if index_rel is None else _json(os.path.join(os.path.dirname(root), index_rel))
-            index = PUBLIC.public_only(filed_index, host_indexes(PUBLIC.host_of(filed_index))) if index_rel else filed_index
-            slugs = slug.split(",")
+            slugs, there = slug.split(","), host_indexes(PUBLIC.host_of(filed_index)) if index_rel else []
+            # The rows the list names for these colleges alone, as the read takes them; none where it refuses the index.
+            filed_index, whose = WHOSE.own(filed_index, slugs, there) if index_rel else (filed_index, None)
+            if whose:
+                filed_index = dict(filed_index, index={}, courses=[])
+            index = PUBLIC.public_only(filed_index, there) if index_rel else filed_index
             courses = rd.wanted_courses(index, slugs)
             folder, void = index.get("host") or rd.host_slug(index["url"]), {str(k) for k in never_load(root)}
             have = rd.held_outcomes(os.path.join(root, "course_outcomes"), folder, index.get("url") or "", slugs, void)
@@ -895,6 +903,13 @@ def queue(root=KB):
                         else:
                             row["why"] += ("; no reread to offer: a new-only reread would ask for 0 courses (%s); the gap "
                                            "is courses the records do not name or a code the two spell apart" % said)
+                elif have and have["whose"].get(slug):
+                    # The reader refuses this index: it does not say which outlines of a shared list are the college's.
+                    row["why"] += "; no reread to offer: index %s: %s" % (have["run"], have["whose"][slug])
+                    if WHOSE.FRESH in have["whose"][slug]:
+                        row.update(prep=True, index_lacks=(have["coverage"].get(slug) or {}).get("with_outline") or 0,
+                                   trigger=trigger("index", slug, 0, host=where, report=have["report_title"], client=have["client"],
+                                                   status=have["status"] if have["status"] != "Active" else None))
                 elif have and have["not_public"] and not have["public"]:
                     row["waits_on"] = "college"
                     row["why"] += "; no reread to offer: " + waits_words(where, have)
@@ -1007,6 +1022,11 @@ def queue(root=KB):
             if not have:
                 row.update(state="index", why="no course index for %s names it" % where,
                            trigger=trigger("index", slug, 0, host=where))
+                continue
+            if have["whose"].get(slug):
+                row["why"] = "index %s: %s" % (have["run"], have["whose"][slug])
+                if WHOSE.FRESH in row["why"]:
+                    row.update(state="reindex", trigger=trigger("index", slug, 0, host=where, report=have["report_title"]))
                 continue
             if have["not_public"] and not have["public"]:
                 # No trial, no read and no other report: the row waits on the college, and the hunt list shows it.
