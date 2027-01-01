@@ -129,6 +129,7 @@ function makeDom(overlayRows, opts) {
     { runScripts: "outside-only", url: "https://cpl-initiative.github.io/cpl-project-tracker/" });
   dom._rows = overlayRows;
   installFetch(dom);
+  dom.window.CPL_API = require("../cpl_api.js");   // the page loads it first
   if (opts.preEval) opts.preEval(dom.window);
   dom.window.eval(SRC);
   return dom;
@@ -160,6 +161,7 @@ function makeLegacyDom(overlayRows, opts) {
     { runScripts: "outside-only", url: "https://cpl-initiative.github.io/cpl-project-tracker/" });
   dom._rows = overlayRows;
   installFetch(dom);
+  dom.window.CPL_API = require("../cpl_api.js");   // the page loads it first
   if (opts.preEval) opts.preEval(dom.window);
   dom.window.eval(SRC);
   return dom;

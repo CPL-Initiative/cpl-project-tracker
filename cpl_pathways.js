@@ -28,10 +28,11 @@
   // Directory adoption-pool: how many rows show before the "Show all N" toggle.
   var DIR_POOL_CAP = 20;
 
-  // ── Config (anon key is public + RLS-gated; mirrors map_export.js) ──────
+  // ── Config ──
   // The Quick Adopt intake (cpl_adoption_interest) is written by adopt_panel.js alone since S746.
   var SUPABASE_URL = "https://hvuwhnbuahrtptokpqfh.supabase.co";
-  var SUPABASE_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh2dXdobmJ1YWhydHB0b2twcWZoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU1NzI0ODEsImV4cCI6MjA5MTE0ODQ4MX0.p0q-93iTM0GkF2z8_q7Vvl1tsX9SFGMM-W7Wdx7WfmM";
+  // The public key comes from cpl_api.js, which the page loads first. Without that file a call carries no key and is refused.
+  function apiHeaders(token, extra) { var A = window.CPL_API; return A ? A.headers(token, extra) : (extra || {}); }
 
   // ── The MAP link beside a credential this college could adopt (Sam, Open Asks Sheet 134
   // card 2, 2026-10-27, "build"): map_links.js draws one chip per college that built a
@@ -1153,7 +1154,7 @@
   function roepHeaders() {
     var S = window.CPL_SESSION;
     if (roepSession() && S && typeof S.authHeaders === "function") return S.authHeaders();
-    return { apikey: SUPABASE_ANON, Authorization: "Bearer " + SUPABASE_ANON };
+    return apiHeaders();
   }
   function roepGet(path, extra) {
     if (typeof window.fetch !== "function") return Promise.reject(new Error("this page cannot read the table"));
@@ -5071,7 +5072,7 @@
   /* What people have asked colleges to give credit for, as the CPL team reads it (cpl_pathways_requests.js). */
   function requestsCtx(ctx) {
     if (!adoptState.data && !adoptState.error) loadAdopt().then(ctx.again, ctx.again);
-    return Object.assign(ctx, { data: adoptState.data, db: { url: SUPABASE_URL, key: SUPABASE_ANON }, letter: loadLetter, contacts: collegeContacts, evidence: evidenceAddress,
+    return Object.assign(ctx, { data: adoptState.data, db: { url: SUPABASE_URL, headers: apiHeaders }, letter: loadLetter, contacts: collegeContacts, evidence: evidenceAddress,
       show: function (c, college, course, by) { openGetCreditBar({ college: college, exhibits: [], what: c.t, opener: by, heading: "Evidence", via: (course ? course + " at " : "") + college, frameTitle: "Evidence for " + c.t, url: evidenceAddress(c, college, course) }); },
       address: function (college, cred) { return location.href.split("#")[0] + "#cpl-pathways/college/" + encodeURIComponent(college) + (cred ? "/credential/" + encodeURIComponent(cred) : ""); } });
   }

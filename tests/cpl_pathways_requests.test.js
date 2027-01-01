@@ -37,7 +37,7 @@ async function open(o) {
     return say(pass || o.signed === "reviewer" ? o.rows || ROWS : []);
   };
   const X = w.CPL_PATHWAYS_REQUESTS, it = { w, X, sent, went, shown: [], page: null };
-  const c = () => ({ data: o.data === undefined ? DATA : o.data, db: { url: "https://db.test", key: "anon" }, trail: [], go: (to) => went.push(to), letter: () => Promise.resolve(o.letter === null ? null : w.CPL_LETTER),
+  const c = () => ({ data: o.data === undefined ? DATA : o.data, db: { url: "https://db.test", headers: require("../cpl_api.js").headers }, trail: [], go: (to) => went.push(to), letter: () => Promise.resolve(o.letter === null ? null : w.CPL_LETTER),
     contacts: (k) => Promise.resolve({ coordinator: "cpl@example.edu" }), address: (k, n) => "https://page.test/#" + k + "/" + n, evidence: (c, k, code) => "library/adopt/evidence/?credential=" + c.t + "&course=" + code, show: (c, k, code) => it.shown.push([c.t, k, code].join("|")), again: () => { it.page = X.draw(c()); } });
   it.page = X.draw(c()); await tick();
   it.rows = () => [...it.page.querySelectorAll("tbody tr:not(.cplprq-letter)")];

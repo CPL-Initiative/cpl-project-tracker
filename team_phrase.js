@@ -13,8 +13,8 @@
  *     rpc/team_pass_verify with the typed phrase as the x-team-pass header and
  *     only stores on a strict `true`.
  *   - Writes: callers keep their own fetch plumbing and call
- *     decorateHeaders(headers, sess) — for a phrase session the bearer stays
- *     the ANON key and x-team-pass rides along (RLS's team_pass_ok() reads
+ *     decorateHeaders(headers, sess) — a phrase session sends no bearer,
+ *     and x-team-pass rides along (RLS's team_pass_ok() reads
  *     the header server-side; a "Bearer undefined" is the classic bug).
  *   - Stale/rotated phrase: a 401/403 on a write with a teamPass session →
  *     handleWriteFailure() drops the stored phrase and returns true so the
@@ -28,8 +28,8 @@
   'use strict';
 
   var SUPABASE_URL = 'https://hvuwhnbuahrtptokpqfh.supabase.co';
-  // Public anon key — the same one committed across the dashboard JS.
-  var SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh2dXdobmJ1YWhydHB0b2twcWZoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU1NzI0ODEsImV4cCI6MjA5MTE0ODQ4MX0.p0q-93iTM0GkF2z8_q7Vvl1tsX9SFGMM-W7Wdx7WfmM';
+  // The public key comes from cpl_api.js, which the page loads first. Without that file a call carries no key and is refused.
+  function apiHeaders(token, extra) { var A = window.CPL_API; return A ? A.headers(token, extra) : (extra || {}); }
   var KEY = 'cpl_team_pass';
 
   // ── Site-scoped phrases (Sam, 2026-08-12) ────────────────────────────────
@@ -58,8 +58,8 @@
     try { return localStorage.getItem(KEY) || null; } catch (e) { return null; }
   }
   // Pseudo-session, shape-compatible with the magic-link session consumers
-  // gate on (`state.sess` truthiness): no access_token → callers fall back to
-  // the anon bearer; teamPass → decorateHeaders attaches x-team-pass.
+  // gate on (`state.sess` truthiness): no access_token → callers send no
+  // bearer; teamPass → decorateHeaders attaches x-team-pass.
   function session() {
     var p = get();
     return p ? { teamPass: p, email: '(team)' } : null;
@@ -108,12 +108,7 @@
     // only the site.
     return fetch(SUPABASE_URL + '/rest/v1/rpc/team_pass_verify', {
       method: 'POST',
-      headers: {
-        apikey: SUPABASE_ANON,
-        Authorization: 'Bearer ' + SUPABASE_ANON,
-        'Content-Type': 'application/json',
-        'x-team-pass': phrase,
-      },
+      headers: apiHeaders(null, { 'Content-Type': 'application/json', 'x-team-pass': phrase }),
       body: JSON.stringify({ p_site: rpcFor(site) }),
     }).then(function (r) {
       if (r.status === 429 || r.status >= 500) return null;

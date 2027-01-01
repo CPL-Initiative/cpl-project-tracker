@@ -988,10 +988,10 @@
   var DRILL = {}, DOPEN = {};
   function courseKey(code) { return String(code || "").replace(/[\s-]+/g, "").toUpperCase(); }
   function subjectOf(key) { var m = /^[A-Z&/]+/.exec(key); return m ? m[0] : "(no subject)"; }
-  /* A public read: the anon key, from the one session module, whatever the session holds. */
+  /* A public read goes as a visitor's, whatever the session holds: the key from the one session module, and no sign-in. */
   function restHeaders(extra) {
     var Sx = window.CPL_SESSION, h = Sx && typeof Sx.authHeaders === "function" ? Sx.authHeaders(extra) : (extra || {});
-    if (h.apikey) h.Authorization = "Bearer " + h.apikey;
+    delete h.Authorization;
     return h;
   }
   function restGetAll(path) {

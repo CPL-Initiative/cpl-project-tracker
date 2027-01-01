@@ -17,9 +17,10 @@
 (function () {
   "use strict";
 
-  // ── Config (anon key is public + RLS-gated; mirrors cpl_chat.js) ──
+  // ── Config ──
   var SUPABASE_URL = "https://hvuwhnbuahrtptokpqfh.supabase.co";
-  var SUPABASE_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh2dXdobmJ1YWhydHB0b2twcWZoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU1NzI0ODEsImV4cCI6MjA5MTE0ODQ4MX0.p0q-93iTM0GkF2z8_q7Vvl1tsX9SFGMM-W7Wdx7WfmM";
+  // The public key comes from cpl_api.js, which the page loads first. Without that file a call carries no key and is refused.
+  function apiHeaders(token, extra) { var A = window.CPL_API; return A ? A.headers(token, extra) : (extra || {}); }
   var REST = SUPABASE_URL + "/rest/v1";
 
   var SOURCE_TYPES = {
@@ -168,7 +169,7 @@
     var redirect = encodeURIComponent(location.origin + location.pathname + "#cpl-news");
     fetch(REST.replace("/rest/v1", "") + "/auth/v1/otp?redirect_to=" + redirect, {
       method: "POST",
-      headers: { apikey: SUPABASE_ANON, "Content-Type": "application/json" },
+      headers: apiHeaders(null, { "Content-Type": "application/json" }),
       body: JSON.stringify({ email: email, create_user: false }),
     }).then(function (r) {
       window.alert(r.ok ? "Check your email for the magic link." : "Sign-in failed (are you an allowed reviewer?).");
@@ -192,7 +193,7 @@
     var sel = "select=*&order=published_at.desc&limit=400";
     // Non-reviewers only get visible rows; reviewers get hidden ones too (to un-hide).
     var url = REST + "/cpl_news?" + sel + (isReviewer() ? "" : "&hidden=eq.false");
-    return fetch(url, { headers: { apikey: SUPABASE_ANON, Authorization: "Bearer " + SUPABASE_ANON } })
+    return fetch(url, { headers: apiHeaders() })
       .then(function (r) { return r.ok ? r.json() : []; })
       .catch(function () { return []; });
   }
@@ -234,12 +235,7 @@
     patch.curated_at = new Date().toISOString();
     fetch(REST + "/cpl_news?id=eq." + row.id, {
       method: "PATCH",
-      headers: {
-        apikey: SUPABASE_ANON,
-        Authorization: "Bearer " + sess.access_token,
-        "Content-Type": "application/json",
-        Prefer: "return=minimal",
-      },
+      headers: apiHeaders(sess.access_token, { "Content-Type": "application/json", Prefer: "return=minimal" }),
       body: JSON.stringify(patch),
     }).then(function (r) { cb(r.ok); }).catch(function () { cb(false); });
   }
@@ -364,7 +360,7 @@
       sendBtn.disabled = true; msg.className = "msg"; msg.textContent = "Submitting…";
       fetch(REST + "/cpl_news_requests", {
         method: "POST",
-        headers: { apikey: SUPABASE_ANON, Authorization: "Bearer " + SUPABASE_ANON, "Content-Type": "application/json", Prefer: "return=minimal" },
+        headers: apiHeaders(null, { "Content-Type": "application/json", Prefer: "return=minimal" }),
         body: JSON.stringify({ url: u, note: (noteIn.value || "").trim() || null, submitted_by: (getSession() || {}).email || null }),
       }).then(function (r) {
         sendBtn.disabled = false;

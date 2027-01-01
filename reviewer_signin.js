@@ -45,8 +45,8 @@
   "use strict";
 
   var SUPABASE_URL = "https://hvuwhnbuahrtptokpqfh.supabase.co";
-  // Public anon key — the same one committed across the dashboard JS.
-  var SUPABASE_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh2dXdobmJ1YWhydHB0b2twcWZoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU1NzI0ODEsImV4cCI6MjA5MTE0ODQ4MX0.p0q-93iTM0GkF2z8_q7Vvl1tsX9SFGMM-W7Wdx7WfmM";
+  // The public key comes from cpl_api.js, which the page loads first. Without that file a call carries no key and is refused.
+  function apiHeaders(token, extra) { var A = window.CPL_API; return A ? A.headers(token, extra) : (extra || {}); }
   var SESSION_KEY = "cpl_sb";
   var RETURN_KEY = "cpl_sb_return_tab";
 
@@ -130,7 +130,7 @@
     var redirect = encodeURIComponent(location.origin + location.pathname + (addr ? "?cpl_return=" + encodeURIComponent(addr) : ""));
     return fetch(SUPABASE_URL + "/auth/v1/otp?redirect_to=" + redirect, {
       method: "POST",
-      headers: { apikey: SUPABASE_ANON, "Content-Type": "application/json" },
+      headers: apiHeaders(null, { "Content-Type": "application/json" }),
       body: JSON.stringify({ email: email, create_user: true })
     });
   }
@@ -145,7 +145,7 @@
   function verifyCode(email, token) {
     return fetch(SUPABASE_URL + "/auth/v1/verify", {
       method: "POST",
-      headers: { apikey: SUPABASE_ANON, "Content-Type": "application/json" },
+      headers: apiHeaders(null, { "Content-Type": "application/json" }),
       body: JSON.stringify({ type: "email", email: email, token: token })
     });
   }
@@ -177,7 +177,7 @@
   }
   function rpc(name, body) {
     return fetch(SUPABASE_URL + "/rest/v1/rpc/" + name, { method: "POST",
-      headers: { apikey: SUPABASE_ANON, Authorization: "Bearer " + SUPABASE_ANON, "Content-Type": "application/json" },
+      headers: apiHeaders(null, { "Content-Type": "application/json" }),
       body: JSON.stringify(body) }).then(function (r) { return r.ok ? r.json() : Promise.reject(new Error(String(r.status))); });
   }
   // A surface with no door mount of its own (the CSM Workspace's ended-access note) hears the door's words here:
@@ -207,7 +207,7 @@
   }
   function claimDoor() {
     return fetch(SUPABASE_URL + "/functions/v1/funding-door", { method: "POST",
-      headers: { apikey: SUPABASE_ANON, Authorization: "Bearer " + SUPABASE_ANON, "Content-Type": "application/json" },
+      headers: apiHeaders(null, { "Content-Type": "application/json" }),
       body: JSON.stringify({ id: door.id, secret: door.secret }) }).then(function (r) { return r.json(); });
   }
   function pollDoor() {

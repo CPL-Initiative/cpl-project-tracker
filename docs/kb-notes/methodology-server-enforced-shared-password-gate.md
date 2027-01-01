@@ -101,12 +101,12 @@ attached for a phrase session and a real Bearer token for a magic-link session
 A phrase/anon session has no user JWT. If the client sends `Authorization:
 "Bearer "` (empty token), **PostgREST rejects the malformed JWT at the auth layer
 with `401` — before your RLS policy (and `team_pass_ok()`) ever runs.** So the
-phrase gate "doesn't work" even though it's correct. Fall back to the **anon key**
-as the bearer when there's no user token (the Supabase-idiomatic anon write):
+phrase gate "doesn't work" even though it's correct. With no user token, send **no
+`Authorization` at all**: the public key goes on `apikey`, and the database reads the
+call as a visitor's. `cpl_api.js` holds the key and builds the headers:
 
 ```js
-var token = (s && s.access_token) || SUPABASE_ANON;   // NEVER "" → "Bearer "
-var h = { apikey: SUPABASE_ANON, Authorization: "Bearer " + token };
+var h = CPL_API.headers(s && s.access_token);   // Authorization only where there is a token
 if (s && s.teamPass) h["x-team-pass"] = s.teamPass;
 ```
 

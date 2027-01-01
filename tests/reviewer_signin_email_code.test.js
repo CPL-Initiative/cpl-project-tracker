@@ -33,6 +33,7 @@ function win(opts) {
   opts = opts || {};
   const dom = new JSDOM('<!doctype html><body><div id="m"></div></body>', { url: "https://example.org/dash.html", runScripts: "dangerously" });
   const w = dom.window;
+  w.CPL_API = require("../cpl_api.js");   // the page loads it first
   w.__calls = [];
   w.fetch = function (url, init) {
     w.__calls.push({ url: String(url), method: init && init.method, headers: init && init.headers, body: init && init.body ? JSON.parse(init.body) : null });
@@ -101,7 +102,7 @@ async function enterCode(w, el, code) {
     check("(b) the code POSTs /auth/v1/verify", !!call && call.method === "POST", call && call.url);
     check("(b) with type email, the address the link went to and the typed token",
       !!call && call.body && call.body.type === "email" && call.body.email === EMAIL && call.body.token === "123456", call && JSON.stringify(call.body));
-    check("(b) with the anon key as apikey", !!call && call.headers && typeof call.headers.apikey === "string" && call.headers.apikey.length > 20);
+    check("(b) with the public key as apikey, and no Authorization", !!call && call.headers && call.headers.apikey === w.CPL_API.key && !("Authorization" in call.headers));
 
     // ── (c) success stores the session as the magic link does ──
     const stored = JSON.parse(w.sessionStorage.getItem("cpl_sb") || "null");

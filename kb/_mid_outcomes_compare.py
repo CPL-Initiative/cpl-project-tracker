@@ -322,7 +322,7 @@ def de_anza_rekeyed(rows, root=ROOT):
 
 
 def _open(endpoint, key, extra=None, method="GET"):
-    headers = {"apikey": key, "Authorization": "Bearer " + key, "Accept": "application/json"}
+    headers = {"apikey": key, "Accept": "application/json"}
     headers.update(extra or {})
     return urllib.request.urlopen(urllib.request.Request(endpoint, headers=headers, method=method), timeout=60)
 

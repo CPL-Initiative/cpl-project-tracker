@@ -71,6 +71,7 @@ from _suggest_unclassified import load_js, norm_college  # noqa: E402
 import cert_naming  # noqa: E402
 import credential_aliases  # noqa: E402
 import exhibit_paths  # noqa: E402
+import public_key  # noqa: E402
 import title_in_use  # noqa: E402
 import _cer_procedures as cer  # noqa: E402  (the quality gate and the course-title tidy, #4791 F3/F4)
 
@@ -1032,22 +1033,10 @@ UNCLASS_PREFIX = "_UNCLASSIFIED::"
 
 
 def anon_key():
-    """The public anon key the Exhibits tab itself reads with (cpl_session.js, the one the page ships), or
+    """The public key the Exhibits tab itself reads with (cpl_api.js, the one file the page reads it from), or
     SUPABASE_ANON_KEY. Public by design: anon may select course_id, field, value and reviewed_at on kb_curation
     (kb/migrations/2026-11-09_kb_curation_hide_reviewer_email.sql) under the read policy kb_curation_read."""
-    key = os.environ.get("SUPABASE_ANON_KEY")
-    if key:
-        return key
-    with open(os.path.join(os.path.dirname(HERE), "cpl_session.js"), encoding="utf-8") as f:
-        return anon_key_in(f.read())
-
-
-def anon_key_in(text):
-    """The anon key a script declares (`var|let|const SUPABASE_ANON = "..."`, any quote style), or ValueError."""
-    m = re.search(r"""\b(?:var|let|const)\s+SUPABASE_ANON\s*=\s*(["'`])([^"'`\s]+)\1""", text)
-    if not m:
-        raise ValueError("no anon key in cpl_session.js")
-    return m.group(2)
+    return os.environ.get("SUPABASE_ANON_KEY") or public_key.public_api()[1]
 
 
 def live_rows(key):
@@ -1058,7 +1047,7 @@ def live_rows(key):
            "&course_id=like." + UNCLASS_PREFIX + "%25&field=eq.unified_title_assignment&order=course_id.asc")
     rows, start, total = [], 0, None
     while True:
-        headers = {"apikey": key, "Authorization": "Bearer " + key, "Accept": "application/json",
+        headers = {"apikey": key, "Accept": "application/json",
                    "Range-Unit": "items", "Range": "%d-%d" % (start, start + LIVE_PAGE - 1)}
         if start == 0:
             headers["Prefer"] = "count=exact"

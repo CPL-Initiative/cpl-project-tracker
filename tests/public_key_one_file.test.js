@@ -3,13 +3,14 @@
 //
 // What can go wrong, and the check that fails when it does:
 //   (a) a script or a page carries its own copy again, the older kind or the newer: the next change of key misses it. The
-//       files still to come are named in STILL, and a file leaves that list in the change that converts it;
+//       one other holder runs on Cloudflare, where no page loads the shared file, and its copy equals the shared one. The
+//       funding page's two scripts are named in STILL until that page changes;
 //   (b) a page loads a script that reads the shared file and leaves the shared file out, or loads it too late: every call
 //       on that page is refused, and a test that loads the script by hand never sees it;
 //   (c) a visitor's call carries an Authorization header, or a signed-in person's call carries something other than their
 //       token: this kind of key is not a token, and a server function that checks tokens refuses it there;
 //   (d) the shared file does not arrive: the page says it cannot reach the data, as on any refused call, and holds no
-//       second key to fall back on.
+//       second key to fall back on. Each script reads the shared file through one line that never throws.
 // Each check is shown failing on a planted fault, so a guard that stops seeing says so here.
 //
 // Run: node tests/public_key_one_file.test.js
@@ -27,16 +28,9 @@ const SHARED = "cpl_api.js";
 const API = require("../" + SHARED);
 const PAGES = ["*.js", "*.mjs", "*.html"];
 
-// The page files still to come: each holds a copy until the second part of this change. None joins the list.
-const STILL = `activity_summaries.js admin.js adopt_panel.js annual_report.js assoc_editor.js budget_editor.js budget_ledger.js
-  card_raci.js card_updates.js cloudflare-worker-proxy.js cobi_brand.js coci_lookup.js college_briefing.js college_cpl_workbook.js
-  college_identity.js commons_canonical_lists.js comms.js contracts.js cpl_chat.js cpl_funding.js cpl_memory.js cpl_news.js
-  cpl_pathways.js cpl_session.js cpl_stories.js fact-sheet/factsheet_edit.js first_light.js governance.js gr_priorities.js
-  kb-portal/config.js library.js map_cleanup_views.js map_data_quality.js map_export.js map_team_queue.js map_users.js
-  master_report.js mission_control.js nav_overlay.js nc_learning_partners.js program_requirements.js project_lifecycle.js
-  projects_editor.js prototype/ccr_universe.js prototype/skyview.html raci.js report_generator.js reviewer_signin.js
-  sierra/sierra.js sierra_training.js statewide_interactive.js team_phrase.js team_phrases.js tests/worker_credential.test.js
-  tmc_builder.js workplan_goals.js`.split(/\s+/);
+// The worker runs on Cloudflare and is pasted there by hand, so it carries the key itself. The funding page loads the two in
+// STILL, and each leaves that list in the change that has the page load the shared file. None joins either.
+const WORKER = "cloudflare-worker-proxy.js", STILL = ["cpl_funding.js", "cpl_session.js"], HOLDS = [WORKER].concat(STILL);
 // The budget letters' own database is another project with its own key, in these two files.
 const OTHER_PROJECT = ["budget-support/web/config.js", "kb-portal/config.js"];
 
@@ -62,11 +56,12 @@ function keysIn(text, file) {
   return older.concat(newer);
 }
 const holders = git(["grep", "-lzE", "eyJ|sb_publishable_", "--"].concat(PAGES)).filter((f) => keysIn(read(f), f).length);
-const strays = holders.filter((f) => f !== SHARED && !STILL.includes(f));
-check("⭐ (a) no script or page outside the list carries a copy of the key", strays.length === 0, strays.join(", ") + " (read it from " + SHARED + ": CPL_API.headers())");
+const strays = holders.filter((f) => f !== SHARED && !HOLDS.includes(f));
 const done = STILL.filter((f) => !holders.includes(f));
-check("⭐ (a) every file on the list still carries one, so a converted file leaves the list", done.length === 0, done.join(", "));
-check("(a) the list only shrinks: 56 files on its first day", STILL.length <= 56 && new Set(STILL).size === STILL.length, String(STILL.length));
+check("⭐ (a) no script or page outside the list carries a copy of the key, and a converted file leaves the list", strays.length === 0 && done.length === 0,
+  strays.length ? strays.join(", ") + " (read it from " + SHARED + ": CPL_API.headers())" : done.join(", ") + " is converted: take it off STILL");
+const same = (text) => keysIn(text, WORKER).join() === API.key;
+check("⭐ (a) the worker's own copy is the shared file's key, so a change of key changes both", same(read(WORKER)), keysIn(read(WORKER), WORKER).map((k) => k.slice(0, 18)).join(", "));
 check("(a) the shared file carries the one copy", keysIn(read(SHARED), SHARED).length === 1);
 {
   // Planted keys are built here, so this file holds none itself.
@@ -75,23 +70,33 @@ check("(a) the shared file carries the one copy", keysIn(read(SHARED), SHARED).l
   check("(a) a planted copy is seen: the older kind, the newer, one written in pieces, and a newer key nobody named",
     keysIn('var K = "' + older + '";', "x.js").length === 1 && keysIn("const K = '" + API.key + "'", "x.js").length === 1
     && keysIn('var K = "' + older.slice(0, 30) + '" +\n  "' + older.slice(30) + '";', "x.js").length === 1 && keysIn('k("' + unnamed + '")', "x.js").length === 1);
+  check("(a) a worker left on another key is seen", !same(read(WORKER).split(API.key).join(older)) && !same(read(WORKER).split(API.key).join(unnamed)) && !same(read(WORKER).split(API.key).join("")));
   check("(a) a stand-in token and another project's key are not this project's", keysIn('var T = "a.b.c", J = "' + other + '";', "x.js").length === 0
     && keysIn('k = "' + unnamed + '"', OTHER_PROJECT[0]).length === 0);
 }
 
 // ── (b) a page loads the shared file before any script that reads it ──
-const scripts = git(["ls-files", "-z", "--"].concat(PAGES)).filter((f) => !/^(tests|chatbox)\//.test(f));
-const readers = new Set(git(["grep", "-lzw", "CPL_API", "--"].concat(PAGES)).filter((f) => f !== SHARED && !/^(tests|chatbox)\//.test(f)));
-// A script that loads a reader by name is one too: the Catalog fetches evidence.js when a request opens.
-function withLoaders(set, namers) {
+// Tests, the server's own folder and the build tools are no part of a page; a11y.config.js lists pages and scripts by name.
+const OUTSIDE = /^(tests|chatbox|scripts|tools|vendor)\/|(^|\/)a11y\.config\.js$/;
+const scripts = git(["ls-files", "-z", "--"].concat(PAGES)).filter((f) => !OUTSIDE.test(f));
+const readers = new Set(git(["grep", "-lzw", "CPL_API", "--"].concat(PAGES)).filter((f) => f !== SHARED && !OUTSIDE.test(f)));
+// A script that loads a reader by name is one too: the Catalog fetches evidence.js when a request opens. `named` gives, for
+// each script, the scripts its own text names in a string.
+function withLoaders(set, named) {
   const all = new Set(set);
   for (let grew = true; grew;) {
     grew = false;
-    [...all].filter((f) => /\.m?js$/.test(f)).forEach((f) => namers(path.basename(f)).forEach((n) => { if (!all.has(n) && n !== SHARED) { all.add(n); grew = true; } }));
+    const bases = new Set([...all].map((f) => path.basename(f)));
+    Object.keys(named).forEach((f) => { if (!all.has(f) && f !== SHARED && named[f].some((n) => bases.has(n))) { all.add(f); grew = true; } });
   }
   return all;
 }
-const needs = withLoaders(readers, (base) => git(["grep", "-lzE", "[\"'`/]" + base.replace(/\./g, "\\.") + "(\\?[^\"'`]*)?[\"'`]", "--", "*.js", "*.mjs"]).filter((f) => !/^(tests|chatbox)\//.test(f) && !/(^|\/)a11y\.config\.js$/.test(f)));
+const NAMES = {};
+git(["grep", "-hoE", "--null", "-H", "[\"'`/][A-Za-z0-9_.-]+\\.m?js(\\?[^\"'`]{0,40})?[\"'`]", "--", "*.js", "*.mjs"]).join("\0").split("\n").forEach((line) => {
+  const at = line.indexOf("\0"), f = line.slice(0, at), n = (/([A-Za-z0-9_.-]+\.m?js)/.exec(line.slice(at + 1)) || [])[1];
+  if (at > 0 && n && !OUTSIDE.test(f)) (NAMES[f] = NAMES[f] || []).push(n);
+});
+const needs = withLoaders(readers, NAMES);
 // The page's fault, or "": its first script that needs the shared file, and where the shared file stands.
 function late(html, page, need) {
   const re = /<script\b([^>]*)>([\s\S]*?)<\/script>/gi, text = html.replace(/<!--[\s\S]*?-->/g, "");
@@ -108,12 +113,15 @@ function late(html, page, need) {
   if (!shared.plain) return page + " loads " + SHARED + " with defer, async or as a module, so it can run after " + first.name;
   return shared.at < first.at ? "" : page + " loads " + first.name + " before " + SHARED;
 }
-const pages = scripts.filter((f) => /\.html$/.test(f)), faults = pages.map((p) => late(read(p), p, needs)).filter(Boolean);
+// The funding page and its memo load the shared file in the change that converts their two scripts. Until then each answers for
+// the scripts its own tags name; cpl_funding.js names college_briefing.js too, for the one-institution view, which is off.
+const LATER = ["funding-model/index.html", "funding-model/memo/index.html"];
+const pages = scripts.filter((f) => /\.html$/.test(f)), faults = pages.map((p) => late(read(p), p, LATER.includes(p) ? readers : needs)).filter(Boolean);
 check("⭐ (b) every page that loads a script reading the shared file loads the shared file first", faults.length === 0, faults.join("; "));
 const loading = pages.filter((p) => new RegExp("<script[^>]+src=[\"'][./]*" + SHARED.replace(".", "\\.")).test(read(p)));
 check("(b) the pages that load it are found: the Library, the Catalog and its evidence page", ["library/index.html", "library/adopt/index.html", "library/adopt/evidence/index.html"].every((p) => loading.includes(p)), loading.join(", "));
 check("(b) the scripts that read it are found, and the Catalog needs it for evidence.js too", ["library/public_library.js", "library/adopt/adopt.js", "library/adopt/evidence.js"].every((f) => readers.has(f))
-  && withLoaders(new Set(["library/adopt/evidence.js"]), (b) => (b === "evidence.js" && /["']\.\/evidence\.js["']/.test(read("library/adopt/adopt.js")) ? ["library/adopt/adopt.js"] : [])).has("library/adopt/adopt.js"));
+  && withLoaders(new Set(["library/adopt/evidence.js"]), NAMES).has("library/adopt/adopt.js"));
 {
   const need = new Set(["library/x.js"]), tag = (s, more) => '<script src="' + s + '"' + (more || "") + "></script>";
   const p = (...tags) => late("<body>" + tags.join("\n") + "</body>", "library/index.html", need);
@@ -124,20 +132,38 @@ check("(b) the scripts that read it are found, and the Catalog needs it for evid
   check("(b) a page's own inline script counts as one that reads it", /never/.test(late("<script>fetch(u, { headers: CPL_API.headers() })</script>", "library/index.html", new Set())));
 }
 
+// ── (c), (d) every script of a page: how it reads the shared file, and what it puts on Authorization ──
+const code = scripts.filter((f) => f !== SHARED && !/^budget-support\//.test(f));
+// The one line: with no shared file it hands back the caller's own headers, so the call goes out with no key and is refused.
+const ONE = "function apiHeaders(token, extra) { var A = window.CPL_API; return A ? A.headers(token, extra) : (extra || {}); }";
+const bare = (text) => text.replace(/<!--[\s\S]*?-->/g, "").split("\n").filter((l) => /\bCPL_API\b/.test(l) && !/^\s*(\/\/|\*|\/\*)/.test(l) && l.trim() !== ONE).map((l) => l.trim().slice(0, 90));
+const other = code.filter((f) => readers.has(f) && bare(read(f)).length);
+check("⭐ (d) every script reads the shared file through the one line that cannot fail without it", other.length === 0, other.map((f) => f + ": " + bare(read(f)).join(" | ")).join("; "));
+check("(d) a planted direct read is seen, and the line itself and a comment are not", bare("h = CPL_API.headers();").length === 1 && bare("  " + ONE + "\n  // CPL_API holds the key").length === 0);
+// What a script puts after "Authorization": a person's token is never named for a key.
+const keyed = (text) => (text.match(/\bauthorization\b["']?\]?\s*[:=](?!=)[^,;}\n]*/gi) || []).filter((v) => /anon|apikey|\bkey\b|CPL_API/i.test(v.replace(/^authorization/i, "")));
+const wrong = code.filter((f) => !STILL.includes(f) && keyed(read(f)).length);
+check("⭐ (c) no script or page puts the key on Authorization", wrong.length === 0, wrong.map((f) => f + ": " + keyed(read(f)).join(" | ")).join("; "));
+check("(c) a planted one is seen in each way it was written, and a person's token is not", ['{ apikey: K, Authorization: "Bearer " + SUPABASE_ANON }', "h['Authorization'] = 'Bearer ' + A.key;", "'Authorization': `Bearer ${anonKey()}`", 'Authorization: "Bearer " + (tok || ANON)']
+  .every((t) => keyed(t).length === 1) && ['h.Authorization = "Bearer " + s.access_token;', "{ Authorization: `Bearer ${bearer}` }", 'h.Authorization !== "Bearer " + h.apikey'].every((t) => keyed(t).length === 0));
+
 // ── (c), (d) the pages themselves, with the scripts their own tags name, in the tags' order ──
-function open(page, address, answer, opts) {
-  const w = new JSDOM(read(page), { url: address, runScripts: "outside-only", pretendToBeVisual: true }).window, calls = [];
-  w.Element.prototype.scrollIntoView = function () {};
-  w.TextDecoder = TextDecoder;
+// The database as a page meets it: it refuses a call with no key, and one whose Authorization is no token.
+function database(w, calls, answer) {
   w.fetch = function (url, init) {
     url = String(url);
     if (url.indexOf(API.url) !== 0) return Promise.resolve(answer(url) || { ok: false, status: 404, json: () => Promise.reject(new Error("404")) });
     const h = (init && init.headers) || {};
     calls.push({ url, headers: h });
-    // The database refuses a call with no key, and one whose Authorization is no token.
     const ok = h.apikey === API.key && (!h.Authorization || /^Bearer [\w-]+\.[\w-]+\.[\w-]+$/.test(h.Authorization));
     return Promise.resolve(ok ? { ok: true, status: 200, json: () => Promise.resolve(answer(url) || []) } : { ok: false, status: 401, json: () => Promise.reject(new Error("401")) });
   };
+}
+function open(page, address, answer, opts) {
+  const w = new JSDOM(read(page), { url: address, runScripts: "outside-only", pretendToBeVisual: true }).window, calls = [];
+  w.Element.prototype.scrollIntoView = function () {};
+  w.TextDecoder = TextDecoder;
+  database(w, calls, answer);
   const re = /<script\b([^>]*)\bsrc="([^"]+)"([^>]*)>/g;
   let m;
   while ((m = re.exec(read(page)))) {
@@ -178,6 +204,27 @@ const files = (url) => (/supabase/.test(url) ? (/cpl_library_public/.test(url) ?
   t.d.getElementById("ev-letter").click();
   await settle();
   check("⭐ (c) the evidence page reads the outcomes and the college's contact as a visitor", t.calls.map((c) => /\/v1\/(\w+)\?/.exec(c.url)[1]).join() === "course_outcomes,map_college_contacts_pub" && t.calls.every(plain), JSON.stringify(t.calls));
+
+  // One COBI tab, after the scripts COBI's own page loads before it: signed out, signed in, and on the team phrase.
+  const token = [{ alg: "HS256" }, { email: "reader@example.org" }, "signature"].map((x) => Buffer.from(JSON.stringify(x)).toString("base64url")).join(".");
+  const tab = async (as) => {
+    const w = new JSDOM('<div id="college-identity-root"></div>', { url: SITE, runScripts: "outside-only" }).window, calls = [];
+    if (as.token) w.sessionStorage.setItem("cpl_sb", JSON.stringify({ access_token: as.token, email: "reader@example.org", exp: Date.now() + 3600e3 }));
+    if (as.phrase) w.localStorage.setItem("cpl_team_pass", as.phrase);
+    database(w, calls, (url) => (/map_colleges\?/.test(url) ? [{ college_id: 1, college_name: "Alpha College", entity_kind: "college", variants: [] }] : []));
+    [SHARED, "cpl_session.js", "team_phrase.js", "college_identity.js"].filter((s) => s !== as.without).forEach((s) => w.eval(read(s)));
+    w.CPL_COLLEGE_IDENTITY_TAB.activate();
+    await settle();
+    return { calls, text: w.document.body.textContent, say: JSON.stringify(calls).slice(0, 700) };
+  };
+  let c = await tab({});
+  check("⭐ (c) a COBI tab signed out reads as a visitor, and its table draws", c.calls.length === 3 && c.calls.every(plain) && /Every entity \(1 of 1\)/.test(c.text), c.say);
+  c = await tab({ token });
+  check("⭐ (c) signed in, each of its reads carries the person's own token beside the key", c.calls.length === 3 && c.calls.every((x) => x.headers.Authorization === "Bearer " + token && x.headers.apikey === API.key), c.say);
+  c = await tab({ phrase: "the words" });
+  check("⭐ (c) on the team phrase the words ride in their own header, and no Authorization", c.calls.length === 3 && c.calls.every((x) => plain(x) && x.headers["x-team-pass"] === "the words"), c.say);
+  c = await tab({ token, without: SHARED });
+  check("(d) without the shared file the tab says the read was refused, and sends no key", /Could not read map_colleges: 401/.test(c.text) && c.calls.every((x) => !x.headers.apikey), c.say);
 
   const passed = results.filter((r) => r[1]).length;
   results.forEach((r) => { if (!r[1]) console.log("FAIL  " + r[0] + (r[2] ? "\n      " + String(r[2]).slice(0, 900) : "")); });

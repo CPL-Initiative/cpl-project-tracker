@@ -19,9 +19,9 @@
   "use strict";
 
   var REST = "https://hvuwhnbuahrtptokpqfh.supabase.co/rest/v1/";
-  /* Public anon key, the same one cpl_session.js already sends. Used only when
-     that helper has not loaded (a bare test). */
-  var ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh2dXdobmJ1YWhydHB0b2twcWZoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU1NzI0ODEsImV4cCI6MjA5MTE0ODQ4MX0.p0q-93iTM0GkF2z8_q7Vvl1tsX9SFGMM-W7Wdx7WfmM";
+  /* Used only when cpl_session.js has not loaded (a bare test). */
+  // The public key comes from cpl_api.js, which the page loads first. Without that file a call carries no key and is refused.
+  function apiHeaders(token, extra) { var A = window.CPL_API; return A ? A.headers(token, extra) : (extra || {}); }
   var PAGE = 40;
   /* The cards in their standard order: Programs before Subjects, Exhibits before Credit Recs, Connections last
      (Sam, 2026-12-24). Learning partner offerings opens inside the Credentials card (Sam, same day), at its own address, and the
@@ -504,8 +504,8 @@
     var h;
     if (window.CPL_SESSION && typeof CPL_SESSION.authHeaders === "function") h = CPL_SESSION.authHeaders(extra || {});
     else {
-      var tok = (session() && session().magic && session().magic.access_token) || ANON;
-      h = { apikey: ANON, Authorization: "Bearer " + tok };
+      var tok = session() && session().magic && session().magic.access_token;
+      h = apiHeaders(tok);
       if (extra) Object.keys(extra).forEach(function (k) { h[k] = extra[k]; });
     }
     if (window.CPL_TEAM_PHRASE && typeof CPL_TEAM_PHRASE.decorateHeaders === "function") {
@@ -3711,12 +3711,13 @@
   function assistItems(scope, pillar, who) {
     var out = [], unread = 0, seen = {}, held = {}, J = jobTable();
     ((PRIO.data || {}).items || []).forEach(function (it) {
-      var on = jobLists(it), waits = J ? J.waitsOn(it) : "";
+      /* A job two parties share counts and lists under each, and under one of them it says that party's courses (Sam, 2026-12-31). */
+      var on = jobLists(it), by = J ? J.holders(it) : [], waits = who || by[0] || "";
       if ((scope && on.indexOf(scope) < 0) || (pillar && it.pillar !== pillar)) return;
-      held[waits] = (held[waits] || 0) + 1;
-      if (who && waits !== who) return;
+      by.forEach(function (w) { held[w] = (held[w] || 0) + 1; });
+      if (who && by.indexOf(who) < 0) return;
       out.push({ kind: "job", id: it.id, n: it.list_n, name: it.name, metric: it.metric, lines: it.metric_lines, pillar: it.pillar, lists: on, acts: it.sam_acted || [], parked: it.parked || [], waits: waits,
-        who: J && J.WAITS[waits] || "", size: J ? J.sizeSaid(it) : "", from: J ? J.sizeFrom(it) : "", shares: J ? J.shares(it) : [], why: "", stage: stageOf(it), href: J ? J.address(it.id) : "", bot: J ? J.bot(it).area : "" });
+        who: J && J.WAITS[waits] || "", size: J ? (who ? J.sizeFor(it, who) : J.sizeSaid(it)) : "", from: J ? J.sizeFrom(it) : "", shares: J ? J.shares(it) : [], why: "", stage: stageOf(it), href: J ? J.address(it.id) : "", bot: J ? J.bot(it).area : "" });
     });
     if (who) return { items: out, unread: 0, held: held };   /* a key number waits on nobody yet */
     layout().order.forEach(function (k) {

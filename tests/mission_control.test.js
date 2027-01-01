@@ -64,6 +64,7 @@ function makeDom(hash, fetchImpl) {
       "</body></html>",
     { runScripts: "outside-only", url: "https://cpl-initiative.github.io/cpl-project-tracker/" + (hash || "") });
   const w = dom.window;
+  w.CPL_API = require("../cpl_api.js");   // the page loads it first
   w.fetch = fetchImpl || function () { return Promise.resolve({ ok: false, status: 404, json: () => Promise.resolve([]) }); };
   w.eval(SRC);
   return dom;
@@ -80,8 +81,8 @@ function makeDom(hash, fetchImpl) {
   // unlocks Mission Control (it lives in the same tab), via the x-team-pass header.
   const hTeam = API._headersFor({ teamPass: "secret" });
   check("team-phrase write attaches x-team-pass", hTeam["x-team-pass"] === "secret");
-  check("team-phrase write sends the anon key as bearer (never an empty Bearer)",
-    hTeam.Authorization === "Bearer " + hTeam.apikey && hTeam.Authorization !== "Bearer ");
+  check("team-phrase write sends the public key on apikey and no Bearer, empty or not",
+    hTeam.apikey === pdom.window.CPL_API.key && !("Authorization" in hTeam));
   const hSess = API._headersFor({ access_token: "jj.aa.bb" });
   check("magic-link write sends its Bearer token + no x-team-pass",
     hSess.Authorization === "Bearer jj.aa.bb" && !("x-team-pass" in hSess));
