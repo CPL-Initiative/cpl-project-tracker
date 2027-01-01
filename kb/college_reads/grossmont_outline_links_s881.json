@@ -1,0 +1,31 @@
+{
+ "_readme": "S881, 2027-01-01, courses with neither SLOs nor objectives (the objectives and SLOs push, step 1), the second look. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read. The committee's list of outlines answers 200 and breaks in the browser (run 53134736359), so its links are read from its own HTML. The mathematics department's page opens its sections.",
+ "college": "Grossmont College",
+ "questions": {
+  "folders": "Every outline the page links, with its address.",
+  "math": "The course SLOs of MATH 125, MATH C2210, MATH C2220 and STAT C1000, as printed."
+ },
+ "keywords": [
+  "Math 125"
+ ],
+ "stop_on_refusal": true,
+ "pages": [
+  {
+   "url": "https://www.grossmont.edu/faculty-staff/curriculum-committee/course-outlines/index.php",
+   "answers": [
+    "folders"
+   ],
+   "file": "links",
+   "links": "course-outlines/|_discipline|_outlines",
+   "why": "every outline on the list"
+  },
+  {
+   "url": "https://www.grossmont.edu/academics/programs/mathematics/mathematics-slo.php",
+   "answers": [
+    "math"
+   ],
+   "expand": true,
+   "why": "four courses with neither list"
+  }
+ ]
+}

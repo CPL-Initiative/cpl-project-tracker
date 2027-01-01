@@ -1,0 +1,31 @@
+{
+ "_readme": "S881, 2027-01-01, courses with neither SLOs nor objectives (the objectives and SLOs push, step 1), the second look. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read. The new page prints Links to be added for every division's SLO statements, and the accounting report's old address answers 404. Do the assessment reports or the college's archive site still hold them?",
+ "college": "El Camino College",
+ "questions": {
+  "list": "Each report or statement that is still linked, with its address."
+ },
+ "keywords": [
+  "Math 125"
+ ],
+ "stop_on_refusal": true,
+ "pages": [
+  {
+   "url": "https://www.elcamino.edu/academics/outcomes/course-level-learning-outcomes/slo-assessment-reports.php",
+   "answers": [
+    "list"
+   ],
+   "file": "links",
+   "links": "\\.pdf|report|statement",
+   "why": "assessment reports print each SLO they assess"
+  },
+  {
+   "url": "https://archive.elcamino.edu/academics/slo/LearningOutcomes_AlignmentGrids_Timelines.aspx",
+   "answers": [
+    "list"
+   ],
+   "file": "links",
+   "links": "\\.pdf|slo|statement",
+   "why": "the archive's list of SLO statements"
+  }
+ ]
+}

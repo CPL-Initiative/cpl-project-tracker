@@ -1027,6 +1027,43 @@ def read_robots(reader, url: str, pattern: re.Pattern) -> dict:
     return finish(dict(out, status=r.status, access="challenge" if waf else classify_access(r.status, ""), text=text), pattern)
 
 
+# "file": "links" | "sheet" | "word" on a page (S881, kb/college_files.py): one plain request in place of a page load, for
+# what the browser does not open. Grossmont's list of course outlines answers 200 and breaks in the browser, its
+# outlines are Word files, and Laney publishes its course SLOs as spreadsheets. "links" prints each link the page's
+# "links" pattern matches, uncapped; "sheet" prints each sheet's first rows and the rows its "rows" pattern matches;
+# "word" prints the file's text.
+SHEET_HEAD_ROWS = 4
+
+
+def read_file(reader, url: str, target: dict) -> dict:
+    import college_files as cf
+    kind, got = target["file"], cf.fetch(reader, url)
+    data = got.pop("data")
+    rec = dict(got, kind=kind, bytes=len(data or b""), excerpts=[], text="")
+    if data is None:
+        return rec
+    try:
+        if kind == "links":
+            rx = re.compile(target.get("links") or ".", re.I)
+            found = cf.page_links(data, rec.get("final_url") or url)
+            lines = ["- %s -> %s" % (ln["text"][:120], ln["href"]) for ln in found if rx.search(ln["href"]) or rx.search(ln["text"])]
+            lines = ["%d links on the page, %d match" % (len(found), len(lines))] + lines
+        elif kind == "sheet":
+            rx, rows, seen = re.compile(target.get("rows") or ".", re.I), cf.sheet_rows(data), {}
+            lines = []
+            for sheet, n, cells in rows:
+                seen[sheet] = seen.get(sheet, 0) + 1
+                if seen[sheet] <= SHEET_HEAD_ROWS or rx.search(" | ".join(cells)):
+                    lines.append("%s!%d | %s" % (sheet, n, " | ".join(cells)[:3000]))
+            lines = ["sheets: %s" % seen] + lines
+        else:
+            lines = cf.word_text(data).split("\n")
+    except Exception as exc:
+        return dict(rec, access="unread", error="%s: %s" % (type(exc).__name__, str(exc).splitlines()[0][:200] if str(exc) else ""))
+    text = "\n".join(ln.rstrip() for ln in lines)
+    return dict(rec, file_lines=text.split("\n"), chars=len(text), sha256=hashlib.sha256(data).hexdigest()[:16])
+
+
 def read_hand_filed_copy(college: str, url: str, pattern: re.Pattern) -> dict:
     """The college's hand-filed catalog, read as the harvest's capture reads it (S714): the file its provenance record
     (kb/hand_filed_catalogs/<slug>.json) names, fetched from its copy_url with the hand-filed-copy user agent and
@@ -1068,6 +1105,11 @@ def print_page(n: int, rec: dict, pattern: re.Pattern, plan: dict | None = None)
               "sha256", "bytes", "extractor", "title", "h1", "expanded", "error"):
         if rec.get(k) not in (None, ""):
             print("%s: %s" % (k, rec[k]))
+    if rec.get("file_lines") is not None:
+        print("--- the file's lines ---")
+        for line in rec["file_lines"]:
+            print(line[:4000])
+        return
     if rec.get("frame"):
         fr = rec["frame"]
         print("--- may another site frame it ---")
@@ -1290,6 +1332,8 @@ def read_plan(argv: list[str] | None = None) -> int:
                     rec = {"url": url, "access": "not_asked", "error": ended[host]}
                 elif target.get("robots"):
                     rec = read_robots(reader, url, pattern)
+                elif target.get("file"):
+                    rec = read_file(reader, url, target)
                 else:
                     rec = read_one(reader, url, pattern, cache,
                                    expand=bool(target.get("expand")) and not parent,

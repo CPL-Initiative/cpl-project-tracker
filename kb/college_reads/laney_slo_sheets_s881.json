@@ -1,0 +1,67 @@
+{
+ "_readme": "S881, 2027-01-01, courses with neither SLOs nor objectives (the objectives and SLOs push, step 1), the second look. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read. The assessment committee's page links a sheet of every course's SLOs for each term since Fall 2020. A course that has left the current sheet may stand in an older one.",
+ "college": "Laney College",
+ "questions": {
+  "sheet": "Which columns hold the course, its SLOs and their dates, and the rows of media, dance, commercial music and the 15 courses whose outline was never asked."
+ },
+ "keywords": [
+  "Math 125"
+ ],
+ "stop_on_refusal": true,
+ "pages": [
+  {
+   "url": "https://laney.edu/hubfs/Fall%202025%20SLOs%20for%20Syllabi.xlsx",
+   "answers": [
+    "sheet"
+   ],
+   "file": "sheet",
+   "rows": "\\b(?:MEDIA|DANC\\w*|MACH|MUSIC\\w*|CM|ASTR|BIOL|CHEM|COUN|MATH|PHYS|CIS)\\b",
+   "why": "Fall 2025"
+  },
+  {
+   "url": "https://laney.edu/hubfs/Current-SLOs-and-PLOs-Spring-2025-12.10.25.xlsx",
+   "answers": [
+    "sheet"
+   ],
+   "file": "sheet",
+   "rows": "\\b(?:MEDIA|DANC\\w*|MACH|MUSIC\\w*|CM|ASTR|BIOL|CHEM|COUN|MATH|PHYS|CIS)\\b",
+   "why": "Spring 2025"
+  },
+  {
+   "url": "https://laney.edu/hubfs/Current-SLOs-and-PLOs-Fall-2024-8.12.24.xlsx",
+   "answers": [
+    "sheet"
+   ],
+   "file": "sheet",
+   "rows": "\\b(?:MEDIA|DANC\\w*|MACH|MUSIC\\w*|CM|ASTR|BIOL|CHEM|COUN|MATH|PHYS|CIS)\\b",
+   "why": "Fall 2024"
+  },
+  {
+   "url": "https://laney.edu/hubfs/Current-SLOs-and-PLOs-Fall-23-6.14.23.xlsx",
+   "answers": [
+    "sheet"
+   ],
+   "file": "sheet",
+   "rows": "\\b(?:MEDIA|DANC\\w*|MACH|MUSIC\\w*|CM|ASTR|BIOL|CHEM|COUN|MATH|PHYS|CIS)\\b",
+   "why": "Fall 2023"
+  },
+  {
+   "url": "https://laney.edu/hubfs/Current-SLOs-Spring-2022.xlsx",
+   "answers": [
+    "sheet"
+   ],
+   "file": "sheet",
+   "rows": "\\b(?:MEDIA|DANC\\w*|MACH|MUSIC\\w*|CM|ASTR|BIOL|CHEM|COUN|MATH|PHYS|CIS)\\b",
+   "why": "Spring 2022"
+  },
+  {
+   "url": "https://laney.edu/hubfs/Current-SLOs-and-PLOs-Fall-2020-8.17.20.xlsx",
+   "answers": [
+    "sheet"
+   ],
+   "file": "sheet",
+   "rows": "\\b(?:MEDIA|DANC\\w*|MACH|MUSIC\\w*|CM|ASTR|BIOL|CHEM|COUN|MATH|PHYS|CIS)\\b",
+   "why": "Fall 2020"
+  }
+ ]
+}
