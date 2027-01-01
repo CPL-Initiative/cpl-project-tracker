@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2027-01-01T07:51:50Z",
+ "written_at": "2027-01-01T08:23:56Z",
  "rows": [
   {
    "key": "requirements",
@@ -92,7 +92,7 @@
     {
      "n": 5688,
      "of": 6296,
-     "words": "titles carry a review stamp (1,102 AI-checked, each counted at 0.75), counting 1 titles MAP carries with no entry yet; 3,189 credentials, 2,816 of 3,612 records stamped",
+     "words": "titles carry a review stamp (1,102 AI-checked, each counted at 0.75), counting 1 titles MAP carries with no entry yet; 3,189 credentials, 2,823 of 3,619 records stamped",
      "open": "#commons/lists/exhibits"
     }
    ],
@@ -152,7 +152,7 @@
    ],
    "machine": {
     "what": "the saving run and the fold",
-    "at": "2026-12-31T07:32:00Z",
+    "at": "2027-01-01T08:12:32Z",
     "every_hours": 24
    },
    "facts": {
@@ -166,10 +166,10 @@
     "ai_checked_weight": 0.75,
     "credited": 5688,
     "confirmed": 2847,
-    "records": 3612,
-    "records_stamped": 2816,
+    "records": 3619,
+    "records_stamped": 2823,
     "saved_at": "2026-12-30T15:39:08Z",
-    "fold_at": "2026-12-31T07:32:00Z",
+    "fold_at": "2027-01-01T08:12:32Z",
     "map_titles": 5918,
     "unclassified": 1,
     "left_map": 1,
@@ -220,9 +220,9 @@
    "status_file": "kb/status/course.json",
    "pair": [
     {
-     "n": 12144,
+     "n": 12140,
      "of": 16020,
-     "words": "cards the auditor scores 0.85 or better; 3,683 at needs review, 192 at needs repair, 1 not ready",
+     "words": "cards the auditor scores 0.85 or better; 3,687 at needs review, 192 at needs repair, 1 not ready",
      "open": "#coci-lookup/courses"
     }
    ],
@@ -231,14 +231,14 @@
    ],
    "issues": [
     {
-     "n": 58,
+     "n": 61,
      "words": "common courses (cards) carry a discipline no seed has touched, capped at 0.79",
      "owner": "the Common Subjects reference",
      "carry": "no_procedure",
      "open": "#coci-lookup/list/seedless"
     },
     {
-     "n": 5,
+     "n": 4,
      "words": "common courses (cards) whose catalog description reads as another discipline than the one they carry (Kinesiology)",
      "owner": "CPL curator (rule on each and say why; a reason marked for similar cards becomes a procedure)",
      "carry": "unsure",
@@ -281,23 +281,23 @@
    ],
    "machine": {
     "what": "the auditor",
-    "at": "2026-12-31T08:01:33+00:00",
+    "at": "2027-01-01T08:20:35+00:00",
     "every_hours": 24
    },
    "facts": {
     "total": 16020,
-    "ready": 12144,
-    "needs_review": 3683,
+    "ready": 12140,
+    "needs_review": 3687,
     "needs_repair": 192,
     "not_ready": 1,
     "cap": 0.79,
-    "at_90": 6090,
+    "at_90": 6089,
     "receipt_credit": {
      "ai_checked_weight": 0.75,
      "bulk_confirm_minute": "2026-11-24T12:46",
      "with": {
-      "at_85": 12144,
-      "at_90": 6090,
+      "at_85": 12140,
+      "at_90": 6089,
       "needs_repair": 192
      },
      "without": {
@@ -305,11 +305,11 @@
       "at_90": 2547,
       "needs_repair": 505
      },
-     "cards_up": 11785,
+     "cards_up": 11781,
      "cards_down": 0,
      "credited": {
       "person": 2095,
-      "ai_checked": 1055,
+      "ai_checked": 1051,
       "bulk_confirm": 9078
      }
     },
@@ -325,17 +325,17 @@
      "merged": 350
     },
     "to_confirm": {
-     "cards": 1,
+     "cards": 4,
      "ruled_elsewhere": 50,
      "ruled_here": 7,
-     "disciplines": 1,
+     "disciplines": 4,
      "batch1": 0,
      "batch1_ids": [],
      "batch1_of": 639,
      "batch1_below_ready": 63,
      "batch_source": "kb/status/remint_evidence.json",
      "lift": 0.21,
-     "lifts_to_ready": 1,
+     "lifts_to_ready": 4,
      "pending": 0,
      "open": "#coci-lookup/list/seedless",
      "by_discipline": [
@@ -348,6 +348,36 @@
        "lifts_to_ready": 1,
        "first": "AUTB M1041",
        "courses": "AUTB M1041:71"
+      },
+      {
+       "discipline": "Counseling",
+       "code": "COUN",
+       "cards": 1,
+       "batch1": 0,
+       "pending": 0,
+       "lifts_to_ready": 1,
+       "first": "COUN M1174",
+       "courses": "COUN M1174:74"
+      },
+      {
+       "discipline": "English",
+       "code": "ENGL",
+       "cards": 1,
+       "batch1": 0,
+       "pending": 0,
+       "lifts_to_ready": 1,
+       "first": "ENGL M1216",
+       "courses": "ENGL M1216:77"
+      },
+      {
+       "discipline": "Health Care Ancillaries",
+       "code": "HTEC",
+       "cards": 1,
+       "batch1": 0,
+       "pending": 0,
+       "lifts_to_ready": 1,
+       "first": "HTEC M9022",
+       "courses": "HTEC M9022:73"
       }
      ],
      "filings_owed": [
@@ -420,7 +450,7 @@
      "blank_description": 537,
      "discipline_title_mismatch": 893,
      "blank_discipline": 69,
-     "seed_untouched_discipline": 58,
+     "seed_untouched_discipline": 61,
      "top_discipline_disagreement": 1052,
      "unit_anomaly": 3209
     }
@@ -496,7 +526,7 @@
    ],
    "machine": {
     "what": "the worklist build, last changed",
-    "at": "2026-12-31T23:51:15Z",
+    "at": "2026-12-31T07:43:00Z",
     "every_hours": null
    },
    "facts": {
@@ -622,7 +652,7 @@
    ],
    "machine": {
     "what": "the daily sync of the picks and the daily scan",
-    "at": "2026-12-31T07:31:56Z",
+    "at": "2027-01-01T08:12:29Z",
     "every_hours": 24
    },
    "facts": {
@@ -635,7 +665,7 @@
     "modal": 0,
     "shared": [],
     "missed_alignment": 0,
-    "scanned_at": "2026-12-31",
+    "scanned_at": "2027-01-01",
     "procedures_on": 6
    },
    "sources": [
@@ -871,7 +901,7 @@
      {
       "ref": "course",
       "title": "Common Course Reference",
-      "n": 58,
+      "n": 61,
       "words": "common courses (cards) carry a discipline no seed has touched, capped at 0.79",
       "owner": "the Common Subjects reference",
       "open": "#coci-lookup/list/seedless"
@@ -908,7 +938,7 @@
      {
       "ref": "course",
       "title": "Common Course Reference",
-      "n": 5,
+      "n": 4,
       "words": "common courses (cards) whose catalog description reads as another discipline than the one they carry (Kinesiology)",
       "owner": "CPL curator (rule on each and say why; a reason marked for similar cards becomes a procedure)",
       "open": "#coci-lookup/list/doubt"
@@ -1308,7 +1338,7 @@
   {
    "kind": "job",
    "ref": "course",
-   "n": 5,
+   "n": 4,
    "title": "Common Course Reference",
    "words": "common courses (cards) whose catalog description reads as another discipline than the one they carry (Kinesiology)",
    "teaches": "CPL curator (rule on each and say why; a reason marked for similar cards becomes a procedure)",
@@ -1387,7 +1417,7 @@
  "credential_list": {
   "of": 3189,
   "credit": 2894,
-  "with_issuer": 3059,
+  "with_issuer": 3066,
   "rec_only": 195,
   "potential": 100,
   "with_ctid": 0,
@@ -1399,7 +1429,7 @@
   "eleven": 116,
   "max": 88,
   "lines": 4266,
-  "at": "2026-12-31T07:34:18+00:00",
+  "at": "2027-01-01T08:14:40+00:00",
   "source": "credential_reference_data.js",
   "colleges_from": "kb/exhibits_adoption.json"
  },

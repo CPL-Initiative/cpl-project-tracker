@@ -2,37 +2,6 @@
  "_about": "The Courses List's Discipline in doubt job (#coci-lookup/list/doubt), written by kb/_ccr_seed_recheck_dryrun.py --doubt. Each card's description points to another discipline, or TOP alone does. A person rules on each in the List's side panel and says why; a reason marked for similar cards is a proposed procedure (kb/ccr_procedures.json). Read-only: the ruling is the write.",
  "cards": [
   {
-   "colleges": 3,
-   "desc": [
-    [
-     "Physical Education Disabled Students",
-     0.2611
-    ],
-    [
-     "Older Adults: Noncredit",
-     0.2599
-    ],
-    [
-     "Kinesiology",
-     0.235
-    ]
-   ],
-   "desc_kind": "desc_differs_thin",
-   "discipline": "Kinesiology",
-   "id": "KINE M9029",
-   "members": 3,
-   "title": "Fitness for Older Adults",
-   "verdict": "for_a_curator",
-   "votes": {
-    "Health": 1,
-    "Kinesiology": 1
-   },
-   "why": [
-    "description",
-    "top"
-   ]
-  },
-  {
    "carried": true,
    "colleges": 2,
    "desc": [
@@ -146,12 +115,12 @@
  ],
  "counts": {
   "carried": 3,
-  "description": 5,
-  "settled": 27,
+  "description": 4,
+  "settled": 28,
   "top_only": 0
  },
  "discipline": "Kinesiology",
- "generated_at": "2026-12-31T07:42:42Z",
+ "generated_at": "2027-01-01T08:23:47Z",
  "schema": 1,
  "settled": [
   {
@@ -388,6 +357,16 @@
    "title": "Aquatic First Aid/CPR/AED for Lifeguard Rescue Non-Credit",
    "why": [
     "description"
+   ]
+  },
+  {
+   "at": "2026-12-27",
+   "id": "KINE M9029",
+   "kept": "Kinesiology",
+   "title": "Fitness for Older Adults",
+   "why": [
+    "description",
+    "top"
    ]
   },
   {

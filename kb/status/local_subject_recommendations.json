@@ -4,14 +4,14 @@
  "measured_on_titled_codes": {
   "course_joins": {
    "few or mixed": {
-    "right": 2133,
-    "asked": 4290,
+    "right": 2135,
+    "asked": 4293,
     "share": 0.497,
     "score": 50
    },
    "most courses agree": {
-    "right": 3997,
-    "asked": 4559,
+    "right": 3994,
+    "asked": 4556,
     "share": 0.877,
     "score": 88
    }
@@ -263,9 +263,9 @@
     "guarded": 2
    },
    "nc-clear-cut-mq": {
-    "already": 423,
+    "already": 424,
     "courses_flags": 528,
-    "fill": 34,
+    "fill": 33,
     "guarded": 9,
     "matched": 482,
     "replace": 16
@@ -288,8 +288,8 @@
     "replace": 8
    },
    "nc-clear-cut-mq:HLSN": {
-    "already": 4,
-    "fill": 3,
+    "already": 5,
+    "fill": 2,
     "guarded": 2
    },
    "nc-clear-cut-mq:HMEN": {
@@ -5135,10 +5135,10 @@
      "N CTED",
      "nc-clear-cut-mq",
      "HLSN",
-     null,
-     "fill",
-     null,
-     null,
+     "HLSN",
+     "already",
+     "person",
+     "noncredit_decision",
      "Career and Technical Education",
      0,
      2,
@@ -20859,11 +20859,11 @@
  },
  "web_searches_filed": 313,
  "totals": {
-  "common_90_plus": 157,
+  "common_90_plus": 124,
   "common_no_code_yet": 100,
-  "common_none": 125,
+  "common_none": 116,
   "common_under_60": 94,
-  "no_common": 476,
+  "no_common": 434,
   "no_title": 81,
   "noncredit_common": 71,
   "noncredit_no_common": 259,
@@ -20887,26 +20887,6 @@
       "from": "noncredit_category",
       "category": "Workforce Preparation",
       "why": "The category has no common subject code yet: its dominant COCI noncredit category, Workforce Preparation (1 of 1 noncredit courses, 100%)."
-     }
-    },
-    {
-     "code": "AT",
-     "common": {
-      "code": "AUTO",
-      "discipline": "Automotive Technology",
-      "confidence": 95,
-      "from": "title",
-      "why": "The title names the discipline Automotive Technology."
-     }
-    },
-    {
-     "code": "CA",
-     "common": {
-      "code": "CULN",
-      "discipline": "Culinary Arts/Food Technology",
-      "confidence": 95,
-      "from": "title",
-      "why": "The title names the discipline Culinary Arts/Food Technology."
      }
     },
     {
@@ -21047,16 +21027,6 @@
       "confidence": 94,
       "from": "own_courses",
       "why": "2 of 2 of its courses with an M-ID sit under WEXP."
-     }
-    },
-    {
-     "code": "AT",
-     "common": {
-      "code": "AUTO",
-      "discipline": "Automotive Technology",
-      "confidence": 95,
-      "from": "title",
-      "why": "The title names the discipline Automotive Technology."
      }
     },
     {
@@ -21414,16 +21384,6 @@
       "from": "own_courses",
       "why": "3 of 4 of its courses with an M-ID sit under EMST."
      }
-    },
-    {
-     "code": "IT",
-     "common": {
-      "code": "ITIS",
-      "discipline": "Computer Information Systems",
-      "confidence": 94,
-      "from": "own_courses",
-      "why": "29 of 34 of its courses with an M-ID sit under ITIS."
-     }
     }
    ]
   },
@@ -21605,16 +21565,6 @@
    "slug": "clovis_community",
    "rows": [
     {
-     "code": "BA",
-     "common": {
-      "code": "BUSI",
-      "discipline": "Business",
-      "confidence": 94,
-      "from": "own_courses",
-      "why": "10 of 12 of its courses with an M-ID sit under BUSI."
-     }
-    },
-    {
      "code": "FN",
      "common": {
       "code": "FDNT",
@@ -21642,26 +21592,6 @@
       "confidence": 59,
       "from": "same_code_statewide",
       "why": "97 of 113 courses under this code statewide sit under CULN."
-     }
-    },
-    {
-     "code": "HS",
-     "common": {
-      "code": "COUN",
-      "discipline": "Counseling",
-      "confidence": 94,
-      "from": "own_courses",
-      "why": "2 of 2 of its courses with an M-ID sit under COUN."
-     }
-    },
-    {
-     "code": "IS",
-     "common": {
-      "code": "ITIS",
-      "discipline": "Computer Information Systems",
-      "confidence": 94,
-      "from": "own_courses",
-      "why": "21 of 24 of its courses with an M-ID sit under ITIS."
      }
     },
     {
@@ -21713,16 +21643,6 @@
       "confidence": 59,
       "from": "same_code_statewide",
       "why": "31 of 39 courses under this code statewide sit under FDNT."
-     }
-    },
-    {
-     "code": "IT",
-     "common": {
-      "code": "ITIS",
-      "discipline": "Computer Information Systems",
-      "confidence": 94,
-      "from": "own_courses",
-      "why": "13 of 17 of its courses with an M-ID sit under ITIS."
      }
     }
    ]
@@ -22262,16 +22182,6 @@
      }
     },
     {
-     "code": "AT",
-     "common": {
-      "code": "AUTO",
-      "discipline": "Automotive Technology",
-      "confidence": 95,
-      "from": "title",
-      "why": "The title names the discipline Automotive Technology."
-     }
-    },
-    {
      "code": "CDEV",
      "title": {
       "title": "Child Development",
@@ -22399,16 +22309,6 @@
    "slug": "college_of_the_siskiyous",
    "rows": [
     {
-     "code": "BA",
-     "common": {
-      "code": "BUSI",
-      "discipline": "Business",
-      "confidence": 94,
-      "from": "own_courses",
-      "why": "9 of 12 of its courses with an M-ID sit under BUSI."
-     }
-    },
-    {
      "code": "WORK",
      "common": {
       "code": null,
@@ -22422,33 +22322,8 @@
    ]
   },
   {
-   "slug": "columbia",
-   "rows": [
-    {
-     "code": "AT",
-     "common": {
-      "code": "AUTO",
-      "discipline": "Automotive Technology",
-      "confidence": 95,
-      "from": "title",
-      "why": "The title names the discipline Automotive Technology."
-     }
-    }
-   ]
-  },
-  {
    "slug": "compton",
    "rows": [
-    {
-     "code": "CA",
-     "common": {
-      "code": "CULN",
-      "discipline": "Culinary Arts/Food Technology",
-      "confidence": 95,
-      "from": "title",
-      "why": "The title names the discipline Culinary Arts/Food Technology."
-     }
-    },
     {
      "code": "LSKL",
      "common": {
@@ -22771,16 +22646,6 @@
    "slug": "cypress",
    "rows": [
     {
-     "code": "AT",
-     "common": {
-      "code": "AUTO",
-      "discipline": "Automotive Technology",
-      "confidence": 95,
-      "from": "title",
-      "why": "The title names the discipline Automotive Technology."
-     }
-    },
-    {
      "code": "C",
      "title": {
       "title": "Business",
@@ -22805,16 +22670,6 @@
       "confidence": 50,
       "from": "title",
       "why": "The title names the discipline Business."
-     }
-    },
-    {
-     "code": "HS",
-     "common": {
-      "code": "HLTH",
-      "discipline": "Health",
-      "confidence": 94,
-      "from": "own_courses",
-      "why": "9 of 14 of its courses with an M-ID sit under HLTH."
      }
     }
    ]
@@ -23063,16 +22918,6 @@
      }
     },
     {
-     "code": "BA",
-     "common": {
-      "code": "BUSI",
-      "discipline": "Business",
-      "confidence": 94,
-      "from": "own_courses",
-      "why": "13 of 15 of its courses with an M-ID sit under BUSI."
-     }
-    },
-    {
      "code": "FN",
      "common": {
       "code": "FDNT",
@@ -23219,16 +23064,6 @@
   {
    "slug": "grossmont",
    "rows": [
-    {
-     "code": "CA",
-     "common": {
-      "code": "CULN",
-      "discipline": "Culinary Arts/Food Technology",
-      "confidence": 95,
-      "from": "title",
-      "why": "The title names the discipline Culinary Arts/Food Technology."
-     }
-    },
     {
      "code": "FS",
      "common": {
@@ -23626,16 +23461,6 @@
      }
     },
     {
-     "code": "HS",
-     "common": {
-      "code": "HLTH",
-      "discipline": "Health",
-      "confidence": 94,
-      "from": "own_courses",
-      "why": "4 of 6 of its courses with an M-ID sit under HLTH."
-     }
-    },
-    {
      "code": "IS",
      "common": {
       "code": "IDST",
@@ -23829,16 +23654,6 @@
    "slug": "madera",
    "rows": [
     {
-     "code": "BA",
-     "common": {
-      "code": "BUSI",
-      "discipline": "Business",
-      "confidence": 94,
-      "from": "own_courses",
-      "why": "10 of 12 of its courses with an M-ID sit under BUSI."
-     }
-    },
-    {
      "code": "FN",
      "common": {
       "code": "FDNT",
@@ -23856,16 +23671,6 @@
       "confidence": 94,
       "from": "own_courses",
       "why": "5 of 6 of its courses with an M-ID sit under IDST."
-     }
-    },
-    {
-     "code": "IS",
-     "common": {
-      "code": "ITIS",
-      "discipline": "Computer Information Systems",
-      "confidence": 94,
-      "from": "own_courses",
-      "why": "19 of 22 of its courses with an M-ID sit under ITIS."
      }
     },
     {
@@ -24642,16 +24447,6 @@
    "slug": "ohlone",
    "rows": [
     {
-     "code": "BA",
-     "common": {
-      "code": "BUSI",
-      "discipline": "Business",
-      "confidence": 94,
-      "from": "own_courses",
-      "why": "8 of 9 of its courses with an M-ID sit under BUSI."
-     }
-    },
-    {
      "code": "IS",
      "common": {
       "code": "IDST",
@@ -24696,16 +24491,6 @@
         "why": "course joins: 4 of 4 joined courses (most courses agree, right 88% of the time); other colleges: 75 of 87 other colleges (mixed, right 87% of the time); sibling: code ART at the same college (one letter apart, right 76% of the time)."
        }
       ]
-     }
-    },
-    {
-     "code": "CA",
-     "common": {
-      "code": "CULN",
-      "discipline": "Culinary Arts/Food Technology",
-      "confidence": 95,
-      "from": "title",
-      "why": "The title names the discipline Culinary Arts/Food Technology."
      }
     },
     {
@@ -24810,16 +24595,6 @@
      }
     },
     {
-     "code": "AT",
-     "common": {
-      "code": "AUTO",
-      "discipline": "Automotive Technology",
-      "confidence": 95,
-      "from": "title",
-      "why": "The title names the discipline Automotive Technology."
-     }
-    },
-    {
      "code": "SOCI",
      "title": {
       "title": "Sociology",
@@ -24869,16 +24644,6 @@
      }
     },
     {
-     "code": "FST",
-     "common": {
-      "code": "FIRE",
-      "discipline": "Fire Technology",
-      "confidence": 94,
-      "from": "own_courses",
-      "why": "71 of 89 of its courses with an M-ID sit under FIRE."
-     }
-    },
-    {
      "code": "NBE",
      "common": {
       "code": null,
@@ -24922,16 +24687,6 @@
       "confidence": 94,
       "from": "own_courses",
       "why": "8 of 8 of its courses with an M-ID sit under ELEC."
-     }
-    },
-    {
-     "code": "AT",
-     "common": {
-      "code": "AUTO",
-      "discipline": "Automotive Technology",
-      "confidence": 95,
-      "from": "title",
-      "why": "The title names the discipline Automotive Technology."
      }
     },
     {
@@ -25122,16 +24877,6 @@
      }
     },
     {
-     "code": "BA",
-     "common": {
-      "code": "BUSI",
-      "discipline": "Business",
-      "confidence": 94,
-      "from": "own_courses",
-      "why": "15 of 17 of its courses with an M-ID sit under BUSI."
-     }
-    },
-    {
      "code": "CELA",
      "common": {
       "code": null,
@@ -25160,16 +24905,6 @@
       "confidence": 94,
       "from": "own_courses",
       "why": "5 of 6 of its courses with an M-ID sit under IDST."
-     }
-    },
-    {
-     "code": "IS",
-     "common": {
-      "code": "ITIS",
-      "discipline": "Computer Information Systems",
-      "confidence": 94,
-      "from": "own_courses",
-      "why": "22 of 25 of its courses with an M-ID sit under ITIS."
      }
     },
     {
@@ -25333,21 +25068,6 @@
    ]
   },
   {
-   "slug": "sacramento_city",
-   "rows": [
-    {
-     "code": "ET",
-     "common": {
-      "code": "ELET",
-      "discipline": "Electronics",
-      "confidence": 94,
-      "from": "own_courses",
-      "why": "20 of 29 of its courses with an M-ID sit under ELET."
-     }
-    }
-   ]
-  },
-  {
    "slug": "saddleback",
    "rows": [
     {
@@ -25400,16 +25120,6 @@
       "confidence": 94,
       "from": "own_courses",
       "why": "4 of 4 of its courses with an M-ID sit under IDST."
-     }
-    },
-    {
-     "code": "HS",
-     "common": {
-      "code": "COUN",
-      "discipline": "Counseling",
-      "confidence": 94,
-      "from": "own_courses",
-      "why": "14 of 18 of its courses with an M-ID sit under COUN."
      }
     }
    ]
@@ -25574,16 +25284,6 @@
    "slug": "santa_ana",
    "rows": [
     {
-     "code": "BA",
-     "common": {
-      "code": "BUSI",
-      "discipline": "Business",
-      "confidence": 94,
-      "from": "own_courses",
-      "why": "47 of 63 of its courses with an M-ID sit under BUSI."
-     }
-    },
-    {
      "code": "HSART",
      "common": {
       "code": "BSKL",
@@ -25641,16 +25341,6 @@
       "from": "noncredit_category",
       "category": "Workforce Preparation",
       "why": "The category has no common subject code yet: its dominant COCI noncredit category, Workforce Preparation (5 of 6 noncredit courses, 83%)."
-     }
-    },
-    {
-     "code": "CA",
-     "common": {
-      "code": "CULN",
-      "discipline": "Culinary Arts/Food Technology",
-      "confidence": 95,
-      "from": "title",
-      "why": "The title names the discipline Culinary Arts/Food Technology."
      }
     },
     {
@@ -26110,21 +25800,6 @@
    ]
   },
   {
-   "slug": "sierra",
-   "rows": [
-    {
-     "code": "IT",
-     "common": {
-      "code": "ITIS",
-      "discipline": "Computer Information Systems",
-      "confidence": 94,
-      "from": "own_courses",
-      "why": "16 of 17 of its courses with an M-ID sit under ITIS."
-     }
-    }
-   ]
-  },
-  {
    "slug": "skyline",
    "rows": [
     {
@@ -26279,26 +25954,6 @@
   {
    "slug": "southwestern",
    "rows": [
-    {
-     "code": "AT",
-     "common": {
-      "code": "AUTO",
-      "discipline": "Automotive Technology",
-      "confidence": 95,
-      "from": "title",
-      "why": "The title names the discipline Automotive Technology."
-     }
-    },
-    {
-     "code": "CA",
-     "common": {
-      "code": "CULN",
-      "discipline": "Culinary Arts/Food Technology",
-      "confidence": 95,
-      "from": "title",
-      "why": "The title names the discipline Culinary Arts/Food Technology."
-     }
-    },
     {
      "code": "FS",
      "common": {

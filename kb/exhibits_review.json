@@ -1,15 +1,15 @@
 {
  "schema": 1,
  "_about": "The Exhibits tab's Review queue (kb/_build_exhibits_review.py): one record per title the CER procedures held, with its proposed canonical title and where that came from, its exhibits, where it is articulated and who could adopt it. Students per title are a reviewer-only read (exhibit_title_students).",
- "written_at": "2026-12-31T15:48:32Z",
+ "written_at": "2027-01-01T08:21:21Z",
  "sources": {
   "procedures_run": "2026-12-31T15:48:25Z",
   "suggestions": "2026-12-31T07:40:28Z",
-  "statewide": "2026-12-31T07:17:09",
-  "audit": "2026-12-31T07:40:06+00:00",
+  "statewide": "2027-01-01T07:57:05",
+  "audit": "2027-01-01T08:20:50+00:00",
   "assignments": {
    "read": "live",
-   "at": "2026-12-31T15:48:29Z",
+   "at": "2027-01-01T08:21:17Z",
    "decided": []
   }
  },

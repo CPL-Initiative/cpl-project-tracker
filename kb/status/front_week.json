@@ -1,9 +1,9 @@
 {
- "as_of": "2026-12-30",
- "since": "2026-12-23",
- "moved": 11,
+ "as_of": "2027-01-01",
+ "since": "2026-12-25",
+ "moved": 9,
  "students": [["Santa Ana College", 106], ["Butte College", 17]],
- "applied": [["Santa Ana College", 336], ["Fresno City College", 30], ["Norco College", 10]],
+ "applied": [["Santa Ana College", 336]],
  "transcribed": [["Santa Ana College", 337]],
  "reached": [["Los Angeles Southwest College", 71]]
 }

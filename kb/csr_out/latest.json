@@ -1,22 +1,22 @@
 {
- "_scanned_at": "2026-12-31",
- "_registry_synced_at": "2026-12-31T07:31:56Z",
+ "_scanned_at": "2027-01-01",
+ "_registry_synced_at": "2027-01-01T08:12:29Z",
  "_disciplines": 247,
  "_official_ccn_prefixes": {
-  "ANTH": 50,
-  "COMM": 192,
-  "ECON": 206,
-  "ENGL": 451,
-  "HIST": 189,
-  "POLS": 144,
+  "ANTH": 65,
+  "COMM": 195,
+  "ECON": 225,
+  "ENGL": 454,
+  "HIST": 218,
+  "POLS": 149,
   "PSYC": 150,
-  "STAT": 169,
-  "ASTR": 33,
-  "BIOL": 37,
-  "MATH": 97,
-  "SOCI": 7,
-  "ARTH": 48,
-  "CDEV": 2,
+  "STAT": 172,
+  "ARTH": 180,
+  "ASTR": 48,
+  "BIOL": 52,
+  "SOCI": 49,
+  "CDEV": 30,
+  "MATH": 100,
   "ACCT": 0,
   "BSOT": 0,
   "CMUS": 0,
@@ -822,7 +822,7 @@
    "id": "CSR0001",
    "rule": "cs4_aligned",
    "item": "English",
-   "evidence": "canonical ENGL == official CCN prefix (451 official rows) — semantic twin, ALIGNED",
+   "evidence": "canonical ENGL == official CCN prefix (454 official rows) — semantic twin, ALIGNED",
    "suggestion": "bless as aligned; record alignment doctrine",
    "needs_judgment": true,
    "group": "ccn"
@@ -831,7 +831,7 @@
    "id": "CSR0002",
    "rule": "cs4_aligned",
    "item": "Economics",
-   "evidence": "canonical ECON == official CCN prefix (206 official rows) — semantic twin, ALIGNED",
+   "evidence": "canonical ECON == official CCN prefix (225 official rows) — semantic twin, ALIGNED",
    "suggestion": "bless as aligned; record alignment doctrine",
    "needs_judgment": true,
    "group": "ccn"
@@ -839,8 +839,8 @@
   {
    "id": "CSR0003",
    "rule": "cs4_aligned",
-   "item": "Communication Studies",
-   "evidence": "canonical COMM == official CCN prefix (192 official rows) — semantic twin, ALIGNED",
+   "item": "History",
+   "evidence": "canonical HIST == official CCN prefix (218 official rows) — semantic twin, ALIGNED",
    "suggestion": "bless as aligned; record alignment doctrine",
    "needs_judgment": true,
    "group": "ccn"
@@ -848,14 +848,23 @@
   {
    "id": "CSR0004",
    "rule": "cs4_aligned",
-   "item": "History",
-   "evidence": "canonical HIST == official CCN prefix (189 official rows) — semantic twin, ALIGNED",
+   "item": "Communication Studies",
+   "evidence": "canonical COMM == official CCN prefix (195 official rows) — semantic twin, ALIGNED",
    "suggestion": "bless as aligned; record alignment doctrine",
    "needs_judgment": true,
    "group": "ccn"
   },
   {
    "id": "CSR0005",
+   "rule": "cs4_aligned",
+   "item": "Art History",
+   "evidence": "canonical ARTH == official CCN prefix (180 official rows) — semantic twin, ALIGNED",
+   "suggestion": "bless as aligned; record alignment doctrine",
+   "needs_judgment": true,
+   "group": "ccn"
+  },
+  {
+   "id": "CSR0006",
    "rule": "cs4_aligned",
    "item": "Psychology",
    "evidence": "canonical PSYC == official CCN prefix (150 official rows) — semantic twin, ALIGNED",
@@ -864,19 +873,10 @@
    "group": "ccn"
   },
   {
-   "id": "CSR0006",
-   "rule": "cs4_aligned",
-   "item": "Political Science",
-   "evidence": "canonical POLS == official CCN prefix (144 official rows) — semantic twin, ALIGNED",
-   "suggestion": "bless as aligned; record alignment doctrine",
-   "needs_judgment": true,
-   "group": "ccn"
-  },
-  {
    "id": "CSR0007",
    "rule": "cs4_aligned",
-   "item": "Mathematics",
-   "evidence": "canonical MATH == official CCN prefix (97 official rows) — semantic twin, ALIGNED",
+   "item": "Political Science",
+   "evidence": "canonical POLS == official CCN prefix (149 official rows) — semantic twin, ALIGNED",
    "suggestion": "bless as aligned; record alignment doctrine",
    "needs_judgment": true,
    "group": "ccn"
@@ -884,8 +884,8 @@
   {
    "id": "CSR0008",
    "rule": "cs4_aligned",
-   "item": "Anthropology",
-   "evidence": "canonical ANTH == official CCN prefix (50 official rows) — semantic twin, ALIGNED",
+   "item": "Mathematics",
+   "evidence": "canonical MATH == official CCN prefix (100 official rows) — semantic twin, ALIGNED",
    "suggestion": "bless as aligned; record alignment doctrine",
    "needs_judgment": true,
    "group": "ccn"
@@ -893,8 +893,8 @@
   {
    "id": "CSR0009",
    "rule": "cs4_aligned",
-   "item": "Art History",
-   "evidence": "canonical ARTH == official CCN prefix (48 official rows) — semantic twin, ALIGNED",
+   "item": "Anthropology",
+   "evidence": "canonical ANTH == official CCN prefix (65 official rows) — semantic twin, ALIGNED",
    "suggestion": "bless as aligned; record alignment doctrine",
    "needs_judgment": true,
    "group": "ccn"
@@ -903,7 +903,7 @@
    "id": "CSR0010",
    "rule": "cs4_aligned",
    "item": "Biological Sciences",
-   "evidence": "canonical BIOL == official CCN prefix (37 official rows) — semantic twin, ALIGNED",
+   "evidence": "canonical BIOL == official CCN prefix (52 official rows) — semantic twin, ALIGNED",
    "suggestion": "bless as aligned; record alignment doctrine",
    "needs_judgment": true,
    "group": "ccn"
@@ -911,8 +911,8 @@
   {
    "id": "CSR0011",
    "rule": "cs4_aligned",
-   "item": "Astronomy",
-   "evidence": "canonical ASTR == official CCN prefix (33 official rows) — semantic twin, ALIGNED",
+   "item": "Sociology",
+   "evidence": "canonical SOCI == official CCN prefix (49 official rows) — semantic twin, ALIGNED",
    "suggestion": "bless as aligned; record alignment doctrine",
    "needs_judgment": true,
    "group": "ccn"
@@ -920,8 +920,8 @@
   {
    "id": "CSR0012",
    "rule": "cs4_aligned",
-   "item": "Sociology",
-   "evidence": "canonical SOCI == official CCN prefix (7 official rows) — semantic twin, ALIGNED",
+   "item": "Astronomy",
+   "evidence": "canonical ASTR == official CCN prefix (48 official rows) — semantic twin, ALIGNED",
    "suggestion": "bless as aligned; record alignment doctrine",
    "needs_judgment": true,
    "group": "ccn"
@@ -930,7 +930,7 @@
    "id": "CSR0013",
    "rule": "cs4_aligned",
    "item": "Child Development/Early Childhood Education",
-   "evidence": "canonical CDEV == official CCN prefix (2 official rows) — semantic twin, ALIGNED",
+   "evidence": "canonical CDEV == official CCN prefix (30 official rows) — semantic twin, ALIGNED",
    "suggestion": "bless as aligned; record alignment doctrine",
    "needs_judgment": true,
    "group": "ccn"

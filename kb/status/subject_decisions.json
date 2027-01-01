@@ -3,27 +3,52 @@
  "_rule": "A person's save wins over the catalog, the subject map and any recommendation (r-subject-save-path-kb-curation-sam-2026-11-22). Precedence for a college's code and band: its decision, then a statewide filing, then the subject map, then a recommendation. A credit decision reads the code's credit courses only; whole reads a code COCI lists no course under; nc:<slug> reads the code's noncredit courses in that COCI noncredit category only.",
  "statewide_read": true,
  "totals": {
-  "decisions": 661,
+  "decisions": 705,
   "by_band": {
-   "credit": 104,
+   "credit": 146,
    "nc:citizenship-for-immigrants": 16,
    "nc:courses-for-older-adults": 81,
    "nc:courses-for-persons-with-substantial-disabilities": 25,
    "nc:elementary-and-secondary-basic-skills": 169,
    "nc:english-as-a-second-language-esl": 56,
-   "nc:health-and-safety": 11,
+   "nc:health-and-safety": 12,
    "nc:home-economics": 7,
    "nc:parenting": 14,
    "nc:short-term-vocational": 171,
    "nc:uncategorized": 1,
+   "nc:workforce-preparation": 1,
    "whole": 6
   },
-  "colleges": 101,
+  "colleges": 108,
   "statewide": 1381,
-  "courses": 9,
+  "courses": 19,
   "unreadable": 0
  },
  "decisions": [
+  {
+   "key": "SUBJ:allan_hancock|AT|credit",
+   "college": "allan_hancock",
+   "code": "AT",
+   "band": "credit",
+   "local_title": "Automotive Technology",
+   "common_code": "AUTO",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2026-12-31"
+  },
+  {
+   "key": "SUBJ:allan_hancock|CA|credit",
+   "college": "allan_hancock",
+   "code": "CA",
+   "band": "credit",
+   "local_title": "Culinary Arts",
+   "common_code": "CULN",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2026-12-31"
+  },
   {
    "key": "SUBJ:allan_hancock|COM SCI|nc:uncategorized",
    "college": "allan_hancock",
@@ -145,6 +170,18 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:allan_hancock|WEEX|nc:workforce-preparation",
+   "college": "allan_hancock",
+   "code": "WEEX",
+   "band": "nc:workforce-preparation",
+   "local_title": "Work Experience (NC)",
+   "common_code": null,
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2026-12-31"
+  },
+  {
    "key": "SUBJ:american_river|ARTNM|credit",
    "college": "american_river",
    "code": "ARTNM",
@@ -155,6 +192,30 @@
    "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
+  },
+  {
+   "key": "SUBJ:american_river|AT|credit",
+   "college": "american_river",
+   "code": "AT",
+   "band": "credit",
+   "local_title": "Automotive Technology",
+   "common_code": "AUTO",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2026-12-31"
+  },
+  {
+   "key": "SUBJ:american_river|ET|credit",
+   "college": "american_river",
+   "code": "ET",
+   "band": "credit",
+   "local_title": "Electronics Technology",
+   "common_code": "ELET",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2026-12-31"
   },
   {
    "key": "SUBJ:american_river|MUSM|credit",
@@ -419,6 +480,18 @@
    "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
+  },
+  {
+   "key": "SUBJ:cabrillo|HS|credit",
+   "college": "cabrillo",
+   "code": "HS",
+   "band": "credit",
+   "local_title": "Health Science",
+   "common_code": "HLTH",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2026-12-31"
   },
   {
    "key": "SUBJ:cabrillo|TEST|nc:short-term-vocational",
@@ -973,6 +1046,18 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:cerro_coso_community|IT|credit",
+   "college": "cerro_coso_community",
+   "code": "IT",
+   "band": "credit",
+   "local_title": "Information Technology",
+   "common_code": "ITIS",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2026-12-31"
+  },
+  {
    "key": "SUBJ:chabot|ESYS|nc:short-term-vocational",
    "college": "chabot",
    "code": "ESYS",
@@ -1067,6 +1152,18 @@
    "title_generated": null,
    "who": "a reviewer",
    "at": "2026-11-27T19:12:51."
+  },
+  {
+   "key": "SUBJ:chaffey|HS|credit",
+   "college": "chaffey",
+   "code": "HS",
+   "band": "credit",
+   "local_title": "Health Science",
+   "common_code": "HLTH",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2026-12-31"
   },
   {
    "key": "SUBJ:chaffey|HVACR|nc:short-term-vocational",
@@ -1261,6 +1358,18 @@
    "at": "2026-11-23T08:59:05."
   },
   {
+   "key": "SUBJ:clovis_community|BA|credit",
+   "college": "clovis_community",
+   "code": "BA",
+   "band": "credit",
+   "local_title": "Business Administration",
+   "common_code": "BUSI",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2026-12-31"
+  },
+  {
    "key": "SUBJ:clovis_community|CHDEV|nc:parenting",
    "college": "clovis_community",
    "code": "CHDEV",
@@ -1321,6 +1430,42 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:clovis_community|HS|credit",
+   "college": "clovis_community",
+   "code": "HS",
+   "band": "credit",
+   "local_title": "Human Services",
+   "common_code": "COUN",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2026-12-31"
+  },
+  {
+   "key": "SUBJ:clovis_community|IS|credit",
+   "college": "clovis_community",
+   "code": "IS",
+   "band": "credit",
+   "local_title": "Information Systems",
+   "common_code": "ITIS",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2026-12-31"
+  },
+  {
+   "key": "SUBJ:coalinga|HS|credit",
+   "college": "coalinga",
+   "code": "HS",
+   "band": "credit",
+   "local_title": "Health Science",
+   "common_code": "HLTH",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2026-12-31"
+  },
+  {
    "key": "SUBJ:coastline_community|ELL|nc:english-as-a-second-language-esl",
    "college": "coastline_community",
    "code": "ELL",
@@ -1331,6 +1476,18 @@
    "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:coastline_community|IT|credit",
+   "college": "coastline_community",
+   "code": "IT",
+   "band": "credit",
+   "local_title": "Information Technology",
+   "common_code": "ITIS",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2026-12-31"
   },
   {
    "key": "SUBJ:coastline_community|SPED|nc:courses-for-persons-with-substantial-disabilities",
@@ -1753,6 +1910,18 @@
    "at": "2026-12-01"
   },
   {
+   "key": "SUBJ:college_of_the_redwoods|AT|credit",
+   "college": "college_of_the_redwoods",
+   "code": "AT",
+   "band": "credit",
+   "local_title": "Automotive Technology",
+   "common_code": "AUTO",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2026-12-31"
+  },
+  {
    "key": "SUBJ:college_of_the_redwoods|READ|nc:elementary-and-secondary-basic-skills",
    "college": "college_of_the_redwoods",
    "code": "READ",
@@ -1775,6 +1944,18 @@
    "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:college_of_the_siskiyous|BA|credit",
+   "college": "college_of_the_siskiyous",
+   "code": "BA",
+   "band": "credit",
+   "local_title": "Business Administration",
+   "common_code": "BUSI",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2026-12-31"
   },
   {
    "key": "SUBJ:college_of_the_siskiyous|ESL|nc:english-as-a-second-language-esl",
@@ -1825,6 +2006,18 @@
    "at": "2026-12-11"
   },
   {
+   "key": "SUBJ:columbia|AT|credit",
+   "college": "columbia",
+   "code": "AT",
+   "band": "credit",
+   "local_title": "Automotive Technology",
+   "common_code": "AUTO",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2026-12-31"
+  },
+  {
    "key": "SUBJ:columbia|SKLDV|nc:citizenship-for-immigrants",
    "college": "columbia",
    "code": "SKLDV",
@@ -1835,6 +2028,18 @@
    "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
+  },
+  {
+   "key": "SUBJ:compton|CA|credit",
+   "college": "compton",
+   "code": "CA",
+   "band": "credit",
+   "local_title": "Culinary Arts",
+   "common_code": "CULN",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2026-12-31"
   },
   {
    "key": "SUBJ:compton|HSED|nc:elementary-and-secondary-basic-skills",
@@ -2029,6 +2234,18 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:cuyamaca|ET|credit",
+   "college": "cuyamaca",
+   "code": "ET",
+   "band": "credit",
+   "local_title": "Electronics Technology",
+   "common_code": "ELET",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2026-12-31"
+  },
+  {
    "key": "SUBJ:cuyamaca|IS|nc:elementary-and-secondary-basic-skills",
    "college": "cuyamaca",
    "code": "IS",
@@ -2063,6 +2280,30 @@
    "title_generated": true,
    "who": "subjects-dec16@bot",
    "at": "2026-12-16"
+  },
+  {
+   "key": "SUBJ:cypress|AT|credit",
+   "college": "cypress",
+   "code": "AT",
+   "band": "credit",
+   "local_title": "Automotive Technology",
+   "common_code": "AUTO",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2026-12-31"
+  },
+  {
+   "key": "SUBJ:cypress|HS|credit",
+   "college": "cypress",
+   "code": "HS",
+   "band": "credit",
+   "local_title": "Health Science",
+   "common_code": "HLTH",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2026-12-31"
   },
   {
    "key": "SUBJ:cypress|LAR|nc:elementary-and-secondary-basic-skills",
@@ -2279,6 +2520,30 @@
    "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
+  },
+  {
+   "key": "SUBJ:fresno_city|BA|credit",
+   "college": "fresno_city",
+   "code": "BA",
+   "band": "credit",
+   "local_title": "Business Administration",
+   "common_code": "BUSI",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2026-12-31"
+  },
+  {
+   "key": "SUBJ:fresno_city|HS|credit",
+   "college": "fresno_city",
+   "code": "HS",
+   "band": "credit",
+   "local_title": "Human Services",
+   "common_code": "COUN",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2026-12-31"
   },
   {
    "key": "SUBJ:fullerton|F|credit",
@@ -2667,6 +2932,18 @@
    "at": "2026-12-01"
   },
   {
+   "key": "SUBJ:grossmont|CA|credit",
+   "college": "grossmont",
+   "code": "CA",
+   "band": "credit",
+   "local_title": "Culinary Arts",
+   "common_code": "CULN",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2026-12-31"
+  },
+  {
    "key": "SUBJ:grossmont|IDS|nc:elementary-and-secondary-basic-skills",
    "college": "grossmont",
    "code": "IDS",
@@ -2917,6 +3194,18 @@
    "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:lemoore|HS|credit",
+   "college": "lemoore",
+   "code": "HS",
+   "band": "credit",
+   "local_title": "Health Science",
+   "common_code": "HLTH",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2026-12-31"
   },
   {
    "key": "SUBJ:long_beach_city|BARB|nc:short-term-vocational",
@@ -3602,6 +3891,42 @@
    "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:madera|BA|credit",
+   "college": "madera",
+   "code": "BA",
+   "band": "credit",
+   "local_title": "Business Administration",
+   "common_code": "BUSI",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2026-12-31"
+  },
+  {
+   "key": "SUBJ:madera|HS|credit",
+   "college": "madera",
+   "code": "HS",
+   "band": "credit",
+   "local_title": "Human Services",
+   "common_code": "COUN",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2026-12-31"
+  },
+  {
+   "key": "SUBJ:madera|IS|credit",
+   "college": "madera",
+   "code": "IS",
+   "band": "credit",
+   "local_title": "Information Systems",
+   "common_code": "ITIS",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2026-12-31"
   },
   {
    "key": "SUBJ:madera|ST|nc:elementary-and-secondary-basic-skills",
@@ -4396,6 +4721,18 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:mt_san_jacinto|HS|credit",
+   "college": "mt_san_jacinto",
+   "code": "HS",
+   "band": "credit",
+   "local_title": "Health Science",
+   "common_code": "HLTH",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2026-12-31"
+  },
+  {
    "key": "SUBJ:mt_san_jacinto|LL|nc:elementary-and-secondary-basic-skills",
    "college": "mt_san_jacinto",
    "code": "LL",
@@ -4948,6 +5285,30 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:ohlone|BA|credit",
+   "college": "ohlone",
+   "code": "BA",
+   "band": "credit",
+   "local_title": "Business Administration",
+   "common_code": "BUSI",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2026-12-31"
+  },
+  {
+   "key": "SUBJ:orange_coast|CA|credit",
+   "college": "orange_coast",
+   "code": "CA",
+   "band": "credit",
+   "local_title": "Culinary Arts",
+   "common_code": "CULN",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2026-12-31"
+  },
+  {
    "key": "SUBJ:orange_coast|COS|nc:short-term-vocational",
    "college": "orange_coast",
    "code": "COS",
@@ -4984,6 +5345,30 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:oxnard|AT|credit",
+   "college": "oxnard",
+   "code": "AT",
+   "band": "credit",
+   "local_title": "Automotive Technology",
+   "common_code": "AUTO",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2026-12-31"
+  },
+  {
+   "key": "SUBJ:palo_verde|FST|credit",
+   "college": "palo_verde",
+   "code": "FST",
+   "band": "credit",
+   "local_title": "Fire Science Technology",
+   "common_code": "FIRE",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2026-12-31"
+  },
+  {
    "key": "SUBJ:palomar|ARTI|credit",
    "college": "palomar",
    "code": "ARTI",
@@ -4994,6 +5379,18 @@
    "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
+  },
+  {
+   "key": "SUBJ:palomar|AT|credit",
+   "college": "palomar",
+   "code": "AT",
+   "band": "credit",
+   "local_title": "Automotive Technology",
+   "common_code": "AUTO",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2026-12-31"
   },
   {
    "key": "SUBJ:palomar|N ABED|nc:elementary-and-secondary-basic-skills",
@@ -5042,6 +5439,18 @@
    "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:palomar|N CTED|nc:health-and-safety",
+   "college": "palomar",
+   "code": "N CTED",
+   "band": "nc:health-and-safety",
+   "local_title": null,
+   "common_code": "HLSN",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2026-12-31"
   },
   {
    "key": "SUBJ:palomar|N CTZN|nc:citizenship-for-immigrants",
@@ -5380,6 +5789,30 @@
    "at": "2026-12-01"
   },
   {
+   "key": "SUBJ:reedley|BA|credit",
+   "college": "reedley",
+   "code": "BA",
+   "band": "credit",
+   "local_title": "Business Administration",
+   "common_code": "BUSI",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2026-12-31"
+  },
+  {
+   "key": "SUBJ:reedley|IS|credit",
+   "college": "reedley",
+   "code": "IS",
+   "band": "credit",
+   "local_title": "Information Systems",
+   "common_code": "ITIS",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2026-12-31"
+  },
+  {
    "key": "SUBJ:reedley|LITEC|nc:elementary-and-secondary-basic-skills",
    "college": "reedley",
    "code": "LITEC",
@@ -5558,6 +5991,18 @@
    "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
+  },
+  {
+   "key": "SUBJ:sacramento_city|ET|credit",
+   "college": "sacramento_city",
+   "code": "ET",
+   "band": "credit",
+   "local_title": "Electronics Technology",
+   "common_code": "ELET",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2026-12-31"
   },
   {
    "key": "SUBJ:sacramento_city|FLTEC|credit",
@@ -5858,6 +6303,18 @@
    "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:saddleback|HS|credit",
+   "college": "saddleback",
+   "code": "HS",
+   "band": "credit",
+   "local_title": "Human Services",
+   "common_code": "COUN",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2026-12-31"
   },
   {
    "key": "SUBJ:saddleback|PHIT|nc:short-term-vocational",
@@ -6340,6 +6797,18 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:san_joaquin_delta|H S|credit",
+   "college": "san_joaquin_delta",
+   "code": "H S",
+   "band": "credit",
+   "local_title": "Health Science",
+   "common_code": "HLTH",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2026-12-31"
+  },
+  {
    "key": "SUBJ:san_jose_city|DISABLED STUDENTS PROGRAMS AND SERVICES (DSPS)|nc:courses-for-persons-with-substantial-disabilities",
    "college": "san_jose_city",
    "code": "DISABLED STUDENTS PROGRAMS AND SERVICES (DSPS)",
@@ -6398,6 +6867,18 @@
    "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
+  },
+  {
+   "key": "SUBJ:santa_ana|BA|credit",
+   "college": "santa_ana",
+   "code": "BA",
+   "band": "credit",
+   "local_title": "Business Applications",
+   "common_code": "BUSI",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2026-12-31"
   },
   {
    "key": "SUBJ:santa_ana|CTZN|nc:citizenship-for-immigrants",
@@ -6674,6 +7155,18 @@
    "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:santa_barbara_city|CA|credit",
+   "college": "santa_barbara_city",
+   "code": "CA",
+   "band": "credit",
+   "local_title": "Culinary Arts",
+   "common_code": "CULN",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2026-12-31"
   },
   {
    "key": "SUBJ:santa_barbara_city|CNAV|nc:short-term-vocational",
@@ -7516,6 +8009,18 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:sierra|IT|credit",
+   "college": "sierra",
+   "code": "IT",
+   "band": "credit",
+   "local_title": "Information Technology",
+   "common_code": "ITIS",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2026-12-31"
+  },
+  {
    "key": "SUBJ:skyline|ESTI|credit",
    "college": "skyline",
    "code": "ESTI",
@@ -7562,6 +8067,30 @@
    "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
+  },
+  {
+   "key": "SUBJ:southwestern|AT|credit",
+   "college": "southwestern",
+   "code": "AT",
+   "band": "credit",
+   "local_title": "Automotive Technology",
+   "common_code": "AUTO",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2026-12-31"
+  },
+  {
+   "key": "SUBJ:southwestern|CA|credit",
+   "college": "southwestern",
+   "code": "CA",
+   "band": "credit",
+   "local_title": "Culinary Arts",
+   "common_code": "CULN",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2026-12-31"
   },
   {
    "key": "SUBJ:southwestern|ESL|credit",
@@ -17679,6 +18208,114 @@
    "at": "2026-12-02"
   },
   {
+   "key": "CRS:miracosta|NCART|11",
+   "college": "miracosta",
+   "code": "NCART",
+   "number": "11",
+   "common_code": "ARTS",
+   "from_mid": "ARTS M90FH",
+   "title": "Intermediate Techniques in Painting",
+   "band": "N",
+   "who": "Sam",
+   "at": "2026-12-31"
+  },
+  {
+   "key": "CRS:miracosta|NCART|12",
+   "college": "miracosta",
+   "code": "NCART",
+   "number": "12",
+   "common_code": "ARTS",
+   "from_mid": "ARTS M90FE",
+   "title": "Advanced Techniques in Painting",
+   "band": "N",
+   "who": "Sam",
+   "at": "2026-12-31"
+  },
+  {
+   "key": "CRS:miracosta|NCART|13",
+   "college": "miracosta",
+   "code": "NCART",
+   "number": "13",
+   "common_code": "ARTS",
+   "from_mid": "ARTS M1023",
+   "title": "Acrylic Painting",
+   "band": "N",
+   "who": "Sam",
+   "at": "2026-12-31"
+  },
+  {
+   "key": "CRS:miracosta|NCART|15",
+   "college": "miracosta",
+   "code": "NCART",
+   "number": "15",
+   "common_code": "ARTS",
+   "from_mid": "ARTS M90FK",
+   "title": "Portrait and Figure Drawing and Painting",
+   "band": "N",
+   "who": "Sam",
+   "at": "2026-12-31"
+  },
+  {
+   "key": "CRS:miracosta|NCART|17",
+   "college": "miracosta",
+   "code": "NCART",
+   "number": "17",
+   "common_code": "ARTS",
+   "from_mid": "ARTS M90FJ",
+   "title": "Painting and Drawing",
+   "band": "N",
+   "who": "Sam",
+   "at": "2026-12-31"
+  },
+  {
+   "key": "CRS:miracosta|NCART|20",
+   "college": "miracosta",
+   "code": "NCART",
+   "number": "20",
+   "common_code": "ARTS",
+   "from_mid": "ARTS M90FF",
+   "title": "Basic Drawing and Sketching",
+   "band": "N",
+   "who": "Sam",
+   "at": "2026-12-31"
+  },
+  {
+   "key": "CRS:miracosta|NCART|31",
+   "college": "miracosta",
+   "code": "NCART",
+   "number": "31",
+   "common_code": "ARTS",
+   "from_mid": "ARTS M90FL",
+   "title": "Watercolor Painting, Beginning",
+   "band": "N",
+   "who": "Sam",
+   "at": "2026-12-31"
+  },
+  {
+   "key": "CRS:miracosta|NCART|32",
+   "college": "miracosta",
+   "code": "NCART",
+   "number": "32",
+   "common_code": "ARTS",
+   "from_mid": "ARTS M90FM",
+   "title": "Watercolor Painting, Intermediate",
+   "band": "N",
+   "who": "Sam",
+   "at": "2026-12-31"
+  },
+  {
+   "key": "CRS:miracosta|NCART|35",
+   "college": "miracosta",
+   "code": "NCART",
+   "number": "35",
+   "common_code": "ARTS",
+   "from_mid": "ARTS M90FN",
+   "title": "Watercolor Painting on Location",
+   "band": "N",
+   "who": "Sam",
+   "at": "2026-12-31"
+  },
+  {
    "key": "CRS:north_orange_continuing_education|ACAR|100",
    "college": "north_orange_continuing_education",
    "code": "ACAR",
@@ -17737,6 +18374,18 @@
    "band": "N",
    "who": "a reviewer",
    "at": "2026-11-24T12:06:11."
+  },
+  {
+   "key": "CRS:palomar|N CTED|905",
+   "college": "palomar",
+   "code": "N CTED",
+   "number": "905",
+   "common_code": "BSKL",
+   "from_mid": null,
+   "title": "Basic Tutoring Training and Certification",
+   "band": "N",
+   "who": "Sam",
+   "at": "2026-12-31"
   }
  ],
  "unreadable": []

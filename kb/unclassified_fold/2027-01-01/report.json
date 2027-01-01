@@ -1,5 +1,5 @@
 {
-  "_generated_at": "2026-12-29T07:21:49Z",
+  "_generated_at": "2027-01-01T08:12:32Z",
   "mode": "apply",
   "gates": {
     "V2_target_credential": true,
@@ -46,6 +46,14 @@
       "issuer": "",
       "reviewed_by": "a curator",
       "reviewed_at": "2026-10-31T15:38:42.345407+00:00",
+      "why": "already classified to the same target"
+    },
+    {
+      "raw": "ACCTG 001-Introductory Accounting I - Credit By Exam",
+      "assigned": "Introductory Accounting I",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-course-identity@bot",
+      "reviewed_at": "2026-12-30T15:39:08.23785+00:00",
       "why": "already classified to the same target"
     },
     {
@@ -265,6 +273,14 @@
       "why": "already classified to the same target"
     },
     {
+      "raw": "AG 120\tIntroduction to Agriculture Education - Industry Certification",
+      "assigned": "Introduction to Agriculture Education",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "exhibits-another-look-s880@bot",
+      "reviewed_at": "2026-12-30T15:41:50.705979+00:00",
+      "why": "already classified to the same target"
+    },
+    {
       "raw": "AGBU-059B Portfolio",
       "assigned": "Careers",
       "issuer": "California Community Colleges",
@@ -358,6 +374,14 @@
       "issuer": "California Community Colleges",
       "reviewed_by": "exhibits-another-look-s867@bot",
       "reviewed_at": "2026-12-23T16:21:41.813576+00:00",
+      "why": "already classified to the same target"
+    },
+    {
+      "raw": "AGM 262\tHydraulics/Pneumatics - Industry Certification",
+      "assigned": "Hydraulics and Pneumatics",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "exhibits-another-look-s880@bot",
+      "reviewed_at": "2026-12-30T15:41:50.705979+00:00",
       "why": "already classified to the same target"
     },
     {
@@ -7345,6 +7369,14 @@
       "why": "already classified to the same target"
     },
     {
+      "raw": "BUS 005-Business Law I - Credit by Exam",
+      "assigned": "Business Law I",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-course-identity@bot",
+      "reviewed_at": "2026-12-30T15:39:08.23785+00:00",
+      "why": "already classified to the same target"
+    },
+    {
       "raw": "BUS 018: Business Law",
       "assigned": "Business Law",
       "issuer": "California Community Colleges",
@@ -8822,6 +8854,14 @@
       "issuer": "College Board",
       "reviewed_by": "cer-procedure-classifier@bot",
       "reviewed_at": "2026-10-18T17:37:29.85451+00:00",
+      "why": "already classified to the same target"
+    },
+    {
+      "raw": "CLEP Financial Accounting Examination",
+      "assigned": "CLEP Financial Accounting",
+      "issuer": "College Board",
+      "reviewed_by": "cer-procedure-brand-family@bot",
+      "reviewed_at": "2026-12-30T15:39:08.23785+00:00",
       "why": "already classified to the same target"
     },
     {
@@ -14785,6 +14825,14 @@
       "why": "already classified to the same target"
     },
     {
+      "raw": "EHS 281\tAdvanced Floral Design - Industry Certification",
+      "assigned": "Floral Design Advanced",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "exhibits-another-look-s880@bot",
+      "reviewed_at": "2026-12-30T15:41:50.705979+00:00",
+      "why": "already classified to the same target"
+    },
+    {
       "raw": "ELET 002: Electronic Circuits",
       "assigned": "Electronic Circuits",
       "issuer": "California Community Colleges",
@@ -14838,6 +14886,14 @@
       "issuer": "California Community Colleges",
       "reviewed_by": "exhibits-another-look-s873@bot",
       "reviewed_at": "2026-12-24T16:52:39.385791+00:00",
+      "why": "already classified to the same target"
+    },
+    {
+      "raw": "ELTEC 221\tInstrumentation Devices and Systems - Industry Certification",
+      "assigned": "Instrumentation Devices and Systems",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "exhibits-another-look-s880@bot",
+      "reviewed_at": "2026-12-30T15:41:50.705979+00:00",
       "why": "already classified to the same target"
     },
     {
@@ -16121,6 +16177,14 @@
       "why": "already classified to the same target"
     },
     {
+      "raw": "FTECH 308\tFire Service Career Development/Promotions - Industry Certification",
+      "assigned": "Fire Science Career Development Promotions",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "exhibits-another-look-s880@bot",
+      "reviewed_at": "2026-12-30T15:41:50.705979+00:00",
+      "why": "already classified to the same target"
+    },
+    {
       "raw": "FTECH 323X Fire Service In-Service Training/Command & Control - Internship/Apprenticeship",
       "assigned": "Fire Service In-Service Training: Command and Control",
       "issuer": "",
@@ -16734,6 +16798,14 @@
       "issuer": "Corona-Norco Unified School District",
       "reviewed_by": "cer-procedure-high-school-rop@bot",
       "reviewed_at": "2026-10-31T14:01:01.108182+00:00",
+      "why": "already classified to the same target"
+    },
+    {
+      "raw": "Garde Manger: Intermediate Professional Culinary Cookery Graduate of NVC Cooking School",
+      "assigned": "Garde Manger: Intermediate Professional Culinary Cookery",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "exhibits-another-look-s880@bot",
+      "reviewed_at": "2026-12-30T15:41:50.705979+00:00",
       "why": "already classified to the same target"
     },
     {
