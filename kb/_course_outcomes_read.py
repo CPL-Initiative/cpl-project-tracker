@@ -2998,10 +2998,12 @@ def sierra_outline_parse(text: str) -> dict:
 # closes an item, never at a leading number. Text after the last closed item that is more than a section number (a
 # list cut by a page this read did not get) is kept as unclosed and never counted as an item.
 SM_HOSTS = {"collegeofsanmateo.edu", "www.collegeofsanmateo.edu"}
-SM_SLO_HEAD = re.compile(r"^\s*STUDENT\s+LEARNING\s+OUTCOME\(?S?\)?\s*(?:\(SLO.?S\))?\s*:?\s*$")
-SM_OBJ_HEAD = re.compile(r"^\s*SPECIFIC\s+INSTRUCTIONAL\s+OBJECTIVES\s*:?\s*$")
+# A heading on the last line of its page carries its section's number ("COURSE CONTENT:6."): BIOL 240 filed that line as
+# its sixth objective (S881).
+SM_SLO_HEAD = re.compile(r"^\s*STUDENT\s+LEARNING\s+OUTCOME\(?S?\)?\s*(?:\(SLO.?S\))?\s*:?\s*(?:\d{1,2}\.)?\s*$")
+SM_OBJ_HEAD = re.compile(r"^\s*SPECIFIC\s+INSTRUCTIONAL\s+OBJECTIVES\s*:?\s*(?:\d{1,2}\.)?\s*$")
 # Any other heading in capitals ends the list ("COURSE CONTENT:", "REPRESENTATIVE METHODS OF EVALUATION").
-SM_HEAD = re.compile(r"^\s*[A-Z][A-Z ,'’()/&-]{7,}:?\s*$")
+SM_HEAD = re.compile(r"^\s*[A-Z][A-Z ,'’()/&-]{7,}(?::?|:\s*\d{1,2}\.)\s*$")
 SM_LEAD = re.compile(r"^\s*Upon\s+successful\s+completion\b.*:\s*$", re.I)
 SM_SECTION_NUMBERS = re.compile(r"^(?:\s*\d{1,2}\.)*\s*$")
 SM_TERM = re.compile(r"Effective\s+Term\s*:\s*((?:Winter|Spring|Summer|Fall)\s+(?:19|20)\d{2})")
@@ -3017,6 +3019,7 @@ TERM_ORDER = {"winter": 0, "spring": 1, "summer": 2, "fall": 3}
 # Objectives count as the SLOs repeated when each one reads as its SLO at the same place, word for word apart from
 # case, punctuation and small edits ("their own work" / "his/her own work", ENGL 161).
 SAME_TEXT_RATIO = 0.85
+SM_OPEN_KEPT = 1500
 
 
 def san_mateo_section(lines: list[str], head) -> tuple[bool, str | None, str]:
@@ -3031,26 +3034,141 @@ def san_mateo_section(lines: list[str], head) -> tuple[bool, str | None, str]:
         if not line.strip():
             continue
         prev = line
-        if not run and lead is None and SM_LEAD.match(line):
+        if lead is None and SM_LEAD.match(line) and not re.search(r"[A-Za-z]", run):
             lead = _ws(line)
             continue
         run = _pdf_join(run, line.strip()) if run else line.strip()
     return True, lead, run
 
 
-def san_mateo_items(run: str) -> tuple[list[str], str]:
-    """(items, unclosed): each item closed by the next number in order printed after its text. A number with no
-    words before it (the section's own number) closes nothing; the text left after the last item is unclosed unless
-    it holds only section numbers."""
+def san_mateo_number(k: int):
+    """The number k as the outline prints it after an item: "k.", never part of a longer number."""
+    return re.compile(r"(?<!\d)%d\.(?!\d)" % k)
+
+
+def san_mateo_letter(k: int):
+    """The k-th letter as an outline that numbers with letters prints it after an item: "...basic elements of musicA.",
+    or after the item's own period, "...and world music.A." (MUS 202), never a letter of an initialism (U.S.A.)."""
+    return re.compile(r"(?<![A-Z])(?<![A-Z]\.)%s\.(?=\s|$)" % chr(64 + k))
+
+
+# A page that ends inside a list (S881). The outline is one numbered list of sections, and pypdf prints a number after
+# its item's text, on the page where the item starts. So a page ends with its last item's number and then the section's
+# own ("...practices that nurtured them from6." / "5.", HIST 201), and the next page prints the line on the edge once
+# more, or the whole item and its number when the item starts on that line. BUS 230 filed the first line of its 14th
+# objective and then the whole of it, under "5.", as a 15th; CHEM 231 lost every objective after its fourth, where the
+# section's 5. stood in the item's place.
+SM_SLO_SECTION, SM_OBJ_SECTION = 4, 5
+SM_ANY_NUMBER = re.compile(r"(?<!\d)(\d{1,2})\.(?!\d)")
+# An item that ends on one of these goes on after the page's end, even where its next word has a capital.
+SM_RUNS_ON = re.compile(r"(?:[,(/–-]|(?<![\w’'])(?:a|an|and|as|at|by|for|from|in|into|its|of|on|or|such|than|that|the|"
+                        r"their|through|to|using|which|with|within))$", re.I)
+# A sentence's end inside a line, never the period of an initial (U.S. History).
+SM_SENTENCE_END = re.compile(r"(?<![A-Z])[.!?;](?=\s+[\"“(]?[A-Z])|[.!?;](?=\s*$)")
+
+
+def san_mateo_page_join(left: str, right: str) -> str:
+    """One run from the text before a page's end and the text after it: the line printed on both pages is kept once, an
+    item the page cut is made whole before its number, and an item printed whole again with its number replaces its
+    first line. Text that fits none of this is joined as printed."""
+    left, right = left.rstrip(), right.strip()
+    end = list(SM_ANY_NUMBER.finditer(left))[-1:]
+    if not end or left[end[0].end():].strip():
+        return ("%s %s" % (left, right)).strip()
+    k, close = int(end[0].group(1)), end[0].start()
+    before = [m.end() for m in (san_mateo_number(k - 1) if k > 1 else SM_ANY_NUMBER).finditer(left, 0, close)]
+    start = before[-1] if before else 0
+    item = left[start:close].strip()
+    shared = next((item[i:] for i in [0] + [m.end() for m in re.finditer(r"\s+", item)]
+                   if len(item) - i > 2 and right.startswith(item[i:]) and not right[len(item) - i:][:1].isalpha()), "")
+    again, following = san_mateo_number(k).search(right), san_mateo_number(k + 1).search(right)
+    if shared == item and again and (not following or again.start() < following.start()):
+        return ("%s %s" % (left[:start], right)).strip()
+    rest = right[len(shared):].strip()
+    cut = bool(SM_RUNS_ON.search(item)) or (bool(shared) and item[-1:] not in tuple(".!?;:") and rest[:1].islower())
+    following = san_mateo_number(k + 1).search(rest)
+    stop = SM_SENTENCE_END.search(rest[:following.start()] if following else rest) if cut else None
+    if not stop:
+        return "%s %s" % (left, rest)
+    return "%s %s %d. %s" % (left[:close].rstrip(), rest[:stop.end()], k, rest[stop.end():].strip())
+
+
+def san_mateo_pages(run: str, section: int) -> str:
+    """The run with the page ends inside it joined (san_mateo_page_join). The section's own number straight after an
+    item's number, or before the first item, with more of the list behind it, is a page's end; the item's number that
+    comes next is the same one again, the next in order, or the 1. of another list."""
+    at = 0
+    while True:
+        m = re.compile(r"(?:^|(?<!\d)(\d{1,2})\.)\s*(%d\.)(?=\s*[^\s\d])" % section).search(run, at)
+        if not m:
+            return run
+        k, then = int(m.group(1) or 0), SM_ANY_NUMBER.search(run, m.end())
+        if then and int(then.group(1)) not in (k, k + 1, 1):
+            at = m.end()
+            continue
+        left = run[:m.start(2)]
+        run, at = san_mateo_page_join(left, run[m.end():]), len(left.rstrip())
+
+
+def san_mateo_inner_close(run: str, pos: int, k: int):
+    """The number that closes item k when a list typed inside the item holds a number k of its own: MUS 131's second
+    item reads "...identify the following: 1. major and minor scales; 2. key signatures; 3. simple intervals (up to an
+    octave); and 4. all qualities of triads in any position. 2." The typed list opens with "1." right after a colon and
+    rises by one; the item closes at the k. that breaks that order, with words before it. None where the page prints no
+    such list."""
+    opens = re.compile(r":\s*(?=1\.(?!\d)\s*\S)").search(run, pos)
+    first = san_mateo_number(k).search(run, pos)
+    if not opens or not first or first.start() < opens.end():
+        return None
+    last, want = None, 1
+    for m in SM_ANY_NUMBER.finditer(run, opens.end()):
+        if int(m.group(1)) != want:
+            words = last and re.search(r"[A-Za-z]", run[last.end():m.start()])
+            return m if want > k and int(m.group(1)) == k and words else None
+        last, want = m, want + 1
+    return None
+
+
+def san_mateo_marked(run: str, mark) -> tuple[list[str], str]:
+    """(items, the text after the last one), each item closed by the next mark in order (san_mateo_number or
+    san_mateo_letter). A mark with no words before it (the section's own number) closes nothing."""
     items, pos = [], 0
     while True:
         k = len(items) + 1
-        m = re.compile(r"(?<!\d)%d\.(?!\d)" % k).search(run, pos)
+        m = (san_mateo_inner_close(run, pos, k) if mark is san_mateo_number else None) or mark(k).search(run, pos)
         if not m or not re.search(r"[A-Za-z]", run[pos:m.start()]):
             break
         items.append(_ws(run[pos:m.start()]))
         pos = m.end()
-    rest = run[pos:].strip()
+    return items, run[pos:].strip()
+
+
+# A second list under its own heading, numbered from 1 again ("General objectives: Upon completion of this course, the
+# student will be better able to:", PHYS 260; "General Education Learning Outcomes:", LCTR 105).
+SM_SECOND_LIST = re.compile(r"^[A-Z][A-Za-z ,-]{0,60}\b(?:objectives|outcomes)\s*:\s*(?:Upon\b[^:]{0,160}:\s*)?", re.I)
+
+
+def san_mateo_items(run: str) -> tuple[list[str], str]:
+    """(items, unclosed): each item closed by the next number in order printed after its text, or by the next letter
+    where the outline numbers with letters; the text left after the last item is unclosed unless it holds only section
+    numbers. A "1." typed before the first item is not its number when the item's own 1. follows (FITN 225); a last
+    number printed against a number the list prints elsewhere ("Music 3013." after "Music 301", MUS 302) is the item's;
+    and a second list under its own heading follows the first."""
+    typed = re.match(r"\s*1\.\s*(?=[A-Za-z])", run)
+    if typed:
+        one, two = (san_mateo_number(k).search(run, typed.end()) for k in (1, 2))
+        run = run[typed.end():] if one and (not two or one.start() < two.start()) else run
+    items, rest = san_mateo_marked(run, san_mateo_number)
+    if not items:
+        lettered = san_mateo_marked(run, san_mateo_letter)
+        items, rest = lettered if len(lettered[0]) > 1 else (items, rest)
+    glued = re.match(r"(.*[A-Za-z]\D*?(\d{2,}))%d\.(?:\s*\d{1,2}\.)*$" % (len(items) + 1), rest, re.S)
+    if items and glued and re.search(r"(?<!\d)%s(?!\d)" % glued.group(2), " ".join(items)):
+        items, rest = items + [_ws(glued.group(1))], ""
+    second = SM_SECOND_LIST.match(rest) if items else None
+    if second:
+        more, after = san_mateo_marked(rest[second.end():], san_mateo_number)
+        items, rest = (items + more, after) if len(more) > 1 else (items, rest)
     return items, ("" if SM_SECTION_NUMBERS.match(rest) else _ws(rest))
 
 
@@ -3125,8 +3243,9 @@ def san_mateo_pdf_parse(pages: list[str]) -> dict:
     text = "\n".join(pages or [])
     lines = text.split("\n")
     slo_printed, lead, slo_run = san_mateo_section(lines, SM_SLO_HEAD)
-    outcomes, slo_open = san_mateo_items(slo_run)
+    outcomes, slo_open = san_mateo_items(san_mateo_pages(slo_run, SM_SLO_SECTION))
     obj_printed, obj_lead, obj_run = san_mateo_section(lines, SM_OBJ_HEAD)
+    obj_run = san_mateo_pages(obj_run, SM_OBJ_SECTION)
     objectives, obj_open, obj_groups = san_mateo_grouped_items(obj_run)
     term, approved, code = SM_TERM.search(text), SM_APPROVED.search(text), SM_CODE.search(text)
     term = re.sub(r"\s+", " ", term.group(1)) if term else None
@@ -3148,11 +3267,17 @@ def san_mateo_pdf_parse(pages: list[str]) -> dict:
     if unparsed:
         out["objectives_why"] = unparsed
     if slo_open or obj_open:
-        # A list whose last item's number is not in the text read (a page the read did not get): named, not counted.
-        out["unclosed"] = {k: v[:200] for k, v in (("outcomes", slo_open), ("objectives", obj_open)) if v}
+        # A list whose last item's number is not in the text read (a page the read did not get): named, not counted. The
+        # row keeps the text, for the reader's fix: 200 characters of it cut MUS 131's fourth outcome short (S881).
+        left = (("outcomes", slo_open), ("objectives", obj_open))
+        out["unclosed"] = {k: ORIGINATOR.sub("", v)[:SM_OPEN_KEPT] for k, v in left if v}
     if not outcomes:
         out[_no_slo_key(objectives)] = ("the SLO heading printed no item closed by its number" if slo_printed
                            else "the outline printed no Student Learning Outcome(s) heading")
+    if not slo_printed or not obj_printed:
+        # The lines that name a list, for a heading this reader does not know; never a line with a person on it.
+        out["lines_naming_a_list"] = [_ws(x)[:120] for x in lines if re.search(r"outcome|objective|\bSLOs?\b", x, re.I)
+                                      and "@" not in x and not ORIGINATOR.search(x)][:8]
     return out
 
 
@@ -3301,13 +3426,16 @@ def outline_page_text(report: str | None, text: str) -> str:
 
 OUTLINE_PARTS = ("_no_slo_key", "cuyamaca_list", "cuyamaca_pdf_parse", "sierra_empty_frame", "sierra_items", "sierra_section",
                  "sierra_unnumbered_objectives", "objectives_unparsed_why", "sierra_outline_parse", "san_mateo_section",
-                 "san_mateo_items", "san_mateo_restart_items", "san_mateo_grouped_items", "_same_text", "term_before",
+                 "san_mateo_number", "san_mateo_letter", "san_mateo_page_join", "san_mateo_pages", "san_mateo_inner_close",
+                 "san_mateo_marked", "san_mateo_items", "san_mateo_restart_items", "san_mateo_grouped_items", "_same_text",
+                 "term_before",
                  "san_mateo_pdf_parse", "outline_reader", "outline_reader_parse")
 OUTLINE_PATTERNS = ("CUY_PAGE_HEAD", "CUY_OBJ_HEAD", "CUY_SLO_HEAD", "CUY_HEAD", "CUY_ITEM", "CUY_APPROVED",
                     "SIERRA_DESCRIPTION", "SIERRA_SLO_HEAD", "SIERRA_SLO_ITEM", "SIERRA_OBJ_HEAD", "SIERRA_OBJ_ITEM",
                     "SIERRA_OBJ_END", "SIERRA_SLO_END", "SIERRA_TERM_HEAD", "TERM", "ITEM_ENDED", "SM_SLO_HEAD",
                     "SM_OBJ_HEAD", "SM_HEAD", "SM_LEAD", "SM_SECTION_NUMBERS", "SM_TERM", "SM_APPROVED", "SM_CODE",
-                    "SIERRA_ROMAN_ITEM", "SIERRA_LETTER_ITEM", "SIERRA_LEAD", "SM_GROUP_LINE", "SM_GROUP", "SM_GROUP_HEAD")
+                    "SIERRA_ROMAN_ITEM", "SIERRA_LETTER_ITEM", "SIERRA_LEAD", "SM_GROUP_LINE", "SM_GROUP", "SM_GROUP_HEAD",
+                    "SM_ANY_NUMBER", "SM_RUNS_ON", "SM_SENTENCE_END", "SM_SECOND_LIST")
 
 
 # A host that asks a read to stop at its first refusal (COBIx on #4474: stop at any 401, 403, 429 or challenge).
