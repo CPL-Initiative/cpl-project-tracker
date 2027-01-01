@@ -7049,10 +7049,11 @@
    "college": null,
    "pillar": "Build",
    "source": "COBIx's review of pull request 5958, with kb/migrations/2026-12-31_s881_statewide_objectives_schedule.sql and the receipt beside it",
-   "reason": "A college course with a common course number shows the state's official objectives where the college has none of its own. The 898 courses that had none on December 31, 2026 took them that morning in one run by hand. The nightly job that does the same for a course that joins later is written and not set. Setting a database job asks Sam for one approval in the Claude app, and the first request closed with no answer when the machine restarted. Until he approves it, a new course shows no objectives unless a session runs the step by hand.",
+   "reason": "A college course with a common course number shows the state's official objectives where the college has none of its own. The 898 courses that had none on December 31, 2026 took them that morning in one run by hand. The nightly job is written and not set. Each night it gives a college's common course the state's objectives where the college has none on file, and takes them away once the college's own are on file. Setting a database job asks Sam for one approval in the Claude app, and the first request closed with no answer when the machine restarted. Until he approves it, a new course shows no objectives unless a session runs the step by hand.",
    "examples": [
     "ECON C2002H at Citrus College had no objectives until the run by hand on December 31, 2026, and shows the state's now.",
-    "A course that a college adds in January shows none until the next run by hand."
+    "A course that a college adds in January shows none until the next run by hand.",
+    "ARTH C1100 at El Camino College showed the state's objectives in place of its own on January 1, 2027. The nightly job takes the state's away in such a case."
    ],
    "found_on": "2026-12-31",
    "recheck_on": "2027-01-04",

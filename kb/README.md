@@ -237,8 +237,8 @@ rebuild them.
 ([#5941](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5941))
 writes the migration of `add_statewide_objectives()`, which gives a common course
 with no objectives on file the words of the statewide course outline
-(`source_system = 'ccn_template'`, flag `statewide_template`). It adds rows only,
-so a college's own objectives always win.
+(`source_system = 'ccn_template'`, flag `statewide_template`), and takes them away
+again where the college's own list stands.
 
 `kb/_sister_outcomes.py --live` rebuilds `kb/sister_outcomes.json` each night in
 `cer-procedures.yml`
