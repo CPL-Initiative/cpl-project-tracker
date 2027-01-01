@@ -62,6 +62,15 @@
    "wanted": 2520,
    "slice": 1219,
    "trial": false,
+   "branch": "claude/outcomes-cerritos-records-s881",
+   "slugs": "cerritos"
+  },
+  {
+   "path": "kb/course_outcomes/elumen_cerritos/read_53057761340_p1of2.json",
+   "at": "2027-01-01T01:02:30Z",
+   "wanted": 2520,
+   "slice": 1219,
+   "trial": false,
    "branch": "claude/outcomes-cerritos-s881",
    "slugs": "cerritos"
   },
@@ -72,6 +81,15 @@
    "slice": 1219,
    "trial": false,
    "branch": "claude/elumen-scan-s881",
+   "slugs": "cerritos"
+  },
+  {
+   "path": "kb/course_outcomes/elumen_cerritos/read_53057761340_p2of2.json",
+   "at": "2027-01-01T01:02:30Z",
+   "wanted": 2520,
+   "slice": 1219,
+   "trial": false,
+   "branch": "claude/outcomes-cerritos-records-s881",
    "slugs": "cerritos"
   },
   {
@@ -181,6 +199,15 @@
    "trial": false,
    "branch": "claude/trial-delta2-s881",
    "slugs": "columbia"
+  },
+  {
+   "path": "kb/course_outcomes/elumen_ccc/read_53070015455_p1of1.json",
+   "at": "2027-01-01T01:58:16Z",
+   "wanted": 835,
+   "slice": 834,
+   "trial": false,
+   "branch": "claude/elumen-scan-s881",
+   "slugs": "contra_costa"
   },
   {
    "path": "kb/course_outcomes/elumen_trial_ccc_53055748224/read.json",
