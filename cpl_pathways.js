@@ -5056,6 +5056,23 @@
     }).catch(function () { jobsRead.failed = true; });
     return jobsRead.loading;
   }
+  function jobsFile(at) { return "CPL_REGIONAL_OPPS_" + at.slug.toUpperCase(); }
+  // One college's list once its files are in, { block, meta }, or null.
+  function jobsIn(college) {
+    var at = jobsOf(college), D = at && window.CPL_PATHWAYS_OCCUPATIONS && window[jobsFile(at)], block = D && D.colleges && D.colleges[at.name];
+    return block ? { block: block, meta: D.meta } : null;
+  }
+  // The same as a promise, which reads the files first: false where no list covers the college, null where one did not load.
+  function readJobs(college) {
+    return loadJobs().then(function () {
+      var at = jobsOf(college);
+      return !at ? at : new Promise(function (ok) {
+        assistLoadFile("cpl_pathways_occupations.js", "CPL_PATHWAYS_OCCUPATIONS", function () {
+          assistLoadFile("regional_cpl_opportunity_" + at.slug + ".js", jobsFile(at), function () { ok(jobsIn(college)); });
+        });
+      });
+    });
+  }
   /* One credential's page (cpl_pathways_credential.js; Sam, 2026-12-30: "one pathway looks like the right idea"), from what
      the lists read: the Credential Catalog's file, the Adult Ed page's, and the issuers' skills. Its bars open below it. */
   var placesAsked = false;
@@ -5225,20 +5242,22 @@
     if (tools.col.value !== pickedCollege) tools.col.value = pickedCollege;
     tools.col.style.setProperty("--cplpf-name", String((pickedCollege || "Every college").length));
     tools.words.hidden = !(up === "college" && F.say.view === "college");
+    tools.brief.hidden = !checksShow();   // the staff's page, which a partner does not read
     tools.acts.sync();
     return tools.node;
   }
   /* The staff's page as a Word file (cpl_pathways_briefing.js), once the page has read all it prints. */
   function makeBriefing() {
-    var b = tools.brief, T = window.CPL_TABS;
-    function say(t, done) { b.textContent = t; b.disabled = !done; if (done) setTimeout(function () { b.textContent = "Briefing"; }, 3200); }
-    say("Building\u2026");
-    function build() {
-      var W = window.CPL_PATHWAYS_BRIEFING, M = window.CPL_PATHWAYS_MINE, of = pickedCollege;
-      if (!W || !M) { say("Did not load. Try again.", true); return; }
-      W.build(M, function () { return pickedCollege === of; }).then(function () { say("Downloaded", true); }, function () { say("Did not build. Try again.", true); });
-    }
-    if (T && typeof T.loadScript === "function") T.loadScript("cpl_pathways_briefing.js", "CPL_PATHWAYS_BRIEFING", build); else build();
+    var b = tools.brief, of = pickedCollege;
+    function done(t) { b.disabled = false; b.textContent = t || "Briefing"; if (t) setTimeout(function () { b.textContent = "Briefing"; }, 3200); }
+    b.disabled = true; b.textContent = "Building\u2026";
+    assistLoadFile("cpl_pathways_briefing.js", "CPL_PATHWAYS_BRIEFING", function (ok) {
+      if (!ok) { done("Did not load. Try again."); return; }
+      window.CPL_PATHWAYS_BRIEFING.build({
+        college: of, page: location.href.split("#")[0] + "#" + addressOf(), still: function () { return pickedCollege === of && viewUp() === "college" && checksShow(); },
+        jobs: function () { return readJobs(of); }, loadFile: assistLoadFile
+      }).then(function (made) { done(made ? "Downloaded" : ""); }, function () { done("Did not build. Try again."); });
+    });
   }
   // A press is never pulled out from under a finger (S880): what lands while one is down is drawn at its release.
   var pressed = false, owedDraw = null;
@@ -6500,19 +6519,17 @@
       /* A college's occupations: how many is the index's to say, and the rows are read when the list opens. */
       var staff = !!college && checksShow(), jobL = L.jobL || (L.jobL = {}), jobs = null, jobsTried = false;
       function paintJobs() {
-        var at = jobsOf(college), J = window.CPL_PATHWAYS_OCCUPATIONS, name = at && "CPL_REGIONAL_OPPS_" + at.slug.toUpperCase(), D = at && window[name], say = "";
+        var at = jobsOf(college), D = jobsIn(college), say = "";
         if (at === undefined) say = "Reading the occupations…";   // the index redraws the page as it lands
         else if (at === false) say = "No list of occupations covers " + college + ". Each list follows a Strong Workforce region, and this college belongs to none.";
-        else if (!(J && D && D.colleges && D.colleges[at.name]) && !jobsTried) {
+        else if (at && !D && !jobsTried) {
           say = "Reading the occupations…";
           jobsTried = true;
-          assistLoadFile("cpl_pathways_occupations.js", "CPL_PATHWAYS_OCCUPATIONS", function () {
-            assistLoadFile("regional_cpl_opportunity_" + at.slug + ".js", name, function () { if (host.isConnected && L.lens === "jobs") onRelease(paintList); });
-          });
-        } else if (!at || !J || !D || !D.colleges[at.name] || !window.CPL_COMMONS_LIST) say = "The occupations did not load. Reload to try again.";
+          readJobs(college).then(function () { if (host.isConnected && L.lens === "jobs") onRelease(paintList); });
+        } else if (!D || !window.CPL_COMMONS_LIST) say = "The occupations did not load. Reload to try again.";
         if (say) { listHost.appendChild(el("p", "cplpw-nopath", say)).setAttribute("role", "status"); return; }
         if (!jobs) {
-          jobs = J.list({ college: college, block: D.colleges[at.name], meta: D.meta, state: function () { return jobL; }, render: paintList, open: function (r) { openJob(college, D.meta, r, document.activeElement); } });
+          jobs = window.CPL_PATHWAYS_OCCUPATIONS.list({ college: college, block: D.block, meta: D.meta, state: function () { return jobL; }, render: paintList, open: function (r) { openJob(college, D.meta, r, document.activeElement); } });
           jobs.engine = window.CPL_COMMONS_LIST.create(jobs.spec);
           header(listTitle(L), listLead());
         }

@@ -241,6 +241,7 @@
   function listed(list, draw, more) {
     var l = K().listed(list, FEW, draw);
     (more || []).forEach(function (w) { l.more.appendChild(w); });
+    l.ul.of = list.length;   // how many it holds in all, for the briefing
     return [l.ul, l.more];
   }
   // What each row counts, its figure, and for a benchmark whether it is met.
@@ -288,7 +289,7 @@
       function toward(g) { return g.top && g.top.length ? el("span", "cplpm-quiet", "Counts toward " + g.top.map(function (t) { return t.name + " (" + num(t.units) + ")"; }).join(", ")) : null; }
       return { t: "Students and credit", kids: [
         pairs([["CPL students", n(c.students)], ["Units not yet acted on", n(c.possible)], ["Units waiting for a decision", n(c.waiting)], [c.planned ? "Units given" : "Units given or in process", n(c.given)], ["Units marked transcribed in MAP", n(c.transcribed)],
-          share ? ["Credit given for a course, not an area or an elective", share.withheld ? "Withheld" : share.pct + "%"] : null]),
+          share ? ["Credit given for a course, not an area or elective", share.withheld ? "Withheld" : share.pct + "%"] : null]),
         held ? el("p", "cplpm-quiet", o.facts.withheld) : null
       ].concat(w && w.groups.length ? [el("h3", null, "Waiting for a decision"), pairs(w.groups.map(function (g) { return [[g.label, toward(g)], many(g.units, "unit")]; }).concat(w.withheld ? [["Withheld, fewer than 10 students each", many(w.withheld.units, "unit")]] : []))] : [],
         [el("p", null, [out("cplpf-word", "Open MAP", "Open MAP")])]) };
@@ -356,6 +357,12 @@
 
   // Nodes for the side panel in this file's styles, for another of the page's files.
   function side(kids) { ensureCss(); return el("div", "cplpm", kids); }
+  /* What these cards say and the rows behind each figure, for the briefing (cpl_pathways_briefing.js): null while a part of
+     them is read. */
+  function sheet() {
+    if (!at || at.wait || at.review && at.checked === undefined) return null;
+    return { college: at.college, cards: V, records: records(at), progress: progress(at), panel: function (name) { return PANELS[name](at); }, facts: at.facts || {}, gap: unread(at) };
+  }
 
-  window.CPL_PATHWAYS_MINE = { parts: function () { return V || make(); }, draw: draw, side: side, _steps: steps, _records: records, _progress: progress };
+  window.CPL_PATHWAYS_MINE = { parts: function () { return V || make(); }, draw: draw, side: side, sheet: sheet, _steps: steps, _records: records, _progress: progress };
 })();

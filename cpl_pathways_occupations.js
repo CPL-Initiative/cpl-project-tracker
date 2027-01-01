@@ -18,6 +18,7 @@
 //   list(o)            { spec, lead(filter) }: the List's spec, and the lead over it, counted from the same rows.
 //                      o: { college, block, meta, state(), render(), open(row) }
 //   rows(block, meta)  those rows
+//   steps(block, meta) [filter, next step, its occupations' names] for each of the five, for the staff's briefing
 //   panel(row, o)      the nodes behind one. o: { meta, program(name), credential(title), links(title), adopt(titles) }, the
 //                      first two a step to take, or null where the page holds no such thing
 // Test: tests/cpl_pathways_occupations.test.js.
@@ -103,6 +104,10 @@
     };
     return { spec: spec, lead: lead };
   }
+  function steps(block, meta) {
+    var all = rows(block, meta);
+    return STEPS.map(function (s) { return [s[1], s[2], all.filter(function (r) { return r.f === s[1]; }).map(function (r) { return r.t; })]; });
+  }
 
   /* ── What stands behind a row, in the page's side panel ── */
   function score(meta, off) {
@@ -137,5 +142,5 @@
     return kids;
   }
 
-  window.CPL_PATHWAYS_OCCUPATIONS = { list: list, rows: rows, panel: panel, FILTERS: FILTERS };
+  window.CPL_PATHWAYS_OCCUPATIONS = { list: list, rows: rows, steps: steps, panel: panel, FILTERS: FILTERS };
 })();

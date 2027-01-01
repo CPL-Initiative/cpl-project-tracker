@@ -38,7 +38,7 @@
     IN + " .cplpw-colstat .go { text-decoration:none; }",
     IN + " .cplpw-colstat .go:hover, " + IN + " .cplpw-colstat .go:focus-visible { text-decoration:underline; text-underline-offset:3px; }"
   ].join("\n");
-  var FAILED = "The live record did not load. Reload to try again.";
+  var FAILED = "The live record did not load. Reload to try again.", READING = "Reading the programs…";
   function kit() { return window.CPL_PATHWAYS_FRAME; }
   function words() { return window.CPL_PATHWAYS_WAY.words; }
   function R() { return window.CPL_PATHWAYS_SEARCH.rows; }
@@ -68,7 +68,7 @@
     R().ensureCss();
     st.id = "cplpc-css"; st.textContent = CSS;
     document.head.appendChild(st);
-    V = { creds: F.el("section", "cplpf-box"), programs: F.el("section", "cplpf-box"), patterns: F.el("section", "cplpf-box"), gone: F.el("div"), review: F.el("section", "cplpf-box") };
+    V = { creds: F.el("section", "cplpf-box"), programs: F.el("section", "cplpf-box"), patterns: F.el("section", "cplpf-box"), gone: F.el("div"), review: F.el("section", "cplpf-box"), lists: {} };
     V.page = F.el("div", "cplpf cplpc", [V.creds, V.programs, V.patterns, V.gone, V.review]);
   }
   // The staff's cards take their places around the two lists, once, when their file is in.
@@ -87,7 +87,7 @@
   function lead(ctx, f, college) {
     var W = words(), num = R().num;
     if (ctx.failed || !ctx.reading && !f.all) return "";
-    if (ctx.reading) return "Reading the programs…";
+    if (ctx.reading) return READING;
     function part(n) { return n < f.all ? num(n) + " of them" : f.all === 1 ? "it" : "all of them"; }
     var all = [W.many(f.all, "program"), go({ list: true })], here = " CPL counts in ";
     if (ctx.counting && f.uncounted) return [all, ". Counting CPL…"];
@@ -113,12 +113,15 @@
       if (first > 0) on.unshift(on.splice(first, 1)[0]);
       say = first > 0 ? "Most CPL first, then most to adopt" : "Most to adopt first";
     }
-    var l = K.listed(on, own ? Math.max(2, FEW.staff - own.length) : college ? FEW.college : FEW.student, function (p, i) { return K.row(p, { go: ctx.go, key: key, counting: ctx.counting, first: !i && !own }); }), foot = F.el("p", "cplps-more");
-    gathered(own || []).forEach(function (p) {
+    function row(p, i) { return K.row(p, { go: ctx.go, key: key, counting: ctx.counting, first: !i && !own }); }
+    var l = K.listed(on, own ? Math.max(2, FEW.staff - own.length) : college ? FEW.college : FEW.student, row), foot = F.el("p", "cplps-more");
+    function patternRow(p) {
       var li = K.row(p, { go: ctx.go, key: "here", counting: ctx.counting, kind: "General education pattern" });
       li.querySelector("p").title = NO_FIGURE;
-      l.ul.appendChild(li);
-    });
+      return li;
+    }
+    V.lists.programs = { all: on, row: row, also: function () { return gathered(own || []).map(patternRow); } };
+    V.lists.programs.also().forEach(function (li) { l.ul.appendChild(li); });
     if (by === "here" && f.here > 1) foot.appendChild(F.word("See all " + num(f.here) + " with CPL", go({ f: "here" })));
     if (college && f.adopt > 1) foot.appendChild(F.word("See all " + num(f.adopt), go({ f: "adopt" }))).setAttribute("aria-label", "See all " + num(f.adopt) + " programs with CPL to adopt");
     var every = F.next(f.all > 1 ? "See all " + num(f.all) + " programs" : "See as a list", go({ list: true }));
@@ -137,8 +140,10 @@
      ways into the college's credentials and its occupations stand here even where none is left to adopt. */
   function paintCreds(ctx, recs, few, staff) {
     var F = kit(), K = R(), W = words(), name = W.short(ctx.college), n = recs.length, jobs = staff && ctx.jobs(), l;
+    V.lists.creds = { all: recs, row: row };
     if (!n && !staff) { K.fill(V.creds, []); return; }
-    l = !n ? { ul: null, more: F.el("p", "cplps-more") } : K.listed(recs, few, function (c) {
+    l = !n ? { ul: null, more: F.el("p", "cplps-more") } : K.listed(recs, few, row, "See all " + K.num(n));
+    function row(c) {
       function opener(t) {
         var b = F.word(t, function () { now.adopt(c, b); });
         b.setAttribute("aria-haspopup", "dialog"); b.setAttribute("aria-expanded", "false"); b.setAttribute("aria-controls", "cplpw-panel");
@@ -149,7 +154,7 @@
       ask.setAttribute("aria-label", "Request Adopt: " + c.t);
       return F.el("li", null, [F.el("div", null, [title, c.i ? F.el("p", null, c.i) : null]),
         F.el("p", null, [name + " teaches " + K.taught(c.course) + ". ", F.el("b", null, W.many(c.n, "college")), c.n === 1 ? " gives CPL." : " give CPL."]), ask]);
-    }, "See all " + K.num(n));
+    }
     l.more.appendChild(F.word("See all credentials", go({ lens: "creds" })));
     if (jobs || jobs === null) l.more.appendChild(F.word("By occupation" + (jobs ? " (" + K.num(jobs.n) + ")" : ""), go({ lens: "jobs" })));
     K.fill(V.creds, [K.heading(n ? "Credentials to adopt first" : "Credentials"), l.ul, l.more]);
@@ -204,12 +209,13 @@
       ctx.ladder(at).then(function (d) { ways[at] = waysOf(at, d.pathways || []); if (F.onScreen(V.page) && now.college === at) now.again(); });
     }
     set = ctx.credentials(at);
-    wait = ctx.failed ? FAILED : ctx.reading || f.all && !ways[at] ? "Reading the programs…"
+    wait = ctx.failed ? FAILED : ctx.reading || f.all && !ways[at] ? READING
       : !f.all ? "The catalog at " + at + " is not read yet." : "";
     /* The same rows again leave the page as it is: a list a reader opened, and the place a finger or the keyboard holds. */
     var ge = patterns.map(function (r) { return [r.control, r.here]; });
     key = JSON.stringify([at, college, staff && ge, wait, f, rows.reduce(function (n, r) { return n + (r.here || 0) * 1000 + (r.adopt || 0); }, 0), ctx.counting]);
-    if (V.key !== key) { V.key = key; if (wait) K.fill(V.programs, [big(wait)]); else paintPrograms(ctx, rows, f, college, staff ? patterns : null); }
+    if (V.key !== key) { V.key = key; V.lists.programs = null; if (wait) K.fill(V.programs, [big(wait)]); else paintPrograms(ctx, rows, f, college, staff ? patterns : null); }
+    V.reading = wait === READING || ctx.counting;
     jobs = staff ? ctx.jobs() : false;
     if (jobs === undefined && !V.jobs) { V.jobs = true; ctx.loadJobs().then(function () { if (F.onScreen(V.page)) now.again(); }); }
     key = JSON.stringify([at, college && !ctx.failed, staff, set ? set.recs.length : -1, ctx.creditFailed(), jobs === undefined ? "" : jobs && jobs.n]);
@@ -221,9 +227,18 @@
     key = JSON.stringify([at, !!ctx.review, check, f.low]);
     if (V.reviewKey !== key) { V.reviewKey = key; paintReview(ctx, rows, f, check); }
     if (!set && !ctx.creditFailed()) ctx.loadCredentials().then(function () { if (F.onScreen(V.page) && now.credentials(now.college)) now.again(); });
-    F.set({ shape: "small", trail: ctx.trail, title: at, lead: lead(ctx, f, college), views: true, ask: true, tools: ctx.tools });
+    V.lead = lead(ctx, f, college);
+    F.set({ shape: "small", trail: ctx.trail, title: at, lead: V.lead, views: true, ask: true, tools: ctx.tools });
     return V.page;
   }
 
-  window.CPL_PATHWAYS_COLLEGE = { draw: draw, page: function () { return V && V.page; }, figures: figures };
+  /* The lead and the two lists as the page orders them, for the staff's briefing (cpl_pathways_briefing.js): each card, all
+     it lists, row(one, its place), which draws one, and also(), the rows that close it. null while the programs are read. */
+  function lists() {
+    if (!V || V.reading) return null;
+    return { lead: [].concat(V.lead).map(function (x) { return Array.isArray(x) ? x[0] : x; }).join(""),
+      cards: ["creds", "programs"].map(function (k) { return Object.assign({ card: V[k] }, V.lists[k] || { all: [] }); }) };
+  }
+
+  window.CPL_PATHWAYS_COLLEGE = { draw: draw, page: function () { return V && V.page; }, lists: lists, figures: figures };
 })();
