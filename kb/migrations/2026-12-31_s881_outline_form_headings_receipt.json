@@ -48,7 +48,12 @@
    "lines": 16
   }
  ],
- "applied": null,
+ "applied": {
+  "at": "2027-01-01T07:00Z (11:00 PM PT, December 31, 2026)",
+  "by": "supabase-migrate.yml on main, after #6114 merged",
+  "run": "53103808605",
+  "receipt": "kb/receipts/migration_s881_outline_form_headings_53103808605.json"
+ },
  "updated": [
   {
    "id": 8210,
@@ -508,5 +513,27 @@
     "public_outline_read"
    ]
   }
- ]
+ ],
+ "live_check": {
+  "by": "Sky 881, one SELECT after the run",
+  "at": "2027-01-01T07:00:47.561905+00:00",
+  "result": {
+   "rows_with_a_heading": 0,
+   "the_twelve_lists": {
+    "rows": 12,
+    "lines": 58,
+    "lines_before": 144,
+    "fingerprint_matches_its_text": 12
+   },
+   "HSENG 065": {
+    "ids": [
+     234801,
+     234802
+    ],
+    "objective_lines": 2,
+    "slo_lines": 2
+   },
+   "table_rows": 182856
+  }
+ }
 }
