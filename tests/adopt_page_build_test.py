@@ -79,6 +79,7 @@ def fixture(root):
                 '  "Beta College": { district: "Beta CCD", swRegion: "Inland Empire/Desert (Region 9)", ascccArea: "D" },\n'
                 '  "Gamma College": { district: "Gamma CCD", swRegion: "Bay Area (Region 3)", ascccArea: "B" },\n'
                 '};\n')
+    write(root, "kb/reference/credential_issuers.json", {"issuers": {}, "held": []})   # the build stops where it is missing
     write(root, "kb/college_short_names.json", {"colleges": [{"canonical": "Alpha College", "short": "Alpha", "aliases": []}]})
     def ce(rank, name, **kw):
         row = {"ctid": "ce-%d" % rank, "rank": rank, "name": name,
