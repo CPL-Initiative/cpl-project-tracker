@@ -5276,11 +5276,12 @@
   var rowsKnown = null;  // { colleges, programs(college) }
   /* One box (Sam, 2027-01-01: "few choices, better responses?"): words that each name something here are a search, and the
      page that opens is its answer, at no question's cost. Anything more goes to her too, with the page that opened named
-     beside the reader's own words (at: the college picked beside the box). */
+     beside the reader's own words (at: the college picked beside the box). A search for a word the site does not carry
+     opens its page too, which says so. */
   function askFor(text, from, at) {
     var F = frame();
     function run() {
-      var r = readSaid(text), college = r.college || at || pickedCollege, words = r.have || r.want;
+      var r = readSaid(text), college = r.college || at || pickedCollege, words = r.have || r.want || (r.search ? asTyped(r.typed, text) : "");
       if (r.bare) { saidLast = null; goTo({ college: college, words: words }); return; }
       saidLast = { said: r.said, college: college, have: r.have, want: r.want };
       if (F) F.say.guided = true;

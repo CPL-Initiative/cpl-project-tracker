@@ -91,5 +91,11 @@ PLAIN.forEach((q) => { r = SAY.read(q, { colleges: COLLEGES, finds: live }); che
 r = SAY.read("I have Security+ and live near Chaffey College", { colleges: COLLEGES, finds: (w) => live(w) || (/live/.test(w) ? 6 : 0) });
 check("where a reader lives is not what they hold", r.have === "security+" && r.college === "Chaffey College" && !r.want, r);
 check("every college is found by its own full name", COLLEGES.every((c) => SAY.collegeIn("I want to go to " + c, COLLEGES) === c), COLLEGES.filter((c) => SAY.collegeIn("I want to go to " + c, COLLEGES) !== c));
+// One box for a search and a question (Sam, 2027-01-01): bare words are a search the page answers alone; anything more is hers too.
+const held = (w) => ["welding", "emt", "comptia security+", "41745"].indexOf(w) >= 0 ? 3 : 0;
+const marks = (t) => { const x = SAY.read(t, { colleges: COLLEGES, finds: held }); return (x.bare ? "page" : "hers") + (x.search ? " search" : ""); };
+[["welding", "page search"], ["Welding at Cerritos", "page search"], ["CompTIA Security Plus", "page search"], ["41745", "page search"], ["Chaffey College", "page search"],
+  ["underwater welding", "hers search"], ["basket weaving", "hers search"], ["Is there a welding program?", "hers"], ["I have an EMT card", "hers"], ["I want to be a welder", "hers"], ["", "hers"]]
+  .forEach(([t, want]) => check("⭐ one box: " + JSON.stringify(t) + " reads as " + want, marks(t) === want, marks(t)));
 console.log("\n" + results.filter(Boolean).length + "/" + results.length + " checks passed: a sentence typed to Sierra");
 process.exitCode = results.every(Boolean) ? 0 : 1;

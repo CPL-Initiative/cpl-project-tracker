@@ -7,7 +7,8 @@
 //   know.finds      finds(words, college), how many programs and credentials carry the words there; may be missing
 // It answers { said, college, have, want }: the college named, as the select spells it; the words of what the reader has
 // already (a certificate, a license, a class, service); and the words of where they are headed (a career, a program).
-// Any of the three may be empty. bare says the words are a search and nothing more: each one names something here.
+// Any of the three may be empty. Two marks go with them: search, a few words and no sentence or question (typed holds
+// them); and bare, a search whose every word names something here, so the page that opens is its whole answer.
 // The page opens on `have` first, since what a reader holds is what earns credit.
 //
 // It reads words, not meaning: Sierra answers the sentence itself, beside the page. A word that names nothing here is left
@@ -141,7 +142,7 @@
     else if (!has && !h) { want = have; have = []; }                                         // bare words, "welding Cerritos", are a search
     else if (question && !has) have = [];                                                    // "Can students enroll?"
     var typed = keep(rest.replace(/\|/g, " ")), R = { said: said, college: college, have: best(have, college, know.finds, question), want: best(want, college, know.finds, asks), asks: asks };
-    R.bare = !has && !h && !question && !!(typed.length || college) && typed.join(" ") === R.want;
+    R.typed = typed.join(" "); R.search = !has && !h && !question && !!(typed.length || college); R.bare = R.search && R.typed === R.want;
     return R;
   }
   window.CPL_PATHWAYS_SAY = { read: read, plain: plain, collegeIn: function (t, list) { var c = collegeIn(plain(t), list); return c ? c.college : ""; } };

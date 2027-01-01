@@ -2,7 +2,7 @@
 // credit for and what to do next"; "it might be even simpler at the cpl pathways home screen if we consolidate the 2
 // navigation options"; "allow the user to add a note or questions for Sierra at each step ... in this case you gets you
 // to the curated view in pathways").
-//   (a) the home screen has one way in, Sierra first, and one filled button; looking on your own stands under it;
+//   (a) the home screen has one box and one button, for a search and for Sierra; looking on your own stands under it;
 //   (b) a sentence opens the page that fits what the reader has and where they want to go, and asks her the same words;
 //   (c) at every step her line has a field: the page stays, she hears what is on screen, and the page that fits is one
 //       press away; Hide holds for the visit;
@@ -42,13 +42,22 @@ const LISTS = [
   // ── (a) one way in ──
   let p = await open();
   const oneRow = p.root.querySelector(".cplpf-row"), hers = oneRow.querySelector("input"), acts = [...p.door().querySelectorAll(".cplpf-row button")].map(txt);
-  check("⭐ (a) one row in the header holds both ways, Sierra's first (Sam, 2026-12-31)", !!p.root.querySelector(".cplpf-band .cplpf-door .cplpf-row") && acts.join() === "Ask Sierra,Search" && !p.root.querySelector(".cplpf-front form"), acts);
-  check("⭐ (a) one filled button, hers", [...p.door().querySelectorAll(".cplpf-go:not(.second)")].map(txt).join() === "Ask Sierra", acts);
-  check("(a) her field has a label, and an example that names a college on the list", hers.getAttribute("aria-label") === "What you have, and where you want to go" && [...oneRow.querySelectorAll("option")].some((o) => o.value && hers.placeholder.endsWith(" " + o.value)), hers.placeholder);
+  check("⭐ (a) one box and one button, for a search and for her (Sam, 2027-01-01: \"few choices, better responses?\")", !!p.root.querySelector(".cplpf-band .cplpf-door .cplpf-row") && acts.join() === "Search" && !p.root.querySelector(".cplpf-front form"), acts);
+  check("⭐ (a) one filled button in the header", [...p.door().querySelectorAll(".cplpf-go:not(.second)")].map(txt).join() === "Search", acts);
+  check("(a) the box has its label on the page, and an example that names a college on the list", hers.labels.length === 1 && txt(hers.labels[0]) === "Search or ask Sierra" && !hers.hasAttribute("aria-label") && [...oneRow.querySelectorAll("option")].some((o) => o.value && hers.placeholder.endsWith(" " + o.value)), hers.placeholder);
   check("(a) the few choices to tap stay one press away", !!p.find("Guided choices"));
   check("(a) no line about her stands on the home screen, whose first box is hers", !p.strip());
   await p.tell("  ");
-  check("⭐ (a) nothing typed says what to type, and stays", p.at() === "#cpl-pathways" && txt(p.root.querySelector("#cplpf-ask-say")) === "Type what you have, or where you want to go." && p.w.document.activeElement === hers && !p.asks.length, p.at());
+  check("(a) nothing typed opens every program, and asks her nothing", p.at() === "#cpl-pathways/programs" && !p.asks.length, p.at());
+  p = await open(); await p.tell("welding");
+  check("⭐ (a) a few words open their page, and cost no question", p.at() === "#cpl-pathways/search/welding" && !p.asks.length, [p.at(), p.asks.length]);
+  p = await open(); await p.tell("Will my credit transfer to a university?");
+  check("⭐ (a) a question is hers, and the page stays", p.at() === "#cpl-pathways" && p.asks.length === 1 && p.asks[0][0] === "Will my credit transfer to a university?" && !p.asks[0][2], [p.at(), p.asks.map((a) => a.slice(0, 3))]);
+  p = await open(); await p.tell("basket weaving");
+  check("⭐ (a) words the site does not carry open a page that says so, and go to her as typed", p.at() === "#cpl-pathways/search/basket%20weaving" && p.asks.length === 1 && p.asks[0][0] === "basket weaving", [p.at(), p.asks.map((a) => a[0])]);
+  p = await open(); const cols = p.root.querySelector(".cplpf-row select"); cols.value = "Cerritos College"; await p.tell("Does my OSHA 30 card count?");
+  check("⭐ (a) the college picked beside the box goes apart, never into what the reader typed", /^#cpl-pathways\/college\/Cerritos%20College/.test(p.at()) && p.asks.length === 1 && p.asks[0][0] === "Does my OSHA 30 card count?" && /Cerritos College/.test(p.asks[0][2] || ""), [p.at(), p.asks.map((a) => [a[0], a[2]])]);
+  p = await open();
 
   // ── (b) the sentence, and (d) what the reader holds ──
   await p.tell("I have an OSHA 30 card and want to go to Cerritos");
