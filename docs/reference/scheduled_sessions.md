@@ -489,7 +489,8 @@ one batched fetch (#3543), so the size check needs nothing more.
      one's file. On a new branch `claude/slo-<slug>` off `main`, write the file with every line it prints (`run=`
      takes the date), commit with a message that does not start with *Merge*, push, and open a draft PR. A workflow
      runs only when the pushed file differs from `main`'s. **read**: `.run` names `catalog=<slug>` (an eLumen catalog,
-     or the Coast district's outlines) or `index=<file>` with `slugs=` (a curriQunet host), and `parts=` (about 400
+     or the Coast district's outlines) or `index=<file>` with `slugs=` (a curriQunet host; the line names every college
+     the index lists, so colleges that share a host share one read, S881), and `parts=` (about 400
      course pages a slice, about 40 minutes each, one at a time). **trial**: the same with `trial=12`, where no load
      has proved the host (each eLumen college prints its own template). **index**, **reindex**:
      `kb/course_outline_index/.run`, for a curriQunet host with no index naming the college, or one that read another
