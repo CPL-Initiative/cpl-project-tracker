@@ -822,14 +822,15 @@
      is awaited (stuckSplit's outside groups), or when its row on the Collect list names the field in awaits_college: the outlines COBI
      read print none, or the source is closed to a reader. COBI can read the rest. */
   var OUTLINE_FIELDS = ["slos", "objectives"];
-  function outlineWaits(nothing, hunts) {
+  function outlineWaits(split, hunts) {
     var at = { slos: {}, objectives: {} };
-    function put(f, name, ask) { var k = normName(name); if (at[f] && k) at[f][k] = ask || at[f][k] || { name: name }; }
-    stuckSplit(nothing).parked.forEach(function (g) {
-      if (PART_OF[g.status] === "college") g.names.forEach(function (n, i) { OUTLINE_FIELDS.forEach(function (f) { put(f, n, (g.asks || [])[i]); }); });
+    /* Each college with what is on record for it: the requests sent, or why it waits where none is dated. */
+    function put(f, name, ask) { var k = normName(name); if (at[f] && k && !at[f][k]) at[f][k] = ask; }
+    ((split && split.parked) || []).forEach(function (g) {
+      if (PART_OF[g.status] === "college") g.names.forEach(function (n, i) { OUTLINE_FIELDS.forEach(function (f) { put(f, n, (g.asks || [])[i] || { name: n, why: g.reason }); }); });
     });
     ((hunts && hunts.rows) || []).forEach(function (r) {
-      [r].concat(r.also || []).forEach(function (x) { (x.awaits_college || []).forEach(function (f) { put(f, r.college); }); });
+      [r].concat(r.also || []).forEach(function (x) { (x.awaits_college || []).forEach(function (f) { put(f, r.college, { name: r.college, why: x.awaits_why || "outlines print none", part: (x.awaits_n || {})[f] }); }); });
     });
     return at;
   }
@@ -840,9 +841,10 @@
     (rows || []).map(function (c) { var x = (c.fields || {})[field] || {}; return { name: c.name, left: Math.max(0, (x.needed || 0) - (x.collected || 0)) }; })
       .filter(function (c) { return c.left > 0; }).sort(function (a, b) { return b.left - a.left || a.name.localeCompare(b.name); })
       .forEach(function (c) {
-        var w = (waits[field] || {})[normName(c.name)], p = P[w ? "college" : "cobi"];
-        p.n++; p.courses += c.left;
-        if (w) { p.names.push(c.name); p.each[c.name] = c.left; if (w.access || w.export) p.asks.push(w); }
+        /* A row can say that only part of the gap is the college's (awaits_n); COBI holds the rest of it. */
+        var w = (waits[field] || {})[normName(c.name)], theirs = !w ? 0 : w.part == null ? c.left : Math.min(w.part, c.left), p = P.college;
+        if (theirs) { p.n++; p.courses += theirs; p.names.push(c.name); p.each[c.name] = theirs; p.asks.push(w); }
+        if (c.left > theirs) { P.cobi.n++; P.cobi.courses += c.left - theirs; }
       });
     return P.cobi.courses + P.college.courses === left ? [P.cobi, P.college].filter(function (p) { return p.n > 0; }) : null;
   }
@@ -1083,8 +1085,8 @@
        counted stuck when no read can run (commons_data.js outlineState: a queue verdict, or the nightly scheduler has
        no read to run there), with the reason in the scheduler's or the file's own words. */
     var noL = C && C.nothing ? C.nothing : null, noN = noL ? noL.length : C ? C.outlines.stuck : 0;
+    var SP = noL ? stuckSplit(noL) : null;   /* the one split of who is outside: this job and the two outline jobs below read it */
     if (C && noN > 0) {
-      var SP = noL ? stuckSplit(noL) : null;
       var stuckL = C.outlines.stuckList, byFix = {};
       stuckL.forEach(function (c) { var k = c.fix || "no reason recorded"; byFix[k] = (byFix[k] || 0) + 1; });
       var fixes = Object.keys(byFix).sort(function (a, b) { return byFix[b] - byFix[a] || a.localeCompare(b); });
@@ -1140,7 +1142,7 @@
          31,286 courses with no objectives had no row of their own. Programs keeps its own job, below. */
       var FIELD_JOB = { objectives: ["Course objectives still to collect", "course outlines"], slos: ["Course SLOs still to collect", "course outlines"],
         plos: ["Program outcomes still to collect", "catalogs"] };
-      var onCollege = outlineWaits(C && C.nothing, M.huntsFile);
+      var onCollege = outlineWaits(SP, M.huntsFile);
       fieldsLeft.forEach(function (f) {
         var J = FIELD_JOB[f.key], byCourse = J && J[1] === "course outlines";
         if (!J || !(f.left > 0)) return;

@@ -92,26 +92,41 @@ const sorted = (L) => L.every((x, i) => i === 0 || (courses(L[i - 1]) == null ? 
   const HUNTS = J("kb/status/collect_hunts.json"), COVER = LIVE.catalog_coverage.colleges, FIELDS = ["objectives", "slos"];
   const gapAt = (name, f) => { const r = COVER.find((c) => c.name === name), x = r ? r.fields[f] : null; return x ? Math.max(0, x.needed - x.collected) : null; };
   const share = (x, who) => (x ? x.parts.find((p) => p.who === who) : null) || { n: 0, courses: 0, names: [] }, add = (L) => L.reduce((a, b) => a + b, 0);
-  /* The colleges that hold a field, read here on their own: the ones the stuck job says have not answered, and each hunt row that names the field. */
-  const holders = (f, D, H) => new Set(share(D.items.find((x) => x.id === "stuck"), "college").names.concat(...H.rows.map((r) => ([r].concat(r.also || []).some((y) => (y.awaits_college || []).includes(f)) ? [r.college] : []))).filter((n) => gapAt(n, f) > 0));
+  /* The colleges that hold a field, each with its courses, read here on their own: the ones the stuck job says have not answered, and each hunt
+     row that names the field (awaits_n: only that many of the college's, COBI can bring the others). */
+  const holders = (f, D, H) => {
+    const M = new Map(), put = (n, k) => { const g = gapAt(n, f), m = k == null ? g : Math.min(k, g); if (m > 0 && !M.has(n)) M.set(n, m); };
+    share(D.items.find((x) => x.id === "stuck"), "college").names.forEach((n) => put(n));
+    H.rows.forEach((r) => [r].concat(r.also || []).forEach((y) => { if ((y.awaits_college || []).includes(f)) put(r.college, (y.awaits_n || {})[f]); }));
+    return M;
+  };
   const larger = (x) => x.parts.slice().sort((a, b) => b.courses - a.courses)[0].who;
   const holds = (D, H) => FIELDS.filter((f) => {
-    const x = D.items.find((i) => i.id === f), c = share(x, "college"), b = share(x, "cobi"), who = holders(f, D, H);
-    return !(c.n === who.size && c.names.every((n) => who.has(n) && c.each[n] === gapAt(n, f)) && c.courses === add(c.names.map((n) => gapAt(n, f)))
-      && b.n + c.n === COVER.filter((r) => gapAt(r.name, f) > 0).length && b.courses + c.courses === courses(x) && x.waits_on === larger(x));
+    const x = D.items.find((i) => i.id === f), c = share(x, "college"), b = share(x, "cobi"), who = holders(f, D, H), both = [...who].filter(([n, k]) => k < gapAt(n, f)).length;
+    return !(c.n === who.size && c.names.every((n) => c.each[n] === who.get(n)) && c.courses === add([...who.values()])
+      && b.n + c.n === COVER.filter((r) => gapAt(r.name, f) > 0).length + both && b.courses + c.courses === courses(x) && x.waits_on === larger(x));
   });
   check("(S) ⭐ each share is the sum of its colleges' own gaps, the two add up to the job, and the larger one names it", holds(doc, HUNTS).length === 0, FIELDS.map((f) => [f, by(f).waits_on, by(f).parts.map((p) => [p.who, p.n, p.courses])]));
   const PCC = "Pasadena City College", lines = [].concat(...WORDS.shares(obj).filter((x) => x.who === "college").map((x) => x.lines));
   check("(S) ⭐ a college asked and not heard from stands with the colleges, with its own count and the day it was asked", !gapAt(PCC, "objectives") || lines.some((l) => l.indexOf(PCC + " (" + gapAt(PCC, "objectives").toLocaleString("en-US") + ")") >= 0 && /export requested December 9/.test(l)), lines);
   check("(S) ⭐ the page says each share with its courses and its colleges", ["college", "cobi"].every((w) => { const p = share(obj, w); return !p.n || WORDS.shares(obj).some((x) => x.words === WORDS.WAITS[w] + ": " + p.courses.toLocaleString("en-US") + " courses at " + p.n.toLocaleString("en-US") + (p.n === 1 ? " college" : " colleges")); }), WORDS.shares(obj).map((x) => x.words));
+  /* A line with no word on why reads as "not asked yet" (COBIx on #6074, of the three colleges with no request on file). */
+  const silent = (x) => [].concat(...WORDS.shares(x).filter((s) => s.who === "college").map((s) => s.lines)).filter((l) => !/: [a-z]/.test(l)), yours = (by("stuck").parked || []).find((g) => g.k === "yours");
+  check("(S) ⭐ each college a job waits on says why: the day of a request, or a reason", FIELDS.concat("stuck").every((f) => silent(by(f)).length === 0), FIELDS.concat("stuck").map((f) => silent(by(f))));
+  check("(S) ⭐ the colleges a person is already on say so in the list's own words", !yours || FIELDS.concat("stuck").every((f) => [].concat(...WORDS.shares(by(f)).map((s) => s.lines)).some((l) => yours.names.every((n) => l.includes(n)) && l.endsWith(": " + yours.reason.charAt(0).toLowerCase() + yours.reason.slice(1)))), lines);
   /* A row on the Collect list moves its own college and no other, alone or folded under another row; a field it does not name stays COBI's. */
   const open = (f) => { const H = holders(f, doc, HUNTS); return COVER.filter((r) => gapAt(r.name, f) > 0 && !H.has(r.name)).map((r) => r.name); };
   const row = (college, more) => Object.assign({ kind: "outline_no_objectives", college, key: "s881|" + college, source: "s", reason: "r", owner: "The college (COBI rechecks)", found_on: "2026-12-31", recheck_on: "2027-01-28", frees: { n: 1, what: "courses" }, examples: [] }, more);
   const withRows = async (rows) => { const H = Object.assign({}, HUNTS, { rows: HUNTS.rows.concat(rows) }); return { H, D: await B.build({ now: "2026-12-31T00:00:00Z", head: "0".repeat(40), files: { "kb/status/collect_hunts.json": H } }) }; };
   const held = (D, f) => share(D.items.find((x) => x.id === f), "college").courses, pair = open("objectives").filter((n) => open("slos").includes(n)).slice(0, 2);
   if (pair.length === 2) {
-    const [ONE, TWO] = pair, m = await withRows([row(ONE, { awaits_college: ["objectives"] }), row(TWO, { owner: "COBI", also: [{ key: "k", owner: "The college (COBI rechecks)", awaits_college: ["objectives", "slos"] }] })]);
+    const [ONE, TWO] = pair, m = await withRows([row(ONE, { awaits_college: ["objectives"], awaits_why: "outlines closed to automated reading" }), row(TWO, { owner: "COBI", also: [{ key: "k", owner: "The college (COBI rechecks)", awaits_college: ["objectives", "slos"] }] })]);
     check("(S) ⭐ a row that says a field waits on the college moves that college's own gap, and only that field's", holds(m.D, m.H).length === 0 && held(m.D, "objectives") === held(doc, "objectives") + gapAt(ONE, "objectives") + gapAt(TWO, "objectives") && held(m.D, "slos") === held(doc, "slos") + gapAt(TWO, "slos"), [ONE, TWO, held(doc, "objectives"), held(m.D, "objectives"), held(doc, "slos"), held(m.D, "slos")]);
+    /* A line names every college with the same reason, the largest first, so a college is looked for anywhere on it. */
+    const why = [].concat(...WORDS.shares(m.D.items.find((x) => x.id === "objectives")).map((s) => s.lines)), one = why.find((l) => l.includes(ONE + " (")), two = why.find((l) => l.includes(TWO + " ("));
+    check("(S) ⭐ a row's college says why it waits, in the row's words or as outlines that print none", /: outlines closed to automated reading$/.test(one) && /: outlines print none$/.test(two), why);
+    const MANY = open("objectives").find((n) => gapAt(n, "objectives") > 1), some = await withRows([row(MANY, { awaits_college: ["objectives"], awaits_n: { objectives: 1 } })]);
+    check("(S) ⭐ a row that says how many courses are the college's moves that many, and the college stands with both", holds(some.D, some.H).length === 0 && held(some.D, "objectives") === held(doc, "objectives") + 1 && share(some.D.items.find((x) => x.id === "objectives"), "cobi").n === share(obj, "cobi").n, [MANY, held(some.D, "objectives"), held(doc, "objectives")]);
     const plain = await withRows([row(ONE, {})]);
     check("(S) a row with no such word moves nobody", held(plain.D, "objectives") === held(doc, "objectives"), [held(plain.D, "objectives")]);
   }
