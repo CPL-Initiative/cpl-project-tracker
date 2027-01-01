@@ -1,0 +1,1778 @@
+{
+ "what": "course_outcomes_load: course SLOs as printed, by college and course (Sheet 70 card 3)",
+ "host": "elumen_cerrocoso",
+ "load_run": "53077276793",
+ "reads": [
+  "kb/course_outcomes/elumen_cerrocoso/read_53066309311_p1of1.json"
+ ],
+ "kind": "missing",
+ "held_back": 238,
+ "held_back_never_posted": 0,
+ "held_back_never_posted_rows": [],
+ "left_rows": [
+  {
+   "college": "Cerro Coso Community College",
+   "kind": "objective",
+   "why": "the college's own objectives are on file and stay the current ones",
+   "courses": [
+    "ADMJ C230",
+    "ANTH C1001",
+    "ANTH C1001H",
+    "ANTH C111",
+    "BIOL C255",
+    "BSAD C100",
+    "BSAD C101",
+    "BSAD C102",
+    "BSAD C131",
+    "CHDV C100",
+    "CHDV C102",
+    "CHDV C104",
+    "CHDV C105",
+    "CHDV C121",
+    "CHDV C125",
+    "CHDV C141",
+    "CHDV C200",
+    "CHDV C203",
+    "CHDV C205",
+    "CHDV C241",
+    "CHDV C251",
+    "CHDV C252",
+    "CHDV C281",
+    "FREN C110",
+    "HCRS C122",
+    "HCRS C134",
+    "HCRS C144",
+    "HCRS C145",
+    "IT C101",
+    "IT C142",
+    "IT C143",
+    "IT C146",
+    "IT C248",
+    "IT C251",
+    "IT C255",
+    "IT C259",
+    "IT C270",
+    "IT C280",
+    "MATH C130",
+    "PARA C122",
+    "PARA C210",
+    "PARA C220",
+    "PSYC C181",
+    "SOCI C131",
+    "SOCI C161",
+    "SPAN C101",
+    "SPAN C102",
+    "SPAN C180",
+    "SPAN C182",
+    "STAT C1000",
+    "STAT C1000H"
+   ]
+  },
+  {
+   "college": "Cerro Coso Community College",
+   "kind": "slo",
+   "why": "the college's own SLOs are on file and stay the current ones",
+   "courses": [
+    "ADMJ C062",
+    "ADMJ C063",
+    "ADMJ C101",
+    "ADMJ C105",
+    "ADMJ C115",
+    "ADMJ C121",
+    "ADMJ C125",
+    "ADMJ C131",
+    "ADMJ C140",
+    "ADMJ C142",
+    "ADMJ C143",
+    "ADMJ C151",
+    "ADMJ C230",
+    "ANTH C1001",
+    "ANTH C1001H",
+    "ANTH C111",
+    "ANTH C131",
+    "ANTH C141",
+    "ANTH C161",
+    "ART C101",
+    "ART C111",
+    "ART C115",
+    "ART C121",
+    "ART C131",
+    "ART C141",
+    "ART C151",
+    "ART C221",
+    "ART C231",
+    "ART C240",
+    "BIOL C121",
+    "BIOL C125",
+    "BIOL C251",
+    "BIOL C255",
+    "BIOL C262",
+    "BSAD C100",
+    "BSAD C101",
+    "BSAD C102",
+    "BSAD C110",
+    "BSAD C131",
+    "BSAD C145",
+    "BSAD C152",
+    "BSAD C155",
+    "BSAD C171",
+    "BSAD C220",
+    "BSAD C222",
+    "BSAD C251",
+    "CHDV C100",
+    "CHDV C102",
+    "CHDV C104",
+    "CHDV C105",
+    "CHDV C107",
+    "CHDV C111",
+    "CHDV C121",
+    "CHDV C125",
+    "CHDV C141",
+    "CHDV C145",
+    "CHDV C149",
+    "CHDV C200",
+    "CHDV C203",
+    "CHDV C205",
+    "CHDV C207",
+    "CHDV C241",
+    "CHDV C251",
+    "CHDV C252",
+    "CHDV C281",
+    "CHEM C101",
+    "CHEM C111",
+    "CHEM C113",
+    "CHEM C113H",
+    "CHEM C221",
+    "COMM C1000",
+    "DMA C102",
+    "DMA C107",
+    "DMA C111",
+    "DMA C131",
+    "DMA C201",
+    "DRFT C108",
+    "ECON C101",
+    "ECON C2001",
+    "ECON C2002",
+    "EMTC C070",
+    "ENGL C1000",
+    "ENGL C249",
+    "ETHN C141",
+    "ETHN C210",
+    "FREN C101",
+    "FREN C110",
+    "GEOL C111",
+    "HCRS C100",
+    "HCRS C103",
+    "HCRS C107",
+    "HCRS C113",
+    "HCRS C121",
+    "HCRS C122",
+    "HCRS C130",
+    "HCRS C131",
+    "HCRS C132",
+    "HCRS C133",
+    "HCRS C134",
+    "HCRS C135",
+    "HCRS C136",
+    "HCRS C137",
+    "HCRS C138",
+    "HCRS C139",
+    "HCRS C142",
+    "HCRS C143",
+    "HCRS C144",
+    "HCRS C145",
+    "HCRS C146",
+    "HCRS C150",
+    "HCRS C181",
+    "HCRS C182",
+    "HCRS C183",
+    "HCRS C204",
+    "HCRS C205",
+    "HCRS C206",
+    "HCRS C207",
+    "HCRS C208",
+    "HCRS C214",
+    "HCRS C216",
+    "HIST C1001",
+    "HIST C1002",
+    "INDE C060",
+    "IT C075",
+    "IT C101",
+    "IT C142",
+    "IT C143",
+    "IT C146",
+    "IT C248",
+    "IT C251",
+    "IT C255",
+    "IT C259",
+    "IT C270",
+    "IT C280",
+    "IT C292",
+    "KINS C101",
+    "KINS C102",
+    "KINS C109",
+    "KINS C113",
+    "KINS C115",
+    "KINS C117",
+    "KINS C123",
+    "LATN C101",
+    "LATN C102",
+    "LIBR C111",
+    "MATH C130",
+    "MATH C131",
+    "MCTL C107",
+    "PARA C101",
+    "PARA C112",
+    "PARA C122",
+    "PARA C130",
+    "PARA C150",
+    "PARA C190",
+    "PARA C210",
+    "PARA C220",
+    "PARA C240",
+    "PARA C250",
+    "PARA C260",
+    "PHIL C131",
+    "PHIL C141",
+    "POLS C1000",
+    "POLS C1000H",
+    "POLS C102",
+    "POLS C103",
+    "PSYC C1000",
+    "PSYC C1000H",
+    "PSYC C181",
+    "PSYC C241",
+    "PSYC C271",
+    "SOCI C1000",
+    "SOCI C131",
+    "SOCI C161",
+    "SOCI C210",
+    "SPAN C101",
+    "SPAN C102",
+    "SPAN C180",
+    "SPAN C182",
+    "SPAN C211",
+    "STAT C1000",
+    "STAT C1000H",
+    "WELD C101",
+    "WELD C102",
+    "WELD C200",
+    "WELD C203",
+    "WELD C204",
+    "WELD C210"
+   ]
+  }
+ ],
+ "statewide_gives_way": 0,
+ "statewide_gives_way_rows": [],
+ "family_outlines": {
+  "posted": 0,
+  "held": [],
+  "other_title": []
+ },
+ "reparsed_held": 0,
+ "reparsed_held_rows": [],
+ "older_read_held": 0,
+ "older_read_held_rows": [],
+ "beside_other_read": 0,
+ "beside_other_read_rows": [],
+ "posted": 242,
+ "inserted": 242,
+ "kept": 0,
+ "skipped": 5,
+ "skipped_rows": [
+  {
+   "course_code": "ADMJ C064",
+   "status": 200,
+   "shape": "none",
+   "course_id": "80efc9b4-af63-11e8-bae7-0a19f5453fae",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "ADMJ C144",
+   "status": 200,
+   "shape": "none",
+   "course_id": "80efcea3-af63-11e8-bae7-0a19f5453fae",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "ADMJ C145",
+   "status": 200,
+   "shape": "none",
+   "course_id": "826c7135-8459-11e7-bf61-b3fc158fbf69",
+   "why": "the outline answered 200 and the reader parsed an SLO list that held only the page's own words (SEE APPENDIX I), so no SLO and no objective"
+  },
+  {
+   "course_code": "HCRSC070",
+   "status": 200,
+   "shape": "none",
+   "course_id": "80f0c12a-af63-11e8-bae7-0a19f5453fae",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "MATH C101",
+   "status": 200,
+   "shape": "none",
+   "course_id": "b051489e-bb3f-11e7-afc7-2b63ea655f4e",
+   "why": "the outline prints no SLOs and no objectives"
+  }
+ ],
+ "error": null,
+ "inserted_keys": [
+  {
+   "id": 232291,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "ADMJ C050"
+  },
+  {
+   "id": 232292,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "ADMJ C051"
+  },
+  {
+   "id": 232293,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "ADMJ C052"
+  },
+  {
+   "id": 232294,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "ADMJ C053"
+  },
+  {
+   "id": 232295,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "ADMJ C054"
+  },
+  {
+   "id": 232296,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "ADMJ C055"
+  },
+  {
+   "id": 232297,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "ADMJ C149"
+  },
+  {
+   "id": 232298,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "ADMJ C299H"
+  },
+  {
+   "id": 232299,
+   "kind": "objective",
+   "college": "Cerro Coso Community College",
+   "course_code": "ANTH C122"
+  },
+  {
+   "id": 232300,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "ANTH C122"
+  },
+  {
+   "id": 232301,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "ART C105"
+  },
+  {
+   "id": 232302,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "ART C106"
+  },
+  {
+   "id": 232303,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "ART C107"
+  },
+  {
+   "id": 232304,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "ART C108"
+  },
+  {
+   "id": 232305,
+   "kind": "objective",
+   "college": "Cerro Coso Community College",
+   "course_code": "ART C253"
+  },
+  {
+   "id": 232306,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "ART C253"
+  },
+  {
+   "id": 232307,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "ART C299H"
+  },
+  {
+   "id": 232308,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "ARTC 106H"
+  },
+  {
+   "id": 232309,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "ASL C101"
+  },
+  {
+   "id": 232310,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "ASL C102"
+  },
+  {
+   "id": 232311,
+   "kind": "objective",
+   "college": "Cerro Coso Community College",
+   "course_code": "BIOL C101"
+  },
+  {
+   "id": 232312,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "BIOL C101"
+  },
+  {
+   "id": 232313,
+   "kind": "objective",
+   "college": "Cerro Coso Community College",
+   "course_code": "BIOL C105"
+  },
+  {
+   "id": 232314,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "BIOL C105"
+  },
+  {
+   "id": 232315,
+   "kind": "objective",
+   "college": "Cerro Coso Community College",
+   "course_code": "BIOL C105H"
+  },
+  {
+   "id": 232316,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "BIOL C105H"
+  },
+  {
+   "id": 232317,
+   "kind": "objective",
+   "college": "Cerro Coso Community College",
+   "course_code": "BIOL C111"
+  },
+  {
+   "id": 232318,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "BIOL C111"
+  },
+  {
+   "id": 232319,
+   "kind": "objective",
+   "college": "Cerro Coso Community College",
+   "course_code": "BIOL C111H"
+  },
+  {
+   "id": 232320,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "BIOL C111H"
+  },
+  {
+   "id": 232321,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "BIOL C112"
+  },
+  {
+   "id": 232322,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "BIOL C112H"
+  },
+  {
+   "id": 232323,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "BIOL C141"
+  },
+  {
+   "id": 232324,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "BIOL C145"
+  },
+  {
+   "id": 232325,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "BIOL C299H"
+  },
+  {
+   "id": 232326,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "BSOT C070"
+  },
+  {
+   "id": 232327,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "BSOT C072"
+  },
+  {
+   "id": 232328,
+   "kind": "objective",
+   "college": "Cerro Coso Community College",
+   "course_code": "BSOT C100"
+  },
+  {
+   "id": 232329,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "BSOT C100"
+  },
+  {
+   "id": 232330,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "BSOT C121"
+  },
+  {
+   "id": 232331,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "BSOT C123"
+  },
+  {
+   "id": 232332,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "BSOT C125"
+  },
+  {
+   "id": 232333,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "BSOT C127"
+  },
+  {
+   "id": 232334,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "BSOT C129"
+  },
+  {
+   "id": 232335,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "BSOT C131"
+  },
+  {
+   "id": 232336,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "BSOT C132"
+  },
+  {
+   "id": 232337,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "BSOT C133"
+  },
+  {
+   "id": 232338,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "BSOT C135"
+  },
+  {
+   "id": 232339,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "BSOT C151"
+  },
+  {
+   "id": 232340,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "BSOT C153"
+  },
+  {
+   "id": 232341,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "BSOT C155"
+  },
+  {
+   "id": 232342,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "BSOT C161"
+  },
+  {
+   "id": 232343,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "BSOT C163"
+  },
+  {
+   "id": 232344,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "BSOT C165"
+  },
+  {
+   "id": 232345,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "BSOT C190"
+  },
+  {
+   "id": 232346,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "BUS C299H"
+  },
+  {
+   "id": 232347,
+   "kind": "objective",
+   "college": "Cerro Coso Community College",
+   "course_code": "CHDV C106"
+  },
+  {
+   "id": 232348,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "CHDV C106"
+  },
+  {
+   "id": 232349,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "CHEM C223"
+  },
+  {
+   "id": 232350,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "CHEM C223H"
+  },
+  {
+   "id": 232351,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "CHEM C299H"
+  },
+  {
+   "id": 232352,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "COLL C052"
+  },
+  {
+   "id": 232353,
+   "kind": "objective",
+   "college": "Cerro Coso Community College",
+   "course_code": "COLL C100"
+  },
+  {
+   "id": 232354,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "COLL C100"
+  },
+  {
+   "id": 232355,
+   "kind": "objective",
+   "college": "Cerro Coso Community College",
+   "course_code": "COLL C101"
+  },
+  {
+   "id": 232356,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "COLL C101"
+  },
+  {
+   "id": 232357,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "COLL C102"
+  },
+  {
+   "id": 232358,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "COLL C131"
+  },
+  {
+   "id": 232359,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "CSCI C171"
+  },
+  {
+   "id": 232360,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "CSCI C241"
+  },
+  {
+   "id": 232361,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "CSCI C252"
+  },
+  {
+   "id": 232362,
+   "kind": "objective",
+   "college": "Cerro Coso Community College",
+   "course_code": "CSCI C254"
+  },
+  {
+   "id": 232363,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "CSCI C254"
+  },
+  {
+   "id": 232364,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "CSCI C257"
+  },
+  {
+   "id": 232365,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "CSCI C280"
+  },
+  {
+   "id": 232366,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "CSCI C299H"
+  },
+  {
+   "id": 232367,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "CSCIC 265"
+  },
+  {
+   "id": 232368,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "CSCIC255"
+  },
+  {
+   "id": 232369,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "CSCIC267"
+  },
+  {
+   "id": 232370,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "DMA C113"
+  },
+  {
+   "id": 232371,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "DMA C117"
+  },
+  {
+   "id": 232372,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "DMA C119"
+  },
+  {
+   "id": 232373,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "DMA C211"
+  },
+  {
+   "id": 232374,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "DMA C213"
+  },
+  {
+   "id": 232375,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "DMA C214"
+  },
+  {
+   "id": 232376,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "DMA C280"
+  },
+  {
+   "id": 232377,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "EDUC C004"
+  },
+  {
+   "id": 232378,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "EDUC C005"
+  },
+  {
+   "id": 232379,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "EDUCC170"
+  },
+  {
+   "id": 232380,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "EMTC C105"
+  },
+  {
+   "id": 232381,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "EMTC C106"
+  },
+  {
+   "id": 232382,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "EMTC C107"
+  },
+  {
+   "id": 232383,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "EMTC C205"
+  },
+  {
+   "id": 232384,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "ENGL C030"
+  },
+  {
+   "id": 232385,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "ENGL C040"
+  },
+  {
+   "id": 232386,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "ENGL C042"
+  },
+  {
+   "id": 232387,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "ENGL C070"
+  },
+  {
+   "id": 232388,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "ENGL C070S"
+  },
+  {
+   "id": 232389,
+   "kind": "objective",
+   "college": "Cerro Coso Community College",
+   "course_code": "ENGL C101S"
+  },
+  {
+   "id": 232390,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "ENGL C101S"
+  },
+  {
+   "id": 232391,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "ENGL C102"
+  },
+  {
+   "id": 232392,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "ENGL C102H"
+  },
+  {
+   "id": 232393,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "ENGL C141"
+  },
+  {
+   "id": 232394,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "ENGL C211"
+  },
+  {
+   "id": 232395,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "ENGL C221"
+  },
+  {
+   "id": 232396,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "ENGL C221H"
+  },
+  {
+   "id": 232397,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "ENGL C222"
+  },
+  {
+   "id": 232398,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "ENGL C222H"
+  },
+  {
+   "id": 232399,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "ENGL C231"
+  },
+  {
+   "id": 232400,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "ENGL C232"
+  },
+  {
+   "id": 232401,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "ENGL C235"
+  },
+  {
+   "id": 232402,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "ENGL C235H"
+  },
+  {
+   "id": 232403,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "ENGL C241"
+  },
+  {
+   "id": 232404,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "ENGL C242"
+  },
+  {
+   "id": 232405,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "ENGL C245"
+  },
+  {
+   "id": 232406,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "ENGL C245H"
+  },
+  {
+   "id": 232407,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "ENGL C299H"
+  },
+  {
+   "id": 232408,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "ENGRC210"
+  },
+  {
+   "id": 232409,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "ENGRC230"
+  },
+  {
+   "id": 232410,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "ENSL C020"
+  },
+  {
+   "id": 232411,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "ENSL C021"
+  },
+  {
+   "id": 232412,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "ENSL C022"
+  },
+  {
+   "id": 232413,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "FILM C211"
+  },
+  {
+   "id": 232414,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "GEOG C101"
+  },
+  {
+   "id": 232415,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "GEOG C111"
+  },
+  {
+   "id": 232416,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "HCRS C055"
+  },
+  {
+   "id": 232417,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "HCRS C057"
+  },
+  {
+   "id": 232418,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "HCRS C075"
+  },
+  {
+   "id": 232419,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "HCRS C110"
+  },
+  {
+   "id": 232420,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "HCRSC 230"
+  },
+  {
+   "id": 232421,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "HCRSC240"
+  },
+  {
+   "id": 232422,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "HIST C103"
+  },
+  {
+   "id": 232423,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "HIST C103H"
+  },
+  {
+   "id": 232424,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "HIST C104"
+  },
+  {
+   "id": 232425,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "HIST C104H"
+  },
+  {
+   "id": 232426,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "HIST C118"
+  },
+  {
+   "id": 232427,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "HIST C131H"
+  },
+  {
+   "id": 232428,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "HIST C132H"
+  },
+  {
+   "id": 232429,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "HIST C209"
+  },
+  {
+   "id": 232430,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "HMSV C101"
+  },
+  {
+   "id": 232431,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "HMSV C102"
+  },
+  {
+   "id": 232432,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "HMSV C103"
+  },
+  {
+   "id": 232433,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "HMSV C104"
+  },
+  {
+   "id": 232434,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "HMSV C113"
+  },
+  {
+   "id": 232435,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "HMSV C116"
+  },
+  {
+   "id": 232436,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "HSCI C101"
+  },
+  {
+   "id": 232437,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "INDEC115"
+  },
+  {
+   "id": 232438,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "KINS C105"
+  },
+  {
+   "id": 232439,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "KINS C110"
+  },
+  {
+   "id": 232440,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "KINS C120"
+  },
+  {
+   "id": 232441,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "KINS C140"
+  },
+  {
+   "id": 232442,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "LATN C201"
+  },
+  {
+   "id": 232443,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "LATN C202"
+  },
+  {
+   "id": 232444,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "LIBR C100"
+  },
+  {
+   "id": 232445,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "MATH C020"
+  },
+  {
+   "id": 232446,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "MATH C040"
+  },
+  {
+   "id": 232447,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "MATH C050"
+  },
+  {
+   "id": 232448,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "MATH C053"
+  },
+  {
+   "id": 232449,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "MATH C055"
+  },
+  {
+   "id": 232450,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "MATH C110"
+  },
+  {
+   "id": 232451,
+   "kind": "objective",
+   "college": "Cerro Coso Community College",
+   "course_code": "MATH C141"
+  },
+  {
+   "id": 232452,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "MATH C141"
+  },
+  {
+   "id": 232453,
+   "kind": "objective",
+   "college": "Cerro Coso Community College",
+   "course_code": "MATH C142"
+  },
+  {
+   "id": 232454,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "MATH C142"
+  },
+  {
+   "id": 232455,
+   "kind": "objective",
+   "college": "Cerro Coso Community College",
+   "course_code": "MATH C151"
+  },
+  {
+   "id": 232456,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "MATH C151"
+  },
+  {
+   "id": 232457,
+   "kind": "objective",
+   "college": "Cerro Coso Community College",
+   "course_code": "MATH C152"
+  },
+  {
+   "id": 232458,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "MATH C152"
+  },
+  {
+   "id": 232459,
+   "kind": "objective",
+   "college": "Cerro Coso Community College",
+   "course_code": "MATH C251"
+  },
+  {
+   "id": 232460,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "MATH C251"
+  },
+  {
+   "id": 232461,
+   "kind": "objective",
+   "college": "Cerro Coso Community College",
+   "course_code": "MATH C255"
+  },
+  {
+   "id": 232462,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "MATH C255"
+  },
+  {
+   "id": 232463,
+   "kind": "objective",
+   "college": "Cerro Coso Community College",
+   "course_code": "MATH C257"
+  },
+  {
+   "id": 232464,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "MATH C257"
+  },
+  {
+   "id": 232465,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "MATH C299H"
+  },
+  {
+   "id": 232466,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "MCTLC111"
+  },
+  {
+   "id": 232467,
+   "kind": "objective",
+   "college": "Cerro Coso Community College",
+   "course_code": "MUSC C101"
+  },
+  {
+   "id": 232468,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "MUSC C101"
+  },
+  {
+   "id": 232469,
+   "kind": "objective",
+   "college": "Cerro Coso Community College",
+   "course_code": "MUSC C101H"
+  },
+  {
+   "id": 232470,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "MUSC C101H"
+  },
+  {
+   "id": 232471,
+   "kind": "objective",
+   "college": "Cerro Coso Community College",
+   "course_code": "MUSC C118"
+  },
+  {
+   "id": 232472,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "MUSC C118"
+  },
+  {
+   "id": 232473,
+   "kind": "objective",
+   "college": "Cerro Coso Community College",
+   "course_code": "MUSC C126"
+  },
+  {
+   "id": 232474,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "MUSC C126"
+  },
+  {
+   "id": 232475,
+   "kind": "objective",
+   "college": "Cerro Coso Community College",
+   "course_code": "MUSC C131"
+  },
+  {
+   "id": 232476,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "MUSC C131"
+  },
+  {
+   "id": 232477,
+   "kind": "objective",
+   "college": "Cerro Coso Community College",
+   "course_code": "MUSC C141"
+  },
+  {
+   "id": 232478,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "MUSC C141"
+  },
+  {
+   "id": 232479,
+   "kind": "objective",
+   "college": "Cerro Coso Community College",
+   "course_code": "MUSC C151"
+  },
+  {
+   "id": 232480,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "MUSC C151"
+  },
+  {
+   "id": 232481,
+   "kind": "objective",
+   "college": "Cerro Coso Community College",
+   "course_code": "MUSC C173"
+  },
+  {
+   "id": 232482,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "MUSC C173"
+  },
+  {
+   "id": 232483,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "PARAC 230"
+  },
+  {
+   "id": 232484,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "PARAC 280"
+  },
+  {
+   "id": 232485,
+   "kind": "objective",
+   "college": "Cerro Coso Community College",
+   "course_code": "PARAC140"
+  },
+  {
+   "id": 232486,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "PARAC140"
+  },
+  {
+   "id": 232487,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "PARAC270"
+  },
+  {
+   "id": 232488,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "PHED C116"
+  },
+  {
+   "id": 232489,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "PHED C151"
+  },
+  {
+   "id": 232490,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "PHED C152"
+  },
+  {
+   "id": 232491,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "PHED C161"
+  },
+  {
+   "id": 232492,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "PHED C171"
+  },
+  {
+   "id": 232493,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "PHED C173"
+  },
+  {
+   "id": 232494,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "PHED C180"
+  },
+  {
+   "id": 232495,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "PHED C181"
+  },
+  {
+   "id": 232496,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "PHEDC103"
+  },
+  {
+   "id": 232497,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "PHEDC104"
+  },
+  {
+   "id": 232498,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "PHEDC106"
+  },
+  {
+   "id": 232499,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "PHEDC107"
+  },
+  {
+   "id": 232500,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "PHEDC108"
+  },
+  {
+   "id": 232501,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "PHEDC110"
+  },
+  {
+   "id": 232502,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "PHEDC114"
+  },
+  {
+   "id": 232503,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "PHEDC124"
+  },
+  {
+   "id": 232504,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "PHEDC129"
+  },
+  {
+   "id": 232505,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "PHEDC130"
+  },
+  {
+   "id": 232506,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "PHEDC131"
+  },
+  {
+   "id": 232507,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "PHEDC132"
+  },
+  {
+   "id": 232508,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "PHEDC140"
+  },
+  {
+   "id": 232509,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "PHIL C101"
+  },
+  {
+   "id": 232510,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "PHIL C161"
+  },
+  {
+   "id": 232511,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "PHSC C101"
+  },
+  {
+   "id": 232512,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "PHSC C105"
+  },
+  {
+   "id": 232513,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "PHSC C111"
+  },
+  {
+   "id": 232514,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "PHSC C115"
+  },
+  {
+   "id": 232515,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "PHSC C121"
+  },
+  {
+   "id": 232516,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "PHSC C125"
+  },
+  {
+   "id": 232517,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "PHSC C131"
+  },
+  {
+   "id": 232518,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "PHSC C132"
+  },
+  {
+   "id": 232519,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "PHSC C135"
+  },
+  {
+   "id": 232520,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "PHYS C111"
+  },
+  {
+   "id": 232521,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "PHYS C113"
+  },
+  {
+   "id": 232522,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "PHYS C211"
+  },
+  {
+   "id": 232523,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "PSYC C112"
+  },
+  {
+   "id": 232524,
+   "kind": "objective",
+   "college": "Cerro Coso Community College",
+   "course_code": "PSYC C151"
+  },
+  {
+   "id": 232525,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "PSYC C151"
+  },
+  {
+   "id": 232526,
+   "kind": "objective",
+   "college": "Cerro Coso Community College",
+   "course_code": "PSYC C220"
+  },
+  {
+   "id": 232527,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "PSYC C220"
+  },
+  {
+   "id": 232528,
+   "kind": "objective",
+   "college": "Cerro Coso Community College",
+   "course_code": "SOCI C151"
+  },
+  {
+   "id": 232529,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "SOCI C151"
+  },
+  {
+   "id": 232530,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "SOSC C299H"
+  },
+  {
+   "id": 232531,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "SPAN C100"
+  },
+  {
+   "id": 232532,
+   "kind": "slo",
+   "college": "Cerro Coso Community College",
+   "course_code": "SPAN C171"
+  }
+ ],
+ "rollback": "delete from public.course_outcomes where id in (232291, 232292, 232293, 232294, 232295, 232296, 232297, 232298, 232299, 232300, 232301, 232302, 232303, 232304, 232305, 232306, 232307, 232308, 232309, 232310, 232311, 232312, 232313, 232314, 232315, 232316, 232317, 232318, 232319, 232320, 232321, 232322, 232323, 232324, 232325, 232326, 232327, 232328, 232329, 232330, 232331, 232332, 232333, 232334, 232335, 232336, 232337, 232338, 232339, 232340, 232341, 232342, 232343, 232344, 232345, 232346, 232347, 232348, 232349, 232350, 232351, 232352, 232353, 232354, 232355, 232356, 232357, 232358, 232359, 232360, 232361, 232362, 232363, 232364, 232365, 232366, 232367, 232368, 232369, 232370, 232371, 232372, 232373, 232374, 232375, 232376, 232377, 232378, 232379, 232380, 232381, 232382, 232383, 232384, 232385, 232386, 232387, 232388, 232389, 232390, 232391, 232392, 232393, 232394, 232395, 232396, 232397, 232398, 232399, 232400, 232401, 232402, 232403, 232404, 232405, 232406, 232407, 232408, 232409, 232410, 232411, 232412, 232413, 232414, 232415, 232416, 232417, 232418, 232419, 232420, 232421, 232422, 232423, 232424, 232425, 232426, 232427, 232428, 232429, 232430, 232431, 232432, 232433, 232434, 232435, 232436, 232437, 232438, 232439, 232440, 232441, 232442, 232443, 232444, 232445, 232446, 232447, 232448, 232449, 232450, 232451, 232452, 232453, 232454, 232455, 232456, 232457, 232458, 232459, 232460, 232461, 232462, 232463, 232464, 232465, 232466, 232467, 232468, 232469, 232470, 232471, 232472, 232473, 232474, 232475, 232476, 232477, 232478, 232479, 232480, 232481, 232482, 232483, 232484, 232485, 232486, 232487, 232488, 232489, 232490, 232491, 232492, 232493, 232494, 232495, 232496, 232497, 232498, 232499, 232500, 232501, 232502, 232503, 232504, 232505, 232506, 232507, 232508, 232509, 232510, 232511, 232512, 232513, 232514, 232515, 232516, 232517, 232518, 232519, 232520, 232521, 232522, 232523, 232524, 232525, 232526, 232527, 232528, 232529, 232530, 232531, 232532);",
+ "rollback_by_key_if_error": null,
+ "rollback_note": "rollback deletes the ids the responses named. rollback_by_key_if_error is filed only when error is set: a batch may have committed without its response. It takes every row of the sent kinds and (college, read_run) pairs, including any an earlier load of the same read inserted."
+}
