@@ -6368,7 +6368,7 @@
    "pillar": "Collect",
    "from": "S880, the four colleges whose courses held no outcome and no reread was offered for (2026-12-29)",
    "leaves_when": "City's own outcomes for these courses load from a public page or from a list the college hands over, or a reread shows City's group filled on the outlines",
-   "recheck_note": "S881, 2027-01-01: the district keeps one list of objectives on an outline for all its colleges, and the filed read holds it. A load (host=sdccd, kind=missing, the three colleges) gives 206 of City's courses that hold neither SLOs nor objectives their objectives, and 17 at Mesa and 9 at Miramar (flag listed_by_sister_college, 90). It adds no SLO: this row stays for those."
+   "recheck_note": "S881, 2027-01-01: the district keeps one list of objectives on an outline for all its colleges, and the filed read holds it. A load (host=sdccd, kind=missing, the three colleges) gives 206 of City's courses that hold neither SLOs nor objectives their objectives, and 17 at Mesa and 9 at Miramar (flag listed_by_sister_college, 90). It adds no SLO: this row stays for those. Live since 2026-12-31, 9:44 PM PT (load run 53095708640): City 208 rows, Mesa 17, Miramar 10. City then lacks SLOs on 297 of its 870 Active-program courses, and objectives on 15."
   },
   {
    "area": "courses",

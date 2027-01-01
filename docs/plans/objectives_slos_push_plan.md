@@ -20,7 +20,7 @@ reopen Fresno City, Chaffey and Evergreen Valley, where an old census verdict bl
 missing both come first. Keep the labeled statewide substitutes where a college publishes nothing. Live writes follow
 the usual sign-off."*
 
-## Where it stands (December 31, 9:39 PM PT)
+## Where it stands (December 31, 9:46 PM PT)
 
 1. **Fifteen colleges are loaded and live:** 6,592 courses on Active programs gained a college's own objectives and 684
    gained SLOs. Eleven are of the 21 named in the ask; the other ten of those wait on the college.
@@ -40,6 +40,10 @@ the usual sign-off."*
    renamed courses took the outline on file (#6089, 1,139 rows at 59 colleges, load run 53087896755). Five rereads then
    brought SLOs to 179 courses and objectives to 149 (*SLOs: what is left*). What is left needs another source, or the
    college.
+9. **San Diego's three colleges share one list of objectives on an outline,** which prints the SLOs college by college. The
+   load gave the objectives only to a college whose SLOs it prints. Since #6104 they go to each college whose records name the
+   course: 235 courses, City 208, Mesa 17 and Miramar 10 (load run 53095708640). That brings no SLOs, and City still lacks
+   them on 297 of its 870 courses on Active programs.
 
 | College | Objective rows | SLO rows | Active courses that gained objectives | that gained SLOs | State |
 |---|---|---|---|---|---|
