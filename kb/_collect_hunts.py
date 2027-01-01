@@ -452,24 +452,34 @@ def courses_named(why):
 def courses_list_rows(root):
     """The row of the nights the daily build left the College Courses list as it was (kb/courses_list_night.py): the guard
     refused, or the build failed. A build item for COBI, rechecked by the next night's build, which takes it away when it
-    writes the list or finds nothing to write. Its count is the guard's own, the courses at stake."""
-    night = courses_list_night.read(root)
-    if not night:
+    writes the list or finds nothing to write. Its count is the guard's own, the courses at stake. A file that cannot be
+    read gives the row too, and never stops the other hunts (COBIx on #6121)."""
+    night = courses_list_night.on_file(root)
+    if night is None:
         return []
+    lost = not night
+    if lost:
+        day = courses_list_night.today()
+        night = {"first_on": day, "last_on": day, "kind": "unreadable", "why": []}
     refused = night["kind"] == "refused"
-    return [{"area": "courses", "pillar": "Build", "kind": "college_courses_list_not_rebuilt", "college": "Statewide",
-             "id": "hunt-courses-college-courses-list-refused",
-             "source": "The College Courses list (coci_lookup_data.js), which the daily build makes",
-             "reason": "The daily build of %s %s the College Courses list: %s. The list keeps the courses of the last good build."
-                       % (night["last_on"], "refused to write" if refused else "failed to write", "; ".join(w.rstrip(".") for w in night["why"])),
-             "examples": [], "examples_note": "the build's log names each college that loses a course" if refused
-             else "the build's log holds the whole error",
-             "found_on": night["first_on"], "recheck_on": recheck(night["last_on"], NIGHTLY), "owner": "COBI (the nightly build)",
-             "frees": {"n": courses_named(night["why"]), "what": "courses"},
-             "actions": ["Mend the source that came back short", "Meant: name the export in LOSS_OK (kb/_build_coci_lookup.py)"]
-             if refused else ["Fix the error the build stopped on"],
-             "leaves_when": "The next nightly build that writes the list, or finds nothing to write, takes this row away.",
-             "key": "college_courses_list_not_rebuilt|Statewide", "from": courses_list_night.FILE}]
+    row = {"area": "courses", "pillar": "Build", "kind": "college_courses_list_not_rebuilt", "college": "Statewide",
+           "id": "hunt-courses-college-courses-list-refused",
+           "source": "The College Courses list (coci_lookup_data.js), which the daily build makes",
+           "reason": "The daily build of %s %s the College Courses list: %s. The list keeps the courses of the last good build."
+                     % (night["last_on"], "refused to write" if refused else "failed to write", "; ".join(w.rstrip(".") for w in night["why"])),
+           "examples": [], "examples_note": "the build's log names each college that loses a course" if refused
+           else "the build's log holds the whole error",
+           "found_on": night["first_on"], "recheck_on": recheck(night["last_on"], NIGHTLY), "owner": "COBI (the nightly build)",
+           "frees": {"n": courses_named(night["why"]), "what": "courses"},
+           "actions": ["Mend the source that came back short", "Meant: name the export in LOSS_OK (kb/_build_coci_lookup.py)"]
+           if refused else ["Fix the error the build stopped on"],
+           "leaves_when": "The next nightly build that writes the list, or finds nothing to write, takes this row away.",
+           "key": "college_courses_list_not_rebuilt|Statewide", "from": courses_list_night.FILE}
+    if lost:
+        row.update(reason="The record of the nightly College Courses build cannot be read, so whether the list is up to date is unknown.",
+                   examples_note="the build's log says what it did with the list", actions=["Read the last daily build's log"],
+                   leaves_when="The next nightly build writes the record new and takes this row away.")
+    return [row]
 
 
 def unit(x):
