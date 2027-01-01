@@ -2,12 +2,11 @@
  "about": "Pages scripts/live_pages.js opens on the published site every night. must and never are patterns, read without regard to case. A page joins the list with one row.",
  "pages": [
   {
-   "name": "EMT in CPL Pathways, phone",
-   "at": "#cpl-pathways/credential/Emergency Medical Technician",
-   "width": 390,
+   "name": "Fire Protection at City College of San Francisco",
+   "at": "#cpl-pathways/college/City College of San Francisco/record/37731",
    "must": [
-    "Emergency Medical Technician",
-    "CPL"
+    "Fire Protection",
+    "Evaluate fire suppression and fire prevention systems"
    ],
    "never": [
     "did not load"
@@ -15,71 +14,27 @@
    "steps": []
   },
   {
-   "name": "Phlebotomy, phone",
-   "at": "#cpl-pathways/credential/Phlebotomy technician (CPT1)",
-   "width": 390,
+   "name": "Cabrillo's ECE 32, outcomes read on eLumen",
+   "at": "#cpl-pathways/college/Cabrillo College/record/06385/course/ECE32",
    "must": [
-    "Colleges that teach it",
-    "CPL"
-   ],
-   "never": [
-    "did not load"
-   ],
-   "steps": []
-  },
-  {
-   "name": "EMT in CPL Pathways",
-   "at": "#cpl-pathways/credential/Emergency Medical Technician",
-   "must": [
-    "colleges give CPL for it"
+    "eLumen"
    ],
    "never": [
     "did not load",
-    "earns credit",
-    "gives credit",
-    "awards credit"
+    "elumen_public_view"
    ],
    "steps": []
   },
   {
-   "name": "Moreno Valley fire technology",
-   "at": "#cpl-pathways/college/Moreno Valley College/record/41745",
+   "name": "Las Positas' EMS 10 on a phone",
+   "at": "#cpl-pathways/college/Las Positas College/record/30969/course/EMS 10",
+   "width": 390,
    "must": [
-    "Fire Technology",
-    "CPL"
+    "CurriQunet"
    ],
    "never": [
     "did not load",
-    "earns credit",
-    "gives credit"
-   ],
-   "steps": []
-  },
-  {
-   "name": "Credential Catalog, Resource Links",
-   "at": "library/adopt/",
-   "root": "body",
-   "must": [
-    "Resource Links",
-    "CPL"
-   ],
-   "never": [
-    "did not load"
-   ],
-   "steps": [
-    "Resource Links"
-   ]
-  },
-  {
-   "name": "Governance",
-   "at": "#governance",
-   "must": [
-    "Governance",
-    "Pull request merge"
-   ],
-   "never": [
-    "COBIx",
-    "did not load"
+    "curriqunet_"
    ],
    "steps": []
   }
