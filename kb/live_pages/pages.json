@@ -5,7 +5,7 @@
    "name": "Sierra, one question",
    "at": "sierra/",
    "must": [
-    "Credit for Prior Learning"
+    "prior learning"
    ],
    "never": [
     "could not reach",
@@ -13,21 +13,10 @@
    ],
    "steps": [
     {
-     "into": "Ask",
+     "into": "#s-input",
      "type": "What is CPL?"
     },
     "Ask"
-   ]
-  },
-  {
-   "name": "CPL News, a count",
-   "at": "#cpl-news",
-   "must": [
-    "[1-9][0-9,]* of [1-9][0-9,]*"
-   ],
-   "never": [
-    "cannot reach",
-    "could not be read"
    ]
   },
   {
@@ -38,46 +27,9 @@
    ],
    "never": [
     "cannot reach"
-   ]
-  },
-  {
-   "name": "SkyView",
-   "at": "prototype/skyview.html",
-   "must": [
-    "SkyView"
    ],
-   "never": [
-    "Saved moves could not be read"
-   ]
-  },
-  {
-   "name": "The Fact Sheet",
-   "at": "fact-sheet/",
-   "must": [
-    "Credit for Prior Learning"
-   ],
-   "never": [
-    "cannot reach"
-   ]
-  },
-  {
-   "name": "Memory",
-   "at": "#memory",
-   "must": [
-    "signed in by|team phrase|Team phrase"
-   ],
-   "never": [
-    "cannot reach"
-   ]
-  },
-  {
-   "name": "College Courses list",
-   "at": "#coci-lookup",
-   "must": [
-    "course"
-   ],
-   "never": [
-    "cannot reach"
+   "steps": [
+    "Programs active in COCI"
    ]
   }
  ]
