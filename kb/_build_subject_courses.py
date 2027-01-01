@@ -21,6 +21,9 @@ control and top are the state list's course control number and TOP code (S756, S
 TOP to the columns"). cip is the course's CIP code where a course-level source carries one; the COCI export carries none
 and a program's CIP never labels its courses (CLAUDE.md Rule 7), so it is blank today and the panel shows it only where
 a course has one (Sam, 2026-11-29: "include CIP if available").
+subject is the code of the common subject the course's common course (mid) is under today, blank where the course sits on
+none or that common course has none (COBIx on #6179, 2027-01-01). The letters of an id are the ones it was minted with:
+an AGAS card can sit under AGRI, and C-ID AJ 110 sits under CRIM. So the page groups by this column, never by the letters.
 
 EVERY COLLEGE. The colleges are those kb/status/local_subject_titles.json lists (the page's own list, so each slug it
 asks for has a file); a college with no catalog on file lists its state-list courses alone (S756: 97 panels had
@@ -30,7 +33,7 @@ Each file: {"college", "slug", "columns", "codes": {CODE: [row, ...]}}, rows sor
 No clock is read, so the same inputs write the same bytes.
 
 Usage: python3 kb/_build_subject_courses.py            (write every college's file)
-       python3 kb/_build_subject_courses.py --check    (fail if a committed file is stale or missing)
+       python3 kb/_build_subject_courses.py --check    (fail if a committed file is stale or missing; see steady)
 """
 import gzip
 import json
@@ -46,7 +49,13 @@ ROOT = os.path.dirname(HERE)
 CATALOGS = os.path.join("kb", "hand_filed_catalogs", "courses")
 STATE = "coci_lookup_data.js"
 OUT_DIR = os.path.join("kb", "status", "subject_courses")
-COLUMNS = ["number", "title", "band", "listed", "units", "cid", "ccn", "mid", "category", "control", "top", "cip"]
+COLUMNS = ["number", "title", "band", "listed", "units", "cid", "ccn", "mid", "category", "control", "top", "cip", "subject"]
+# Where a common course's subject is read, the last one first: what the Courses list shows, a person's answer, the record
+# the M-ID was minted with. The first file carries every C-ID and CCN, and the M-IDs more than one course sits on.
+SHOWN = "unified_courses_data.js"
+CURATED = os.path.join("kb", "coci_curation.json")
+MINTED = [os.path.join("kb", "coci_minted_singletons.json"), os.path.join("kb", "coci_minted_courses.json")]
+CANONICAL = os.path.join("kb", "discipline_canonical_subj4.json")
 # The colleges the Subjects page lists, by slug (kb/_build_local_subject_titles.py, run before this in
 # scripts/daily_build.sh): every college gets its file, so no course panel answers 404 (S756, Sam, 2026-11-29).
 TITLES = os.path.join("kb", "status", "local_subject_titles.json")
@@ -115,9 +124,23 @@ def top_code(v):
     return str(v or "").split(":")[0].strip()
 
 
-def build_college(college, slug, catalog_rows, state_rows, cats=None):
+def card_subjects(root):
+    """{common course id: the code of the common subject it is under today}. An id whose subject has no code is left out."""
+    def read(path):
+        with open(os.path.join(root, path), encoding="utf-8") as f:
+            return json.load(f)
+    under = {}
+    for path in MINTED:
+        under.update({k: v.get("discipline") for k, v in read(path)["courses"].items()})
+    under.update({k: v["discipline"] for k, v in read(CURATED)["curations"].items() if v.get("discipline")})
+    under.update({r["id"]: r.get("disc") for r in read_js(root, SHOWN)["rows"]})
+    code = {name: e.get("canonical_subj4") for name, e in read(CANONICAL)["disciplines"].items()}
+    return {k: code[d] for k, d in under.items() if code.get(d)}
+
+
+def build_college(college, slug, catalog_rows, state_rows, cats=None, subjects=None):
     """state_rows: the state list's rows for this college (index, control, subj, number, title, units, band, top,
-    cid, ccn, mid)."""
+    cid, ccn, mid). subjects: card_subjects()."""
     codes = {}
     for r in state_rows:
         k = (code_key(r[2]), num_key(r[3]))
@@ -130,7 +153,7 @@ def build_college(college, slug, catalog_rows, state_rows, cats=None):
                 e["band"] = "C"
             continue
         e.update({"title": str(r[4]).strip(), "band": band, "units": r[5], "cid": r[8] or "", "ccn": r[9] or "",
-                  "mid": r[10] or "", "control": course_list.numbered(r[1]), "top": top_code(r[7]),
+                  "mid": r[10] or "", "subject": (subjects or {}).get(r[10], ""), "control": course_list.numbered(r[1]), "top": top_code(r[7]),
                   "category": (cats or {}).get(category_key(college, r[1], "%s%s" % (r[2], r[3])), "") if band in ("N", "E") else ""})
     for r in catalog_rows:
         subj, num = code_key(r.get("subject")), catalog_number(r)
@@ -151,9 +174,14 @@ def build_college(college, slug, catalog_rows, state_rows, cats=None):
     return {"college": college, "slug": slug, "columns": COLUMNS, "codes": out}
 
 
-def read_state(root):
-    src = open(os.path.join(root, STATE), encoding="utf-8").read()
+def read_js(root, path):
+    with open(os.path.join(root, path), encoding="utf-8") as f:
+        src = f.read()
     return json.loads(src[src.index("{"):src.rindex("}") + 1])
+
+
+def read_state(root):
+    return read_js(root, STATE)
 
 
 def build(root=ROOT):
@@ -165,7 +193,7 @@ def build(root=ROOT):
     by_college = {}
     for r in state["rows"]:
         by_college.setdefault(r[0], []).append(r)
-    docs, cats = {}, read_categories(root)
+    docs, cats, subjects = {}, read_categories(root), card_subjects(root)
     # Every college the page lists, plus any catalog it does not (a catalog is never dropped).
     colleges = {c["slug"]: c["college"] for c in listed}
     colleges.update({s: c["college"] for s, c in catalogs.items() if s not in colleges})
@@ -174,12 +202,29 @@ def build(root=ROOT):
         if slug in catalogs:
             with gzip.open(os.path.join(root, CATALOGS, catalogs[slug]["file"]), "rt", encoding="utf-8") as f:
                 rows = json.load(f).get("rows") or []
-        docs[slug] = build_college(colleges[slug], slug, rows, by_college.get(by_name.get(college_key(colleges[slug])), []), cats)
+        docs[slug] = build_college(colleges[slug], slug, rows, by_college.get(by_name.get(college_key(colleges[slug])), []), cats, subjects)
     return docs
 
 
 def dump(doc):
     return json.dumps(doc, ensure_ascii=False, separators=(",", ":")) + "\n"
+
+
+def steady(doc):
+    """A file as --check compares it: less the subject column's values. One re-mint or one moved subject can change them at
+    every college, and the daily build writes them after it, so the pull request that moves a subject commits no file here."""
+    if "subject" not in doc["columns"]:
+        return doc
+    at = doc["columns"].index("subject")
+    return dict(doc, codes={c: [r[:at] + r[at + 1:] for r in rows] for c, rows in doc["codes"].items()})
+
+
+def current(path, doc):
+    """Whether the file on disk is the one the build would write, the subject column's values aside."""
+    if not os.path.exists(path):
+        return False
+    with open(path, encoding="utf-8") as f:
+        return dump(steady(json.load(f))) == dump(steady(doc))
 
 
 def main(argv):
@@ -189,7 +234,7 @@ def main(argv):
     for slug, doc in docs.items():
         path, text = os.path.join(ROOT, OUT_DIR, slug + ".json"), dump(doc)
         if "--check" in argv:
-            if not os.path.exists(path) or open(path, encoding="utf-8").read() != text:
+            if not current(path, doc):
                 stale.append(slug)
             continue
         with open(path, "w", encoding="utf-8") as f:

@@ -718,7 +718,7 @@
       rows: doubtRows, answers: [MOVE, ALSOIN, KEEP], two: "Its description fits two subjects. The closer one is first.", note: "A moved course takes its new number at the next re-mint.",
       after: function (x, ans, res, name) { return "Saved: " + x.key + ", " + misfileSaid(x, ans, name) + ". The daily update puts it in the reference." + (ans.ruling === "move" ? " It takes its new number at the next re-mint." : ""); } }
   };
-  ROUNDS.confirm = { items: confirmItems, said: confirmSaid, line: confirmLine, facts: confirmFacts, check: confirmCheck, noun: "common subject", hold: "_CCR_LIST::confirm::",
+  ROUNDS.confirm = { keeps: "Confirm", items: confirmItems, said: confirmSaid, line: confirmLine, facts: confirmFacts, check: confirmCheck, noun: "common subject", hold: "_CCR_LIST::confirm::",
     rows: confirmRows, two: "The first covers only the courses the next re-mint waits on.", note: "A confirm changes no course.",
     after: confirmAfter, start: confirmStart, less: confirmLeft, rest: confirmRest, order: confirmOrder,
     shows: function (item) { return { ids: item.open.map(function (c) { return c.id; }), words: "the courses under " + item.now + " that wait for a confirm" }; },

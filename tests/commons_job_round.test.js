@@ -28,6 +28,9 @@ function check(n, c, why) { results.push([n, !!c, why]); }
 const txt = (e) => ((e && e.textContent) || "").replace(/\s+/g, " ").trim();
 const settle = async () => { for (let i = 0; i < 40; i++) await new Promise((r) => setTimeout(r, 0)); };
 const SRC = ["team_phrase.js", "commons_jobs.js", "commons_save.js", "commons_canonical_lists.js"].map((f) => fs.readFileSync(f, "utf8"));
+const JOBREC = SRC[3].slice(SRC[3].indexOf("function jobRec("), SRC[3].indexOf("function jobPage("));
+/* What the job's table recommends for an item, as it reads. */
+const pick = (p, key) => { const r = Array.from(p.d.querySelectorAll("#ccol-job-table tr[data-job-item]")).find((e) => e.getAttribute("data-job-item") === key); return r ? txt(r.children[2]) : "no row " + key; };
 
 const course = (college, code, title, department) => ({ college, code, title, department });
 const held = (i, extra) => Object.assign({ mid: "BIOL M10" + String(i).padStart(2, "0"), title: "Course " + i, filed_under: "Biology", call: "move", subject: ["Chemistry"], confidence: 90 - i, reason: "Reason " + i,
@@ -200,6 +203,7 @@ function mount(opt) {
     p.item() === "BIOL Biology" && /3 courses wait for a confirm, 1 in the first batch\./.test(p.all()) && /BIOL M1001 Course 1, 70 of 100/.test(p.all()) && /BIOL M1002 Course 2, 40 of 100/.test(p.all()) && !/M1003/.test(p.all()), p.all());
   check("(C) ⭐ the list beside it shows that subject's courses", p.rows() === 3 && /3 rows, the courses under Biology that wait for a confirm\./.test(p.line()), p.rows() + " " + p.line());
   check("(C) the job's own list of subjects is left to the round", !p.$("#ccol-ai-items"));
+  check("(C) ⭐ the table says Confirm beside the subject the page has now, with its confidence and no flag", /^Confirm BIOL ?Confidence \d+ of 100$/.test(pick(p, "BIOL")) && !p.$("#ccol-job-table .ccol-jobt-diff"), pick(p, "BIOL"));
   check("(C) signed out, a confirm waits for a sign-in", p.key("a").disabled && p.key("c").disabled && !p.writes().length);
   p = CF({}); await p.open(); await p.press(p.key("a"));
   let c1 = p.writes()[0];
@@ -413,10 +417,10 @@ function mount(opt) {
   const own = { code: "APTE", common: { code: "INDT", discipline: "Industrial Technology", confidence: 94, from: "own_courses", why: "7 of 10 of its courses with an M-ID sit under INDT." } };
   const wide = { code: "APTE", colleges: [["Santa Rosa Junior College", 19], ["Chabot College", 10]], titles: ["3D Animation: Visual Effects and Compositing"], local_titles: [["Applied Technology", ["Santa Rosa Junior College"]], ["Apprenticeship: Telecommunications", ["Chabot College"]]],
     filing: null, credit_call: null, recommend: { common: "MULT", discipline: "Multimedia", confidence: 0.859, why: "33% of 6 peer votes say MULT; the course titles read most like MULT" } };
-  const mids = [["INDT", 7], ["ITIS", 2], ["WEXP", 1]].flatMap(([s, k]) => Array.from({ length: k }, (_, i) => [s + i, "Course " + s + i, s + " M10" + String(i + 10)]));
+  const mids = [["INDT", 7], ["ITIS", 2], ["WEXP", 1]].flatMap(([s, k]) => Array.from({ length: k }, (_, i) => [s + i, "Course " + s + i, s + " M10" + String(i + 10), s]));
   const AP = (picks, call, common) => SF({ files: { "kb/discipline_canonical_subj4.json": { disciplines: { "Industrial Technology": { canonical_subj4: "INDT" }, "Multimedia": { canonical_subj4: "MULT" }, "Drafting/CADD": { canonical_subj4: "DRAF" } } },
     "kb/status/local_subject_titles.json": { columns: COLS, colleges: [{ college: "Chabot College", slug: "chabot", rows: [["APTE", "Apprenticeship: Telecommunications"].concat(common || [null, null, null], "catalog", 10)] }, { college: "Santa Rosa Junior College", slug: "srjc", rows: [["APTE", "Applied Technology", "DRAF", "cobi", 80, "catalog", 16]] }] },
-    "kb/status/local_subject_recommendations.json": { colleges: [{ slug: "chabot", rows: picks }] }, "kb/status/statewide_subject_codes.json": { codes: [Object.assign({}, wide, call)] }, "kb/status/subject_courses/chabot.json": { columns: ["number", "title", "mid"], codes: { APTE: mids } } } });
+    "kb/status/local_subject_recommendations.json": { colleges: [{ slug: "chabot", rows: picks }] }, "kb/status/statewide_subject_codes.json": { codes: [Object.assign({}, wide, call)] }, "kb/status/subject_courses/chabot.json": { columns: ["number", "title", "mid", "subject"], codes: { APTE: mids } } } });
   const line5 = (college, i) => txt(p.d.querySelector('#ccol-job-table tr[data-job-item="APTE, ' + college + '"]').children[i]), proof5 = () => Array.from(p.d.querySelectorAll("#ccol-job-table .ccol-jobt-ev li")).map(txt);
   p = mount(AP([own])); await p.open();
   check("(S4) ⭐ Chabot's APTE is recommended INDT, on 7 of its own 10 courses, and no word of Santa Rosa's MULT is on the page", line5("Chabot College", 2) === "INDT Industrial TechnologyConfidence 94 of 100" && /INDT 7 · ITIS 2 · WEXP 1/.test(line5("Chabot College", 1)) && proof5()[0] === "APTE, Chabot College: 7 of 10 of its courses with an M-ID sit under INDT" && !/MULT|3D Animation/.test(txt(p.$("#commons-root"))), line5("Chabot College", 2) + " | " + proof5().join(" | "));
@@ -443,14 +447,15 @@ function mount(opt) {
   check("(S4) ⭐ and the next ten follow in both", /Item 11 of 23 for MA\./.test(p.all()) && p.item() === "MA, College 11" && shown5() === "11,12,13,14,15,16,17,18,19,20", p.all().slice(0, 120) + " | " + shown5());
 
   /* (V) the same items as a table above the list. The course file names its columns, and a course with no card has a blank mid. */
-  const course4 = (number, title, mid) => [mid, title, number];
-  const FILE4 = { college: "B College", slug: "b", columns: ["mid", "title", "number"], codes: { GS: [course4("30", "Independent Study", ""), course4("4", "Gender in Art", "ARTS M1009"), course4("10", "Gender and Power", "SOCI M1001"), course4("2", "Gender and Work", "SOCI M1002")] } };
+  const course4 = (number, title, mid, subject) => [mid, title, number, subject || ""];
+  const FILE4 = { college: "B College", slug: "b", columns: ["mid", "title", "number", "subject"], codes: { GS: [course4("30", "Independent Study", ""), course4("4", "Gender in Art", "ARTS M1009", "ARTS"), course4("10", "Gender and Power", "SOCI M1001", "SOCI"), course4("2", "Gender and Work", "WMST M1002", "SOCI"), course4("50", "Gender and Hotels", "HOSP 120")] } };
   p = mount(SF({ files: Object.assign({}, SF().files, { "kb/status/subject_courses/b.json": FILE4 }) })); await p.open();
   const line4 = (key) => p.d.querySelector('#ccol-job-table tr[data-job-item="' + key + '"]'), open4 = () => line4("GS, B College").querySelector(".ccol-jobt-open"), more4 = () => p.d.querySelector("#ccol-job-table .ccol-jobt-detail"), cell4 = (key, i) => txt(line4(key).children[i]);
-  check("(V) ⭐ a local code says how its courses divide by the common subject of their cards, the largest group first, and the rest have no card yet", /SOCI 2 · ARTS 1 · No card yet 1/.test(cell4("GS, B College", 1)) && !more4() && open4().getAttribute("aria-expanded") === "false", cell4("GS, B College", 1));
+  check("(V) ⭐ a local code says how its courses divide by the common subject of their cards, the largest group first, and the rest have no card yet, or a card with no common subject", /SOCI 2 · ARTS 1 · No card yet 1 · No common subject yet 1/.test(cell4("GS, B College", 1)) && !more4() && open4().getAttribute("aria-expanded") === "false", cell4("GS, B College", 1));
+  check("(V) ⭐ the letters of a card's number never name its group: WMST M1002 is under SOCI today, and C-ID HOSP 120 under none (COBIx on #6179)", !/WMST|HOSP/.test(txt(p.$("#ccol-job-table"))), cell4("GS, B College", 1));
   const before4 = open4(); before4.focus(); before4.click(); await settle();
-  check("(V) ⭐ Show courses opens them under those subjects, each with its count, in number order", !!more4() && Array.from(more4().querySelectorAll(".ccol-jobt-gh")).map(txt).join() === "SOCI (2),ARTS (1),No card yet (1)"
-    && Array.from(more4().querySelectorAll("li")).map(txt).join() === "GS 2 Gender and Work,GS 10 Gender and Power,GS 4 Gender in Art,GS 30 Independent Study", more4() && txt(more4()));
+  check("(V) ⭐ Show courses opens them under those subjects, each with its count, in number order", !!more4() && Array.from(more4().querySelectorAll(".ccol-jobt-gh")).map(txt).join() === "SOCI (2),ARTS (1),No card yet (1),No common subject yet (1)"
+    && Array.from(more4().querySelectorAll("li")).map(txt).join() === "GS 2 Gender and Work,GS 10 Gender and Power,GS 4 Gender in Art,GS 30 Independent Study,GS 50 Gender and Hotels", more4() && txt(more4()));
   check("(V) ⭐ the button that opened them keeps the focus, so Enter or Space closes them again (COBIx, #3358)", open4() !== before4 && p.d.activeElement === open4() && open4().getAttribute("aria-expanded") === "true", p.d.activeElement.tagName + "#" + p.d.activeElement.id);
   p.d.activeElement.click(); await settle();
   check("(V) ⭐ and it keeps it when they close", !more4() && p.d.activeElement === open4() && txt(open4()) === "Show courses", p.d.activeElement.tagName + "#" + p.d.activeElement.id);
@@ -541,6 +546,8 @@ function mount(opt) {
   const NF = (o) => Object.assign({ job: "nosubj", list: "exhibits", files: { "kb/exhibit_subject_out/worklist.json": NW, "kb/unified_titles.json": { a: { unified_title: QT }, b: { unified_title: "Lab Safety" }, c: { unified_title: "Welding 9" }, d: { unified_title: "Not Waiting" } } } }, o || {});
   p = mount(NF({ live: [{ course_id: CR + "Welding 9", field: "subj_override", value: "PHYS", reviewed_at: "2026-12-25T01:00:00Z", reviewer_email: "x@example.org" }] })); await p.open();
   check("(N) ⭐ the form shows at once, from the guess, which says where it came from and carries no confidence", p.item() === "Lab Safety" && p.$("#ccol-round-to").value === "Chemistry" && /A guess from the title.s words: Chemistry\. Check it first\./.test(p.all()) && !/of 100|Confidence/.test(p.all()) && !p.btn("Cancel") && !!p.key("s") && !!p.key("h"), p.all().slice(0, 400));
+  check("(N) ⭐ the table recommends the same guess, with no confidence and no flag, since the page has no subject to differ from", pick(p, "Lab Safety") === "CHEM Chemistry" && pick(p, QT) === "No recommendation" && !p.$("#ccol-job-table .ccol-jobt-diff"), pick(p, "Lab Safety") + " | " + pick(p, QT));
+  check("(N) ⭐ the recommended pick is the round's own first answer, whatever the job's name, so a new job needs no line in the table (COBIx on #6179)", JOBREC.length > 200 && !/\.job\b/.test(JOBREC), JOBREC.slice(0, 200));
   check("(N) ⭐ a credential that took a subject since the list was built is not shown, here or in the list beside it", /2 credentials wait/.test(p.all()) && p.rows() === 2, p.rows() + " " + p.all().slice(0, 90));
   await p.press(p.key("a"));
   let two = last(p) && last(p).body;
