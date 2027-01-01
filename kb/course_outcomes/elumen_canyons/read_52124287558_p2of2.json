@@ -26674,7 +26674,7 @@
    "start_term": "Summer 2026",
    "end_term": null,
    "description": "Presents writing for film, television, and electronic media and surveys standard industry script formats for commercials, broadcast, film and television narratives.",
-   "code": "MEA-108",
+   "code": "NC.MEA-108",
    "report": "https://api-prod.elumenapp.com/curriculum/api/courses/v2/38e0933a-0993-4a29-ab0f-e38fae03a536?tenant=canyons.elumenapp.com",
    "status": 200,
    "source_kind": "course_outline",
@@ -26702,12 +26702,10 @@
    ],
    "college": "College of the Canyons",
    "college_id": 36,
-   "match": "norm_code_title",
+   "match": "control_number",
    "coci_title": "Scriptwriting Fundamentals",
-   "confidence": 60,
-   "flags": [
-    "code_norm_only"
-   ],
+   "confidence": 95,
+   "flags": [],
    "why_none": null,
    "versions": 1
   },
@@ -31210,7 +31208,7 @@
    "start_term": "Fall 2026",
    "end_term": null,
    "description": "Examines statistical methods, including descriptive statistics, data analysis, probability, elements of probability distributions, sampling, estimation, confidence intervals, tests of hypothesis, linear regression and correlation, including applications to problems in business and economics. Teaches explaining statistical results in writing and using spreadsheet and computer-based statistical software. UC credit limitation: ECON-291, PSYCH-104, SOCI-137, STAT C1000, STAT C1000E, and STAT C1000H combined, maximum credit one course.",
-   "code": "NC.COUN-015",
+   "code": "ECON 291",
    "report": "https://api-prod.elumenapp.com/curriculum/api/courses/v2/c3e53b6c-6e68-11f1-8079-ed93a2e44ec2?tenant=canyons.elumenapp.com",
    "status": 200,
    "source_kind": "course_outline",
@@ -31243,10 +31241,12 @@
    ],
    "college": "College of the Canyons",
    "college_id": 36,
-   "match": "control_number",
-   "coci_title": "Upgrade to Good Academic Standing",
-   "confidence": 95,
-   "flags": [],
+   "match": "code_title",
+   "coci_title": "Statistical Methods in Business and Economics",
+   "confidence": 70,
+   "flags": [
+    "control_other_course"
+   ],
    "why_none": null,
    "versions": 2
   },
@@ -36870,7 +36870,7 @@
    "start_term": "Spring 2022",
    "end_term": null,
    "description": "Introduces procedures to maintain health in emergency first aid situations. Successful course completion qualifies a student for the American Red Cross Community First Aid and Safety, CPR for the Professional Rescuer and Automated External Defibrillation cards. Does not meet the Physical Education requirement for the Associate Degree.",
-   "code": "NC.KPET-120",
+   "code": "KPET-120",
    "report": "https://api-prod.elumenapp.com/curriculum/api/courses/v2/4fae819d-7e2c-11ec-be66-f15e82388a20?tenant=canyons.elumenapp.com",
    "status": 200,
    "source_kind": "course_outline",
@@ -36919,12 +36919,10 @@
    ],
    "college": "College of the Canyons",
    "college_id": 36,
-   "match": "norm_code_title",
+   "match": "code_title",
    "coci_title": "Emergency Procedures",
-   "confidence": 60,
-   "flags": [
-    "code_norm_only"
-   ],
+   "confidence": 90,
+   "flags": [],
    "why_none": null,
    "versions": 1
   },
@@ -36940,7 +36938,7 @@
    "start_term": "Fall 2023",
    "end_term": null,
    "description": "Provides instruction and clinical experience for students interested in sports and physical therapy-related injury care and rehabilitation. Includes injury assessment, therapeutic modality usage and selection, and rehabilitation of orthopedic injuries. Does not meet the physical education activity requirement for the associate degree. UC Credit limitation: Activity courses combined: maximum credit, 4 units.",
-   "code": "NC.KPET-212",
+   "code": "KPET 212",
    "report": "https://api-prod.elumenapp.com/curriculum/api/courses/v2/e959701e-fb33-11ed-8b6c-95d72dd46064?tenant=canyons.elumenapp.com",
    "status": 200,
    "source_kind": "course_outline",
@@ -36973,11 +36971,11 @@
    ],
    "college": "College of the Canyons",
    "college_id": 36,
-   "match": "norm_code_title",
+   "match": "control_number_coci",
    "coci_title": "Sports Medicine Clinical Experience",
-   "confidence": 60,
+   "confidence": 90,
    "flags": [
-    "code_norm_only"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -39782,7 +39780,7 @@
    "start_term": "Fall 2026",
    "end_term": null,
    "description": "Provides an overview of Real Estate escrow processes and procedures, emphasizing those used in the State of California. This course can be used to satisfy the California Department of Real Estate's (DRE) requirements for both Salesperson and Broker License Exams.",
-   "code": "NC.REAL-130",
+   "code": "REAL-130",
    "report": "https://api-prod.elumenapp.com/curriculum/api/courses/v2/5b6e8173-5488-11f1-a371-87cac064cca0?tenant=canyons.elumenapp.com",
    "status": 200,
    "source_kind": "course_outline",
@@ -39810,12 +39808,10 @@
    ],
    "college": "College of the Canyons",
    "college_id": 36,
-   "match": "norm_code_title",
+   "match": "control_number",
    "coci_title": "Escrow Procedures and Processing",
-   "confidence": 60,
-   "flags": [
-    "code_norm_only"
-   ],
+   "confidence": 95,
+   "flags": [],
    "why_none": null,
    "versions": 1
   },
@@ -45670,7 +45666,7 @@
    "start_term": "Fall 2026",
    "end_term": null,
    "description": "Introduces a comprehensive overview of the field of Physical Therapy, from its historical beginnings to the present day. Content covered includes the roles of Physical Therapists (PTs) and Physical Therapist Assistants (PTAs) in the treatment and management of musculoskeletal, cardiopulmonary, neurological, and integumentary disorders. This course is designed for students interested in applying to PT or PTA professional programs. Field trips are optional.",
-   "code": "PTA-100",
+   "code": "NC.PTA 100",
    "report": "https://api-prod.elumenapp.com/curriculum/api/courses/v2/c812adae-904e-4f25-944c-1c95a7ce1ff7?tenant=canyons.elumenapp.com",
    "status": 200,
    "source_kind": "course_outline",
@@ -45705,11 +45701,11 @@
    ],
    "college": "College of the Canyons",
    "college_id": 36,
-   "match": "norm_code_title",
-   "coci_title": "Preparing for Careers In Physical Therapy",
-   "confidence": 60,
+   "match": "none",
+   "coci_title": null,
+   "confidence": 30,
    "flags": [
-    "code_norm_only"
+    "no_code_match"
    ],
    "why_none": null,
    "versions": 1

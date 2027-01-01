@@ -38741,7 +38741,7 @@
    "start_term": "Spring 2022",
    "end_term": null,
    "description": "This survey course will foster a student’s appreciation of theatre and the performing Arts. The course examines the duties and responsibilities of the various creative artists such as director, actor, designers, and playwrights and the process of creating live performance. Students would be required to purchase tickets to live performances.",
-   "code": "PHOT 165",
+   "code": "THEA 015",
    "report": "https://api-prod.elumenapp.com/curriculum/api/courses/v2/6d0f8192-8546-42c8-970b-f427292c2719?tenant=solano.elumenapp.com",
    "status": 200,
    "source_kind": "course_outline",
@@ -38768,10 +38768,12 @@
    ],
    "college": "Solano Community College",
    "college_id": 109,
-   "match": "control_number",
-   "coci_title": "Workshop: Lighting on Location",
-   "confidence": 95,
-   "flags": [],
+   "match": "code_title",
+   "coci_title": "Theatre Appreciation",
+   "confidence": 70,
+   "flags": [
+    "control_other_course"
+   ],
    "why_none": null,
    "versions": 2
   },

@@ -199,7 +199,7 @@ def join_key(code: str | None) -> str | None:
     the state list's KIN 386-1 is the program file's KIN3861, and both read KIN|3861 (S881: KIN 386-1 had read KIN|1, so
     358 of the LACCD read's 453 outlines with such a number were filed under another course). So does a point: the program
     file's AED3604 is Cerritos College's AED 36.04, and both read AED|3604 (S881: AED 36.04, AED 41.04 and AED 90.04 had all
-    read AED|4, and 99 of its outlines and 44 of West Valley College's stood under another course). Up to four letters after
+    read AED|4, and 99 of its outlines and 46 of West Valley College's stood under another course). Up to four letters after
     the digits are in the number, and a space before them is not: MATH 300PLUS reads MATH|300PLUS, and ANT 001 L is the
     state list's ANT 001L, never ANT 001."""
     up = re.sub(r"(?<=\d)[-.](?=\d)", "", (code or "").upper().strip())
@@ -218,6 +218,18 @@ def hyphen_part(code: str | None) -> str | None:
     it, so a join on norm_code asks that it agree (S881: JOURNAL 219-3 had joined JOURNAL 219-1)."""
     m = re.search(r"\d-(\d+[A-Z]*)\s*$", (code or "").upper())
     return m.group(1) if m else None
+
+
+def drops_a_word(a: str | None, b: str | None) -> bool:
+    """Whether one of two codes is the other with a word of its subject left out: SC 710 and ANML SC 710. norm_code keeps
+    the last word and the first digits, so it also reads one code in courses that differ: PLNT SC 185 and ANML SC 185,
+    Los Angeles Mission's MATH NC 125CE and ESL NC 125CE, Porterville's EL2 P060 and EL2 P90Z (S881). True where a code
+    holds no number to compare."""
+    ka, kb = join_key(a), join_key(b)
+    if not ka or not kb:
+        return True
+    (sa, na), (sb, nb) = ka.split("|"), kb.split("|")
+    return na == nb and (sa.endswith(sb) or sb.endswith(sa))
 
 
 def sibling_part(a: str | None, b: str | None) -> bool:
@@ -356,7 +368,10 @@ def coci_reference(program_file: str = PROGRAM_FILE, xlsx: str | None = COURSE_L
                 if not ctrl or not mis:
                     continue
                 ref["ctrl_college"].setdefault(ctrl, mis)
-                ref["named"].setdefault(ctrl, (join_key(r.get("CrsId")), clean(r.get("Title"))))
+                if not (ref["named"].get(ctrl) or (None,))[0]:
+                    # A code with no number names no course: the file lists West Los Angeles's VOCED411CE as "VocationalEd"
+                    # too, under two other titles, and the outline of VOC ED 412CE prints its number (S881).
+                    ref["named"][ctrl] = (join_key(r.get("CrsId")), clean(r.get("Title")))
                 slug = slug_of_mis.get(mis)
                 if slug and r.get("ProgramStatus") == "Active" and r.get("CourseStatus") == "Active":
                     put(slug, ctrl, join_key(r.get("CrsId")), clean(r.get("Title")))
@@ -446,12 +461,17 @@ def confidence_of(code: str | None, title: str | None, control: str | None, slug
         flags.append("control_number_unknown")
     no_control = not ctrl or not (c_mis or theirs)
     k, n, ck2 = join_key(code), norm_code(code or ""), campus_key(code, slug)
+    # The state gives the outline's number to the very code it prints, so the outline is that course, in the records or not:
+    # norm_code would file College of the Canyons' KPET 212 under its noncredit twin NC.KPET 212, and Glendale's ART 161,
+    # Painting II, under the theater's T ART 161 (S881).
+    itself = bool(k and not other and ((ref.get("named") or {}).get(ctrl) or (None,))[0] == k)
     if k and k in act["by_key"]:
         matched, how = act["by_key"][k], "code"
     elif ck2 and ck2 in act["by_key"]:
         matched, how = act["by_key"][ck2], "code"
         flags.append("campus_prefix_dropped")
-    elif n and n in act["by_norm"] and hyphen_part(code) == hyphen_part(act["by_norm"][n]):
+    elif n and n in act["by_norm"] and not itself and hyphen_part(code) == hyphen_part(act["by_norm"][n]) \
+            and drops_a_word(code, act["by_norm"][n]):
         matched, how = act["by_norm"][n], "norm_code"
         flags.append("code_norm_only")
     else:
@@ -500,13 +520,29 @@ def title_words(title: str | None) -> list[str]:
     return re.findall(r"[a-z0-9]+", (title or "").lower())
 
 
+# What tells the parts of a sequence apart in a title. Futsal I and Futsal 1 are one part, Pathway Part I and Part II two.
+ROMAN = {"i": "1", "ii": "2", "iii": "3", "iv": "4", "v": "5", "vi": "6", "vii": "7", "viii": "8"}
+PARTS = set(ROMAN.values()) | set("abcd")
+
+
+def other_part(a: str | None, b: str | None) -> bool:
+    """Whether two titles name two parts of one sequence: each holds a part mark the other lacks, and they differ in nothing
+    else."""
+    wa, wb = ({ROMAN.get(w, w) for w in title_words(t)} for t in (a, b))
+    return bool(wa - wb) and bool(wb - wa) and (wa ^ wb) <= PARTS
+
+
 def neighbors_number(code, title, control, home: dict, ref: dict) -> bool:
     """Whether an outline prints the control number of another course of its own college: its code is not that course's
     and its title is not either, or the state lists the printed code as a course of its own with the outline's very title.
     Cerritos College's ADN 200C, Pharmacology 3, prints the number of ADN 200B, Pharmacology 2, and its AFRS 222, African
     Spirituality, that of AFRS 220, African Gender Systems (S881). A course the college renumbered keeps its title, so its
-    number stands, and so does a number whose title the state leaves blank or fills with the code."""
-    there = (ref.get("named") or {}).get((control or "").strip().upper())
+    number stands, and so does a number whose title the state leaves blank or fills with the code. Two parts of a sequence are
+    two courses: Los Angeles Southwest's MATH 228A, Statistics Pathway Part I, prints the number of Part II. But the program
+    file gives Los Angeles Harbor's JOURNAL 218-1 a number that the list of active courses titles Practical Editing III, and
+    the outline of JOURNAL 218-3 prints both."""
+    number = (control or "").strip().upper()
+    there = (ref.get("named") or {}).get(number)
     key = join_key(code)
     if not key or not there or not there[0] or there[0] in (key, campus_key(code, home["slug"])) or not title_words(title):
         return False
@@ -516,6 +552,9 @@ def neighbors_number(code, title, control, home: dict, ref: dict) -> bool:
         return False
     if not titles_agree(title, there[1]):
         return True
+    if other_part(title, there[1]):
+        listed = ref["courses"].get(home["slug"]).get(number) if ref.get("courses") is not None else None
+        return title_words(listed) != title_words(title)
     own = (((ref.get("slugs") or {}).get(home["slug"]) or {}).get("titles") or {}).get(key)
     return title_words(own) == title_words(title) != title_words(there[1])
 
@@ -1304,7 +1343,7 @@ def versions_key(course: dict, college: dict, coci: dict) -> str:
     """What the versions of one course share: the control number the state's lists give this course, which outlives a new
     number (MATH 110, then STAT C1000); else the number with the printed code, so a number that is another course's, or no
     course's, folds nothing but outlines of one code; else the code alone. Forty-five outlines of Cerritos College print
-    the number of CA 181, Professional Baking and Pastry, and the read had kept one of them (S881)."""
+    twelve Ys where the number belongs, and the read had kept one of them, CA 181's (S881)."""
     number, own = clean(course.get("controlNumber")).upper(), join_key(course.get("code")) or str(course.get("uuid"))
     if not number:
         return own
