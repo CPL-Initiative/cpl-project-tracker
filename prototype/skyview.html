@@ -2953,6 +2953,7 @@ try{window.CPL_CCR_UNIVERSE_MEMBERS=JSON.parse(document.getElementById("atlas-un
      JS reads a hydrated session rather than "signed out" for the whole parse.
      A missing file fails soft — ccr_universe.js checks for window.CPL_SESSION
      before offering anything, and the map stays read-only without it. -->
+<script src="../cpl_api.js"></script>
 <script src="../team_phrase.js"></script>
 <script src="../cpl_session.js"></script>
 <script src="../reviewer_signin.js"></script>
@@ -5709,8 +5710,7 @@ function loadSavedOverlay(){
   var rows=[], PAGE=1000;
   var base=ASK_URL+"/rest/v1/kb_curation?select=course_id,value&field=eq.merge_into&course_id=like.CN:*&order=course_id";   // a stable order, so Range pages never overlap or skip (COBIx on #4105)
   function page(from){
-    return fetch(base, {headers:{apikey:ASK_ANON, Authorization:"Bearer "+ASK_ANON,
-                                 "Range-Unit":"items", Range:from+"-"+(from+PAGE-1)}})
+    return fetch(base, {headers:apiHeaders(null, { "Range-Unit":"items", Range:from+"-"+(from+PAGE-1) })})
       .then(function(r){ if(!r.ok) throw new Error("http "+r.status); return r.json(); })
       .then(function(j){
         if(!Array.isArray(j)) throw new Error("shape");
@@ -7783,12 +7783,11 @@ window.__ccrTokenKeys = function(){ return tokens.map(function(t){ return t.key;
  * cpl-chat-deploy.yml runs. askError() names that, because the symptom points
  * at the model and the cause is a deploy. */
 var ASK_URL = "https://hvuwhnbuahrtptokpqfh.supabase.co";
-/* The publishable anon key, already committed and served in sierra/sierra.js
- * and gr_priorities.js — the same one every public caller of this function
- * uses. Nothing here writes: `skyview-ask` is a DRAFTING surface, so cpl-chat
+/* Nothing here writes: `skyview-ask` is a DRAFTING surface, so cpl-chat
  * skips its chat_interactions insert, and the map itself writes only through
  * the curation row an explicit move creates. */
-var ASK_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh2dXdobmJ1YWhydHB0b2twcWZoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU1NzI0ODEsImV4cCI6MjA5MTE0ODQ4MX0.p0q-93iTM0GkF2z8_q7Vvl1tsX9SFGMM-W7Wdx7WfmM";
+// The public key comes from cpl_api.js, which the page loads first. Without that file a call carries no key and is refused.
+function apiHeaders(token, extra) { var A = window.CPL_API; return A ? A.headers(token, extra) : (extra || {}); }
 /* Pinned equal to QUERY_CAP_SKYVIEW in chatbox/supabase/functions/cpl-chat/
  * index.ts by tests/ccr_skyview_ask.test.js — the client cannot see the cap the
  * DEPLOYED function enforces, so the test is what keeps the two honest. */
@@ -8015,7 +8014,7 @@ window.__ccrAsk = function(question){
   draw();
   fetch(ASK_URL+"/functions/v1/cpl-chat", {
     method:"POST",
-    headers:{"Content-Type":"application/json", apikey:ASK_ANON, Authorization:"Bearer "+ASK_ANON},
+    headers:apiHeaders(null, { "Content-Type":"application/json" }),
     /* ⭐ retrieval_query IS THE QUESTION, NOT THE ENVELOPE. Embedding the whole
      * envelope searches the knowledge base for the CONTRACT — the key list and
      * the 159 discipline names — and comes back with a healthy-looking score
@@ -10295,9 +10294,10 @@ function saveStagedMerges(){
     });
     return fetch(ASK_URL+"/rest/v1/kb_curation", {
       method:"POST",
-      headers:{ apikey:ASK_ANON, Authorization:"Bearer "+sess.access_token,
-                "Content-Type":"application/json",
-                Prefer:"resolution=merge-duplicates,return=minimal" },
+      headers:apiHeaders(sess.access_token, {
+        "Content-Type":"application/json",
+        Prefer:"resolution=merge-duplicates,return=minimal"
+      }),
       body:JSON.stringify(body)
     });
   }).then(function(r){

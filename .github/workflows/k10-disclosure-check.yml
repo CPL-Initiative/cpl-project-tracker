@@ -6,7 +6,7 @@ name: k=10 disclosure check
 # anon once a day and turns red when a visible count falls between 1 and 9, a measure
 # survives on a suppressed row, or a suppressed cell is recoverable by subtraction.
 #
-# Read-only. No secrets: the public anon key is read from cpl_funding.js. Writes nothing.
+# Read-only. No secrets: the public key is read from cpl_api.js. Writes nothing.
 on:
   schedule:
     - cron: '41 15 * * *'   # daily 15:41 UTC, off the daily-dashboard ladder (06:17/09:17/12:17)

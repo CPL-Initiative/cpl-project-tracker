@@ -56,6 +56,7 @@ check("schema gives reviewers read+update on team_access (anon still blocked)",
 const dom = new JSDOM("<!doctype html><html><head></head><body></body></html>",
   { runScripts: "outside-only", url: "https://cpl-initiative.github.io/cpl-project-tracker/" });
 const w = dom.window;
+w.CPL_API = require("../cpl_api.js");   // the page loads it first
 w.fetch = function () { return Promise.resolve({ ok: true, status: 200, json: function () { return Promise.resolve([]); } }); };
 w.eval(SRC);
 const API = w.CPL_RACI_TAB;
@@ -64,13 +65,16 @@ check("module exposes the test hooks", !!API && typeof API._headersFor === "func
 // (b) headersFor — the phrase pseudo-session attaches x-team-pass.
 const hTeam = API._headersFor({ teamPass: "secret-phrase" });
 check("team-phrase session attaches x-team-pass", hTeam["x-team-pass"] === "secret-phrase");
-check("team-phrase session still carries the anon apikey", !!hTeam.apikey);
-// The 401 bug: a phrase session has no user token, so it MUST fall back to the
-// anon key as the bearer — an empty "Bearer " 401s at PostgREST's auth layer
-// before team_pass_ok() ever runs.
-check("team-phrase session sends the anon key as bearer (never an empty Bearer)",
-  hTeam.Authorization && hTeam.Authorization !== "Bearer " && /^Bearer .+/.test(hTeam.Authorization));
-check("team-phrase bearer matches the anon apikey", hTeam.Authorization === "Bearer " + hTeam.apikey);
+check("team-phrase session still carries the public key on apikey", hTeam.apikey === w.CPL_API.key);
+// The 401 bug: a phrase session has no user token, so it sends no Authorization
+// at all — an empty "Bearer " 401s at PostgREST's auth layer before
+// team_pass_ok() ever runs.
+check("team-phrase session sends no Bearer (an empty one is refused)", !("Authorization" in hTeam));
+// A page whose shared file did not arrive sends the phrase with no key, and the call is refused; nothing throws.
+const bareWin = new JSDOM("", { runScripts: "outside-only", url: "https://cpl-initiative.github.io/cpl-project-tracker/" }).window;
+bareWin.fetch = w.fetch; bareWin.eval(SRC);
+const hBare = bareWin.CPL_RACI_TAB._headersFor({ teamPass: "secret-phrase" });
+check("without the shared file there is no key to send, and no second one", !("apikey" in hBare) && hBare["x-team-pass"] === "secret-phrase");
 
 // a real magic-link session sends its Bearer token and NO x-team-pass (no regression).
 const hSess = API._headersFor({ access_token: "jwt.aa.bb" });

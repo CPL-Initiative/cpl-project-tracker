@@ -63,6 +63,7 @@ function tab(hash, opts) {
   const dom = new JSDOM('<!doctype html><html><head></head><body><div class="main-container"><div id="coci-lookup-root">Loading…</div></div></body></html>',
     { url: "https://example.org/" + (hash || "#coci-lookup"), runScripts: "dangerously" });
   const w = dom.window, calls = [];
+  w.CPL_API = require("../cpl_api.js");   // the page loads it first
   let stored = (opts.assigned || []).slice();  // kb_curation's CN: merge_into rows, as the service holds them
   let sess = opts.sess || null;
   w.CPL_COCI_LOOKUP = JSON.parse(JSON.stringify(opts.lookup || LOOKUP));

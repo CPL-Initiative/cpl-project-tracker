@@ -13,28 +13,22 @@ them, as anon sees the views, and exits 1 when any fails:
   3. no suppressed cell recoverable by subtraction: a credential whose statewide total
      is published may not have exactly one suppressed college cell.
 
-Read-only, stdlib only. The URL and the public anon key come from cpl_funding.js, as
-scripts/funding_sierra_note.js reads them, so there is no second copy of the key.
+Read-only, stdlib only. The URL and the public key come from cpl_api.js, the one file
+that holds them (kb/public_key.py), so there is no second copy of the key.
 
   python3 scripts/k10_disclosure_check.py           # live, as anon
   python3 scripts/k10_disclosure_check.py --json    # the counts as JSON
 """
 import json
 import os
-import re
 import sys
 import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "kb"))
+import public_key  # noqa: E402
 K = 10
 PAGE = 1000
-
-
-def endpoint():
-    src = open(os.path.join(ROOT, "cpl_funding.js"), encoding="utf-8").read()
-    url = re.search(r'var SUPABASE_URL = "([^"]+)"', src).group(1)
-    anon = re.search(r'var SUPABASE_ANON = "([^"]+)"', src).group(1)
-    return url, anon
 
 
 def fetch_all(url, anon, view, select):
@@ -43,7 +37,7 @@ def fetch_all(url, anon, view, select):
     while True:
         req = urllib.request.Request(
             "%s/rest/v1/%s?select=%s" % (url, view, select),
-            headers={"apikey": anon, "Authorization": "Bearer " + anon,
+            headers={"apikey": anon,
                      "Range-Unit": "items", "Range": "%d-%d" % (start, start + PAGE - 1),
                      "User-Agent": "cpl-k10-disclosure-check"})
         with urllib.request.urlopen(req, timeout=60) as r:
@@ -81,7 +75,7 @@ def evaluate(rollup, volume, k=K):
 
 
 def main(argv):
-    url, anon = endpoint()
+    url, anon = public_key.public_api()
     rollup = fetch_all(url, anon, "map_credential_student_rollup",
                        "unified_title,college_id,students,students_suppressed,potential_units,rows_total")
     volume = fetch_all(url, anon, "map_credential_volume", "unified_title,students,potential_units")

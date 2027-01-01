@@ -118,6 +118,7 @@ function page(files, s, as, html) {
   const vc = new VirtualConsole(), dom = new JSDOM("<!doctype html><html><head></head><body>" + (html || TAB) + "</body></html>",
     { runScripts: "outside-only", url: URL_, virtualConsole: vc });
   const w = dom.window;
+  w.CPL_API = require("../cpl_api.js");   // the page loads it first
   w.drafts = 0; vc.on("jsdomError", (e) => { if (/navigation/i.test(e.message)) w.drafts++; });   // a mail draft opening
   w.said = []; w.alert = (m) => { w.said.push(m); };
   w.fetch = s.fetch;

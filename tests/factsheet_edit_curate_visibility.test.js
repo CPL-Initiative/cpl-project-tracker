@@ -43,7 +43,7 @@ check("the keeper is inert without a session (reads storage, never mints one)",
 
 // ── (d) the reveal is presentation, never the gate ──
 check("writes still travel under a session token, not the reveal flag",
-  /Authorization: 'Bearer ' \+ s\.access_token/.test(SRC));
+  /return apiHeaders\(s\.access_token, /.test(SRC));
 check("the reveal flag is never consulted by the auth helpers",
   !/_revealed/.test(SRC.slice(SRC.indexOf("function authHeaders"))) );
 check("the module documents that hiding is not security",

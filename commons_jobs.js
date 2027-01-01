@@ -80,10 +80,10 @@
   }
   /* Every kb_curation row one query answers, 1,000 a page, through the key the page already holds. */
   function curationRows(query) {
-    var S = root && root.CPL_SESSION, base = S && typeof S.authHeaders === "function" ? S.authHeaders() : null, key = (base && base.apikey) || "";
-    if (!key) return Promise.reject(new Error("COBI could not be reached from this page"));
+    var S = root && root.CPL_SESSION, base = S && typeof S.authHeaders === "function" ? S.authHeaders() : null;
+    if (!base || !base.apikey) return Promise.reject(new Error("COBI could not be reached from this page"));
     function page(from, acc) {
-      var h = { "apikey": key, "Authorization": base.Authorization || "Bearer " + key, "Range-Unit": "items", "Range": from + "-" + (from + ROWS - 1) };
+      var h = Object.assign({}, base, { "Range-Unit": "items", "Range": from + "-" + (from + ROWS - 1) });
       return fetch(CURATION + "?" + query, { headers: h })
         .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
         .then(function (rows) { rows = rows || []; acc = acc.concat(rows); return rows.length < ROWS ? acc : page(from + ROWS, acc); });

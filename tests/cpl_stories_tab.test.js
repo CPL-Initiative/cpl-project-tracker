@@ -64,6 +64,7 @@ function load(hash, opts) {
   const dom = new JSDOM('<!doctype html><html><head></head><body><div id="cpl-stories-root"></div></body></html>',
     { url: "https://example.org/cpl-project-tracker/" + hash, runScripts: "dangerously", pretendToBeVisual: true });
   const w = dom.window, sent = [], reporters = {};
+  w.CPL_API = require("../cpl_api.js");   // the page loads it first
   if (!opts.signedOut && !opts.reviewer) w.localStorage.setItem("cpl_team_pass", "the-phrase");
   if (opts.reviewer) w.CPL_REVIEWER_SIGNIN = { getSession: () => ({ access_token: "tok.en.x", email: "kristen@example.org" }) };
   w.HTMLElement.prototype.scrollIntoView = function () {};

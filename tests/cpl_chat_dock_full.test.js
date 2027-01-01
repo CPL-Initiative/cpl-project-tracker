@@ -81,6 +81,7 @@ function loadDom(opts) {
   const dom = new JSDOM(HTML, { runScripts: "outside-only",
     url: "https://cpl-initiative.github.io/cpl-project-tracker/" });
   const w = dom.window;
+  w.CPL_API = require("../cpl_api.js");   // the page loads it first
   const requests = [];
   w.TextEncoder = TextEncoder; w.TextDecoder = TextDecoder;
   w.requestAnimationFrame = function (cb) { return setTimeout(cb, 0); };

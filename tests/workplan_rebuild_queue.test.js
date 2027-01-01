@@ -63,6 +63,7 @@ function makeDom(kind, queueReply) {
   const dom = new JSDOM("<!doctype html><html><head></head><body><div id=\"tab-workplan-goals\">" + TABLE + "</div></body></html>",
     { runScripts: "outside-only", url: "https://cpl-initiative.github.io/cpl-project-tracker/" });
   const w = dom.window;
+  w.CPL_API = require("../cpl_api.js");   // the page loads it first
   if (kind === "reviewer") w.sessionStorage.setItem("cpl_sb", JSON.stringify({ access_token: "aaaa.bbbb.cccc", email: "map@rccd.edu" }));
   if (kind === "phrase") {
     w.CPL_TEAM_PHRASE = { session: () => ({ teamPass: "the-phrase", email: "(team)" }), clear() {},
@@ -123,6 +124,7 @@ const queued = (dom) => dom._calls.filter((c) => /\/functions\/v1\/workplan-rebu
     const d = new JSDOM("<!doctype html><html><head></head><body><div id=\"tab-workplan-goals\">" + TABLE + "</div></body></html>",
       { runScripts: "outside-only", url: "https://cpl-initiative.github.io/cpl-project-tracker/" });
     const ww = d.window;
+    ww.CPL_API = require("../cpl_api.js");   // the page loads it first
     if (kind === "reviewer") ww.sessionStorage.setItem("cpl_sb", JSON.stringify({ access_token: "aaaa.bbbb.cccc", email: "map@rccd.edu" }));
     d._calls = [];
     ww.fetch = function (url, opts) {

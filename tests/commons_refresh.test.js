@@ -41,6 +41,7 @@ function harness(opts) {
   opts = opts || {};
   const dom = new JSDOM("<!doctype html><html><body></body></html>", { url: "https://example.org/index.html", runScripts: "dangerously" });
   const w = dom.window;
+  w.CPL_API = require("../cpl_api.js");   // the page loads it first
   if (opts.session) {
     w.CPL_SESSION = { get: () => opts.session, isFresh: () => opts.fresh !== false, ensureFresh: () => Promise.resolve(opts.session) };
   }

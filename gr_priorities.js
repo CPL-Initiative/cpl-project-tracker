@@ -49,7 +49,8 @@
   "use strict";
 
   var SUPABASE_URL = "https://hvuwhnbuahrtptokpqfh.supabase.co";
-  var SUPABASE_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh2dXdobmJ1YWhydHB0b2twcWZoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU1NzI0ODEsImV4cCI6MjA5MTE0ODQ4MX0.p0q-93iTM0GkF2z8_q7Vvl1tsX9SFGMM-W7Wdx7WfmM";
+  // The public key comes from cpl_api.js, which the page loads first. Without that file a call carries no key and is refused.
+  function apiHeaders(token, extra) { var A = window.CPL_API; return A ? A.headers(token, extra) : (extra || {}); }
   var GR_KEY = "cpl_gr_pass";           // GR-specific — separate from the generic cpl_team_pass
   var ROOT_ID = "gr-priorities-root";
   var CSS_ID = "gr-priorities-css";
@@ -117,10 +118,7 @@
     // failures (security step 2); RLS still reads gr_pass_ok().
     return fetch(SUPABASE_URL + "/rest/v1/rpc/team_pass_verify", {
       method: "POST",
-      headers: {
-        apikey: SUPABASE_ANON, Authorization: "Bearer " + SUPABASE_ANON,
-        "Content-Type": "application/json", "x-team-pass": phrase
-      },
+      headers: apiHeaders(null, { "Content-Type": "application/json", "x-team-pass": phrase }),
       body: JSON.stringify({ p_site: "gr" })
     }).then(function (r) {
       if (r.status === 429 || r.status >= 500) return null;   // transient
@@ -154,10 +152,7 @@
 
   function headers(write) {
     var s = session();
-    var h = {
-      apikey: SUPABASE_ANON,
-      Authorization: "Bearer " + ((s && s.access_token) || SUPABASE_ANON)
-    };
+    var h = apiHeaders(s && s.access_token);
     var p = getPass();
     if (p) h["x-team-pass"] = p;          // read path for phrase holders
     if (write) {
@@ -1434,10 +1429,7 @@
         + GR_QUERY_BUDGET + "-character budget). Shorten the Approach or Considerations and try again "
         + "\u2014 sending it anyway would silently drop the instructions and analyze the wrong thing."));
     }
-    var headers = {
-      "Content-Type": "application/json",
-      apikey: SUPABASE_ANON, Authorization: "Bearer " + SUPABASE_ANON,
-    };
+    var headers = apiHeaders(null, { "Content-Type": "application/json" });
     var body = JSON.stringify({
       query: q,
       retrieval_query: analysisRetrieval(r),
@@ -1816,10 +1808,7 @@
         + GR_QUERY_BUDGET + "-character budget). Sending it anyway would silently drop the "
         + "instructions at the end and analyze the wrong thing."));
     }
-    var headers = {
-      "Content-Type": "application/json",
-      apikey: SUPABASE_ANON, Authorization: "Bearer " + SUPABASE_ANON,
-    };
+    var headers = apiHeaders(null, { "Content-Type": "application/json" });
     return fetch(SUPABASE_URL + "/functions/v1/cpl-chat", {
       method: "POST", headers: headers,
       body: JSON.stringify({

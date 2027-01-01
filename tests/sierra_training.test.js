@@ -43,6 +43,7 @@ function makeWin(opts) {
   const dom = new JSDOM('<!doctype html><html><head></head><body><div id="sierra-training-root"></div></body></html>',
     { url: "https://example.org/", runScripts: "dangerously" });
   const w = dom.window;
+  w.CPL_API = require("../cpl_api.js");   // the page loads it first
   if (opts.reviewerToken) {
     w.sessionStorage.setItem("cpl_sb", JSON.stringify({ access_token: opts.reviewerToken, email: "rev@x.edu" }));
   }
@@ -134,8 +135,8 @@ function makeWin(opts) {
 
 // (f) authHeaders
 (function () {
-  const anon = makeWin().CPL_SIERRA_TRAINING_TAB._authHeaders();
-  check("auth: logged-out uses anon Bearer", /^Bearer eyJ/.test(anon.Authorization) && !anon["x-team-pass"]);
+  const out = makeWin(), none = out.CPL_SIERRA_TRAINING_TAB._authHeaders();
+  check("auth: logged-out sends the public key alone", JSON.stringify(none) === JSON.stringify({ apikey: out.CPL_API.key }));
   const team = makeWin({ teamPass: "phrase-1" }).CPL_SIERRA_TRAINING_TAB._authHeaders();
   check("auth: team phrase → x-team-pass header", team["x-team-pass"] === "phrase-1");
   const tok = "e" + "x".repeat(30) + "." + "y".repeat(30) + "." + "z".repeat(30);

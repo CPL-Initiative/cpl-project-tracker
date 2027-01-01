@@ -782,6 +782,9 @@ JSON) and Saves/Resumes to Supabase `tmc_submissions`.
 **The public key lives in one file, `cpl_api.js`** (Sam's yes, 2026-12-31; #6076). A page loads that file before its own scripts and asks it for the address and the key. A page without it says that it cannot reach the data, and never falls back to a key of its own. The newer public key goes on the `apikey` header alone. It is no token: on `Authorization: Bearer` a server function with the platform check refuses it. A signed-in person's own token stays on `Authorization`. Both kinds of key work side by side, and the older one stays on until every page reads the shared file; turning it off is Sam's call.
 
 - **Project**: `hvuwhnbuahrtptokpqfh.supabase.co`
+- **The public key** is in one file, `cpl_api.js`, which a page loads before any script that calls. The key goes on
+  `apikey` alone and a person's own token on `Authorization`: `CPL_API.headers(token, extra)`. A Python job reads it
+  through `kb/public_key.py`. Guard: `tests/public_key_one_file.test.js`, which names each file that still carries its own copy.
 - **Tables**: projects, budget_expenditures, personnel, workplan_goals
 - **`projects` writes (Session 95):** INSERT/UPDATE gated `is_allowed_reviewer() OR team_pass_ok()` (widened in S95 for the since-retired `project_add.js` flow, migration `projects_write_team_phrase_widen`; the Annual Goals add dialog writes under the same policy); DELETE reviewer-only; public SELECT. Schema of record: `kb/supabase_projects_rls_tighten.sql`.
 - **Team-phrase widening Phase 1 (2026-07-03, migrations `team_phrase_widen_p1`

@@ -56,6 +56,7 @@ function mount(opts) {
     url: "https://example.test/", runScripts: "outside-only",
   });
   const w = dom.window;
+  w.CPL_API = require("../cpl_api.js");   // the page loads it first
   w.fetch = function () { return new Promise(function () {}); };   // never resolves; we only read headers
   if (opts.jwt) w.sessionStorage.setItem("cpl_sb", JSON.stringify({ access_token: opts.jwt }));
   if (opts.phrase) {
@@ -78,28 +79,27 @@ block("1. apikey always present", () => {
   check("(1) ⭐ an anonymous visitor still sends an apikey",
     typeof h.apikey === "string" && h.apikey.length > 40,
     "without it PostgREST answers 401 and the roster never draws — this is the bug");
-  check("(1) …and an Authorization bearer",
-    typeof h.Authorization === "string" && h.Authorization.indexOf("Bearer ") === 0);
+  check("(1) …which is the site's public key, and no Authorization",
+    h.apikey === w.CPL_API.key && !("Authorization" in h));
   check("(1) no team-pass header when no phrase is mounted",
     !("x-team-pass" in h));
 });
 
 // ── 2. A reviewer's own token is used when there is one ──────────────────────
-block("2. session token beats anon", () => {
+block("2. session token when there is one", () => {
   const wNo = mount({});
   const wYes = mount({ jwt: REAL_JWT });
   const hNo = wNo.CPL_COLLEGE_IDENTITY_TAB._authHeaders();
   const hYes = wYes.CPL_COLLEGE_IDENTITY_TAB._authHeaders();
-  check("(2) signed out, Authorization carries the anon key",
-    hNo.Authorization === "Bearer " + hNo.apikey);
+  check("(2) signed out, no Authorization goes out",
+    !("Authorization" in hNo));
   check("(2) ⭐ signed in, Authorization carries the REVIEWER's jwt",
     hYes.Authorization === "Bearer " + REAL_JWT,
-    "the contacts half is gated on the reviewer session; sending anon loses it");
-  check("(2) …while apikey stays the anon key either way",
+    "the contacts half is gated on the reviewer session; sending none loses it");
+  check("(2) …while apikey stays the public key either way",
     hYes.apikey === hNo.apikey && hYes.apikey.length > 40);
   check("(2) a malformed stored session is ignored, not sent",
-    mount({ jwt: "not-a-jwt" }).CPL_COLLEGE_IDENTITY_TAB._authHeaders().Authorization
-      === "Bearer " + hNo.apikey);
+    !("Authorization" in mount({ jwt: "not-a-jwt" }).CPL_COLLEGE_IDENTITY_TAB._authHeaders()));
 });
 
 // ── 3. ⭐ Every CPL_TEAM_PHRASE member the tab names must EXIST ──────────────

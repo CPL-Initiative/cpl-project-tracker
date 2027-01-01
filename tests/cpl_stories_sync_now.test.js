@@ -64,6 +64,7 @@ function load(hash, opts) {
   const dom = new JSDOM('<!doctype html><html><head></head><body><div id="cpl-stories-root"></div></body></html>',
     { url: "https://example.org/cpl-project-tracker/" + hash, runScripts: "dangerously", pretendToBeVisual: true });
   const w = dom.window, sent = [];
+  w.CPL_API = require("../cpl_api.js");   // the page loads it first
   const c = clock(w);
   if (opts.reviewer) w.CPL_REVIEWER_SIGNIN = { getSession: () => ({ access_token: "tok.en.x", email: "kristen@example.org" }) };
   else w.localStorage.setItem("cpl_team_pass", "the-phrase");
@@ -125,8 +126,8 @@ const errs = (m) => m.doc.querySelectorAll(".cst-msg.err, [role=alert]").length;
     await m.c.advance(1000);
     const a = asks(m);
     check("1: ⭐ exactly one request, 60 seconds after the last save", a.length === 1 && a[0].at === saveAt + 60000, a.map((x) => x.at - saveAt).join(","));
-    check("1: ⭐ it posts with the team phrase and the anon key, and no body",
-      a.length === 1 && a[0].method === "POST" && a[0].headers["x-team-pass"] === "the-phrase" && !!a[0].headers.apikey && a[0].body === undefined,
+    check("1: ⭐ it posts with the team phrase and the public key, no Authorization and no body",
+      a.length === 1 && a[0].method === "POST" && a[0].headers["x-team-pass"] === "the-phrase" && a[0].headers.apikey === m.w.CPL_API.key && !("Authorization" in a[0].headers) && a[0].body === undefined,
       a[0] && JSON.stringify({ m: a[0].method, h: Object.keys(a[0].headers), b: a[0].body }));
     check("1: it posts to the stories-sync-now function", a.length === 1 && a[0].url === "https://hvuwhnbuahrtptokpqfh.supabase.co/functions/v1/stories-sync-now", a[0] && a[0].url);
     // ── 4. the status line on a dispatch, in the panel ──

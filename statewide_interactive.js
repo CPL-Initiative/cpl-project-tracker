@@ -75,7 +75,8 @@
   // on COBI's shared session (cpl_session.js, sessionStorage `cpl_sb`); a curator
   // signs in on any COBI tab once and the flag select lights up here.
   var SUPABASE_URL = "https://hvuwhnbuahrtptokpqfh.supabase.co";
-  var SUPABASE_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh2dXdobmJ1YWhydHB0b2twcWZoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU1NzI0ODEsImV4cCI6MjA5MTE0ODQ4MX0.p0q-93iTM0GkF2z8_q7Vvl1tsX9SFGMM-W7Wdx7WfmM";
+  // The public key comes from cpl_api.js, which the page loads first. Without that file a call carries no key and is refused.
+  function apiHeaders(token, extra) { var A = window.CPL_API; return A ? A.headers(token, extra) : (extra || {}); }
   var FLAG_KEY_PREFIX = "_EACR_FLAG::";
   var FLAG_FIELD = "flag";
 
@@ -120,7 +121,7 @@
     var url = SUPABASE_URL + "/rest/v1/kb_curation"
       + "?select=course_id,field,value,{who},reviewed_at"
       + "&course_id=like." + encodeURIComponent(FLAG_KEY_PREFIX) + "%25";
-    return curationFetch(url, { "apikey": SUPABASE_ANON })
+    return curationFetch(url, apiHeaders())
       .then(function (r) { return r.ok ? r.json() : []; })
       .then(curationRows)
       .then(function (arr) {
@@ -149,12 +150,10 @@
     };
     return fetch(SUPABASE_URL + "/rest/v1/kb_curation", {
       method: "POST",
-      headers: {
-        "apikey": SUPABASE_ANON,
-        "Authorization": "Bearer " + sess.access_token,
+      headers: apiHeaders(sess.access_token, {
         "Content-Type": "application/json",
         "Prefer": "resolution=merge-duplicates,return=minimal"
-      },
+      }),
       body: JSON.stringify(body)
     });
   }

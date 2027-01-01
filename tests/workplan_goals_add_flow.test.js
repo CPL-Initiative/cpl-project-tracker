@@ -68,6 +68,7 @@ function makeDom(signedIn, liveIds, lifecycle, queueReply) {
       '<div id="tab-workplan-goals">' + TABLE + "</div></body></html>",
     { runScripts: "outside-only", url: "https://cpl-initiative.github.io/cpl-project-tracker/" });
   const w = dom.window;
+  w.CPL_API = require("../cpl_api.js");   // the page loads it first
   if (signedIn) {
     w.sessionStorage.setItem("cpl_sb", JSON.stringify({ access_token: "aaaa.bbbb.cccc", email: "map@rccd.edu" }));
   }
