@@ -75,13 +75,19 @@ RAW_RE = re.compile(r"[\s\-]+")
 FOLD_RE = re.compile(r"(^|[^0-9.])0+([0-9])")
 # The same two steps in Postgres. FOLD_PATTERN is one string for both engines; tests pin the Python regex to it.
 FOLD_PATTERN = r"(^|[^0-9.])0+([0-9])"
-COURSE_KEY_SQL = "upper(regexp_replace(%s, '[\\s-]+', '', 'g'))"
+# A period inside the subject is spelling too: the state's list prints San Mateo's Music courses as MUS.100 and its P.E. as
+# P.E.102, and the college's outlines print MUS 100 and P.E. 102 (S881: 74 of San Mateo's Active courses, 65 of Skyline's
+# and 42 of Cañada's are listed so, and a course on file under MUS 100 counted as lacking its outcomes). A period in the
+# number stays: AQUA 109.1 and AQUA 109 are two courses.
+DOTTED_SUBJECT = "^([A-Z]+)\\.([A-Z]*)\\.?([A-Z]*)\\.?"
+DOTTED_RE = re.compile(DOTTED_SUBJECT)
+COURSE_KEY_SQL = "regexp_replace(upper(regexp_replace(%s, '[\\s-]+', '', 'g')), '" + DOTTED_SUBJECT + "', '\\1\\2\\3')"
 FOLD_SQL = "regexp_replace(%s, '" + FOLD_PATTERN + "', '\\1\\2', 'g')"
 
 
 def raw_key(code) -> str | None:
-    """Upper case, spaces and hyphens removed; None for an empty code."""
-    c = RAW_RE.sub("", str(code or "")).upper()
+    """Upper case; spaces, hyphens and a subject's periods removed; None for an empty code."""
+    c = DOTTED_RE.sub(r"\1\2\3", RAW_RE.sub("", str(code or "")).upper())
     return c or None
 
 

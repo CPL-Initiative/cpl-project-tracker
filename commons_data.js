@@ -984,7 +984,11 @@
   var OUT_PAGE = 500;
   var REST = (window.CPL_SUPABASE_URL || "https://hvuwhnbuahrtptokpqfh.supabase.co") + "/rest/v1";
   var DRILL = {}, DOPEN = {};
-  function courseKey(code) { return String(code || "").replace(/[\s-]+/g, "").toUpperCase(); }
+  /* raw_key() in kb/course_key.py: spaces, hyphens and a subject's periods are spelling (MUS.100 is MUS 100); a number's
+     period is not (AQUA 109.1). */
+  function courseKey(code) {
+    return String(code || "").replace(/[\s-]+/g, "").toUpperCase().replace(/^([A-Z]+)\.([A-Z]*)\.?([A-Z]*)\.?/, "$1$2$3");
+  }
   function subjectOf(key) { var m = /^[A-Z&/]+/.exec(key); return m ? m[0] : "(no subject)"; }
   /* A public read: the anon key, from the one session module, whatever the session holds. */
   function restHeaders(extra) {
@@ -2904,7 +2908,7 @@
 
   window.CPL_COMMONS_DATA = {
     embed: embed, unembed: unembed, tileGrid: tileGrid,
-    boot: boot, render: render, model: model, listFor: listFor, tiles: tiles, address: address, pick: pick, load: load, age: age,
+    boot: boot, render: render, model: model, listFor: listFor, tiles: tiles, address: address, pick: pick, load: load, age: age, courseKey: courseKey, subjectOf: subjectOf,
     datasets: datasets, gaps: gaps, asks: asks, apiCount: apiCount, parseRouteViews: VIEWS, go: go, slugOf: slugOf, parseRoute: parseRoute, openPanel: openPanel, closePanel: closePanel, PW: PW,
     FILE: FILE, FILTERS: FILTERS, filterOf: filterOf, catalogState: catalogState, outlineState: outlineState, stuckFix: stuckFix, leversOf: leversOf, COLUMNS: COLUMNS, CSS: CSS, _state: S,
     _reset: function () { unembed(); cache = null; VIEW.M = null; S.filter = "all"; S.view = ""; S.platform = ""; S.district = ""; S.q = ""; S.sort = null; S.open = null; S.panel = null; S.cause = null; S.pane = null; S.rowsOnly = false; S.pw = PW.start; PROGS = {}; OUTS = {}; DRILL = {}; DOPEN = {}; }
