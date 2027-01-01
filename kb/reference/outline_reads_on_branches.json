@@ -478,15 +478,6 @@
    "trial": true,
    "branch": "claude/trial-delta2-s881",
    "slugs": "san_joaquin_delta"
-  },
-  {
-   "path": "kb/course_outcomes/sac/read_53089138021_p1of1.json",
-   "at": "2027-01-01T04:40:51Z",
-   "wanted": 45,
-   "slice": 45,
-   "trial": false,
-   "branch": "claude/slo-reread-santa-ana-s881",
-   "slugs": "santa_ana"
   }
  ],
  "skipped": []
