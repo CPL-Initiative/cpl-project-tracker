@@ -82,6 +82,10 @@ database reports them.
 - **The undo.** A delete restores from the backup table (`insert into t select <columns> from t_backup_m<version> where
   _op = 'DELETE'`); an update restores the old values by key; an insert is a cohort delete, as above.
 
+- **A run started again.** Each attempt of a run applies the whole file again, in its own transaction, and files its own
+  receipt: `migration_<name>_<run>.json` for the first attempt, `migration_<name>_<run>_a2.json` for the second. The one
+  with status 201 names what was written. Read it before starting a run again: after a 201 the data stands.
+
 `tests/supabase_migrate_test.py` runs each case against a real Postgres (CI's runner starts one).
 
 **The backup trigger returns OLD on DELETE and NEW on UPDATE (#4092, S765).** Until then it ended `return old;`, so a
