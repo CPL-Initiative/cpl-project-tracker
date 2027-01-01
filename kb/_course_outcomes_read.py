@@ -4360,6 +4360,16 @@ def main(argv=None) -> int:
     if a.catalog == cerritos_slo.SLUG:
         # One PDF report a subject, and only for the courses no filed read holds outcomes for (S880).
         return cerritos_main(a)
+    if a.catalog == "outline_leads":
+        # This branch only (S881): where Canada and Skyline could print course outcomes. No outline is read.
+        from playwright.sync_api import sync_playwright  # runner only
+        from _program_requirements_pilot import read_pdf
+        with sync_playwright() as p:
+            browser, reader = polite_reader(p, a.delay)
+            try:
+                return _load("outline_leads_read", "_outline_leads_read.py").main(a, reader, read_pdf, OUT_DIR)
+            finally:
+                browser.close()
     if a.catalog == MTSAC_SLUG and not a.trial:
         rc = mtsac_recall()
         if not rc["ok"]:
