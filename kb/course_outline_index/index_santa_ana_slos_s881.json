@@ -1,0 +1,868 @@
+{
+ "_about": "Santa Ana College: 45 courses on Active programs that hold no SLOs, whose public outline no read had opened, each at the address the host's own list gives it (S881).",
+ "url": "https://sac.curriqunet.com/",
+ "report_title": "outline",
+ "host": "sac",
+ "source": [
+  "kb/course_outline_index/index_41399078640.json"
+ ],
+ "index": {
+  "ABE 028": [
+   {
+    "course_id": 8962,
+    "title": "Academic Vocabulary for Math",
+    "proposal_type": "Revised Course Proposal",
+    "reports": [
+     "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8962?entityType=Course&reportId=267"
+    ]
+   }
+  ],
+  "ABE 029": [
+   {
+    "course_id": 8963,
+    "title": "Academic Vocabulary for Science",
+    "proposal_type": "Revised Course Proposal",
+    "reports": [
+     "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8963?entityType=Course&reportId=267"
+    ]
+   }
+  ],
+  "ABE 030": [
+   {
+    "course_id": 8964,
+    "title": "Academic Vocabulary for Social Studies",
+    "proposal_type": "Revised Course Proposal",
+    "reports": [
+     "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8964?entityType=Course&reportId=267"
+    ]
+   }
+  ],
+  "ABE 031": [
+   {
+    "course_id": 8965,
+    "title": "Academic Vocabulary for Technology",
+    "proposal_type": "Revised Course Proposal",
+    "reports": [
+     "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8965?entityType=Course&reportId=267"
+    ]
+   }
+  ],
+  "HSART 601": [
+   {
+    "course_id": 13740,
+    "title": "Music Theory 1",
+    "proposal_type": "Revised Course Proposal",
+    "reports": [
+     "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13740?entityType=Course&reportId=267"
+    ]
+   }
+  ],
+  "HSENG 065": [
+   {
+    "course_id": 10560,
+    "title": "English Fundamentals 1",
+    "proposal_type": "Revised Course Proposal",
+    "reports": [
+     "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10560?entityType=Course&reportId=267"
+    ]
+   }
+  ],
+  "HSENG 096": [
+   {
+    "course_id": 10612,
+    "title": "Building Vocabulary 1",
+    "proposal_type": "Revised Course Proposal",
+    "reports": [
+     "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10612?entityType=Course&reportId=267"
+    ]
+   }
+  ],
+  "HSENG 097": [
+   {
+    "course_id": 10615,
+    "title": "Building Vocabulary 2",
+    "proposal_type": "Revised Course Proposal",
+    "reports": [
+     "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10615?entityType=Course&reportId=267"
+    ]
+   }
+  ],
+  "HSENG 701": [
+   {
+    "course_id": 10988,
+    "title": "English 1",
+    "proposal_type": "Revised Course Proposal",
+    "reports": [
+     "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10988?entityType=Course&reportId=267"
+    ]
+   }
+  ],
+  "HSENG 702": [
+   {
+    "course_id": 10989,
+    "title": "English 2",
+    "proposal_type": "Revised Course Proposal",
+    "reports": [
+     "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10989?entityType=Course&reportId=267"
+    ]
+   }
+  ],
+  "HSENG 703": [
+   {
+    "course_id": 10990,
+    "title": "English 3",
+    "proposal_type": "Revised Course Proposal",
+    "reports": [
+     "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10990?entityType=Course&reportId=267"
+    ]
+   }
+  ],
+  "HSENG 704": [
+   {
+    "course_id": 10991,
+    "title": "English 4",
+    "proposal_type": "Revised Course Proposal",
+    "reports": [
+     "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10991?entityType=Course&reportId=267"
+    ]
+   }
+  ],
+  "HSENG 705": [
+   {
+    "course_id": 10992,
+    "title": "English 5",
+    "proposal_type": "Revised Course Proposal",
+    "reports": [
+     "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10992?entityType=Course&reportId=267"
+    ]
+   }
+  ],
+  "HSENG 706": [
+   {
+    "course_id": 10994,
+    "title": "English 6",
+    "proposal_type": "Revised Course Proposal",
+    "reports": [
+     "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10994?entityType=Course&reportId=267"
+    ]
+   }
+  ],
+  "HSENG 707": [
+   {
+    "course_id": 10995,
+    "title": "English 7",
+    "proposal_type": "Revised Course Proposal",
+    "reports": [
+     "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10995?entityType=Course&reportId=267"
+    ]
+   }
+  ],
+  "HSENG 708": [
+   {
+    "course_id": 10996,
+    "title": "English 8",
+    "proposal_type": "Revised Course Proposal",
+    "reports": [
+     "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10996?entityType=Course&reportId=267"
+    ]
+   }
+  ],
+  "HSMTH 172": [
+   {
+    "course_id": 8855,
+    "title": "Basic Consumer Math 1A",
+    "proposal_type": "Revised Course Proposal",
+    "reports": [
+     "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8855?entityType=Course&reportId=267"
+    ]
+   }
+  ],
+  "HSMTH 173": [
+   {
+    "course_id": 11957,
+    "title": "Basic Consumer Math 1B",
+    "proposal_type": "Revised Course Proposal",
+    "reports": [
+     "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11957?entityType=Course&reportId=267"
+    ]
+   }
+  ],
+  "HSOTH 640": [
+   {
+    "course_id": 13830,
+    "title": "Vietnamese 1",
+    "proposal_type": "New Course Proposal",
+    "reports": [
+     "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13830?entityType=Course&reportId=267"
+    ]
+   }
+  ],
+  "HSS 221": [
+   {
+    "course_id": 12285,
+    "title": "Study Skills 1",
+    "proposal_type": "Revised Course Proposal",
+    "reports": [
+     "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12285?entityType=Course&reportId=267"
+    ]
+   }
+  ],
+  "HSS 222": [
+   {
+    "course_id": 12286,
+    "title": "Study Skills 2",
+    "proposal_type": "Revised Course Proposal",
+    "reports": [
+     "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12286?entityType=Course&reportId=267"
+    ]
+   }
+  ],
+  "HSSCI 166": [
+   {
+    "course_id": 13751,
+    "title": "Introduction to Healthcare Sciences",
+    "proposal_type": "New Course Proposal",
+    "reports": [
+     "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13751?entityType=Course&reportId=267"
+    ]
+   }
+  ],
+  "HSSCI 170": [
+   {
+    "course_id": 11790,
+    "title": "Biology 1A",
+    "proposal_type": "Revised Course Proposal",
+    "reports": [
+     "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11790?entityType=Course&reportId=267"
+    ]
+   }
+  ],
+  "HSSCI 171": [
+   {
+    "course_id": 11791,
+    "title": "Biology 1B",
+    "proposal_type": "Revised Course Proposal",
+    "reports": [
+     "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11791?entityType=Course&reportId=267"
+    ]
+   }
+  ],
+  "HSSCI 172": [
+   {
+    "course_id": 13949,
+    "title": "Environmental Science 1",
+    "proposal_type": "New Course Proposal",
+    "reports": [
+     "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13949?entityType=Course&reportId=267"
+    ]
+   }
+  ],
+  "HSSCI 173": [
+   {
+    "course_id": 13951,
+    "title": "Environmental Science 2",
+    "proposal_type": "New Course Proposal",
+    "reports": [
+     "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13951?entityType=Course&reportId=267"
+    ]
+   }
+  ],
+  "HSSCI 185": [
+   {
+    "course_id": 11840,
+    "title": "Earth Science 2",
+    "proposal_type": "Revised Course Proposal",
+    "reports": [
+     "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11840?entityType=Course&reportId=267"
+    ]
+   }
+  ],
+  "HSSCI 188": [
+   {
+    "course_id": 11839,
+    "title": "Earth Science 1",
+    "proposal_type": "Revised Course Proposal",
+    "reports": [
+     "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11839?entityType=Course&reportId=267"
+    ]
+   }
+  ],
+  "HSSOC 221": [
+   {
+    "course_id": 12602,
+    "title": "Psychology",
+    "proposal_type": "Revised Course Proposal",
+    "reports": [
+     "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12602?entityType=Course&reportId=267"
+    ]
+   }
+  ],
+  "HSSOC 224": [
+   {
+    "course_id": 11775,
+    "title": "World Geography 1A",
+    "proposal_type": "Revised Course Proposal",
+    "reports": [
+     "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11775?entityType=Course&reportId=267"
+    ]
+   }
+  ],
+  "HSSOC 225": [
+   {
+    "course_id": 11776,
+    "title": "World Geography 1B",
+    "proposal_type": "Revised Course Proposal",
+    "reports": [
+     "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11776?entityType=Course&reportId=267"
+    ]
+   }
+  ],
+  "HSSOC 228": [
+   {
+    "course_id": 11827,
+    "title": "World History",
+    "proposal_type": "Revised Course Proposal",
+    "reports": [
+     "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11827?entityType=Course&reportId=267"
+    ]
+   }
+  ],
+  "HSSOC 231": [
+   {
+    "course_id": 11446,
+    "title": "Modern World History 1",
+    "proposal_type": "Revised Course Proposal",
+    "reports": [
+     "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11446?entityType=Course&reportId=267"
+    ]
+   }
+  ],
+  "HSSOC 232": [
+   {
+    "course_id": 11447,
+    "title": "Modern World History 2",
+    "proposal_type": "Revised Course Proposal",
+    "reports": [
+     "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11447?entityType=Course&reportId=267"
+    ]
+   }
+  ],
+  "LRN 095": [
+   {
+    "course_id": 11465,
+    "title": "Supervised Tutoring",
+    "proposal_type": "Revised Course Proposal",
+    "reports": [
+     "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11465?entityType=Course&reportId=267"
+    ]
+   }
+  ],
+  "LRN 165": [
+   {
+    "course_id": 13580,
+    "title": "College Algebra Prep",
+    "proposal_type": "New Course Proposal",
+    "reports": [
+     "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13580?entityType=Course&reportId=267"
+    ]
+   }
+  ],
+  "SLPA 118": [
+   {
+    "course_id": 13904,
+    "title": "Introduction to Speech-Language Pathology Assisting        ",
+    "proposal_type": "Revised Course Proposal",
+    "reports": [
+     "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13904?entityType=Course&reportId=267"
+    ]
+   }
+  ],
+  "SLPA 119": [
+   {
+    "course_id": 14003,
+    "title": "Speech-Language and Hearing Development Across the Life Span",
+    "proposal_type": "Revised Course Proposal",
+    "reports": [
+     "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/14003?entityType=Course&reportId=267"
+    ]
+   }
+  ],
+  "SLPA 120": [
+   {
+    "course_id": 14036,
+    "title": "Speech-Language Pathology Clinical Management and Procedures",
+    "proposal_type": "Revised Course Proposal",
+    "reports": [
+     "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/14036?entityType=Course&reportId=267"
+    ]
+   }
+  ],
+  "SLPA 150": [
+   {
+    "course_id": 11420,
+    "title": "Observation of Speech-Language Pathology Clinical Practices",
+    "proposal_type": "Revised Course Proposal",
+    "reports": [
+     "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11420?entityType=Course&reportId=267"
+    ]
+   }
+  ],
+  "SLPA 180": [
+   {
+    "course_id": 14041,
+    "title": "Speech-Language Pathology Screening Processes and Intervention Procedures",
+    "proposal_type": "Revised Course Proposal",
+    "reports": [
+     "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/14041?entityType=Course&reportId=267"
+    ]
+   }
+  ],
+  "SLPA 190": [
+   {
+    "course_id": 14082,
+    "title": "Speech-Language Pathology Assistant Clinical Fieldwork I",
+    "proposal_type": "Revised Course Proposal",
+    "reports": [
+     "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/14082?entityType=Course&reportId=267"
+    ]
+   }
+  ],
+  "SLPA 200": [
+   {
+    "course_id": 14085,
+    "title": "Adult and Geriatric Communication Disorders",
+    "proposal_type": "Revised Course Proposal",
+    "reports": [
+     "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/14085?entityType=Course&reportId=267"
+    ]
+   }
+  ],
+  "SLPA 250": [
+   {
+    "course_id": 11458,
+    "title": "Speech-Language Pathology Assistant Clinical Fieldwork II",
+    "proposal_type": "Revised Course Proposal",
+    "reports": [
+     "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11458?entityType=Course&reportId=267"
+    ]
+   }
+  ],
+  "VBUS 559": [
+   {
+    "course_id": 13709,
+    "title": "Business Practices in Family Child Care",
+    "proposal_type": "Revised Course Proposal",
+    "reports": [
+     "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13709?entityType=Course&reportId=267"
+    ]
+   }
+  ]
+ },
+ "courses": [
+  {
+   "code": "ABE 028",
+   "title": "Academic Vocabulary for Math",
+   "course_id": 8962,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8962?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ]
+  },
+  {
+   "code": "ABE 029",
+   "title": "Academic Vocabulary for Science",
+   "course_id": 8963,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8963?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ]
+  },
+  {
+   "code": "ABE 030",
+   "title": "Academic Vocabulary for Social Studies",
+   "course_id": 8964,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8964?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ]
+  },
+  {
+   "code": "ABE 031",
+   "title": "Academic Vocabulary for Technology",
+   "course_id": 8965,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8965?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ]
+  },
+  {
+   "code": "HSART 601",
+   "title": "Music Theory 1",
+   "course_id": 13740,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13740?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ]
+  },
+  {
+   "code": "HSENG 065",
+   "title": "English Fundamentals 1",
+   "course_id": 10560,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10560?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ]
+  },
+  {
+   "code": "HSENG 096",
+   "title": "Building Vocabulary 1",
+   "course_id": 10612,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10612?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ]
+  },
+  {
+   "code": "HSENG 097",
+   "title": "Building Vocabulary 2",
+   "course_id": 10615,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10615?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ]
+  },
+  {
+   "code": "HSENG 701",
+   "title": "English 1",
+   "course_id": 10988,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10988?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ]
+  },
+  {
+   "code": "HSENG 702",
+   "title": "English 2",
+   "course_id": 10989,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10989?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ]
+  },
+  {
+   "code": "HSENG 703",
+   "title": "English 3",
+   "course_id": 10990,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10990?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ]
+  },
+  {
+   "code": "HSENG 704",
+   "title": "English 4",
+   "course_id": 10991,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10991?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ]
+  },
+  {
+   "code": "HSENG 705",
+   "title": "English 5",
+   "course_id": 10992,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10992?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ]
+  },
+  {
+   "code": "HSENG 706",
+   "title": "English 6",
+   "course_id": 10994,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10994?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ]
+  },
+  {
+   "code": "HSENG 707",
+   "title": "English 7",
+   "course_id": 10995,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10995?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ]
+  },
+  {
+   "code": "HSENG 708",
+   "title": "English 8",
+   "course_id": 10996,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/10996?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ]
+  },
+  {
+   "code": "HSMTH 172",
+   "title": "Basic Consumer Math 1A",
+   "course_id": 8855,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8855?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ]
+  },
+  {
+   "code": "HSMTH 173",
+   "title": "Basic Consumer Math 1B",
+   "course_id": 11957,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11957?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ]
+  },
+  {
+   "code": "HSOTH 640",
+   "title": "Vietnamese 1",
+   "course_id": 13830,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13830?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ]
+  },
+  {
+   "code": "HSS 221",
+   "title": "Study Skills 1",
+   "course_id": 12285,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12285?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ]
+  },
+  {
+   "code": "HSS 222",
+   "title": "Study Skills 2",
+   "course_id": 12286,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12286?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ]
+  },
+  {
+   "code": "HSSCI 166",
+   "title": "Introduction to Healthcare Sciences",
+   "course_id": 13751,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13751?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ]
+  },
+  {
+   "code": "HSSCI 170",
+   "title": "Biology 1A",
+   "course_id": 11790,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11790?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ]
+  },
+  {
+   "code": "HSSCI 171",
+   "title": "Biology 1B",
+   "course_id": 11791,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11791?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ]
+  },
+  {
+   "code": "HSSCI 172",
+   "title": "Environmental Science 1",
+   "course_id": 13949,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13949?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ]
+  },
+  {
+   "code": "HSSCI 173",
+   "title": "Environmental Science 2",
+   "course_id": 13951,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13951?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ]
+  },
+  {
+   "code": "HSSCI 185",
+   "title": "Earth Science 2",
+   "course_id": 11840,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11840?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ]
+  },
+  {
+   "code": "HSSCI 188",
+   "title": "Earth Science 1",
+   "course_id": 11839,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11839?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ]
+  },
+  {
+   "code": "HSSOC 221",
+   "title": "Psychology",
+   "course_id": 12602,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12602?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ]
+  },
+  {
+   "code": "HSSOC 224",
+   "title": "World Geography 1A",
+   "course_id": 11775,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11775?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ]
+  },
+  {
+   "code": "HSSOC 225",
+   "title": "World Geography 1B",
+   "course_id": 11776,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11776?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ]
+  },
+  {
+   "code": "HSSOC 228",
+   "title": "World History",
+   "course_id": 11827,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11827?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ]
+  },
+  {
+   "code": "HSSOC 231",
+   "title": "Modern World History 1",
+   "course_id": 11446,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11446?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ]
+  },
+  {
+   "code": "HSSOC 232",
+   "title": "Modern World History 2",
+   "course_id": 11447,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11447?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ]
+  },
+  {
+   "code": "LRN 095",
+   "title": "Supervised Tutoring",
+   "course_id": 11465,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11465?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ]
+  },
+  {
+   "code": "LRN 165",
+   "title": "College Algebra Prep",
+   "course_id": 13580,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13580?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ]
+  },
+  {
+   "code": "SLPA 118",
+   "title": "Introduction to Speech-Language Pathology Assisting        ",
+   "course_id": 13904,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13904?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ]
+  },
+  {
+   "code": "SLPA 119",
+   "title": "Speech-Language and Hearing Development Across the Life Span",
+   "course_id": 14003,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/14003?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ]
+  },
+  {
+   "code": "SLPA 120",
+   "title": "Speech-Language Pathology Clinical Management and Procedures",
+   "course_id": 14036,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/14036?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ]
+  },
+  {
+   "code": "SLPA 150",
+   "title": "Observation of Speech-Language Pathology Clinical Practices",
+   "course_id": 11420,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11420?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ]
+  },
+  {
+   "code": "SLPA 180",
+   "title": "Speech-Language Pathology Screening Processes and Intervention Procedures",
+   "course_id": 14041,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/14041?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ]
+  },
+  {
+   "code": "SLPA 190",
+   "title": "Speech-Language Pathology Assistant Clinical Fieldwork I",
+   "course_id": 14082,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/14082?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ]
+  },
+  {
+   "code": "SLPA 200",
+   "title": "Adult and Geriatric Communication Disorders",
+   "course_id": 14085,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/14085?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ]
+  },
+  {
+   "code": "SLPA 250",
+   "title": "Speech-Language Pathology Assistant Clinical Fieldwork II",
+   "course_id": 11458,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11458?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ]
+  },
+  {
+   "code": "VBUS 559",
+   "title": "Business Practices in Family Child Care",
+   "course_id": 13709,
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/13709?entityType=Course&reportId=267",
+   "named_by": [
+    "santa_ana"
+   ]
+  }
+ ]
+}
