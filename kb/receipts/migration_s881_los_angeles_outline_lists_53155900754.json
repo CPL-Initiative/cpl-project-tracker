@@ -1,0 +1,25 @@
+{
+ "what": "supabase-migrate: one committed SQL file applied through the Management API",
+ "file": "kb/migrations/2027-01-01_s881_los_angeles_outline_lists.sql",
+ "name": "s881_los_angeles_outline_lists",
+ "version": "20270101150520",
+ "sha256": "58c9296b908e6171be126c94be1957f57b1ab006b75aca67468cd692503ebc5d",
+ "run": "53155900754",
+ "project": "work-plan",
+ "project_ref": "hvuwhnbuahrtptokpqfh",
+ "nets": {
+  "one_transaction": true,
+  "declared_rows": {
+   "public.course_outcomes": 21
+  },
+  "rewrites": [],
+  "backup_tables": {
+   "public.course_outcomes": "public.course_outcomes_backup_m20270101150520"
+  },
+  "note": "a backup table with no rows is dropped; one that holds rows is the undo's source"
+ },
+ "status": 201,
+ "response": "[{\"result\":{\"deleted\":2,\"updated\":17,\"inserted\":2}}]",
+ "ledger_status": 201,
+ "ledger_response": "[]"
+}
