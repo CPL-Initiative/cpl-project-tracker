@@ -21,5 +21,98 @@
  "status": 201,
  "response": "[{\"result\":{\"updated\":169}}]",
  "ledger_status": 201,
- "ledger_response": "[]"
+ "ledger_response": "[]",
+ "live_check": {
+  "by": "Sky 881, one SELECT after the apply",
+  "at": "2027-01-01T04:14:34.094592+00:00",
+  "result": {
+   "table_rows": 180594,
+   "moved": {
+    "asked": 169,
+    "as_planned": 169,
+    "how": "one md5 over id, college, code, confidence, flags and fingerprint of all 169 rows, equal to the plan's: 8b2e653c5e00482fe9a0a11bcd407d49"
+   },
+   "text_source_and_load_unchanged": 169,
+   "courses_with_two_lists_of_one_kind": 0,
+   "left_with_no_list": 17,
+   "left_with_no_list_on_active_programs": 12,
+   "active_courses_no_slos_no_objectives": {
+    "Cabrillo College": [
+     1127,
+     13,
+     13
+    ],
+    "College of Marin": [
+     676,
+     5,
+     88
+    ],
+    "College of the Canyons": [
+     1187,
+     38,
+     37
+    ],
+    "Glendale Community College": [
+     1004,
+     51,
+     49
+    ],
+    "Los Angeles City College": [
+     955,
+     45,
+     30
+    ],
+    "Los Angeles Harbor College": [
+     626,
+     23,
+     13
+    ],
+    "Los Angeles Pierce College": [
+     935,
+     22,
+     12
+    ],
+    "Los Angeles Southwest College": [
+     314,
+     89,
+     24
+    ],
+    "Los Angeles Trade Technical College": [
+     1028,
+     60,
+     134
+    ],
+    "Los Angeles Valley College": [
+     665,
+     14,
+     12
+    ],
+    "Palo Verde College": [
+     342,
+     2,
+     2
+    ],
+    "Solano Community College": [
+     672,
+     32,
+     32
+    ],
+    "West Los Angeles College": [
+     654,
+     23,
+     23
+    ],
+    "West Valley College": [
+     901,
+     26,
+     26
+    ],
+    "Yuba College": [
+     443,
+     5,
+     6
+    ]
+   }
+  }
+ }
 }
