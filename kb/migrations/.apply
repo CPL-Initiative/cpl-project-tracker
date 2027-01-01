@@ -1,2 +1,2 @@
-file=kb/migrations/2026-12-31_s881_plo_partial.sql
-name=s881_plo_partial
+file=kb/migrations/2026-12-31_s881_aag_issuer.sql
+name=s881_aag_issuer
