@@ -13,7 +13,7 @@ and leading zeros dropped) are equal; nothing looser. The title is the catalog's
 course, else the state list's. The band is the state list's: C credit, N noncredit, E noncredit enhanced (S701: the panel lists N and E apart),
 blank where the course is in the catalog only (the catalog files do not say). C-ID, CCN and M-ID are the state list's columns as they stand.
 category is the COCI export's Non_Credit_Category for a noncredit course (kb/reference/coci_course_list.xlsx, joined on
-the course control number), blank for a credit course, a catalog-only course, or where the export cannot be read (S705:
+the course control number, or on the college and the code where a course has none), blank for a credit course, a catalog-only course, or where the export cannot be read (S705:
 Sam, 2026-11-22, "the appearance makes it seem like I am changing all the listed courses to AED, even though I maybe be
 just moving the AED out and associating them with the common subject VOCE"; a noncredit decision touches one category's
 courses, so the panel shows each course's category).
@@ -38,6 +38,9 @@ import os
 import re
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import course_list  # noqa: E402  (a control number that is not one)
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 CATALOGS = os.path.join("kb", "hand_filed_catalogs", "courses")
@@ -48,6 +51,7 @@ COLUMNS = ["number", "title", "band", "listed", "units", "cid", "ccn", "mid", "c
 # scripts/daily_build.sh): every college gets its file, so no course panel answers 404 (S756, Sam, 2026-11-29).
 TITLES = os.path.join("kb", "status", "local_subject_titles.json")
 EXPORT = os.path.join("kb", "reference", "coci_course_list.xlsx")
+ADDITIONS = os.path.join("kb", "reference", "course_list_additions.csv")
 NO_CAT = "(no category in the export)"   # kb/_build_noncredit_categories.py names a blank category so
 
 
@@ -76,31 +80,33 @@ def catalog_number(row):
     return code[len(subj):].strip() if subj and code.upper().startswith(subj.upper()) else code.split(" ")[-1]
 
 
+def category_key(college, number, code):
+    """How a course finds its category: by its control number, or by its college and code where it has none. Read as a
+    number, the word NULL once gave twelve courses one course's category (S881)."""
+    return course_list.numbered(number) or "%s|%s" % (college_key(college), course_list.compact(code))
+
+
 def read_categories(root):
-    """{course control number: Non_Credit_Category} for the export's noncredit courses; {} only when no export is filed.
+    """{category_key: Non_Credit_Category} for the export's noncredit courses; {} only when no export is filed.
     An export that is filed but cannot be read stops the run (S763, COBIx on run 46872145665): a runner without
     openpyxl read {} here, and kb/_mid_readiness.py moved four ready M-IDs to held with no error."""
     path = os.path.join(root, EXPORT)
     if not os.path.exists(path):
         return {}
     try:
-        import openpyxl
+        listed = [r for r, _ in course_list.rows(path, os.path.join(root, ADDITIONS))]
     except ImportError:
         raise SystemExit("%s is filed but openpyxl is not installed (pip install -r requirements.txt): the noncredit "
                          "categories cannot be read, and an empty read would hold courses wrongly." % EXPORT)
-    wb = openpyxl.load_workbook(path, read_only=True)
-    it = wb[wb.sheetnames[0]].iter_rows(values_only=True)
-    ix = {str(h or "").strip(): i for i, h in enumerate(next(it))}
-    missing = [h for h in ("CourseControlNumber", "Non_Credit_Category", "CreditType") if h not in ix]
-    if missing:
-        raise SystemExit("%s has no column %s: the noncredit categories cannot be read." % (EXPORT, ", ".join(missing)))
+    ix = {h: i for i, h in enumerate(course_list.COLUMNS)}
     out = {}
-    for r in it:
-        ctl, ct = str(r[ix["CourseControlNumber"]] or "").strip(), str(r[ix["CreditType"]] or "").strip().lower()
+    for r in listed:
+        ct = str(r[ix["CreditType"]] or "").strip().lower()
         # As kb/_build_noncredit_categories.py tallies: a credit course and a blank CreditType take no category.
-        if not ctl or not ct or ct == "credit course":
+        if not ct or ct == "credit course" or not r[ix["College"]]:
             continue
-        out[ctl] = " ".join(str(r[ix["Non_Credit_Category"]] or "").split()) or NO_CAT
+        key = category_key(r[ix["College"]], r[ix["CourseControlNumber"]], "%s%s" % (r[ix["Subject"]] or "", r[ix["Course_Number"]] or ""))
+        out[key] = " ".join(str(r[ix["Non_Credit_Category"]] or "").split()) or NO_CAT
     return out
 
 
@@ -124,7 +130,8 @@ def build_college(college, slug, catalog_rows, state_rows, cats=None):
                 e["band"] = "C"
             continue
         e.update({"title": str(r[4]).strip(), "band": band, "units": r[5], "cid": r[8] or "", "ccn": r[9] or "",
-                  "mid": r[10] or "", "control": str(r[1] or "").strip(), "top": top_code(r[7]), "category": (cats or {}).get(str(r[1]).strip(), "") if band in ("N", "E") else ""})
+                  "mid": r[10] or "", "control": course_list.numbered(r[1]), "top": top_code(r[7]),
+                  "category": (cats or {}).get(category_key(college, r[1], "%s%s" % (r[2], r[3])), "") if band in ("N", "E") else ""})
     for r in catalog_rows:
         subj, num = code_key(r.get("subject")), catalog_number(r)
         if not subj or not num:

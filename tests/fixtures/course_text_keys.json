@@ -1,0 +1,35 @@
+{
+ "_what": "The key of one course's own catalog description in coci_lookup_desc_<letter>.js. Three readers write it: kb/course_list.py own_key, coci_lookup.js descOf and cpl_pathways.js withCociDesc. tests/coci_lookup_build_test.py holds the first to these cases, tests/coci_list_sources.test.js the other two.",
+ "cases": [
+  {
+   "college": "San Jose City College",
+   "number": "CCC000591769",
+   "subject": "KIN",
+   "course_number": "010A",
+   "key": "CCC000591769|San Jose City College|KIN010A"
+  },
+  {
+   "college": "City College of San Francisco",
+   "number": "CCC000371113",
+   "subject": "E C",
+   "course_number": "81.5",
+   "key": "CCC000371113|City College of San Francisco|EC815"
+  },
+  {
+   "college": "CaÃ±ada College",
+   "number": "CCC000000001",
+   "subject": "Math",
+   "course_number": "41-b",
+   "key": "CCC000000001|Cañada College|MATH41B"
+  }
+ ],
+ "no_number": [
+  {
+   "college": "Barstow Community College",
+   "number": "NULL",
+   "subject": "COUN",
+   "course_number": "6",
+   "key": "|Barstow Community College|COUN6"
+  }
+ ]
+}

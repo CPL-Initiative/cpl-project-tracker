@@ -157,7 +157,7 @@ def load_state(root=ROOT):
         band = r[6] if r[6] in ("C", "N", "E") else ("N" if r[6] else "")
         if not band:
             continue
-        cat = (cats.get(str(r[1]).strip()) or sd.NO_CATEGORY) if band in sd.NONCREDIT_MARKS else sd.NO_CATEGORY
+        cat = (cats.get(B.category_key(st["colleges"][r[0]], r[1], "%s%s" % (r[2], r[3]))) or sd.NO_CATEGORY) if band in sd.NONCREDIT_MARKS else sd.NO_CATEGORY
         out.setdefault((names[r[0]], sd.code_key(r[2]), str(r[3]).strip().upper()), (band, cat))
     return out
 

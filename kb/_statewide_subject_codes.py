@@ -148,7 +148,7 @@ def build(root=ROOT, courses_out=None):
     # only as "Calbright College Credit": one college each (Sam, 2026-11-23: "116 (including Calbright) + 2 nc colleges =
     # 118"). A course's college is its name less that suffix.
     names = [college_name(n) for n in state["colleges"]]
-    cats = B.read_categories(root)          # {control number: COCI noncredit category}
+    cats = B.read_categories(root)          # {B.category_key: COCI noncredit category}
     nc_codes = sd.nc_codes_table()          # {noncredit category: its common code, or None}
     comp = R._compare_module()
     not_applied = []
@@ -214,7 +214,7 @@ def build(root=ROOT, courses_out=None):
                                  "credit": 0, "noncredit": 0, "titles": collections.Counter(), "votes": collections.Counter(),
                                  "categories": collections.Counter()})
         if r[6] != "C":
-            e["categories"][cats.get(str(r[1]).strip()) or B.NO_CAT] += 1
+            e["categories"][cats.get(B.category_key(state["colleges"][r[0]], r[1], "%s%s" % (r[2], r[3]))) or B.NO_CAT] += 1
         e["spellings"][B.code_key(r[2])] += 1
         if courses_out is not None:
             courses_out.setdefault(kn, []).append((names[r[0]], str(r[2] or "").strip(), str(r[3] or ""), str(r[4] or ""),

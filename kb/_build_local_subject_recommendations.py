@@ -92,6 +92,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 from subject_title_case import title_case  # noqa: E402
+import course_list  # noqa: E402
 from _build_noncredit_subject_titles import group_title  # noqa: E402
 import subject_rule_families as SRF  # noqa: E402
 import subject_decisions as SD  # noqa: E402
@@ -218,9 +219,13 @@ class Data:
         self.families = SRF.load(root)
         self.film_own = Counter()             # (slug, code, band) -> film-studies votes moved from BRDC to FTVE
         self.film_all = Counter()             # (code, band) -> the same at every college
+        # The minted M-ID, never the state list's own column: that one names the common course the site shows, which may be
+        # a C-ID, and a C-ID's prefix (AJ 110) is no common subject code.
+        minted = course_list.minted_ids(root)
         for r in state["rows"]:
             code, band = r[2].strip().upper(), r[6]
-            subj4 = r[10].split(" ")[0] if r[10] else None
+            mid = course_list.minted_of(minted, state["colleges"][r[0]], r[1], r[2] + r[3])
+            subj4 = mid.split(" ")[0] if mid else None
             film = bool(subj4 == "BRDC" and self.families.film_course_hit(r[4]))
             if film:
                 subj4 = self.families.film_target
@@ -232,7 +237,7 @@ class Data:
                 continue
             if film:
                 self.film_own[(slug, code, band)] += 1
-            keys = [k for k in ("M:" + r[10] if r[10] else None, "C:" + r[8] if r[8] else None,
+            keys = [k for k in ("M:" + mid if mid else None, "C:" + r[8] if r[8] else None,
                                 "N:" + r[9] if r[9] else None) if k]
             self.courses[(slug, code)].append((band, keys))
             if band != "C" and norm(r[4]):

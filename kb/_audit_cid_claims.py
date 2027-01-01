@@ -35,13 +35,15 @@ else; run daily after the export.
 """
 from __future__ import annotations
 
-import glob
 import json
 import os
 import re
+import sys
 from collections import Counter
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "kb"))
+import course_list  # noqa: E402
 STOP = set("i ii iii iv a an the and of to in for with introduction intro principles fundamentals basic survey "
            "course general part level advanced beginning elementary intermediate".split())
 
@@ -84,25 +86,21 @@ def jaccard(a, b):
     return len(a & b) / len(a | b) if (a or b) else 0.0
 
 
-def load_descriptions():
-    out = {}
-    for path in sorted(glob.glob(os.path.join(ROOT, "coci_lookup_desc_*.js"))):
-        txt = open(path, encoding="utf-8").read()
-        i = txt.find("] = {")
-        if i >= 0:
-            out.update(json.loads(txt[i + 4: txt.rindex("}") + 1]))
-    return out
+def member_text(desc, colleges, x):
+    """One member's catalog description (kb/course_list.py). `colleges` names a member's `c`."""
+    c = x.get("c")
+    return course_list.text_of(desc, colleges[c] if isinstance(c, int) and c < len(colleges) else "", x.get("cn"), x.get("n"))
 
 
-def group_findings(key, members, approved, desc):
+def group_findings(key, members, approved, desc, colleges=()):
     """The members of one C-ID group whose own content disagrees with the group. Each
-    member is {n, t, p, cn}; desc maps a control number to its catalog description."""
+    member is {c, n, t, p, cn}; desc holds the catalog descriptions (course_list.texts)."""
     if len(members) < 3:
         return []
     fam = Counter(str(x.get("p") or "")[:2] for x in members)
     modal = fam.most_common(1)[0][0]
     sc = Counter(subj(x.get("n")) for x in members)
-    dw = [desc_words(desc.get(x.get("cn"))) for x in members]
+    dw = [desc_words(member_text(desc, colleges, x)) for x in members]
     nn = None
     out = []
     for i, x in enumerate(members):
@@ -187,13 +185,13 @@ def main():
     with open(os.path.join(ROOT, "kb", "promotions.json"), encoding="utf-8") as f:
         follow = followers(json.load(f).get("promotions", {}), holds)
     held = {(h["control_number"], h["claimed_cid"]) for h in holds}
-    desc = load_descriptions()
+    desc = course_list.texts(ROOT)
     cols = mem.get("colleges", [])
     found = []
     for k, v in mem.get("members", {}).items():
         if re.search(r" M\d{3,}H?$", k):   # H: an Honors M-ID (kb/honors_of.py)
             continue  # M-IDs are ours; a claim is a C-ID or CCN key
-        for x, signals in group_findings(k, v, approved, desc):
+        for x, signals in group_findings(k, v, approved, desc, cols):
             found.append({"claimed_cid": k, "college": cols[x["c"]] if x["c"] < len(cols) else x["c"],
                           "course": x.get("n"), "title": x.get("t"), "top": x.get("p"), "control_number": x.get("cn"),
                           "signals": signals, "approved_as": sorted(approved_as.get(x.get("cn"), set()) - {k}),

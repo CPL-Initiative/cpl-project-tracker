@@ -197,10 +197,10 @@ College of the Desert courses under both colleges' names. **The drop is pinned**
 listed numbers and writes `kb/coci_false_college_rows_dropped.json`, the undo record. A Citrus + Desert number off the
 list keeps both rows and becomes a hunt row (`unlisted_pairs`). SkyView reads the same list, and its members and layout
 carry the drop since #5690.
-⚠️ **Three readers still show the false Citrus rows** and should apply the pinned list: `chatbox_college_courses`
-(synced 2026-08-13; the next COCI list refresh re-exports from live COCI rather than the old export),
-`kb/status/subject_courses/citrus.json` (`kb/_build_subject_courses.py`) and `coci_lookup_data.js`
-(`kb/_build_coci_lookup.py`), both built from the same xlsx. Open checks: the three `area: skyview` rows in
+⚠️ **One reader still shows the false Citrus rows** and should apply the pinned list: `chatbox_college_courses`
+(synced 2026-08-13; the next COCI list refresh re-exports from live COCI rather than the old export). The College
+Courses list applies it by this ingest's own rule (`kb/_build_coci_lookup.py`, S881): on the first nightly build the 110
+copies leave it, and `kb/status/subject_courses/citrus.json` with it. Open checks: the three `area: skyview` rows in
 `kb/reference/area_hunt_seeds.json` (recheck 2026-12-09).
 
 ⭐ **CPL MODE IS A SECOND UNIVERSE, NOT A RELABELING** (Sam's ruling, 2026-09-10).

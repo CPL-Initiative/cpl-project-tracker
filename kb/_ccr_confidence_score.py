@@ -453,7 +453,7 @@ def score_card(cid, rec, guess, ctx, use_w):
     own_text = rec.get("description") or ""
     toks, weight = S.tokens(own_text), 1.0
     if len(toks) < 5:
-        toks = S.tokens(" ".join(ctx["desc"].get(m.get("control_number")) or "" for m in members))
+        toks = S.tokens(S.record_text(None, rec, {None: members}, ctx["desc"]))
         weight = 0.5
     read = len(toks) >= 5
     block = False

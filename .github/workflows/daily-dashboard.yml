@@ -173,6 +173,14 @@ jobs:
             git add -A -- 'kb/receipts/index/unclassified_fold_*.json' 2>/dev/null || true
             # The seed re-check's per-card verdicts, the receipts the auditor scores from (S819).
             git add kb/ccr_seed_recheck_dryrun/verdicts.json 2>/dev/null || true
+            # The College Courses list, its descriptions and CPL Pathways' course keys (kb/_build_coci_lookup.py, S881),
+            # each written only when its rows changed.
+            git add coci_lookup_data.js cpl_coci_course_keys.js \
+              coci_lookup_desc_A.js coci_lookup_desc_B.js coci_lookup_desc_C.js coci_lookup_desc_D.js coci_lookup_desc_E.js \
+              coci_lookup_desc_F.js coci_lookup_desc_G.js coci_lookup_desc_H.js coci_lookup_desc_I.js coci_lookup_desc_J.js \
+              coci_lookup_desc_K.js coci_lookup_desc_L.js coci_lookup_desc_M.js coci_lookup_desc_N.js coci_lookup_desc_O.js \
+              coci_lookup_desc_P.js coci_lookup_desc_Q.js coci_lookup_desc_R.js coci_lookup_desc_S.js coci_lookup_desc_T.js \
+              coci_lookup_desc_U.js coci_lookup_desc_V.js coci_lookup_desc_W.js coci_lookup_desc_Y.js coci_lookup_desc_Z.js 2>/dev/null || true
             # The Courses List's closest M-ID and exhibit links (kb/_closest_mid.py --if-changed, S694).
             git add kb/coci_closest_mid.json 2>/dev/null || true
             # The Commons Subjects card's two files (kb/_build_local_subject_titles.py and kb/_held_subject_codes.py,

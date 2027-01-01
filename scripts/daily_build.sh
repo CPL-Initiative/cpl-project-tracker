@@ -214,6 +214,18 @@ step "Run dashboard pipeline" SUPABASE_SERVICE_KEY <<'STEP'
 python excel_to_dashboard.py
 STEP
 
+# ── The College Courses list, from the files the pipeline just wrote (S881) ──
+# coci_lookup_data.js, its description files and cpl_coci_course_keys.js: every local course in COCI with the common
+# course it stands on today. A person ran the builder by hand until January 2027, and by then 42,000 of the 142,000
+# courses named an older common course and 14,000 named none. It writes only the files whose rows changed, so a day with the same rows
+# commits nothing, and it refuses to write when too many courses would leave at once (its guard names the limits).
+# After the pipeline, whose unified_courses_members.js it reads, and before every reader of the list: the fold list
+# below, the closest M-ID and the Subjects builders. About 13 seconds. A failure or a refusal keeps yesterday's files
+# and the build goes on.
+step "Rebuild the College Courses list" <<'STEP'
+python3 kb/_build_coci_lookup.py || { git checkout -- coci_lookup_data.js cpl_coci_course_keys.js 'coci_lookup_desc_*.js' 2>/dev/null || true; echo "::error title=College Courses list not rebuilt::kb/_build_coci_lookup.py failed or refused; the list keeps yesterday's courses. Check the step log."; }
+STEP
+
 # ── The C-ID/CCN pattern fold list, after the pipeline writes the course list ──
 # kb/reference/cid_pattern_folds.json names every C-ID and CCN on file (its `groups`). Pages, SkyView and
 # tests/cid_pattern_folds_test.py read that committed copy. On 2026-12-31 the pipeline gave ENGL C1000E its own

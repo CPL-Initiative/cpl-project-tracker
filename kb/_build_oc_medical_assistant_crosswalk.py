@@ -42,7 +42,6 @@ Run:  python3 kb/_build_oc_medical_assistant_crosswalk.py
 """
 import collections
 import csv
-import glob
 import json
 import os
 import re
@@ -50,6 +49,7 @@ import re
 HERE = os.path.dirname(os.path.abspath(__file__))
 import sys
 sys.path.insert(0, HERE)
+import course_list  # noqa: E402
 from _college_identity_latest import latest_crosswalk_path  # noqa: E402
 REPO = os.path.dirname(HERE)
 OUT = os.path.join(HERE, "oc_medical_assistant_out")
@@ -320,11 +320,10 @@ def main():
 
     L = loadjs(os.path.join(REPO, "coci_lookup_data.js"))
     colleges = L["colleges"]
-    D = {}
-    for p in glob.glob(os.path.join(REPO, "coci_lookup_desc_*.js")):
-        s = open(p, encoding="utf-8").read()
-        i = s.index("= {") + 2
-        D.update(json.loads(s[i:s.rstrip().rstrip(";").rindex("}") + 1]))
+    D = course_list.texts(REPO)
+
+    def text_of(r):
+        return course_list.text_of(D, colleges[r[0]], r[1], f"{r[2]}{r[3]}")
 
     coci_by_key = {}
     coci_by_col = collections.defaultdict(list)
@@ -340,7 +339,7 @@ def main():
 
     def evidence_row(col, code, cr_row, fallback_title):
         title = cr_row[4] if cr_row else fallback_title
-        desc = D.get(cr_row[1], "") if cr_row else ""
+        desc = text_of(cr_row) if cr_row else ""
         hits = competencies_hit(f"{title} {desc}")
         lens, kind, projs = "Medical Terminology" if re.search("terminolog", title, re.I) else "", "", ""
         for name, pat, k, pj in LENSES:
@@ -440,7 +439,7 @@ def main():
         is_term = bool(re.search(r"medical (terminology|language)", title, re.I))
         if NOISE.search(title) or not (top_ok(top4, title) or is_term):   # terminology: any TOP
             continue
-        desc = D.get(ctrl, "") or ""
+        desc = text_of(r)
         lens = kind = projs = None
         evidence = "Course title"
         for name, pat, k, pj in LENSES:

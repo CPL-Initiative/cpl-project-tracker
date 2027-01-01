@@ -63,6 +63,7 @@ if HERE not in sys.path:
     sys.path.insert(0, HERE)
 
 import cid_pattern_folds as cpf  # noqa: E402
+import course_list  # noqa: E402
 import fold_rulings  # noqa: E402
 from alias_chain import ALIAS_MAPS, load_maps, pending_maps, resolve_id  # noqa: E402
 from _suggest_unclassified import load_js  # noqa: E402
@@ -106,9 +107,12 @@ class Coci:
         cols = [cpf.norm_college(fix_moji(c)) for c in d["colleges"]]
         self.built = d.get("_built_at")
         self.by_key, self.by_compact, self.by_title = defaultdict(list), defaultdict(list), defaultdict(list)
+        # The minted M-ID, which a fold's from_mid names. The list's own column names where the course stands once folded.
+        minted = course_list.minted_ids(root)
         for r in d["rows"]:
             col, code = cols[r[0]], (r[2] or "") + " " + (r[3] or "")
-            row = {"ctrl": r[1], "code": code.strip(), "title": r[4] or "", "mid": r[10] or "", "credit": r[6] or ""}
+            row = {"ctrl": course_list.numbered(r[1]), "code": code.strip(), "title": r[4] or "", "credit": r[6] or "",
+                   "mid": course_list.minted_of(minted, d["colleges"][r[0]], r[1], code)}
             self.by_key[cpf.course_key(col, code)].append(row)
             self.by_compact[(col, compact(code))].append(row)
             self.by_title[(col, norm_title(row["title"]))].append(row)

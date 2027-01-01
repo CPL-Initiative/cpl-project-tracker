@@ -69,6 +69,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from _suggest_unclassified import load_js, norm_college  # noqa: E402
 import cert_naming  # noqa: E402
+import course_list  # noqa: E402
 import credential_aliases  # noqa: E402
 import exhibit_paths  # noqa: E402
 import public_key  # noqa: E402
@@ -681,24 +682,16 @@ DESC_CAP = 360   # characters of a course's COCI description a card carries; the
 
 
 def coci_descriptions(root):
-    """(code, control number) -> the course's COCI description, read from the COCI Lookup's shards (coci_lookup_desc_<letter>.js,
-    keyed by the code's first letter as exhibits.js reads them), each shard once and only when asked."""
+    """(college, code, control number) -> the course's COCI description, read from the COCI Lookup's shards
+    (coci_lookup_desc_<letter>.js, by the code's first letter), each shard once and only when asked."""
     shards = {}
 
-    def get(code, cn):
-        if not cn:
-            return ""
+    def get(college, code, cn):
         key = code[:1].upper() if code[:1].isalpha() else "0"
         if key not in shards:
             path = os.path.join(root, "coci_lookup_desc_%s.js" % key)
-            shards[key] = {}
-            if os.path.exists(path):
-                with open(path, encoding="utf-8") as f:
-                    src = f.read()
-                at = src.find("] = {")
-                if at >= 0:
-                    shards[key] = json.loads(src[at + 4:src.rindex("}") + 1])
-        d = " ".join((shards[key].get(cn) or "").split())
+            shards[key] = course_list.texts_in(path) if os.path.exists(path) else {}
+        d = " ".join(course_list.text_of(shards[key], college, cn, code).split())
         return d if len(d) <= DESC_CAP else d[:DESC_CAP].rsplit(" ", 1)[0] + "…"
     return get
 
@@ -721,7 +714,7 @@ def local_courses(ex, cindex, desc=None):
             out.append([college, got["code"], got["title"], got["units"], got["cn"], credit])
     out = out[:LOCAL_COURSES_CAP]
     for row in out:
-        row.append(desc(row[1], row[4]) if desc else "")
+        row.append(desc(row[0], row[1], row[4]) if desc else "")
     return out
 
 

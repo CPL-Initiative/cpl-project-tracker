@@ -48,7 +48,6 @@ Usage: python3 kb/_closest_mid.py            (writes kb/coci_closest_mid.json an
 from __future__ import annotations
 
 import argparse
-import glob
 import hashlib
 import json
 import math
@@ -68,6 +67,7 @@ BANDS = [0.0, 0.35, 0.45, 0.55, 0.65, 0.75, 0.85, 1.01]
 KEEP = 3
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import alias_chain  # noqa: E402  (CLAUDE.md Rule 7: imported, never copied)
+import course_list  # noqa: E402  (a course's own description, and a control number that is not one)
 
 
 def load_js(path: str, var: str):
@@ -92,9 +92,10 @@ def norm_title(text: str) -> str:
 class Index:
     """The common courses as the identity file holds them, with one course optionally taken out."""
 
-    def __init__(self, members: dict, descs: dict):
+    def __init__(self, members: dict, descs: dict, colleges: list = ()):
         self.members = members
         self.descs = descs
+        self.colleges = colleges    # the identity file's college names, by a member's `c`
         self.n = len(members)
         df = Counter()
         self.tf = {}
@@ -125,6 +126,11 @@ class Index:
                 self.post[t].append((mid, w))
                 sq += w * w
             self.norm[mid] = math.sqrt(sq) or 1.0
+
+    def member_text(self, r: dict) -> str:
+        """The catalog description of one local course of a common course."""
+        c = r.get("c")
+        return course_list.text_of(self.descs, self.colleges[c] if isinstance(c, int) and c < len(self.colleges) else "", r.get("cn"), r.get("n"))
 
     def rank(self, course: dict, skip_cn: str | None = None, own: str | None = None) -> list[dict]:
         """The closest common courses for one course. With skip_cn and own, the course is first taken out of its
@@ -175,14 +181,14 @@ class Index:
             scored.append({"mid": mid, "title": cos, "exact": exact, "subject": sp, "units": un, "same": same, "n": len(rows)})
         scored.sort(key=lambda x: -(W["title"] * x["title"] + W["exact"] * x["exact"] + W["subject"] * x["subject"] + W["units"] * x["units"]))
         top = scored[:8]
-        cdesc = set(tokens(self.descs.get(course["ctrl"], "")))
+        cdesc = set(tokens(course_list.text_of(self.descs, course.get("college"), course["ctrl"], course["subj"] + course.get("num", ""))))
         for x in top:
             x["catalog"] = None
             if cdesc:
                 rows = [r for r in self.members[x["mid"]] if r.get("cn") != skip_cn][:12]
                 best = 0.0
                 for r in rows:
-                    d = set(tokens(self.descs.get(r.get("cn") or "", "")))
+                    d = set(tokens(self.member_text(r)))
                     if d:
                         best = max(best, len(cdesc & d) / math.sqrt(len(cdesc) * len(d)))
                 x["catalog"] = best if rows else None
@@ -197,7 +203,7 @@ class Index:
 # one folds nothing through it.
 FOLD_VARS = {"unified_courses_data.js": "window.CPL_UNIFIED_COURSES", "unified_courses_standalone.js": "window.CPL_UC_STANDALONE"}
 # The code the output depends on, fingerprinted as bytes.
-CODE = ["kb/_closest_mid.py", "kb/alias_chain.py", "kb/_build_remint_blast_radius.py"]
+CODE = ["kb/_closest_mid.py", "kb/alias_chain.py", "kb/_build_remint_blast_radius.py", "kb/course_list.py"]
 
 
 def read_inputs(root: str) -> dict:
@@ -211,10 +217,7 @@ def read_inputs(root: str) -> dict:
             return default
         with open(path, encoding="utf-8") as f:
             return json.load(f)
-    descs = {}
-    for f in sorted(glob.glob(os.path.join(root, "coci_lookup_desc_*.js"))):
-        t = open(f, encoding="utf-8").read()
-        descs.update(json.loads(t[t.index("=", t.index('window.CPL_COCI_DESC["')) + 1:].strip().rstrip(";")))
+    descs = course_list.texts(root)
     fold_rows = []
     for rel, var in FOLD_VARS.items():
         if os.path.exists(os.path.join(root, rel)):
@@ -234,7 +237,8 @@ def fingerprint(root: str, inp: dict, sample: int, seed: int) -> str:
     colleges = [str(c or "").strip() for c in L.get("colleges") or []]
     part = {
         "settings": [sample, seed],
-        "course_list": [L.get("_built_at"), [[colleges[r[0]], r[1], r[2], r[3], r[4], r[5], r[8], r[9]] for r in L.get("rows") or []]],
+        # its common course is read only where a course has no number (the pile); everywhere else the members decide
+        "course_list": [[colleges[r[0]], r[1], r[2], r[3], r[4], r[5], r[8], r[9], "" if course_list.numbered(r[1]) else r[10]] for r in L.get("rows") or []],
         "members": [[mid, [[r.get("cn"), r.get("t"), r.get("n"), r.get("u")] for r in rows]] for mid, rows in sorted((M.get("members") or {}).items())],
         "descriptions": sorted(inp["descs"].items()),
         "not_applicable": sorted(inp["na"]),
@@ -374,12 +378,12 @@ def main(argv=None) -> int:
     by_cn = defaultdict(list)
     for mid, rows in members.items():
         for r in rows:
-            if r.get("cn"):
+            if course_list.numbered(r.get("cn")):
                 by_cn[r["cn"]].append(mid)
     colleges = [str(c or "").strip() for c in L["colleges"]]
-    courses = [{"college": colleges[r[0]], "ctrl": str(r[1] or ""), "subj": str(r[2] or ""), "num": str(r[3] or ""), "title": str(r[4] or ""),
-                "units": r[5] if isinstance(r[5], (int, float)) else None, "cid": r[8], "ccn": r[9]} for r in L["rows"]]
-    ix = Index(members, descs)
+    courses = [{"college": colleges[r[0]], "ctrl": course_list.numbered(r[1]), "subj": str(r[2] or ""), "num": str(r[3] or ""), "title": str(r[4] or ""),
+                "units": r[5] if isinstance(r[5], (int, float)) else None, "cid": r[8], "ccn": r[9], "mid": r[10]} for r in L["rows"]]
+    ix = Index(members, descs, M.get("colleges") or [])
 
     # The self-recall measure.
     known = [c for c in courses if c["ctrl"] in by_cn]
@@ -417,10 +421,12 @@ def main(argv=None) -> int:
     # The pile is the Courses List's Needs an M-ID: no M-ID, no C-ID, no CCN, and not kept out of the counts
     # (kb/coci_not_applicable.json: independent study, internships, a bare number; Sam, 2026-11-17).
     na = inp["na"]
-    pile = [c for c in courses if c["ctrl"] not in by_cn and not c["cid"] and not c["ccn"] and (c["college"] + "|" + c["ctrl"]) not in na]
+    # A course with no control number is in the pile when the List names no common course for it. It is counted there and
+    # files no recommendation: there is no number to key one by, or to save an assignment under.
+    pile = [c for c in courses if not (c["ctrl"] in by_cn if c["ctrl"] else c["mid"]) and not c["cid"] and not c["ccn"] and (c["college"] + "|" + c["ctrl"]) not in na]
     rows = {}
     for c in pile:
-        top = ix.rank(c)
+        top = ix.rank(c) if c["ctrl"] else []
         if not top:
             continue
         b = bands[band_of(top[0]["score"])]
@@ -457,7 +463,8 @@ def main(argv=None) -> int:
     with open(a.out, "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, separators=(",", ":"))
         f.write("\n")
-    print("pile %d, recommended %d; sample %d (no candidate %d)" % (len(pile), len(rows), len(sample), none))
+    print("pile %d, recommended %d (%d with no control number get none); sample %d (no candidate %d)"
+          % (len(pile), len(rows), sum(1 for c in pile if not c["ctrl"]), len(sample), none))
     print("  exhibit links: %d recommended M-IDs carry one; the alias chain moved %d records; by route %s; %d records "
           "(%d ids) reach no displayed row" % (len(links), links_moved, dict(links_routes), sum(x[1] for x in links_lost), len(links_lost)))
     for b in bands:

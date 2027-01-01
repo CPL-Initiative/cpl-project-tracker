@@ -200,8 +200,8 @@ function input(w, node, v) { node.value = v; node.dispatchEvent(new w.Event("inp
   const moved2 = dataRows(d).find((tr) => txt(cell(tr, d, "Title")) === "Composition and Reading");
   cell(moved2, d, "Identities").querySelector("button").click();
   drawer = d.querySelector("." + P + "drawer");
-  check("the Identities drawer names today's M-ID and the extract's older one", /M-ID ENGL M1001: a common course in the Common Course Reference, holding 3 local courses\./.test(txt(drawer))
-    && /COCI's 2026-07-09 extract named ENGL M1999; the course has moved since\./.test(txt(drawer)) && /re-mint: it happens in SkyView, under the playbook/.test(txt(drawer)));
+  check("the Identities drawer names today's M-ID and the older one the List's own file still holds", /M-ID ENGL M1001: a common course in the Common Course Reference, holding 3 local courses\./.test(txt(drawer))
+    && /Older M-ID: ENGL M1999\./.test(txt(drawer)) && /re-mint: it happens in SkyView, under the playbook/.test(txt(drawer)));
   word(d, /^Show every course in ENGL M1001$/).click();
   check("Show every course in an M-ID filters to its band", dataRows(d).length === 3 && titles(d).every((x) => /Compos/.test(x)));
   input(t.w, d.getElementById(P + "cf-" + colOf(d, "Identities")), "");

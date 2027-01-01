@@ -2032,25 +2032,27 @@
         "&course_code=eq." + encodeURIComponent(code) + "&limit=1").then(pick, function () { return ""; });
     });
   }
-  /* The description shards the Courses and Programs tab reads (coci_lookup_desc_<letter>.js, keyed by control
-     number), loaded on first need. */
-  function withCociDesc(code, ccn, cb) {
+  /* The description shards the Courses and Programs tab reads (coci_lookup_desc_<letter>.js), loaded on first need. A
+     course's own description comes first (its control number, its college and its code), then the one under its
+     number: kb/course_list.py own_key() writes the same key, and coci_lookup.js asks the same way. */
+  function withCociDesc(college, code, ccn, cb) {
     var c = String(code || "0").charAt(0).toUpperCase();
     var key = c >= "A" && c <= "Z" ? c : "0";
+    var own = [ccn, String(college || "").trim().replace(/Ã±/g, "ñ"), String(code || "").toUpperCase().replace(/[^A-Z0-9]/g, "")].join("|");
     var have = window.CPL_COCI_DESC && window.CPL_COCI_DESC[key];
-    if (have) { cb(have[ccn] || ""); return; }
+    if (have) { cb(have[own] || have[ccn] || ""); return; }
     var T = window.CPL_TABS;
     if (!T || typeof T.loadScript !== "function") { cb(null); return; }
     T.loadScript("coci_lookup_desc_" + key + ".js", null, function () {
       var d = window.CPL_COCI_DESC && window.CPL_COCI_DESC[key];
-      cb(d ? d[ccn] || "" : null);
+      cb(d ? d[own] || d[ccn] || "" : null);
     });
   }
   function fillCourseDesc(rec, code, info, slot) {
     courseCcn(rec, code, info).then(function (ccn) {
       if (!slot.parentNode) return;
       if (!ccn) { slot.textContent = "No COCI description on file."; return; }
-      withCociDesc(code, ccn, function (d) {
+      withCociDesc(rec.college, code, ccn, function (d) {
         slot.textContent = d ? cleanDesc(d) : d === null ? "The COCI description did not load." : "No COCI description on file.";
       });
     });

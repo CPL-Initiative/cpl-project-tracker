@@ -165,7 +165,7 @@
 
   /* create(D): D.commons() the common courses [{id,title,disc,units,umin,umax,members}], D.locals() the Courses List's
      rows [{ctrl,college,subj,num,title,units,top,mid,mids,named}], D.fresh() a renewed session or null, D.rest and
-     D.headers(token, extra) the service, D.tab the tab key, D.desc(subj, ctrl, cb), D.ccDesc(id, cb), D.outcomes(college, subj, num, cb),
+     D.headers(token, extra) the service, D.tab the tab key, D.desc(row, cb), D.ccDesc(id, cb), D.outcomes(college, subj, num, cb),
      D.signIn(mount) the sign-in box, D.onAddress(addr) when the view's address changes. */
   function create(D) {
     var Q = readAddress(D.hash ? D.hash() : (typeof location !== "undefined" ? location.hash : ""));
@@ -191,8 +191,10 @@
     function all() { return D.commons() || []; }
     function byId() { var m = {}; all().forEach(function (c) { m[c.id] = c; }); return m; }
     function target() { return byId()[S.q.to] || null; }
+    // A local course's texts are kept under its college, code and number: courses that share a number have their own.
+    function keyOf(kind, r) { return kind === "m" ? r.id : [r.college, r.subj, r.num, r.ctrl].join("|"); }
     function hay(kind, r) {
-      var t = r.title || "", d = S.descs[kind][kind === "m" ? r.id : r.ctrl] || "";
+      var t = r.title || "", d = S.descs[kind][keyOf(kind, r)] || "";
       return S.q.look === "title" ? t : S.q.look === "desc" ? d : t + " " + d;
     }
     // Local subject codes that carry a course under a common course of each common subject: the second tick signal.
@@ -323,7 +325,7 @@
           [el("table", { cls: "cg-table" }, [el("thead", null, [head, fr]), tb])])]);
     }
     function titleCell(kind, r, name) {
-      var key = kind === "m" ? r.id : r.ctrl, d = S.descs[kind][key], kids = [el("span", { cls: "cg-t", text: name })];
+      var key = keyOf(kind, r), d = S.descs[kind][key], kids = [el("span", { cls: "cg-t", text: name })];
       // Cut to keep the rows short, but never on a C-ID or CCN course: its description is the official text, shown whole (Sam, 2026-12-27).
       var cut = d && d.length > 420 && (kind === "l" || / M\d/.test(r.id));
       if (S.showDesc) kids.push(el("span", { cls: "cg-d", text: d == null ? "Reading…" : cut ? d.slice(0, 420) + "…" : d || "No catalog description on file." }));
@@ -355,7 +357,7 @@
       var want = 0;
       function done() { if (--want === 0) { S.descLoading = 0; draw(); } }
       ms.forEach(function (c) { if (S.descs.m[c.id] == null && D.ccDesc) { want++; D.ccDesc(c.id, function (d) { S.descs.m[c.id] = d || ""; done(); }); } });
-      ls.forEach(function (r) { if (S.descs.l[r.ctrl] == null && D.desc) { want++; D.desc(r.subj, r.ctrl, function (d) { S.descs.l[r.ctrl] = d || ""; done(); }); } });
+      ls.forEach(function (r) { var k = keyOf("l", r); if (S.descs.l[k] == null && D.desc) { want++; D.desc(r, function (d) { S.descs.l[k] = d || ""; done(); }); } });
       S.descLoading = want;
     }
     // Searching descriptions reads every one once: the whole state list's, not only the rows the title words found.
@@ -365,7 +367,7 @@
       var ms = all(), ls = D.locals() || [], want = 0;
       function done() { if (--want === 0) { S.allDescs = "done"; draw(); } }
       ms.forEach(function (c) { if (S.descs.m[c.id] == null && D.ccDesc) { want++; D.ccDesc(c.id, function (d) { S.descs.m[c.id] = d || ""; done(); }); } });
-      ls.forEach(function (r) { if (S.descs.l[r.ctrl] == null && D.desc) { want++; D.desc(r.subj, r.ctrl, function (d) { S.descs.l[r.ctrl] = d || ""; done(); }); } });
+      ls.forEach(function (r) { var k = keyOf("l", r); if (S.descs.l[k] == null && D.desc) { want++; D.desc(r, function (d) { S.descs.l[k] = d || ""; done(); }); } });
       if (!want) S.allDescs = "done";
     }
 

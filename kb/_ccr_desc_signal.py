@@ -16,15 +16,17 @@ reports the evaluation beside its verdicts, so a reader sees how often the signa
 Read-only.
 """
 import copy
-import glob
 import json
 import math
 import os
 import re
+import sys
 from collections import Counter, defaultdict
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
+sys.path.insert(0, HERE)
+import course_list  # noqa: E402
 WORD = re.compile(r"[a-z][a-z]{2,}")
 STOP = set("""the and for with this that from are will students student course courses include includes including
 topics topic study studies introduction introductory basic advanced use using used through their they them other
@@ -39,13 +41,8 @@ def tokens(text):
 
 
 def load_descriptions(root=ROOT):
-    """COCI descriptions by control number, from the coci_lookup_desc_*.js shards."""
-    out = {}
-    for f in sorted(glob.glob(os.path.join(root, "coci_lookup_desc_*.js"))):
-        t = open(f, encoding="utf-8").read()
-        i = t.index("= {") + 2
-        out.update(json.loads(t[i:t.rindex("}") + 1]))
-    return out
+    """COCI descriptions, from the coci_lookup_desc_*.js shards (kb/course_list.py text_of reads one course's)."""
+    return course_list.texts(root)
 
 
 class Model:
@@ -103,9 +100,9 @@ class Model:
 
 
 def record_text(cid, rec, memberships, desc):
-    """A record's member descriptions (a minted card's memberships, or a singleton's own control number)."""
-    cns = [m.get("control_number") for m in (memberships.get(cid) or [])] or [rec.get("control_number")]
-    return " ".join(desc.get(cn) or "" for cn in cns if cn)
+    """A record's member descriptions (a minted card's memberships, or a singleton's own course)."""
+    return " ".join(course_list.text_of(desc, m.get("college"), m.get("control_number"), "%s%s" % (m.get("subject") or "", m.get("course_number") or ""))
+                    for m in (memberships.get(cid) or [rec]))
 
 
 def trusted(courses, singles, cur, memberships, desc):

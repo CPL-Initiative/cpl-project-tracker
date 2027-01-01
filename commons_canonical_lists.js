@@ -1549,8 +1549,8 @@
   }
   /* The site an address is on, for a link's words: some catalog addresses run to 161 characters. */
   function siteOf(u) { return String(u).replace(/^https?:\/\/(www\.)?/i, "").split(/[/?#]/)[0]; }
-  /* The courses a college files under one code of its own, from that college's file, read when a code's details first ask for it. The file's
-     M-IDs are the state list's of July 2026, before the re-mints, so none is shown (coci_lookup.js says the same of its list). */
+  /* The courses a college files under one code of its own, from that college's file, read when a code's details first ask for it. The file
+     also names the common course each one stands on (`mid`), which this view does not show. */
   var CODE_COURSES = {}, FIRST_COURSES = 40;
   /* A common course's local courses, from today's build (unified_courses_members.js). It is 14 MB, so it loads when a reader presses for it,
      once a visit; after that every course shows its own at once. The rounds send a reader here ("under Local courses"), and until retirement

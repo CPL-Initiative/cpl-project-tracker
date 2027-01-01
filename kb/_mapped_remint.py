@@ -621,7 +621,7 @@ DEPENDENTS = [
     ("kb/exhibits_review_subjects.json", "regenerated", "kb/_build_exhibits_review.py in the daily build"),
     ("unified_courses_members.js", "regenerated", "excel_to_dashboard.py in the daily run"),
     ("unified_courses_data.js", "regenerated", "excel_to_dashboard.py in the daily run"),
-    ("coci_lookup_data.js", "regenerated", "kb/_build_coci_lookup.py from the minted files"),
+    ("coci_lookup_data.js", "regenerated", "kb/_build_coci_lookup.py in the daily build"),
     ("cpl_pathways_ccr_data.js", "regenerated", "kb/_build_cpl_pathway_ccr.py in the daily build"),
     ("cpl_pathways_membership_data.js", "regenerated", "kb/_build_cpl_pathway_membership.py in the daily build"),
     ("credential_reference_data.js", "regenerated", "excel_to_dashboard.py export_credential_reference()"),

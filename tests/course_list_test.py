@@ -51,6 +51,17 @@ def line(**over):
     return [base[k] for k in C.COLUMNS + C.EXTRA]
 
 
+# ── a workbook whose columns moved ──
+moved = Workbook()
+moved.active.append(C.COLUMNS[:7] + C.COLUMNS[8:])
+moved.save(os.path.join(tmp, "moved.xlsx"))
+try:
+    list(C.rows(os.path.join(tmp, "moved.xlsx"), os.path.join(tmp, "none.csv")))
+    said = ""
+except ValueError as e:
+    said = str(e)
+check("the columns are College" in said, "an export with a column missing stops the reader, which would read each cell as the next one's")
+
 # ── the saved copy of a workbook's rows (S881) ──
 kinds = lambda rows: [tuple((type(v).__name__, v) for v in r) for r in rows]
 check(kinds(C.sheet_rows()) == kinds(C._opened(C.SHEET)) and os.path.exists(C.saved_copy(C.SHEET)),
@@ -143,7 +154,7 @@ kb/_audit_subject_map.py kb/_build_cip_crosswalk.py kb/_build_cip_fitcheck.py
 kb/_build_college_courses.py kb/_build_commons_data_status.py kb/_build_course_top_consensus.py
 kb/_build_cpl_pathway_ccr.py kb/_build_esl_fold_spotcheck.py kb/_build_noncredit_categories.py
 kb/_build_noncredit_mirror_pairs.py kb/_build_program_course_graph.py kb/_build_retired_cards.py
-kb/_build_subject_courses.py kb/_card_descriptions.py kb/_course_id_route_census.py kb/_crossdisc_dryrun.py
+kb/_card_descriptions.py kb/_course_id_route_census.py kb/_crossdisc_dryrun.py
 kb/_file_found_subject_titles.py kb/_join_cid_articulations.py kb/_laccd_elumen_read.py kb/_mid_titles.py
 kb/_overmerge_dryrun.py kb/_prefix_alias_census.py kb/_reclustering_s648_dryrun.py kb/_remint_apply.py
 kb/_remint_dryrun.py kb/_sister_outcomes.py kb/_suggest_unclassified.py kb/coci_campus_letter.py
