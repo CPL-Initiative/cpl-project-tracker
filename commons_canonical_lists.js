@@ -308,7 +308,7 @@
         codeTd.appendChild(el("span", { class: "ccol-jobt-code", text: x.code || x.key }));
         if (x.name) codeTd.appendChild(document.createTextNode(" " + x.name));
         var courses = jobCodeCourses(x), groups = Array.isArray(courses) ? jobCourseGroups(courses) : null;
-        if (groups && groups.length) codeTd.appendChild(el("span", { class: "ccol-code ccol-under ccol-jobt-groups", text: groups.map(function (g) { return g.g + " " + g.list.length; }).join(" · ") }));
+        if (groups && groups.length) codeTd.appendChild(el("span", { class: "ccol-code ccol-under ccol-jobt-groups", text: groups.map(function (g) { return g.g + "\u00a0" + g.list.length; }).join(" · ") }));
         codeTd.appendChild(el("span", { class: "ccol-code ccol-under", text: x.open[0].college + (groups ? "" : ", " + fmt(x.n) + (x.n === 1 ? " course" : " courses")) }));
         var openKey = id + "|" + x.key, isOpen = !!JOBT.open[openKey];
         var b = el("button", { type: "button", class: "ccol-word ccol-jobt-open", id: "ccol-jobt-open-" + encodeURIComponent(openKey), "aria-expanded": isOpen ? "true" : "false", text: isOpen ? "Hide courses" : "Show courses" });   /* paint() gives the focus back by id */
