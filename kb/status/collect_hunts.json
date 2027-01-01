@@ -2,15 +2,15 @@
   "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (ruling, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
   "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
   "totals": {
-    "rows": 328,
+    "rows": 331,
     "frees": 20083,
     "frees_by_unit": {
       "CR rows": 31055,
       "addenda": 71,
       "colleges": 20,
       "courses": 20083,
-      "credentials": 849,
-      "other": 5044,
+      "credentials": 852,
+      "other": 5045,
       "programs": 2767
     },
     "kinds": {
@@ -43,8 +43,8 @@
         "frees": 542
       },
       "credentials_review": {
-        "rows": 9,
-        "frees": 1347
+        "rows": 12,
+        "frees": 1351
       },
       "complete_pathways": {
         "rows": 1,
@@ -7766,6 +7766,34 @@
       "recheck_note": "S880n, 2026-12-27 (the 10:12Z firing), one live read of program_requirement_records (database time 10:14Z): 18625 holds run 44513230805 and 32493 and 33268 hold run 39006384701, all loaded Oct 17. The Dec 8 rereads (read 48010838482) are not live, and the two plans' pins were not changed by this firing."
     },
     {
+      "area": "credentials",
+      "kind": "credentials_review",
+      "pillar": "Collect",
+      "found_on": "2026-12-31",
+      "recheck_on": "2027-01-14",
+      "owner": "Credentials area bot",
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "No source"
+      ],
+      "id": "hunt-credentials-cdcr-cpost-issuer-s881",
+      "college": "Statewide",
+      "source": "kb/credentials.json issuing_agency; the certificate itself, or a page of either body that shows it",
+      "reason": "Two credentials, with eight exhibits in MAP, name two bodies as one issuer: the California Department of Corrections and Rehabilitation (CDCR) and the Commission on Correctional Peace Officer Standards and Training (CPOST). The public pages do not show whose name is on the certificate, so the label keeps its own row on Agency Issuers.",
+      "examples": [
+        "Basic Correctional Officer Academy: 6 exhibits, such as MAPICI-BCOA-1-001",
+        "Correctional Officer Core Course (CDCR/CPOST): MAPICI-COC1-1-001 and MAPICI-COCC-1-001"
+      ],
+      "leaves_when": "A certificate, or a page of CDCR or CPOST, shows whose name is on it, and kb/reference/issuer_tags.json places the label under that issuer.",
+      "frees": {
+        "n": 2,
+        "what": "credentials (8 exhibits)"
+      },
+      "from": "the four combined issuer labels, issue #3358, comment 8266941439 (2026-12-31); added in S881",
+      "key": "hunt-credentials-cdcr-cpost-issuer-s881"
+    },
+    {
       "area": "exhibits",
       "id": "hunt-exhibits-nosig-issuer-american-red-cross-american-heart-association",
       "kind": "exhibit_no_signal",
@@ -7999,6 +8027,34 @@
       "found_on": "2026-12-13",
       "recheck_on": "2027-01-03",
       "recheck_note": "S880, 2026-12-30 (round s880v): the college's 2026-27 list of 95 programs was read whole. It names no program for heritage speakers, and its one Spanish program is the A.A.-T degree (40244), which prints 5 of the 8 courses the state lists for this one. The round's verdict is not in the current catalog, and the college's own gap file keeps counting the program. What is left is a person's word that the catalog does not print it. S880n, 2026-12-27 (the 10:12Z firing), one live read of program_requirement_records (database time 10:14Z): 19976 holds no live row. No page read names it yet."
+    },
+    {
+      "area": "credentials",
+      "kind": "credentials_review",
+      "pillar": "Collect",
+      "found_on": "2026-12-31",
+      "recheck_on": "2027-01-14",
+      "owner": "Credentials area bot",
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "No source"
+      ],
+      "id": "hunt-credentials-acoustical-installer-sponsor-s881",
+      "college": "Cabrillo College",
+      "source": "The exhibit in MAP; the college's apprenticeship page",
+      "reason": "The Acoustical Installer Apprenticeship exhibit names no sponsor. Its label joins the northern and the southern carpenters' training committees, so it cannot be placed under either. The label's four other titles are placed, and the label keeps a row on Agency Issuers for this one exhibit.",
+      "examples": [
+        "MAPICA-AIA-1-001, Acoustical Installer Apprenticeship, 1 unit"
+      ],
+      "examples_note": "one exhibit",
+      "leaves_when": "Cabrillo College or MAP names the apprenticeship's sponsor, and kb/reference/issuer_tags.json places Carpenters Apprenticeship: Acoustical Installer under it.",
+      "frees": {
+        "n": 1,
+        "what": "exhibits"
+      },
+      "from": "the four combined issuer labels, issue #3358, comment 8266941439 (2026-12-31); added in S881",
+      "key": "hunt-credentials-acoustical-installer-sponsor-s881"
     },
     {
       "area": "library",
@@ -9063,6 +9119,34 @@
       "key": "hunt-courses-membership-count-links-needs-an-mid-filter-s836n",
       "recheck_note": "S862n, 10:12Z Dec 22: read, not fixed. kb/status/commons.json reads 4,044 of 19,607 cards missing; no view lists those cards (the Courses List holds no membership filter), and tests/commons_card_goals.test.js G9 requires every measured figure to be a link, so making the figure plain fails that test. The fix is a Courses List filter that lists the cards missing from kb/coci_minted_memberships.json, with the card's link moved to it.",
       "examples_note": "one item"
+    },
+    {
+      "area": "credentials",
+      "kind": "credentials_review",
+      "pillar": "Collect",
+      "found_on": "2026-12-31",
+      "recheck_on": "2027-01-14",
+      "owner": "Credentials area bot",
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "No source"
+      ],
+      "id": "hunt-credentials-gbci-parent-s881",
+      "college": "Statewide",
+      "source": "usgbc.org and gbci.org; kb/reference/issuer_tags.json parent_organizations",
+      "reason": "LEED Green Associate counts under Green Business Certification Inc. (GBCI), which issues it. The U.S. Green Building Council (USGBC) describes GBCI as independent, so GBCI names no parent organization on Agency Issuers. Both sites are read again on the date.",
+      "examples": [
+        "LEED Green Associate, MAPICI-LGA-1-001, Santa Monica College"
+      ],
+      "examples_note": "one issuer, shown by one exhibit",
+      "leaves_when": "Both sites are read on or after 2027-01-14, and kb/reference/issuer_tags.json holds what they say of a parent organization, or still names none.",
+      "frees": {
+        "n": 1,
+        "what": "credential issuers"
+      },
+      "from": "the four combined issuer labels, issue #3358, comment 8266941439 (2026-12-31); added in S881",
+      "key": "hunt-credentials-gbci-parent-s881"
     },
     {
       "area": "exhibits",

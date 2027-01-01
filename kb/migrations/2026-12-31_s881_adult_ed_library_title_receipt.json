@@ -1,0 +1,27 @@
+{
+ "_what": "Receipt for kb/migrations/2026-12-31_s881_adult_ed_library_title.sql: the CPL Library's record of the Adult Ed and noncredit page takes the page's own title (S881)",
+ "migration": "kb/migrations/2026-12-31_s881_adult_ed_library_title.sql",
+ "rollback": [
+  "kb/migrations/2026-12-31_s881_adult_ed_library_title_rollback.sql"
+ ],
+ "table": "public.cpl_library",
+ "status": "proposed",
+ "decided_at": "2026-12-31",
+ "by": "Sky 881",
+ "ruling": "r-pathways-first-then-catalog-and-adult-ed-in-harmony-sam-2026-12-31",
+ "read_at": "2027-01-01T00:01:19Z (4:01 PM PT, December 31)",
+ "before": {
+  "slug": "adult-ed-cpl-starting-points",
+  "title": "Adult Education CPL Starting Points",
+  "updated_by": "library-check",
+  "version": "1",
+  "public_listed": true
+ },
+ "after": {
+  "title": "Adult education and noncredit: CPL starting points",
+  "updated_by": "library-title-s881@bot"
+ },
+ "rows_declared": 1,
+ "left_alone": "the public summary, a person's own words; the version, address, listing and checks",
+ "live_select": "select title, updated_by, version, public_listed from public.cpl_library where slug = 'adult-ed-cpl-starting-points'"
+}
