@@ -1,0 +1,24 @@
+{
+ "_readme": "S881, 2027-01-01. Is El Camino's list of Business SLOs of October 2019 gone today? Its archived copy was read at 14:27 UTC, before the archive refused a later read, and a copy stands in only for an address that answers 404 or 410 today. No page is read and no copy is asked for: the college's robots.txt is read, then the address is asked once, and only what it answers is printed (kb/_archived_outlines.py, ask_college). No model call, nothing written.",
+ "college": "El Camino College",
+ "questions": {
+  "gone": "What the address answers today."
+ },
+ "keywords": [
+  "outcome"
+ ],
+ "stop_on_refusal": true,
+ "pages": [
+  {
+   "url": "https://www.elcamino.edu/academics/slo/SLO_Statements_Alignment_Timelines/BUS%20MNGMT%20MKTG_COURSE%20SLO%20STATEMENTS%20REPORT_.pdf",
+   "answers": [
+    "gone"
+   ],
+   "file": "gone_check",
+   "original": "https://www.elcamino.edu/academics/slo/SLO_Statements_Alignment_Timelines/BUS%20MNGMT%20MKTG_COURSE%20SLO%20STATEMENTS%20REPORT_.pdf",
+   "listed": [],
+   "college": "El Camino College",
+   "why": "the Business SLO statements of October 2019"
+  }
+ ]
+}
