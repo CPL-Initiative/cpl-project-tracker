@@ -606,6 +606,47 @@ def build_index(rows: list[dict], base: str, form: str = LEGACY_FORM, title: str
     return index
 
 
+# This read branch only (S881): the newest three older rows of each code that has no current row, with the dates the
+# search returns, so the rule that picks one can be written against what the host serves.
+LOOK = ("StatusTitle", "ProposalTypeTitle", "ImplementDate", "LastUpdated", "LastModified", "CreatedOn", "LaunchDate",
+        "BaseId", "StatusBaseId", "Active", "HasApprovedInFamily", "HasDeactivateProposalTypes", "HeadOfFamily",
+        "FamilyHeadIsDeactivation", "ProposalId")
+
+
+def older_rows(rows: list[dict], index: dict, base: str, form: str, title: str, ids, older: str, client: str,
+               subjects=()) -> dict:
+    out: dict = {}
+    for row in rows:
+        if keep_row(row, older, client):
+            code = row_code(row, subjects)
+            if code and code not in index:
+                out.setdefault(code, []).append(row)
+    return {code: {"rows": len(got), "newest": [
+        {"course_id": r.get("CourseId"), "title": r.get("Title"), "number": "%s %s" % (r.get("SubjectCode"), r.get("CourseNumber")),
+         "reports": outline_reports(r, base, form, title, ids), **{k: r.get(k) for k in LOOK}}
+        for r in sorted(got, key=lambda r: -(int(r.get("CourseId") or 0)))[:3]]} for code, got in sorted(out.items())}
+
+
+def dropped_rows(rows: list[dict], base: str, form: str, title: str, ids, status: str, client: str, subjects=()) -> list[dict]:
+    """Every row of a current status the index leaves out, with the reason (S881: 207 of Palomar's 1,710 Active rows)."""
+    out = []
+    for r in rows:
+        if not re.fullmatch(status, (r.get("StatusTitle") or "").strip(), re.I):
+            continue
+        why = None
+        if not keep_row(r, status, client):
+            why = "distance education" if re.search("distance education", r.get("ProposalTypeTitle") or "", re.I) else "another college"
+        elif not row_code(r, subjects):
+            why = "no code read"
+        elif re.search(r"[A-Za-z]-[A-Za-z]|-[A-Za-z]", str(r.get("CourseNumber") or "")):
+            why = "kept under a cut code"
+        if why:
+            out.append({"why": why, "subject": r.get("SubjectCode"), "number": r.get("CourseNumber"), "title": r.get("Title"),
+                        "course_id": r.get("CourseId"), "reports": outline_reports(r, base, form, title, ids),
+                        **{k: r.get(k) for k in LOOK}})
+    return out
+
+
 def known_request(url: str) -> dict | None:
     """The search request a KNOWN_SEARCH host is read with: its own NewSearch address, the checked JSON body."""
     rec = known_search(url)
@@ -702,7 +743,9 @@ def write_index(url: str, searched: dict, wanted: dict, loads: int, title: str =
     form_from = ("the checked record (%s)" % rec["source"] if rec.get("form") else
                  "the page's own outline links" if learned else "RCCD's default")
     ids = rec.get("report_ids")
+    status, _, older = status.partition(">")
     index = build_index(rows, base, form, title, ids, status, client, subjects)
+    found_older = older_rows(rows, index, base, form, title, ids, older, client, subjects) if older else {}
     # Each record code under the index's key (index_key), so AUTO 55.0 counts under the AUTO 55 the host holds.
     wanted = {slug: sorted({index_key(c, index, url) for c in codes}) for slug, codes in wanted.items()}
     union = set().union(*wanted.values()) if wanted else set()
@@ -725,6 +768,14 @@ def write_index(url: str, searched: dict, wanted: dict, loads: int, title: str =
            "coverage": coverage, "missing": sorted(union - with_report),
            **({TWO_PART_MARK: list(subjects)} if subjects else {}), DECIMAL_MARK: True, "index": index}
     os.makedirs(OUT_DIR, exist_ok=True)
+    if older:
+        with open(os.path.join(OUT_DIR, "older_%s.json" % run), "w") as f:
+            left = dropped_rows(rows, base, form, title, ids, status, client, subjects)
+            why = {w: sum(1 for x in left if x["why"] == w) for w in sorted({x["why"] for x in left})}
+            print("rows of a current status the index leaves out:", why)
+            json.dump({"run": run, "url": url, "status": older, "codes": len(found_older), "left_out": why,
+                       "left_out_rows": left, "older": found_older}, f, indent=1)
+        print("codes with no current row and an older one:", len(found_older))
     path = os.path.join(OUT_DIR, "index_%s.json" % run)
     with open(path, "w") as f:
         json.dump(out, f, indent=1)
