@@ -1,7 +1,7 @@
 ---
 title: "Course objectives and SLOs: the next Collect push (plan)"
 created: 2026-12-31
-updated: 2026-12-31
+updated: 2027-01-01
 tags: [plan, commons, college-collections, course-outcomes, harvest]
 kb-status: internal
 related:
@@ -39,7 +39,8 @@ the usual sign-off."*
 8. **Outlines the colleges publish under a newer code, or that no read had opened, filled more gaps the same evening.** 622
    renamed courses took the outline on file (#6089, 1,139 rows at 59 colleges, load run 53087896755). Five rereads then
    brought SLOs to 179 courses and objectives to 149, and a second round on January 1 brought SLOs to 159 and objectives to
-   133 (*SLOs: what is left*). What is left needs another source, or the college.
+   133. A third brought 431 SLO lists and 414 objective lists to five more colleges (*SLOs: what is left*). What is left
+   needs another source, or the college.
 9. **San Diego's three colleges share one list of objectives on an outline,** which prints the SLOs college by college. The
    load gave the objectives only to a college whose SLOs it prints. Since #6104 they go to each college whose records name the
    course: 235 courses, City 208, Mesa 17 and Miramar 10 (load run 53095708640). That brings no SLOs, and City still lacks
@@ -278,6 +279,30 @@ added only what a course lacked:
   the statewide ones leave (`kb/migrations/2027-01-01_s881_statewide_objectives_give_way.sql`).
 - Three of Santa Ana's courses were held back, rightly: a migration had taken the form's own headings out of their live lists
   less than an hour before, and the load's branch was older than that rule (the note stands on its receipt).
+
+**The third round of rereads ended on January 1, 2027.** It asked five more colleges for 473 outlines of courses that lacked a
+list, and asked College of San Mateo for 55 of its outlines again once its reader was corrected. None was refused. Each load
+added only what a course lacked:
+
+| College | Outlines read | SLO rows | Objective rows | Active courses left with no SLOs, no objectives | Load run |
+|---|---|---|---|---|---|
+| College of San Mateo | 243, then 55 again | 238 | 239 | 81, 62 | 53122367402 and 53127196591 |
+| Sierra | 131 | 123 | 105 | 25, 75 | 53123552977 |
+| Butte | 44 | 44 | 44 | 12, 12 | 53124394722 |
+| College of the Sequoias | 35 | 9 | 9 | 41, 13 | 53124828031 |
+| Napa Valley | 20 | 17 | 17 | 7, 7 | 53123148728 |
+| **All** | **473** | **431** | **414** | | |
+
+- College of San Mateo came first. A fresh copy of its own list links 893 outlines and keeps each decimal number, so AQUA 109.1
+  to AQUA 109.4 each have theirs. The December copy had joined them under AQUA 109.
+- Its outlines run over several pages, and the reader had doubled or lost a line where a page ends inside a list. The corrected
+  reader read 55 of them again. The lists filed with that fault, and the 46 rows under joined numbers, are corrected in a
+  change of their own.
+- Four of its outlines still give no list and stay open. DANC 390 and DRAF 113 print the section's number before the heading,
+  and INDV 251.4 and MUS 232 use an older form. OCEN 101's file holds no readable text.
+- Butte's outlines print one list, the objectives. COBI files it as the SLOs too, and the row's flag says so.
+- Of the Sequoias' 35 outlines, 25 print a link where the SLOs would be, which the read does not follow, and HLTH 406 prints no
+  SLO heading. Eight of Sierra's outlines are empty. Napa Valley's KINE 151C, VWT 130 and VWT 270 print neither list.
 
 **Los Angeles was read again whole that night:** 9,861 outlines of the district's public library (read 53097304408). Its load
 added 62 rows for 33 courses, 30 SLO lists and 32 objective lists (load run 53115852444). Of the nine colleges' 6,536 courses on

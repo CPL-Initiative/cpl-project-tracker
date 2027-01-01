@@ -1,0 +1,3842 @@
+{
+ "what": "course_outcomes_load: course SLOs as printed, by college and course (Sheet 70 card 3)",
+ "host": "san_mateo",
+ "load_run": "53122367402",
+ "reads": [
+  "kb/course_outcomes/san_mateo/read_49139639721_p1of2.json",
+  "kb/course_outcomes/san_mateo/read_49139639721_p2of2.json",
+  "kb/course_outcomes/san_mateo/read_53120281923_p1of1.json"
+ ],
+ "kind": "missing",
+ "held_back": 820,
+ "held_back_never_posted": 0,
+ "held_back_never_posted_rows": [],
+ "left_rows": [
+  {
+   "college": "College of San Mateo",
+   "kind": "objective",
+   "why": "the college's own objectives are on file and stay the current ones",
+   "courses": [
+    "ACTG 100",
+    "ACTG 103",
+    "ACTG 106",
+    "ACTG 107",
+    "ACTG 108",
+    "ACTG 118",
+    "ACTG 119",
+    "ACTG 121",
+    "ACTG 131",
+    "ACTG 144",
+    "ACTG 145",
+    "ACTG 161",
+    "ACTG 162",
+    "ACTG 163",
+    "ACTG 164",
+    "ACTG 165",
+    "ACTG 168",
+    "ACTG 169",
+    "ACTG 176",
+    "ACTG 181",
+    "ACTG 182",
+    "ACTG 183",
+    "ACTG 241",
+    "ACTG 242",
+    "ACTG 262",
+    "ACTG 263",
+    "ACTG 264",
+    "ACTG 265",
+    "ADAP 100",
+    "ADAP 110",
+    "ADAP 140",
+    "ADAP 155",
+    "ADMJ 100",
+    "ADMJ 102",
+    "ADMJ 104",
+    "ADMJ 106",
+    "ADMJ 108",
+    "ADMJ 120",
+    "ADMJ 125",
+    "ADMJ 185",
+    "ANTH 110",
+    "ANTH 180",
+    "ANTH 350",
+    "AQUA 109",
+    "AQUA 127",
+    "AQUA 133",
+    "AQUA 135",
+    "ARCH 100",
+    "ARCH 120",
+    "ARCH 140",
+    "ARCH 146",
+    "ARCH 210",
+    "ARCH 220",
+    "ARCH 225",
+    "ARCH 666",
+    "ART 103",
+    "ART 104",
+    "ART 105",
+    "ART 129",
+    "ART 200",
+    "ART 203",
+    "ART 204",
+    "ART 205",
+    "ART 206",
+    "ART 207",
+    "ART 208",
+    "ART 209",
+    "ART 213",
+    "ART 214",
+    "ART 223",
+    "ART 224",
+    "ART 225",
+    "ART 226",
+    "ART 230",
+    "ART 231",
+    "ART 232",
+    "ART 251",
+    "ART 253",
+    "ART 301",
+    "ART 347",
+    "ART 350",
+    "ART 351",
+    "ART 352",
+    "ART 353",
+    "ART 381",
+    "ART 383",
+    "ART 384",
+    "ART 391",
+    "ART 392",
+    "ART 396",
+    "ART 397",
+    "ART 401",
+    "ART 405",
+    "ART 406",
+    "ART 411",
+    "ART 412",
+    "ASL 100",
+    "ASL 110",
+    "ASTR 103",
+    "ASTR 115",
+    "ASTR 125",
+    "ASTR 210",
+    "BIOL 100",
+    "BIOL 102",
+    "BIOL 130",
+    "BIOL 132",
+    "BIOL 145",
+    "BIOL 184",
+    "BIOL 195",
+    "BIOL 210",
+    "BIOL 220",
+    "BIOL 230",
+    "BIOL 240",
+    "BIOL 250",
+    "BIOL 260",
+    "BIOL 310",
+    "BUS 101",
+    "BUS 103",
+    "BUS 125",
+    "BUS 150",
+    "BUS 180",
+    "CHEM 192",
+    "CHEM 210",
+    "CHEM 220",
+    "CHEM 231",
+    "CHEM 232",
+    "CHEM 410",
+    "CHEM 420",
+    "CHIN 111",
+    "CHIN 112",
+    "CHIN 121",
+    "CHIN 122",
+    "CHIN 131",
+    "CHIN 132",
+    "CHIN 134",
+    "CHIN 211",
+    "CHIN 212",
+    "CIS 110",
+    "CIS 111",
+    "CIS 114",
+    "CIS 117",
+    "CIS 121",
+    "CIS 124",
+    "CIS 127",
+    "CIS 128",
+    "CIS 129",
+    "CIS 132",
+    "CIS 135",
+    "CIS 137",
+    "CIS 138",
+    "CIS 140",
+    "CIS 145",
+    "CIS 151",
+    "CIS 254",
+    "CIS 255",
+    "CIS 256",
+    "CIS 262",
+    "CIS 264",
+    "CIS 278",
+    "CIS 279",
+    "CIS 363",
+    "CIS 364",
+    "CIS 380",
+    "CIS 500",
+    "CIS 501",
+    "CIS 502",
+    "CIS 503",
+    "COMM 115",
+    "COMM 140",
+    "COMM 150",
+    "COMM 170",
+    "COMM 171",
+    "COSM 712",
+    "COSM 722",
+    "COSM 732",
+    "COSM 742",
+    "COUN 111",
+    "COUN 120",
+    "COUN 240",
+    "DANC 100",
+    "DANC 116",
+    "DANC 117",
+    "DANC 121",
+    "DANC 128",
+    "DANC 130",
+    "DANC 140",
+    "DANC 151",
+    "DANC 167",
+    "DANC 400",
+    "DENT 701",
+    "DENT 702",
+    "DENT 703",
+    "DRAF 110",
+    "DRAF 111",
+    "DRAF 121",
+    "DRAF 130",
+    "ENGL 161",
+    "ENGL 162",
+    "ENGL 163",
+    "ENGR 100",
+    "ENGR 210",
+    "ENGR 215",
+    "ENGR 230",
+    "ENGR 260",
+    "ENGR 270",
+    "ESL 400",
+    "ESL 401",
+    "ETHN 101",
+    "ETHN 103",
+    "ETHN 104",
+    "ETHN 105",
+    "ETHN 106",
+    "ETHN 107",
+    "ETHN 108",
+    "ETHN 109",
+    "ETHN 122",
+    "ETHN 123",
+    "ETHN 265",
+    "ETHN 288",
+    "ETHN 300",
+    "ETHN 585",
+    "FILM 100",
+    "FILM 120",
+    "FILM 121",
+    "FILM 122",
+    "FILM 123",
+    "FILM 130",
+    "FILM 135",
+    "FILM 140",
+    "FILM 145",
+    "FILM 153",
+    "FILM 154",
+    "FILM 200",
+    "FILM 215",
+    "FIRE 714",
+    "FIRE 715",
+    "FIRE 720",
+    "FIRE 730",
+    "FIRE 740",
+    "FIRE 748",
+    "FIRE 797",
+    "FITN 116",
+    "FITN 134",
+    "FITN 201",
+    "FITN 220",
+    "FITN 226",
+    "FITN 301",
+    "FITN 332",
+    "FITN 334",
+    "FITN 335",
+    "FITN 336",
+    "GBST 101",
+    "GBST 102",
+    "GBST 650",
+    "GEOG 100",
+    "GEOG 110",
+    "GEOG 150",
+    "GEOL 101",
+    "HIST 100",
+    "HIST 101",
+    "HIST 104",
+    "HIST 106",
+    "HIST 260",
+    "HIST 261",
+    "HIST 262",
+    "HIST 310",
+    "HSCI 100",
+    "IDST 110",
+    "INDV 121",
+    "INDV 251",
+    "KINE 101",
+    "KINE 102",
+    "KINE 103",
+    "KINE 106",
+    "KINE 107",
+    "KINE 119",
+    "KINE 125",
+    "KINE 126",
+    "KINE 127",
+    "KINE 200",
+    "KINE 201",
+    "KINE 202",
+    "KINE 300",
+    "KINE 301",
+    "LCTR 100",
+    "LCTR 105",
+    "LCTR 240",
+    "LIBR 100",
+    "MATH 125",
+    "MATH 130",
+    "MATH 222",
+    "MATH 225",
+    "MATH 241",
+    "MATH 242",
+    "MATH 253",
+    "MATH 268",
+    "MATH 270",
+    "MATH 275",
+    "MGMT 100",
+    "MGMT 151",
+    "MGMT 152",
+    "MGMT 154",
+    "MGMT 215",
+    "MGMT 220",
+    "MGMT 265",
+    "MUS 301",
+    "MUS 371",
+    "MUS 401",
+    "MUS 501",
+    "NURS 211",
+    "NURS 212",
+    "NURS 221",
+    "NURS 225",
+    "NURS 235",
+    "NURS 245",
+    "NURS 610",
+    "NURS 615",
+    "NURS 630",
+    "NURS 666",
+    "NURS 816",
+    "NURS 817",
+    "NURS 818",
+    "NURS 819",
+    "OCEN 100",
+    "PALN 110",
+    "PHIL 100",
+    "PHIL 103",
+    "PHIL 160",
+    "PHIL 175",
+    "PHIL 200",
+    "PHIL 244",
+    "PHIL 300",
+    "PHYS 100",
+    "PHYS 210",
+    "PHYS 211",
+    "PHYS 220",
+    "PHYS 221",
+    "PHYS 250",
+    "PHYS 260",
+    "PHYS 270",
+    "PHYS 271",
+    "PSYC 105",
+    "PSYC 106",
+    "PSYC 110",
+    "PSYC 120",
+    "PSYC 121",
+    "PSYC 200",
+    "PSYC 201",
+    "PSYC 220",
+    "PSYC 225",
+    "PSYC 230",
+    "PSYC 300",
+    "PSYC 301",
+    "PSYC 310",
+    "PSYC 320",
+    "PSYC 330",
+    "PSYC 410",
+    "SOCI 105",
+    "SOCI 110",
+    "SOCI 121",
+    "SOCI 141",
+    "SOCI 160",
+    "SOSC 301",
+    "SOSC 302",
+    "SOSC 304",
+    "SOSC 307",
+    "SOSC 308",
+    "SOSC 310",
+    "SOSC 314",
+    "SOSC 315",
+    "SOSC 316",
+    "SOSC 317",
+    "SOSC 319",
+    "SOSC 325",
+    "SPAN 110",
+    "SPAN 112",
+    "SPAN 120",
+    "SPAN 122",
+    "SPAN 131",
+    "SPAN 132",
+    "SPAN 140",
+    "TEAM 105",
+    "TEAM 116",
+    "TEAM 118",
+    "TEAM 119",
+    "TEAM 135",
+    "TEAM 150",
+    "TEAM 158",
+    "TEAM 165",
+    "TEAM 171",
+    "TEAM 180",
+    "TEAM 182",
+    "TEAM 186",
+    "VARS 100",
+    "VARS 105",
+    "VARS 110",
+    "VARS 130",
+    "VARS 133",
+    "VARS 134",
+    "VARS 160",
+    "VARS 172",
+    "VARS 185",
+    "VARS 300",
+    "VARS 320",
+    "VARS 340",
+    "VARS 342",
+    "VARS 400"
+   ]
+  },
+  {
+   "college": "College of San Mateo",
+   "kind": "slo",
+   "why": "the college's own SLOs are on file and stay the current ones",
+   "courses": [
+    "ACTG 100",
+    "ACTG 103",
+    "ACTG 106",
+    "ACTG 107",
+    "ACTG 108",
+    "ACTG 118",
+    "ACTG 119",
+    "ACTG 121",
+    "ACTG 131",
+    "ACTG 144",
+    "ACTG 145",
+    "ACTG 161",
+    "ACTG 162",
+    "ACTG 163",
+    "ACTG 164",
+    "ACTG 165",
+    "ACTG 168",
+    "ACTG 169",
+    "ACTG 176",
+    "ACTG 181",
+    "ACTG 182",
+    "ACTG 183",
+    "ACTG 241",
+    "ACTG 242",
+    "ACTG 262",
+    "ACTG 263",
+    "ACTG 264",
+    "ACTG 265",
+    "ADAP 100",
+    "ADAP 110",
+    "ADAP 140",
+    "ADAP 155",
+    "ADMJ 100",
+    "ADMJ 102",
+    "ADMJ 104",
+    "ADMJ 106",
+    "ADMJ 108",
+    "ADMJ 120",
+    "ADMJ 125",
+    "ADMJ 185",
+    "ANTH 110",
+    "ANTH 180",
+    "ANTH 350",
+    "AQUA 109",
+    "AQUA 127",
+    "AQUA 133",
+    "AQUA 135",
+    "ARCH 100",
+    "ARCH 120",
+    "ARCH 140",
+    "ARCH 146",
+    "ARCH 210",
+    "ARCH 220",
+    "ARCH 225",
+    "ARCH 666",
+    "ART 103",
+    "ART 104",
+    "ART 105",
+    "ART 129",
+    "ART 200",
+    "ART 203",
+    "ART 204",
+    "ART 205",
+    "ART 206",
+    "ART 207",
+    "ART 208",
+    "ART 209",
+    "ART 213",
+    "ART 214",
+    "ART 223",
+    "ART 224",
+    "ART 225",
+    "ART 226",
+    "ART 230",
+    "ART 231",
+    "ART 232",
+    "ART 251",
+    "ART 253",
+    "ART 301",
+    "ART 347",
+    "ART 350",
+    "ART 351",
+    "ART 352",
+    "ART 353",
+    "ART 381",
+    "ART 383",
+    "ART 384",
+    "ART 391",
+    "ART 392",
+    "ART 396",
+    "ART 397",
+    "ART 401",
+    "ART 405",
+    "ART 406",
+    "ART 411",
+    "ART 412",
+    "ASL 100",
+    "ASL 110",
+    "ASTR 103",
+    "ASTR 115",
+    "ASTR 125",
+    "ASTR 210",
+    "BIOL 100",
+    "BIOL 102",
+    "BIOL 130",
+    "BIOL 132",
+    "BIOL 145",
+    "BIOL 184",
+    "BIOL 195",
+    "BIOL 210",
+    "BIOL 220",
+    "BIOL 230",
+    "BIOL 240",
+    "BIOL 250",
+    "BIOL 260",
+    "BIOL 310",
+    "BUS 101",
+    "BUS 103",
+    "BUS 125",
+    "BUS 150",
+    "BUS 180",
+    "CHEM 192",
+    "CHEM 210",
+    "CHEM 220",
+    "CHEM 231",
+    "CHEM 232",
+    "CHEM 410",
+    "CHEM 420",
+    "CHIN 111",
+    "CHIN 112",
+    "CHIN 121",
+    "CHIN 122",
+    "CHIN 131",
+    "CHIN 132",
+    "CHIN 134",
+    "CHIN 211",
+    "CHIN 212",
+    "CIS 110",
+    "CIS 111",
+    "CIS 114",
+    "CIS 117",
+    "CIS 121",
+    "CIS 124",
+    "CIS 127",
+    "CIS 128",
+    "CIS 129",
+    "CIS 132",
+    "CIS 135",
+    "CIS 137",
+    "CIS 138",
+    "CIS 140",
+    "CIS 145",
+    "CIS 151",
+    "CIS 254",
+    "CIS 255",
+    "CIS 256",
+    "CIS 262",
+    "CIS 264",
+    "CIS 278",
+    "CIS 279",
+    "CIS 363",
+    "CIS 364",
+    "CIS 380",
+    "CIS 500",
+    "CIS 501",
+    "CIS 502",
+    "CIS 503",
+    "COMM 115",
+    "COMM 140",
+    "COMM 150",
+    "COMM 170",
+    "COMM 171",
+    "COSM 712",
+    "COSM 722",
+    "COSM 732",
+    "COSM 742",
+    "COUN 111",
+    "COUN 120",
+    "COUN 240",
+    "DANC 100",
+    "DANC 116",
+    "DANC 117",
+    "DANC 121",
+    "DANC 128",
+    "DANC 130",
+    "DANC 140",
+    "DANC 151",
+    "DANC 167",
+    "DANC 400",
+    "DENT 701",
+    "DENT 702",
+    "DENT 703",
+    "DRAF 110",
+    "DRAF 111",
+    "DRAF 121",
+    "DRAF 130",
+    "ENGL 161",
+    "ENGL 162",
+    "ENGL 163",
+    "ENGR 100",
+    "ENGR 210",
+    "ENGR 215",
+    "ENGR 230",
+    "ENGR 260",
+    "ENGR 270",
+    "ESL 400",
+    "ESL 401",
+    "ETHN 101",
+    "ETHN 103",
+    "ETHN 104",
+    "ETHN 105",
+    "ETHN 106",
+    "ETHN 107",
+    "ETHN 108",
+    "ETHN 109",
+    "ETHN 122",
+    "ETHN 123",
+    "ETHN 265",
+    "ETHN 288",
+    "ETHN 300",
+    "ETHN 585",
+    "FILM 100",
+    "FILM 120",
+    "FILM 121",
+    "FILM 122",
+    "FILM 123",
+    "FILM 130",
+    "FILM 135",
+    "FILM 140",
+    "FILM 145",
+    "FILM 153",
+    "FILM 154",
+    "FILM 200",
+    "FILM 215",
+    "FIRE 714",
+    "FIRE 715",
+    "FIRE 720",
+    "FIRE 730",
+    "FIRE 740",
+    "FIRE 748",
+    "FIRE 797",
+    "FITN 116",
+    "FITN 134",
+    "FITN 201",
+    "FITN 220",
+    "FITN 225",
+    "FITN 226",
+    "FITN 301",
+    "FITN 332",
+    "FITN 334",
+    "FITN 335",
+    "FITN 336",
+    "GBST 101",
+    "GBST 102",
+    "GBST 650",
+    "GEOG 100",
+    "GEOG 110",
+    "GEOG 150",
+    "GEOL 101",
+    "HIST 100",
+    "HIST 101",
+    "HIST 104",
+    "HIST 106",
+    "HIST 260",
+    "HIST 261",
+    "HIST 262",
+    "HIST 310",
+    "HSCI 100",
+    "IDST 110",
+    "INDV 121",
+    "INDV 251",
+    "KINE 101",
+    "KINE 102",
+    "KINE 103",
+    "KINE 106",
+    "KINE 107",
+    "KINE 119",
+    "KINE 125",
+    "KINE 126",
+    "KINE 127",
+    "KINE 200",
+    "KINE 201",
+    "KINE 202",
+    "KINE 300",
+    "KINE 301",
+    "LCTR 100",
+    "LCTR 105",
+    "LCTR 240",
+    "LIBR 100",
+    "MATH 125",
+    "MATH 130",
+    "MATH 222",
+    "MATH 225",
+    "MATH 241",
+    "MATH 242",
+    "MATH 253",
+    "MATH 268",
+    "MATH 270",
+    "MATH 275",
+    "MGMT 100",
+    "MGMT 151",
+    "MGMT 152",
+    "MGMT 154",
+    "MGMT 215",
+    "MGMT 220",
+    "MGMT 265",
+    "MUS 301",
+    "MUS 371",
+    "MUS 401",
+    "MUS 501",
+    "NURS 211",
+    "NURS 212",
+    "NURS 221",
+    "NURS 222",
+    "NURS 225",
+    "NURS 231",
+    "NURS 232",
+    "NURS 235",
+    "NURS 241",
+    "NURS 242",
+    "NURS 245",
+    "NURS 610",
+    "NURS 615",
+    "NURS 630",
+    "NURS 666",
+    "NURS 816",
+    "NURS 817",
+    "NURS 818",
+    "NURS 819",
+    "OCEN 100",
+    "PALN 110",
+    "PHIL 100",
+    "PHIL 103",
+    "PHIL 160",
+    "PHIL 175",
+    "PHIL 200",
+    "PHIL 244",
+    "PHIL 300",
+    "PHYS 100",
+    "PHYS 210",
+    "PHYS 211",
+    "PHYS 220",
+    "PHYS 221",
+    "PHYS 250",
+    "PHYS 260",
+    "PHYS 270",
+    "PHYS 271",
+    "PSYC 105",
+    "PSYC 106",
+    "PSYC 110",
+    "PSYC 120",
+    "PSYC 121",
+    "PSYC 200",
+    "PSYC 201",
+    "PSYC 220",
+    "PSYC 225",
+    "PSYC 230",
+    "PSYC 300",
+    "PSYC 301",
+    "PSYC 310",
+    "PSYC 320",
+    "PSYC 330",
+    "PSYC 410",
+    "SOCI 105",
+    "SOCI 110",
+    "SOCI 121",
+    "SOCI 141",
+    "SOCI 160",
+    "SOSC 301",
+    "SOSC 302",
+    "SOSC 304",
+    "SOSC 307",
+    "SOSC 308",
+    "SOSC 310",
+    "SOSC 314",
+    "SOSC 315",
+    "SOSC 316",
+    "SOSC 317",
+    "SOSC 319",
+    "SOSC 325",
+    "SPAN 110",
+    "SPAN 112",
+    "SPAN 120",
+    "SPAN 122",
+    "SPAN 131",
+    "SPAN 132",
+    "SPAN 140",
+    "TEAM 105",
+    "TEAM 116",
+    "TEAM 118",
+    "TEAM 119",
+    "TEAM 135",
+    "TEAM 150",
+    "TEAM 158",
+    "TEAM 165",
+    "TEAM 171",
+    "TEAM 180",
+    "TEAM 182",
+    "TEAM 186",
+    "VARS 100",
+    "VARS 105",
+    "VARS 110",
+    "VARS 130",
+    "VARS 133",
+    "VARS 134",
+    "VARS 160",
+    "VARS 172",
+    "VARS 185",
+    "VARS 300",
+    "VARS 320",
+    "VARS 340",
+    "VARS 342",
+    "VARS 400"
+   ]
+  }
+ ],
+ "statewide_gives_way": 0,
+ "statewide_gives_way_rows": [],
+ "family_outlines": {
+  "posted": 0,
+  "held": [],
+  "other_title": []
+ },
+ "renamed_outlines": {
+  "posted": 0,
+  "left_out": []
+ },
+ "reparsed_held": 0,
+ "reparsed_held_rows": [],
+ "older_read_held": 0,
+ "older_read_held_rows": [],
+ "beside_other_read": 0,
+ "beside_other_read_rows": [],
+ "posted": 468,
+ "inserted": 468,
+ "kept": 0,
+ "skipped": 14,
+ "skipped_rows": [
+  {
+   "course_code": "DANC 390",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline printed no Student Learning Outcome(s) heading"
+  },
+  {
+   "course_code": "GEOL 100",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the SLO heading printed no item closed by its number"
+  },
+  {
+   "course_code": "DRAF 113",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline printed no Student Learning Outcome(s) heading"
+  },
+  {
+   "course_code": "OCEN 101",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "PALN 111",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the SLO heading printed no item closed by its number"
+  },
+  {
+   "course_code": "DANC 390",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline printed no Student Learning Outcome(s) heading"
+  },
+  {
+   "course_code": "DRAF 113",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline printed no Student Learning Outcome(s) heading"
+  },
+  {
+   "course_code": "GEOL 100",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the SLO heading printed no item closed by its number"
+  },
+  {
+   "course_code": "INDV 251.4",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline printed no Student Learning Outcome(s) heading"
+  },
+  {
+   "course_code": "MUS 202",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the SLO heading printed no item closed by its number"
+  },
+  {
+   "course_code": "MUS 232",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline printed no Student Learning Outcome(s) heading"
+  },
+  {
+   "course_code": "MUS 250",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the SLO heading printed no item closed by its number"
+  },
+  {
+   "course_code": "OCEN 101",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none) and no objective"
+  },
+  {
+   "course_code": "PALN 111",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the SLO heading printed no item closed by its number"
+  }
+ ],
+ "error": null,
+ "inserted_keys": [
+  {
+   "id": 235028,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "ACTG 167"
+  },
+  {
+   "id": 235029,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "ACTG 167"
+  },
+  {
+   "id": 235030,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "ACTG 175"
+  },
+  {
+   "id": 235031,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "ACTG 175"
+  },
+  {
+   "id": 235032,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "ACTG 276"
+  },
+  {
+   "id": 235033,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "ACTG 276"
+  },
+  {
+   "id": 235034,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "ACTG 277"
+  },
+  {
+   "id": 235035,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "ACTG 277"
+  },
+  {
+   "id": 235036,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "AQUA 109.1"
+  },
+  {
+   "id": 235037,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "AQUA 109.1"
+  },
+  {
+   "id": 235038,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "AQUA 109.2"
+  },
+  {
+   "id": 235039,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "AQUA 109.2"
+  },
+  {
+   "id": 235040,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "AQUA 109.3"
+  },
+  {
+   "id": 235041,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "AQUA 109.3"
+  },
+  {
+   "id": 235042,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "AQUA 109.4"
+  },
+  {
+   "id": 235043,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "AQUA 109.4"
+  },
+  {
+   "id": 235044,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "AQUA 127.1"
+  },
+  {
+   "id": 235045,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "AQUA 127.1"
+  },
+  {
+   "id": 235046,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "AQUA 127.2"
+  },
+  {
+   "id": 235047,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "AQUA 127.2"
+  },
+  {
+   "id": 235048,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "AQUA 127.3"
+  },
+  {
+   "id": 235049,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "AQUA 127.3"
+  },
+  {
+   "id": 235050,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "AQUA 127.4"
+  },
+  {
+   "id": 235051,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "AQUA 127.4"
+  },
+  {
+   "id": 235052,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "AQUA 133.1"
+  },
+  {
+   "id": 235053,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "AQUA 133.1"
+  },
+  {
+   "id": 235054,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "AQUA 133.2"
+  },
+  {
+   "id": 235055,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "AQUA 133.2"
+  },
+  {
+   "id": 235056,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "AQUA 133.3"
+  },
+  {
+   "id": 235057,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "AQUA 133.3"
+  },
+  {
+   "id": 235058,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "AQUA 133.4"
+  },
+  {
+   "id": 235059,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "AQUA 133.4"
+  },
+  {
+   "id": 235060,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "AQUA 135.1"
+  },
+  {
+   "id": 235061,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "AQUA 135.1"
+  },
+  {
+   "id": 235062,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "AQUA 135.2"
+  },
+  {
+   "id": 235063,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "AQUA 135.2"
+  },
+  {
+   "id": 235064,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "AQUA 135.3"
+  },
+  {
+   "id": 235065,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "AQUA 135.3"
+  },
+  {
+   "id": 235066,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "AQUA 135.4"
+  },
+  {
+   "id": 235067,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "AQUA 135.4"
+  },
+  {
+   "id": 235068,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "ART 215"
+  },
+  {
+   "id": 235069,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "ART 215"
+  },
+  {
+   "id": 235070,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "ART 216"
+  },
+  {
+   "id": 235071,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "ART 216"
+  },
+  {
+   "id": 235072,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "ART 233"
+  },
+  {
+   "id": 235073,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "ART 233"
+  },
+  {
+   "id": 235074,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "ART 243"
+  },
+  {
+   "id": 235075,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "ART 243"
+  },
+  {
+   "id": 235076,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "ART 244"
+  },
+  {
+   "id": 235077,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "ART 244"
+  },
+  {
+   "id": 235078,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "ART 247"
+  },
+  {
+   "id": 235079,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "ART 247"
+  },
+  {
+   "id": 235080,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "ART 252"
+  },
+  {
+   "id": 235081,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "ART 252"
+  },
+  {
+   "id": 235082,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "ART 254"
+  },
+  {
+   "id": 235083,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "ART 254"
+  },
+  {
+   "id": 235084,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "ART 255"
+  },
+  {
+   "id": 235085,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "ART 255"
+  },
+  {
+   "id": 235086,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "ART 385"
+  },
+  {
+   "id": 235087,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "ART 385"
+  },
+  {
+   "id": 235088,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "ART 393"
+  },
+  {
+   "id": 235089,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "ART 393"
+  },
+  {
+   "id": 235090,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "ART 394"
+  },
+  {
+   "id": 235091,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "ART 394"
+  },
+  {
+   "id": 235092,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "ART 398"
+  },
+  {
+   "id": 235093,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "ART 398"
+  },
+  {
+   "id": 235094,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "ART 399"
+  },
+  {
+   "id": 235095,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "ART 399"
+  },
+  {
+   "id": 235096,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "ART 409"
+  },
+  {
+   "id": 235097,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "ART 409"
+  },
+  {
+   "id": 235098,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "ART 410"
+  },
+  {
+   "id": 235099,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "ART 410"
+  },
+  {
+   "id": 235100,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "ART 417"
+  },
+  {
+   "id": 235101,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "ART 417"
+  },
+  {
+   "id": 235102,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "ART 418"
+  },
+  {
+   "id": 235103,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "ART 418"
+  },
+  {
+   "id": 235104,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "BLDG 710"
+  },
+  {
+   "id": 235105,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "BLDG 710"
+  },
+  {
+   "id": 235106,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "BLDG 720"
+  },
+  {
+   "id": 235107,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "BLDG 720"
+  },
+  {
+   "id": 235108,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "BLDG 725"
+  },
+  {
+   "id": 235109,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "BLDG 725"
+  },
+  {
+   "id": 235110,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "BLDG 730"
+  },
+  {
+   "id": 235111,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "BLDG 730"
+  },
+  {
+   "id": 235112,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "BLDG 735"
+  },
+  {
+   "id": 235113,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "BLDG 735"
+  },
+  {
+   "id": 235114,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "BLDG 740"
+  },
+  {
+   "id": 235115,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "BLDG 740"
+  },
+  {
+   "id": 235116,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "BLDG 750"
+  },
+  {
+   "id": 235117,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "BLDG 750"
+  },
+  {
+   "id": 235118,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "BLDG 760"
+  },
+  {
+   "id": 235119,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "BLDG 760"
+  },
+  {
+   "id": 235120,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "BLDG 775"
+  },
+  {
+   "id": 235121,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "BLDG 775"
+  },
+  {
+   "id": 235122,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "BUS 100"
+  },
+  {
+   "id": 235123,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "BUS 100"
+  },
+  {
+   "id": 235124,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "BUS 113"
+  },
+  {
+   "id": 235125,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "BUS 113"
+  },
+  {
+   "id": 235126,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "BUS 123"
+  },
+  {
+   "id": 235127,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "BUS 123"
+  },
+  {
+   "id": 235128,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "BUS 127"
+  },
+  {
+   "id": 235129,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "BUS 127"
+  },
+  {
+   "id": 235130,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "BUS 136"
+  },
+  {
+   "id": 235131,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "BUS 136"
+  },
+  {
+   "id": 235132,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "BUS 171"
+  },
+  {
+   "id": 235133,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "BUS 171"
+  },
+  {
+   "id": 235134,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "BUS 173"
+  },
+  {
+   "id": 235135,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "BUS 173"
+  },
+  {
+   "id": 235136,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "BUS 174"
+  },
+  {
+   "id": 235137,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "BUS 174"
+  },
+  {
+   "id": 235138,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "BUS 176"
+  },
+  {
+   "id": 235139,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "BUS 176"
+  },
+  {
+   "id": 235140,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "BUS 201"
+  },
+  {
+   "id": 235141,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "BUS 201"
+  },
+  {
+   "id": 235142,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "BUS 203"
+  },
+  {
+   "id": 235143,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "BUS 203"
+  },
+  {
+   "id": 235144,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "BUS 205"
+  },
+  {
+   "id": 235145,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "BUS 205"
+  },
+  {
+   "id": 235146,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "BUS 206"
+  },
+  {
+   "id": 235147,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "BUS 206"
+  },
+  {
+   "id": 235148,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "BUS 207"
+  },
+  {
+   "id": 235149,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "BUS 207"
+  },
+  {
+   "id": 235150,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "BUS 208"
+  },
+  {
+   "id": 235151,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "BUS 208"
+  },
+  {
+   "id": 235152,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "BUS 209"
+  },
+  {
+   "id": 235153,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "BUS 209"
+  },
+  {
+   "id": 235154,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "BUS 230"
+  },
+  {
+   "id": 235155,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "BUS 230"
+  },
+  {
+   "id": 235156,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "BUS 232"
+  },
+  {
+   "id": 235157,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "BUS 232"
+  },
+  {
+   "id": 235158,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "BUS 233"
+  },
+  {
+   "id": 235159,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "BUS 233"
+  },
+  {
+   "id": 235160,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "BUS 401"
+  },
+  {
+   "id": 235161,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "BUS 401"
+  },
+  {
+   "id": 235162,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "CIS 400"
+  },
+  {
+   "id": 235163,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "CIS 400"
+  },
+  {
+   "id": 235164,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "CIS 401"
+  },
+  {
+   "id": 235165,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "CIS 401"
+  },
+  {
+   "id": 235166,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "CIS 402"
+  },
+  {
+   "id": 235167,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "CIS 402"
+  },
+  {
+   "id": 235168,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "CIS 479"
+  },
+  {
+   "id": 235169,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "CIS 479"
+  },
+  {
+   "id": 235170,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "CIS 482"
+  },
+  {
+   "id": 235171,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "CIS 482"
+  },
+  {
+   "id": 235172,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "DANC 116.2"
+  },
+  {
+   "id": 235173,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "DANC 116.2"
+  },
+  {
+   "id": 235174,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "DANC 116.3"
+  },
+  {
+   "id": 235175,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "DANC 116.3"
+  },
+  {
+   "id": 235176,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "DANC 116.4"
+  },
+  {
+   "id": 235177,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "DANC 116.4"
+  },
+  {
+   "id": 235178,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "DANC 117.1"
+  },
+  {
+   "id": 235179,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "DANC 117.1"
+  },
+  {
+   "id": 235180,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "DANC 117.2"
+  },
+  {
+   "id": 235181,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "DANC 117.2"
+  },
+  {
+   "id": 235182,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "DANC 117.3"
+  },
+  {
+   "id": 235183,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "DANC 117.3"
+  },
+  {
+   "id": 235184,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "DANC 117.4"
+  },
+  {
+   "id": 235185,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "DANC 117.4"
+  },
+  {
+   "id": 235186,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "DANC 121.1"
+  },
+  {
+   "id": 235187,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "DANC 121.1"
+  },
+  {
+   "id": 235188,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "DANC 121.2"
+  },
+  {
+   "id": 235189,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "DANC 121.2"
+  },
+  {
+   "id": 235190,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "DANC 121.3"
+  },
+  {
+   "id": 235191,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "DANC 121.3"
+  },
+  {
+   "id": 235192,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "DANC 121.4"
+  },
+  {
+   "id": 235193,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "DANC 121.4"
+  },
+  {
+   "id": 235194,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "DANC 128.1"
+  },
+  {
+   "id": 235195,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "DANC 128.1"
+  },
+  {
+   "id": 235196,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "DANC 128.2"
+  },
+  {
+   "id": 235197,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "DANC 128.2"
+  },
+  {
+   "id": 235198,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "DANC 128.3"
+  },
+  {
+   "id": 235199,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "DANC 128.3"
+  },
+  {
+   "id": 235200,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "DANC 128.4"
+  },
+  {
+   "id": 235201,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "DANC 128.4"
+  },
+  {
+   "id": 235202,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "DANC 130.1"
+  },
+  {
+   "id": 235203,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "DANC 130.1"
+  },
+  {
+   "id": 235204,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "DANC 130.2"
+  },
+  {
+   "id": 235205,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "DANC 130.2"
+  },
+  {
+   "id": 235206,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "DANC 130.3"
+  },
+  {
+   "id": 235207,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "DANC 130.3"
+  },
+  {
+   "id": 235208,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "DANC 140.1"
+  },
+  {
+   "id": 235209,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "DANC 140.1"
+  },
+  {
+   "id": 235210,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "DANC 140.2"
+  },
+  {
+   "id": 235211,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "DANC 140.2"
+  },
+  {
+   "id": 235212,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "DANC 140.3"
+  },
+  {
+   "id": 235213,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "DANC 140.3"
+  },
+  {
+   "id": 235214,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "DANC 140.4"
+  },
+  {
+   "id": 235215,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "DANC 140.4"
+  },
+  {
+   "id": 235216,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "DANC 151.1"
+  },
+  {
+   "id": 235217,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "DANC 151.1"
+  },
+  {
+   "id": 235218,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "DANC 151.2"
+  },
+  {
+   "id": 235219,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "DANC 151.2"
+  },
+  {
+   "id": 235220,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "DANC 151.3"
+  },
+  {
+   "id": 235221,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "DANC 151.3"
+  },
+  {
+   "id": 235222,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "DANC 151.4"
+  },
+  {
+   "id": 235223,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "DANC 151.4"
+  },
+  {
+   "id": 235224,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "DANC 167.1"
+  },
+  {
+   "id": 235225,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "DANC 167.1"
+  },
+  {
+   "id": 235226,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "DANC 167.2"
+  },
+  {
+   "id": 235227,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "DANC 167.2"
+  },
+  {
+   "id": 235228,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "DANC 167.3"
+  },
+  {
+   "id": 235229,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "DANC 167.3"
+  },
+  {
+   "id": 235230,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "DANC 167.4"
+  },
+  {
+   "id": 235231,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "DANC 167.4"
+  },
+  {
+   "id": 235232,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "DANC 400.1"
+  },
+  {
+   "id": 235233,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "DANC 400.1"
+  },
+  {
+   "id": 235234,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "DANC 400.2"
+  },
+  {
+   "id": 235235,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "DANC 400.2"
+  },
+  {
+   "id": 235236,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "DANC 400.3"
+  },
+  {
+   "id": 235237,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "DANC 400.3"
+  },
+  {
+   "id": 235238,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "DANC 400.4"
+  },
+  {
+   "id": 235239,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "DANC 400.4"
+  },
+  {
+   "id": 235240,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "DENT 721"
+  },
+  {
+   "id": 235241,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "DENT 721"
+  },
+  {
+   "id": 235242,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "DENT 722"
+  },
+  {
+   "id": 235243,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "DENT 722"
+  },
+  {
+   "id": 235244,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "DENT 730"
+  },
+  {
+   "id": 235245,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "DENT 730"
+  },
+  {
+   "id": 235246,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "DENT 740"
+  },
+  {
+   "id": 235247,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "DENT 740"
+  },
+  {
+   "id": 235248,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "DENT 742"
+  },
+  {
+   "id": 235249,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "DENT 742"
+  },
+  {
+   "id": 235250,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "DENT 749"
+  },
+  {
+   "id": 235251,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "DENT 749"
+  },
+  {
+   "id": 235252,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "DENT 751"
+  },
+  {
+   "id": 235253,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "DENT 751"
+  },
+  {
+   "id": 235254,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "DENT 753"
+  },
+  {
+   "id": 235255,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "DENT 753"
+  },
+  {
+   "id": 235256,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "DENT 763"
+  },
+  {
+   "id": 235257,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "DENT 763"
+  },
+  {
+   "id": 235258,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "DENT 770"
+  },
+  {
+   "id": 235259,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "DENT 770"
+  },
+  {
+   "id": 235260,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "ETHN 110"
+  },
+  {
+   "id": 235261,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "ETHN 110"
+  },
+  {
+   "id": 235262,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "FIRE 722"
+  },
+  {
+   "id": 235263,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "FIRE 722"
+  },
+  {
+   "id": 235264,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "FIRE 725"
+  },
+  {
+   "id": 235265,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "FIRE 725"
+  },
+  {
+   "id": 235266,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "FIRE 745"
+  },
+  {
+   "id": 235267,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "FIRE 745"
+  },
+  {
+   "id": 235268,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "FIRE 770"
+  },
+  {
+   "id": 235269,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "FIRE 770"
+  },
+  {
+   "id": 235270,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "FITN 116.1"
+  },
+  {
+   "id": 235271,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "FITN 116.1"
+  },
+  {
+   "id": 235272,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "FITN 116.2"
+  },
+  {
+   "id": 235273,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "FITN 116.2"
+  },
+  {
+   "id": 235274,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "FITN 116.3"
+  },
+  {
+   "id": 235275,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "FITN 116.3"
+  },
+  {
+   "id": 235276,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "FITN 116.4"
+  },
+  {
+   "id": 235277,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "FITN 116.4"
+  },
+  {
+   "id": 235278,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "FITN 201.1"
+  },
+  {
+   "id": 235279,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "FITN 201.1"
+  },
+  {
+   "id": 235280,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "FITN 201.2"
+  },
+  {
+   "id": 235281,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "FITN 201.2"
+  },
+  {
+   "id": 235282,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "FITN 201.3"
+  },
+  {
+   "id": 235283,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "FITN 201.3"
+  },
+  {
+   "id": 235284,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "FITN 201.4"
+  },
+  {
+   "id": 235285,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "FITN 201.4"
+  },
+  {
+   "id": 235286,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "FITN 301.1"
+  },
+  {
+   "id": 235287,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "FITN 301.1"
+  },
+  {
+   "id": 235288,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "FITN 301.2"
+  },
+  {
+   "id": 235289,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "FITN 301.2"
+  },
+  {
+   "id": 235290,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "FITN 301.3"
+  },
+  {
+   "id": 235291,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "FITN 301.3"
+  },
+  {
+   "id": 235292,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "FITN 301.4"
+  },
+  {
+   "id": 235293,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "FITN 301.4"
+  },
+  {
+   "id": 235294,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "FITN 332.1"
+  },
+  {
+   "id": 235295,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "FITN 332.1"
+  },
+  {
+   "id": 235296,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "FITN 332.2"
+  },
+  {
+   "id": 235297,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "FITN 332.2"
+  },
+  {
+   "id": 235298,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "FITN 332.3"
+  },
+  {
+   "id": 235299,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "FITN 332.3"
+  },
+  {
+   "id": 235300,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "FITN 332.4"
+  },
+  {
+   "id": 235301,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "FITN 332.4"
+  },
+  {
+   "id": 235302,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "FITN 334.1"
+  },
+  {
+   "id": 235303,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "FITN 334.1"
+  },
+  {
+   "id": 235304,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "FITN 334.2"
+  },
+  {
+   "id": 235305,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "FITN 334.2"
+  },
+  {
+   "id": 235306,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "FITN 334.3"
+  },
+  {
+   "id": 235307,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "FITN 334.3"
+  },
+  {
+   "id": 235308,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "FITN 335.1"
+  },
+  {
+   "id": 235309,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "FITN 335.1"
+  },
+  {
+   "id": 235310,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "FITN 335.2"
+  },
+  {
+   "id": 235311,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "FITN 335.2"
+  },
+  {
+   "id": 235312,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "FITN 335.3"
+  },
+  {
+   "id": 235313,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "FITN 335.3"
+  },
+  {
+   "id": 235314,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "FITN 335.4"
+  },
+  {
+   "id": 235315,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "FITN 335.4"
+  },
+  {
+   "id": 235316,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "FITN 336.1"
+  },
+  {
+   "id": 235317,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "FITN 336.1"
+  },
+  {
+   "id": 235318,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "FITN 336.2"
+  },
+  {
+   "id": 235319,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "FITN 336.2"
+  },
+  {
+   "id": 235320,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "FITN 336.3"
+  },
+  {
+   "id": 235321,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "FITN 336.3"
+  },
+  {
+   "id": 235322,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "FITN 336.4"
+  },
+  {
+   "id": 235323,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "FITN 336.4"
+  },
+  {
+   "id": 235324,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "INDV 121.1"
+  },
+  {
+   "id": 235325,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "INDV 121.1"
+  },
+  {
+   "id": 235326,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "INDV 121.2"
+  },
+  {
+   "id": 235327,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "INDV 121.2"
+  },
+  {
+   "id": 235328,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "INDV 121.3"
+  },
+  {
+   "id": 235329,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "INDV 121.3"
+  },
+  {
+   "id": 235330,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "INDV 121.4"
+  },
+  {
+   "id": 235331,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "INDV 121.4"
+  },
+  {
+   "id": 235332,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "INDV 251.1"
+  },
+  {
+   "id": 235333,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "INDV 251.1"
+  },
+  {
+   "id": 235334,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "INDV 251.2"
+  },
+  {
+   "id": 235335,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "INDV 251.2"
+  },
+  {
+   "id": 235336,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "INDV 251.3"
+  },
+  {
+   "id": 235337,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "INDV 251.3"
+  },
+  {
+   "id": 235338,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "LIT 101"
+  },
+  {
+   "id": 235339,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "LIT 101"
+  },
+  {
+   "id": 235340,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "LIT 105"
+  },
+  {
+   "id": 235341,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "LIT 105"
+  },
+  {
+   "id": 235342,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "LIT 113"
+  },
+  {
+   "id": 235343,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "LIT 113"
+  },
+  {
+   "id": 235344,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "LIT 115"
+  },
+  {
+   "id": 235345,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "LIT 115"
+  },
+  {
+   "id": 235346,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "LIT 150"
+  },
+  {
+   "id": 235347,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "LIT 150"
+  },
+  {
+   "id": 235348,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "LIT 151"
+  },
+  {
+   "id": 235349,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "LIT 151"
+  },
+  {
+   "id": 235350,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "LIT 154"
+  },
+  {
+   "id": 235351,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "LIT 154"
+  },
+  {
+   "id": 235352,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "LIT 155"
+  },
+  {
+   "id": 235353,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "LIT 155"
+  },
+  {
+   "id": 235354,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "LIT 156"
+  },
+  {
+   "id": 235355,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "LIT 156"
+  },
+  {
+   "id": 235356,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "LIT 201"
+  },
+  {
+   "id": 235357,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "LIT 201"
+  },
+  {
+   "id": 235358,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "LIT 202"
+  },
+  {
+   "id": 235359,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "LIT 202"
+  },
+  {
+   "id": 235360,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "LIT 220"
+  },
+  {
+   "id": 235361,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "LIT 220"
+  },
+  {
+   "id": 235362,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "LIT 221"
+  },
+  {
+   "id": 235363,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "LIT 221"
+  },
+  {
+   "id": 235364,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "LIT 231"
+  },
+  {
+   "id": 235365,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "LIT 231"
+  },
+  {
+   "id": 235366,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "LIT 232"
+  },
+  {
+   "id": 235367,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "LIT 232"
+  },
+  {
+   "id": 235368,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "LIT 266"
+  },
+  {
+   "id": 235369,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "LIT 266"
+  },
+  {
+   "id": 235370,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "LIT 430"
+  },
+  {
+   "id": 235371,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "LIT 430"
+  },
+  {
+   "id": 235372,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "MATH 145"
+  },
+  {
+   "id": 235373,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "MATH 145"
+  },
+  {
+   "id": 235374,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "MUS 100"
+  },
+  {
+   "id": 235375,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "MUS 100"
+  },
+  {
+   "id": 235376,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "MUS 111"
+  },
+  {
+   "id": 235377,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "MUS 111"
+  },
+  {
+   "id": 235378,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "MUS 112"
+  },
+  {
+   "id": 235379,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "MUS 112"
+  },
+  {
+   "id": 235380,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "MUS 113"
+  },
+  {
+   "id": 235381,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "MUS 113"
+  },
+  {
+   "id": 235382,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "MUS 114"
+  },
+  {
+   "id": 235383,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "MUS 114"
+  },
+  {
+   "id": 235384,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "MUS 120"
+  },
+  {
+   "id": 235385,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "MUS 120"
+  },
+  {
+   "id": 235386,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "MUS 124"
+  },
+  {
+   "id": 235387,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "MUS 124"
+  },
+  {
+   "id": 235388,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "MUS 131"
+  },
+  {
+   "id": 235389,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "MUS 131"
+  },
+  {
+   "id": 235390,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "MUS 132"
+  },
+  {
+   "id": 235391,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "MUS 132"
+  },
+  {
+   "id": 235392,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "MUS 133"
+  },
+  {
+   "id": 235393,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "MUS 133"
+  },
+  {
+   "id": 235394,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "MUS 134"
+  },
+  {
+   "id": 235395,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "MUS 134"
+  },
+  {
+   "id": 235396,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "MUS 210"
+  },
+  {
+   "id": 235397,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "MUS 210"
+  },
+  {
+   "id": 235398,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "MUS 222"
+  },
+  {
+   "id": 235399,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "MUS 222"
+  },
+  {
+   "id": 235400,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "MUS 231"
+  },
+  {
+   "id": 235401,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "MUS 231"
+  },
+  {
+   "id": 235402,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "MUS 233"
+  },
+  {
+   "id": 235403,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "MUS 233"
+  },
+  {
+   "id": 235404,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "MUS 234"
+  },
+  {
+   "id": 235405,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "MUS 234"
+  },
+  {
+   "id": 235406,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "MUS 275"
+  },
+  {
+   "id": 235407,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "MUS 275"
+  },
+  {
+   "id": 235408,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "MUS 280"
+  },
+  {
+   "id": 235409,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "MUS 280"
+  },
+  {
+   "id": 235410,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "MUS 286"
+  },
+  {
+   "id": 235411,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "MUS 286"
+  },
+  {
+   "id": 235412,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "MUS 289"
+  },
+  {
+   "id": 235413,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "MUS 289"
+  },
+  {
+   "id": 235414,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "MUS 290"
+  },
+  {
+   "id": 235415,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "MUS 290"
+  },
+  {
+   "id": 235416,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "MUS 291"
+  },
+  {
+   "id": 235417,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "MUS 291"
+  },
+  {
+   "id": 235418,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "MUS 292"
+  },
+  {
+   "id": 235419,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "MUS 292"
+  },
+  {
+   "id": 235420,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "MUS 293"
+  },
+  {
+   "id": 235421,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "MUS 293"
+  },
+  {
+   "id": 235422,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "MUS 296"
+  },
+  {
+   "id": 235423,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "MUS 296"
+  },
+  {
+   "id": 235424,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "MUS 298"
+  },
+  {
+   "id": 235425,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "MUS 298"
+  },
+  {
+   "id": 235426,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "MUS 302"
+  },
+  {
+   "id": 235427,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "MUS 302"
+  },
+  {
+   "id": 235428,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "MUS 303"
+  },
+  {
+   "id": 235429,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "MUS 303"
+  },
+  {
+   "id": 235430,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "MUS 314"
+  },
+  {
+   "id": 235431,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "MUS 314"
+  },
+  {
+   "id": 235432,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "MUS 315"
+  },
+  {
+   "id": 235433,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "MUS 315"
+  },
+  {
+   "id": 235434,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "MUS 316"
+  },
+  {
+   "id": 235435,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "MUS 316"
+  },
+  {
+   "id": 235436,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "MUS 317"
+  },
+  {
+   "id": 235437,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "MUS 317"
+  },
+  {
+   "id": 235438,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "MUS 372"
+  },
+  {
+   "id": 235439,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "MUS 372"
+  },
+  {
+   "id": 235440,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "MUS 373"
+  },
+  {
+   "id": 235441,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "MUS 373"
+  },
+  {
+   "id": 235442,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "MUS 374"
+  },
+  {
+   "id": 235443,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "MUS 374"
+  },
+  {
+   "id": 235444,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "MUS 398"
+  },
+  {
+   "id": 235445,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "MUS 398"
+  },
+  {
+   "id": 235446,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "MUS 402"
+  },
+  {
+   "id": 235447,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "MUS 402"
+  },
+  {
+   "id": 235448,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "MUS 403"
+  },
+  {
+   "id": 235449,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "MUS 403"
+  },
+  {
+   "id": 235450,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "MUS 404"
+  },
+  {
+   "id": 235451,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "MUS 404"
+  },
+  {
+   "id": 235452,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "MUS 423"
+  },
+  {
+   "id": 235453,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "MUS 423"
+  },
+  {
+   "id": 235454,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "MUS 424"
+  },
+  {
+   "id": 235455,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "MUS 424"
+  },
+  {
+   "id": 235456,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "MUS 425"
+  },
+  {
+   "id": 235457,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "MUS 425"
+  },
+  {
+   "id": 235458,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "MUS 429"
+  },
+  {
+   "id": 235459,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "MUS 429"
+  },
+  {
+   "id": 235460,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "MUS 430"
+  },
+  {
+   "id": 235461,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "MUS 430"
+  },
+  {
+   "id": 235462,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "MUS 452"
+  },
+  {
+   "id": 235463,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "MUS 452"
+  },
+  {
+   "id": 235464,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "MUS 454"
+  },
+  {
+   "id": 235465,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "MUS 454"
+  },
+  {
+   "id": 235466,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "MUS 470"
+  },
+  {
+   "id": 235467,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "MUS 470"
+  },
+  {
+   "id": 235468,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "MUS 502"
+  },
+  {
+   "id": 235469,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "MUS 502"
+  },
+  {
+   "id": 235470,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "MUS 503"
+  },
+  {
+   "id": 235471,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "MUS 503"
+  },
+  {
+   "id": 235472,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "MUS 504"
+  },
+  {
+   "id": 235473,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "MUS 504"
+  },
+  {
+   "id": 235474,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "PE 102"
+  },
+  {
+   "id": 235475,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "PE 102"
+  },
+  {
+   "id": 235476,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "PE 103"
+  },
+  {
+   "id": 235477,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "PE 103"
+  },
+  {
+   "id": 235478,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "PE 104"
+  },
+  {
+   "id": 235479,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "PE 104"
+  },
+  {
+   "id": 235480,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "PE 106"
+  },
+  {
+   "id": 235481,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "PE 106"
+  },
+  {
+   "id": 235482,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "RE 100"
+  },
+  {
+   "id": 235483,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "RE 100"
+  },
+  {
+   "id": 235484,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "RE 110"
+  },
+  {
+   "id": 235485,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "RE 110"
+  },
+  {
+   "id": 235486,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "RE 121"
+  },
+  {
+   "id": 235487,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "RE 121"
+  },
+  {
+   "id": 235488,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "TEAM 171.1"
+  },
+  {
+   "id": 235489,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "TEAM 171.1"
+  },
+  {
+   "id": 235490,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "TEAM 171.2"
+  },
+  {
+   "id": 235491,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "TEAM 171.2"
+  },
+  {
+   "id": 235492,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "TEAM 171.3"
+  },
+  {
+   "id": 235493,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "TEAM 171.3"
+  },
+  {
+   "id": 235494,
+   "kind": "objective",
+   "college": "College of San Mateo",
+   "course_code": "TEAM 171.4"
+  },
+  {
+   "id": 235495,
+   "kind": "slo",
+   "college": "College of San Mateo",
+   "course_code": "TEAM 171.4"
+  }
+ ],
+ "rollback": "delete from public.course_outcomes where id in (235028, 235029, 235030, 235031, 235032, 235033, 235034, 235035, 235036, 235037, 235038, 235039, 235040, 235041, 235042, 235043, 235044, 235045, 235046, 235047, 235048, 235049, 235050, 235051, 235052, 235053, 235054, 235055, 235056, 235057, 235058, 235059, 235060, 235061, 235062, 235063, 235064, 235065, 235066, 235067, 235068, 235069, 235070, 235071, 235072, 235073, 235074, 235075, 235076, 235077, 235078, 235079, 235080, 235081, 235082, 235083, 235084, 235085, 235086, 235087, 235088, 235089, 235090, 235091, 235092, 235093, 235094, 235095, 235096, 235097, 235098, 235099, 235100, 235101, 235102, 235103, 235104, 235105, 235106, 235107, 235108, 235109, 235110, 235111, 235112, 235113, 235114, 235115, 235116, 235117, 235118, 235119, 235120, 235121, 235122, 235123, 235124, 235125, 235126, 235127, 235128, 235129, 235130, 235131, 235132, 235133, 235134, 235135, 235136, 235137, 235138, 235139, 235140, 235141, 235142, 235143, 235144, 235145, 235146, 235147, 235148, 235149, 235150, 235151, 235152, 235153, 235154, 235155, 235156, 235157, 235158, 235159, 235160, 235161, 235162, 235163, 235164, 235165, 235166, 235167, 235168, 235169, 235170, 235171, 235172, 235173, 235174, 235175, 235176, 235177, 235178, 235179, 235180, 235181, 235182, 235183, 235184, 235185, 235186, 235187, 235188, 235189, 235190, 235191, 235192, 235193, 235194, 235195, 235196, 235197, 235198, 235199, 235200, 235201, 235202, 235203, 235204, 235205, 235206, 235207, 235208, 235209, 235210, 235211, 235212, 235213, 235214, 235215, 235216, 235217, 235218, 235219, 235220, 235221, 235222, 235223, 235224, 235225, 235226, 235227, 235228, 235229, 235230, 235231, 235232, 235233, 235234, 235235, 235236, 235237, 235238, 235239, 235240, 235241, 235242, 235243, 235244, 235245, 235246, 235247, 235248, 235249, 235250, 235251, 235252, 235253, 235254, 235255, 235256, 235257, 235258, 235259, 235260, 235261, 235262, 235263, 235264, 235265, 235266, 235267, 235268, 235269, 235270, 235271, 235272, 235273, 235274, 235275, 235276, 235277, 235278, 235279, 235280, 235281, 235282, 235283, 235284, 235285, 235286, 235287, 235288, 235289, 235290, 235291, 235292, 235293, 235294, 235295, 235296, 235297, 235298, 235299, 235300, 235301, 235302, 235303, 235304, 235305, 235306, 235307, 235308, 235309, 235310, 235311, 235312, 235313, 235314, 235315, 235316, 235317, 235318, 235319, 235320, 235321, 235322, 235323, 235324, 235325, 235326, 235327, 235328, 235329, 235330, 235331, 235332, 235333, 235334, 235335, 235336, 235337, 235338, 235339, 235340, 235341, 235342, 235343, 235344, 235345, 235346, 235347, 235348, 235349, 235350, 235351, 235352, 235353, 235354, 235355, 235356, 235357, 235358, 235359, 235360, 235361, 235362, 235363, 235364, 235365, 235366, 235367, 235368, 235369, 235370, 235371, 235372, 235373, 235374, 235375, 235376, 235377, 235378, 235379, 235380, 235381, 235382, 235383, 235384, 235385, 235386, 235387, 235388, 235389, 235390, 235391, 235392, 235393, 235394, 235395, 235396, 235397, 235398, 235399, 235400, 235401, 235402, 235403, 235404, 235405, 235406, 235407, 235408, 235409, 235410, 235411, 235412, 235413, 235414, 235415, 235416, 235417, 235418, 235419, 235420, 235421, 235422, 235423, 235424, 235425, 235426, 235427, 235428, 235429, 235430, 235431, 235432, 235433, 235434, 235435, 235436, 235437, 235438, 235439, 235440, 235441, 235442, 235443, 235444, 235445, 235446, 235447, 235448, 235449, 235450, 235451, 235452, 235453, 235454, 235455, 235456, 235457, 235458, 235459, 235460, 235461, 235462, 235463, 235464, 235465, 235466, 235467, 235468, 235469, 235470, 235471, 235472, 235473, 235474, 235475, 235476, 235477, 235478, 235479, 235480, 235481, 235482, 235483, 235484, 235485, 235486, 235487, 235488, 235489, 235490, 235491, 235492, 235493, 235494, 235495);",
+ "rollback_by_key_if_error": null,
+ "rollback_note": "rollback deletes the ids the responses named. rollback_by_key_if_error is filed only when error is set: a batch may have committed without its response. It takes every row of the sent kinds and (college, read_run) pairs, including any an earlier load of the same read inserted.",
+ "live_check": {
+  "by": "Sky 881, one SELECT after the load",
+  "at": "2027-01-01T10:01:40.1295+00:00",
+  "expected": {
+   "by_kind": {
+    "objective": {
+     "rows": 234,
+     "courses": 234,
+     "lines": 1125
+    },
+    "slo": {
+     "rows": 234,
+     "courses": 234,
+     "lines": 712
+    }
+   },
+   "md5": {
+    "objective": "e2244a8af00c33795d57afdde55705b2",
+    "slo": "5b91b0fe29fa7d77ae2a86789d0b4376"
+   }
+  },
+  "result": {
+   "by_kind": {
+    "objective": {
+     "rows": 234,
+     "courses": 234,
+     "lines": 1125
+    },
+    "slo": {
+     "rows": 234,
+     "courses": 234,
+     "lines": 712
+    }
+   },
+   "md5": {
+    "objective": "e2244a8af00c33795d57afdde55705b2",
+    "slo": "5b91b0fe29fa7d77ae2a86789d0b4376"
+   }
+  },
+  "ids": [
+   235028,
+   235495
+  ],
+  "table_rows": 183549,
+  "courses_with_two_lists_of_one_kind": [],
+  "active": {
+   "College of San Mateo": {
+    "courses": 632,
+    "no_objectives": 67,
+    "no_own_objectives": 90,
+    "no_slos": 85,
+    "neither": 62,
+    "neither_own": 85
+   }
+  },
+  "active_counted_with": "COURSE_KEY_SQL and FOLD_SQL of kb/course_key.py"
+ }
+}

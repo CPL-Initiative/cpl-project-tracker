@@ -1,0 +1,564 @@
+{
+ "_what": "55 of College of San Mateo's outlines, from the link list index_53119529792.json, named for one more read with the corrected reader (S881). A page's end inside a list, a list typed inside an item, letters in place of numbers, or a heading with its number on its line had left each one with a wrong line, a list cut short, or no list.",
+ "run": "53119529792",
+ "at": "2027-01-01T09:35:50Z",
+ "url": "https://www.collegeofsanmateo.edu/articulation/outlines.asp",
+ "host": "san_mateo",
+ "kind": "link_list",
+ "part_of": "kb/course_outline_index/index_53119529792.json",
+ "decimal_codes": true,
+ "why": {
+  "BIOL 210": "page break or typed list: objective",
+  "BIOL 220": "page break or typed list: objective",
+  "BIOL 240": "page break or typed list: objective",
+  "BIOL 260": "page break or typed list: objective",
+  "BUS 230": "page break or typed list: objective",
+  "BUS 401": "text after the last item",
+  "CHEM 231": "list goes on past a page break",
+  "COMM 115": "page break or typed list: objective",
+  "DANC 390": "no list filed",
+  "DRAF 113": "no list filed",
+  "ETHN 101": "page break or typed list: objective",
+  "ETHN 103": "page break or typed list: slo",
+  "ETHN 104": "page break or typed list: objective",
+  "ETHN 105": "page break or typed list: objective",
+  "ETHN 107": "page break or typed list: objective",
+  "ETHN 108": "page break or typed list: objective",
+  "ETHN 109": "page break or typed list: objective",
+  "ETHN 265": "page break or typed list: objective",
+  "ETHN 288": "page break or typed list: objective",
+  "ETHN 300": "page break or typed list: objective",
+  "ETHN 585": "page break or typed list: objective",
+  "FITN 225": "SLOs and no objectives",
+  "GEOL 100": "no list filed",
+  "HIST 101": "text after the last item",
+  "HIST 261": "page break or typed list: objective",
+  "HIST 262": "page break or typed list: objective",
+  "HSCI 100": "page break or typed list: objective",
+  "INDV 251.4": "no list filed",
+  "LCTR 105": "text after the last item",
+  "MATH 222": "page break or typed list: objective",
+  "MUS 131": "page break or typed list: slo",
+  "MUS 202": "no list filed",
+  "MUS 232": "no list filed",
+  "MUS 250": "no list filed",
+  "MUS 302": "text after the last item",
+  "NURS 211": "text after the last item",
+  "NURS 221": "text after the last item",
+  "NURS 222": "SLOs and no objectives",
+  "NURS 231": "SLOs and no objectives",
+  "NURS 232": "SLOs and no objectives",
+  "NURS 241": "SLOs and no objectives",
+  "NURS 242": "SLOs and no objectives",
+  "PALN 111": "no list filed",
+  "PHYS 210": "text after the last item",
+  "PHYS 220": "text after the last item",
+  "PHYS 250": "list goes on past a page break",
+  "PHYS 260": "text after the last item",
+  "PHYS 270": "list goes on past a page break",
+  "PSYC 110": "page break or typed list: objective",
+  "PSYC 121": "page break or typed list: objective",
+  "PSYC 200": "page break or typed list: objective",
+  "PSYC 220": "page break or typed list: objective",
+  "PSYC 320": "page break or typed list: objective",
+  "PSYC 330": "page break or typed list: objective",
+  "VARS 400": "text after the last item"
+ },
+ "courses": [
+  {
+   "code": "BIOL 210",
+   "title": null,
+   "course_id": null,
+   "report": "https://collegeofsanmateo.edu/articulation/courseoutlines/biol/BIOL210.pdf",
+   "named_by": [
+    "college_of_san_mateo"
+   ]
+  },
+  {
+   "code": "BIOL 220",
+   "title": null,
+   "course_id": null,
+   "report": "https://collegeofsanmateo.edu/articulation/courseoutlines/biol/BIOL220COR4-25-24.pdf",
+   "named_by": [
+    "college_of_san_mateo"
+   ]
+  },
+  {
+   "code": "BIOL 240",
+   "title": null,
+   "course_id": null,
+   "report": "https://collegeofsanmateo.edu/articulation/courseoutlines/biol/BIOL240COR12-7-23.pdf",
+   "named_by": [
+    "college_of_san_mateo"
+   ]
+  },
+  {
+   "code": "BIOL 260",
+   "title": null,
+   "course_id": null,
+   "report": "https://collegeofsanmateo.edu/articulation/courseoutlines/biol/BIOL260COR12-7-23.pdf",
+   "named_by": [
+    "college_of_san_mateo"
+   ]
+  },
+  {
+   "code": "BUS 230",
+   "title": null,
+   "course_id": null,
+   "report": "https://collegeofsanmateo.edu/articulation/courseoutlines/bus/BUS.230COR11-16-23.pdf",
+   "named_by": [
+    "college_of_san_mateo"
+   ]
+  },
+  {
+   "code": "BUS 401",
+   "title": null,
+   "course_id": null,
+   "report": "https://collegeofsanmateo.edu/articulation/courseoutlines/bus/BUS401.pdf",
+   "named_by": [
+    "college_of_san_mateo"
+   ]
+  },
+  {
+   "code": "CHEM 231",
+   "title": null,
+   "course_id": null,
+   "report": "https://collegeofsanmateo.edu/articulation/courseoutlines/chem/CHEM231.pdf",
+   "named_by": [
+    "college_of_san_mateo"
+   ]
+  },
+  {
+   "code": "COMM 115",
+   "title": null,
+   "course_id": null,
+   "report": "https://collegeofsanmateo.edu/articulation/courseoutlines/comm/COMM115COR4-11-24.pdf",
+   "named_by": [
+    "college_of_san_mateo"
+   ]
+  },
+  {
+   "code": "DANC 390",
+   "title": null,
+   "course_id": null,
+   "report": "https://collegeofsanmateo.edu/articulation/courseoutlines/danc/DANC390.pdf",
+   "named_by": [
+    "college_of_san_mateo"
+   ]
+  },
+  {
+   "code": "DRAF 113",
+   "title": null,
+   "course_id": null,
+   "report": "https://collegeofsanmateo.edu/articulation/courseoutlines/draf/DRAF%20113%20COR%202-28-2013.pdf",
+   "named_by": [
+    "college_of_san_mateo"
+   ]
+  },
+  {
+   "code": "ETHN 101",
+   "title": null,
+   "course_id": null,
+   "report": "https://collegeofsanmateo.edu/articulation/courseoutlines/ethn/ETHN101.pdf",
+   "named_by": [
+    "college_of_san_mateo"
+   ]
+  },
+  {
+   "code": "ETHN 103",
+   "title": null,
+   "course_id": null,
+   "report": "https://collegeofsanmateo.edu/articulation/courseoutlines/ethn/ETHN103COR12-7-23.pdf",
+   "named_by": [
+    "college_of_san_mateo"
+   ]
+  },
+  {
+   "code": "ETHN 104",
+   "title": null,
+   "course_id": null,
+   "report": "https://collegeofsanmateo.edu/articulation/courseoutlines/ethn/ETHN104.pdf",
+   "named_by": [
+    "college_of_san_mateo"
+   ]
+  },
+  {
+   "code": "ETHN 105",
+   "title": null,
+   "course_id": null,
+   "report": "https://collegeofsanmateo.edu/articulation/courseoutlines/ethn/ETHN105.pdf",
+   "named_by": [
+    "college_of_san_mateo"
+   ]
+  },
+  {
+   "code": "ETHN 107",
+   "title": null,
+   "course_id": null,
+   "report": "https://collegeofsanmateo.edu/articulation/courseoutlines/ethn/ETHN107.pdf",
+   "named_by": [
+    "college_of_san_mateo"
+   ]
+  },
+  {
+   "code": "ETHN 108",
+   "title": null,
+   "course_id": null,
+   "report": "https://collegeofsanmateo.edu/articulation/courseoutlines/ethn/ETHN108.pdf",
+   "named_by": [
+    "college_of_san_mateo"
+   ]
+  },
+  {
+   "code": "ETHN 109",
+   "title": null,
+   "course_id": null,
+   "report": "https://collegeofsanmateo.edu/articulation/courseoutlines/ethn/ETHN109.pdf",
+   "named_by": [
+    "college_of_san_mateo"
+   ]
+  },
+  {
+   "code": "ETHN 265",
+   "title": null,
+   "course_id": null,
+   "report": "https://collegeofsanmateo.edu/articulation/courseoutlines/ethn/ETHN265.pdf",
+   "named_by": [
+    "college_of_san_mateo"
+   ]
+  },
+  {
+   "code": "ETHN 288",
+   "title": null,
+   "course_id": null,
+   "report": "https://collegeofsanmateo.edu/articulation/courseoutlines/ethn/ETHN288.pdf",
+   "named_by": [
+    "college_of_san_mateo"
+   ]
+  },
+  {
+   "code": "ETHN 300",
+   "title": null,
+   "course_id": null,
+   "report": "https://collegeofsanmateo.edu/articulation/courseoutlines/ethn/ETHN300COR10-26-23.pdf",
+   "named_by": [
+    "college_of_san_mateo"
+   ]
+  },
+  {
+   "code": "ETHN 585",
+   "title": null,
+   "course_id": null,
+   "report": "https://collegeofsanmateo.edu/articulation/courseoutlines/ethn/ETHN585.pdf",
+   "named_by": [
+    "college_of_san_mateo"
+   ]
+  },
+  {
+   "code": "FITN 225",
+   "title": null,
+   "course_id": null,
+   "report": "https://collegeofsanmateo.edu/articulation/courseoutlines/fitn/FITN225.pdf",
+   "named_by": [
+    "college_of_san_mateo"
+   ]
+  },
+  {
+   "code": "GEOL 100",
+   "title": null,
+   "course_id": null,
+   "report": "https://collegeofsanmateo.edu/articulation/courseoutlines/geol/GEOL%20100%20COR%204-11-2013.pdf",
+   "named_by": [
+    "college_of_san_mateo"
+   ]
+  },
+  {
+   "code": "HIST 101",
+   "title": null,
+   "course_id": null,
+   "report": "https://collegeofsanmateo.edu/articulation/courseoutlines/hist/HIST101.pdf",
+   "named_by": [
+    "college_of_san_mateo"
+   ]
+  },
+  {
+   "code": "HIST 261",
+   "title": null,
+   "course_id": null,
+   "report": "https://collegeofsanmateo.edu/articulation/courseoutlines/hist/HIST261.pdf",
+   "named_by": [
+    "college_of_san_mateo"
+   ]
+  },
+  {
+   "code": "HIST 262",
+   "title": null,
+   "course_id": null,
+   "report": "https://collegeofsanmateo.edu/articulation/courseoutlines/hist/HIST262.pdf",
+   "named_by": [
+    "college_of_san_mateo"
+   ]
+  },
+  {
+   "code": "HSCI 100",
+   "title": null,
+   "course_id": null,
+   "report": "https://collegeofsanmateo.edu/articulation/courseoutlines/hsci/HSCI100.pdf",
+   "named_by": [
+    "college_of_san_mateo"
+   ]
+  },
+  {
+   "code": "INDV 251.4",
+   "title": null,
+   "course_id": null,
+   "report": "https://collegeofsanmateo.edu/articulation/courseoutlines/indv/INDV254.pdf",
+   "named_by": [
+    "college_of_san_mateo"
+   ]
+  },
+  {
+   "code": "LCTR 105",
+   "title": null,
+   "course_id": null,
+   "report": "https://collegeofsanmateo.edu/articulation/courseoutlines/lctr/LCTR105.pdf",
+   "named_by": [
+    "college_of_san_mateo"
+   ]
+  },
+  {
+   "code": "MATH 222",
+   "title": null,
+   "course_id": null,
+   "report": "https://collegeofsanmateo.edu/articulation/courseoutlines/math/MATH222COR1-25-24.pdf",
+   "named_by": [
+    "college_of_san_mateo"
+   ]
+  },
+  {
+   "code": "MUS 131",
+   "title": null,
+   "course_id": null,
+   "report": "https://collegeofsanmateo.edu/articulation/courseoutlines/mus/MUS131.pdf",
+   "named_by": [
+    "college_of_san_mateo"
+   ]
+  },
+  {
+   "code": "MUS 202",
+   "title": null,
+   "course_id": null,
+   "report": "https://collegeofsanmateo.edu/articulation/courseoutlines/mus/MUS202.pdf",
+   "named_by": [
+    "college_of_san_mateo"
+   ]
+  },
+  {
+   "code": "MUS 232",
+   "title": null,
+   "course_id": null,
+   "report": "https://collegeofsanmateo.edu/articulation/courseoutlines/mus/MUS232.pdf",
+   "named_by": [
+    "college_of_san_mateo"
+   ]
+  },
+  {
+   "code": "MUS 250",
+   "title": null,
+   "course_id": null,
+   "report": "https://collegeofsanmateo.edu/articulation/courseoutlines/mus/MUS250.pdf",
+   "named_by": [
+    "college_of_san_mateo"
+   ]
+  },
+  {
+   "code": "MUS 302",
+   "title": null,
+   "course_id": null,
+   "report": "https://collegeofsanmateo.edu/articulation/courseoutlines/mus/MUS.302COR11-16-23.pdf",
+   "named_by": [
+    "college_of_san_mateo"
+   ]
+  },
+  {
+   "code": "NURS 211",
+   "title": null,
+   "course_id": null,
+   "report": "https://collegeofsanmateo.edu/articulation/courseoutlines/nurs/NURS211.pdf",
+   "named_by": [
+    "college_of_san_mateo"
+   ]
+  },
+  {
+   "code": "NURS 221",
+   "title": null,
+   "course_id": null,
+   "report": "https://collegeofsanmateo.edu/articulation/courseoutlines/nurs/NURS221.pdf",
+   "named_by": [
+    "college_of_san_mateo"
+   ]
+  },
+  {
+   "code": "NURS 222",
+   "title": null,
+   "course_id": null,
+   "report": "https://collegeofsanmateo.edu/articulation/courseoutlines/nurs/NURS222.pdf",
+   "named_by": [
+    "college_of_san_mateo"
+   ]
+  },
+  {
+   "code": "NURS 231",
+   "title": null,
+   "course_id": null,
+   "report": "https://collegeofsanmateo.edu/articulation/courseoutlines/nurs/NURS231.pdf",
+   "named_by": [
+    "college_of_san_mateo"
+   ]
+  },
+  {
+   "code": "NURS 232",
+   "title": null,
+   "course_id": null,
+   "report": "https://collegeofsanmateo.edu/articulation/courseoutlines/nurs/NURS232.pdf",
+   "named_by": [
+    "college_of_san_mateo"
+   ]
+  },
+  {
+   "code": "NURS 241",
+   "title": null,
+   "course_id": null,
+   "report": "https://collegeofsanmateo.edu/articulation/courseoutlines/nurs/NURS241.pdf",
+   "named_by": [
+    "college_of_san_mateo"
+   ]
+  },
+  {
+   "code": "NURS 242",
+   "title": null,
+   "course_id": null,
+   "report": "https://collegeofsanmateo.edu/articulation/courseoutlines/nurs/NURS242.pdf",
+   "named_by": [
+    "college_of_san_mateo"
+   ]
+  },
+  {
+   "code": "PALN 111",
+   "title": null,
+   "course_id": null,
+   "report": "https://collegeofsanmateo.edu/articulation/courseoutlines/paln/PALN%20111%20COR%204-11-2013.pdf",
+   "named_by": [
+    "college_of_san_mateo"
+   ]
+  },
+  {
+   "code": "PHYS 210",
+   "title": null,
+   "course_id": null,
+   "report": "https://collegeofsanmateo.edu/articulation/courseoutlines/phys/PHYS210COR4-11-24.pdf",
+   "named_by": [
+    "college_of_san_mateo"
+   ]
+  },
+  {
+   "code": "PHYS 220",
+   "title": null,
+   "course_id": null,
+   "report": "https://collegeofsanmateo.edu/articulation/courseoutlines/phys/PHYS220.pdf",
+   "named_by": [
+    "college_of_san_mateo"
+   ]
+  },
+  {
+   "code": "PHYS 250",
+   "title": null,
+   "course_id": null,
+   "report": "https://collegeofsanmateo.edu/articulation/courseoutlines/phys/PHYS250COR4-11-24.pdf",
+   "named_by": [
+    "college_of_san_mateo"
+   ]
+  },
+  {
+   "code": "PHYS 260",
+   "title": null,
+   "course_id": null,
+   "report": "https://collegeofsanmateo.edu/articulation/courseoutlines/phys/PHYS260.pdf",
+   "named_by": [
+    "college_of_san_mateo"
+   ]
+  },
+  {
+   "code": "PHYS 270",
+   "title": null,
+   "course_id": null,
+   "report": "https://collegeofsanmateo.edu/articulation/courseoutlines/phys/PHYS270.pdf",
+   "named_by": [
+    "college_of_san_mateo"
+   ]
+  },
+  {
+   "code": "PSYC 110",
+   "title": null,
+   "course_id": null,
+   "report": "https://collegeofsanmateo.edu/articulation/courseoutlines/psyc/PSYC110.pdf",
+   "named_by": [
+    "college_of_san_mateo"
+   ]
+  },
+  {
+   "code": "PSYC 121",
+   "title": null,
+   "course_id": null,
+   "report": "https://collegeofsanmateo.edu/articulation/courseoutlines/psyc/PSYC121.pdf",
+   "named_by": [
+    "college_of_san_mateo"
+   ]
+  },
+  {
+   "code": "PSYC 200",
+   "title": null,
+   "course_id": null,
+   "report": "https://collegeofsanmateo.edu/articulation/courseoutlines/psyc/PSYC200.pdf",
+   "named_by": [
+    "college_of_san_mateo"
+   ]
+  },
+  {
+   "code": "PSYC 220",
+   "title": null,
+   "course_id": null,
+   "report": "https://collegeofsanmateo.edu/articulation/courseoutlines/psyc/PSYC220.pdf",
+   "named_by": [
+    "college_of_san_mateo"
+   ]
+  },
+  {
+   "code": "PSYC 320",
+   "title": null,
+   "course_id": null,
+   "report": "https://collegeofsanmateo.edu/articulation/courseoutlines/psyc/PSYC320COR11-16-23.pdf",
+   "named_by": [
+    "college_of_san_mateo"
+   ]
+  },
+  {
+   "code": "PSYC 330",
+   "title": null,
+   "course_id": null,
+   "report": "https://collegeofsanmateo.edu/articulation/courseoutlines/psyc/PSYC330COR11-9-23.pdf",
+   "named_by": [
+    "college_of_san_mateo"
+   ]
+  },
+  {
+   "code": "VARS 400",
+   "title": null,
+   "course_id": null,
+   "report": "https://collegeofsanmateo.edu/articulation/courseoutlines/vars/VARS400.pdf",
+   "named_by": [
+    "college_of_san_mateo"
+   ]
+  }
+ ]
+}
