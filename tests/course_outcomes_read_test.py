@@ -1287,9 +1287,10 @@ MISSION = os.path.join(ROOT, "kb", "course_outcomes", "trial_41993224666")
 SANTA_ANA = os.path.join(ROOT, "kb", "course_outcomes", "trial_41436124244")
 ELUMEN_URL = "https://api-prod.elumenapp.com/catalog/sites/publish/content/24-25,course,weld1?tenant=mission.elumenapp.com"
 OTHER_URL = "https://outlines.example.edu/WELD1"
-# Each mark of an empty field the table held on 2026-12-29, with other capitals of three of them.
+# Each mark of an empty field the table held on 2026-12-29, with other capitals of three of them, and two that came with
+# the reads of 2026-12-31 (College of the Redwoods' MA 152 and PE 300, Cerro Coso's ADMJ C145).
 EMPTY_MARKS = ["N/A", "n/a", "NULL", '"NULL"', "None", "Not applicable", "Not Applicable", "To be determined",
-               "To Be Determined", "No SLO available", "No objective available"]
+               "To Be Determined", "No SLO available", "No objective available", "[none]", "[None]", "SEE APPENDIX I"]
 # Real lines of the same table and its neighbors: skills and topics that open or end with such a word, a button of a
 # drawing or keyboarding course, the tails of sentences cut in two, and labels nothing shows to be empty.
 REAL = ["Print", "Print.", "Print reports", "Save", "Menu", "Back stroke", "back to top", "Back to top-level domains.",
@@ -1297,7 +1298,8 @@ REAL = ["Print", "Print.", "Print reports", "Save", "Menu", "Back stroke", "back
         "Method(s) of Instruction for a studio class",
         "Copyright", "Copyright \u00a9 2026", "NA", "Na", "DELETE", "Description", "none", "None of the listed methods",
         "null", "NULL values in a query", "N/A values in a data set", "Not applicable to a fixed asset.", "outcome.",
-        "outcomes.", "Careers", "Diversity", "Diversity:", "General Education Status", "To be determined by the lab."]
+        "outcomes.", "Careers", "Diversity", "Diversity:", "General Education Status", "To be determined by the lab.",
+        "See appendix I for the list of knots.", "See appendixes before the lab.", "[none of these]"]
 
 
 def lists_after(slos=(), objs=(), url=ELUMEN_URL):
@@ -1386,6 +1388,8 @@ def _():
         assert lists_after(["Rocker", "Toggle", "Rotary"], (), url)[0] == ["Rocker", "Toggle", "Rotary"], url
     # A database course names NULL among its topics; the word is a mark only where the list holds nothing else.
     assert lists_after(["INSERT", "NULL", "UPDATE"])[0] == ["INSERT", "NULL", "UPDATE"]
+    # So does a pointer to an appendix beside outcomes of its own.
+    assert lists_after(["Tie a knot.", "See Appendix I"])[0] == ["Tie a knot.", "See Appendix I"]
 
 
 @check("no line leaves a filed page's lists without a record: what stays, what became SLOs and what the row names add up")
