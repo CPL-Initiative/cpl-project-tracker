@@ -1,0 +1,239 @@
+{
+ "what": "course_outcomes_load: course SLOs as printed, by college and course (Sheet 70 card 3)",
+ "host": "archived_outlines",
+ "load_run": "53159525449",
+ "reads": [
+  "kb/course_outcomes/archived_outlines/read_53151679415_p1of1.json",
+  "kb/course_outcomes/archived_outlines/read_53152642562_p1of1.json"
+ ],
+ "kind": "missing",
+ "held_back": 0,
+ "held_back_never_posted": 0,
+ "held_back_never_posted_rows": [],
+ "left_rows": [],
+ "statewide_gives_way": 0,
+ "statewide_gives_way_rows": [],
+ "family_outlines": {
+  "posted": 0,
+  "held": [],
+  "other_title": []
+ },
+ "renamed_outlines": {
+  "posted": 0,
+  "left_out": [
+   {
+    "college": "El Camino College",
+    "course_code": "ARCH 150B",
+    "kind": "slo",
+    "outline": "ARCH 252",
+    "why": "the outline's code is another course's, by its control number"
+   },
+   {
+    "college": "El Camino College",
+    "course_code": "ARCH 150B",
+    "kind": "objective",
+    "outline": "ARCH 252",
+    "why": "the outline's code is another course's, by its control number"
+   }
+  ]
+ },
+ "reparsed_held": 0,
+ "reparsed_held_rows": [],
+ "older_read_held": 0,
+ "older_read_held_rows": [],
+ "beside_other_read": 0,
+ "beside_other_read_rows": [],
+ "posted": 29,
+ "inserted": 29,
+ "kept": 0,
+ "skipped": 1,
+ "skipped_rows": [
+  {
+   "course_code": "ART 132",
+   "status": 200,
+   "shape": "none",
+   "course_id": null,
+   "why": "the copy prints the title and both lists of ART 131, Typography I"
+  }
+ ],
+ "error": null,
+ "inserted_keys": [
+  {
+   "id": 237156,
+   "kind": "objective",
+   "college": "Foothill College",
+   "course_code": "APPT 190"
+  },
+  {
+   "id": 237157,
+   "kind": "slo",
+   "college": "Foothill College",
+   "course_code": "APPT 190"
+  },
+  {
+   "id": 237158,
+   "kind": "objective",
+   "college": "Foothill College",
+   "course_code": "DANC 002A"
+  },
+  {
+   "id": 237159,
+   "kind": "slo",
+   "college": "Foothill College",
+   "course_code": "DANC 002A"
+  },
+  {
+   "id": 237160,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "ANTH 8"
+  },
+  {
+   "id": 237161,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "ARCH 100"
+  },
+  {
+   "id": 237162,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "ARCH 100"
+  },
+  {
+   "id": 237163,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "ARCH 104"
+  },
+  {
+   "id": 237164,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "ARCH 104"
+  },
+  {
+   "id": 237165,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "ARCH 121"
+  },
+  {
+   "id": 237166,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "ARCH 121"
+  },
+  {
+   "id": 237167,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "ARCH 125"
+  },
+  {
+   "id": 237168,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "ARCH 125"
+  },
+  {
+   "id": 237169,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "ARCH 172"
+  },
+  {
+   "id": 237170,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "ARCH 172"
+  },
+  {
+   "id": 237171,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "ARCH 252"
+  },
+  {
+   "id": 237172,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "ARCH 252"
+  },
+  {
+   "id": 237173,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "ART 102B"
+  },
+  {
+   "id": 237174,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "ART 102B"
+  },
+  {
+   "id": 237175,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "ART 130"
+  },
+  {
+   "id": 237176,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "ART 130"
+  },
+  {
+   "id": 237177,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "ART 131"
+  },
+  {
+   "id": 237178,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "ART 131"
+  },
+  {
+   "id": 237179,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "MUSI 183"
+  },
+  {
+   "id": 237180,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "MUSI 183"
+  },
+  {
+   "id": 237181,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "NESL 52A"
+  },
+  {
+   "id": 237182,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "NESL 52A"
+  },
+  {
+   "id": 237183,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "RECR 207"
+  },
+  {
+   "id": 237184,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "RECR 207"
+  }
+ ],
+ "rollback": "delete from public.course_outcomes where id in (237156, 237157, 237158, 237159, 237160, 237161, 237162, 237163, 237164, 237165, 237166, 237167, 237168, 237169, 237170, 237171, 237172, 237173, 237174, 237175, 237176, 237177, 237178, 237179, 237180, 237181, 237182, 237183, 237184);",
+ "rollback_by_key_if_error": null,
+ "rollback_note": "rollback deletes the ids the responses named. rollback_by_key_if_error is filed only when error is set: a batch may have committed without its response. It takes every row of the sent kinds and (college, read_run) pairs, including any an earlier load of the same read inserted."
+}
