@@ -1,0 +1,304 @@
+{
+ "run": "53108183710",
+ "index": "catalog:long_beach_city",
+ "host": "https://lbcc-public.courseleaf.com/courses/",
+ "system": "courseleaf",
+ "source_kind": "course_outline",
+ "slugs": "long_beach_city",
+ "part": 1,
+ "of": 1,
+ "wanted": 5,
+ "slice": 5,
+ "collects": [
+  "slo",
+  "objective"
+ ],
+ "objectives_printed": true,
+ "parser_fingerprint": "2629a09aeac9be1183829d0cea92009f",
+ "not_read": [],
+ "new_only": {
+  "wanted_all": 1370,
+  "already_read": 1340,
+  "asked": 5,
+  "why": "a complete filed read already holds SLOs for the courses not asked again",
+  "already_loaded": 7,
+  "loaded_why": "its SLOs and its objectives are both loaded already, from another page",
+  "opened_with_nothing": 18,
+  "opened_runs": {
+   "49326428411": 18
+  },
+  "opened_codes": [
+   "ADN 11AL",
+   "ARTH C1100",
+   "AUTO 651",
+   "AUTO 652",
+   "CHIN 2",
+   "CMUSIC 18",
+   "CONST 283",
+   "CONST 284",
+   "CONST 285",
+   "COSA 55",
+   "COSA 60",
+   "COSA 631",
+   "COSA 635",
+   "COSA 660",
+   "ESL 612",
+   "FASH 645",
+   "KINPP 17",
+   "PSYCH 41"
+  ],
+  "opened_why": "its newest read, by this parser and no older than 30 days, opened the page and found no outcome for the college, or no page (HTTP 404); asked again after a parser change or 30 days"
+ },
+ "at": "2027-01-01T07:43:55Z",
+ "complete": true,
+ "summary": {
+  "read": 5,
+  "shapes": {
+   "paragraph": 4,
+   "list": 1
+  },
+  "status_not_200": 0,
+  "outcomes": 7
+ },
+ "rows": [
+  {
+   "code": "ESL 602C",
+   "title": null,
+   "course_id": null,
+   "report": "https://lbcc-public.courseleaf.com/courses/esl-602c/",
+   "named_by": [
+    "long_beach_city"
+   ],
+   "status": 200,
+   "final_url": "https://lbcc-public.courseleaf.com/courses/esl-602c/",
+   "access": "public",
+   "title_printed": "ESL 602C - Reading Skills for ESL Students 3 | LBCC",
+   "chars": 68883,
+   "text_cut": false,
+   "html_chars": 319233,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "paragraph",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Analyze a passage for specific content."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "167602311d2907f9ddcd8a0988a76db0",
+   "objectives": [],
+   "objectives_heading": null,
+   "objectives_lead": null,
+   "objectives_fingerprint": null
+  },
+  {
+   "code": "ESL 602D",
+   "title": null,
+   "course_id": null,
+   "report": "https://lbcc-public.courseleaf.com/courses/esl-602d/",
+   "named_by": [
+    "long_beach_city"
+   ],
+   "status": 200,
+   "final_url": "https://lbcc-public.courseleaf.com/courses/esl-602d/",
+   "access": "public",
+   "title_printed": "ESL 602D - Reading Skills for ESL Students 4 | LBCC",
+   "chars": 80000,
+   "text_cut": true,
+   "html_chars": 333652,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "paragraph",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Analyze a passage for specific content."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "512f8b81dea1d0a132f9a25d4d933b34",
+   "objectives": [
+    "Identify circumstances and situations in their lives that parallel those in the reading passages",
+    "Make inferences about a passage’s setting based on facts and details from the passage",
+    "Support opinions about the characters in a passage based on facts and details",
+    "Predict the outcome of a reading selection based on their inferences about the characters, the setting, and the sequencing of events",
+    "Analyze a passage for specific content",
+    "Transfer factual information from the passage to a chart, graph, agenda, or list",
+    "Define words in context without the use of a dictionary",
+    "Differentiate between the different meanings of one word used two different ways depending on their use in context.",
+    "Read short passages, discuss their content, listen to and comprehend interpretations, and write short answers.",
+    "Verbalize emotional responses to text",
+    "Respond to issues inherent in texts",
+    "Verbally critique a text",
+    "Discuss issues inherent in a text",
+    "Defend an opinion or viewpoint about a text",
+    "Pronunciation of new words on the basis of major phonic, (grapheme-phoneme) correspondences:",
+    "Students will articulate consonants (monographs, digraphs, non-unique graphs, blends)",
+    "Students will articulate vowels (range of phonemes represented, diphthongs, silent positions, r-control)",
+    "Students will articulate semivowels (pre-and post-vocalic valves)",
+    "Recognition of grammatical structure of new words on the basis of form:",
+    "Students will recognize syllable structure and its effect on vowel graphs (long vowels in open syllables and short vowels in closed syllables)",
+    "Recognition of grammatical structure of new words on the basis of sentence position:",
+    "Students will recognize structural clues (inflectional and derivational suffixes)",
+    "Students will identify grammatical context clues inferring of grammatical category from position in phrase or sentence)",
+    "Students will utilize semantic context clues",
+    "Students will utilize comprehension aides",
+    "Students will understand up to 60-75% of Dolch's List of Basic Sight Words.",
+    "Students will understand up to 200 of the most frequent 2000 words of Brown's Corpus."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "Students will be able to:",
+   "objectives_fingerprint": "773ca8a64986bec899ef61c50eac1fa5",
+   "page_words": {
+    "objective": {
+     "lead_in": [
+      "Students will be able to:"
+     ]
+    }
+   }
+  },
+  {
+   "code": "ESL 602E",
+   "title": null,
+   "course_id": null,
+   "report": "https://lbcc-public.courseleaf.com/courses/esl-602e/",
+   "named_by": [
+    "long_beach_city"
+   ],
+   "status": 200,
+   "final_url": "https://lbcc-public.courseleaf.com/courses/esl-602e/",
+   "access": "public",
+   "title_printed": "ESL 602E - Reading Skills for ESL Students 5 | LBCC",
+   "chars": 80000,
+   "text_cut": true,
+   "html_chars": 333828,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "paragraph",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Respond correctly to questions based on short passages."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "64a6d0464a8f0c26ecdc1950ab7d4cb1",
+   "objectives": [
+    "Make comparison of characters in different reading selections.",
+    "Identify the problems confronting the characters in reading selections and offer solutions to those problems.",
+    "Identify circumstances and situations in their lives that parallel those in the reading passages",
+    "Make inferences about a passage’s setting based on facts and details from the passage",
+    "Support opinions about the characters in a passage based on facts and details",
+    "Predict the outcome of a reading selection based on their inferences about the characters, the setting, and the sequencing of events",
+    "Analyze a passage for specific content",
+    "Transfer factual information from the passage to a chart, graph, agenda, or list",
+    "Make decisions based on factual information in passages",
+    "Define words in context without the use of a dictionary",
+    "Differentiate between the different meanings of one word used two different ways depending on their use in context.",
+    "Read passages (400-500 words in length), discuss their content, listen to and comprehend interpretations, and write short answers.",
+    "Verbalize emotional responses to text",
+    "Respond to issues inherent in texts",
+    "Verbally critique a text",
+    "Discuss issues inherent in a text",
+    "Defend an opinion or viewpoint about a text",
+    "Pronunciation of new words on the basis of major phonic, (grapheme-phoneme) correspondences:",
+    "Students will articulate consonants (monographs, digraphs, non-unique graphs, blends)",
+    "Students will articulate vowels (range of phonemes represented, diphthongs, silent positions, r-control)",
+    "Students will articulate semivowels (pre-and post-vocalic valves)",
+    "Recognition of grammatical structure of new words on the basis of form:",
+    "Students will recognize syllable structure and its effect on vowel graphs (long vowels in open syllables and short vowels in closed syllables)",
+    "Recognition of grammatical structure of new words on the basis of sentence position:",
+    "Students will recognize structural clues (inflectional and derivational suffixes)",
+    "Students will identify grammatical context clues inferring of grammatical category from position in phrase or sentence)",
+    "Students will utilize semantic context clues",
+    "Students will utilize comprehension aides",
+    "Students will understand up to 75-85% of Dolch's List of Basic Sight Words.",
+    "Students will understand up to 250 of the most frequent 2000 words of Brown's Corpus."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "Students will be able to:",
+   "objectives_fingerprint": "d2a01f069e34caebec425ff8d445ef7e",
+   "page_words": {
+    "objective": {
+     "lead_in": [
+      "Students will be able to:"
+     ]
+    }
+   }
+  },
+  {
+   "code": "ESL 602F",
+   "title": null,
+   "course_id": null,
+   "report": "https://lbcc-public.courseleaf.com/courses/esl-602f/",
+   "named_by": [
+    "long_beach_city"
+   ],
+   "status": 200,
+   "final_url": "https://lbcc-public.courseleaf.com/courses/esl-602f/",
+   "access": "public",
+   "title_printed": "ESL 602F - Reading Skills for ESL Students 6 | LBCC",
+   "chars": 68930,
+   "text_cut": false,
+   "html_chars": 319255,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "paragraph",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Respond accurately to questions based on events in reading passages."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "90b63395a9af6082791fba85c9e79c6c",
+   "objectives": [],
+   "objectives_heading": null,
+   "objectives_lead": null,
+   "objectives_fingerprint": null
+  },
+  {
+   "code": "GEOL 7",
+   "title": null,
+   "course_id": null,
+   "report": "https://lbcc-public.courseleaf.com/courses/geol-7/",
+   "named_by": [
+    "long_beach_city"
+   ],
+   "status": 200,
+   "final_url": "https://lbcc-public.courseleaf.com/courses/geol-7/",
+   "access": "public",
+   "title_printed": "GEOL 7 - Field Studies: Western Environments | LBCC",
+   "chars": 80000,
+   "text_cut": true,
+   "html_chars": 333921,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Evaluate, verify and use the scientific method for geologic problems, which will result in reasonable and logical conclusions.",
+    "Validate and defend information based on observation and data collection as opposed to unsupported opinions.",
+    "Assess, recognize and compare recent geologic events (5 to 10 million years in age) to ancient geologic events (200 to 280 millions years in age)."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "6b346ac273c1cad3fa658b51f919600b",
+   "objectives": [
+    "1 Use sedimentary rocks and fossils to interpret environments of deposition.",
+    "2.Explain how minerals are used to interpret the geologic history of an area.",
+    "3 Accurately sample rocks for chemical analysis.",
+    "4.Document geologic field observation and prepare a written report.",
+    "5.Assess the environmental effects of oil production in the western United States.",
+    "6.Evaluate the impact of the building of dams, reservoirs, and aqueducts on the western United States.",
+    "7.Prepare for a field experience, reading literature, preparing a field reference library and bringing appropriate equipment.",
+    "8.Read and interpret geologic and topographic maps."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "d742e27ee3e7c3bfd9a7d19c811474b7"
+  }
+ ]
+}

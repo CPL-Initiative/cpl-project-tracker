@@ -1,0 +1,118 @@
+{
+ "_about": "Santa Ana College: 5 courses on Active programs that hold neither SLOs nor objectives, whose public outline no read had opened, each at the address the host's own list gives it (S881).",
+ "url": "https://sac.curriqunet.com/",
+ "report_title": "outline",
+ "host": "sac",
+ "source": [
+  "kb/course_outline_index/index_41399078640.json"
+ ],
+ "index": {
+  "CDEV 299": [
+   {
+    "course_id": 12935,
+    "title": "Work Experience - Child Development",
+    "proposal_type": "Revised Course Proposal",
+    "reports": [
+     "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12935?entityType=Course&reportId=267"
+    ]
+   }
+  ],
+  "DM 115B": [
+   {
+    "course_id": 12357,
+    "title": "Advanced Single-Camera Production and Editing",
+    "proposal_type": "Revised Course Proposal",
+    "reports": [
+     "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12357?entityType=Course&reportId=267"
+    ]
+   }
+  ],
+  "DM 123": [
+   {
+    "course_id": 12359,
+    "title": "Advanced Screenwriting for Digital Media",
+    "proposal_type": "Revised Course Proposal",
+    "reports": [
+     "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12359?entityType=Course&reportId=267"
+    ]
+   }
+  ],
+  "DM 142": [
+   {
+    "course_id": 12443,
+    "title": "Acting for the Camera",
+    "proposal_type": "Revised Course Proposal",
+    "reports": [
+     "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12443?entityType=Course&reportId=267"
+    ]
+   }
+  ],
+  "DM 230C": [
+   {
+    "course_id": 12477,
+    "title": "Advanced News & Sports Production",
+    "proposal_type": "Revised Course Proposal",
+    "reports": [
+     "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12477?entityType=Course&reportId=267"
+    ]
+   }
+  ]
+ },
+ "courses": [
+  {
+   "code": "CDEV 299",
+   "title": "Work Experience - Child Development",
+   "course_id": 12935,
+   "control_number": "CCC000602718",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Santa Ana College",
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12935?entityType=Course&reportId=267",
+   "college_slug": "santa_ana"
+  },
+  {
+   "code": "DM 115B",
+   "title": "Advanced Single-Camera Production and Editing",
+   "course_id": 12357,
+   "control_number": "CCC000613479",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Santa Ana College",
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12357?entityType=Course&reportId=267",
+   "college_slug": "santa_ana"
+  },
+  {
+   "code": "DM 123",
+   "title": "Advanced Screenwriting for Digital Media",
+   "course_id": 12359,
+   "control_number": "CCC000603805",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Santa Ana College",
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12359?entityType=Course&reportId=267",
+   "college_slug": "santa_ana"
+  },
+  {
+   "code": "DM 142",
+   "title": "Acting for the Camera",
+   "course_id": 12443,
+   "control_number": "CCC000612804",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Santa Ana College",
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12443?entityType=Course&reportId=267",
+   "college_slug": "santa_ana"
+  },
+  {
+   "code": "DM 230C",
+   "title": "Advanced News & Sports Production",
+   "course_id": 12477,
+   "control_number": "CCC000572633",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Santa Ana College",
+   "report": "https://sac.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12477?entityType=Course&reportId=267",
+   "college_slug": "santa_ana"
+  }
+ ]
+}

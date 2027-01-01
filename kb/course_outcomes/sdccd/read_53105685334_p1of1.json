@@ -1,0 +1,198 @@
+{
+ "run": "53105685334",
+ "index": "kb/course_outline_index/index_san_diego_mesa_unread_s881.json",
+ "host": "https://sdccd.curriqunet.com/",
+ "system": "curriqunet",
+ "source_kind": "course_outline",
+ "slugs": "san_diego_mesa,san_diego_city",
+ "part": 1,
+ "of": 1,
+ "wanted": 3,
+ "slice": 3,
+ "collects": [
+  "slo",
+  "objective"
+ ],
+ "objectives_printed": true,
+ "parser_fingerprint": "2629a09aeac9be1183829d0cea92009f",
+ "not_read": [],
+ "at": "2027-01-01T07:20:06Z",
+ "complete": true,
+ "summary": {
+  "read": 3,
+  "shapes": {
+   "groups": 3
+  },
+  "status_not_200": 0,
+  "outcomes": 7
+ },
+ "rows": [
+  {
+   "code": "BIOL 215",
+   "title": "Introduction to Zoology",
+   "course_id": 14855,
+   "report": "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/14855?entityType=Course&reportId=4",
+   "named_by": [
+    "san_diego_mesa"
+   ],
+   "status": 200,
+   "final_url": "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/14855?entityType=Course&reportId=4",
+   "access": "public",
+   "title_printed": "All Fields",
+   "chars": 36248,
+   "text_cut": false,
+   "html_chars": 794118,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "groups",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [],
+   "maps_to": null,
+   "groups": [
+    {
+     "group": "Mesa",
+     "heading": "Student Learning Outcomes",
+     "lead": null,
+     "outcomes": [
+      "Critical Thinking: Solve zoologically based problems using the Scientific Method.",
+      "Communication: Analyze, communicate and apply evolutionary adaptations that identify and link all major invertebrate and vertebrate phyla."
+     ],
+     "maps_to": null,
+     "shape": "list",
+     "fingerprint": "34e34487216f3268b10d601ab68252bd"
+    }
+   ],
+   "parsed_from": "html",
+   "fingerprint": null,
+   "objectives": [
+    "Solve zoologically based problems by the application of the Scientific Method.",
+    "Identify selected, unique evolutionary derived adaptive characteristics of each phylum covered in class and communicate the importance of those characteristics in maintaining biodiversity.",
+    "Identify, compare and describe the similarities and differences among each phyla as they relate to embryology, anatomy, physiology, behavior, ecology, and socio-economic issues.",
+    "Identify and apply evolutionary theory and phylogenetic relationships to link all major invertebrate and vertebrate phyla.",
+    "Demonstrate a proficiency in dissection techniques."
+   ],
+   "objectives_heading": "Student Learning Objectives",
+   "objectives_lead": "Upon successful completion of the course the student will be able to:",
+   "objectives_fingerprint": "bbf742ea4b943fb61c19aa3a4389652b"
+  },
+  {
+   "code": "BIOL 250",
+   "title": "Introduction to Botany",
+   "course_id": 14856,
+   "report": "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/14856?entityType=Course&reportId=4",
+   "named_by": [
+    "san_diego_mesa"
+   ],
+   "status": 200,
+   "final_url": "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/14856?entityType=Course&reportId=4",
+   "access": "public",
+   "title_printed": "All Fields",
+   "chars": 21151,
+   "text_cut": false,
+   "html_chars": 764620,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "groups",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [],
+   "maps_to": null,
+   "groups": [
+    {
+     "group": "Mesa",
+     "heading": "Student Learning Outcomes",
+     "lead": null,
+     "outcomes": [
+      "Critical Thinking: Think critically about evolution as a driver of plant form and function.",
+      "Communication: Demonstrate knowledge of plant anatomy and physiology."
+     ],
+     "maps_to": null,
+     "shape": "list",
+     "fingerprint": "4c0a43c32d451a9668ed9cd644bac1d0"
+    }
+   ],
+   "parsed_from": "html",
+   "fingerprint": null,
+   "objectives": [
+    "Identify and describe or diagram plant cells and tissues under a microscope and explain their functional and adaptive significance.",
+    "Explain how substances move into and out of cells and throughout the plant body.",
+    "Explain the functions, morphology, internal anatomy, development, modifications and adaptations of roots, stems, leaves, and reproductive organs.",
+    "Identify the external structures, internal anatomy, modifications and adaptations of roots, stems, leaves.",
+    "Explain basic plant physiology including photosynthesis, respiration, reproductive biology, development, and the effects of hormones.",
+    "Identify the external structures, internal anatomy, modifications and adaptations of reproductive structures.",
+    "Illustrate the adaptive significance and functional anatomy of flowers.",
+    "Discuss and give illustrative examples of reproductive strategies and pollination syndromes in flowering plants.",
+    "Solve problems in Mendelian genetics and illustrate knowledge of various mechanisms of plant breeding, from traditional breeding to genetic engineering.",
+    "Apply basic ecological principles to plants.",
+    "Characterize and describe major vegetation types as well as some common plant families and local plant species.",
+    "Explain the evolutionary mechanisms of plants, including the process of natural selection.",
+    "Describe the basic life cycles and the significance of the changes in life cycles in terrestrial plants.",
+    "Classify major plant groups with respect to their phylogenetic relationships.",
+    "Formulate a scientific hypothesis, design an experiment to test it, and evaluate the results."
+   ],
+   "objectives_heading": "Student Learning Objectives",
+   "objectives_lead": "Upon successful completion of the course the student will be able to:",
+   "objectives_fingerprint": "e3bc16f599249c0c22672141b907fa3a"
+  },
+  {
+   "code": "MATH 92",
+   "title": "Applied Beginning and Intermediate Algebra",
+   "course_id": 18684,
+   "control_number": "CCC000574657",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "San Diego City College",
+   "report": "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/18684?entityType=Course&reportId=4",
+   "college_slug": "san_diego_city",
+   "status": 200,
+   "final_url": "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/18684?entityType=Course&reportId=4",
+   "access": "public",
+   "title_printed": "All Fields",
+   "chars": 20714,
+   "text_cut": false,
+   "html_chars": 783187,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "groups",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [],
+   "maps_to": null,
+   "groups": [
+    {
+     "group": "Mesa",
+     "heading": "Student Learning Outcomes",
+     "lead": null,
+     "outcomes": [
+      "The student will be able to correctly graph linear equations, and identify specific points on indicated lines.",
+      "Students will be able solve linear equations using a variety of methods.",
+      "Students will be able correctly order real numbers."
+     ],
+     "maps_to": null,
+     "shape": "list",
+     "fingerprint": "af339f43bb1cb21c0d193defd9ccc461"
+    }
+   ],
+   "parsed_from": "html",
+   "fingerprint": null,
+   "objectives": [
+    "Perform the basic arithmetic operations with real numbers using exponents and the appropriate order of operations.",
+    "Apply properties of equality to solve linear equations and related application problems.",
+    "Determine the equation for a linear function and graph it.",
+    "Perform the basic arithmetic operations with polynomials.",
+    "Factor polynomial expressions using a variety of methods.",
+    "Solve quadratic equations by factoring and use of the quadratic formula.",
+    "Graph quadratic functions.",
+    "Identify functions from their equations and graphs and use appropriate functional notation.",
+    "Perform the basic arithmetic operations with rational expressions.",
+    "Solve systems of linear equations in two variables graphically and algebraically.",
+    "Solve exponential and logarithmic equations and applications.",
+    "Apply the correct notation when identifying, simplifying and using arithmetic and geometric series and sequences."
+   ],
+   "objectives_heading": "Student Learning Objectives",
+   "objectives_lead": "Upon successful completion of the course the student will be able to:",
+   "objectives_fingerprint": "6273c4c0b7462ac36b1330697c26b4d6"
+  }
+ ]
+}

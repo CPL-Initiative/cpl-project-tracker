@@ -1,0 +1,159 @@
+{
+ "what": "course_outcomes_load: course SLOs as printed, by college and course (Sheet 70 card 3)",
+ "host": "hancockcollege",
+ "load_run": "53112987054",
+ "reads": [
+  "kb/course_outcomes/hancockcollege/read_53104856314_p1of1.json"
+ ],
+ "kind": "missing",
+ "held_back": 0,
+ "held_back_never_posted": 0,
+ "held_back_never_posted_rows": [],
+ "left_rows": [],
+ "statewide_gives_way": 0,
+ "statewide_gives_way_rows": [],
+ "family_outlines": {
+  "posted": 0,
+  "held": [],
+  "other_title": []
+ },
+ "renamed_outlines": {
+  "posted": 0,
+  "left_out": []
+ },
+ "reparsed_held": 0,
+ "reparsed_held_rows": [],
+ "older_read_held": 0,
+ "older_read_held_rows": [],
+ "beside_other_read": 0,
+ "beside_other_read_rows": [],
+ "posted": 8,
+ "inserted": 8,
+ "kept": 0,
+ "skipped": 0,
+ "skipped_rows": [],
+ "error": null,
+ "inserted_keys": [
+  {
+   "id": 234893,
+   "kind": "objective",
+   "college": "Allan Hancock College",
+   "course_code": "BARB 7007"
+  },
+  {
+   "id": 234894,
+   "kind": "slo",
+   "college": "Allan Hancock College",
+   "course_code": "BARB 7007"
+  },
+  {
+   "id": 234895,
+   "kind": "objective",
+   "college": "Allan Hancock College",
+   "course_code": "BARB 7011"
+  },
+  {
+   "id": 234896,
+   "kind": "slo",
+   "college": "Allan Hancock College",
+   "course_code": "BARB 7011"
+  },
+  {
+   "id": 234897,
+   "kind": "objective",
+   "college": "Allan Hancock College",
+   "course_code": "HLTH 7200"
+  },
+  {
+   "id": 234898,
+   "kind": "slo",
+   "college": "Allan Hancock College",
+   "course_code": "HLTH 7200"
+  },
+  {
+   "id": 234899,
+   "kind": "objective",
+   "college": "Allan Hancock College",
+   "course_code": "HLTH 7201"
+  },
+  {
+   "id": 234900,
+   "kind": "slo",
+   "college": "Allan Hancock College",
+   "course_code": "HLTH 7201"
+  }
+ ],
+ "rollback": "delete from public.course_outcomes where id in (234893, 234894, 234895, 234896, 234897, 234898, 234899, 234900);",
+ "rollback_by_key_if_error": null,
+ "rollback_note": "rollback deletes the ids the responses named. rollback_by_key_if_error is filed only when error is set: a batch may have committed without its response. It takes every row of the sent kinds and (college, read_run) pairs, including any an earlier load of the same read inserted.",
+ "live_check": {
+  "by": "Sky 881, one SELECT after the load",
+  "at": "2027-01-01T08:49:28Z",
+  "expected": {
+   "Allan Hancock College slo": {
+    "rows": 4,
+    "courses": 4,
+    "lines": 12
+   },
+   "Allan Hancock College objective": {
+    "rows": 4,
+    "courses": 4,
+    "lines": 60
+   },
+   "confidence": {
+    "objective 90": 4,
+    "slo 90": 4
+   },
+   "flags": {
+    "objective not_in_program_records": 2,
+    "objective public_outline_read": 4,
+    "slo not_in_program_records": 2,
+    "slo public_outline_read": 4
+   },
+   "md5": {
+    "objective": "3a676c3598b5a0e758610bd8fc3959bb",
+    "slo": "6a7da6da02ad84341fdc58d5d8b71f7b"
+   }
+  },
+  "result": {
+   "Allan Hancock College slo": {
+    "rows": 4,
+    "courses": 4,
+    "lines": 12
+   },
+   "Allan Hancock College objective": {
+    "rows": 4,
+    "courses": 4,
+    "lines": 60
+   },
+   "confidence": {
+    "objective 90": 4,
+    "slo 90": 4
+   },
+   "flags": {
+    "objective not_in_program_records": 2,
+    "objective public_outline_read": 4,
+    "slo not_in_program_records": 2,
+    "slo public_outline_read": 4
+   },
+   "md5": {
+    "objective": "3a676c3598b5a0e758610bd8fc3959bb",
+    "slo": "6a7da6da02ad84341fdc58d5d8b71f7b"
+   }
+  },
+  "ids": [
+   234893,
+   234900
+  ],
+  "table_rows": 183019,
+  "active": {
+   "Allan Hancock College": {
+    "courses": 875,
+    "no_objectives": 21,
+    "no_slos": 26
+   }
+  },
+  "md5_covers": "the rows of reads 10 to 20 together, from one SELECT",
+  "together": "One run loaded reads 10 to 20 but 14, 15 and 18."
+ }
+}

@@ -1,0 +1,72 @@
+{
+ "_about": "Cuesta College: 3 courses on Active programs that hold neither SLOs nor objectives, whose public outline no read had opened, each at the address the host's own list gives it (S881).",
+ "url": "https://cuesta.curriqunet.com/",
+ "report_title": "outline",
+ "host": "cuesta",
+ "source": [
+  "kb/course_outline_index/index_42434939730.json"
+ ],
+ "index": {
+  "ESL 743": [
+   {
+    "course_id": 7971,
+    "title": "ACADEMIC GRAMMAR, INTERMEDIATE",
+    "proposal_type": "Student Learning Outcomes only",
+    "reports": [
+     "https://cuesta.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7971?entityType=Course&reportId=441"
+    ]
+   }
+  ],
+  "ESL 744": [
+   {
+    "course_id": 7972,
+    "title": "ACADEMIC GRAMMAR, HIGH-INTERMEDIATE",
+    "proposal_type": "Student Learning Outcomes only",
+    "reports": [
+     "https://cuesta.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7972?entityType=Course&reportId=441"
+    ]
+   }
+  ],
+  "CSS 789": [
+   {
+    "course_id": 7706,
+    "title": "INTEGRATED READING AND WRITING",
+    "proposal_type": "New Course Proposal",
+    "reports": [
+     "https://cuesta.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7706?entityType=Course&reportId=441"
+    ]
+   }
+  ]
+ },
+ "courses": [
+  {
+   "code": "ESL 743",
+   "title": "ACADEMIC GRAMMAR, INTERMEDIATE",
+   "course_id": 7971,
+   "report": "https://cuesta.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7971?entityType=Course&reportId=441",
+   "named_by": [
+    "cuesta"
+   ]
+  },
+  {
+   "code": "ESL 744",
+   "title": "ACADEMIC GRAMMAR, HIGH-INTERMEDIATE",
+   "course_id": 7972,
+   "report": "https://cuesta.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7972?entityType=Course&reportId=441",
+   "named_by": [
+    "cuesta"
+   ]
+  },
+  {
+   "code": "CSS 789",
+   "title": "INTEGRATED READING AND WRITING",
+   "course_id": 7706,
+   "control_number": "CCC000599659",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Cuesta College",
+   "report": "https://cuesta.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7706?entityType=Course&reportId=441",
+   "college_slug": "cuesta"
+  }
+ ]
+}

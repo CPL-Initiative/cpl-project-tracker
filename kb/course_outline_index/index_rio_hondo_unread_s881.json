@@ -1,0 +1,38 @@
+{
+ "_about": "Rio Hondo College: 1 course on Active programs that holds neither SLOs nor objectives, whose public outline no read had opened, each at the address the host's own list gives it (S881).",
+ "url": "https://riohondo.curriqunet.com/",
+ "client": null,
+ "report_title": "^Outline w/SLO$",
+ "report_ids": null,
+ "status_keep": "Active",
+ "decimal_codes": true,
+ "host": "riohondo",
+ "source": [
+  "kb/course_outline_index/index_53051289091.json"
+ ],
+ "index": {
+  "CIT 103": [
+   {
+    "course_id": 1723,
+    "title": "Microsoft® Word®",
+    "proposal_type": "Credit Course Revision",
+    "reports": [
+     "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1723?entityType=Course&reportId=358"
+    ]
+   }
+  ]
+ },
+ "courses": [
+  {
+   "code": "CIT 103",
+   "title": "Microsoft® Word®",
+   "course_id": 1723,
+   "control_number": "CCC000591187",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Rio Hondo College",
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1723?entityType=Course&reportId=358",
+   "college_slug": "rio_hondo"
+  }
+ ]
+}

@@ -1,0 +1,97 @@
+{
+ "_about": "Chabot College: 4 courses on Active programs that hold neither SLOs nor objectives, whose public outline no read had opened, each at the address the host's own list gives it (S881).",
+ "url": "https://chabot.curriqunet.com/",
+ "report_title": "outline",
+ "host": "chabot",
+ "source": [
+  "kb/course_outline_index/index_44253437890.json"
+ ],
+ "index": {
+  "SERV 5A": [
+   {
+    "course_id": 8675,
+    "title": "Service Learning for World Languages: Beginning",
+    "proposal_type": "Modify Credit Course",
+    "reports": [
+     "https://chabot.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8675?entityType=Course&reportId=347"
+    ]
+   }
+  ],
+  "SERV 5B": [
+   {
+    "course_id": 8676,
+    "title": "Service Learning for World Languages: Intermediate",
+    "proposal_type": "Modify Credit Course",
+    "reports": [
+     "https://chabot.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8676?entityType=Course&reportId=347"
+    ]
+   }
+  ],
+  "SERV 5C": [
+   {
+    "course_id": 8677,
+    "title": "Service Learning for World Languages: Advanced Intermediate",
+    "proposal_type": "Modify Credit Course",
+    "reports": [
+     "https://chabot.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8677?entityType=Course&reportId=347"
+    ]
+   }
+  ],
+  "SERV 5D": [
+   {
+    "course_id": 8678,
+    "title": "Service Learning for World Languages: Advanced",
+    "proposal_type": "Modify Credit Course",
+    "reports": [
+     "https://chabot.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8678?entityType=Course&reportId=347"
+    ]
+   }
+  ]
+ },
+ "courses": [
+  {
+   "code": "SERV 5A",
+   "title": "Service Learning for World Languages: Beginning",
+   "course_id": 8675,
+   "control_number": "CCC000582980",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Chabot College",
+   "report": "https://chabot.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8675?entityType=Course&reportId=347",
+   "college_slug": "chabot"
+  },
+  {
+   "code": "SERV 5B",
+   "title": "Service Learning for World Languages: Intermediate",
+   "course_id": 8676,
+   "control_number": "CCC000582979",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Chabot College",
+   "report": "https://chabot.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8676?entityType=Course&reportId=347",
+   "college_slug": "chabot"
+  },
+  {
+   "code": "SERV 5C",
+   "title": "Service Learning for World Languages: Advanced Intermediate",
+   "course_id": 8677,
+   "control_number": "CCC000582981",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Chabot College",
+   "report": "https://chabot.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8677?entityType=Course&reportId=347",
+   "college_slug": "chabot"
+  },
+  {
+   "code": "SERV 5D",
+   "title": "Service Learning for World Languages: Advanced",
+   "course_id": 8678,
+   "control_number": "CCC000583560",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Chabot College",
+   "report": "https://chabot.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8678?entityType=Course&reportId=347",
+   "college_slug": "chabot"
+  }
+ ]
+}
