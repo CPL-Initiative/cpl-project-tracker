@@ -492,6 +492,32 @@ The lane's paragraphs as they stood on January 1, 2027, before 3:30 AM PT.
 
 - **NEXT, in this order:** (1) #6120. **DECIDED** `d-statewide-objectives-give-way-to-own-s881`: the state's list leaves where the college prints its own. 220 stand beside one at 16 colleges, and six show in its place (the outline prints *ARTHC 1100* for ARTH C1100). Then its `.apply` alone, one SELECT, and the nightly run. (2) **DECIDED** `d-lead-in-or-form-line-is-no-outcome-s881`: the form's own beginning (*the student will be able to:*) and its word to the writer are no outcome. 14 lists in Los Angeles hold one: the rule first (`claude/lead-in-rule-s881`), then one migration, its `.apply` alone. (3) The third round of rereads, running (`claude/slo-rereads-third-s881`): College of San Mateo first, up to 174 courses with neither list, then Sierra, Clovis, Butte, Napa Valley and the Sequoias. (4) The records: `claude/slo-rereads-second-records-s881`, `claude/la-library-records-s881`. (5) San Joaquin Delta's ENG 49A (rows 233526, 233559): two of the state's files give ENGL 49A two control numbers. (6) 4,099 courses at 89 colleges need the count Cerritos got (the plan).
 
+## Moved from the lane (S881, seventeenth checkpoint)
+
+The lane's paragraphs as they stood on January 1, 2027, before 10:20 AM PT.
+
+- **OUTCOME LISTS, CLEANED** (3,393 lists at 40 colleges; #5901, #5907): printed headings, a page's own words and the outline form's own words no longer stand as outcomes, by one rule for every reader and the load (`heading_only()`, `PAGE_BUTTON`). **NEXT:** 2,644 objectives at ten colleges that say *Final examination* and nothing else (`hunt-courses-final-exam-lines-stand-as-objectives-s881`, January 6); El Camino. The unique lists: [`commons`](commons.md).
+
+- **692 CATALOG RECORDS are LIVE, in 24 rounds,** 606 with outcomes (#5933, #5938). Undo: `kb/program_requirements_college/hand_filed_*`. Every program read there has a verdict (`kb/reference/programs/catalog_check_round_s880*`).
+
+From *Records with no course, or a neighbor's*: 80 and 125 programs have one verdict each (#5917, #5932, #5953), and the 58 re-reads are live.
+
+- **OUTCOME LISTS SHORTER THAN THE PAGE'S, LIVE** (#6054, #6068): 103 programs at six colleges hold every outcome their page prints, and nine stand as they were. Undo: `kb/migrations/2026-12-31_s881_plo_partial_rollback.sql`. **Left:** Glendale 11161 and 02598 want their courses read again (`hunt-programs-glendale-two-read-from-another-section-s881`, January 7).
+
+- **LIVE, the night into January 1:** renamed courses take the outline on file under their newer code, 1,560 rows (flag `renamed_outline`; #6102, #6111). Four rounds of rereads: 1,635 rows (#6106, #6124, #6143, #6157). San Diego's three colleges share one list, 235 objective rows (flag `listed_by_sister_college`, #6104). The Los Angeles library: 62 lists (#6123). **Sources no read had opened:** Cañada's reports of December 2018, 307 SLO lists (flag `slo_report_2018`, #6144); Grossmont's Word outlines, both lists for 132 courses (`word_outline_read`, #6146); 389 lists from rows Palomar's index had passed over (#6147); 122 courses at Foothill, Laney and Santa Ana, and 78 from Laney's sheet of fall 2025 (#6148); and, for 101 courses at El Camino and Foothill, dated copies of outlines taken down and El Camino's SLO lists of 2013 to 2019 (#6158). Undo: each receipt.
+
+- **LIVE, five corrections of January 1:** 220 statewide lists gave way to the college's own (#6134; **DECIDED** `d-statewide-objectives-give-way-to-own-s881`), 21 lists at the Los Angeles colleges (#6152; **DECIDED** `d-lead-in-or-form-line-is-no-outcome-s881`), College of San Mateo's 84 older rows (#6153), the broken dash in three of the state's titles (#6159), and 431 lists at 14 colleges that showed a line break as `\n` (#6139, #6162). **NEXT, by its own apply, with one live SELECT:** Palomar's 194 lists of objectives that stand as SLOs too (#6145).
+
+- **NEXT, first: two colleges that show a neighbor's outlines,** from a public list both serve. Crafton Hills holds 166 rows for 83 courses that are San Bernardino Valley's (load 44522694613), and Santiago Canyon 498 rows for 250 courses that are Santa Ana's (load 44285667921; 22 courses show them today). Each gets its correction, and the reader a guard.
+
+- **NEXT, reads:** San Bernardino Valley's 893 outlines on the list it shares (Sam, January 1: `r-read-san-bernardino-valley-outlines-sam-2027-01-01`); a course that takes its college's outline under another code of the same title (about 300 on Active programs, `claude/same-title-outlines-s881`); fresh indexes at the colleges the plan names; and the count Cerritos got, for the courses no reread reaches. **On Sam's word:** Gavilan's 29 outlines, and the state's C-ID descriptors for 2,206 courses with no objectives (not known to print any).
+
+- **Outlines on their own course:** 847 rows left another course's page (#6014, #6019; #6096, #6099, undo: `kb/migrations/2026-12-31_s881_own_course_rollback.sql`), and one outline that names several courses loads for each (#6021, flag `family_outline`).
+
+From *Waiting on the college*: **No public source found** for 135 courses at Santa Ana, 125 at Grossmont, 92 at Cuesta (#6148).
+
+From *Nothing to read*: Compton's and Calbright's guest lists are empty (recheck January 7).
+
 ## Moved from the lane (S881, sixteenth checkpoint)
 
 The lane's paragraphs as they stood on January 1, 2027, before 8:16 AM PT.

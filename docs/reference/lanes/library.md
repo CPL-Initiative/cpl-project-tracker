@@ -1,7 +1,7 @@
 ---
 title: "Library / where decks, films and documents live — lane state"
 created: 2026-10-05
-updated: 2026-12-31
+updated: 2027-01-01
 tags: [reference, roadmap-lane, library, drive, deliverables]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference/lanes
@@ -43,11 +43,11 @@ redraft. Replace with a new version opens a panel that says the step ships in PR
 
 ✅ **The tab is built** (`library.js`, under *Sierra & Team Tools*, 2026-10-05): it reads `cpl_library` live behind the team phrase; Add, File it, Edit and Retire write to the table, nothing deletes, and a trigger files every prior row in `cpl_library_history`. Schema `kb/supabase_cpl_library.sql`; test `tests/library.test.js`. The paragraph as it stood: [`library_lessons_archive_3`](../../library_lessons_archive_3.md), *Moved from the lane (S690 checkpoint)*.
 
-✅ **Finished lines, moved verbatim** (Module 3.1's cleared request; the older pointer lines; the SharePoint section; four built Next bullets; Sam's fifteen Team Library fixes; five shipped records; the College Collections Plan; the public Library's hero; the Catalog's three bullets, now its own section): [`library_lessons_archive_3`](../../library_lessons_archive_3.md), *Moved from the lane (S881, fifth checkpoint)*.
+✅ **Finished lines:** [`library_lessons_archive_3`](../../library_lessons_archive_3.md), *Moved from the lane (S881, fifth checkpoint)*.
 
 ✅ **The public library is built** (2026-10-20): one record and a switch, never a copy; `cpl_library_set_public()` lists, `cpl_library_public()` (anon) serves `library/` and the Admin tab's panel. Schema `kb/supabase_cpl_library_public.sql`; test `tests/public_library.test.js`; `npm run a11y -- public-library public-library-dark` (a bare `library` is not a target). The paragraph as it stood: [`library_lessons_archive_3`](../../library_lessons_archive_3.md), *Moved from the lane (S690 checkpoint)*.
 
-**LIVE (S880, #5609): the public Library, its sixteen pieces, the Credential Catalog, CPL Opportunity Analysis, My CPL Story and the Innovation Showcase carry the College Collections header.** `library/piece_header.js` dresses a piece's own header, so a new piece gets it with no line of its own; a piece whose markup already carries `cpl-band` is left alone. The run of 20:01Z found nothing new; two pieces still fail on older faults: two buttons one pixel wide on My CPL Story, and parts both drop on a small screen. The list of pages: [`cpl_pathways_lessons`](../../cpl_pathways_lessons.md), *Moved from the My College lane*.
+**LIVE (S880, #5609): `library/piece_header.js` dresses a piece's own header,** so a new piece gets the public header with no line of its own; a piece whose markup already carries `cpl-band` is left alone. **Left, on two pieces:** two buttons one pixel wide on My CPL Story, and parts that it and the Innovation Showcase drop on a small screen.
 
 **The Cable Splicer flyer waits on Sam's press** (the re-point is *Revise* on its card; open question: no record for "Foothill Sheet Metal"; Ashley's remaining flyers through Start): verbatim in [`library_lessons_archive_3`](../../library_lessons_archive_3.md), *Moved from the lane (S789 checkpoint)*.
 
@@ -74,7 +74,7 @@ is a good call!"*, *"this will make the ui simpler as well"*. Capture: `CPLBrain
 
 **What stays in a repo** moved verbatim to [`docs/library_lessons.md`](../../library_lessons.md), *Moved from the lane (S643)*.
 
-**A shareable Claude artifact gets a Library record, routinely (Sam, 2026-10-20)**: CLAUDE.md carries the rule; the first record and its receipt moved verbatim to `docs/library_lessons.md` (*Moved from the lane, S557*).
+**A shareable Claude artifact gets a Library record, routinely (Sam, 2026-10-20)**: CLAUDE.md carries the rule; the first record and its receipt moved verbatim to `docs/library_lessons.md` (*Moved from the lane, S557*). **A draft for the team (Sam, January 1):** the mock of the college and statewide CPL sites, `college-and-statewide-cpl-sites-mock`, receipt `kb/receipts/library_record_college_cpl_sites_s881.json`. Never list it in public: no college has been told. Its plan: [CPL Pathways](cpl-pathways.md), *Next*.
 
 Sheet 121's rulings (the Knowledge Base fold, the Coordinator Guide files, the ELL IET notice) and Sheet 124's (the hero
 photos, the IT and AI deck unlisted) are carried out; their text moved verbatim to `docs/library_lessons.md`

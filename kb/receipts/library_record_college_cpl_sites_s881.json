@@ -1,0 +1,11 @@
+{
+ "what": "One record added to public.cpl_library: the mock of the college and statewide CPL sites, a team-only draft.",
+ "table": "public.cpl_library",
+ "slug": "college-and-statewide-cpl-sites-mock",
+ "added_by": "library-s881@bot",
+ "rows_added": 1,
+ "read_back": {"at": "2027-01-01T17:53Z", "status": "draft", "seen_by": "team", "public_listed": false},
+ "ruling": "r-college-sites-mock-in-the-team-library-sam-2027-01-01 (Sam, January 1, 2027); the routine rule is of October 20, 2026",
+ "text_of_the_record": "kept in the vault beside the mock, because it names colleges that have not been told",
+ "undo": "delete from public.cpl_library where slug = 'college-and-statewide-cpl-sites-mock' and added_by = 'library-s881@bot';"
+}

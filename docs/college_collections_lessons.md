@@ -128,3 +128,13 @@ Three paragraphs of [`commons`](reference/lanes/commons.md) as they stood until 
 - **LIVE, filed and counted: Sam's Courses rulings** (#5598, #5606, #5607, #5612, #5625, [#5646](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5646)): since the site build of 09:37Z, Dec 28, 12,111 of 15,996 M-ID courses score 85 or better (76%), from 10,278. What is open, what is on hold and the 301 titles Sam reads 30 at a time: [common-subjects-reference](reference/lanes/common-subjects-reference.md).
 
 - **LIVE (S880, #5583): exhibit names pass on three more kinds of evidence** (`kb/exhibit_name_check.py`): the title less its agency, short forms written out, the issuer's own name. Three narrow holds stand beside them ([#5618](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5618)): a level word a slash leaves on the wrong half, a colon that became *and*, and a bare one- or two-word program name left when a school's name comes off.
+
+## Moved from the Commons lane (S881, seventeenth checkpoint)
+
+As it stood on January 1, 2027, before 10:20 AM PT.
+
+- **LIVE, Dec 29: words by the microcopy standard (#5800); *Try again* on a slow list (#5818).**
+
+**Moved (S774):** S769's Collect-keeps-its-cards paragraph (#4126; `r-sbbar-views-sam-2026-12-03`, guard `tests/commons_collect_view.test.js`), "Sam acted on this" from durable records (#4123, #4124) and S771's Butte outlines and misfiled SBCC rows (#4141): verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/commons.md (S774 checkpoint)*. **NEXT (Butte):** the report-ID probe and objectives load through `kb/course_outline_index/.run` (the sandbox cannot reach butte.curriqunet.com).
+
+**Moved, each with its NEXT (S821 and S822 checkpoints):** the dash and the rank-and-ratchet paragraphs (#4569, #4832 to #4839), the public names (S809, S811), #4920's course-card rescore, the Path to 2030 and split catalog headline rulings, the 164 public outlines, the Mt. San Antonio SLOs and programs of study, the nightly auto combining, COR still needed (#3981), the course-key fold (S761) and the restricted tables (S660, S661), verbatim in [`roadmap_archive_10`](../../roadmap_archive_10.md), *S821 checkpoint* and *S822 checkpoint*, paragraphs and pointer lines.

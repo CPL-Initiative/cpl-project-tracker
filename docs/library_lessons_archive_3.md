@@ -1124,3 +1124,11 @@ his instructions stay (`kb/receipts/2026-12-22_s862_library_module_3_1_request_c
 **FILED (S661): the College Collections Plan** at `library/college-collections-plan/`, record `college-collections-plan` (draft, seen by the team, not publicly listed): the paragraph as it stood, [`library_lessons_archive_3`](library_lessons_archive_3.md), *Moved from the lane (S690 checkpoint)*.
 
 **The public Library's hero** (its photo's curve, a wide window, beside *Ask Sierra*) is finished: two lines, verbatim in [`library_lessons_archive_3`](library_lessons_archive_3.md), *Moved from the lane (S881, first checkpoint)*.
+
+## Moved from the lane (S881, seventeenth checkpoint)
+
+As it stood on January 1, 2027, before 10:20 AM PT.
+
+✅ **Finished lines, moved verbatim** (Module 3.1's cleared request; the older pointer lines; the SharePoint section; four built Next bullets; Sam's fifteen Team Library fixes; five shipped records; the College Collections Plan; the public Library's hero; the Catalog's three bullets, now its own section): [`library_lessons_archive_3`](../../library_lessons_archive_3.md), *Moved from the lane (S881, fifth checkpoint)*.
+
+**LIVE (S880, #5609): the public Library, its sixteen pieces, the Credential Catalog, CPL Opportunity Analysis, My CPL Story and the Innovation Showcase carry the College Collections header.** `library/piece_header.js` dresses a piece's own header, so a new piece gets it with no line of its own; a piece whose markup already carries `cpl-band` is left alone. The run of 20:01Z found nothing new; two pieces still fail on older faults: two buttons one pixel wide on My CPL Story, and parts both drop on a small screen. The list of pages: [`cpl_pathways_lessons`](../../cpl_pathways_lessons.md), *Moved from the My College lane*.
