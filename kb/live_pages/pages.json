@@ -1,3 +1,3 @@
 {"about": "A school's page after Copy link and Print moved to the first row", "pages": [
- {"name": "A school's page", "at": "#cpl-pathways/schools/Norco%20Adult%20School", "root": "body", "must": ["Copy link", "Print"], "never": []}
+ {"name": "A school's page", "at": "#cpl-pathways/schools/Chino%20Valley%20Adult%20School", "root": "body", "must": ["Copy link", "Print"], "never": []}
 ]}
