@@ -1,0 +1,26 @@
+{
+ "what": "supabase-migrate: one committed SQL file applied through the Management API",
+ "file": "kb/migrations/2027-01-01_s881_santiago_canyon_own_outlines.sql",
+ "name": "s881_santiago_canyon_own_outlines",
+ "version": "20270101180812",
+ "sha256": "e0b9d96ac1d4915697a34d82a12eac7721968de132c9b2241d0c68bad251e9f6",
+ "run": "53177923336",
+ "attempt": "1",
+ "project": "work-plan",
+ "project_ref": "hvuwhnbuahrtptokpqfh",
+ "nets": {
+  "one_transaction": true,
+  "declared_rows": {
+   "public.course_outcomes": 508
+  },
+  "rewrites": [],
+  "backup_tables": {
+   "public.course_outcomes": "public.course_outcomes_backup_m20270101180812"
+  },
+  "note": "a backup table with no rows is dropped; one that holds rows is the undo's source"
+ },
+ "status": 201,
+ "response": "[{\"result\":{\"added\":10,\"removed\":498}}]",
+ "ledger_status": 201,
+ "ledger_response": "[]"
+}
