@@ -12,7 +12,7 @@
   "subjects-lr-job7-b1-20261231@bot",
   "subjects-four-20261231@bot"
  ],
- "status": "not applied yet",
+ "status": "applied 2026-12-31, 3:23 PM PT (Supabase migrate run 53054812319 on main, after #6044 merged)",
  "apply": "kb/migrations/.apply names this file in the same pull request: the merge applies it.",
  "live_read_before": {
   "at": "2026-12-31T22:55Z",
@@ -408,5 +408,28 @@
   "of_credit_courses": 920,
   "note": "COBIx's count at its read (package 2, mid_flags.csv). No M-ID card changes here; a course whose card stands under another discipline is the Courses lane's work under the December 10 rule."
  },
- "after_apply": "One live SELECT (the read-back at the end of the forward file) goes here with the run id; the daily sync then carries the keys into kb/status/subject_decisions.json, and the four hunt rows close."
+ "after_apply": "One live SELECT (the read-back at the end of the forward file) goes here with the run id; the daily sync then carries the keys into kb/status/subject_decisions.json, and the four hunt rows close.",
+ "live_check": {
+  "at": "2026-12-31T23:24Z",
+  "by": "Sky 881, one SELECT on kb_curation after the apply",
+  "sql": "select reviewer_email, value::json->>'common_code', count(*) from kb_curation where reviewer_email in ('subjects-lr-job7-b1-20261231@bot','subjects-four-20261231@bot') group by 1, 2",
+  "result": {
+   "ten_codes": 42,
+   "four_decisions": 12,
+   "by_common_code": {
+    "ARTS": 9,
+    "AUTO": 8,
+    "BSKL": 1,
+    "BUSI": 7,
+    "COUN": 4,
+    "CULN": 6,
+    "ELET": 3,
+    "FIRE": 1,
+    "HLSN": 1,
+    "HLTH": 7,
+    "ITIS": 6,
+    "title only": 1
+   }
+  }
+ }
 }

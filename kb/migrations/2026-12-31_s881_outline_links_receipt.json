@@ -31,7 +31,8 @@
  },
  "read_run after": "53031430579",
  "rows": 1526,
- "applied": null,
+ "applied": {"run": 53059514169, "at": "2027-01-01T00:07Z", "receipt": "kb/receipts/migration_s881_outline_links_53059514169.json"},
+ "live_check": {"at": "2027-01-01T00:07:25Z", "by": "Sky 881, one SELECT after the apply", "sql": "select jsonb_build_object('read_at', now(), 'rows', count(*), 'new_link', count(*) filter (where source_url like '%reportId=347' and read_run::text = '53031430579'), 'other_link', count(*) filter (where source_url not like '%reportId=347' or read_run::text <> '53031430579'), 'objective', count(*) filter (where kind = 'objective'), 'slo', count(*) filter (where kind = 'slo'), 'md5_differs', count(*) filter (where md5(outcomes::text) <> fingerprint), 'table_rows', (select count(*) from public.course_outcomes)) as result from public.course_outcomes where college = 'Las Positas College';", "result": {"rows": 1526, "new_link": 1526, "other_link": 0, "objective": 776, "slo": 750, "md5_differs": 0}, "table_rows": 175898},
  "reworded": [
   {
    "id": 9494,
