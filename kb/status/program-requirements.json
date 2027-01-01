@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "project": "program-requirements",
-  "written_at": "2026-12-31T12:48:22Z",
+  "written_at": "2027-01-01T09:50:16Z",
   "session": 881,
   "moniker": "Sky 881",
   "run": "a session",
   "decider": "Sam",
   "handoff": "docs/session_882_handoff.md",
   "next_step": {
-    "title": "The mended records on the live pages, then the programs with no record",
-    "text": "58 colleges are read again, so that 125 programs stop showing another program's page. After that comes a reading list of 222 active programs with no catalog record yet, the ones with no courses on the state's list first."
+    "title": "Course objectives and learning outcomes, college by college",
+    "text": "As of 10:59 PM Pacific on December 31, 14,986 of the 88,650 courses on active programs have no learning outcomes on file and 22,926 have no objectives. Next are the outlines no read has opened at College of San Mateo, Sierra, Clovis, Butte, Napa Valley and College of the Sequoias. Then the state's objectives leave the courses where the college prints its own."
   },
   "round": {
     "_what": "The Programs job's current round of the rulings (commons_front.js programsRound): the Priority List takes the job off his list while every item has a job_ruling entry JOB:programs|<key>|<item> in kb/reference/rulings_waiting.json. Hand-kept; scripts/queue_status.py carries it over when it rewrites this file.",
@@ -348,6 +348,38 @@
     "addenda": "The eight addenda amending loaded colleges' catalogs were read on Oct 14 and filed on Oct 14 as read, each with the programs and courses it changes. The other 71 listed addenda wait for the reader to reach their colleges."
   },
   "changes": [
+    {
+      "at": "2027-01-01T08:59:00Z",
+      "text": "The Los Angeles colleges' public outline library was read again in full: 30 lists of learning outcomes and 32 lists of objectives are new, for 33 courses at seven colleges."
+    },
+    {
+      "at": "2027-01-01T08:49:00Z",
+      "text": "161 courses at 21 colleges gained 292 lists of learning outcomes or objectives, from course outlines no read had opened."
+    },
+    {
+      "at": "2027-01-01T08:24:00Z",
+      "text": "The College Courses list is rebuilt every night, so each course keeps its own description and the common course every page shows (PR 6109)."
+    },
+    {
+      "at": "2027-01-01T06:59:00Z",
+      "text": "219 more renamed courses at 46 colleges take the outline on file under their newer code (PR 6111)."
+    },
+    {
+      "at": "2027-01-01T04:27:00Z",
+      "text": "622 renamed courses at 59 colleges take the outline on file under their newer code, and stop counting as missing what it holds (PR 6102)."
+    },
+    {
+      "at": "2027-01-01T02:39:00Z",
+      "text": "Fifteen colleges' own lists are live: 6,592 courses on active programs gained objectives and 684 gained learning outcomes."
+    },
+    {
+      "at": "2027-01-01T01:48:00Z",
+      "text": "103 programs at six colleges hold their full list of program outcomes, 443 of them new (PR 6068)."
+    },
+    {
+      "at": "2026-12-31T14:46:00Z",
+      "text": "The 58 colleges are read again, and the 125 programs show the courses of their own page or the state's list."
+    },
     {
       "at": "2026-12-31T12:46:00Z",
       "text": "125 programs whose record came from another program's page have one answer each: 27 take the courses of their own page, and 90 show the state's list. The pages follow as each college is read again (PR 5953)."

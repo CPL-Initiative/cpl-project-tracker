@@ -1,7 +1,7 @@
 ---
 title: "SkyView / the CCR curation interface — lane state"
 created: 2026-08-28
-updated: 2026-12-28
+updated: 2027-01-01
 tags: [reference, roadmap-lane]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference/lanes
@@ -199,8 +199,8 @@ list keeps both rows and becomes a hunt row (`unlisted_pairs`). SkyView reads th
 carry the drop since #5690.
 ⚠️ **One reader still shows the false Citrus rows** and should apply the pinned list: `chatbox_college_courses`
 (synced 2026-08-13; the next COCI list refresh re-exports from live COCI rather than the old export). The College
-Courses list applies it by this ingest's own rule (`kb/_build_coci_lookup.py`, S881): on the first nightly build the 110
-copies leave it, and `kb/status/subject_courses/citrus.json` with it. Open checks: the three `area: skyview` rows in
+Courses list applies it by this ingest's own rule (`kb/_build_coci_lookup.py`, S881): the 110 copies left it, and
+`kb/status/subject_courses/citrus.json`, with the daily build of January 1. Open checks: the three `area: skyview` rows in
 `kb/reference/area_hunt_seeds.json` (recheck 2026-12-09).
 
 ⭐ **CPL MODE IS A SECOND UNIVERSE, NOT A RELABELING** (Sam's ruling, 2026-09-10).

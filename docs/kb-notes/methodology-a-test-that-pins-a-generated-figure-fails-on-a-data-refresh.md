@@ -1,7 +1,7 @@
 ---
 title: A test that pins a figure from a regenerated artifact fails on a data refresh, not on a defect
 created: 2026-09-17
-updated: 2026-12-28
+updated: 2027-01-01
 tags: [methodology, testing, funding, daily-pipeline]
 kb-status: published
 obsidian-folder: cpl-project-tracker/kb-notes
@@ -20,6 +20,8 @@ artifacts:
   - tests/commons_phase1_widget.test.js
   - tests/commons_page_clarity.test.js
   - tests/priority_row_acts.test.js
+  - tests/nc_subject_saves_test.py
+  - tests/subjects_college_saves_s761_test.py
   - tests/ccr_rules_g_m_test.py
   - tests/priority_order_of_operations.test.js
 ---
@@ -205,3 +207,14 @@ it: BUSI M1137 failed on a right ruling, and BUSI M1035 passed with no row left 
 on the day it was met. Two had never met a ruling on a whole common subject. #5645 mends each at its cause: named cards are
 read from a run with nobody's ruling in it, a gate's state is given to the check, and both states are tried. **Before
 rulings or loads reach the build, rehearse that build in a scratch copy and run the tests there** (#5646 did).
+
+## A tenth instance: the first night a list rebuilds itself (2027-01-01, S881)
+
+#6109 put the College Courses list into the daily build, and its first night turned `main` red. Two of the red checks pinned
+what that build now moves. `tests/nc_subject_saves_test.py` compared a flags file of November 30 with a new build; no code
+reads the file, so the check now asks that the record stands whole (1,811 rows). `tests/subjects_college_saves_s761_test.py`
+pinned the common course of four Allan Hancock photography courses, and one had joined its credit course on ARTS 260; the
+check now asks that each stands on a common course, and that the saves move none of them. The third red check was right: the
+Adult Ed page took five issuers from the raw catalog, and not from the file that settles them. **A test written while a file
+stood still pins what it saw. When the file joins a nightly build, list the tests that read it in the same pull request, and
+ask of each what the file answers for** (#6119).

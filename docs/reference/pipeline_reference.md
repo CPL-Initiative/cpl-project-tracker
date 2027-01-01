@@ -180,11 +180,19 @@ python3 excel_to_dashboard.py
 (`17 6` / `17 9` / `17 12 * * *` = 06:17 / 09:17 / 12:17 UTC, ~3h apart; pulled
 earlier + a 3rd cron added 2026-06-22, superseding the 2026-06-01 PR #216 two-cron
 setup) and on manual dispatch. The ladder exists because GitHub's `schedule`
-trigger is best-effort: it chronically delays this cron 1.5–4h and occasionally
-**drops** a run with no failed run + nothing queued (e.g. 2026-06-01; prior
-2026-04-18 needed a Rule-3 interpolated `kpi_history` backfill). We can't shrink
-the delay, so we schedule EARLY (primary ≈11 PM PT the night before) for buffer
-and let later crons catch a dropped/over-delayed earlier one before the workday.
+trigger is best-effort: it starts this cron hours late (1.5–4h in June 2026, 7.4 to
+10.5h on December 28 to 31) and occasionally **drops** a run with no failed run +
+nothing queued (e.g. 2026-06-01; prior 2026-04-18 needed a Rule-3 interpolated
+`kpi_history` backfill).
+**The build that runs is the one the CPL Queue's first firing starts** ([`scheduled_sessions`](scheduled_sessions.md),
+step 0), near 10:14 PM PT, about 30 minutes long. The crons are backstops: each stands
+down in about ten seconds once the UTC day has a successful run (`scripts/daily_gate.sh`),
+so a scheduled run that reads *success* may have built nothing.
+**While a build runs, no load and no merge.** Its push rebuilds once after a conflict and
+gives up at the second (the builds of December 28, 29 and 31, Pacific time).
+**An entry in `kpi_history.json` takes the Pacific day its figures were scraped** (#6119).
+A build started at 11:54 PM PT on December 31 filed them after midnight, under January 1,
+and left December 31 without one (Critical Rule 3).
 The job is idempotent (concurrency group `daily-dashboard` + same-day
 snapshot/`kpi_history` overwrite + "no staged diff → no commit"), so a later cron
 firing after a good earlier run is a safe no-op. Diagnosis + fix playbook:

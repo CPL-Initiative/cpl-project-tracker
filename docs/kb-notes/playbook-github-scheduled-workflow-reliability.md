@@ -1,7 +1,7 @@
 ---
 title: GitHub scheduled-workflow reliability — diagnosing a missed cron + the backstop-cron fix
 created: 2026-06-01
-updated: 2026-06-22
+updated: 2027-01-01
 tags: [playbook, github-actions, cron, scheduling, daily-dashboard, ops, resilience]
 kb-status: published
 obsidian-folder: cpl-project-tracker/kb-notes
@@ -9,6 +9,7 @@ related:
   - "[[CLAUDE]]"
 artifacts:
   - .github/workflows/daily-dashboard.yml
+  - scripts/daily_gate.sh
   - kpi_history.json
 ---
 
@@ -115,3 +116,23 @@ Supabase being down). It's safe to skip because the script **fetches before it w
 so a failed fetch leaves the last-good file untouched. **Lesson:** in a daily pipeline,
 the publish must survive any single source hiccup — make every external call non-fatal,
 retry the transient ones, and verify each step has a committed fallback.
+
+## Update — 2027-01-01 (S881): a green scheduled run may have built nothing, and a build needs a quiet main
+
+Three things, read from the run history of December 28 to January 1.
+
+**1. The day's build is the one somebody starts.** The CPL Queue's first firing dispatches it, near 10:14 PM PT.
+GitHub started the three crons 7.4 to 10.5 hours late, and each stood down in 10 to 17 seconds, because
+`scripts/daily_gate.sh` lets a scheduled run go only when the UTC day has no successful run yet. Those runs read
+*success* and built nothing. Ask a run how long it took, or whether the day has its commit, never whether it is green.
+
+**2. A build needs `main` to itself.** It takes about 30 minutes, rebuilds once when its push meets a conflict, and
+gives up at the second. Three builds went that way in five days (runs 52349809045, 52692898774 and 53099161515;
+December 28, 29 and 31, Pacific time), each on files the build makes itself (`kb/status/commons.json`,
+`collect_hunts.json`, one college's `program_certs`). No load and no merge while it runs. A build that failed this way is
+started again once nothing else lands.
+
+**3. A figure belongs to the day it was read.** The build started at 11:54 PM PT on December 31 scraped before midnight
+and wrote its entry after it. December 31's figures went under January 1, and `kpi_history.json` had no December 31. The
+entry takes the Pacific day of its scrape now (#6119). **Lesson:** a job that can cross midnight takes its date from its
+data, never from the clock at the moment it writes.

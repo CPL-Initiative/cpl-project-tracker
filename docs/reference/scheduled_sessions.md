@@ -165,7 +165,10 @@ one batched fetch (#3543), so the size check needs nothing more.
    daylight time) dispatches `daily-dashboard.yml` on `main` (`actions_run_trigger`, `run_workflow`) unless `list_workflow_runs` shows a successful run
    created that UTC day. It does this before step 1, even when it then stands down for another session.
    The workflow's `gate` job makes each cron stand down once the day has a good run, so the crons are
-   backstops. The run skips nothing else and needs no reply.
+   backstops. The run skips nothing else and needs no reply. **It takes about 30 minutes, and no load and no merge
+   belongs in them:** its push rebuilds once after a conflict and gives up at the second, as on December 28, 29 and
+   31 (Pacific time; S881). A build that failed this way is started again once nothing else lands, and the day's
+   figures go under the day they were scraped (#6119).
 1. **One writer per queue.** `list_sessions` (claude-code-remote, `mine: true`),
    and read the newest few. An older session on this queue that is still working
    (`status_bucket` `working`) **or idle but still holding wakes** (a PR

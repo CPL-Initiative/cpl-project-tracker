@@ -5439,6 +5439,8 @@
       "tests/commons_phase1_widget.test.js",
       "tests/commons_page_clarity.test.js",
       "tests/priority_row_acts.test.js",
+      "tests/nc_subject_saves_test.py",
+      "tests/subjects_college_saves_s761_test.py",
       "tests/ccr_rules_g_m_test.py",
       "tests/priority_order_of_operations.test.js"
      ],
@@ -5452,7 +5454,7 @@
      ],
      "title": "A test that pins a figure from a regenerated artifact fails on a data refresh, not on a defect",
      "type": "methodology",
-     "updated": "2026-12-28"
+     "updated": "2027-01-01"
     },
     {
      "created": "2026-08-07",
@@ -11006,6 +11008,7 @@
      "created": "2026-06-01",
      "governs": [
       ".github/workflows/daily-dashboard.yml",
+      "scripts/daily_gate.sh",
       "kpi_history.json"
      ],
      "path": "docs/kb-notes/playbook-github-scheduled-workflow-reliability.md",
@@ -11021,7 +11024,7 @@
      ],
      "title": "GitHub scheduled-workflow reliability \u2014 diagnosing a missed cron + the backstop-cron fix",
      "type": "playbook",
-     "updated": "2026-06-22"
+     "updated": "2027-01-01"
     },
     {
      "created": "2026-08-09",
@@ -13020,7 +13023,7 @@
      ],
      "title": "CI and merge machinery \u2014 Decisions & Lessons",
      "type": null,
-     "updated": "2026-12-16"
+     "updated": "2027-01-01"
     },
     {
      "created": "2026-07-14",
@@ -16450,7 +16453,7 @@
      ],
      "title": "Program requirements harvest lessons \u2014 archive 10 (S747 onward)",
      "type": null,
-     "updated": "2026-12-31"
+     "updated": "2027-01-01"
     },
     {
      "created": "2026-10-15",
@@ -16715,7 +16718,7 @@
      ],
      "title": "Roadmap Archive, part 12",
      "type": null,
-     "updated": "2026-12-31"
+     "updated": "2027-01-01"
     },
     {
      "created": "2026-06-10",
@@ -17702,7 +17705,7 @@
      ],
      "title": "EACR \u2014 Exhibit & CR Adoption \u2014 lane state",
      "type": null,
-     "updated": "2026-12-31"
+     "updated": "2027-01-01"
     },
     {
      "created": "2026-08-28",
@@ -17768,7 +17771,7 @@
      ],
      "title": "Implementation Funding tab / the $35M model \u2014 lane state",
      "type": null,
-     "updated": "2026-12-31"
+     "updated": "2027-01-01"
     },
     {
      "created": "2026-10-23",
@@ -17960,7 +17963,7 @@
      ],
      "title": "Program requirements harvest \u2014 lane state",
      "type": null,
-     "updated": "2026-12-31"
+     "updated": "2027-01-01"
     },
     {
      "created": "2026-08-28",
@@ -18084,7 +18087,7 @@
      ],
      "title": "SkyView / the CCR curation interface \u2014 lane state",
      "type": null,
-     "updated": "2026-12-28"
+     "updated": "2027-01-01"
     },
     {
      "created": "2026-10-18",
@@ -18103,7 +18106,7 @@
      ],
      "title": "The Commons \u2014 one tracking system for the common references, and a Commons dash \u2014 lane state",
      "type": null,
-     "updated": "2026-12-31"
+     "updated": "2027-01-01"
     },
     {
      "created": "2026-08-28",
@@ -18752,7 +18755,7 @@
      ],
      "title": "Session 882 handoff (from Sky 881)",
      "type": null,
-     "updated": "2026-12-31"
+     "updated": "2027-01-01"
     },
     {
      "created": "2026-12-27",

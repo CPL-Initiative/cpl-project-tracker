@@ -88,7 +88,7 @@ Scopes, plans, specs, briefs and workstream handoffs — everything in `docs/` t
 | [Noncredit & Learning-Partner CPL — a thinking document](../noncredit_cpl_thinking.md) | `noncredit_cpl_thinking.md` | 2026-08-05 |  |
 | [Noncredit CIP categories — scope, and the pathway that does not need the TOP](../noncredit_cip_category_scope.md) | `noncredit_cip_category_scope.md` | 2026-08-14 |  |
 | [Phrase scope — the measurement, and why GR is a one-line fix](../phrase_scope_analysis.md) | `phrase_scope_analysis.md` | 2026-08-19 |  |
-| [Program requirements harvest lessons — archive 10 (S747 onward)](../program_requirements_harvest_lessons_archive_10.md) | `program_requirements_harvest_lessons_archive_10.md` | 2026-11-29 | 2026-12-31 |
+| [Program requirements harvest lessons — archive 10 (S747 onward)](../program_requirements_harvest_lessons_archive_10.md) | `program_requirements_harvest_lessons_archive_10.md` | 2026-11-29 | 2027-01-01 |
 | [Program requirements harvest lessons — archive 2 (S360-S371)](../program_requirements_harvest_lessons_archive_2.md) | `program_requirements_harvest_lessons_archive_2.md` | 2026-10-15 | 2026-10-15 |
 | [Program requirements harvest lessons — archive 3 (S399-S415)](../program_requirements_harvest_lessons_archive_3.md) | `program_requirements_harvest_lessons_archive_3.md` | 2026-10-22 | 2026-10-30 |
 | [Program requirements harvest lessons — archive 4 (S419 onward)](../program_requirements_harvest_lessons_archive_4.md) | `program_requirements_harvest_lessons_archive_4.md` | 2026-11-08 | 2026-11-12 |
@@ -104,7 +104,7 @@ Scopes, plans, specs, briefs and workstream handoffs — everything in `docs/` t
 | [Public/private repo split — scope](../public_private_repo_split_scope.md) | `public_private_repo_split_scope.md` | 2026-08-19 |  |
 | [Re-loading map_student_credit with its credit columns](../map_student_credit_reload.md) | `map_student_credit_reload.md` | 2026-08-10 | 2026-08-10 |
 | [Regulatory Action Proposal — conforming §55050 to Ed. Code Article 9](../t5_55050_regulatory_action_proposal.md) | `t5_55050_regulatory_action_proposal.md` | 2026-08-26 | 2026-08-26 |
-| [Roadmap Archive, part 12](../roadmap_archive_12.md) | `roadmap_archive_12.md` | 2026-12-25 | 2026-12-31 |
+| [Roadmap Archive, part 12](../roadmap_archive_12.md) | `roadmap_archive_12.md` | 2026-12-25 | 2027-01-01 |
 | [Rules-based official-ID folds — the severed evidence index + tiered fold rule (the SPAN 200 case)](../official_id_fold_scope.md) | `official_id_fold_scope.md` | 2026-06-10 |  |
 | [S748 readers — notes for the next session (holds by key, Sierra and Skyline)](../s748_readers_NOTES.md) | `s748_readers_NOTES.md` | 2026-11-28 |  |
 | [SB 135 sweep — all 16 CPL revisions against Ed. Code §78093–78093.2](../gr_sb135_row_sweep.md) | `gr_sb135_row_sweep.md` | 2026-08-25 | 2026-08-25 |

@@ -1,7 +1,7 @@
 ---
 title: "EACR — Exhibit & CR Adoption — lane state"
 created: 2026-08-28
-updated: 2026-12-31
+updated: 2027-01-01
 tags: [reference, roadmap-lane]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference/lanes
@@ -40,11 +40,11 @@ among MAP's titles of today, so a corrected title loses some evidence there and 
 
 **The Exhibits list, December 29** (Sam: `r-exhibits-view-six-changes-sam-2026-12-29`, `r-past-exhibit-names-are-a-record-sam-2026-12-29`; [#5771](https://github.com/CPL-Initiative/cpl-project-tracker/pull/5771)). The filters stand in two menus that take several picks, *Show* and *CPL type*; AI Assist is a button beside Curate; each title shows its common subject, saved on the title or read from the courses that give credit (3,167 of 3,192 have one); the details put short facts on one line. *Past names* is a record with nothing to do, and each names the exhibit in use today. A certification's name with a colon after its code is read as the name a person kept, so *Waiting for a rename* went from 23 to 2.
 
-**Exhibits with no issuer, December 31.** Las Positas College's eight apprenticeship exhibits take the Automotive Apprenticeship Group
+**Exhibits with no issuer, January 1, 2027.** Las Positas College's eight apprenticeship exhibits take the Automotive Apprenticeship Group
 (AAG) as their issuer (Sam: *"Yes, all four"*, `r-four-approvals-subjects-issuer-public-key-sam-2026-12-31`): seven
-`issuing_agency_override` rows, one a title, on `main` (#6059); the apply waits its turn, after the 103 outcome lists. The daily build
-takes a named issuer before a blank one of the same confidence (#6060): 194 of 3,368 exhibit cards show none, 83 of them gain one at the
-next build, and 111 stay blank because nothing on file names one. The list of issuers itself: [`commons`](commons.md), *Agency Issuers*.
+`issuing_agency_override` rows, one a title (#6059, #6075). The daily build takes a named issuer before a blank one of the same confidence
+(#6060). Since its run of January 1, 104 of 3,368 exhibit cards show none (194 before), because nothing on file names one. The list of
+issuers itself: [`commons`](commons.md), *Agency Issuers*.
 **For Sam:** retire or keep the old title *AAG Industry Recognized Training* (`hunt-exhibits-aag-old-title-s881`, January 7); and
 *Apprenticeship Engines Lab* stands under Aviation, though its issuer is automotive: which is right?
 
