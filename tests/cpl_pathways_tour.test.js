@@ -22,7 +22,7 @@ function open(hash, answer) {
   const sent = [], page = HTML.replace('<script src="../../cpl_api.js"></script>', () => "<script>" + API + "</script>").replace(/<script src="[^"]*"[^>]*><\/script>/g, "");
   const dom = new JSDOM(page, { url: AT + (hash || ""), runScripts: "dangerously", pretendToBeVisual: true, beforeParse(w) {
     w.scrollTo = () => {};
-    w.fetch = (url, init) => { sent.push({ url: String(url), init }); return answer ? answer() : Promise.resolve({ ok: true, status: 201 }); };
+    w.fetch = (url, init) => { sent.push({ url: String(url), init }); return answer ? answer() : Promise.resolve(init.headers.apikey ? { ok: true, status: 201 } : { ok: false, status: 401 }); }; // the database refuses a call with no key
   } });
   const w = dom.window, d = w.document, slides = [...d.querySelectorAll("section.slide")];
   const it = { w, d, sent, slides, shown: () => slides.filter((s) => !s.hidden).map((s) => s.id).join(), said: () => txt(d.getElementById("j-said")), form: d.getElementById("join"), button: d.querySelector("#join .fill") };

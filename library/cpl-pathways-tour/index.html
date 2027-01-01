@@ -531,11 +531,13 @@ h4{margin:0;font:400 clamp(18px,1.5vw,22px)/1.25 var(--big);letter-spacing:-.012
 // which a visitor may add to and only the team may read. Credit requests (cpl_pathways_requests.js) shows these apart, by their
 // program_id. Nothing is emailed.
 window.CPL_TOUR_SEND = function (form) {
-  var PILOT = "College CPL site pilot";
+  var PILOT = "College CPL site pilot", SUPABASE_URL = "https://hvuwhnbuahrtptokpqfh.supabase.co";
+  // The public key comes from cpl_api.js. Without that file no key goes, the database refuses, and the page says so.
+  function apiHeaders(token, extra) { var A = window.CPL_API; return A ? A.headers(token, extra) : (extra || {}); }
   function cut(value, most) { return String(value || "").trim().slice(0, most); }
-  return fetch(CPL_API.url + "/rest/v1/cpl_adoption_interest", {
+  return fetch(SUPABASE_URL + "/rest/v1/cpl_adoption_interest", {
     method: "POST",
-    headers: CPL_API.headers(null, { "Content-Type": "application/json", "Prefer": "return=minimal" }),
+    headers: apiHeaders(null, { "Content-Type": "application/json", "Prefer": "return=minimal" }),
     body: JSON.stringify({
       program_id: "pilot:college-cpl-site", program_label: PILOT, course_title: PILOT, credentials: PILOT,
       adopter_college: cut(form.college, 120), contact_name: cut(form.name, 120), contact_email: cut(form.email, 200), note: cut(form.note, 2000) || null
