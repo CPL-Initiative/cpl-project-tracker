@@ -5,7 +5,9 @@
 //   A. a code reaching a reader, from any committed read or from a system the file does not list;
 //   B. a script that prints source_system itself in place of asking the file;
 //   C. a page that draws the sentence with a code in it, or with empty parentheses;
-//   D. COBI opening without the file, and a page losing the outcomes when the file has not loaded.
+//   D. COBI opening without the file, and a page losing the outcomes when the file has not loaded;
+//   E. a list numbered twice ("1. 1. Assess"), a number that is part of the statement cut off, a list whose numbers are not the
+//      page's own losing them, and a line of no-break spaces, which cannot wrap.
 //
 // Run from repo root: `npm test` (or `node tests/outcome_source_words.test.js`).
 const fs = require("fs");
@@ -17,7 +19,7 @@ const read = (f) => fs.readFileSync(path.join(ROOT, f), "utf8");
 const results = [], check = (name, ok, why) => results.push([name, !!ok, why]);
 const txt = (n) => String((n && n.textContent) || "").replace(/\s+/g, " ").trim();
 const until = async (get) => { for (let i = 0; i < 200; i++) { const got = get(); if (got) return got; await new Promise((go) => setTimeout(go, 20)); } return get(); };   // up to 4 seconds, on a busy machine
-const { word } = require("../outcome_source_words.js");
+const { word, lines } = require("../outcome_source_words.js");
 const WORDS = read("outcome_source_words.js");
 const PAGES = ["coci_lookup.js", "commons_data.js", "cpl_pathways.js", "program_requirements.js"];
 
@@ -54,11 +56,48 @@ check("⭐ B no script prints source_system itself", !printed.length, printed.jo
 check("B the scan reads the four pages, and would name a script that prints it", PAGES.every((f) => named.includes(f))
   && prints('x = o.source_system ? " (" + o.source_system + ")" : "";').length === 1 && prints("var { source_system } = o;").length === 1);
 
+/* E. The lines. As filed: Cabrillo ACCT 6 (run 53005499503), Los Medanos ART 003 (53032948107), Palo Verde (52113989532), Santa
+   Barbara (48525689418), Marin (46312672023), the Desert (20261205122401), San Jose City REST 123 (48526216401), and with
+   letters Merced BIOL-06 and AGEH 4 (50444419293). */
+const nb = (s) => s.replace(/ /g, "\u00a0"), same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+const VALUE = "Explain the concept of highest and best use and evaluate its role in determining property value.", STEPS = "Describe and apply the steps in the appraisal process";
+const cut = [
+  [["1. Build dynamic spreadsheets tailored to the specific requirements of an accounting department.", "2. Create cell references, functions, and embedded formulas."],
+    ["Build dynamic spreadsheets tailored to the specific requirements of an accounting department.", "Create cell references, functions, and embedded formulas."]],
+  [["1.CSLO (GESLO) : Human Communication At the completion of the course", "2. CSLO (GESLO) : Ethical Insight At the completion of the course"],
+    ["Human Communication At the completion of the course", "Ethical Insight At the completion of the course"]],
+  [["SLO #1: Evaluate brain function", "SLO #2: Evaluate and describe the disease"], ["Evaluate brain function", "Evaluate and describe the disease"]],
+  [["CSLO 1: Read critically", "CSLO 2: Analyze and explain"], ["Read critically", "Analyze and explain"]],
+  [["SLO1- Analyze the chosen play", "SLO2- Work effectively"], ["Analyze the chosen play", "Work effectively"]],
+  [["(1) Sign a greeting.", "(2) Sign a farewell."], ["Sign a greeting.", "Sign a farewell."]],
+  [["1 - Recognize shapes.", "2 - Name colors."], ["Recognize shapes.", "Name colors."]],
+  [["1. Outcomes assessment is explained.", "2. Objective tests are written."], ["Outcomes assessment is explained.", "Objective tests are written."]],
+  [["A. Analyze Environmental Science terms.", "B. Describe Environmental Science concepts."], ["Analyze Environmental Science terms.", "Describe Environmental Science concepts."]],
+  [["a) read a plan", "b) draw a plan"], ["read a plan", "draw a plan"]],
+  [["1.\u00a0" + nb(VALUE)], [VALUE]]
+].filter(([filed, shown]) => !same(lines(filed), shown));
+check("⭐ E a printed number or letter the page numbers again leaves it, with its label", !cut.length, cut.map(([filed]) => filed[0] + " gives " + lines(filed)[0]).join("; "));
+const kept = [
+  ["Assess the effect of business decisions.", "Apply accounting principles."],
+  ["3-D design principles are applied to a model.", "2-D design principles are applied to a poster."],
+  ["1.5 volt circuits are measured.", "2.5 volt circuits are measured."],
+  ["1. Interpret works of art.", "3. Analyze diverse works.", "4. Think critically."],
+  ["1. Apply audio aesthetics.", "Apply basic recording techniques."],
+  ["Lecture:", "1. Compare and contrast industry standards.", "2. Examine certifications."],
+  ["1.", "1 . Develop fundamental skills.", "2 . Accumulate knowledge."],
+  ["A. Applies to all SLOs.", "A1. Design and build a retail display for plants."],
+  ["A. fumigatus is told from A. niger."],
+  ["A. Read a plan.", "C. Draw a plan."],
+  []
+].filter((filed) => !same(lines(filed), filed));
+check("⭐ E every other list stands as filed, a number that is part of the statement too", !kept.length, kept.map((filed) => filed[0] + " gives " + lines(filed)[0]).join("; "));
+check("E a no-break space shows as a plain one, and the filed list is left as it was", (() => { const filed = [nb(VALUE), nb(STEPS)]; return same(lines(filed), [VALUE, STEPS]) && same(filed, [nb(VALUE), nb(STEPS)]); })());
+
 /* C. One course drawn on each page: an outline read at eLumen's public view, one a person handed over, and the statewide
-   outline's objectives, which two of the pages read. */
+   outline's objectives, which two of the pages read. The first prints its own numbers (E). */
 const COLLEGE = "Fresno City College", AT = { source_kind: "course_outline", read_run: 20, loaded_at: "2026-12-31T20:00:00Z", source_url: "https://example.org/outline/weld1" };
-const ROWS = [["elumen_public_view", "slo", "Strike an arc."], ["handover", "slo", "Set the current."], ["ccn_template", "objective", "Read a weld symbol."]].map(([source_system, kind, said], i) => Object.assign({
-  course_code: "WELD 1", course_title: "Arc Welding", kind, heading: "Learning Outcomes", lead: null, outcomes: [said], maps_to: null, shape: "list", fingerprint: String(i).repeat(32), source_system }, AT));
+const ROWS = [["elumen_public_view", "slo", ["1. Strike\u00a0an arc.", "2. Weld a joint."]], ["handover", "slo", "Set the current."], ["ccn_template", "objective", "Read a weld symbol."]].map(([source_system, kind, said], i) => Object.assign({
+  course_code: "WELD 1", course_title: "Arc Welding", kind, heading: "Learning Outcomes", lead: null, outcomes: [].concat(said), maps_to: null, shape: "list", fingerprint: String(i).repeat(32), source_system }, AT));
 const answer = (body, extra) => Promise.resolve({ ok: true, status: 200, headers: { get: () => null }, json: () => Promise.resolve(JSON.parse(JSON.stringify(body))), text: () => Promise.resolve(""), ...extra });
 const live = (files) => (url) => {
   url = decodeURIComponent(String(url));
@@ -121,18 +160,22 @@ check("D the site publishes it", /^publish outcome_source_words\.js$/m.test(read
 PAGES.forEach((f) => {
   const fn = /function sourceName\(o\) \{.*\}\n/.exec(read(f)), ask = (N) => { try { return new Function("window", fn[0] + "return sourceName;")({ CPL_OUTCOME_SOURCE: N })({ source_system: "elumen_public_view" }); } catch (e) { return String(e); } };
   check("D " + f + " draws on without it, and prints no name", ask(undefined) === "" && ask({ word }) === " (eLumen)", ask(undefined) + " | " + ask({ word }));
+  const own = /function outcomeLines\(o\) \{.*\}\n/.exec(read(f)), list = (N) => { try { return new Function("window", own[0] + "return outcomeLines;")({ CPL_OUTCOME_SOURCE: N })({ outcomes: ["1. Read."] }).join(); } catch (e) { return String(e); } };
+  check("D " + f + " lists the filed lines without it, or with an older copy of it", list(undefined) === "1. Read." && list({ word }) === "1. Read." && list({ word, lines }) === "Read.", [undefined, { word }, { word, lines }].map(list).join(" | "));
 });
 
 (async () => {
   for (const f of PAGES) {
-    let said = [], whole = "", why = "";
+    let said = [], whole = "", why = "", items = [];
     try {
       const [box, at] = await DRAW[f]();
       await until(() => /As printed in/.test(txt(box())));
       said = [...box().querySelectorAll(at)].map(txt).filter((s) => /^As printed in/.test(s)); whole = txt(box());
+      items = [...box().querySelectorAll("li")].map((li) => li.textContent);
     } catch (e) { why = String((e && e.stack) || e).slice(0, 400); }
     const state = said.filter((s) => /statewide/.test(s)), own = said.filter((s) => !/statewide/.test(s));
     check("⭐ C " + f + " names eLumen in words", own.length === 2 && /^As printed in the course outline of record \(eLumen\), read [^()_]+\.$/.test(own[0]), why || said.join(" | "));
+    check("⭐ E " + f + " numbers a printed list once, in lines that wrap", items.includes("Strike an arc.") && items.includes("Weld a joint."), why || items.join(" | "));
     check("C " + f + " leaves the parentheses out where there is no name, and prints no code anywhere", own.length === 2 && /^As printed in the course outline of record, read [^()_]+\.$/.test(own[1])
       && !/_|handover/.test(whole), why || whole);
     if (f === "commons_data.js" || f === "cpl_pathways.js") check("C " + f + " keeps the statewide outline's own words", state.length === 1 && /^As printed in the statewide course outline, read [^()_]+\.$/.test(state[0]), why || said.join(" | "));
