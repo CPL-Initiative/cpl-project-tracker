@@ -1,0 +1,104 @@
+{
+ "college": "Foothill College",
+ "questions": {
+  "edition": "Which pages of the archived edition hold course outlines?",
+  "list": "Which of the 22 courses with neither SLOs nor objectives does the edition's outline list hold?",
+  "outline": "Does the archived outline print both lists?"
+ },
+ "keywords": [
+  "outline",
+  "Student Learning Outcomes",
+  "Course Objectives",
+  "Description"
+ ],
+ "stop_on_refusal": true,
+ "pages": [
+  {
+   "url": "https://catalog.foothill.edu/archive/2025-2026/",
+   "answers": [
+    "edition"
+   ],
+   "links": "(?i)outline|courses"
+  },
+  {
+   "url": "https://catalog.foothill.edu/archive/2025-2026/course-outlines/",
+   "answers": [
+    "list"
+   ],
+   "file": "links",
+   "links": "(?i)/course-outlines/(APPT-(190|13[0-9]|15[0-9]B?C?|179A)|APSM|ART-4J|CHLD-91|DANC-(2A|2B|3A|3B|4A|4B|13A|13B|14)|KINS-8[24]|PHOT-71)"
+  },
+  {
+   "url": "https://catalog.foothill.edu/archive/2025-2026/course-outlines/APPT-190/",
+   "answers": [
+    "outline"
+   ]
+  },
+  {
+   "url": "https://catalog.foothill.edu/archive/2024-2025/",
+   "answers": [
+    "edition"
+   ],
+   "links": "(?i)outline|courses"
+  },
+  {
+   "url": "https://catalog.foothill.edu/archive/2024-2025/course-outlines/",
+   "answers": [
+    "list"
+   ],
+   "file": "links",
+   "links": "(?i)/course-outlines/(APPT-(190|13[0-9]|15[0-9]B?C?|179A)|APSM|ART-4J|CHLD-91|DANC-(2A|2B|3A|3B|4A|4B|13A|13B|14)|KINS-8[24]|PHOT-71)"
+  },
+  {
+   "url": "https://catalog.foothill.edu/archive/2024-2025/course-outlines/DANC-2A/",
+   "answers": [
+    "outline"
+   ]
+  },
+  {
+   "url": "https://catalog.foothill.edu/archive/2023-2024/",
+   "answers": [
+    "edition"
+   ],
+   "links": "(?i)outline|courses"
+  },
+  {
+   "url": "https://catalog.foothill.edu/archive/2023-2024/course-outlines/",
+   "answers": [
+    "list"
+   ],
+   "file": "links",
+   "links": "(?i)/course-outlines/(APPT-(190|13[0-9]|15[0-9]B?C?|179A)|APSM|ART-4J|CHLD-91|DANC-(2A|2B|3A|3B|4A|4B|13A|13B|14)|KINS-8[24]|PHOT-71)"
+  },
+  {
+   "url": "https://catalog.foothill.edu/archive/2022-2023/",
+   "answers": [
+    "edition"
+   ],
+   "links": "(?i)outline|courses"
+  },
+  {
+   "url": "https://catalog.foothill.edu/archive/2022-2023/course-outlines/",
+   "answers": [
+    "list"
+   ],
+   "file": "links",
+   "links": "(?i)/course-outlines/(APPT-(190|13[0-9]|15[0-9]B?C?|179A)|APSM|ART-4J|CHLD-91|DANC-(2A|2B|3A|3B|4A|4B|13A|13B|14)|KINS-8[24]|PHOT-71)"
+  },
+  {
+   "url": "https://catalog.foothill.edu/archive/2021-2022/",
+   "answers": [
+    "edition"
+   ],
+   "links": "(?i)outline|courses"
+  },
+  {
+   "url": "https://catalog.foothill.edu/archive/2021-2022/course-outlines/",
+   "answers": [
+    "list"
+   ],
+   "file": "links",
+   "links": "(?i)/course-outlines/(APPT-(190|13[0-9]|15[0-9]B?C?|179A)|APSM|ART-4J|CHLD-91|DANC-(2A|2B|3A|3B|4A|4B|13A|13B|14)|KINS-8[24]|PHOT-71)"
+  }
+ ]
+}
