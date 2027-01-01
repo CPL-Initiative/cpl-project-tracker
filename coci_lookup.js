@@ -274,6 +274,8 @@
   function sourcePage(url) { var L = window.CPL_OUTLINE_LINKS; return L ? L.page(url) : /[?&]reportId=/i.test(url || "") ? "" : url || ""; }
   /* The system an outcome was read from, in parentheses, or "" where it has no name to print (outcome_source_words.js). */
   function sourceName(o) { var N = window.CPL_OUTCOME_SOURCE, name = N ? N.word(o.source_system) : ""; return name ? " (" + name + ")" : ""; }
+  /* Its lines, numbered once and able to wrap (the same file). */
+  function outcomeLines(o) { var N = window.CPL_OUTCOME_SOURCE, items = o.outcomes || []; return N && N.lines ? N.lines(items) : items; }
   var outcomeCache = {};
   // The newer read wins by its date, never by the run number's size (Sam, 2026-11-30, r-cor-read-ranking-newer-read-wins-
   // sam-2026-11-30): a 14-digit Grok run must not outrank a later tracker reread. The table keeps no read date, so the
@@ -353,8 +355,9 @@
       var maps = o.maps_to || [];
       box.appendChild(el("span", { class: "lbl" }, [(o.heading || "Learning outcomes") + " (" + o.outcomes.length + ")"]));
       if (o.lead) box.appendChild(document.createTextNode(o.lead));
-      box.appendChild(o.shape === "paragraph" && o.outcomes.length === 1 ? el("p", {}, [o.outcomes[0]])
-        : el("ol", {}, o.outcomes.map(function (t, i) {
+      var items = outcomeLines(o);
+      box.appendChild(o.shape === "paragraph" && items.length === 1 ? el("p", {}, [items[0]])
+        : el("ol", {}, items.map(function (t, i) {
           var li = el("li", {}, [t]);
           if (maps[i] && maps[i].length) li.appendChild(el("span", { class: "muted maps" }, ["Maps to: " + maps[i].join("; ")]));
           return li;
