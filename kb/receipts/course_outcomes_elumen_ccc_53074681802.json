@@ -1,0 +1,7380 @@
+{
+ "what": "course_outcomes_load: course SLOs as printed, by college and course (Sheet 70 card 3)",
+ "host": "elumen_ccc",
+ "load_run": "53074681802",
+ "reads": [
+  "kb/course_outcomes/elumen_ccc/read_53070015455_p1of1.json"
+ ],
+ "kind": "missing",
+ "held_back": 480,
+ "held_back_never_posted": 0,
+ "held_back_never_posted_rows": [],
+ "left_rows": [
+  {
+   "college": "Contra Costa College",
+   "kind": "objective",
+   "why": "the college's own objectives are on file and stay the current ones",
+   "courses": [
+    "ART224",
+    "ART274",
+    "BIOSC145",
+    "BIOSC147",
+    "BIOSC183",
+    "BIOSC186",
+    "BIOSC883N",
+    "BIOSC886N",
+    "ENGIN170",
+    "ENGIN255",
+    "MEDIC226"
+   ]
+  },
+  {
+   "college": "Contra Costa College",
+   "kind": "slo",
+   "why": "the college's own SLOs are on file and stay the current ones",
+   "courses": [
+    "ADJUS 120",
+    "ADJUS 121",
+    "ADJUS 122",
+    "ADJUS 124",
+    "ADJUS 125",
+    "ADJUS 126",
+    "ADJUS 128",
+    "ADJUS 130",
+    "ADJUS 139",
+    "ADJUS 171",
+    "ADJUS 221",
+    "ADJUS 222",
+    "ADJUS 223",
+    "ADJUS 260",
+    "ADJUS135",
+    "AFRAM110",
+    "AFRAM112",
+    "AFRAM113",
+    "AFRAM120",
+    "AFRAM122",
+    "AFRAM123",
+    "AFRAM140",
+    "AFRAM210",
+    "AFRAM225",
+    "AFRAM226",
+    "AFRAM228",
+    "ANTHR 125",
+    "ANTHR 130",
+    "ANTHR 150",
+    "ART 117",
+    "ART101",
+    "ART102",
+    "ART108",
+    "ART113",
+    "ART114",
+    "ART115",
+    "ART118",
+    "ART120",
+    "ART124",
+    "ART132",
+    "ART134",
+    "ART140",
+    "ART145",
+    "ART147",
+    "ART158",
+    "ART160",
+    "ART161",
+    "ART165",
+    "ART174",
+    "ART184",
+    "ART194",
+    "ART222",
+    "ART224",
+    "ART232",
+    "ART240",
+    "ART245",
+    "ART258",
+    "ART261",
+    "ART274",
+    "ART284",
+    "ARTHC1100",
+    "ARTHC1200",
+    "ASTRC1001",
+    "AUSER 141",
+    "AUSER101",
+    "AUSER103",
+    "AUSER111",
+    "AUSER113",
+    "AUSER115",
+    "AUSER117",
+    "AUSER123",
+    "AUSER124",
+    "AUSER125",
+    "AUSER126",
+    "AUSER153",
+    "AUSER203",
+    "AUSER207",
+    "AUSER225",
+    "AUSER226",
+    "AUSER238",
+    "BIOLC1000",
+    "BIOSC119",
+    "BIOSC132",
+    "BIOSC134",
+    "BIOSC145",
+    "BIOSC147",
+    "BIOSC157",
+    "BIOSC159",
+    "BIOSC160",
+    "BIOSC172",
+    "BIOSC172L",
+    "BIOSC182",
+    "BIOSC183",
+    "BIOSC186",
+    "BIOSC188",
+    "BIOSC857N",
+    "BIOSC859N",
+    "BIOSC875N",
+    "BIOSC876N",
+    "BIOSC882N",
+    "BIOSC883N",
+    "BIOSC886N",
+    "BIOSC888N",
+    "BOT 118",
+    "BOT 210A",
+    "BOT 222",
+    "BOT 224",
+    "BOT 226",
+    "BOT 243",
+    "BOT 248",
+    "BOT200",
+    "BOT242",
+    "BUS 102",
+    "BUS 109",
+    "BUS 120",
+    "BUS 125",
+    "BUS 181",
+    "BUS 186",
+    "BUS 187",
+    "BUS 240",
+    "BUS 294",
+    "BUS188",
+    "CCT155",
+    "CCT160",
+    "CCT275",
+    "CDEVC1000",
+    "CHEM 120",
+    "CHEM 121",
+    "CHEM 226",
+    "CHEM 227",
+    "CHEM119",
+    "CHIN120",
+    "CHIN121",
+    "CIS 110",
+    "CIS 135",
+    "CIS101",
+    "CIS125",
+    "CIS166A",
+    "CIS190B",
+    "CIS898N",
+    "CIS899N",
+    "COMM C1000",
+    "COMP 112",
+    "COMP 165",
+    "COMP 200",
+    "COMP 210",
+    "COMP 265",
+    "COMP110",
+    "COUNS120",
+    "COUNS130",
+    "COUNS140",
+    "CULIN 120",
+    "CULIN 127",
+    "CULIN 231",
+    "CULIN 241A",
+    "CULIN 241B",
+    "DANCE101",
+    "DANCE118A",
+    "DANCE161A",
+    "DRAMA 101",
+    "DRAMA102",
+    "DRAMA103",
+    "DRAMA106",
+    "DRAMA107",
+    "DRAMA108",
+    "DRAMA109",
+    "DRAMA110",
+    "DRAMA122",
+    "DRAMA123",
+    "DRAMA125",
+    "DRAMA126",
+    "DRAMA130",
+    "DRAMA165",
+    "DRAMA221A",
+    "DRAMA221B",
+    "DRAMA221C",
+    "ECHD 120",
+    "ECHD 124",
+    "ECHD 125",
+    "ECHD 126",
+    "ECHD 144",
+    "ECHD 220",
+    "ECHD109",
+    "ECHD127",
+    "ECHD128",
+    "ECHD133",
+    "ECHD139",
+    "ECHD150",
+    "ECHD152",
+    "ECHD222",
+    "ECHD223",
+    "ECHD290",
+    "ECON C2001",
+    "ECON C2002",
+    "EMED107",
+    "EMED110",
+    "EMED130",
+    "EMED135",
+    "EMED200",
+    "EMED201",
+    "EMED202",
+    "EMED203",
+    "EMED204",
+    "EMED205",
+    "ENGIN112",
+    "ENGIN170",
+    "ENGIN200",
+    "ENGIN230",
+    "ENGIN240",
+    "ENGIN255",
+    "ENGL 163",
+    "ENGL 210B",
+    "ENGL 220B",
+    "ENGL 230B",
+    "ENGL 274",
+    "ENGL 293H",
+    "ENGL C1003",
+    "ENGL142B",
+    "ENGL225",
+    "ENGL800N",
+    "ENGL842N",
+    "ENGLC1000",
+    "ENGLC1000E",
+    "ENGLC1001",
+    "ESL132",
+    "ESL192",
+    "ESL195",
+    "ESL811N",
+    "ESL823N",
+    "ESL829N",
+    "ESL835AN",
+    "ESL835BN",
+    "ESL843N",
+    "ESL846N",
+    "ESL849N",
+    "ESL850N",
+    "ESL851N",
+    "ESL863N",
+    "ESL866N",
+    "ESL869N",
+    "ESL883N",
+    "ESL886N",
+    "ESL889N",
+    "GEOG 120",
+    "GEOG 120L",
+    "GEOG 130",
+    "GEOG 150",
+    "GEOG 160",
+    "GEOG126",
+    "HED106",
+    "HED108",
+    "HED110",
+    "HED113",
+    "HED115",
+    "HED120",
+    "HED133",
+    "HIST 110",
+    "HIST 122",
+    "HIST 123",
+    "HIST 124",
+    "HIST 127",
+    "HIST 140",
+    "HIST 141",
+    "HIST C1001",
+    "HIST C1002",
+    "HUMAN113",
+    "HUMAN120",
+    "HUMAN130",
+    "HUMAN180",
+    "JAPAN120",
+    "JAPAN121",
+    "JRNAL 120",
+    "JRNAL122",
+    "JRNAL123",
+    "JRNAL124",
+    "JRNAL130",
+    "JRNAL158",
+    "JRNAL222",
+    "JRNAL223",
+    "KINES 199",
+    "KINES190",
+    "KINES191",
+    "KINES194",
+    "KINES197",
+    "KINES198",
+    "KINES201",
+    "KINES205",
+    "KINES225",
+    "LARAZ 113",
+    "LARAZ 130",
+    "LARAZ110",
+    "LARAZ125",
+    "LARAZ127",
+    "LARAZ131",
+    "LARAZ141",
+    "LARAZ165",
+    "LARAZ190",
+    "LIBST110A",
+    "MATH 118",
+    "MATH 171",
+    "MATH 180",
+    "MATH C2210",
+    "MATH C2220",
+    "MATH120",
+    "MATH121",
+    "MATH135",
+    "MATH185",
+    "MATH200",
+    "MATH290",
+    "MATH292",
+    "MEDIA 130",
+    "MEDIA 152",
+    "MEDIA 153",
+    "MEDIA 161",
+    "MEDIA 165",
+    "MEDIA101",
+    "MEDIA162",
+    "MEDIA166",
+    "MEDIA170",
+    "MEDIC114",
+    "MEDIC150",
+    "MEDIC200",
+    "MEDIC205",
+    "MEDIC206",
+    "MEDIC208",
+    "MEDIC209",
+    "MEDIC210",
+    "MEDIC211",
+    "MEDIC226",
+    "MEDIC235",
+    "MEDIC236",
+    "MEDIC237",
+    "MEDIC238",
+    "MUSIC 108",
+    "MUSIC 109",
+    "MUSIC 114",
+    "MUSIC 190A",
+    "MUSIC 190B",
+    "MUSIC 191A",
+    "MUSIC 191B",
+    "MUSIC104",
+    "MUSIC119",
+    "MUSIC121",
+    "MUSIC130",
+    "MUSIC131",
+    "MUSIC150A",
+    "MUSIC150B",
+    "MUSIC151A",
+    "MUSIC151B",
+    "MUSIC155A",
+    "MUSIC155B",
+    "MUSIC155C",
+    "MUSIC155D",
+    "MUSIC158A",
+    "MUSIC158B",
+    "MUSIC159",
+    "MUSIC163",
+    "MUSIC167",
+    "MUSIC170",
+    "MUSIC171A",
+    "MUSIC171B",
+    "MUSIC175A",
+    "MUSIC175B",
+    "MUSIC175C",
+    "MUSIC175D",
+    "MUSIC176",
+    "MUSIC177",
+    "MUSIC195A",
+    "MUSIC195B",
+    "MUSIC195C",
+    "MUSIC195D",
+    "MUSIC222",
+    "MUSIC223",
+    "MUSIC250A",
+    "MUSIC250B",
+    "MUSIC251",
+    "MUSIC258",
+    "MUSIC259",
+    "MUSIC270A",
+    "MUSIC270B",
+    "MUSIC272",
+    "MUSIC275",
+    "NURS210",
+    "NURS211",
+    "NURS235",
+    "NURS236",
+    "NURS255",
+    "NURS256",
+    "NURS275",
+    "NURS276",
+    "PE102A",
+    "PE102B",
+    "PE103A",
+    "PE103B",
+    "PE105A",
+    "PE105B",
+    "PE116B",
+    "PE135B",
+    "PE250A",
+    "PE270A",
+    "PE273A",
+    "PHILO101",
+    "PHILO129",
+    "PHILO130",
+    "PHILO140",
+    "PHILO150",
+    "PHILO160",
+    "PHILO180",
+    "PHILO200",
+    "PHYS 120",
+    "PHYS 120H",
+    "PHYS 121",
+    "PHYS 121H",
+    "PHYS 130",
+    "PHYS 230",
+    "PHYS101",
+    "PHYS110",
+    "PHYS110D",
+    "PHYS110DL",
+    "PHYS110L",
+    "PHYS231",
+    "POLS C1000",
+    "POLSC 130",
+    "POLSC 140",
+    "POLSC 225",
+    "PSYC C1000",
+    "PSYCH 118",
+    "PSYCH 130",
+    "PSYCH 132",
+    "PSYCH120",
+    "PSYCH122",
+    "PSYCH126",
+    "PSYCH140",
+    "PSYCH150",
+    "PSYCH170",
+    "PSYCH222",
+    "PSYCH237",
+    "RE160",
+    "RE161",
+    "RE163",
+    "RE164",
+    "RE168",
+    "SOCI C1000",
+    "SOCI236",
+    "SOCIO 130",
+    "SOCIO 142",
+    "SOCIO 221",
+    "SOCIO 225",
+    "SOCIO222",
+    "SOCIO234",
+    "SOCIO245",
+    "SOCSC141",
+    "SOCSC296",
+    "SPAN110",
+    "SPAN111",
+    "SPAN112",
+    "SPAN116",
+    "SPAN120",
+    "SPAN121",
+    "SPAN220",
+    "SPAN221",
+    "SPAN230",
+    "SPAN231",
+    "SPCH 121I",
+    "SPCH122",
+    "SPCH141",
+    "SPCH160A",
+    "SPCH160B",
+    "STAT C1000"
+   ]
+  }
+ ],
+ "statewide_gives_way": 21,
+ "statewide_gives_way_rows": [
+  {
+   "college": "Contra Costa College",
+   "course_code": "ARTHC1100",
+   "kind": "objective",
+   "live_ids": [
+    215536
+   ]
+  },
+  {
+   "college": "Contra Costa College",
+   "course_code": "ARTHC1200",
+   "kind": "objective",
+   "live_ids": [
+    215537
+   ]
+  },
+  {
+   "college": "Contra Costa College",
+   "course_code": "ASTRC1001",
+   "kind": "objective",
+   "live_ids": [
+    215538
+   ]
+  },
+  {
+   "college": "Contra Costa College",
+   "course_code": "BIOLC1000",
+   "kind": "objective",
+   "live_ids": [
+    215539
+   ]
+  },
+  {
+   "college": "Contra Costa College",
+   "course_code": "CDEVC1000",
+   "kind": "objective",
+   "live_ids": [
+    215540
+   ]
+  },
+  {
+   "college": "Contra Costa College",
+   "course_code": "COMM C1000",
+   "kind": "objective",
+   "live_ids": [
+    215541
+   ]
+  },
+  {
+   "college": "Contra Costa College",
+   "course_code": "COMM C1004",
+   "kind": "objective",
+   "live_ids": [
+    215542
+   ]
+  },
+  {
+   "college": "Contra Costa College",
+   "course_code": "ECON C2001",
+   "kind": "objective",
+   "live_ids": [
+    215543
+   ]
+  },
+  {
+   "college": "Contra Costa College",
+   "course_code": "ECON C2002",
+   "kind": "objective",
+   "live_ids": [
+    215544
+   ]
+  },
+  {
+   "college": "Contra Costa College",
+   "course_code": "ENGL C1003",
+   "kind": "objective",
+   "live_ids": [
+    215548
+   ]
+  },
+  {
+   "college": "Contra Costa College",
+   "course_code": "ENGLC1000",
+   "kind": "objective",
+   "live_ids": [
+    215545
+   ]
+  },
+  {
+   "college": "Contra Costa College",
+   "course_code": "ENGLC1000E",
+   "kind": "objective",
+   "live_ids": [
+    215546
+   ]
+  },
+  {
+   "college": "Contra Costa College",
+   "course_code": "ENGLC1001",
+   "kind": "objective",
+   "live_ids": [
+    215547
+   ]
+  },
+  {
+   "college": "Contra Costa College",
+   "course_code": "HIST C1001",
+   "kind": "objective",
+   "live_ids": [
+    215549
+   ]
+  },
+  {
+   "college": "Contra Costa College",
+   "course_code": "HIST C1002",
+   "kind": "objective",
+   "live_ids": [
+    215550
+   ]
+  },
+  {
+   "college": "Contra Costa College",
+   "course_code": "MATH C2210",
+   "kind": "objective",
+   "live_ids": [
+    215551
+   ]
+  },
+  {
+   "college": "Contra Costa College",
+   "course_code": "MATH C2220",
+   "kind": "objective",
+   "live_ids": [
+    215552
+   ]
+  },
+  {
+   "college": "Contra Costa College",
+   "course_code": "POLS C1000",
+   "kind": "objective",
+   "live_ids": [
+    215553
+   ]
+  },
+  {
+   "college": "Contra Costa College",
+   "course_code": "PSYC C1000",
+   "kind": "objective",
+   "live_ids": [
+    215554
+   ]
+  },
+  {
+   "college": "Contra Costa College",
+   "course_code": "SOCI C1000",
+   "kind": "objective",
+   "live_ids": [
+    215555
+   ]
+  },
+  {
+   "college": "Contra Costa College",
+   "course_code": "STAT C1000",
+   "kind": "objective",
+   "live_ids": [
+    215556
+   ]
+  }
+ ],
+ "family_outlines": {
+  "posted": 0,
+  "held": [],
+  "other_title": []
+ },
+ "reparsed_held": 0,
+ "reparsed_held_rows": [],
+ "older_read_held": 0,
+ "older_read_held_rows": [],
+ "beside_other_read": 0,
+ "beside_other_read_rows": [],
+ "posted": 973,
+ "inserted": 973,
+ "kept": 0,
+ "skipped": 120,
+ "skipped_rows": [
+  {
+   "course_code": "ADJUS 099",
+   "status": 200,
+   "shape": "none",
+   "course_id": "96211ccf-d215-11ea-b9fc-497b0df4e47a",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "ADJUS 164",
+   "status": 200,
+   "shape": "none",
+   "course_id": "a2aaec5d-872d-11ea-8779-a7f1d9ad47a0",
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 11 objective(s) load as their own row"
+  },
+  {
+   "course_code": "ADJUS 298",
+   "status": 200,
+   "shape": "none",
+   "course_id": "4dc6720f-05c1-11eb-bf54-0b15754efc73",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "AFRAM 100",
+   "status": 200,
+   "shape": "none",
+   "course_id": "3627112f-277c-11eb-aaff-1b23f3cdea78",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "AFRAM 298",
+   "status": 200,
+   "shape": "none",
+   "course_id": "706651ab-05c2-11eb-bf54-4ff3a34503bd",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "AFRAM 300",
+   "status": 200,
+   "shape": "none",
+   "course_id": "822c795f-277d-11eb-aaff-81ea03d2fdbb",
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 5 objective(s) load as their own row"
+  },
+  {
+   "course_code": "ANTHR 298",
+   "status": 200,
+   "shape": "none",
+   "course_id": "a093b548-26b6-11eb-aaff-49a33a70e679",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "ANTHR 300",
+   "status": 200,
+   "shape": "none",
+   "course_id": "f5307dc4-239f-11eb-b9e7-270fbf984adc",
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 5 objective(s) load as their own row"
+  },
+  {
+   "course_code": "ART 100",
+   "status": 200,
+   "shape": "none",
+   "course_id": "b975ce53-277e-11eb-aaff-3dc819c7a907",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "ART 298",
+   "status": 200,
+   "shape": "none",
+   "course_id": "ca5cfbe5-2e98-11eb-a41d-49bb198cb28c",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "ASTRO 100",
+   "status": 200,
+   "shape": "none",
+   "course_id": "dc595ac0-2781-11eb-aaff-87068d16ccea",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "ASTRO 298",
+   "status": 200,
+   "shape": "none",
+   "course_id": "21f99c67-2e9a-11eb-a41d-2bda9dc7b442",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "AUSER 100",
+   "status": 200,
+   "shape": "none",
+   "course_id": "0773f3b8-2521-11eb-b5b9-7186f0280900",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "AUSER 298",
+   "status": 200,
+   "shape": "none",
+   "course_id": "db137c02-431a-11eb-a3c5-b550ad6d1a50",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "BIOSC 100",
+   "status": 200,
+   "shape": "none",
+   "course_id": "ebe7c9b2-2782-11eb-aaff-e12328ec1641",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "BIOSC 298",
+   "status": 200,
+   "shape": "none",
+   "course_id": "d3c7774e-4adb-11eb-a5a8-8713f413a062",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "BIOSC 300",
+   "status": 200,
+   "shape": "none",
+   "course_id": "2020e55f-add8-11eb-9aec-03b9c8b5fed4",
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 5 objective(s) load as their own row"
+  },
+  {
+   "course_code": "BOT 100",
+   "status": 200,
+   "shape": "none",
+   "course_id": "31dd8775-2784-11eb-aaff-4fca0ac2bc96",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "BOT 298",
+   "status": 200,
+   "shape": "none",
+   "course_id": "3f13ec4d-4add-11eb-a5a8-831dce215abe",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "BUS 100",
+   "status": 200,
+   "shape": "none",
+   "course_id": "9a94f335-4ade-11eb-a5a8-7fbe2f5589de",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "BUS 298",
+   "status": 200,
+   "shape": "none",
+   "course_id": "511a63a1-4d48-11eb-826d-6d36f3342296",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "CCT 298",
+   "status": 200,
+   "shape": "none",
+   "course_id": "af6a9aa4-4ae4-11eb-a5a8-1f658f2bcf95",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "CHEM 298",
+   "status": 200,
+   "shape": "none",
+   "course_id": "88a2e340-4ae3-11eb-a5a8-41c1935f4e5c",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "CHIN 100",
+   "status": 200,
+   "shape": "none",
+   "course_id": "4763a073-4ee9-11eb-a5a8-7f802ceda49a",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "CHIN 298",
+   "status": 200,
+   "shape": "none",
+   "course_id": "6c45a7d2-4eea-11eb-a5a8-3f2a23b551a1",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "CIS 100",
+   "status": 200,
+   "shape": "none",
+   "course_id": "809dc5de-4ec1-11eb-a5a8-6f88f910c614",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "CIS 298",
+   "status": 200,
+   "shape": "none",
+   "course_id": "71218951-4d44-11eb-826d-d3e8e9657557",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "COMP 100",
+   "status": 200,
+   "shape": "none",
+   "course_id": "1538083f-4f7a-11eb-826d-679eb531a2d2",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "COMP 298",
+   "status": 200,
+   "shape": "none",
+   "course_id": "edcdbb94-4d44-11eb-826d-abae3e810777",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "COUNS 100",
+   "status": 200,
+   "shape": "none",
+   "course_id": "c4b0b868-4f91-11eb-826d-c7e5ef29fb9b",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "COUNS 298",
+   "status": 200,
+   "shape": "none",
+   "course_id": "f1effc04-2e9a-11eb-a41d-c932fa541e88",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "COUNS 805N",
+   "status": 200,
+   "shape": "none",
+   "course_id": "5f185b3b-5105-11eb-ba7a-753f8d9a20b3",
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 3 objective(s) load as their own row"
+  },
+  {
+   "course_code": "COUNS 806N",
+   "status": 200,
+   "shape": "none",
+   "course_id": "7007281d-5107-11eb-ba7a-e5c982662ed4",
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "CULIN 100",
+   "status": 200,
+   "shape": "none",
+   "course_id": "6fc8f9d8-2e9c-11eb-a41d-17d84bc31272",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "CULIN 298",
+   "status": 200,
+   "shape": "none",
+   "course_id": "ae1ea48c-29e7-11eb-8226-75cd6793d681",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "DANCE 161B",
+   "status": 200,
+   "shape": "none",
+   "course_id": "ad4b9fee-c47a-11ea-b524-99f55da30d39",
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "DANCE 172A",
+   "status": 200,
+   "shape": "none",
+   "course_id": "7126cd6c-d674-11ea-98c8-e18741644b75",
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 3 objective(s) load as their own row"
+  },
+  {
+   "course_code": "DRAMA 298",
+   "status": 200,
+   "shape": "none",
+   "course_id": "1e182ee4-504c-11eb-bf18-3d2b3316bf25",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "DRAMA100",
+   "status": 200,
+   "shape": "none",
+   "course_id": "5bcf0426-4f9f-11eb-826d-2520bf20c446",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "ECHD 095B",
+   "status": 200,
+   "shape": "none",
+   "course_id": "299aae9c-d775-11ea-a436-277c78d597bf",
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 5 objective(s) load as their own row"
+  },
+  {
+   "course_code": "ECHD 095D",
+   "status": 200,
+   "shape": "none",
+   "course_id": "be225d3c-d775-11ea-a436-9714414b1c4a",
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 5 objective(s) load as their own row"
+  },
+  {
+   "course_code": "ECHD 095E",
+   "status": 200,
+   "shape": "none",
+   "course_id": "3be2e66c-d776-11ea-a436-0fc49c04833f",
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 5 objective(s) load as their own row"
+  },
+  {
+   "course_code": "ECHD 100",
+   "status": 200,
+   "shape": "none",
+   "course_id": "4fb6a3e2-504f-11eb-bf18-2714a1a6fbff",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "ECHD 101C",
+   "status": 200,
+   "shape": "none",
+   "course_id": "c782730f-d772-11ea-a436-65f64c8b9f95",
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 2 objective(s) load as their own row"
+  },
+  {
+   "course_code": "ECHD 101D",
+   "status": 200,
+   "shape": "none",
+   "course_id": "7900d5c0-d773-11ea-a436-991fce33c077",
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 2 objective(s) load as their own row"
+  },
+  {
+   "course_code": "ECHD 101E",
+   "status": 200,
+   "shape": "none",
+   "course_id": "362a20fc-d774-11ea-a436-7539f20b3696",
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 2 objective(s) load as their own row"
+  },
+  {
+   "course_code": "ECHD 142",
+   "status": 200,
+   "shape": "none",
+   "course_id": "4b2e08fa-b8b9-11ea-b1fc-7f7a6327fb3f",
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "ECHD 161",
+   "status": 200,
+   "shape": "none",
+   "course_id": "ffeaf06a-b256-11ea-b8e8-019ac76bce60",
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 7 objective(s) load as their own row"
+  },
+  {
+   "course_code": "ECHD 162",
+   "status": 200,
+   "shape": "none",
+   "course_id": "31de13b4-b96e-11ea-932f-152a0cdfe705",
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 6 objective(s) load as their own row"
+  },
+  {
+   "course_code": "ECHD 298",
+   "status": 200,
+   "shape": "none",
+   "course_id": "998e1663-4d45-11eb-826d-076f95af6a94",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "ECHD 875N",
+   "status": 200,
+   "shape": "none",
+   "course_id": "7ab388f8-062e-11ea-a4c4-cdcbc3207ea8",
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 1 objective(s) load as their own row"
+  },
+  {
+   "course_code": "ECON 100",
+   "status": 200,
+   "shape": "none",
+   "course_id": "94401074-4fa0-11eb-826d-61173c0f4323",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "ECON 298",
+   "status": 200,
+   "shape": "none",
+   "course_id": "ef8f7c02-506c-11eb-ba7a-2dd2c766c52c",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "ECON 300",
+   "status": 200,
+   "shape": "none",
+   "course_id": "06365a44-52dc-11eb-bf18-9bb065a18e19",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "EMED 100",
+   "status": 200,
+   "shape": "none",
+   "course_id": "8bb47361-4fa1-11eb-826d-897953da6607",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "EMED 298",
+   "status": 200,
+   "shape": "none",
+   "course_id": "a765d168-5077-11eb-bf18-2f5561d5f88c",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "EMED 300",
+   "status": 200,
+   "shape": "none",
+   "course_id": "cd5a54f1-4ad9-11eb-a5a8-99718d86bb21",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "ENGIN 100",
+   "status": 200,
+   "shape": "none",
+   "course_id": "6a8fde0d-61aa-11eb-a98f-b76f82f1569d",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "ENGIN 298",
+   "status": 200,
+   "shape": "none",
+   "course_id": "0a946d5c-4d4a-11eb-826d-9514acdedd4d",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "ENGL 100",
+   "status": 200,
+   "shape": "none",
+   "course_id": "fcc4cd82-6978-11eb-a499-09e00e6fd818",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "ENGL 298",
+   "status": 200,
+   "shape": "none",
+   "course_id": "6bf76a65-4d49-11eb-826d-152ae229afe8",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "ENGL 300",
+   "status": 200,
+   "shape": "none",
+   "course_id": "0701a849-59d4-11eb-8f75-1176c53c2574",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "ESL 100",
+   "status": 200,
+   "shape": "none",
+   "course_id": "92217022-5051-11eb-bf18-d772a78ef866",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "ESL 298",
+   "status": 200,
+   "shape": "none",
+   "course_id": "bc06470c-56b1-11eb-abfd-fd3dfc74ecb4",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "GEOG 100",
+   "status": 200,
+   "shape": "none",
+   "course_id": "77a513d9-52d9-11eb-bf18-cbd5d3a8eef5",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "GEOG 298",
+   "status": 200,
+   "shape": "none",
+   "course_id": "35e7bdaa-5069-11eb-ba7a-9f9cda7da126",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "GEOG 300",
+   "status": 200,
+   "shape": "none",
+   "course_id": "9407c1fa-062e-11ea-a4c4-5176a95edc0e",
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 5 objective(s) load as their own row"
+  },
+  {
+   "course_code": "HED 100",
+   "status": 200,
+   "shape": "none",
+   "course_id": "2221914e-6b21-11eb-87b2-0bafd12333b9",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "HED 135",
+   "status": 200,
+   "shape": "none",
+   "course_id": "bd8807d4-c483-11ea-b524-d159ebd56cb3",
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 7 objective(s) load as their own row"
+  },
+  {
+   "course_code": "HED 298",
+   "status": 200,
+   "shape": "none",
+   "course_id": "7ab996cb-5079-11eb-bf18-9deabc164119",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "HHS 298",
+   "status": 200,
+   "shape": "none",
+   "course_id": "cb70b762-4fa2-11eb-826d-8f870e83bd37",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "HIST 100",
+   "status": 200,
+   "shape": "none",
+   "course_id": "c18db5b6-52da-11eb-bf18-3bc9d0fbe10f",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "HIST 298",
+   "status": 200,
+   "shape": "none",
+   "course_id": "45676c67-507a-11eb-bf18-7d1bfb00c69f",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "HIST 300",
+   "status": 200,
+   "shape": "none",
+   "course_id": "e06d3e75-538a-11eb-ba7a-c71cd6537e13",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "HUMAN 100",
+   "status": 200,
+   "shape": "none",
+   "course_id": "a13662b7-6978-11eb-a499-cfce04c29914",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "HUMAN 298",
+   "status": 200,
+   "shape": "none",
+   "course_id": "d4ef3013-506b-11eb-ba7a-f9c8e40451b0",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "INDIS 100",
+   "status": 200,
+   "shape": "none",
+   "course_id": "abdb7ea7-6bea-11eb-87b2-e17c59cbf055",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "INTEC 100",
+   "status": 200,
+   "shape": "none",
+   "course_id": "84ce1ab3-73d5-11eb-9327-bde04057f63c",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "INTEC 111",
+   "status": 200,
+   "shape": "none",
+   "course_id": "5128863d-84ec-11ea-988d-5ff1a4ed1a17",
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 7 objective(s) load as their own row"
+  },
+  {
+   "course_code": "INTEC 112",
+   "status": 200,
+   "shape": "none",
+   "course_id": "4c6cc61b-c54a-11ea-972b-4bcc3075a9c3",
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 8 objective(s) load as their own row"
+  },
+  {
+   "course_code": "INTEC 298",
+   "status": 200,
+   "shape": "none",
+   "course_id": "05daa44a-79f7-11eb-849f-69ecf20e1c50",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "JAPAN 100",
+   "status": 200,
+   "shape": "none",
+   "course_id": "618566c5-73d6-11eb-9327-3daa6fab3e11",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "JAPAN 298",
+   "status": 200,
+   "shape": "none",
+   "course_id": "f4a70af7-59db-11eb-8f75-ad632ed06623",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "JRNAL298",
+   "status": 200,
+   "shape": "none",
+   "course_id": "23f665bf-5053-11eb-bf18-05a63c6745fd",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "LARAZ 100",
+   "status": 200,
+   "shape": "none",
+   "course_id": "a12c15e9-52d3-11eb-bf18-379061e537e0",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "LARAZ 298",
+   "status": 200,
+   "shape": "none",
+   "course_id": "a43c3993-5388-11eb-ba7a-bda3eafd031f",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "LIBST 100",
+   "status": 200,
+   "shape": "none",
+   "course_id": "70df5989-43b1-11eb-92eb-95cb419b99fe",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "LIBST 298",
+   "status": 200,
+   "shape": "none",
+   "course_id": "c79c5276-56b2-11eb-abfd-1bebbeeec2d5",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "MATH 100",
+   "status": 200,
+   "shape": "none",
+   "course_id": "a8bdeb67-6979-11eb-a499-939f56dee0e9",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "MATH 298",
+   "status": 200,
+   "shape": "none",
+   "course_id": "75a62f0f-56b0-11eb-abfd-f7fdcc7dd286",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "MEDIA 298",
+   "status": 200,
+   "shape": "none",
+   "course_id": "5878cf79-79f6-11eb-849f-d745579de98f",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "MEDIC 100",
+   "status": 200,
+   "shape": "none",
+   "course_id": "49e7cb0e-793f-11eb-849f-8b25acbb370f",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "MUSIC 100",
+   "status": 200,
+   "shape": "none",
+   "course_id": "f889ad3b-73d6-11eb-9327-e765f0aa6950",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "MUSIC 298",
+   "status": 200,
+   "shape": "none",
+   "course_id": "a52f0a33-55ef-11eb-abfd-89c9091f0312",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "PE 100",
+   "status": 200,
+   "shape": "none",
+   "course_id": "6a2f4229-7480-11eb-9327-c32af3532bbb",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "PE 209",
+   "status": 200,
+   "shape": "none",
+   "course_id": "0682b764-84ad-11ea-8779-fb41cc593d07",
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 3 objective(s) load as their own row"
+  },
+  {
+   "course_code": "PE 261B",
+   "status": 200,
+   "shape": "none",
+   "course_id": "7cef0df0-b56f-11ea-8761-af6c7c27373d",
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "PE 298",
+   "status": 200,
+   "shape": "none",
+   "course_id": "28e3e2cc-55ef-11eb-abfd-65ec0a03c5b9",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "PEIC 100",
+   "status": 200,
+   "shape": "none",
+   "course_id": "c24a776b-7940-11eb-849f-9df10be91331",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "PHILO 100",
+   "status": 200,
+   "shape": "none",
+   "course_id": "e238746d-6976-11eb-a499-abef4ecedc66",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "PHILO 298",
+   "status": 200,
+   "shape": "none",
+   "course_id": "30105201-55f0-11eb-abfd-a1dc1cb3d1f8",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "PHYS 100",
+   "status": 200,
+   "shape": "none",
+   "course_id": "1a04293d-7940-11eb-849f-39f475040069",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "PHYS 298",
+   "status": 200,
+   "shape": "none",
+   "course_id": "8f8ed2d9-59d5-11eb-8f75-8f4c25b83faa",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "POLSC 298",
+   "status": 200,
+   "shape": "none",
+   "course_id": "e373aba5-507b-11eb-bf18-cd86682fad00",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "POLSC 300",
+   "status": 200,
+   "shape": "none",
+   "course_id": "452cf678-52d8-11eb-bf18-75ecc4ccd721",
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 5 objective(s) load as their own row"
+  },
+  {
+   "course_code": "PSYCH 100",
+   "status": 200,
+   "shape": "none",
+   "course_id": "27dc2763-747f-11eb-9327-e300f5601954",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "PSYCH 298",
+   "status": 200,
+   "shape": "none",
+   "course_id": "15a0effd-55f1-11eb-abfd-f76f9541a4a9",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "PSYCH 300",
+   "status": 200,
+   "shape": "none",
+   "course_id": "4cf7fef6-538c-11eb-ba7a-293593b0e5eb",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "PUBSR 298",
+   "status": 200,
+   "shape": "none",
+   "course_id": "865e18b4-7945-11eb-849f-bd0a2aa35e88",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "RE 100",
+   "status": 200,
+   "shape": "none",
+   "course_id": "e8781a34-73d7-11eb-9327-5b89c8c26f12",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "RE 298",
+   "status": 200,
+   "shape": "none",
+   "course_id": "fb24204b-55f1-11eb-abfd-77076a732f4e",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "SOCIO 100",
+   "status": 200,
+   "shape": "none",
+   "course_id": "89baa20c-6ca7-11eb-87b2-116572690872",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "SOCIO 298",
+   "status": 200,
+   "shape": "none",
+   "course_id": "8ac27b53-507c-11eb-bf18-7d733d379b0e",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "SOCIO 300",
+   "status": 200,
+   "shape": "none",
+   "course_id": "30fb1f02-538d-11eb-ba7a-c9fdd50c0d54",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "SOCSC 100",
+   "status": 200,
+   "shape": "none",
+   "course_id": "8de9f2c0-747f-11eb-9327-6b275ee021c7",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "SOCSC 298",
+   "status": 200,
+   "shape": "none",
+   "course_id": "add743df-55f0-11eb-abfd-5f1e77dc5772",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "SPAN 100",
+   "status": 200,
+   "shape": "none",
+   "course_id": "a73769ed-747e-11eb-9327-215ba180def6",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "SPAN 298",
+   "status": 200,
+   "shape": "none",
+   "course_id": "f5fe1410-59d4-11eb-8f75-d38ab2b72709",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "SPCH 100",
+   "status": 200,
+   "shape": "none",
+   "course_id": "35c20194-747e-11eb-9327-31f5603d1d61",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "SPCH 298",
+   "status": 200,
+   "shape": "none",
+   "course_id": "1ac28d56-56b1-11eb-abfd-ffb702fbea55",
+   "why": "the outline prints no SLOs and no objectives"
+  }
+ ],
+ "error": null,
+ "inserted_keys": [
+  {
+   "id": 230400,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ADJUS 120"
+  },
+  {
+   "id": 230401,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ADJUS 121"
+  },
+  {
+   "id": 230402,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ADJUS 122"
+  },
+  {
+   "id": 230403,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ADJUS 124"
+  },
+  {
+   "id": 230404,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ADJUS 125"
+  },
+  {
+   "id": 230405,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ADJUS 126"
+  },
+  {
+   "id": 230406,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ADJUS 127A"
+  },
+  {
+   "id": 230407,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "ADJUS 127A"
+  },
+  {
+   "id": 230408,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ADJUS 127B"
+  },
+  {
+   "id": 230409,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "ADJUS 127B"
+  },
+  {
+   "id": 230410,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ADJUS 128"
+  },
+  {
+   "id": 230411,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ADJUS 130"
+  },
+  {
+   "id": 230412,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ADJUS 139"
+  },
+  {
+   "id": 230413,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ADJUS 163A"
+  },
+  {
+   "id": 230414,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "ADJUS 163A"
+  },
+  {
+   "id": 230415,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ADJUS 163C"
+  },
+  {
+   "id": 230416,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "ADJUS 163C"
+  },
+  {
+   "id": 230417,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ADJUS 164"
+  },
+  {
+   "id": 230418,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ADJUS 171"
+  },
+  {
+   "id": 230419,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ADJUS 221"
+  },
+  {
+   "id": 230420,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ADJUS 222"
+  },
+  {
+   "id": 230421,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ADJUS 223"
+  },
+  {
+   "id": 230422,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ADJUS 260"
+  },
+  {
+   "id": 230423,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ADJUS135"
+  },
+  {
+   "id": 230424,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "AFRAM 300"
+  },
+  {
+   "id": 230425,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "AFRAM110"
+  },
+  {
+   "id": 230426,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "AFRAM112"
+  },
+  {
+   "id": 230427,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "AFRAM113"
+  },
+  {
+   "id": 230428,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "AFRAM120"
+  },
+  {
+   "id": 230429,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "AFRAM122"
+  },
+  {
+   "id": 230430,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "AFRAM123"
+  },
+  {
+   "id": 230431,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "AFRAM140"
+  },
+  {
+   "id": 230432,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "AFRAM210"
+  },
+  {
+   "id": 230433,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "AFRAM225"
+  },
+  {
+   "id": 230434,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "AFRAM226"
+  },
+  {
+   "id": 230435,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "AFRAM228"
+  },
+  {
+   "id": 230436,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ANTH C1001"
+  },
+  {
+   "id": 230437,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "ANTH C1001"
+  },
+  {
+   "id": 230438,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ANTH C1001L"
+  },
+  {
+   "id": 230439,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "ANTH C1001L"
+  },
+  {
+   "id": 230440,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ANTHR 125"
+  },
+  {
+   "id": 230441,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ANTHR 130"
+  },
+  {
+   "id": 230442,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ANTHR 150"
+  },
+  {
+   "id": 230443,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ANTHR 300"
+  },
+  {
+   "id": 230444,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ART 107"
+  },
+  {
+   "id": 230445,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "ART 107"
+  },
+  {
+   "id": 230446,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ART 117"
+  },
+  {
+   "id": 230447,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ART 123"
+  },
+  {
+   "id": 230448,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "ART 123"
+  },
+  {
+   "id": 230449,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ART 129"
+  },
+  {
+   "id": 230450,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "ART 129"
+  },
+  {
+   "id": 230451,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ART 138"
+  },
+  {
+   "id": 230452,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "ART 138"
+  },
+  {
+   "id": 230453,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ART 149"
+  },
+  {
+   "id": 230454,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "ART 149"
+  },
+  {
+   "id": 230455,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ART 234"
+  },
+  {
+   "id": 230456,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "ART 234"
+  },
+  {
+   "id": 230457,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ART 238"
+  },
+  {
+   "id": 230458,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "ART 238"
+  },
+  {
+   "id": 230459,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ART 276"
+  },
+  {
+   "id": 230460,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "ART 276"
+  },
+  {
+   "id": 230461,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ART 810N"
+  },
+  {
+   "id": 230462,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "ART 810N"
+  },
+  {
+   "id": 230463,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ART 811N"
+  },
+  {
+   "id": 230464,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "ART 811N"
+  },
+  {
+   "id": 230465,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ART 812N"
+  },
+  {
+   "id": 230466,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "ART 812N"
+  },
+  {
+   "id": 230467,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ART101"
+  },
+  {
+   "id": 230468,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ART102"
+  },
+  {
+   "id": 230469,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ART108"
+  },
+  {
+   "id": 230470,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ART113"
+  },
+  {
+   "id": 230471,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ART114"
+  },
+  {
+   "id": 230472,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ART115"
+  },
+  {
+   "id": 230473,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ART118"
+  },
+  {
+   "id": 230474,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ART120"
+  },
+  {
+   "id": 230475,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ART124"
+  },
+  {
+   "id": 230476,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ART132"
+  },
+  {
+   "id": 230477,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ART134"
+  },
+  {
+   "id": 230478,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ART140"
+  },
+  {
+   "id": 230479,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ART145"
+  },
+  {
+   "id": 230480,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ART147"
+  },
+  {
+   "id": 230481,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ART158"
+  },
+  {
+   "id": 230482,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ART160"
+  },
+  {
+   "id": 230483,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ART161"
+  },
+  {
+   "id": 230484,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ART165"
+  },
+  {
+   "id": 230485,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ART174"
+  },
+  {
+   "id": 230486,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ART184"
+  },
+  {
+   "id": 230487,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ART194"
+  },
+  {
+   "id": 230488,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ART222"
+  },
+  {
+   "id": 230489,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ART232"
+  },
+  {
+   "id": 230490,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ART240"
+  },
+  {
+   "id": 230491,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ART245"
+  },
+  {
+   "id": 230492,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ART258"
+  },
+  {
+   "id": 230493,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ART261"
+  },
+  {
+   "id": 230494,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ART284"
+  },
+  {
+   "id": 230495,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ARTHC1100"
+  },
+  {
+   "id": 230496,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ARTHC1200"
+  },
+  {
+   "id": 230497,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ASTRC1001"
+  },
+  {
+   "id": 230498,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "AUSER 099"
+  },
+  {
+   "id": 230499,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "AUSER 099"
+  },
+  {
+   "id": 230500,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "AUSER 141"
+  },
+  {
+   "id": 230501,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "AUSER 171"
+  },
+  {
+   "id": 230502,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "AUSER 171"
+  },
+  {
+   "id": 230503,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "AUSER 271"
+  },
+  {
+   "id": 230504,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "AUSER 271"
+  },
+  {
+   "id": 230505,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "AUSER 801N"
+  },
+  {
+   "id": 230506,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "AUSER 801N"
+  },
+  {
+   "id": 230507,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "AUSER 802N"
+  },
+  {
+   "id": 230508,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "AUSER 802N"
+  },
+  {
+   "id": 230509,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "AUSER101"
+  },
+  {
+   "id": 230510,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "AUSER103"
+  },
+  {
+   "id": 230511,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "AUSER111"
+  },
+  {
+   "id": 230512,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "AUSER113"
+  },
+  {
+   "id": 230513,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "AUSER115"
+  },
+  {
+   "id": 230514,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "AUSER117"
+  },
+  {
+   "id": 230515,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "AUSER123"
+  },
+  {
+   "id": 230516,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "AUSER124"
+  },
+  {
+   "id": 230517,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "AUSER125"
+  },
+  {
+   "id": 230518,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "AUSER126"
+  },
+  {
+   "id": 230519,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "AUSER153"
+  },
+  {
+   "id": 230520,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "AUSER203"
+  },
+  {
+   "id": 230521,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "AUSER207"
+  },
+  {
+   "id": 230522,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "AUSER225"
+  },
+  {
+   "id": 230523,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "AUSER226"
+  },
+  {
+   "id": 230524,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "AUSER238"
+  },
+  {
+   "id": 230525,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "BIOLC1000"
+  },
+  {
+   "id": 230526,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "BIOSC 099"
+  },
+  {
+   "id": 230527,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "BIOSC 099"
+  },
+  {
+   "id": 230528,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "BIOSC 106"
+  },
+  {
+   "id": 230529,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "BIOSC 106"
+  },
+  {
+   "id": 230530,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "BIOSC 300"
+  },
+  {
+   "id": 230531,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "BIOSC 873N"
+  },
+  {
+   "id": 230532,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "BIOSC 873N"
+  },
+  {
+   "id": 230533,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "BIOSC119"
+  },
+  {
+   "id": 230534,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "BIOSC132"
+  },
+  {
+   "id": 230535,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "BIOSC134"
+  },
+  {
+   "id": 230536,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "BIOSC157"
+  },
+  {
+   "id": 230537,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "BIOSC159"
+  },
+  {
+   "id": 230538,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "BIOSC160"
+  },
+  {
+   "id": 230539,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "BIOSC172"
+  },
+  {
+   "id": 230540,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "BIOSC172L"
+  },
+  {
+   "id": 230541,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "BIOSC182"
+  },
+  {
+   "id": 230542,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "BIOSC188"
+  },
+  {
+   "id": 230543,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "BIOSC857N"
+  },
+  {
+   "id": 230544,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "BIOSC859N"
+  },
+  {
+   "id": 230545,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "BIOSC875N"
+  },
+  {
+   "id": 230546,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "BIOSC876N"
+  },
+  {
+   "id": 230547,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "BIOSC882N"
+  },
+  {
+   "id": 230548,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "BIOSC888N"
+  },
+  {
+   "id": 230549,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "BOT 118"
+  },
+  {
+   "id": 230550,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "BOT 210A"
+  },
+  {
+   "id": 230551,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "BOT 222"
+  },
+  {
+   "id": 230552,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "BOT 224"
+  },
+  {
+   "id": 230553,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "BOT 226"
+  },
+  {
+   "id": 230554,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "BOT 228"
+  },
+  {
+   "id": 230555,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "BOT 228"
+  },
+  {
+   "id": 230556,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "BOT 243"
+  },
+  {
+   "id": 230557,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "BOT 248"
+  },
+  {
+   "id": 230558,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "BOT200"
+  },
+  {
+   "id": 230559,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "BOT242"
+  },
+  {
+   "id": 230560,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "BUS 099"
+  },
+  {
+   "id": 230561,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "BUS 099"
+  },
+  {
+   "id": 230562,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "BUS 102"
+  },
+  {
+   "id": 230563,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "BUS 109"
+  },
+  {
+   "id": 230564,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "BUS 120"
+  },
+  {
+   "id": 230565,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "BUS 125"
+  },
+  {
+   "id": 230566,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "BUS 181"
+  },
+  {
+   "id": 230567,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "BUS 186"
+  },
+  {
+   "id": 230568,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "BUS 187"
+  },
+  {
+   "id": 230569,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "BUS 191"
+  },
+  {
+   "id": 230570,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "BUS 191"
+  },
+  {
+   "id": 230571,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "BUS 240"
+  },
+  {
+   "id": 230572,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "BUS 294"
+  },
+  {
+   "id": 230573,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "BUS 801N"
+  },
+  {
+   "id": 230574,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "BUS 801N"
+  },
+  {
+   "id": 230575,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "BUS 802N"
+  },
+  {
+   "id": 230576,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "BUS 802N"
+  },
+  {
+   "id": 230577,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "BUS188"
+  },
+  {
+   "id": 230578,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "CCT 273"
+  },
+  {
+   "id": 230579,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "CCT 273"
+  },
+  {
+   "id": 230580,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "CCT 274"
+  },
+  {
+   "id": 230581,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "CCT 274"
+  },
+  {
+   "id": 230582,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "CCT 276"
+  },
+  {
+   "id": 230583,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "CCT 276"
+  },
+  {
+   "id": 230584,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "CCT155"
+  },
+  {
+   "id": 230585,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "CCT160"
+  },
+  {
+   "id": 230586,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "CCT275"
+  },
+  {
+   "id": 230587,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "CDEVC1000"
+  },
+  {
+   "id": 230588,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "CHEM 120"
+  },
+  {
+   "id": 230589,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "CHEM 121"
+  },
+  {
+   "id": 230590,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "CHEM 226"
+  },
+  {
+   "id": 230591,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "CHEM 227"
+  },
+  {
+   "id": 230592,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "CHEM119"
+  },
+  {
+   "id": 230593,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "CHIN 100A"
+  },
+  {
+   "id": 230594,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "CHIN 100A"
+  },
+  {
+   "id": 230595,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "CHIN120"
+  },
+  {
+   "id": 230596,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "CHIN121"
+  },
+  {
+   "id": 230597,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "CIS 110"
+  },
+  {
+   "id": 230598,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "CIS 135"
+  },
+  {
+   "id": 230599,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "CIS 166B"
+  },
+  {
+   "id": 230600,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "CIS 166B"
+  },
+  {
+   "id": 230601,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "CIS 168"
+  },
+  {
+   "id": 230602,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "CIS 168"
+  },
+  {
+   "id": 230603,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "CIS 197"
+  },
+  {
+   "id": 230604,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "CIS 197"
+  },
+  {
+   "id": 230605,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "CIS 198"
+  },
+  {
+   "id": 230606,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "CIS 198"
+  },
+  {
+   "id": 230607,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "CIS 199"
+  },
+  {
+   "id": 230608,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "CIS 199"
+  },
+  {
+   "id": 230609,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "CIS 205"
+  },
+  {
+   "id": 230610,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "CIS 205"
+  },
+  {
+   "id": 230611,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "CIS099"
+  },
+  {
+   "id": 230612,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "CIS099"
+  },
+  {
+   "id": 230613,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "CIS101"
+  },
+  {
+   "id": 230614,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "CIS125"
+  },
+  {
+   "id": 230615,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "CIS166A"
+  },
+  {
+   "id": 230616,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "CIS190B"
+  },
+  {
+   "id": 230617,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "CIS898N"
+  },
+  {
+   "id": 230618,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "CIS899N"
+  },
+  {
+   "id": 230619,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "COMM C1000"
+  },
+  {
+   "id": 230620,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "COMM C1004"
+  },
+  {
+   "id": 230621,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "COMM C1004"
+  },
+  {
+   "id": 230622,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "COMP 112"
+  },
+  {
+   "id": 230623,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "COMP 152"
+  },
+  {
+   "id": 230624,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "COMP 152"
+  },
+  {
+   "id": 230625,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "COMP 165"
+  },
+  {
+   "id": 230626,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "COMP 200"
+  },
+  {
+   "id": 230627,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "COMP 210"
+  },
+  {
+   "id": 230628,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "COMP 265"
+  },
+  {
+   "id": 230629,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "COMP110"
+  },
+  {
+   "id": 230630,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "COOP 170"
+  },
+  {
+   "id": 230631,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "COOP 170"
+  },
+  {
+   "id": 230632,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "COUNS 103A"
+  },
+  {
+   "id": 230633,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "COUNS 103A"
+  },
+  {
+   "id": 230634,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "COUNS 103B"
+  },
+  {
+   "id": 230635,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "COUNS 103B"
+  },
+  {
+   "id": 230636,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "COUNS 108"
+  },
+  {
+   "id": 230637,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "COUNS 108"
+  },
+  {
+   "id": 230638,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "COUNS 220"
+  },
+  {
+   "id": 230639,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "COUNS 220"
+  },
+  {
+   "id": 230640,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "COUNS 805N"
+  },
+  {
+   "id": 230641,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "COUNS 806N"
+  },
+  {
+   "id": 230642,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "COUNS120"
+  },
+  {
+   "id": 230643,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "COUNS130"
+  },
+  {
+   "id": 230644,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "COUNS140"
+  },
+  {
+   "id": 230645,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "CULIN 095A"
+  },
+  {
+   "id": 230646,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "CULIN 095A"
+  },
+  {
+   "id": 230647,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "CULIN 095B"
+  },
+  {
+   "id": 230648,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "CULIN 095B"
+  },
+  {
+   "id": 230649,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "CULIN 095C"
+  },
+  {
+   "id": 230650,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "CULIN 095C"
+  },
+  {
+   "id": 230651,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "CULIN 095D"
+  },
+  {
+   "id": 230652,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "CULIN 095D"
+  },
+  {
+   "id": 230653,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "CULIN 095E"
+  },
+  {
+   "id": 230654,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "CULIN 095E"
+  },
+  {
+   "id": 230655,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "CULIN 095F"
+  },
+  {
+   "id": 230656,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "CULIN 095F"
+  },
+  {
+   "id": 230657,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "CULIN 095G"
+  },
+  {
+   "id": 230658,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "CULIN 095G"
+  },
+  {
+   "id": 230659,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "CULIN 099"
+  },
+  {
+   "id": 230660,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "CULIN 099"
+  },
+  {
+   "id": 230661,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "CULIN 105"
+  },
+  {
+   "id": 230662,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "CULIN 105"
+  },
+  {
+   "id": 230663,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "CULIN 120"
+  },
+  {
+   "id": 230664,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "CULIN 127"
+  },
+  {
+   "id": 230665,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "CULIN 130"
+  },
+  {
+   "id": 230666,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "CULIN 130"
+  },
+  {
+   "id": 230667,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "CULIN 131"
+  },
+  {
+   "id": 230668,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "CULIN 131"
+  },
+  {
+   "id": 230669,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "CULIN 200"
+  },
+  {
+   "id": 230670,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "CULIN 200"
+  },
+  {
+   "id": 230671,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "CULIN 230"
+  },
+  {
+   "id": 230672,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "CULIN 230"
+  },
+  {
+   "id": 230673,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "CULIN 231"
+  },
+  {
+   "id": 230674,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "CULIN 241A"
+  },
+  {
+   "id": 230675,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "CULIN 241B"
+  },
+  {
+   "id": 230676,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "CULIN 250"
+  },
+  {
+   "id": 230677,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "CULIN 250"
+  },
+  {
+   "id": 230678,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "CULIN 251"
+  },
+  {
+   "id": 230679,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "CULIN 251"
+  },
+  {
+   "id": 230680,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "CULIN 260"
+  },
+  {
+   "id": 230681,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "CULIN 260"
+  },
+  {
+   "id": 230682,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "CULIN 275"
+  },
+  {
+   "id": 230683,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "CULIN 275"
+  },
+  {
+   "id": 230684,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "CULIN 280"
+  },
+  {
+   "id": 230685,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "CULIN 280"
+  },
+  {
+   "id": 230686,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "DANCE 161B"
+  },
+  {
+   "id": 230687,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "DANCE 164A"
+  },
+  {
+   "id": 230688,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "DANCE 164A"
+  },
+  {
+   "id": 230689,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "DANCE 164B"
+  },
+  {
+   "id": 230690,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "DANCE 164B"
+  },
+  {
+   "id": 230691,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "DANCE 168A"
+  },
+  {
+   "id": 230692,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "DANCE 168A"
+  },
+  {
+   "id": 230693,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "DANCE 169A"
+  },
+  {
+   "id": 230694,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "DANCE 169A"
+  },
+  {
+   "id": 230695,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "DANCE 170A"
+  },
+  {
+   "id": 230696,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "DANCE 170A"
+  },
+  {
+   "id": 230697,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "DANCE 171A"
+  },
+  {
+   "id": 230698,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "DANCE 171A"
+  },
+  {
+   "id": 230699,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "DANCE 172A"
+  },
+  {
+   "id": 230700,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "DANCE101"
+  },
+  {
+   "id": 230701,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "DANCE118A"
+  },
+  {
+   "id": 230702,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "DANCE161A"
+  },
+  {
+   "id": 230703,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "DRAMA 101"
+  },
+  {
+   "id": 230704,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "DRAMA 119"
+  },
+  {
+   "id": 230705,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "DRAMA 119"
+  },
+  {
+   "id": 230706,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "DRAMA 140"
+  },
+  {
+   "id": 230707,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "DRAMA 140"
+  },
+  {
+   "id": 230708,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "DRAMA 221D"
+  },
+  {
+   "id": 230709,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "DRAMA 221D"
+  },
+  {
+   "id": 230710,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "DRAMA 222"
+  },
+  {
+   "id": 230711,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "DRAMA 222"
+  },
+  {
+   "id": 230712,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "DRAMA 223"
+  },
+  {
+   "id": 230713,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "DRAMA 223"
+  },
+  {
+   "id": 230714,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "DRAMA 230A"
+  },
+  {
+   "id": 230715,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "DRAMA 230A"
+  },
+  {
+   "id": 230716,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "DRAMA 230B"
+  },
+  {
+   "id": 230717,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "DRAMA 230B"
+  },
+  {
+   "id": 230718,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "DRAMA 230C"
+  },
+  {
+   "id": 230719,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "DRAMA 230C"
+  },
+  {
+   "id": 230720,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "DRAMA 230D"
+  },
+  {
+   "id": 230721,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "DRAMA 230D"
+  },
+  {
+   "id": 230722,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "DRAMA 820N"
+  },
+  {
+   "id": 230723,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "DRAMA 820N"
+  },
+  {
+   "id": 230724,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "DRAMA102"
+  },
+  {
+   "id": 230725,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "DRAMA103"
+  },
+  {
+   "id": 230726,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "DRAMA106"
+  },
+  {
+   "id": 230727,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "DRAMA107"
+  },
+  {
+   "id": 230728,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "DRAMA108"
+  },
+  {
+   "id": 230729,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "DRAMA109"
+  },
+  {
+   "id": 230730,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "DRAMA110"
+  },
+  {
+   "id": 230731,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "DRAMA122"
+  },
+  {
+   "id": 230732,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "DRAMA123"
+  },
+  {
+   "id": 230733,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "DRAMA125"
+  },
+  {
+   "id": 230734,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "DRAMA126"
+  },
+  {
+   "id": 230735,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "DRAMA130"
+  },
+  {
+   "id": 230736,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "DRAMA165"
+  },
+  {
+   "id": 230737,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "DRAMA220A"
+  },
+  {
+   "id": 230738,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "DRAMA220A"
+  },
+  {
+   "id": 230739,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "DRAMA220B"
+  },
+  {
+   "id": 230740,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "DRAMA220B"
+  },
+  {
+   "id": 230741,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "DRAMA220C"
+  },
+  {
+   "id": 230742,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "DRAMA220C"
+  },
+  {
+   "id": 230743,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "DRAMA220D"
+  },
+  {
+   "id": 230744,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "DRAMA220D"
+  },
+  {
+   "id": 230745,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "DRAMA221A"
+  },
+  {
+   "id": 230746,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "DRAMA221B"
+  },
+  {
+   "id": 230747,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "DRAMA221C"
+  },
+  {
+   "id": 230748,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ECHD 095B"
+  },
+  {
+   "id": 230749,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ECHD 095D"
+  },
+  {
+   "id": 230750,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ECHD 095E"
+  },
+  {
+   "id": 230751,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ECHD 099"
+  },
+  {
+   "id": 230752,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "ECHD 099"
+  },
+  {
+   "id": 230753,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ECHD 101A"
+  },
+  {
+   "id": 230754,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "ECHD 101A"
+  },
+  {
+   "id": 230755,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ECHD 101B"
+  },
+  {
+   "id": 230756,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "ECHD 101B"
+  },
+  {
+   "id": 230757,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ECHD 101C"
+  },
+  {
+   "id": 230758,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ECHD 101D"
+  },
+  {
+   "id": 230759,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ECHD 101E"
+  },
+  {
+   "id": 230760,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ECHD 120"
+  },
+  {
+   "id": 230761,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ECHD 123"
+  },
+  {
+   "id": 230762,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "ECHD 123"
+  },
+  {
+   "id": 230763,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ECHD 124"
+  },
+  {
+   "id": 230764,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ECHD 125"
+  },
+  {
+   "id": 230765,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ECHD 126"
+  },
+  {
+   "id": 230766,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ECHD 142"
+  },
+  {
+   "id": 230767,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ECHD 144"
+  },
+  {
+   "id": 230768,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ECHD 145"
+  },
+  {
+   "id": 230769,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "ECHD 145"
+  },
+  {
+   "id": 230770,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ECHD 146"
+  },
+  {
+   "id": 230771,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "ECHD 146"
+  },
+  {
+   "id": 230772,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ECHD 161"
+  },
+  {
+   "id": 230773,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ECHD 162"
+  },
+  {
+   "id": 230774,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ECHD 220"
+  },
+  {
+   "id": 230775,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ECHD 291"
+  },
+  {
+   "id": 230776,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "ECHD 291"
+  },
+  {
+   "id": 230777,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ECHD 840N"
+  },
+  {
+   "id": 230778,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "ECHD 840N"
+  },
+  {
+   "id": 230779,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ECHD 875N"
+  },
+  {
+   "id": 230780,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ECHD 895N"
+  },
+  {
+   "id": 230781,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "ECHD 895N"
+  },
+  {
+   "id": 230782,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ECHD109"
+  },
+  {
+   "id": 230783,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ECHD127"
+  },
+  {
+   "id": 230784,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ECHD128"
+  },
+  {
+   "id": 230785,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ECHD133"
+  },
+  {
+   "id": 230786,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ECHD139"
+  },
+  {
+   "id": 230787,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ECHD150"
+  },
+  {
+   "id": 230788,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ECHD152"
+  },
+  {
+   "id": 230789,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ECHD222"
+  },
+  {
+   "id": 230790,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ECHD223"
+  },
+  {
+   "id": 230791,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ECHD290"
+  },
+  {
+   "id": 230792,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ECON C2001"
+  },
+  {
+   "id": 230793,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ECON C2002"
+  },
+  {
+   "id": 230794,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "EMED 109"
+  },
+  {
+   "id": 230795,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "EMED 109"
+  },
+  {
+   "id": 230796,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "EMED 111"
+  },
+  {
+   "id": 230797,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "EMED 111"
+  },
+  {
+   "id": 230798,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "EMED107"
+  },
+  {
+   "id": 230799,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "EMED110"
+  },
+  {
+   "id": 230800,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "EMED130"
+  },
+  {
+   "id": 230801,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "EMED135"
+  },
+  {
+   "id": 230802,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "EMED200"
+  },
+  {
+   "id": 230803,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "EMED201"
+  },
+  {
+   "id": 230804,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "EMED202"
+  },
+  {
+   "id": 230805,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "EMED203"
+  },
+  {
+   "id": 230806,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "EMED204"
+  },
+  {
+   "id": 230807,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "EMED205"
+  },
+  {
+   "id": 230808,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ENGIN112"
+  },
+  {
+   "id": 230809,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ENGIN200"
+  },
+  {
+   "id": 230810,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ENGIN230"
+  },
+  {
+   "id": 230811,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ENGIN240"
+  },
+  {
+   "id": 230812,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ENGL 082"
+  },
+  {
+   "id": 230813,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "ENGL 082"
+  },
+  {
+   "id": 230814,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ENGL 163"
+  },
+  {
+   "id": 230815,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ENGL 210B"
+  },
+  {
+   "id": 230816,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ENGL 220B"
+  },
+  {
+   "id": 230817,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ENGL 230B"
+  },
+  {
+   "id": 230818,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ENGL 274"
+  },
+  {
+   "id": 230819,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ENGL 293H"
+  },
+  {
+   "id": 230820,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ENGL 875N"
+  },
+  {
+   "id": 230821,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "ENGL 875N"
+  },
+  {
+   "id": 230822,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ENGL C1003"
+  },
+  {
+   "id": 230823,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ENGL142B"
+  },
+  {
+   "id": 230824,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ENGL225"
+  },
+  {
+   "id": 230825,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ENGL800N"
+  },
+  {
+   "id": 230826,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ENGL842N"
+  },
+  {
+   "id": 230827,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ENGLC1000"
+  },
+  {
+   "id": 230828,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ENGLC1000E"
+  },
+  {
+   "id": 230829,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ENGLC1001"
+  },
+  {
+   "id": 230830,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ESL 050"
+  },
+  {
+   "id": 230831,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "ESL 050"
+  },
+  {
+   "id": 230832,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ESL 051"
+  },
+  {
+   "id": 230833,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "ESL 051"
+  },
+  {
+   "id": 230834,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ESL 108"
+  },
+  {
+   "id": 230835,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "ESL 108"
+  },
+  {
+   "id": 230836,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ESL 123"
+  },
+  {
+   "id": 230837,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "ESL 123"
+  },
+  {
+   "id": 230838,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ESL 126"
+  },
+  {
+   "id": 230839,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "ESL 126"
+  },
+  {
+   "id": 230840,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ESL 129"
+  },
+  {
+   "id": 230841,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "ESL 129"
+  },
+  {
+   "id": 230842,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ESL 135A"
+  },
+  {
+   "id": 230843,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "ESL 135A"
+  },
+  {
+   "id": 230844,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ESL 135B"
+  },
+  {
+   "id": 230845,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "ESL 135B"
+  },
+  {
+   "id": 230846,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ESL 143"
+  },
+  {
+   "id": 230847,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "ESL 143"
+  },
+  {
+   "id": 230848,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ESL 146"
+  },
+  {
+   "id": 230849,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "ESL 146"
+  },
+  {
+   "id": 230850,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ESL 149"
+  },
+  {
+   "id": 230851,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "ESL 149"
+  },
+  {
+   "id": 230852,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ESL 152"
+  },
+  {
+   "id": 230853,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "ESL 152"
+  },
+  {
+   "id": 230854,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ESL 163"
+  },
+  {
+   "id": 230855,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "ESL 163"
+  },
+  {
+   "id": 230856,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ESL 166"
+  },
+  {
+   "id": 230857,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "ESL 166"
+  },
+  {
+   "id": 230858,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ESL 169"
+  },
+  {
+   "id": 230859,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "ESL 169"
+  },
+  {
+   "id": 230860,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ESL 172"
+  },
+  {
+   "id": 230861,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "ESL 172"
+  },
+  {
+   "id": 230862,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ESL 175"
+  },
+  {
+   "id": 230863,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "ESL 175"
+  },
+  {
+   "id": 230864,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ESL 178"
+  },
+  {
+   "id": 230865,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "ESL 178"
+  },
+  {
+   "id": 230866,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ESL 183"
+  },
+  {
+   "id": 230867,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "ESL 183"
+  },
+  {
+   "id": 230868,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ESL 186"
+  },
+  {
+   "id": 230869,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "ESL 186"
+  },
+  {
+   "id": 230870,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ESL 189"
+  },
+  {
+   "id": 230871,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "ESL 189"
+  },
+  {
+   "id": 230872,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ESL 808N"
+  },
+  {
+   "id": 230873,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "ESL 808N"
+  },
+  {
+   "id": 230874,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ESL 810N"
+  },
+  {
+   "id": 230875,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "ESL 810N"
+  },
+  {
+   "id": 230876,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ESL 832N"
+  },
+  {
+   "id": 230877,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "ESL 832N"
+  },
+  {
+   "id": 230878,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ESL 872N"
+  },
+  {
+   "id": 230879,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "ESL 872N"
+  },
+  {
+   "id": 230880,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ESL132"
+  },
+  {
+   "id": 230881,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ESL192"
+  },
+  {
+   "id": 230882,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ESL195"
+  },
+  {
+   "id": 230883,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ESL811N"
+  },
+  {
+   "id": 230884,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ESL823N"
+  },
+  {
+   "id": 230885,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ESL829N"
+  },
+  {
+   "id": 230886,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ESL835AN"
+  },
+  {
+   "id": 230887,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ESL835BN"
+  },
+  {
+   "id": 230888,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ESL843N"
+  },
+  {
+   "id": 230889,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ESL846N"
+  },
+  {
+   "id": 230890,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ESL849N"
+  },
+  {
+   "id": 230891,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ESL850N"
+  },
+  {
+   "id": 230892,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ESL851N"
+  },
+  {
+   "id": 230893,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ESL863N"
+  },
+  {
+   "id": 230894,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ESL866N"
+  },
+  {
+   "id": 230895,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ESL869N"
+  },
+  {
+   "id": 230896,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ESL883N"
+  },
+  {
+   "id": 230897,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ESL886N"
+  },
+  {
+   "id": 230898,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ESL889N"
+  },
+  {
+   "id": 230899,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ETHN 160"
+  },
+  {
+   "id": 230900,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "ETHN 160"
+  },
+  {
+   "id": 230901,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "GEOG 120"
+  },
+  {
+   "id": 230902,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "GEOG 120L"
+  },
+  {
+   "id": 230903,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "GEOG 130"
+  },
+  {
+   "id": 230904,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "GEOG 150"
+  },
+  {
+   "id": 230905,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "GEOG 160"
+  },
+  {
+   "id": 230906,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "GEOG 300"
+  },
+  {
+   "id": 230907,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "GEOG126"
+  },
+  {
+   "id": 230908,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "HED 135"
+  },
+  {
+   "id": 230909,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "HED 880N"
+  },
+  {
+   "id": 230910,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "HED 880N"
+  },
+  {
+   "id": 230911,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "HED 886N"
+  },
+  {
+   "id": 230912,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "HED 886N"
+  },
+  {
+   "id": 230913,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "HED 887N"
+  },
+  {
+   "id": 230914,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "HED 887N"
+  },
+  {
+   "id": 230915,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "HED106"
+  },
+  {
+   "id": 230916,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "HED108"
+  },
+  {
+   "id": 230917,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "HED110"
+  },
+  {
+   "id": 230918,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "HED113"
+  },
+  {
+   "id": 230919,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "HED115"
+  },
+  {
+   "id": 230920,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "HED120"
+  },
+  {
+   "id": 230921,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "HED133"
+  },
+  {
+   "id": 230922,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "HHS 115"
+  },
+  {
+   "id": 230923,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "HHS 115"
+  },
+  {
+   "id": 230924,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "HHS 121"
+  },
+  {
+   "id": 230925,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "HHS 121"
+  },
+  {
+   "id": 230926,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "HHS 122"
+  },
+  {
+   "id": 230927,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "HHS 122"
+  },
+  {
+   "id": 230928,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "HHS 123"
+  },
+  {
+   "id": 230929,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "HHS 123"
+  },
+  {
+   "id": 230930,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "HHS 219"
+  },
+  {
+   "id": 230931,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "HHS 219"
+  },
+  {
+   "id": 230932,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "HHS 220"
+  },
+  {
+   "id": 230933,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "HHS 220"
+  },
+  {
+   "id": 230934,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "HHS 221"
+  },
+  {
+   "id": 230935,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "HHS 221"
+  },
+  {
+   "id": 230936,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "HHS 222"
+  },
+  {
+   "id": 230937,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "HHS 222"
+  },
+  {
+   "id": 230938,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "HHS 223"
+  },
+  {
+   "id": 230939,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "HHS 223"
+  },
+  {
+   "id": 230940,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "HHS 224"
+  },
+  {
+   "id": 230941,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "HHS 224"
+  },
+  {
+   "id": 230942,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "HHS 225"
+  },
+  {
+   "id": 230943,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "HHS 225"
+  },
+  {
+   "id": 230944,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "HHS 226"
+  },
+  {
+   "id": 230945,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "HHS 226"
+  },
+  {
+   "id": 230946,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "HHS 227"
+  },
+  {
+   "id": 230947,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "HHS 227"
+  },
+  {
+   "id": 230948,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "HHS 228"
+  },
+  {
+   "id": 230949,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "HHS 228"
+  },
+  {
+   "id": 230950,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "HHS 229"
+  },
+  {
+   "id": 230951,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "HHS 229"
+  },
+  {
+   "id": 230952,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "HHS 230"
+  },
+  {
+   "id": 230953,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "HHS 230"
+  },
+  {
+   "id": 230954,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "HHS 234"
+  },
+  {
+   "id": 230955,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "HHS 234"
+  },
+  {
+   "id": 230956,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "HIST 110"
+  },
+  {
+   "id": 230957,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "HIST 122"
+  },
+  {
+   "id": 230958,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "HIST 123"
+  },
+  {
+   "id": 230959,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "HIST 124"
+  },
+  {
+   "id": 230960,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "HIST 127"
+  },
+  {
+   "id": 230961,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "HIST 140"
+  },
+  {
+   "id": 230962,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "HIST 141"
+  },
+  {
+   "id": 230963,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "HIST C1001"
+  },
+  {
+   "id": 230964,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "HIST C1002"
+  },
+  {
+   "id": 230965,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "HUMAN113"
+  },
+  {
+   "id": 230966,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "HUMAN120"
+  },
+  {
+   "id": 230967,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "HUMAN130"
+  },
+  {
+   "id": 230968,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "HUMAN180"
+  },
+  {
+   "id": 230969,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "INTEC 111"
+  },
+  {
+   "id": 230970,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "INTEC 112"
+  },
+  {
+   "id": 230971,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "INTEC 801N"
+  },
+  {
+   "id": 230972,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "INTEC 801N"
+  },
+  {
+   "id": 230973,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "INTEC 802N"
+  },
+  {
+   "id": 230974,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "INTEC 802N"
+  },
+  {
+   "id": 230975,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "INTEC 803N"
+  },
+  {
+   "id": 230976,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "INTEC 803N"
+  },
+  {
+   "id": 230977,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "JAPAN120"
+  },
+  {
+   "id": 230978,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "JAPAN121"
+  },
+  {
+   "id": 230979,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "JRNAL 120"
+  },
+  {
+   "id": 230980,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "JRNAL 121"
+  },
+  {
+   "id": 230981,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "JRNAL 121"
+  },
+  {
+   "id": 230982,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "JRNAL 210"
+  },
+  {
+   "id": 230983,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "JRNAL 210"
+  },
+  {
+   "id": 230984,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "JRNAL122"
+  },
+  {
+   "id": 230985,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "JRNAL123"
+  },
+  {
+   "id": 230986,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "JRNAL124"
+  },
+  {
+   "id": 230987,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "JRNAL130"
+  },
+  {
+   "id": 230988,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "JRNAL158"
+  },
+  {
+   "id": 230989,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "JRNAL222"
+  },
+  {
+   "id": 230990,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "JRNAL223"
+  },
+  {
+   "id": 230991,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "KINES 199"
+  },
+  {
+   "id": 230992,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "KINES190"
+  },
+  {
+   "id": 230993,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "KINES191"
+  },
+  {
+   "id": 230994,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "KINES194"
+  },
+  {
+   "id": 230995,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "KINES197"
+  },
+  {
+   "id": 230996,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "KINES198"
+  },
+  {
+   "id": 230997,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "KINES201"
+  },
+  {
+   "id": 230998,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "KINES205"
+  },
+  {
+   "id": 230999,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "KINES225"
+  },
+  {
+   "id": 231000,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "LARAZ 113"
+  },
+  {
+   "id": 231001,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "LARAZ 130"
+  },
+  {
+   "id": 231002,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "LARAZ 191"
+  },
+  {
+   "id": 231003,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "LARAZ 191"
+  },
+  {
+   "id": 231004,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "LARAZ 805N"
+  },
+  {
+   "id": 231005,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "LARAZ 805N"
+  },
+  {
+   "id": 231006,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "LARAZ 806N"
+  },
+  {
+   "id": 231007,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "LARAZ 806N"
+  },
+  {
+   "id": 231008,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "LARAZ110"
+  },
+  {
+   "id": 231009,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "LARAZ125"
+  },
+  {
+   "id": 231010,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "LARAZ127"
+  },
+  {
+   "id": 231011,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "LARAZ131"
+  },
+  {
+   "id": 231012,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "LARAZ141"
+  },
+  {
+   "id": 231013,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "LARAZ165"
+  },
+  {
+   "id": 231014,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "LARAZ190"
+  },
+  {
+   "id": 231015,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "LIBST110A"
+  },
+  {
+   "id": 231016,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "MATH 118"
+  },
+  {
+   "id": 231017,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "MATH 119"
+  },
+  {
+   "id": 231018,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "MATH 119"
+  },
+  {
+   "id": 231019,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "MATH 120S"
+  },
+  {
+   "id": 231020,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "MATH 120S"
+  },
+  {
+   "id": 231021,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "MATH 121S"
+  },
+  {
+   "id": 231022,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "MATH 121S"
+  },
+  {
+   "id": 231023,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "MATH 171"
+  },
+  {
+   "id": 231024,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "MATH 171S"
+  },
+  {
+   "id": 231025,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "MATH 171S"
+  },
+  {
+   "id": 231026,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "MATH 180"
+  },
+  {
+   "id": 231027,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "MATH 180S"
+  },
+  {
+   "id": 231028,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "MATH 180S"
+  },
+  {
+   "id": 231029,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "MATH 210S"
+  },
+  {
+   "id": 231030,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "MATH 210S"
+  },
+  {
+   "id": 231031,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "MATH 220S"
+  },
+  {
+   "id": 231032,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "MATH 220S"
+  },
+  {
+   "id": 231033,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "MATH 875N"
+  },
+  {
+   "id": 231034,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "MATH 875N"
+  },
+  {
+   "id": 231035,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "MATH C2210"
+  },
+  {
+   "id": 231036,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "MATH C2220"
+  },
+  {
+   "id": 231037,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "MATH120"
+  },
+  {
+   "id": 231038,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "MATH121"
+  },
+  {
+   "id": 231039,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "MATH135"
+  },
+  {
+   "id": 231040,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "MATH185"
+  },
+  {
+   "id": 231041,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "MATH200"
+  },
+  {
+   "id": 231042,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "MATH290"
+  },
+  {
+   "id": 231043,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "MATH292"
+  },
+  {
+   "id": 231044,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "MEDIA 130"
+  },
+  {
+   "id": 231045,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "MEDIA 152"
+  },
+  {
+   "id": 231046,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "MEDIA 153"
+  },
+  {
+   "id": 231047,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "MEDIA 161"
+  },
+  {
+   "id": 231048,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "MEDIA 165"
+  },
+  {
+   "id": 231049,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "MEDIA101"
+  },
+  {
+   "id": 231050,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "MEDIA162"
+  },
+  {
+   "id": 231051,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "MEDIA166"
+  },
+  {
+   "id": 231052,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "MEDIA170"
+  },
+  {
+   "id": 231053,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "MEDIC114"
+  },
+  {
+   "id": 231054,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "MEDIC150"
+  },
+  {
+   "id": 231055,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "MEDIC200"
+  },
+  {
+   "id": 231056,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "MEDIC205"
+  },
+  {
+   "id": 231057,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "MEDIC206"
+  },
+  {
+   "id": 231058,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "MEDIC208"
+  },
+  {
+   "id": 231059,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "MEDIC209"
+  },
+  {
+   "id": 231060,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "MEDIC210"
+  },
+  {
+   "id": 231061,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "MEDIC211"
+  },
+  {
+   "id": 231062,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "MEDIC235"
+  },
+  {
+   "id": 231063,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "MEDIC236"
+  },
+  {
+   "id": 231064,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "MEDIC237"
+  },
+  {
+   "id": 231065,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "MEDIC238"
+  },
+  {
+   "id": 231066,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "MUSIC 102"
+  },
+  {
+   "id": 231067,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "MUSIC 102"
+  },
+  {
+   "id": 231068,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "MUSIC 108"
+  },
+  {
+   "id": 231069,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "MUSIC 109"
+  },
+  {
+   "id": 231070,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "MUSIC 114"
+  },
+  {
+   "id": 231071,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "MUSIC 190A"
+  },
+  {
+   "id": 231072,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "MUSIC 190B"
+  },
+  {
+   "id": 231073,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "MUSIC 191A"
+  },
+  {
+   "id": 231074,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "MUSIC 191B"
+  },
+  {
+   "id": 231075,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "MUSIC 230"
+  },
+  {
+   "id": 231076,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "MUSIC 230"
+  },
+  {
+   "id": 231077,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "MUSIC 231"
+  },
+  {
+   "id": 231078,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "MUSIC 231"
+  },
+  {
+   "id": 231079,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "MUSIC 300"
+  },
+  {
+   "id": 231080,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "MUSIC 300"
+  },
+  {
+   "id": 231081,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "MUSIC 853N"
+  },
+  {
+   "id": 231082,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "MUSIC 853N"
+  },
+  {
+   "id": 231083,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "MUSIC 854N"
+  },
+  {
+   "id": 231084,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "MUSIC 854N"
+  },
+  {
+   "id": 231085,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "MUSIC 855N"
+  },
+  {
+   "id": 231086,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "MUSIC 855N"
+  },
+  {
+   "id": 231087,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "MUSIC104"
+  },
+  {
+   "id": 231088,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "MUSIC119"
+  },
+  {
+   "id": 231089,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "MUSIC120"
+  },
+  {
+   "id": 231090,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "MUSIC120"
+  },
+  {
+   "id": 231091,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "MUSIC121"
+  },
+  {
+   "id": 231092,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "MUSIC130"
+  },
+  {
+   "id": 231093,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "MUSIC131"
+  },
+  {
+   "id": 231094,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "MUSIC141"
+  },
+  {
+   "id": 231095,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "MUSIC141"
+  },
+  {
+   "id": 231096,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "MUSIC150A"
+  },
+  {
+   "id": 231097,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "MUSIC150B"
+  },
+  {
+   "id": 231098,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "MUSIC151A"
+  },
+  {
+   "id": 231099,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "MUSIC151B"
+  },
+  {
+   "id": 231100,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "MUSIC155A"
+  },
+  {
+   "id": 231101,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "MUSIC155B"
+  },
+  {
+   "id": 231102,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "MUSIC155C"
+  },
+  {
+   "id": 231103,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "MUSIC155D"
+  },
+  {
+   "id": 231104,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "MUSIC158A"
+  },
+  {
+   "id": 231105,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "MUSIC158B"
+  },
+  {
+   "id": 231106,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "MUSIC159"
+  },
+  {
+   "id": 231107,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "MUSIC163"
+  },
+  {
+   "id": 231108,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "MUSIC167"
+  },
+  {
+   "id": 231109,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "MUSIC170"
+  },
+  {
+   "id": 231110,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "MUSIC171A"
+  },
+  {
+   "id": 231111,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "MUSIC171B"
+  },
+  {
+   "id": 231112,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "MUSIC175A"
+  },
+  {
+   "id": 231113,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "MUSIC175B"
+  },
+  {
+   "id": 231114,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "MUSIC175C"
+  },
+  {
+   "id": 231115,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "MUSIC175D"
+  },
+  {
+   "id": 231116,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "MUSIC176"
+  },
+  {
+   "id": 231117,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "MUSIC177"
+  },
+  {
+   "id": 231118,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "MUSIC195A"
+  },
+  {
+   "id": 231119,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "MUSIC195B"
+  },
+  {
+   "id": 231120,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "MUSIC195C"
+  },
+  {
+   "id": 231121,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "MUSIC195D"
+  },
+  {
+   "id": 231122,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "MUSIC222"
+  },
+  {
+   "id": 231123,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "MUSIC223"
+  },
+  {
+   "id": 231124,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "MUSIC250A"
+  },
+  {
+   "id": 231125,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "MUSIC250B"
+  },
+  {
+   "id": 231126,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "MUSIC251"
+  },
+  {
+   "id": 231127,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "MUSIC258"
+  },
+  {
+   "id": 231128,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "MUSIC259"
+  },
+  {
+   "id": 231129,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "MUSIC270A"
+  },
+  {
+   "id": 231130,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "MUSIC270B"
+  },
+  {
+   "id": 231131,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "MUSIC272"
+  },
+  {
+   "id": 231132,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "MUSIC275"
+  },
+  {
+   "id": 231133,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "NURS 080"
+  },
+  {
+   "id": 231134,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "NURS 080"
+  },
+  {
+   "id": 231135,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "NURS 198"
+  },
+  {
+   "id": 231136,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "NURS 198"
+  },
+  {
+   "id": 231137,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "NURS 199"
+  },
+  {
+   "id": 231138,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "NURS 199"
+  },
+  {
+   "id": 231139,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "NURS 205"
+  },
+  {
+   "id": 231140,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "NURS 205"
+  },
+  {
+   "id": 231141,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "NURS 209"
+  },
+  {
+   "id": 231142,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "NURS 209"
+  },
+  {
+   "id": 231143,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "NURS 212"
+  },
+  {
+   "id": 231144,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "NURS 212"
+  },
+  {
+   "id": 231145,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "NURS 230"
+  },
+  {
+   "id": 231146,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "NURS 230"
+  },
+  {
+   "id": 231147,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "NURS 231"
+  },
+  {
+   "id": 231148,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "NURS 231"
+  },
+  {
+   "id": 231149,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "NURS 240"
+  },
+  {
+   "id": 231150,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "NURS 240"
+  },
+  {
+   "id": 231151,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "NURS 241"
+  },
+  {
+   "id": 231152,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "NURS 241"
+  },
+  {
+   "id": 231153,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "NURS 250"
+  },
+  {
+   "id": 231154,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "NURS 250"
+  },
+  {
+   "id": 231155,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "NURS 251"
+  },
+  {
+   "id": 231156,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "NURS 251"
+  },
+  {
+   "id": 231157,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "NURS 260"
+  },
+  {
+   "id": 231158,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "NURS 260"
+  },
+  {
+   "id": 231159,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "NURS 261"
+  },
+  {
+   "id": 231160,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "NURS 261"
+  },
+  {
+   "id": 231161,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "NURS210"
+  },
+  {
+   "id": 231162,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "NURS211"
+  },
+  {
+   "id": 231163,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "NURS235"
+  },
+  {
+   "id": 231164,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "NURS236"
+  },
+  {
+   "id": 231165,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "NURS255"
+  },
+  {
+   "id": 231166,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "NURS256"
+  },
+  {
+   "id": 231167,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "NURS275"
+  },
+  {
+   "id": 231168,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "NURS276"
+  },
+  {
+   "id": 231169,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "PE 098A"
+  },
+  {
+   "id": 231170,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "PE 098A"
+  },
+  {
+   "id": 231171,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "PE 102C"
+  },
+  {
+   "id": 231172,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "PE 102C"
+  },
+  {
+   "id": 231173,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "PE 102D"
+  },
+  {
+   "id": 231174,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "PE 102D"
+  },
+  {
+   "id": 231175,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "PE 103C"
+  },
+  {
+   "id": 231176,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "PE 103C"
+  },
+  {
+   "id": 231177,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "PE 103D"
+  },
+  {
+   "id": 231178,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "PE 103D"
+  },
+  {
+   "id": 231179,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "PE 105C"
+  },
+  {
+   "id": 231180,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "PE 105C"
+  },
+  {
+   "id": 231181,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "PE 105D"
+  },
+  {
+   "id": 231182,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "PE 105D"
+  },
+  {
+   "id": 231183,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "PE 109A"
+  },
+  {
+   "id": 231184,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "PE 109A"
+  },
+  {
+   "id": 231185,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "PE 116C"
+  },
+  {
+   "id": 231186,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "PE 116C"
+  },
+  {
+   "id": 231187,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "PE 116D"
+  },
+  {
+   "id": 231188,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "PE 116D"
+  },
+  {
+   "id": 231189,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "PE 121A"
+  },
+  {
+   "id": 231190,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "PE 121A"
+  },
+  {
+   "id": 231191,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "PE 124A"
+  },
+  {
+   "id": 231192,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "PE 124A"
+  },
+  {
+   "id": 231193,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "PE 126B"
+  },
+  {
+   "id": 231194,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "PE 126B"
+  },
+  {
+   "id": 231195,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "PE 126C"
+  },
+  {
+   "id": 231196,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "PE 126C"
+  },
+  {
+   "id": 231197,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "PE 135C"
+  },
+  {
+   "id": 231198,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "PE 135C"
+  },
+  {
+   "id": 231199,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "PE 135D"
+  },
+  {
+   "id": 231200,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "PE 135D"
+  },
+  {
+   "id": 231201,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "PE 136A"
+  },
+  {
+   "id": 231202,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "PE 136A"
+  },
+  {
+   "id": 231203,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "PE 156A"
+  },
+  {
+   "id": 231204,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "PE 156A"
+  },
+  {
+   "id": 231205,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "PE 156B"
+  },
+  {
+   "id": 231206,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "PE 156B"
+  },
+  {
+   "id": 231207,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "PE 156C"
+  },
+  {
+   "id": 231208,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "PE 156C"
+  },
+  {
+   "id": 231209,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "PE 156D"
+  },
+  {
+   "id": 231210,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "PE 156D"
+  },
+  {
+   "id": 231211,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "PE 157A"
+  },
+  {
+   "id": 231212,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "PE 157A"
+  },
+  {
+   "id": 231213,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "PE 165B"
+  },
+  {
+   "id": 231214,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "PE 165B"
+  },
+  {
+   "id": 231215,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "PE 165C"
+  },
+  {
+   "id": 231216,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "PE 165C"
+  },
+  {
+   "id": 231217,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "PE 165D"
+  },
+  {
+   "id": 231218,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "PE 165D"
+  },
+  {
+   "id": 231219,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "PE 173A"
+  },
+  {
+   "id": 231220,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "PE 173A"
+  },
+  {
+   "id": 231221,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "PE 173B"
+  },
+  {
+   "id": 231222,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "PE 173B"
+  },
+  {
+   "id": 231223,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "PE 173C"
+  },
+  {
+   "id": 231224,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "PE 173C"
+  },
+  {
+   "id": 231225,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "PE 202"
+  },
+  {
+   "id": 231226,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "PE 202"
+  },
+  {
+   "id": 231227,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "PE 209"
+  },
+  {
+   "id": 231228,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "PE 218A"
+  },
+  {
+   "id": 231229,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "PE 218A"
+  },
+  {
+   "id": 231230,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "PE 250B"
+  },
+  {
+   "id": 231231,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "PE 250B"
+  },
+  {
+   "id": 231232,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "PE 250C"
+  },
+  {
+   "id": 231233,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "PE 250C"
+  },
+  {
+   "id": 231234,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "PE 261B"
+  },
+  {
+   "id": 231235,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "PE 268A"
+  },
+  {
+   "id": 231236,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "PE 268A"
+  },
+  {
+   "id": 231237,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "PE 268B"
+  },
+  {
+   "id": 231238,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "PE 268B"
+  },
+  {
+   "id": 231239,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "PE 268C"
+  },
+  {
+   "id": 231240,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "PE 268C"
+  },
+  {
+   "id": 231241,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "PE 270B"
+  },
+  {
+   "id": 231242,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "PE 270B"
+  },
+  {
+   "id": 231243,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "PE 278A"
+  },
+  {
+   "id": 231244,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "PE 278A"
+  },
+  {
+   "id": 231245,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "PE102A"
+  },
+  {
+   "id": 231246,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "PE102B"
+  },
+  {
+   "id": 231247,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "PE103A"
+  },
+  {
+   "id": 231248,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "PE103B"
+  },
+  {
+   "id": 231249,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "PE105A"
+  },
+  {
+   "id": 231250,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "PE105B"
+  },
+  {
+   "id": 231251,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "PE116A"
+  },
+  {
+   "id": 231252,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "PE116A"
+  },
+  {
+   "id": 231253,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "PE116B"
+  },
+  {
+   "id": 231254,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "PE126A"
+  },
+  {
+   "id": 231255,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "PE126A"
+  },
+  {
+   "id": 231256,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "PE135A"
+  },
+  {
+   "id": 231257,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "PE135A"
+  },
+  {
+   "id": 231258,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "PE135B"
+  },
+  {
+   "id": 231259,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "PE165A"
+  },
+  {
+   "id": 231260,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "PE165A"
+  },
+  {
+   "id": 231261,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "PE250A"
+  },
+  {
+   "id": 231262,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "PE261A"
+  },
+  {
+   "id": 231263,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "PE261A"
+  },
+  {
+   "id": 231264,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "PE270A"
+  },
+  {
+   "id": 231265,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "PE273A"
+  },
+  {
+   "id": 231266,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "PEIC 160"
+  },
+  {
+   "id": 231267,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "PEIC 160"
+  },
+  {
+   "id": 231268,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "PEIC 162"
+  },
+  {
+   "id": 231269,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "PEIC 162"
+  },
+  {
+   "id": 231270,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "PEIC 164"
+  },
+  {
+   "id": 231271,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "PEIC 164"
+  },
+  {
+   "id": 231272,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "PEIC 180"
+  },
+  {
+   "id": 231273,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "PEIC 180"
+  },
+  {
+   "id": 231274,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "PEIC 181"
+  },
+  {
+   "id": 231275,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "PEIC 181"
+  },
+  {
+   "id": 231276,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "PEIC 182"
+  },
+  {
+   "id": 231277,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "PEIC 182"
+  },
+  {
+   "id": 231278,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "PEIC 201"
+  },
+  {
+   "id": 231279,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "PEIC 201"
+  },
+  {
+   "id": 231280,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "PEIC 203"
+  },
+  {
+   "id": 231281,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "PEIC 203"
+  },
+  {
+   "id": 231282,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "PEIC 290"
+  },
+  {
+   "id": 231283,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "PEIC 290"
+  },
+  {
+   "id": 231284,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "PHILO101"
+  },
+  {
+   "id": 231285,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "PHILO120"
+  },
+  {
+   "id": 231286,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "PHILO120"
+  },
+  {
+   "id": 231287,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "PHILO129"
+  },
+  {
+   "id": 231288,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "PHILO130"
+  },
+  {
+   "id": 231289,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "PHILO140"
+  },
+  {
+   "id": 231290,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "PHILO150"
+  },
+  {
+   "id": 231291,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "PHILO160"
+  },
+  {
+   "id": 231292,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "PHILO180"
+  },
+  {
+   "id": 231293,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "PHILO200"
+  },
+  {
+   "id": 231294,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "PHYS 120"
+  },
+  {
+   "id": 231295,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "PHYS 120H"
+  },
+  {
+   "id": 231296,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "PHYS 121"
+  },
+  {
+   "id": 231297,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "PHYS 121H"
+  },
+  {
+   "id": 231298,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "PHYS 130"
+  },
+  {
+   "id": 231299,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "PHYS 230"
+  },
+  {
+   "id": 231300,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "PHYS101"
+  },
+  {
+   "id": 231301,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "PHYS110"
+  },
+  {
+   "id": 231302,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "PHYS110D"
+  },
+  {
+   "id": 231303,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "PHYS110DL"
+  },
+  {
+   "id": 231304,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "PHYS110L"
+  },
+  {
+   "id": 231305,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "PHYS231"
+  },
+  {
+   "id": 231306,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "POLS C1000"
+  },
+  {
+   "id": 231307,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "POLSC 130"
+  },
+  {
+   "id": 231308,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "POLSC 140"
+  },
+  {
+   "id": 231309,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "POLSC 225"
+  },
+  {
+   "id": 231310,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "POLSC 300"
+  },
+  {
+   "id": 231311,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "PSYC C1000"
+  },
+  {
+   "id": 231312,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "PSYCH 118"
+  },
+  {
+   "id": 231313,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "PSYCH 124"
+  },
+  {
+   "id": 231314,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "PSYCH 124"
+  },
+  {
+   "id": 231315,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "PSYCH 130"
+  },
+  {
+   "id": 231316,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "PSYCH 132"
+  },
+  {
+   "id": 231317,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "PSYCH 205B"
+  },
+  {
+   "id": 231318,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "PSYCH 205B"
+  },
+  {
+   "id": 231319,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "PSYCH120"
+  },
+  {
+   "id": 231320,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "PSYCH122"
+  },
+  {
+   "id": 231321,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "PSYCH126"
+  },
+  {
+   "id": 231322,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "PSYCH128"
+  },
+  {
+   "id": 231323,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "PSYCH128"
+  },
+  {
+   "id": 231324,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "PSYCH140"
+  },
+  {
+   "id": 231325,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "PSYCH150"
+  },
+  {
+   "id": 231326,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "PSYCH170"
+  },
+  {
+   "id": 231327,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "PSYCH222"
+  },
+  {
+   "id": 231328,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "PSYCH237"
+  },
+  {
+   "id": 231329,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "PUBSR 129"
+  },
+  {
+   "id": 231330,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "PUBSR 129"
+  },
+  {
+   "id": 231331,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "RE160"
+  },
+  {
+   "id": 231332,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "RE161"
+  },
+  {
+   "id": 231333,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "RE163"
+  },
+  {
+   "id": 231334,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "RE164"
+  },
+  {
+   "id": 231335,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "RE168"
+  },
+  {
+   "id": 231336,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "SOCI 250"
+  },
+  {
+   "id": 231337,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "SOCI 250"
+  },
+  {
+   "id": 231338,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "SOCI C1000"
+  },
+  {
+   "id": 231339,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "SOCI236"
+  },
+  {
+   "id": 231340,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "SOCIO 130"
+  },
+  {
+   "id": 231341,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "SOCIO 142"
+  },
+  {
+   "id": 231342,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "SOCIO 221"
+  },
+  {
+   "id": 231343,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "SOCIO 225"
+  },
+  {
+   "id": 231344,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "SOCIO222"
+  },
+  {
+   "id": 231345,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "SOCIO234"
+  },
+  {
+   "id": 231346,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "SOCIO245"
+  },
+  {
+   "id": 231347,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "SOCSC140"
+  },
+  {
+   "id": 231348,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "SOCSC140"
+  },
+  {
+   "id": 231349,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "SOCSC141"
+  },
+  {
+   "id": 231350,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "SOCSC296"
+  },
+  {
+   "id": 231351,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "SPAN110"
+  },
+  {
+   "id": 231352,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "SPAN111"
+  },
+  {
+   "id": 231353,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "SPAN112"
+  },
+  {
+   "id": 231354,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "SPAN116"
+  },
+  {
+   "id": 231355,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "SPAN120"
+  },
+  {
+   "id": 231356,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "SPAN121"
+  },
+  {
+   "id": 231357,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "SPAN220"
+  },
+  {
+   "id": 231358,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "SPAN221"
+  },
+  {
+   "id": 231359,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "SPAN230"
+  },
+  {
+   "id": 231360,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "SPAN231"
+  },
+  {
+   "id": 231361,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "SPCH 121I"
+  },
+  {
+   "id": 231362,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "SPCH122"
+  },
+  {
+   "id": 231363,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "SPCH141"
+  },
+  {
+   "id": 231364,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "SPCH160A"
+  },
+  {
+   "id": 231365,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "SPCH160B"
+  },
+  {
+   "id": 231366,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "STAT 10S"
+  },
+  {
+   "id": 231367,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "STAT 10S"
+  },
+  {
+   "id": 231368,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "STAT C1000"
+  },
+  {
+   "id": 231369,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "TUTR 200"
+  },
+  {
+   "id": 231370,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "TUTR 200"
+  },
+  {
+   "id": 231371,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "TUTR 201"
+  },
+  {
+   "id": 231372,
+   "kind": "slo",
+   "college": "Contra Costa College",
+   "course_code": "TUTR 201"
+  }
+ ],
+ "rollback": "delete from public.course_outcomes where id in (230400, 230401, 230402, 230403, 230404, 230405, 230406, 230407, 230408, 230409, 230410, 230411, 230412, 230413, 230414, 230415, 230416, 230417, 230418, 230419, 230420, 230421, 230422, 230423, 230424, 230425, 230426, 230427, 230428, 230429, 230430, 230431, 230432, 230433, 230434, 230435, 230436, 230437, 230438, 230439, 230440, 230441, 230442, 230443, 230444, 230445, 230446, 230447, 230448, 230449, 230450, 230451, 230452, 230453, 230454, 230455, 230456, 230457, 230458, 230459, 230460, 230461, 230462, 230463, 230464, 230465, 230466, 230467, 230468, 230469, 230470, 230471, 230472, 230473, 230474, 230475, 230476, 230477, 230478, 230479, 230480, 230481, 230482, 230483, 230484, 230485, 230486, 230487, 230488, 230489, 230490, 230491, 230492, 230493, 230494, 230495, 230496, 230497, 230498, 230499, 230500, 230501, 230502, 230503, 230504, 230505, 230506, 230507, 230508, 230509, 230510, 230511, 230512, 230513, 230514, 230515, 230516, 230517, 230518, 230519, 230520, 230521, 230522, 230523, 230524, 230525, 230526, 230527, 230528, 230529, 230530, 230531, 230532, 230533, 230534, 230535, 230536, 230537, 230538, 230539, 230540, 230541, 230542, 230543, 230544, 230545, 230546, 230547, 230548, 230549, 230550, 230551, 230552, 230553, 230554, 230555, 230556, 230557, 230558, 230559, 230560, 230561, 230562, 230563, 230564, 230565, 230566, 230567, 230568, 230569, 230570, 230571, 230572, 230573, 230574, 230575, 230576, 230577, 230578, 230579, 230580, 230581, 230582, 230583, 230584, 230585, 230586, 230587, 230588, 230589, 230590, 230591, 230592, 230593, 230594, 230595, 230596, 230597, 230598, 230599, 230600, 230601, 230602, 230603, 230604, 230605, 230606, 230607, 230608, 230609, 230610, 230611, 230612, 230613, 230614, 230615, 230616, 230617, 230618, 230619, 230620, 230621, 230622, 230623, 230624, 230625, 230626, 230627, 230628, 230629, 230630, 230631, 230632, 230633, 230634, 230635, 230636, 230637, 230638, 230639, 230640, 230641, 230642, 230643, 230644, 230645, 230646, 230647, 230648, 230649, 230650, 230651, 230652, 230653, 230654, 230655, 230656, 230657, 230658, 230659, 230660, 230661, 230662, 230663, 230664, 230665, 230666, 230667, 230668, 230669, 230670, 230671, 230672, 230673, 230674, 230675, 230676, 230677, 230678, 230679, 230680, 230681, 230682, 230683, 230684, 230685, 230686, 230687, 230688, 230689, 230690, 230691, 230692, 230693, 230694, 230695, 230696, 230697, 230698, 230699, 230700, 230701, 230702, 230703, 230704, 230705, 230706, 230707, 230708, 230709, 230710, 230711, 230712, 230713, 230714, 230715, 230716, 230717, 230718, 230719, 230720, 230721, 230722, 230723, 230724, 230725, 230726, 230727, 230728, 230729, 230730, 230731, 230732, 230733, 230734, 230735, 230736, 230737, 230738, 230739, 230740, 230741, 230742, 230743, 230744, 230745, 230746, 230747, 230748, 230749, 230750, 230751, 230752, 230753, 230754, 230755, 230756, 230757, 230758, 230759, 230760, 230761, 230762, 230763, 230764, 230765, 230766, 230767, 230768, 230769, 230770, 230771, 230772, 230773, 230774, 230775, 230776, 230777, 230778, 230779, 230780, 230781, 230782, 230783, 230784, 230785, 230786, 230787, 230788, 230789, 230790, 230791, 230792, 230793, 230794, 230795, 230796, 230797, 230798, 230799, 230800, 230801, 230802, 230803, 230804, 230805, 230806, 230807, 230808, 230809, 230810, 230811, 230812, 230813, 230814, 230815, 230816, 230817, 230818, 230819, 230820, 230821, 230822, 230823, 230824, 230825, 230826, 230827, 230828, 230829, 230830, 230831, 230832, 230833, 230834, 230835, 230836, 230837, 230838, 230839, 230840, 230841, 230842, 230843, 230844, 230845, 230846, 230847, 230848, 230849, 230850, 230851, 230852, 230853, 230854, 230855, 230856, 230857, 230858, 230859, 230860, 230861, 230862, 230863, 230864, 230865, 230866, 230867, 230868, 230869, 230870, 230871, 230872, 230873, 230874, 230875, 230876, 230877, 230878, 230879, 230880, 230881, 230882, 230883, 230884, 230885, 230886, 230887, 230888, 230889, 230890, 230891, 230892, 230893, 230894, 230895, 230896, 230897, 230898, 230899, 230900, 230901, 230902, 230903, 230904, 230905, 230906, 230907, 230908, 230909, 230910, 230911, 230912, 230913, 230914, 230915, 230916, 230917, 230918, 230919, 230920, 230921, 230922, 230923, 230924, 230925, 230926, 230927, 230928, 230929, 230930, 230931, 230932, 230933, 230934, 230935, 230936, 230937, 230938, 230939, 230940, 230941, 230942, 230943, 230944, 230945, 230946, 230947, 230948, 230949, 230950, 230951, 230952, 230953, 230954, 230955, 230956, 230957, 230958, 230959, 230960, 230961, 230962, 230963, 230964, 230965, 230966, 230967, 230968, 230969, 230970, 230971, 230972, 230973, 230974, 230975, 230976, 230977, 230978, 230979, 230980, 230981, 230982, 230983, 230984, 230985, 230986, 230987, 230988, 230989, 230990, 230991, 230992, 230993, 230994, 230995, 230996, 230997, 230998, 230999, 231000, 231001, 231002, 231003, 231004, 231005, 231006, 231007, 231008, 231009, 231010, 231011, 231012, 231013, 231014, 231015, 231016, 231017, 231018, 231019, 231020, 231021, 231022, 231023, 231024, 231025, 231026, 231027, 231028, 231029, 231030, 231031, 231032, 231033, 231034, 231035, 231036, 231037, 231038, 231039, 231040, 231041, 231042, 231043, 231044, 231045, 231046, 231047, 231048, 231049, 231050, 231051, 231052, 231053, 231054, 231055, 231056, 231057, 231058, 231059, 231060, 231061, 231062, 231063, 231064, 231065, 231066, 231067, 231068, 231069, 231070, 231071, 231072, 231073, 231074, 231075, 231076, 231077, 231078, 231079, 231080, 231081, 231082, 231083, 231084, 231085, 231086, 231087, 231088, 231089, 231090, 231091, 231092, 231093, 231094, 231095, 231096, 231097, 231098, 231099, 231100, 231101, 231102, 231103, 231104, 231105, 231106, 231107, 231108, 231109, 231110, 231111, 231112, 231113, 231114, 231115, 231116, 231117, 231118, 231119, 231120, 231121, 231122, 231123, 231124, 231125, 231126, 231127, 231128, 231129, 231130, 231131, 231132, 231133, 231134, 231135, 231136, 231137, 231138, 231139, 231140, 231141, 231142, 231143, 231144, 231145, 231146, 231147, 231148, 231149, 231150, 231151, 231152, 231153, 231154, 231155, 231156, 231157, 231158, 231159, 231160, 231161, 231162, 231163, 231164, 231165, 231166, 231167, 231168, 231169, 231170, 231171, 231172, 231173, 231174, 231175, 231176, 231177, 231178, 231179, 231180, 231181, 231182, 231183, 231184, 231185, 231186, 231187, 231188, 231189, 231190, 231191, 231192, 231193, 231194, 231195, 231196, 231197, 231198, 231199, 231200, 231201, 231202, 231203, 231204, 231205, 231206, 231207, 231208, 231209, 231210, 231211, 231212, 231213, 231214, 231215, 231216, 231217, 231218, 231219, 231220, 231221, 231222, 231223, 231224, 231225, 231226, 231227, 231228, 231229, 231230, 231231, 231232, 231233, 231234, 231235, 231236, 231237, 231238, 231239, 231240, 231241, 231242, 231243, 231244, 231245, 231246, 231247, 231248, 231249, 231250, 231251, 231252, 231253, 231254, 231255, 231256, 231257, 231258, 231259, 231260, 231261, 231262, 231263, 231264, 231265, 231266, 231267, 231268, 231269, 231270, 231271, 231272, 231273, 231274, 231275, 231276, 231277, 231278, 231279, 231280, 231281, 231282, 231283, 231284, 231285, 231286, 231287, 231288, 231289, 231290, 231291, 231292, 231293, 231294, 231295, 231296, 231297, 231298, 231299, 231300, 231301, 231302, 231303, 231304, 231305, 231306, 231307, 231308, 231309, 231310, 231311, 231312, 231313, 231314, 231315, 231316, 231317, 231318, 231319, 231320, 231321, 231322, 231323, 231324, 231325, 231326, 231327, 231328, 231329, 231330, 231331, 231332, 231333, 231334, 231335, 231336, 231337, 231338, 231339, 231340, 231341, 231342, 231343, 231344, 231345, 231346, 231347, 231348, 231349, 231350, 231351, 231352, 231353, 231354, 231355, 231356, 231357, 231358, 231359, 231360, 231361, 231362, 231363, 231364, 231365, 231366, 231367, 231368, 231369, 231370, 231371, 231372);",
+ "rollback_by_key_if_error": null,
+ "rollback_note": "rollback deletes the ids the responses named. rollback_by_key_if_error is filed only when error is set: a batch may have committed without its response. It takes every row of the sent kinds and (college, read_run) pairs, including any an earlier load of the same read inserted."
+}
