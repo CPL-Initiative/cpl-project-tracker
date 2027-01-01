@@ -65,7 +65,7 @@ function serve(w, opts, asked) {
     return Promise.resolve(body ? { ok: true, json: () => Promise.resolve(body) } : { ok: false, status: 404, json: () => Promise.reject(new Error("404")) });
   };
 }
-const LETTER = read("cpl_letter.js"), LINKS = read("outline_links.js"), KEY = read("cpl_api.js");  // the page loads all three (evidence/index.html)
+const LETTER = read("cpl_letter.js"), LINKS = read("outline_links.js") + "\n" + read("outcome_read_order.js"), KEY = read("cpl_api.js");  // the page loads all four (evidence/index.html)
 const FROM = "Object.defineProperty(document, 'currentScript', { value: { src: '" + BASE + "evidence.js' }, configurable: true });";
 const txt = (n) => (n ? n.textContent.replace(/\s+/g, " ").trim() : "");
 const q = (credential, issuer, course, college) => ({ credential, issuer, college: college || "Allan Hancock College", course: course === undefined ? "AJ 162" : course });
@@ -210,6 +210,11 @@ const PARTS = ["Outcome", "Objective", "Description", "Assignment", "Elsewhere i
   p = await open(q("CompTIA SecurityX", "CompTIA"), { rows: ROWS.map((r) => (r.kind === "slo" ? r : Object.assign({}, r, { source_url: STATE, source_kind: "other", source_system: "ccn_template", read_run: 20261231, loaded_at: "2026-12-31T00:00:00Z" }))) });
   check("⭐ A the statewide outline's objectives are named as the state's, and the outcomes as the college's", /The objectives are from the statewide course outline\. The outcomes are the college’s own words, read November 18, 2026\./.test(txt(p.d.querySelector(".ev-rows")))
     && !!p.d.querySelector('.ev-rows a[href="' + STATE + '"]') && !/outcomes and objectives are the college/.test(txt(p.d.querySelector(".ev-rows"))), txt(p.d.querySelector(".ev-rows")).slice(-420));
+  /* The newest read, each printed list once (outcome_read_order.js): an older read filed under a larger run number, and one list loaded twice. */
+  const older = Object.assign({}, ROWS[0], { outcomes: ["An older wording."], fingerprint: "old", read_run: 20261101120000, loaded_at: "2026-11-01T00:00:00Z" });
+  p = await open(q("Certified Ethical Hacker (CEH)", "EC-Council"), { rows: [].concat(...ROWS.map((r) => [1, 2].map(() => Object.assign({}, r, { fingerprint: r.kind, read_run: 46520468806 }))), older) });
+  const printed = [...p.body.querySelectorAll("li")].map(txt), times = (t) => printed.filter((x) => x === t).length;
+  check("⭐ A the newest read of each list stands, and a list loaded twice stands once", SLO.concat(OBJ).every((t) => times(t.replace(/\s+/g, " ").trim()) === 1) && !times("An older wording."), printed.join(" | "));
   p = await open(q("CompTIA SecurityX", "CompTIA"), { no: /course_outcomes/ });
   check("⭐ E the outcomes unread: no quote is placed in a part we do not hold, and none is added", quotes(p.d.querySelector(".ev-tbl")).every((x) => ["", "Description", "Assignment"].includes(x.part)) && !/this page adds|college’s own words/.test(txt(p.body)) && rowsOf(p.d).length === 10, [...new Set(quotes(p.d.querySelector(".ev-tbl")).map((x) => x.part))].join());
   p = await open(q("Certified Ethical Hacker (CEH)", "EC-Council"), { no: /course_outcomes|credential_skills/ });

@@ -287,10 +287,11 @@
   // The course's outcomes and objectives as the college prints them: the newest read of each kind, as CPL Pathways shows them.
   function outline(college, code) {
     var codes = [code, code.replace(/\s+/g, ""), code.replace(/\s+/g, "-")].filter(function (c, i, a) { return a.indexOf(c) === i; });
-    return json(REST + "/course_outcomes?select=course_code,course_title,kind,outcomes,source_url,source_kind,source_system,read_run,loaded_at&kind=in.(slo,objective)&college=eq." + encodeURIComponent(college)
+    return json(REST + "/course_outcomes?select=course_code,course_title,kind,outcomes,fingerprint,source_url,source_kind,source_system,read_run,loaded_at&kind=in.(slo,objective)&college=eq." + encodeURIComponent(college)
       + "&course_code=in.(" + codes.map(function (c) { return encodeURIComponent('"' + c.replace(/"/g, "") + '"'); }).join(",") + ")&order=loaded_at.desc,id.desc", { headers: apiHeaders() })
       .then(function (rows) {
-        function newest(kind) { var k = rows.filter(function (r) { return (r.kind || "slo") === kind && (r.outcomes || []).length; }); return k.filter(function (r) { return r.read_run === k[0].read_run; }); }
+        var now = window.CPL_OUTCOME_ORDER.current(rows.filter(function (r) { return (r.outcomes || []).length; }));   // outcome_read_order.js
+        function newest(kind) { return now.filter(function (r) { return (r.kind || "slo") === kind; }); }
         function texts(k) { return k.reduce(function (a, r) { return a.concat(r.outcomes); }, []); }
         var s = newest("slo"), o = newest("objective"), first = s[0] || o[0] || {};
         return { slo: texts(s), objective: texts(o), url: first.source_kind === "course_outline" ? sourcePage(first.source_url) : "", title: first.course_title || "", read: first.loaded_at || "",

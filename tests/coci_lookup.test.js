@@ -18,7 +18,7 @@
 const fs = require("fs");
 const { JSDOM } = require("jsdom");
 
-const src = fs.readFileSync("outcome_source_words.js", "utf8") + "\n" + fs.readFileSync("coci_lookup.js", "utf8");
+const src = fs.readFileSync("outcome_source_words.js", "utf8") + "\n" + fs.readFileSync("outcome_read_order.js", "utf8") + "\n" + fs.readFileSync("coci_lookup.js", "utf8");
 const results = [];
 function check(name, cond) { results.push([name, !!cond]); }
 function txt(el) { return (el && el.textContent || "").trim(); }

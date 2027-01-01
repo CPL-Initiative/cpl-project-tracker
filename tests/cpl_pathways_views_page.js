@@ -179,6 +179,7 @@ async function open(opts) {
   w.CPL_SESSION.get = () => who.current; w.CPL_SESSION.isFresh = (s) => !!s; w.CPL_SESSION.ensureFresh = () => Promise.resolve(who.current);
   w.CPL_SESSION.authHeaders = (x) => Object.assign({}, x || {});
   w.eval(read("college_short_names.js"));
+  w.eval(read("outcome_read_order.js"));
   w.eval(read("outcome_source_words.js"));   // where a course's outcomes were printed, as the site loads it
   // tabs.js: a new hash opens its tab, and so does a press on the side menu (navigate: the hash, then the tab).
   const act = (tab) => w.dispatchEvent(new w.CustomEvent("cpl-tab-activated", { detail: { tab } }));

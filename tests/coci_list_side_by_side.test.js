@@ -20,7 +20,7 @@ const { JSDOM } = require("jsdom");
 const results = [];
 function check(name, cond, why) { results.push([name, !!cond, why]); }
 function txt(el) { return (el && el.textContent || "").trim().replace(/\s+/g, " "); }
-const SRC = fs.readFileSync("coci_lookup.js", "utf8");
+const SRC = fs.readFileSync("outcome_read_order.js", "utf8") + "\n" + fs.readFileSync("coci_lookup.js", "utf8");
 const LIST_SRC = fs.readFileSync("commons_list.js", "utf8");
 const SBS = JSON.parse(fs.readFileSync("kb/side_by_side.json", "utf8"));
 

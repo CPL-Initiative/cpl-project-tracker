@@ -171,7 +171,7 @@ function page(body, files, hash) {
   const w = new JSDOM("<!doctype html><html><head></head><body>" + body + "</body></html>", { url: "https://example.org/" + (hash || ""), runScripts: "dangerously" }).window;
   w.fetch = live(files);
   w.CPL_TABS = { onActivate() {}, current: () => "", loadScript(src, name, cb) { if (!w[name] && fs.existsSync(path.join(ROOT, src))) w.eval(read(src)); cb(); } };
-  w.eval(WORDS);
+  w.eval(WORDS); w.eval(read("outcome_read_order.js"));
   return w;
 }
 const DRAW = {

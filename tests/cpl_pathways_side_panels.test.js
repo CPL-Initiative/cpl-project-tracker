@@ -30,7 +30,7 @@ const results = [];
 function check(name, cond, why) { results.push([name, !!cond, why]); }
 const DATA = fs.readFileSync("cpl_pathways_data.js", "utf8");
 const ROEP = fs.readFileSync("cpl_pathways_roep_data.js", "utf8");
-const SRC = fs.readFileSync("cpl_pathways.js", "utf8");
+const SRC = fs.readFileSync("outcome_read_order.js", "utf8") + "\n" + fs.readFileSync("cpl_pathways.js", "utf8");
 const ADOPT_PANEL = fs.readFileSync("adopt_panel.js", "utf8");
 const LIB_TAB = fs.readFileSync("library.js", "utf8");
 const WORKBOOK = fs.readFileSync("college_cpl_workbook.js", "utf8");

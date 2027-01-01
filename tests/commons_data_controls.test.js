@@ -39,7 +39,7 @@ function txt(el) { return (el && el.textContent || "").replace(/\s+/g, " ").trim
 const SESSION = fs.readFileSync("cpl_session.js", "utf8");
 const PROGRESS = fs.readFileSync("commons_progress.js", "utf8");
 const COMMONS = fs.readFileSync("commons.js", "utf8");
-const SRC = fs.readFileSync("outcome_source_words.js", "utf8") + "\n" + fs.readFileSync("commons_data.js", "utf8");
+const SRC = fs.readFileSync("outcome_source_words.js", "utf8") + "\n" + fs.readFileSync("outcome_read_order.js", "utf8") + "\n" + fs.readFileSync("commons_data.js", "utf8");
 const DATA = JSON.parse(fs.readFileSync("kb/status/commons_data.json", "utf8"));
 const STATUS = fs.existsSync("kb/status/commons.json") ? JSON.parse(fs.readFileSync("kb/status/commons.json", "utf8")) : {};
 
