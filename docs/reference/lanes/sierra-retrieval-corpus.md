@@ -1,7 +1,7 @@
 ---
 title: "Sierra retrieval + corpus — lane state"
 created: 2026-08-28
-updated: 2026-12-30
+updated: 2027-01-01
 tags: [reference, roadmap-lane]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference/lanes
@@ -21,7 +21,7 @@ related:
 
 **Sam, Open Asks Sheet 142, 00:21Z 2026-10-30 (his calls):** card 1 *tonight*, built (#2570); card 2 *retry-report*, built (#2571: reads retry once, answer checks warn, rule guards fail), first live at the next deploy.
 
-**NEXT (Sam, 00:57Z 2026-10-30):** *"Would have been perfect if it gave the request quick adopt links for courses not yet approved"*; links render only for an unadopted credential.
+**NEXT (Sam, 00:57Z 2026-10-30):** *"Would have been perfect if it gave the request quick adopt links for courses not yet approved"*. **BUILT, not live (S881, 2027-01-01):** for a reader at the college (`fromCollege`), a credential it approved in part prints each recommended line as approved, with its course, or not yet approved, with the MAP link of the exhibit that holds it (the PARTLY APPROVED block in cpl-chat). It waits for a deploy, which is Sam's yes; then smoke mode `4b`. **NEXT:** `mapLinksLine` reads `by_title` under the titles of 2026-10-26, so a credential renamed since gets no link on the could-adopt list; `map_links.js` follows `kb/credential_title_moves.json` and she does not.
 
 
 ## The endpoint itself — model, cost, reliability (added 2026-09-11)

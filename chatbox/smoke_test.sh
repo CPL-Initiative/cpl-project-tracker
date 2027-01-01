@@ -383,6 +383,17 @@ run "3 topic (EMT, multi-turn)" \
 run "4 college_topic (Saddleback firefighter)" \
   '{"query":"Does Saddleback College offer firefighter CPL?","session_id":"smoke-ci"}'
 
+# A credential the college approved in part (S881; Sam, 2026-10-30: "Would have been perfect
+# if it gave the request quick adopt links for courses not yet approved"). MAP holds one of
+# CompTIA Tech+'s two statewide lines at Napa Valley College (COMS 101), so a faculty reader
+# gets what is approved and a MAP link for the other. The day Napa Valley approves the second
+# line this check has nothing to find: move it to another college. Sierra's own tests hold the
+# rest (tests/sierra_partly_approved.test.js).
+run "4b partly approved (Napa Valley, CompTIA Tech+, faculty)" \
+  '{"query":"Which CompTIA Tech+ courses has Napa Valley College approved for CPL, and which could we still adopt?","session_id":"smoke-ci","audience":"faculty"}'
+answer_must_match "COMS[ -]?101" "4b names the course Napa Valley College has approved"
+answer_must_match "exhibit-courses\?Exhibit=[A-Za-z0-9]" "4b ⭐ gives the MAP link for a line not yet approved"
+
 # Multi-turn refinement: a short region answer to a prior broad EMT question.
 # The function folds the prior turn into retrieval, so it should now show a
 # SoCal-focused list (tweak #3 follow-through).
