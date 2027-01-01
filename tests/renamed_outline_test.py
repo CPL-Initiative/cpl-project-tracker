@@ -6,7 +6,7 @@ course's newer code: Riverside City College's HIS 2 and HIST 2, World History si
 says when one is the other, renamed_rows (kb/_course_outcomes_load.py) files the rows, and host=renamed_outlines does it once
 for the outlines already on file. The failure this guards is the opposite one: an outline filed under another course.
 
-Needs openpyxl for the checks marked STATE (the state's course list is a spreadsheet); they read committed files alone.
+Needs openpyxl for the two checks marked STATE (the state's course list is a spreadsheet); both read committed files alone.
 """
 from __future__ import annotations
 
@@ -25,8 +25,8 @@ sys.path.insert(0, os.path.join(ROOT, "kb"))
 spec = importlib.util.spec_from_file_location("load", os.path.join(ROOT, "kb", "_course_outcomes_load.py"))
 load = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(load)
-from course_key import (COLLEGE_PAGE, COMMON_NUMBER_RE, CONTROL_NUMBER, TITLE_AND_NUMBER, common_number, fold,  # noqa: E402
-                        prefixes_for, raw_key, renamed_evidence, state_spelling, title_words)
+from course_key import (COMMON_NUMBER_RE, CONTROL_NUMBER, TITLE_AND_NUMBER, prefixes_for, renamed_evidence,  # noqa: E402
+                        state_spelling, title_words)
 
 checks = []
 
@@ -41,14 +41,12 @@ def check(name):
 HX = "Hx College"
 
 
-def state(active, newer=(), listed=None, reported=(), pages=()):
+def state(active, newer=(), listed=None):
     """One college's state from short lists: active and listed hold (code, control number, title), newer the same with the
-    course's code of today, reported the same as the MIS course file has it, pages (old code, new code, its title). The
-    course list holds the Active courses too, as it does."""
+    course's code of today. The course list holds the Active courses too, as it does."""
     rows = [{"college": HX, "course_code": c, "course_control_number": n, "course_title": t} for c, n, t in active]
     listed = [(HX, n, c, t) for c, n, t in list(active) + list(listed or ())]
-    return load.state_codes(rows, [(HX, n, c, t, True) for c, n, t in newer], listed,
-                            [(HX, n, c, t) for c, n, t in reported], [(HX, *x) for x in pages])
+    return load.state_codes(rows, [(HX, n, c, t, True) for c, n, t in newer], listed)
 
 
 def filed(st, outlines, live=None):
@@ -187,134 +185,6 @@ def _():
     assert filed(st, [("MATH 102", "Trigonometry")])[0] == {}
 
 
-@check("a page of the college that shows the rename files it at 90, under the title the page prints with the new code; one "
-       "outline can be two courses' own, as Coastline's CHEM C180C is its lecture's and its laboratory's")
-def _():
-    gone, now = "Cooperative Work Experience, Forestry", "Work Experience Education, Forestry"
-    st = state([("NR 19V", "CCC1", gone)], pages=[("NR 19V", "FOR 19", now)])
-    got, rows, _ = filed(st, [("FOR 19", now)])
-    assert got == {("NR 19V", k): ("FOR 19", COLLEGE_PAGE) for k in load.ONE_KIND} and rows[0]["confidence"] == 90, got
-    assert rows[0]["flags"] == ["renamed_outline", "renamed_by_college_page", "outline_of:FOR 19"], rows[0]["flags"]
-    assert filed(st, [("FOR 19", gone)])[0], "the course's own title"
-    lecture = state([("CHEM C180", "CCC1", "General Chemistry A"), ("CHEM C180L", "CCC2", "General Chemistry A Lab")],
-                    pages=[(c, "CHEM C180C", "General Chemistry A") for c in ("CHEM C180", "CHEM C180L")])
-    assert {c for c, _ in filed(lecture, [("CHEM C180C", "General Chemistry A")])[0]} == {"CHEM C180", "CHEM C180L"}
-    st = state([("HIS 2", "CCC1", WORLD)], [("HIST2", "CCC1", WORLD)], pages=[("HIS 2", "HIST 2", WORLD)])
-    assert filed(st, [("HIST 2", WORLD)])[0][("HIS 2", "slo")] == ("HIST 2", CONTROL_NUMBER), "the control number speaks first"
-
-
-@check("the pages: every matched row of the two files gives one rename and names its public page; a row that names none gives none")
-def _():
-    rows = [r for name in load.RENAMED_PAGES for r in json.load(open(os.path.join(ROOT, "kb", "reference", name)))["rows"]]
-    matched, pairs = [r for r in rows if r["status"] == "matched"], load.renamed_on_pages()
-    assert len(pairs) == len(matched) == 104 < len(rows) and all(r["source_url"].startswith("https://") for r in matched), len(pairs)
-    assert ("Coastline Community College", "CHEM C180L", "CHEM C180C", "General Chemistry A") in pairs
-    assert all("prints Formerly" in r["source_note"] and r["old_code"] in r["source_note"] for r in matched
-               if r["college"] == "Coastline Community College"), "Coastline's course pages print the old code after Formerly"
-    saved = load.RENAMED_PAGES
-    with tempfile.TemporaryDirectory() as d:
-        load.RENAMED_PAGES = (os.path.join(d, "one.json"),)
-        try:
-            for gone in ({}, {"source_url": None}, {"status": "unmatched"}):
-                with open(load.RENAMED_PAGES[0], "w") as f:
-                    json.dump({"rows": [dict(matched[0], **gone)]}, f)
-                assert len(load.renamed_on_pages()) == (not gone), gone
-        finally:
-            load.RENAMED_PAGES = saved
-
-
-@check("GUARD: a page proves nothing for an outline of another title or of none, a code the state gives another control number, "
-       "or a course with an outline of its own")
-def _():
-    page = [("ENGL 2", "ENGL 20", "Critical Thinking")]
-    course = [("ENGL 2", "CCC1", "Critical Reading")]
-    st = state(course, pages=page)
-    assert filed(st, [("ENGL 20", "Critical Thinking")])[0], "the pair itself"
-    for title, why in (("Critical Thinking through Literature", "the titles differ"), (None, "the outline prints no title")):
-        got, _, left = filed(st, [("ENGL 20", title)])
-        assert got == {} and {x["why"] for x in left} == {why}, (title, left)
-        rows = [("ENGL 20", title), ("ENGL-20", "Critical Thinking")]
-        for o in (rows, rows[::-1]):
-            got, _, left = filed(st, o)
-            assert got[("ENGL 2", "slo")][1] == COLLEGE_PAGE and left == [], "the row under the page's title speaks for the code"
-    got, _, left = filed(state(course, [("ENGL20", "CCC2", "Critical Thinking")], pages=page), [("ENGL 20", "Critical Thinking")])
-    assert got == {} and {x["why"] for x in left} == {"the outline's code is another course's, by its control number"}, (got, left)
-    own = {(HX, "ENGL 2", "slo"): [{"id": 1, "flags": [], "course_title": "Critical Reading"}]}
-    assert set(filed(st, [("ENGL 20", "Critical Thinking")], own)[0]) == {("ENGL 2", "objective")}
-    assert filed(st, [("ENGL 2", "Critical Reading"), ("ENGL 20", "Critical Thinking")])[0] == {}
-
-
-@check("a common course number brings the state's common title: ANTH B1, Physical Anthropology, takes ANTH C1001's outline by "
-       "its control number and that title; a local number whose title changed proves nothing")
-def _():
-    old, new = "Physical Anthropology", "Introduction to Biological Anthropology"
-    st = state([("ANTH B1", "CCC1", old)], [("ANTHC1001", "CCC1", new)])
-    got, rows, _ = filed(st, [("ANTH C1001", new)])
-    assert got[("ANTH B1", "slo")] == ("ANTH C1001", CONTROL_NUMBER) and rows[0]["confidence"] == 90, got
-    assert filed(st, [("ANTH C1001", "Human Origins")])[0] == {}, "a title the state does not print with the code"
-    assert filed(st, [("ANTH C1000", new)])[0] == {}, "the title under another code"
-    both = filed(st, [("ANTH C1001", new), ("ANTH B 1", old), ("ANTH 1", old)], {})
-    assert both[0] == {}, "the college still holds the course's own outline, under its own code"
-    two = state([("ANTH B1", "CCC1", old)], [("ANTHC1001", "CCC1", new), ("ANTH1", "CCC1", old)])
-    assert filed(two, [("ANTH C1001", new), ("ANTH 1", old)])[0][("ANTH B1", "slo")] == ("ANTH 1", CONTROL_NUMBER), (
-        "an outline under the course's own title speaks before one whose title changed")
-    # Los Angeles Harbor's one control number carries two courses.
-    two = state([("HUMAN 2", "CCC1", "Studies in Selected Cultures")], [("HUMAN8", "CCC1", "Great Women in the Humanities")])
-    assert filed(two, [("HUMAN 8", "Great Women in the Humanities")])[0] == {}
-    assert renamed_evidence("HUMAN 2", "HUMAN 8", "Great Women in the Humanities", two[HX])[0] is None, "the rule itself"
-    assert [common_number(c) for c in ("ARTH C1100H", "BIOL C1001LH", "MATH-C2210", "SOC 4401", "CHEM C180", "MUS C1401", None)] == [
-        True, True, True, False, False, False, False]
-
-
-@check("an outline that prints no title is named by a common course number alone: Napa Valley's SOCI C1000 is SOCI 120's, by the "
-       "state's control number; under a local number, or one the state gives another course, it files nothing")
-def _():
-    course = [("SOCI 120", "CCC1", "Introduction to Sociology")]
-    for title in (None, ""):
-        st = state(course, [("SOCIC1000", "CCC1", "Introduction to Sociology")])
-        got, rows, _ = filed(st, [("SOCI C1000", title)])
-        assert got == {("SOCI 120", k): ("SOCI C1000", CONTROL_NUMBER) for k in load.ONE_KIND} and rows[0]["confidence"] == 90, got
-        got, _, left = filed(state(course, [("SOC1", "CCC1", "Introduction to Sociology")]), [("SOC 1", title)])
-        assert got == {} and left == [], "a local number, which no one need look at"
-        for newer in ((), [("SOCIC1000", "CCC2", "Introduction to Sociology")],
-                      [("SOCIC1000", "CCC1", "Introduction to Sociology"), ("SOCIC1000", "CCC2", "Social Problems")]):
-            assert filed(state(course, newer), [("SOCI C1000", title)])[0] == {}, newer
-        assert renamed_evidence("SOCI 120", "SOCI C1000", title, state(course)[HX]) == (None, "the outline prints no title"), (
-            "the state has no number for the code, and a title is what the other proof needs")
-        assert filed(state([("ART 1", "CCC1", None)]), [("ART 2", title)])[1:] == ([], []), "two with no title are not one course"
-    # Of two outlines that fit, the one under the course's own title; and the order of the rows on file changes nothing.
-    old, new = "Physical Anthropology", "Biological Anthropology"
-    two = state([("ANTH B1", "CCC1", old)], [("ANTHC1001", "CCC1", new), ("ANTH1", "CCC1", old)])
-    assert filed(two, [("ANTH C1001", None), ("ANTH 1", old)])[0][("ANTH B1", "slo")] == ("ANTH 1", CONTROL_NUMBER)
-    same = state([("ANTH B1", "CCC1", new)], [("ANTHC1001", "CCC1", new), ("ANTH1", "CCC1", new)])
-    rows = [("ANTH C1001", None), ("ANTHC1001", new), ("ANTH 1", new)]
-    assert filed(same, rows)[0] == filed(same, rows[::-1])[0] == {}, "both fit under the course's own title, and none is proven"
-
-
-@check("GUARD: a course with its common course number never takes the outline of the local number it replaced")
-def _():
-    title = "Introduction to Literature"
-    st = state([("ENGL C1002", "CCC1", title)], [("ENGL122", "CCC1", title)])
-    got, _, left = filed(st, [("ENGL 122", title)])
-    assert got == {} and left and "older local one" in left[0]["why"], (got, left)
-    assert filed(st, [("ENGL C 1002", title)])[0] == {}, "its own outline is its own"
-
-
-@check("the fall 2025 MIS file proves a code the two newer files do not know, and refutes one there; where a newer file knows the "
-       "code, it says nothing")
-def _():
-    title, course = "Introduction to Kinesiology", [("KIN 1401", "CCC1", "Introduction to Kinesiology")]
-    st = state(course, reported=[("KIN 101", "CCC1", "Intro to Kinesiology")])
-    assert filed(st, [("KIN 101", title)])[0][("KIN 1401", "slo")] == ("KIN 101", CONTROL_NUMBER)
-    assert filed(st, [("KIN 101", "Weight Training")])[0] == {}, "the title is asked all the same"
-    newer = state(course, [("KIN101", "CCC2", title)], reported=[("KIN 101", "CCC1", title)])
-    assert filed(newer, [("KIN 101", title)])[0] == {}, "a newer file gives the code a number of its own"
-    alike = [("DANC 110", "CCC1", "Dance History")]
-    assert filed(state(alike), [("DANCE 110", "Dance History")])[0], "by title and number, with no file to ask"
-    other = state(alike, reported=[("DANCE 110", "CCC2", "Dance Hist")])
-    assert filed(other, [("DANCE 110", "Dance History")])[0] == {}, "the MIS file gives the code to another course"
-
-
 @check("Palomar's prefixed codes: AP AC 701 takes AC 701 alone, though AP C 701 and DL 701 share its title and number")
 def _():
     title = "Orientation"
@@ -386,22 +256,6 @@ def _():
     assert code == 0 and rec is None and not sent and "HIS 2 (slo) from HIST 2" in log, log
 
 
-@check("one code on file in two spellings is one outline: Cabrillo's SLO read has ECONC 2002 with no title, its objectives read "
-       "ECONC2002 with one, and ECON 1A takes both; of two reads of one kind it takes the newer")
-def _():
-    macro = "Principles of Macroeconomics"
-    load._state_codes = lambda: state([("ECON 1A", "CCC1", macro)], [("ECONC2002", "CCC1", macro)])
-    table = [_row(1, "ECONC2002", "objective", title=macro), _row(2, "ECONC 2002", title=None, run=9), _row(3, "ECONC2002", title=macro, text="An older read.")]
-    for rows in (table, table[::-1]):
-        code, _, sent, log = _run_main(rows, "--host", "renamed_outlines", "--run", "1234567")
-        assert code == 0 and sorted((r["course_code"], r["kind"], r["source_url"], r["outcomes"][0]) for r in sent) == [
-            ("ECON 1A", "objective", "https://x/ECONC2002", "Explain a thing."), ("ECON 1A", "slo", "https://x/ECONC 2002", "Explain a thing.")], log
-    # A pair left out is said of each kind on file, whatever spelling the kind's read has.
-    load._state_codes = lambda: state([("ECON 1A", "CCC1", macro)], [("ECONC2002", "CCC2", macro)])
-    _, _, left = filed(load._state_codes(), [("ECONC2002", macro), ("ECONC 2002", None)])
-    assert sorted((x["course_code"], x["kind"]) for x in left) == [("ECON 1A", "objective"), ("ECON 1A", "slo")], left
-
-
 @check("GUARD: a plan with more rows than the one that was read files nothing, and its dry run says so too")
 def _():
     load._state_codes = lambda: state([("HIS 2", "CCC1", WORLD)], [("HIST2", "CCC1", WORLD)])
@@ -448,37 +302,6 @@ def _():
     assert how is None, "a noncredit twin"
 
 
-@check("STATE: the title clause, the page and the MIS file on the real files, each with the pair it must leave")
-def _():
-    st = real()
-
-    def says(college, course, outline, title):
-        return renamed_evidence(course, outline, title, st[college])[0]
-    assert says("Bakersfield College", "ANTH B1", "ANTH C1001", "Introduction to Biological Anthropology") == CONTROL_NUMBER
-    assert says("Los Angeles Harbor College", "HUMAN 2", "HUMAN 008", "Great Women In The Humanities") is None
-    assert says("Victor Valley College", "KIN 1401", "KIN 101", "Introduction to Exercise Science and Kinesiology") == CONTROL_NUMBER
-    assert says("Barstow Community College", "POLI 3", "POLS 3", "Introduction to International Relations") is None
-    assert says("Reedley College", "ART 2", "ARTH 2", "Introduction to Visual Culture") == COLLEGE_PAGE
-    assert says("Reedley College", "ENGL 2", "ENGL C1003", "Critical Thinking and Writing through Literature") is None
-    assert says("Grossmont College", "ENGL C1002", "ENGL 122", "Introduction to Literature") is None
-    assert says("San Jose City College", "BusinessBUS0", "BUS 071", "Legal Environment of Business") is None, (
-        "its cut codes wait for the college's own load")
-
-
-@check("STATE, self-recall: where the state's files know a new code a college's page shows, they name the same course at least 8 "
-       "times in 9")
-def _():
-    st, same, other = real(), 0, []
-    for college, old, new, title in load.renamed_on_pages():
-        mine, there = st[college]["active"].get(fold(raw_key(old))) or {}, st[college]["stands"].get(state_spelling(new)) or {}
-        assert college and old and new, (college, old, new)
-        if mine and there:
-            same += bool(set(mine) & set(there))
-            other += [] if set(mine) & set(there) else ["%s: %s, %s" % (college, old, new)]
-    print("  the page and the control number agree on %d, and differ on %d: %s" % (same, len(other), "; ".join(other)))
-    assert same >= 80 and same >= 8 * len(other), (same, other)
-
-
 @check("STATE, self-recall: on every code that is new since the state's course list, the title-and-number rule, its control number "
        "hidden, agrees with that number at least 6 times in 7")
 def _():
@@ -516,8 +339,7 @@ def _():
             for o, t in {y for t in mine.values() for y in by_title.get(title_words(t), ())}:
                 if state_spelling(key) == o:
                     continue
-                hidden = dict(s, stands=then, twins=then_twins.get(college, set()), moves={k: v - set(mine) for k, v in s["moves"].items()},
-                              pages={})
+                hidden = dict(s, stands=then, twins=then_twins.get(college, set()), moves={k: v - set(mine) for k, v in s["moves"].items()})
                 if renamed_evidence(key, o, t, hidden, prefixes_for([college]))[0]:
                     if set(mine) & set(new[o]):
                         right += 1
