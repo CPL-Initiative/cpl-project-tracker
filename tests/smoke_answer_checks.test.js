@@ -47,13 +47,15 @@ const fails = (name, r) => check(name, r.fail === 1, "it passed");
 
 /* ── 7q: El Camino's two Welding records, as they stand on file ────────────── */
 const rowOf = (n, degree, ge) => ({ control_number: n, total_min: 26, total_max: 28, record: {
-  program: { degree_total: { min: degree, max: degree }, ge_units: { min: ge, max: ge } }, blocks: [] } });
+  program: { degree_total: { min: degree, max: degree }, ge_units: { min: ge, max: ge } }, blocks: [{ stated: { min: 12, max: 12 } }] } });
 const ROWS = JSON.stringify([rowOf("19881", null, null), rowOf("02506", 60, 24)]);
 const WELD = "El Camino College's Welding certificate asks for WELD 101 Introduction to Welding Processes and WELD 105. ";
 passes("7q the catalog's own range passes", run(q, WELD + "**Total: 26–28 units**, as the 2026-2027 catalog prints it.", ROWS));
 passes("7q …so does \"26 to 28 units total\", and the degree's 60", run(q, WELD + "That is 26 to 28 units total; the A.S. degree is 60 units in total.", ROWS));
 passes("7q an answer that states no total passes, record or none", run(q, WELD + "WELD 101 is 4 units.", "[]"));
 fails("7q ⭐ a total no record prints still fails", run(q, WELD + "Altogether, 43 units total.", ROWS));
+fails("7q ⭐ the degree's 24 general education units are not its total (COBIx on #6129)", run(q, WELD + "That is 24 units total.", ROWS));
+fails("7q ⭐ …nor is one block's 12", run(q, WELD + "Total: 12 units.", ROWS));
 fails("7q ⭐ with no complete record any total fails, as before", run(q, WELD + "The list totals 26 units.", "[]"));
 fails("7q a records read that did not come back is never a pass", run(q, WELD + "Total: 26 units.", '{"code":"57014"}'));
 

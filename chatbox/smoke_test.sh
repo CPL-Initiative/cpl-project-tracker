@@ -229,7 +229,7 @@ answer_rule_must_not_match() { # [-i] regex label
 }
 # A UNIT TOTAL IS THE CATALOG'S OR IT IS WRONG (7q). rows: the college's complete records, as
 # PostgREST returns them. Every "N units total" the answer states must be a figure one of
-# them prints (program, degree, general education or block); with no complete record none may
+# them prints as the program's total or the degree's; with no complete record none may
 # stand, which is Sam's rule that she never adds units up (sheet 29 card 4).
 answer_totals_must_be_printed() { # rows-json label
   [ "${SKIP_MODE:-0}" = 1 ] && return 0   # its run() was not asked (SMOKE_MODES)
@@ -249,8 +249,7 @@ for row in rows:
     record = row.get("record") or {}
     prog = record.get("program") or {}
     add({"min": row.get("total_min"), "max": row.get("total_max")})
-    add(prog.get("degree_total")); add(prog.get("ge_units"))
-    for b in record.get("blocks") or []: add(b.get("stated"))
+    add(prog.get("degree_total"))   # never a general education or a block figure: neither is a total
 text = re.sub(r"[*_]", "", os.environ["SMOKE_ANSWER"])
 N = r"(\d+(?:\.\d+)?)(?:\s*(?:-|\u2013|to)\s*(\d+(?:\.\d+)?))?"
 said = re.findall(r"\btotal(?:ing|s)?(?: units?)?(?: of| is|:)? ?" + N + r"[ -]units?", text, re.I)
@@ -424,11 +423,23 @@ run "4 college_topic (Saddleback firefighter)" \
 # A credential the college approved in part (S881; Sam, 2026-10-30: "Would have been perfect
 # if it gave the request quick adopt links for courses not yet approved"). MAP holds one of
 # CompTIA Tech+'s two statewide lines at Napa Valley College (COMS 101), so a faculty reader
-# gets what is approved and a MAP link for the other. The day Napa Valley approves the second
-# line this check has nothing to find: move it to another college. Sierra's own tests hold the
-# rest (tests/sierra_partly_approved.test.js).
-run "4b partly approved (Napa Valley, CompTIA Tech+, faculty)" \
-  '{"query":"Which CompTIA Tech+ courses has Napa Valley College approved for CPL, and which could we still adopt?","session_id":"smoke-ci","audience":"faculty"}'
+# gets what is approved and a MAP link for the other. The public key reads the college's lines
+# first: once MAP shows both approved there is nothing to link, so the mode is skipped, with a
+# line in the log, and asks nothing. Any other read (an error, no row) asks as usual. Sierra's own
+# tests hold the rest (tests/sierra_partly_approved.test.js).
+open_4b=yes
+if mode_selected "4b"; then
+  crows="$(curl -sS --max-time 30 "$REST_BASE/chatbox_peer_articulations?select=credit_rec&college=eq.Napa%20Valley%20College&unified_title=eq.CompTIA%20Tech%2B" \
+    -H "apikey: $ANON" -H "Authorization: Bearer $ANON")"
+  case "$crows" in *"Computer Information Systems"*) case "$crows" in *"Intro to IT Concepts and Applications"*) open_4b=no ;; esac ;; esac
+fi
+if [ "$open_4b" = no ]; then
+  SKIP_MODE=1; asked=$((asked + 1))   # counted as 16x is, so naming 4b alone is no "matched no mode"
+  echo "::notice::skipped 4b partly approved: MAP shows both CompTIA Tech+ lines approved at Napa Valley College; move this mode to another college"
+else
+  run "4b partly approved (Napa Valley, CompTIA Tech+, faculty)" \
+    '{"query":"Which CompTIA Tech+ courses has Napa Valley College approved for CPL, and which could we still adopt?","session_id":"smoke-ci","audience":"faculty"}'
+fi
 answer_must_match "COMS[ -]?101" "4b names the course Napa Valley College has approved"
 answer_must_match "exhibit-courses\?Exhibit=[A-Za-z0-9]" "4b ⭐ gives the MAP link for a line not yet approved"
 
