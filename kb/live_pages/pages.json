@@ -2,10 +2,10 @@
  "about": "Pages scripts/live_pages.js opens on the published site every night. must and never are patterns, read without regard to case. A page joins the list with one row.",
  "pages": [
   {
-   "name": "Riverside City, HIS 2 with HIST 2's outline",
-   "at": "#cpl-pathways/college/Riverside City College/record/18111/course/HIS%202",
+   "name": "Mt. San Antonio, AHIS 6 with ARTH 6's outline",
+   "at": "#cpl-pathways/college/Mt. San Antonio College/record/38942/course/AHIS%206",
    "must": [
-    "for HIST 2"
+    "for ARTH 6"
    ],
    "never": [
     "cannot reach",
@@ -14,10 +14,10 @@
    "steps": []
   },
   {
-   "name": "Riverside City, ECO 7 with ECON C2002's outline, phone",
-   "at": "#cpl-pathways/college/Riverside City College/record/18108/course/ECO%207",
+   "name": "Fresno City, PSYC 12 with PSY 12's outline, phone",
+   "at": "#cpl-pathways/college/Fresno City College/record/19662/course/PSYC%2012",
    "must": [
-    "for ECON C2002"
+    "for PSY 12"
    ],
    "never": [
     "cannot reach",
@@ -27,10 +27,10 @@
    "width": 390
   },
   {
-   "name": "Palomar, AP AC 701 with AC 701's outline",
-   "at": "#cpl-pathways/college/Palomar College/record/10883/course/AP%20AC%20701",
+   "name": "Contra Costa, SOCIO 250 with SOCI 250's outline",
+   "at": "#cpl-pathways/college/Contra Costa College/record/38492/course/SOCIO%20250",
    "must": [
-    "for AC 701"
+    "for SOCI 250"
    ],
    "never": [
     "cannot reach",
@@ -39,22 +39,10 @@
    "steps": []
   },
   {
-   "name": "West Valley, KINS 7.1 with KINS7.10's outline",
-   "at": "#cpl-pathways/college/West Valley College/record/06252/course/KINS%207.1",
+   "name": "Mt. San Jacinto, ECON 201 with ECON C2002's outline",
+   "at": "#cpl-pathways/college/Mt. San Jacinto College/record/39068/course/ECON%20201",
    "must": [
-    "for KINS7.10"
-   ],
-   "never": [
-    "cannot reach",
-    "could not reach"
-   ],
-   "steps": []
-  },
-  {
-   "name": "De Anza, F TV 070A with F/TVD070A's outline",
-   "at": "#cpl-pathways/college/De Anza College/record/41327/course/F%20TV%20070A",
-   "must": [
-    "for F/TVD070A"
+    "for ECON C2002"
    ],
    "never": [
     "cannot reach",
