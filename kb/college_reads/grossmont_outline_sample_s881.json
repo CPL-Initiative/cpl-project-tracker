@@ -1,0 +1,117 @@
+{
+ "_readme": "S881, 2027-01-01, courses with neither SLOs nor objectives (the objectives and SLOs push, step 1), the sample before any plan. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read. 180 courses with neither list stand on the committee's list as Word files. Thirteen are read by eye: five subjects the December read never opened, .doc and .docx, and two whose link leads to a _sandbox folder.",
+ "college": "Grossmont College",
+ "questions": {
+  "outline": "Whether the file prints Course Objectives and Student Learning Outcomes, for the course its link names."
+ },
+ "keywords": [
+  "Course Objectives"
+ ],
+ "stop_on_refusal": true,
+ "pages": [
+  {
+   "url": "https://www.grossmont.edu/faculty-staff/curriculum-committee/course-outlines/_discipline/ca/_outlines/160-ca-cor-2021-05-18.docx",
+   "answers": [
+    "outline"
+   ],
+   "file": "word",
+   "why": "CA 160"
+  },
+  {
+   "url": "https://www.grossmont.edu/faculty-staff/curriculum-committee/course-outlines/_discipline/ca/_outlines/163-ca-cor-2021-05-18.docx",
+   "answers": [
+    "outline"
+   ],
+   "file": "word",
+   "why": "CA 163"
+  },
+  {
+   "url": "https://www.grossmont.edu/_dev/_sandbox/course-outlines/_discipline/bot/_outlines/100-bot-cor-2021-05-18.docx",
+   "answers": [
+    "outline"
+   ],
+   "file": "word",
+   "why": "BOT 100"
+  },
+  {
+   "url": "https://www.grossmont.edu/_dev/_sandbox/course-outlines/_discipline/bot/_outlines/120-bot-cor-2021-05-18.docx",
+   "answers": [
+    "outline"
+   ],
+   "file": "word",
+   "why": "BOT 120"
+  },
+  {
+   "url": "https://www.grossmont.edu/faculty-staff/curriculum-committee/course-outlines/_discipline/csis/_outlines/072-csis-cor-2022-03-08.docx",
+   "answers": [
+    "outline"
+   ],
+   "file": "word",
+   "why": "CSIS 72"
+  },
+  {
+   "url": "https://www.grossmont.edu/faculty-staff/curriculum-committee/course-outlines/_discipline/mus/111-mus-cor-2022-06-14.docx",
+   "answers": [
+    "outline"
+   ],
+   "file": "word",
+   "why": "MUS 111"
+  },
+  {
+   "url": "https://www.grossmont.edu/faculty-staff/curriculum-committee/course-outlines/_discipline/japn/_outlines/120-japn-rev-2014-09-09-bp.doc",
+   "answers": [
+    "outline"
+   ],
+   "file": "word",
+   "why": "JAPN 120"
+  },
+  {
+   "url": "https://www.grossmont.edu/faculty-staff/curriculum-committee/course-outlines/_discipline/phyc/_outlines/131-phyc-cor-2022-06-14.doc",
+   "answers": [
+    "outline"
+   ],
+   "file": "word",
+   "why": "PHYC 131"
+  },
+  {
+   "url": "https://www.grossmont.edu/faculty-staff/curriculum-committee/course-outlines/_discipline/psc/_outlines/110-psc.doc",
+   "answers": [
+    "outline"
+   ],
+   "file": "word",
+   "why": "PSC 110"
+  },
+  {
+   "url": "https://www.grossmont.edu/_dev/_sandbox/course-outlines/_discipline/geol/_outlines/172-geol-rev-2014-09-09-bp.doc",
+   "answers": [
+    "outline"
+   ],
+   "file": "word",
+   "why": "GEOL 172"
+  },
+  {
+   "url": "https://www.grossmont.edu/faculty-staff/curriculum-committee/course-outlines/_discipline/bus/265a-b-c-d-bus.doc",
+   "answers": [
+    "outline"
+   ],
+   "file": "word",
+   "why": "BUS 265A"
+  },
+  {
+   "url": "https://www.grossmont.edu/faculty-staff/curriculum-committee/course-outlines/_discipline/mcom/119b-mcom-cor-2021-12-14.docx",
+   "answers": [
+    "outline"
+   ],
+   "file": "word",
+   "why": "MCOM 119B"
+  },
+  {
+   "url": "https://www.grossmont.edu/faculty-staff/curriculum-committee/course-outlines/_discipline/thtr/112b-thtr-final-2016-10-07.docx",
+   "answers": [
+    "outline"
+   ],
+   "file": "word",
+   "why": "THTR 112B"
+  }
+ ]
+}

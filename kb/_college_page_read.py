@@ -1057,7 +1057,7 @@ def read_file(reader, url: str, target: dict) -> dict:
                     lines.append("%s!%d | %s" % (sheet, n, " | ".join(cells)[:3000]))
             lines = ["sheets: %s" % seen] + lines
         else:
-            lines = cf.word_text(data).split("\n")
+            lines = ["(a line left out: it may name staff)" if CONTACT_LINE.search(ln) else ln for ln in cf.word_text(data).split("\n") if ln.strip()]
     except Exception as exc:
         return dict(rec, access="unread", error="%s: %s" % (type(exc).__name__, str(exc).splitlines()[0][:200] if str(exc) else ""))
     text = "\n".join(ln.rstrip() for ln in lines)

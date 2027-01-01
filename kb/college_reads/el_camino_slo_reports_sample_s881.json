@@ -1,0 +1,61 @@
+{
+ "_readme": "S881, 2027-01-01, courses with neither SLOs nor objectives (the objectives and SLOs push, step 1), the sample before any plan. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read. The outcomes office links 651 assessment reports, 2013 to 2019, one a department and term. Each prints the SLOs it assessed. Four are read for their layout. Lines that name staff are left out.",
+ "college": "El Camino College",
+ "questions": {
+  "layout": "How a report prints a course, its SLO's number and its statement."
+ },
+ "keywords": [
+  "Course Objectives"
+ ],
+ "stop_on_refusal": true,
+ "pages": [
+  {
+   "url": "https://www.elcamino.edu/academics/slo/Architecture%20Assessment_%20%20Fall%202018%20SLO%20Assessment%20Course%20Four%20Column.pdf",
+   "answers": [
+    "layout"
+   ],
+   "part": {
+    "only": "^(?!.*(?:leader|reviewer|faculty|contributing|professor|instructor|assessor))",
+    "lines": 700,
+    "why": ""
+   },
+   "why": "ARCH: 10 courses with neither list"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/Anthropology%20Spring%20Summer%202019%20Assessment_%20Course%20Four%20Column.pdf",
+   "answers": [
+    "layout"
+   ],
+   "part": {
+    "only": "^(?!.*(?:leader|reviewer|faculty|contributing|professor|instructor|assessor))",
+    "lines": 700,
+    "why": ""
+   },
+   "why": "ANTH 8, ANTH 12"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/Accounting%20Spring%20Summer%202019%20Assessment_%20Course%20Four%20Column.pdf",
+   "answers": [
+    "layout"
+   ],
+   "part": {
+    "only": "^(?!.*(?:leader|reviewer|faculty|contributing|professor|instructor|assessor))",
+    "lines": 700,
+    "why": ""
+   },
+   "why": "BUS 1A to BUS 5A"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2017/itec/2019-0123_Arch_FA17_SLO-Assessment-Report.pdf",
+   "answers": [
+    "layout"
+   ],
+   "part": {
+    "only": "^(?!.*(?:leader|reviewer|faculty|contributing|professor|instructor|assessor))",
+    "lines": 700,
+    "why": ""
+   },
+   "why": "an older report's layout"
+  }
+ ]
+}
