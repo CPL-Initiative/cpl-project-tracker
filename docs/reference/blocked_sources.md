@@ -1,7 +1,7 @@
 ---
 title: "Blocked sources: what a session does before a refused read becomes a hunt row"
 created: 2026-11-11
-updated: 2026-12-09
+updated: 2027-01-01
 tags: [reference, program-requirements-harvest, course-outcomes, procedures, cobix]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference
@@ -46,7 +46,8 @@ A refused read becomes a hunt row only after these steps, in order.
    CourseLeaf, Acalog, Coursedog, SmartCatalog; outlines on `<host>.curriqunet.com`. The vendor's host usually serves
    readers where the college's own site does not.
 4. **Try a state or archive copy.** ASSIST and C-ID for articulation and course data; the Wayback Machine for a
-   recent snapshot. Record the snapshot's date and check the academic year it prints.
+   recent snapshot. Record the snapshot's date and check the academic year it prints. Ask the Wayback Machine for a file
+   or two, never for a college's whole list: it refused a longer read (the table, `web.archive.org`).
 5. **Prove it is the right file.** Record the address, the size, the sha256 and the academic year printed in the
    file, in the read's plan or the hand-filed record. A copy older than the year needed is named as older, never used
    quietly.
@@ -77,6 +78,7 @@ Sam's delegate (Sam, 2026-11-29; [source](../rulings_sources/2026-11-29-elumen-g
 | Glendale | `catalog.glendale.edu` (Coursedog) answered 34 of 261 program overviews 405 "Let's confirm you are human", in runs of consecutive loads at 4 s (run 43366669415) | The same 34, re-read at 12 s between loads with the census user agent, all answered (route=challenged, run 43379067418, 70 loads, no challenge). A full read takes `route=slow`, which stops at the first challenge | 2026-11-13 | S646 |
 | College of the Desert | The 21 MB catalog PDF (2026-2027, 476 pages) stalls part way through one transfer: two captures ran past 900 s, a third got `read ETIMEDOUT` after 1,016 s (run 43212020852) | The ranged read (#3218, `f7f24a6a`; registry key `catalog.resume = true`): 4 MB ranges, each failed range asked again. Free capture 43417398643 fetched 21,123,131 bytes in 7 ranges, 1 asked twice, and found 358 programs, the baseline's count | 2026-11-13 | S647; COBIx's scout of 2026-11-12 (the www. host, no Wayback copy) |
 | College of the Desert (2025-2026) | The year before the current catalog: the college's Catalog Archive page (`collegeofthedesert.edu/students/catalog-schedule/archive.php`) links each past year only as an online catalog on `catalog.collegeofthedesert.edu/archive/<year>/`, no PDF, and robots.txt disallows that path to the reader (`robots_disallow`, run 44711759115). The guessed file `.../catalogs/2025-2026-catalog.pdf` answers 404 (run 44710248023) | Nothing yet. A robots.txt rule is a hunt row and is not routed around; rule D's 8 not-printed programs keep their gap | 2026-11-20 | S689 |
+| El Camino and Foothill, through the Internet Archive | `web.archive.org` refused the connection (`ECONNREFUSED`) on 2027-01-01 at about 14:39Z, after 11 files at about 4 requests a minute, one at a time (run 53152642562). Its list of captures had answered 503 three times in the 20 minutes before (runs 53150788935 and 53151679415) | Nothing more is asked there, and no session starts this read again: a new run would pass the refusal from another address (decided 2027-01-01). The 16 outlines and two SLO lists it gave before are in hand. 48 outlines at El Camino and 20 at Foothill wait on the colleges' own links: hunt row `hunt-courses-internet-archive-refused-68-outlines-s881`, recheck 2027-01-15 | 2027-01-01 | S881, [`objectives_slos_push_plan`](../plans/objectives_slos_push_plan.md) |
 
 Rows COBIx reported on #3096 join the table as a session verifies each from a runner.
 
