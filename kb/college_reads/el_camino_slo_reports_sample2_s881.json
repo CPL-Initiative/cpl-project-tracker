@@ -1,0 +1,61 @@
+{
+ "_readme": "S881, 2027-01-01, courses with neither SLOs nor objectives (the objectives and SLOs push, step 1), the sample before any plan. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read. The page links 651 assessment reports. Two of 2018 and 2019 answered 404. Four older ones are read for their layout. Lines that name staff are left out.",
+ "college": "El Camino College",
+ "questions": {
+  "layout": "How a report prints a course, its SLO's number and its statement."
+ },
+ "keywords": [
+  "SLO"
+ ],
+ "stop_on_refusal": true,
+ "pages": [
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2017/itec/2019-0123_Arch_FA17_SLO-Assessment-Report.pdf",
+   "answers": [
+    "layout"
+   ],
+   "part": {
+    "only": "^(?!.*(?:leader|reviewer|faculty|contributing|professor|instructor|assessor))",
+    "lines": 700,
+    "why": ""
+   },
+   "why": "layout"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2017/bss/2019-0110_Anth_SP-SU17_SLO-Assessment-Report.pdf",
+   "answers": [
+    "layout"
+   ],
+   "part": {
+    "only": "^(?!.*(?:leader|reviewer|faculty|contributing|professor|instructor|assessor))",
+    "lines": 700,
+    "why": ""
+   },
+   "why": "layout"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2017/bus/2019-0122_Acctg_FA17_SLO-Assessment-Report.pdf",
+   "answers": [
+    "layout"
+   ],
+   "part": {
+    "only": "^(?!.*(?:leader|reviewer|faculty|contributing|professor|instructor|assessor))",
+    "lines": 700,
+    "why": ""
+   },
+   "why": "layout"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2014/itec/2014-1007_ARCH_SP14-SU14_SLO-Assessment-Report.pdf",
+   "answers": [
+    "layout"
+   ],
+   "part": {
+    "only": "^(?!.*(?:leader|reviewer|faculty|contributing|professor|instructor|assessor))",
+    "lines": 700,
+    "why": ""
+   },
+   "why": "layout"
+  }
+ ]
+}
