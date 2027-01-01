@@ -187,7 +187,7 @@ const CAREERS = "Pathways to this career", CREDS = "Credentials that earn CPL";
   check("⭐ (j) a general education pattern is in no search", !p.ways().some((t) => /GETC/.test(t)) && !/GETC/.test(txt(p.root)), p.ways());
   const fold = p.root.querySelector("details.cplps-gone");
   check("⭐ (j) a program out of its college's current catalog stands apart, folded, in no count, with its bar and the reason", fold && !fold.open && txt(fold.querySelector("summary")) === "Not in current catalog (1)" && [...fold.querySelector("li").children[0].children].map(txt).join("|") === "Ironworking, Old Form|Certificate, Norco College, control number 50020.|Confidence 20 of 100. A read of the college's whole catalog found no page for this program." && !p.ways(box(p, 0)).includes("Ironworking, Old Form") && txt(p.root.querySelector(".cplps-foot")) === "See all 3 programs", [fold && txt(fold), txt(p.root.querySelector(".cplps-foot"))]);
-  check("⭐ (j) a record with a low bar is shown, with its bar and what its checks found", /Ironworking Fundamentals: Confidence 40 of 100. The page prints only some of the courses the state lists\./.test(lines(box(p, 0)).join(" ")), lines(box(p, 0)));
+  check("⭐ (j) a record with a low bar is shown to a student with its bar and who has the final word", /Ironworking Fundamentals: Confidence 40 of 100. Confirm with the college's catalog and a counselor\./.test(lines(box(p, 0)).join(" ")), lines(box(p, 0)));
   check("(j) and no program is called taught out", !/teach\s*-?out|taught out/i.test(txt(p.root)));
   p.w.close();
 

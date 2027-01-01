@@ -96,8 +96,13 @@ const count = (t) => Number((/\d[\d,]*/.exec(t) || ["NaN"])[0].replace(/,/g, "")
   // ── (c) what is not certain ──
   p = await V.open({ hash: at(SF), list: withSF });
   const nurse = [...p.root.querySelectorAll(".cplpc .cplps-rows > li")].find((li) => /Registered Nursing/.test(txt(li))), fold = p.root.querySelector("details.cplps-gone");
-  check("⭐ (c) a record with a low bar is shown in its place, with its bar and what its checks found", txt(nurse.querySelector(".cplps-low")) === "Confidence 45 of 100. " + FLAG, txt(nurse));
+  check("⭐ (c) a student reads a low bar in its place, and who has the final word, never what the checks found", txt(nurse.querySelector(".cplps-low")) === "Confidence 45 of 100. Confirm with the college's catalog and a counselor.", txt(nurse));
   check("⭐ (c) a program out of the current catalog is shown apart, folded, with its low bar and the reason, and no figure counts it", fold && !fold.open && txt(fold.querySelector("summary")) === "Not in current catalog (1)" && [...fold.querySelector("li").children[0].children].map(txt).join("|") === "Office Skills, Old Form|Certificate, control number 16000.|Confidence 20 of 100. " + GONE && fold.querySelector("summary").title === "Active on the state’s list, and in no figure on this page.", fold && [txt(fold), fold.querySelector("summary").title]);
+  const viewAs = async (who) => { p.w.CPL_PATHWAYS_FRAME.parts()[who].click(); await new Promise((r) => setTimeout(r, 80)); };
+  await viewAs("college");
+  const asCollege = [...p.root.querySelectorAll(".cplpc .cplps-rows > li")].find((li) => /Registered Nursing/.test(txt(li)));
+  check("⭐ (c) the college reads what its checks found beside the same bar", !!asCollege && txt(asCollege.querySelector(".cplps-low")) === "Confidence 45 of 100. " + FLAG, asCollege && txt(asCollege));
+  await viewAs("student");
   check("⭐ (c) nothing says a program is taught out: that is the college's word alone", !/teach\s*-?\s*out|taught out/i.test(txt(p.root)) && !/Mark Teachout|teachout/i.test(src));
   p.w.close();
   p = await V.open({ list: withSF });
