@@ -6497,11 +6497,11 @@
    "college": "Cerritos College",
    "rewords": "outline_reread|Cerritos College",
    "source": "The college's outlines in eLumen's public view, read December 31, 2026 (kb/course_outcomes/elumen_cerritos/read_53057761340, loaded by run 53070288931); before it, its outcome reports of 2022 and its public syllabi",
-   "reason": "Cerritos College lists 2,520 course outlines in eLumen's public view, and COBI read 2,519 of them on December 31, 2026. Of its 1,345 courses on Active programs, 89 still hold no outcomes and 91 no objectives. 38 of each are the high school courses AED CR1A to AED CR19B: their outlines print the control number of another course, and the read kept one of them. A short second read brings them. The outlines of 31 courses print no outcomes, and those of 7 print no objectives: the college fills them in. 9 of the 91 have their objectives on file under another number (HIST 102 as HIST C1001). The rest stand on no outline the read filed.",
+   "reason": "Cerritos College lists 2,520 course outlines in eLumen's public view, and COBI read 2,519 of them on December 31, 2026. Of its 1,345 courses on Active programs, 89 still hold no outcomes and 91 no objectives. 38 of each are the high school courses AED CR1A to AED CR19B, and the view lists no outline for them. The outlines of 31 courses print no outcomes, and those of 8 print no objectives: the college fills them in. 11 of the 91 have their objectives on file under another number (HIST 102 as HIST C1001). A second, short read the same day found the outlines of 5 more courses, and their load comes next. The view lists no outline for the rest.",
    "examples": [
     "HIST 220 History of the Americas: its outline prints objectives and no outcomes, https://cerritos.elumenapp.com/public/",
     "MUS 280 Music Theory/Musicianship III: its outline prints neither, https://cerritos.elumenapp.com/public/",
-    "ADN 200B Pharmacology 2: the outline of ADN 200C prints its control number, and the read kept that one, https://cerritos.elumenapp.com/public/"
+    "AED CR1A High School Integrated Math 1A: the view lists no outline for it, https://cerritos.elumenapp.com/public/"
    ],
    "found_on": "2026-12-29",
    "recheck_on": "2027-01-07",
@@ -6519,14 +6519,14 @@
    "pillar": "Collect",
    "from": "S880, the four colleges whose courses held no outcome and no reread was offered for (2026-12-29)",
    "leaves_when": "Each course's outcomes load from a syllabus published later, from a public page, or from a list the college hands over",
-   "recheck_note": "December 31, 2026: a second, short read of the college's outlines comes next. It brings the AED CR courses and the others whose outline the first read folded into another course's.",
+   "recheck_note": "December 31, 2026: a second, short read (run 53074100494) found the outlines of ADN 200B, AFRS 220, CA 180, ETHN 281 and WELD 100. It found none for the AED CR courses, so those need another source.",
    "awaits_college": [
     "slos",
     "objectives"
    ],
    "awaits_n": {
     "slos": 31,
-    "objectives": 7
+    "objectives": 8
    }
   },
   {
