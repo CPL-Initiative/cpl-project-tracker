@@ -704,6 +704,8 @@ READERS = {
     "kb/_outcome_labels_fix.py": "o.kind = 'slo': a label stands before an outcome alone, never before an objective (S880)",
     "kb/_outcome_letters_fix.py": "either kind, each row changed under its own kind: a broken letter is made whole in SLO "
                                   "and objective lists alike (S880)",
+    "kb/_outcome_line_breaks_fix.py": "either kind, each row changed under its own kind: a written-out line break is read in "
+                                      "SLO and objective lists alike (S881)",
     "kb/_outcome_page_words_fix.py": "either kind, each row changed under its own kind: a page's own word leaves SLO and "
                                      "objective lists alike (S880)",
     "kb/_outcome_rows_fix.py": "either kind, each row changed under its own kind: Foothill's and Madera's next section "
