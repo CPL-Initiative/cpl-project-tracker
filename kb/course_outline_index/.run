@@ -1,8 +1,8 @@
-run=2027-01-01T15:39Z S881 Rio Hondo College, a fresh outline index that names the current rows it passes over
+run=2027-01-01T15:44Z S881 San Joaquin Delta College, a fresh outline index that names the current rows it passes over
 discover=
-index=https://riohondo.curriqunet.com/
+index=https://delta.curricunet.com/
 pdflist=
-slugs=rio_hondo
-report=^Outline w/SLO$
+slugs=san_joaquin_delta
+report=outline
 status=
 client=
