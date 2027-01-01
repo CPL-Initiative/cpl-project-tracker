@@ -2658,7 +2658,7 @@
     "Riverside City: BAK 65 to BAK 884, in the Oct 12 index, never asked for by a read"
    ],
    "found_on": "2026-12-05",
-   "recheck_on": "2026-12-28",
+   "recheck_on": "2027-01-10",
    "owner": "Sky (Courses)",
    "frees": {
     "n": 58,
@@ -2672,7 +2672,7 @@
    ],
    "pillar": "Collect",
    "from": "S776n night run, the 10:12Z firing, 2026-12-05",
-   "recheck_note": "S872n, 2026-12-24 about 12:17Z: the outline queue's live count of 09:25Z reads 24 Active-program courses left at Norco, 36 at Moreno Valley and 77 at Riverside City, 137 in all, the figure this row was filed with. The queue offers new-only rereads of 6, 15 and 2 courses on index 38313849383 (Oct 12). Neither the 43 indexed courses' read nor the title-agreed match for the 94 renamed codes has been built."
+   "recheck_note": "S872n, 2026-12-24 about 12:17Z: the outline queue's live count of 09:25Z reads 24 Active-program courses left at Norco, 36 at Moreno Valley and 77 at Riverside City, 137 in all, the figure this row was filed with. The queue offers new-only rereads of 6, 15 and 2 courses on index 38313849383 (Oct 12). Neither the 43 indexed courses' read nor the title-agreed match for the 94 renamed codes has been built. S881, 2027-01-01: both are built. Of the 80 codes a district page matches to a new one (kb/reference/renamed_course_codes_rccd_reedley.json, #5975), 67 hold their outline under the state's code since the load of January 1 (#6089, run 53087896755), 12 wait on one more proof, the common course number (Riverside City 5, Norco 4, Moreno Valley 3), and ADM 69 stays out, because the State gives ADM 69A a control number of its own. 57 have no new code, 43 at Riverside City and 14 at Moreno Valley. The reader now asks for the courses the State's list names and the index holds: a new-only reread on the index of December 31 (53051260636) asks for 106, 43 of the 57 among them (30 BAK, 7 DAN, KIN A08A, MATH 801 to 804 and FIT C30)."
   },
   {
    "area": "courses",
