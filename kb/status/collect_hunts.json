@@ -3,12 +3,12 @@
   "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
   "totals": {
     "rows": 331,
-    "frees": 20993,
+    "frees": 21088,
     "frees_by_unit": {
       "CR rows": 31055,
       "addenda": 71,
       "colleges": 20,
-      "courses": 20993,
+      "courses": 21088,
       "credentials": 852,
       "other": 4724,
       "programs": 2767
@@ -71,8 +71,8 @@
         "frees": 319
       },
       "outline_prints_no_slo": {
-        "rows": 1,
-        "frees": 282
+        "rows": 2,
+        "frees": 549
       },
       "programs_record_on_sibling_page": {
         "rows": 3,
@@ -93,10 +93,6 @@
       "outline_read_remainder": {
         "rows": 1,
         "frees": 184
-      },
-      "outline_not_in_index": {
-        "rows": 5,
-        "frees": 278
       },
       "queue_backlog": {
         "rows": 1,
@@ -149,6 +145,10 @@
       "outline_read_fault": {
         "rows": 6,
         "frees": 195
+      },
+      "outline_not_in_index": {
+        "rows": 4,
+        "frees": 106
       },
       "pile_mint_course_moves": {
         "rows": 1,
@@ -882,10 +882,10 @@
       "key": "outline_source_found|Compton College",
       "also": [
         {
-          "key": "elumen_guest|Compton College",
-          "source": "eLumen public view (trial shell), read with the guest sign-in as the CPL curator's delegate",
-          "reason": "An eLumen trial shell; COBI reads it with eLumen's guest sign-in as the CPL curator's delegate (ruling, 2026-11-29, 6:10 AM PT; collection waited for the Nov 30 card move, the CPL curator 2026-11-28). Nothing is sent to anyone; the eLumen API email stays unsent.",
-          "owner": "COBI, as the CPL curator's eLumen delegate",
+          "key": "hunt-courses-compton-four-outlines-to-reread-s881",
+          "source": "The college's public outline list, https://compton.curriqunet.com/ (read 53173824932 of January 1, 2027, kb/course_outcomes/compton/read_53173824932_p1of1.json; load 53192610546)",
+          "reason": "Four courses on the college's Active programs hold SLOs and no objectives. Each outline lists a topic named Course Objectives among its weekly topics, and COBI's reader filed the topics after it in place of the objectives, so the load left those four lists out. The reader has since learned to take the list under the form's own heading (#6183). A reread of the four outlines brings their objectives, or shows that they print none.",
+          "owner": "COBI (Courses)",
           "recheck_on": "2027-01-07"
         }
       ]
@@ -1220,6 +1220,13 @@
       "found_on": "2026-12-29",
       "recheck_on": "2027-01-26",
       "owner": "COBI",
+      "awaits_college": [
+        "slos"
+      ],
+      "awaits_n": {
+        "slos": 282
+      },
+      "awaits_why": "outlines print none",
       "frees": {
         "n": 282,
         "what": "courses"
@@ -1233,7 +1240,7 @@
       "pillar": "Collect",
       "from": "S880, the four colleges whose courses held no outcome and no reread was offered for (2026-12-29)",
       "leaves_when": "City's own outcomes for these courses load from a public page or from a list the college hands over, or a reread shows City's group filled on the outlines",
-      "recheck_note": "S881, 2027-01-01: the district keeps one list of objectives on an outline for all its colleges, and the filed read holds it. A load (host=sdccd, kind=missing, the three colleges) gives 206 of City's courses that hold neither SLOs nor objectives their objectives, and 17 at Mesa and 9 at Miramar (flag listed_by_sister_college, 90). It adds no SLO: this row stays for those. Live since 2026-12-31, 9:44 PM PT (load run 53095708640): City 208 rows, Mesa 17, Miramar 10. City then lacks SLOs on 297 of its 870 Active-program courses, and objectives on 15."
+      "recheck_note": "S881, 2027-01-01: the district keeps one list of objectives on an outline for all its colleges, and the filed read holds it. A load (host=sdccd, kind=missing, the three colleges) gives 206 of City's courses that hold neither SLOs nor objectives their objectives, and 17 at Mesa and 9 at Miramar (flag listed_by_sister_college, 90). It adds no SLO: this row stays for those. Live since 2026-12-31, 9:44 PM PT (load run 53095708640): City 208 rows, Mesa 17, Miramar 10. City then lacks SLOs on 297 of its 870 Active-program courses, and objectives on 15. S881, 2027-01-01, afternoon: the row now says that these 282 wait on the college, because only the college can supply the outcomes its outlines leave out. By the live count of 20:13Z City lacks SLOs on 296 courses; the other 14 have no outline that COBI has read, and they stay COBI's."
     },
     {
       "kind": "outline_reread",
@@ -1303,6 +1310,39 @@
       ],
       "awaits_why": "outlines closed to automated reading",
       "reworded_by": "hunt-courses-southwestern-objectives-wait-on-college-s881"
+    },
+    {
+      "area": "courses",
+      "id": "hunt-courses-san-diego-continuing-education-slos-wait-on-college-s881",
+      "key": "hunt-courses-san-diego-continuing-education-slos-wait-on-college-s881",
+      "kind": "outline_prints_no_slo",
+      "college": "San Diego College of Continuing Education",
+      "pillar": "Collect",
+      "source": "The district's public outlines, sdccd.curriqunet.com report 4 (kb/course_outcomes/sdccd/read_45018663453_p1of1.json of November 22, 2026 and read_53148367502_p1of1.json of January 1, 2027)",
+      "reason": "267 courses on Active programs hold no SLOs, and 44 of them hold no objectives either. The college's public outlines have a field for objectives and none for SLOs. COBI opened 231 of them, and only AUTO 507, 507A and 507B name some, inside a paragraph of goals. The college's outcomes page, https://slo.sdcce.edu/, prints program outcomes by department. Its course SLOs stand in an assessment system that appears to need a sign-in.",
+      "examples": [
+        "AUTO 411 Auto Body and Paint Technician: 12 objectives on file, no SLOs printed, https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/18114?entityType=Course&reportId=4",
+        "ESLA 425A Beginning Low Prevocational ESL 1: 20 objectives on file, no SLOs printed, https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/18363?entityType=Course&reportId=4",
+        "COMM 667 Motion Graphics: 9 objectives on file, no SLOs printed, https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/18228?entityType=Course&reportId=4"
+      ],
+      "found_on": "2027-01-01",
+      "recheck_on": "2027-01-28",
+      "owner": "The college (COBI rechecks)",
+      "awaits_college": [
+        "slos"
+      ],
+      "frees": {
+        "n": 267,
+        "what": "courses with no SLOs"
+      },
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "from": "S881, the course objectives and SLOs push (docs/plans/objectives_slos_push_plan.md)",
+      "leaves_when": "The college's SLOs load, from outlines that print them or from a list it hands over"
     },
     {
       "kind": "outline_source",
@@ -1592,36 +1632,6 @@
       "found_on": "2026-12-13",
       "recheck_on": "2027-01-03",
       "recheck_note": "S880n, 2026-12-27 (the 11:12Z firing; live read of course_outcomes at database time 11:23Z, outline queue's live count of 08:22Z): unchanged: Sierra 1,446 rows, 68 flagged objectives_unparsed, SLOs on 560 of 597; College of San Mateo 820 rows, SLOs on 373 of 632, and DANC 390, DRAF 113, GEOL 100 and PALN 111 hold no row. The --reparse of the filed pages was not run."
-    },
-    {
-      "area": "courses",
-      "id": "hunt-courses-palomar-172-codes-not-active-in-outline-list-s866n",
-      "key": "hunt-courses-palomar-172-codes-not-active-in-outline-list-s866n",
-      "found_on": "2026-12-23",
-      "from": "Sky, the S866n night run (2026-12-23)",
-      "pillar": "Collect",
-      "kind": "outline_not_in_index",
-      "college": "Palomar College",
-      "source": "Outline index 51263994726 (kb/course_outline_index/index_51263994726.json: 13,731 rows on the host, 1,710 Active and 12,021 Historical; 1,503 Active codes kept); live SELECT 2026-12-22, 10:28 PM PT",
-      "reason": "172 of Palomar's Active-program course codes hold no SLO row and have no Active row in the college's outline list (palomar.curriqunet.com), under the full code or with the AP prefix dropped. 59 are carpentry apprenticeship (AP C 701 to AP C 797), 4 sound and communication (AP SC 702, 703, 704, 706), 4 sheet metal (AP SM 701, 703, 704, 711), and 105 are credit courses: ART (22), MUS (28), ARTD and ARTI (8), NURS with a lettered suffix (8), DA (5), DMT (5), ACR (5), TA (5), CHEM (3) and others. The index keeps Active rows only, so whether each has a Historical outline, a newer code, or no outline at all is not known: the 12,021 Historical rows were not read. NURS 117-MS has an Active row as NURS 117, and CHEM 115 General Chemistry may be CHEM 110 in the list; neither is joined on a guess.",
-      "examples": [
-        "ART 135 CERAMICS I (6 Active programs): no Active row in the outline list under any ART code",
-        "AP C 714 BASIC COMMERCIAL FRAMING (2 Active programs): the list holds no C subject",
-        "NURS 117-MS Introduction to Nursing Concepts: the list's Active row is NURS 117"
-      ],
-      "recheck_on": "2027-01-07",
-      "owner": "COBI (Courses)",
-      "frees": {
-        "n": 172,
-        "what": "courses"
-      },
-      "actions": [
-        "Paste a URL",
-        "Name a contact",
-        "No source"
-      ],
-      "leaves_when": "An index read that keeps the newest Historical row for these 172 codes names each as an outline to read, a course under a newer code, or a course the college's list does not hold.",
-      "recheck_note": "S882n, 2026-12-31 (the 08:12Z firing): outline queue of 08:20Z, live count 2026-12-31T07:42Z: Palomar holds SLOs on 921 of 1,093 Active-program courses, 172 left, unchanged. Index 51263994726 of December 23 holds an outline for 1,121 record courses and a new-only reread asks for 3. The index read that keeps the newest Historical row is not built."
     },
     {
       "area": "programs",

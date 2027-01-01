@@ -246,8 +246,8 @@
   ]
  },
  "about": "The CPL Commons Priority List as data, written by scripts/build_priority_items.js from the page's own code (commons_front.js jobItems, jobNote, jobStates, nextNeed, rowActs) over the committed files, on main after each merge. items is the list in the page's order: size.courses, the courses of active programs the job adds data to or connects, most first, and a job whose size is not known last. waits_on names who the work waits on and parts its shares. order_of_operations carries each gate as computed and each card's stage and edges, a label since December 31, 2026; card_items holds one entry per Commons card short of 100 percent, off the list. No live read: live_overlay names what the page adds in a browser.",
- "generated_at": "2027-01-01T21:50:06Z",
- "head": "8442d9ed4be4690c6a524d326c234e538ec45d9b",
+ "generated_at": "2027-01-01T23:19:38Z",
+ "head": "6146678102ab86b121b4af68d8a010428d53634b",
  "items": [
   {
    "id": "objectives",
@@ -502,7 +502,7 @@
    "list": "cobi",
    "list_n": 2,
    "size": {
-    "courses": 14275,
+    "courses": 14507,
     "by": "sources",
     "items": 330,
     "matched": 123
@@ -513,7 +513,7 @@
      "who": "cobi",
      "n": 330,
      "names": null,
-     "courses": 14275
+     "courses": 14507
     }
    ],
    "open_question": null,
@@ -636,13 +636,13 @@
    "parts": [
     {
      "who": "cobi",
-     "n": 92,
+     "n": 91,
      "names": null,
-     "courses": 3592
+     "courses": 3043
     },
     {
      "who": "college",
-     "n": 20,
+     "n": 22,
      "names": [
       "Fullerton College",
       "Santa Monica College",
@@ -653,7 +653,9 @@
       "MiraCosta College",
       "Taft College",
       "North Orange Continuing Education",
+      "San Diego City College",
       "Southwestern College",
+      "San Diego College of Continuing Education",
       "Skyline College",
       "Cañada College",
       "Copper Mountain College",
@@ -665,7 +667,7 @@
       "Cerro Coso Community College",
       "Folsom Lake College"
      ],
-     "courses": 9425,
+     "courses": 9974,
      "each": {
       "Fullerton College": 1409,
       "Santa Monica College": 1343,
@@ -676,7 +678,9 @@
       "MiraCosta College": 528,
       "Taft College": 356,
       "North Orange Continuing Education": 309,
+      "San Diego City College": 282,
       "Southwestern College": 278,
+      "San Diego College of Continuing Education": 267,
       "Skyline College": 266,
       "Cañada College": 221,
       "Copper Mountain College": 192,
@@ -727,8 +731,17 @@
        "why": "You are already on these with the college"
       },
       {
+       "name": "San Diego City College",
+       "why": "outlines print none",
+       "part": 282
+      },
+      {
        "name": "Southwestern College",
        "why": "outlines closed to automated reading"
+      },
+      {
+       "name": "San Diego College of Continuing Education",
+       "why": "outlines print none"
       },
       {
        "name": "Skyline College",
@@ -1281,7 +1294,7 @@
     },
     {
      "date": "2026-12-09",
-     "what": "sent Cañada College a request for an export of its course outlines himself, through the San Mateo district, done in course outlines loaded at Cañada College"
+     "what": "sent Cañada College a request for an export of its course outlines himself, through the San Mateo district, waiting on Cañada College's reply to the curator's export request"
     },
     {
      "date": "2026-12-09",
@@ -1309,7 +1322,7 @@
     }
    ],
    "prompt": "COBI Courses bot, sweep: Course outlines (COR): no source found yet on CPL Commons (Collect), job 9 of 22.\nNothing on this job awaits a ruling. The work left is yours.\nMetric: 4 colleges: 3 you asked for an export, 1 you ruled COBI keeps hunting.\nActed on this Dec 12, 2026: will ask Copper Mountain College for an export of its course outlines himself (192 active-program courses; cmccd.curriqunet.com refused): “i'll ask copper mountain. mark it that way so it goes with the other similar asks”, waiting on Copper Mountain College's reply to the curator's export request.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#collect/outlines-blocked\nOwner: COBI. Recheck Jan 4, 2027.\nNext need: Collect: COBI is working on it; Curate: waits on Collect; Connect: waits on Collect.\nHolds: Nothing goes to a college from COBI. A hand-over (file or link) on a college's row clears it.\nWork the rest and hand back what you found. If an item turns up that needs a ruling, file it unruled; the job returns to the ruling list on its own. A recheck date passing does not bring it back.",
-   "sweep_prompt": "COBI Courses bot, sweep: job 9 of 22 on CPL Commons (Collect), Course outlines (COR): no source found yet.\nState hash: 8864ffdfb5e188d104d2259c36d9b3f1b4d0b9184bd6db905a72ff10c173b896. If kb/status/priority_items.json carries a different hash for job cor when you start, the job moved; read the new item first.\nMetric: 4 colleges: 3 you asked for an export, 1 you ruled COBI keeps hunting.\nNext need: Collect: COBI is working on it; Curate: waits on Collect; Connect: waits on Collect.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#collect/outlines-blocked\nYou may: write a packet for this job, and write a hunt row (the kb/status/collect_hunts.json row shape: college, kind, source, reason, what_is_unreachable, found_on, recheck_on, frees, owner) for each source you cannot read.\nYou may not: save a ruling or any curation, contact a college, sign in anywhere, or spend money. Each of those waits on a person.\nPacket shape (JSON): { \"job\": \"cor\", \"state_hash\": \"8864ffdfb5e188d104d2259c36d9b3f1b4d0b9184bd6db905a72ff10c173b896\", \"written\": <UTC time, Z>, \"bot\": \"Courses\", \"items\": [{ \"item\": <the college, course, code or title>, \"evidence\": <a link or the quoted source>, \"proposal\": <what to load or change>, \"confidence\": <0-100> }], \"hunt_rows\": [<rows in the collect_hunts shape>], \"next_need\": <what is still open> }.\nHand the packet back; a person or a reviewed load files it.",
+   "sweep_prompt": "COBI Courses bot, sweep: job 9 of 22 on CPL Commons (Collect), Course outlines (COR): no source found yet.\nState hash: fe12d3415208c43bf25a89611111309e205493af4110ad23476fb94a3dc83933. If kb/status/priority_items.json carries a different hash for job cor when you start, the job moved; read the new item first.\nMetric: 4 colleges: 3 you asked for an export, 1 you ruled COBI keeps hunting.\nNext need: Collect: COBI is working on it; Curate: waits on Collect; Connect: waits on Collect.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#collect/outlines-blocked\nYou may: write a packet for this job, and write a hunt row (the kb/status/collect_hunts.json row shape: college, kind, source, reason, what_is_unreachable, found_on, recheck_on, frees, owner) for each source you cannot read.\nYou may not: save a ruling or any curation, contact a college, sign in anywhere, or spend money. Each of those waits on a person.\nPacket shape (JSON): { \"job\": \"cor\", \"state_hash\": \"fe12d3415208c43bf25a89611111309e205493af4110ad23476fb94a3dc83933\", \"written\": <UTC time, Z>, \"bot\": \"Courses\", \"items\": [{ \"item\": <the college, course, code or title>, \"evidence\": <a link or the quoted source>, \"proposal\": <what to load or change>, \"confidence\": <0-100> }], \"hunt_rows\": [<rows in the collect_hunts shape>], \"next_need\": <what is still open> }.\nHand the packet back; a person or a reviewed load files it.",
    "owner_bot": {
     "area": "Courses",
     "id": "443424f4-5f22-4634-ab4f-f050d97d910b"
@@ -1320,7 +1333,7 @@
      "id": "445013ca-40b6-4029-b430-82a2336a24ea"
     }
    ],
-   "state_hash": "8864ffdfb5e188d104d2259c36d9b3f1b4d0b9184bd6db905a72ff10c173b896",
+   "state_hash": "fe12d3415208c43bf25a89611111309e205493af4110ad23476fb94a3dc83933",
    "live_overlay": null
   },
   {
@@ -6783,7 +6796,7 @@
   }
  ],
  "phase1": {
-  "census_at": "2027-01-01T20:16:00.000Z",
+  "census_at": "2027-01-01T22:57:00.000Z",
   "collect_day": "2027-01-01",
   "curate_day": "2027-01-01",
   "lines": [
