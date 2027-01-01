@@ -1,0 +1,637 @@
+{
+ "_about": "Laney College: 31 courses on Active programs that hold neither SLOs nor objectives, whose public outline no read had opened. Each row is Laney's own on the district's list (its type begins with Laney). The 16 commercial music courses stand on the list as CM 001A and are asked for under the State's spelling, MUSIC CM 001A (S881).",
+ "url": "https://lan.curriqunet.com/",
+ "client": null,
+ "report_title": "^Outcome Outline$",
+ "report_ids": null,
+ "status_keep": "Active",
+ "decimal_codes": true,
+ "host": "lan",
+ "source": [
+  "index_52238075606.json"
+ ],
+ "index": {
+  "ASTR 010": [
+   {
+    "course_id": 20253,
+    "title": "Descriptive Astronomy",
+    "proposal_type": "Laney Course Updating",
+    "reports": [
+     "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/20253?entityType=Course&reportId=416"
+    ]
+   }
+  ],
+  "BIOL 011": [
+   {
+    "course_id": 16720,
+    "title": "Principles of Biology",
+    "proposal_type": "Laney Course Updating",
+    "reports": [
+     "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/16720?entityType=Course&reportId=416"
+    ]
+   }
+  ],
+  "BIOL 024": [
+   {
+    "course_id": 16113,
+    "title": "Basic Human Anatomy and Physiology",
+    "proposal_type": "Laney Course Updating",
+    "reports": [
+     "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/16113?entityType=Course&reportId=416"
+    ]
+   }
+  ],
+  "CHEM 010": [
+   {
+    "course_id": 18460,
+    "title": "Chemistry for Liberal Arts",
+    "proposal_type": "Laney New Course",
+    "reports": [
+     "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/18460?entityType=Course&reportId=416"
+    ]
+   }
+  ],
+  "CHEM 012A": [
+   {
+    "course_id": 16310,
+    "title": "Organic Chemistry",
+    "proposal_type": "Laney Course Updating",
+    "reports": [
+     "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/16310?entityType=Course&reportId=416"
+    ]
+   }
+  ],
+  "CHEM 012B": [
+   {
+    "course_id": 16311,
+    "title": "Organic Chemistry",
+    "proposal_type": "Laney Course Updating",
+    "reports": [
+     "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/16311?entityType=Course&reportId=416"
+    ]
+   }
+  ],
+  "CHEM 032": [
+   {
+    "course_id": 19456,
+    "title": "Integrated General, Organic, and Biological Chemistry",
+    "proposal_type": "Laney New Course",
+    "reports": [
+     "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/19456?entityType=Course&reportId=416"
+    ]
+   }
+  ],
+  "COUN 024": [
+   {
+    "course_id": 21464,
+    "title": "College Success",
+    "proposal_type": "Laney Course Updating",
+    "reports": [
+     "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/21464?entityType=Course&reportId=416"
+    ]
+   }
+  ],
+  "COUN 057": [
+   {
+    "course_id": 21468,
+    "title": "Career and Life Planning",
+    "proposal_type": "Laney Course Updating",
+    "reports": [
+     "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/21468?entityType=Course&reportId=416"
+    ]
+   }
+  ],
+  "MACH 466L": [
+   {
+    "course_id": 21443,
+    "title": "Work Experience in Machine Technology",
+    "proposal_type": "Laney Course Updating",
+    "reports": [
+     "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/21443?entityType=Course&reportId=416"
+    ]
+   }
+  ],
+  "MATH 001": [
+   {
+    "course_id": 22602,
+    "title": "Pre-Calculus",
+    "proposal_type": "Laney Course Updating",
+    "reports": [
+     "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/22602?entityType=Course&reportId=416"
+    ]
+   }
+  ],
+  "MATH 015": [
+   {
+    "course_id": 21595,
+    "title": "Mathematics for Liberal Arts Students",
+    "proposal_type": "Laney Course Updating",
+    "reports": [
+     "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/21595?entityType=Course&reportId=416"
+    ]
+   }
+  ],
+  "MATH 016B": [
+   {
+    "course_id": 20180,
+    "title": "Calculus for Business and the Life and Social Sciences",
+    "proposal_type": "Laney Course Updating",
+    "reports": [
+     "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/20180?entityType=Course&reportId=416"
+    ]
+   }
+  ],
+  "MATH 002": [
+   {
+    "course_id": 18661,
+    "title": "Precalculus with Analytic Geometry",
+    "proposal_type": "Laney Course Updating",
+    "reports": [
+     "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/18661?entityType=Course&reportId=416"
+    ]
+   }
+  ],
+  "MUSIC CM 001A": [
+   {
+    "course_id": 22984,
+    "title": "Beginning MIDI and Electronic Music",
+    "proposal_type": "Laney Course Updating",
+    "reports": [
+     "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/22984?entityType=Course&reportId=416"
+    ]
+   }
+  ],
+  "MUSIC CM 001B": [
+   {
+    "course_id": 22985,
+    "title": "Intermediate MIDI and Electronic Music",
+    "proposal_type": "Laney Course Updating",
+    "reports": [
+     "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/22985?entityType=Course&reportId=416"
+    ]
+   }
+  ],
+  "MUSIC CM 001C": [
+   {
+    "course_id": 22986,
+    "title": "Advanced MIDI and Electronic Music",
+    "proposal_type": "Laney Course Updating",
+    "reports": [
+     "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/22986?entityType=Course&reportId=416"
+    ]
+   }
+  ],
+  "MUSIC CM 002A": [
+   {
+    "course_id": 22987,
+    "title": "Introduction to Songwriting",
+    "proposal_type": "Laney Course Updating",
+    "reports": [
+     "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/22987?entityType=Course&reportId=416"
+    ]
+   }
+  ],
+  "MUSIC CM 002B": [
+   {
+    "course_id": 22989,
+    "title": "Intermediate Songwriting",
+    "proposal_type": "Laney Course Updating",
+    "reports": [
+     "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/22989?entityType=Course&reportId=416"
+    ]
+   }
+  ],
+  "MUSICCM002C": [
+   {
+    "course_id": 22719,
+    "title": "Advanced Songwriting",
+    "proposal_type": "Laney New Course",
+    "reports": [
+     "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/22719?entityType=Course&reportId=416"
+    ]
+   }
+  ],
+  "MUSIC CM 003A": [
+   {
+    "course_id": 22990,
+    "title": "Introduction to Live Sound Systems",
+    "proposal_type": "Laney Course Updating",
+    "reports": [
+     "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/22990?entityType=Course&reportId=416"
+    ]
+   }
+  ],
+  "MUSIC CM 003B": [
+   {
+    "course_id": 22991,
+    "title": "Intermediate Sound Systems",
+    "proposal_type": "Laney Course Updating",
+    "reports": [
+     "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/22991?entityType=Course&reportId=416"
+    ]
+   }
+  ],
+  "MUSICCM003C": [
+   {
+    "course_id": 22720,
+    "title": "Advanced Sound Systems",
+    "proposal_type": "Laney New Course",
+    "reports": [
+     "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/22720?entityType=Course&reportId=416"
+    ]
+   }
+  ],
+  "MUSIC CM 460": [
+   {
+    "course_id": 23683,
+    "title": "Work Experience in Commercial Music",
+    "proposal_type": "Laney Course Updating",
+    "reports": [
+     "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/23683?entityType=Course&reportId=416"
+    ]
+   }
+  ],
+  "MUSIC CM 004A": [
+   {
+    "course_id": 22992,
+    "title": "Introduction to Music Business",
+    "proposal_type": "Laney Course Updating",
+    "reports": [
+     "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/22992?entityType=Course&reportId=416"
+    ]
+   }
+  ],
+  "MUSIC CM 004B": [
+   {
+    "course_id": 22993,
+    "title": "Intermediate Music Business",
+    "proposal_type": "Laney Course Updating",
+    "reports": [
+     "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/22993?entityType=Course&reportId=416"
+    ]
+   }
+  ],
+  "MUSICCM004C": [
+   {
+    "course_id": 22721,
+    "title": "Advanced Music Business",
+    "proposal_type": "Laney New Course",
+    "reports": [
+     "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/22721?entityType=Course&reportId=416"
+    ]
+   }
+  ],
+  "MUSICCM005A": [
+   {
+    "course_id": 22713,
+    "title": "Recording I",
+    "proposal_type": "Laney New Course",
+    "reports": [
+     "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/22713?entityType=Course&reportId=416"
+    ]
+   }
+  ],
+  "MUSICCM005B": [
+   {
+    "course_id": 22717,
+    "title": "Recording II",
+    "proposal_type": "Laney New Course",
+    "reports": [
+     "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/22717?entityType=Course&reportId=416"
+    ]
+   }
+  ],
+  "MUSICCM005C": [
+   {
+    "course_id": 22718,
+    "title": "Recording III",
+    "proposal_type": "Laney New Course",
+    "reports": [
+     "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/22718?entityType=Course&reportId=416"
+    ]
+   }
+  ],
+  "PHYS 010": [
+   {
+    "course_id": 16278,
+    "title": "Introduction to Physics",
+    "proposal_type": "Laney Course Updating",
+    "reports": [
+     "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/16278?entityType=Course&reportId=416"
+    ]
+   }
+  ]
+ },
+ "courses": [
+  {
+   "code": "ASTR 010",
+   "title": "Descriptive Astronomy",
+   "course_id": 20253,
+   "report": "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/20253?entityType=Course&reportId=416",
+   "named_by": [
+    "laney"
+   ],
+   "row_college": "laney"
+  },
+  {
+   "code": "BIOL 011",
+   "title": "Principles of Biology",
+   "course_id": 16720,
+   "report": "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/16720?entityType=Course&reportId=416",
+   "named_by": [
+    "laney"
+   ],
+   "row_college": "laney"
+  },
+  {
+   "code": "BIOL 024",
+   "title": "Basic Human Anatomy and Physiology",
+   "course_id": 16113,
+   "report": "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/16113?entityType=Course&reportId=416",
+   "named_by": [
+    "laney"
+   ],
+   "row_college": "laney"
+  },
+  {
+   "code": "CHEM 010",
+   "title": "Chemistry for Liberal Arts",
+   "course_id": 18460,
+   "report": "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/18460?entityType=Course&reportId=416",
+   "named_by": [
+    "laney"
+   ],
+   "row_college": "laney"
+  },
+  {
+   "code": "CHEM 012A",
+   "title": "Organic Chemistry",
+   "course_id": 16310,
+   "report": "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/16310?entityType=Course&reportId=416",
+   "named_by": [
+    "laney"
+   ],
+   "row_college": "laney"
+  },
+  {
+   "code": "CHEM 012B",
+   "title": "Organic Chemistry",
+   "course_id": 16311,
+   "report": "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/16311?entityType=Course&reportId=416",
+   "named_by": [
+    "laney"
+   ],
+   "row_college": "laney"
+  },
+  {
+   "code": "CHEM 032",
+   "title": "Integrated General, Organic, and Biological Chemistry",
+   "course_id": 19456,
+   "report": "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/19456?entityType=Course&reportId=416",
+   "named_by": [
+    "laney"
+   ],
+   "row_college": "laney"
+  },
+  {
+   "code": "COUN 024",
+   "title": "College Success",
+   "course_id": 21464,
+   "report": "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/21464?entityType=Course&reportId=416",
+   "named_by": [
+    "laney"
+   ],
+   "row_college": "laney"
+  },
+  {
+   "code": "COUN 057",
+   "title": "Career and Life Planning",
+   "course_id": 21468,
+   "report": "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/21468?entityType=Course&reportId=416",
+   "named_by": [
+    "laney"
+   ],
+   "row_college": "laney"
+  },
+  {
+   "code": "MACH 466L",
+   "title": "Work Experience in Machine Technology",
+   "course_id": 21443,
+   "report": "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/21443?entityType=Course&reportId=416",
+   "named_by": [
+    "laney"
+   ],
+   "row_college": "laney"
+  },
+  {
+   "code": "MATH 001",
+   "title": "Pre-Calculus",
+   "course_id": 22602,
+   "report": "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/22602?entityType=Course&reportId=416",
+   "named_by": [
+    "laney"
+   ],
+   "row_college": "laney"
+  },
+  {
+   "code": "MATH 015",
+   "title": "Mathematics for Liberal Arts Students",
+   "course_id": 21595,
+   "report": "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/21595?entityType=Course&reportId=416",
+   "named_by": [
+    "laney"
+   ],
+   "row_college": "laney"
+  },
+  {
+   "code": "MATH 016B",
+   "title": "Calculus for Business and the Life and Social Sciences",
+   "course_id": 20180,
+   "report": "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/20180?entityType=Course&reportId=416",
+   "named_by": [
+    "laney"
+   ],
+   "row_college": "laney"
+  },
+  {
+   "code": "MATH 002",
+   "title": "Precalculus with Analytic Geometry",
+   "course_id": 18661,
+   "report": "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/18661?entityType=Course&reportId=416",
+   "named_by": [
+    "laney"
+   ],
+   "row_college": "laney"
+  },
+  {
+   "code": "MUSIC CM 001A",
+   "title": "Beginning MIDI and Electronic Music",
+   "course_id": 22984,
+   "report": "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/22984?entityType=Course&reportId=416",
+   "named_by": [
+    "laney"
+   ],
+   "row_college": "laney"
+  },
+  {
+   "code": "MUSIC CM 001B",
+   "title": "Intermediate MIDI and Electronic Music",
+   "course_id": 22985,
+   "report": "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/22985?entityType=Course&reportId=416",
+   "named_by": [
+    "laney"
+   ],
+   "row_college": "laney"
+  },
+  {
+   "code": "MUSIC CM 001C",
+   "title": "Advanced MIDI and Electronic Music",
+   "course_id": 22986,
+   "report": "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/22986?entityType=Course&reportId=416",
+   "named_by": [
+    "laney"
+   ],
+   "row_college": "laney"
+  },
+  {
+   "code": "MUSIC CM 002A",
+   "title": "Introduction to Songwriting",
+   "course_id": 22987,
+   "report": "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/22987?entityType=Course&reportId=416",
+   "named_by": [
+    "laney"
+   ],
+   "row_college": "laney"
+  },
+  {
+   "code": "MUSIC CM 002B",
+   "title": "Intermediate Songwriting",
+   "course_id": 22989,
+   "report": "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/22989?entityType=Course&reportId=416",
+   "named_by": [
+    "laney"
+   ],
+   "row_college": "laney"
+  },
+  {
+   "code": "MUSICCM002C",
+   "title": "Advanced Songwriting",
+   "course_id": 22719,
+   "report": "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/22719?entityType=Course&reportId=416",
+   "named_by": [
+    "laney"
+   ],
+   "row_college": "laney"
+  },
+  {
+   "code": "MUSIC CM 003A",
+   "title": "Introduction to Live Sound Systems",
+   "course_id": 22990,
+   "report": "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/22990?entityType=Course&reportId=416",
+   "named_by": [
+    "laney"
+   ],
+   "row_college": "laney"
+  },
+  {
+   "code": "MUSIC CM 003B",
+   "title": "Intermediate Sound Systems",
+   "course_id": 22991,
+   "report": "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/22991?entityType=Course&reportId=416",
+   "named_by": [
+    "laney"
+   ],
+   "row_college": "laney"
+  },
+  {
+   "code": "MUSICCM003C",
+   "title": "Advanced Sound Systems",
+   "course_id": 22720,
+   "report": "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/22720?entityType=Course&reportId=416",
+   "named_by": [
+    "laney"
+   ],
+   "row_college": "laney"
+  },
+  {
+   "code": "MUSIC CM 460",
+   "title": "Work Experience in Commercial Music",
+   "course_id": 23683,
+   "report": "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/23683?entityType=Course&reportId=416",
+   "named_by": [
+    "laney"
+   ],
+   "row_college": "laney"
+  },
+  {
+   "code": "MUSIC CM 004A",
+   "title": "Introduction to Music Business",
+   "course_id": 22992,
+   "report": "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/22992?entityType=Course&reportId=416",
+   "named_by": [
+    "laney"
+   ],
+   "row_college": "laney"
+  },
+  {
+   "code": "MUSIC CM 004B",
+   "title": "Intermediate Music Business",
+   "course_id": 22993,
+   "report": "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/22993?entityType=Course&reportId=416",
+   "named_by": [
+    "laney"
+   ],
+   "row_college": "laney"
+  },
+  {
+   "code": "MUSICCM004C",
+   "title": "Advanced Music Business",
+   "course_id": 22721,
+   "report": "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/22721?entityType=Course&reportId=416",
+   "named_by": [
+    "laney"
+   ],
+   "row_college": "laney"
+  },
+  {
+   "code": "MUSICCM005A",
+   "title": "Recording I",
+   "course_id": 22713,
+   "report": "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/22713?entityType=Course&reportId=416",
+   "named_by": [
+    "laney"
+   ],
+   "row_college": "laney"
+  },
+  {
+   "code": "MUSICCM005B",
+   "title": "Recording II",
+   "course_id": 22717,
+   "report": "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/22717?entityType=Course&reportId=416",
+   "named_by": [
+    "laney"
+   ],
+   "row_college": "laney"
+  },
+  {
+   "code": "MUSICCM005C",
+   "title": "Recording III",
+   "course_id": 22718,
+   "report": "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/22718?entityType=Course&reportId=416",
+   "named_by": [
+    "laney"
+   ],
+   "row_college": "laney"
+  },
+  {
+   "code": "PHYS 010",
+   "title": "Introduction to Physics",
+   "course_id": 16278,
+   "report": "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/16278?entityType=Course&reportId=416",
+   "named_by": [
+    "laney"
+   ],
+   "row_college": "laney"
+  }
+ ]
+}

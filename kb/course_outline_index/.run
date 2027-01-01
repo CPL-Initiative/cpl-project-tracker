@@ -1,8 +1,8 @@
-run=2027-01-01T12:04Z S881 Laney College, again, its push tried twice: the outlines the district's list marks Historical (courses with neither list)
+run=2027-01-01T12:55Z S881 Santa Ana College: the outlines its list marks Historical (courses with neither list)
 discover=
-index=https://lan.curriqunet.com/
+index=https://sac.curriqunet.com/
 pdflist=
-slugs=laney
-report=^Outcome Outline$
+slugs=santa_ana
+report=outline
 status=Historical
-client=Laney College
+client=
