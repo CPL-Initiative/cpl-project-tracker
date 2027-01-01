@@ -295,7 +295,7 @@
     var codes = [subj + " " + num, subj + num, subj + "-" + num];
     var key = college + "|" + codes[0];
     if (!outcomeCache[key]) {
-      var url = REST + "/course_outcomes?select=course_code,heading,lead,outcomes,maps_to,shape,fingerprint," +
+      var url = REST + "/course_outcomes?select=course_code,heading,lead,outcomes,maps_to,shape,fingerprint,flags," +
         "source_url,source_kind,source_system,read_run,loaded_at&kind=eq.slo&college=eq." + encodeURIComponent(college) +
         "&course_code=in.(" + codes.map(function (c) { return encodeURIComponent('"' + c.replace(/"/g, "") + '"'); }).join(",") + ")" +
         "&order=loaded_at.desc,id.desc";

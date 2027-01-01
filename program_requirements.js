@@ -1864,7 +1864,7 @@
    * as an index, when one of its records opens; a course's outcomes when its link is clicked.
    * The two sides print a code with or without its space or hyphen (PSYCH35, PSYCH 35, BUS-47),
    * so they meet on codeKey. A failed read says so in the record; it never passes for no outcomes. */
-  var OUTCOME_SELECT = "course_code,course_title,heading,lead,outcomes,maps_to,shape,fingerprint," +
+  var OUTCOME_SELECT = "course_code,course_title,heading,lead,outcomes,maps_to,shape,fingerprint,flags," +
     "source_url,source_kind,source_system,read_run,loaded_at";
   function outcomeFrom(o) { var N = window.CPL_OUTCOME_SOURCE; return N && N.from ? N.from(o) : "the college's page"; }
   /* The address of an outcome's source where any reader may open it, else "" and the source is named without a link
