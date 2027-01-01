@@ -126,8 +126,9 @@ jobs:
           # pdfminer reads the outline PDFs whose fonts pypdf cannot decode (El Camino College, S880).
           pip install --quiet playwright pypdf pdfminer.six
           bash scripts/install_browser.sh
-          # antiword and catdoc read the older Word outlines (Grossmont College, S881).
-          if grep -q '^slugs=grossmont$' kb/course_outcomes/.run; then sudo apt-get install -y -qq antiword catdoc > /dev/null; fi
+          # antiword and catdoc read the older Word outlines (kb/_course_outcomes_word.py): of Grossmont College, S881, named
+          # alone or among others, by slugs= or by its list of outlines.
+          if grep -qE '^slugs=(.*[, ])?grossmont([, ].*)?$|^index=.*_grossmont_' kb/course_outcomes/.run; then sudo apt-get install -y -qq antiword catdoc > /dev/null; fi
 
       - name: Read
         env:
