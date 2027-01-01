@@ -1,7 +1,7 @@
 ---
 title: Deploy a Supabase Edge Function from the runner, not by hand
 created: 2026-08-07
-updated: 2026-08-07
+updated: 2027-01-01
 tags: [playbook, sierra, cpl-assistant, supabase, deploy, ci]
 kb-status: published
 obsidian-folder: cpl-project-tracker/kb-notes
@@ -137,6 +137,19 @@ and it stays masked as long as earlier attempts die at auth. Add an explicit
 Supabase API response now reads
 `…/cpl-project-tracker/chatbox/supabase/functions/cpl-chat/index.ts` —
 proof it shipped from the runner's git checkout rather than a pasted blob.
+
+## A token that worked yesterday and answers 401 (January 1, 2027)
+
+`supabase-migrate.yml` got `401 {"message":"Invalid access token"}` at 2:56 AM PT. The same secret had applied a file
+four hours before. The token has ended, or someone removed it.
+
+- **Nothing was written, and a receipt is still filed.** Read its `status` first, then compare one live SELECT with the
+  count from before.
+- **One more try is enough.** A second 401 is the answer.
+- **Three workflows stop together:** the applies (`supabase-migrate.yml`), Sierra's deploy (`cpl-chat-deploy.yml`) and its
+  preview (`cpl-chat-preview-ab.yml`). Loads of course outcomes use another secret and go on.
+- **Only the account's owner can make a new one** (*Setup*, below). Then run the failed job of the same run again. Hold the
+  next `.apply` until that one has succeeded, so that they land in order.
 
 ## After a deploy
 

@@ -955,3 +955,25 @@ The deploy (run 48368410611, 18:10Z) also took #4451's hardening live before `CP
   3,324 rows older than 90 days. KB note:
   [`playbook-a-declared-table-must-exist-before-the-file-runs`](kb-notes/playbook-a-declared-table-must-exist-before-the-file-runs.md).
 - Lesson: a scrub's receipt is a count of what is left, and the apply fails rather than record a partial result.
+
+## Moved from the lane (S881)
+
+From [`sierra-retrieval-corpus`](reference/lanes/sierra-retrieval-corpus.md), January 1, 2027, as each stood.
+
+From *`chatbox_exhibits` refreshes nightly*: the raw-title corpus stood at its first load from about May (2,397 rows, 59 colleges). The daily build now rebuilds it from the MAP pull.
+
+**Sam, Open Asks Sheet 142, 00:21Z 2026-10-30 (his calls):** card 1 *tonight*, built (#2570); card 2 *retry-report*, built (#2571: reads retry once, answer checks warn, rule guards fail), first live at the next deploy.
+
+**NEXT (Sam, 00:57Z 2026-10-30):** *"Would have been perfect if it gave the request quick adopt links for courses not yet approved"*. **BUILT, not live (S881, 2027-01-01):** for a reader at the college (`fromCollege`), a credential it approved in part prints each recommended line as approved, with its course, or not yet approved, with the MAP link of the exhibit that holds it (the PARTLY APPROVED block in cpl-chat). It waits for a deploy, which is Sam's yes; then smoke mode `4b`. **NEXT:** `mapLinksLine` reads `by_title` under the titles of 2026-10-26, so a credential renamed since gets no link on the could-adopt list; `map_links.js` follows `kb/credential_title_moves.json` and she does not.
+
+✅ **Round 1 of Sam's approved mockup is live** (#1733, 2026-09-29; approved
+2026-09-28, `cpl_memory` `sam-approves-sierra-training-mockup-round-1-2026-09-28`):
+the five numbers filter what they count, a *Showing N of M* line, words for marks,
+a segmented status control, First Light tokens only. **Try it in: Sierra · My
+College** rides a destination key, `cplSierraTestDest.v1`, which `cpl_chat.js`
+reads; without it a My College hand-off typed into the hidden CPL Assistant input.
+Guard: `tests/sierra_training_round1.test.js`.
+
+Sam asked Sierra for the military and non-military split of Chaffey's applied units and the exhibits behind them (his Training note on turn `1b9230ce`). Sheet [NT56gHRViNX9ZYnRg8r1KR](https://claude.ai/artifact/NT56gHRViNX9ZYnRg8r1KR) (`docs/visuals/2026-09-30-sierra-credit-source.html`), all seven items ruled the same day: 1 fix, 2 do, 3 hand to the funding lane (below), 4 and 5 build, 6 his ruling, 7 draft the Training rule after the data ships.
+
+From *A library piece found by its page text*: **DONE (S881):** COBIx's #4464 note: `tests/sierra_library_scan_cap.test.js` runs the scan over 40 pieces and counts 25 reads. Smoke 7q and 7t follow their records (`tests/smoke_answer_checks.test.js`).
