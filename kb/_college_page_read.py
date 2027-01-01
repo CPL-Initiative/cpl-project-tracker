@@ -1061,6 +1061,11 @@ def read_file(reader, url: str, target: dict) -> dict:
             rx, every = re.compile(target.get("rows") or ".", re.I), data.decode("utf-8", "replace").split("\n")
             lines = [ln.strip()[:600] for ln in every if ln.strip() and rx.search(ln)]
             lines = ["%d lines, %d match" % (len([ln for ln in every if ln.strip()]), len(lines))] + lines
+        elif kind == "archived_outline":
+            import archived_outlines
+            lines = [archived_outlines.line(reader, target, data)]
+        elif kind == "pdf_text":
+            lines = ["(a line left out: it may name staff)" if CONTACT_LINE.search(ln) else ln for ln in cf.pdf_lines(data).split("\n") if ln.strip()]
         elif kind == "slo_report_places":
             lines = cf.report_places(data)
         elif kind == "slo_report":

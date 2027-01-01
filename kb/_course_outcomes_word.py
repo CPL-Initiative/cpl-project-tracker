@@ -145,8 +145,10 @@ def parse(text: str, code: str | None, fingerprint) -> dict:
 
 
 # The marks the read of December 10 gave this archive (740 outlines, kb/course_outcomes/grok_grossmont), so one filter on
-# the source's flag still removes every row of it. The committee stopped filing Word outlines here in December 2022, so
-# an outline may be older than the course today: 65, and the month of its approval as a flag, from the file's own name.
+# the source's flag finds every row of it. ROAD_FLAG names the rows this reader filed, so one filter on it removes them
+# alone. The committee stopped filing Word outlines here in December 2022, so an outline may be older than the course
+# today: 65, and the month of its approval as a flag, from the file's own name.
+ROAD_FLAG = "word_outline_read"
 SOURCE_FLAG = "source_grossmont_cor_word_archive"
 CONFIDENCE = 65
 OLD_BEFORE = "2019-08"
@@ -162,7 +164,7 @@ def marks(row: dict, titles_agree=None) -> dict:
     """{"confidence", "flags"} of one row of this archive. titles_agree(row's title, the outline's line) says whether the
     outline's title is the State's; without it, or without a printed title, the row says the title was not checked."""
     month = approved_month(row.get("report"))
-    flags = ["control_number_absent", SOURCE_FLAG, "cor_approved_%s" % month.replace("-", "_"), "cor_archive_ends_2022_12"]
+    flags = [ROAD_FLAG, "control_number_absent", SOURCE_FLAG, "cor_approved_%s" % month.replace("-", "_"), "cor_archive_ends_2022_12"]
     if month < OLD_BEFORE:
         flags.append("cor_before_fall_2019")
     printed = printed_title(row.get("course_printed"))

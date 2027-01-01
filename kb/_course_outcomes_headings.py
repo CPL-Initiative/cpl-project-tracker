@@ -2,6 +2,7 @@
 heading, and the page's own words (its button, another section's lines, the mark of an empty field, its approvals); and
 the end of a sentence its page broke off, which joins the line above. The label an outline prints before an outcome
 ("ACCT 120 SLO1 -", "CSLO 2:") leaves its line, and the outcome's own words stay. Letters a page broke are made whole.
+A line break that a page prints as a backslash and an n is read first, as the break it stands for (S881).
 The outline form's own words leave too (S881): its help text, its headings, the number of a part of the form ("PART 2:"),
 and the lead-in ("Upon completion of the course, students will be able to:"), which becomes the list's lead where it has
 none.
@@ -76,6 +77,18 @@ Where the labels came from (the committed reads and the same table):
 Where the broken letters came from (the same table):
 - 16 colleges' pages and PDFs print text that one of their own systems read with the wrong character set, so an
   apostrophe arrives as three letters ("the Resident\u00e2\u20ac\u2122s Rights", 81 lists on seven kinds of source).
+
+Where the written-out line breaks came from (the committed reads, 2027-01-01):
+- 14 colleges' outlines hold a line break that their own system wrote as letters: a backslash, or two, and an n. They stand
+  in 876 lines of 431 lists, most at Ventura, Moorpark, Oxnard and Citrus colleges. 543 of the lines only end with one. In
+  the others a break cuts a sentence, stands between two outcomes, or follows the form's own word ("Part 2:\\\\nIdentify
+  many of ...").
+- Oxnard's FT R170 prints a whole fire academy so: ten items, each a heading and up to 286 numbered objectives.
+
+Where the objectives filed twice came from (Palomar's reads 44695267546 and 50750366432, 2027-01-01):
+- 105 of Palomar's outlines, most of them apprenticeship classes, print "Specific Course Objectives" and no SLO. Each was
+  filed with its objectives as its SLOs too. No other host's read on file holds such a list; where a page prints the same
+  statements under both headings (593 filed rows, 151 of them Porterville's), both lists stay.
 """
 from __future__ import annotations
 
@@ -206,6 +219,7 @@ HELP, LEAD, PART, BASE, TERM, HALF, RUBRIC = "help", "lead_in", "part", "base_co
 NAMED = "form_heading"
 TOPIC = "content_topic"
 SHORT = "cut_short"
+TWICE = "objectives_list"
 PAGE_WORDS_WHY = {BUTTON: "the page's button", SECTION: "the lines of the page's next section",
                   EMPTY: "the mark of an empty field", LABEL: "the label of an empty field",
                   APPROVALS: "the course's approvals (general education areas, C-ID descriptors and their status)",
@@ -215,9 +229,10 @@ PAGE_WORDS_WHY = {BUTTON: "the page's button", SECTION: "the lines of the page's
                   TERM: "the term the outcomes under it took effect", HALF: "\"Lecture\" or \"Lab\" alone on a line",
                   RUBRIC: "a scoring rubric", NAMED: "a heading of the form: a core competency's name alone",
                   TOPIC: "a topic of the course content, under a heading like the objectives' own",
-                  SHORT: "a list that stops before the outline's next section, so a part of it is missing"}
+                  SHORT: "a list that stops before the outline's next section, so a part of it is missing",
+                  TWICE: "the course's objectives, filed as SLOs from an outline that prints no SLO"}
 # The keys a settled row keeps its record under; a row parsed again drops them first.
-RECORD_KEYS = ("heading_rule", "page_words", "ends_joined", "labels_off", "other_course_labels", "letters_mended")
+RECORD_KEYS = ("heading_rule", "page_words", "ends_joined", "labels_off", "other_course_labels", "letters_mended", "line_breaks")
 # The label before an outcome: the course's code or a cross-listed pair of codes, when printed, the name, and the number.
 LABEL_NAME = r"(?:C?SLO|(?:course |student |learning )*outcomes?)\s*[#(]?\s*"
 OUTCOME_LABEL = re.compile(
@@ -241,6 +256,35 @@ BROKEN_LETTER = re.compile("\u00e2\u20acTM|\u00c3\u201a[ \u00a0]|\u00e2\u20ac" +
                            + "|\u00e2\u20ac|(?:(?<= )|^)\u00c2 |(?<![^\\W\\d_ ])\u00c2(?= |$)")
 WHOLE_LETTER = {"\u00e2\u20acTM": "\u2019", "\u00e2\u20ac": "\u201d", "\u00c3\u201a ": " ", "\u00c3\u201a\u00a0": " ",
                 "\u00c2\u00a0": " ", "\u00c2 ": "", "\u00c2": "", "\u00e2\u20ac\u2039": ""}   # the last is a mark of no width
+
+# A line break written out, one or several in a row. A line that has a backslash before another letter uses it as a slash
+# ("motivations\behaviors\norms", Los Angeles Harbor's SOC 021), and there only the doubled one is a break.
+WRITTEN_BREAK, DOUBLED_BREAK = re.compile(r"(?:\s*\\{1,2}n)+\s*"), re.compile(r"(?:\s*\\\\n)+\s*")
+SLASH = re.compile(r"(?<!\\)\\[A-Za-mo-z]")
+# What opens an outcome: a verb, bare or after an adverb ("Safely operate"), or the student ("A student, given PPE, will be
+# able to ..."). The verbs are the ones that open the most lines of the committed reads; a word that names a topic as often
+# ("design", "research", "project") is not among them.
+OUTCOME_VERBS = frozenset("""
+    acquire adapt adhere administer advocate analyze annotate anticipate apply appraise approach arrange articulate ascertain
+    assemble assess assist assume attain avoid build calculate carry categorize characterize choose cite clarify classify clean
+    clear close collaborate collect combine communicate compare compile complete compose comprehend compute conceptualize
+    conduct configure connect construct contrast contribute convert cooperate coordinate create critique customize cut debug
+    deconstruct deduce define deliver demonstrate deploy derive describe detect determine develop devise diagnose differentiate
+    disassemble discern discover discuss display distinguish document doff don draw edit employ engage ensure establish estimate
+    evaluate examine execute explain explore expose express extinguish fabricate facilitate follow formulate gather generate go
+    identify illustrate implement improvise incorporate infer initiate inspect install integrate interact interpret investigate
+    isolate justify know learn lift list listen locate maintain make manage manipulate memorize modify monitor mount move
+    navigate observe obtain open operate organize outline paraphrase participate perform place practice predict prepare prevent
+    prioritize produce promote provide raise read recall recognize recommend reconstruct relate remove repair replace report
+    rescue respond retrieve return revise roll secure select separate set sharpen show simplify simulate sketch solve stop
+    summarize synthesize transcribe translate transport troubleshoot understand use utilize validate verify visualize work
+    write""".split())
+OPENS_AN_OUTCOME = re.compile(r"be able to\b|(?:topic [\d-]+:? )?(?:a|the) students?\b.*\bwill be able to\b", re.I)
+# What a list prints before an item: its number, its letter, its label, or a bullet.
+ITEM_MARK = re.compile(r"\(?(?P<number>\d{1,3})[.)]+\s*|\(?(?P<letter>[A-Za-z])(?:\.\)?|\))\s*|C?SLO[ -]?(?P<label>\d{1,2})[:.]?\s+"
+                       r"|(?P<bullet>[-\u2013\u2014\u2022*\u25aa\u25cf])\s*|(?P<circle>o)\s+")
+# Where the break cut a word at its hyphen ("compiling a post-" / "closing trial balance") or a sentence before its period.
+CUT_WORD, CLOSING_MARK = re.compile(r"[A-Za-z]-$"), re.compile(r"[.,;:!?)\]]")
 
 OTHER_COURSE_FLAG = "label_names_another_course"
 OTHER_COURSE_CONFIDENCE = 75
@@ -700,6 +744,17 @@ def _topics_out(row: dict) -> dict:
     return topic_out(row) if own and printed and printed != own and row.get("objectives") else row
 
 
+def _objectives_once(row: dict) -> dict:
+    """The row without an SLO list that is its objective list under a lead-in, and the row itself for every other list.
+    Where a page prints no SLO heading, the base parse reads a lead-in as one unless an objectives heading stands right
+    above it, and on Palomar's outlines a column head ("Objective") stands between the two."""
+    heading, slos = (row.get("heading") or "").strip(), _said(row.get("outcomes") or [])
+    if not slos or NAMES_OUTCOMES.search(heading) or not lead_in(heading) or slos != _said(row.get("objectives") or []):
+        return row
+    once = _words_out(row, lambda said, url, kind: dict.fromkeys(range(len(said)), TWICE) if kind == "slo" else {})
+    return {**once, "heading": None, "lead": None}
+
+
 def _ended(row: dict) -> dict:
     """The row whose objective list ends where its report's next section begins (OBJECTIVES_END_HEADING): that heading
     and the lines after it leave. A list that never reaches the heading was not read whole and leaves whole. The row
@@ -712,11 +767,90 @@ def _ended(row: dict) -> dict:
     return _words_out(row, lambda said, url, kind: dict.fromkeys(range(at, len(said)), why) if kind == "objective" else {})
 
 
+def _item(part: str) -> tuple[str | None, bool | None, bool]:
+    """(what a list printed before the part, whether that is the first of its kind: None where a bullet does not say,
+    whether an outcome opens it)."""
+    m = ITEM_MARK.match(part)
+    kind = m.lastgroup if m else None
+    first = {"number": "1", "label": "1", "letter": "a"}.get(kind) == m[kind].lstrip("0").lower() if kind in (
+        "number", "label", "letter") else None
+    said = part[m.end():] if m else part
+    words = [w.lower() for w in re.findall(r"[A-Za-z]+", " ".join(said.split()[:2]))] + ["", ""]
+    return kind, first, bool(OPENS_AN_OUTCOME.match(said) or words[0] in OUTCOME_VERBS or (
+        words[0].endswith("ly") and words[1] in OUTCOME_VERBS))
+
+
+def lines_of(line: str) -> list[str]:
+    """The lines that a line with written-out breaks stands for. A break is a new line where it follows the form's own
+    word, and where it stands between two outcomes: an item that opens with a verb, after one that is whole. Everywhere
+    else it only breaks a sentence or a line of text, and is one space (none where it cut a word). So a heading stays with
+    the first item under it, and a list stays with the unfinished outcome that introduces it ("Demonstrate therapeutic
+    skills including:", and its a. to d.). Where most of five or more numbers open with a verb, each number opens an item.
+    A break at either end leaves, and a line that was nothing else is no line."""
+    parts = [x for x in (p.strip() for p in (DOUBLED_BREAK if SLASH.search(line) else WRITTEN_BREAK).split(line)) if x]
+    items = [_item(p) for p in parts]
+    numbers = [opens for kind, _, opens in items if kind == "number"]
+    counted = len(numbers) >= 5 and sum(numbers) * 2 > len(numbers)
+    out, held = parts[:1], set()
+    for i, part in enumerate(parts[1:], 1):
+        (kind, first, opens), above, whole = items[i], parts[i - 1], items[i - 1][2]
+        opens = opens or (counted and kind == "number")
+        if first is None:
+            first = all(k != kind for k, _, _ in items[:i])
+        if heading_only(out[-1]) or form_lines([out[-1]], None, "objective"):
+            new = True
+        elif kind is None:
+            new = whole and opens and part[:1].isupper()
+        elif kind in held:
+            new = False
+        elif first and (above.endswith(":") or not CLOSED.search(above)):
+            new = False
+            held.update({kind} if whole else ())
+        else:
+            new = opens
+        if new:
+            out.append(part)
+        else:
+            cut = CLOSING_MARK.match(part) or (CUT_WORD.search(above) and part[:1].islower())
+            out[-1] += ("" if cut else " ") + part
+    return out
+
+
+def _breaks_read(row: dict) -> dict:
+    """The row with each written-out line break read as what it stands for (lines_of) in its outcomes, its groups and its
+    objectives, and the row itself when it holds none. `line_breaks` counts the lines that held one and the lines they
+    became, by kind. Each line that an outcome became keeps what the outcome maps to."""
+    count: dict[str, list[int]] = {}
+
+    def told(block: dict, kind: str) -> dict:
+        lines, maps = block.get("objectives" if kind == "objective" else "outcomes") or [], block.get("maps_to")
+        new = [lines_of(x) if WRITTEN_BREAK.search(x or "") else [x] for x in lines]
+        held = [(a, b) for a, b in zip(lines, new) if b != [a]]
+        if not held:
+            return block
+        was, now = count.get(kind, (0, 0))
+        count[kind] = [was + len(held), now + sum(len(b) for _, b in held)]
+        whole = [x for b in new for x in b]
+        if kind == "objective":
+            return _with_objectives(block, whole)
+        block = _with_outcomes(block, whole)
+        if isinstance(maps, list) and len(maps) == len(lines):
+            block["maps_to"] = [m for m, b in zip(maps, new) for _ in b] or None
+        return block
+    new, groups = told(told(row, "slo"), "objective"), [told(g, "slo") for g in row.get("groups") or []]
+    if any(g is not old for g, old in zip(groups, row.get("groups") or [])):
+        new = {**new, "groups": groups}
+    return {**new, "line_breaks": count} if count else new
+
+
 def settle_lists(row: dict, slos_read: bool = True) -> dict:
-    """The read row as its lists are filed, and the row itself when every line stays. A topic of the course content that
-    was read as the objectives leaves whole (_topics_out), and a list ends at its report's next section (_ended). The
-    lines from outside each list leave next (foreign_lines), then every heading (settle_headings, which looks for the
-    button), then the button; the ends of broken sentences are joined when nothing stands between a line and its end, the
-    labels leave, and the letters a page broke are made whole last."""
+    """The read row as its lists are filed, and the row itself when every line stays. A line break that the page prints as
+    letters is read first (_breaks_read), so each rule after it sees whole lines. An SLO list that is the objective list
+    again leaves whole (_objectives_once), a topic of the course content that was read as the objectives leaves whole too
+    (_topics_out), and a list ends at its report's next section (_ended). The lines from outside each list leave next
+    (foreign_lines), then every heading (settle_headings, which looks for the button), then the button; the ends of broken
+    sentences are joined when nothing stands between a line and its end, the labels leave, and the letters a page broke
+    are made whole last."""
+    row = _breaks_read(row)
     return _letters_mended(_labels_off(_ends_joined(_form_out(
-        _words_out(settle_headings(_words_out(_ended(_topics_out(row)), foreign_lines), slos_read), buttons)))))
+        _words_out(settle_headings(_words_out(_ended(_topics_out(_objectives_once(row))), foreign_lines), slos_read), buttons)))))

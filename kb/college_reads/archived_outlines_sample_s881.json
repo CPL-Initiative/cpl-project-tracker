@@ -1,0 +1,197 @@
+{
+ "_readme": "S881, 2027-01-01. A sample before any larger read. Two of El Camino's outlines at the address they had before the college moved its folders; then the Internet Archive's copies of five of its outlines, two of its departments' SLO statements and two of Foothill's outline pages, all of which the college linked and which answer 404 today (docs/reference/blocked_sources.md, step 4); and four of the archive's lists. Of an outline only the course, its SLOs and its objectives are printed, as the college's own parser reads them. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "El Camino College",
+ "outside_hosts": {
+  "archive.org": "the Internet Archive's Wayback Machine, which keeps dated captures of public pages: step 4 of docs/reference/blocked_sources.md, for files whose college links answer 404"
+ },
+ "questions": {
+  "lists": "Each course's outcomes and objectives, as its archived outline prints them."
+ },
+ "keywords": [
+  "outcome"
+ ],
+ "stop_on_refusal": true,
+ "pages": [
+  {
+   "code": "ARCH 100",
+   "title": "An Orientation to Architecture",
+   "original": "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/itec/docs/ARCH%20100%20COR_Effective%20FALL%202023.pdf",
+   "named_by": [
+    "el_camino"
+   ],
+   "url": "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/itec/docs/ARCH%20100%20COR_Effective%20FALL%202023.pdf",
+   "answers": [
+    "lists"
+   ],
+   "file": "archived_outline",
+   "why": "the address this outline had before the college moved its folders"
+  },
+  {
+   "code": "NESL 52A",
+   "title": "Introduction to Reading and Vocabulary Building",
+   "original": "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/huma/docs/NESL%2052A.pdf",
+   "named_by": [
+    "el_camino"
+   ],
+   "url": "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/huma/docs/NESL%2052A.pdf",
+   "answers": [
+    "lists"
+   ],
+   "file": "archived_outline",
+   "why": "the address this outline had before the college moved its folders"
+  },
+  {
+   "code": "ARCH 100",
+   "title": "An Orientation to Architecture",
+   "original": "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/itec/docs/ARCH%20100%20COR_Effective%20FALL%202023.pdf",
+   "capture": "20250612160726",
+   "named_by": [
+    "el_camino"
+   ],
+   "url": "https://web.archive.org/web/20250612160726id_/https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/itec/docs/ARCH%20100%20COR_Effective%20FALL%202023.pdf",
+   "answers": [
+    "lists"
+   ],
+   "file": "archived_outline",
+   "why": "the archive's copy of an outline whose link answers 404"
+  },
+  {
+   "code": "NESL 52A",
+   "title": "Introduction to Reading and Vocabulary Building",
+   "original": "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/huma/docs/NESL%2052A.pdf",
+   "capture": "20241104003821",
+   "named_by": [
+    "el_camino"
+   ],
+   "url": "https://web.archive.org/web/20241104003821id_/https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/huma/docs/NESL%2052A.pdf",
+   "answers": [
+    "lists"
+   ],
+   "file": "archived_outline",
+   "why": "the archive's copy of an outline whose link answers 404"
+  },
+  {
+   "code": "MUSI 183",
+   "title": "Keyboarding for Commercial Music",
+   "original": "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/fine/docs/MUSI%20183_COR_FALL%202023.pdf",
+   "capture": "20250613030340",
+   "named_by": [
+    "el_camino"
+   ],
+   "url": "https://web.archive.org/web/20250613030340id_/https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/fine/docs/MUSI%20183_COR_FALL%202023.pdf",
+   "answers": [
+    "lists"
+   ],
+   "file": "archived_outline",
+   "why": "the archive's copy of an outline whose link answers 404"
+  },
+  {
+   "code": "RECR 207",
+   "title": "Introduction to Recreation",
+   "original": "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/heal/docs/RECR%20207.pdf",
+   "capture": "20241003100936",
+   "named_by": [
+    "el_camino"
+   ],
+   "url": "https://web.archive.org/web/20241003100936id_/https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/heal/docs/RECR%20207.pdf",
+   "answers": [
+    "lists"
+   ],
+   "file": "archived_outline",
+   "why": "the archive's copy of an outline whose link answers 404"
+  },
+  {
+   "code": "ART 130",
+   "title": "Two-Dimensional Design I",
+   "original": "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/fine/docs/ART%20130_COR%20Spring%202021.pdf",
+   "capture": "20250613055048",
+   "named_by": [
+    "el_camino"
+   ],
+   "url": "https://web.archive.org/web/20250613055048id_/https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/fine/docs/ART%20130_COR%20Spring%202021.pdf",
+   "answers": [
+    "lists"
+   ],
+   "file": "archived_outline",
+   "why": "the archive's copy of an outline whose link answers 404"
+  },
+  {
+   "url": "https://web.archive.org/web/20221005230335id_/https://www.elcamino.edu/academics/slo/SLO_Statements_Alignment_Timelines/HIST_COURSE%20SLO%20STATEMENTS%20REPORT_.pdf",
+   "answers": [
+    "lists"
+   ],
+   "file": "pdf_text",
+   "why": "the department's SLO statements, whose link answers 404"
+  },
+  {
+   "url": "https://web.archive.org/web/20221005230216id_/https://www.elcamino.edu/academics/slo/SLO_Statements_Alignment_Timelines/BUS%20MNGMT%20MKTG_COURSE%20SLO%20STATEMENTS%20REPORT_.pdf",
+   "answers": [
+    "lists"
+   ],
+   "file": "pdf_text",
+   "why": "the department's SLO statements, whose link answers 404"
+  },
+  {
+   "code": "APPT 190",
+   "title": "PIPE FITTING WITH A CALCULATOR",
+   "original": "https://catalog.foothill.edu/course-outlines/APPT-190/",
+   "capture": "20251021194811",
+   "named_by": [
+    "foothill"
+   ],
+   "url": "https://web.archive.org/web/20251021194811id_/https://catalog.foothill.edu/course-outlines/APPT-190/",
+   "answers": [
+    "lists"
+   ],
+   "file": "archived_outline",
+   "why": "the archive's copy of an outline whose link answers 404"
+  },
+  {
+   "code": "DANC 002A",
+   "title": "BEGINNING MODERN DANCE",
+   "original": "https://catalog.foothill.edu/course-outlines/DANC-2A/",
+   "capture": "20240926205335",
+   "named_by": [
+    "foothill"
+   ],
+   "url": "https://web.archive.org/web/20240926205335id_/https://catalog.foothill.edu/course-outlines/DANC-2A/",
+   "answers": [
+    "lists"
+   ],
+   "file": "archived_outline",
+   "why": "the archive's copy of an outline whose link answers 404"
+  },
+  {
+   "url": "https://web.archive.org/cdx/search/cdx?url=grossmont.edu/faculty-staff/curriculum-committee/course-outlines/_discipline/bot/&matchType=prefix&output=txt&fl=timestamp,original,mimetype,length&filter=statuscode:200&collapse=digest&limit=6000",
+   "answers": [
+    "lists"
+   ],
+   "file": "lines",
+   "why": "Grossmont's outlines of Business Office Technology, 40 of them behind dead links"
+  },
+  {
+   "url": "https://web.archive.org/cdx/search/cdx?url=grossmont.edu/faculty-staff/curriculum-committee/course-outlines/_discipline/geol/&matchType=prefix&output=txt&fl=timestamp,original,mimetype,length&filter=statuscode:200&collapse=digest&limit=6000",
+   "answers": [
+    "lists"
+   ],
+   "file": "lines",
+   "why": "Grossmont's outlines of Geology, 6 of them behind dead links"
+  },
+  {
+   "url": "https://web.archive.org/cdx/search/cdx?url=catalog.foothill.edu/course-outlines/KINS-8&matchType=prefix&output=txt&fl=timestamp,original,mimetype,length&filter=statuscode:200&collapse=digest&limit=6000",
+   "answers": [
+    "lists"
+   ],
+   "file": "lines",
+   "why": "Foothill's outline pages of KINS 82 and KINS 84"
+  },
+  {
+   "url": "https://web.archive.org/cdx/search/cdx?url=catalog.foothill.edu/course-outlines/PHOT-71&matchType=prefix&output=txt&fl=timestamp,original,mimetype,length&filter=statuscode:200&collapse=digest&limit=6000",
+   "answers": [
+    "lists"
+   ],
+   "file": "lines",
+   "why": "Foothill's outline page of PHOT 71"
+  }
+ ]
+}

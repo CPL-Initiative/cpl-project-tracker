@@ -1198,6 +1198,8 @@ def no_slo_why(r: dict) -> str:
     if r.get("status") != 200:
         return "the outline answered HTTP %s, so nothing was read" % (r.get("status") if r.get("status") is not None
                                                                       else "nothing")
+    if r.get("parsed_from") == "word" and r.get("why_none"):
+        return "the Word file answered 200 and gives no list: %s" % r["why_none"]
     what = "no SLO (shape %s)" % (r.get("shape") or "none")
     if r.get("cut_empty"):
         what = ("SLO text that was all content-table heading or assessment trailer, cut by the load (pdf_items_cut), "
