@@ -20,12 +20,12 @@ reopen Fresno City, Chaffey and Evergreen Valley, where an old census verdict bl
 missing both come first. Keep the labeled statewide substitutes where a college publishes nothing. Live writes follow
 the usual sign-off."*
 
-## Where it stands (December 31, 3:52 PM PT)
+## Where it stands (December 31, 8:10 PM PT)
 
-1. **Eleven colleges are loaded and live:** 4,601 courses on Active programs gained a college's own objectives and 467
-   gained SLOs. The other ten of the 21 named in the ask wait on the college.
-2. **Four more colleges come next,** found on the same road (*After the 21*, below). A full read of each brings objectives to
-   as many as 2,082 courses and SLOs to as many as 339.
+1. **Fifteen colleges are loaded and live:** 6,592 courses on Active programs gained a college's own objectives and 684
+   gained SLOs. Eleven are of the 21 named in the ask; the other ten of those wait on the college.
+2. **Four came next on the same road** (*After the 21*, below): Cerritos, Contra Costa, Redwoods and Cerro Coso. They brought
+   objectives to 1,991 of those courses and SLOs to 217.
 3. **Los Rios stays closed.** The outline site's robots.txt closes every page to automated reading, and the program pages
    that gave us the district's SLOs print no objectives. One answer from the district opens all four colleges.
 4. **Three colleges print no objectives the public can read:** San Francisco, Feather River and Hartnell. Diablo Valley's
@@ -34,6 +34,9 @@ the usual sign-off."*
    own (Shasta's FIRS 70 showed 173 lines of its lecture outline). The reader tells them apart now (#6040), each of the
    28 outlines was read again, and one change (#6046) gives each row the outline's own objectives.
 6. **A reader asks only for a report its host marks public** (#6017).
+7. **87 outlines stood under another course's code,** and #6096 moves each to its own course (*Courses to read again*).
+8. **About 740 more courses can take SLOs from outlines the colleges publish:** 509 stand on file under a newer code, and
+   a reread reaches 230. The others need another source, or the college (*SLOs: what is left*).
 
 | College | Objective rows | SLO rows | Active courses that gained objectives | that gained SLOs | State |
 |---|---|---|---|---|---|
@@ -48,10 +51,14 @@ the usual sign-off."*
 | Mission | 964 | 276 | 534 | 16 | Live (53038112652 and 53053252158) |
 | San Jose City | 74 | 0 | 74 | 0 | Live (53053422592) |
 | Diablo Valley | 0 | 531 | 0 | 52 | Live (53057005038), SLOs alone (#6051) |
-| **Live today** | **6,551** | **2,604** | **4,601** | **467** | |
+| Cerritos | 2,178 | 385 | 1,232 | 108 | Live (53070288931 and 53077893592) |
+| Contra Costa | 728 | 245 | 408 | 17 | Live (53074681802) |
+| Redwoods | 621 | 297 | 345 | 33 | Live (53076542375) |
+| Cerro Coso | 32 | 210 | 6 | 59 | Live (53077276793) |
+| **Live today** | **10,110** | **3,741** | **6,592** | **684** | |
 
 Rows are from the receipts. Active courses are counted by the state's course file of December 31; for San Jose City, by the
-college's program records on file.
+college's program records on file; for the last four, by the Commons' count before and after each load.
 
 ## The 18 colleges
 
@@ -120,22 +127,22 @@ Courses missing both come first, then the most courses for each hour. A load pos
 | 3 | San Jose City | 354 | 12 | Live | |
 | 4 | Fresno City, Chaffey | 2,009 | 389 | Live | 22 and 48 courses with neither remain |
 | 5 | Diablo Valley | 987 | 72 | Live | |
-| 6 | Cerritos, Cerro Coso, Redwoods, Contra Costa | 2,506 | 339 | A trial read at each | A full read of each, one at a time, then one load each |
+| 6 | Cerritos, Contra Costa, Redwoods, Cerro Coso | 2,506 | 339 | Live | |
+| 7 | Seventeen colleges whose outlines no read has opened | | | | A short reread for SLOs at each, in the order under *SLOs: what is left* |
 
 ## After the 21: five more colleges on the same road
 
-Each of the five publishes on eLumen, and most of its courses hold no objectives. A trial on December 31 opened one
-outline a department (runs 53057022621, 53056236942, 53055322535, 53055748224 and 53056598512, in the table's order).
+Each of the five publishes on eLumen, and most of its courses held no objectives. Four are read and loaded.
 
-| College | Active | No SLOs | No objectives | Outlines filed | Print SLOs | Print objectives | A full read |
-|---|---|---|---|---|---|---|---|
-| Cerritos | 1,345 | 194 | 1,318 | 23 | 17 | 21 | First. ASAM 100 holds nothing on file, and its outline prints 5 SLOs and 8 objectives |
-| Cerro Coso | 340 | 88 | 222 | 13 | 13 | 4 | Yes, for the 88. Expect few objectives: where the file has none, neither has the outline (3 of 3) |
-| Redwoods | 397 | 34 | 348 | 25 | 25 | 25 | Yes |
-| Contra Costa | 424 | 23 | 416 | 25 | 14 | 14 | Yes. The other 11 are outlines of 2021 that were never filled in |
-| Siskiyous | 282 | 2 | 178 | 23 | 22 | 7 | No. Where the file has no objectives, neither has the outline (5 of 5) |
+| College | Active | No SLOs, before and now | No objectives, before and now | What is left |
+|---|---|---|---|---|
+| Cerritos | 1,345 | 194, 86 | 1,318, 86 | 31 outlines print no SLOs and 8 no objectives. The public view lists no outline for 52 and 61 more courses, 38 of them the high school courses AED CR1A to AED CR19B. COBI holds the last 3 and 17: their outlines are on file under another number |
+| Contra Costa | 424 | 23, 6 | 416, 8 | Seven outlines are on file under a newer code (ECON 220 is ECON C2002 now). The public view lists none for ESL 826N, and the outline of ECHD 161 prints no SLOs |
+| Redwoods | 397 | 34, 1 | 348, 3 | RESP 14 (*Courses to read again*). HO 170B and HO 170D are on file as PMED 170B and PMED 170D |
+| Cerro Coso | 340 | 88, 29 | 222, 216 | 187 outlines print no objectives. Neither of the college's two public lists holds an outline for 28 more, and the one of HCRSC C134 is on file as HCRS C134 |
+| Siskiyous | 282 | 2 | 178 | Not read: where the file has no objectives, neither has the outline (5 of 5) |
 
-The first three counts are the Commons' live read of December 31, 3:20 PM PT.
+The counts are the Commons' live reads of December 31, 3:20 PM and 7:45 PM PT.
 
 **What a catalog's silence says.** Little. The catalog pages of Cabrillo, Columbia, Mission and Modesto print no
 objectives, and their outlines print them on 4,208 of 4,210. Where a college's pages print objectives for some courses
@@ -177,6 +184,50 @@ Fresno City's SLOs had come from class syllabi, so a course with no public sylla
 and read now, and its load of December 31 is in. Chaffey's 104 loaded the same day by the family rule (#6021): GEOG 16ABC
 is the outline of GEOG 16A, 16B and 16C. A same-title pair (CISCO 1 and ITIS 51 at Chaffey) stays a lead until the college's
 own page says *Formerly*, the rule in `kb/course_key.py`.
+
+## Courses to read again
+
+An outline's printed number and its control number can name two courses, and the reader had taken the control number's. West
+Valley's kickboxing course stood under the code of a Pilates course that way. #6096 moves 87 outlines at 15 colleges to their
+own courses. Twelve courses on Active programs then hold no list, because the one they showed was another course's:
+
+- College of the Canyons NC.COUN 015 and WELD 113C; Glendale HIST 141; Palo Verde FST 090; Solano PHOT 165
+- Los Angeles City DANCETQ 121; Los Angeles Harbor VOC ED 190CE; Los Angeles Southwest AFRO AM 007 and CIS 192; Los Angeles
+  Trade Technical OPMA AP 40; West Los Angeles ACAD PR 016CE and VOC ED 403CE
+
+Two more need a look. The outline of Redwoods' RESP 21 prints the number of RESP 14, so RESP 14's own outline may have been
+set aside as an older version of it. West Los Angeles prints ART 101's number on the outline of ARTH C1200, the second half of
+the survey, so ART 101 may show the wrong half.
+
+A short read brings these courses, one college at a time. The Los Angeles colleges share one reader, and it still keeps one
+outline for each control number, so the outline of DANCETQ 122 may have set aside the one of DANCETQ 121. It needs the rule
+the guest reader has (#6079) before it reads again.
+
+## SLOs: what is left
+
+On December 31, 7:45 PM PT, 15,988 courses on Active programs held no SLOs. The colleges hold 8,610 of them, by the requests
+sent and the rows on the Collect list, and COBI holds 7,378. A reread reaches few of COBI's:
+
+| COBI's courses with no SLOs | Courses | What brings them |
+|---|---|---|
+| The outline is on file under the course's newer code | 375 at 50 colleges: De Anza 60, Riverside City 30, Grossmont 26, San Joaquin Delta 26 and 46 more | The one-time load of renamed courses (#6089) |
+| The same, under a State common number and its title (ECON 220 is ECON C2002 now) | 134 at 35: Santiago Canyon 13, Allan Hancock 11, Santa Ana 10 and 32 more | One more line in that rule, which asks for the same title today. The state files one control number under both codes |
+| A public outline is listed, and no read has opened it | 230 at 17 | A reread, in the order below |
+| The outline was opened and prints none for the college | 676 at 12: San Diego City 283, San Diego Continuing Education 267, San Diego Mesa 47, San Diego Miramar 42, Saddleback 21, seven more with 16 | The college writes them |
+| eLumen's public view lists no outline | 521: Compton 491, Calbright 30 | The college publishes its outlines |
+| The college takes no automated reads | 1,343 at Santa Monica | The college's own list |
+| No reread is left to ask | 4,099 at 89: Grossmont 296, Mt. San Antonio 293, Mt. San Jacinto 285, San Mateo 259, Palomar 172, Foothill 167, Santa Ana 156 and 82 more | Another public source, or the college |
+
+**The order of the rereads:** Santa Ana 45 (ABE 028), Riverside City 42 (BAK 65), Rio Hondo 36 (AUTO 300), Feather River 31
+(AGAB 335), Alameda 27 (ADAM 002), Madera 16, Imperial Valley 12, Saddleback 5, Chaffey 4, then two each at Hancock,
+Coastline, Cuesta and San Diego Mesa, and one each at Long Beach, Los Medanos, Mission and Moreno Valley. The trigger lines
+of each come from `python3 scripts/next_slo_colleges.py --college SLUG`.
+
+**The queue asks for more** (1,073 outlines at 34 colleges). It counts every course in the program records, and outlines that
+an older reader opened. Of Moreno Valley's 46, one belongs to a course on an Active program. It should rank by those.
+
+**The 4,099 need the count Cerritos got:** which outlines print no SLOs, and which courses no public list holds. That is the
+college's share, and its row on the Collect list says so.
 
 ## What waits on a college
 

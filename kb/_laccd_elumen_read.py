@@ -27,8 +27,8 @@ this road by the same ruling: this reader never calls it, and the read's head sa
 empty record, garbage text (a line with no letter, which the load drops) and the wrong document (an item that is
 no course).
 
-Versions: a course can appear more than once (originCourseId, seq). The read keeps one row per (tenant, control
-number, else code): the newest districtApprovalDate among APPROVED, and counts the rest in `versions`.
+Versions: a course can appear more than once (originCourseId, seq). The read keeps one row per tenant and course
+(version_key): the newest districtApprovalDate among APPROVED, and counts the rest in `versions`.
 
 Filed as kb/course_outcomes/laccd/read_<run>_p<I>of<N>.json, the shape kb/_course_outcomes_load.py reads; N is set
 so each file stays under the repo's 5 MB file cap. Each row names its college's slug in named_by.
@@ -663,18 +663,20 @@ def row_of(item: dict, colleges: dict, active: dict, coci: dict) -> dict:
     return row
 
 
-def version_key(item: dict) -> tuple:
-    info = full_info(item) or {}
-    return (tenant_of(item), clean(info.get("controlNumber")).upper() or None,
-            None if info.get("controlNumber") else (join_key(item.get("code")) or clean(item.get("code"))))
+def version_key(item: dict, colleges: dict, coci: dict) -> tuple:
+    """The tenant, and what the versions of one course share on the guest road too (versions_key). Los Angeles City's
+    DANCETQ 122 prints the control number of DANCETQ 121, and the read had kept one outline for the two (S881)."""
+    me = identity_of(item, full_info(item) or {})
+    course = {"code": me["code_printed"], "name": me["title"], "controlNumber": me["control_number"], "uuid": item.get("id")}
+    return me["tenant"], versions_key(course, colleges.get(me["tenant"] or "") or {"slug": ""}, coci)
 
 
-def newest_versions(items: list[dict]) -> list[tuple[dict, int]]:
-    """One item per (tenant, control number, else code): the newest districtApprovalDate among APPROVED (then seq,
-    then id), with how many versions the list held. A group with no APPROVED item keeps its newest."""
+def newest_versions(items: list[dict], colleges: dict, coci: dict) -> list[tuple[dict, int]]:
+    """One item per version_key: the newest districtApprovalDate among APPROVED (then seq, then id), with how many
+    versions the list held. A group with no APPROVED item keeps its newest."""
     groups: dict[tuple, list[dict]] = {}
     for it in items:
-        groups.setdefault(version_key(it), []).append(it)
+        groups.setdefault(version_key(it, colleges, coci), []).append(it)
     out = []
     for g in groups.values():
         appr = [x for x in g if str(x.get("status") or "").upper() == "APPROVED"] or g
@@ -849,7 +851,7 @@ def file_read(run: str, rows: list[dict], head: dict, folder: str) -> list[str]:
 
 def build_rows(items: list[dict], colleges: dict, active: dict, coci: dict) -> list[dict]:
     rows = []
-    for it, versions in newest_versions(items):
+    for it, versions in newest_versions(items, colleges, coci):
         r = row_of(it, colleges, active, coci)
         r["versions"] = versions
         rows.append(r)
