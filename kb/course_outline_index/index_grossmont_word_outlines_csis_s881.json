@@ -1,0 +1,50 @@
+{
+ "_about": "Grossmont College: CSIS 70 and CSIS 71, whose outlines print \"Course Objectives The student will:\" on one line; asked for once more after the reader learned that form (S881).",
+ "url": "https://www.grossmont.edu/faculty-staff/curriculum-committee/course-outlines/",
+ "client": null,
+ "host": "grossmont",
+ "decimal_codes": true,
+ "source": [
+  "College page read 53135403543"
+ ],
+ "index": {
+  "CSIS 70": [
+   {
+    "title": "Drone Flight School",
+    "course_id": null,
+    "reports": [
+     "https://www.grossmont.edu/faculty-staff/curriculum-committee/course-outlines/_discipline/csis/_outlines/070-csis-cor-2022-03-08.docx"
+    ]
+   }
+  ],
+  "CSIS 71": [
+   {
+    "title": "Drone Cinematography",
+    "course_id": null,
+    "reports": [
+     "https://www.grossmont.edu/faculty-staff/curriculum-committee/course-outlines/_discipline/csis/_outlines/071-csis-cor-2022-03-08.docx"
+    ]
+   }
+  ]
+ },
+ "courses": [
+  {
+   "code": "CSIS 70",
+   "title": "Drone Flight School",
+   "course_id": null,
+   "report": "https://www.grossmont.edu/faculty-staff/curriculum-committee/course-outlines/_discipline/csis/_outlines/070-csis-cor-2022-03-08.docx",
+   "named_by": [
+    "grossmont"
+   ]
+  },
+  {
+   "code": "CSIS 71",
+   "title": "Drone Cinematography",
+   "course_id": null,
+   "report": "https://www.grossmont.edu/faculty-staff/curriculum-committee/course-outlines/_discipline/csis/_outlines/071-csis-cor-2022-03-08.docx",
+   "named_by": [
+    "grossmont"
+   ]
+  }
+ ]
+}

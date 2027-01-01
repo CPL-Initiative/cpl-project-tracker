@@ -56,6 +56,7 @@ NO_METHOD = ("none", "unknown")
 STANDARD = ["kb/_course_outline_index.py", "kb/_course_outcomes_read.py", "kb/_course_outcomes_load.py",
             ".github/workflows/course-outline-index.yml", ".github/workflows/course-outcomes-read.yml",
             ".github/workflows/course-outcomes-load.yml"]
+WORD_ROAD = ["kb/_course_outcomes_word.py", "kb/college_files.py"] + STANDARD[1:3] + STANDARD[4:]
 PDF_ROAD = ["kb/_course_outcomes_read.py", "kb/_course_outcomes_pdf_cut.py", "kb/_course_outcomes_load.py"]
 GUEST = ["kb/_laccd_elumen_read.py", ".github/workflows/course-outcomes-read.yml", "kb/_course_outcomes_load.py"]
 COURSE_SEARCH = ["kb/_vcccd_course_search_read.py", ".github/workflows/vcccd-course-search-read.yml",
@@ -70,6 +71,7 @@ SYSTEMS = {
     "elumen_public_view": ("sign_in", "eLumen public view through eLumen's built-in guest sign-in", GUEST),
     "pdf": ("pdf_parse", "public course outline PDFs", PDF_ROAD),
     "other:pdf": ("pdf_parse", "public course outline PDFs on the college's own site", PDF_ROAD),
+    "other:word": ("html_reader", "public course outlines in Word files on the college's own site", WORD_ROAD),
     "other:html": ("html_reader", "public course outline pages on the college's own site", STANDARD),
     "courseleaf_course_search": ("api", "CourseLeaf course search of the district's Course Outlines of Record", COURSE_SEARCH),
     "word": ("html_reader", "public course outlines in Word files on the college's own site", DROPPED),
@@ -134,16 +136,18 @@ def live_collected(root=ROOT):
 
 
 def read_meta(root, item):
-    """What the receipt's first read file says of itself: system, host, date, and the share of its rows parsed from a PDF."""
+    """What the receipt's first read file says of itself: system, host, date, and the shares of its rows parsed from a PDF
+    and from a Word file."""
     for rel in item["reads"]:
         if not os.path.exists(os.path.join(root, rel)):
             continue
         d = _load(root, rel)
         rows = [r for r in (d.get("rows") or []) if isinstance(r, dict) and r.get("parsed_from")]
-        pdf = sum(1 for r in rows if r.get("parsed_from") == "pdf")
+        pdf, word = (sum(1 for r in rows if r.get("parsed_from") == kind) for kind in ("pdf", "word"))
         source = d.get("source") if isinstance(d.get("source"), dict) else {}
         return {"read": rel, "system": d.get("system"), "host": d.get("host"), "at": str(d.get("at") or "")[:10] or None,
-                "pdf_share": (pdf / len(rows)) if rows else None, "file": source.get("file"),
+                "pdf_share": (pdf / len(rows)) if rows else None, "word_share": (word / len(rows)) if rows else None,
+                "file": source.get("file"),
                 "parser": source.get("parser")}
     return None
 
@@ -154,6 +158,8 @@ def _system_key(meta):
         share = meta.get("pdf_share")
         if share is None:
             return None
+        if (meta.get("word_share") or 0) >= 0.5:
+            return "other:word"
         return "other:pdf" if share >= 0.5 else "other:html"
     return system
 

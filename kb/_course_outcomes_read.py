@@ -2030,6 +2030,8 @@ PDF_HOSTS |= {"www.napavalley.edu"}
 # El Camino College's outline PDFs (S880): kb/_course_outcomes_elcamino.py reads the list, the outline and the gate.
 elcamino = index_mod.elcamino
 PDF_HOSTS |= {elcamino.HOST}
+# Grossmont College's outlines are Word files (S881): kb/_course_outcomes_word.py reads the file and its two lists.
+word = _load("course_outcomes_word", "_course_outcomes_word.py")
 PDF_PAGE_HEAD = re.compile(r"^\s*\d{1,2}/\d{1,2}/\d{4}\s+\d{1,3}\s*$")
 PDF_CONTINUED = re.compile(r"^\s*[A-Z][A-Z /&-]+\(CONTINUED\)\s*:?\s*$")
 PDF_HEAD = re.compile(r"^\s*([A-Z][A-Z /&'()-]{2,60}[A-Z)])\s*:\s*(.*)$")
@@ -3443,7 +3445,7 @@ OUTLINE_PATTERNS = ("CUY_PAGE_HEAD", "CUY_OBJ_HEAD", "CUY_SLO_HEAD", "CUY_HEAD",
 STOP_AT_REFUSAL_HOSTS = {"www.cos.edu", "www.cuyamaca.edu", "catalog.sierracollege.edu", "collegeofsanmateo.edu",
                          "www.collegeofsanmateo.edu", "chaffey.curriqunet.com", srweb.HOST, "www.mtsac.edu"}
 REFUSALS = (401, 403, 429)
-STOP_AT_REFUSAL_HOSTS |= {elcamino.HOST}
+STOP_AT_REFUSAL_HOSTS |= {elcamino.HOST, word.HOST}
 # The S881 SLO rereads stop there too, and at a sign-in page. Each of the 9,360 outlines these five hosts gave answered
 # 200 at the address asked, so a refusal is news for the person who started the read.
 STOP_AT_REFUSAL_HOSTS |= {"sac.curriqunet.com", "rccd.curriqunet.com", "riohondo.curriqunet.com", "frc.curriqunet.com",
@@ -4040,6 +4042,8 @@ def parser_fingerprint(host: str | None = None) -> str:
         parts.append("PDF_SECTIONS=%r" % ((PDF_SLO, PDF_OBJ, PDF_SPO),))
     if netloc == elcamino.HOST:
         parts += elcamino.fingerprint_parts()
+    if netloc == word.HOST:
+        parts.append(inspect.getsource(word))
     if netloc in PDF_PARSE_HOSTS:
         parts += ["%s:%s" % (netloc, inspect.getsource(g[n])) for n in COS_PARTS]
         parts += ["%s=%r/%d" % (n, g[n].pattern, g[n].flags) for n in COS_PATTERNS]
@@ -4573,6 +4577,9 @@ def main(argv=None) -> int:
                 # The PDF's text, for a count by eye apart from the parser (a trial's page file).
                 with open(os.path.join(out_dir, page_stem(course) + ".txt"), "w") as f:
                     f.write(outline_page_text(course["report"], host_page_text(course["report"], page_text)))
+            elif a.trial and word.on_host(course["report"]):
+                with open(os.path.join(out_dir, page_stem(course) + ".txt"), "w") as f:
+                    f.write(word.filed_text(page_text))
             elif a.trial:
                 file_trial_page(reader, out_dir, course)
                 if outcomes_only(course["report"]):
@@ -4594,7 +4601,9 @@ def main(argv=None) -> int:
 
         if elcamino.on_host(index["url"]):
             reader = elcamino.KeepsFile(reader)     # a PDF whose text gives no outcome gets a second look
-        if pdf_host(index["url"]):
+        if word.on_host(index["url"]):
+            word.read_courses(reader, todo, rows, fingerprint, after)
+        elif pdf_host(index["url"]):
             pdf_read_courses(reader, todo, rows, after)
         else:
             read_courses(reader, todo, rows, after)
