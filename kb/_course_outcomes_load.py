@@ -2108,8 +2108,11 @@ def file_renamed(run: str, slugs: list[str], dry: bool) -> int:
 
 # The same kind of load for one title under two codes (same_title_rows), run once.
 SAME_TITLE_HOST = "same_title_outlines"
-SAME_TITLE_CEILING = 897   # the plan of January 1, 2027, by the load's own log of the live table (run 53178740938): 855 rows for 498 courses
-# and five percent; a wider rule files none until its plan is read
+SAME_TITLE_CEILING = 919
+# The plan of January 1, 2027, and five percent: 876 rows for 505 courses at 73 colleges. It is the load's own log of the live table
+# (run 53178740938, 18:14 UTC; 855 of its 856 rows stand under FORM_TITLE) with seven reads loaded after it, each by kind=missing:
+# Santa Ana 53167730136, Cuesta 53168752047, Rio Hondo 53170464280, San Joaquin Delta 53171400591, Saddleback 53172416829, and San
+# Bernardino Valley 53168039907 and 53175995400. A wider rule files none until its plan is read.
 
 
 def same_title_on(sent: list[dict], left: list[dict]) -> dict:
