@@ -1320,7 +1320,14 @@ def wanted_courses(index: dict, slugs: list[str]) -> list[dict]:
     # The Active-program courses no loaded record names, where the college's index lists them (Santa Rosa, S880), or where
     # the index holds an outline of theirs: on 2027-01-01, 133 courses with neither SLOs nor objectives at 19 colleges stood
     # in a filed index, and no read had asked for them (S881).
-    return out + [dict(c) for c in index.get("listed") or state_listed(index, slugs)[0]]
+    out += [dict(c) for c in index.get("listed") or state_listed(index, slugs)[0]]
+    # Then the courses whose only current outline is a row the index passes over (kb/_course_outline_index.py left_out).
+    # Such an outline leaves the shorter code it also stood under: Palomar's NURS 117-MS was asked for as NURS 117 too.
+    more = [(c, [s for s in asked_for(c) if s in slugs]) for c in (index.get("left_out") or {}).get("courses") or []]
+    more = [{**c, "named_by": names if c.get("named_by") else []} for c, names in more if names]
+    out = [c for c in out if c["report"] not in {m["report"] for m in more}]
+    got = {srweb.state.key(c["code"]) for c in out}
+    return out + [c for c in more if srweb.state.key(c["code"]) not in got]
 
 
 def state_listed(index: dict, slugs: list[str]) -> tuple[list[dict], list[dict]]:
