@@ -1,3 +1,4 @@
-host=victorvalley,laspositas,reedley
+host=saddleback
 kind=missing
-run=2027-01-01T07:06Z S881 Victor Valley College, Las Positas College and Reedley College: the SLOs and the objectives of 26 courses that lack them, from the reads 53101718535, 53102194047, 53102666033
+slugs=saddleback
+run=2027-01-01T07:11Z S881 Saddleback College: the SLOs and the objectives of 6 courses that lack them, from read 53103128291
