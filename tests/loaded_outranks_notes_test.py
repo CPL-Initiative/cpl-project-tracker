@@ -127,6 +127,22 @@ check("⭐ the live read: Palomar's five Active courses stay five, three hold SL
       and pal["outcomes"]["objective_courses_on_active"] == 1 and sol2["program_courses"]["active_courses"] == 2
       and sol2["outcomes"]["slo_courses_on_active"] == 0, (pal, sol2))
 
+# (2b') a subject the state's list prints with periods (San Mateo's MUS.100 and P.E.102; S881)
+check("⭐ MUS.100 on an Active program is the course on file as MUS 100, and P.E.102 is P.E. 102; the number keeps its "
+      "period, so AQUA 109.1 is not AQUA 109",
+      CK.raw_key("MUS.100") == CK.raw_key("MUS 100") == "MUS100" and CK.raw_key("P.E.102") == CK.raw_key("PE 102") == "PE102"
+      and CK.raw_key("AQUA 109.1") == "AQUA109.1" and CK.raw_key("AED 22.06") == "AED22.06" and CK.raw_key(".") == ".")
+SMA = "College of San Mateo"
+mblock = L.read(L.Fixture({
+    "coci_college_programs": [{"college": SMA, "control_number": "M0", "status": "Active"}],
+    "coci_program_courses": [{"college": SMA, "program_control_number": "M0", "course_code": c, "course_control_number": c}
+                             for c in ("MUS.100", "P.E.102", "AQUA 109.1")],
+    "course_outcomes": [{"id": j, "college": SMA, "course_code": c, "kind": "slo", "loaded_at": "2026-12-11T00:00:00Z", "flags": None}
+                        for j, c in enumerate(("MUS 100", "P.E. 102", "AQUA 109"), 1)],
+    "program_requirement_records": [], "program_source_registry": []}), resolve)["colleges"].get(str(resolve(SMA)))
+check("⭐ the live read: of San Mateo's MUS.100, P.E.102 and AQUA 109.1 the first two hold the SLOs filed as MUS 100 and P.E. 102",
+      mblock["program_courses"]["active_courses"] == 3 and mblock["outcomes"]["slo_courses_on_active"] == 2, mblock)
+
 # (2c) a course the catalog renamed (Diablo Valley's BIOSC 116 is BIOL 116; S878n)
 DVC = "Diablo Valley College"
 RP = CK.renamed_pairs()

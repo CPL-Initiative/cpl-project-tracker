@@ -2,14 +2,14 @@
  "_what": "Area-bot hunt-row seeds (Exhibits, Subjects, Common CRs, Courses, Programs), Dec 2, 2026, normalized by COBIx to kb/_collect_hunts.py's row shape at 45c492b4. Drop in as kb/reference/area_hunt_seeds.json; nothing here is derived by machine, so each row needs its own leave rule (a read succeeds or Sam resolves it).",
  "schema_from": "origin/claude/s763-collect-hunts 45c492b4ce08f37246ea23e4b023fc323e645464 kb/_collect_hunts.py build()",
  "totals": {
-  "rows": 251,
+  "rows": 248,
   "by_area": {
    "exhibits": 29,
-   "subjects": 3,
+   "subjects": 2,
    "common_crs": 2,
    "courses": 85,
    "programs": 108,
-   "skyview": 4,
+   "skyview": 2,
    "library": 4,
    "credentials": 15,
    "signin": 1,
@@ -1438,38 +1438,6 @@
    "owner": "COBIx",
    "from": "/workspace/cobix/notes/20261202-citrus-cod-shared-cn.md",
    "rank": null,
-   "id": "hunt-skyview-citrus-desert-confirm",
-   "kind": "coci_cn_confirm",
-   "college": "College of the Desert",
-   "source": "Live COCI (coci2.ccctechcenter.org/courses), Control Number filter, one number at a time",
-   "reason": "110 control numbers in the COCI list export carry both Citrus College and College of the Desert. MIS course basic fall 2025 (kb/reference/cb_course_basic_fall2025.csv) places 103 at College of the Desert alone, and COBIx's live COCI sample of 2026-12-02 covers 2 of the other 7 (CCC000625148, CCC000635371). Five are confirmed by neither. All 110 are pinned in kb/reference/coci_false_college_rows.json with their evidence.",
-   "examples": [
-    "CCC000255006",
-    "CCC000631334",
-    "CCC000649368"
-   ],
-   "frees": {
-    "n": 5,
-    "what": "control numbers"
-   },
-   "actions": [
-    "Check each on live COCI's Control Number filter",
-    "Desert alone: record the evidence in kb/reference/coci_false_college_rows.json",
-    "Listed under Citrus: remove it from the list, which restores the Citrus row at the next regen",
-    "Recheck on 2026-12-09"
-   ],
-   "pillar": "Collect",
-   "what_is_unreachable": "Whether each of the five numbers confirmed by neither MIS nor the live sample is College of the Desert's alone",
-   "key": "coci_cn_confirm|hunt-skyview-citrus-desert-confirm",
-   "examples_note": "five numbers: also CCC000649881 and CCC000652561"
-  },
-  {
-   "area": "skyview",
-   "found_on": "2026-12-02",
-   "recheck_on": "2026-12-09",
-   "owner": "COBIx",
-   "from": "/workspace/cobix/notes/20261202-citrus-cod-shared-cn.md",
-   "rank": null,
    "id": "hunt-skyview-coci-collision-ccc000572195",
    "kind": "coci_cn_collision",
    "college": "Statewide",
@@ -1491,35 +1459,6 @@
    "pillar": "Connect",
    "what_is_unreachable": "Which college owns CCC000572195",
    "key": "coci_cn_collision|hunt-skyview-coci-collision-ccc000572195"
-  },
-  {
-   "area": "skyview",
-   "found_on": "2026-12-02",
-   "recheck_on": "2026-12-09",
-   "owner": "COBIx",
-   "from": "/workspace/cobix/notes/20261202-citrus-cod-shared-cn.md",
-   "rank": null,
-   "id": "hunt-skyview-ccc000546118-riverside-norco",
-   "kind": "coci_cn_district_check",
-   "college": "Norco College",
-   "source": "Live COCI plus the Riverside City College and Norco College catalogs",
-   "reason": "Live COCI lists CCC000546118 only as Riverside City College SOC 1H; the COCI list export also files Norco College CHI 11 under it. Same district, so it needs its own catalog check before any drop rule.",
-   "examples": [
-    "Riverside City College SOC 1H",
-    "Norco College CHI 11"
-   ],
-   "frees": {
-    "n": 1,
-    "what": "control numbers"
-   },
-   "actions": [
-    "Check both catalogs for the course and its number",
-    "No drop rule until the catalogs agree",
-    "Recheck on 2026-12-09"
-   ],
-   "pillar": "Collect",
-   "what_is_unreachable": "Whether Norco College's CHI 11 row on CCC000546118 is a false copy",
-   "key": "coci_cn_district_check|hunt-skyview-ccc000546118-riverside-norco"
   },
   {
    "area": "skyview",
@@ -1553,37 +1492,6 @@
    "what_is_unreachable": "A version of rule W that makes no wrong auto-accept on the decided cards",
    "key": "confidence_rule_wrong_accept|hunt-courses-rule-w-wrong-accept",
    "recheck_note": "S872n, 2026-12-24 about 12:17Z: the held-out calibration on main now reads 300 decided cards and rule W makes 2 wrong auto-accepts beside 9 right (it was 1 wrong in 3 on 149 cards on Dec 5). W and D are still HELD_RULES, run() applies neither, and tests/ccr_confidence_rules_test.py passes 54 of 54. The rule's fix or a ruling is still owed; the second wrong card was not named tonight."
-  },
-  {
-   "area": "subjects",
-   "id": "hunt-subjects-remint-evidence-bar",
-   "kind": "subject_remint_evidence_bar",
-   "college": "Statewide",
-   "source": "kb/status/mid_outcomes_compare_2026-12-02.md and kb/status/mid_readiness.json (the draft gate d-remint-ready-gate-draft-s707)",
-   "reason": "The re-mint evidence records wait for Sam to adopt the readiness bar; no committed bar-P rule names where the 259 ready M-IDs come from (COBIx names it on #4101)",
-   "found_on": "2026-12-02",
-   "recheck_on": "2026-12-09",
-   "owner": "Subjects (Sam rules)",
-   "examples": [
-    "ADS 190 X",
-    "AG-AB 104",
-    "AG-EH 132 X"
-   ],
-   "frees": {
-    "n": 259,
-    "what": "M-IDs ready for a re-mint evidence record"
-   },
-   "actions": [
-    "Adopt the bar as drafted",
-    "Change the bar",
-    "On recheck, if no outcome, show 'outcome not recorded'"
-   ],
-   "key": "subject_remint_evidence_bar|hunt-subjects-remint-evidence-bar",
-   "from": "docs/reference/lanes/common-subjects-reference.md NEXT (4), S766; COBIx on #4103",
-   "pillar": "Curate",
-   "rank": 2,
-   "what_is_unreachable": "Sam's adoption of the re-mint readiness bar",
-   "note": "A Curate ruling for Sam, not a source hunt; the 49 C-ID/CCN candidates stay review-only"
   },
   {
    "area": "programs",
@@ -4215,7 +4123,7 @@
     "College of the Sequoias, course objectives: confidence null"
    ],
    "found_on": "2026-12-10",
-   "recheck_on": "2026-12-27",
+   "recheck_on": "2027-01-07",
    "owner": "Sky (Courses)",
    "frees": {
     "n": 0,
@@ -4228,7 +4136,7 @@
    "pillar": "Collect",
    "from": "S788n night run (the 06:12Z and 08:12Z firings of 2026-12-10)",
    "leaves_when": "a job on main runs kb/_collection_paths_from_receipts.py after each census, so no load leaves the registry behind",
-   "recheck_note": "2026-12-20 (S847n, the 14:12Z firing): the fix at the source is built, kb/_collection_paths_from_receipts.py. A course SLOs or course objectives record whose path_state says not loaded takes its loaded state from the newest load receipt, only when the receipt inserted 20 or more rows of that kind for the college and kb/status/commons_data.json counts collected courses for it. It rewrote 38 records at 23 colleges (23 course SLOs, 15 course objectives), Butte's and College of the Sequoias's four among them, and kept each before value on the record. Measured by path_state, where the 12:12Z note measured by method: nine of that note's 16 colleges (Antelope Valley, Bakersfield, College of Marin, De Anza, Lemoore, Porterville, Santiago Canyon, Solano, West Valley) read sign_in and loaded_and_repeatable, which is the eLumen guest road written correctly, and were never behind. Left as written and printed by the step: Mt. San Antonio's course SLOs (partial, a judgment) and the single misfiled rows under Diablo Valley and Pasadena City. What remains: the step runs by hand. A job on main that runs it after each census would keep the registry current; that is a workflow change for COBIx's read. Until then each firing that loads outlines runs the step in its load PR."
+   "recheck_note": "2026-12-20 (S847n, the 14:12Z firing): the fix at the source is built, kb/_collection_paths_from_receipts.py. A course SLOs or course objectives record whose path_state says not loaded takes its loaded state from the newest load receipt, only when the receipt inserted 20 or more rows of that kind for the college and kb/status/commons_data.json counts collected courses for it. It rewrote 38 records at 23 colleges (23 course SLOs, 15 course objectives), Butte's and College of the Sequoias's four among them, and kept each before value on the record. Measured by path_state, where the 12:12Z note measured by method: nine of that note's 16 colleges (Antelope Valley, Bakersfield, College of Marin, De Anza, Lemoore, Porterville, Santiago Canyon, Solano, West Valley) read sign_in and loaded_and_repeatable, which is the eLumen guest road written correctly, and were never behind. Left as written and printed by the step: Mt. San Antonio's course SLOs (partial, a judgment) and the single misfiled rows under Diablo Valley and Pasadena City. What remains: the step runs by hand. A job on main that runs it after each census would keep the registry current; that is a workflow change for COBIx's read. Until then each firing that loads outlines runs the step in its load PR. S881, 2027-01-01: Butte's and College of the Sequoias's four records read right, and the step is mended: an unknown read system no longer stops it (#6071), its run on December 31 rewrote 42 records at 27 colleges, and its check finds 0 behind a live load today. The leaving rule is not met: no workflow on main runs kb/_collection_paths_from_receipts.py, so the next load leaves the registry behind again until someone runs it. Next: one step in the harvest gap census, which follows each load."
   },
   {
    "area": "courses",
@@ -4886,7 +4794,7 @@
     "San Diego College of Continuing Education AUTO 509 Fleet Service Technician (ce-cat-1112.pdf)"
    ],
    "found_on": "2026-12-15",
-   "recheck_on": "2026-12-16",
+   "recheck_on": "2027-01-10",
    "owner": "Courses area bot",
    "frees": {
     "n": 164,
@@ -4899,7 +4807,8 @@
     "No source"
    ],
    "pillar": "Collect",
-   "from": "S811 blank descriptions (SkyPlover worker)"
+   "from": "S811 blank descriptions (SkyPlover worker)",
+   "recheck_note": "S881, 2027-01-01: none of the 164 descriptions is in the repository. They stand at 96 addresses, on reports each host marks public: San Diego's district 39 pages, Feather River 18, Allan Hancock 3, Crafton Hills 3, and the 2011-12 noncredit catalog (17 courses, listed twice). City College of San Francisco's public report prints no description (6 courses). College of Alameda and Merritt (15) wait on a 6-page sample of report 314, since 416 printed none on the pages tried. Grossmont's 11 are Word files, which no reader here opens. 26 of the 164 are on an Active program."
   },
   {
    "area": "courses",
@@ -4915,7 +4824,7 @@
     "Merritt College: 143 courses"
    ],
    "found_on": "2026-12-15",
-   "recheck_on": "2026-12-16",
+   "recheck_on": "2027-01-10",
    "owner": "Courses area bot",
    "frees": {
     "n": 155,
@@ -4928,7 +4837,8 @@
     "No source"
    ],
    "pillar": "Collect",
-   "from": "S811 blank descriptions (SkyPlover worker)"
+   "from": "S811 blank descriptions (SkyPlover worker)",
+   "recheck_note": "S881, 2027-01-01: the earlier sample opened report 4, which lan.curriqunet.com does not mark public, so it is not read again. 314 and 416 are public, and 416 printed no description on the pages tried. One Historical outline (12653) on report 314 is in the 6-page sample; a list of the Historical rows is worth its run only where that page prints a description. None of the 155 is on an Active program."
   },
   {
    "area": "courses",
@@ -5176,7 +5086,7 @@
     "CHEM C180 (Coastline local code, three digits; https://catalog.cccd.edu/courses/chem-c180/ answered 404 on 2026-11-17; no row live)"
    ],
    "found_on": "2026-12-16",
-   "recheck_on": "2027-01-03",
+   "recheck_on": "2027-01-10",
    "owner": "The CPL queue (nightly)",
    "frees": {
     "n": 91,
@@ -5190,7 +5100,7 @@
    ],
    "pillar": "Collect",
    "from": "S821n night run, 2026-12-16 (the 12:12Z firing; docs/session_821_handoff.md, the night section)",
-   "recheck_note": "S872n, 2026-12-24 (the 06:12Z firing): Golden West's new-only reread 51525361657 asked 58 courses at /golden-west/courses/<code>/: 10 answered (8 print SLOs, 2 print objectives only) and 48 answered HTTP 404 at both addresses, the 11 common numbers ARTH C1100 to STAT C1000 among them (STAT C1000E and ENGL C1000E answered). Load 51527677957 inserted 50 rows (#5371). Coastline's reread is next, and its load waits on hunt-courses-golden-west-second-blocks-beside-older-read-s872n. S880n, 2026-12-27 (the 11:12Z firing; live read of course_outcomes at database time 11:23Z, outline queue's live count of 08:22Z): unchanged since the Dec 24 reads: Golden West 545 of 620 (75 left), its reread 51525361657 with 48 pages not HTTP 200; Coastline 478 of 502 (24 left), 28 pages not HTTP 200 on read 43984094171. The sandbox cannot reach the host to test another address. S880, 2026-12-29: both colleges were asked again at their own addresses. Golden West (read 52527816898): 65 asked, 63 answered HTTP 404, and MATH G064N and MATH G115S print objectives and no SLOs, as on December 24. Coastline (read 52540760915): 35 asked, 16 print SLOs, 16 answered 404, and RE C110, RE C120 and RE C140 print objectives and no SLOs (page read 52542965610). Golden West's 63 codes are 56 courses: by the state's file 41 of them belong to active programs and the catalog holds no page for them, and 8 are other spellings of courses on file (CJG 110 for CJ G110). Of Coastline's 16, 13 belong to active programs with no page, and PEC 115 is on file as PE C115.",
+   "recheck_note": "S872n, 2026-12-24 (the 06:12Z firing): Golden West's new-only reread 51525361657 asked 58 courses at /golden-west/courses/<code>/: 10 answered (8 print SLOs, 2 print objectives only) and 48 answered HTTP 404 at both addresses, the 11 common numbers ARTH C1100 to STAT C1000 among them (STAT C1000E and ENGL C1000E answered). Load 51527677957 inserted 50 rows (#5371). Coastline's reread is next, and its load waits on hunt-courses-golden-west-second-blocks-beside-older-read-s872n. S880n, 2026-12-27 (the 11:12Z firing; live read of course_outcomes at database time 11:23Z, outline queue's live count of 08:22Z): unchanged since the Dec 24 reads: Golden West 545 of 620 (75 left), its reread 51525361657 with 48 pages not HTTP 200; Coastline 478 of 502 (24 left), 28 pages not HTTP 200 on read 43984094171. The sandbox cannot reach the host to test another address. S880, 2026-12-29: both colleges were asked again at their own addresses. Golden West (read 52527816898): 65 asked, 63 answered HTTP 404, and MATH G064N and MATH G115S print objectives and no SLOs, as on December 24. Coastline (read 52540760915): 35 asked, 16 print SLOs, 16 answered 404, and RE C110, RE C120 and RE C140 print objectives and no SLOs (page read 52542965610). Golden West's 63 codes are 56 courses: by the state's file 41 of them belong to active programs and the catalog holds no page for them, and 8 are other spellings of courses on file (CJG 110 for CJ G110). Of Coastline's 16, 13 belong to active programs with no page, and PEC 115 is on file as PE C115. S881, 2027-01-01: the Coast colleges share one read folder, so Orange Coast's common-number pages hid Coastline's and Golden West's own. The reader now asks each college's own page (/coastline/courses/, /golden-west/courses/): a new-only reread asks for 16 at Coastline and 13 at Golden West, 8 and 5 of them courses with neither SLOs nor objectives. Golden West's answered 404 on December 24. Seven more have their text on file under the code of today: CHEM C180, C180L, C185 and C185L under CHEM C180C and C185C, whose own pages at Coastline print Formerly and the older codes, and ETHS G136 (AFS G100), ETHS G137 (ASAM G100) and MGMT G140 (BUS G140) at Golden West, where no page found prints the older code and the outlines on file hold no title to check. Each page prints a title, which the filed read keeps as title_printed and the loader does not take.",
    "examples_note": "Golden West, the 63: ACCT G210; ART G105, G106; ARTH C1100, C1200; ATHL G235, G236; BUS G110; CJ G146, G151, G152; COLL G100; COMM C1000; COUN G103; CS G135; DANC G135, G136; DART G105, G222; ECON C2001, C2002; ENGL C1000, C1000E, C1002, C1003, G280, G281; ENGLG 127; ESLG 087; ETHS G101, G111, G121, G135, G136, G137, G150, G255; HIST C1001, C1002; KIN G110; MGMT G140, G152; PE G101, G108, G114, G127, G158, G176, G195; PEAC G100, G110, G150, G230; POLS C1000; PSCI G105, G120, G205; PSYC C1000, G167; SOC G101, G135; STAT C1000, C1000E. Coastline, the 28: ART C100, C101; ARTH C1100, C1200; CHEM C180, C180L, C185, C185L; COMM C1000; CST C104; CYBR C256; DMD C131; ECON C2001, C2002; EMGT C283; ENGL C1000, C1001; ESL C085N; FREN C280, C285; HIST C1001, C1002; MCOM C140; PE C102; PEC 115; POLS C1000; PSYC C1000; STAT C1000"
   },
   {
@@ -5538,14 +5448,14 @@
     "College of San Mateo: index 48633002808 holds 481; 68 to ask; it waits on the fresh link list and the 23-row retire",
     "College of the Sequoias: index 48487405316 (a PDF list on www.cos.edu) holds 706; 26 to ask"
    ],
-   "recheck_on": "2026-12-28",
+   "recheck_on": "2027-01-10",
    "frees": {
     "n": 235,
     "what": "courses"
    },
    "leaves_when": "The queue offers each of the five its new-only reread, or its fresh link list where the reread would ask for nothing, with a test; or each college's asked courses are shown to print no SLOs.",
    "key": "hunt-courses-link-list-indexes-reread-not-offered-s854",
-   "recheck_note": "S872n, 2026-12-24 (the 11:12Z firing): not built (outline queue of 11:13Z, live count 2026-12-24T09:25Z): Sierra (37 left of 597), College of San Mateo (259 of 632), College of the Sequoias (47 of 695), Gavilan (53 of 552) and Napa Valley (19 of 445) are each offered no reread, on the census verdict."
+   "recheck_note": "S872n, 2026-12-24 (the 11:12Z firing): not built (outline queue of 11:13Z, live count 2026-12-24T09:25Z): Sierra (37 left of 597), College of San Mateo (259 of 632), College of the Sequoias (47 of 695), Gavilan (53 of 552) and Napa Valley (19 of 445) are each offered no reread, on the census verdict. S881, 2027-01-01: the queue still offers none. By the reader's own count a new-only reread asks for 131 at Sierra (15 with neither SLOs nor objectives), 154 at College of San Mateo (87), 20 at Napa Valley (8) and 35 at College of the Sequoias (6). College of San Mateo's fresh link list comes first: today's indexer keeps the decimal numbers (AQUA 109.1), and 87 more of its courses stand there."
   },
   {
    "area": "courses",
@@ -6457,7 +6367,8 @@
    ],
    "pillar": "Collect",
    "from": "S880, the four colleges whose courses held no outcome and no reread was offered for (2026-12-29)",
-   "leaves_when": "City's own outcomes for these courses load from a public page or from a list the college hands over, or a reread shows City's group filled on the outlines"
+   "leaves_when": "City's own outcomes for these courses load from a public page or from a list the college hands over, or a reread shows City's group filled on the outlines",
+   "recheck_note": "S881, 2027-01-01: the district keeps one list of objectives on an outline for all its colleges, and the filed read holds it. A load (host=sdccd, kind=missing, the three colleges) gives 206 of City's courses that hold neither SLOs nor objectives their objectives, and 17 at Mesa and 9 at Miramar (flag listed_by_sister_college, 90). It adds no SLO: this row stays for those."
   },
   {
    "area": "courses",
@@ -9781,6 +9692,51 @@
      "what": "courses"
     }
    }
+  },
+  {
+   "id": "hunt-subjects-remint-evidence-bar",
+   "kind": "close",
+   "reason": "The bar this row waited for is adopted. On December 8, 2026, 4:12 PM PT, Sam replaced bar P with 3 districts whose outline text covers at least 25% of an M-ID's members (docs/reference/sam_rulings.md, #4414). kb/_mid_mapped_readiness.py applies it, and kb/status/mapped_remint_readiness.json names every ready M-ID under it (907 of 2,644 on December 31), so the 259 of the old draft have a rule and a list. The evidence records themselves are ruled (December 15, 4:22 PM PT, #4893) and written for 646 M-IDs in kb/status/remint_evidence.json.",
+   "on": "2027-01-01",
+   "by": "S881",
+   "before": {
+    "frees": {
+     "n": 259,
+     "what": "M-IDs ready for a re-mint evidence record"
+    },
+    "owner": "Subjects (Sam rules)"
+   },
+   "area": "subjects"
+  },
+  {
+   "id": "hunt-skyview-citrus-desert-confirm",
+   "kind": "close",
+   "reason": "All five numbers are College of the Desert courses, and kb/reference/coci_false_college_rows.json now holds the evidence for each. The fall 2025 state list files 1,344 courses at Citrus College and none of the five numbers or codes. It lists MATH-010 College Algebra and SPAN-024 Latin American Short Story at College of the Desert under newer numbers, and gives the next number after MATH 010S and CIS 312 to Desert's MATH-210S and CIS-313. Desert's 2026-27 catalog lists MATH 001P in its Liberal Arts: Math and Science A.A., and COBIx read all five on Desert's catalog course pages on December 31.",
+   "on": "2027-01-01",
+   "by": "S881",
+   "before": {
+    "frees": {
+     "n": 5,
+     "what": "control numbers"
+    },
+    "owner": "COBIx"
+   },
+   "area": "skyview"
+  },
+  {
+   "id": "hunt-skyview-ccc000546118-riverside-norco",
+   "kind": "close",
+   "reason": "Norco College's CHI 11 row on CCC000546118 is a false copy. The fall 2025 state list (kb/reference/cb_course_basic_fall2025.csv) gives CCC000546118 to Riverside City College SOC-1H alone, Norco's CHI-11 Chinese Culture and Civilization its own number CCC000534131, and Riverside's CHI-11 the number CCC000420662. Both colleges' filed catalogs name CHI 11, so the course is real and only the number is wrong. What is left is a correction of the course list, not a source to find: Norco's CHI 11 still sits in SOCI M1058 under Sociology's TOP code.",
+   "on": "2027-01-01",
+   "by": "S881",
+   "before": {
+    "frees": {
+     "n": 1,
+     "what": "control numbers"
+    },
+    "owner": "COBIx"
+   },
+   "area": "skyview"
   }
  ]
 }

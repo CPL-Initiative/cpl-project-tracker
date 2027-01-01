@@ -172,9 +172,9 @@ check("the query reads every key the block needs, and the programs active in COC
 # misfiled outline row never counts as an SLO.
 _hs = re.sub(r"\s+", " ", M.HARVEST_SQL)
 check("the harvest row counts a course by the folded key and matches an SLO on it, never on the raw code",
-      M.COURSE_KEY_SQL == "upper(regexp_replace(%s, '[\\s-]+', '', 'g'))"
+      M.COURSE_KEY_SQL == "regexp_replace(upper(regexp_replace(%s, '[\\s-]+', '', 'g')), '^([A-Z]+)\\.([A-Z]*)\\.?([A-Z]*)\\.?', '\\1\\2\\3')"
       and M.FOLD_SQL == "regexp_replace(%s, '(^|[^0-9.])0+([0-9])', '\\1\\2', 'g')"
-      and "select distinct pc.college, upper(regexp_replace(pc.course_code, '[\\s-]+', '', 'g')) raw" in _hs
+      and "select distinct pc.college, " + M.COURSE_KEY_SQL % "pc.course_code" + " raw" in _hs
       and "case when m.f is null then regexp_replace(p.raw, '(^|[^0-9.])0+([0-9])', '\\1\\2', 'g') else p.raw end code_key" in _hs
       and "having count(*) > 1" in _hs
       and "s.code_key = c.code_key" in _hs and "<> ''" in _hs
@@ -205,10 +205,14 @@ check("the harvest row leaves misfiled outline rows, and the statewide outline's
 sys.path.insert(0, os.path.join(ROOT, "kb"))
 import _commons_data_live as _CDL  # noqa: E402
 import course_key as _CK  # noqa: E402
-_key = lambda c: re.sub(r"[\s-]+", "", c).upper()   # the SQL raw key, in Python
+_key = lambda c: re.sub(r"^([A-Z]+)\.([A-Z]*)\.?([A-Z]*)\.?", r"\1\2\3", re.sub(r"[\s-]+", "", c).upper())   # the SQL raw key, in Python
 _fold = lambda c: re.sub(M.CK.FOLD_PATTERN, r"\1\2", c)   # the SQL fold, in Python
+# A period inside the subject is spelling (San Mateo's MUS.100 is MUS 100); a period in the number is not (S881).
+M.DOTTED = [_key(c) for c in ("MUS.100", "P.E. 102", "E.S.L. 006A", "NC.ADMJ 199A", "AQUA 109.1", "E.S.L. 1.5")]
 check("the SQL key and the Commons dashboard's key agree on spelling variants and on the fold",
-      all(_CDL.code_key(c) == (_key(c) or None) for c in ("ANTH C141", "ANTHC 141", "anth-c 141", " ", "CS/IS 101"))
+      all(_CDL.code_key(c) == (_key(c) or None) for c in ("ANTH C141", "ANTHC 141", "anth-c 141", " ", "CS/IS 101",
+                                                          "MUS.100", "P.E. 102", "E.S.L. 006A", "NC.ADMJ 199A", "AQUA 109.1"))
+      and M.DOTTED == ["MUS100", "PE102", "ESL006A", "NCADMJ199A", "AQUA109.1", "ESL1.5"]
       and _CDL.code_key("ANTH C141") == _CDL.code_key("ANTHC 141") and _CDL.code_key(" ") is None
       and all(_CK.fold(_key(c)) == _fold(_key(c)) for c in ("ACCT 001", "ACCT010", "ACCT 100", "MATH 1.05", "A01B02", "ESL 000"))
       and _CK.fold("ACCT001") == _CK.fold("ACCT1") == "ACCT1" and _CK.fold("ACCT010") == "ACCT10", "")

@@ -926,6 +926,12 @@ def colleges_for(host: str, row: dict, names: dict) -> list[str]:
 # college whose loaded program records name the course, under SISTER_LISTED and SISTER_CONFIDENCE (Sam, 2026-12-01,
 # "Load, don't hold": a flag and a 0-100 confidence, so one filter on the flag removes the batch). A college whose
 # records do not name the course still gets no row.
+# The San Diego district's outline prints one list of objectives for the course and the SLOs college by college, so its
+# objectives were kept for the colleges whose SLO group it prints: 206 courses City's own records name, 17 of Mesa's and
+# 9 of Miramar's held neither kind while read 43566273142 held their objectives (S881). They load for each college whose
+# records name the course, under the same flag. The SLOs stay each college's own. On all 12 pages of trial 38350787486
+# the outline's Colleges list names every college whose records name the course; on HUMA 101, LIBS 101 and MUSI 100 it
+# names City and prints no City SLO.
 SISTER_LISTED = "listed_by_sister_college"
 # The text is the district outline's own, as printed; the one doubt is that the outline names another college.
 SISTER_CONFIDENCE = 90
@@ -1102,6 +1108,17 @@ def sister_listed(host: str, row: dict, names: dict) -> list[str]:
         return []
     named = [names.setdefault(slug, college_of(slug)) for slug in row.get("named_by") or []]
     return [c for c in dict.fromkeys(named) if c and c not in printed]
+
+
+def group_sisters(host: str, row: dict, names: dict) -> list[str]:
+    """The district's colleges whose loaded records name the course, or the one the State's file lists it for where no record
+    does, and whose SLO group its outline does not print; none where no group names a college GROUPS maps, so an outline the
+    load cannot place is never guessed at."""
+    maps = GROUPS.get(host) or {}
+    printed = {maps[g["group"]] for g in row.get("groups") or [] if g.get("group") in maps}
+    named = ([names.setdefault(slug, college_of(slug)) for slug in row.get("named_by") or []]
+             or ([row["college"]] if college_from_file(row) else [])) if printed else []
+    return [c for c in dict.fromkeys(named) if c in maps.values() and c not in printed]
 
 
 def no_slo_why(r: dict) -> str:
@@ -1319,9 +1336,8 @@ def rows_from(paths: list[str], host: str = "") -> tuple[list[dict], list[dict]]
             rule = objectives_as_slos(host, college)
             if rule and not prints_slos(r):
                 add(college, r, block, d, kind="slo", copied=rule)
-        if r.get("shape") != "groups":
-            for college in sister_listed(host, r, names):
-                later.append((college, r, block, d, "objective"))
+        for college in sister_listed(host, r, names) if r.get("shape") != "groups" else group_sisters(host, r, names):
+            later.append((college, r, block, d, "objective"))
 
     for path in paths:
         d = json.load(open(path))
@@ -1384,7 +1400,8 @@ def rows_from(paths: list[str], host: str = "") -> tuple[list[dict], list[dict]]
                 continue
             if r.get("status") == 200 and r.get("objectives"):
                 if r.get("shape") == "groups":
-                    # A district report prints one set of objectives for the course: each college whose group it names.
+                    # A district report prints one set of objectives for the course: each college whose group it names,
+                    # and, flagged, each other college whose records name the course (add_objectives).
                     cols = [(GROUPS.get(host) or {}).get(g.get("group") or "") for g in r.get("groups") or []]
                     add_objectives([c for c in dict.fromkeys(cols) if c], r, d)
                 else:

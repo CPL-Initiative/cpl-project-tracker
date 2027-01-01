@@ -516,6 +516,11 @@ function audit(x, where, bad, seen) {
     ROWS.push({ course_code: "ACCT A200", course_title: "Empty Course", kind: "slo", outcomes: [], fingerprint: "e", read_run: 2 });
     const z = load("#collect/slos/college/orange_coast/slos", DATA, null, (u) => (/college=eq\.Orange%20Coast%20College/.test(u) ? ROWS : []));
     await z.M.boot(); await settle();
+    const K = z.w.CPL_COMMONS_DATA;
+    /* the same six codes stand in tests/commons_data_status_build_test.py (15b), whose builder writes the subject words */
+    check("drill key ⭐: the page keys a course as the builder of its subject words does, so E.S.L. 006A opens under ESL and never under E",
+      JSON.stringify(["E.S.L. 006A", "MUS.100", "NC.ADMJ 199A", "AQUA 109.1", "CS/IS 101", " "].map((c) => [K.courseKey(c), K.subjectOf(K.courseKey(c))]))
+      === JSON.stringify([["ESL006A", "ESL"], ["MUS100", "MUS"], ["NCADMJ199A", "NCADMJ"], ["AQUA109.1", "AQUA"], ["CS/IS101", "CS/IS"], ["", "(no subject)"]]));
     const P = z.d.querySelector("#cdd-panel");
     const sb = P && P.querySelector('table.cdd-subj button[data-subj="ACCTA"]');
     check("drill 0: the success address opens Orange Coast's SLO pane with ACCTA as a subject word, no read yet",

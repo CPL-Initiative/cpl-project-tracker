@@ -2,7 +2,12 @@
  "_what": "The pinned list of COCI control numbers whose Citrus College rows are false copies of a College of the Desert course (COBIx, 2026-12-02, COB-89 item 6; pinned at COBIx's review of #4108). excel_to_dashboard.drop_false_college_rows and prototype/ccr_universe.js drop the Citrus rows ONLY for a number listed here whose colleges are still exactly Citrus College and College of the Desert. A Citrus + Desert number not listed keeps both rows and lands in kb/coci_false_college_rows_dropped.json unlisted_pairs, which _collect_hunts.py turns into a hunt row. Removing a number restores its row at the next regen.",
  "evidence_key": {
   "mis_cb_fall2025_desert_only": "kb/reference/cb_course_basic_fall2025.csv (MIS course basic, CB00) lists the number at DESERT, COLLEGE OF THE alone",
-  "live_coci_2026-12-02_desert_only": "COBIx's live COCI Control Number filter, 2026-12-02 PT: recordsFiltered=1, school DESERT"
+  "live_coci_2026-12-02_desert_only": "COBIx's live COCI Control Number filter, 2026-12-02 PT: recordsFiltered=1, school DESERT",
+  "mis_cb_fall2025_not_at_citrus": "kb/reference/cb_course_basic_fall2025.csv lists neither the number nor the code at CITRUS COLLEGE (1,344 courses), read 2026-12-31",
+  "mis_cb_fall2025_desert_newer_number": "The same file lists the same code and title at DESERT, COLLEGE OF THE under a newer number: MATH-010 College Algebra is CCC000641857 and SPAN-024 Latin American Short Story is CCC000642378",
+  "mis_cb_fall2025_desert_next_number": "The same file gives the state's next number to College of the Desert's next course of the series: CCC000649882 is MATH-210S Calculus I Support, and CCC000652562 is CIS-313 Junior Penetration Tester",
+  "desert_catalog_program_44733": "College of the Desert's 2026-27 catalog lists the course in Liberal Arts: Math and Science A.A. (kb/program_requirements_college/college_of_the_desert/records/44733.json)",
+  "desert_catalog_2026-12-31": "COBIx read the course on College of the Desert's current catalog, 2026-12-31 (catalog.collegeofthedesert.edu/courses/math/, /span/ and /cis/; https://gist.github.com/cobi-cto/2683e451e6aa1cdae11850e2c22537e5)"
  },
  "count": 110,
  "rows": [
@@ -102,7 +107,9 @@
     "MATH 10"
    ],
    "evidence": [
-    "pending: not in MIS CB fall 2025, not in the live COCI sample"
+    "mis_cb_fall2025_not_at_citrus",
+    "mis_cb_fall2025_desert_newer_number",
+    "desert_catalog_2026-12-31"
    ]
   },
   {
@@ -986,7 +993,9 @@
     "SPAN 24"
    ],
    "evidence": [
-    "pending: not in MIS CB fall 2025, not in the live COCI sample"
+    "mis_cb_fall2025_not_at_citrus",
+    "mis_cb_fall2025_desert_newer_number",
+    "desert_catalog_2026-12-31"
    ]
   },
   {
@@ -1646,7 +1655,9 @@
     "MATH 001P"
    ],
    "evidence": [
-    "pending: not in MIS CB fall 2025, not in the live COCI sample"
+    "mis_cb_fall2025_not_at_citrus",
+    "desert_catalog_program_44733",
+    "desert_catalog_2026-12-31"
    ]
   },
   {
@@ -1694,7 +1705,9 @@
     "MATH 010S"
    ],
    "evidence": [
-    "pending: not in MIS CB fall 2025, not in the live COCI sample"
+    "mis_cb_fall2025_not_at_citrus",
+    "mis_cb_fall2025_desert_next_number",
+    "desert_catalog_2026-12-31"
    ]
   },
   {
@@ -1742,7 +1755,9 @@
     "CIS 312"
    ],
    "evidence": [
-    "pending: not in MIS CB fall 2025, not in the live COCI sample"
+    "mis_cb_fall2025_not_at_citrus",
+    "mis_cb_fall2025_desert_next_number",
+    "desert_catalog_2026-12-31"
    ]
   },
   {

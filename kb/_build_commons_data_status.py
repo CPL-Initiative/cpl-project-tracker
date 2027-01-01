@@ -541,9 +541,15 @@ def correction_rule_colleges(root: str) -> set:
     return set((d.get("colleges") or {}).keys())
 
 
+_ck = importlib.util.spec_from_file_location("course_key", os.path.join(os.path.dirname(os.path.abspath(__file__)), "course_key.py"))
+_CK = importlib.util.module_from_spec(_ck)
+_ck.loader.exec_module(_CK)
+
+
 def course_key(code) -> str:
-    """The one course key (d-course-key-normalized-s648): uppercased, spaces and hyphens removed."""
-    return re.sub(r"[\s-]+", "", str(code or "")).upper()
+    """The one course key (d-course-key-normalized-s648), from kb/course_key.py. The page opens a subject to its courses
+    under the same key (courseKey in commons_data.js), so a subject the two spelled apart would open to nothing."""
+    return _CK.raw_key(code) or ""
 
 
 def subject_of(key: str) -> str:

@@ -1061,7 +1061,24 @@ def _read_key(row: dict) -> tuple:
     return (row.get("code"), str(row.get("course_id") or ""), row.get("row_college") or "")
 
 
-def filed_with_outcomes(host_dir: str, objectives_count: bool = False, void=()) -> dict:
+# A district host that gives each college its own page for a course (/coastline/courses/..., /orange-coast/courses/...).
+# A common course number is the same code at every college, so one college's page never stands in for another's: Orange
+# Coast's read 51263988881 holds 29 common numbers, and Coastline's 14 counted as read by it and were never asked for at
+# Coastline's own address, six of them on an Active program with neither SLOs nor objectives (S881).
+COLLEGE_PAGE_HOSTS = {"catalog.cccd.edu"}
+
+
+def page_slugs(url: str, slugs) -> set:
+    """The colleges a filed slice must have been read for to count for `slugs`: these on a COLLEGE_PAGE_HOSTS host,
+    whose folder holds several colleges' own pages; empty (any slice counts) on every other host."""
+    return set(slugs) if urllib.parse.urlparse(url or "").netloc.lower() in COLLEGE_PAGE_HOSTS else set()
+
+
+def _others_slice(d: dict, only) -> bool:
+    return bool(only) and not (set(only) & set(str(d.get("slugs") or "").split(",")))
+
+
+def filed_with_outcomes(host_dir: str, objectives_count: bool = False, void=(), only=()) -> dict:
     """_read_key -> the run that read it, for every course a complete filed slice under host_dir (never a trial, never a
     run queue.json's never_load names) printed SLOs for; on an objectives-only host, objectives. A slice not filed
     complete counts for nothing, so a read that stopped is asked again whole. Each row counts as the load settles it: a
@@ -1072,12 +1089,14 @@ def filed_with_outcomes(host_dir: str, objectives_count: bool = False, void=()) 
     its row is held as a list's is (Irvine Valley's report 198: 866 of 877 courses are held, 18 were counted). A group
     with a title is one college's (the San Diego district prints City, Mesa and Miramar apart), so it is held under
     _read_key + (title,), and new_only() asks for the titles of the colleges the read is for (S880: the queue counted 0
-    held at all three and offered no reread, and a new-only read would have asked for every outline)."""
+    held at all three and offered no reread, and a new-only read would have asked for every outline).
+
+    `only` (page_slugs) leaves out a slice read for other colleges alone."""
     out: dict[tuple, str] = {}
-    moves, only = filed_code_moves(host_dir), filed_code_move_only(host_dir)
+    moves, move_only = filed_code_moves(host_dir), filed_code_move_only(host_dir)
     for path in sorted(glob.glob(os.path.join(host_dir, "read_*_p*of*.json"))):
         d = json.load(open(path))
-        if not d.get("complete") or str(d.get("run")) in void:
+        if not d.get("complete") or str(d.get("run")) in void or _others_slice(d, only):
             continue
         slos_read = "slo" in (d.get("collects") or ["slo"])
         for row in d.get("rows") or []:
@@ -1088,7 +1107,7 @@ def filed_with_outcomes(host_dir: str, objectives_count: bool = False, void=()) 
                 held.append(())
             for title in held:
                 out.setdefault(_read_key(row) + title, str(d.get("run")))
-                if row.get("code") in moves and only.get(row["code"], str(row.get("course_id"))) == str(row.get("course_id")):
+                if row.get("code") in moves and move_only.get(row["code"], str(row.get("course_id"))) == str(row.get("course_id")):
                     # Held under both spellings: an index filed before the move still asks by the filed one.
                     out.setdefault(_read_key(dict(row, code=moves[row["code"]])) + title, str(d.get("run")))
     return out
@@ -1139,7 +1158,7 @@ def held_outcomes(out_root: str, folder: str, url: str, slugs: list[str], void=(
     alone would have asked the portal for all of them again (S880)."""
     netloc = urllib.parse.urlparse(url or "").netloc.lower()
     objectives_count = netloc in OBJECTIVES_ONLY_HOSTS
-    have = filed_with_outcomes(os.path.join(out_root, folder), objectives_count, void)
+    have = filed_with_outcomes(os.path.join(out_root, folder), objectives_count, void, page_slugs(url, slugs))
     for slug in slugs:
         drop = os.path.join(out_root, "grok_" + slug)
         first = next(iter(sorted(glob.glob(os.path.join(drop, "read_*_p*of*.json")))), None)
@@ -1152,7 +1171,7 @@ def held_outcomes(out_root: str, folder: str, url: str, slugs: list[str], void=(
 SETTLED_DAYS = 30   # an opened page that printed nothing is not asked again by the same parser for this long
 
 
-def opened_with_nothing(host_dir: str, fingerprint: str, now: datetime | None = None, void=()) -> dict:
+def opened_with_nothing(host_dir: str, fingerprint: str, now: datetime | None = None, void=(), only=()) -> dict:
     """_read_key -> (run, date) for every course whose NEWEST complete filed read under host_dir answered HTTP 200 or
     404, was parsed by today's parser (the slice's parser_fingerprint is `fingerprint`) and is no older than
     SETTLED_DAYS. new_only() leaves such a course out of a reread when no filed read holds SLOs for it: the page was
@@ -1162,12 +1181,13 @@ def opened_with_nothing(host_dir: str, fingerprint: str, now: datetime | None = 
     Nothing leaves for good: a parser change makes another fingerprint, a failed or timed-out page is another status,
     and after SETTLED_DAYS the course is asked again (Sam, 2026-12-02: no college leaves the hunt). Only a read that
     collected SLOs counts (`collects`, read as the loader reads it: a read that names none collected them), so an
-    objectives-only read neither settles a page nor hides the SLO read before it (COBIx on #5947)."""
+    objectives-only read neither settles a page nor hides the SLO read before it (COBIx on #5947). `only` (page_slugs)
+    leaves out a slice read for other colleges alone."""
     now = now or datetime.now(timezone.utc)
     newest: dict[tuple, tuple] = {}
     for path in sorted(glob.glob(os.path.join(host_dir, "read_*_p*of*.json"))):
         d = json.load(open(path))
-        if not d.get("complete") or str(d.get("run")) in void:
+        if not d.get("complete") or str(d.get("run")) in void or _others_slice(d, only):
             continue
         if "slo" not in (d.get("collects") or ["slo"]):
             continue                                    # a read that collected no SLOs says nothing about a page's SLOs
@@ -1219,6 +1239,12 @@ def both_loaded(slugs: list[str]) -> set:
     return out
 
 
+def asked_for(course: dict) -> list[str]:
+    """The colleges a read asks for a course on behalf of: those whose records name it, or the one whose Active programs
+    list it in the State's file alone (state_listed)."""
+    return course.get("named_by") or ([course["college_slug"]] if course.get("college_from_file") and course.get("college_slug") else [])
+
+
 def new_only(courses: list[dict], have: dict, opened: dict | None = None, loaded=()) -> tuple[list[dict], dict]:
     """(the wanted courses no filed read holds SLOs for, the count line the read's head carries). The reread of a loaded
     college asks only for these (hunt-courses-reread-repeats-loaded-read; #4365: City College of San Francisco's
@@ -1228,15 +1254,15 @@ def new_only(courses: list[dict], have: dict, opened: dict | None = None, loaded
     On a district's outlines a course is held once the group of every asked college that names it printed SLOs
     (college_groups, by the outline's own host), so an outline that prints Mesa's alone is still asked for City.
     A course in `loaded` (both_loaded) for every college that names it is left out too, and counted apart."""
-    slugs = sorted({s for c in courses for s in c.get("named_by") or []})
+    slugs = sorted({s for c in courses for s in asked_for(c)})
     groups = {h: college_groups(h, slugs) for h in {host_slug(c.get("report") or "") for c in courses}}
 
     def is_held(c: dict) -> bool:
-        titles = [t for s, t in groups[host_slug(c.get("report") or "")].items() if s in (c.get("named_by") or [])]
+        titles = [t for s, t in groups[host_slug(c.get("report") or "")].items() if s in asked_for(c)]
         return _read_key(c) in have or bool(titles) and all(_read_key(c) + (t,) in have for t in titles)
     def is_loaded(c: dict) -> bool:
         key = _course_key.fold(_course_key.raw_key(c.get("code")) or "")
-        return bool(loaded and c.get("named_by")) and all((s, key) in loaded for s in c["named_by"])
+        return bool(loaded and asked_for(c)) and all((s, key) in loaded for s in asked_for(c))
     lacking = [c for c in courses if not is_held(c)]
     not_held = [c for c in lacking if not is_loaded(c)]
     left = [c for c in not_held if _read_key(c) not in (opened or {})]
@@ -1291,8 +1317,22 @@ def wanted_courses(index: dict, slugs: list[str]) -> list[dict]:
                         "report": reports[0], "named_by": sorted(by_code[code]),
                         **{k: entries[0][k] for k in ("list_term", "file_code") if entries[0].get(k)},
                         **({"alt_reports": entries[0]["alt_reports"]} if entries[0].get("alt_reports") else {})})
-    # The Active-program courses no loaded record names, where the college's index lists them (Santa Rosa, S880).
-    return out + [dict(c) for c in index.get("listed") or []]
+    # The Active-program courses no loaded record names, where the college's index lists them (Santa Rosa, S880), or where
+    # the index holds an outline of theirs: on 2027-01-01, 133 courses with neither SLOs nor objectives at 19 colleges stood
+    # in a filed index, and no read had asked for them (S881).
+    return out + [dict(c) for c in index.get("listed") or state_listed(index, slugs)[0]]
+
+
+def state_listed(index: dict, slugs: list[str]) -> tuple[list[dict], list[dict]]:
+    """(the Active-program courses only the State's file names and this index holds an outline for, the ones left with their
+    reason; kb/state_courses.py listed_in). A code two courses share in the index is left to folded_unread's rule. Empty on
+    a shared-code host, where an index row stands for one college, and for an index with a list of courses of its own."""
+    if SHARED_CODE_HOSTS.get(urllib.parse.urlparse(index.get("url") or "").netloc.lower()) or index.get("courses") is not None \
+            or index.get("listed") is not None:
+        return [], []
+    held = {code: entries for code, entries in (index.get("index") or {}).items() if not variant_mix(entries or [])}
+    return srweb.state.listed_in(held, slugs, index_mod.record_codes(slugs, index_mod.index_decimals(index), index_mod.index_subjects(index)),
+                                 public_reports.why_held)
 
 
 def folded_unread(index: dict, slugs: list[str]) -> list[dict]:
@@ -1639,6 +1679,9 @@ OUTCOMES_ONLY_KEYS = (
     # A shared-code host's row: the college whose proposal type the index row carries, and the college its page
     # prints (the one the load files it for; S703).
     "row_college", "college_printed")
+# And the State's own for a course its file alone names (state_listed): the college it loads for, and its control number.
+# keep_college() puts them back on the filed row, apart from file_row, whose source every parser fingerprint holds (S881).
+STATE_KEYS = ("college", "college_slug", "college_from_file", "control_number")
 # The page files a trial keeps elsewhere, for a person to read the parser against: never from such a host.
 PAGE_FILE_ENDS = (".txt", ".html.gz", ".html")
 
@@ -3968,6 +4011,14 @@ def read_courses(reader, todo: list[dict], rows: list[dict], after=None) -> list
     return rows
 
 
+def keep_college(row: dict, course: dict) -> dict:
+    """The filed row, under the college of a course only the State's file names (STATE_KEYS): an outcomes-only host's row
+    leaves file_row without it, and the load would have no college to file the row for."""
+    if course.get("college_from_file"):
+        row.update({k: course[k] for k in STATE_KEYS if k in course})
+    return row
+
+
 def retry_alternates(reader, course: dict, rows: list[dict]) -> bool:
     """The row just filed, read again when it answered 404 and its route names another spelling of the address
     (alt_reports: a zero-padded number with its zeros dropped; COBIx on #4111). The row keeps the address that
@@ -4207,11 +4258,11 @@ def main(argv=None) -> int:
                              "guest read of the tenant (course-outcomes-read.yml, road guest)." % (
                                  a.catalog, os.path.relpath(guest, os.path.dirname(HERE)),
                                  os.path.relpath(os.path.join(OUT_DIR, host), os.path.dirname(HERE)), len(courses)))
-        courses, skipped = new_only(courses, held_outcomes(OUT_DIR, host, index["url"],
-                                                           [s for s in a.slugs.split(",") if s], void),
+        slugs = [s for s in a.slugs.split(",") if s]
+        courses, skipped = new_only(courses, held_outcomes(OUT_DIR, host, index["url"], slugs, void),
                                     opened_with_nothing(os.path.join(OUT_DIR, host), parser_fingerprint(index["url"]),
-                                                        void=void),
-                                    both_loaded([s for s in a.slugs.split(",") if s]))
+                                                        void=void, only=page_slugs(index["url"], slugs)),
+                                    both_loaded(slugs))
         # Every skip counted and printed with its reason.
         print("--new-only: %d of %d wanted courses are not asked again (%s); %d asked" % (
             skipped["already_read"], skipped["wanted_all"], skipped["why"], skipped["asked"]), flush=True)
@@ -4261,7 +4312,9 @@ def main(argv=None) -> int:
                          + (not_public_unread(index, [s for s in a.slugs.split(",") if s])
                             if public_reports.lists_reports(index) else [])
                          # And the State's courses that share one pointless code with a course asked for (S880).
-                         + (index.get("listed_left") or []) + list(index.get("left_out") or []))}
+                         + (index.get("listed_left") or []) + list(index.get("left_out") or [])
+                         # And a code the State lists under another title than the index's outline carries (S881).
+                         + state_listed(index, [s for s in a.slugs.split(",") if s])[1])}
     waits = [x for x in head["not_read"] if x["why"] in public_reports.WHYS]
     if waits:
         print("not asked for, with no report the host marks public: %d courses (%s)" % (
@@ -4314,6 +4367,7 @@ def main(argv=None) -> int:
                 rows[-1], text = elcamino.second_look(rows[-1], row.get("_text") or "", reader.last)
                 row = dict(row, _text=text)
             page_text = settle_row(rows, row)
+            keep_college(rows[-1], course)
             if outline_reader(course["report"]) or srweb.on_host(course["report"]):
                 r = rows[-1]
                 print("     %-10s %s: %d slo %d obj%s%s" % (course["code"], r.get("shape"), len(r.get("outcomes") or []),

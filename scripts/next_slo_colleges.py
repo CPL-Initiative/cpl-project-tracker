@@ -581,7 +581,8 @@ def reread_asks(root=KB):
             # The read's own rule, with the read's own second list: the courses its newest read opened and found
             # nothing for (opened_with_nothing), which a new-only reread leaves out.
             aside = rd.opened_with_nothing(os.path.join(root, "course_outcomes", folder),
-                                           rd.parser_fingerprint(index.get("url") or ""), void=void)
+                                           rd.parser_fingerprint(index.get("url") or ""), void=void,
+                                           only=rd.page_slugs(index.get("url") or "", [slug]))
             loaded = rd.both_loaded([slug])       # SLOs and objectives both loaded, from whatever page (S881)
             left, n = rd.new_only(courses, have, aside, loaded)
             seen = opened_since(root, folder, slug, index.get("at"), void) if index_rel else {}
@@ -594,7 +595,7 @@ def reread_asks(root=KB):
                                         "aside_runs": n["opened_runs"]}
             if index is not filed_index:
                 # The courses the public rule leaves out, less those that hold SLOs already.
-                why = {x["code"]: x["why"] for x in rd.not_public_unread(index, [slug])}
+                why = {x["code"]: x["why"] for x in rd.not_public_unread(index, [slug]) + rd.state_listed(index, [slug])[1]}
                 listed = rd.wanted_courses(filed_index, [slug])
                 for name, words in (("closed", PUBLIC.WHYS[0]), ("unmarked", PUBLIC.WHYS[1])):
                     short = len(rd.new_only([c for c in listed if why.get(c["code"]) == words], have, aside, loaded)[0])

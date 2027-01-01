@@ -577,6 +577,9 @@ for c in oc:
     if any(not p["outcomes"] or not all(isinstance(x, str) and x for x in p["outcomes"]) for p in o["programs"]):
         bad15.append(c["name"] + ": a program with no PLO text")
 check("(15) ⭐ every outcome sidecar's subjects sum to its course counts, and every listed program carries PLO text", oc and not bad15, bad15[:5])
+check("(15b) a subject printed with periods is one subject under its own letters, as the page groups its courses (S881)",
+      [(B.course_key(c), B.subject_of(B.course_key(c))) for c in ("E.S.L. 006A", "MUS.100", "NC.ADMJ 199A", "AQUA 109.1", "CS/IS 101", " ")]
+      == [("ESL006A", "ESL"), ("MUS100", "MUS"), ("NCADMJ199A", "NCADMJ"), ("AQUA109.1", "AQUA"), ("CS/IS101", "CS/IS"), ("", "(no subject)")])
 with tempfile.TemporaryDirectory() as tmp:
     od = os.path.join(tmp, B.OUTCOMES, "dist")
     os.makedirs(od)

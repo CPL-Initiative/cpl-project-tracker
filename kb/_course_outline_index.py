@@ -178,6 +178,12 @@ def norm_code(text: str, decimals: bool = True, subjects=()) -> str | None:
     return m[0] if m else None
 
 
+def undotted(text: str) -> str:
+    """The text with the dots of a subject printed before its number gone: 'P.E. 102' reads 'PE 102', as a link does
+    (LINK_SUBJECT_DOTS). San Mateo's records print 46 courses so, and norm_code read none of them (S881)."""
+    return LINK_SUBJECT_DOTS.sub(lambda m: m.group(1).replace(".", ""), text or "", count=1)
+
+
 def _record_raw_codes(slug: str):
     """Each course code a college's loaded program records print, as printed."""
     for path in glob.glob(os.path.join(HERE, "program_requirements_college", slug, "records", "*.json")):
@@ -218,7 +224,7 @@ def record_codes(slugs: list[str], decimals: bool = True, subjects=()) -> dict[s
         for path in glob.glob(os.path.join(HERE, "program_requirements_college", slug, "records", "*.json")):
             text = json.dumps((json.load(open(path)) or {}).get("record") or {})
             for raw in re.findall(r'"(?:code|course_code|course)"\s*:\s*"([^"]+)"', text):
-                c = norm_code(raw, decimals, subjects)
+                c = norm_code(undotted(raw), decimals, subjects)
                 if c:
                     codes.add(c)
         out[slug] = sorted(codes)
@@ -242,9 +248,9 @@ def record_code_suffixes(slugs: list[str], decimals: bool = True, subjects=()) -
         for path in glob.glob(os.path.join(HERE, "program_requirements_college", slug, "records", "*.json")):
             text = json.dumps((json.load(open(path)) or {}).get("record") or {})
             for raw in re.findall(r'"(?:code|course_code|course)"\s*:\s*"([^"]+)"', text):
-                c = norm_code(raw, decimals, subjects)
+                c = norm_code(undotted(raw), decimals, subjects)
                 if c:
-                    out.setdefault(c, set()).add(code_suffix(raw, decimals, subjects))
+                    out.setdefault(c, set()).add(code_suffix(undotted(raw), decimals, subjects))
     return out
 
 
@@ -945,7 +951,7 @@ PADDED_CODE = re.compile(r"^(\S+) (\d{1,3})([A-Z]{0,3})$")
 def link_code(text: str) -> str | None:
     """The course a link's text names: norm_code once a no-break space is a space and a subject's dots are gone."""
     t = re.sub(r"[\u00a0\u202f\u2007]", " ", text or "")
-    return norm_code(LINK_SUBJECT_DOTS.sub(lambda m: m.group(1).replace(".", ""), t, count=1))
+    return norm_code(undotted(t))
 
 
 # "DANS 128 A Salsa and Latin Social Dance I": a subject, a number, then one capital letter standing alone.
