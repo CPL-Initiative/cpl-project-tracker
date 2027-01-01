@@ -2220,6 +2220,52 @@ def _():
     assert {r["kind"] for r in rec["inserted"]} == {"slo", "objective"}
 
 
+@check("the Los Angeles lists, their undo and their receipt agree with the rule and the code plan, and the load files the same rows from the committed read")
+def _():
+    load, lit = module("load_los_angeles_lists", "kb", "_course_outcomes_load.py"), lambda s: "'%s'" % s.replace("'", "''")
+    stem = os.path.join(ROOT, "kb", "migrations", "2027-01-01_s881_los_angeles_outline_lists")
+    rec, up, undo = json.load(open(stem + "_receipt.json", encoding="utf-8")), open(stem + ".sql", encoding="utf-8").read(), open(
+        stem + "_rollback.sql", encoding="utf-8").read()
+    assert rec["rows"] == {"updated": len(rec["shorter"] + rec["given"]), "deleted": len(rec["deleted"]), "inserted": len(rec["copied"])} == {
+        "updated": 17, "deleted": 2, "inserted": 2}, rec["rows"]
+    for text in (up, undo):
+        assert text.startswith("-- declared-rows: public.course_outcomes 21\n") and "All 21 rows or nothing" in text, text[:200]
+    filed = {}
+    for r in load.rows_from(load.read_files("laccd"), "laccd")[0]:
+        filed.setdefault((r["college"], r["course_code"], r["kind"]), []).append(r)
+    for e in rec["shorter"]:
+        said = reader._headings.form_lines(e["before"], e["source_url"], e["kind"])
+        stay = [x for i, x in enumerate(e["before"]) if i not in said]
+        assert (sorted(said), sorted(set(said.values()))) == (e["places"], e["why"]) and (
+            reader.fingerprint(e["before"]), reader.fingerprint(stay)) == (e["from"], e["to"]), (e["id"], said)
+        assert "(%d, %s, array[%s]::int[], %s, '%s', '%s')" % (e["id"], ", ".join(map(lit, (e["college"], e["course_code"], e["kind"]))), ", ".join(
+            map(str, e["places"])), lit(e["lead"]), e["from"], e["to"]) in up and "(%d, %s, '%s')" % (
+            e["id"], lit(e["course_code"]), e["to"]) in undo and '{"id": %d, ' % e["id"] in undo, e["id"]
+        assert [(r["outcomes"], r["lead"]) for r in filed[(e["college"], e["course_code"], e["kind"])]] == [(stay, e["lead"])], (
+            e["id"], "the load files another list")
+    # Valley's BRDCSTG 003 takes its newer outline. West's outline of the survey's second half stands under its own code, and
+    # ART 101, the first half, takes what the outline of ARTH C1100 says.
+    for e in rec["given"]:
+        mine = filed.get((e["college"], e["becomes"].get("course_code", e["course_code"]), e["kind"])) or []
+        assert len(mine) == 1, (e["id"], "the load files %d lists" % len(mine))
+        r = mine[0]
+        assert {k: r[k] for k in e["becomes"] if k != "read_run"} == {k: v for k, v in e["becomes"].items() if k != "read_run"}, (e["id"], r)
+        assert r["fingerprint"] == e["becomes"].get("fingerprint", r["fingerprint"]) and "(%d, %s, '%s')" % (
+            e["id"], lit(r["course_code"]), r["fingerprint"]) in undo and '{"id": %d, ' % e["id"] in undo, e["id"]
+    west = "West Los Angeles College"
+    assert not {(west, "ART 101", "slo"), (west, "ART 101", "objective"), (west, "ADM JUS 014", "slo")} & set(filed)
+    for e in rec["copied"]:
+        r = filed[(west, "ARTH C1100", e["kind"])]
+        assert [(x["outcomes"], x["fingerprint"]) for x in r] == [(e["outcomes"], e["fingerprint"])] and "outline_of:ARTH C1100" in e["flags"], e["kind"]
+    # What leaves: a list that is a lead-in alone, and the statewide list of the course that has the college's own now.
+    empty, state = rec["deleted"]
+    assert len(reader._headings.form_lines(empty["outcomes"], empty["source_url"], "slo")) == len(empty["outcomes"]) == 1, empty["outcomes"]
+    assert (state["course_code"], state["flags"]) == ("ARTH C1200", ["statewide_template"]), state["flags"]
+    for e in rec["deleted"]:
+        assert "(%d, %s, '%s')" % (e["id"], ", ".join(map(lit, (e["college"], e["course_code"], e["kind"]))), e["fingerprint"]) in up, e["id"]
+        assert '{"id": %d, ' % e["id"] in undo, e["id"]
+
+
 @check("a lead-in the page broke over two lines leaves whole and becomes the lead, and each half by itself stays")
 def _():
     weld, cut = "Weld a joint.", "Cut a plate."
