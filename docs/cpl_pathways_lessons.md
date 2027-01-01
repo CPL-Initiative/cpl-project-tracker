@@ -1247,7 +1247,7 @@ From *Next*, 6: the first scheduled run passed December 31, 11:56 AM PT, hours a
 
 ## Moved from the CPL Pathways lane (S881, seventeenth checkpoint, January 1, 2027)
 
-As it stood on January 1, 2027, before 10:14 AM PT. Its links are written from the lane's folder, `docs/reference/lanes/`.
+As it stood on January 1, 2027, before 10:32 AM PT. Its links are written from the lane's folder, `docs/reference/lanes/`.
 
 From *Next*, 1: **The good features are live on the Catalog and on the Adult Ed page** (#6006, #6037): the [library lane](library.md)'s and the [NC / Learning Partners lane](nc-learning-partners.md)'s.
 

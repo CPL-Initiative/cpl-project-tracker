@@ -1313,6 +1313,6 @@ As it stood on January 1, 2027, before 8:16 AM PT.
 
 ## Moved from the lane (S881, seventeenth checkpoint)
 
-As it stood on January 1, 2027, before 10:14 AM PT. Its links are written from the lane's folder, `docs/reference/lanes/`.
+As it stood on January 1, 2027, before 10:32 AM PT. Its links are written from the lane's folder, `docs/reference/lanes/`.
 
 **LIVE (3:23 PM PT, Dec 31, #6044): Sam's ten local subject codes and four subject decisions** (*"Yes, all four"*, `r-four-approvals-subjects-issuer-public-key-sam-2026-12-31`), 54 rows, code by code in [the lessons](../../common_subject_code_tab_lessons.md), *S881*. **NEXT:** the 44 listings of batches 4 to 6 (881 credit courses; *"yes, file the subject changes"*, #6161), then the 20 codes of batches 2 and 3 (37 rows, 849 courses; *"Renewed, all three"*, #6155) go live, each by its own apply; and 551 courses, where the Subjects call and our own read agree against the M-ID's discipline, move at the next renumbering (*"Move all 551"*, `r-move-551-courses-at-next-renumbering-sam-2027-01-01`; 187 more differ; `claude/move-551-plan-s881`). 179, 191 and 251 courses of the three sets stand on a common course under another discipline, for the course list.

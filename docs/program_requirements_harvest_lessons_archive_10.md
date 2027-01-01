@@ -494,7 +494,7 @@ The lane's paragraphs as they stood on January 1, 2027, before 3:30 AM PT.
 
 ## Moved from the lane (S881, seventeenth checkpoint)
 
-The lane's paragraphs as they stood on January 1, 2027, before 10:14 AM PT.
+The lane's paragraphs as they stood on January 1, 2027, before 10:32 AM PT.
 
 - **OUTCOME LISTS, CLEANED** (3,393 lists at 40 colleges; #5901, #5907): printed headings, a page's own words and the outline form's own words no longer stand as outcomes, by one rule for every reader and the load (`heading_only()`, `PAGE_BUTTON`). **NEXT:** 2,644 objectives at ten colleges that say *Final examination* and nothing else (`hunt-courses-final-exam-lines-stand-as-objectives-s881`, January 6); El Camino. The unique lists: [`commons`](commons.md).
 

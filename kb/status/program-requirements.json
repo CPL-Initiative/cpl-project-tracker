@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "project": "program-requirements",
-  "written_at": "2027-01-01T18:14:36Z",
+  "written_at": "2027-01-01T18:33:11Z",
   "session": 881,
   "moniker": "Sky 881",
   "run": "a session",
@@ -9,7 +9,7 @@
   "handoff": "docs/session_882_handoff.md",
   "next_step": {
     "title": "Course objectives and learning outcomes, college by college",
-    "text": "As of 3:01 AM Pacific on January 1, 14,683 of the 88,650 courses on active programs had no learning outcomes on file and 22,630 had no objectives. Since then courses at Cañada, Grossmont, Palomar, Foothill, Laney, Santa Ana, El Camino, Crafton Hills and Santiago Canyon gained lists from outlines and reports that had not been read for them before. Next, 286 courses that lacked a list take their college's outline of the same title under another code, and 248 courses at five colleges take outlines that older lists had passed over. Then come the outlines of San Bernardino Valley College and Compton College, both on public lists. Courses whose college shows no outline in public wait on that college."
+    "text": "As of 3:01 AM Pacific on January 1, 14,683 of the 88,650 courses on active programs had no learning outcomes on file and 22,630 had no objectives. Since then courses at Cañada, Grossmont, Palomar, Foothill, Laney, Santa Ana, El Camino, Crafton Hills and Santiago Canyon gained lists from outlines and reports that had not been read for them before. Next, 248 courses at five colleges take outlines that older lists had passed over, and the 530 outlines read at Compton College are filed. Then come the outlines of San Bernardino Valley College, and courses that can take their college's outline of the same title under another code. Courses whose college shows no outline in public wait on that college."
   },
   "round": {
     "_what": "The Programs job's current round of the rulings (commons_front.js programsRound): the Priority List takes the job off his list while every item has a job_ruling entry JOB:programs|<key>|<item> in kb/reference/rulings_waiting.json. Hand-kept; scripts/queue_status.py carries it over when it rewrites this file.",
