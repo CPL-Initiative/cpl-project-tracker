@@ -40,6 +40,9 @@ const MEM = fs.readFileSync("cpl_pathways_membership_data.js", "utf8");
 const SRC = fs.readFileSync("cpl_pathways.js", "utf8");
 const ADOPT = fs.readFileSync("adopt_panel.js", "utf8");
 
+// jsdom sends a list's toggle a moment after it opens. A page closed before that answers it with no address to read, and
+// the run stops, so a page closes only once the toggles it has started have gone by.
+const shut = (w) => new Promise((done) => setTimeout(() => { w.close(); done(); }, 20));
 function page(hash) {
   const dom = new JSDOM('<!doctype html><html><head></head><body><div id="cpl-pathways-root"></div></body></html>',
     { url: "https://example.org/index.html" + (hash || ""), runScripts: "outside-only" });
@@ -96,7 +99,7 @@ function visit(p, hash) {
     ["credential/OSHA%2030/class/Chino%20Valley%20Adult%20School", CREDENTIAL], ["college/Cerritos%20College/credential/OSHA%2030/class/Chino%20Valley%20Adult%20School", CREDENTIAL], ["credentials/no-credit", LIST]].forEach(([v, opens]) => {
     const l = page("#cpl-pathways/" + v), on = [LIST, CREDENTIAL, SEARCH, COLLEGE].filter((x) => l.root.querySelector(x) && !(x === SEARCH && opens === CREDENTIAL));
     check("(3) ⭐ /" + v + " opens " + (opens === LIST ? "its list" : opens === SEARCH ? "the search" : opens === CREDENTIAL ? "the credential" : "the college’s page") + ", it alone, and reports itself", ask(l) === "cpl-pathways/" + v && on.join() === opens && l.w.location.hash === "#cpl-pathways/" + v, [ask(l), on, l.w.location.hash]);
-    setTimeout(() => l.w.close(), 0);   // a credential draws again once its files have answered
+    shut(l.w);   // a credential draws again once its files have answered
   });
   const open = page("#cpl-pathways/programs/conf");
   check("(3) a reviewer's filter in the address opens every program for anyone else", ask(open) === "cpl-pathways/programs", ask(open));
@@ -136,7 +139,7 @@ function visit(p, hash) {
     await land();
     const pp = DRIVE.pageParts(st.root);
     check("(1) /record/<control>/" + word + " opens that stop, and the page reports it", pp.heading === heading && ask(st) === iron + "/" + word + "/public", [pp.heading, ask(st)]);
-    st.w.close();
+    await shut(st.w);
   }
   // (1) + (2) a course of the program, Get credit for it and for the program, and the list to take along
   for (const [words, opens] of [["/course/IWAP%2040.63", ".cplpyc-side"], ["/course/IWAP%2040.63/credit", ".cplpyc-bar"], ["/credit", ".cplpyc-bar"], ["/list", ".cplpyl"]]) for (const who of ["/public", ""]) {
@@ -144,7 +147,7 @@ function visit(p, hash) {
     await land();
     const on = [".cplpyc-side", ".cplpyc-bar", ".cplpyl"].filter((x) => c.root.querySelector(x));
     check("(1) ⭐ /record/<control>" + words.replace("IWAP%2040.63", "<code>") + who + " opens it alone, and the page reports it", on.join() === opens && ask(c) === iron + words + who && c.w.location.hash === "#" + iron + words + who, [on, ask(c), c.w.location.hash]);
-    c.w.close();
+    await shut(c.w);
   }
   // Request Adopt opens for a college and a student alike (Sam, 2026-12-28), and with nothing sent in the visit the
   // address of what follows opens the program (tests/cpl_pathways_sent.test.js holds the visit that sent one).
@@ -154,21 +157,21 @@ function visit(p, hash) {
     const on = [".cpladp-form", ".cplpys"].filter((x) => c.root.querySelector(x));
     check("(1) ⭐ /record/<control>" + words.replace("IWAP%2040.63", "<code>") + (opens ? " opens Request Adopt beside the page" : " gives way to what the page can hold") + ", and the page reports it",
       on.join() === opens && ask(c) === iron + stays && c.w.location.hash === "#" + iron + stays, [on, ask(c), c.w.location.hash]);
-    c.w.close();
+    await shut(c.w);
   }
   const near = page("#" + iron + "/career/credit/public");
   await land();
   check("(1) and it opens over a stop with no record of its own", DRIVE.pageParts(near.root).heading === "Career" && !!near.root.querySelector(".cplpyc-bar") && ask(near) === iron + "/career/credit/public", [DRIVE.pageParts(near.root).heading, ask(near)]);
-  near.w.close();
+  await shut(near.w);
   const odd = page("#" + iron + "/somewhere/public");
   await land();
   check("(1) a word that names no stop opens the program", DRIVE.pageParts(odd.root).heading === "Associate degree in Field Ironworkers" && ask(odd) === iron + "/public", [DRIVE.pageParts(odd.root).heading, ask(odd)]);
-  odd.w.close();
+  await shut(odd.w);
   const id = page("#cpl-pathways/pathway/" + featured.find((x) => x.way).id);
   await land();
   check("(1) the pathway's old address opens its degree's page, and the page names the new one",
     DRIVE.pageParts(id.root).title === "Field Ironworkers" && ask(id).indexOf(iron) === 0, [DRIVE.pageParts(id.root).title, ask(id)]);
-  id.w.close();
+  await shut(id.w);
 
   // (1) + (2) a baccalaureate with the membership view, on its college side
   const b = page("#cpl-pathways/pathway/" + B.id + "/curate");
@@ -201,7 +204,7 @@ function visit(p, hash) {
 
   // (5) an arrival keeps the address it came by, nothing is stored
   const came = ["#cpl-pathways/pathway/" + F2.id, "#" + rAt + "/term/public", "#" + iron + "/career"], kept = [];
-  for (const h of came) { const x = page(h); await land(); kept.push(x.w.location.hash); x.w.close(); }
+  for (const h of came) { const x = page(h); await land(); kept.push(x.w.location.hash); await shut(x.w); }
   check("(5) an arrival rewrites nothing in the address", kept.join() === came.join(), kept);
   check("(5) nothing about the view is stored",
     [a, r, b, m].every((p) => !Object.keys(p.local).some((k) => k !== "cpl_sb_return_tab" && /path|view|college|record/i.test(k))));
@@ -239,7 +242,7 @@ function visit(p, hash) {
   check("⭐ (6) the side menu's press on the open tab opens the front page", front() && at() === "#cpl-pathways", at());
   check("(6) and nothing is stored", !Object.keys(s.local).some((k) => k !== "cpl_sb_return_tab" && /path|view|college|record/i.test(k)));
 
-  [bare, every, open, a, n, r, b, m, u, s].forEach((p) => p.w.close());
+  for (const p of [bare, every, open, a, n, r, b, m, u, s]) await shut(p.w);
   let pass = 0;
   for (const [nm, ok, why] of results) { console.log((ok ? "PASS" : "FAIL") + "  " + nm + (!ok && why ? "  — " + why : "")); if (ok) pass++; }
   console.log(`\n${pass}/${results.length} checks passed`);

@@ -264,6 +264,9 @@ with tempfile.TemporaryDirectory() as tmp:
     os.makedirs(os.path.join(tmp, "kb"))
     with open(os.path.join(tmp, C.CATALOG), "w", encoding="utf-8") as f:
         json.dump({"credentials": CATALOG}, f)
+    os.makedirs(os.path.join(tmp, "kb", "reference"), exist_ok=True)
+    with open(os.path.join(tmp, "kb", "reference", "credential_issuers.json"), "w", encoding="utf-8") as f:   # the build stops where it is missing
+        json.dump({"issuers": {}, "held": []}, f)
     try:
         whole(tmp, 50)
         stopped = False

@@ -20,6 +20,7 @@ import glob
 import json
 import os
 import sys
+import tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "kb"))
@@ -57,6 +58,13 @@ FILE = {"issuers": {"Board of Barbers": {"Department of Licenses": ["Barber", "B
         "held": [{"named": "Department of Licenses", "credential": "Boxer", "why": "Two boards."}]}
 
 # ── (F) The file ──
+with tempfile.TemporaryDirectory() as bare:
+    try:
+        CI.settled(bare)
+        silent = True
+    except FileNotFoundError:
+        silent = False
+check("(F) a missing file stops the build, and never reads as a file that names no credential", not silent)
 S = CI.Settled(FILE)
 check("(F) a credential in the file goes to its issuer, whatever the case and marks of its name",
       (S.issuer("Department of Licenses", "Barber"), S.issuer("DEPARTMENT OF LICENSES", "barber ")) == ("Board of Barbers",) * 2, S.moves)
