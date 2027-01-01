@@ -1,0 +1,144 @@
+{
+ "run": "53106627797",
+ "index": "kb/course_outline_index/index_crafton_hills_unread_s881.json",
+ "host": "https://craftonhills.curriqunet.com/",
+ "system": "curriqunet",
+ "source_kind": "course_outline",
+ "slugs": "crafton_hills",
+ "part": 1,
+ "of": 1,
+ "wanted": 2,
+ "slice": 2,
+ "collects": [
+  "slo",
+  "objective"
+ ],
+ "objectives_printed": true,
+ "parser_fingerprint": "2629a09aeac9be1183829d0cea92009f",
+ "not_read": [],
+ "at": "2027-01-01T07:28:15Z",
+ "complete": true,
+ "summary": {
+  "read": 2,
+  "shapes": {
+   "list": 2
+  },
+  "status_not_200": 0,
+  "outcomes": 7
+ },
+ "rows": [
+  {
+   "code": "CIS 121",
+   "title": "Android Application Development ",
+   "course_id": 8776,
+   "control_number": "CCC000567940",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Crafton Hills College",
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8776?entityType=Course&reportId=337",
+   "college_slug": "crafton_hills",
+   "status": 200,
+   "final_url": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8776?entityType=Course&reportId=337",
+   "access": "public",
+   "title_printed": "Course Outline Report",
+   "chars": 8542,
+   "text_cut": false,
+   "html_chars": 655256,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "Upon satisfactory completion of the course, students will be able to:",
+   "outcomes": [
+    "Install and configure Android application development tools.",
+    "Apply programming concepts to Android application development.",
+    "Design and develop graphical user interfaces for the Android based platform.",
+    "Utilize Android Studio to create applications for android based mobile devices."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "f073f02a8347f6a054724a6e166bbf85",
+   "objectives": [
+    "Design, develop, and test interactive Android mobile applications.",
+    "Install and utilize software development tools necessary for Android application development.",
+    "Using the Java programming language for Android application development.",
+    "Describe the structure and components of the Android framework.",
+    "Create graphical user interfaces for Android applications.",
+    "Create an Android application that uses persistent data.",
+    "Run and test an Android application in an emulator and on a Android device.",
+    "Publish a completed Android application.",
+    "Identify the role of the Android platform in the mobile market."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "Upon satisfactory completion of the course, students will be able to:",
+   "objectives_fingerprint": "3aa7ea2f2b0e2be8536e0b70a183d4ed",
+   "page_words": {
+    "slo": {
+     "lead_in": [
+      "Upon satisfactory completion of the course, students will be able to:"
+     ]
+    },
+    "objective": {
+     "lead_in": [
+      "Upon satisfactory completion of the course, students will be able to:"
+     ]
+    }
+   }
+  },
+  {
+   "code": "CIS 190D",
+   "title": "Software Development Work Experience",
+   "course_id": 7903,
+   "control_number": "CCC000589300",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Crafton Hills College",
+   "report": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7903?entityType=Course&reportId=337",
+   "college_slug": "crafton_hills",
+   "status": 200,
+   "final_url": "https://craftonhills.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7903?entityType=Course&reportId=337",
+   "access": "public",
+   "title_printed": "Course Outline Report",
+   "chars": 7711,
+   "text_cut": false,
+   "html_chars": 652956,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "Upon satisfactory completion of the course, students will be able to:",
+   "outcomes": [
+    "Identify and describe successful and unsuccessful strategies used in software design and development.",
+    "Develop and test software programs to satisfy the requirements of a problem.",
+    "Develop and maintain documentation throughout the software development process."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "33a5111c508c365e8abf929182cde924",
+   "objectives": [
+    "Identify and describe successful and unsuccessful strategies used in software design and development.",
+    "Analyze a problem and design an appropriate software solution.",
+    "Develop, test, and maintain software programs to satisfy the requirements of a problem.",
+    "Develop and maintain documentation throughout the software development process.",
+    "Demonstrate the ability to work effectively in a team-based, collaborative development environment.",
+    "Identify and describe strategies for setting, maintaining, and meeting project deadlines.",
+    "Identify and describe the necessary skills, both interpersonal and technical, required for obtaining employment as a software developer."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "Upon satisfactory completion of the course, students will be able to:",
+   "objectives_fingerprint": "543090b6c3cd05ac8b1be3043f1e24f4",
+   "page_words": {
+    "slo": {
+     "lead_in": [
+      "Upon satisfactory completion of the course, students will be able to:"
+     ]
+    },
+    "objective": {
+     "lead_in": [
+      "Upon satisfactory completion of the course, students will be able to:"
+     ]
+    }
+   }
+  }
+ ]
+}

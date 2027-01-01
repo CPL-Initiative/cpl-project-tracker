@@ -1,0 +1,72 @@
+{
+ "_about": "San Diego Mesa College and San Diego City College: 3 courses on Active programs that hold neither SLOs nor objectives, whose public outline no read had opened, each at the address the host's own list gives it (S881).",
+ "url": "https://sdccd.curriqunet.com/",
+ "report_title": "^All Fields$",
+ "host": "sdccd",
+ "source": [
+  "kb/course_outline_index/index_38350560193.json"
+ ],
+ "index": {
+  "BIOL 215": [
+   {
+    "course_id": 14855,
+    "title": "Introduction to Zoology",
+    "proposal_type": "Credit Course Revision (May Include Activation)",
+    "reports": [
+     "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/14855?entityType=Course&reportId=4"
+    ]
+   }
+  ],
+  "BIOL 250": [
+   {
+    "course_id": 14856,
+    "title": "Introduction to Botany",
+    "proposal_type": "Credit Course Revision (May Include Activation)",
+    "reports": [
+     "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/14856?entityType=Course&reportId=4"
+    ]
+   }
+  ],
+  "MATH 92": [
+   {
+    "course_id": 18684,
+    "title": "Applied Beginning and Intermediate Algebra",
+    "proposal_type": "Credit Course Deactivation *(Active at another College)*",
+    "reports": [
+     "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/18684?entityType=Course&reportId=4"
+    ]
+   }
+  ]
+ },
+ "courses": [
+  {
+   "code": "BIOL 215",
+   "title": "Introduction to Zoology",
+   "course_id": 14855,
+   "report": "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/14855?entityType=Course&reportId=4",
+   "named_by": [
+    "san_diego_mesa"
+   ]
+  },
+  {
+   "code": "BIOL 250",
+   "title": "Introduction to Botany",
+   "course_id": 14856,
+   "report": "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/14856?entityType=Course&reportId=4",
+   "named_by": [
+    "san_diego_mesa"
+   ]
+  },
+  {
+   "code": "MATH 92",
+   "title": "Applied Beginning and Intermediate Algebra",
+   "course_id": 18684,
+   "control_number": "CCC000574657",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "San Diego City College",
+   "report": "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/18684?entityType=Course&reportId=4",
+   "college_slug": "san_diego_city"
+  }
+ ]
+}

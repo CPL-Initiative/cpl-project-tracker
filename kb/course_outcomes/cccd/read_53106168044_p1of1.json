@@ -1,0 +1,757 @@
+{
+ "run": "53106168044",
+ "index": "catalog:coastline_community",
+ "host": "https://catalog.cccd.edu/coastline/",
+ "system": "courseleaf",
+ "source_kind": "course_outline",
+ "slugs": "coastline_community",
+ "part": 1,
+ "of": 1,
+ "wanted": 16,
+ "slice": 16,
+ "collects": [
+  "slo",
+  "objective"
+ ],
+ "objectives_printed": true,
+ "parser_fingerprint": "2629a09aeac9be1183829d0cea92009f",
+ "not_read": [],
+ "new_only": {
+  "wanted_all": 567,
+  "already_read": 535,
+  "asked": 16,
+  "why": "a complete filed read already holds SLOs for the courses not asked again",
+  "already_loaded": 1,
+  "loaded_why": "its SLOs and its objectives are both loaded already, from another page",
+  "opened_with_nothing": 15,
+  "opened_runs": {
+   "52540760915": 15
+  },
+  "opened_codes": [
+   "ART C100",
+   "ART C101",
+   "CHEM C180",
+   "CHEM C180L",
+   "CHEM C185",
+   "CHEM C185L",
+   "CYBR C256",
+   "DMD C131",
+   "ESL C085N",
+   "FREN C280",
+   "FREN C285",
+   "MCOM C140",
+   "RE C110",
+   "RE C120",
+   "RE C140"
+  ],
+  "opened_why": "its newest read, by this parser and no older than 30 days, opened the page and found no outcome for the college, or no page (HTTP 404); asked again after a parser change or 30 days"
+ },
+ "at": "2027-01-01T07:24:33Z",
+ "complete": true,
+ "summary": {
+  "read": 16,
+  "shapes": {
+   "list": 16
+  },
+  "status_not_200": 0,
+  "outcomes": 41
+ },
+ "rows": [
+  {
+   "code": "ART C152",
+   "title": null,
+   "course_id": null,
+   "report": "https://catalog.cccd.edu/coastline/courses/art-c152/",
+   "named_by": [
+    "coastline_community"
+   ],
+   "status": 200,
+   "final_url": "https://catalog.cccd.edu/coastline/courses/art-c152/",
+   "access": "public",
+   "title_printed": "ART C152 - History and Appreciation of Ceramics < Coastline College",
+   "chars": 6093,
+   "text_cut": false,
+   "html_chars": 14823,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Course Level Student Learning Outcome(s)",
+   "lead": null,
+   "outcomes": [
+    "Distinguish between the major forms and styles of ceramic vessels.",
+    "Evaluate the general philosophy of the society from which the work emerged and how the work related to Western and non-Western cultures.",
+    "Describe the historical development of techniques and art materials."
+   ],
+   "maps_to": null,
+   "parsed_from": "html",
+   "fingerprint": "6471f1860c3a0b3e17813d654bf776da",
+   "objectives": [
+    "Recognize various ceramic forms created in different time periods and cultures through history.",
+    "Identify how ceramic artworks reflect specific concerns and intentions of a culture.",
+    "Analyze, discuss, and distinguish the roles of ceramics and ceramicist from the art historical periods covered in this course."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "cb3306a16df18b2eb24e55ad1d997d74"
+  },
+  {
+   "code": "ART C178",
+   "title": null,
+   "course_id": null,
+   "report": "https://catalog.cccd.edu/coastline/courses/art-c178/",
+   "named_by": [
+    "coastline_community"
+   ],
+   "status": 200,
+   "final_url": "https://catalog.cccd.edu/coastline/courses/art-c178/",
+   "access": "public",
+   "title_printed": "ART C178 - Painting and Appreciation of East Asian Art and Culture < Coastline College",
+   "chars": 6412,
+   "text_cut": false,
+   "html_chars": 15167,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Course Level Student Learning Outcome(s)",
+   "lead": null,
+   "outcomes": [
+    "Visually identify the major artists, works of art, and movements of East Asian Brush painting and be able to compare and contrast the works both in terms of composition and context.",
+    "Analyze the style, composition, and purpose of East Asian Brush Painting and its meaning in terms of historical, multi-cultural and global significance.",
+    "Create a painting in the East Asian tradition from life sketches to completed composition; demonstrate the management of painting tools, papers, and media."
+   ],
+   "maps_to": null,
+   "parsed_from": "html",
+   "fingerprint": "7361f728db992001b176e278fbc6467d",
+   "objectives": [
+    "Relate facts regarding the historical development, cultural development, and multi-cultural influences on the traditions of East Asian painting.",
+    "Appraise the nature of East Asian calligraphy as well as the proper strokes and their application to painting.",
+    "Create paintings in the East Asian tradition."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "e0907d77435bb43723219bc4120c191f"
+  },
+  {
+   "code": "ARTH C1100",
+   "title": null,
+   "course_id": null,
+   "report": "https://catalog.cccd.edu/coastline/courses/arth-c1100/",
+   "named_by": [
+    "coastline_community"
+   ],
+   "status": 200,
+   "final_url": "https://catalog.cccd.edu/coastline/courses/arth-c1100/",
+   "access": "public",
+   "title_printed": "ARTH C1100 - Survey of Art from Prehistory to the Medieval Era < Coastline College",
+   "chars": 6650,
+   "text_cut": false,
+   "html_chars": 16152,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Course Level Student Learning Outcome(s)",
+   "lead": null,
+   "outcomes": [
+    "Upon encountering a work of art (painting, sculpture, architecture, etc.), be able to analyze the visual characteristics to interpret the meaning of the work.",
+    "Upon encountering a work of art (painting, sculpture, architecture, etc.), be able to analyze the visual characteristics to identify the artist and/or determine to which historical period or art movement the work belongs."
+   ],
+   "maps_to": null,
+   "parsed_from": "html",
+   "fingerprint": "c45048514c884e936082a839c35960da",
+   "objectives": [
+    "Identify, examine, and assess representative works of art and architecture from prehistory to the medieval era employing appropriate art historical terminology.",
+    "Analyze works of art and architecture in terms of aesthetic, sociopolitical, religious,historical, technological, and cultural contexts in which they were created.",
+    "Develop critical thinking, information literacy, and problem solving through an engagement with art, architecture, artists, and patrons from prehistory to the medieval era."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "01cf8feb4aa7daa7c1333c97f3c62f07"
+  },
+  {
+   "code": "ARTH C1200",
+   "title": null,
+   "course_id": null,
+   "report": "https://catalog.cccd.edu/coastline/courses/arth-c1200/",
+   "named_by": [
+    "coastline_community"
+   ],
+   "status": 200,
+   "final_url": "https://catalog.cccd.edu/coastline/courses/arth-c1200/",
+   "access": "public",
+   "title_printed": "ARTH C1200 - Survey of Art from the Renaissance to Contemporary < Coastline College",
+   "chars": 6677,
+   "text_cut": false,
+   "html_chars": 16172,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Course Level Student Learning Outcome(s)",
+   "lead": null,
+   "outcomes": [
+    "Distinguish between the major forms and styles of art from the Renaissance to the present.",
+    "Differentiate and categorize selected works and their creators from the Renaissance to contemporary expressions.",
+    "Evaluate the general philosophy of the society from which the work emerged and explain how the work is related to Western and non-Western cultures.",
+    "Describe the historical development of techniques and art materials."
+   ],
+   "maps_to": null,
+   "parsed_from": "html",
+   "fingerprint": "9ec3eeeb96bfb933ded1043e773130de",
+   "objectives": [
+    "Identify, examine, and assess representative works of art and architecture from the Renaissance to the contemporary period employing appropriate art historical terminology.",
+    "Analyze, discuss, and distinguish the roles of art, architecture, and the artist from the Renaissance to the contemporary period.",
+    "Develop critical thinking, information literacy, and problem solving through an engagement with art, architecture, artists, and patrons from the Renaissance to the contemporary period.\\\\n"
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "778e89c1a780f003bebc9fae0f4afa80"
+  },
+  {
+   "code": "COMM C1000",
+   "title": null,
+   "course_id": null,
+   "report": "https://catalog.cccd.edu/coastline/courses/comm-c1000/",
+   "named_by": [
+    "coastline_community"
+   ],
+   "status": 200,
+   "final_url": "https://catalog.cccd.edu/coastline/courses/comm-c1000/",
+   "access": "public",
+   "title_printed": "COMM C1000 - Introduction to Public Speaking < Coastline College",
+   "chars": 8073,
+   "text_cut": false,
+   "html_chars": 17206,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Course Level Student Learning Outcome(s)",
+   "lead": null,
+   "outcomes": [
+    "Given the demographics of a particular audience, create an outline and deliver an informative presentation that reflects extemporaneous public address.",
+    "Given the demographics of a particular audience, create an outline and deliver a persuasive presentation that reflects extemporaneous public address.",
+    "Critically analyze noteworthy speeches, either written or oral, based on recommended course concepts."
+   ],
+   "maps_to": null,
+   "parsed_from": "html",
+   "fingerprint": "0ba59850d9fa0f5f68eab47bb6a8c6db",
+   "objectives": [
+    "Apply rhetorical theories to create and analyze public speeches in a variety of contexts including historical and/or contemporary.",
+    "Formulate and implement effective research strategies to gather information and ideas from primary and secondary sources, evaluating them for credibility, accuracy, and relevancy.",
+    "Employ sound reasoning and construct compelling arguments in support of a guiding thesis and organizational pattern appropriate for the audience, occasion, and purpose",
+    "Demonstrate rhetorical sensitivity to diversity, equity, inclusion, accessibility, and belonging and adhere to ethical communication practices which include truthfulness, accuracy, honesty, and reason.",
+    "Compose and deliver a variety of speeches, including Informative and Persuasive speeches, to a live audience (one to many) using effective delivery practices.",
+    "Employ effective listening practices."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "56f942c5b10eb9dc1d2e332e45e0f633"
+  },
+  {
+   "code": "ECON C2001",
+   "title": null,
+   "course_id": null,
+   "report": "https://catalog.cccd.edu/coastline/courses/econ-c2001/",
+   "named_by": [
+    "coastline_community"
+   ],
+   "status": 200,
+   "final_url": "https://catalog.cccd.edu/coastline/courses/econ-c2001/",
+   "access": "public",
+   "title_printed": "ECON C2001 - Principles of Microeconomics < Coastline College",
+   "chars": 8683,
+   "text_cut": false,
+   "html_chars": 19314,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Course Level Student Learning Outcome(s)",
+   "lead": null,
+   "outcomes": [
+    "Apply fundamental economic concepts and standard economic models to analyze the nature and behavior of the basic decision making units - consumers, producers, and governments - while operating within the context of rational choice, scarce resources, and the institutional practices of the American market economy.\\\\n",
+    "Select appropriate models, concepts, and methods of analysis to apply to quantitative and qualitative problem situations while communicating the economic logic upon which the solution is based.\\\\n"
+   ],
+   "maps_to": null,
+   "parsed_from": "html",
+   "fingerprint": "c566c035b922ae60dd3465852ba14276",
+   "objectives": [
+    "Perform and interpret microeconomic calculations.",
+    "Apply microeconomic models to analyze market outcomes, including market failures and government policies.",
+    "Model how consumers and firms make decisions under a variety of market structures.",
+    "Explain the fundamental questions of economics: making choices within an environment of limits.",
+    "Demonstrate how to use graphs to represent different types of economic behavior and forces that cause shifts in demand and supply.",
+    "Demonstrate through the use of diagrams and explanation the concept of opportunity cost.",
+    "Perform cost/benefit analysis.",
+    "Given appropriate data, determine the optimum combination of goods under a given budget constraint.",
+    "Given appropriate data, compute total cost, marginal cost, average total cost, marginal revenue, profit or loss, and optimum production quantities and graph their results.",
+    "Identify and explain the characteristics of a producer's production function.",
+    "Analyze and explain the different characteristics of perfect and imperfect goods and services markets.",
+    "Identify positive and negative externalities and the different approaches to enhancing or limiting their effects.",
+    "Identify the characteristics of tax, the different forms of taxation, the incidence of a tax, and the effects of a tax on market participants."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "93e152ce711b49a744c80e7d985c3fe7",
+   "page_words": {
+    "objective": {
+     "part": [
+      "Part 1:",
+      "Part 2:"
+     ]
+    }
+   }
+  },
+  {
+   "code": "ECON C2002",
+   "title": null,
+   "course_id": null,
+   "report": "https://catalog.cccd.edu/coastline/courses/econ-c2002/",
+   "named_by": [
+    "coastline_community"
+   ],
+   "status": 200,
+   "final_url": "https://catalog.cccd.edu/coastline/courses/econ-c2002/",
+   "access": "public",
+   "title_printed": "ECON C2002 - Principles of Macroeconomics < Coastline College",
+   "chars": 8698,
+   "text_cut": false,
+   "html_chars": 19374,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Course Level Student Learning Outcome(s)",
+   "lead": null,
+   "outcomes": [
+    "Apply fundamental economic concepts and standard economic models to explain the interaction of the major components of the American macroeconomy regarding relevant macroeconomic issues – i.e., output, employment, growth, inflation, and stabilization policy – in both the short and long run.",
+    "Select appropriate models, concepts, and methods of analysis to apply to quantitative and qualitative problem situations while communicating the economic logic upon which the solution is based."
+   ],
+   "maps_to": null,
+   "parsed_from": "html",
+   "fingerprint": "430fcd71dd9e445332f7007eb329e02e",
+   "objectives": [
+    "Interpret and analyze domestic and international macroeconomic data.",
+    "Apply macroeconomic models to explain economic issues and outcomes.",
+    "Analyze the effects of macroeconomic policies.",
+    "Explain the fundamental question of economics: making choices within an environment of limits.",
+    "Demonstrate how to use graphs and models to represent different types of economic behavior, including forces that cause shifts in demand and supply.",
+    "Perform cost/benefit analysis.",
+    "Using diagrams and written explanation, analyze different types of market conditions.",
+    "Identify the consumption function and the savings function, and explain what each of the variables within the functions represent.",
+    "Use aggregate demand (AD) and aggregate supply (AS) curves to analyze different conditions and their impacts upon the economy.",
+    "Explain how investment, consumption, and government expenditure affect the national income of the economy.",
+    "Identify sources of fiscal and monetary policy tools, and explain when policy actions would be appropriate.",
+    "Identify the critical variables affecting the growth rate, price levels, and employment levels of the economy.",
+    "Given appropriate data, compute the comparative advantage between trading partners and the terms of trade, and explain how the foreign trade market is interrelated within the world economy."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "ff2bb9716196ad6c1fe4c23b7a8216c1",
+   "page_words": {
+    "objective": {
+     "part": [
+      "Part 1:",
+      "Part 2:"
+     ]
+    }
+   }
+  },
+  {
+   "code": "ENGL C1000",
+   "title": null,
+   "course_id": null,
+   "report": "https://catalog.cccd.edu/coastline/courses/engl-c1000/",
+   "named_by": [
+    "coastline_community"
+   ],
+   "status": 200,
+   "final_url": "https://catalog.cccd.edu/coastline/courses/engl-c1000/",
+   "access": "public",
+   "title_printed": "ENGL C1000 - Academic Reading and Writing < Coastline College",
+   "chars": 8932,
+   "text_cut": false,
+   "html_chars": 17918,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Course Level Student Learning Outcome(s)",
+   "lead": null,
+   "outcomes": [
+    "Write organized and logical essays that demonstrate awareness of purpose and audience and exhibit clear thesis statements, topic sentences, and supporting details.",
+    "Demonstrate application of academic grammar for clear and accurate communication.",
+    "Identify, evaluate, analyze, and interpret primary and secondary sources and use these sources in research papers with correct MLA (Modern Language Association) and/or APA (American Psychological Association) documentation."
+   ],
+   "maps_to": null,
+   "parsed_from": "html",
+   "fingerprint": "0cb2abbaea41165432c4ad095a746c4b",
+   "objectives": [
+    "1. Read analytically to understand and respond to diverse academic texts.",
+    "2. Compose thesis-driven academic writing that demonstrates analysis and synthesis of sources as appropriate to the rhetorical situation.",
+    "3. Demonstrate strategies for planning, outlining, drafting, revising, editing, and proofreading written work."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "729ab9a19c6968224b59688e103e1f57",
+   "page_words": {
+    "objective": {
+     "part": [
+      "I Part 1:"
+     ]
+    }
+   }
+  },
+  {
+   "code": "ENGL C1001",
+   "title": null,
+   "course_id": null,
+   "report": "https://catalog.cccd.edu/coastline/courses/engl-c1001/",
+   "named_by": [
+    "coastline_community"
+   ],
+   "status": 200,
+   "final_url": "https://catalog.cccd.edu/coastline/courses/engl-c1001/",
+   "access": "public",
+   "title_printed": "ENGL C1001 - Critical Thinking and Writing < Coastline College",
+   "chars": 8256,
+   "text_cut": false,
+   "html_chars": 17140,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Course Level Student Learning Outcome(s)",
+   "lead": null,
+   "outcomes": [
+    "Write well-organized and reasoned arguments in Standard English that demonstrate critical analysis supported by sufficient evidence.",
+    "Evaluate secondary sources and cite those sources correctly using MLA and/or APA documentation in a research essay of substantial length."
+   ],
+   "maps_to": null,
+   "parsed_from": "html",
+   "fingerprint": "26f7f45afc524b319ab9b1d36bd28524",
+   "objectives": [
+    "Define, recognize, and utilize forms of critical reasoning, including deductive and inductive reasoning, in a variety of rhetorical contexts.",
+    "Reflect critically on one?s own thought processes to identify and avoid cognitive biases and common fallacies of language and thought.",
+    "Employ critical reading and research strategies to locate and evaluate complex texts representative of diverse experiences, perspectives, and forms of authority.",
+    "Evaluate and document evidence to construct arguments in a variety of rhetorical situations, distinguishing knowledge from belief and fact from judgment.",
+    "Draft written arguments to respond appropriately to texts, with attention to intended audience, purpose, and social context, and revise for clarity, cogency, persuasiveness, and soundness."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "5c8f3d6961e8dccfec5780b9f7b30071"
+  },
+  {
+   "code": "ENGL C1002",
+   "title": null,
+   "course_id": null,
+   "report": "https://catalog.cccd.edu/coastline/courses/engl-c1002/",
+   "named_by": [
+    "coastline_community"
+   ],
+   "status": 200,
+   "final_url": "https://catalog.cccd.edu/coastline/courses/engl-c1002/",
+   "access": "public",
+   "title_printed": "ENGL C1002 - Introduction to Literature < Coastline College",
+   "chars": 7173,
+   "text_cut": false,
+   "html_chars": 16608,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Course Level Student Learning Outcome(s)",
+   "lead": null,
+   "outcomes": [
+    "Analyze and critique stories, novels, plays, and poetry with attention to structure, theme, plot, character development, symbolism, and the use of language.",
+    "Compare and contrast literary aspects in stories, poetry, drama, and novels."
+   ],
+   "maps_to": null,
+   "parsed_from": "html",
+   "fingerprint": "19b106ada32c67455e5f135fd6bb720c",
+   "objectives": [
+    "Interpret and analyze a variety of diverse texts.",
+    "Identify key elements of major literary genres (including poetry, drama, fiction) in order to analyze and interpret texts.",
+    "Define common literary terms and apply them to the analysis of specific texts.",
+    "Compose formal written analyses of texts by diverse authors that demonstrate appropriate academic discourse and the conventions of literary analysis.",
+    "Integrate research, including primary and secondary sources, applying documentation skills\\\\nresponsibly and effectively."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "1fc771539b188ae14e6f98a81cc8aa89",
+   "page_words": {
+    "objective": {
+     "part": [
+      "Part 1:"
+     ]
+    }
+   }
+  },
+  {
+   "code": "ENGL C1003",
+   "title": null,
+   "course_id": null,
+   "report": "https://catalog.cccd.edu/coastline/courses/engl-c1003/",
+   "named_by": [
+    "coastline_community"
+   ],
+   "status": 200,
+   "final_url": "https://catalog.cccd.edu/coastline/courses/engl-c1003/",
+   "access": "public",
+   "title_printed": "ENGL C1003 - Critical Thinking and Writing Through Literature < Coastline College",
+   "chars": 9967,
+   "text_cut": false,
+   "html_chars": 19621,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Course Level Student Learning Outcome(s)",
+   "lead": null,
+   "outcomes": [
+    "Evaluate, analyze, and critique works of fiction, poetry, and drama in essays.",
+    "Identify, analyze, and compare literary elements such as plot, character, theme, imagery, dialogue, setting, symbolism, line, meter, and rhythm in literary works.",
+    "Evaluate the major literary genres (both fiction and related non-fiction) through comparison, analysis, and interpretation."
+   ],
+   "maps_to": null,
+   "parsed_from": "html",
+   "fingerprint": "5748b9dcc0482ed5c90c2de60308fb8a",
+   "objectives": [
+    "Critically read, analyze, compare, and evaluate diverse complex literary texts.",
+    "Reflect critically on one’s own thought processes to identify and avoid cognitive biases and common fallacies of language and thought.",
+    "Compose thesis-driven arguments to suit a variety of rhetorical situations, including interpretation, evaluation, and literary analysis, supporting them with a variety of appropriate textual evidence and examples.",
+    "Identify a text's premise(s) and/or assumptions in various social, historical, cultural, psychological, or aesthetic contexts.",
+    "Analyze and employ logical and structural methods such as inductive and deductive reasoning, causation, and supporting claims with reasons, evidence, and responding to diverse perspectives and values.",
+    "Find, analyze, interpret, and evaluate primary and secondary sources, incorporating them into written work using appropriate documentation format without plagiarism.",
+    "Draft and revise writing for style, diction, and tone showing awareness of audience and social context, and the purpose of the specific writing task; engage in a revision process so that language use does not impede clarity or disrupt meaning.",
+    "Identify key elements of major genres (including poetry, drama, fiction) in order to analyze and interpret texts.",
+    "Define common literary terms and apply these to analysis of specific texts.",
+    "10.Analyze and employ logical and structural methods such as inductive and deductive reasoning, cause and effect, and logos, ethos, and pathos."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "cf88bce9dd2e3494f2d69213dfcae425",
+   "page_words": {
+    "objective": {
+     "part": [
+      "Part 1",
+      "Part 2"
+     ]
+    }
+   }
+  },
+  {
+   "code": "HIST C1001",
+   "title": null,
+   "course_id": null,
+   "report": "https://catalog.cccd.edu/coastline/courses/hist-c1001/",
+   "named_by": [
+    "coastline_community"
+   ],
+   "status": 200,
+   "final_url": "https://catalog.cccd.edu/coastline/courses/hist-c1001/",
+   "access": "public",
+   "title_printed": "HIST C1001 - United States History to 1877 < Coastline College",
+   "chars": 9092,
+   "text_cut": false,
+   "html_chars": 19031,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Course Level Student Learning Outcome(s)",
+   "lead": null,
+   "outcomes": [
+    "Given a key economic, political, social, or cultural trend or event in the history of the United States to 1876, construct a well-organized argument, supported with relevant evidence, that evaluates the causes and/or implications of this trend or event.",
+    "Given primary and/or secondary sources relating to the history of the United States to 1876, analyze their meaning and usefulness as evidence."
+   ],
+   "maps_to": null,
+   "parsed_from": "html",
+   "fingerprint": "95b1cf71a45ab8e8e698d63dab1c6ac5",
+   "objectives": [
+    "Part 1:\\\\n",
+    "Demonstrate the ability to interpret primary and secondary sources and to compose an argument which uses supportive evidence.",
+    "Demonstrate an understanding of U.S. History through analytical categories such as race, class, gender, sexuality, ethnicity.",
+    "Analyze economic, political, and cultural developments as well as social movements and assess their historical significance.",
+    "Analyze the relevance of Early American History to the present day.",
+    "Demonstrate an understanding of America’s growth in a global context.",
+    "Explain the major economic, technological and scientific developments and their historical significance.",
+    "Analyze major political trends, attitudes, conflicts and events—including both mainstream and reform efforts—and explain their historical significance."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "9dd4c5aae5455e6560b3f6e5b64028d0",
+   "page_words": {
+    "objective": {
+     "part": [
+      "Part 2:"
+     ]
+    }
+   }
+  },
+  {
+   "code": "HIST C1002",
+   "title": null,
+   "course_id": null,
+   "report": "https://catalog.cccd.edu/coastline/courses/hist-c1002/",
+   "named_by": [
+    "coastline_community"
+   ],
+   "status": 200,
+   "final_url": "https://catalog.cccd.edu/coastline/courses/hist-c1002/",
+   "access": "public",
+   "title_printed": "HIST C1002 - United States History since 1865 < Coastline College",
+   "chars": 8715,
+   "text_cut": false,
+   "html_chars": 18675,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Course Level Student Learning Outcome(s)",
+   "lead": null,
+   "outcomes": [
+    "Given a key economic, political, social, or cultural trend or event in the history of the United States since 1876, construct a well-organized argument, supported with relevant evidence, that evaluates the causes and/or implications of this trend or event.",
+    "Given primary and/or secondary sources relating to the history of the United States since 1876, analyze their meaning and usefulness as evidence."
+   ],
+   "maps_to": null,
+   "parsed_from": "html",
+   "fingerprint": "6ef00e6cecf40e12e3c7061f272bb9bd",
+   "objectives": [
+    "Demonstrate the ability to interpret primary and secondary sources and to compose an argument which uses supportive evidence.",
+    "Demonstrate an understanding of U.S. History through analytical categories such as race, class, gender, sexuality, and ethnicity.",
+    "Analyze economic, political, and cultural developments as well as social movements and assess their historical significance.",
+    "Analyze the relevance of Modern American History to the present day.",
+    "Demonstrate an understanding of America’s growth in a global context.",
+    "Explain the major economic, technological and scientific developments and their historical significance.",
+    "Analyze major political trends, attitudes, conflicts and events—including both mainstream and reform efforts—and explain their historical significance."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "214202a5703459e03658dc24fd67f817",
+   "page_words": {
+    "objective": {
+     "part": [
+      "Part 1:",
+      "Part 2:"
+     ]
+    }
+   }
+  },
+  {
+   "code": "POLS C1000",
+   "title": null,
+   "course_id": null,
+   "report": "https://catalog.cccd.edu/coastline/courses/pols-c1000/",
+   "named_by": [
+    "coastline_community"
+   ],
+   "status": 200,
+   "final_url": "https://catalog.cccd.edu/coastline/courses/pols-c1000/",
+   "access": "public",
+   "title_printed": "POLS C1000 - American Government and Politics < Coastline College",
+   "chars": 8479,
+   "text_cut": false,
+   "html_chars": 17412,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Course Level Student Learning Outcome(s)",
+   "lead": null,
+   "outcomes": [
+    "Utilize political science theory and terminology to analyze how the national government of the United States and California state and local governments distribute political power, make laws and policies, and enforce or carry out these laws and policies.",
+    "Utilize political science theory and terminology to assess the rights, liberties and obligations of U.S. citizens."
+   ],
+   "maps_to": null,
+   "parsed_from": "html",
+   "fingerprint": "0cb846370e9c6ccdb9630c8df253553b",
+   "objectives": [
+    "I Part 1: Objectives/Outcomes: At the conclusion of this course, the student should be able to:",
+    "1. Explain the founding and development of the U.S. and California Constitution.",
+    "2. Critique governing institutions and political processes within the United States and California.",
+    "3. Employ introductory political science research methods to contextualize contemporary political issues and operations in the United States and California.",
+    "4. Assess civil liberties and civil rights of individuals and groups as articulated in the U.S. and California Constitutions and subsequent court decisions.",
+    "5. Investigate the role of identity and political ideology in shaping public opinion and public policy in the United States and California.",
+    "6. Analyze how to effectively participate in politics at the national, state, county, and/or city levels."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "b0c95276f6af6fb016e8057cde8d9ea5"
+  },
+  {
+   "code": "PSYC C1000",
+   "title": null,
+   "course_id": null,
+   "report": "https://catalog.cccd.edu/coastline/courses/psyc-c1000/",
+   "named_by": [
+    "coastline_community"
+   ],
+   "status": 200,
+   "final_url": "https://catalog.cccd.edu/coastline/courses/psyc-c1000/",
+   "access": "public",
+   "title_printed": "PSYC C1000 - Introduction to Psychology < Coastline College",
+   "chars": 8361,
+   "text_cut": false,
+   "html_chars": 17152,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Course Level Student Learning Outcome(s)",
+   "lead": null,
+   "outcomes": [
+    "Explain why psychology is a science.",
+    "Contrast the major theoretical perspectives in psychology.",
+    "Analyze and apply various concepts, theories, and perspectives used in psychology."
+   ],
+   "maps_to": null,
+   "parsed_from": "html",
+   "fingerprint": "565d3d4187e415f1c19cf6a4b49656b7",
+   "objectives": [
+    "Demonstrate fundamental knowledge and comprehension of major concepts, theoretical perspectives, historical and cultural contexts, and empirical findings within the broad discipline of psychology.",
+    "Use a scientific approach (including critical and creative thinking) to understand individuals? mind and behavior within psychological, biological, sociocultural, and ethnocultural contexts while recognizing that biases filter experiences.",
+    "Apply psychological theories, concepts, and values to individual, interpersonal, group, and societal issues to demonstrate awareness of self and others.",
+    "Draw logical and objective conclusions about the mind and behavior from evidence to show how psychology evaluates, modifies, and supports its claims and counters unsubstantiated statements, opinions or beliefs."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "749f4509d53ff80659d95ea9c55041cf"
+  },
+  {
+   "code": "STAT C1000",
+   "title": null,
+   "course_id": null,
+   "report": "https://catalog.cccd.edu/coastline/courses/stat-c1000/",
+   "named_by": [
+    "coastline_community"
+   ],
+   "status": 200,
+   "final_url": "https://catalog.cccd.edu/coastline/courses/stat-c1000/",
+   "access": "public",
+   "title_printed": "STAT C1000 - Introduction to Statistics < Coastline College",
+   "chars": 6901,
+   "text_cut": false,
+   "html_chars": 15797,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Course Level Student Learning Outcome(s)",
+   "lead": null,
+   "outcomes": [
+    "Collect, analyze, and draw conclusions from data.",
+    "Interpret information from graphs and summarize statistics.",
+    "Demonstrate the ability to use hypothesis tests."
+   ],
+   "maps_to": null,
+   "parsed_from": "html",
+   "fingerprint": "2498072fd2b7bb5201095b4448f2a0c6",
+   "objectives": [
+    "1. Assess how data were collected and recognize how data collection affects what conclusions can be drawn from the data.",
+    "2. Identify appropriate graphs and summary statistics for variables and relationships between them and correctly interpret information from graphs and summary statistics.",
+    "3. Describe and apply probability concepts and distributions.",
+    "4. Demonstrate an understanding of, and ability to use, basic ideas of statistical processes, including hypothesis tests and confidence interval estimation.",
+    "5. Identify appropriate statistical techniques and use technology-based statistical analysis to describe, interpret, and communicate results.",
+    "6. Evaluate ethical issues in statistical practice."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "f844ba0f2ad0f25b73b580095ed0b697",
+   "page_words": {
+    "objective": {
+     "part": [
+      "I PART 1:"
+     ]
+    }
+   }
+  }
+ ]
+}

@@ -3481,7 +3481,7 @@
     var turn = ++deckTurn;
     /* The learning outcomes of the example slide's courses, from the college's own syllabi. */
     function outcomes(college, codes) {
-      return restGet("course_outcomes?select=course_code,kind,outcomes,source_url&college=eq." + encodeURIComponent(college) + "&course_code=in.(" + encodeURIComponent(codes.map(function (c) { return '"' + c + '"'; }).join(",")) + ")")
+      return restGet("course_outcomes?select=course_code,kind,outcomes,source_url&college=eq." + encodeURIComponent(college) + "&course_code=in.(" + encodeURIComponent(codes.map(function (c) { return '"' + c + '"'; }).join(",")) + ")&order=loaded_at,id")   /* oldest first: the last of a kind stands, so the newest read does */
         .then(function (r) { var by = {}; (r.rows || r.body || r || []).forEach(function (x) { var L = (x.outcomes || []).map(function (y) { return typeof y === "string" ? y : y.text || ""; }).filter(Boolean); if (!L.length) return;
           var c = by[x.course_code] = by[x.course_code] || { said: [], aims: [], at: "" }; if (x.kind === "objective") c.aims = L; else { c.said = L; c.at = (/^https:.+/.exec(sourcePage(x.source_url)) || [""])[0]; } }); return by; });
     }

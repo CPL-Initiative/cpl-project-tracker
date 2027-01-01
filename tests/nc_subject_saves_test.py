@@ -9,8 +9,11 @@ under its overriding code's category; a TOP code read; and the SQL drifting from
 Run: python3 tests/nc_subject_saves_test.py
 """
 import collections
+import csv
+import io
 import json
 import os
+import re
 import sys
 import tokenize
 
@@ -178,7 +181,15 @@ check("(7) the read-back expects 373 inserted and both updates",
       "expect cohort_rows 373" in forward and "pierce_common OLAD" in forward and "aed_common VOCE" in forward)
 check("(7) the INSERT holds 373 rows", forward[forward.index("insert into"):forward.index("on conflict")].count("'subjects-nc-s758@bot')") == 373)
 for rel, t in F.outputs().items():
-    check("(7) %s is current" % rel, text(rel) == t)
+    if rel != F.FLAGS:
+        check("(7) %s is current" % rel, text(rel) == t)
+# The flags file is the record of November 30, for a person: the cards the saves pointed at that day. The course list
+# follows the common courses every night since January 1, 2027, so a new build would name that day's cards instead.
+record = list(csv.DictReader(io.StringIO(text(F.FLAGS))))
+named = {k for r in record for k in re.findall(r"SUBJ:.*?\|nc:[a-z-]+", " ".join(r.values()))}
+saved = set(plan) | {F.AED_KEY}   # the 373 rows it adds, and the Cerritos row it updates
+check("(7) the flags record of November 30 stands whole, and every key it names is one the saves file",
+      len(record) == 1811 and named and named <= saved, sorted(named - saved)[:3])
 
 failed = [r for r in results if not r[1]]
 for name, ok, detail in results:

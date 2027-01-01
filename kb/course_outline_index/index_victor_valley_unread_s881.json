@@ -1,0 +1,248 @@
+{
+ "_about": "Victor Valley College: 11 courses on Active programs that hold neither SLOs nor objectives, whose public outline no read had opened, each at the address the host's own list gives it (S881).",
+ "url": "https://victorvalley.curriqunet.com/",
+ "client": null,
+ "report_title": "outline",
+ "report_ids": null,
+ "status_keep": "Active",
+ "decimal_codes": true,
+ "host": "victorvalley",
+ "source": [
+  "kb/course_outline_index/index_50931905814.json"
+ ],
+ "index": {
+  "APE 160A": [
+   {
+    "course_id": 6762,
+    "title": "Introduction to Adapted Physical Exercise",
+    "proposal_type": "04. Course SLO Only Revision",
+    "reports": [
+     "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6762?entityType=Course&reportId=270"
+    ]
+   }
+  ],
+  "APE 160B": [
+   {
+    "course_id": 6763,
+    "title": "Intermediate Adapted Physical Exercise",
+    "proposal_type": "04. Course SLO Only Revision",
+    "reports": [
+     "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6763?entityType=Course&reportId=270"
+    ]
+   }
+  ],
+  "APE 160C": [
+   {
+    "course_id": 6764,
+    "title": "Advanced Adapted Physical Exercise",
+    "proposal_type": "04. Course SLO Only Revision",
+    "reports": [
+     "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6764?entityType=Course&reportId=270"
+    ]
+   }
+  ],
+  "CHDV 105": [
+   {
+    "course_id": 5745,
+    "title": "Introduction to Elementary Education",
+    "proposal_type": "02. New Course",
+    "reports": [
+     "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/5745?entityType=Course&reportId=270"
+    ]
+   }
+  ],
+  "CT 60A": [
+   {
+    "course_id": 6087,
+    "title": "Construction Lab",
+    "proposal_type": "01. Course Substantial Revision",
+    "reports": [
+     "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6087?entityType=Course&reportId=270"
+    ]
+   }
+  ],
+  "CT 60B": [
+   {
+    "course_id": 6086,
+    "title": "Construction Lab",
+    "proposal_type": "01. Course Substantial Revision",
+    "reports": [
+     "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6086?entityType=Course&reportId=270"
+    ]
+   }
+  ],
+  "CT 60C": [
+   {
+    "course_id": 6085,
+    "title": "Construction Lab",
+    "proposal_type": "01. Course Substantial Revision",
+    "reports": [
+     "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6085?entityType=Course&reportId=270"
+    ]
+   }
+  ],
+  "CT 60D": [
+   {
+    "course_id": 6084,
+    "title": "Construction Lab",
+    "proposal_type": "01. Course Substantial Revision",
+    "reports": [
+     "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6084?entityType=Course&reportId=270"
+    ]
+   }
+  ],
+  "CTPW 116A": [
+   {
+    "course_id": 6058,
+    "title": "Water Distribution Systems I",
+    "proposal_type": "01. Course Substantial Revision",
+    "reports": [
+     "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6058?entityType=Course&reportId=270"
+    ]
+   }
+  ],
+  "CTPW 119": [
+   {
+    "course_id": 6061,
+    "title": "Wastewater Operations",
+    "proposal_type": "01. Course Substantial Revision",
+    "reports": [
+     "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6061?entityType=Course&reportId=270"
+    ]
+   }
+  ],
+  "PHIL 118": [
+   {
+    "course_id": 7971,
+    "title": "Philosophy of Science",
+    "proposal_type": "01. Course Substantial Revision",
+    "reports": [
+     "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7971?entityType=Course&reportId=270"
+    ]
+   }
+  ]
+ },
+ "courses": [
+  {
+   "code": "APE 160A",
+   "title": "Introduction to Adapted Physical Exercise",
+   "course_id": 6762,
+   "control_number": "CCC000292082",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Victor Valley College",
+   "report": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6762?entityType=Course&reportId=270",
+   "college_slug": "victor_valley"
+  },
+  {
+   "code": "APE 160B",
+   "title": "Intermediate Adapted Physical Exercise",
+   "course_id": 6763,
+   "control_number": "CCC000564979",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Victor Valley College",
+   "report": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6763?entityType=Course&reportId=270",
+   "college_slug": "victor_valley"
+  },
+  {
+   "code": "APE 160C",
+   "title": "Advanced Adapted Physical Exercise",
+   "course_id": 6764,
+   "control_number": "CCC000564978",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Victor Valley College",
+   "report": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6764?entityType=Course&reportId=270",
+   "college_slug": "victor_valley"
+  },
+  {
+   "code": "CHDV 105",
+   "title": "Introduction to Elementary Education",
+   "course_id": 5745,
+   "control_number": "CCC000608570",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Victor Valley College",
+   "report": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/5745?entityType=Course&reportId=270",
+   "college_slug": "victor_valley"
+  },
+  {
+   "code": "CT 60A",
+   "title": "Construction Lab",
+   "course_id": 6087,
+   "control_number": "CCC000266664",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Victor Valley College",
+   "report": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6087?entityType=Course&reportId=270",
+   "college_slug": "victor_valley"
+  },
+  {
+   "code": "CT 60B",
+   "title": "Construction Lab",
+   "course_id": 6086,
+   "control_number": "CCC000335910",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Victor Valley College",
+   "report": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6086?entityType=Course&reportId=270",
+   "college_slug": "victor_valley"
+  },
+  {
+   "code": "CT 60C",
+   "title": "Construction Lab",
+   "course_id": 6085,
+   "control_number": "CCC000247218",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Victor Valley College",
+   "report": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6085?entityType=Course&reportId=270",
+   "college_slug": "victor_valley"
+  },
+  {
+   "code": "CT 60D",
+   "title": "Construction Lab",
+   "course_id": 6084,
+   "control_number": "CCC000316960",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Victor Valley College",
+   "report": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6084?entityType=Course&reportId=270",
+   "college_slug": "victor_valley"
+  },
+  {
+   "code": "CTPW 116A",
+   "title": "Water Distribution Systems I",
+   "course_id": 6058,
+   "control_number": "CCC000263813",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Victor Valley College",
+   "report": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6058?entityType=Course&reportId=270",
+   "college_slug": "victor_valley"
+  },
+  {
+   "code": "CTPW 119",
+   "title": "Wastewater Operations",
+   "course_id": 6061,
+   "control_number": "CCC000209302",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Victor Valley College",
+   "report": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6061?entityType=Course&reportId=270",
+   "college_slug": "victor_valley"
+  },
+  {
+   "code": "PHIL 118",
+   "title": "Philosophy of Science",
+   "course_id": 7971,
+   "control_number": "CCC000619781",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Victor Valley College",
+   "report": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7971?entityType=Course&reportId=270",
+   "college_slug": "victor_valley"
+  }
+ ]
+}

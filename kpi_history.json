@@ -5436,7 +5436,7 @@
     "apprentice_colleges": 31
   },
   {
-    "date": "2027-01-01",
+    "date": "2026-12-31",
     "students": 64995,
     "students_military": 35661,
     "students_workforce": 29468,
@@ -5455,6 +5455,12 @@
     "ccc_exhibits": 159,
     "ccc_collaborative": 69,
     "articulating_colleges": 106,
+    "units_military": 165757.2,
+    "units_workforce": 178372.0,
+    "units_apprentice": 28765.9,
+    "transcribed_units_military": 19227.5,
+    "transcribed_units_workforce": 135029.1,
+    "transcribed_units_apprentice": 6378.0,
     "pathways_with_cpl": 2663,
     "apprentice_exhibits": 293,
     "apprentice_sections": 980,
