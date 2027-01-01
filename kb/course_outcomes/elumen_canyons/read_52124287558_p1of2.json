@@ -26748,7 +26748,7 @@
    "start_term": "Summer 2026",
    "end_term": null,
    "description": "Explores advanced techniques to complete a professional, polished feature film screenplay. Course will examine character development, dialogue and exploring genres and will also explore pitching, marketing, business and legal aspects of screenwriting.",
-   "code": "MEA-208",
+   "code": "NC.MEA-208",
    "report": "https://api-prod.elumenapp.com/curriculum/api/courses/v2/68443242-ed16-417a-b577-c1eaf1337da3?tenant=canyons.elumenapp.com",
    "status": 200,
    "source_kind": "course_outline",
@@ -26780,12 +26780,10 @@
    ],
    "college": "College of the Canyons",
    "college_id": 36,
-   "match": "norm_code_title",
+   "match": "control_number",
    "coci_title": "Advanced Screenwriting",
-   "confidence": 60,
-   "flags": [
-    "code_norm_only"
-   ],
+   "confidence": 95,
+   "flags": [],
    "why_none": null,
    "versions": 1
   },
@@ -39360,7 +39358,7 @@
    "start_term": "Fall 2026",
    "end_term": null,
    "description": "Explores Real Estate finance in California, including analyses of lending sources and practices, loan processing, governmental loans, appraisals, and methods of financing commercial and residential properties. This course satisfies one of the California Department of Real Estate (DRE) Salesperson Examination electives and is required for applicants for the California DRE Real Estate Broker examination.",
-   "code": "NC.REAL-105",
+   "code": "REAL-105",
    "report": "https://api-prod.elumenapp.com/curriculum/api/courses/v2/0cfbcce9-5488-11f1-a371-75913a235b65?tenant=canyons.elumenapp.com",
    "status": 200,
    "source_kind": "course_outline",
@@ -39392,12 +39390,10 @@
    ],
    "college": "College of the Canyons",
    "college_id": 36,
-   "match": "norm_code_title",
+   "match": "control_number",
    "coci_title": "Real Estate Financing",
-   "confidence": 60,
-   "flags": [
-    "code_norm_only"
-   ],
+   "confidence": 95,
+   "flags": [],
    "why_none": null,
    "versions": 1
   },
@@ -39413,7 +39409,7 @@
    "start_term": "Fall 2026",
    "end_term": null,
    "description": "Examines California real estate law, including classes of property, fixtures, easements, estates or interests in real property, contracts, agency, conveyances, and security devices. This course satisfies one of the California Department of Real Estate (DRE) Salesperson electives and is required of applicants for the Real Estate Broker examination.",
-   "code": "NC.REAL-115",
+   "code": "REAL-115",
    "report": "https://api-prod.elumenapp.com/curriculum/api/courses/v2/5709d275-6e70-11f1-8079-ff64f024913d?tenant=canyons.elumenapp.com",
    "status": 200,
    "source_kind": "course_outline",
@@ -39445,12 +39441,10 @@
    ],
    "college": "College of the Canyons",
    "college_id": 36,
-   "match": "norm_code_title",
+   "match": "control_number",
    "coci_title": "Legal Aspects of Real Estate",
-   "confidence": 60,
-   "flags": [
-    "code_norm_only"
-   ],
+   "confidence": 95,
+   "flags": [],
    "why_none": null,
    "versions": 1
   },
@@ -50228,7 +50222,7 @@
    "start_term": "Fall 2026",
    "end_term": null,
    "description": "The third of a three-part series providing advanced theory and applications of gas tungsten arc welding (GTAW). Emphasize safety procedures, use of GTAW equipment and advanced techniques in accordance with the American Welding Society SENSE Entry-Level program and National Coalition of Certification Centers (NC3).",
-   "code": "WELD-113C",
+   "code": "WELD-112C",
    "report": "https://api-prod.elumenapp.com/curriculum/api/courses/v2/b341a9ed-637e-11f1-ad98-ff10245652dd?tenant=canyons.elumenapp.com",
    "status": 200,
    "source_kind": "course_outline",
@@ -50262,10 +50256,12 @@
    ],
    "college": "College of the Canyons",
    "college_id": 36,
-   "match": "control_number",
-   "coci_title": "Intermediate Pipe Welding",
-   "confidence": 95,
-   "flags": [],
+   "match": "code_title",
+   "coci_title": "Advanced Gas Tungsten Arc Welding",
+   "confidence": 70,
+   "flags": [
+    "control_other_course"
+   ],
    "why_none": null,
    "versions": 2
   },

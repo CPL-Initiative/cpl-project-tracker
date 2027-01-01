@@ -5095,7 +5095,7 @@
    "version_status": "Approved",
    "approved": "2026-03-10T23:23:46.000Z",
    "description": "This course provides campus newspaper editors an introduction to practices and feedback in editorial writing and the analysis of editorial problems. Emphasis is placed on developing newsroom leadership skills and formulating editorial policy.",
-   "code": "JOURNAL 218-1",
+   "code": "JOURNAL 219-1",
    "report": "https://portalapi-laccd.elumenapp.com/public/courses/44108",
    "status": 200,
    "source_kind": "course_outline",
@@ -5127,7 +5127,7 @@
    "college": "East Los Angeles College",
    "college_id": 49,
    "match": "control_number",
-   "coci_title": "Publication Laboratory I",
+   "coci_title": "Techniques for Staff Editors I",
    "confidence": 95,
    "flags": [],
    "why_none": null,
@@ -5204,7 +5204,7 @@
    "version_status": "Approved",
    "approved": "2023-05-24T04:32:09.000Z",
    "description": "This course increases and helps maintain both cardiovascular endurance and leg strength through stationary bike workouts. Resting and target heart rates are used to monitor improvements in the students' cardiovascular system.",
-   "code": "KIN 301-1",
+   "code": "KIN 328-1",
    "report": "https://portalapi-laccd.elumenapp.com/public/courses/30369",
    "status": 200,
    "source_kind": "course_outline",
@@ -5237,12 +5237,10 @@
    ],
    "college": "East Los Angeles College",
    "college_id": 49,
-   "match": "code",
-   "coci_title": "Stretching for Flexibility - 1",
-   "confidence": 70,
-   "flags": [
-    "title_differs"
-   ],
+   "match": "control_number",
+   "coci_title": "BICYCLE SPINNING I",
+   "confidence": 95,
+   "flags": [],
    "why_none": null,
    "versions": 1
   },
@@ -5262,7 +5260,7 @@
    "version_status": "Approved",
    "approved": "2024-03-05T17:57:03.000Z",
    "description": "This course covers advanced techniques of swimming, terminology, and fluid mechanics in water. Swimming strokes include front crawl, back crawl, breaststroke, and butterfly. Racing starts, flip turns, dives, and touch turns are introduced on an advanced level. Advanced principles of training include interval training concepts, increase yardage and advanced breathing techniques to build endurance. Indoor and outdoor water safety is reviewed in this course.",
-   "code": "KIN 301-1",
+   "code": "KIN 301-3",
    "report": "https://portalapi-laccd.elumenapp.com/public/courses/33270",
    "status": 200,
    "source_kind": "course_outline",
@@ -5296,12 +5294,11 @@
    ],
    "college": "East Los Angeles College",
    "college_id": 49,
-   "match": "norm_code",
-   "coci_title": "Stretching for Flexibility - 1",
-   "confidence": 45,
+   "match": "control_number_coci",
+   "coci_title": "Swimming Skills III",
+   "confidence": 90,
    "flags": [
-    "code_norm_only",
-    "title_differs"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -5322,7 +5319,7 @@
    "version_status": "Approved",
    "approved": "2025-09-29T18:37:41.000Z",
    "description": "This class is designed to teach the basic fundamental skills and knowledge necessary to play tennis such as the forehand, backhand, serve and volley, both in singles and doubles play. This course also introduces the selection and care of equipment, rules, proper etiquette, terminology, positioning and strategies of the game, and the components of fitness.",
-   "code": "KIN 301-1",
+   "code": "KIN 371-1",
    "report": "https://portalapi-laccd.elumenapp.com/public/courses/40896",
    "status": 200,
    "source_kind": "course_outline",
@@ -5358,12 +5355,10 @@
    ],
    "college": "East Los Angeles College",
    "college_id": 49,
-   "match": "code",
-   "coci_title": "Stretching for Flexibility - 1",
-   "confidence": 70,
-   "flags": [
-    "title_differs"
-   ],
+   "match": "control_number",
+   "coci_title": "Tennis I",
+   "confidence": 95,
+   "flags": [],
    "why_none": null,
    "versions": 1
   },
@@ -5383,7 +5378,7 @@
    "version_status": "Approved",
    "approved": "2025-01-14T22:52:05.000Z",
    "description": "This course expands on foundational weight training principles, introducing more advanced techniques tailored for intermediate lifters. Students explore intermediate training methods, periodization strategies, and the customization of workout programs. Emphasis will be placed on developing strength, hypertrophy, and muscular endurance, while maintaining a strong focus on proper form, safety, and effective recovery strategies.",
-   "code": "KIN 301-2",
+   "code": "KIN 250-2",
    "report": "https://portalapi-laccd.elumenapp.com/public/courses/37296",
    "status": 200,
    "source_kind": "course_outline",
@@ -5415,10 +5410,12 @@
    ],
    "college": "East Los Angeles College",
    "college_id": 49,
-   "match": "control_number",
-   "coci_title": "Stretching for Flexibility II",
-   "confidence": 95,
-   "flags": [],
+   "match": "control_number_coci",
+   "coci_title": "Weight Training Skills II",
+   "confidence": 90,
+   "flags": [
+    "outside_active_programs"
+   ],
    "why_none": null,
    "versions": 1
   },
@@ -5438,7 +5435,7 @@
    "version_status": "Approved",
    "approved": "2024-05-01T21:18:38.000Z",
    "description": "This course covers advanced principles that encourage positive attitudes and habits with regard to cardiovascular efficiency, body composition, flexibility, muscular strength, and muscular endurance to achieve lifelong fitness. The students rotate through a series of weight training, core, and cardiovascular exercises in both anaerobic and aerobic training methods. Each student upon entry, is screened and assessed using a variety of physical fitness measuring techniques. The screening and assessment process is then repeated at the conclusion of the semester. This class also gives students the tools to achieve lifelong fitness and the techniques and knowledge to better prevent heart disease and diabetes.",
-   "code": "KIN 327-1",
+   "code": "KIN 327-3",
    "report": "https://portalapi-laccd.elumenapp.com/public/courses/34316",
    "status": 200,
    "source_kind": "course_outline",
@@ -5473,13 +5470,12 @@
    ],
    "college": "East Los Angeles College",
    "college_id": 49,
-   "match": "norm_code",
-   "coci_title": "Stretching for Flexibility - 1",
-   "confidence": 45,
+   "match": "none",
+   "coci_title": null,
+   "confidence": 30,
    "flags": [
     "control_number_absent",
-    "code_norm_only",
-    "title_differs"
+    "no_code_match"
    ],
    "why_none": null,
    "versions": 1
@@ -6628,7 +6624,7 @@
    "version_status": "Approved",
    "approved": "2025-09-28T16:25:00.000Z",
    "description": "This is the third level of this course. Students are assigned third level pop songs, folk music, rock music, musical pieces, and/or Broadway musical songs, rehearse and perform in a variety of small combo settings. Emphasis is placed on presentation, live performances, and interaction with student arrangers.",
-   "code": "MUSIC 261-3",
+   "code": "MUSIC 783-3",
    "report": "https://portalapi-laccd.elumenapp.com/public/courses/40859",
    "status": 200,
    "source_kind": "course_outline",
@@ -6662,7 +6658,7 @@
    "college": "East Los Angeles College",
    "college_id": 49,
    "match": "code_title",
-   "coci_title": "Music Performance Workshop III",
+   "coci_title": "Pop Music Workshop III",
    "confidence": 90,
    "flags": [],
    "why_none": null,
@@ -12249,7 +12245,7 @@
    "version_status": "Approved",
    "approved": "2024-05-01T21:54:30.000Z",
    "description": "In this hands-on course students learn the practical direct to work skills of electric and lighting techniques. The equipment, tools, and safe practices include, but not are not limited to: lighting principles, power distribution, lighting instruments, rigging, set organization, controlling light, various lighting set ups, and safety.",
-   "code": "CINEMA 002",
+   "code": "CINEMA 038-2",
    "report": "https://portalapi-laccd.elumenapp.com/public/courses/33070",
    "status": 200,
    "source_kind": "course_outline",
@@ -12291,12 +12287,10 @@
    ],
    "college": "Los Angeles City College",
    "college_id": 69,
-   "match": "code",
-   "coci_title": "Beginning Motion Picture Workshop",
-   "confidence": 70,
-   "flags": [
-    "title_differs"
-   ],
+   "match": "control_number",
+   "coci_title": "Motion Picture Stage Electric and Lighting Techniques",
+   "confidence": 95,
+   "flags": [],
    "why_none": null,
    "versions": 1
   },
@@ -14318,7 +14312,7 @@
    "version_status": "Approved",
    "approved": "2023-04-16T06:12:08.000Z",
    "description": "Students learn intermediate newspaper editing skills through the publication of the campus newspaper, the Collegian. Editors check facts, spelling, grammar, and Associated Press style for all copy; improve stories and oversee major revision; collaborate with news design staff, photographers, and reporters; and create style sheets and dummy pages for upcoming issues.",
-   "code": "JOURNAL 217-2",
+   "code": "JOURNAL 218-2",
    "report": "https://portalapi-laccd.elumenapp.com/public/courses/29860",
    "status": 200,
    "source_kind": "course_outline",
@@ -14349,12 +14343,10 @@
    ],
    "college": "Los Angeles City College",
    "college_id": 69,
-   "match": "code",
-   "coci_title": "MAGAZINE PRODUCTION 2",
-   "confidence": 70,
-   "flags": [
-    "title_differs"
-   ],
+   "match": "control_number",
+   "coci_title": "PRACTICAL EDITING II",
+   "confidence": 95,
+   "flags": [],
    "why_none": null,
    "versions": 1
   },
@@ -14374,7 +14366,7 @@
    "version_status": "Approved",
    "approved": "2023-08-16T17:28:57.000Z",
    "description": "This course is designed to meet the needs of students with disabilities who require restricted or modified activities. Individualized exercise programs are performed by students with instructional emphasis placed on strength training principles and techniques.",
-   "code": "KIN 201-1",
+   "code": "KIN 046-1",
    "report": "https://portalapi-laccd.elumenapp.com/public/courses/28673",
    "status": 200,
    "source_kind": "course_outline",
@@ -14407,11 +14399,12 @@
    ],
    "college": "Los Angeles City College",
    "college_id": 69,
-   "match": "code_title",
-   "coci_title": "ADAPTED STRENGTH TRAINING I",
-   "confidence": 70,
+   "match": "none",
+   "coci_title": null,
+   "confidence": 30,
    "flags": [
-    "control_number_absent"
+    "control_number_absent",
+    "no_code_match"
    ],
    "why_none": null,
    "versions": 2
@@ -14432,7 +14425,7 @@
    "version_status": "Approved",
    "approved": "2025-11-19T17:02:00.000Z",
    "description": "Students learn techniques for managing stress through movement, dance therapy, dance meditation, authentic movement studies, breathing exercises, yoga, physical therapy, and varied relaxation exercises.",
-   "code": "KIN 201-1",
+   "code": "KIN 249-1",
    "report": "https://portalapi-laccd.elumenapp.com/public/courses/40958",
    "status": 200,
    "source_kind": "course_outline",
@@ -14468,12 +14461,10 @@
    ],
    "college": "Los Angeles City College",
    "college_id": 69,
-   "match": "code",
-   "coci_title": "ADAPTED STRENGTH TRAINING I",
-   "confidence": 70,
-   "flags": [
-    "title_differs"
-   ],
+   "match": "control_number",
+   "coci_title": "Stress Management Techniques Through Movement I",
+   "confidence": 95,
+   "flags": [],
    "why_none": null,
    "versions": 1
   },
@@ -15585,7 +15576,7 @@
    "version_status": "Approved",
    "approved": "2026-02-21T06:42:04.000Z",
    "description": "Students rehearse and perform assigned second level pop songs, folk music, rock music, musical pieces, and/or Broadway musical songs in a variety of small combo settings. Emphasis is placed on presentation and live performance.",
-   "code": "MUSIC 180-2",
+   "code": "MUSIC 783-2",
    "report": "https://portalapi-laccd.elumenapp.com/public/courses/43887",
    "status": 200,
    "source_kind": "course_outline",
@@ -15619,12 +15610,12 @@
    ],
    "college": "Los Angeles City College",
    "college_id": 69,
-   "match": "code",
-   "coci_title": "Jazz Improvisation Workshop II",
-   "confidence": 70,
+   "match": "none",
+   "coci_title": null,
+   "confidence": 30,
    "flags": [
     "control_number_unknown",
-    "title_differs"
+    "no_code_match"
    ],
    "why_none": null,
    "versions": 1
@@ -15645,7 +15636,7 @@
    "version_status": "Approved",
    "approved": "2025-07-21T00:00:00.000Z",
    "description": "Students rehearse and perform assigned fourth level pop songs, folk music, rock music, musical pieces, and/or Broadway musical songs in a variety of small combo settings. Emphasis is placed on presentation and live performance.",
-   "code": "MUSIC 180-4",
+   "code": "MUSIC 783-4",
    "report": "https://portalapi-laccd.elumenapp.com/public/courses/39917",
    "status": 200,
    "source_kind": "course_outline",
@@ -15679,12 +15670,12 @@
    ],
    "college": "Los Angeles City College",
    "college_id": 69,
-   "match": "code",
-   "coci_title": "Jazz Improvisation Workshop IV",
-   "confidence": 70,
+   "match": "none",
+   "coci_title": null,
+   "confidence": 30,
    "flags": [
     "control_number_unknown",
-    "title_differs"
+    "no_code_match"
    ],
    "why_none": null,
    "versions": 1
@@ -17293,7 +17284,7 @@
    "version_status": "Approved",
    "approved": "2024-05-01T22:24:08.000Z",
    "description": "The student learns to engage in character and text analysis of roles in staged scenes at an advanced level. Emphasis is placed upon the student's demonstration of advanced rehearsal processes and techniques.",
-   "code": "THEATER 105-2",
+   "code": "THEATER 274-2",
    "report": "https://portalapi-laccd.elumenapp.com/public/courses/33253",
    "status": 200,
    "source_kind": "course_outline",
@@ -17352,10 +17343,12 @@
    ],
    "college": "Los Angeles City College",
    "college_id": 69,
-   "match": "control_number",
-   "coci_title": "Advanced Applied Acting-Level II",
-   "confidence": 95,
-   "flags": [],
+   "match": "control_number_coci",
+   "coci_title": "ADVANCED APPLIED ACTING LEVEL II",
+   "confidence": 90,
+   "flags": [
+    "outside_active_programs"
+   ],
    "why_none": null,
    "versions": 1
   },
@@ -17375,7 +17368,7 @@
    "version_status": "Approved",
    "approved": "2024-05-01T22:20:00.000Z",
    "description": "Level-four costume students receive practical experience in production roles for plays produced by the department for public presentation. Emphasis on professional wardrobe/dressing room practices, construction, alteration, maintenance, repair, cleaning, and storage of costumes at level four. Assignments include stitcher, wardrobe assistant, wardrobe crew head, assistant costume designer, or costume designer at level four. Class activities include sewing, fitting, altering costumes, selecting costume items from storage, cleaning, repairing, and maintaining costume stock. Students must be available for additional rehearsals and performances.",
-   "code": "THEATER 105-4",
+   "code": "THEATER 425-4",
    "report": "https://portalapi-laccd.elumenapp.com/public/courses/33264",
    "status": 200,
    "source_kind": "course_outline",
@@ -17401,12 +17394,10 @@
    ],
    "college": "Los Angeles City College",
    "college_id": 69,
-   "match": "code",
-   "coci_title": null,
-   "confidence": 70,
-   "flags": [
-    "title_unchecked"
-   ],
+   "match": "control_number",
+   "coci_title": "APPLIED COSTUMING FOR THE THEATER IV",
+   "confidence": 95,
+   "flags": [],
    "why_none": null,
    "versions": 1
   },
@@ -19722,7 +19713,7 @@
    "version_status": "Approved",
    "approved": "2022-10-12T16:40:48.000Z",
    "description": "This course introduces cloud computing which shifts information systems from on-premises computing infrastructure to highly scalable Internet architectures. The course provides a solid foundation of cloud computing technologies and provides students with the understanding required to effectively evaluate and assess the business and technical benefits of cloud computing and cloud applications. Students analyze a variety of cloud services (storage, servers and software applications) and cloud providers. Case studies are used to examine various industry cloud practices and applications. The course also surveys cloud careers and discusses industry demand for cloud skills. This course prepares students for industry certification 'AWS Cloud Practitioner'.",
-   "code": "CIS 193",
+   "code": "CIS 192",
    "report": "https://portalapi-laccd.elumenapp.com/public/courses/26070",
    "status": 200,
    "source_kind": "course_outline",
@@ -19766,10 +19757,12 @@
    ],
    "college": "Los Angeles Harbor College",
    "college_id": 70,
-   "match": "control_number",
-   "coci_title": "DATABASE ESSENTIALS IN AMAZON WEB SERVICES",
-   "confidence": 95,
-   "flags": [],
+   "match": "code_title",
+   "coci_title": "INTRODUCTION TO CLOUD COMPUTING",
+   "confidence": 70,
+   "flags": [
+    "control_other_course"
+   ],
    "why_none": null,
    "versions": 1
   },
@@ -21233,7 +21226,7 @@
    "version_status": "Approved",
    "approved": "2025-01-10T18:12:59.000Z",
    "description": "Students develop muscular strength and endurance using weight machines and free weights. They employ proper training techniques necessary to maintain personal fitness throughout the lifespan.",
-   "code": "KIN 217-1",
+   "code": "KIN 250-1",
    "report": "https://portalapi-laccd.elumenapp.com/public/courses/37240",
    "status": 200,
    "source_kind": "course_outline",
@@ -21267,12 +21260,10 @@
    ],
    "college": "Los Angeles Harbor College",
    "college_id": 70,
-   "match": "code",
-   "coci_title": null,
-   "confidence": 70,
-   "flags": [
-    "title_unchecked"
-   ],
+   "match": "control_number",
+   "coci_title": "WEIGHT TRAINING SKILLS I",
+   "confidence": 95,
+   "flags": [],
    "why_none": null,
    "versions": 1
   },
@@ -21292,7 +21283,7 @@
    "version_status": "Approved",
    "approved": "2025-01-10T18:28:18.000Z",
    "description": "Students develop resistance training experience and become involved in a higher level of exercise. They will be exposed to a wide variety of machine as well as free weight exercises and will then design a program based on individual needs.",
-   "code": "KIN 217-2",
+   "code": "KIN 250-2",
    "report": "https://portalapi-laccd.elumenapp.com/public/courses/37242",
    "status": 200,
    "source_kind": "course_outline",
@@ -21326,12 +21317,10 @@
    ],
    "college": "Los Angeles Harbor College",
    "college_id": 70,
-   "match": "code",
-   "coci_title": "FLAG/TOUCH FOOTBALL SKILLS II",
-   "confidence": 70,
-   "flags": [
-    "title_differs"
-   ],
+   "match": "control_number",
+   "coci_title": "WEIGHT TRAINING SKILLS II",
+   "confidence": 95,
+   "flags": [],
    "why_none": null,
    "versions": 1
   },
@@ -21872,7 +21861,7 @@
    "version_status": "Approved",
    "approved": "2023-03-20T17:49:14.000Z",
    "description": "This course is the second in a sequence of four intended for music majors who plan to earn a music certificate, degree, and/or transfer to a four-year music program. It presents techniques for vocal and keyboard sight reading, improvisation, and melodic and harmonic dictation of music featuring the concepts presented in its counterpart music theory course.",
-   "code": "MUSIC 180-2",
+   "code": "MUSIC 217-2",
    "report": "https://portalapi-laccd.elumenapp.com/public/courses/29337",
    "status": 200,
    "source_kind": "course_outline",
@@ -21914,12 +21903,10 @@
    ],
    "college": "Los Angeles Harbor College",
    "college_id": 70,
-   "match": "code",
-   "coci_title": null,
-   "confidence": 70,
-   "flags": [
-    "title_unchecked"
-   ],
+   "match": "control_number",
+   "coci_title": "MUSICIANSHIP II",
+   "confidence": 95,
+   "flags": [],
    "why_none": null,
    "versions": 1
   },
@@ -21939,7 +21926,7 @@
    "version_status": "Approved",
    "approved": "2023-03-20T17:50:27.000Z",
    "description": "This course is the last in a sequence of four intended for music majors who plan to earn a music certificate, degree, and/or transfer to a four-year music program. It presents techniques for vocal and keyboard sight reading, improvisation, and melodic and harmonic dictation of music featuring the concepts presented in its counterpart music theory course.",
-   "code": "MUSIC 180-4",
+   "code": "MUSIC 217-4",
    "report": "https://portalapi-laccd.elumenapp.com/public/courses/29339",
    "status": 200,
    "source_kind": "course_outline",
@@ -21981,12 +21968,10 @@
    ],
    "college": "Los Angeles Harbor College",
    "college_id": 70,
-   "match": "code",
-   "coci_title": null,
-   "confidence": 70,
-   "flags": [
-    "title_unchecked"
-   ],
+   "match": "control_number",
+   "coci_title": "MUSICIANSHIP IV",
+   "confidence": 95,
+   "flags": [],
    "why_none": null,
    "versions": 1
   },
@@ -22985,7 +22970,7 @@
    "version_status": "Approved",
    "approved": "2024-01-08T16:24:32.000Z",
    "description": "An introduction to starting a small business. Topics include: Concept kick start, key decisions and considerations when creating a business, protecting the value of your idea, types of ownership, legal obligations, networking resources, writing a business plan outline, small business information resources, and business readiness assessment. This course fulfills a requirement for a certificate of completion in Sustainable Small Business Development.",
-   "code": "VOC ED 190CE",
+   "code": "VOC ED 191CE",
    "report": "https://portalapi-laccd.elumenapp.com/public/courses/32717",
    "status": 200,
    "source_kind": "course_outline",
@@ -23016,10 +23001,12 @@
    ],
    "college": "Los Angeles Harbor College",
    "college_id": 70,
-   "match": "control_number",
-   "coci_title": "Pathway to Socially Responsible Entrepreneurship",
-   "confidence": 95,
-   "flags": [],
+   "match": "code_title",
+   "coci_title": "Starting Your Own Small Business",
+   "confidence": 70,
+   "flags": [
+    "control_other_course"
+   ],
    "why_none": null,
    "versions": 2
   },
@@ -26314,7 +26301,7 @@
    "version_status": "Approved",
    "approved": "2025-02-10T00:00:00.000Z",
    "description": "Introductory techniques based on the Pilates concepts are used; concentration, breath, posture, and control. Designed to improve flexibility while developing muscular strength and muscular endurance in the core muscles: abdominal area, lower back, hips, and buttocks.",
-   "code": "KIN 268-1",
+   "code": "KIN 347-1",
    "report": "https://portalapi-laccd.elumenapp.com/public/courses/37606",
    "status": 200,
    "source_kind": "course_outline",
@@ -26343,12 +26330,10 @@
    ],
    "college": "Los Angeles Mission College",
    "college_id": 71,
-   "match": "code",
-   "coci_title": "Swimming Non-Swimmer I",
-   "confidence": 70,
-   "flags": [
-    "title_differs"
-   ],
+   "match": "control_number",
+   "coci_title": "Pilates Mat I",
+   "confidence": 95,
+   "flags": [],
    "why_none": null,
    "versions": 1
   },
@@ -26424,7 +26409,7 @@
    "version_status": "Approved",
    "approved": "2025-02-10T00:00:00.000Z",
    "description": "Designed to introduce beginning levels of basketball skills such as passing, shooting, defense and rebounding. The course will introduce rules, proper etiquette, terminology, and the components of fitness at a beginning level. Additional skills will include learning a proper lay up at the beginning level.",
-   "code": "KIN 316-2",
+   "code": "KIN 387-2",
    "report": "https://portalapi-laccd.elumenapp.com/public/courses/37619",
    "status": 200,
    "source_kind": "course_outline",
@@ -26456,12 +26441,10 @@
    ],
    "college": "Los Angeles Mission College",
    "college_id": 71,
-   "match": "code",
-   "coci_title": "BODY CONDITIONING II",
-   "confidence": 70,
-   "flags": [
-    "title_differs"
-   ],
+   "match": "control_number",
+   "coci_title": "Basketball II",
+   "confidence": 95,
+   "flags": [],
    "why_none": null,
    "versions": 1
   },
@@ -26481,7 +26464,7 @@
    "version_status": "Approved",
    "approved": "2025-02-10T00:00:00.000Z",
    "description": "Develops basketball skills of passing, dribbling, shooting, and rebounding at an intermediate level. The course will cover rules, proper etiquette, terminology, and the components of fitness at an intermediate level. Additional skill will include learning a proper jump shot.",
-   "code": "KIN 387-1",
+   "code": "KIN 387-3",
    "report": "https://portalapi-laccd.elumenapp.com/public/courses/37620",
    "status": 200,
    "source_kind": "course_outline",
@@ -26515,12 +26498,11 @@
    ],
    "college": "Los Angeles Mission College",
    "college_id": 71,
-   "match": "norm_code",
-   "coci_title": "Swimming Non-Swimmer I",
-   "confidence": 45,
+   "match": "control_number_coci",
+   "coci_title": "BASKETBALL III",
+   "confidence": 90,
    "flags": [
-    "code_norm_only",
-    "title_differs"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -33636,7 +33618,7 @@
    "version_status": "Approved",
    "approved": "2026-07-01T22:39:50.000Z",
    "description": "In this introductory swimming course students learn and practice freestyle and backstroke. Upon completion of this course, students will be able to perform these basic introductory strokes, understand injury prevention strategies and dryland exercises for swimming.",
-   "code": "KIN 217-1",
+   "code": "KIN 301-1",
    "report": "https://portalapi-laccd.elumenapp.com/public/courses/46076",
    "status": 200,
    "source_kind": "course_outline",
@@ -33666,12 +33648,10 @@
    ],
    "college": "Los Angeles Pierce College",
    "college_id": 72,
-   "match": "code",
-   "coci_title": null,
-   "confidence": 70,
-   "flags": [
-    "title_unchecked"
-   ],
+   "match": "control_number",
+   "coci_title": "Swimming Skills I",
+   "confidence": 95,
+   "flags": [],
    "why_none": null,
    "versions": 1
   },
@@ -34508,7 +34488,7 @@
    "version_status": "Approved",
    "approved": "2026-03-04T22:19:21.000Z",
    "description": "Students work in a master-class environment, rehearsing music appropriate to their instrument/voice at skill level 1. Students prepare, rehearse and perform or record selected musical works, focusing on rhythm, intonation, articulation, expression. Additional emphasis is on basic microphone technique and monitoring. Students also learn and practice professional standards of conduct. The Student Learning Outcome for this course is a final public performance.",
-   "code": "MUSIC 216-1",
+   "code": "MUSIC 250-1",
    "report": "https://portalapi-laccd.elumenapp.com/public/courses/44052",
    "status": 200,
    "source_kind": "course_outline",
@@ -34539,12 +34519,10 @@
    ],
    "college": "Los Angeles Pierce College",
    "college_id": 72,
-   "match": "code",
-   "coci_title": null,
-   "confidence": 70,
-   "flags": [
-    "title_unchecked"
-   ],
+   "match": "control_number",
+   "coci_title": "Music Performance Workshop I",
+   "confidence": 95,
+   "flags": [],
    "why_none": null,
    "versions": 1
   },
@@ -34564,7 +34542,7 @@
    "version_status": "Approved",
    "approved": "2022-06-15T15:28:03.000Z",
    "description": "Students continue to work in a master-class environment, rehearsing music appropriate to their instrument/voice. Students prepare, rehearse and perform or record selected musical works, focusing on rhythm, intonation, articulation, expression. Additional emphasis is on basic microphone technique and monitoring. Students also learn and practice professional standards of conduct. The Student Learning Outcome for this course is a final public performance.",
-   "code": "MUSIC 216-3",
+   "code": "MUSIC 250-3",
    "report": "https://portalapi-laccd.elumenapp.com/public/courses/20419",
    "status": 200,
    "source_kind": "course_outline",
@@ -34595,12 +34573,10 @@
    ],
    "college": "Los Angeles Pierce College",
    "college_id": 72,
-   "match": "code",
-   "coci_title": null,
-   "confidence": 70,
-   "flags": [
-    "title_unchecked"
-   ],
+   "match": "control_number",
+   "coci_title": "Music Performance Workshop III",
+   "confidence": 95,
+   "flags": [],
    "why_none": null,
    "versions": 1
   },
@@ -39916,7 +39892,7 @@
    "version_status": "Approved",
    "approved": "2026-06-08T00:00:00.000Z",
    "description": "Students focus on achieving cardiovascular fitness and a healthy lifestyle through walking programs and gate training. Course topics include shoe selection, posture, gait, walking styles, flexibility, clothing, creating a walking program,nutrition,BMI,cardiovascular disease prevention and assessing fitness level.",
-   "code": "KIN 229-1",
+   "code": "KIN 234-1",
    "report": "https://portalapi-laccd.elumenapp.com/public/courses/45416",
    "status": 200,
    "source_kind": "course_outline",
@@ -39944,12 +39920,11 @@
    ],
    "college": "Los Angeles Southwest College",
    "college_id": 73,
-   "match": "code",
-   "coci_title": "Soccer",
-   "confidence": 70,
+   "match": "control_number",
+   "coci_title": "Walking for Fitness I",
+   "confidence": 95,
    "flags": [
-    "missing_slos",
-    "title_differs"
+    "missing_slos"
    ],
    "why_none": null,
    "versions": 1
@@ -39970,7 +39945,7 @@
    "version_status": "Approved",
    "approved": "2026-06-02T22:15:16.000Z",
    "description": "Students focus on achieving cardiovascular fitness and a healthy lifestyle through walking programs and gate training. Course topics include shoe selection, posture, gait, walking styles, flexibility, clothing, creating a walking program,nutrition,BMI,cardiovascular disease prevention and assessing fitness level.",
-   "code": "KIN 229-1",
+   "code": "KIN 334-1",
    "report": "https://portalapi-laccd.elumenapp.com/public/courses/45442",
    "status": 200,
    "source_kind": "course_outline",
@@ -40001,10 +39976,12 @@
    ],
    "college": "Los Angeles Southwest College",
    "college_id": 73,
-   "match": "control_number",
-   "coci_title": "Soccer",
-   "confidence": 95,
-   "flags": [],
+   "match": "control_number_coci",
+   "coci_title": "Fitness Walking I",
+   "confidence": 90,
+   "flags": [
+    "outside_active_programs"
+   ],
    "why_none": null,
    "versions": 1
   },
@@ -40557,7 +40534,7 @@
    "version_status": "Approved",
    "approved": "2026-06-01T00:00:00.000Z",
    "description": "This course incorporates the concepts from Music Theory II. In addition, through writing and analysis, the course will include: introduction to chromatic harmony; secondary/applied chords; modulation; borrowed chords; introduction to Neapolitan and augmented-sixth chords.",
-   "code": "MUSIC 216-1",
+   "code": "MUSIC 216-3",
    "report": "https://portalapi-laccd.elumenapp.com/public/courses/45065",
    "status": 200,
    "source_kind": "course_outline",
@@ -40586,11 +40563,11 @@
    ],
    "college": "Los Angeles Southwest College",
    "college_id": 73,
-   "match": "norm_code_title",
-   "coci_title": "MUSIC THEORY I",
-   "confidence": 60,
+   "match": "control_number_coci",
+   "coci_title": "Music Theory III",
+   "confidence": 90,
    "flags": [
-    "code_norm_only"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -47210,7 +47187,7 @@
    "version_status": "Approved",
    "approved": "2022-03-25T22:13:15.000Z",
    "description": "This course is designed to improve cardiovascular fitness and strengthen select muscle groups by performing stepping skills in rhythm with music. Stepping is primarily a low impact aerobic exercise. Activity includes muscle conditioning and flexibility exercises.",
-   "code": "KIN 300-1",
+   "code": "KIN 332-1",
    "report": "https://portalapi-laccd.elumenapp.com/public/courses/11075",
    "status": 200,
    "source_kind": "course_outline",
@@ -47231,12 +47208,11 @@
    ],
    "college": "Los Angeles Trade Technical College",
    "college_id": 74,
-   "match": "code",
-   "coci_title": "Soccer Skills I",
-   "confidence": 70,
+   "match": "control_number",
+   "coci_title": "Step Aerobics I",
+   "confidence": 95,
    "flags": [
-    "missing_objectives",
-    "title_differs"
+    "missing_objectives"
    ],
    "why_none": null,
    "versions": 1
@@ -47316,7 +47292,7 @@
    "version_status": "Approved",
    "approved": "2022-07-15T15:22:07.000Z",
    "description": "Walking for Fitness level 2 focuses on achieving cardiovascular fitness, building upon level 1 workouts and enhancing a healthy lifestyle through walking. Includes such topics as fitness walking training principles overload and specificity, proper nutrition, differences of aerobic versus anaerobic workouts, Target Heart Rate, proper technique, shoe selection, posture, gait, flexibility, clothing, and safety limitations. This course will assess fitness levels and identify the physical health benefits from walking.",
-   "code": "KIN 300-2",
+   "code": "KIN 334-2",
    "report": "https://portalapi-laccd.elumenapp.com/public/courses/24421",
    "status": 200,
    "source_kind": "course_outline",
@@ -47338,12 +47314,11 @@
    ],
    "college": "Los Angeles Trade Technical College",
    "college_id": 74,
-   "match": "code",
-   "coci_title": "Soccer Skills II",
-   "confidence": 70,
+   "match": "control_number",
+   "coci_title": "Fitness Walking II",
+   "confidence": 95,
    "flags": [
-    "missing_objectives",
-    "title_differs"
+    "missing_objectives"
    ],
    "why_none": null,
    "versions": 1
@@ -47364,7 +47339,7 @@
    "version_status": "Approved",
    "approved": "2022-07-14T22:15:11.000Z",
    "description": "Body Conditioning Intermediate concepts and mastery of exercise techniques in the design of individualize exercise programs to enhance cardiovascular Endurance, Muscle Strength and Endurance, Flexibility and Body Composition. Utilizing: Pilates Core Strengthening, Medicine balls, Weight Training and Other Preventitive Exercise Methods.",
-   "code": "KIN 300-3",
+   "code": "KIN 329-3",
    "report": "https://portalapi-laccd.elumenapp.com/public/courses/24292",
    "status": 200,
    "source_kind": "course_outline",
@@ -47385,13 +47360,12 @@
    ],
    "college": "Los Angeles Trade Technical College",
    "college_id": 74,
-   "match": "code",
-   "coci_title": "Swim and Run III",
+   "match": "code_title",
+   "coci_title": "Body Conditioning III",
    "confidence": 70,
    "flags": [
     "missing_objectives",
-    "control_number_absent",
-    "title_differs"
+    "control_number_absent"
    ],
    "why_none": null,
    "versions": 1
@@ -54531,7 +54505,7 @@
    "version_status": "Approved",
    "approved": "2025-10-17T16:21:33.000Z",
    "description": "Students will learn introductory level Zumba group exercise which combines a fusion of high energy Latin, international, and popular music with unique moves and combinations. Students will learn and experience the benefits of the integration of aerobic training with basic dance movements. Zumba provides a non-intimidating opportunity for non-dancers and dancers alike to participate in an aerobic group fitness class.",
-   "code": "KIN 301-1",
+   "code": "KIN 336-1",
    "report": "https://portalapi-laccd.elumenapp.com/public/courses/41505",
    "status": 200,
    "source_kind": "course_outline",
@@ -54559,11 +54533,12 @@
    ],
    "college": "Los Angeles Valley College",
    "college_id": 75,
-   "match": "control_number",
-   "coci_title": "BOOT CAMP I",
-   "confidence": 95,
+   "match": "control_number_coci",
+   "coci_title": "ZUMBA FITNESS I",
+   "confidence": 90,
    "flags": [
-    "missing_slos"
+    "missing_slos",
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -54584,7 +54559,7 @@
    "version_status": "Approved",
    "approved": "2025-10-20T00:00:00.000Z",
    "description": "This course covers introductory principles and techniques for safe rock climbing. Class meetings will include instruction, demonstration and practice of introductory rock climbing skills, including equipment needs, safety guidelines, knots, climbing techniques. This class is designed to accommodate first time climbers and personal activity restrictions are covered. The five components of fitness (cardiovascular endurance, muscle endurance, muscular strength, flexibility & body composition) are addressed through introductory rock climbing activity. The class places an emphasis on skill development, safety and progression, which develops kinesthetic awareness, confidence and self-esteem.",
-   "code": "KIN 301-1",
+   "code": "KIN 374-1",
    "report": "https://portalapi-laccd.elumenapp.com/public/courses/41532",
    "status": 200,
    "source_kind": "course_outline",
@@ -54616,10 +54591,12 @@
    ],
    "college": "Los Angeles Valley College",
    "college_id": 75,
-   "match": "control_number",
-   "coci_title": "BOOT CAMP I",
-   "confidence": 95,
-   "flags": [],
+   "match": "control_number_coci",
+   "coci_title": "ROCK CLIMBING FOR FITNESS I",
+   "confidence": 90,
+   "flags": [
+    "outside_active_programs"
+   ],
    "why_none": null,
    "versions": 1
   },
@@ -54639,7 +54616,7 @@
    "version_status": "Approved",
    "approved": "2026-07-06T15:53:49.000Z",
    "description": "This is a beginning swimming course where students will further develop their introductory strokes of freestyle and backstroke along with breaststroke and butterfly. Drills will be used to develop comfort in the water with buoyancy skills, streamlining off the wall, kicking and pulling drills, breathing patterns, flip turns and dives. Safety guidelines, efficiency and further endurance and nutrition components will be developed based on the individual's goals.",
-   "code": "KIN 301-1",
+   "code": "KIN 301-2",
    "report": "https://portalapi-laccd.elumenapp.com/public/courses/46098",
    "status": 200,
    "source_kind": "course_outline",
@@ -54667,12 +54644,11 @@
    ],
    "college": "Los Angeles Valley College",
    "college_id": 75,
-   "match": "norm_code",
-   "coci_title": "BOOT CAMP I",
-   "confidence": 45,
+   "match": "control_number_coci",
+   "coci_title": "SWIMMING SKILLS II",
+   "confidence": 90,
    "flags": [
-    "code_norm_only",
-    "title_differs"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -54693,7 +54669,7 @@
    "version_status": "Approved",
    "approved": "2025-10-20T00:00:00.000Z",
    "description": "This advanced Judo course focuses on the combination of throws, pins, strangles, falls, submission holds, escapes and counter attacks that build upon the skills taught in intermediate Judo (level 3). The student will learn teaching methodology of the techniques taught.",
-   "code": "KIN 315-1",
+   "code": "KIN 315-4",
    "report": "https://portalapi-laccd.elumenapp.com/public/courses/41497",
    "status": 200,
    "source_kind": "course_outline",
@@ -54721,13 +54697,12 @@
    ],
    "college": "Los Angeles Valley College",
    "college_id": 75,
-   "match": "norm_code",
-   "coci_title": "BOOT CAMP I",
-   "confidence": 45,
+   "match": "control_number_coci",
+   "coci_title": "JUDO IV",
+   "confidence": 90,
    "flags": [
     "missing_slos",
-    "code_norm_only",
-    "title_differs"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -54806,7 +54781,7 @@
    "version_status": "Approved",
    "approved": "2026-03-23T00:00:00.000Z",
    "description": "Students continue their education in the fundamental aspects of ultimate frisbee. Includes instruction of skills and strategies at the beginning level of throwing, catching, and passing in ultimate frisbee. Through active practice, students improve in the five components of fitness: cardiovascular endurance, muscular strength, muscular endurance, flexibility, and body composition.",
-   "code": "KIN 373-1",
+   "code": "KIN 373-2",
    "report": "https://portalapi-laccd.elumenapp.com/public/courses/41531",
    "status": 200,
    "source_kind": "course_outline",
@@ -54833,12 +54808,11 @@
    ],
    "college": "Los Angeles Valley College",
    "college_id": 75,
-   "match": "norm_code",
-   "coci_title": "BOOT CAMP I",
-   "confidence": 45,
+   "match": "control_number_coci",
+   "coci_title": "ULTIMATE FRISBEE - 2",
+   "confidence": 90,
    "flags": [
-    "code_norm_only",
-    "title_differs"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -54859,7 +54833,7 @@
    "version_status": "Approved",
    "approved": "2022-06-16T18:25:31.000Z",
    "description": "Students learn beginning volleyball skills and techniques. Skills learned are back row attack, jump serve, float serve, rotational and perimeter defense and quick hits. The students also learn strategy used for games and the rules of the sport.",
-   "code": "KIN 391-1",
+   "code": "KIN 391-2",
    "report": "https://portalapi-laccd.elumenapp.com/public/courses/22337",
    "status": 200,
    "source_kind": "course_outline",
@@ -54885,12 +54859,11 @@
    ],
    "college": "Los Angeles Valley College",
    "college_id": 75,
-   "match": "norm_code",
-   "coci_title": "BOOT CAMP I",
-   "confidence": 45,
+   "match": "control_number_coci",
+   "coci_title": "VOLLEYBALL II",
+   "confidence": 90,
    "flags": [
-    "code_norm_only",
-    "title_differs"
+    "outside_active_programs"
    ],
    "why_none": null,
    "versions": 1
@@ -63398,7 +63371,7 @@
    "version_status": "Approved",
    "approved": "2022-03-21T18:20:47.000Z",
    "description": "This course is specifically designed for intermediate-advanced English Language Learners who need help developing their English communication skills to be productive, effective, and successful in the workplace setting. Co-worker, client, and/or patient relations, safety in the workplace, and specific work culture topics will be introduced and discussed.",
-   "code": "VOC ED 411CE",
+   "code": "VOC ED 412CE",
    "report": "https://portalapi-laccd.elumenapp.com/public/courses/7106",
    "status": 200,
    "source_kind": "course_outline",
@@ -63434,10 +63407,12 @@
    ],
    "college": "West Los Angeles College",
    "college_id": 115,
-   "match": "control_number",
-   "coci_title": "Vocational English as a Second Language B",
-   "confidence": 95,
-   "flags": [],
+   "match": "code_title",
+   "coci_title": "Vocational English As A Second Language C",
+   "confidence": 70,
+   "flags": [
+    "control_other_course"
+   ],
    "why_none": null,
    "versions": 3
   },
