@@ -2492,6 +2492,7 @@ jobs:
       # lacks (docs/plans/missing_courses_plan.md, S880). It refuses a bad line and names each reader still on the
       # spreadsheet alone. Then the College Courses list the daily build makes from it (S881): only changed files are
       # written, a source that came back short stops the write, and each course keeps its own row, text and common course.
+      # A night it is refused or fails gives one dated hunt row, until the next good night.
       - name: Course list, one reader, and the courses added to it
         if: matrix.shard == 6
         run: |
@@ -2499,6 +2500,7 @@ jobs:
           python3 tests/course_list_test.py
           python3 tests/course_list_additions_test.py
           python3 tests/coci_lookup_build_test.py
+          python3 tests/courses_list_refused_row_test.py
           test_group_end
       # Another look (Sam, 2026-10-31): each rule's proposal on a fixture, what a person kept never comes
       # back, a held title is left to Review, an exam's or an industry credential's name is never read

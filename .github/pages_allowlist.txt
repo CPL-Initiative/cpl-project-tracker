@@ -245,6 +245,8 @@ withhold kb/status/subject_decisions.json
 withhold kb/status/front_week_days.json
 # The CR Reference decisions as read live (S840): kb/_build_commons_status.py reads it; no page does. A pattern, since the daily run, not this change, commits it.
 withhold kb/status/cr_decisions_live*.json
+# The nights the College Courses list was not rebuilt (S881): kb/_collect_hunts.py reads it; the page reads collect_hunts.json.
+withhold kb/status/college_courses_list.json
 # The harvest's scout files and heading-agreement snapshot (S645, review of #3201).
 withhold kb/harvest_scouting
 withhold kb/status/harvest_heading_agreement.json

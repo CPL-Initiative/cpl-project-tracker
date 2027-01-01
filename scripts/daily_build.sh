@@ -221,9 +221,19 @@ STEP
 # commits nothing, and it refuses to write when too many courses would leave at once (its guard names the limits).
 # After the pipeline, whose unified_courses_members.js it reads, and before every reader of the list: the fold list
 # below, the closest M-ID and the Subjects builders. About 13 seconds. A failure or a refusal keeps yesterday's files
-# and the build goes on.
+# and the build goes on. kb/status/college_courses_list.json then holds the night and the reason, and the hunt rows built
+# below show them until a night that writes the list, or finds nothing to write (kb/courses_list_night.py). The builder
+# says a refusal itself; a failure is said for it here.
 step "Rebuild the College Courses list" <<'STEP'
-python3 kb/_build_coci_lookup.py || { git checkout -- coci_lookup_data.js cpl_coci_course_keys.js 'coci_lookup_desc_*.js' 2>/dev/null || true; echo "::error title=College Courses list not rebuilt::kb/_build_coci_lookup.py failed or refused; the list keeps yesterday's courses. Check the step log."; }
+said=$(mktemp)
+code=0
+python3 kb/_build_coci_lookup.py 2> "$said" || code=$?
+cat "$said" >&2
+if [ "$code" != 0 ]; then
+  git checkout -- coci_lookup_data.js cpl_coci_course_keys.js 'coci_lookup_desc_*.js' 2>/dev/null || true
+  python3 kb/courses_list_night.py "$code" "$said" || echo "::error title=College Courses list, no hunt row::kb/courses_list_night.py failed, so no hunt row names this night. Check the step log."
+  echo "::error title=College Courses list not rebuilt::kb/_build_coci_lookup.py failed or refused; the list keeps yesterday's courses. Check the step log."
+fi
 STEP
 
 # ── The C-ID/CCN pattern fold list, after the pipeline writes the course list ──

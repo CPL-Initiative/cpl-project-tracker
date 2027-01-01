@@ -181,6 +181,8 @@ jobs:
               coci_lookup_desc_K.js coci_lookup_desc_L.js coci_lookup_desc_M.js coci_lookup_desc_N.js coci_lookup_desc_O.js \
               coci_lookup_desc_P.js coci_lookup_desc_Q.js coci_lookup_desc_R.js coci_lookup_desc_S.js coci_lookup_desc_T.js \
               coci_lookup_desc_U.js coci_lookup_desc_V.js coci_lookup_desc_W.js coci_lookup_desc_Y.js coci_lookup_desc_Z.js 2>/dev/null || true
+            # The nights that list was not rebuilt, and why; the hunt rows read it (kb/courses_list_night.py, S881).
+            git add kb/status/college_courses_list.json 2>/dev/null || true
             # The Courses List's closest M-ID and exhibit links (kb/_closest_mid.py --if-changed, S694).
             git add kb/coci_closest_mid.json 2>/dev/null || true
             # The Commons Subjects card's two files (kb/_build_local_subject_titles.py and kb/_held_subject_codes.py,

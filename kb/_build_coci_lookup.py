@@ -13,7 +13,8 @@ common course changes one row of coci_lookup_data.js and no description file.
 
 A GUARD STANDS BEFORE THE WRITE (refusals() below). A run prints how many courses came, left and changed, and names
 every college that loses one. Where too many courses or descriptions leave at once, or the site's file of common courses
-came back short, it writes nothing and exits 3.
+came back short, it writes none of the files below and exits 3. kb/status/college_courses_list.json then holds the night and
+the guard's sentences, and a hunt row shows them until a run writes the list or finds nothing to write (kb/courses_list_night.py).
 
 Reads
   kb/course_list.py                          COCI's export, then the courses programs name that it lacks
@@ -59,6 +60,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "kb"))
 import alias_chain  # noqa: E402  (CLAUDE.md Rule 7: imported, never copied)
 import course_list  # noqa: E402  (the export's rows, then the courses programs name that it lacks)
+import courses_list_night  # noqa: E402  (a night that writes no list, on file for the hunt rows)
 from coci_campus_letter import fold as fold_campus_letter  # noqa: E402
 from coci_subject_folds import fold as fold_subject  # noqa: E402
 from description_text import clean_desc  # noqa: E402  (Excel's escapes, cp1252 misreads and web tags undone)
@@ -438,10 +440,14 @@ def main(argv=None):
     why = refusals(d, len((old or {}).get("rows") or []), (old or {}).get("_as_of"), listed["_as_of"], len(listed["rows"]),
                    count["common course: minted"], len(course_list.texts(a.root)), sum(map(len, shards.values())))
     if why:
+        if not a.dry_run:
+            courses_list_night.missed(a.root, "refused", why)
         print("REFUSED, nothing written: " + "; ".join(why) + ". Where the loss is meant, name the export in LOSS_OK "
               "(kb/_build_coci_lookup.py).", file=sys.stderr)
-        return 3
+        return courses_list_night.GUARD
     changed = write(a.root, listed, keys, shards, old, a.dry_run)
+    if not a.dry_run:
+        courses_list_night.written(a.root)
     print("  %s %s" % ("would write" if a.dry_run else "wrote", ", ".join(changed)) if changed
           else "  nothing changed: every file is as it was")
     return 0
