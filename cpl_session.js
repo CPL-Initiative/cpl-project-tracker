@@ -53,8 +53,7 @@
   "use strict";
 
   var SUPABASE_URL = "https://hvuwhnbuahrtptokpqfh.supabase.co";
-  // The public key comes from cpl_api.js, which the page loads first. Without that file a call carries no key and is refused.
-  function apiHeaders(token, extra) { var A = window.CPL_API; return A ? A.headers(token, extra) : (extra || {}); }
+  var SUPABASE_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh2dXdobmJ1YWhydHB0b2twcWZoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU1NzI0ODEsImV4cCI6MjA5MTE0ODQ4MX0.p0q-93iTM0GkF2z8_q7Vvl1tsX9SFGMM-W7Wdx7WfmM";
   var KEY = "cpl_sb";
 
   /* ── THE SESSION IS SHARED ACROSS BROWSER TABS ──────────────────────────────
@@ -260,7 +259,7 @@
   function exchange(refreshToken) {
     return fetch(SUPABASE_URL + "/auth/v1/token?grant_type=refresh_token", {
       method: "POST",
-      headers: apiHeaders(null, { "Content-Type": "application/json" }),
+      headers: { apikey: SUPABASE_ANON, "Content-Type": "application/json" },
       body: JSON.stringify({ refresh_token: refreshToken }),
     }).then(function (r) {
       if (r.ok) return r.json();
@@ -370,7 +369,10 @@
    * caller keeps working untouched because the token they read is now fresh. */
   function authHeaders(extra) {
     var s = read();
-    var h = apiHeaders(s && s.access_token);
+    var h = {
+      apikey: SUPABASE_ANON,
+      Authorization: "Bearer " + ((s && s.access_token) || SUPABASE_ANON),
+    };
     if (extra) for (var k in extra) h[k] = extra[k];
     return h;
   }
@@ -539,7 +541,7 @@
     if (!tokenHash) return Promise.resolve({ ok: false, status: 0, code: "no_token_hash" });
     return fetch(SUPABASE_URL + "/auth/v1/verify", {
       method: "POST",
-      headers: apiHeaders(null, { "Content-Type": "application/json" }),
+      headers: { apikey: SUPABASE_ANON, "Content-Type": "application/json" },
       body: JSON.stringify({ type: type || "email", token_hash: tokenHash })
     }).then(function (r) {
       return Promise.resolve(r.json ? r.json() : null).catch(function () { return null; }).then(function (j) {

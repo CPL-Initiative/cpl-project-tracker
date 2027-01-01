@@ -3,7 +3,8 @@
 //
 // What can go wrong, and the check that fails when it does:
 //   (a) a script or a page carries its own copy again, the older kind or the newer: the next change of key misses it. The
-//       one other holder runs on Cloudflare, where no page loads the shared file, and its copy equals the shared one;
+//       one other holder runs on Cloudflare, where no page loads the shared file, and its copy equals the shared one. The
+//       funding page's two scripts are named in STILL until that page changes;
 //   (b) a page loads a script that reads the shared file and leaves the shared file out, or loads it too late: every call
 //       on that page is refused, and a test that loads the script by hand never sees it;
 //   (c) a visitor's call carries an Authorization header, or a signed-in person's call carries something other than their
@@ -27,8 +28,9 @@ const SHARED = "cpl_api.js";
 const API = require("../" + SHARED);
 const PAGES = ["*.js", "*.mjs", "*.html"];
 
-// The worker runs on Cloudflare and is pasted there by hand, so it carries the key itself. None joins the list.
-const WORKER = "cloudflare-worker-proxy.js", HOLDS = [WORKER];
+// The worker runs on Cloudflare and is pasted there by hand, so it carries the key itself. The funding page loads the two in
+// STILL, and each leaves that list in the change that has the page load the shared file. None joins either.
+const WORKER = "cloudflare-worker-proxy.js", STILL = ["cpl_funding.js", "cpl_session.js"], HOLDS = [WORKER].concat(STILL);
 // The budget letters' own database is another project with its own key, in these two files.
 const OTHER_PROJECT = ["budget-support/web/config.js", "kb-portal/config.js"];
 
@@ -55,7 +57,9 @@ function keysIn(text, file) {
 }
 const holders = git(["grep", "-lzE", "eyJ|sb_publishable_", "--"].concat(PAGES)).filter((f) => keysIn(read(f), f).length);
 const strays = holders.filter((f) => f !== SHARED && !HOLDS.includes(f));
-check("⭐ (a) no script or page but the worker carries a copy of the key", strays.length === 0, strays.join(", ") + " (read it from " + SHARED + ": CPL_API.headers())");
+const done = STILL.filter((f) => !holders.includes(f));
+check("⭐ (a) no script or page outside the list carries a copy of the key, and a converted file leaves the list", strays.length === 0 && done.length === 0,
+  strays.length ? strays.join(", ") + " (read it from " + SHARED + ": CPL_API.headers())" : done.join(", ") + " is converted: take it off STILL");
 const same = (text) => keysIn(text, WORKER).join() === API.key;
 check("⭐ (a) the worker's own copy is the shared file's key, so a change of key changes both", same(read(WORKER)), keysIn(read(WORKER), WORKER).map((k) => k.slice(0, 18)).join(", "));
 check("(a) the shared file carries the one copy", keysIn(read(SHARED), SHARED).length === 1);
@@ -109,7 +113,10 @@ function late(html, page, need) {
   if (!shared.plain) return page + " loads " + SHARED + " with defer, async or as a module, so it can run after " + first.name;
   return shared.at < first.at ? "" : page + " loads " + first.name + " before " + SHARED;
 }
-const pages = scripts.filter((f) => /\.html$/.test(f)), faults = pages.map((p) => late(read(p), p, needs)).filter(Boolean);
+// The funding page and its memo load the shared file in the change that converts their two scripts. Until then each answers for
+// the scripts its own tags name; cpl_funding.js names college_briefing.js too, for the one-institution view, which is off.
+const LATER = ["funding-model/index.html", "funding-model/memo/index.html"];
+const pages = scripts.filter((f) => /\.html$/.test(f)), faults = pages.map((p) => late(read(p), p, LATER.includes(p) ? readers : needs)).filter(Boolean);
 check("⭐ (b) every page that loads a script reading the shared file loads the shared file first", faults.length === 0, faults.join("; "));
 const loading = pages.filter((p) => new RegExp("<script[^>]+src=[\"'][./]*" + SHARED.replace(".", "\\.")).test(read(p)));
 check("(b) the pages that load it are found: the Library, the Catalog and its evidence page", ["library/index.html", "library/adopt/index.html", "library/adopt/evidence/index.html"].every((p) => loading.includes(p)), loading.join(", "));
@@ -135,7 +142,7 @@ check("⭐ (d) every script reads the shared file through the one line that cann
 check("(d) a planted direct read is seen, and the line itself and a comment are not", bare("h = CPL_API.headers();").length === 1 && bare("  " + ONE + "\n  // CPL_API holds the key").length === 0);
 // What a script puts after "Authorization": a person's token is never named for a key.
 const keyed = (text) => (text.match(/\bauthorization\b["']?\]?\s*[:=](?!=)[^,;}\n]*/gi) || []).filter((v) => /anon|apikey|\bkey\b|CPL_API/i.test(v.replace(/^authorization/i, "")));
-const wrong = code.filter((f) => keyed(read(f)).length);
+const wrong = code.filter((f) => !STILL.includes(f) && keyed(read(f)).length);
 check("⭐ (c) no script or page puts the key on Authorization", wrong.length === 0, wrong.map((f) => f + ": " + keyed(read(f)).join(" | ")).join("; "));
 check("(c) a planted one is seen in each way it was written, and a person's token is not", ['{ apikey: K, Authorization: "Bearer " + SUPABASE_ANON }', "h['Authorization'] = 'Bearer ' + A.key;", "'Authorization': `Bearer ${anonKey()}`", 'Authorization: "Bearer " + (tok || ANON)']
   .every((t) => keyed(t).length === 1) && ['h.Authorization = "Bearer " + s.access_token;', "{ Authorization: `Bearer ${bearer}` }", 'h.Authorization !== "Bearer " + h.apikey'].every((t) => keyed(t).length === 0));

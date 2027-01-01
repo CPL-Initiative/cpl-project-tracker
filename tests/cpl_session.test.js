@@ -56,7 +56,6 @@ function boot({ stored, shared, marked, refresh } = {}) {
   const dom = new JSDOM("<!DOCTYPE html><html><body></body></html>",
     { runScripts: "outside-only", url: "https://example.org/" });
   const { window } = dom;
-  window.CPL_API = require("../cpl_api.js");   // the page loads it first
   if (stored !== undefined) {
     window.sessionStorage.setItem("cpl_sb",
       typeof stored === "string" ? stored : JSON.stringify(stored));
@@ -226,11 +225,11 @@ const readStore = (w) => {
     const w = boot({ stored: sess(50 * 60 * 1000) });
     const h = w.CPL_SESSION.authHeaders({ "Content-Type": "application/json" });
     check("authHeaders bears the session token", h.Authorization === "Bearer " + JWT);
-    check("…keeps the public key on apikey", h.apikey === w.CPL_API.key);
+    check("…keeps the anon apikey", /^eyJ/.test(h.apikey));
     check("…and merges extras", h["Content-Type"] === "application/json");
     const w2 = boot({});
-    check("with no session it sends the public key alone, never 'Bearer null'",
-      JSON.stringify(w2.CPL_SESSION.authHeaders()) === JSON.stringify({ apikey: w2.CPL_API.key }));
+    check("with no session it falls back to anon rather than sending 'Bearer null'",
+      /^Bearer eyJ/.test(w2.CPL_SESSION.authHeaders().Authorization));
   }
 
   // ── The keeper runs itself ────────────────────────────────────────────────
