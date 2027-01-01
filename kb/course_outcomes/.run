@@ -1,4 +1,4 @@
-index=kb/course_outline_index/index_rio_hondo_passed_over_s881.json
-slugs=rio_hondo
+index=kb/course_outline_index/index_san_joaquin_delta_passed_over_s881.json
+slugs=san_joaquin_delta
 parts=1
-run=2027-01-01T17:05Z S881 Rio Hondo College: 52 courses on Active programs that lack a list and whose outline no read had opened
+run=2027-01-01T17:12Z S881 San Joaquin Delta College: 58 courses on Active programs with no objectives on file, whose outline no read had opened
