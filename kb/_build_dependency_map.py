@@ -193,7 +193,7 @@ SEEDS = [
         # column lost four tables while gaining none. Same blindness S209 fixed
         # for raci, arriving through a variable instead of a helper.
         "file": "college_briefing.js",
-        "anchor": r"function sources\(\)",
+        "anchor": r"function sources\(",
         "datasets": [("supabase:map_college_credit_summary", "read"),
                      ("supabase:map_college_goal2", "read"),
                      ("supabase:map_college_cr_unit", "read"),
