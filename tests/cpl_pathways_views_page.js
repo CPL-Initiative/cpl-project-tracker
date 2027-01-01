@@ -113,7 +113,10 @@ const txt = (n) => (n && n.textContent || "").replace(/\s+/g, " ").trim();
    of courses a college of the same district can stand in for (kb/sister_outcomes.json); elsewhere, the shared-course files by subject; official,
    { ccn, cid }, the state's descriptions. Each may be "down", and `answer` holds them as the page reads them, to change
    while it is up. sierra, her side bar stands in, and `chips` keeps what the tab asked of its floating button. kept, the
-   browser's own store as an earlier page left it ({ local, per }), for a reload. */
+   browser's own store as an earlier page left it ({ local, per }), for a reload. staff, what My College's own file
+   (college_briefing.js) reads for the cards of a college's staff: { summary, contacts, waiting, items }, the rows of each
+   table, { live }, live_metrics.json, each "down" where its read fails, { activity }, the college analysis table's rows, and
+   { slow }, the credit summary waits for landFacts(). A reviewer's session is then one that file takes for a sign-in. */
 async function open(opts) {
   opts = opts || {};
   const dom = new JSDOM('<!doctype html><html><head></head><body><div class="main-container"><div id="tab-cpl-pathways"><div class="main-container"><div id="cpl-pathways-root"></div></div></div></div></body></html>',
@@ -135,6 +138,7 @@ async function open(opts) {
   const answer = { outcomes: opts.outcomes || [], elsewhere: opts.elsewhere || {}, official: opts.official || {} }, chips = [];
   let landFamilies; const featured = opts.slowFamilies ? new Promise((r) => { landFamilies = r; }) : Promise.resolve();
   let landTaught; const teaches = opts.slowTaught ? new Promise((r) => { landTaught = r; }) : Promise.resolve();
+  let landFacts; const known = opts.staff && opts.staff.slow ? new Promise((r) => { landFacts = r; }) : Promise.resolve();
   let landCredentials; const paid = opts.slowCredentials ? new Promise((r) => { landCredentials = r; }) : Promise.resolve();
   const files = Object.assign({}, LADDERS, opts.ladders || {}), more = opts.rows ? Object.assign({}, LIST, { n: ROWS.length + opts.rows.length, rows: ROWS.concat(opts.rows) }) : LIST;
   const list = opts.list ? opts.list(JSON.parse(JSON.stringify(more))) : more;
@@ -145,8 +149,20 @@ async function open(opts) {
     return want.map((c) => (opts.records || {})[college + "|" + c]).filter(Boolean).map((r) => (few ? { control_number: r.control_number, figure: r.display.figure, counts: r.display.counts, careers: (r.record.program || {}).careers || [], degree_total: null } : r));
   }
   const say = (body, ok) => Promise.resolve({ ok: ok !== false, status: ok === false ? 500 : 200, json: () => Promise.resolve(JSON.parse(JSON.stringify(body))), text: () => Promise.resolve(String(body)) });
+  // What My College's own file reads, each table by its rows; a public reader's tables end in _pub.
+  function staffAt(url) {
+    const S = opts.staff, q = decodeURIComponent(url), id = Number((/college_id=eq\.(\d+)/.exec(q) || [])[1]), give = (x, none) => (x === "down" ? say(null, false) : say(x || none || []));
+    if (/\/map_colleges\?/.test(url)) return give(S.colleges, COLLEGES.map((c, i) => ({ college_id: 901 + i, college_name: c, variants: [] })));
+    if (/\/map_college_credit_summary(_pub)?\?/.test(url)) return known.then(() => give(S.summary));
+    if (/\/map_college_contacts(_pub)?\?/.test(url)) return give(S.contacts);
+    if (/\/map_college_cr_(waiting_pub|unit)\?/.test(url)) return give(S.waiting === "down" ? "down" : (S.waiting || []).filter((r) => r.college_id === id));
+    if (/\/program_source_registry\?college_id=/.test(url)) return give([{ college: COLLEGES[id - 901] }]);
+    if (/\/program_record_college_items\?/.test(url)) return give(S.items === "down" ? "down" : (S.items || []).filter((r) => r.college === (/[?&]college=eq\.([^&]+)/.exec(q) || [])[1]));
+    return /live_metrics\.json/.test(url) ? give(S.live, {}) : null;
+  }
   w.fetch = (url, o) => {
     url = String(url); asked.push({ url, body: o && o.body || "", method: o && o.method || "GET" });
+    if (opts.staff) { const own = staffAt(url); if (own) return own; }
     if (/pathways_index\.json/.test(url)) return opts.down && opts.hold ? held.then(() => say(null, false)) : opts.down || opts.table ? say(null, false) : opts.hold ? held.then(() => say(list)) : say(list);
     if (/program_requirement_records\?select=college,control_number,program_title/.test(url) && opts.table) return say(TABLE.map((r) => Object.assign({}, r, { counts: undefined })));
     if (/program_requirement_records\?select=college,control_number,counts/.test(url) && opts.table) return opts.table === "uncounted" ? say(null, false) : held.then(() => say(TABLE));
@@ -175,7 +191,7 @@ async function open(opts) {
     return say([]);
   };
   w.eval(read("cpl_session.js"));
-  const who = { current: opts.reviewer ? { email: "reviewer@example.org", access_token: "t" } : null };
+  const who = { current: opts.reviewer ? { email: "reviewer@example.org", access_token: opts.staff ? ["a", "b", "c"].map((x) => x.repeat(20)).join(".") : "t" } : null };
   w.CPL_SESSION.get = () => who.current; w.CPL_SESSION.isFresh = (s) => !!s; w.CPL_SESSION.ensureFresh = () => Promise.resolve(who.current);
   w.CPL_SESSION.authHeaders = (x) => Object.assign({}, x || {});
   w.eval(read("college_short_names.js"));
@@ -198,6 +214,7 @@ async function open(opts) {
     w.CPL_TABS.current = () => w.location.hash.replace(/^#/, "").split("/")[0];
     w.CPL_SIERRA_BAR = { setChip: (on) => chips.push(on), ask() {}, isOpen: () => false, close() {} };
   }
+  if (opts.staff) { w.CPL_FUNDING = { colleges: COLLEGES.map((c) => ({ college: c })) }; w.COLLEGE_ACTIVITY_DATA = opts.staff.activity || []; w.eval(read("college_briefing.js")); }
   if (opts.adopt) w.eval(read("adopt_panel.js"));
   if (opts.taught && !opts.loader) w.eval(read("cpl_pathways_taught.js"));
   w.eval(read("cpl_pathways.js"));
@@ -215,6 +232,7 @@ async function open(opts) {
     landRecord: async () => { landRecord(); await settle(); },
     landCredentials: async () => { landCredentials(); await settle(); },
     landTaught: async () => { landTaught(); await settle(); },
+    landFacts: async () => { landFacts(); await settle(); },
     next: async (src) => { const q = queue.splice(src ? queue.findIndex((x) => x.src === src) : 0, 1)[0]; if (q) q.run(); await settle(); },   // one of the loader's files arrives
     at: () => w.location.hash,
     title: () => txt(root.querySelector(".cplpf-title")),
@@ -238,6 +256,7 @@ async function open(opts) {
     bar: () => root.querySelector(".cplpf-find"),   // the header's one bar, on every page but the front page and the guide
     barAlone: () => !!p.bar() && /^Search or ask Sierra ?Search$/.test(txt(p.bar())) && root.querySelectorAll(".cplpf-find").length === 1 && !root.querySelector(".cplpf-guide"),
     look: async (words, college) => { const d = p.door(); d.querySelector("input").value = words; if (college !== undefined) d.querySelector("select").value = college; await p.press("Search"); },
+    fig: (label) => [...root.querySelectorAll(".cplpm-fig")].filter(shown).find((b) => (typeof label === "string" ? txt(b.querySelector("span")) === label : label.test(txt(b.querySelector("span"))))),   // a figure of the staff's cards
     figure: (label) => { const li = [...root.querySelectorAll(".cplpf-three li, .cplpf-figs li")].find((x) => typeof label === "string" ? txt(x.querySelector("p")) === label : label.test(txt(x.querySelector("p")))); return li && li.firstElementChild; }
   };
   await settle();

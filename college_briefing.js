@@ -354,8 +354,9 @@
     return (pub ? (r.cpl_coordinator_email || r.cpl_counselor_email) : r.primary_contact_email) || null;
   }
 
-  function sources() {
-    var pub = !signedIn();
+  // pub: the public mirrors, whoever reads; left out, the reader's own sign-in decides.
+  function sources(pub) {
+    if (pub == null) pub = !signedIn();
     return {
       pub: pub,
       summary: pub ? "map_college_credit_summary_pub" : "map_college_credit_summary",
@@ -1962,25 +1963,8 @@
          + "&select=unified_title,cpl_types,statewide,ccc_rec,adopter_colleges", { headers: h }),
       jget(REST + "/" + SRC.goal2 + "?college_id=eq." + id
          + "&select=dest,rows_n,students,suppressed,reason", { headers: h }),
-      // What the "already articulated, waiting" units actually CONSIST of.
-      // Same filter as map_college_credit_summary.articulated_waiting
-      // (kb/supabase_map_college_credit_summary.sql line 33) so the breakdown
-      // sums to the headline exactly — a list that did not reconcile with the
-      // number above it would be worse than no list.
-      jget(REST + "/" + SRC.waiting + "?college_id=eq." + id + SRC.waitingQuery, { headers: h }),
-      // Drafts for the college (Sam, sheet 42 card 3). The harvest keys its
-      // program records by the catalog-data name, so the registry turns this
-      // college_id into that name first. A college the harvest has not read
-      // has no registry match or no items: an empty list, never an error.
-      // The items come from program_record_college_items, one row an item the
-      // college owns (S386): Cerritos's 577 rows, where every record's display
-      // was about 4 MB.
-      jget(REST + "/program_source_registry?college_id=eq." + id + "&select=college").then(function (rows) {
-        if (!rows) return null;
-        if (!rows.length) return [];
-        return jgetAll(REST + "/program_record_college_items?college=eq." + encodeURIComponent(rows[0].college)
-          + "&select=program_title,control_number,award,catalog_year,n,kind,text&order=control_number,n");
-      })
+      readWaiting(id, SRC),
+      readDrafts(id)
     ]).then(function (r) {
       state.detail = { rollup: r[0] || [], adopted: r[1] || [], potential: r[2] || [],
                        goal2: r[3] || [], waiting: r[4] || [],
@@ -1991,6 +1975,30 @@
       state.detail = null; state.detailLoading = false;
       state.detailError = e.message || String(e);
     }).then(function () { if (root) render(root); });
+  }
+
+  /* What the "already articulated, waiting" units actually CONSIST of.
+   * Same filter as map_college_credit_summary.articulated_waiting
+   * (kb/supabase_map_college_credit_summary.sql line 33) so the breakdown
+   * sums to the headline exactly — a list that did not reconcile with the
+   * number above it would be worse than no list. */
+  function readWaiting(id, SRC) {
+    return jget(REST + "/" + SRC.waiting + "?college_id=eq." + id + SRC.waitingQuery);
+  }
+  /* Drafts for the college (Sam, sheet 42 card 3). The harvest keys its
+   * program records by the catalog-data name, so the registry turns this
+   * college_id into that name first. A college the harvest has not read
+   * has no registry match or no items: an empty list, never an error.
+   * The items come from program_record_college_items, one row an item the
+   * college owns (S386): Cerritos's 577 rows, where every record's display
+   * was about 4 MB. */
+  function readDrafts(id) {
+    return jget(REST + "/program_source_registry?college_id=eq." + id + "&select=college").then(function (rows) {
+      if (!rows) return null;
+      if (!rows.length) return [];
+      return jgetAll(REST + "/program_record_college_items?college=eq." + encodeURIComponent(rows[0].college)
+        + "&select=program_title,control_number,award,catalog_year,n,kind,text&order=control_number,n");
+    });
   }
 
   /* ── Drafts for the college, for review ────────────────────────────────
@@ -2257,28 +2265,31 @@
    * criteria can be ordered NEAREST FIRST — the difference between a list and
    * a next step. It is a display ordering only: `met` remains the sole
    * authority on whether a criterion is satisfied, and criterion 4 computes
-   * from the UNROUNDED ratio for the same reason `met` does. */
+   * from the UNROUNDED ratio for the same reason `met` does.
+   *
+   * `noun` is what the criterion counts and `need` the number it asks for, for
+   * a list that prints the college's own figure beside it. */
   var TIER_CRITERIA = [
-    { label: "At least 500 CPL students", short: "500 CPL students", kind: "size",
+    { label: "At least 500 CPL students", short: "500 CPL students", noun: "CPL students", need: 500, kind: "size",
       get: function (c) { return num(c.students); },
       met: function (c) { return num(c.students) >= 500; },
       ratio: function (c) { return (num(c.students) || 0) / 500; },
       show: function (c) { return fmt(num(c.students)); } },
-    { label: "At least 3,000 units of eligible credit", short: "3,000 units of eligible credit", kind: "size",
+    { label: "At least 3,000 units of eligible credit", short: "3,000 units of eligible credit", noun: "Eligible units", need: 3000, kind: "size",
       get: function (c) { return num(c.units); },
       met: function (c) { return num(c.units) >= 3000; },
       ratio: function (c) { return (num(c.units) || 0) / 3000; },
       show: function (c) { return fmt(Math.round(num(c.units))); } },
-    { label: "At least 5 eligible units per student", short: "5 eligible units per student", kind: "depth",
+    { label: "At least 5 eligible units per student", short: "5 eligible units per student", noun: "Eligible units per student", need: 5, kind: "depth",
       met: function (c) { return num(c.avgUnits) >= 5; },
       ratio: function (c) { return (num(c.avgUnits) || 0) / 5; },
       show: function (c) { return String(Math.round(num(c.avgUnits) * 10) / 10); } },
     { label: "At least 25% of eligible units marked transcribed in MAP",
-      short: "25% of eligible units marked transcribed in MAP", kind: "mark",
+      short: "25% of eligible units marked transcribed in MAP", noun: "Eligible units marked transcribed in MAP", kind: "mark",
       met: function (c) { return num(c.units) > 0 && (num(c.transcribedUnits) / num(c.units)) >= 0.25; },
       ratio: function (c) { return num(c.units) > 0 ? (num(c.transcribedUnits) / num(c.units)) / 0.25 : 0; },
       show: function (c) { return (num(c.transcriptionRate) || 0) + "%"; } },
-    { label: "At least 3 transcribed units per student", short: "3 transcribed units per student", kind: "mark",
+    { label: "At least 3 transcribed units per student", short: "3 transcribed units per student", noun: "Transcribed units per student", need: 3, kind: "mark",
       met: function (c) { return num(c.avgTranscribed) >= 3; },
       ratio: function (c) { return (num(c.avgTranscribed) || 0) / 3; },
       show: function (c) { return String(Math.round(num(c.avgTranscribed) * 100) / 100); } }
@@ -2296,7 +2307,7 @@
     });
     if (!found) return null;
     var list = TIER_CRITERIA.map(function (cr) {
-      return { label: cr.label, short: cr.short, kind: cr.kind, met: !!cr.met(found),
+      return { label: cr.label, short: cr.short, noun: cr.noun, need: cr.need, kind: cr.kind, met: !!cr.met(found),
                actual: cr.show(found), ratio: cr.ratio(found) };
     });
     var computed = list.filter(function (c) { return c.met; }).length;
@@ -4251,16 +4262,20 @@
    * A failed read leaves state.live null and the tier block simply does not
    * render — never a "0 of 5", which would read as a finding about the
    * college. */
+  var livePending = null;
+  function liveRead() {
+    return livePending || (livePending = fetch("live_metrics.json").then(function (r) { return r.ok ? r.json() : null; })
+      .catch(function () { return null; })
+      .then(function (j) { if (!j) livePending = null; return j; }));
+  }
   function loadLive(root) {
     if (state.liveState !== "idle") return;
     state.liveState = "loading";
-    fetch("live_metrics.json").then(function (r) { return r.ok ? r.json() : null; })
-      .catch(function () { return null; })
-      .then(function (j) {
-        state.live = j || null;
-        state.liveState = j ? "ready" : "error";
-        if (root) render(root);
-      });
+    liveRead().then(function (j) {
+      state.live = j || null;
+      state.liveState = j ? "ready" : "error";
+      if (root) render(root);
+    });
   }
 
   /* Stage 2 — the model, for the money. We call the module's own boot() via
@@ -4954,10 +4969,15 @@
     return names[0] || null;
   }
 
-  function loadAll() {
-    var SRC = sources();
-    return Promise.all([
-      jget(REST + "/cpl_funding_config?id=eq.default&select=config"),
+  /* The colleges, each one's credit summary and its contact row: this page draws from them, and one college's facts
+   * (facts, below) come from them without drawing it. One read for each reader, the public mirrors' and a signed-in
+   * reader's own; another reader signing in never meets the one before's. A read that failed is asked for again. */
+  var baseReads = {};
+  function loadBase(SRC) {
+    var who = SRC.pub ? "public" : "in " + ((getSession() || {}).email || "");
+    Object.keys(baseReads).forEach(function (k) { if (k !== "public" && k !== who) delete baseReads[k]; });
+    if (baseReads[who]) return baseReads[who];
+    var p = baseReads[who] = Promise.all([
       // entity_kind=neq.test EXCLUDES MAP's sandbox orgs (Sam, 2026-08-13:
       // "the MAP Custom reports mistakenly let our sandbox environment orgs slip
       // into the users and contacts reports and now show up in our drop downs").
@@ -4982,7 +5002,8 @@
       jget(REST + "/" + SRC.summary + "?select=*"),
       jget(REST + "/" + SRC.contacts + "?select=" + SRC.contactSelect)
     ]).then(function (res) {
-      var cfgRow = res[0] && res[0][0], colleges = res[1] || [], summary = res[2] || [], contacts = res[3] || [];
+      var colleges = res[0] || [], summary = res[1] || [], contacts = res[2] || [];
+      if (!(res[0] && res[1] && res[2]) && baseReads[who] === p) delete baseReads[who];
       var nameToId = {}, names = [];
       /* variant spelling -> the canonical map_colleges name. Built from the
        * `variants` column landed 2026-08-21 (kb/college_identity/<date>/). The
@@ -5071,16 +5092,102 @@
       });
       var summaryByName = {};
       names.forEach(function (n) { summaryByName[n] = summaryById[nameToId[n]] || null; });
+      return { pub: SRC.pub, colleges: names, nameToId: nameToId, summaryById: summaryById, summaryByName: summaryByName,
+               contactByName: contactByName, contactRowByName: contactRowByName, shut: !summary.length && !contacts.length,
+               read: { colleges: !!res[0], summary: !!res[1], contacts: !!res[2] } };
+    });
+    return p;
+  }
+  function loadAll() {
+    return Promise.all([jget(REST + "/cpl_funding_config?id=eq.default&select=config"), loadBase(sources())]).then(function (got) {
+      var cfgRow = got[0] && got[0][0], b = got[1];
       state.data = {
-        colleges: names,
-        nameToId: nameToId,
-        summaryByName: summaryByName,
-        raw: { config: (cfgRow && cfgRow.config) || {}, nameToId: nameToId, summaryById: summaryById, contactByName: contactByName, contactRowByName: contactRowByName }
+        colleges: b.colleges,
+        nameToId: b.nameToId,
+        summaryByName: b.summaryByName,
+        raw: { config: (cfgRow && cfgRow.config) || {}, nameToId: b.nameToId, summaryById: b.summaryById, contactByName: b.contactByName, contactRowByName: b.contactRowByName }
       };
-      if (!res[0]) state.error = "the funding configuration did not load";
+      if (!got[0]) state.error = "the funding configuration did not load";
       recompute();
       return state.data;
     });
+  }
+
+  /* ── One college's facts, for the cards on its page in CPL Pathways (Sam, 2027-01-01: a "homepage for college staff to
+   * work on cpl"; drawn by cpl_pathways_mine.js) ─────────────────
+   * Read through this page's own sources, so a public reader reads the withheld mirrors and every rule stays here: what
+   * is withheld, what a benchmark asks, which roles a public page leaves out. Nothing is drawn and no state of this
+   * page moves. A part is null where its read failed, and { none: true } where MAP holds nothing for the college, so
+   * neither ever reads as a zero. */
+  function facts(college) {
+    return Promise.all([factsBase(), liveRead(), new Promise(function (ok) { loadScript("cpl_funding_data.js", "CPL_FUNDING", ok); })]).then(function (got) {
+      var b = got[0], live = got[1], SRC = sources(b.pub), name = nameIn(b.colleges, college), id = name ? b.nameToId[name] : null,
+        row = name ? b.summaryByName[name] : null, roles = name ? b.contactRowByName[name] : null, roster = window.CPL_FUNDING && window.CPL_FUNDING.colleges,
+        credit = b.read.colleges && b.read.summary ? creditFacts(row) : null;
+      return Promise.all([
+        credit && credit.waiting > 0 ? readWaiting(id, SRC) : null,
+        !b.read.colleges ? null : id == null ? [] : readDrafts(id)
+      ]).then(function (more) {
+        return {
+          signedIn: !b.pub,
+          withheld: WITHHELD_NOTE,
+          credit: credit,
+          waiting: more[0] ? waitingFacts(more[0], row) : null,
+          military: militaryFacts(window.COLLEGE_ACTIVITY_DATA, college),
+          benchmarks: live ? tierStanding(live, nameIn(tierNames(live), college)) || { none: true } : null,
+          benchmarksAt: live && live.scraped_at || "",
+          drafts: more[1] ? collegeDrafts(more[1]) : null,
+          contacts: b.read.colleges && b.read.contacts ? contactRoster(roles, b.pub) || { none: true } : null,
+          // A college the funding roster does not hold has no row to open.
+          funding: roster && !roster.some(function (c) { return shortName(c.college) === shortName(college); }) ? "" : fundingPageUrl(college)
+        };
+      });
+    });
+  }
+  /* Signed in, and the gated tables answer with no row at all: they open for the reviewers' list and the team's phrase, and
+   * this reader holds neither, so the public mirrors are theirs to read, as they were before the sign-in. */
+  function factsBase() {
+    return loadBase(sources()).then(function (b) {
+      return !b.pub && b.shut && b.read.summary && b.read.contacts ? loadBase(sources(true)) : b;
+    });
+  }
+  // The name one source gives a college that another source writes its own way, "" when it holds none.
+  function nameIn(names, college) {
+    var k = choiceKey(college);
+    return (k && (names || []).filter(function (n) { return choiceKey(n) === k; })[0]) || "";
+  }
+  function tierNames(live) {
+    var out = [], t = live && live.tiers || {};
+    Object.keys(TIER_LABEL).forEach(function (k) { ((t[k] || {}).colleges || []).forEach(function (c) { if (c && c.college) out.push(c.college); }); });
+    return out;
+  }
+  /* PURE. A college's credit, each figure null where fewer than 10 students stand behind it. MAP repeats the waiting units
+   * inside its applied ones (kb/supabase_map_college_credit_summary.sql, THE COMPLEMENT), so waiting is never counted as
+   * given: the figure for what stands on students' plans where the row carries it, else what is left once waiting is taken out, which
+   * also holds what is in process. */
+  function creditFacts(row) {
+    if (!row) return { none: true };
+    var waiting = numN(row.articulated_waiting), applied = numN(row.applied_credits), planned = row.applied_in_plan !== undefined;
+    return { suppressed: !!row.suppressed, students: row.suppressed ? null : numN(row.students), possible: numN(row.dormant_credits), waiting: waiting,
+             given: planned ? numN(row.applied_in_plan) : applied == null || waiting == null ? null : Math.max(0, applied - waiting), planned: planned,
+             transcribed: numN(row.transcribed_credits) };
+  }
+  /* PURE. What the waiting units consist of, and the fewest students they can belong to: one student can stand in many
+   * rows, so the largest row's count is a floor, and the rows' sum is no count of students at all. */
+  function waitingFacts(rows, row) {
+    var b = waitingBreakdown({ waiting: rows }, row) || {}, most = 0;
+    rows.forEach(function (r) { most = Math.max(most, Number(r.distinct_students) || 0); });
+    return { students: most >= 10 ? most : null, groups: b.groups || [], withheld: b.withheld || null };
+  }
+  /* PURE. The veterans a college reports, the Joint Services Transcripts it holds in MAP, and whether its default for basic
+   * training is set up: the college analysis table's own rows (window.COLLEGE_ACTIVITY_DATA) and its own rule for the
+   * default (defaultCreditState in college_activity.js). null where the page carries no row for the college. */
+  function militaryFacts(rows, college) {
+    var k = choiceKey(college), r = (rows || []).filter(function (x) { return x && choiceKey(x.college) === k; })[0];
+    function whole(v) { return typeof v === "number" && v >= 0 ? v : null; }
+    if (!r) return null;
+    return { vets: whole(r.vets), jst: whole(r.jst), basic: typeof r.default_credit_units !== "number" ? "unknown" : r.no_default_credit === true ? "not"
+      : r.default_credit_status === "set_up" ? "set" : "unknown" };
   }
 
   /* ── My College inside CPL Pathways (Sam, 2026-10-22: "go on step 2") ─────────────────
@@ -5096,8 +5203,7 @@
   }
   function embedSelect(host, college) {
     if (!state.data) return;
-    var k = choiceKey(college), names = state.data.colleges || [], m = "";
-    for (var i = 0; i < names.length; i++) if (choiceKey(names[i]) === k) { m = names[i]; break; }
+    var m = nameIn(state.data.colleges, college);
     if (!m) {
       embedNote = college ? "My College holds no record for " + college + "." : "";
       state.scope = null; state.college = null;
@@ -5169,6 +5275,8 @@
     activate: activate,
     // Public: My College's sections in another tab's host (step 2 of the fold).
     mountInto: mountInto,
+    // Public: what the cards on a college's page in CPL Pathways print, read without drawing anything.
+    facts: facts,
     render: render,
     // exposed for tests — all three are pure
     _collectPrograms: collectPrograms,

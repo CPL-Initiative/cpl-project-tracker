@@ -144,6 +144,8 @@
     var s = p.stops[0], short = s.row ? words().award(s.row.award) : "";
     return short ? short + " degree" : ONE[s.level];
   }
+  // The same of an award alone, at the start of a line.
+  function called(award) { var short = words().award(award); return short ? short + " degree" : words().upper(ONE[words().level(award)] || ONE.other); }
   /* The stops of the first row, a word each: "Reinforcing certificate", the part of its title the pathway's does not say. */
   function tags(p) {
     var by = {}, out = [];
@@ -185,14 +187,15 @@
   }
   function bar(n) { return window.CPL_PATHWAYS_TAB.parts.confidence(n); }
   /* o: go(to); key, the figure it prints; where, the college's name leads its line; first, its control is the page's next
-     step; tags, its stops as words; more, a line of its own; control, the control's words where they are not the row's. */
+     step; tags, its stops as words; more, a line of its own; control, the control's words where they are not the row's;
+     kind, what one program is, where its award does not say it. */
   function row(p, o) {
     var F = kit(), several = p.stops.length > 1, to = opens(p, o.key === "here" ? "here" : "adopt"), line = [], list;
     function open() { o.go(to); }
     var t = F.word(p.title, open), go = o.control || (several ? "Open the pathway" : o.first ? "Open the program" : "Open");
     t.className += " cplps-t";
     if (o.where) line.push(F.word(p.college, function () { o.go({ college: p.college }); }), ". ");
-    line.push((several ? holds(p) : o.where ? "One " + kind(p) : words().upper(kind(p))) + (o.among && several ? ", " + o.among + " among them" : "") + (o.where ? "." : ""));
+    line.push((several ? holds(p) : o.where ? "One " + kind(p) : o.kind || words().upper(kind(p))) + (o.among && several ? ", " + o.among + " among them" : "") + (o.where ? "." : ""));
     if (o.tags && several) { list = F.el("ul", "cplps-tags", tags(p).map(function (x) { return F.el("li", null, x); })); list.setAttribute("aria-label", "Its stops"); }
     go = (o.first ? F.next : F.word)(go, open);
     go.setAttribute("aria-label", go.textContent + ": " + p.title + (o.where ? ", " + p.college : ""));
@@ -216,7 +219,7 @@
   function gone(list, where) {
     if (!list.length) return null;
     var F = kit(), l = listed(list, FEW, function (a) {
-      var short = words().award(a.award), what = [short ? short + " degree" : words().upper(ONE[words().level(a.award)] || ONE.other), where ? a.college : ""].filter(Boolean).join(", ");
+      var what = [called(a.award), where ? a.college : ""].filter(Boolean).join(", ");
       return F.el("li", null, [F.el("div", null, [F.el("span", "cplps-t", a.title), F.el("p", null, what + ", control number " + a.control + "."), F.el("p", "cplps-low", [bar(a.bar), ". " + a.says.join(" ")])])]);
     });
     var head = F.el("summary", null, "Not in current catalog (" + num(list.length) + ")");
@@ -475,5 +478,5 @@
   }
 
   window.CPL_PATHWAYS_SEARCH = { draw: draw, page: function () { return V && V.page; }, found: found, waysIn: waysIn,
-    rows: { ensureCss: ensureCss, gather: gather, figure: figure, counts: counts, most: most, holds: holds, tags: tags, row: row, listed: listed, gone: gone, taught: taught, num: num, fill: fill, heading: heading } };
+    rows: { ensureCss: ensureCss, gather: gather, figure: figure, counts: counts, most: most, holds: holds, tags: tags, row: row, listed: listed, gone: gone, called: called, taught: taught, num: num, fill: fill, heading: heading } };
 })();

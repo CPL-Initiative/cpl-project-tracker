@@ -2,9 +2,11 @@
 // beautiful! yes, matching the mock is good").
 //
 // #cpl-pathways/college/<name>, and with My College open #cpl-pathways/college/<name>/mine
-// As a student: the programs where credit already counts, the most credit first. As a college: the credentials to adopt
-// first, each with Request Adopt, then the programs with credit to adopt, and My College at the foot. The List of the
-// college's programs, with its filters, columns and spreadsheet, is one press away
+// As a student: the programs where credit already counts, the most credit first. As a college: its own staff's homepage
+// (Sam, 2027-01-01), the next steps, the credentials and the programs to adopt, the records to review, the progress, CPL
+// funding and MAP's contacts, with My College at the foot. The credentials and the programs are drawn here, and the other
+// cards by cpl_pathways_mine.js; where that file did not load, and for a partner, the page is the two lists with the
+// catalog check. The List of the college's programs, with its filters, columns and spreadsheet, is one press away
 // (#cpl-pathways/college/<name>/programs[/<filter>]).
 //
 // EVERY FIGURE OPENS THE ROWS IT COUNTS, and equals them: the programs in all, those with credit and those with a course
@@ -19,13 +21,14 @@
 //   ladder(college)          a promise of the college's own file of pathways (kb/status/program_ladders/)
 //   adopt(credential, from)  opens Request Adopt for one credential, beside the page; nothing is sent from here
 //   mine()                   My College's fold, one node for each college
-//   review                   for a signed-in reviewer: read(), the college's records with their checks; fails(record);
-//                            paint(node, got), the line on its program data. null for everyone else.
-// Test: tests/cpl_pathways_college.test.js.
+//   review                   for a signed-in reviewer: read(), the college's records with their checks; fails(record) and
+//                            checks(record), the ones it fails; paint(node, got), the line on its program data. null for
+//                            everyone else.
+// Tests: tests/cpl_pathways_college.test.js and tests/cpl_pathways_mine.test.js.
 (function () {
   "use strict";
   if (window.CPL_PATHWAYS_COLLEGE) return;
-  var FEW = { student: 7, college: 5, credentials: 3 };
+  var FEW = { student: 7, college: 5, credentials: 3, staff: 3 };   // staff: on their page, where each list is one card of several
   var IN = "#tab-cpl-pathways .cplpc";
   /* What cpl_pathways.js draws and this page seats: My College's fold, alone in its box, and the line on a college's
      program data, whose words look like every other word that acts. */
@@ -68,6 +71,14 @@
     V = { creds: F.el("section", "cplpf-box"), programs: F.el("section", "cplpf-box"), patterns: F.el("section", "cplpf-box"), gone: F.el("div"), mine: F.el("section", "cplpf-box"), review: F.el("section", "cplpf-box") };
     V.page = F.el("div", "cplpf cplpc", [V.creds, V.programs, V.patterns, V.gone, V.mine, V.review]);
   }
+  // The staff's cards take their places around the two lists, once, when their file is in.
+  function seat(M) {
+    if (V.cards || !M) return;
+    var c = V.cards = M.parts();
+    V.page.insertBefore(c.steps, V.creds);
+    [c.records, c.progress, c.two].forEach(function (x) { V.page.insertBefore(x, V.mine); });
+    V.page.appendChild(c.bar);
+  }
   function go(to) { return function () { now.go(Object.assign({ college: now.college }, to)); }; }
   function big(t) { return kit().el("p", "cplpf-big", t); }
   function quiet(t) { return kit().el("p", "cplpf-quiet", t); }
@@ -90,8 +101,9 @@
 
   /* ── The college's programs, each pathway one row ──
      A student sees the ones where CPL counts, the most credit first; where none does yet, what earns credit at another
-     college. A college sees the pathway with the most credit that has a course to open, then the most courses to open. */
-  function paintPrograms(ctx, rows, f, college) {
+     college. A college sees the pathway with the most credit that has a course to open, then the most courses to open.
+     own: the college's general education patterns on its staff's page, where they close this list; null on any other. */
+  function paintPrograms(ctx, rows, f, college, own) {
     var F = kit(), K = R(), num = K.num, key = college ? "adopt" : f.here ? "here" : "there", by = key === "here" ? "here" : "adopt";
     var all = K.gather(ways[ctx.college], rows, ctx.hand), on = all.filter(function (p) { return K.counts(p, by) > 0; }), first = -1, say = null;
     if (!on.length) on = all;
@@ -101,23 +113,31 @@
       if (first > 0) on.unshift(on.splice(first, 1)[0]);
       say = first > 0 ? "Most CPL first, then most to adopt" : "Most to adopt first";
     }
-    var l = K.listed(on, college ? FEW.college : FEW.student, function (p, i) { return K.row(p, { go: ctx.go, key: key, counting: ctx.counting, first: !i }); }), foot = F.el("p", "cplps-more");
+    var l = K.listed(on, own ? Math.max(2, FEW.staff - own.length) : college ? FEW.college : FEW.student, function (p, i) { return K.row(p, { go: ctx.go, key: key, counting: ctx.counting, first: !i && !own }); }), foot = F.el("p", "cplps-more");
+    gathered(own || []).forEach(function (p) {
+      var li = K.row(p, { go: ctx.go, key: "here", counting: ctx.counting, kind: "General education pattern" });
+      li.querySelector("p").title = NO_FIGURE;
+      l.ul.appendChild(li);
+    });
     if (by === "here" && f.here > 1) foot.appendChild(F.word("See all " + num(f.here) + " with CPL", go({ f: "here" })));
     if (college && f.adopt > 1) foot.appendChild(F.word("See all " + num(f.adopt), go({ f: "adopt" }))).setAttribute("aria-label", "See all " + num(f.adopt) + " programs with CPL to adopt");
     var every = F.next(f.all > 1 ? "See all " + num(f.all) + " programs" : "See as a list", go({ list: true }));
     every.classList.add("second");   // a real button (Sam, 2026-12-28), outlined beside the page's one filled button
     foot.appendChild(every);
-    K.fill(V.programs, [K.heading(college && f.adopt ? "Programs with CPL to adopt" : key === "here" ? "Programs where CPL counts" : "Programs"), say && quiet(say), l.ul, foot,
+    var head = K.heading(college && f.adopt ? "Programs with CPL to adopt" : key === "here" ? "Programs where CPL counts" : "Programs");
+    if (own && say) head.title = say;
+    K.fill(V.programs, [head, say && !own && quiet(say), l.ul, foot,
       f.uncounted && !ctx.counting ? quiet(words().many(f.uncounted, "program") + (f.uncounted === 1 ? " is" : " are") + " not counted yet.") : null]);
   }
 
   /* ── The credentials to adopt first ──
      Each has a statewide recommendation or a course match, earns credit at another college, and lines up with a course this
-     one teaches (cpl_pathways.js, credSet). The rest open below the first ones, so the figure is the rows it opens. */
-  function paintCreds(ctx, recs) {
+     one teaches (cpl_pathways.js, credSet). The rest open below the first ones, so the figure is the rows it opens. On the
+     staff's page the first of them all is a next step (cpl_pathways_mine.js), so this list starts at the second. */
+  function paintCreds(ctx, recs, few) {
     var F = kit(), K = R(), W = words(), name = W.short(ctx.college), n = recs.length, l;
     if (!n) { K.fill(V.creds, []); return; }
-    l = K.listed(recs, FEW.credentials, function (c) {
+    l = K.listed(recs, few, function (c) {
       function opener(t) {
         var b = F.word(t, function () { now.adopt(c, b); });
         b.setAttribute("aria-haspopup", "dialog"); b.setAttribute("aria-expanded", "false"); b.setAttribute("aria-controls", "cplpw-panel");
@@ -134,20 +154,22 @@
   }
 
   /* ── The general education patterns (Sam, 2026-11-28) ── */
+  var NO_FIGURE = "In no figure on this page.";
+  function gathered(list) { return R().gather([], list, null).sort(function (a, b) { return a.title.localeCompare(b.title); }); }
   function paintPatterns(ctx, list) {
     var F = kit(), K = R(), ul = F.el("ul", "cplps-rows");
     if (!list.length) { K.fill(V.patterns, []); return; }
-    K.gather([], list, null).sort(function (a, b) { return a.title.localeCompare(b.title); }).forEach(function (p) { ul.appendChild(K.row(p, { go: ctx.go, key: "here", counting: ctx.counting })); });
+    gathered(list).forEach(function (p) { ul.appendChild(K.row(p, { go: ctx.go, key: "here", counting: ctx.counting })); });
     var head = K.heading("General education patterns");
-    head.title = "In no figure on this page.";
+    head.title = NO_FIGURE;
     K.fill(V.patterns, [head, quiet("Courses CSU or UC accepts for transfer"), ul]);
   }
 
-  /* ── The catalog check, in the College view, at the foot (Sam, 2026-12-30: the college's to read, never the student's).
-     A signed-in reviewer also sees the records that fail a check. ── */
-  function paintReview(ctx, rows, f, college) {
+  /* ── The catalog check, at the foot of the College view where the staff's cards did not load (Sam, 2026-12-30: the
+     college's to read, never the student's). A signed-in reviewer also sees the records that fail a check. ── */
+  function paintReview(ctx, rows, f, shown) {
     var F = kit(), K = R(), at = ctx.college, mine = {}, line = F.el("p", "cplpw-colstat"), fig = F.el("span", "cplpf-wait", "Reading"), fails, low;
-    if (!college || F.say.partner || !ctx.review && !f.low) { K.fill(V.review, []); return; }
+    if (!shown || !ctx.review && !f.low) { K.fill(V.review, []); return; }
     function figure(n, to) { var b = F.word(K.num(n), go(to)); b.className += " cplpf-fig"; return b; }
     low = F.card([figure(f.low, { f: "low" }), F.el("p", null, f.low === 1 ? "program with low confidence" : "programs with low confidence")]);
     if (!ctx.review) { K.fill(V.review, [K.heading("Catalog check"), F.el("ul", "cplpf-three", [low])]); return; }
@@ -169,9 +191,10 @@
   }
 
   function draw(ctx) {
-    var F = kit(), K = R(), at = ctx.college, college = F.say.view === "college", rows, patterns, absent, f, set, wait, key;
+    var F = kit(), K = R(), M = window.CPL_PATHWAYS_MINE, at = ctx.college, college = F.say.view === "college", staff = college && !F.say.partner && !!M, rows, patterns, absent, f, set, wait, key;
     function here(r) { return r.college === at; }
     if (!V) make();
+    seat(M);
     now = ctx;
     rows = ctx.rows.filter(here); patterns = ctx.patterns.filter(here); absent = ctx.absent.filter(here); f = figures(rows);
     if (ways[at] === undefined && V.asked !== at) {
@@ -182,16 +205,19 @@
     wait = ctx.failed ? FAILED : ctx.reading || f.all && !ways[at] ? "Reading the programs…"
       : !f.all ? "The catalog at " + at + " is not read yet." : "";
     /* The same rows again leave the page as it is: a list a reader opened, and the place a finger or the keyboard holds. */
-    key = JSON.stringify([at, college, wait, f, rows.reduce(function (n, r) { return n + (r.here || 0) * 1000 + (r.adopt || 0); }, 0), ctx.counting]);
-    if (V.key !== key) { V.key = key; if (wait) K.fill(V.programs, [big(wait)]); else paintPrograms(ctx, rows, f, college); }
-    key = JSON.stringify([at, college && !ctx.failed, set ? set.recs.length : -1]);
-    if (V.credKey !== key) { V.credKey = key; paintCreds(ctx, college && !ctx.failed && set ? set.recs : []); }
-    key = JSON.stringify([at, ctx.failed, patterns.map(function (r) { return [r.control, r.here]; }), absent.length]);
-    if (V.besideKey !== key) { V.besideKey = key; paintPatterns(ctx, patterns); K.fill(V.gone, [ctx.failed ? null : K.gone(absent, false)]); }
+    var ge = patterns.map(function (r) { return [r.control, r.here]; });
+    key = JSON.stringify([at, college, staff && ge, wait, f, rows.reduce(function (n, r) { return n + (r.here || 0) * 1000 + (r.adopt || 0); }, 0), ctx.counting]);
+    if (V.key !== key) { V.key = key; if (wait) K.fill(V.programs, [big(wait)]); else paintPrograms(ctx, rows, f, college, staff ? patterns : null); }
+    key = JSON.stringify([at, college && !ctx.failed, staff, set ? set.recs.length : -1]);
+    if (V.credKey !== key) { V.credKey = key; paintCreds(ctx, college && !ctx.failed && set ? set.recs.slice(staff ? 1 : 0) : [], staff ? FEW.staff - 1 : FEW.credentials); }
+    key = JSON.stringify([at, ctx.failed, staff, ge, absent.length]);
+    if (V.besideKey !== key) { V.besideKey = key; paintPatterns(ctx, staff ? [] : patterns); K.fill(V.gone, [ctx.failed || staff ? null : K.gone(absent, false)]); }
+    if (M) M.draw(ctx, { on: staff, college: at, rows: rows, absent: absent, low: f.low, set: set, failed: ctx.failed, reading: ctx.reading });
     var fold = college ? ctx.mine() : null;
     if (V.mine.firstChild !== fold || !fold !== V.mine.hidden) K.fill(V.mine, [fold]);
-    key = JSON.stringify([at, !!ctx.review, college && !wait, f.low]);
-    if (V.reviewKey !== key) { V.reviewKey = key; paintReview(ctx, rows, f, college && !wait); }
+    var check = college && !F.say.partner && !staff && !wait;
+    key = JSON.stringify([at, !!ctx.review, check, f.low]);
+    if (V.reviewKey !== key) { V.reviewKey = key; paintReview(ctx, rows, f, check); }
     if (!set && !ctx.creditFailed()) ctx.loadCredentials().then(function () { if (F.onScreen(V.page) && now.credentials(now.college)) now.again(); });
     F.set({ shape: "small", trail: ctx.trail, title: at, lead: lead(ctx, f, college), views: true, ask: true, tools: ctx.tools });
     return V.page;

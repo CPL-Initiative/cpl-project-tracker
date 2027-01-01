@@ -2874,7 +2874,7 @@
     "@media (min-width: 900px) { body.cplpw-panel-on { margin-right:min(520px, 100vw); } }",
     "@media print { .cplpw-panel { display:none !important; } body.cplpw-panel-on { margin-right:0; } }"
   ].join("\n");
-  var panel = null, panelOpener = null, panelSeq = 0;
+  var panel = null, panelOpener = null, panelSeq = 0, panelFor = "";
   function ensurePanelCss() {
     if (document.getElementById(PANEL_CSS_ID)) return;
     var st = document.createElement("style");
@@ -2924,7 +2924,7 @@
     var bar = window.CPL_SIERRA_BAR;
     if (bar && typeof bar.isOpen === "function" && bar.isOpen() && typeof bar.close === "function") bar.close();
     if (panelOpener && panelOpener !== opener && panelOpener.hasAttribute && panelOpener.hasAttribute("aria-expanded")) panelOpener.setAttribute("aria-expanded", "false");
-    panelOpener = opener || null;
+    panelOpener = opener || null; panelFor = "";
     panel.querySelector("#cplpw-panel-h").textContent = title;
     panel.querySelector(".cplpw-panel-sub").textContent = sub || "";
     var body = panel.querySelector(".cplpw-panel-body");
@@ -2933,6 +2933,26 @@
     document.body.classList.add("cplpw-panel-on");
     try { panel.querySelector("#cplpw-panel-h").focus(); } catch (e) { /* best effort */ }
     return body;
+  }
+  /* The panel as a college's staff open it from their cards (cpl_pathways_mine.js). It stays beside the page as they go from
+     a row of it to a program, and leaves with what it was opened for: the college, the side View as names, the reader. */
+  var staffPanel = {
+    open: function (title, sub, opener) {
+      var body = openPanel(title, sub, opener);
+      opener.setAttribute("aria-expanded", "true");
+      panelFor = panelOf();
+      return body;
+    },
+    close: closePanel,
+    over: function () { return !!window.matchMedia && !window.matchMedia("(min-width: 900px)").matches; }
+  };
+  function panelOf() { var F = frame(); return [pickedCollege, F && F.say.view, !!(F && F.say.partner), (roepSession() || {}).email || ""].join("|"); }
+  function dropPanel() {
+    if (!panelFor || panelFor === panelOf()) return;
+    panelFor = "";
+    if (panelOpener) panelOpener.setAttribute("aria-expanded", "false");
+    panelOpener = null;   // the reader is on another control by now, and keeps it
+    closePanel();
   }
   // Both kinds by name, each shown under its own heading, so an objective never stands in for an SLO.
   function outcomePath(college, codes) {
@@ -4992,9 +5012,33 @@
       have: saidLast && saidLast.have && saidLast.college === pickedCollege && L.found && saidLast.have === L.q ? saidLast.have : "", countsIn: function (title) { return programsCounting(pickedCollege, title); }, listing: function (codes) { return programsListing(pickedCollege, codes); },
       adopt: function (c, opener) { requestAdopt(pickedCollege, c, opener); }, mine: function () { return myCollege(pickedCollege); },
       review: roepSession() && pickedCollege ? collegeReview(pickedCollege) : null,
-      again: function () { calmly(function () { var R = lastRender; if (R && viewUp()) render(R.root, R.data, R.live, R.dir, R.liveNote); }); }
+      // For its staff's cards (cpl_pathways_mine.js)
+      facts: function () { return collegeFacts(pickedCollege); }, panel: staffPanel,
+      cplPage: function (host, opener, title) {
+        getBar.closed = null; getBar.opener = null; getBar.host = host;
+        openGetCreditBar({ college: pickedCollege, exhibits: [], opener: opener, heading: title, via: "On the MAP platform" });
+      },
+      again: viewAgain
     };
     return up === "credential" ? credentialCtx(ctx, L.cred, L.school) : up === "school" ? schoolCtx(ctx, L.site) : up === "requests" ? requestsCtx(ctx) : up === "partner" ? partnerCtx(ctx, L.partner) : ctx;
+  }
+  function viewAgain() { calmly(function () { var R = lastRender; if (R && viewUp()) render(R.root, R.data, R.live, R.dir, R.liveNote); }); }
+  /* My College's facts for one college (college_briefing.js, facts), read when its staff's cards first ask and kept while the
+     same reader stays on the college: undefined while they are read, null where that file or the read failed. */
+  var factsRead = { of: "", facts: undefined };
+  function collegeFacts(college) {
+    var of = college + "|" + ((roepSession() || {}).email || ""), T = window.CPL_TABS, mine;
+    if (factsRead.of === of) return factsRead.facts;
+    mine = factsRead = { of: of, facts: undefined };
+    function land(f) { mine.facts = f || null; if (factsRead === mine) viewAgain(); }
+    function read() {
+      var B = window.CPL_COLLEGE_BRIEFING;
+      if (B && typeof B.facts === "function") B.facts(college).then(land, land.bind(null, null)); else land(null);
+    }
+    if (window.CPL_COLLEGE_BRIEFING) read();
+    else if (T && typeof T.loadScript === "function") T.loadScript("college_briefing.js", "CPL_COLLEGE_BRIEFING", read);
+    else mine.facts = null;
+    return mine.facts;
   }
   /* One credential's page (cpl_pathways_credential.js; Sam, 2026-12-30: "one pathway looks like the right idea"), from what
      the lists read: the Credential Catalog's file, the Adult Ed page's, and the issuers' skills. Its bars open below it. */
@@ -5119,12 +5163,13 @@
   }
   // The record checks of a college, for a signed-in reviewer: read when its page is on screen, never for anyone else.
   function collegeReview(college) {
-    return { read: function () { return readCollegeRecords(college); }, fails: function (r) { return statFails(r.checks).length > 0; },
+    return { read: function () { return readCollegeRecords(college); }, fails: function (r) { return statFails(r.checks).length > 0; }, checks: function (r) { return statFails(r.checks); },
       paint: function (node, got) { paintCollegeStatus(node, college, collegeStatus(got)); } };
   }
   /* My College's sections for a college (Sam, 2026-10-22, step 2 of folding My College into CPL Pathways), folded until
-     opened: college_briefing.js and its data load on the first open, never on the tab's own load. One fold for the
-     college on screen, so a page drawn again keeps it as the reader left it. */
+     opened: they and their data load on the first open, never on the tab's own load. The staff's cards above them read the
+     same file for what they print (collegeFacts). One fold for the college on screen, so a page drawn again keeps it as the
+     reader left it. */
   var mineFold = null;
   function myCollege(college) {
     if (!mineFold || mineFold.college !== college) {
@@ -6017,6 +6062,7 @@
     rowsKnown = { colleges: colleges, programs: function (c) { return ready && !roepReading() && !(roepTable.index && !roepTable.counted) ? programsAt(c) : null; } };
     // The front page, Sierra's guide, a search and a college's page draw themselves, each in its own file.
     var F = frame(), up = single ? "" : viewUp();
+    dropPanel();
     if (F) F.change = framePressed;
     if (up) {
       root.removeAttribute("style");
@@ -6735,7 +6781,7 @@
     // the tab opening on its List.
     function withViews(next) {
       if (viewOf("front") || !hasLoader()) { next(); return; }
-      var views = 3, pages = 7, left = 12;
+      var views = 3, pages = 8, left = 13;
       function landed() { if (!--left) next(); }
       function drawn() { if (viewUp()) { render(root, data, null, null, null); rendered = true; } }
       // The front page and the guide stand on their own three files; the other views' files are asked for beside them.
@@ -6754,6 +6800,7 @@
       window.CPL_TABS.loadScript("cpl_pathways_say.js", "CPL_PATHWAYS_SAY", pageLanded);
       window.CPL_TABS.loadScript("cpl_pathways_search.js", "CPL_PATHWAYS_SEARCH", pageLanded);
       window.CPL_TABS.loadScript("cpl_pathways_college.js", "CPL_PATHWAYS_COLLEGE", pageLanded);
+      window.CPL_TABS.loadScript("cpl_pathways_mine.js", "CPL_PATHWAYS_MINE", pageLanded);
       window.CPL_TABS.loadScript("cpl_pathways_credential.js", "CPL_PATHWAYS_CREDENTIAL", pageLanded);
       window.CPL_TABS.loadScript("cpl_pathways_school.js", "CPL_PATHWAYS_SCHOOL", pageLanded);
       window.CPL_TABS.loadScript("cpl_pathways_requests.js", "CPL_PATHWAYS_REQUESTS", pageLanded);
