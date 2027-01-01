@@ -221,6 +221,9 @@ with tempfile.TemporaryDirectory() as _tmp:
     _one = _w(4, "b", ["A 3", "A 12"])
     _late = _w(5, "b,a", ["A %d" % i for i in range(1, 7)], lines=2)
     _next = _w(6, "b", ["A 13"])
+    # A college whose first read asked only for the courses it lacked (El Camino, Fresno City and Santa Rosa stand so).
+    _only = _w(20, "z", ["Z %d" % i for i in range(1, 11)], new_only={"asked": 10})
+    _beside = _w(21, "z", ["Z 11"])
 check("outcomes: a read of a few named courses never stands for a college that has a full read on file: it adds the courses "
       "the full read lacks, each course counted once (S881: Saddleback's 11 courses stood for its 1,301)",
       _full == {"outcomes": 10, "courses": 10, "reads": 1} and _short == {"outcomes": 10, "courses": 10, "reads": 2}, (_full, _short))
@@ -229,6 +232,8 @@ check("outcomes: a read of one college of a district adds to the district's full
       "of both (S881: Riverside City's 42 courses)",
       _one == {"outcomes": 12, "courses": 12, "reads": 4} and _late == {"outcomes": 12, "courses": 6, "reads": 1}
       and _next == {"outcomes": 13, "courses": 7, "reads": 2}, (_one, _late, _next))
+check("outcomes: a new-only read that is a college's first stays counted beside the short read after it",
+      _only == {"outcomes": 23, "courses": 17, "reads": 3} and _beside == {"outcomes": 24, "courses": 18, "reads": 4}, (_only, _beside))
 
 check("Program Requirements: complete + failing + unread = the active universe",
       f.get("complete") + f.get("failing") + f.get("unread") == f.get("active") == req["pair"][0]["of"], f)

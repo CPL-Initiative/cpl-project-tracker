@@ -927,7 +927,7 @@ def building_outcomes(root):
         base, rows, beside = None, 0, []
         for r in sorted(runs):
             n = sum(len(d.get("rows") or []) for _, d in runs[r])
-            if r[1] or any(d.get("new_only") for _, d in runs[r]) or (base is not None and n * 2 < rows):
+            if base is not None and (r[1] or any(d.get("new_only") for _, d in runs[r]) or n * 2 < rows):
                 beside.append(r)
             else:
                 base, rows, beside = r, n, []
