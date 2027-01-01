@@ -2417,7 +2417,7 @@
    ],
    "pillar": "Collect",
    "from": "S776n night run, the 06:12Z firing, 2026-12-06 (first filed 2026-12-05)",
-   "recheck_note": "S841n, 2026-12-19 (the 13:12Z firing): not worked. The wanted-list change the Dec 16 note names (an Active-program course the index holds and no record names, tested on Reedley's 7 and Riverside City's 43) is not built, and no reread is due before it. Outcome not recorded. S872n, 2026-12-24 (the 11:12Z firing): outline queue of 11:13Z, live count 2026-12-24T09:25Z: 663 of 689, 26 left, unchanged since Dec 16. The queue asks for a fresh index first (the filed index of Dec 4 holds no outline for 26 record courses); it has not run, and the wanted-list change the Dec 16 note names is not built. S882n, 2026-12-31 (the 08:12Z firing): outline queue of 08:20Z, live count 2026-12-31T07:42Z: Reedley holds SLOs on 663 of 689, 26 left, unchanged since December 16. The queue now offers a new-only reread of 8 courses from the index of December 4 (47301412578: an outline for 730 record courses, SLOs filed for 722). It was not sent: the night's one full read was Foothill's. The wanted-list change is not built."
+   "recheck_note": "S841n, 2026-12-19 (the 13:12Z firing): not worked. The wanted-list change the Dec 16 note names (an Active-program course the index holds and no record names, tested on Reedley's 7 and Riverside City's 43) is not built, and no reread is due before it. Outcome not recorded. S872n, 2026-12-24 (the 11:12Z firing): outline queue of 11:13Z, live count 2026-12-24T09:25Z: 663 of 689, 26 left, unchanged since Dec 16. The queue asks for a fresh index first (the filed index of Dec 4 holds no outline for 26 record courses); it has not run, and the wanted-list change the Dec 16 note names is not built. S882n, 2026-12-31 (the 08:12Z firing): outline queue of 08:20Z, live count 2026-12-31T07:42Z: Reedley holds SLOs on 663 of 689, 26 left, unchanged since December 16. The queue now offers a new-only reread of 8 courses from the index of December 4 (47301412578: an outline for 730 record courses, SLOs filed for 722). It was not sent: the night's one full read was Foothill's. The wanted-list change is not built. S881, 2026-12-31 (8:28 PM PT): five of the 18 took the outline on file under the newer code: ANTHRO 2, ANTHRO 3, ART 2 and NR 359 by title and number, NR 305 by the state's control number (load 53087896755). Live, 21 of 689 are left without SLOs. HLTH 314 to 316 stay out, because no control number shows HLTH moving to HCI, and NR36 stays out, because the state gives FOR 36 a control number of its own. The 7 noncredit courses still wait on a read."
   },
   {
    "area": "programs",
@@ -2750,10 +2750,10 @@
     "Riverside City: BAK 65 to BAK 884, in the Oct 12 index, never asked for by a read"
    ],
    "found_on": "2026-12-05",
-   "recheck_on": "2026-12-28",
+   "recheck_on": "2027-01-07",
    "owner": "Sky (Courses)",
    "frees": {
-    "n": 137,
+    "n": 70,
     "what": "courses"
    },
    "actions": [
@@ -2764,7 +2764,7 @@
    ],
    "pillar": "Collect",
    "from": "S776n night run, the 10:12Z firing, 2026-12-05",
-   "recheck_note": "S872n, 2026-12-24 about 12:17Z: the outline queue's live count of 09:25Z reads 24 Active-program courses left at Norco, 36 at Moreno Valley and 77 at Riverside City, 137 in all, the figure this row was filed with. The queue offers new-only rereads of 6, 15 and 2 courses on index 38313849383 (Oct 12). Neither the 43 indexed courses' read nor the title-agreed match for the 94 renamed codes has been built."
+   "recheck_note": "S872n, 2026-12-24 about 12:17Z: the outline queue's live count of 09:25Z reads 24 Active-program courses left at Norco, 36 at Moreno Valley and 77 at Riverside City, 137 in all, the figure this row was filed with. The queue offers new-only rereads of 6, 15 and 2 courses on index 38313849383 (Oct 12). Neither the 43 indexed courses' read nor the title-agreed match for the 94 renamed codes has been built. S881, 2026-12-31 (8:28 PM PT): 69 courses at the three colleges took the outline their district files under the newer code (Riverside City 30, Norco 20, Moreno Valley 19), all by the state's control number (load 53087896755; HIS 2 reads HIST 2, ECO 7 reads ECON C2002). Live, 70 Active-program courses are left without SLOs: Riverside City 49, Moreno Valley 17, Norco 4. 42 of Riverside City's are on the SLO rereads' list; the rest are indexed courses no read asked for, and codes with no outline."
   },
   {
    "area": "courses",
@@ -3161,10 +3161,10 @@
     "Allan Hancock College: SOC 101, on file as SOCI C1000"
    ],
    "found_on": "2026-12-07",
-   "recheck_on": "2026-12-26",
+   "recheck_on": "2027-01-07",
    "owner": "Sky (Courses)",
    "frees": {
-    "n": 40,
+    "n": 150,
     "what": "courses"
    },
    "actions": [
@@ -3175,7 +3175,7 @@
    ],
    "pillar": "Collect",
    "from": "S776n night run, the 10:12Z firing of 2026-12-07 (docs/session_777_handoff.md)",
-   "recheck_note": "S878n, 2026-12-25 (the 09:12Z firing): the count fix is not built. New evidence, stronger than a title match: Diablo Valley's 2026-2027 course pages print the old code themselves (\"Formerly BIOSC-116 (26-27)\" on BIOL 116). kb/reference/elumen_renamed_course_pages.json (#5460) holds 20 such pairs. A live read at 09:42Z: the state's program course lists for Diablo Valley name all 20 old codes, none holds an SLO row under the old code, and each holds one under the new code. Sixteen are a subject change (BIOSC to BIOL), which the letter-for-letter title match of Dec 7 may or may not have caught: not compared with the 40. Next: the count credits an old code whose pair in that file holds SLOs, tested on these 20, then the title rule for colleges with no such line. S878n, 2026-12-25 (the 12:12Z firing): the count fix for a pair the college's own page prints is built and waits on COBIx (#5467). kb/course_key.py credits an Active-program course listed under an old code when kb/reference/elumen_renamed_course_pages.json pairs it with a new code that holds a row of that kind; the live counts and the harvest row's SQL both read it, and no key moves. A read-only live read at 12:18Z with the new SQL: 20 credited, all at Diablo Valley (885 of 987 Active-program courses with SLOs, 905 with the credit; statewide 63,987, 64,007 with it, of 88,735); none of the 20 new codes is on an Active program's list. Still open: the title rule for colleges whose pages print no Formerly line (the Dec 7 read's 40 courses at 15 colleges), not compared with these 20."
+   "recheck_note": "S878n, 2026-12-25 (the 09:12Z firing): the count fix is not built. New evidence, stronger than a title match: Diablo Valley's 2026-2027 course pages print the old code themselves (\"Formerly BIOSC-116 (26-27)\" on BIOL 116). kb/reference/elumen_renamed_course_pages.json (#5460) holds 20 such pairs. A live read at 09:42Z: the state's program course lists for Diablo Valley name all 20 old codes, none holds an SLO row under the old code, and each holds one under the new code. Sixteen are a subject change (BIOSC to BIOL), which the letter-for-letter title match of Dec 7 may or may not have caught: not compared with the 40. Next: the count credits an old code whose pair in that file holds SLOs, tested on these 20, then the title rule for colleges with no such line. S878n, 2026-12-25 (the 12:12Z firing): the count fix for a pair the college's own page prints is built and waits on COBIx (#5467). kb/course_key.py credits an Active-program course listed under an old code when kb/reference/elumen_renamed_course_pages.json pairs it with a new code that holds a row of that kind; the live counts and the harvest row's SQL both read it, and no key moves. A read-only live read at 12:18Z with the new SQL: 20 credited, all at Diablo Valley (885 of 987 Active-program courses with SLOs, 905 with the credit; statewide 63,987, 64,007 with it, of 88,735); none of the 20 new codes is on an Active program's list. Still open: the title rule for colleges whose pages print no Formerly line (the Dec 7 read's 40 courses at 15 colleges), not compared with these 20. S881, 2026-12-31 (8:28 PM PT): the load now files the outline under the code the program still lists (flag renamed_outline, load 53087896755). 68 courses at 29 colleges took one that sits under a common course number, 50 by the state's control number and 18 by title and number (Riverside City ECO 7, Allan Hancock SOC 101). A title that changed with the number still files nothing: 161 courses at 40 colleges, 150 without SLOs and 141 without objectives (Lassen ECON 10 is ECON C2002). The state's files give each pair one control number, and the rule for them is being built."
   },
   {
    "area": "subjects",
@@ -9706,6 +9706,38 @@
    "by": "S881",
    "before": {
     "owner": "COBI (the nightly SLO read)"
+   }
+  },
+  {
+   "id": "hunt-courses-rccd-renamed-subject-codes",
+   "kind": "correct",
+   "fields": [
+    "frees"
+   ],
+   "reason": "69 of the 137 courses took the outline on file under the newer code (load 53087896755); the live read of 2027-01-01T04:28Z counts 70 left: Riverside City 49, Moreno Valley 17, Norco 4.",
+   "on": "2027-01-01",
+   "by": "Sky 881",
+   "before": {
+    "frees": {
+     "n": 137,
+     "what": "courses"
+    }
+   }
+  },
+  {
+   "id": "hunt-courses-active-programs-name-renumbered-codes",
+   "kind": "correct",
+   "fields": [
+    "frees"
+   ],
+   "reason": "The same-title courses are filed (load 53087896755). Left: 161 courses at 40 colleges whose title changed with the number, 150 of them without SLOs, each pair under one control number in the state's files.",
+   "on": "2027-01-01",
+   "by": "Sky 881",
+   "before": {
+    "frees": {
+     "n": 40,
+     "what": "courses"
+    }
    }
   }
  ]
