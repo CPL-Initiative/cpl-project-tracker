@@ -413,6 +413,14 @@ jobs:
       - name: Course subject moves (the ruled list and its plan)
         if: matrix.shard == 3
         run: python3 tests/course_subject_moves_test.py
+      # Their apply: a row outside the 551, a person's own placement, an id the chain did not resolve and a rollback file that misses a
+      # row each stop it, and the undo brings every byte back.
+      - name: Course subject moves, the apply and its undo
+        if: matrix.shard == 3
+        run: python3 tests/course_subject_moves_apply_test.py
+      - name: Course subject moves, against Postgres
+        if: matrix.shard == 3
+        run: python3 tests/course_subject_moves_sql_proof.py
       # The same SQL in a throwaway Postgres, inside the runner's nets: each guard refuses its own case, and the undo restores.
       - name: Two-course card moves, against Postgres
         if: matrix.shard == 3

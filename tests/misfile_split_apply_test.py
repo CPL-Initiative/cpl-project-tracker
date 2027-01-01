@@ -18,6 +18,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "kb"))
 import _content_remint_apply as cra  # noqa: E402
+import _course_subject_moves as csm  # noqa: E402
 import _eths_remint as er  # noqa: E402
 import _mapped_remint as mr  # noqa: E402
 import _misfile_split_apply as msa  # noqa: E402
@@ -68,13 +69,15 @@ def root(cid):
 
 moving = [g for g in sl["groups"] if g["kind"] in ("held_mixed", "held_no_code")]
 wrong = []
+# A course the later ruled list names (kb/_course_subject_moves.py, January 1, 2027) goes where that list sends it.
+later = {(nsp(r["college"]), nsp(r["local_code"].replace("-", " ") + " " + r["course_number"])): r["subject_to"] for r in csm.listed()}
 for g in moving:
     hub_now = receipt["aliases"][g["id"]]["new_id"]
     for m in g["members"]:
         holders = where.get((nsp(m["college"]), nsp(m["course"]))) or set()
         roots = {root(h) for h in holders}
         # the course's card is the one among its holders that was on this group (the hub, its part or its home)
-        mine = {r for r in roots if r.split(" ")[0] == m["to"]}
+        mine = {r for r in roots if r.split(" ")[0] in (m["to"], later.get((nsp(m["college"]), nsp(m["course"].replace("-", " ")))))}
         if not mine:
             wrong.append((g["id"], m["college"], m["course"], m["to"], sorted(roots)[:3]))
 check("1 every placed course lands on a card of its placed code (%d groups, %d courses)"
