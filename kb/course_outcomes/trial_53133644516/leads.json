@@ -1,0 +1,1449 @@
+{
+ "run": "53133644516",
+ "at": "2027-01-01T11:47:17Z",
+ "system": "outline_leads",
+ "loads": 16,
+ "pages": [
+  {
+   "url": "https://canadacollege.edu/assessmentsloplo/plos.php",
+   "final_url": "https://canadacollege.edu/assessmentsloplo/plos.php",
+   "status": 200,
+   "access": "ok",
+   "title": "Program Learning Outcomes | Assessment: SLOs & PLOs | Cañada College",
+   "links_on_page": 150,
+   "links": [
+    {
+     "href": "https://canadacollege.edu/assessmentsloplo/plos.php",
+     "text": "Skip to Main Content"
+    },
+    {
+     "href": "https://canadacollege.edu/assessmentsloplo",
+     "text": "Assessment: SLOs & PLOs"
+    },
+    {
+     "href": "https://canadacollege.edu/assessmentsloplo/index.php",
+     "text": "The 3-Year Assessment Cycle"
+    },
+    {
+     "href": "https://canadacollege.edu/assessmentsloplo/assessmentgoals.php",
+     "text": "2026-2029 Assessment Goals"
+    },
+    {
+     "href": "https://canadacollege.edu/assessmentsloplo/assessmentplantemplates.php",
+     "text": "3-Year Assessment Plan Template"
+    },
+    {
+     "href": "https://canadacollege.edu/assessmentsloplo/dialogue.php",
+     "text": "Assessment Dialogue & Work Sessions"
+    },
+    {
+     "href": "https://canadacollege.edu/assessmentsloplo/archives.php",
+     "text": "Assessment Cycle Archives"
+    },
+    {
+     "href": "https://canadacollege.edu/assessmentsloplo/assessmentplans.php",
+     "text": "3-Year Assessment Plans"
+    },
+    {
+     "href": "https://canadacollege.edu/assessmentsloplo/ilos.php",
+     "text": "Institutional Learning Outcomes (ILOs)"
+    },
+    {
+     "href": "https://canadacollege.edu/assessmentsloplo/serviceareaoutcomes.php",
+     "text": "Service Area Outcomes"
+    },
+    {
+     "href": "https://canadacollege.edu/assessmentsloplo/tracdatguides.php",
+     "text": "Nuventive Improve Login/Guides"
+    },
+    {
+     "href": "https://canadacollege.edu/assessmentsloplo/meetthestaff.php",
+     "text": "Meet the Staff"
+    },
+    {
+     "href": "https://canadacollege.edu/assessmentsloplo/contactus.php",
+     "text": "SLO Questions? Contact Us"
+    },
+    {
+     "href": "https://docs.google.com/forms/d/e/1FAIpQLSc8QVedv9zcn3Cz9Oq-mRJUjIaW8qJd5MwF5IyFqfbRG2_b2w/viewform?usp=dialog",
+     "text": "Skip Nuventive—enter SLO results here!"
+    },
+    {
+     "href": "https://canadacollege.edu/assessmentsloplo/docs/1718alignmentreports/LearningCenter_SLOILOAlignment_December2018.pdf",
+     "text": "Learning Center ILO Alignment (PDF) (Opens in new tab)"
+    },
+    {
+     "href": "https://canadacollege.edu/assessmentsloplo/docs/1718alignmentreports/Library_SLOILOAlignment_December2018.pdf",
+     "text": "Library ILO Alignment (PDF) (Opens in new tab)"
+    },
+    {
+     "href": "https://canadacollege.edu/assessmentsloplo/docs/1718alignmentreports/AccountingBusiness_SLOPLOAlignment_December2018.pdf",
+     "text": "Accounting & Business PLO Alignment (PDF) (Opens in new tab)"
+    },
+    {
+     "href": "https://canadacollege.edu/assessmentsloplo/docs/1718alignmentreports/AccountingBusiness_SLOILOAlignment_December2018.pdf",
+     "text": "Accounting & Business ILO Alignment (PDF) (Opens in new tab)"
+    },
+    {
+     "href": "https://canadacollege.edu/assessmentsloplo/docs/1718alignmentreports/ComputerBusinessOfficeTechnology_SLOILOAlignment_December2018.pdf",
+     "text": "Computer Business Office Technology ILO Alignment (PDF) (Opens in new tab)"
+    },
+    {
+     "href": "https://canadacollege.edu/assessmentsloplo/docs/1718alignmentreports/CooperativeEducation_SLOILOAlignment_December2018.pdf",
+     "text": "Cooperative Education ILO Alignment (PDF) (Opens in new tab)"
+    },
+    {
+     "href": "https://canadacollege.edu/assessmentsloplo/docs/1718alignmentreports/DigitalArtAnimation_SLOILOAlignment_December2018.pdf",
+     "text": "Digital Art & Animation ILO Alignment (PDF) (Opens in new tab)"
+    },
+    {
+     "href": "https://canadacollege.edu/assessmentsloplo/docs/1718alignmentreports/EarlyChildhoodEducation_SLOPLOAlignment_December2018.pdf",
+     "text": "Education & Human Development PLO Alignment (PDF) (Opens in new tab)"
+    },
+    {
+     "href": "https://canadacollege.edu/assessmentsloplo/docs/1718alignmentreports/EarlyChildhoodEducation_SLOILOAlignment_December2018.pdf",
+     "text": "Education & Human Development ILO Alignment (PDF) (Opens in new tab)"
+    },
+    {
+     "href": "https://canadacollege.edu/assessmentsloplo/docs/1718alignmentreports/FashionDesign_SLOILOAlignment_December2018.pdf",
+     "text": "Fashion Design ILO Alignment (PDF) (Opens in new tab)"
+    },
+    {
+     "href": "https://canadacollege.edu/assessmentsloplo/docs/1718alignmentreports/HumanServices_SLOILOAlignment_December2018.pdf",
+     "text": "Human Services ILO Alignment (PDF) (Opens in new tab)"
+    },
+    {
+     "href": "https://canadacollege.edu/assessmentsloplo/docs/1718alignmentreports/InteriorDesign_SLOILOAlignment_December2018.pdf",
+     "text": "Interior Design ILO Alignment (PDF) (Opens in new tab)"
+    },
+    {
+     "href": "https://canadacollege.edu/assessmentsloplo/docs/1718alignmentreports/MedicalAssisting_SLOILOAlignment_December2018.pdf",
+     "text": "Medical Assisting ILO Alignment (PDF) (Opens in new tab)"
+    },
+    {
+     "href": "https://canadacollege.edu/assessmentsloplo/docs/1718alignmentreports/Paralegal_SLOILOAlignment_December2018.pdf",
+     "text": "Paralegal ILO Alignment (PDF) (Opens in new tab)"
+    },
+    {
+     "href": "https://canadacollege.edu/assessmentsloplo/docs/1718alignmentreports/CareerPersonalDevelopment_SLOILOAlignment_December2018.pdf",
+     "text": "Career Courses (Counseling) ILO Alignment (PDF) (Opens in new tab)"
+    },
+    {
+     "href": "https://canadacollege.edu/assessmentsloplo/docs/1718alignmentreports/DevelopmentalLearningSkills_SLOILOAlignment_December2018.pdf",
+     "text": "Developmental Learning Skills ILO Alignment (PDF) (Opens in new tab)"
+    },
+    {
+     "href": "https://canadacollege.edu/assessmentsloplo/docs/1718alignmentreports/English_SLOILOAlignment_December2018.pdf",
+     "text": "English ILO Alignment (PDF) (Opens in new tab)"
+    },
+    {
+     "href": "https://canadacollege.edu/assessmentsloplo/docs/1718alignmentreports/EnglishasaSecondLanguage_SLOILOAlignment_December2018.pdf",
+     "text": "English as a Second Language ILO Alignment (PDF) (Opens in new tab)"
+    },
+    {
+     "href": "https://canadacollege.edu/assessmentsloplo/docs/1718alignmentreports/FinePerformingArts_SLOPLOAlignment_December2018.pdf",
+     "text": "Fine & Performing Arts PLO Alignment (PDF) (Opens in new tab)"
+    },
+    {
+     "href": "https://canadacollege.edu/assessmentsloplo/docs/1718alignmentreports/FinePerformingArts_SLOILOAlignment_December2018.pdf",
+     "text": "Fine & Performing Arts ILO Alignment (PDF) (Opens in new tab)"
+    },
+    {
+     "href": "https://canadacollege.edu/assessmentsloplo/docs/1718alignmentreports/Spanish_SLOPLOAlignment_December2018.pdf",
+     "text": "Spanish PLO Alignment (PDF) (Opens in new tab)"
+    },
+    {
+     "href": "https://canadacollege.edu/assessmentsloplo/docs/1718alignmentreports/Spanish_SLOILOAlignment_December2018.pdf",
+     "text": "Spanish ILO Alignment (PDF) (Opens in new tab)"
+    },
+    {
+     "href": "https://canadacollege.edu/assessmentsloplo/docs/1718alignmentreports/SocialSciences_SLOPLOAlignment_December2018.pdf",
+     "text": "Social Sciences PLO Alignment (PDF) (Opens in new tab)"
+    },
+    {
+     "href": "https://canadacollege.edu/assessmentsloplo/docs/1718alignmentreports/SocialSciences_SLOILOAlignment_December2018.pdf",
+     "text": "Social Sciences ILO Alignment (PDF) (Opens in new tab)"
+    },
+    {
+     "href": "https://canadacollege.edu/assessmentsloplo/docs/1718alignmentreports/BiologicalHealthSciences_SLOPLOAlignment_December2018.pdf",
+     "text": "Biological & Health Sciences PLO Alignment (PDF) (Opens in new tab)"
+    },
+    {
+     "href": "https://canadacollege.edu/assessmentsloplo/docs/1718alignmentreports/BiologicalHealthSciences_SLOILOAlignment_December2018.pdf",
+     "text": "Biological & Health Sciences ILO Alignment (PDF) (Opens in new tab)"
+    },
+    {
+     "href": "https://canadacollege.edu/assessmentsloplo/docs/1718alignmentreports/ComputerScienceEngineering_SLOPLOAlignment_December2018.pdf",
+     "text": "Computer Science & Engineering PLO Alignment (PDF) (Opens in new tab)"
+    },
+    {
+     "href": "https://canadacollege.edu/assessmentsloplo/docs/1718alignmentreports/ComputerScienceEngineering_SLOILOAlignment_December2018.pdf",
+     "text": "Computer Science & Engineering ILO Alignment (PDF) (Opens in new tab)"
+    },
+    {
+     "href": "https://canadacollege.edu/assessmentsloplo/docs/1718alignmentreports/Mathematics_SLOPLOAlignment_December2018.pdf",
+     "text": "Mathematics PLO Alignment (PDF) (Opens in new tab)"
+    },
+    {
+     "href": "https://canadacollege.edu/assessmentsloplo/docs/1718alignmentreports/Mathematics_SLOILOAlignment_December2018.pdf",
+     "text": "Mathematics ILO Alignment (PDF) (Opens in new tab)"
+    },
+    {
+     "href": "https://canadacollege.edu/assessmentsloplo/docs/1718alignmentreports/PhysicalSciences_SLOPLOAlignment_December2018.pdf",
+     "text": "Physical Sciences PLO Alignment (PDF) (Opens in new tab)"
+    },
+    {
+     "href": "https://canadacollege.edu/assessmentsloplo/docs/1718alignmentreports/PhysicalSciences_SLOILOAlignment_December2018.pdf",
+     "text": "Physical Sciences ILO Alignment (PDF) (Opens in new tab)"
+    },
+    {
+     "href": "https://canadacollege.edu/assessmentsloplo/docs/1718alignmentreports/RadiologicTechnology_SLOILOAlignment_December2018.pdf",
+     "text": "Radiologic Technology ILO Alignment (PDF) (Opens in new tab)"
+    },
+    {
+     "href": "https://canadacollege.edu/assessmentsloplo/docs/1718alignmentreports/KinesiologyAthleticsDance_SLOPLOAlignment_December2018.pdf",
+     "text": "Kinesiology, Athletics & Dance PLO Alignment (PDF) (Opens in new tab)"
+    },
+    {
+     "href": "https://canadacollege.edu/assessmentsloplo/docs/1718alignmentreports/KinesiologyAthleticsDance_SLOILOAlignment_December2018.pdf",
+     "text": "Kinesiology, Athletics & Dance ILO Alignment (PDF) (Opens in new tab)"
+    },
+    {
+     "href": "https://www.canadacollege.edu/prie/",
+     "text": "Student Outcomes"
+    },
+    {
+     "href": "https://a.cms.omniupdate.com/11/?skin=smcccd&account=Canada&site=CanadaCollegeEdu&action=de&path=/assessmentsloplo/plos.pcf",
+     "text": "© Cañada College"
+    }
+   ]
+  },
+  {
+   "url": "https://canadacollege.edu/assessmentsloplo/",
+   "final_url": "https://canadacollege.edu/assessmentsloplo/",
+   "status": 200,
+   "access": "ok",
+   "title": "Learning Outcomes and Assessment | Assessment: SLOs & PLOs | Cañada College",
+   "links_on_page": 74,
+   "links": [
+    {
+     "href": "https://canadacollege.edu/assessmentsloplo/",
+     "text": "Skip to Main Content"
+    },
+    {
+     "href": "https://canadacollege.edu/assessmentsloplo/index.php",
+     "text": "The 3-Year Assessment Cycle"
+    },
+    {
+     "href": "https://canadacollege.edu/assessmentsloplo/assessmentgoals.php",
+     "text": "2026-2029 Assessment Goals"
+    },
+    {
+     "href": "https://canadacollege.edu/assessmentsloplo/assessmentplantemplates.php",
+     "text": "3-Year Assessment Plan Template"
+    },
+    {
+     "href": "https://canadacollege.edu/assessmentsloplo/dialogue.php",
+     "text": "Assessment Dialogue & Work Sessions"
+    },
+    {
+     "href": "https://canadacollege.edu/assessmentsloplo/archives.php",
+     "text": "Assessment Cycle Archives"
+    },
+    {
+     "href": "https://canadacollege.edu/assessmentsloplo/assessmentplans.php",
+     "text": "3-Year Assessment Plans"
+    },
+    {
+     "href": "https://canadacollege.edu/assessmentsloplo/plos.php",
+     "text": "Program Learning Outcomes (PLOs)"
+    },
+    {
+     "href": "https://canadacollege.edu/assessmentsloplo/ilos.php",
+     "text": "Institutional Learning Outcomes (ILOs)"
+    },
+    {
+     "href": "https://canadacollege.edu/assessmentsloplo/serviceareaoutcomes.php",
+     "text": "Service Area Outcomes"
+    },
+    {
+     "href": "https://canadacollege.edu/assessmentsloplo/tracdatguides.php",
+     "text": "Nuventive Improve Login/Guides"
+    },
+    {
+     "href": "https://canadacollege.edu/assessmentsloplo/meetthestaff.php",
+     "text": "Meet the Staff"
+    },
+    {
+     "href": "https://canadacollege.edu/assessmentsloplo/contactus.php",
+     "text": "SLO Questions? Contact Us"
+    },
+    {
+     "href": "https://docs.google.com/forms/d/e/1FAIpQLSc8QVedv9zcn3Cz9Oq-mRJUjIaW8qJd5MwF5IyFqfbRG2_b2w/viewform?usp=dialog",
+     "text": "Skip Nuventive—enter SLO results here!"
+    },
+    {
+     "href": "https://canadacollege.edu/academicsenate/1617/Resolution_Assessment-cycle%20051117.pdf",
+     "text": "Revision to the Assessment Cycle of Course and Program Student Learning Outcomes (PDF) (Opens in new tab)"
+    },
+    {
+     "href": "https://canadacollege.edu/assessmentsloplo/docs/outcomesassesment.pdf",
+     "text": "Report for Academic Senate and IPC (PDF) (Opens in new tab)"
+    },
+    {
+     "href": "https://canadacollege.edu/assessmentsloplo/docs/programreviewreport.pdf",
+     "text": "Assessment and Curriculum in Program Review (PDF) (Opens in new tab)"
+    },
+    {
+     "href": "https://canadacollege.edu/assessmentsloplo/docs/completedassessmentplans/2020-2023cycle/2022-2024-slo-report.pdf",
+     "text": "2022-2024 SLO Report (PDF) (Opens in new tab)"
+    },
+    {
+     "href": "https://www.canadacollege.edu/prie/",
+     "text": "Student Outcomes"
+    },
+    {
+     "href": "https://a.cms.omniupdate.com/11/?skin=smcccd&account=Canada&site=CanadaCollegeEdu&action=de&path=/assessmentsloplo/index.pcf",
+     "text": "© Cañada College"
+    }
+   ]
+  },
+  {
+   "url": "https://canadacollege.edu/programreview/slo_pr.php",
+   "final_url": "https://canadacollege.edu/programreview/slo_pr.php",
+   "status": 200,
+   "access": "ok",
+   "title": "Learning Outcomes for Program Review | Program Review | Cañada College",
+   "links_on_page": 74,
+   "links": [
+    {
+     "href": "https://canadacollege.edu/programreview/slo_pr.php",
+     "text": "Skip to Main Content"
+    },
+    {
+     "href": "https://www.canadacollege.edu/prie/",
+     "text": "Student Outcomes"
+    },
+    {
+     "href": "https://a.cms.omniupdate.com/11/?skin=smcccd&account=Canada&site=CanadaCollegeEdu&action=de&path=/programreview/slo_pr.pcf",
+     "text": "© Cañada College"
+    }
+   ]
+  },
+  {
+   "url": "https://canadacollege.edu/transfercenter/articulation.php",
+   "final_url": "https://canadacollege.edu/transfercenter/articulation.php",
+   "status": 200,
+   "access": "ok",
+   "title": "Articulation | Transfer Center | Cañada College",
+   "links_on_page": 194,
+   "links": [
+    {
+     "href": "https://canadacollege.edu/transfercenter/csuinformation.php",
+     "text": "California State University - Transfer Courses"
+    },
+    {
+     "href": "https://canadacollege.edu/transfercenter/ucinformation.php",
+     "text": "University of California - Transfer Courses"
+    },
+    {
+     "href": "https://canadacollege.edu/transfercenter/articulation.php",
+     "text": "Course Identification Numbering System - (CID)"
+    },
+    {
+     "href": "https://fidm.edu/en/admissions/transfer+students/course+equivalencies+guides/",
+     "text": "Course by Course Transfer Agreement (Opens in new tab)"
+    },
+    {
+     "href": "https://tes.collegesource.com/publicview/TES_publicview03_group_report.aspx?sid=13056&rid=2c7bd079-ce76-4066-a171-edabacbec86c&aid=59b82cec-20b0-42ca-bcd2-48b174f87e9d&cgrid=5090",
+     "text": "Core Curriculum Articulation Agreement (Opens in new tab)"
+    },
+    {
+     "href": "https://bssprd.ec.pacific.edu/PROD/UOPbwcktrat.P_UOP_Tran_Course_Artic_Inst",
+     "text": "University of the Pacific (Opens in new tab)"
+    },
+    {
+     "href": "https://canadacollege.edu/transfercenter/docs/PalmerCollege.pdf",
+     "text": "Palmer College of Chiropractic: Pre-Chiropractic Curriculum (PDF) (Opens in new tab)"
+    },
+    {
+     "href": "https://www.sis.hawaii.edu/uhdad/CourseTransfer.home",
+     "text": "Course Transfer database (Opens in new tab)"
+    },
+    {
+     "href": "https://tes.collegesource.com/publicview/TES_publicview01.aspx?rid=bd475787-3b1d-4a52-b61b-e454c36df6cd&aid=5a4eb770-8240-435b-b867-8595f430d8c9",
+     "text": "Course Equivalency (Opens in new tab)"
+    },
+    {
+     "href": "https://tes.collegesource.com/publicview/TES_publicview01.aspx?rid=b75e02ac-0916-413d-8adf-f8011538371f&aid=c79a2650-be66-45fb-9aff-c6f976fd20ff",
+     "text": "CSU East Bay - Course equivalency System (Opens in new tab)"
+    },
+    {
+     "href": "https://ugs.sfsu.edu/approved-course-equivalencies-not-in-assist",
+     "text": "Approved Course equivalency with colleges and universities in the U.S. that are not in ASSIST (Opens in new tab)"
+    },
+    {
+     "href": "https://www.canadacollege.edu/prie/",
+     "text": "Student Outcomes"
+    }
+   ]
+  },
+  {
+   "url": "https://canadacollege.edu/curriculum-committee/",
+   "final_url": "https://canadacollege.edu/curriculum-committee/",
+   "status": 200,
+   "access": "ok",
+   "title": "Welcome | Curriculum Committee | Cañada College",
+   "links_on_page": 68,
+   "links": [
+    {
+     "href": "https://canadacollege.edu/curriculum-committee/",
+     "text": "Skip to Main Content"
+    },
+    {
+     "href": "https://canadacollege.edu/curriculum-committee/index.php",
+     "text": "Welcome"
+    },
+    {
+     "href": "https://canadacollege.edu/curriculum-committee/members.php",
+     "text": "Membership"
+    },
+    {
+     "href": "https://canadacollege.edu/curriculum-committee/meetings.php",
+     "text": "Meetings"
+    },
+    {
+     "href": "https://canadacollege.edu/curriculum-committee/curriculum-review-matrix.php",
+     "text": "Curriculum Review Matrix"
+    },
+    {
+     "href": "https://canadacollege.edu/curriculum-committee/proposal-submission-deadlines.php",
+     "text": "Proposal Submission Deadlines"
+    },
+    {
+     "href": "https://canadacollege.edu/curriculum-committee/handbook.php",
+     "text": "Handbooks"
+    },
+    {
+     "href": "https://canadacollege.edu/curriculum-committee/curricunet.php",
+     "text": "CurricUNET"
+    },
+    {
+     "href": "https://canadacollege.edu/curriculum-committee/distanceeducation.php",
+     "text": "Distance Education Resources"
+    },
+    {
+     "href": "https://canadacollege.edu/curriculum-committee/program-narrative-templates.php",
+     "text": "Program Narrative Templates"
+    },
+    {
+     "href": "https://canadacollege.edu/curriculum-committee/contact.php",
+     "text": "Contact Us"
+    },
+    {
+     "href": "https://www.canadacollege.edu/prie/",
+     "text": "Student Outcomes"
+    },
+    {
+     "href": "https://a.cms.omniupdate.com/11/?skin=smcccd&account=Canada&site=CanadaCollegeEdu&action=de&path=/curriculum-committee/index.pcf",
+     "text": "© Cañada College"
+    }
+   ]
+  },
+  {
+   "url": "https://skylinecollege.edu/sloac/pslos.php",
+   "final_url": "https://skylinecollege.edu/sloac/pslos.php",
+   "status": 200,
+   "access": "ok",
+   "title": "PSLOs | SLOAC | Skyline College",
+   "links_on_page": 167,
+   "links": [
+    {
+     "href": "https://skylinecollege.edu/sloac/pslos.php",
+     "text": "Skip to content"
+    },
+    {
+     "href": "https://skylinecollege.edu/catalogschedule/",
+     "text": "Course Catalog & Schedule"
+    },
+    {
+     "href": "https://skylinecollege.edu/placement",
+     "text": "Assessment"
+    },
+    {
+     "href": "https://skylinecollege.edu/sloac",
+     "text": "SLOAC"
+    },
+    {
+     "href": "https://skylinecollege.edu/sloac/",
+     "text": "Overview"
+    },
+    {
+     "href": "https://skylinecollege.edu/sloac/examples.php",
+     "text": "Examples"
+    },
+    {
+     "href": "https://skylinecollege.edu/sloac/framework.php",
+     "text": "Framework"
+    },
+    {
+     "href": "https://skylinecollege.edu/sloac/isloassessments.php",
+     "text": "ISLO Assessments"
+    },
+    {
+     "href": "https://skylinecollege.edu/sloac/isloicons.php",
+     "text": "ISLO Icons"
+    },
+    {
+     "href": "https://skylinecollege.edu/sloac/platform.php",
+     "text": "Platform (a.k.a. Nuventive Improvement Platform)"
+    },
+    {
+     "href": "https://skylinecollege.edu/sloac/resources.php",
+     "text": "Resources"
+    },
+    {
+     "href": "https://skylinecollege.edu/sloac/stepstipsworksheets.php",
+     "text": "Steps / Tips / Worksheets"
+    },
+    {
+     "href": "https://skylinecollege.edu/sloac/deptthreeyearassessmentplans.php",
+     "text": "Three Year Assessment Plans"
+    },
+    {
+     "href": "https://skylinecollege.edu/sloac/contact.php",
+     "text": "Contact Us"
+    },
+    {
+     "href": "https://skylinecollege.edu/childdevelopmentcenter/programlearningoutcomes.php",
+     "text": "Child Development Lab Center"
+    },
+    {
+     "href": "https://www.skylinecollege.edu/admissions/learningoutcomes.php",
+     "text": "Admissions and Records"
+    },
+    {
+     "href": "https://skylinecollege.edu/placement/programlearningoutcomes.php",
+     "text": "Assessment Center"
+    },
+    {
+     "href": "https://www.skylinecollege.edu/calworks/programlearningoutcomes.php",
+     "text": "CalWORKS"
+    },
+    {
+     "href": "https://www.skylinecollege.edu/centerforstudentlife/studentlearningoutcomes.php",
+     "text": "Center for Student Life and Leadership Development"
+    },
+    {
+     "href": "https://www.skylinecollege.edu/counseling/programlearningoutcomes.php",
+     "text": "Counseling"
+    },
+    {
+     "href": "https://www.skylinecollege.edu/educationalaccesscenter/programlearningoutcomes.php",
+     "text": "Educational Access Center (EAC)"
+    },
+    {
+     "href": "https://www.skylinecollege.edu/eops/programlearningoutcomes.php",
+     "text": "Extended Opportunity Program and Services"
+    },
+    {
+     "href": "https://www.skylinecollege.edu/financialaid/studentlearningoutcomes.php",
+     "text": "Financial Aid"
+    },
+    {
+     "href": "https://skylinecollege.edu/fosteryouth/programlearningoutcomes.php",
+     "text": "Foster Youth Programs"
+    },
+    {
+     "href": "https://www.skylinecollege.edu/learningcenter/studentlearningoutcomes.php",
+     "text": "The Learning Center"
+    },
+    {
+     "href": "https://skylinecollege.edu/promise/programlearningoutcomes.php",
+     "text": "Promise Scholars Program"
+    },
+    {
+     "href": "https://www.skylinecollege.edu/sparkpoint/about/learningoutcomes.php",
+     "text": "SparkPoint at Skyline College"
+    },
+    {
+     "href": "https://skylinecollege.edu/stemcenter/programlearningoutcomes.php",
+     "text": "STEM Center"
+    },
+    {
+     "href": "https://www.skylinecollege.edu/transfercenter/programlearningoutcomes.php",
+     "text": "Transfer Center"
+    },
+    {
+     "href": "https://www.skylinecollege.edu/trio/projectlearningoutcomes.php",
+     "text": "TRIO"
+    },
+    {
+     "href": "https://skylinecollege.edu/veterans/plo.php",
+     "text": "Veterans Resource & Opportunity Center"
+    },
+    {
+     "href": "https://skylinecollege.edu/outreach/programlearningoutcomes.php",
+     "text": "Outreach Program"
+    },
+    {
+     "href": "https://smccd-czqfp.formstack.com/forms/skyline_accessibility?Page_url=https://skylinecollege.edu/sloac/pslos.php",
+     "text": "Report an accessibility issue"
+    },
+    {
+     "href": "https://skylinecollege.edu/prie/tableau.php",
+     "text": "Student Outcomes"
+    },
+    {
+     "href": "https://a.cms.omniupdate.com/11/?skin=smcccd&account=Skyline&site=SkylineProduction&action=de&path=/sloac/pslos.pcf",
+     "text": "©"
+    }
+   ]
+  },
+  {
+   "url": "https://skylinecollege.edu/sloac/index.php",
+   "final_url": "https://skylinecollege.edu/sloac/index.php",
+   "status": 200,
+   "access": "ok",
+   "title": "SLOAC | SLOAC | Skyline College",
+   "links_on_page": 98,
+   "links": [
+    {
+     "href": "https://skylinecollege.edu/sloac/index.php",
+     "text": "Skip to content"
+    },
+    {
+     "href": "https://skylinecollege.edu/catalogschedule/",
+     "text": "Course Catalog & Schedule"
+    },
+    {
+     "href": "https://skylinecollege.edu/placement",
+     "text": "Assessment"
+    },
+    {
+     "href": "https://skylinecollege.edu/sloac/",
+     "text": "Overview"
+    },
+    {
+     "href": "https://skylinecollege.edu/sloac/examples.php",
+     "text": "Examples"
+    },
+    {
+     "href": "https://skylinecollege.edu/sloac/framework.php",
+     "text": "Framework"
+    },
+    {
+     "href": "https://skylinecollege.edu/sloac/isloassessments.php",
+     "text": "ISLO Assessments"
+    },
+    {
+     "href": "https://skylinecollege.edu/sloac/isloicons.php",
+     "text": "ISLO Icons"
+    },
+    {
+     "href": "https://skylinecollege.edu/sloac/platform.php",
+     "text": "Platform (a.k.a. Nuventive Improvement Platform)"
+    },
+    {
+     "href": "https://skylinecollege.edu/sloac/pslos.php",
+     "text": "PSLOs"
+    },
+    {
+     "href": "https://skylinecollege.edu/sloac/resources.php",
+     "text": "Resources"
+    },
+    {
+     "href": "https://skylinecollege.edu/sloac/stepstipsworksheets.php",
+     "text": "Steps / Tips / Worksheets"
+    },
+    {
+     "href": "https://skylinecollege.edu/sloac/deptthreeyearassessmentplans.php",
+     "text": "Three Year Assessment Plans"
+    },
+    {
+     "href": "https://skylinecollege.edu/sloac/contact.php",
+     "text": "Contact Us"
+    },
+    {
+     "href": "https://skylinecollege.edu/sloac/assets/documents/Suggested%20Timeline-%20Instructional%20SLOs.pdf",
+     "text": "instruction"
+    },
+    {
+     "href": "https://skylinecollege.edu/sloac/assets/documents/Suggested%20Timeline-%20Student%20Service%20PSLOs.pdf",
+     "text": "student services"
+    },
+    {
+     "href": "https://smccd-czqfp.formstack.com/forms/skyline_accessibility?Page_url=https://skylinecollege.edu/sloac/index.php",
+     "text": "Report an accessibility issue"
+    },
+    {
+     "href": "https://skylinecollege.edu/prie/tableau.php",
+     "text": "Student Outcomes"
+    },
+    {
+     "href": "https://a.cms.omniupdate.com/11/?skin=smcccd&account=Skyline&site=SkylineProduction&action=de&path=/sloac/index.pcf",
+     "text": "©"
+    }
+   ]
+  },
+  {
+   "url": "https://skylinecollege.edu/sloac/deptthreeyearassessmentplans.php",
+   "final_url": "https://skylinecollege.edu/sloac/deptthreeyearassessmentplans.php",
+   "status": 200,
+   "access": "ok",
+   "title": "Department 3-Year Assessment Plans | SLOAC | Skyline College",
+   "links_on_page": 143,
+   "links": [
+    {
+     "href": "https://skylinecollege.edu/sloac/deptthreeyearassessmentplans.php",
+     "text": "Skip to content"
+    },
+    {
+     "href": "https://skylinecollege.edu/catalogschedule/",
+     "text": "Course Catalog & Schedule"
+    },
+    {
+     "href": "https://skylinecollege.edu/placement",
+     "text": "Assessment"
+    },
+    {
+     "href": "https://skylinecollege.edu/sloac",
+     "text": "SLOAC"
+    },
+    {
+     "href": "https://skylinecollege.edu/sloac/",
+     "text": "Overview"
+    },
+    {
+     "href": "https://skylinecollege.edu/sloac/examples.php",
+     "text": "Examples"
+    },
+    {
+     "href": "https://skylinecollege.edu/sloac/framework.php",
+     "text": "Framework"
+    },
+    {
+     "href": "https://skylinecollege.edu/sloac/isloassessments.php",
+     "text": "ISLO Assessments"
+    },
+    {
+     "href": "https://skylinecollege.edu/sloac/isloicons.php",
+     "text": "ISLO Icons"
+    },
+    {
+     "href": "https://skylinecollege.edu/sloac/platform.php",
+     "text": "Platform (a.k.a. Nuventive Improvement Platform)"
+    },
+    {
+     "href": "https://skylinecollege.edu/sloac/pslos.php",
+     "text": "PSLOs"
+    },
+    {
+     "href": "https://skylinecollege.edu/sloac/resources.php",
+     "text": "Resources"
+    },
+    {
+     "href": "https://skylinecollege.edu/sloac/stepstipsworksheets.php",
+     "text": "Steps / Tips / Worksheets"
+    },
+    {
+     "href": "https://skylinecollege.edu/sloac/contact.php",
+     "text": "Contact Us"
+    },
+    {
+     "href": "https://skylinecollege.edu/sloac/assets/threeyearplans/Fa25-Sp28%20Instructional%20Calendar.docx",
+     "text": "fall 2025- spring 2028 assessment plans"
+    },
+    {
+     "href": "https://skylinecollege.edu/sloac/assets/threeyearplans/library.pdf",
+     "text": "Library"
+    },
+    {
+     "href": "https://skylinecollege.edu/sloac/assets/threeyearplans/learning%20center.pdf",
+     "text": "The Learning Center"
+    },
+    {
+     "href": "https://skylinecollege.edu/sloac/assets/threeyearplans/accounting.pdf",
+     "text": "Accounting"
+    },
+    {
+     "href": "https://skylinecollege.edu/sloac/assets/threeyearplans/automotive%20technology.pdf",
+     "text": "Automotive Technology"
+    },
+    {
+     "href": "https://skylinecollege.edu/sloac/assets/threeyearplans/barbering_cosmetology_esthetics.pdf",
+     "text": "Barbering, Cosmetology & Esthetics"
+    },
+    {
+     "href": "https://skylinecollege.edu/sloac/assets/threeyearplans/business%20and%20management.pdf",
+     "text": "Business"
+    },
+    {
+     "href": "https://skylinecollege.edu/sloac/assets/threeyearplans/business%20computer%20systems%20management.pdf",
+     "text": "Business Computer Systems and Management"
+    },
+    {
+     "href": "https://skylinecollege.edu/sloac/assets/threeyearplans/child%20development%20center.pdf",
+     "text": "Child Development Center (last cycle)"
+    },
+    {
+     "href": "https://skylinecollege.edu/sloac/assets/threeyearplans/education_child%20development.pdf",
+     "text": "Education and Child Development"
+    },
+    {
+     "href": "https://skylinecollege.edu/sloac/assets/threeyearplans/hospitality%20tourism%20management.pdf",
+     "text": "Hospitality and Tourism Management"
+    },
+    {
+     "href": "https://skylinecollege.edu/sloac/assets/threeyearplans/real%20estate.pdf",
+     "text": "Real Estate"
+    },
+    {
+     "href": "https://skylinecollege.edu/sloac/assets/threeyearplans/wellness.pdf",
+     "text": "Wellness"
+    },
+    {
+     "href": "https://skylinecollege.edu/sloac/assets/threeyearplans/counseling.pdf",
+     "text": "Counseling"
+    },
+    {
+     "href": "https://skylinecollege.edu/sloac/assets/threeyearplans/communication%20studies.pdf",
+     "text": "Communication Studies"
+    },
+    {
+     "href": "https://skylinecollege.edu/sloac/assets/threeyearplans/english.pdf",
+     "text": "English"
+    },
+    {
+     "href": "https://skylinecollege.edu/sloac/assets/threeyearplans/esol.pdf",
+     "text": "English for Speakers of Other Languages"
+    },
+    {
+     "href": "https://skylinecollege.edu/sloac/assets/threeyearplans/journalism.pdf",
+     "text": "Journalism"
+    },
+    {
+     "href": "https://skylinecollege.edu/sloac/assets/threeyearplans/world%20languages.pdf",
+     "text": "World Languages"
+    },
+    {
+     "href": "https://skylinecollege.edu/sloac/assets/threeyearplans/biology.pdf",
+     "text": "Biology"
+    },
+    {
+     "href": "https://skylinecollege.edu/sloac/assets/threeyearplans/biotechnology.pdf",
+     "text": "Biotechnology"
+    },
+    {
+     "href": "https://skylinecollege.edu/sloac/assets/threeyearplans/chemistry.pdf",
+     "text": "Chemistry"
+    },
+    {
+     "href": "https://skylinecollege.edu/sloac/assets/threeyearplans/computer%20science.pdf",
+     "text": "Computer Science"
+    },
+    {
+     "href": "https://skylinecollege.edu/sloac/assets/threeyearplans/earth%20and%20environmental%20sciences.pdf",
+     "text": "Earth and Environmental Sciences"
+    },
+    {
+     "href": "https://skylinecollege.edu/sloac/assets/threeyearplans/electronics.pdf",
+     "text": "Electronics"
+    },
+    {
+     "href": "https://skylinecollege.edu/sloac/assets/threeyearplans/emergency%20medical%20care.pdf",
+     "text": "Emergency Medical Care"
+    },
+    {
+     "href": "https://skylinecollege.edu/sloac/assets/threeyearplans/engineering.pdf",
+     "text": "Engineering"
+    },
+    {
+     "href": "https://skylinecollege.edu/sloac/assets/threeyearplans/health%20science.pdf",
+     "text": "Health Science"
+    },
+    {
+     "href": "https://skylinecollege.edu/sloac/assets/threeyearplans/mathematics.pdf",
+     "text": "Mathematics"
+    },
+    {
+     "href": "https://skylinecollege.edu/sloac/assets/threeyearplans/network%20engineering%20technology.pdf",
+     "text": "Network Engineering Technology"
+    },
+    {
+     "href": "https://skylinecollege.edu/sloac/assets/threeyearplans/physics%20and%20astronomy.pdf",
+     "text": "Physics/ Astronomy"
+    },
+    {
+     "href": "https://skylinecollege.edu/sloac/assets/threeyearplans/respiratory%20care.pdf",
+     "text": "Respiratory Care"
+    },
+    {
+     "href": "https://skylinecollege.edu/sloac/assets/threeyearplans/surgical%20technology.pdf",
+     "text": "Surgical and Sterile Processing Technology"
+    },
+    {
+     "href": "https://skylinecollege.edu/sloac/assets/threeyearplans/administration%20of%20justice.pdf",
+     "text": "Administration of Justice"
+    },
+    {
+     "href": "https://skylinecollege.edu/sloac/assets/threeyearplans/anthropology.pdf",
+     "text": "Anthropology"
+    },
+    {
+     "href": "https://skylinecollege.edu/sloac/assets/threeyearplans/art.pdf",
+     "text": "Art"
+    },
+    {
+     "href": "https://skylinecollege.edu/sloac/assets/threeyearplans/digital%20media%20and%20design.pdf",
+     "text": "Digital Media and Design/ Film"
+    },
+    {
+     "href": "https://skylinecollege.edu/sloac/assets/threeyearplans/drama.pdf",
+     "text": "Drama"
+    },
+    {
+     "href": "https://skylinecollege.edu/sloac/assets/threeyearplans/economics.pdf",
+     "text": "Economics"
+    },
+    {
+     "href": "https://skylinecollege.edu/sloac/assets/threeyearplans/ethnic%20studies.pdf",
+     "text": "Ethnic Studies"
+    },
+    {
+     "href": "https://skylinecollege.edu/sloac/assets/threeyearplans/geography.pdf",
+     "text": "Geography/ Global Studies"
+    },
+    {
+     "href": "https://skylinecollege.edu/sloac/assets/threeyearplans/history.pdf",
+     "text": "History"
+    },
+    {
+     "href": "https://skylinecollege.edu/sloac/assets/threeyearplans/music.pdf",
+     "text": "Music"
+    },
+    {
+     "href": "https://skylinecollege.edu/sloac/assets/threeyearplans/paralegal%20studies.pdf",
+     "text": "Paralegal Studies"
+    },
+    {
+     "href": "https://skylinecollege.edu/sloac/assets/threeyearplans/philosophy.pdf",
+     "text": "Philosophy"
+    },
+    {
+     "href": "https://skylinecollege.edu/sloac/assets/threeyearplans/political%20science.pdf",
+     "text": "Political Science"
+    },
+    {
+     "href": "https://skylinecollege.edu/sloac/assets/threeyearplans/psychology.pdf",
+     "text": "Psychology/ Social Sciences"
+    },
+    {
+     "href": "https://skylinecollege.edu/sloac/assets/threeyearplans/sociology_social%20justice%20studies.pdf",
+     "text": "Sociology/ Social Justice Studies"
+    },
+    {
+     "href": "https://skylinecollege.edu/sloac/assets/threeyearplans/work.pdf",
+     "text": "Work Experience Education"
+    },
+    {
+     "href": "https://skylinecollege.edu/sloac/assets/threeyearplans/educational%20access%20center.pdf",
+     "text": "Educational Access Center"
+    },
+    {
+     "href": "https://skylinecollege.edu/sloac/assets/threeyearplans/learning%20skills%20trio.pdf",
+     "text": "TRIO"
+    },
+    {
+     "href": "https://smccd-czqfp.formstack.com/forms/skyline_accessibility?Page_url=https://skylinecollege.edu/sloac/deptthreeyearassessmentplans.php",
+     "text": "Report an accessibility issue"
+    },
+    {
+     "href": "https://skylinecollege.edu/prie/tableau.php",
+     "text": "Student Outcomes"
+    },
+    {
+     "href": "https://a.cms.omniupdate.com/11/?skin=smcccd&account=Skyline&site=SkylineProduction&action=de&path=/sloac/deptthreeyearassessmentplans.pcf",
+     "text": "©"
+    }
+   ]
+  },
+  {
+   "url": "https://skylinecollege.edu/curriculumcommittee/resources.php",
+   "final_url": "https://skylinecollege.edu/curriculumcommittee/resources.php",
+   "status": 200,
+   "access": "ok",
+   "title": "Resources | Curriculum Committee | Skyline College",
+   "links_on_page": 132,
+   "links": [
+    {
+     "href": "https://skylinecollege.edu/curriculumcommittee/resources.php",
+     "text": "Skip to content"
+    },
+    {
+     "href": "https://skylinecollege.edu/catalogschedule/",
+     "text": "Course Catalog & Schedule"
+    },
+    {
+     "href": "https://skylinecollege.edu/placement",
+     "text": "Assessment"
+    },
+    {
+     "href": "https://skylinecollege.edu/curriculumcommittee",
+     "text": "Curriculum Committee"
+    },
+    {
+     "href": "https://skylinecollege.edu/curriculumcommittee/",
+     "text": "Welcome"
+    },
+    {
+     "href": "https://skylinecollege.edu/curriculumcommittee/agendasminutes.php",
+     "text": "Agendas & Minutes"
+    },
+    {
+     "href": "https://skylinecollege.edu/curriculumcommittee/archives.php",
+     "text": "Archives: Agendas & Minutes"
+    },
+    {
+     "href": "https://skylinecollege.edu/curriculumcommittee/calendar.php",
+     "text": "Calendar & Timelines"
+    },
+    {
+     "href": "https://skylinecollege.edu/curriculumcommittee/ccn.php",
+     "text": "Common Course Numbering | CCN"
+    },
+    {
+     "href": "https://skylinecollege.edu/curriculumcommittee/handbook.php",
+     "text": "Curriculum Handbook"
+    },
+    {
+     "href": "https://skylinecollege.edu/curriculumcommittee/curricunet.php",
+     "text": "CurricUNET"
+    },
+    {
+     "href": "https://skylinecollege.edu/curriculumcommittee/goalsprojects.php",
+     "text": "Goals and Projects"
+    },
+    {
+     "href": "https://skylinecollege.edu/curriculumcommittee/staff.php",
+     "text": "Roles"
+    },
+    {
+     "href": "https://skylinecollege.edu/curriculumcommittee/contact.php",
+     "text": "Contact Us"
+    },
+    {
+     "href": "https://skylinecollege.edu/curriculumcommittee/assets/resources/Syllabus%20Checklist%20with%20CTTL%20updated%20Spring%202026.pdf",
+     "text": "Syllabus Checklist with CTTL"
+    },
+    {
+     "href": "https://skylinecollege.edu/curriculumcommittee/assets/resources/Common%20Characterisitcs%20of%20Upper%20Division%20Courses.pdf",
+     "text": "Common Characteristics of Upper Division Courses"
+    },
+    {
+     "href": "https://skylinecollege.edu/curriculumcommittee/assets/resources/COR%20Submission%20Articulation%20Timeline%202023-2028.pdf",
+     "text": "COR Submission Articulation Timeline, 2023-2028"
+    },
+    {
+     "href": "https://skylinecollege.edu/curriculumcommittee/assets/resources/Experimental_Course_Guidelines.pdf",
+     "text": "Experimental Course Guidelines"
+    },
+    {
+     "href": "https://skylinecollege.edu/curriculumcommittee/assets/resources/GE_Handbook_25_26.pdf",
+     "text": "General Education Handbook"
+    },
+    {
+     "href": "https://skylinecollege.edu/curriculumcommittee/assets/agendaminutes2024-2025/CSU%20Ethnic%20Studies%20Requirement%20Rubric%2010_5_22.pdf",
+     "text": "CSU Ethnic Studies Requirement Rubric"
+    },
+    {
+     "href": "https://skylinecollege.edu/curriculumcommittee/assets/agendasminutes2023-2024/Placing%20Courses%20into%20Disciplines%20Form.pdf",
+     "text": "Assigning Courses to Discipline Form"
+    },
+    {
+     "href": "https://skylinecollege.edu/curriculumcommittee/assets/resources/OER%20on%20the%20Course%20Outline%20of%20Record%20042619.pdf",
+     "text": "Open Educational Resources and the Course Outline of Record"
+    },
+    {
+     "href": "https://skylinecollege.edu/curriculumcommittee/assets/resources/Articulation_Curriculum_and%20OER%20FINAL.pdf",
+     "text": "Articulation, Curriculum and Open Educational Resources"
+    },
+    {
+     "href": "http://www.c-id.net/index.html",
+     "text": "Course Identification Numbering System"
+    },
+    {
+     "href": "https://skylinecollege.edu/curriculumcommittee/assets/resources/Manual-for-Institutional-Self-Evaluation_2012.pdf",
+     "text": "Manual for Institutional Self Evaluation"
+    },
+    {
+     "href": "https://skylinecollege.edu/curriculumcommittee/assets/resources/Guide-to-Evaluating-DE-and-CE_2012.pdf",
+     "text": "Guide to Evaluating Distance Education and Correspondence Education"
+    },
+    {
+     "href": "http://extranet.cccco.edu/Divisions/AcademicAffairs/CurriculumandInstructionUnit/StandAloneCreditCourseApproval.aspx",
+     "text": "Certification Training for Local Approval of Credit Stand-Alone Courses"
+    },
+    {
+     "href": "https://skylinecollege.edu/curriculumcommittee/assets/resources/FINAL_as_Filed_Course_Repeatability_Regs.pdf",
+     "text": "Course Repeatability"
+    },
+    {
+     "href": "http://extranet.cccco.edu/Portals/1/AA/Credit/2013Files/CreditCourseRepetitionGuidelinesFinal.pdf",
+     "text": "Credit Course Repetition Guidelines"
+    },
+    {
+     "href": "https://www.cccco.edu/-/media/CCCCO-Website/docs/guidance-instruction/program-course-approval-handbook-8th-edition.pdf",
+     "text": "Program and Course Approval Handbook, 8th Edition"
+    },
+    {
+     "href": "https://skylinecollege.edu/curriculumcommittee/assets/resources/AS_FILED_Instructional_Materials_Regs.pdf",
+     "text": "Instructional Materials"
+    },
+    {
+     "href": "https://skylinecollege.edu/curriculumcommittee/assets/resources/Minimum%20Qualifications_2022.pdf",
+     "text": "Minimum Qualifications for Faculty and Administrators"
+    },
+    {
+     "href": "https://skylinecollege.edu/curriculumcommittee/assets/resources/Model%20District%20Policy%20-%20BOG%201993.pdf",
+     "text": "Model District Policy on Prerequisites, Corequisites and Advisories on Recommended Preparation"
+    },
+    {
+     "href": "https://skylinecollege.edu/curriculumcommittee/assets/resources/Prerequisites_Guidelines_55003%20Final.pdf",
+     "text": "Prerequisites, Corequisites and Recommendations - Title V"
+    },
+    {
+     "href": "https://skylinecollege.edu/curriculumcommittee/assets/resources/PCAH_5th%20Edition_September2013.pdf",
+     "text": "Program and Course Approval Handbook"
+    },
+    {
+     "href": "https://skylinecollege.edu/curriculumcommittee/assets/resources/12-09_StudentFeeHandbook2012.pdf",
+     "text": "Student Fee Handbook"
+    },
+    {
+     "href": "https://skylinecollege.edu/curriculumcommittee/assets/resources/CCC%20Top%20Codes.pdf",
+     "text": "Taxonomy of Program"
+    },
+    {
+     "href": "http://www.ccccurriculum.net/",
+     "text": "Curriculum Resources and FAQs on New Regulations"
+    },
+    {
+     "href": "https://skylinecollege.edu/curriculumcommittee/assets/resources/ASCCC%20-%20Good%20Practices%20for%20Course%20Approval.pdf",
+     "text": "Good Practices for Course Approval"
+    },
+    {
+     "href": "https://skylinecollege.edu/curriculumcommittee/assets/resources/Content-Review%20ASCCC%20-%20New%20Level%20of%20Scutiny-Spring-2011.pdf",
+     "text": "Implementing Content Review for Communication and Computation Prerequisites"
+    },
+    {
+     "href": "https://skylinecollege.edu/curriculumcommittee/assets/resources/ASCCC%20-%20Role%20of%20Curriculum%20Committee.pdf",
+     "text": "Role of the Curriculum Committee"
+    },
+    {
+     "href": "https://skylinecollege.edu/curriculumcommittee/assets/documents/ascccCOR.pdf",
+     "text": "The Course Outline of Record"
+    },
+    {
+     "href": "https://skylinecollege.edu/curriculumcommittee/assets/resources/CSU%20-GE%20Breadth%20Requirements.pdf",
+     "text": "General Education Requirements"
+    },
+    {
+     "href": "https://skylinecollege.edu/curriculumcommittee/assets/resources/IGETC_Standards_version_1.6_final.pdf",
+     "text": "Standards Final Version 1.6"
+    },
+    {
+     "href": "https://smccd-czqfp.formstack.com/forms/skyline_accessibility?Page_url=https://skylinecollege.edu/curriculumcommittee/resources.php",
+     "text": "Report an accessibility issue"
+    },
+    {
+     "href": "https://skylinecollege.edu/prie/tableau.php",
+     "text": "Student Outcomes"
+    },
+    {
+     "href": "https://a.cms.omniupdate.com/11/?skin=smcccd&account=Skyline&site=SkylineProduction&action=de&path=/curriculumcommittee/resources.pcf",
+     "text": "©"
+    }
+   ]
+  },
+  {
+   "url": "https://skylinecollege.edu/curriculumcommittee/",
+   "final_url": "https://skylinecollege.edu/curriculumcommittee/",
+   "status": 200,
+   "access": "ok",
+   "title": "Curriculum Committee | Curriculum Committee | Skyline College",
+   "links_on_page": 95,
+   "links": [
+    {
+     "href": "https://skylinecollege.edu/curriculumcommittee/",
+     "text": "Skip to content"
+    },
+    {
+     "href": "https://skylinecollege.edu/catalogschedule/",
+     "text": "Course Catalog & Schedule"
+    },
+    {
+     "href": "https://skylinecollege.edu/placement",
+     "text": "Assessment"
+    },
+    {
+     "href": "https://skylinecollege.edu/curriculumcommittee/agendasminutes.php",
+     "text": "Agendas & Minutes"
+    },
+    {
+     "href": "https://skylinecollege.edu/curriculumcommittee/archives.php",
+     "text": "Archives: Agendas & Minutes"
+    },
+    {
+     "href": "https://skylinecollege.edu/curriculumcommittee/calendar.php",
+     "text": "Calendar & Timelines"
+    },
+    {
+     "href": "https://skylinecollege.edu/curriculumcommittee/ccn.php",
+     "text": "Common Course Numbering | CCN"
+    },
+    {
+     "href": "https://skylinecollege.edu/curriculumcommittee/handbook.php",
+     "text": "Curriculum Handbook"
+    },
+    {
+     "href": "https://skylinecollege.edu/curriculumcommittee/curricunet.php",
+     "text": "CurricUNET"
+    },
+    {
+     "href": "https://skylinecollege.edu/curriculumcommittee/goalsprojects.php",
+     "text": "Goals and Projects"
+    },
+    {
+     "href": "https://skylinecollege.edu/curriculumcommittee/resources.php",
+     "text": "Resources"
+    },
+    {
+     "href": "https://skylinecollege.edu/curriculumcommittee/staff.php",
+     "text": "Roles"
+    },
+    {
+     "href": "https://skylinecollege.edu/curriculumcommittee/contact.php",
+     "text": "Contact Us"
+    },
+    {
+     "href": "https://smccd-czqfp.formstack.com/forms/skyline_accessibility?Page_url=https://skylinecollege.edu/curriculumcommittee/",
+     "text": "Report an accessibility issue"
+    },
+    {
+     "href": "https://skylinecollege.edu/prie/tableau.php",
+     "text": "Student Outcomes"
+    },
+    {
+     "href": "https://a.cms.omniupdate.com/11/?skin=smcccd&account=Skyline&site=SkylineProduction&action=de&path=/curriculumcommittee/index.pcf",
+     "text": "©"
+    }
+   ]
+  }
+ ],
+ "alignment_reports": [
+  "https://canadacollege.edu/assessmentsloplo/docs/1718alignmentreports/LearningCenter_SLOILOAlignment_December2018.pdf",
+  "https://canadacollege.edu/assessmentsloplo/docs/1718alignmentreports/Library_SLOILOAlignment_December2018.pdf",
+  "https://canadacollege.edu/assessmentsloplo/docs/1718alignmentreports/AccountingBusiness_SLOPLOAlignment_December2018.pdf",
+  "https://canadacollege.edu/assessmentsloplo/docs/1718alignmentreports/AccountingBusiness_SLOILOAlignment_December2018.pdf",
+  "https://canadacollege.edu/assessmentsloplo/docs/1718alignmentreports/ComputerBusinessOfficeTechnology_SLOILOAlignment_December2018.pdf",
+  "https://canadacollege.edu/assessmentsloplo/docs/1718alignmentreports/CooperativeEducation_SLOILOAlignment_December2018.pdf",
+  "https://canadacollege.edu/assessmentsloplo/docs/1718alignmentreports/DigitalArtAnimation_SLOILOAlignment_December2018.pdf",
+  "https://canadacollege.edu/assessmentsloplo/docs/1718alignmentreports/EarlyChildhoodEducation_SLOPLOAlignment_December2018.pdf",
+  "https://canadacollege.edu/assessmentsloplo/docs/1718alignmentreports/EarlyChildhoodEducation_SLOILOAlignment_December2018.pdf",
+  "https://canadacollege.edu/assessmentsloplo/docs/1718alignmentreports/FashionDesign_SLOILOAlignment_December2018.pdf",
+  "https://canadacollege.edu/assessmentsloplo/docs/1718alignmentreports/HumanServices_SLOILOAlignment_December2018.pdf",
+  "https://canadacollege.edu/assessmentsloplo/docs/1718alignmentreports/InteriorDesign_SLOILOAlignment_December2018.pdf",
+  "https://canadacollege.edu/assessmentsloplo/docs/1718alignmentreports/MedicalAssisting_SLOILOAlignment_December2018.pdf",
+  "https://canadacollege.edu/assessmentsloplo/docs/1718alignmentreports/Paralegal_SLOILOAlignment_December2018.pdf",
+  "https://canadacollege.edu/assessmentsloplo/docs/1718alignmentreports/CareerPersonalDevelopment_SLOILOAlignment_December2018.pdf",
+  "https://canadacollege.edu/assessmentsloplo/docs/1718alignmentreports/DevelopmentalLearningSkills_SLOILOAlignment_December2018.pdf",
+  "https://canadacollege.edu/assessmentsloplo/docs/1718alignmentreports/English_SLOILOAlignment_December2018.pdf",
+  "https://canadacollege.edu/assessmentsloplo/docs/1718alignmentreports/EnglishasaSecondLanguage_SLOILOAlignment_December2018.pdf",
+  "https://canadacollege.edu/assessmentsloplo/docs/1718alignmentreports/FinePerformingArts_SLOPLOAlignment_December2018.pdf",
+  "https://canadacollege.edu/assessmentsloplo/docs/1718alignmentreports/FinePerformingArts_SLOILOAlignment_December2018.pdf",
+  "https://canadacollege.edu/assessmentsloplo/docs/1718alignmentreports/Spanish_SLOPLOAlignment_December2018.pdf",
+  "https://canadacollege.edu/assessmentsloplo/docs/1718alignmentreports/Spanish_SLOILOAlignment_December2018.pdf",
+  "https://canadacollege.edu/assessmentsloplo/docs/1718alignmentreports/SocialSciences_SLOPLOAlignment_December2018.pdf",
+  "https://canadacollege.edu/assessmentsloplo/docs/1718alignmentreports/SocialSciences_SLOILOAlignment_December2018.pdf",
+  "https://canadacollege.edu/assessmentsloplo/docs/1718alignmentreports/BiologicalHealthSciences_SLOPLOAlignment_December2018.pdf",
+  "https://canadacollege.edu/assessmentsloplo/docs/1718alignmentreports/BiologicalHealthSciences_SLOILOAlignment_December2018.pdf",
+  "https://canadacollege.edu/assessmentsloplo/docs/1718alignmentreports/ComputerScienceEngineering_SLOPLOAlignment_December2018.pdf",
+  "https://canadacollege.edu/assessmentsloplo/docs/1718alignmentreports/ComputerScienceEngineering_SLOILOAlignment_December2018.pdf",
+  "https://canadacollege.edu/assessmentsloplo/docs/1718alignmentreports/Mathematics_SLOPLOAlignment_December2018.pdf",
+  "https://canadacollege.edu/assessmentsloplo/docs/1718alignmentreports/Mathematics_SLOILOAlignment_December2018.pdf",
+  "https://canadacollege.edu/assessmentsloplo/docs/1718alignmentreports/PhysicalSciences_SLOPLOAlignment_December2018.pdf",
+  "https://canadacollege.edu/assessmentsloplo/docs/1718alignmentreports/PhysicalSciences_SLOILOAlignment_December2018.pdf",
+  "https://canadacollege.edu/assessmentsloplo/docs/1718alignmentreports/RadiologicTechnology_SLOILOAlignment_December2018.pdf",
+  "https://canadacollege.edu/assessmentsloplo/docs/1718alignmentreports/KinesiologyAthleticsDance_SLOPLOAlignment_December2018.pdf",
+  "https://canadacollege.edu/assessmentsloplo/docs/1718alignmentreports/KinesiologyAthleticsDance_SLOILOAlignment_December2018.pdf"
+ ],
+ "plans_at_skyline": [
+  "https://skylinecollege.edu/sloac/assets/threeyearplans/library.pdf",
+  "https://skylinecollege.edu/sloac/assets/threeyearplans/learning%20center.pdf",
+  "https://skylinecollege.edu/sloac/assets/threeyearplans/accounting.pdf",
+  "https://skylinecollege.edu/sloac/assets/threeyearplans/automotive%20technology.pdf",
+  "https://skylinecollege.edu/sloac/assets/threeyearplans/barbering_cosmetology_esthetics.pdf",
+  "https://skylinecollege.edu/sloac/assets/threeyearplans/business%20and%20management.pdf",
+  "https://skylinecollege.edu/sloac/assets/threeyearplans/business%20computer%20systems%20management.pdf",
+  "https://skylinecollege.edu/sloac/assets/threeyearplans/child%20development%20center.pdf",
+  "https://skylinecollege.edu/sloac/assets/threeyearplans/education_child%20development.pdf",
+  "https://skylinecollege.edu/sloac/assets/threeyearplans/hospitality%20tourism%20management.pdf",
+  "https://skylinecollege.edu/sloac/assets/threeyearplans/real%20estate.pdf",
+  "https://skylinecollege.edu/sloac/assets/threeyearplans/wellness.pdf",
+  "https://skylinecollege.edu/sloac/assets/threeyearplans/counseling.pdf",
+  "https://skylinecollege.edu/sloac/assets/threeyearplans/communication%20studies.pdf",
+  "https://skylinecollege.edu/sloac/assets/threeyearplans/english.pdf",
+  "https://skylinecollege.edu/sloac/assets/threeyearplans/esol.pdf",
+  "https://skylinecollege.edu/sloac/assets/threeyearplans/journalism.pdf",
+  "https://skylinecollege.edu/sloac/assets/threeyearplans/world%20languages.pdf",
+  "https://skylinecollege.edu/sloac/assets/threeyearplans/biology.pdf",
+  "https://skylinecollege.edu/sloac/assets/threeyearplans/biotechnology.pdf",
+  "https://skylinecollege.edu/sloac/assets/threeyearplans/chemistry.pdf",
+  "https://skylinecollege.edu/sloac/assets/threeyearplans/computer%20science.pdf",
+  "https://skylinecollege.edu/sloac/assets/threeyearplans/earth%20and%20environmental%20sciences.pdf",
+  "https://skylinecollege.edu/sloac/assets/threeyearplans/electronics.pdf",
+  "https://skylinecollege.edu/sloac/assets/threeyearplans/emergency%20medical%20care.pdf",
+  "https://skylinecollege.edu/sloac/assets/threeyearplans/engineering.pdf",
+  "https://skylinecollege.edu/sloac/assets/threeyearplans/health%20science.pdf",
+  "https://skylinecollege.edu/sloac/assets/threeyearplans/mathematics.pdf",
+  "https://skylinecollege.edu/sloac/assets/threeyearplans/network%20engineering%20technology.pdf",
+  "https://skylinecollege.edu/sloac/assets/threeyearplans/physics%20and%20astronomy.pdf",
+  "https://skylinecollege.edu/sloac/assets/threeyearplans/respiratory%20care.pdf",
+  "https://skylinecollege.edu/sloac/assets/threeyearplans/surgical%20technology.pdf",
+  "https://skylinecollege.edu/sloac/assets/threeyearplans/administration%20of%20justice.pdf",
+  "https://skylinecollege.edu/sloac/assets/threeyearplans/anthropology.pdf",
+  "https://skylinecollege.edu/sloac/assets/threeyearplans/art.pdf",
+  "https://skylinecollege.edu/sloac/assets/threeyearplans/digital%20media%20and%20design.pdf",
+  "https://skylinecollege.edu/sloac/assets/threeyearplans/drama.pdf",
+  "https://skylinecollege.edu/sloac/assets/threeyearplans/economics.pdf",
+  "https://skylinecollege.edu/sloac/assets/threeyearplans/ethnic%20studies.pdf",
+  "https://skylinecollege.edu/sloac/assets/threeyearplans/geography.pdf",
+  "https://skylinecollege.edu/sloac/assets/threeyearplans/history.pdf",
+  "https://skylinecollege.edu/sloac/assets/threeyearplans/music.pdf",
+  "https://skylinecollege.edu/sloac/assets/threeyearplans/paralegal%20studies.pdf",
+  "https://skylinecollege.edu/sloac/assets/threeyearplans/philosophy.pdf",
+  "https://skylinecollege.edu/sloac/assets/threeyearplans/political%20science.pdf",
+  "https://skylinecollege.edu/sloac/assets/threeyearplans/psychology.pdf",
+  "https://skylinecollege.edu/sloac/assets/threeyearplans/sociology_social%20justice%20studies.pdf",
+  "https://skylinecollege.edu/sloac/assets/threeyearplans/work.pdf",
+  "https://skylinecollege.edu/sloac/assets/threeyearplans/educational%20access%20center.pdf",
+  "https://skylinecollege.edu/sloac/assets/threeyearplans/learning%20skills%20trio.pdf"
+ ],
+ "reports": [
+  {
+   "college": "canada",
+   "url": "https://canadacollege.edu/assessmentsloplo/docs/1718alignmentreports/LearningCenter_SLOILOAlignment_December2018.pdf",
+   "status": 200,
+   "access": "ok",
+   "pages": 8,
+   "lines": 141,
+   "course_codes": [
+    "LCTR 100",
+    "LCTR 139",
+    "LCTR 140",
+    "LCTR 151",
+    "LCTR 810",
+    "LCTR 822",
+    "LCTR 823",
+    "LCTR 840",
+    "LCTR 841",
+    "LCTR 842",
+    "LCTR 843"
+   ],
+   "lines_that_say_able_to": 55,
+   "left_out_lines": 0,
+   "text": "LearningCenter_SLOILOAlignment_December2018_pdf.txt"
+  },
+  {
+   "college": "canada",
+   "url": "https://canadacollege.edu/assessmentsloplo/docs/1718alignmentreports/EarlyChildhoodEducation_SLOILOAlignment_December2018.pdf",
+   "status": 200,
+   "access": "ok",
+   "pages": 20,
+   "lines": 558,
+   "course_codes": [
+    "ECE. 191",
+    "ECE. 201",
+    "ECE. 210",
+    "ECE. 211",
+    "ECE. 212",
+    "ECE. 223",
+    "ECE. 240",
+    "ECE. 241",
+    "ECE. 242",
+    "ECE. 244",
+    "ECE. 247",
+    "ECE. 254",
+    "ECE. 313",
+    "ECE. 333",
+    "ECE. 335",
+    "ECE. 362",
+    "ECE. 366",
+    "ECE. 382"
+   ],
+   "lines_that_say_able_to": 45,
+   "left_out_lines": 0,
+   "text": "EarlyChildhoodEducation_SLOILOAlignment_December2018_pdf.txt"
+  },
+  {
+   "college": "canada",
+   "url": "https://canadacollege.edu/assessmentsloplo/docs/1718alignmentreports/English_SLOILOAlignment_December2018.pdf",
+   "status": 200,
+   "access": "ok",
+   "pages": 6,
+   "lines": 76,
+   "course_codes": [
+    "ENGL 100",
+    "ENGL 110",
+    "ENGL 161",
+    "ENGL 165",
+    "LING 200",
+    "LIT. 205",
+    "LIT. 375"
+   ],
+   "lines_that_say_able_to": 16,
+   "left_out_lines": 0,
+   "text": "English_SLOILOAlignment_December2018_pdf.txt"
+  },
+  {
+   "college": "canada",
+   "url": "https://canadacollege.edu/assessmentsloplo/docs/1718alignmentreports/BiologicalHealthSciences_SLOPLOAlignment_December2018.pdf",
+   "status": 200,
+   "access": "ok",
+   "pages": 4,
+   "lines": 71,
+   "course_codes": [
+    "BIOL 230",
+    "BIOL 240"
+   ],
+   "lines_that_say_able_to": 0,
+   "left_out_lines": 1,
+   "text": "BiologicalHealthSciences_SLOPLOAlignment_December2018_pdf.txt"
+  },
+  {
+   "college": "skyline",
+   "url": "https://skylinecollege.edu/sloac/assets/threeyearplans/library.pdf",
+   "status": 200,
+   "access": "ok",
+   "pages": 1,
+   "lines": 34,
+   "course_codes": [],
+   "lines_that_say_able_to": 4
+  },
+  {
+   "college": "skyline",
+   "url": "https://skylinecollege.edu/sloac/assets/threeyearplans/learning%20center.pdf",
+   "status": 200,
+   "access": "ok",
+   "pages": 1,
+   "lines": 27,
+   "course_codes": [
+    "LSKL 110",
+    "LSKL 800",
+    "LSKL 803"
+   ],
+   "lines_that_say_able_to": 0
+  }
+ ]
+}
