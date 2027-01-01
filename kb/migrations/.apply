@@ -1,2 +1,2 @@
-file=kb/migrations/2026-12-31_s881_adult_ed_library_title.sql
-name=s881_adult_ed_library_title
+file=kb/migrations/2026-12-31_s881_own_course.sql
+name=s881_own_course
