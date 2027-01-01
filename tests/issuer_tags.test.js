@@ -98,9 +98,24 @@ Object.keys(acr).forEach(function (a) {
 check("the acronyms are a marked list per issuer, each with a capital letter", Object.keys(acr).length > 50 && !badAcr.length, badAcr);
 // Aliases fold spellings of one issuer (COBIx on #3241, 6860799161): each points at an issuer the list holds, and a
 // school, district or ROP carries no tag, so it never makes a title shared.
-const al = doc.aliases || {};
-check("every alias names an issuer the list holds, never itself",
-  Object.keys(al).length >= 1 && Object.keys(al).every(function (k) { return al[k] !== k && Object.prototype.hasOwnProperty.call(tags, al[k]); }), al);
+// Since December 31, 2026 the file also carries the Agency Issuers list's merges (kb/_build_agency_issuers.py), so an
+// alias may point at an issuer the credential catalog names; and a name that stands for several issuers is placed by
+// credential, in aliases_by_credential, never by the name alone.
+const al = doc.aliases || {}, placed = doc.aliases_by_credential || {};
+const plain = function (s) { return String(s || "").replace(/&#8203;|\u200b/g, "").replace(/&amp;/g, "&").trim(); };
+const known = new Set(Object.keys(tags).concat(JSON.parse(fs.readFileSync("kb/it_ai_credential_catalog.json", "utf8")).credentials.map(function (c) { return plain(c.issuer); })));
+const lost = function (to) { return !known.has(to); };
+check("every alias names an issuer the list or the catalog holds, never itself",
+  Object.keys(al).length >= 1 && Object.keys(al).every(function (k) { return al[k] !== k && !lost(al[k]); }), Object.keys(al).filter(function (k) { return al[k] === k || lost(al[k]); }));
+check("a name placed by credential names each credential and a known issuer, and is no plain alias too",
+  Object.keys(placed).length >= 1 && Object.keys(placed).every(function (k) {
+    return !Object.prototype.hasOwnProperty.call(al, k) && Object.keys(placed[k]).length >= 1 && Object.keys(placed[k]).every(function (c) { return c.trim() && !lost(placed[k][c]); });
+  }), Object.keys(placed).filter(function (k) { return Object.prototype.hasOwnProperty.call(al, k) || Object.keys(placed[k]).some(function (c) { return lost(placed[k][c]); }); }));
+check("the guard on an alias's issuer can fail", lost("An issuer nobody holds"));
+const basis = doc.alias_basis || {};
+check("each merge of December 31, 2026 says where it came from",
+  Object.keys(basis).length >= 100 && Object.keys(basis).every(function (k) { return basis[k].trim() && (Object.prototype.hasOwnProperty.call(al, k) || Object.prototype.hasOwnProperty.call(placed, k)); }),
+  Object.keys(basis).filter(function (k) { return !Object.prototype.hasOwnProperty.call(al, k) && !Object.prototype.hasOwnProperty.call(placed, k); }));
 check("no school, district, county office or ROP carries a tag or an acronym",
   Object.keys(tags).filter(function (k) { return /High School|School District|Office of Education|\bROP\b|Adult School/i.test(k); })
     .every(function (k) { return !(tags[k] || []).length && !((acr[k] || []).length); }));
