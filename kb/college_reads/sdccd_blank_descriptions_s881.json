@@ -1,0 +1,481 @@
+{
+ "_readme": "S881: descriptions of courses on the State's list that stand blank on our pages (kb/reference/local_course_descriptions.json, flag public_outline_found_not_read). Each page prints its description section and nothing else. Report 4 is the course outline the host marks public; 35 courses of the noncredit college and 4 of San Diego City. robots.txt is obeyed, 4 seconds between loads, and the host is asked nothing more once it says no. The text is filed afterwards with kb/_local_descriptions_load.py --csv.",
+ "college": "San Diego College of Continuing Education",
+ "questions": {
+  "description": "The catalog description the college's own outline prints for each course, word for word."
+ },
+ "keywords": [
+  "description"
+ ],
+ "stop_on_refusal": true,
+ "pages": [
+  {
+   "answers": [
+    "description"
+   ],
+   "url": "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6109?entityType=Course&reportId=4",
+   "why": "CHIC 277C SVC LRNG/COMMUNITY",
+   "part": {
+    "from": "^\\W*(?:course )?(?:catalog|schedule|catalog/schedule)\\s+description",
+    "to": "^\\W*(?:short desc|originating campus|schedule desc|requisites|units|discipline)",
+    "lines": 14
+   }
+  },
+  {
+   "answers": [
+    "description"
+   ],
+   "url": "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4127?entityType=Course&reportId=4",
+   "why": "CHIL 277C SVC LRNG/COMMUNITY",
+   "part": {
+    "from": "^\\W*(?:course )?(?:catalog|schedule|catalog/schedule)\\s+description",
+    "to": "^\\W*(?:short desc|originating campus|schedule desc|requisites|units|discipline)",
+    "lines": 14
+   }
+  },
+  {
+   "answers": [
+    "description"
+   ],
+   "url": "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6645?entityType=Course&reportId=4",
+   "why": "EDUC 277A SVC LRNG/HIGH SCHOOL PROJECTS",
+   "part": {
+    "from": "^\\W*(?:course )?(?:catalog|schedule|catalog/schedule)\\s+description",
+    "to": "^\\W*(?:short desc|originating campus|schedule desc|requisites|units|discipline)",
+    "lines": 14
+   }
+  },
+  {
+   "answers": [
+    "description"
+   ],
+   "url": "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/3673?entityType=Course&reportId=4",
+   "why": "EDUC 277B SVC LRNG/ELEM & JR HIGH",
+   "part": {
+    "from": "^\\W*(?:course )?(?:catalog|schedule|catalog/schedule)\\s+description",
+    "to": "^\\W*(?:short desc|originating campus|schedule desc|requisites|units|discipline)",
+    "lines": 14
+   }
+  },
+  {
+   "answers": [
+    "description"
+   ],
+   "url": "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/18127?entityType=Course&reportId=4",
+   "why": "BIOL 540 LIFE SCIENCE 1-2",
+   "part": {
+    "from": "^\\W*(?:course )?(?:catalog|schedule|catalog/schedule)\\s+description",
+    "to": "^\\W*(?:short desc|originating campus|schedule desc|requisites|units|discipline)",
+    "lines": 14
+   }
+  },
+  {
+   "answers": [
+    "description"
+   ],
+   "url": "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/18140?entityType=Course&reportId=4",
+   "why": "BUSN 615 BASICS OF LOAN PROCESSING",
+   "part": {
+    "from": "^\\W*(?:course )?(?:catalog|schedule|catalog/schedule)\\s+description",
+    "to": "^\\W*(?:short desc|originating campus|schedule desc|requisites|units|discipline)",
+    "lines": 14
+   }
+  },
+  {
+   "answers": [
+    "description"
+   ],
+   "url": "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/18212?entityType=Course&reportId=4",
+   "why": "COMM 610 VIRTUAL REALITY",
+   "part": {
+    "from": "^\\W*(?:course )?(?:catalog|schedule|catalog/schedule)\\s+description",
+    "to": "^\\W*(?:short desc|originating campus|schedule desc|requisites|units|discipline)",
+    "lines": 14
+   }
+  },
+  {
+   "answers": [
+    "description"
+   ],
+   "url": "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/18230?entityType=Course&reportId=4",
+   "why": "COMM 699 EMERGING TOPICS-COMMUNICATIONS",
+   "part": {
+    "from": "^\\W*(?:course )?(?:catalog|schedule|catalog/schedule)\\s+description",
+    "to": "^\\W*(?:short desc|originating campus|schedule desc|requisites|units|discipline)",
+    "lines": 14
+   }
+  },
+  {
+   "answers": [
+    "description"
+   ],
+   "url": "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/18283?entityType=Course&reportId=4",
+   "why": "DRVE 510 SCHOOL BUS DRIVER ED TRAINING",
+   "part": {
+    "from": "^\\W*(?:course )?(?:catalog|schedule|catalog/schedule)\\s+description",
+    "to": "^\\W*(?:short desc|originating campus|schedule desc|requisites|units|discipline)",
+    "lines": 14
+   }
+  },
+  {
+   "answers": [
+    "description"
+   ],
+   "url": "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/18285?entityType=Course&reportId=4",
+   "why": "DSPS 603D LIP READING",
+   "part": {
+    "from": "^\\W*(?:course )?(?:catalog|schedule|catalog/schedule)\\s+description",
+    "to": "^\\W*(?:short desc|originating campus|schedule desc|requisites|units|discipline)",
+    "lines": 14
+   }
+  },
+  {
+   "answers": [
+    "description"
+   ],
+   "url": "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/20570?entityType=Course&reportId=4",
+   "why": "DSPS 608D PERSONAL LIVING SKILLS-DSPS",
+   "part": {
+    "from": "^\\W*(?:course )?(?:catalog|schedule|catalog/schedule)\\s+description",
+    "to": "^\\W*(?:short desc|originating campus|schedule desc|requisites|units|discipline)",
+    "lines": 14
+   }
+  },
+  {
+   "answers": [
+    "description"
+   ],
+   "url": "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/18297?entityType=Course&reportId=4",
+   "why": "DSPS 623D BASIC ED-LIMITED LEARNER",
+   "part": {
+    "from": "^\\W*(?:course )?(?:catalog|schedule|catalog/schedule)\\s+description",
+    "to": "^\\W*(?:short desc|originating campus|schedule desc|requisites|units|discipline)",
+    "lines": 14
+   }
+  },
+  {
+   "answers": [
+    "description"
+   ],
+   "url": "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/18288?entityType=Course&reportId=4",
+   "why": "DSPS 624D BASIC EDUCATION-DSPS",
+   "part": {
+    "from": "^\\W*(?:course )?(?:catalog|schedule|catalog/schedule)\\s+description",
+    "to": "^\\W*(?:short desc|originating campus|schedule desc|requisites|units|discipline)",
+    "lines": 14
+   }
+  },
+  {
+   "answers": [
+    "description"
+   ],
+   "url": "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/18298?entityType=Course&reportId=4",
+   "why": "DSPS 634D BASIC ENGLISH-HEARING IMPAIRED",
+   "part": {
+    "from": "^\\W*(?:course )?(?:catalog|schedule|catalog/schedule)\\s+description",
+    "to": "^\\W*(?:short desc|originating campus|schedule desc|requisites|units|discipline)",
+    "lines": 14
+   }
+  },
+  {
+   "answers": [
+    "description"
+   ],
+   "url": "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/18301?entityType=Course&reportId=4",
+   "why": "DSPS 635D BASIC MATH-HEARING IMPAIRED",
+   "part": {
+    "from": "^\\W*(?:course )?(?:catalog|schedule|catalog/schedule)\\s+description",
+    "to": "^\\W*(?:short desc|originating campus|schedule desc|requisites|units|discipline)",
+    "lines": 14
+   }
+  },
+  {
+   "answers": [
+    "description"
+   ],
+   "url": "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/18304?entityType=Course&reportId=4",
+   "why": "DSPS 640D READING FOR HEARING IMPAIRED",
+   "part": {
+    "from": "^\\W*(?:course )?(?:catalog|schedule|catalog/schedule)\\s+description",
+    "to": "^\\W*(?:short desc|originating campus|schedule desc|requisites|units|discipline)",
+    "lines": 14
+   }
+  },
+  {
+   "answers": [
+    "description"
+   ],
+   "url": "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/18310?entityType=Course&reportId=4",
+   "why": "DSPS 643D JOB SEEKING SKILLS-DISABLED",
+   "part": {
+    "from": "^\\W*(?:course )?(?:catalog|schedule|catalog/schedule)\\s+description",
+    "to": "^\\W*(?:short desc|originating campus|schedule desc|requisites|units|discipline)",
+    "lines": 14
+   }
+  },
+  {
+   "answers": [
+    "description"
+   ],
+   "url": "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/18299?entityType=Course&reportId=4",
+   "why": "DSPS 645D GROUNDS MAINTENANCE-DISABLED",
+   "part": {
+    "from": "^\\W*(?:course )?(?:catalog|schedule|catalog/schedule)\\s+description",
+    "to": "^\\W*(?:short desc|originating campus|schedule desc|requisites|units|discipline)",
+    "lines": 14
+   }
+  },
+  {
+   "answers": [
+    "description"
+   ],
+   "url": "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/18311?entityType=Course&reportId=4",
+   "why": "DSPS 652D ADAPTIVE MUSIC-DISABLED",
+   "part": {
+    "from": "^\\W*(?:course )?(?:catalog|schedule|catalog/schedule)\\s+description",
+    "to": "^\\W*(?:short desc|originating campus|schedule desc|requisites|units|discipline)",
+    "lines": 14
+   }
+  },
+  {
+   "answers": [
+    "description"
+   ],
+   "url": "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/18314?entityType=Course&reportId=4",
+   "why": "DSPS 658D CLOTHING CONSTRUCTION-DISABLED",
+   "part": {
+    "from": "^\\W*(?:course )?(?:catalog|schedule|catalog/schedule)\\s+description",
+    "to": "^\\W*(?:short desc|originating campus|schedule desc|requisites|units|discipline)",
+    "lines": 14
+   }
+  },
+  {
+   "answers": [
+    "description"
+   ],
+   "url": "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/18331?entityType=Course&reportId=4",
+   "why": "ENGE 699 EMERGING TOPICS-ENGINEERING",
+   "part": {
+    "from": "^\\W*(?:course )?(?:catalog|schedule|catalog/schedule)\\s+description",
+    "to": "^\\W*(?:short desc|originating campus|schedule desc|requisites|units|discipline)",
+    "lines": 14
+   }
+  },
+  {
+   "answers": [
+    "description"
+   ],
+   "url": "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/18392?entityType=Course&reportId=4",
+   "why": "HEAL 520 HEALTH EDUCATION-FAMILY",
+   "part": {
+    "from": "^\\W*(?:course )?(?:catalog|schedule|catalog/schedule)\\s+description",
+    "to": "^\\W*(?:short desc|originating campus|schedule desc|requisites|units|discipline)",
+    "lines": 14
+   }
+  },
+  {
+   "answers": [
+    "description"
+   ],
+   "url": "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/18397?entityType=Course&reportId=4",
+   "why": "HLTH 601 INTRO/HOSPITAL CENT SVC TECH",
+   "part": {
+    "from": "^\\W*(?:course )?(?:catalog|schedule|catalog/schedule)\\s+description",
+    "to": "^\\W*(?:short desc|originating campus|schedule desc|requisites|units|discipline)",
+    "lines": 14
+   }
+  },
+  {
+   "answers": [
+    "description"
+   ],
+   "url": "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/18398?entityType=Course&reportId=4",
+   "why": "HLTH 602 ADV/HOSPITAL CENT SVC TECH",
+   "part": {
+    "from": "^\\W*(?:course )?(?:catalog|schedule|catalog/schedule)\\s+description",
+    "to": "^\\W*(?:short desc|originating campus|schedule desc|requisites|units|discipline)",
+    "lines": 14
+   }
+  },
+  {
+   "answers": [
+    "description"
+   ],
+   "url": "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/18411?entityType=Course&reportId=4",
+   "why": "HMDV 570 PERSONAL DEVELOPMENT/GROWTH",
+   "part": {
+    "from": "^\\W*(?:course )?(?:catalog|schedule|catalog/schedule)\\s+description",
+    "to": "^\\W*(?:short desc|originating campus|schedule desc|requisites|units|discipline)",
+    "lines": 14
+   }
+  },
+  {
+   "answers": [
+    "description"
+   ],
+   "url": "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/18432?entityType=Course&reportId=4",
+   "why": "HSDP 400 ADULT ORIENTATION AND GUIDANCE",
+   "part": {
+    "from": "^\\W*(?:course )?(?:catalog|schedule|catalog/schedule)\\s+description",
+    "to": "^\\W*(?:short desc|originating campus|schedule desc|requisites|units|discipline)",
+    "lines": 14
+   }
+  },
+  {
+   "answers": [
+    "description"
+   ],
+   "url": "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/18471?entityType=Course&reportId=4",
+   "why": "INDT 401 INDUSTRIAL BLUEPRINT READING",
+   "part": {
+    "from": "^\\W*(?:course )?(?:catalog|schedule|catalog/schedule)\\s+description",
+    "to": "^\\W*(?:short desc|originating campus|schedule desc|requisites|units|discipline)",
+    "lines": 14
+   }
+  },
+  {
+   "answers": [
+    "description"
+   ],
+   "url": "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/18495?entityType=Course&reportId=4",
+   "why": "INTD 500W CAREER TRANS/JOB-SEARCH WRKSHP",
+   "part": {
+    "from": "^\\W*(?:course )?(?:catalog|schedule|catalog/schedule)\\s+description",
+    "to": "^\\W*(?:short desc|originating campus|schedule desc|requisites|units|discipline)",
+    "lines": 14
+   }
+  },
+  {
+   "answers": [
+    "description"
+   ],
+   "url": "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/18499?entityType=Course&reportId=4",
+   "why": "INTD 505 GENERAL CIVIL SERVICE REVIEW",
+   "part": {
+    "from": "^\\W*(?:course )?(?:catalog|schedule|catalog/schedule)\\s+description",
+    "to": "^\\W*(?:short desc|originating campus|schedule desc|requisites|units|discipline)",
+    "lines": 14
+   }
+  },
+  {
+   "answers": [
+    "description"
+   ],
+   "url": "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/18498?entityType=Course&reportId=4",
+   "why": "INTD 508W COMMUNICATION SKILLS WORKSHOP",
+   "part": {
+    "from": "^\\W*(?:course )?(?:catalog|schedule|catalog/schedule)\\s+description",
+    "to": "^\\W*(?:short desc|originating campus|schedule desc|requisites|units|discipline)",
+    "lines": 14
+   }
+  },
+  {
+   "answers": [
+    "description"
+   ],
+   "url": "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/18504?entityType=Course&reportId=4",
+   "why": "MARK 510 RETAIL SELLING",
+   "part": {
+    "from": "^\\W*(?:course )?(?:catalog|schedule|catalog/schedule)\\s+description",
+    "to": "^\\W*(?:short desc|originating campus|schedule desc|requisites|units|discipline)",
+    "lines": 14
+   }
+  },
+  {
+   "answers": [
+    "description"
+   ],
+   "url": "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/18505?entityType=Course&reportId=4",
+   "why": "MECT 400 APPLIANCE/REFRIGERATION REPAIR",
+   "part": {
+    "from": "^\\W*(?:course )?(?:catalog|schedule|catalog/schedule)\\s+description",
+    "to": "^\\W*(?:short desc|originating campus|schedule desc|requisites|units|discipline)",
+    "lines": 14
+   }
+  },
+  {
+   "answers": [
+    "description"
+   ],
+   "url": "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/18507?entityType=Course&reportId=4",
+   "why": "MECT 405 PLUMBING/HEATING/AIR-CONDITION",
+   "part": {
+    "from": "^\\W*(?:course )?(?:catalog|schedule|catalog/schedule)\\s+description",
+    "to": "^\\W*(?:short desc|originating campus|schedule desc|requisites|units|discipline)",
+    "lines": 14
+   }
+  },
+  {
+   "answers": [
+    "description"
+   ],
+   "url": "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/18520?entityType=Course&reportId=4",
+   "why": "OFBA 500 VOCATIONAL SPANISH",
+   "part": {
+    "from": "^\\W*(?:course )?(?:catalog|schedule|catalog/schedule)\\s+description",
+    "to": "^\\W*(?:short desc|originating campus|schedule desc|requisites|units|discipline)",
+    "lines": 14
+   }
+  },
+  {
+   "answers": [
+    "description"
+   ],
+   "url": "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/18532?entityType=Course&reportId=4",
+   "why": "OFSY 525 DISK OPERATING SYSTEMS",
+   "part": {
+    "from": "^\\W*(?:course )?(?:catalog|schedule|catalog/schedule)\\s+description",
+    "to": "^\\W*(?:short desc|originating campus|schedule desc|requisites|units|discipline)",
+    "lines": 14
+   }
+  },
+  {
+   "answers": [
+    "description"
+   ],
+   "url": "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/18540?entityType=Course&reportId=4",
+   "why": "OFSY 552 COMPUTERIZED MEDICAL OFFICE",
+   "part": {
+    "from": "^\\W*(?:course )?(?:catalog|schedule|catalog/schedule)\\s+description",
+    "to": "^\\W*(?:short desc|originating campus|schedule desc|requisites|units|discipline)",
+    "lines": 14
+   }
+  },
+  {
+   "answers": [
+    "description"
+   ],
+   "url": "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/18541?entityType=Course&reportId=4",
+   "why": "OFSY 553 MEDICAL LAW, LIABILITY, ETHICS",
+   "part": {
+    "from": "^\\W*(?:course )?(?:catalog|schedule|catalog/schedule)\\s+description",
+    "to": "^\\W*(?:short desc|originating campus|schedule desc|requisites|units|discipline)",
+    "lines": 14
+   }
+  },
+  {
+   "answers": [
+    "description"
+   ],
+   "url": "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/18558?entityType=Course&reportId=4",
+   "why": "OFSY 699 EMERGING TOPICS-OFFICE SYSTEMS",
+   "part": {
+    "from": "^\\W*(?:course )?(?:catalog|schedule|catalog/schedule)\\s+description",
+    "to": "^\\W*(?:short desc|originating campus|schedule desc|requisites|units|discipline)",
+    "lines": 14
+   }
+  },
+  {
+   "answers": [
+    "description"
+   ],
+   "url": "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/18579?entityType=Course&reportId=4",
+   "why": "PRTG 540 STAMP MAKER",
+   "part": {
+    "from": "^\\W*(?:course )?(?:catalog|schedule|catalog/schedule)\\s+description",
+    "to": "^\\W*(?:short desc|originating campus|schedule desc|requisites|units|discipline)",
+    "lines": 14
+   }
+  }
+ ]
+}
