@@ -1,5 +1,6 @@
-{"about": "The CPL Pathways tour on the live site, January 1, 2027", "pages": [
- {"name": "The tour, first slide", "at": "library/cpl-pathways-tour/", "root": "body", "must": ["CPL Pathways"], "never": []},
- {"name": "The tour on a phone", "at": "library/cpl-pathways-tour/", "root": "body", "must": ["CPL Pathways"], "never": [], "width": 390},
- {"name": "CPL Pathways front page names the tour", "at": "#cpl-pathways", "root": "body", "must": ["Tour"], "never": []}
+{"about": "My College's new top cards, live", "pages": [
+ {"name": "Butte, staff cards", "at": "#cpl-pathways/college/Butte%20College", "root": "main, body", "must": ["Next steps", "Records to review", "Progress"], "never": ["undefined", "NaN", "\\bstars?\\b"], "steps": ["College"]},
+ {"name": "Grossmont, staff cards", "at": "#cpl-pathways/college/Grossmont%20College", "root": "main, body", "must": ["Next steps", "Records to review", "Progress"], "never": ["undefined", "NaN", "\\bstars?\\b"], "steps": ["College"]},
+ {"name": "Butte on a phone", "at": "#cpl-pathways/college/Butte%20College", "root": "main, body", "must": ["Next steps"], "never": ["undefined", "NaN"], "steps": ["College"], "width": 390},
+ {"name": "Butte as a student", "at": "#cpl-pathways/college/Butte%20College", "root": "main, body", "must": ["Butte"], "never": ["Records to review", "undefined"], "steps": ["Student"]}
 ]}
