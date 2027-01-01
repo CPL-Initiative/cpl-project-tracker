@@ -290,6 +290,8 @@ jobs:
             git add kb/exhibits_sweep.json 2>/dev/null || true
             git add kb/exhibits_related.json 2>/dev/null || true
             git add kb/credential_title_moves.json 2>/dev/null || true
+            # The MAP link index, read through the renames (kb/_verify_map_exhibit_links.py --renames).
+            git add kb/reference/map_cpl_opportunities_verified.json 2>/dev/null || true
             git add kb/exhibits_ai_sort.json 2>/dev/null || true
             git add kb/exhibit_cert_links.json 2>/dev/null || true
             git add kb/exhibit_slo_neighbors.json 2>/dev/null || true

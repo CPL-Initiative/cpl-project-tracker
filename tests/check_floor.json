@@ -492,6 +492,7 @@
     "map_data_quality.test.js": 25,
     "map_data_quality_address.test.js": 14,
     "map_export.test.js": 70,
+    "map_link_index_follows_renames.test.js": 11,
     "map_links.test.js": 23,
     "map_links_renamed_title.test.js": 12,
     "map_team_queue.test.js": 83,
