@@ -5274,17 +5274,22 @@
      rowsKnown: what the drawing step last held, whose lists say which of the words name something at that college. */
   var saidLast = null;   // { said, college, have, want, key }, the last sentence, for the line that says it back
   var rowsKnown = null;  // { colleges, programs(college) }
-  function askFor(text, from) {
+  /* One box (Sam, 2027-01-01: "few choices, better responses?"): words that each name something here are a search, and the
+     page that opens is its answer, at no question's cost. Anything more goes to her too, with the page that opened named
+     beside the reader's own words (at: the college picked beside the box). A search for a word the site does not carry
+     opens its page too, which says so. */
+  function askFor(text, from, at) {
     var F = frame();
     function run() {
-      var r = readSaid(text), college = r.college || pickedCollege, words = r.have || r.want;
+      var r = readSaid(text), college = r.college || at || pickedCollege, words = r.have || r.want || (r.search ? asTyped(r.typed, text) : "");
+      if (r.bare) { saidLast = null; goTo({ college: college, words: words }); return; }
       saidLast = { said: r.said, college: college, have: r.have, want: r.want };
       if (F) F.say.guided = true;
       var card = cardFor(r.said, r.have, college);
       if (card) goTo({ college: college, cred: card }); else if (words || college) goTo({ college: college, words: words });
       saidLast.key = hereKey();
       sierraBeside();
-      if (askBeside() || !words && !college) askSierra(r.said, from);
+      if (askBeside() || !words && !college) askSierra(r.said, from, words || college ? hereWords().replace(/\.$/, "") : "");
     }
     (SAYS_CARD.test(text) ? Promise.all([loadAdopt(), loadTaught()]) : loadAdopt()).then(run, run);
   }
