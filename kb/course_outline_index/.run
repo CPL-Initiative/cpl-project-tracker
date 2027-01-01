@@ -1,8 +1,8 @@
-run=2027-01-01T12:55Z S881 Santa Ana College: the outlines its list marks Historical (courses with neither list)
+run=2027-01-01T14:30Z S881 Cuesta College: the outlines its list marks Historical (courses with neither list)
 discover=
-index=https://sac.curriqunet.com/
+index=https://cuesta.curriqunet.com/
 pdflist=
-slugs=santa_ana
-report=outline
+slugs=cuesta
+report=^Course Outline$
 status=Historical
 client=
