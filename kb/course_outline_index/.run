@@ -1,8 +1,8 @@
-run=2026-12-27T06:25Z S880n Clovis Community College, a fresh outline index
+run=2027-01-01T15:21Z S881 Santa Ana College and Santiago Canyon College, a fresh outline index that names the current rows it passes over
 discover=
-index=https://clovis.curriqunet.com/
+index=https://sac.curriqunet.com/
 pdflist=
-slugs=clovis_community
+slugs=santa_ana,santiago_canyon
 report=outline
 status=
 client=
