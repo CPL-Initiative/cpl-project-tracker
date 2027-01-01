@@ -1165,6 +1165,7 @@ LABELED = [
     ("ELDV\xa07300 SLO1 - Read a map", "ELDV 7300", "Read a map"), ("Art 105,\xa0SLO 1: Draw a form", "ART 105", "Draw a form"),
     ("MAT_138 SLO2 _ Solve for x", "MAT 138", "Solve for x"), ("NC SLO1: Speak up", "ESL 902", "Speak up"),
     ("NURS166 SLO2 - 2.\tIntegrate care", "NURS 166", "Integrate care"), ("VOCE 7310 SLO1 - Greet a guest", "ECSN 7310", "Greet a guest"),
+    ("SLO #1The students should compare works", "MUSI 112", "The students should compare works"),
     ("ENG181/CIS181 SLO 1 - Draft a page", "CIS 181", "Draft a page"), ("Student Learning Outcome 3: Compare plans", "BUS 1", "Compare plans"),
     # and these stay: a sentence, a range, another course's number, an objective's own numbering
     ("SLO 1 and 2 are met", "MATH 1", None), ("Outcome 1 - 3: Students add", "MATH 1", None),
@@ -2560,6 +2561,99 @@ def _():
                  ("reedley", "objective", "lead_in"): 722}, n
     assert leads == {("shasta", "slo"): 2, ("craftonhills", "slo"): 541, ("craftonhills", "objective"): 559, ("reedley", "objective"): 722}, leads
     assert topics == ["FIRS 104", "FTWO 125"], topics
+
+
+# Where a form prints "Lecture" or "Lab" before each objective, and where such lines part a list (S881).
+COMPTON = "https://compton.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1170?entityType=Course&reportId=144"
+WELD, TEST, READ = "Weld a joint.", "Test a weld.", "Read a drawing."
+
+
+@check("the label that a form prints before each objective leaves, and where a few labels part the list they stay")
+def _():
+    each = ((["Lecture", READ, "Lecture", TEST, "Lab", WELD], [READ, TEST, WELD]), (["Lab:", WELD], [WELD]),
+            (["Lecture", READ, "Lab", WELD], [READ, WELD]),
+            # The label is printed again for the next objective, so an objective without one is beside the point.
+            ([READ, "Lab", WELD, "Lab", TEST, "Examine a seam."], [READ, WELD, TEST, "Examine a seam."]),
+            # The last objective was left empty.
+            (["Lab", WELD, "Lab", TEST, READ, "Lab"], [WELD, TEST, READ]))
+    for printed, kept in each:
+        got = lists_after([], printed, COMPTON)
+        assert got[1] == kept, (printed, got[1])
+        row = reader.settle_lists({"outcomes": [], "shape": "none", "maps_to": None, "objectives": printed, "report": COMPTON})
+        assert row["page_words"]["objective"]["lecture_lab"] == [x for x in printed if x not in kept], printed
+    for parted in (["Lecture", READ, TEST, "Lab", WELD], ["Lecture:", READ, TEST, "Lab:", WELD, "Lecture:", "Name a tool."],
+                   ["Lecture:", "Lecture:", READ, READ, TEST, TEST], ["Lab", WELD, TEST, "Lab"], ["Lab", WELD, TEST],
+                   ["Lecture", "Lab"], [WELD, "Lab"], ["Lecture", READ, "Lecture hall safety", TEST]):
+        for url in (COMPTON, ELUMEN_URL):
+            row = {"outcomes": [], "shape": "none", "maps_to": None, "objectives": parted, "report": url}
+            assert reader.settle_lists(row) is row, (parted, reader.settle_lists(row)["objectives"])
+
+
+@check("an objective that the page broke over lines is whole again where the form labels each one, and nowhere else")
+def _():
+    broken = ["Lecture", "Explore early childhood models,", "approaches, and practices to inform and", "evaluate curriculum.",
+              "Lecture", "and a label stands above this line.", "Lab", "Interpret welding symbols and", "Examination symbols."]
+    row = {"outcomes": [], "shape": "none", "maps_to": None, "objectives": broken, "report": COMPTON}
+    got = reader.settle_lists(row)
+    assert got["objectives"] == ["Explore early childhood models, approaches, and practices to inform and evaluate curriculum.",
+                                 "and a label stands above this line.", "Interpret welding symbols and", "Examination symbols."], got["objectives"]
+    assert got["ends_joined"] == {"objective": broken[2:4]} and got["objectives_fingerprint"] == reader.fingerprint(got["objectives"])
+    for lines in (broken[1:4], ["Lecture"] + broken[1:4] + ["Lab", WELD]):
+        same = {**row, "objectives": lines}
+        assert reader.settle_lists(same) is same, lines
+
+
+@check("Compton's filed read: 3,877 labels leave 402 objective lists, 58 broken lines join, four topics of the content leave whole, and no other word moves")
+def _():
+    from collections import Counter
+    label = reader._headings.LECTURE_LAB
+    n, topics = Counter(), []
+    for r in filed_rows("compton", "53173824932"):
+        got = reader.settle_lists(r)
+        words = (got.get("page_words") or {}).get("objective") or {}
+        if "content_topic" in words:
+            topics.append(r["code"])
+            assert got["objectives"] == [], r["code"]
+            continue
+        bare = [x for x in r["objectives"] if not label.fullmatch(x)]
+        assert " ".join(got["objectives"]) == " ".join(bare), r["code"]
+        n.update(labels=len(r["objectives"]) - len(bare), lists=len(bare) < len(r["objectives"]), items=len(got["objectives"]),
+                 joined=len((got.get("ends_joined") or {}).get("objective") or []))
+        assert len(words.get("lecture_lab") or []) == len(r["objectives"]) - len(bare), r["code"]
+    assert n == {"labels": 3877, "lists": 402, "items": 5005, "joined": 58}, n
+    assert topics == ["ENGL 243", "MUSI 145", "WELD 105", "WELD 108"], topics
+
+
+@check("the \"Lecture\" and \"Lab\" lines that part 749 filed objective lists of other colleges all stay, College of the Canyons' 555 among them")
+def _():
+    from collections import Counter
+    headings, n = reader._headings, Counter()
+    for path in glob.glob(os.path.join(ROOT, "kb", "course_outcomes", "*", "read_*.json")):
+        folder = os.path.basename(os.path.dirname(path))
+        text = open(path).read()
+        if folder == "compton" or not re.search(r'"(?:Lecture|Lab):?"', text, re.I):
+            continue
+        for r in json.loads(text)["rows"]:
+            said = headings._said(r.get("objectives") or [])
+            if any(headings.LECTURE_LAB.fullmatch(x) for x in said):
+                n[folder] += 1
+                assert headings.item_labels(said) == [] and headings._items_whole(r) is r, (folder, r["code"])
+    assert n["elumen_canyons"] >= 555 and sum(n.values()) >= 749, n
+
+
+@check("a reread of Compton's MUSI 145 files the objectives under the outline's own heading, and its topic of the same name stays on the row")
+def _():
+    page = ("Course Content\nCourse Objectives\nStick Selection\nGrips\nApproximate Time In Hours\n4.00\n"
+            "Course Objectives\nUpon successful completion of the course, the student will demonstrate the ability to:\nLab\n"
+            "Perform a roll.\nLab\nRead a drum part.\nStudent Learning Outcomes\nPlay a solo.\n")
+    row = {"status": 200, "report": COMPTON, "outcomes": ["Play a solo."], "shape": "paragraph", "maps_to": None,
+           "objectives": ["Stick Selection", "Grips", "Approximate Time In Hours", "4.00"], "objectives_heading": "Course Objectives",
+           "objectives_lead": None, "objectives_fingerprint": "x"}
+    got = reader.settle_lists(reader.own_section(row, page))
+    assert got["objectives"] == ["Perform a roll.", "Read a drum part."], got["objectives"]
+    assert got["page_words"]["objective"]["content_topic"][1:] == row["objectives"], got["page_words"]
+    other = {**row, "report": COMPTON.replace("144", "145")}
+    assert reader.settle_lists(other) is other
 
 
 # Each report whose course content has carried an objectives heading, and the reads on file: how many lists stand under

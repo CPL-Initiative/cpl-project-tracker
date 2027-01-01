@@ -221,7 +221,7 @@ sent and the rows on the Collect list, and COBI holds 7,378. A reread reaches fe
 | The same, under a State common number and its title (ECON 220 is ECON C2002 now) | 134 at 35: Santiago Canyon 13, Allan Hancock 11, Santa Ana 10 and 32 more | The same load filed 68 of them. Where the title changed with the number, 150 are left: the state files one control number under both codes, and the rule for that is being built |
 | A public outline is listed, and no read had opened it | 230 at 17, and 148 at 22 by the count of 10:04 PM PT | Done: two rounds of rereads, below |
 | The outline was opened and prints none for the college | 676 at 12: San Diego City 283, San Diego Continuing Education 267, San Diego Mesa 47, San Diego Miramar 42, Saddleback 21, seven more with 16 | The college writes them |
-| eLumen's public view lists no outline | 521: Compton 491, Calbright 30 | The college publishes its outlines |
+| eLumen's public view lists no outline | 521: Compton 491, Calbright 30 | Calbright publishes its outlines. Compton has a public search of its own, read on January 1: SLOs for 445 of the 491 and objectives for 477 stand ready to load |
 | The college takes no automated reads | 1,343 at Santa Monica | The college's own list |
 | No reread is left to ask | 4,099 at 89: Grossmont 296, Mt. San Antonio 293, Mt. San Jacinto 285, San Mateo 259, Palomar 172, Foothill 167, Santa Ana 156 and 82 more | Another public source, or the college. Six of the 89 were searched course by course on January 1, below |
 

@@ -68,6 +68,13 @@ Where the form's own words came from (the committed reads and the same table, 20
   student will be able to"; West Los Angeles' ADM JUS 014 holds that and a second beginning, and no outcome. None of the
   173,321 lists on file that day for other colleges holds such a line.
 
+Where "Lecture" and "Lab" in an objective list came from (the committed reads, 2027-01-01):
+- Compton College's form asks of each objective whether the lecture or the lab teaches it, and its outline prints the
+  answer on a line before the objective: 3,877 labels in 402 of the 526 lists of read 53173824932. 382 lists are half
+  labels; in 20 an objective runs over lines or stands without a label. These labels leave.
+- 749 lists of nine other folders hold one to four such lines over the parts of a list (College of the Canyons' 555
+  among them), and they stay: a reader needs them to tell a lab's objectives from a lecture's.
+
 Where the labels came from (the committed reads and the same table):
 - Santa Barbara City, Allan Hancock and Lemoore colleges print the course's code and the outcome's number before each
   outcome, Cosumnes River and Los Medanos colleges the number alone, and 22 more colleges do it on a few outlines:
@@ -112,7 +119,7 @@ def _beside(name: str, file: str):
 # The words each report prints over its objectives, and right after them: kb/_objectives_by_system.py holds them, never a
 # copy here.
 _RECORD = _beside("objectives_by_system", "_objectives_by_system.py")
-own_heading, end_heading = _RECORD.own_heading, _RECORD.end_heading
+own_heading, end_heading, content_line = _RECORD.own_heading, _RECORD.end_heading, _RECORD.content_line
 
 # The whole line, and nothing beside it: "Course Outcomes", "Student Learning Objectives (SLO's):", "Course Objectives
 # Continued". A heading that groups the lines under it ("LAB OBJECTIVES", "Part 2: Local Course Objectives",
@@ -194,7 +201,8 @@ LEAD_IN_AS_TYPED = re.compile(
 BASE_COURSE = re.compile(r"Base Course: Course (?:Student Learning Outcomes|Objectives):?")
 # The term from which the outcomes under it stand (Ventura College).
 TERM_OF_EFFECT = re.compile(r"Effective (?:Fall|Winter|Spring|Summer) \d{4}:?")
-# "Lecture" or "Lab" alone, in an SLO list. An objective list is long and its headings part it, so they stay there.
+# "Lecture" or "Lab" alone, in an SLO list. In an objective list they leave only where one stands before each item
+# (item_labels): a long list is parted by them, and there they stay.
 LECTURE_LAB = re.compile(r"(?:Lecture|Lab):?", re.I)
 # A heading of the form, by host: the name of a core competency alone on its line, with its number or letter and, where
 # the field is empty, "N/A" (Santa Ana and Santiago Canyon colleges). On another host's page one of these can be an item.
@@ -243,7 +251,8 @@ LABEL_NAME = r"(?:C?SLO|(?:course |student |learning )*outcomes?)\s*[#(]?\s*"
 OUTCOME_LABEL = re.compile(
     r"[\s.*\u2022(-]{0,3}(?P<code>(?!" + LABEL_NAME + r"[0-9])(?:[A-Z][A-Z&/.-]{0,11}[ -]{0,2}){1,3}[0-9][0-9A-Z./-]{0,9}"
     r"(?:/[A-Z ]{1,8}[0-9][0-9A-Z.]{0,6})?|(?!" + LABEL_NAME + r"[0-9])[A-Z]{2,8}(?=\s+C?SLO))?\s*[-\u2013\u2014:,]?\s*" + LABEL_NAME +
-    r"[0-9]{1,2}(?:\.[0-9]{1,2})?[A-Z]?\)?(?P<sep>(?:\s*[-\u2013\u2014:.;)]\s*)+|\s+|$)", re.I)
+    r"[0-9]{1,2}(?:\.[0-9]{1,2})?[A-Z]?\)?(?P<sep>(?:\s*[-\u2013\u2014:.;)]\s*)+|\s+|$|(?-i:(?=[A-Z][a-z])))", re.I)
+# A word may follow the number with no space: "SLO #1The students should ..." (Compton's MUSI 112, and 13 more lines).
 # A second number after the label: "Outcome 1 - 3: ..." speaks of three outcomes.
 MORE_NUMBERS = re.compile(r"[0-9]+\s*[-\u2013:.)]")
 AGAIN = re.compile(r"(?P<n>[0-9]{1,2})[.)]\s+(?=[A-Z])")
@@ -557,6 +566,34 @@ def broken_lead_in(line: str | None, below: str | None) -> str | None:
     return lead_in("%s %s" % (line, below)) if below[:1].islower() and not lead_in(line) else None
 
 
+def item_labels(said: list[str]) -> list[int]:
+    """The places of "Lecture" and "Lab" in an objective list whose form prints one before each item, and none where the
+    labels part the list. Either they stand on every other line, half of the list, or one label is printed again for the
+    next item, which a heading over a part is not. Two labels in a row tell nothing, and one at the end names an item
+    that the form left empty."""
+    at = [i for i, line in enumerate(said) if LECTURE_LAB.fullmatch(line)]
+    if not at or any(b == a + 1 for a, b in zip(at, at[1:])):
+        return []
+    names = [said[i].rstrip(":").lower() for i in at if i + 1 < len(said)]
+    every_other = len(said) % 2 == 0 and at == list(range(0, len(said), 2))
+    return at if every_other or any(a == b for a, b in zip(names, names[1:])) else []
+
+
+def _items_whole(row: dict) -> dict:
+    """The row whose form prints a label before each objective (item_labels), with each objective its page broke over
+    lines whole again: a line that opens small, under one that no mark closes, is the rest of it, for the next item's
+    label has not come. `ends_joined` keeps each line that joined; the row itself when none did."""
+    lines = row.get("objectives") or []
+    said = _said(lines)
+    labels = item_labels(said)
+    rest = [i for i in range(1, len(said)) if labels and said[i][:1].islower() and i - 1 not in labels
+            and not CLOSED.search(said[i - 1])]
+    if not rest:
+        return row
+    return {**_with_objectives(row, join_ends(lines, rest)),
+            "ends_joined": {**(row.get("ends_joined") or {}), "objective": [lines[i] for i in rest]}}
+
+
 def form_lines(lines: list[str], url: str | None, kind: str) -> dict[int, str]:
     """{place: why} for the lines of a list that are the outline form's own words."""
     out: dict[int, str] = {}
@@ -564,8 +601,10 @@ def form_lines(lines: list[str], url: str | None, kind: str) -> dict[int, str]:
     whole = ((PART_NUMBER, PART), (BASE_COURSE, BASE), (TERM_OF_EFFECT, TERM)) + (
         ((LECTURE_LAB, HALF),) if kind == "slo" else ()) + (((heading, NAMED),) if heading else ())
     said = _said(lines)
+    if kind == "objective":
+        out.update(dict.fromkeys(item_labels(said), HALF))
     for i, (line, below) in enumerate(zip(said, said[1:] + [""])):
-        if i in out:   # the second half of a broken lead-in
+        if i in out:   # the second half of a broken lead-in, or an item's label
             continue
         if line == HELP_TEXT:
             out[i] = HELP
@@ -744,9 +783,11 @@ def topic_out(row: dict) -> dict:
 
 def _topics_out(row: dict) -> dict:
     """The row without an objective list that stands under other words than its report prints over its objectives
-    (OWN_OBJECTIVES_HEADING), and the row itself for every other list and every other report."""
-    own, printed = own_heading(row.get("report")), row.get("objectives_heading")
-    return topic_out(row) if own and printed and printed != own and row.get("objectives") else row
+    (OWN_OBJECTIVES_HEADING) or that holds a line its report prints in the content alone (CONTENT_LINE), and the row
+    itself for every other list and every other report."""
+    own, printed, lines = own_heading(row.get("report")), row.get("objectives_heading"), row.get("objectives")
+    topic = bool(own and printed and printed != own) or content_line(row.get("report")) in _said(lines or [])
+    return topic_out(row) if lines and topic else row
 
 
 def _objectives_once(row: dict) -> dict:
@@ -864,8 +905,9 @@ def settle_lists(row: dict, slos_read: bool = True) -> dict:
     whole (_under_text), and so does one that is the objective list again (_objectives_once). A topic of the course content
     that was read as the objectives leaves whole too (_topics_out), and a list ends at its report's next section (_ended).
     The lines from outside each list leave next (foreign_lines), then every heading (settle_headings, which looks for the
-    button), then the button; the ends of broken sentences are joined when nothing stands between a line and its end, the
+    button), then the button; the objectives that a form labels one by one are made whole (_items_whole) before the form's
+    words leave, their labels among them; the ends of broken sentences are joined when nothing stands between a line and its end, the
     labels leave, and the letters a page broke are made whole last."""
     row = _breaks_read(row)
-    return _letters_mended(_labels_off(_ends_joined(_form_out(
-        _words_out(settle_headings(_words_out(_ended(_topics_out(_objectives_once(_under_text(row)))), foreign_lines), slos_read), buttons)))))
+    return _letters_mended(_labels_off(_ends_joined(_form_out(_items_whole(
+        _words_out(settle_headings(_words_out(_ended(_topics_out(_objectives_once(_under_text(row)))), foreign_lines), slos_read), buttons))))))

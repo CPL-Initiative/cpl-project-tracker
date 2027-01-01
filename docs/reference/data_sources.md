@@ -549,6 +549,14 @@ outcomes, #5627), with the flag `outcomes_set_by_the_department` and confidence 
 name. Connection: one page read through `kb/_college_page_read.py` (run 52151792359). Its course outcomes sit in an assessment system that
 looks to need a sign-in, so nobody tried it. Lane: [`program-requirements-harvest`](lanes/program-requirements-harvest.md).
 
+### Compton College's public outline search
+Found by Sky 881 on 2027-01-01, after its eLumen guest view listed no outline. Holder: the college, in CurriQunet, at
+https://compton.curriqunet.com/. What it holds: 717 active courses, each with its outline of record (report 144, marked
+public); 530 of the 542 course codes the program records name have one. Plug-in: SLOs for 490 courses and objectives for 526, in
+`kb/course_outcomes/compton/`. The form prints "Lecture" or "Lab" before each objective; `kb/_course_outcomes_headings.py`
+takes those labels out. Connection: `kb/_course_outline_index.py` (run 53172763196) and `kb/_course_outcomes_read.py` (run
+53173824932). Plan: [`objectives_slos_push_plan`](../plans/objectives_slos_push_plan.md).
+
 ### Colleges' public eLumen view, for program outcomes
 Found by Sky 880 on 2026-12-27 (runs 52159988192 and 52160388336). Holder: each college that keeps its curriculum in
 eLumen and opens it to the public. What it holds: every program with its state control number, its award and its learning
