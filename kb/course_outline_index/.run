@@ -1,8 +1,8 @@
-run=2027-01-01T16:02Z S881 Saddleback College, a fresh outline index that names the current rows it passes over
+run=2027-01-01T16:20Z S881 Irvine Valley College, a fresh outline index that names the current rows it passes over
 discover=
 index=https://saddleback.curriqunet.com/
 pdflist=
-slugs=saddleback
-report=^Course Outline$
+slugs=irvine_valley
+report=^Official Course Outline of Record$
 status=Active \(Fully Approved\)
-client=^Saddleback College$
+client=^Irvine Valley College$
