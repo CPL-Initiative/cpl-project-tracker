@@ -2,51 +2,51 @@
  "about": "Pages scripts/live_pages.js opens on the published site every night. must and never are patterns, read without regard to case. A page joins the list with one row.",
  "pages": [
   {
-   "name": "Mt. San Antonio, AHIS 6 with ARTH 6's outline",
-   "at": "#cpl-pathways/college/Mt. San Antonio College/record/38942/course/AHIS%206",
+   "name": "College Courses list: Riverside City HIS 1 with HIST 1's outline",
+   "at": "#coci-lookup",
    "must": [
-    "for ARTH 6"
+    "for HIST 1"
    ],
    "never": [
     "cannot reach",
-    "could not reach"
+    "could not reach",
+    "did not load"
+   ],
+   "steps": [
+    {
+     "into": "#ccl-find",
+     "type": "riverside city his 1"
+    },
+    {
+     "row": "td.ccl-title",
+     "with": "Histor"
+    }
+   ]
+  },
+  {
+   "name": "San Diego City, ACCT 121 with the district's objectives",
+   "at": "#cpl-pathways/college/San Diego City College/record/05225/course/ACCT%20121",
+   "must": [
+    "Explain federal income tax law"
+   ],
+   "never": [
+    "cannot reach",
+    "could not reach",
+    "did not load"
    ],
    "steps": []
   },
   {
-   "name": "Fresno City, PSYC 12 with PSY 12's outline, phone",
-   "at": "#cpl-pathways/college/Fresno City College/record/19662/course/PSYC%2012",
+   "name": "Santa Ana, SLPA 120 read again",
+   "at": "#cpl-pathways/college/Santa Ana College/record/12242/course/SLPA%20120",
    "must": [
-    "for PSY 12"
+    "SLPA 120"
    ],
    "never": [
     "cannot reach",
-    "could not reach"
-   ],
-   "steps": [],
-   "width": 390
-  },
-  {
-   "name": "Contra Costa, SOCIO 250 with SOCI 250's outline",
-   "at": "#cpl-pathways/college/Contra Costa College/record/38492/course/SOCIO%20250",
-   "must": [
-    "for SOCI 250"
-   ],
-   "never": [
-    "cannot reach",
-    "could not reach"
-   ],
-   "steps": []
-  },
-  {
-   "name": "Mt. San Jacinto, ECON 201 with ECON C2002's outline",
-   "at": "#cpl-pathways/college/Mt. San Jacinto College/record/39068/course/ECON%20201",
-   "must": [
-    "for ECON C2002"
-   ],
-   "never": [
-    "cannot reach",
-    "could not reach"
+    "could not reach",
+    "did not load",
+    "None read"
    ],
    "steps": []
   }
