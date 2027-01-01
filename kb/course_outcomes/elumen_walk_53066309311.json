@@ -1,0 +1,16 @@
+{
+ "run": "53066309311",
+ "at": "2027-01-01T01:13:41Z",
+ "tenants": [
+  {
+   "tenant": "cerrocoso",
+   "signed_in": true,
+   "departments": 15,
+   "listed": 403,
+   "deactivated": 0,
+   "read": 403,
+   "unread": 0,
+   "stopped": null
+  }
+ ]
+}
