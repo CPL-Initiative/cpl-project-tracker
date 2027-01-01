@@ -31,6 +31,7 @@ def _mod(name, rel):
 
 read = _mod("course_outcomes_read", "kb/_course_outcomes_read.py")
 load = _mod("course_outcomes_load", "kb/_course_outcomes_load.py")
+load._state_codes = lambda: {}  # the state's spreadsheet of renamed courses is opened in tests/renamed_outline_test.py
 PLAN = json.load(open(os.path.join(OUT, "objectives_reread_plan.json")))
 
 checks = []
