@@ -216,6 +216,7 @@ const PASS = { library_id: "r1", version_key: "page", url: "https://claude.ai/ar
 function loadLib(opts) {
   const dom = new JSDOM('<!doctype html><html><body><div id="library-root"></div></body></html>', { url: "https://example.org/#library/cards", runScripts: "dangerously" });
   const w = dom.window, calls = [];
+  w.CPL_API = require("../cpl_api.js");   // the page loads it first
   w.fetch = function (url, init) {
     calls.push({ url: String(url), init: init || {} });
     if (/cpl_library_checks/.test(String(url))) return opts.checks === 404 ? response(404, { code: "PGRST205" }) : response(200, opts.checks || [PASS]);

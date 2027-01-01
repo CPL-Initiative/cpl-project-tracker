@@ -70,6 +70,11 @@ check("team-phrase session still carries the public key on apikey", hTeam.apikey
 // at all — an empty "Bearer " 401s at PostgREST's auth layer before
 // team_pass_ok() ever runs.
 check("team-phrase session sends no Bearer (an empty one is refused)", !("Authorization" in hTeam));
+// A page whose shared file did not arrive sends the phrase with no key, and the call is refused; nothing throws.
+const bareWin = new JSDOM("", { runScripts: "outside-only", url: "https://cpl-initiative.github.io/cpl-project-tracker/" }).window;
+bareWin.fetch = w.fetch; bareWin.eval(SRC);
+const hBare = bareWin.CPL_RACI_TAB._headersFor({ teamPass: "secret-phrase" });
+check("without the shared file there is no key to send, and no second one", !("apikey" in hBare) && hBare["x-team-pass"] === "secret-phrase");
 
 // a real magic-link session sends its Bearer token and NO x-team-pass (no regression).
 const hSess = API._headersFor({ access_token: "jwt.aa.bb" });

@@ -108,6 +108,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms || 30));
 function page(html, files, s, setup) {
   const dom = new JSDOM("<!doctype html><html><head></head><body>" + html + "</body></html>", { runScripts: "outside-only", url: URL_ });
   const w = dom.window;
+  w.CPL_API = require("../cpl_api.js");   // the page loads it first
   w.fetch = s.fetch;
   w.CPL_DATA = { last_updated: "July 6, 2026", kpis: {}, live_updates: {},
     activity_kpis: [{ activity_id: "Activity 1", activity_name: "Build the infrastructure", kpis: [{ id: "1.1", name: "MAP Platform Development" }] },

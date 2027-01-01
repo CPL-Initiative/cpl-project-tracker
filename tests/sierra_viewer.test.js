@@ -90,7 +90,10 @@ block("(1)", function () {
   const c = M.viewerCredentials;
   check("(1) ⭐ the anon key as bearer is NOT a user credential",
     c(H({ Authorization: "Bearer " + ANON }), ANON).jwt === null,
-    "every public page sends it; treating it as a JWT would spend an RPC per turn and prove nothing");
+    "an outside page may still send it; treating it as a JWT would spend an RPC per turn and prove nothing");
+  check("(1) ⭐ the key on apikey and no Authorization, as every page sends it, is a public caller, and the phrase still counts",
+    c(H({ apikey: require("../cpl_api.js").key }), ANON).jwt === null && c(H({ apikey: require("../cpl_api.js").key }), ANON).teamPass === null &&
+    c(H({ apikey: require("../cpl_api.js").key, "x-team-pass": "open sesame" }), ANON).teamPass === "open sesame");
   check("(1) a user JWT as bearer is the credential",
     c(H({ Authorization: "Bearer " + JWT }), ANON).jwt === JWT);
   check("(1) the scheme is case-insensitive, as HTTP says",
@@ -302,6 +305,7 @@ function loadDom(frames) {
     requests.push({ url: String(url), init: init });
     return Promise.resolve(streamResp(frames || []));
   };
+  w.CPL_API = require("../cpl_api.js");   // the page loads it first
   w.eval(CHAT);
   w.document.dispatchEvent(new w.Event("DOMContentLoaded", { bubbles: false }));
   w.CPL_CHAT.open();
@@ -321,31 +325,30 @@ async function widget() {
     check("(6) the recognition line exists and starts hidden and empty",
       !!line && line.hidden === true && line.textContent === "");
 
-    // Headers: nothing held → the anon key, and no phrase header.
+    // Headers: nothing held → the public key, no bearer and no phrase header.
     let h = API.credentialHeaders();
-    check("(6) ⭐ with nothing held, the bearer is the anon key and no phrase rides",
-      /^Bearer /.test(h.Authorization) && h.Authorization !== "Bearer " + JWT && !("x-team-pass" in h) && !!h.apikey);
-    const anonBearer = h.Authorization;
+    const visitor = (x) => x.apikey === w.CPL_API.key && !("Authorization" in x);
+    check("(6) ⭐ with nothing held, the public key goes on apikey, and no bearer and no phrase ride", visitor(h) && !("x-team-pass" in h));
 
     // A magic-link session → its JWT is the bearer; apikey unchanged.
     w.CPL_SESSION = { get: () => ({ access_token: JWT, email: "someone@rccd.edu" }) };
     h = API.credentialHeaders();
     check("(6) ⭐ a held magic-link session makes its JWT the bearer, apikey unchanged",
-      h.Authorization === "Bearer " + JWT && h.apikey && h.apikey !== JWT);
+      h.Authorization === "Bearer " + JWT && h.apikey === w.CPL_API.key);
     // A malformed token is not sent as a bearer.
     w.CPL_SESSION = { get: () => ({ access_token: SHORT }) };
-    check("(6) a malformed token is not sent — the anon bearer stands",
-      API.credentialHeaders().Authorization === anonBearer);
+    check("(6) a malformed token is not sent — the call goes as a visitor's",
+      visitor(API.credentialHeaders()));
     // The session holder throwing must not break the ask.
     w.CPL_SESSION = { get: () => { throw new Error("storage unavailable"); } };
-    check("(6) a throwing session holder falls back to the anon bearer, no throw",
-      API.credentialHeaders().Authorization === anonBearer);
+    check("(6) a throwing session holder reads as a visitor, no throw",
+      visitor(API.credentialHeaders()));
     // The team phrase rides through decorateHeaders().
     w.CPL_SESSION = null;
     w.CPL_TEAM_PHRASE = { decorateHeaders: (hh, sess) => { hh["x-team-pass"] = "the-phrase"; return hh; } };
     h = API.credentialHeaders();
-    check("(6) ⭐ a held team phrase rides in x-team-pass beside the anon bearer",
-      h["x-team-pass"] === "the-phrase" && h.Authorization === anonBearer);
+    check("(6) ⭐ a held team phrase rides in x-team-pass, with no bearer",
+      h["x-team-pass"] === "the-phrase" && visitor(h));
 
     // Direct rendering contract.
     API.noteViewer({ surface: "cobi-assistant", viewer: "reviewer" });
@@ -386,8 +389,8 @@ async function widget() {
 
 // ── (7) The public surfaces are untouched ────────────────────────────────────
 block("(7)", function () {
-  check("(7) ⭐ the public Sierra page still sends the anon key and holds no credential",
-    /'Authorization': 'Bearer ' \+ SUPABASE_ANON/.test(SIERRA) && !/CPL_SESSION|credentialHeaders|x-team-pass/.test(SIERRA));
+  check("(7) ⭐ the public Sierra page sends the public key alone and holds no credential",
+    (SIERRA.match(/apiHeaders\(null, \{ 'Content-Type': 'application\/json' \}\)/g) || []).length === 2 && !/Authorization|CPL_SESSION|credentialHeaders|x-team-pass/.test(SIERRA));
   check("(7) ⭐ the Fact Sheet and the funding page ask through her (the side bar), with no chat call or credential of their own",
     FACTSHEET_PAGES.every((h) => /<script src="\.\.\/sierra\/sidebar\.js" defer><\/script>/.test(h) &&
       !/functions\/v1\/cpl-chat|CPL_SESSION|credentialHeaders|x-team-pass/.test(h)));
