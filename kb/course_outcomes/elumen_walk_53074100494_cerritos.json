@@ -1,0 +1,20 @@
+{
+ "run": "53074100494",
+ "at": "2027-01-01T02:19:04Z",
+ "tenants": [
+  {
+   "tenant": "cerritos",
+   "signed_in": true,
+   "departments": 128,
+   "listed": 2520,
+   "deactivated": 0,
+   "read": 66,
+   "unread": 1,
+   "stopped": null,
+   "skipped": {
+    "a complete filed guest read holds SLOs for it": 1334,
+    "neither the loaded program records nor its Active programs name it": 1119
+   }
+  }
+ ]
+}
