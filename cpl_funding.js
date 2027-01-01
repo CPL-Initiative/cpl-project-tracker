@@ -53,9 +53,10 @@
 (function () {
   "use strict";
 
-  // ── Supabase (public anon constants — the same ones committed app-wide) ──
+  // ── Supabase ──
   var SUPABASE_URL = "https://hvuwhnbuahrtptokpqfh.supabase.co";
-  var SUPABASE_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh2dXdobmJ1YWhydHB0b2twcWZoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU1NzI0ODEsImV4cCI6MjA5MTE0ODQ4MX0.p0q-93iTM0GkF2z8_q7Vvl1tsX9SFGMM-W7Wdx7WfmM";
+  // The public key comes from cpl_api.js, which the page loads first. Without that file a call carries no key and is refused.
+  function apiHeaders(token, extra) { var A = window.CPL_API; return A ? A.headers(token, extra) : (extra || {}); }
   var CONFIG_URL = SUPABASE_URL + "/rest/v1/cpl_funding_config";
   var PART_URL = SUPABASE_URL + "/rest/v1/cpl_funding_participation";
   var COORD_RPC_URL = SUPABASE_URL + "/rest/v1/rpc/map_coordinator_summary";
@@ -1811,7 +1812,7 @@
     if (!e || !remoteEnabled() || LIST.asking === e) return;
     LIST.asking = e;
     fetch(SUPABASE_URL + "/rest/v1/rpc/is_allowed_reviewer", { method: "POST", body: "{}",
-      headers: applyWriteAuth({ apikey: SUPABASE_ANON, Authorization: "Bearer " + SUPABASE_ANON, "Content-Type": "application/json" }) })
+      headers: applyWriteAuth(apiHeaders(null, { "Content-Type": "application/json" })) })
       .then(function (r) { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
       .then(function (v) { if ((v === true || v === false) && sessionEmail() === e) listAnswer(e, v); else LIST.asking = ""; })
       .catch(function () { LIST.asking = ""; });   // no answer: the model stays as it was, and the next change asks again
@@ -1852,7 +1853,7 @@
       scheduleAccessCheck();
     };
     fetch(SUPABASE_URL + "/rest/v1/rpc/is_funding_reviewer", { method: "POST", body: "{}",
-      headers: applyWriteAuth({ apikey: SUPABASE_ANON, Authorization: "Bearer " + SUPABASE_ANON, "Content-Type": "application/json" }) })
+      headers: applyWriteAuth(apiHeaders(null, { "Content-Type": "application/json" })) })
       .then(function (r) { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
       .then(function (v) { if ((v === true || v === false) && sessionEmail() === e) accessAnswer(e, v); done(); })
       .catch(function () { done(); });   // no answer: the review stays as it was, and the next check still comes
@@ -5992,7 +5993,7 @@
   }
   function fetchConfigRow() {
     return fetch(CONFIG_URL + "?id=eq.default&select=config,updated_at", {
-      headers: { apikey: SUPABASE_ANON, Authorization: "Bearer " + SUPABASE_ANON }
+      headers: apiHeaders()
     }).then(function (r) { return r.ok ? r.json() : []; })
       .then(function (rows) { return (rows && rows[0]) || null; });
   }
@@ -6164,10 +6165,7 @@
     if (saveBusy) { saveAgain = true; render(); return; }
     saveBusy = true;
     render();
-    var headers = {
-      apikey: SUPABASE_ANON, Authorization: "Bearer " + SUPABASE_ANON,
-      "Content-Type": "application/json", Prefer: "return=representation"
-    };
+    var headers = apiHeaders(null, { "Content-Type": "application/json", Prefer: "return=representation" });
     applyWriteAuth(headers);
     var readAt = CONFIG_AT;
     fetch(CONFIG_URL + "?id=eq.default" + (readAt ? "&updated_at=eq." + encodeURIComponent(readAt) : ""), {
@@ -6307,7 +6305,7 @@
     return fetch(SUPABASE_URL + "/rest/v1/budget_funding" +
           "?select=id,name,model_field,total,parent_id,section,sort_order,archived" +
           "&or=(model_field.not.is.null,section.eq.pool)&archived=is.false",
-          { headers: { apikey: SUPABASE_ANON, Authorization: "Bearer " + SUPABASE_ANON } })
+          { headers: apiHeaders() })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (rows) {
         if (!rows || !rows.length) return;
@@ -6378,17 +6376,17 @@
   }
   function loadEligibility() {
     if (!remoteEnabled()) return;
-    var h = { apikey: SUPABASE_ANON, Authorization: "Bearer " + SUPABASE_ANON };
+    var h = apiHeaders();
     var roster = rosterByShortName();
     // The confirm lane needs the reviewer headers to get PII back; a public /
     // anon caller sends none and the RPC returns []. Fetched for everyone (cheap,
     // fail-soft) — it self-populates the moment a reviewer unlocks and reloads.
-    var rh = { apikey: SUPABASE_ANON, Authorization: "Bearer " + SUPABASE_ANON, "Content-Type": "application/json" };
+    var rh = apiHeaders(null, { "Content-Type": "application/json" });
     applyWriteAuth(rh);
     return Promise.all([
       fetch(COORD_RPC_URL, {
         method: "POST", body: "{}",
-        headers: { apikey: SUPABASE_ANON, Authorization: "Bearer " + SUPABASE_ANON, "Content-Type": "application/json" }
+        headers: apiHeaders(null, { "Content-Type": "application/json" })
       }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
       fetch(PART_URL + "?select=college,status,source,requested_at,noted_by,confirmed_at,revoked_at", { headers: h })
         .then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
@@ -6848,7 +6846,7 @@
     if (!remoteEnabled()) { judge(window.CPL_FUNDING_TEST_DOMAINS ? window.CPL_FUNDING_TEST_DOMAINS[college] : []); return; }
     if (DOMAIN_CACHE[college]) { judge(DOMAIN_CACHE[college]); return; }
     fetch(DOMAINS_RPC, { method: "POST",
-      headers: { apikey: SUPABASE_ANON, Authorization: "Bearer " + SUPABASE_ANON, "Content-Type": "application/json" },
+      headers: apiHeaders(null, { "Content-Type": "application/json" }),
       body: JSON.stringify({ p_key: college }) })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (list) { if (Array.isArray(list)) DOMAIN_CACHE[college] = list; judge(list); })
@@ -6906,8 +6904,7 @@
   /* send(body) is the caller's own fetch, so each table's write stays at its call site with its URL beside it (the
      dependency map reads the write from there; COBIx on PR 3015). The row is sent again without the field only when
      PostgREST says the column is unknown (400, code PGRST204); any other refusal reports as it always did. */
-  var SELF_HEADERS = { apikey: SUPABASE_ANON, Authorization: "Bearer " + SUPABASE_ANON,
-    "Content-Type": "application/json", Prefer: "return=minimal" };
+  var SELF_HEADERS = apiHeaders(null, { "Content-Type": "application/json", Prefer: "return=minimal" });
   function selfPost(send, rec) {
     return send(rec).then(function (r) {
       if (r.ok || r.status !== 400 || rec.attestor_title_text == null) return r;
@@ -6950,8 +6947,7 @@
     if (!remoteEnabled()) return;
     // return=minimal — this role cannot SELECT the PII columns, so a returned
     // representation would 403 the successful update.
-    var headers = { apikey: SUPABASE_ANON, Authorization: "Bearer " + SUPABASE_ANON,
-      "Content-Type": "application/json", Prefer: "return=minimal" };
+    var headers = apiHeaders(null, { "Content-Type": "application/json", Prefer: "return=minimal" });
     applyWriteAuth(headers);
     return fetch(PART_URL + "?college=eq." + encodeURIComponent(college), { method: "PATCH", headers: headers, body: JSON.stringify(body) })
       .then(writeResult)
@@ -6987,7 +6983,7 @@
       ELIG.optinReview = (ELIG.optinReview || []).filter(function (r) { return r.college !== college; });
       render(); return null;
     }
-    var headers = { apikey: SUPABASE_ANON, Authorization: "Bearer " + SUPABASE_ANON, Prefer: "return=minimal" };
+    var headers = apiHeaders(null, { Prefer: "return=minimal" });
     applyWriteAuth(headers);
     return fetch(PART_URL + "?college=eq." + encodeURIComponent(college), { method: "DELETE", headers: headers })
       .then(writeResult)
@@ -7125,7 +7121,7 @@
       else Object.keys(body).forEach(function (k) { att[k] = body[k]; });
       render(); return;
     }
-    var headers = { apikey: SUPABASE_ANON, Authorization: "Bearer " + SUPABASE_ANON, Prefer: "return=minimal" };
+    var headers = apiHeaders(null, { Prefer: "return=minimal" });
     if (body) headers["Content-Type"] = "application/json";
     applyWriteAuth(headers);
     var opts = { method: method, headers: headers };
@@ -7246,7 +7242,7 @@
   function csmTplText(row) { return row && !row.reset && row.subject && row.body ? "Subject: " + row.subject + "\n\n" + row.body : null; }
   function csmTplLoad() {
     if (!remoteEnabled() || !reviewing() || typeof fetch !== "function") return;
-    var h = applyWriteAuth({ apikey: SUPABASE_ANON, Authorization: "Bearer " + SUPABASE_ANON });
+    var h = applyWriteAuth(apiHeaders());
     fetch(SUPABASE_URL + "/rest/v1/csm_templates?select=template_id,subject,body,reset,created_at,id&activity=eq.funding" +
       "&template_id=in.(accept,request_follow)&order=created_at.desc,id.desc&limit=100", { headers: h })
       .then(function (r) { return r.ok ? r.json() : null; })
@@ -7574,8 +7570,7 @@
     var told = function () { try { window.dispatchEvent(new CustomEvent("cpl-csm-log-changed")); } catch (e) {} };
     if (!remoteEnabled()) { NUDGE_LOGGED = NUDGE_LOGGED.concat(rows); told(); return Promise.resolve(true); }
     return fetch(SUPABASE_URL + "/rest/v1/csm_log", { method: "POST",
-      headers: applyWriteAuth({ apikey: SUPABASE_ANON, Authorization: "Bearer " + SUPABASE_ANON,
-        "Content-Type": "application/json", Prefer: "return=representation" }),
+      headers: applyWriteAuth(apiHeaders(null, { "Content-Type": "application/json", Prefer: "return=representation" })),
       body: JSON.stringify(rows) })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (back) { var ok = Array.isArray(back) && back.length === rows.length; if (ok) told(); return ok; })
@@ -7583,7 +7578,7 @@
   }
   function openNudge() {
     if (!nudgeShown()) return;
-    var rh = applyWriteAuth({ apikey: SUPABASE_ANON, Authorization: "Bearer " + SUPABASE_ANON });
+    var rh = applyWriteAuth(apiHeaders());
     var ctx = { institutions: nudgeInstitutions(), deadline: participationDeadline(), headers: rh, log: nudgeLog };
     loadScriptCompat("cpl_funding_nudge.js", "CPL_FUNDING_NUDGE", function () {
       if (window.CPL_FUNDING_NUDGE) window.CPL_FUNDING_NUDGE.open(ctx);
@@ -7687,7 +7682,7 @@
     if (!e || !remoteEnabled() || TITLES.asked === e) return;
     TITLES.asked = e;
     fetch(SENDER_TITLES_RPC, { method: "POST", body: "{}",
-      headers: applyWriteAuth({ apikey: SUPABASE_ANON, Authorization: "Bearer " + SUPABASE_ANON, "Content-Type": "application/json" }) })
+      headers: applyWriteAuth(apiHeaders(null, { "Content-Type": "application/json" })) })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (rows) {
         if (!Array.isArray(rows)) return;   // refused or absent: not asked again for this sign-in on this page
@@ -8162,8 +8157,7 @@
       (ELIG.ncTransReview || []).forEach(function (r) { if (r.id === id) r.status = status; });
       render(); return null;
     }
-    var headers = { apikey: SUPABASE_ANON, Authorization: "Bearer " + SUPABASE_ANON, Prefer: "return=minimal",
-      "Content-Type": "application/json" };
+    var headers = apiHeaders(null, { Prefer: "return=minimal", "Content-Type": "application/json" });
     applyWriteAuth(headers);
     return fetch(NC_TRANS_TABLE_URL + "?id=eq." + encodeURIComponent(id),
       { method: "PATCH", headers: headers, body: JSON.stringify({ status: status }) })
@@ -8491,7 +8485,7 @@
   var NOTES_URL = SUPABASE_URL + "/rest/v1/cpl_funding_notes";
   function loadNotes() {
     if (!remoteEnabled() || publicMode()) return;   // reviewer-gated server-side; don't ask
-    var headers = { apikey: SUPABASE_ANON, Authorization: "Bearer " + SUPABASE_ANON };
+    var headers = apiHeaders();
     applyWriteAuth(headers);
     return fetch(NOTES_URL + "?select=college,note,updated_by,updated_at", { headers: headers })
       .then(function (r) { return r.ok ? r.json() : null; })
@@ -8510,7 +8504,7 @@
       render();
       return;
     }
-    var headers = { apikey: SUPABASE_ANON, Authorization: "Bearer " + SUPABASE_ANON, "Content-Type": "application/json" };
+    var headers = apiHeaders(null, { "Content-Type": "application/json" });
     applyWriteAuth(headers);
     var req = note
       ? fetch(NOTES_URL + "?on_conflict=college", {
@@ -8556,7 +8550,7 @@
   var REPORTS_URL = SUPABASE_URL + "/rest/v1/cpl_funding_reports";
   function loadReports() {
     if (!remoteEnabled() || publicMode()) return;   // reviewer-gated server-side; don't ask
-    var headers = { apikey: SUPABASE_ANON, Authorization: "Bearer " + SUPABASE_ANON };
+    var headers = apiHeaders();
     applyWriteAuth(headers);
     return fetch(REPORTS_URL + "?select=*&order=recorded_at.asc", { headers: headers })
       .then(function (r) { return r.ok ? r.json() : null; })
@@ -8670,8 +8664,7 @@
       done(rec.withdrawn ? "Withdrawn on this page." : "Saved on this page.");
       return Promise.resolve();
     }
-    var headers = { apikey: SUPABASE_ANON, Authorization: "Bearer " + SUPABASE_ANON, "Content-Type": "application/json",
-      Prefer: "return=minimal" };
+    var headers = apiHeaders(null, { "Content-Type": "application/json", Prefer: "return=minimal" });
     applyWriteAuth(headers);
     REPORT_MSG[college] = "Saving…";
     return fetch(REPORTS_URL, { method: "POST", headers: headers, body: JSON.stringify(rec) })
@@ -15106,7 +15099,7 @@
     return out;
   }
   function srcHeaders() {
-    var h = { apikey: SUPABASE_ANON, Authorization: "Bearer " + SUPABASE_ANON };
+    var h = apiHeaders();
     applyWriteAuth(h);
     return h;
   }
@@ -15116,7 +15109,7 @@
     if (SRC.ids) return Promise.resolve(SRC.ids);
     if (SRC.idsP) return SRC.idsP;
     SRC.idsP = fetch(SUPABASE_URL + "/rest/v1/map_colleges?select=college_id,college_name,is_test,entity_kind",
-      { headers: { apikey: SUPABASE_ANON, Authorization: "Bearer " + SUPABASE_ANON } })
+      { headers: apiHeaders() })
       .then(function (r) { return r.ok ? r.json() : []; })
       .then(function (rows) {
         var roster = rosterByShortName(), ids = {};
@@ -15164,7 +15157,7 @@
       return Promise.all(chunks.map(function (ch) {
         var list = ch.map(function (k) { return '"' + k.replace(/"/g, "") + '"'; }).join(",");
         return fetch(SUPABASE_URL + "/rest/v1/map_ace_exhibit_titles?select=exhibit_id,title&exhibit_id=in.(" + encodeURIComponent(list) + ")",
-          { headers: { apikey: SUPABASE_ANON, Authorization: "Bearer " + SUPABASE_ANON } })
+          { headers: apiHeaders() })
           .then(function (r) { return r.ok ? r.json() : []; })
           .then(function (t) { (t || []).forEach(function (x) { SRC.titles[x.exhibit_id] = x.title || ""; }); })
           .catch(function () {});
@@ -20832,7 +20825,7 @@
       // The workspace's log (csm_log) reads and writes with the reviewer's own credential, as the notes do.
       rest: function () {
         return { remote: remoteEnabled(), url: SUPABASE_URL + "/rest/v1/", who: curatorEmail() || "",
-          headers: applyWriteAuth({ apikey: SUPABASE_ANON, Authorization: "Bearer " + SUPABASE_ANON }) };
+          headers: applyWriteAuth(apiHeaders()) };
       } },
     onModelChange: function (fn, describe) {
       if (typeof fn !== "function") return function () {};
