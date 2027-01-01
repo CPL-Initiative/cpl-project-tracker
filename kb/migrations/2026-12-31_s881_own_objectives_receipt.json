@@ -42,7 +42,11 @@
  ],
  "undo": "file=kb/migrations/2026-12-31_s881_own_objectives_rollback.sql in kb/migrations/.apply restores every before-value below; the runner's backup table holds the same rows",
  "why": "the outline prints a topic of its content under a heading like the objectives' own, and the older read took the lines after it",
- "applied": null,
+ "applied": {
+  "run": 53057821016,
+  "at": "2026-12-31T23:49Z",
+  "receipt": "kb/receipts/migration_s881_own_objectives_53057821016.json"
+ },
  "updated": [
   {
    "id": 17678,
@@ -2670,5 +2674,19 @@
    }
   }
  ],
- "deleted": []
+ "deleted": [],
+ "status": "applied",
+ "live_check": {
+  "at": "2026-12-31T23:52:07Z",
+  "by": "Sky 881, one SELECT after the apply",
+  "sql": "select jsonb_build_object( 'read_at', now(), 'rows', count(*), 'md5', md5(string_agg(id||':'||fingerprint||':'||read_run||':'||confidence||':'||array_to_string(flags,','), '|' order by id)), 'md5_differs', count(*) filter (where md5(outcomes::text) <> fingerprint), 'lines', sum(jsonb_array_length(outcomes)), 'other_objective_rows', (select count(*) from public.course_outcomes o join public.course_outcomes t on t.college = o.college and t.course_code = o.course_code where t.id in (17678,17728,18118,18128,28848,29301,29373,30124,30314,43845,43905,44005,44468,44644,44925,45103,45358,45597,45684,45738,47618,147790,147994,149048,149456,149458,149460,150261) and o.kind = 'objective' and o.id <> t.id), 'table_rows', (select count(*) from public.course_outcomes)) as result from public.course_outcomes where id in (17678,17728,18118,18128,28848,29301,29373,30124,30314,43845,43905,44005,44468,44644,44925,45103,45358,45597,45684,45738,47618,147790,147994,149048,149456,149458,149460,150261);",
+  "result": {
+   "rows": 28,
+   "md5": "1be6e6e1177eda59825dae7acaffcfad",
+   "md5_differs": 0,
+   "lines": 263,
+   "other_objective_rows": 0
+  },
+  "table_rows": 175898
+ }
 }
