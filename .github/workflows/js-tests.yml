@@ -408,6 +408,11 @@ jobs:
       - name: Two-course card moves (what never moves, and one plan in every file)
         if: matrix.shard == 3
         run: python3 tests/two_course_moves_test.py
+      # The 551 courses that move at the next renumbering (S881; kb/_course_subject_moves.py): the ruled list cannot lose or gain a
+      # line, the 187 kept apart never join it, and a course with a C-ID stays.
+      - name: Course subject moves (the ruled list and its plan)
+        if: matrix.shard == 3
+        run: python3 tests/course_subject_moves_test.py
       # The same SQL in a throwaway Postgres, inside the runner's nets: each guard refuses its own case, and the undo restores.
       - name: Two-course card moves, against Postgres
         if: matrix.shard == 3
