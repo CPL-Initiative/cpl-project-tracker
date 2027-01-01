@@ -28,6 +28,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 COPY, SHOWN = "https://web.archive.org/web/%sid_/%s", "https://web.archive.org/web/%s/%s"      # the bytes; the page a person opens
 CAPTURED = re.compile(r"^https?://web\.archive\.org/web/(\d{14})(?:id_)?/(https?://.+)$")
 GONE = (404, 410)
+REFUSED = re.compile(r"ECONNREFUSED|ECONNRESET|connection (?:was )?(?:refused|reset)", re.I)
 CEILING, BELOW = 65, 5
 FLAG, DATED = "archived_copy", "copy_dated_%s_%s_%s"
 # Hosts no copy is read of, with every host under them: each has said no to automated reads, or its owner's word is awaited.
@@ -127,13 +128,12 @@ def marks(row: dict, copy: str, gone_status: int, gone_on: str) -> dict:
             "confidence": min(own - BELOW, CEILING), "flags": [FLAG, DATED % (day[:4], day[4:6], day[6:8])] + list(row.get("flags") or [])}
 
 
-def fetch(reader, target: dict) -> dict:
-    """{"access", "data", "copy", "gone_status", "error"}: the college's own file where its address still opens, else the
-    archive's copy of it, else why neither was read."""
+def ask_college(reader, target: dict) -> dict:
+    """What the college's own addresses answer today: {"gone": 404 or 410, "said": [...]} where every one is gone, or the
+    answer that ends it (the file itself, a rule, a refusal)."""
     from _program_source_census import challenge_header, robots_allows
-    from college_files import fetch as plain
     addresses = [*(target.get("listed") or []), target["original"]]      # the college's link of today first, then the address the copy has
-    gone = None
+    gone, said = None, []
     for address in addresses:
         why = never_copied(address, target.get("college"))
         if why:
@@ -155,11 +155,41 @@ def fetch(reader, target: dict) -> dict:
             return {"access": "blocked" if r.status in (401, 403, 429) else "unreachable", "status": r.status,
                     "error": "the college's address answers %d, which does not say the page is gone, so no copy of it is read" % r.status, "data": None}
         gone = r.status
+        said.append("%s answers %d" % (address, r.status))
+    return {"gone": gone, "said": said}
+
+
+def fetch(reader, target: dict) -> dict:
+    """{"access", "data", "copy", "gone_status", "error"}: the college's own file where its address still opens, else the
+    archive's copy of it, else why neither was read."""
+    from college_files import fetch as plain
+    asked = ask_college(reader, target)
+    if "gone" not in asked:
+        return asked
+    gone = asked["gone"]
     got = plain(reader, copy_address(target))
+    if REFUSED.search(got.get("error") or ""):      # the archive's way to say that it is asked too often: no second try
+        return {**got, "access": "blocked", "error": "the archive refused the connection", "data": None, "gone_status": gone}
     copy = got.get("final_url") or ""
     if got.get("data") is not None and not CAPTURED.match(copy):
         return {**got, "access": "unreachable", "error": "the archive answered from an address that is no capture", "data": None, "gone_status": gone}
     return {**got, "copy": copy, "gone_status": gone}
+
+
+PIECE = 3600      # the page reader prints 4,000 characters of a line
+
+
+def in_pieces(row: dict) -> list[str]:
+    """The row as one JSON line, or as "row 1/3: ..." lines where it is longer than the log prints. No piece ends at a space."""
+    said, out = json.dumps(row, ensure_ascii=False), []
+    while len(said) > PIECE:
+        cut = PIECE
+        while said[cut - 1].isspace() or said[cut].isspace():
+            cut -= 1
+        out.append(said[:cut])
+        said = said[cut:]
+    out.append(said)
+    return out if len(out) == 1 else ["row %d/%d: %s" % (i, len(out), x) for i, x in enumerate(out, 1)]
 
 
 def read(reader, target: dict) -> tuple[dict, dict | None]:

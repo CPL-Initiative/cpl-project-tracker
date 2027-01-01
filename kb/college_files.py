@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import html.parser
 import io
+import json
 import re
 import shutil
 import subprocess
@@ -271,3 +272,51 @@ def slo_reports(text: str) -> tuple[list[dict], int]:
                 out.append(row)
         none += not got
     return out, none
+
+
+# El Camino's "COURSE SLO STATEMENTS REPORT" (one a department, printed October 28, 2019) is a table of six columns:
+# Course ID, Course Name, Course SLO Title, Course SLO Statement, Course SLO Status and Input Date. No column names staff.
+# A row that a page's end cuts is printed again on the next page, with the course's code and the rest of each cell.
+STATEMENT_HEAD = ("Course ID", "Course Name", "Course SLO Title", "Course SLO Statement", "Course SLO Status", "Input Date")
+
+
+def _statement_edges(rows: list[list[dict]]) -> tuple[int, list[float]] | None:
+    """(the header row's place among the page's rows, the left edge of each of its six columns), or None."""
+    for at, row in enumerate(rows):
+        if " ".join(w["text"] for w in row) != " ".join(STATEMENT_HEAD):
+            continue
+        edges, left = [], list(row)
+        for name in STATEMENT_HEAD:
+            edges.append(left[0]["x0"])
+            left = left[len(name.split()):]
+        return at, edges
+    return None
+
+
+def statement_rows(data: bytes) -> list[dict]:
+    """The report's rows as printed, one a course and SLO and page: {"page", "code", "name", "slo", "say", "status", "date"}."""
+    import pdfplumber
+    out = []
+    with pdfplumber.open(io.BytesIO(data)) as pdf:
+        for number, page in enumerate(pdf.pages, 1):
+            rows = _in_rows(page.extract_words(x_tolerance=1.5, y_tolerance=2))
+            head = _statement_edges(rows)
+            if head is None:
+                continue
+            at, edges = head
+            for row in rows[at + 1:]:
+                if re.match(r"\d{2}/\d{2}/\d{4} .*Page \d*", " ".join(w["text"] for w in row)):
+                    continue
+                cells = [[] for _ in edges]
+                for w in row:
+                    cells[max(i for i, e in enumerate(edges) if i == 0 or w["x0"] >= e - 3)].append(w["text"])
+                said = [" ".join(c) for c in cells]
+                if said[0].startswith("ECC:"):
+                    out.append({"page": number, "cells": said, "y": row[0]["top"]})
+                elif out and out[-1]["page"] == number:
+                    out[-1]["cells"] = [(a + " " + b).strip() for a, b in zip(out[-1]["cells"], said)]
+    return [{"page": r["page"], **dict(zip(("code", "name", "slo", "say", "status", "date"), r["cells"]))} for r in out]
+
+
+def statement_lines(data: bytes) -> list[str]:
+    return [json.dumps(r, ensure_ascii=False) for r in statement_rows(data)]

@@ -1,0 +1,57 @@
+{
+ "_readme": "S881, 2027-01-01. Are these addresses at El Camino College gone today? Their archived copies were read at 14:27 UTC, before the archive refused a later read, and a copy stands in only for an address that answers 404 or 410 today. No page is read and no copy is asked for: the college's robots.txt is read, then each address is asked once, and only what it answers is printed (kb/_archived_outlines.py, ask_college). No model call, nothing written.",
+ "college": "El Camino College",
+ "questions": {
+  "gone": "What each address answers today."
+ },
+ "keywords": [
+  "outcome"
+ ],
+ "stop_on_refusal": true,
+ "pages": [
+  {
+   "url": "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/huma/docs/NESL%2052A.pdf",
+   "answers": [
+    "gone"
+   ],
+   "file": "gone_check",
+   "original": "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/huma/docs/NESL%2052A.pdf",
+   "listed": [],
+   "college": "El Camino College",
+   "why": "NESL 52A"
+  },
+  {
+   "url": "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/fine/docs/MUSI%20183_COR_FALL%202023.pdf",
+   "answers": [
+    "gone"
+   ],
+   "file": "gone_check",
+   "original": "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/fine/docs/MUSI%20183_COR_FALL%202023.pdf",
+   "listed": [],
+   "college": "El Camino College",
+   "why": "MUSI 183"
+  },
+  {
+   "url": "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/heal/docs/RECR%20207.pdf",
+   "answers": [
+    "gone"
+   ],
+   "file": "gone_check",
+   "original": "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/heal/docs/RECR%20207.pdf",
+   "listed": [],
+   "college": "El Camino College",
+   "why": "RECR 207"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/SLO_Statements_Alignment_Timelines/HIST_COURSE%20SLO%20STATEMENTS%20REPORT_.pdf",
+   "answers": [
+    "gone"
+   ],
+   "file": "gone_check",
+   "original": "https://www.elcamino.edu/academics/slo/SLO_Statements_Alignment_Timelines/HIST_COURSE%20SLO%20STATEMENTS%20REPORT_.pdf",
+   "listed": [],
+   "college": "El Camino College",
+   "why": "the History SLO statements of October 2019"
+  }
+ ]
+}

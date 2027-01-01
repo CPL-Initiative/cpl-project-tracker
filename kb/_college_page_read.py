@@ -1042,9 +1042,14 @@ def read_gone(reader, url: str, target: dict) -> dict:
     import college_files as cf
     kind = target["file"]
     try:
+        if kind == "gone_check":      # the college alone is asked: is each address still gone today?
+            got = A.ask_college(reader, target)
+            got.pop("data", None)
+            head, access = got.pop("said", None), "ok" if "gone" in got else got.get("access")
+            return dict(got, url=url, kind=kind, access=access, excerpts=[], text="", file_lines=head or [got.get("error") or "it opens"], chars=0)
         if kind == "gone_outline":
             got, row = A.read(reader, target)
-            lines = [json.dumps(row, ensure_ascii=False)] if row else []
+            lines = A.in_pieces(row) if row else []
         else:
             got = A.fetch(reader, target)
             data = got.pop("data", None)

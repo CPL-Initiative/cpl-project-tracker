@@ -1,0 +1,37 @@
+{
+ "_readme": "S881, 2027-01-01. Are these addresses at Foothill College gone today? Their archived copies were read at 14:27 UTC, before the archive refused a later read, and a copy stands in only for an address that answers 404 or 410 today. No page is read and no copy is asked for: the college's robots.txt is read, then each address is asked once, and only what it answers is printed (kb/_archived_outlines.py, ask_college). No model call, nothing written.",
+ "college": "Foothill College",
+ "questions": {
+  "gone": "What each address answers today."
+ },
+ "keywords": [
+  "outcome"
+ ],
+ "stop_on_refusal": true,
+ "pages": [
+  {
+   "url": "https://catalog.foothill.edu/course-outlines/APPT-190/",
+   "answers": [
+    "gone"
+   ],
+   "file": "gone_check",
+   "original": "https://catalog.foothill.edu/course-outlines/APPT-190/",
+   "listed": [],
+   "college": "Foothill College",
+   "why": "APPT 190"
+  },
+  {
+   "url": "https://catalog.foothill.edu/course-outlines/DANC-2A/",
+   "answers": [
+    "gone"
+   ],
+   "file": "gone_check",
+   "original": "https://catalog.foothill.edu/course-outlines/DANC-2A/",
+   "listed": [
+    "https://catalog.foothill.edu/course-outlines/DANC-002A/"
+   ],
+   "college": "Foothill College",
+   "why": "DANC 2A"
+  }
+ ]
+}
