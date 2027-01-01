@@ -438,6 +438,7 @@ async function cplWindowChecks(page, back) {
 }
 
 async function seedFront(page, theme, panel, look) {
+  if (panel === "week") { await frontWeek(page); await page.reload({ waitUntil: "load" }); }   /* a quiet week has no word that opens it */
   await closeGreeting(page);
   await page.waitForSelector("html.cfr-ready .cfr-range svg path", { state: "attached", timeout: 15000 }).catch(() => {});
   await page.evaluate(([th, k]) => {
@@ -446,12 +447,17 @@ async function seedFront(page, theme, panel, look) {
     let word = k && seen(k);
     if (k && !word) { const views = seen("all"); if (views) { views.click(); word = seen(k); } }   /* on a phone the site stands first under Views */
     if (word) word.click();
+    /* this week's sentence stays while it is measured, as it does under a reader's pointer */
+    const week = document.querySelector(".cfr-week");
+    if (week) week.dispatchEvent(new Event("pointerenter"));
   }, [theme || "", panel || ""]);
   for (const k of look || []) await frontLook(page, k);
   await page.waitForTimeout(400);
   const stands = await page.evaluate(() => ({ front: document.documentElement.classList.contains("cfr-ready"), open: Array.from(document.querySelectorAll(".cfr-panel:not([hidden])")).map((n) => n.id).join() }));
   if (!stands.front || (panel && stands.open !== "cfr-panel-" + (panel === "all" ? "views" : panel))) throw new Error("the front is not standing as this target means it to: " + JSON.stringify(stands));
 }
+/* This week in the colleges with the longest sentences its file can hold: the file itself changes every day. */
+const frontWeek = (page) => { const { WEEK, FILE } = require("./tests/cobi_front_contrast.js"); return page.route(FILE, (r) => r.fulfill({ json: WEEK })); };
 /* One of the controls by the range, pressed unless it is already on, and the seven tenths of a second the range takes to turn. */
 async function frontLook(page, k) {
   const turned = await page.evaluate((q) => { const b = document.querySelector(`[data-cfr-how="${q}"]`), on = b.getAttribute("aria-pressed") === "true"; if (!on) b.click(); return !on; }, k);
@@ -469,11 +475,12 @@ async function seedOldFront(page) {
    the foot of this file; the cobi-front targets measure what stands in their place. */
 const FRONT_HIDES = ["script", "style", ".cobi-orgswitch", ".cfr-panel .cfr-site", ".cfr-dock", ".cfr-menu", ".cfr-menu *", ".cfr-bar > .cfr-w", ".cfr-shelf", ".cfr-shelf *", ".cfr-lg", ".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"];
 /* What the front must do for a keyboard, then the first moments of a visit (tests/cobi_front_still.js), then the words over
-   its sky (tests/cobi_front_contrast.js), which is why this target takes longer than most: twenty-four states, each opened and
+   its sky (tests/cobi_front_contrast.js), which is why this target takes longer than most: twenty-nine states, each opened and
    measured from its own pixels. */
 async function cobiFrontChecks(page) {
   const out = [], say = (name, ok, detail) => out.push({ name, ok, detail: JSON.stringify(detail) });
   /* opened again, with the day greeted: a greeting that has just been shut leaves the Tab key at the foot of the page */
+  await frontWeek(page);
   await page.reload({ waitUntil: "load" });
   await seedFront(page, "light");
   const at = (q) => page.evaluate((sel) => { const n = document.activeElement, r = n.getBoundingClientRect(); return { on: !!sel && n.matches(sel), is: (n.id ? "#" + n.id : n.className || n.tagName) + "", says: n.textContent.trim().slice(0, 40), seen: r.width > 1 && r.top >= 0 && r.bottom <= innerHeight && r.left >= 0 && r.right <= innerWidth }; }, q || "");
@@ -502,6 +509,15 @@ async function cobiFrontChecks(page) {
   say("the arrow keys walk the ridges, and the college's figures stand inside the window", s.now === "3" && s.up && s.fits && /Skyline of /.test(s.says), s);
 
   await page.focus(".cfr-yr .cfr-w");
+  const stops = await page.evaluate(() => Array.from(document.querySelectorAll(".cfr-week .cfr-now .cfr-w,.cfr-week .cfr-turns .cfr-w"), (n) => n.textContent)), met = [];
+  for (const says of stops) { await page.keyboard.press("Tab"); s = await at(".cfr-week .cfr-w"); met.push(s.on && s.seen && s.says === says); }
+  say("Tab goes on through this week in the colleges: the three its sentence names, Next, Pause and See all, and no other sentence's", stops.length === 6 && met.every(Boolean), { stops, met });
+  await page.keyboard.press("Enter");
+  s = Object.assign(await at("#cfr-panel-week h2"), await page.evaluate(() => { const p = document.querySelector("#cfr-panel-week"), r = p.getBoundingClientRect(); return { open: !p.hidden, lines: p.querySelectorAll("li").length, fits: r.left >= 0 && r.right <= innerWidth && r.bottom <= innerHeight + 1 }; }));
+  await page.keyboard.press("Escape");
+  s = Object.assign(s, { back: (await at('.cfr-turns [data-cfr-open="week"]')).on });
+  say("Enter on See all opens every line of the week inside the window, and Escape comes back to the word", s.on && s.open && s.fits && s.lines === 5 && s.back, s);
+
   const walked = [];
   for (const k of ["names", "mountains", "bars"]) { await page.keyboard.press("Tab"); s = await at(`[data-cfr-how="${k}"]`); walked.push(s.on && s.seen); }
   await page.keyboard.press("Enter");
@@ -527,7 +543,7 @@ async function cobiFrontChecks(page) {
   await page.keyboard.press("Escape");
   s = Object.assign(await at('.cfr-dock [data-cfr-open="all"]'), { fits: s.fits, sideways: s.sideways });
   say("on a phone the bar at the foot opens every view, and Escape comes back to it", s.on && s.fits && s.sideways <= 0, s);
-  return out.concat(await cobiFrontNames(page), await require("./tests/cobi_front_still.js")(page), await require("./tests/cobi_front_contrast.js")(page));
+  return out.concat(await cobiFrontNames(page), await cobiFrontWeek(page), await require("./tests/cobi_front_still.js")(page), await require("./tests/cobi_front_contrast.js")(page));
 }
 /* College Collections under COBI's one row, as a browser draws it, with counts as long as the cards are sized for. At three widths the
    rest of COBI's header is gone, the band runs from the top of the window with the row on it, and each card's count and title are one
@@ -632,6 +648,43 @@ async function cobiFrontNames(page) {
     });
     out.push({ name: `no mountain or its name stands on the words above it, at ${width} by ${height}, and both averages show`, ok: s.names > 0 && s.averages === 2 && !s.hit.length, detail: JSON.stringify(s) });
   }
+  return out;
+}
+/* This week in the colleges, beside the figures or under them, with its longest sentences. On each window, as every sentence comes:
+   its words stand clear of the figures, of the words by the range and of every name on it; each college it names is lit, and each
+   lit name hangs on its thread over its own mountain or bars; the first named always has its name; and nothing else on the page
+   moves. Its words are tall enough to press, and the page is never wider than the window. */
+async function cobiFrontWeek(page) {
+  const out = [];
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  for (const [width, height, look] of [[1920, 1080, "mountains"], [1440, 900, "mountains"], [1440, 900, "bars"], [1280, 600, "mountains"], [1100, 800, "mountains"], [901, 800, "mountains"], [900, 800, "mountains"], [600, 800, "mountains"], [390, 844, "mountains"], [390, 844, "bars"], [320, 700, "mountains"]]) {
+    await page.setViewportSize({ width, height });
+    await page.waitForTimeout(300);
+    await frontLook(page, look);
+    const s = await page.evaluate(() => {
+      const g = document.createRange(), $ = (q, n) => Array.from((n || document).querySelectorAll(q)), box = (n) => n.getBoundingClientRect(), ink = (n) => { g.selectNodeContents(n); return g.getBoundingClientRect(); };
+      const week = document.querySelector(".cfr-week"), next = week.querySelector('[data-cfr-turn="next"]'), svg = document.querySelector(".cfr-range svg"), bad = new Set(), lit = [], names = [];
+      const meet = (a, b) => a.left < b.right - 0.5 && b.left < a.right - 0.5 && a.top < b.bottom - 0.5 && b.top < a.bottom - 0.5, stays = (n) => !n.matches(".cfr-yields,.cfr-goes");
+      const places = () => $(".cfr-fig,.cfr-week h2,.cfr-turns .cfr-w,.cfr-how .cfr-w,.cfr-range,.header,.cfr-home").map((n) => { const r = box(n); return [r.left, r.top, r.width, r.height].join(); }).join(" "), first = places();
+      const count = $(".cfr-lines p").length;
+      for (let i = 0; i < count; i++) {
+        const now = week.querySelector(".cfr-now"), named = $("[data-cfr-college]", now), tags = $(".cfr-tags>.cfr-tag,.cfr-lights>.cfr-tag").filter(stays), glows = $(".cfr-lights>.cfr-glow").filter(stays).map((n) => parseFloat(n.style.left)), short = (n) => n.textContent.replace(/ (?:Community )?College$/, "").replace("Los Angeles", "LA");
+        const mine = [ink(week.querySelector("h2")), ink(now)].concat($(".cfr-turns .cfr-w", week).filter((n) => n.offsetParent).map(box)), figures = $(".cfr-fig").map(box), words = $(".cfr-per,.cfr-yr .cfr-w,.cfr-how .cfr-w").map(ink);
+        mine.forEach((r) => { if (r.left < 0 || r.right > innerWidth) bad.add(i + ": out of the window"); if (figures.concat(words).some((w) => meet(r, w))) bad.add(i + ": on the figures or the words by the range"); tags.forEach((t) => { if (meet(r, box(t))) bad.add(i + ": on the name " + t.textContent); }); });
+        tags.forEach((t, k) => { if (words.some((w) => meet(ink(t), w))) bad.add(i + ": " + t.textContent + " on the words above it"); if (tags.slice(k + 1).some((o) => meet(ink(t), ink(o)))) bad.add(i + ": " + t.textContent + " on another name"); });
+        $(".cfr-lights>.cfr-tag").filter(stays).forEach((t) => { const over = parseFloat(t.style.left) + parseFloat(t.style.getPropertyValue("--cfr-aside")); if (!glows.some((x) => Math.abs(x - over) < 1)) bad.add(i + ": the thread of " + t.textContent + " misses its mountain"); if (!named.some((n) => short(n) === t.textContent)) bad.add(i + ": " + t.textContent + " is not in the sentence"); });
+        if (named.length && !tags.some((t) => t.textContent === short(named[0]))) bad.add(i + ": " + short(named[0]) + " has no name over it");
+        if (new Set(tags.map((t) => t.textContent)).size !== tags.length) bad.add(i + ": a name twice");
+        if (places() !== first) bad.add(i + ": something moved");
+        lit.push(glows.length + " of " + named.length); names.push(named.filter((n) => tags.some((t) => t.textContent === short(n))).length);
+        next.click();
+      }
+      return { lit: lit.join(", "), names: names.join(), letters: getComputedStyle(week.querySelector(".cfr-lines")).fontSize, press: Math.min(...$(".cfr-turns .cfr-w", week).filter((n) => n.offsetParent).map((n) => box(n).height)), sideways: document.documentElement.scrollWidth - innerWidth, bad: [...bad].slice(0, 6) };
+    });
+    out.push({ name: `this week in the colleges stands clear and lights the colleges it names, on the ${look} at ${width} by ${height}`, ok: s.lit === "3 of 3, 3 of 3, 3 of 3, 1 of 1, 0 of 0" && (width < 1440 || s.names === "3,3,3,1,0") && s.press >= 24 && s.sideways <= 0 && !s.bad.length, detail: JSON.stringify(s) });
+  }
+  await frontLook(page, "mountains");
+  await page.emulateMedia({ reducedMotion: null });
   return out;
 }
 /* Opens a view of CPL Pathways by its address. The bare address is its front page (Sam, 2026-12-27); the whole state's List,
@@ -3770,8 +3823,9 @@ module.exports = {
     seed: seedOldFront,
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
   },
-  /* The three panels of its header, open: every view with a line on each, the sites, and the account with the live controls. */
-  ...Object.fromEntries([["all", "every view"], ["site", "the sites"], ["me", "the account"]].flatMap(([k, says]) => ["light", "dark"].map((th) => [`cobi-front-${k}${th === "dark" ? "-dark" : ""}`, {
+  /* The panels of its header, open: every view with a line on each, the sites, the account with the live controls, and every line of
+     the week. */
+  ...Object.fromEntries([["all", "every view"], ["site", "the sites"], ["me", "the account"], ["week", "this week in the colleges"]].flatMap(([k, says]) => ["light", "dark"].map((th) => [`cobi-front-${k}${th === "dark" ? "-dark" : ""}`, {
     file: "index.html",
     title: `COBI's front: ${says} open${th === "dark" ? ", dark" : ""}`,
     routes: [{ hash: "", name: says }],

@@ -14,7 +14,8 @@
  *   the ridges          window.COLLEGE_ACTIVITY_DATA, on the skylines in cobi_front/ridges.json (U.S. Geological Survey)
  *   the bars            the same figures, by district; kb/reference/funding_college_map.json names each college's district
  *   growth, changes     kpi_history.json; growth counts from the first day kept
- *   the week            kb/status/front_week.json (kb/_build_front_week.py)
+ *   the week            kb/status/front_week.json (kb/_build_front_week.py), one sentence at a time beside the figures, with the
+ *                       colleges it names lit on the range
  *   the menu            nav.cpl-tabs, with one written line for each view (LINES); a view with no line shows by name
  *   on view             the places chosen on the Admin tab's Front page card (nav_overlay.js, front); WALL when none are
  *
@@ -82,6 +83,8 @@
   var GOLD = [[0, 0], [0.4, 0], [3.4, 34], [4.6, 34], [7.6, 0], [19.1, 0], [20.5, 11], [21.1, 11], [22.5, 0], [56, 0], [58.5, 16], [59.5, 16], [62, 0],
     [63.4, 0], [67.3, 34], [68.7, 34], [72.6, 0], [73.2, 0], [77.2, 27], [78.8, 27], [82.8, 0], [360, 0]];
   function mask(m) { return "-webkit-mask-image:" + m + ";mask-image:" + m; }
+  /* A word that acts is blue, and white in the dark: --link-text says which. Lines, bars and focus rings keep --cobalt. */
+  var LINK = "var(--link-text,var(--cobalt))";
   var HALO = "text-shadow:" + ["0 0 1px", "0 0 2px", "0 0 4px", "0 0 6px", "0 0 2px", "0 0 3px", "0 0 5px", "0 0 8px", "0 0 14px"].map(function (s) { return s + " var(--front-halo)"; }).join(",");
   function sky(stops) { return "linear-gradient(180deg," + stops.map(function (s, i) { return "var(--front-sky-" + (s[1] == null ? i : s[1]) + ") " + s[0]; }).join(",") + ")"; }
 
@@ -117,13 +120,13 @@
     "@media(min-width:900px){" + F + ":is(.cplpw-panel,.cpladp-panel){top:var(--cfr-under,0px)}" + F + "body.cplpw-panel-on>.header{margin-right:calc(-1*min(520px,100vw))}}",
     "@media(min-width:1200px){" + F + ".sbar{top:var(--cfr-under,0px)}html.cfr-on.sbar-open .header{margin-right:calc(-1*var(--sierra-bar-w,420px))}}",
     /* words that act: no box, no fill, and no line under them until they are pointed at */
-    F + ".cfr-w{display:inline-block;min-width:24px;min-height:24px;margin:0;padding:0;border:0;background:none;color:var(--cobalt);font:inherit;text-align:left;text-decoration:none;cursor:pointer}",
+    F + ".cfr-w{display:inline-block;min-width:24px;min-height:24px;margin:0;padding:0;border:0;background:none;color:" + LINK + ";font:inherit;text-align:left;text-decoration:none;cursor:pointer}",
     F + ".cfr-w:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:.22em}",
     H + " :focus-visible{outline:3px solid var(--front-gold);outline-offset:3px;border-radius:3px}",
     F + ".cfr-panel :focus-visible,html.cfr-on .cfr-home :focus-visible,html.cfr-on .cfr-dock :focus-visible{outline:3px solid var(--focus-ring);outline-offset:3px;border-radius:3px}",
     F + ":is(.cfr-panel,.cfr-home,.cfr-below) :is(h2,h3)[tabindex]:focus{outline:none}",
-    H + " :is(.cfr-bar,.cfr-menu,.cfr-lead)>.cfr-w," + H + " .cfr-lead .cfr-w{color:var(--on-seal-blue)}",
-    F + ".cfr-skip{position:absolute;left:12px;top:-80px;z-index:400;padding:8px 14px;background:var(--surface-opaque);color:var(--cobalt);font:600 1.0625rem/1.5 var(--cfr-text)}html.cfr-on .cfr-skip:focus{top:10px}",
+    H + " :is(.cfr-bar,.cfr-menu,.cfr-lead)>.cfr-w," + H + " :is(.cfr-lead,.cfr-week) .cfr-w{color:var(--on-seal-blue)}",
+    F + ".cfr-skip{position:absolute;left:12px;top:-80px;z-index:400;padding:8px 14px;background:var(--surface-opaque);color:" + LINK + ";font:600 1.0625rem/1.5 var(--cfr-text)}html.cfr-on .cfr-skip:focus{top:10px}",
     /* the sky, its light and the seal */
     F + ".cfr-sky{position:absolute;inset:0;overflow:hidden;z-index:-2}html.cfr-on .cfr-sky>*{position:absolute;inset:0}",
     F + ".cfr-veil{background:" + sky([["0"], ["26%"], ["50%"], ["74%"], ["100%"]]) + "}",
@@ -140,9 +143,9 @@
     H + " #cobiQsSlot .qs-input:focus-visible{outline:3px solid var(--front-gold);outline-offset:3px;border-radius:22px}",
     H + " #cobiQsSlot .qs-input::placeholder{color:var(--front-pill-hint);opacity:1;font-style:normal}",
     H + " #cobiQsSlot .qs-suggest-list{left:0;right:0;top:50px;max-height:min(420px,calc(100vh - 140px));overflow:auto;padding:8px 0;border:0;border-radius:14px;background:var(--surface-opaque);box-shadow:0 18px 50px " + mix("--front-halo", 40) + ";z-index:9}",
-    H + " #cobiQsSlot .qs-suggest-item{display:block;padding:7px 20px;border:0;background:none;color:var(--cobalt);font:400 1.0625rem/1.5 var(--cfr-text);cursor:pointer}",
+    H + " #cobiQsSlot .qs-suggest-item{display:block;padding:7px 20px;border:0;background:none;color:" + LINK + ";font:400 1.0625rem/1.5 var(--cfr-text);cursor:pointer}",
     H + " #cobiQsSlot .qs-suggest-item:is(:hover,.qs-active){background:var(--front-mist);text-decoration:underline;text-underline-offset:.22em}",
-    H + " #cobiQsSlot .qs-suggest-name{color:var(--cobalt);font-weight:400}" + H + " #cobiQsSlot .qs-suggest-meta{display:inline-block;margin:0 0 0 8px;color:var(--text-muted);font-size:.9375rem}",
+    H + " #cobiQsSlot .qs-suggest-name{color:" + LINK + ";font-weight:400}" + H + " #cobiQsSlot .qs-suggest-meta{display:inline-block;margin:0 0 0 8px;color:var(--text-muted);font-size:.9375rem}",
     H + " #cobiQsSlot .qs-status{position:absolute;left:20px;right:20px;top:47px;margin:0;color:var(--on-seal-blue);font:400 .9375rem/1.4 var(--cfr-text);" + HALO + "}",
     /* the menu, and what opens under it */
     F + ".cfr-nav{position:relative;z-index:8}",
@@ -156,10 +159,10 @@
     F + ":is(.cfr-close,.cfr-panel .cfr-site,.cfr-panel .cfr-more){display:none}",
     /* the account: the page's own controls, each on a line with what it does */
     F + ".cfr-panel .cobi-utility{display:grid;justify-self:stretch;grid-template-columns:repeat(auto-fill,minmax(min(400px,100%),1fr));gap:0 44px;align-items:start;color:var(--text-body)}html.cfr-on .cfr-row{display:flex;flex-direction:column;align-items:flex-start;min-width:0;padding:0 0 15px}html.cfr-on .cfr-row>:is(.cobi-ident,.cobi-about){display:contents}html.cfr-on .cfr-row .cfr-note{order:1}",
-    F + ".cfr-row :is(.cobi-ident-btn,#cobiAboutBtn,#cobiPaintingLink,#refreshBtn){display:inline-flex!important;width:auto;min-height:24px;padding:0!important;color:var(--cobalt)!important;font:600 1.0625rem/1.5 var(--cfr-text)!important;text-decoration:none!important}",
+    F + ".cfr-row :is(.cobi-ident-btn,#cobiAboutBtn,#cobiPaintingLink,#refreshBtn){display:inline-flex!important;width:auto;min-height:24px;padding:0!important;color:" + LINK + "!important;font:600 1.0625rem/1.5 var(--cfr-text)!important;text-decoration:none!important}",
     F + ".cfr-row :is(.cobi-ident-btn,#cobiAboutBtn,#cobiPaintingLink,#refreshBtn):is(:hover,:focus-visible){text-decoration:underline!important;text-underline-offset:.22em}",
     F + ".cfr-row #cobiAboutBtn::after,html.cfr-on .cfr-row .cobi-ident-btn>span+span{display:none}",
-    F + ".cfr-row .cobi-theme{display:inline-flex;align-items:center;gap:8px}html.cfr-on .cfr-row .cobi-theme>span{display:inline;color:var(--text-strong);font:600 1.0625rem/1.5 var(--cfr-text)}html.cfr-on .cfr-row .cobi-theme select{flex:none;width:auto;color:var(--cobalt);font:600 1.0625rem/1.5 var(--cfr-text)}",
+    F + ".cfr-row .cobi-theme{display:inline-flex;align-items:center;gap:8px}html.cfr-on .cfr-row .cobi-theme>span{display:inline;color:var(--text-strong);font:600 1.0625rem/1.5 var(--cfr-text)}html.cfr-on .cfr-row .cobi-theme select{flex:none;width:auto;color:" + LINK + ";font:600 1.0625rem/1.5 var(--cfr-text)}",
     F + ".cfr-row :is(.cobi-ident-pane,.cobi-about-panel){position:static;order:2;align-self:stretch;width:auto;max-width:640px;max-height:none;margin:10px 0;padding:14px 16px;border:1px solid var(--front-line);border-radius:10px;box-shadow:none;background:var(--front-mist);overflow:visible}",
     F + ".cfr-panel .last-updated{grid-column:1/-1;margin:6px 0 0!important;color:var(--text-muted)!important;font:400 .96875rem/1.4 var(--cfr-text)!important;white-space:normal}",
     /* the other views beside the one that is open */
@@ -173,12 +176,24 @@
     F + ":is(.cfr-to,.cfr-per){color:var(--front-soft);font-size:1rem;line-height:1.4}html.cfr-on .cfr-yr{grid-column:1/-1;justify-self:start;margin-top:12px!important;font-weight:600}",
     /* the average hangs under the goal's line, level with See 2030, so the range below keeps its height */
     F + ".cfr-under{position:relative}" + F + ".cfr-per{position:absolute;left:0;top:100%;white-space:nowrap}",
+    /* this week in the colleges, in the band's right third. Every sentence lies in one stack, so the tallest keeps the room and
+       nothing below moves when the next one comes; fitWeek() settles their size. The words by the range stay under both */
+    F + ".cfr-week{position:relative;z-index:2;min-height:var(--cfr-room,0px);margin:0 var(--cfr-edge) 0 max(66.6%,calc(min(63%,940px) + 2*var(--cfr-edge)));padding:20px 0 40px}@media(min-width:901px){html.cfr-on[data-cfr-week] .header>.cfr-lead{float:left}html.cfr-on[data-cfr-week] .cfr-how{clear:left}}",
+    F + ".cfr-week h2{margin:0 0 6px;color:var(--on-seal-blue);font:600 1.0625rem/1.4 var(--cfr-text)}" + F + ".cfr-lines{display:grid;font:600 var(--cfr-line,1.6875rem)/1.23 var(--cfr-show);font-variant-numeric:lining-nums}",
+    F + ".cfr-lines p{grid-area:1/1;margin:0;text-wrap:balance;opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}" + F + ".cfr-lines .cfr-now{opacity:1;visibility:visible;transition:opacity .45s .35s}",
+    F + ".cfr-turns{display:flex;gap:0 20px;margin-top:10px;font:600 .9375rem/1.6 var(--cfr-text)}" + F + ".cfr-turns [hidden]{display:none}" + F + ".cfr-turns [data-word]::after{content:attr(data-word);display:block;height:0;overflow:hidden;visibility:hidden}",
+    F + ".cfr-panel .cfr-told{columns:auto}" + F + ".cfr-panel .cfr-told li{padding:0 0 10px;font-size:1.1875rem;text-wrap:pretty}" + F + "#cfr-panel-week .cfr-close{display:block;float:right;margin-left:20px;font-weight:600}",
     /* the colleges */
     F + ".cfr-range{position:absolute;left:0;right:0;top:112px;bottom:0;touch-action:pan-y}html.cfr-on .cfr-range svg{position:absolute;inset:0;display:block;width:100%;height:100%}" + H + " .cfr-range:focus-visible{outline-offset:-6px}",
     F + ".cfr-ridge{stroke-opacity:.3;transition:opacity .5s,fill-opacity .25s,stroke-opacity .25s}html.cfr-on .cfr-tp{fill:none;stroke:var(--front-contour);stroke-width:.8;stroke-linejoin:round}html.cfr-on .cfr-pick{fill:none;stroke:var(--on-seal-blue);stroke-width:2.4;stroke-linejoin:round}",
     F + ".cfr-rise{transform-box:view-box;transform-origin:0 100%;transition:transform 1.8s cubic-bezier(.3,.7,.2,1)}html.cfr-on[data-cfr-year] .cfr-rise{transform:scaleY(1.2)}",
     ["s", "a", "t"].map(function (k) { return "html.cfr-on[data-cfr-ridge=" + k + "] .cfr-ridge:not(.cfr-ridge-" + k + "){opacity:.3}"; }).join(""),
     F + ".cfr-tag{position:absolute;margin:0;padding-bottom:9px;transform:translate(-50%,-100%);color:var(--on-seal-blue);font-size:.9375rem;line-height:1.2;font-weight:600;white-space:nowrap;pointer-events:none;transition:opacity .5s;" + HALO + "}html.cfr-on[data-cfr-year] .cfr-tag{opacity:0}",
+    /* the colleges that sentence names: a soft gold light on each one's mountain, or its bars, and its name above on a thread of the
+       same gold. They come and go with the words, and a name in their way steps back meanwhile */
+    F + ".cfr-lights{position:absolute;left:0;top:0;width:100%;height:100%;overflow:hidden;pointer-events:none}" + F + ".cfr-lights>*{transition:opacity .35s;animation:cfr-comes .45s .35s backwards}" + F + ".cfr-lights>.cfr-goes,html.cfr-on[data-cfr-year] .cfr-lights>*," + F + ".cfr-moving .cfr-lights>*," + F + ".cfr-tags>.cfr-yields{opacity:0}",
+    F + ".cfr-glow{position:absolute;transform:translate(-50%,-50%);background:radial-gradient(closest-side," + mix("--front-ray", 58) + "," + mix("--front-ray", 27) + " 48%," + mix("--front-ray", 0) + ");mix-blend-mode:screen}" + F + ".cfr-lights .cfr-tag{z-index:1}",
+    F + ".cfr-lights .cfr-tag::after{content:'';position:absolute;left:calc(50% + var(--cfr-aside) - 1px);top:calc(100% - 5px);width:2px;height:var(--cfr-drop);background:linear-gradient(180deg,var(--front-ray)," + mix("--front-ray", 0) + ")}" + F + ".cfr-name.cfr-lit{color:var(--front-sun)}",
     F + ".cfr-tip{position:absolute;z-index:4;width:max-content;max-width:min(420px,calc(100vw - 24px));transform:translate(-50%,-100%);padding:10px 16px 12px;border-radius:10px;background:var(--surface-opaque);color:var(--text-body);box-shadow:0 10px 34px " + mix("--front-halo", 34) + ";font-size:.96875rem;line-height:1.35;pointer-events:none}html.cfr-on .cfr-tip[hidden]{display:none}",
     F + ".cfr-tip b{display:block;color:var(--text-strong);font:600 1.1875rem/1.25 var(--cfr-show)}html.cfr-on .cfr-tip small{display:block;margin-top:6px;color:var(--text-muted);font-size:.90625rem}",
     /* how the range is shown: two quiet controls, every name in small faint letters, and one row of bars. Behind the names and the
@@ -187,7 +202,7 @@
     F + ".cfr-how{position:relative;z-index:3;top:-26px;display:flex;justify-content:flex-end;gap:0 34px;padding:0 var(--cfr-edge);pointer-events:none}html.cfr-on .cfr-how>div{display:flex;gap:0 18px}html.cfr-on .cfr-how[hidden]," + IN + ".cfr-how{display:none}",
     H + " .cfr-how .cfr-w{color:var(--front-soft);pointer-events:auto}" + H + " .cfr-how .cfr-w[aria-pressed=true]{color:var(--on-seal-blue);font-weight:600}html.cfr-on .cfr-how .cfr-w::after{content:attr(data-word);display:block;height:0;overflow:hidden;visibility:hidden;font-weight:600}",
     F + ".cfr-veil::before," + F + ".cfr-veil::after{content:'';position:absolute;inset:0;opacity:0;transition:opacity .7s;background:linear-gradient(180deg,transparent 14%,var(--front-sky-1) 26%,var(--front-sky-2))}" + F + ".cfr-veil::after{background:linear-gradient(180deg,transparent 18%,var(--front-sky-0) 52%,var(--front-sky-1))}html.cfr-on[data-cfr-look~=names] .cfr-veil::before,html.cfr-on[data-cfr-look~=bars] .cfr-veil::after{opacity:1}",
-    F + ".cfr-name{position:absolute;left:0;top:0;margin:0;color:var(--front-faint);font-size:10px;line-height:1;writing-mode:vertical-rl;white-space:nowrap;pointer-events:none;transition:opacity .25s}",
+    F + ".cfr-name{position:absolute;left:0;top:0;margin:0;color:var(--front-faint);font-size:10px;line-height:1;writing-mode:vertical-rl;white-space:nowrap;pointer-events:none;transition:opacity .25s,color .5s}",
     F + ".cfr-range stop{transition:stop-color .7s}" + RANGES.map(function (r, i) {
       var k = "sat"[i], bars = "html.cfr-on[data-cfr-look~=bars] ";
       return "html.cfr-on{--cfr-" + k + ":color-mix(in srgb,var(--front-lit) " + r[3] + "%,var(--front-mark-" + r[0] + "))}html.cfr-on .cfr-ridge-" + k + "{--cfr-bar:var(--cfr-" + k + ")}" + bars + "#cfr-m" + (i + 1) + " stop{stop-color:var(--cfr-" + k + ")!important}" + bars + "[data-cfr-ridge=" + k + "]>svg>path{fill:var(--cfr-" + k + ")!important}";
@@ -201,7 +216,7 @@
     "@media(max-width:900px){" + F + ".cfr-how{top:4px;justify-content:flex-start;gap:0 28px}" + F + ".cfr-name{font-size:11px;line-height:1.05}" + F + ".cfr-veil::before{background:linear-gradient(180deg,transparent 34%,var(--front-sky-1) 46%,var(--front-sky-2))}}",
     "@media(prefers-reduced-motion:reduce){" + F + ".cfr-veil::before," + F + ".cfr-veil::after," + F + ".cfr-say path," + F + ".cfr-range *{transition:none!important;animation:none!important}}@media print{" + F + ".cfr-how{display:none!important}}",
     /* a view that is open: a short band, with the range still along its foot */
-    IN + ".header{height:auto;min-height:216px;padding-bottom:66px}" + IN + ".cfr-lead," + IN + ".cfr-tag," + IN + ".cfr-tip," + IN + ".cfr-home{display:none}",
+    IN + ".header{height:auto;min-height:216px;padding-bottom:66px}" + IN + ".cfr-lead," + IN + ".cfr-week," + IN + ".cfr-tag," + IN + ".cfr-tip," + IN + ".cfr-home{display:none}",
     IN + ".cfr-range{top:auto;height:66px;pointer-events:none}" + IN + ".cfr-veil{background:" + sky([["0", 0], ["40%", 0], ["100%", 2]]) + "}",
     F + ".cfr-here{display:flex;flex-wrap:wrap;gap:4px 26px;padding:14px var(--cfr-edge) 0;font:600 1.0625rem/1.5 var(--cfr-text)}html.cfr-on .cfr-here:empty{display:none}",
     /* Today, under the band */
@@ -214,7 +229,6 @@
     F + ".cfr-fold{padding:18px 0 0}html.cfr-on .cfr-fold[hidden]{display:none}html.cfr-on .cfr-fold>h2,html.cfr-on .cfr-two{color:var(--text-strong);font:600 clamp(1.75rem,2.8vw,2.5rem)/1.15 var(--cfr-show)}html.cfr-on .cfr-fold .cpl-path{margin:0}",
     F + ".cfr-scroll{overflow-x:auto;margin-top:12px}html.cfr-on .cfr-table{width:100%;table-layout:fixed;border-collapse:collapse}html.cfr-on .cfr-table :is(th,td){padding:10px 12px 10px 0;border-bottom:1px solid var(--front-line);text-align:right;font-weight:400;font-variant-numeric:tabular-nums}html.cfr-on .cfr-table thead th{color:var(--text-strong);font-weight:600}html.cfr-on .cfr-table :is(th,td):first-child{width:36%;text-align:left}html.cfr-on .cfr-table td:nth-child(2){color:var(--text-strong);font-weight:600}html.cfr-on .cfr-table .cfr-w{font-weight:600}",
     F + ".cfr-fold .cfr-note{padding:12px 0 6px}",
-    F + ".cfr-week{display:grid;grid-template-columns:minmax(220px,1fr) 2.6fr;gap:16px 48px;margin:26px calc(var(--cfr-edge)*-1) 0;padding:38px var(--cfr-edge) 40px;background:var(--front-mist)}html.cfr-on .cfr-week[hidden]{display:none}html.cfr-on .cfr-week p{font-size:1.25rem;line-height:1.5}html.cfr-on .cfr-week p+p{margin-top:8px}html.cfr-on .cfr-week .cfr-w{font-weight:600}",
     /* on view: the first picture is large with two beside it, and the rest hang in rows of two or three (hangs, below) */
     F + ".cfr-wall{padding:52px 0 60px}" + F + ".cfr-hang{display:grid;grid-template-columns:repeat(12,1fr);gap:34px clamp(22px,3vw,44px);margin-top:14px}" + F + ".cfr-unseen{visibility:hidden}",
     F + ".cfr-hang figure{grid-column:span 4}" + F + ".cfr-hang .cfr-half{grid-column:span 6}" + F + ".cfr-hang .cfr-side{grid-column:span 5}" + F + ".cfr-hang .cfr-large{grid-column:span 7;display:flex;flex-direction:column}" + F + ".cfr-hang .cfr-large:nth-last-child(n+3){grid-row:span 2}" + F + ".cfr-hang .cfr-wide{grid-column:1/-1}",
@@ -236,13 +250,15 @@
     F + ".cfr-dock{display:none}",
     /* one column, and the four words a thumb can reach */
     "@media(max-width:900px){" + [
-      H + "{height:760px}" + IN + ".header{min-height:0;height:140px;padding-bottom:0}",
-      F + ":is(.cfr-menu,.cfr-bar>.cfr-w)," + IN + ".cfr-shelf{display:none}" + F + ".cfr-range{top:66px}" + IN + ".cfr-range{height:70px}",
+      /* the week stands under the figures, and the band is taller by its room, so the range below keeps its own height */
+      "html.cfr-on[data-cfr-week]{--cfr-room:10.25rem}html.cfr-on[data-cfr-week='1']{--cfr-room:8.125rem}html.cfr-on[data-cfr-week=''] .header>.cfr-lead{margin-bottom:var(--cfr-room)!important}" + F + ".cfr-week{margin:0 var(--cfr-edge);padding:18px 0 14px}",
+      H + "{height:calc(760px + var(--cfr-room,0px))}" + IN + ".header{min-height:0;height:140px;padding-bottom:0}",
+      F + ":is(.cfr-menu,.cfr-bar>.cfr-w)," + IN + ".cfr-shelf{display:none}" + F + ".cfr-range{top:calc(66px + var(--cfr-room,0px))}" + IN + ".cfr-range{height:70px}",
       F + ".cfr-warm{left:-38px;top:-26px}" + F + ".cfr-veil{background:" + sky([["0", 0], ["12%", 0], ["46%", 1], ["66%", 2], ["82%", 3], ["100%", 4]]) + "}" + IN + ".cfr-veil{background:" + sky([["0", 0], ["40%", 0], ["100%", 2]]) + "}",
       F + ".cfr-lead{grid-template-columns:1fr;gap:16px;width:auto;padding:18px var(--cfr-edge) 0}" + F + ".cfr-lead .cfr-lg{display:none}",
       F + ".cfr-fig{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:14px}" + F + ".cfr-big{font-size:2.625rem}" + F + ".cfr-say{margin:0;font-size:1.03125rem}" + F + ":is(.cfr-way,.cfr-to,.cfr-under){grid-column:1/-1}" + F + ".cfr-way{margin:9px 0 7px!important}" + F + ":is(.cfr-to,.cfr-per){font-size:.9375rem}" + F + ".cfr-under{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 14px}" + F + ".cfr-per{position:static}" + F + ".cfr-yr{margin-top:0!important}",
       F + ".cfr-panel{position:fixed;top:0;bottom:0;z-index:20;max-height:none;padding:22px var(--cfr-edge) 90px}" + F + ".cfr-panel .cfr-close{display:block;float:right;margin-left:20px;font-weight:600}" + F + ".cfr-panel :is(.cfr-site,.cfr-more){display:block;margin:0 0 18px;font-weight:600}",
-      F + ".cfr-figs{grid-template-columns:1fr 1fr}" + F + ".cfr-week{grid-template-columns:1fr}" + F + ".cfr-also{flex-direction:column}",
+      F + ".cfr-figs{grid-template-columns:1fr 1fr}" + F + ".cfr-also{flex-direction:column}",
       F + ".cfr-hang .cfr-side{grid-column:span 6}" + F + ".cfr-hang :is(.cfr-large,.cfr-side:nth-child(2):last-child){grid-column:1/-1;grid-row:auto}" + F + ".cfr-hang figure:nth-child(n) .cfr-pic{flex:none;aspect-ratio:16/9.4}",
       F + ".cfr-dock{position:fixed;left:0;right:0;bottom:0;z-index:151;display:flex;justify-content:space-around;padding:6px 0 calc(6px + env(safe-area-inset-bottom));border-top:1px solid var(--front-line);background:var(--surface-opaque)}" + F + ".cfr-dock .cfr-w{padding:11px 14px;font:600 1.0625rem/1.5 var(--cfr-text)}",
       F + ".cfr-foot{padding-bottom:92px}html.cfr-on.cfr-up .cfr-dock{z-index:9501}",
@@ -252,9 +268,9 @@
       F + ":is(.sbar-chip,.cst-pop,.cplpw-assist-toast){bottom:calc(var(--cfr-dock) + 14px)!important}"
     ].join("") + "}",
     "@media(max-width:700px){" + F + ".cfr-hang figure:nth-child(n){grid-column:1/-1}}",
-    "@media(max-width:560px){" + F + ".cfr-table :is(th,td){padding-right:6px;font-size:.9375rem;overflow-wrap:anywhere}" + F + ".cfr-table :is(th,td):first-child{width:32%}}",
+    "@media(max-width:560px){html.cfr-on[data-cfr-week]{--cfr-room:12rem}html.cfr-on[data-cfr-week='1']{--cfr-room:9.875rem}" + F + ".cfr-table :is(th,td){padding-right:6px;font-size:.9375rem;overflow-wrap:anywhere}" + F + ".cfr-table :is(th,td):first-child{width:32%}}",
     "@media(max-width:400px){" + F + ".cfr-figs{column-gap:18px}" + F + ".cfr-dock .cfr-w{padding:11px 6px}}",
-    "@media(prefers-reduced-motion:reduce){" + F + ":is(.cfr-ridge,.cfr-rise,.cfr-tag,.cfr-pic img){transition:none!important}}",
+    "@media(prefers-reduced-motion:reduce){" + F + ":is(.cfr-ridge,.cfr-rise,.cfr-tag,.cfr-lines p,.cfr-pic img){transition:none!important}}",
     /* a view with a header of its own (BARE). A phone's words still open COBI's panels over it; the search box is off the page, so its word is too */
     F + ".cfr-over,html.cfr-on[data-cfr-bare] :is(.header>:not(.cobi-brand,.cfr-over,.cfr-nav),.cfr-menu,.cfr-dock [data-cfr-search]){display:none}html.cfr-on.cfr-up[data-cfr-bare] .header{display:block;height:0;min-height:0;padding:0}",
     /* the one row over a view's own band. The header is an ordinary blue block here, so the band, which comes after it, slides up over its
@@ -265,8 +281,8 @@
     ROW + ".cfr-over{display:flex;align-items:center;gap:0 28px;padding:12px var(--cfr-edge);color:var(--on-seal-blue);font:600 1rem/1.5 var(--cfr-text)}" + ROW + ".cfr-over .cfr-w{color:inherit}" + ROW + ".cfr-over>.cfr-w{flex:none}" + ROW + ".cfr-over :focus-visible{outline-color:var(--on-seal-blue)}",
     ROW + ".cfr-over nav{min-width:0;margin:0 auto 0 -12px;padding:0 12px;border-radius:13px;background:" + mix("--seal-blue", 38) + "}" + ROW + ".cfr-over ol{display:flex;flex-wrap:wrap;gap:0 8px;margin:0;padding:0;list-style:none}" + ROW + ".cfr-over li{display:flex;gap:8px;min-width:0;overflow-wrap:anywhere}" + ROW + ".cfr-over li+li::before{content:'/';font-weight:400}",
     "@media(max-width:900px){" + ROW + ".header{--cfr-edge:16px}" + ROW + ".cfr-over>.cfr-me{display:none}}@media print{html.cfr-on{--cfr-row:0px!important}" + ROW + ".header{display:none}}",
-    /* on paper the band keeps its blue, or the white words and the logo would be lost */
-    "@media print{" + H + "{height:auto;min-height:0;padding:0 0 12px;-webkit-print-color-adjust:exact;print-color-adjust:exact}" + F + ":is(.cfr-range,.cfr-menu,.cfr-shelf,.cfr-panel,.cfr-dock,.cfr-skip,.cfr-more,.cfr-yr,.cfr-cap,.cfr-wall,.cfr-bar>.cfr-me,.cfr-bar #cobiQsSlot){display:none!important}" + F + ".cfr-per{position:static}}"
+    /* on paper the band keeps its blue, or the white words and the logo would be lost; and the week is there in full */
+    "@media print{" + H + "{display:flow-root;height:auto;min-height:0;padding:0 0 12px;-webkit-print-color-adjust:exact;print-color-adjust:exact}" + F + ":is(.cfr-range,.cfr-menu,.cfr-shelf,.cfr-panel,.cfr-dock,.cfr-skip,.cfr-more,.cfr-yr,.cfr-turns,.cfr-cap,.cfr-wall,.cfr-bar>.cfr-me,.cfr-bar #cobiQsSlot){display:none!important}" + F + ".cfr-per{position:static}" + F + ".cfr-veil{background:" + sky([["0", 0], ["100%", 2]]) + "}" + F + ".cfr-week{min-height:0;padding-bottom:0}" + F + ".cfr-lines{display:block;font-size:1.25rem}" + F + ".cfr-lines p{margin-bottom:6px;opacity:1;visibility:visible}}"
   ].join("\n");
   var sheet = document.createElement("style");
   sheet.id = "cobi-front-css";
@@ -286,6 +302,18 @@
   })();
   var skylines = get("cobi_front/ridges.json");
   skylines.catch(function () { /* the sky stands without them; draw() is never called */ });
+  /* The week's sentences, asked for at once where the page opens on Today. On a narrow window they stand under the figures, so the
+     band keeps their room from the first paint, and only a week without news, or without its file, gives it back. */
+  var weekRead = null;
+  function readWeek() {
+    if (weekRead) return weekRead;
+    root.setAttribute("data-cfr-week", "");
+    return weekRead = get("kb/status/front_week.json").then(function (w) { return w && w.since ? weekLines(w) : []; }).catch(function () { return []; }).then(function (lines) {
+      if (lines.length && !FRONT.failed) root.setAttribute("data-cfr-week", lines.length); else root.removeAttribute("data-cfr-week");
+      return lines;
+    });
+  }
+  if (root.getAttribute("data-cfr-state") === "home") readWeek();
 
   /* ---------- the menu, read from the old one ---------- */
   var LINES = {
@@ -380,7 +408,7 @@
 
   /* ---------- what stands in the band ---------- */
   var band, main, pane, bar, over, nav, shelf, here, lead, how, range, panels = {}, dock, foot;
-  function word(open, label, cls) { return '<button type="button" class="cfr-w' + (cls ? " " + cls : "") + '" data-cfr-open="' + esc(open) + '" aria-expanded="false" aria-controls="cfr-panel-' + (/^(site|me|links)$/.test(open) ? open : "views") + '">' + label + "</button>"; }
+  function word(open, label, cls) { return '<button type="button" class="cfr-w' + (cls ? " " + cls : "") + '" data-cfr-open="' + esc(open) + '" aria-expanded="false" aria-controls="cfr-panel-' + (/^(site|me|links|week)$/.test(open) ? open : "views") + '">' + label + "</button>"; }
   function choice(k, label, on) { return '<button type="button" class="cfr-w" data-cfr-how="' + k + '" data-word="' + label + '" aria-pressed="' + !!on + '">' + label + "</button>"; }
   function panel(id, title) {
     var p = make('<div class="cfr-panel" id="cfr-panel-' + id + '" role="region" aria-label="' + title + '" hidden><button type="button" class="cfr-w cfr-close" data-cfr-close>Close</button>' + (id === "views" ? word("site", "", "cfr-site") + word("links", "Resource Links", "cfr-more") : "") + '<div class="cfr-in"></div></div>');
@@ -430,8 +458,8 @@
   }
   function putBack() {
     while (undo.length) undo.pop()();
-    $$(".cfr,.cfr-sky,.cfr-bar,.cfr-over,.cfr-nav,.cfr-shelf,.cfr-lead,.cfr-how,.cfr-range,.cfr-skip").forEach(function (n) { n.remove(); });
-    ["data-cfr-state", "data-cfr-bare", "data-cfr-year", "data-cfr-ridge", "data-cfr-look"].forEach(function (n) { root.removeAttribute(n); });
+    $$(".cfr,.cfr-sky,.cfr-bar,.cfr-over,.cfr-nav,.cfr-shelf,.cfr-lead,.cfr-week,.cfr-how,.cfr-range,.cfr-skip").forEach(function (n) { n.remove(); });
+    ["data-cfr-state", "data-cfr-bare", "data-cfr-year", "data-cfr-ridge", "data-cfr-look", "data-cfr-week"].forEach(function (n) { root.removeAttribute(n); });
     root.classList.remove("cfr-on", "cfr-ready", "cfr-up");
     if (!root.className) root.removeAttribute("class");
     root.style.removeProperty("--cfr-row");
@@ -469,7 +497,7 @@
     nav.innerHTML = (m.today ? '<a class="cfr-w" href="#dashboard" data-cfr-tab="dashboard">Today</a>' : "") + m.groups.map(function (g) { return word(g.id, esc(g.word)); }).join("") + word("links", "Resource Links", "cfr-all") + word("all", "All views");
     if (held) { var again = held === "today" ? $("a", nav) : $('[data-cfr-open="' + held + '"]', nav); if (again) again.focus(); }
     $$("[data-cfr-home]", dock).forEach(function (a) { a.hidden = !m.today; });
-    if (openKey && !/^(me|site|links)$/.test(openKey)) fill(openKey);
+    if (openKey && !/^(me|site|links|week)$/.test(openKey)) fill(openKey);
     mark();
     /* a figure and a picture link only to a view this menu holds */
     drawAlso(); drawWall(); drawWay();
@@ -519,14 +547,15 @@
     $$("[data-cfr-open]").forEach(function (b) { b.setAttribute("aria-expanded", "false"); });
     openKey = null; opener = null;
     if (back && from && document.contains(from)) from.focus({ preventScroll: true });
+    wind();
   }
   function open(k, by) {
     if (openKey === k) return shut(true);
     /* a panel opened from inside another goes back to the word that opened the first */
     var from = by && by.closest(".cfr-panel") ? opener : by, p = panels[k] || panels.views;
     shut(false);
-    if (k === "site") sites(); else if (k === "links") links(); else if (k !== "me") fill(k);
-    openKey = k; opener = from || null;
+    if (k === "site") sites(); else if (k === "links") links(); else if (!/^(me|week)$/.test(k)) fill(k);
+    openKey = k; opener = from || null; wind();
     $$('[data-cfr-open="' + k + '"]').forEach(function (b) { b.setAttribute("aria-expanded", "true"); });
     p.hidden = false; p.scrollTop = 0; root.classList.add("cfr-up");
     var h = $("h2", p);
@@ -594,6 +623,8 @@
     mark(); drawWords(); drawWay(); rowHigh();
     if (now) { fillHome(); unfold((location.hash || "").replace(/^#/, "").split("/")[1]); }
     if (was !== now) { at = -1; drawRange(); }
+    if (!now) near = false;
+    wind();
   }
   function toMain() { main.focus({ preventScroll: true }); }
   function go(tab, part) {
@@ -759,6 +790,7 @@
       var w = wide[k] / 2 / dots, h = high[k], gap = !r && a - s >= 2 * hair + 2 ? hair / dots : 0;
       return {
         k: k, h: h, w: h.map(function () { return w; }), base: base, order: h.map(function (v, i) { return i; }), ground: [y, line],
+        at: function (x) { return base + Math.max.apply(null, [0].concat(h.filter(function (v, i) { return Math.abs(x - X[i]) <= w; }))); },
         svg: function () {
           return '<g class="cfr-ridge cfr-ridge-' + k + '">' + (gap ? '<path class="cfr-gap" d="' + h.map(function (v, i) { var up = Math.min(v + gap, Math.max(high.a[i], high.t[i])); return v && up ? column(X[i], w + gap, y, up) : ""; }).join("") + '"/>' : "") +
             h.map(function (v, i) { return '<path d="' + column(X[i], w, y, v) + '" fill="url(#cfr-m' + (r + 1) + ')"/>'; }).join("") + "</g>";
@@ -782,6 +814,7 @@
      every college has twelve. Where the window has less room, the range is wider than the window and swipes sideways inside its
      own box. A column of bars is a whole number of dots wide. */
   function layout() {
+    fitWeek();
     var wide = range.clientWidth, n = colleges.length, today = home(), small = wide < 900, bars = today && look.bars, names = today && look.names, on = [bars && "bars", names && "names"].filter(Boolean).join(" ");
     dots = window.devicePixelRatio || 1;
     function each(w) { return bars ? Math.floor(w * 0.976 / n * dots) / dots : w * 0.976 / n; }
@@ -797,6 +830,7 @@
     function rise() { L.all = [ridgeOf("s", 1, 0, 0, 0.29 * z), ridgeOf("a", 2, H * 0.13 * z, H * 0.12 * z, 0.29 * z), ridgeOf("t", 3, H * 0.25 * z, H * 0.12 * z, 0.29 * z)]; }
     /* the foot of the lowest word above, from one point across to another; what swipes passes under all of them */
     function under(a, b) { return words.reduce(function (y, o) { return swipes || o[0] < b && o[1] > a ? Math.max(y, o[2]) : y; }, 0); }
+    L.under = under;
     if (bars) {
       var top = Math.ceil(under(0, W) + 8), foot = H - dot(H - (names ? Math.max.apply(null, long) + 16 : 14));
       L.all = nest(foot, Math.max(24, dot(H - foot - top)));
@@ -823,7 +857,7 @@
   /* the words that stand over the range: where each starts and ends across, and its foot, from the range's own corner */
   function overhead() {
     var r = range.getBoundingClientRect();
-    return $$(".cfr-fig,.cfr-per,.cfr-yr .cfr-w", lead).concat($$(".cfr-w", how)).map(function (n) { var b = n.getBoundingClientRect(); return [b.left - r.left, b.right - r.left, b.bottom - r.top]; });
+    return $$(".cfr-fig,.cfr-per,.cfr-yr .cfr-w", lead).concat(week ? $$("h2,.cfr-lines,.cfr-turns .cfr-w", week) : [], $$(".cfr-w", how)).map(function (n) { var b = n.getBoundingClientRect(); return [b.left - r.left, b.right - r.left, b.bottom - r.top]; });
   }
   function lengths() {
     if (!L.names) return [];
@@ -857,26 +891,102 @@
     $(".cfr-rise", range).innerHTML = L.all.slice().reverse().map(function (l) { return l.svg(); }).join("") + (L.bars ? '<rect class="cfr-zero" x="-2" y="' + L.all[0].ground[0] + '" width="' + (L.W + 4) + '" height="' + L.all[0].ground[1] + '"/>' : "") + '<path class="cfr-pick"/>';
     paths = L.all.map(function (l) { return { order: l.order, all: $$(".cfr-ridge-" + l.k + '>path[fill^="url(#cfr-m"]', range), ground: $(".cfr-ridge-" + l.k + ">rect", range) || l.k === "s" && $(".cfr-zero", range) }; });
   }
-  function drawNames() { $(".cfr-tags", range).innerHTML = tags() + '<div class="cfr-tip" hidden></div>'; }
+  function drawNames() { $(".cfr-tags", range).innerHTML = tags() + '<div class="cfr-tip" hidden></div>'; light(); }
+  /* a college's highest summit, or that of the one ridge that is picked out, and how high a name clears the rock under its width */
+  function shown() { return ridgeOn ? L.all.filter(function (l) { return l.k === ridgeOn; }) : L.all; }
+  function summit(i) { return Math.max.apply(null, shown().map(function (l) { return l.base + l.h[i]; })); }
+  function rock(ls, x) { return Math.max.apply(null, ls.map(function (l) { return l.at(x); })); }
+  function clear(i, x, half) { var m = summit(i); for (var a = x - half; a <= x + half; a += 4) m = Math.max(m, rock(L.all, a) - 6); return m; }
+  function meet(a, b) { return a[0] < b[1] && b[0] < a[1] && a[2] < b[3] && b[2] < a[3]; }
   function tags() {
     if (!L || !home()) return "";
     if (L.bars || L.names) return L.names ? nameTags() : "";
     /* a few names, each in clear sky just above the rock under its width, and only where nothing is in its way */
-    var X = L.X, all = L.all, use = ridgeOn ? all.filter(function (l) { return l.k === ridgeOn; }) : all, front = ridgeOn ? all.slice(0, all.indexOf(use[0]) + 1) : all;
-    function over(ls, x) { return Math.max.apply(null, ls.map(function (l) { return l.at(x); })); }
-    var crest = colleges.map(function (c, i) { return Math.max.apply(null, use.map(function (l) { return l.base + l.h[i]; })); });
-    var width = colleges.map(function (c) { return c.short.length * 8; });
-    var up = colleges.map(function (c, i) { var m = crest[i]; for (var x = X[i] - width[i] / 2; x <= X[i] + width[i] / 2; x += 4) m = Math.max(m, over(all, x) - 6); return m; });
+    var X = L.X, front = ridgeOn ? L.all.slice(0, L.all.indexOf(shown()[0]) + 1) : L.all, crest = colleges.map(function (c, i) { return summit(i); });
+    var width = colleges.map(function (c) { return c.short.length * 8; }), up = colleges.map(function (c, i) { return clear(i, X[i], width[i] / 2); });
     function box(i) { var y = L.H - up[i], w = width[i] + 16; return [X[i] - w / 2, X[i] + w / 2, y - 30, y]; }
-    function hit(a, b) { return a[0] < b[1] && b[0] < a[1] && a[2] < b[3] && b[2] < a[3]; }
     var got = [];
     colleges.map(function (c, i) { return i; }).sort(function (a, b) { return crest[b] - crest[a]; }).slice(0, 60).forEach(function (i) {
       if (got.length >= (L.small ? 3 : 10) || up[i] - crest[i] > 30) return;
-      if (Math.max.apply(null, [-8, -4, 0, 4, 8].map(function (d) { return over(front, X[i] + d); })) >= crest[i] + 5) return;
+      if (Math.max.apply(null, [-8, -4, 0, 4, 8].map(function (d) { return rock(front, X[i] + d); })) >= crest[i] + 5) return;
       var b = box(i);
-      if (b[0] > 8 && b[1] < L.W - 8 && got.every(function (j) { return !hit(b, box(j)); })) got.push(i);
+      if (b[0] > 8 && b[1] < L.W - 8 && got.every(function (j) { return !meet(b, box(j)); })) got.push(i);
     });
     return got.map(function (i) { return '<p class="cfr-tag" style="left:' + X[i].toFixed(1) + "px;top:" + (L.H - up[i]).toFixed(1) + 'px">' + esc(colleges[i].short) + "</p>"; }).join("");
+  }
+  /* Where the lit names stand: each on its thread over its own mountain, slid along it or raised a row where another is in the way,
+     and a name that stands there already as it is, if it can. Of all the ways, the one that keeps the most names, then the one
+     that moves them least. Where a narrow window has no room for them all, the college named last goes without. */
+  function spread(on, tags) {
+    var best = { cost: Infinity }, box = range.appendChild(make('<div style="visibility:hidden">' + on.map(function (i) { return '<p class="cfr-tag">' + esc(colleges[i].short) + "</p>"; }).join("") + "</div>")), wide = $$("p", box).map(half);
+    box.remove();
+    var ways = on.map(function (i, j) {
+      var short = colleges[i].short, w = wide[j], over = L.X[i], own = tags.filter(function (t) { return t.short === short; })[0], all = [];
+      [0, 0.25, -0.25, 0.5, -0.5, 0.75, -0.75, 1, -1].forEach(function (d) {
+        var x = Math.min(L.W - 16 - w, Math.max(16 + w, over + d * (w + 5))), least = L.under(x - w - 3, x + w + 3) + 32, sky = L.H - clear(i, x, w) - 24, y = Math.max(least, sky);
+        for (var row = 0; row < 3 && (!row || y - 30 * row >= least); row++) all.push({ short: short, w: w, x: x, y: y - 30 * row, over: over, drop: Math.max(18, L.H - summit(i) - y + 30 * row + 16), cost: Math.abs(d) + row * 1.2 + (y - sky) / 30 + (own ? 3 : 0) });
+      });
+      return own ? [Object.assign(own, { cost: 0 })].concat(all) : all;
+    });
+    (function next(n, had, cost) {
+      if (cost >= best.cost) return;
+      if (n === ways.length) { best = { all: had, cost: cost }; return; }
+      ways[n].forEach(function (s) { if (had.every(function (t) { return !cross(s, t); })) next(n + 1, had.concat(s), cost + s.cost); });
+      next(n + 1, had, cost + 100 - 30 * n);   /* more than all that moving them can come to */
+    })(0, [], 0);
+    return best.all;
+  }
+  function half(n) { return (n.offsetWidth || n.textContent.length * 8) / 2; }
+  /* two names, or a name and the thread of the other */
+  function cross(a, b) {
+    function name(s) { return [s.x - s.w - 3, s.x + s.w + 3, s.y - 30, s.y]; }
+    function thread(s) { return [s.over - 2, s.over + 2, s.y, s.y + (s.drop || 0)]; }
+    return meet(name(a), name(b)) || meet(name(a), thread(b)) || meet(thread(a), name(b));
+  }
+  /* A college's light: the height of its middle, its width and its height. Where every name is shown it stays off the sky their small
+     letters are read on: inside the rock, as large as the skyline over it allows, or from the zero line up. */
+  function glow(i) {
+    var h = summit(i), foot = L.all[0].base, wide = L.small ? 150 : 190, best = [0, 0, 0];
+    if (L.bars) return L.names ? [(h + foot + 45) / 2, Math.max(56, L.each * 5), h - foot + 45] : [(h + foot) / 2, Math.max(56, L.each * 5), h - foot + 90];
+    if (!L.names) return [h - wide * 0.17, wide, wide];
+    [0.35, 0.45, 0.55, 0.65].forEach(function (part) {
+      var x = L.X[i], mid = part * rock(L.all, x), r = wide / 2;
+      for (var d = -r; d <= wide / 2; d += 5) if (x + d > 0 && x + d < L.W) r = Math.min(r, Math.sqrt(d * d + Math.pow(Math.max(0, rock(L.all, x + d) - 6 - mid), 2)));
+      if (2 * r > best[1]) best = [mid, 2 * r, 2 * r];
+    });
+    return best;
+  }
+  /* The colleges this week's sentence names, lit: a light on the mountain or the bars, and the name above it on a thread. With
+     College names on, the name that is there only brightens. A college the next sentence names too stays lit, so each light is one
+     element, known by what it is and where. soft: the old lights fade, as the words do. */
+  function light(soft) {
+    if (!L || turning) return;
+    var on = !week || !home() ? [] : $$(".cfr-now [data-cfr-college]", week).map(function (b) { return colleges.map(function (c) { return c.name; }).indexOf(b.getAttribute("data-cfr-college")); }).filter(function (i) { return i >= 0; });
+    var tags = $$(".cfr-tags>.cfr-tag", range).map(function (n) { var s = n.textContent; return { n: n, short: s, w: half(n), x: parseFloat(n.style.left), y: parseFloat(n.style.top) }; });
+    var layer = $(".cfr-lights", range), parts = [], spots = L.names ? [] : spread(on, tags);
+    $$(".cfr-tags>.cfr-name", range).forEach(function (n, i) { n.classList.toggle("cfr-lit", on.indexOf(i) >= 0); });
+    /* a name in the way of a lit one steps back. A lit college's own name is moved only where another stands in its place, so it does too */
+    tags.forEach(function (t) { t.n.classList.toggle("cfr-yields", spots.indexOf(t) < 0 && spots.some(function (s) { return cross(s, t); })); });
+    function px(v) { return v.toFixed(1) + "px"; }
+    on.forEach(function (i) {
+      var g = glow(i);
+      parts.push('<i class="cfr-glow" style="left:' + px(L.X[i]) + ";top:" + px(L.H - g[0]) + ";width:" + px(g[1]) + ";height:" + px(g[2]) + '"></i>');
+    });
+    spots.forEach(function (s) { if (!s.n) parts.push('<p class="cfr-tag" style="left:' + px(s.x) + ";top:" + px(s.y) + ";--cfr-aside:" + px(s.over - s.x) + ";--cfr-drop:" + px(s.drop) + '">' + esc(s.short) + "</p>"); });
+    if (!layer && parts.length) layer = range.insertBefore(make('<div class="cfr-lights"></div>'), $(".cfr-tags", range));
+    if (!layer) return;
+    layer.style.width = L.swipes ? L.W + "px" : "";
+    var have = Array.prototype.slice.call(layer.children);
+    parts.forEach(function (html) {
+      var n = have.filter(function (h) { return h.cfrPart === html; })[0];
+      if (n) n.classList.remove("cfr-goes"); else layer.appendChild(make(html)).cfrPart = html;
+    });
+    have.forEach(function (n) {
+      if (parts.indexOf(n.cfrPart) >= 0) return;
+      if (!soft) return n.remove();
+      n.classList.add("cfr-goes");
+      setTimeout(function () { if (n.classList.contains("cfr-goes")) n.remove(); }, 400);
+    });
   }
   function ridge(k) {
     ridgeOn = k;
@@ -890,6 +1000,7 @@
      same shape all the way, with its light and its lines left out while it moves. A reader who asked for less motion has the
      new look at once. */
   var turning = 0, midway = null;
+  function calm() { return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches); }
   function halt() { if (turning) { cancelAnimationFrame(turning); below.style.visibility = ""; } turning = 0; midway = null; }
   function show(bars, names) {
     if (!L || bars === look.bars && names === look.names) return;
@@ -909,7 +1020,7 @@
   function turn() {
     var was = L, from = midway || places(), slid = range.scrollLeft, begun = 0;
     drop(); halt();
-    if (!window.requestAnimationFrame || window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches || !layout()) return drawRange();
+    if (!window.requestAnimationFrame || calm() || !layout()) return drawRange();
     if (was.swipes && !L.swipes) from.shapes.concat(from.names ? [from.names] : []).forEach(function (a) { a.forEach(function (v) { v[0] -= slid; }); });
     var to = places(), box = $(".cfr-tags", range), moves = JSON.stringify(from.shapes) !== JSON.stringify(to.shapes), stay = from.names && to.names, change = ".cfr-tag" + (stay ? "" : ",.cfr-name");
     range.classList.toggle("cfr-moving", moves);
@@ -920,7 +1031,7 @@
     /* the ground changes color with the shapes on it, and thins into the zero line. It moves its text color, since a browser
        cannot start a fill from a mixed one */
     paths.forEach(function (p) { if (!p.ground) return; p.ground.setAttribute("width", L.W + 4); if (was.bars !== L.bars) p.ground.classList.add(L.bars ? "cfr-thins" : "cfr-lands"); });
-    $$(change, box).forEach(function (n) { n.classList.add("cfr-goes"); });
+    $$(change, box).concat($$(".cfr-lights>*", range)).forEach(function (n) { n.classList.add("cfr-goes"); });
     $$(change, make("<div>" + tags() + "</div>")).forEach(function (n) { n.classList.add("cfr-comes"); box.appendChild(n); });
     var names = stay ? $$(".cfr-name:not(.cfr-goes)", box) : [], steps = L.all.map(function (l, r) { return l.w.map(function (w, i) { return stride(Math.max(was.bars ? 0 : was.all[r].w[i], L.bars ? 0 : w)); }); });
     function frame(time) {
@@ -1027,7 +1138,7 @@
     var old = $("#kpiSectionWrapper"), more = $("#cplAnalyticsWrapper"), table = $(".ca-card", pane), chart = $("#cplPathChart");
     early = make('<div class="cfr cfr-home"><p class="cfr-cap" hidden>' + CAPS[0] + "</p>" +
       '<div class="cfr-figs"></div><div class="cfr-also"></div><div class="cfr-more"></div><section class="cfr-fold" id="cfr-figures" hidden></section><section class="cfr-fold" id="cfr-path" aria-label="Path to 2030" hidden></section></div>');
-    late = make('<div class="cfr cfr-home"><section class="cfr-week" aria-labelledby="cfr-week" hidden><h2 class="cfr-two" id="cfr-week">This week in the colleges</h2><div></div></section><section class="cfr-wall" aria-labelledby="cfr-wall"><h2 class="cfr-two" id="cfr-wall">On view</h2><div class="cfr-hang"></div></section></div>');
+    late = make('<div class="cfr cfr-home"><section class="cfr-wall" aria-labelledby="cfr-wall"><h2 class="cfr-two" id="cfr-wall">On view</h2><div class="cfr-hang"></div></section></div>');
     below = make('<section class="cfr cfr-below" id="cfr-colleges" aria-labelledby="caTitle"></section>');
     pane.insertBefore(early, old || pane.firstChild);
     pane.insertBefore(late, more || null);
@@ -1140,10 +1251,59 @@
     if (w.moved > 0) lines.push(num(w.moved) + (w.moved === 1 ? " college" : " colleges") + " moved forward since " + dayName(w.since) + ".");
     return lines;
   }
-  function drawWeek(w) {
-    var lines = w && w.since ? weekLines(w) : [], box = $(".cfr-week", late);
-    box.hidden = !lines.length;
-    $("div", box).innerHTML = lines.map(function (l) { return "<p>" + l + "</p>"; }).join("");
+  /* In the band's right third, one sentence at a time. Each stands seven seconds, the pace of the CPL stories (MS in
+     library/story_hero.js). The turning waits while the pointer or the keyboard is in the block, while a panel is open, while the
+     browser tab is hidden and after Pause; where less motion is asked for, it is turned by hand. Nobody listening to the page is
+     interrupted: a sentence is announced after Next, and never when it comes by itself. */
+  var PACE = 7000, week = null, told = 0, paused = false, near = false, turnTimer = 0;
+  function drawWeek(lines) {
+    if (week || FRONT.failed) return;
+    if (!lines.length) return drawRange();   /* the room kept for it has gone */
+    var many = lines.length > 1;
+    week = make('<section class="cfr-week" aria-labelledby="cfr-week"><h2 id="cfr-week">This week in the colleges</h2><div class="cfr-lines" aria-live="off">' + lines.map(function (l) { return "<p>" + l + "</p>"; }).join("") + "</div>" +
+      (many ? '<div class="cfr-turns"><button type="button" class="cfr-w" data-cfr-turn="next">Next</button><button type="button" class="cfr-w" data-cfr-turn="pause" data-word="Pause">Pause</button>' + word("week", "See all") + "</div>" : "") + "</section>");
+    band.insertBefore(week, how);
+    if (many) {
+      $(".cfr-nav", band).appendChild(panel("week", "All of this week"));
+      $(".cfr-in", panels.week).innerHTML = '<h2 tabindex="-1">This week in the colleges</h2><ul class="cfr-told">' + lines.map(function (l) { return "<li>" + l + "</li>"; }).join("") + "</ul>";
+      week.addEventListener("pointerenter", function () { near = true; wind(); });
+      week.addEventListener("pointerleave", function () { near = false; wind(); });
+      ["focusin", "focusout"].forEach(function (n) { week.addEventListener(n, wind); });
+      document.addEventListener("visibilitychange", wind);
+      var less = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)");
+      if (less && less.addEventListener) less.addEventListener("change", rest);
+      rest();
+    }
+    tell(0);
+    drawRange();
+    /* the letters these sentences are set in may still be on their way, and they decide how much room a sentence takes */
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawRange);
+  }
+  /* One size for all of them: the largest, up to 27 pixels, at which the tallest still fits beside the figures, or in the room kept
+     for it under them on a narrow window. */
+  function fitWeek() {
+    if (!week) return;
+    var size = 27, room = parseFloat(getComputedStyle(week).minHeight) || lead.offsetHeight;
+    do week.style.setProperty("--cfr-line", size / 16 + "rem"); while (week.offsetHeight > room && (size -= 0.5) >= 17);
+  }
+  function tell(n, asked) {
+    var box = $(".cfr-lines", week), all = $$("p", box);
+    told = n % all.length;
+    box.setAttribute("aria-live", asked ? "polite" : "off");
+    all.forEach(function (p, i) { p.classList.toggle("cfr-now", i === told); });
+    light(true);
+  }
+  function waits() { return paused || near || !!openKey || document.hidden || !home() || calm() || !!$(":focus-visible", week); }
+  /* a sentence has its whole time again after any wait; beside Sierra's open panel it stays, and looks again when that time is over */
+  function wind() {
+    clearTimeout(turnTimer);
+    if (!week || !$(".cfr-turns", week) || waits()) return;
+    turnTimer = setTimeout(function () { if (!waits() && !root.classList.contains("sbar-open")) tell(told + 1); wind(); }, PACE);
+  }
+  function rest() { $("[data-cfr-turn=pause]", week).hidden = calm(); wind(); }
+  function turnBy(k) {
+    if (k === "next") tell(told + 1, true); else { paused = !paused; $("[data-cfr-turn=pause]", week).textContent = paused ? "Play" : "Pause"; }
+    wind();
   }
 
   /* ---------- on view: the places worth a visit ---------- */
@@ -1188,7 +1348,7 @@
     filled = true;
     drawFigures();
     get("kpi_history.json").then(function (h) { history = (Array.isArray(h) ? h : []).filter(function (r) { return r && r.date && r.students > 0; }); if (!history.length) { history = null; return; } drawGrowth(); drawFigures(); }).catch(function () { /* no history: today's figures stand alone */ });
-    get("kb/status/front_week.json").then(drawWeek).catch(function () { /* no week file: the section stays out */ });
+    readWeek().then(drawWeek);
   }
 
   /* ---------- the search box also knows every view and every college ---------- */
@@ -1239,6 +1399,7 @@
       if (a("search") != null) { shut(false); window.scrollTo(0, 0); var box = $("#qs-input"); if (box) box.focus(); return; }
       if (a("ridge")) return ridge(ridgeOn === a("ridge") ? null : a("ridge"));
       if (a("ahead") != null) return drawLead(!!a("ahead"));
+      if (a("turn")) return turnBy(a("turn"));
       if (a("how")) return a("how") === "names" ? show(look.bars, !look.names) : show(a("how") === "bars", look.names);
       if (a("college")) return goCollege(a("college"));
       if (a("fold")) return fold(a("fold"), b.getAttribute("aria-expanded") !== "true");
@@ -1279,8 +1440,11 @@
       if (window.console) console.error("[cobi_front] the old front is showing:", e);
       return;
     }
-    skylines.then(function (file) {
-      readPeaks(file);
+    /* the range is drawn once, with the week's words already over it: their small file was asked for together with the skylines,
+       and is waited for a second and a half at most */
+    var week = new Promise(function (ok) { if (weekRead) weekRead.then(ok); else ok(); setTimeout(ok, 1500); });
+    Promise.all([skylines, week]).then(function (files) {
+      readPeaks(files[0]);
       range.hidden = how.hidden = false; range.setAttribute("aria-valuemax", colleges.length);
       drawRange();
       $(".cfr-cap", early).hidden = false;

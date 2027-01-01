@@ -18,7 +18,13 @@
 //   D. The figures: read from the page, a missing one left out and never zero, a count under ten never written out, the
 //      three at one size, goals from the workplan, the average for each student from the figures above it, changes and
 //      growth like with like, and no funding figure.
-//   E. This week in the colleges: both dates, no list of colleges with nothing, no section when there is no week.
+//   E. This week in the colleges, in the header: both dates, no list of colleges with nothing, one sentence at a time and
+//      seven seconds each. It waits under the pointer and the keyboard, after Pause, in a browser tab out of sight, while a
+//      panel is open and for a reader who asked for less motion, and Next works in each. The colleges it names are lit on
+//      the range and no other, none is written there twice, a name in the way steps back, and the names of neighbors share the
+//      sky with each thread over its own mountain. Only Next is announced. See all lists every line. Without news the header is
+//      as it was; the section below the figures is gone. The room is kept from the start. Where it stands, and that nothing
+//      moves when it turns, is measured in a browser (the cobi-front targets).
 //   F. The keyboard and the addresses: the ridges walk by arrow key, Escape gives focus back, each part of Today opens
 //      from a link, and the search box finds every view and every college.
 //   G. The files: both pages alike, the script and the icon in place, every color a token, no word in capitals, no
@@ -168,6 +174,138 @@ function sidePanels() {
 }
 const press = (p, key, on) => (on || p.d.activeElement).dispatchEvent(new p.w.KeyboardEvent("keydown", { key, bubbles: true, cancelable: true }));
 
+// ── E. this week in the header ──
+async function headline() {
+  /* the seven seconds run on a clock of this test's own (pass), and every other timer on the real one; less motion and a browser
+     tab out of sight are switches too */
+  const clock = (w) => {
+    const set = w.setTimeout.bind(w), clear = w.clearTimeout.bind(w), held = new Map(), plain = w.matchMedia, told = [];
+    let now = 0, id = 1e6;
+    w.setTimeout = (f, ms, ...a) => ms > 5000 && ms < 10000 ? (held.set(++id, { f, at: now + ms }), id) : set(f, ms, ...a);
+    w.clearTimeout = (t) => { if (!held.delete(t)) clear(t); };
+    w.pass = (ms) => { const end = now + ms; for (let next; (next = [...held].filter((h) => h[1].at <= end).sort((a, b) => a[1].at - b[1].at)[0]);) { now = next[1].at; held.delete(next[0]); next[1].f(); } now = end; };
+    w.armed = () => held.size;
+    w.matchMedia = (q) => Object.assign(plain(q), /reduce/.test(q) ? { matches: !!w.calm, addEventListener(n, f) { told.push(f); } } : {});
+    w.less = (on) => { w.calm = on; told.forEach((f) => f()); };
+    Object.defineProperty(w.document, "hidden", { configurable: true, get: () => !!w.away });
+    w.leave = (away) => { w.away = away; w.document.dispatchEvent(new w.Event("visibilitychange")); };
+  };
+  const week = (more) => ({ "kb/status/front_week.json": Object.assign({ as_of: "2026-12-28", since: "2026-12-20", moved: 0, students: [], applied: [], transcribed: [], reached: [] }, more) });
+  const says = (p) => p.$$(".cfr-week .cfr-now").map(words).join(" + "), turn = (p, k) => p.$('.cfr-week [data-cfr-turn="' + k + '"]');
+  const place = (name) => (1440 * 0.012 + 1440 * 0.976 / 115 * (COLLEGES.indexOf(name) + 0.5)).toFixed(1) + "px";
+  /* what is lit now, and every name that stands on the range and is not on its way out */
+  const lights = (p) => p.$$(".cfr-lights>.cfr-glow:not(.cfr-goes)").map((n) => n.style.left).sort(), named = (p) => p.$$(".cfr-tags>.cfr-tag:not(.cfr-yields),.cfr-tags>.cfr-name,.cfr-lights>.cfr-tag:not(.cfr-goes)").map(words);
+  const twice = (a) => a.filter((n, i) => a.indexOf(n) !== i);
+
+  /* a week without news, and no week file at all: nothing of this is in the header */
+  const none = await open({ before: clock, files: { "kb/status/front_week.json": null } }), quiet = await open({ before: clock, files: week() });
+  const bare = (p) => p.$(".header").outerHTML;
+  check("E ⭐ without news the header is as it was: no block, no light, no room kept for them", bare(none) === bare(quiet) && !/cfr-week|cfr-light|cfr-glow|This week/.test(bare(quiet)) && quiet.$(".cfr-lead").nextElementSibling === quiet.$(".cfr-how") && !quiet.d.documentElement.hasAttribute("data-cfr-week") && !quiet.w.armed(), firstDifference(bare(none), bare(quiet)));
+  /* whose names the range shows by itself: one of them will be in the news, and so will the neighbor of another */
+  const short = Object.fromEntries(quiet.F._colleges().map((c) => [c.short, c.name])), own = quiet.$$(".cfr-tags>.cfr-tag").map((n) => short[words(n)]);
+  const beside = own.map((n) => [n, COLLEGES[COLLEGES.indexOf(n) + 2]]).filter((x) => x[1] && !own.includes(x[1]) && x[0] !== own[0]).pop(), FAR = COLLEGES[60], [HERE, NEAR] = [own[0], beside[1]];
+  none.close(); quiet.close();
+
+  const p = await open({ before: clock, files: week({ moved: 4, students: [[HERE, 118], [NEAR, 27]], applied: [[HERE, 1294]], reached: [[FAR, 12]] }) }), block = p.$(".cfr-week"), all = p.$$(".cfr-lines p").map(words), now = () => all.indexOf(says(p));
+  check("E ⭐ it stands between the figures and the words by the range, one sentence showing, with three words under it", p.$(".cfr-lead").nextElementSibling === block && block.nextElementSibling === p.$(".cfr-how") && all.length === 4 && now() === 0 && same(p.$$(".cfr-turns button").map(words), ["Next", "Pause", "See all"]) && block.getAttribute("aria-labelledby") === "cfr-week" && words(p.$("#cfr-week")) === "This week in the colleges", all.join(" | "));
+
+  // the colleges it names, lit
+  const first = lights(p), stays = p.$(".cfr-lights>.cfr-glow"), tag = (n) => p.$$(".cfr-tags>.cfr-tag").find((t) => short[words(t)] === n);
+  check("E ⭐ the two colleges of a sentence are lit where they stand, and no other", same(first, [place(HERE), place(NEAR)].sort()), first + " for " + [place(HERE), place(NEAR)]);
+  check("E ⭐ a name that stands on the range already is not written again; the other is written once", own.includes(HERE) && !twice(named(p)).length && named(p).includes(words(tag(HERE))) && same(p.$$(".cfr-lights>.cfr-tag").map((n) => short[words(n)]), [NEAR]), twice(named(p)).join(", "));
+  check("E ⭐ a name in the way of a lit one steps back, and no name that is lit does", tag(beside[0]).classList.contains("cfr-yields") && !tag(HERE).classList.contains("cfr-yields") && p.$$(".cfr-yields").length < own.length - 1, p.$$(".cfr-yields").map(words).join(", "));
+  turn(p, "next").click();
+  check("E ⭐ a college the next sentence names too stays lit, and the other goes", same(lights(p), [place(HERE)]) && p.$$(".cfr-lights>.cfr-glow").includes(stays) && !tag(beside[0]).classList.contains("cfr-yields"), lights(p).join(", "));
+  turn(p, "next").click(); const third = lights(p); turn(p, "next").click();
+  check("E ⭐ a sentence that names no college lights none", same(third, [place(FAR)]) && now() === 3 && !lights(p).length && !p.$(".cfr-yields"), third + " | " + lights(p));
+  await wait(450);
+  check("E what was lit is gone once it has faded", !p.$(".cfr-lights").children.length);
+
+  // the pace
+  p.w.pass(6999); const early = now(); p.w.pass(1); const onTime = now(); p.w.pass(6999); const still = now(); p.w.pass(1);
+  check("E ⭐ a sentence stands seven seconds and not less, and after the last the first comes again", early === 3 && onTime === 0 && still === 0 && now() === 1, [early, onTime, still, now()].join(" "));
+
+  // what it waits for: the turning stops at once, Next works all the same, and the seven seconds begin again when the wait is over
+  const fire = (n, e) => n.dispatchEvent(new p.w.Event(e)), resources = p.$('.cfr-menu [data-cfr-open="links"]'), up = (n) => n.dispatchEvent(new p.w.KeyboardEvent("keyup", { key: "Enter", bubbles: true })), go = async (hash) => { p.w.location.hash = hash; await wait(90); };
+  const WAITS = {
+    "the pointer is in it": [() => fire(block, "pointerenter"), () => fire(block, "pointerleave")],
+    "the keyboard is in it": [() => { press(p, "Tab", p.d.body); turn(p, "next").focus(); }, () => turn(p, "next").blur(), () => { press(p, "Enter"); turn(p, "next").click(); up(turn(p, "next")); }],
+    "Pause is on": [() => turn(p, "pause").click(), () => turn(p, "pause").click()],
+    "the browser tab is out of sight": [() => p.w.leave(true), () => p.w.leave(false)],
+    "a menu is open": [() => resources.click(), () => { press(p, "Escape", p.d.body); p.d.activeElement.blur(); }],
+    "See all is open": [() => p.$('.cfr-week [data-cfr-open="week"]').click(), () => { press(p, "Escape", p.d.body); p.d.activeElement.blur(); }],
+    "less motion is asked for": [() => p.w.less(true), () => p.w.less(false)],
+    "another view is open": [() => go("#library"), () => go("#dashboard")]
+  };
+  for (const [what, [begin, end, next]] of Object.entries(WAITS)) {
+    p.w.pass(3000); await begin();
+    /* 25 seconds are three turns of these four sentences, so a turn that should not have come never ends where it began */
+    const from = now(); p.w.pass(25000); const held = now(); (next || (() => turn(p, "next").click()))(); const pressed = now(); p.w.pass(25000); const after = now(); await end();
+    p.w.pass(6999); const not = now(); p.w.pass(1);
+    check("E ⭐ while " + what + " it waits, Next works, and seven seconds later it goes on", held === from && pressed === (from + 1) % 4 && after === pressed && not === pressed && now() === (pressed + 1) % 4, [from, held, pressed, after, not, now()].join(" "));
+  }
+  turn(p, "next").focus(); const from = now(); p.w.pass(7000); turn(p, "next").blur();
+  check("E a word pressed with the mouse keeps the keyboard, and holds nothing once the pointer has left", now() === (from + 1) % 4, from + " " + now());
+  turn(p, "pause").click(); const play = words(turn(p, "pause")); turn(p, "pause").click();
+  p.w.less(true); const gone = turn(p, "pause").hidden; p.w.less(false);
+  check("E Pause reads Play while it is on, keeps its width, and is not offered where nothing turns by itself", play === "Play" && words(turn(p, "pause")) === "Pause" && turn(p, "pause").dataset.word === "Pause" && gone && !turn(p, "pause").hidden);
+  check("E ⭐ after another view Today's range is lit again", same(lights(p), lit(p)), lights(p).join(", "));
+  function lit(q) { return q.$$(".cfr-week .cfr-now [data-cfr-college]").map((b) => place(b.getAttribute("data-cfr-college"))).sort(); }
+
+  // who hears it
+  const live = () => p.$(".cfr-lines").getAttribute("aria-live"); p.w.pass(7000); const quietly = live(); turn(p, "next").click(); const aloud = live(); p.w.pass(7000);
+  check("E ⭐ a sentence that comes by itself interrupts nobody; the one after Next is announced, politely", quietly === "off" && aloud === "polite" && live() === "off" && !p.$$(".cfr-week [role=alert],.cfr-week [role=status]").length, [quietly, aloud, live()].join(" "));
+
+  // See all
+  const word = p.$('.cfr-week [data-cfr-open="week"]'), sheet = p.$("#cfr-panel-week"); word.focus(); word.click();
+  const listed = p.$$("li", sheet).map(words), at = p.d.activeElement;
+  check("E ⭐ See all opens every line of the week in the page's own panel, its colleges still to be pressed", !sheet.hidden && same(listed, all) && same(p.$$("li [data-cfr-college]", sheet).map(words), p.$$(".cfr-lines [data-cfr-college]").map(words)) && word.getAttribute("aria-expanded") === "true" && word.getAttribute("aria-controls") === sheet.id && at === p.$("h2", sheet) && !!p.$("[data-cfr-close]", sheet), listed.join(" | "));
+  press(p, "Escape", p.d.body);
+  check("E Escape closes it and gives the keyboard back to the word", sheet.hidden && p.d.activeElement === word && word.getAttribute("aria-expanded") === "false"); word.blur();
+
+  // every look: each sentence, its colleges lit and no other, no name twice
+  const bad = [], looked = [];
+  for (const [look, press] of [["the mountains", null], ["College names", "names"], ["both", "bars"], ["Bars", "names"], ["the mountains again", "mountains"]]) {
+    if (press) { p.$('[data-cfr-how="' + press + '"]').click(); await wait(1100); }
+    for (let i = 0; i < 4; i++) {
+      const mine = p.$$(".cfr-week .cfr-now [data-cfr-college]").map((b) => b.getAttribute("data-cfr-college")), on = p.$$(".cfr-name.cfr-lit").map((n) => short[words(n)]), names = named(p).map((n) => short[n]);
+      if (twice(named(p)).length) bad.push(look + " " + i + " twice: " + twice(named(p)));
+      if (p.$$(".cfr-lights>.cfr-glow:not(.cfr-goes)").length !== mine.length || !mine.every((n) => names.includes(n))) bad.push(look + " " + i + " not lit: " + mine);
+      if (p.$(".cfr-name") ? !same(on.slice().sort(), mine.slice().sort()) || p.$(".cfr-lights>.cfr-tag:not(.cfr-goes)") : on.length) bad.push(look + " " + i + " brightened: " + on);
+      looked.push(mine.length); turn(p, "next").click();
+    }
+  }
+  check("E ⭐ on the mountains and on the bars, names shown or not, each sentence lights its own colleges and writes none twice", !bad.length && looked.join("").split("").sort().join("") === "00000111111111122222".slice(0, looked.length), bad.join(" | ") + " " + looked.join(""));
+  check("E nothing broke", !p.errors.length && !p.F.failed, p.errors.join(" | ")); p.close();
+
+  const one = await open({ before: clock, files: week({ moved: 1 }) });
+  check("E ⭐ a week with one line has no Next, no Pause and no See all, and nothing turns", words(one.$(".cfr-week")) === "This week in the colleges1 college moved forward since December 20." && !one.$(".cfr-week button,.cfr-turns,#cfr-panel-week") && !one.w.armed() && one.d.documentElement.getAttribute("data-cfr-week") === "1", words(one.$(".cfr-week")));
+  one.close();
+
+  /* three neighbors in one sentence, the one in the middle with a name on the range already: a thread over the wrong mountain would name
+     the wrong college */
+  const mid = COLLEGES.indexOf(own.find((n) => COLLEGES.indexOf(n) > 20 && COLLEGES.indexOf(n) < 90)), three = [mid, mid - 1, mid + 1].map((i) => COLLEGES[i]);
+  const near = await open({ before: clock, files: week({ students: three.map((n, i) => [n, 90 - i]), moved: 3 }) }), over = {};
+  near.$$(".cfr-lights>.cfr-tag").forEach((n) => { over[short[words(n)]] = (parseFloat(n.style.left) + parseFloat(n.style.getPropertyValue("--cfr-aside"))).toFixed(1) + "px"; });
+  const alone = three.filter((n) => !over[n]), put = near.$$(".cfr-tags>.cfr-tag:not(.cfr-yields),.cfr-lights>.cfr-tag").map((n) => ({ says: words(n), x: parseFloat(n.style.left), y: parseFloat(n.style.top), w: words(n).length * 4 }));
+  const on = put.flatMap((a, i) => put.slice(i + 1).filter((b) => Math.abs(a.x - b.x) < a.w + b.w && Math.abs(a.y - b.y) < 24).map((b) => a.says + " on " + b.says));
+  check("E ⭐ neighbors named together each have a name, once, on a thread over their own mountain, and none runs into another", lights(near).length === 3 && three.every((n) => named(near).filter((s) => short[s] === n).length === 1) && Object.keys(over).every((n) => over[n] === place(n)) && alone.length < 2 && alone.every((n) => n === three[0]) && !on.length, JSON.stringify([three, over, alone, on]));
+  near.close();
+
+  /* on a narrow window the band is taller for it: the room is there before the file is, and goes only when there is no news. The range is
+     drawn once, when the week is known, and does not wait longer than a second and a half for a file that never comes */
+  const later = (week) => { const gate = {}; gate.before = (w) => { const real = w.fetch, held = new Promise((ok) => { gate.go = ok; }); w.fetch = (u) => /front_week\.json/.test(String(u)) ? held.then(() => week ? { ok: true, status: 200, json: () => Promise.resolve(week) } : { ok: false, status: 404 }) : real(u); }; return gate; };
+  const NEWS = week({ moved: 2, students: [[FAR, 30]] })["kb/status/front_week.json"], attr = (p) => p.d.documentElement.getAttribute("data-cfr-week"), kept = [], drawn = [];
+  for (const news of [NEWS, null]) { const gate = later(news), q = await open(gate); kept.push(attr(q)); drawn.push(!!q.$(".cfr-ridge")); gate.go(); await wait(60); kept.push(attr(q)); drawn.push(!!q.$(".cfr-ridge")); q.close(); }
+  check("E ⭐ its room is kept before its file is in, and given back in a week without it; the range waits for it and is drawn once", same(kept, ["", "2", "", null]) && same(drawn, [false, true, false, true]), JSON.stringify([kept, drawn]));
+  const never = await open(later(NEWS)); await wait(1500);
+  check("E a file that never comes holds the range a second and a half, and no longer", !!never.$(".cfr-ridge") && !never.errors.length && !never.F.failed, never.errors.join(" | "));
+  never.close();
+  const inside = await open({ at: "#library", files: { "kb/status/front_week.json": NEWS } });
+  check("E a visit that opens on a view does not ask for the week until Today does", attr(inside) === null && !inside.$(".cfr-week") && !!inside.$(".cfr-ridge"), attr(inside));
+  inside.close();
+}
+
 // ── I. how the range is shown: every name, and bars by district ──
 async function looks() {
   const calm = (w) => { const plain = w.matchMedia; w.matchMedia = (q) => Object.assign(plain(q), { matches: /reduce/.test(q) }); Object.defineProperty(w.Element.prototype, "clientWidth", { get() { return w.wide || 1440; } }); };
@@ -187,7 +325,7 @@ async function looks() {
   const BY_DISTRICT = COLLEGES.slice().sort((a, b) => district[a].localeCompare(district[b], "en") || a.localeCompare(b, "en")), VALUE = Object.fromEntries(ROWS.map((r) => [r.college, r]));
   const s = await open({ before: calm, files: { "kb/reference/funding_college_map.json": LIST } }), R = s.$(".cfr-range"), asDrawn = markup(s), kept = () => JSON.stringify([Object.keys(s.w.localStorage).sort(), Object.keys(s.w.sessionStorage).sort()]), keptAtFirst = kept();
   const short = Object.fromEntries(s.F._colleges().map((c) => [c.short, c.name]));
-  check("I three words by the range say how it is shown, with the state of each", same(s.$$(".cfr-how button").map(words), ["College names", "Mountains", "Bars"]) && pressedNow(s) === "false true false" && !s.$(".cfr-how").hidden && s.$('.cfr-how [role="group"]').getAttribute("aria-label") === "Show colleges as" && s.$(".cfr-how").nextElementSibling === R && s.$(".cfr-how").previousElementSibling === s.$(".cfr-lead"), pressedNow(s));
+  check("I three words by the range say how it is shown, with the state of each", same(s.$$(".cfr-how button").map(words), ["College names", "Mountains", "Bars"]) && pressedNow(s) === "false true false" && !s.$(".cfr-how").hidden && s.$('.cfr-how [role="group"]').getAttribute("aria-label") === "Show colleges as" && s.$(".cfr-how").nextElementSibling === R && s.$(".cfr-how").previousElementSibling === s.$(".cfr-week") && s.$(".cfr-week").previousElementSibling === s.$(".cfr-lead"), pressedNow(s));
 
   how(s, "names").click();
   let up = hung(s), rocks = ["s", "a", "t"].flatMap((k) => shapes(s, k));
@@ -505,7 +643,7 @@ async function looks() {
 
   const lead = p.$$(".cfr-fig").map(lines);
   /* the microcopy standard (Sam, 2026-12-29: "Stop overexplaining in COBI's UI") */
-  const long = p.$$(".cfr button, .cfr-menu button, .cfr-panel button").filter((n) => !n.matches("[data-cfr-college]")).map((n) => words(n)).filter((t) => t.split(" ").length > 4 && !["Credit for Prior Learning Initiative", "Claude + KB Cheat Sheet"].includes(t));
+  const long = p.$$(".cfr button, .cfr-menu button, .cfr-panel button, .cfr-week button").filter((n) => !n.matches("[data-cfr-college]")).map((n) => words(n)).filter((t) => t.split(" ").length > 4 && !["Credit for Prior Learning Initiative", "Claude + KB Cheat Sheet"].includes(t));
   check("D ⭐ no button on the front page runs past four words, a name aside", long.length === 0, long.join(" | "));
   check("D ⭐ the page does not explain its own picture, controls or counts", !/In front, students served|keeps it for your next visit|Each change compares|An empty place means|the way to \d/.test(p.$$(".header, .cfr").map((n) => n.textContent).join(" ")));
   check("D ⭐ the three figures are the page's own, with the workplan's goals", same(lead, ["65,000 students served, by college | Students served | 26% of 250,000 by 2030", "300,000 units of credit applied, by college | Units of credit applied | 40% of at least 750,000 by 2030 4.6 per student", "150,000 units of credit transcribed, by college | Units of credit transcribed | 20% of 750,000 by 2030 2.3 per student"]), JSON.stringify(lead));
@@ -547,12 +685,13 @@ async function looks() {
   check("F ⭐ the ridges walk from north to south by arrow key, each with its college, its figures and its summit", at(BIG).startsWith(BIG + ", 9,000 students served, 80,000 units applied, 70,000 units transcribed. Skyline of ") && !p.$(".cfr-tip").hidden && range.getAttribute("aria-valuenow") === "5" && range.getAttribute("aria-valuemax") === String(COLLEGES.length), said());
   press(p, "Escape", range);
   check("F Escape puts the college down", p.$(".cfr-tip").hidden);
-  check("D a name stands on the ridges, and none on a college with nothing to stand on", p.$$(".cfr-tag").length > 0 && p.$$(".cfr-tag").length <= 10);
-  const shown = p.$$(".cfr").map((n) => n.textContent).join(" ") + p.$(".cfr-lead").textContent;
+  check("D a name stands on the ridges, and none on a college with nothing to stand on", p.$$(".cfr-tags>.cfr-tag").length > 0 && p.$$(".cfr-tags>.cfr-tag").length <= 10);
+  const shown = p.$$(".cfr,.cfr-lead,.cfr-week").map((n) => n.textContent).join(" ");
   check("D ⭐ no funding figure anywhere on it", !/\$[\d,.]+[KMB]?[^.]{0,40}\b(?:funding|award|allocat|expend)|\b(?:funding|award|allocat|expend)\w*[^.]{0,40}\$[\d,.]+/i.test(shown) && !/implementation_funding|allocation|award_/.test(SOURCE) && /#tab-dashboard \.tab-teaser-grid/.test(css));
 
   const week = p.$$(".cfr-week p").map(words);
-  check("E ⭐ the week in a sentence for each thing the colleges did, with its day", same(week, ["Butte College served 118 more students and Gavilan College 27.", "Laney College applied 1,294 more units of credit.", "Merritt College passed its first ten students and has now served 12.", "4 colleges moved forward since December 20."]) && !p.$(".cfr-week").hidden, JSON.stringify(week));
+  check("E ⭐ the week in a sentence for each thing the colleges did, with its day", same(week, ["Butte College served 118 more students and Gavilan College 27.", "Laney College applied 1,294 more units of credit.", "Merritt College passed its first ten students and has now served 12.", "4 colleges moved forward since December 20."]) && p.$(".cfr-week").parentElement === p.$(".header"), JSON.stringify(week));
+  check("E ⭐ the section below the figures is gone", !p.$(".cfr-home .cfr-week,.cfr-home #cfr-week") && !p.$$(".cfr-home h2").some((h) => /This week/.test(h.textContent)) && p.$$("#cfr-week").length === 1);
   p.$('.cfr-week [data-cfr-college="Gavilan College"]').click();
   check("E a college in the week opens its mountain", said().startsWith("Gavilan College, ") && p.d.activeElement === range && !p.$(".cfr-tip").hidden, said());
   check("E it names no college with nothing", !/\b0\b|no students|none|not yet/i.test(p.$(".cfr-week").textContent));
@@ -593,9 +732,9 @@ async function looks() {
   const silent = items(p).filter((v) => !said[v.key] && v.key !== "made-up-view").map((v) => v.key), asked = Object.keys(said).filter((k) => /^(who|what|which|how|when|where|why|look|take|see|find)\b|[.?!]$/i.test(said[k]));
   check("I every view has its line, a noun phrase, and the wall shows it", items(p).length > 40 && !silent.length && !asked.length && same(p.$$(".cfr-hang figcaption > span").map(words), wall(p).map((k) => said[k])), silent + " / " + asked);
   }
-  const drawn = p.$$(".cfr,.cfr-bar,.cfr-nav,.cfr-lead,.cfr-how,.cfr-shelf,.cfr-range").map((n) => n.outerHTML).join(" ");
+  const drawn = p.$$(".cfr,.cfr-bar,.cfr-nav,.cfr-lead,.cfr-week,.cfr-how,.cfr-shelf,.cfr-range").map((n) => n.outerHTML).join(" ");
   check("G ⭐ no internal name is on the page", !/\bSky\b|COBIx/.test(drawn));
-  check("G every control on it is a word", p.$$(".cfr button,.cfr a,.cfr-bar button,.cfr-bar a,.cfr-nav button,.cfr-nav a,.cfr-lead button,.cfr-lead a,.cfr-how button").every((n) => /[A-Za-z0-9]/.test(n.textContent + (n.getAttribute("aria-label") || "")) || n.getAttribute("aria-hidden") === "true"));
+  check("G every control on it is a word", p.$$(".cfr button,.cfr a,.cfr-bar button,.cfr-bar a,.cfr-nav button,.cfr-nav a,.cfr-lead button,.cfr-lead a,.cfr-week button,.cfr-how button").every((n) => /[A-Za-z0-9]/.test(n.textContent + (n.getAttribute("aria-label") || "")) || n.getAttribute("aria-hidden") === "true"));
   p.close();
 
   // ── I again: the choice saved on the Admin tab's Front page card ──
@@ -681,10 +820,10 @@ async function looks() {
   const two = s.$$(".cfr-fig").map(lines);
   check("D ⭐ a figure the page does not have is left out, never zero", two.length === 2 && !/transcribed/i.test(two.join(" ")) && !s.$$(".cfr-table tbody th").some((t) => /transcribed|Statewide|Veteran/.test(t.textContent)) && !/statewide exhibits|Veteran Star colleges/.test(s.$(".cfr-also").textContent) && s.$$(".cfr-figs > div").length === 3, JSON.stringify(two) + words(s.$(".cfr-also")));
   check("D with a goal missing, that figure stands alone and nothing offers a year", two[1] === "300,000 units of credit applied, by college | Units of credit applied | 4.6 per student" && !s.$("[data-cfr-ahead]"), two[1]);
-  check("E with no day a week back the section stays out", s.$(".cfr-week").hidden === true);
+  check("E with no day a week back the block stays out", !s.$(".cfr-week") && !s.errors.length, s.errors.join(" | "));
   s.close();
   const none = await open({ files: { "kb/status/front_week.json": null, "kpi_history.json": null, "cobi_front/ridges.json": null } });
-  check("with no history, no week and no skylines the figures still stand", none.F.on && !none.F.failed && none.$$(".cfr-fig").length === 3 && none.$(".cfr-range").hidden && none.$(".cfr-how").hidden && none.$(".cfr-week").hidden && !none.$(".cfr-figs").children.length && none.$$(".cfr-table thead th").length === 2 && !none.errors.length, none.errors.join(" | "));
+  check("with no history, no week and no skylines the figures still stand", none.F.on && !none.F.failed && none.$$(".cfr-fig").length === 3 && none.$(".cfr-range").hidden && none.$(".cfr-how").hidden && !none.$(".cfr-week") && !none.$(".cfr-figs").children.length && none.$$(".cfr-table thead th").length === 2 && !none.errors.length, none.errors.join(" | "));
   none.close();
 
   // ── G. the files ──
@@ -693,8 +832,10 @@ async function looks() {
   check("G the letter mark is the page's icon", /<link rel="icon" type="image\/svg\+xml" href="cobi_front\/cobi_tile\.svg">/.test(PAGE) && fs.existsSync("cobi_front/cobi_tile.svg"));
   check("G the script is on the published list", /^publish cobi_front\.js$/m.test(read(".github/pages_allowlist.txt")));
   const blocks = [/:root\s*\{/, /@media \(prefers-color-scheme: dark\)/, /:root\[data-theme="dark"\]/].map((r) => PAGE.search(r));
-  const tokens = [...new Set([...SOURCE.matchAll(/var\((--[a-z0-9-]+)/g), ...SOURCE.matchAll(/"(--front-[a-z0-9-]+)"/g)].map((m) => m[1]))].filter((t) => !/^--cfr-|^--sierra-bar-w$|-$/.test(t)), undefinedTokens = tokens.filter((t) => !new RegExp("^\\s*(?:[^/]*;\\s*)?" + t + "\\s*:", "m").test(PAGE));
+  const tokens = [...new Set([...SOURCE.matchAll(/var\((--[a-z0-9-]+)/g), ...SOURCE.matchAll(/"(--front-[a-z0-9-]+)"/g)].map((m) => m[1]))].filter((t) => !/^--cfr-|^--sierra-bar-w$|^--link-text$|-$/.test(t)), undefinedTokens = tokens.filter((t) => !new RegExp("^\\s*(?:[^/]*;\\s*)?" + t + "\\s*:", "m").test(PAGE));
   check("G ⭐ every color is a token the page defines, and no raw color is written here", blocks.every((b) => b > 0) && tokens.length > 20 && !undefinedTokens.length && !/#[0-9a-f]{3,8}\b/i.test(css) && !/\brgba?\((?!0 0 0\/)/.test(css), undefinedTokens.join(", "));
+  const blue = css.replace(/var\(--link-text,var\(--cobalt\)\)/g, "LINK"), alone = blue.match(/[\w-]+:[^;{}]*var\(--cobalt\)/g) || [];
+  check("G ⭐ no word is given var(--cobalt) alone: a word is --link-text, white in the dark and that same blue in the light; a line keeps --cobalt", same(alone, ["stroke:var(--cobalt)"]) && /\.cfr-w\{[^}]*;color:LINK;/.test(blue) && blue.split("color:LINK").length === 7, alone.join(" | ") + " " + blue.split("color:LINK").length);
   check("G no word is set in capitals, and none is underlined at rest", !/text-transform/.test(css) && /\.cfr-w\{[^}]*text-decoration:none/.test(css));
   check("G it stands still for a reader who asked for less motion", /@media\(prefers-reduced-motion:reduce\)\{[^}]*transition:none!important/.test(css));
 
@@ -771,6 +912,7 @@ async function looks() {
     plain.close(); broken.close();
   })();
 
+  await headline();
   await looks();
 
   let failedCount = 0;
