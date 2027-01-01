@@ -1755,6 +1755,7 @@ def renamed_on(sent: list[dict], left: list[dict]) -> dict:
 # The one load of outlines already on file (host=renamed_outlines in kb/course_outcomes/.load): it reads no page and no filed
 # read, only the table, and adds the rows renamed_rows() gives. slugs= keeps the colleges named; none means every college.
 RENAMED_HOST = "renamed_outlines"
+RENAMED_CEILING = 1100   # the plan that was read filed 992 rows; a rule that widened files none until a person reads its plan
 ROW_SELECT = ("course_outcomes?select=id,college,course_code,course_title,kind,heading,lead,outcomes,maps_to,shape,fingerprint,"
               "source_url,source_kind,source_system,read_run&order=id&id=in.(%s)")
 
@@ -1780,6 +1781,9 @@ def file_renamed(run: str, slugs: list[str], dry: bool) -> int:
     light, left = renamed_rows(current_rows(live), live)
     for line in renamed_lines(light, left) or ["renamed courses: none to file"]:
         print(line)
+    if len(light) > RENAMED_CEILING:
+        print("load refused: %d rows, and the plan that was read allows %d; nothing was posted." % (len(light), RENAMED_CEILING))
+        return 2
     if dry or not light:
         return 0
     whole: dict[int, dict] = {}

@@ -256,6 +256,19 @@ def _():
     assert code == 0 and rec is None and not sent and "HIS 2 (slo) from HIST 2" in log, log
 
 
+@check("GUARD: a plan with more rows than the one that was read files nothing, and its dry run says so too")
+def _():
+    load._state_codes = lambda: state([("HIS 2", "CCC1", WORLD)], [("HIST2", "CCC1", WORLD)])
+    table = [_row(1, "HIST 2"), _row(2, "HIST 2", "objective", text="Name a source.")]
+    was, load.RENAMED_CEILING = load.RENAMED_CEILING, 1
+    try:
+        for argv in (["--run", "1234567"], ["--dry"]):
+            code, rec, sent, log = _run_main(table, "--host", "renamed_outlines", *argv)
+            assert code == 2 and rec is None and not sent and "load refused: 2 rows" in log, (argv, code, sent, log)
+    finally:
+        load.RENAMED_CEILING = was
+
+
 @check("the load job opens the state's spreadsheet before the load runs, and needs no other change for host=renamed_outlines")
 def _():
     wf = open(os.path.join(ROOT, ".github", "workflows", "course-outcomes-load.yml")).read()
