@@ -14,8 +14,8 @@
   "confident_from": 0.9,
   "state_list": "coci_lookup_data.js (band and category where a catalog is not filed)",
   "outcomes_compare": "kb/status/mid_outcomes_compare_2027-01-01.json.gz",
-  "outcomes_compare_rows": 181880,
-  "outcomes_reads_rows": 187086,
+  "outcomes_compare_rows": 182484,
+  "outcomes_reads_rows": 188972,
   "outcomes_current": true,
   "outcomes_stale_mids": 0
  },
@@ -33,11 +33,11 @@
    "held": 51,
    "members": 3084,
    "member_status": {
-    "settled": 2807,
+    "settled": 2808,
     "college not read": 35,
     "call below Confident": 15,
     "category has no common code": 24,
-    "no noncredit category": 203
+    "no noncredit category": 202
    },
    "fully_settled_mids": 78,
    "codes_to_settle": [
@@ -316,14 +316,6 @@
     {
      "college": "Citrus College",
      "code": "NC",
-     "band": "(no category in the export)",
-     "status": "no noncredit category",
-     "subject_map_draft": null,
-     "members": 1
-    },
-    {
-     "college": "City College of San Francisco",
-     "code": "TRST",
      "band": "(no category in the export)",
      "status": "no noncredit category",
      "subject_map_draft": null,
@@ -2445,17 +2437,17 @@
     "ESOL M9168": {
      "ready": false,
      "members": 1787,
-     "settled": 1642,
+     "settled": 1643,
      "held_members": {
       "college not read": 19,
       "call below Confident": 11,
       "category has no common code": 2,
-      "no noncredit category": 113
+      "no noncredit category": 112
      },
      "codes": {
       "ESLN": 1048,
       "ESOL": 560,
-      "BSKL": 11,
+      "BSKL": 12,
       "CTZN": 7,
       "AUTO": 4,
       "DSPN": 3,
@@ -2475,7 +2467,7 @@
       "19 college not read",
       "11 call below Confident",
       "2 category has no common code",
-      "113 no noncredit category"
+      "112 no noncredit category"
      ],
      "held": [
       [
