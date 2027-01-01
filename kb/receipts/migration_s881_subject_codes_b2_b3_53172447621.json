@@ -1,0 +1,308 @@
+{
+ "what": "supabase-migrate: one committed SQL file applied through the Management API",
+ "file": "kb/migrations/2027-01-01_s881_subject_codes_b2_b3.sql",
+ "name": "s881_subject_codes_b2_b3",
+ "version": "20270101172254",
+ "sha256": "74e760819c642ea38776325fcd92b284338efca0e8cce16a3855eb35f079f54a",
+ "run": "53172447621",
+ "attempt": "1",
+ "project": "work-plan",
+ "project_ref": "hvuwhnbuahrtptokpqfh",
+ "nets": {
+  "one_transaction": true,
+  "declared_rows": {
+   "public.kb_curation": 37
+  },
+  "rewrites": [],
+  "backup_tables": {
+   "public.kb_curation": "public.kb_curation_backup_m20270101172254"
+  },
+  "note": "a backup table with no rows is dropped; one that holds rows is the undo's source",
+  "declared_max": {
+   "public.kb_curation": {
+    "max": 37,
+    "key": [
+     "course_id",
+     "field"
+    ],
+    "literal_rows": 37
+   }
+  },
+  "max_note": "add-only: any count from 0 to the max loads; each skipped row is named with its reason under load.skipped; rows past the max went to public.load_overflow, never the live table, and are named under load.overflow"
+ },
+ "status": 201,
+ "response": "[{\"migrate_report\":{\"max\":{\"public.kb_curation\":37},\"loaded\":{\"public.kb_curation\":37},\"skipped\":[],\"inserted\":[{\"key\":{\"field\":\"subject_decision\",\"course_id\":\"SUBJ:glendale_community|NS|credit\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"subject_decision\",\"course_id\":\"SUBJ:moorpark|NS|credit\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"subject_decision\",\"course_id\":\"SUBJ:ventura|NS|credit\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"subject_decision\",\"course_id\":\"SUBJ:antelope_valley|NS|credit\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"subject_decision\",\"course_id\":\"SUBJ:cabrillo|RT|credit\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"subject_decision\",\"course_id\":\"SUBJ:foothill|R T|credit\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"subject_decision\",\"course_id\":\"SUBJ:san_joaquin_delta|A-IND|credit\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"subject_decision\",\"course_id\":\"SUBJ:santa_barbara_city|FS|credit\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"subject_decision\",\"course_id\":\"SUBJ:ohlone|RT|credit\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"subject_decision\",\"course_id\":\"SUBJ:rio_hondo|ET|credit\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"subject_decision\",\"course_id\":\"SUBJ:irvine_valley|ET|credit\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"subject_decision\",\"course_id\":\"SUBJ:saddleback|ET|credit\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"subject_decision\",\"course_id\":\"SUBJ:southwestern|FS|credit\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"subject_decision\",\"course_id\":\"SUBJ:diablo_valley|HOSP|credit\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"subject_decision\",\"course_id\":\"SUBJ:merced|ELCT|credit\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"subject_decision\",\"course_id\":\"SUBJ:chabot|PEAC|credit\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"subject_decision\",\"course_id\":\"SUBJ:allan_hancock|ET|credit\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"subject_decision\",\"course_id\":\"SUBJ:city_of_san_francisco|ET|credit\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"subject_decision\",\"course_id\":\"SUBJ:el_camino|ET|credit\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"subject_decision\",\"course_id\":\"SUBJ:san_joaquin_delta|A-ELE|credit\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"subject_decision\",\"course_id\":\"SUBJ:lassen|FS|credit\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"subject_decision\",\"course_id\":\"SUBJ:allan_hancock|IT|credit\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"subject_decision\",\"course_id\":\"SUBJ:madera|IT|credit\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"subject_decision\",\"course_id\":\"SUBJ:college_of_the_redwoods|IT|credit\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"subject_decision\",\"course_id\":\"SUBJ:lassen|IT|credit\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"subject_decision\",\"course_id\":\"SUBJ:el_camino|IT|credit\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"subject_decision\",\"course_id\":\"SUBJ:palomar|IT|credit\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"subject_decision\",\"course_id\":\"SUBJ:reedley|IT|credit\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"subject_decision\",\"course_id\":\"SUBJ:santiago_canyon|ELCT|credit\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"subject_decision\",\"course_id\":\"SUBJ:lassen|AT|credit\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"subject_decision\",\"course_id\":\"SUBJ:san_diego_city|ELCT|credit\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"subject_decision\",\"course_id\":\"SUBJ:college_of_the_desert|HS|credit\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"subject_decision\",\"course_id\":\"SUBJ:rio_hondo|HS|credit\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"subject_decision\",\"course_id\":\"SUBJ:copper_mountain|HS|credit\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"subject_decision\",\"course_id\":\"SUBJ:moorpark|HS|credit\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"subject_decision\",\"course_id\":\"SUBJ:ventura|HS|credit\"},\"table\":\"public.kb_curation\"},{\"key\":{\"",
+ "load": {
+  "max": {
+   "public.kb_curation": 37
+  },
+  "loaded": {
+   "public.kb_curation": 37
+  },
+  "skipped": [],
+  "inserted": [
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:glendale_community|NS|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:moorpark|NS|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:ventura|NS|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:antelope_valley|NS|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:cabrillo|RT|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:foothill|R T|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:san_joaquin_delta|A-IND|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:santa_barbara_city|FS|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:ohlone|RT|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:rio_hondo|ET|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:irvine_valley|ET|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:saddleback|ET|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:southwestern|FS|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:diablo_valley|HOSP|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:merced|ELCT|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:chabot|PEAC|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:allan_hancock|ET|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:city_of_san_francisco|ET|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:el_camino|ET|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:san_joaquin_delta|A-ELE|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:lassen|FS|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:allan_hancock|IT|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:madera|IT|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:college_of_the_redwoods|IT|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:lassen|IT|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:el_camino|IT|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:palomar|IT|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:reedley|IT|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:santiago_canyon|ELCT|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:lassen|AT|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:san_diego_city|ELCT|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:college_of_the_desert|HS|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:rio_hondo|HS|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:copper_mountain|HS|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:moorpark|HS|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:ventura|HS|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:victor_valley|ELCT|credit"
+    },
+    "table": "public.kb_curation"
+   }
+  ],
+  "overflow": []
+ },
+ "ledger_status": 201,
+ "ledger_response": "[]"
+}
