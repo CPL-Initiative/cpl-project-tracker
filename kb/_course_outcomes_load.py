@@ -49,6 +49,10 @@ The undo, for every such row: select public.course_outcomes_delete_by_flag('rena
 A course that lacks SLOs or objectives takes them from its college's outline of the same title under another code
 (same_title_rows, S881): San Joaquin Delta's ELECT 112, noncredit, from ELECT 12. kb/course_key.py holds the rule and the
 measure behind its confidence. host=same_title_outlines does it once, from the table, and no other load does.
+The courses it asks for are the Active list's: those on a program the state holds as Active, Approved or Active - Teachout Only
+(KEEP_STATUS, chatbox/build_program_courses.py), so Las Positas's KIN AF1, on Approved programs alone, takes AF 1's lists. An
+outline filed with no title is known by the state's title for its code. A plan for this load is its own --dry, or the log of a
+run its ceiling refused: a query written beside it asked for Active programs and printed titles alone, and gave 513 rows of 856.
 The undo, for every such row: select public.course_outcomes_delete_by_flag('same_title_outline', false).
 
 Before it posts, the load reads the table for the read runs it carries and holds a re-parsed block: one whose
@@ -576,10 +580,11 @@ SAME_TITLE_BY = {
 OTHER_NUMBER = "same_title_other_number"
 RENUMBERED_CONFIDENCE = 80      # as TITLE_AND_NUMBER: the title, the subject, the units and the college's own catalog say it
 # A title that names a form of study and no subject (Work Experience, Independent Study) is each department's own course under
-# another subject: 11 of SAME_TITLE_PAIRS' pairs carry one, and none of the 11 prints one list.
-FORM_TITLE = re.compile(r"((cooperative|occupational|general|advanced|vocational) )*(work experience|(independent|directed|individual|"
-                        r"special) (study|studies|topics|projects?|problems)|internship|practicum|field (work|experience)|seminar|"
-                        r"orientation)( education)?( [0-9a-z]{1,3})?")
+# another subject: 11 of SAME_TITLE_PAIRS' pairs carry one, and none of the 11 prints one list. Coastline's Work
+# Based Learning is one too: its management course, EMGT C283, is no copy of its accounting course, ACCT C283.
+FORM_TITLE = re.compile(r"((cooperative|occupational|general|advanced|vocational) )*(work (experience|based learning)|"
+                        r"(independent|directed|individual|special) (study|studies|topics|projects?|problems)|internship|practicum|"
+                        r"field (work|experience)|seminar|orientation)( education)?( [0-9a-z]{1,3})?")
 # A row filed under a course its outline does not name. An outline of the course's own always outranks one.
 SHARED_FLAGS = (FAMILY_OUTLINE, RENAMED_OUTLINE, SAME_TITLE_OUTLINE)
 # An outline that names another course, by its own labels or by the control number it prints, is nobody's renamed outline.
@@ -2103,7 +2108,8 @@ def file_renamed(run: str, slugs: list[str], dry: bool) -> int:
 
 # The same kind of load for one title under two codes (same_title_rows), run once.
 SAME_TITLE_HOST = "same_title_outlines"
-SAME_TITLE_CEILING = 540   # the plan worked out on January 1, 2027: 513 rows for 286 courses; a wider rule files none until its plan is read
+SAME_TITLE_CEILING = 897   # the plan of January 1, 2027, by the load's own log of the live table (run 53178740938): 855 rows for 498 courses
+# and five percent; a wider rule files none until its plan is read
 
 
 def same_title_on(sent: list[dict], left: list[dict]) -> dict:

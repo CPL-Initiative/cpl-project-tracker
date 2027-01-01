@@ -5,7 +5,7 @@ catalog of today. same_title_rows (kb/_course_outcomes_load.py) files the rows o
 SAME_TITLE_PAIRS (kb/course_key.py) holds the measure its confidence rests on. The failure this guards is the opposite one: a
 level's list on another level's page (Saddleback's MATH 3A and MATH 3C), or a copy copied again.
 
-Needs openpyxl for the two checks marked STATE (the state's course list is a spreadsheet); both read committed files alone.
+Needs openpyxl for the three checks marked STATE (the state's course list is a spreadsheet); all read committed files alone.
 """
 from __future__ import annotations
 
@@ -30,7 +30,7 @@ from course_key import (BOTH_NONCREDIT, CREDIT_AND_NONCREDIT, LEVELS, OTHER_SUBJ
 checks = []
 HX = "Hx College"
 TITLE = "Solid State Devices"
-REAL_UNITS, REAL_PAGES = load._course_units, load.catalog_pages
+REAL_UNITS, REAL_PAGES, REAL_CODES = load._course_units, load.catalog_pages, load._state_codes
 
 
 def check(name):
@@ -61,11 +61,12 @@ def table_of(rows):
     return get
 
 
-def college(active, units, pages=(), name=HX):
+def college(active, units, pages=(), name=HX, listed=()):
     """One college for the load: active [(code, title)], units {code: units}, pages [(codes printed, codes the state lists and the
-    page does not print)]."""
+    page does not print)], listed [(code, title)] of the state's course list."""
     st = load.state_codes([{"college": name, "course_code": c, "course_control_number": "CCC%d" % i, "course_title": t}
-                           for i, (c, t) in enumerate(active)], [], [])
+                           for i, (c, t) in enumerate(active)], [],
+                          [(name, "CCC%d" % (900 + i), c, t) for i, (c, t) in enumerate(listed)])
     by = {fold(raw_key(c)): u for c, u in units.items()}
     load._state_codes = lambda: st
     load._course_units = lambda: lambda college, code: by.get(fold(raw_key(code)))
@@ -201,9 +202,15 @@ def _():
     college([("AP C 701", TITLE)], {"AP C 701": 1, "AC 701": 1}, name="Palomar College")
     assert filed([row(1, "AC 701", college="Palomar College")])[0] == {}
     for title, takes in (("Work Experience", 0), ("Cooperative Work Experience Education", 0), ("Independent Study", 0),
-                         ("Special Topics in Automotive Technology", 1)):
+                         ("Work-Based Learning", 0), ("Special Topics in Automotive Technology", 1)):
         college([("HUM 9", title)], {"HUM 9": 3, "ART 9": 3})
         assert len(filed([row(1, "ART 9", title=title)])[0]) == takes, title
+
+
+@check("an outline filed with no title is known by the state's title for its code, and by no other")
+def _():
+    college([("DES 10", TITLE)], {"DES 10": 3, "BI 8": 3, "BI 9": 3}, listed=[("BI 8", TITLE), ("BI 9", "Another Title")])
+    assert filed([row(1, "BI 0008", title=None), row(2, "BI 0009", title=None)])[0] == {("DES 10", "slo"): "BI 0008"}
 
 
 @check("a course's own outline, read later, stands above the copy: no load holds it back, and a rename the files prove does too")
@@ -288,6 +295,14 @@ def _():
     assert same >= 0.9 * len(pairs), (same, len(pairs))
     assert units("San Joaquin Delta College", "ELECT 112") == 0 and units("San Joaquin Delta College", "ELECT 12") == 4
     assert units("Irvine Valley College", "ENGL 20") == 3, "a code the state's files do not hold"
+
+
+@check("STATE: the courses asked for stand on Active, Approved and teach-out programs: Las Positas's KIN AF1 is on Approved ones "
+       "alone, and Ventura's ART V05 on one being taught out")
+def _():
+    codes = REAL_CODES()
+    assert fold(raw_key("KIN AF1")) in codes["Las Positas College"]["active"]
+    assert fold(raw_key("ART V05")) in codes["Ventura College"]["active"]
 
 
 @check("STATE: El Camino's catalog on file has BUS 126 in BUS 11's place; Saddleback's and Fresno City's levels prove nothing")
