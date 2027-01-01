@@ -1,0 +1,6070 @@
+{
+ "what": "course_outcomes_load: course SLOs as printed, by college and course (Sheet 70 card 3)",
+ "host": "same_title_outlines",
+ "load_run": "53190332150",
+ "reads": [],
+ "kind": "all",
+ "held_back": 0,
+ "held_back_never_posted": 0,
+ "held_back_never_posted_rows": [],
+ "left_rows": [],
+ "statewide_gives_way": 0,
+ "statewide_gives_way_rows": [],
+ "family_outlines": {
+  "posted": 0,
+  "held": [],
+  "other_title": []
+ },
+ "renamed_outlines": {
+  "posted": 0,
+  "left_out": []
+ },
+ "same_title_outlines": {
+  "posted": 876,
+  "courses": 505,
+  "slo": 464,
+  "objective": 412,
+  "by_class": {
+   "same_title_other_subject": {
+    "courses": 239,
+    "slo": 221,
+    "objective": 208
+   },
+   "same_title_other_subject_credit_and_noncredit": {
+    "courses": 61,
+    "slo": 56,
+    "objective": 9
+   },
+   "same_title_other_subject_noncredit": {
+    "courses": 15,
+    "slo": 14,
+    "objective": 15
+   },
+   "same_title_other_subject_units_not_on_file": {
+    "courses": 81,
+    "slo": 76,
+    "objective": 79
+   },
+   "same_title_credit_and_noncredit": {
+    "courses": 51,
+    "slo": 41,
+    "objective": 46
+   },
+   "same_title_renumbered_in_catalog": {
+    "courses": 58,
+    "slo": 56,
+    "objective": 55
+   },
+   "same_title_other_number": {
+    "courses": 94,
+    "slo": 87,
+    "objective": 68
+   }
+  },
+  "by_college": {
+   "Allan Hancock College": {
+    "courses": 5,
+    "slo": 3,
+    "objective": 5
+   },
+   "American River College": {
+    "courses": 2,
+    "slo": 2,
+    "objective": 0
+   },
+   "Antelope Valley College": {
+    "courses": 4,
+    "slo": 4,
+    "objective": 4
+   },
+   "Barstow Community College": {
+    "courses": 3,
+    "slo": 3,
+    "objective": 3
+   },
+   "Berkeley City College": {
+    "courses": 2,
+    "slo": 2,
+    "objective": 2
+   },
+   "Cerritos College": {
+    "courses": 5,
+    "slo": 2,
+    "objective": 6
+   },
+   "Cerro Coso Community College": {
+    "courses": 1,
+    "slo": 0,
+    "objective": 1
+   },
+   "Chaffey College": {
+    "courses": 15,
+    "slo": 15,
+    "objective": 15
+   },
+   "City College of San Francisco": {
+    "courses": 1,
+    "slo": 1,
+    "objective": 0
+   },
+   "Coastline Community College": {
+    "courses": 1,
+    "slo": 1,
+    "objective": 1
+   },
+   "College of Alameda": {
+    "courses": 1,
+    "slo": 1,
+    "objective": 0
+   },
+   "College of Marin": {
+    "courses": 4,
+    "slo": 1,
+    "objective": 4
+   },
+   "College of the Canyons": {
+    "courses": 1,
+    "slo": 0,
+    "objective": 1
+   },
+   "College of the Desert": {
+    "courses": 20,
+    "slo": 20,
+    "objective": 26
+   },
+   "College of the Sequoias": {
+    "courses": 2,
+    "slo": 2,
+    "objective": 1
+   },
+   "Contra Costa College": {
+    "courses": 1,
+    "slo": 0,
+    "objective": 1
+   },
+   "Cosumnes River College": {
+    "courses": 6,
+    "slo": 6,
+    "objective": 0
+   },
+   "Crafton Hills College": {
+    "courses": 6,
+    "slo": 6,
+    "objective": 6
+   },
+   "Cuesta College": {
+    "courses": 3,
+    "slo": 3,
+    "objective": 3
+   },
+   "De Anza College": {
+    "courses": 1,
+    "slo": 1,
+    "objective": 1
+   },
+   "El Camino College": {
+    "courses": 20,
+    "slo": 20,
+    "objective": 19
+   },
+   "Evergreen Valley College": {
+    "courses": 1,
+    "slo": 0,
+    "objective": 1
+   },
+   "Feather River College": {
+    "courses": 1,
+    "slo": 1,
+    "objective": 0
+   },
+   "Folsom Lake College": {
+    "courses": 2,
+    "slo": 2,
+    "objective": 0
+   },
+   "Foothill College": {
+    "courses": 1,
+    "slo": 2,
+    "objective": 0
+   },
+   "Fresno City College": {
+    "courses": 3,
+    "slo": 3,
+    "objective": 3
+   },
+   "Gavilan College": {
+    "courses": 3,
+    "slo": 1,
+    "objective": 2
+   },
+   "Glendale Community College": {
+    "courses": 14,
+    "slo": 14,
+    "objective": 14
+   },
+   "Golden West College": {
+    "courses": 12,
+    "slo": 12,
+    "objective": 12
+   },
+   "Grossmont College": {
+    "courses": 8,
+    "slo": 8,
+    "objective": 8
+   },
+   "Hartnell College": {
+    "courses": 1,
+    "slo": 1,
+    "objective": 0
+   },
+   "Irvine Valley College": {
+    "courses": 36,
+    "slo": 36,
+    "objective": 36
+   },
+   "Las Positas College": {
+    "courses": 67,
+    "slo": 63,
+    "objective": 67
+   },
+   "Long Beach City College": {
+    "courses": 14,
+    "slo": 6,
+    "objective": 10
+   },
+   "Los Angeles Harbor College": {
+    "courses": 1,
+    "slo": 1,
+    "objective": 0
+   },
+   "Los Angeles Mission College": {
+    "courses": 1,
+    "slo": 1,
+    "objective": 0
+   },
+   "Los Angeles Southwest College": {
+    "courses": 1,
+    "slo": 1,
+    "objective": 1
+   },
+   "Los Angeles Trade Technical College": {
+    "courses": 6,
+    "slo": 6,
+    "objective": 6
+   },
+   "Los Angeles Valley College": {
+    "courses": 2,
+    "slo": 2,
+    "objective": 2
+   },
+   "Los Medanos College": {
+    "courses": 1,
+    "slo": 0,
+    "objective": 1
+   },
+   "Madera College": {
+    "courses": 1,
+    "slo": 1,
+    "objective": 1
+   },
+   "Mendocino College": {
+    "courses": 9,
+    "slo": 9,
+    "objective": 9
+   },
+   "Merced College": {
+    "courses": 1,
+    "slo": 1,
+    "objective": 1
+   },
+   "Merritt College": {
+    "courses": 1,
+    "slo": 0,
+    "objective": 1
+   },
+   "Monterey Peninsula College": {
+    "courses": 15,
+    "slo": 15,
+    "objective": 15
+   },
+   "Mt. San Antonio College": {
+    "courses": 52,
+    "slo": 52,
+    "objective": 1
+   },
+   "Mt. San Jacinto College": {
+    "courses": 5,
+    "slo": 5,
+    "objective": 5
+   },
+   "Napa Valley College": {
+    "courses": 2,
+    "slo": 2,
+    "objective": 2
+   },
+   "Norco College": {
+    "courses": 1,
+    "slo": 0,
+    "objective": 1
+   },
+   "Orange Coast College": {
+    "courses": 1,
+    "slo": 1,
+    "objective": 1
+   },
+   "Oxnard College": {
+    "courses": 3,
+    "slo": 3,
+    "objective": 3
+   },
+   "Reedley College": {
+    "courses": 1,
+    "slo": 1,
+    "objective": 1
+   },
+   "Rio Hondo College": {
+    "courses": 4,
+    "slo": 1,
+    "objective": 4
+   },
+   "Riverside City College": {
+    "courses": 1,
+    "slo": 1,
+    "objective": 1
+   },
+   "Sacramento City College": {
+    "courses": 9,
+    "slo": 9,
+    "objective": 0
+   },
+   "Saddleback College": {
+    "courses": 5,
+    "slo": 4,
+    "objective": 1
+   },
+   "San Bernardino Valley College": {
+    "courses": 20,
+    "slo": 13,
+    "objective": 20
+   },
+   "San Diego City College": {
+    "courses": 1,
+    "slo": 1,
+    "objective": 0
+   },
+   "San Diego College of Continuing Education": {
+    "courses": 1,
+    "slo": 0,
+    "objective": 1
+   },
+   "San Diego Mesa College": {
+    "courses": 4,
+    "slo": 4,
+    "objective": 4
+   },
+   "San Diego Miramar College": {
+    "courses": 1,
+    "slo": 1,
+    "objective": 0
+   },
+   "San Joaquin Delta College": {
+    "courses": 36,
+    "slo": 35,
+    "objective": 36
+   },
+   "San Jose City College": {
+    "courses": 1,
+    "slo": 1,
+    "objective": 0
+   },
+   "Santa Ana College": {
+    "courses": 6,
+    "slo": 6,
+    "objective": 6
+   },
+   "Santa Barbara City College": {
+    "courses": 8,
+    "slo": 8,
+    "objective": 8
+   },
+   "Santa Rosa Junior College": {
+    "courses": 3,
+    "slo": 3,
+    "objective": 3
+   },
+   "Santiago Canyon College": {
+    "courses": 1,
+    "slo": 1,
+    "objective": 1
+   },
+   "Sierra College": {
+    "courses": 7,
+    "slo": 7,
+    "objective": 6
+   },
+   "Solano Community College": {
+    "courses": 5,
+    "slo": 5,
+    "objective": 5
+   },
+   "Southwestern College": {
+    "courses": 8,
+    "slo": 8,
+    "objective": 0
+   },
+   "Ventura College": {
+    "courses": 9,
+    "slo": 9,
+    "objective": 9
+   },
+   "Victor Valley College": {
+    "courses": 3,
+    "slo": 3,
+    "objective": 3
+   },
+   "West Los Angeles College": {
+    "courses": 1,
+    "slo": 1,
+    "objective": 1
+   }
+  },
+  "left_out": [
+   {
+    "why": "a class that loads nothing: same_subject, other_units",
+    "courses": 38,
+    "lists": 67,
+    "examples": [
+     "American River College MATH 340, MATH 341",
+     "Cabrillo College ECE 139C, ECE 134C",
+     "Cabrillo College ECE 139C, ECE134C"
+    ]
+   },
+   {
+    "why": "several outlines of the title, and their lists differ",
+    "courses": 45,
+    "lists": 56,
+    "examples": [
+     "Antelope Valley College AJ 199, ABDY 199",
+     "Berkeley City College MMDI001A, MM/DI 001A",
+     "Cerritos College ENGT 299, AJ298"
+    ]
+   },
+   {
+    "why": "a class that loads nothing: same_subject, units_not_on_file",
+    "courses": 32,
+    "lists": 55,
+    "examples": [
+     "American River College BUSTEC 100.1, BUSTEC 100",
+     "Cerritos College EDT 77, EDT67",
+     "Cerritos College MUS 181, MUS 107"
+    ]
+   },
+   {
+    "why": "one subject and the same units, and the catalog on file does not show the one number in the other's place",
+    "courses": 26,
+    "lists": 39,
+    "examples": [
+     "Berkeley City College MMDI001C, MM/DI 001C",
+     "Berkeley City College MMDI004, MM/DI 004",
+     "Cerritos College COS 102C, COS 102E"
+    ]
+   },
+   {
+    "why": "the state's file cuts the code short, or gives it several titles",
+    "courses": 13,
+    "lists": 16,
+    "examples": [
+     "Glendale Community College OBT 50, BUSAD 204",
+     "Los Angeles Trade Technical College OPMA AP703, REF A/C 255",
+     "San Jose City College AccountingAC, ACCTG 020"
+    ]
+   },
+   {
+    "why": "a class that loads nothing: another_subject, other_units",
+    "courses": 8,
+    "lists": 11,
+    "examples": [
+     "Evergreen Valley College BIM 138, AUTO 138",
+     "Los Angeles Trade Technical College OPMA AP 780, WELDG/E 104",
+     "Los Angeles Trade Technical College OPMAAP750, REF A/C 250"
+    ]
+   },
+   {
+    "why": "a statewide common course number, whose outline is newer than the local course's",
+    "courses": 9,
+    "lists": 9,
+    "examples": [
+     "Gavilan College ENGL C1001, PHIL 4",
+     "Gavilan College STAT C1000, MATH 5",
+     "Golden West College ENGL C1000, ENGL C1000E"
+    ]
+   },
+   {
+    "why": "a title that names a form of study, under another subject",
+    "courses": 8,
+    "lists": 9,
+    "examples": [
+     "Coastline Community College EMGT C283, ACCT C283",
+     "El Camino College ART 96, DART 95",
+     "Gavilan College PHIL 23, CD 23"
+    ]
+   },
+   {
+    "why": "the only list of the title is a copy, or its outline names another course",
+    "courses": 7,
+    "lists": 7,
+    "examples": [
+     "Allan Hancock College COMM 103, COMM C1004",
+     "Allan Hancock College GEOG 115, GEOG 101L",
+     "Allan Hancock College SOC 101, SOCI C1000"
+    ]
+   },
+   {
+    "why": "a class that loads nothing: same_subject, both_noncredit",
+    "courses": 3,
+    "lists": 5,
+    "examples": [
+     "Cerritos College AED4223, AED 42.23",
+     "Crafton Hills College CNAN633, CNA/N 633",
+     "Santa Barbara City College PHOW NC001, PHOW NC101"
+    ]
+   },
+   {
+    "why": "two courses of one subject and title fit the outline",
+    "courses": 2,
+    "lists": 4,
+    "examples": [
+     "Saddleback College MATH 3A, MATH 3C",
+     "Saddleback College MATH 3B, MATH 3C"
+    ]
+   },
+   {
+    "why": "a prefixed code is the code without its prefix, and no other",
+    "courses": 1,
+    "lists": 1,
+    "examples": [
+     "Palomar College AP WE 711, WE 730"
+    ]
+   }
+  ],
+  "measure": [
+   {
+    "subject": "same_subject",
+    "units": "units_not_on_file",
+    "slo_lists_near_equal_of": [
+     1,
+     2
+    ],
+    "objective_lists_near_equal_of": [
+     0,
+     0
+    ],
+    "percent": 52.6,
+    "equal_numbers_near_equal_of": [
+     0,
+     0
+    ],
+    "other_numbers_near_equal_of": [
+     1,
+     2
+    ],
+    "confidence_equal_and_other_numbers": [
+     null,
+     null
+    ]
+   },
+   {
+    "subject": "same_subject",
+    "units": "same_units",
+    "slo_lists_near_equal_of": [
+     51,
+     411
+    ],
+    "objective_lists_near_equal_of": [
+     37,
+     318
+    ],
+    "percent": 12.1,
+    "equal_numbers_near_equal_of": [
+     0,
+     0
+    ],
+    "other_numbers_near_equal_of": [
+     88,
+     729
+    ],
+    "confidence_equal_and_other_numbers": [
+     null,
+     null
+    ]
+   },
+   {
+    "subject": "same_subject",
+    "units": "other_units",
+    "slo_lists_near_equal_of": [
+     67,
+     164
+    ],
+    "objective_lists_near_equal_of": [
+     86,
+     156
+    ],
+    "percent": 47.8,
+    "equal_numbers_near_equal_of": [
+     0,
+     0
+    ],
+    "other_numbers_near_equal_of": [
+     153,
+     320
+    ],
+    "confidence_equal_and_other_numbers": [
+     null,
+     null
+    ]
+   },
+   {
+    "subject": "same_subject",
+    "units": "credit_and_noncredit",
+    "slo_lists_near_equal_of": [
+     488,
+     634
+    ],
+    "objective_lists_near_equal_of": [
+     466,
+     577
+    ],
+    "percent": 78.8,
+    "equal_numbers_near_equal_of": [
+     0,
+     0
+    ],
+    "other_numbers_near_equal_of": [
+     954,
+     1211
+    ],
+    "confidence_equal_and_other_numbers": [
+     60,
+     60
+    ]
+   },
+   {
+    "subject": "same_subject",
+    "units": "both_noncredit",
+    "slo_lists_near_equal_of": [
+     1,
+     7
+    ],
+    "objective_lists_near_equal_of": [
+     0,
+     7
+    ],
+    "percent": 7.1,
+    "equal_numbers_near_equal_of": [
+     0,
+     0
+    ],
+    "other_numbers_near_equal_of": [
+     1,
+     14
+    ],
+    "confidence_equal_and_other_numbers": [
+     null,
+     null
+    ]
+   },
+   {
+    "subject": "another_subject",
+    "units": "units_not_on_file",
+    "slo_lists_near_equal_of": [
+     6,
+     6
+    ],
+    "objective_lists_near_equal_of": [
+     6,
+     6
+    ],
+    "percent": 78.5,
+    "equal_numbers_near_equal_of": [
+     8,
+     8
+    ],
+    "other_numbers_near_equal_of": [
+     4,
+     4
+    ],
+    "confidence_equal_and_other_numbers": [
+     60,
+     40
+    ]
+   },
+   {
+    "subject": "another_subject",
+    "units": "same_units",
+    "slo_lists_near_equal_of": [
+     859,
+     1079
+    ],
+    "objective_lists_near_equal_of": [
+     799,
+     956
+    ],
+    "percent": 81.5,
+    "equal_numbers_near_equal_of": [
+     1381,
+     1628
+    ],
+    "other_numbers_near_equal_of": [
+     277,
+     407
+    ],
+    "confidence_equal_and_other_numbers": [
+     65,
+     50
+    ]
+   },
+   {
+    "subject": "another_subject",
+    "units": "other_units",
+    "slo_lists_near_equal_of": [
+     7,
+     49
+    ],
+    "objective_lists_near_equal_of": [
+     7,
+     45
+    ],
+    "percent": 14.9,
+    "equal_numbers_near_equal_of": [
+     7,
+     17
+    ],
+    "other_numbers_near_equal_of": [
+     7,
+     77
+    ],
+    "confidence_equal_and_other_numbers": [
+     null,
+     null
+    ]
+   },
+   {
+    "subject": "another_subject",
+    "units": "credit_and_noncredit",
+    "slo_lists_near_equal_of": [
+     104,
+     146
+    ],
+    "objective_lists_near_equal_of": [
+     160,
+     197
+    ],
+    "percent": 77.0,
+    "equal_numbers_near_equal_of": [
+     212,
+     247
+    ],
+    "other_numbers_near_equal_of": [
+     52,
+     96
+    ],
+    "confidence_equal_and_other_numbers": [
+     60,
+     35
+    ]
+   },
+   {
+    "subject": "another_subject",
+    "units": "both_noncredit",
+    "slo_lists_near_equal_of": [
+     11,
+     12
+    ],
+    "objective_lists_near_equal_of": [
+     11,
+     12
+    ],
+    "percent": 91.7,
+    "equal_numbers_near_equal_of": [
+     22,
+     24
+    ],
+    "other_numbers_near_equal_of": [
+     0,
+     0
+    ],
+    "confidence_equal_and_other_numbers": [
+     75,
+     75
+    ]
+   }
+  ]
+ },
+ "reparsed_held": 0,
+ "reparsed_held_rows": [],
+ "older_read_held": 0,
+ "older_read_held_rows": [],
+ "beside_other_read": 0,
+ "beside_other_read_rows": [],
+ "posted": 876,
+ "inserted": 875,
+ "kept": 1,
+ "skipped": 0,
+ "skipped_rows": [],
+ "error": null,
+ "inserted_keys": [
+  {
+   "id": 241327,
+   "kind": "objective",
+   "college": "Allan Hancock College",
+   "course_code": "AT 399"
+  },
+  {
+   "id": 241328,
+   "kind": "objective",
+   "college": "Allan Hancock College",
+   "course_code": "EL 107"
+  },
+  {
+   "id": 241329,
+   "kind": "objective",
+   "college": "Allan Hancock College",
+   "course_code": "EL 119"
+  },
+  {
+   "id": 241330,
+   "kind": "objective",
+   "college": "Allan Hancock College",
+   "course_code": "GEOG 115"
+  },
+  {
+   "id": 241331,
+   "kind": "objective",
+   "college": "Allan Hancock College",
+   "course_code": "VEN 315"
+  },
+  {
+   "id": 241332,
+   "kind": "slo",
+   "college": "Allan Hancock College",
+   "course_code": "EL 107"
+  },
+  {
+   "id": 241333,
+   "kind": "slo",
+   "college": "Allan Hancock College",
+   "course_code": "EL 119"
+  },
+  {
+   "id": 241334,
+   "kind": "slo",
+   "college": "Allan Hancock College",
+   "course_code": "VEN 315"
+  },
+  {
+   "id": 241335,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "ART 314"
+  },
+  {
+   "id": 241336,
+   "kind": "slo",
+   "college": "American River College",
+   "course_code": "PSYC 372"
+  },
+  {
+   "id": 241337,
+   "kind": "objective",
+   "college": "Antelope Valley College",
+   "course_code": "KINT 240"
+  },
+  {
+   "id": 241338,
+   "kind": "objective",
+   "college": "Antelope Valley College",
+   "course_code": "KINT 241"
+  },
+  {
+   "id": 241339,
+   "kind": "objective",
+   "college": "Antelope Valley College",
+   "course_code": "KINT 242"
+  },
+  {
+   "id": 241340,
+   "kind": "objective",
+   "college": "Antelope Valley College",
+   "course_code": "KINT 243"
+  },
+  {
+   "id": 241341,
+   "kind": "slo",
+   "college": "Antelope Valley College",
+   "course_code": "KINT 240"
+  },
+  {
+   "id": 241342,
+   "kind": "slo",
+   "college": "Antelope Valley College",
+   "course_code": "KINT 241"
+  },
+  {
+   "id": 241343,
+   "kind": "slo",
+   "college": "Antelope Valley College",
+   "course_code": "KINT 242"
+  },
+  {
+   "id": 241344,
+   "kind": "slo",
+   "college": "Antelope Valley College",
+   "course_code": "KINT 243"
+  },
+  {
+   "id": 241345,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "POLI 3"
+  },
+  {
+   "id": 241346,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "POLI 4"
+  },
+  {
+   "id": 241347,
+   "kind": "objective",
+   "college": "Barstow Community College",
+   "course_code": "POLS 2"
+  },
+  {
+   "id": 241348,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "POLI 3"
+  },
+  {
+   "id": 241349,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "POLI 4"
+  },
+  {
+   "id": 241350,
+   "kind": "slo",
+   "college": "Barstow Community College",
+   "course_code": "POLS 2"
+  },
+  {
+   "id": 241351,
+   "kind": "objective",
+   "college": "Berkeley City College",
+   "course_code": "MATH 18"
+  },
+  {
+   "id": 241352,
+   "kind": "objective",
+   "college": "Berkeley City College",
+   "course_code": "MMDI020A"
+  },
+  {
+   "id": 241353,
+   "kind": "slo",
+   "college": "Berkeley City College",
+   "course_code": "MATH 18"
+  },
+  {
+   "id": 241354,
+   "kind": "slo",
+   "college": "Berkeley City College",
+   "course_code": "MMDI020A"
+  },
+  {
+   "id": 241355,
+   "kind": "objective",
+   "college": "Cerritos College",
+   "course_code": "CS 200"
+  },
+  {
+   "id": 241356,
+   "kind": "objective",
+   "college": "Cerritos College",
+   "course_code": "EDEL 215"
+  },
+  {
+   "id": 241357,
+   "kind": "objective",
+   "college": "Cerritos College",
+   "course_code": "EDEL 215"
+  },
+  {
+   "id": 241358,
+   "kind": "objective",
+   "college": "Cerritos College",
+   "course_code": "ETHN 275"
+  },
+  {
+   "id": 241359,
+   "kind": "objective",
+   "college": "Cerritos College",
+   "course_code": "HED 103"
+  },
+  {
+   "id": 241360,
+   "kind": "objective",
+   "college": "Cerritos College",
+   "course_code": "SWHS273B"
+  },
+  {
+   "id": 241361,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "CS 200"
+  },
+  {
+   "id": 241362,
+   "kind": "slo",
+   "college": "Cerritos College",
+   "course_code": "SWHS273B"
+  },
+  {
+   "id": 241363,
+   "kind": "objective",
+   "college": "Cerro Coso Community College",
+   "course_code": "SWHS C116"
+  },
+  {
+   "id": 241364,
+   "kind": "objective",
+   "college": "Chaffey College",
+   "course_code": "CIS 1"
+  },
+  {
+   "id": 241365,
+   "kind": "objective",
+   "college": "Chaffey College",
+   "course_code": "CIS 15"
+  },
+  {
+   "id": 241366,
+   "kind": "objective",
+   "college": "Chaffey College",
+   "course_code": "CIS 50"
+  },
+  {
+   "id": 241367,
+   "kind": "objective",
+   "college": "Chaffey College",
+   "course_code": "CISCO 1"
+  },
+  {
+   "id": 241368,
+   "kind": "objective",
+   "college": "Chaffey College",
+   "course_code": "CISCYBR 1"
+  },
+  {
+   "id": 241369,
+   "kind": "objective",
+   "college": "Chaffey College",
+   "course_code": "CISCYBR 2"
+  },
+  {
+   "id": 241370,
+   "kind": "objective",
+   "college": "Chaffey College",
+   "course_code": "CISCYBR 3"
+  },
+  {
+   "id": 241371,
+   "kind": "objective",
+   "college": "Chaffey College",
+   "course_code": "CISIWEB 72"
+  },
+  {
+   "id": 241372,
+   "kind": "objective",
+   "college": "Chaffey College",
+   "course_code": "CISIWEB 74"
+  },
+  {
+   "id": 241373,
+   "kind": "objective",
+   "college": "Chaffey College",
+   "course_code": "CISNTWK 11"
+  },
+  {
+   "id": 241374,
+   "kind": "objective",
+   "college": "Chaffey College",
+   "course_code": "CISNTWK 435"
+  },
+  {
+   "id": 241375,
+   "kind": "objective",
+   "college": "Chaffey College",
+   "course_code": "CISNTWK 471"
+  },
+  {
+   "id": 241376,
+   "kind": "objective",
+   "college": "Chaffey College",
+   "course_code": "CISNTWK 70"
+  },
+  {
+   "id": 241377,
+   "kind": "objective",
+   "college": "Chaffey College",
+   "course_code": "CISPROG 1"
+  },
+  {
+   "id": 241378,
+   "kind": "objective",
+   "college": "Chaffey College",
+   "course_code": "CISPROG 6"
+  },
+  {
+   "id": 241379,
+   "kind": "slo",
+   "college": "Chaffey College",
+   "course_code": "CIS 1"
+  },
+  {
+   "id": 241380,
+   "kind": "slo",
+   "college": "Chaffey College",
+   "course_code": "CIS 15"
+  },
+  {
+   "id": 241381,
+   "kind": "slo",
+   "college": "Chaffey College",
+   "course_code": "CIS 50"
+  },
+  {
+   "id": 241382,
+   "kind": "slo",
+   "college": "Chaffey College",
+   "course_code": "CISCO 1"
+  },
+  {
+   "id": 241383,
+   "kind": "slo",
+   "college": "Chaffey College",
+   "course_code": "CISCYBR 1"
+  },
+  {
+   "id": 241384,
+   "kind": "slo",
+   "college": "Chaffey College",
+   "course_code": "CISCYBR 2"
+  },
+  {
+   "id": 241385,
+   "kind": "slo",
+   "college": "Chaffey College",
+   "course_code": "CISCYBR 3"
+  },
+  {
+   "id": 241386,
+   "kind": "slo",
+   "college": "Chaffey College",
+   "course_code": "CISIWEB 72"
+  },
+  {
+   "id": 241387,
+   "kind": "slo",
+   "college": "Chaffey College",
+   "course_code": "CISIWEB 74"
+  },
+  {
+   "id": 241388,
+   "kind": "slo",
+   "college": "Chaffey College",
+   "course_code": "CISNTWK 11"
+  },
+  {
+   "id": 241389,
+   "kind": "slo",
+   "college": "Chaffey College",
+   "course_code": "CISNTWK 435"
+  },
+  {
+   "id": 241390,
+   "kind": "slo",
+   "college": "Chaffey College",
+   "course_code": "CISNTWK 471"
+  },
+  {
+   "id": 241391,
+   "kind": "slo",
+   "college": "Chaffey College",
+   "course_code": "CISNTWK 70"
+  },
+  {
+   "id": 241392,
+   "kind": "slo",
+   "college": "Chaffey College",
+   "course_code": "CISPROG 1"
+  },
+  {
+   "id": 241393,
+   "kind": "slo",
+   "college": "Chaffey College",
+   "course_code": "CISPROG 6"
+  },
+  {
+   "id": 241394,
+   "kind": "slo",
+   "college": "City College of San Francisco",
+   "course_code": "LALS/LGBT 9"
+  },
+  {
+   "id": 241395,
+   "kind": "objective",
+   "college": "Coastline Community College",
+   "course_code": "ESL C085N"
+  },
+  {
+   "id": 241396,
+   "kind": "slo",
+   "college": "Coastline Community College",
+   "course_code": "ESL C085N"
+  },
+  {
+   "id": 241397,
+   "kind": "slo",
+   "college": "College of Alameda",
+   "course_code": "HIST 56"
+  },
+  {
+   "id": 241398,
+   "kind": "objective",
+   "college": "College of Marin",
+   "course_code": "BIOL 108A"
+  },
+  {
+   "id": 241399,
+   "kind": "objective",
+   "college": "College of Marin",
+   "course_code": "ELEC 292C"
+  },
+  {
+   "id": 241400,
+   "kind": "objective",
+   "college": "College of Marin",
+   "course_code": "ESLN 73"
+  },
+  {
+   "id": 241401,
+   "kind": "objective",
+   "college": "College of Marin",
+   "course_code": "HED 114"
+  },
+  {
+   "id": 241402,
+   "kind": "slo",
+   "college": "College of Marin",
+   "course_code": "HED 114"
+  },
+  {
+   "id": 241403,
+   "kind": "objective",
+   "college": "College of the Canyons",
+   "course_code": "CULARTS 55"
+  },
+  {
+   "id": 241404,
+   "kind": "objective",
+   "college": "College of the Desert",
+   "course_code": "ART 31"
+  },
+  {
+   "id": 241405,
+   "kind": "objective",
+   "college": "College of the Desert",
+   "course_code": "CJ 17"
+  },
+  {
+   "id": 241406,
+   "kind": "objective",
+   "college": "College of the Desert",
+   "course_code": "CJ 2"
+  },
+  {
+   "id": 241407,
+   "kind": "objective",
+   "college": "College of the Desert",
+   "course_code": "CJ 4"
+  },
+  {
+   "id": 241408,
+   "kind": "objective",
+   "college": "College of the Desert",
+   "course_code": "DDP 100"
+  },
+  {
+   "id": 241409,
+   "kind": "objective",
+   "college": "College of the Desert",
+   "course_code": "EMT 384"
+  },
+  {
+   "id": 241410,
+   "kind": "objective",
+   "college": "College of the Desert",
+   "course_code": "ENG036"
+  },
+  {
+   "id": 241411,
+   "kind": "objective",
+   "college": "College of the Desert",
+   "course_code": "FILM 301A"
+  },
+  {
+   "id": 241412,
+   "kind": "objective",
+   "college": "College of the Desert",
+   "course_code": "FILM 310A"
+  },
+  {
+   "id": 241413,
+   "kind": "objective",
+   "college": "College of the Desert",
+   "course_code": "FILM 310B"
+  },
+  {
+   "id": 241414,
+   "kind": "objective",
+   "college": "College of the Desert",
+   "course_code": "FIRE 10"
+  },
+  {
+   "id": 241415,
+   "kind": "objective",
+   "college": "College of the Desert",
+   "course_code": "FIRE 10"
+  },
+  {
+   "id": 241416,
+   "kind": "objective",
+   "college": "College of the Desert",
+   "course_code": "GIS 21"
+  },
+  {
+   "id": 241417,
+   "kind": "objective",
+   "college": "College of the Desert",
+   "course_code": "GIS 321A"
+  },
+  {
+   "id": 241418,
+   "kind": "objective",
+   "college": "College of the Desert",
+   "course_code": "GIS 321B"
+  },
+  {
+   "id": 241419,
+   "kind": "objective",
+   "college": "College of the Desert",
+   "course_code": "MUS 84"
+  },
+  {
+   "id": 241420,
+   "kind": "objective",
+   "college": "College of the Desert",
+   "course_code": "MUS 84"
+  },
+  {
+   "id": 241421,
+   "kind": "objective",
+   "college": "College of the Desert",
+   "course_code": "MUS 85"
+  },
+  {
+   "id": 241422,
+   "kind": "objective",
+   "college": "College of the Desert",
+   "course_code": "MUS 85"
+  },
+  {
+   "id": 241423,
+   "kind": "objective",
+   "college": "College of the Desert",
+   "course_code": "MUS 86"
+  },
+  {
+   "id": 241424,
+   "kind": "objective",
+   "college": "College of the Desert",
+   "course_code": "MUS 86"
+  },
+  {
+   "id": 241425,
+   "kind": "objective",
+   "college": "College of the Desert",
+   "course_code": "PH 11"
+  },
+  {
+   "id": 241426,
+   "kind": "objective",
+   "college": "College of the Desert",
+   "course_code": "PH 11"
+  },
+  {
+   "id": 241427,
+   "kind": "objective",
+   "college": "College of the Desert",
+   "course_code": "PS 10"
+  },
+  {
+   "id": 241428,
+   "kind": "objective",
+   "college": "College of the Desert",
+   "course_code": "PS003"
+  },
+  {
+   "id": 241429,
+   "kind": "objective",
+   "college": "College of the Desert",
+   "course_code": "PS003"
+  },
+  {
+   "id": 241430,
+   "kind": "slo",
+   "college": "College of the Desert",
+   "course_code": "ART 31"
+  },
+  {
+   "id": 241431,
+   "kind": "slo",
+   "college": "College of the Desert",
+   "course_code": "CJ 17"
+  },
+  {
+   "id": 241432,
+   "kind": "slo",
+   "college": "College of the Desert",
+   "course_code": "CJ 2"
+  },
+  {
+   "id": 241433,
+   "kind": "slo",
+   "college": "College of the Desert",
+   "course_code": "CJ 4"
+  },
+  {
+   "id": 241434,
+   "kind": "slo",
+   "college": "College of the Desert",
+   "course_code": "DDP 100"
+  },
+  {
+   "id": 241435,
+   "kind": "slo",
+   "college": "College of the Desert",
+   "course_code": "EMT 384"
+  },
+  {
+   "id": 241436,
+   "kind": "slo",
+   "college": "College of the Desert",
+   "course_code": "ENG036"
+  },
+  {
+   "id": 241437,
+   "kind": "slo",
+   "college": "College of the Desert",
+   "course_code": "FILM 301A"
+  },
+  {
+   "id": 241438,
+   "kind": "slo",
+   "college": "College of the Desert",
+   "course_code": "FILM 310A"
+  },
+  {
+   "id": 241439,
+   "kind": "slo",
+   "college": "College of the Desert",
+   "course_code": "FILM 310B"
+  },
+  {
+   "id": 241440,
+   "kind": "slo",
+   "college": "College of the Desert",
+   "course_code": "FIRE 10"
+  },
+  {
+   "id": 241441,
+   "kind": "slo",
+   "college": "College of the Desert",
+   "course_code": "FIRE 10"
+  },
+  {
+   "id": 241442,
+   "kind": "slo",
+   "college": "College of the Desert",
+   "course_code": "GIS 21"
+  },
+  {
+   "id": 241443,
+   "kind": "slo",
+   "college": "College of the Desert",
+   "course_code": "GIS 321A"
+  },
+  {
+   "id": 241444,
+   "kind": "slo",
+   "college": "College of the Desert",
+   "course_code": "GIS 321B"
+  },
+  {
+   "id": 241445,
+   "kind": "slo",
+   "college": "College of the Desert",
+   "course_code": "PH 11"
+  },
+  {
+   "id": 241446,
+   "kind": "slo",
+   "college": "College of the Desert",
+   "course_code": "PH 11"
+  },
+  {
+   "id": 241447,
+   "kind": "slo",
+   "college": "College of the Desert",
+   "course_code": "PS 10"
+  },
+  {
+   "id": 241448,
+   "kind": "slo",
+   "college": "College of the Desert",
+   "course_code": "PS003"
+  },
+  {
+   "id": 241449,
+   "kind": "slo",
+   "college": "College of the Desert",
+   "course_code": "PS003"
+  },
+  {
+   "id": 241450,
+   "kind": "objective",
+   "college": "College of the Sequoias",
+   "course_code": "BUS 297"
+  },
+  {
+   "id": 241451,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "BUS 297"
+  },
+  {
+   "id": 241452,
+   "kind": "slo",
+   "college": "College of the Sequoias",
+   "course_code": "HW 119"
+  },
+  {
+   "id": 241453,
+   "kind": "objective",
+   "college": "Contra Costa College",
+   "course_code": "ESL 826N"
+  },
+  {
+   "id": 241454,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "CISC 342"
+  },
+  {
+   "id": 241455,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ENGWR 301"
+  },
+  {
+   "id": 241456,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "ENGWR 341"
+  },
+  {
+   "id": 241457,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "HEED 350"
+  },
+  {
+   "id": 241458,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "JOUR 330"
+  },
+  {
+   "id": 241459,
+   "kind": "slo",
+   "college": "Cosumnes River College",
+   "course_code": "MUIV49545560"
+  },
+  {
+   "id": 241460,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "THART 124X2"
+  },
+  {
+   "id": 241461,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "THART 134X4"
+  },
+  {
+   "id": 241462,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "THART 140X2"
+  },
+  {
+   "id": 241463,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "THART 145"
+  },
+  {
+   "id": 241464,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "THART 176"
+  },
+  {
+   "id": 241465,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "THART 179"
+  },
+  {
+   "id": 241466,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "THART 124X2"
+  },
+  {
+   "id": 241467,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "THART 134X4"
+  },
+  {
+   "id": 241468,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "THART 140X2"
+  },
+  {
+   "id": 241469,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "THART 145"
+  },
+  {
+   "id": 241470,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "THART 176"
+  },
+  {
+   "id": 241471,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "THART 179"
+  },
+  {
+   "id": 241472,
+   "kind": "objective",
+   "college": "Cuesta College",
+   "course_code": "CNET 753"
+  },
+  {
+   "id": 241473,
+   "kind": "objective",
+   "college": "Cuesta College",
+   "course_code": "CNET 760"
+  },
+  {
+   "id": 241474,
+   "kind": "objective",
+   "college": "Cuesta College",
+   "course_code": "CNET 761"
+  },
+  {
+   "id": 241475,
+   "kind": "slo",
+   "college": "Cuesta College",
+   "course_code": "CNET 753"
+  },
+  {
+   "id": 241476,
+   "kind": "slo",
+   "college": "Cuesta College",
+   "course_code": "CNET 760"
+  },
+  {
+   "id": 241477,
+   "kind": "slo",
+   "college": "Cuesta College",
+   "course_code": "CNET 761"
+  },
+  {
+   "id": 241478,
+   "kind": "objective",
+   "college": "De Anza College",
+   "course_code": "INTL 8"
+  },
+  {
+   "id": 241479,
+   "kind": "slo",
+   "college": "De Anza College",
+   "course_code": "INTL 8"
+  },
+  {
+   "id": 241480,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "ARCH 150A"
+  },
+  {
+   "id": 241481,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "ARCH 150B"
+  },
+  {
+   "id": 241482,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "BUS 11"
+  },
+  {
+   "id": 241483,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "BUS 12"
+  },
+  {
+   "id": 241484,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "BUS 14"
+  },
+  {
+   "id": 241485,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "BUS 17"
+  },
+  {
+   "id": 241486,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "BUS 19"
+  },
+  {
+   "id": 241487,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "BUS 1A"
+  },
+  {
+   "id": 241488,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "BUS 1B"
+  },
+  {
+   "id": 241489,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "BUS 20"
+  },
+  {
+   "id": 241490,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "BUS 21"
+  },
+  {
+   "id": 241491,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "BUS 22"
+  },
+  {
+   "id": 241492,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "BUS 25"
+  },
+  {
+   "id": 241493,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "BUS 27"
+  },
+  {
+   "id": 241494,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "BUS 28"
+  },
+  {
+   "id": 241495,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "BUS 29"
+  },
+  {
+   "id": 241496,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "BUS 3"
+  },
+  {
+   "id": 241497,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "BUS 4"
+  },
+  {
+   "id": 241498,
+   "kind": "objective",
+   "college": "El Camino College",
+   "course_code": "BUS 5A"
+  },
+  {
+   "id": 241499,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "ARCH 150A"
+  },
+  {
+   "id": 241500,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "ARCH 150B"
+  },
+  {
+   "id": 241501,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "BUS 11"
+  },
+  {
+   "id": 241502,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "BUS 12"
+  },
+  {
+   "id": 241503,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "BUS 14"
+  },
+  {
+   "id": 241504,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "BUS 17"
+  },
+  {
+   "id": 241505,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "BUS 19"
+  },
+  {
+   "id": 241506,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "BUS 1A"
+  },
+  {
+   "id": 241507,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "BUS 1B"
+  },
+  {
+   "id": 241508,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "BUS 20"
+  },
+  {
+   "id": 241509,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "BUS 21"
+  },
+  {
+   "id": 241510,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "BUS 22"
+  },
+  {
+   "id": 241511,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "BUS 25"
+  },
+  {
+   "id": 241512,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "BUS 27"
+  },
+  {
+   "id": 241513,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "BUS 28"
+  },
+  {
+   "id": 241514,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "BUS 29"
+  },
+  {
+   "id": 241515,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "BUS 3"
+  },
+  {
+   "id": 241516,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "BUS 4"
+  },
+  {
+   "id": 241517,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "BUS 5A"
+  },
+  {
+   "id": 241518,
+   "kind": "slo",
+   "college": "El Camino College",
+   "course_code": "PSYC 22"
+  },
+  {
+   "id": 241519,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "PSYCH 27"
+  },
+  {
+   "id": 241520,
+   "kind": "slo",
+   "college": "Feather River College",
+   "course_code": "ART 151AB"
+  },
+  {
+   "id": 241521,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ENGWR 301"
+  },
+  {
+   "id": 241522,
+   "kind": "slo",
+   "college": "Folsom Lake College",
+   "course_code": "ENGWR 481"
+  },
+  {
+   "id": 241523,
+   "kind": "slo",
+   "college": "Foothill College",
+   "course_code": "MTEC 057A"
+  },
+  {
+   "id": 241525,
+   "kind": "objective",
+   "college": "Fresno City College",
+   "course_code": "BA 310"
+  },
+  {
+   "id": 241526,
+   "kind": "objective",
+   "college": "Fresno City College",
+   "course_code": "BA 333"
+  },
+  {
+   "id": 241527,
+   "kind": "objective",
+   "college": "Fresno City College",
+   "course_code": "BT 331"
+  },
+  {
+   "id": 241528,
+   "kind": "slo",
+   "college": "Fresno City College",
+   "course_code": "BA 310"
+  },
+  {
+   "id": 241529,
+   "kind": "slo",
+   "college": "Fresno City College",
+   "course_code": "BA 333"
+  },
+  {
+   "id": 241530,
+   "kind": "slo",
+   "college": "Fresno City College",
+   "course_code": "BT 331"
+  },
+  {
+   "id": 241531,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "CSIS 74"
+  },
+  {
+   "id": 241532,
+   "kind": "objective",
+   "college": "Gavilan College",
+   "course_code": "DM 6"
+  },
+  {
+   "id": 241533,
+   "kind": "slo",
+   "college": "Gavilan College",
+   "course_code": "CSIS 184"
+  },
+  {
+   "id": 241534,
+   "kind": "objective",
+   "college": "Glendale Community College",
+   "course_code": "HIST 141"
+  },
+  {
+   "id": 241535,
+   "kind": "objective",
+   "college": "Glendale Community College",
+   "course_code": "MEDIA 101"
+  },
+  {
+   "id": 241536,
+   "kind": "objective",
+   "college": "Glendale Community College",
+   "course_code": "MEDIA 107"
+  },
+  {
+   "id": 241537,
+   "kind": "objective",
+   "college": "Glendale Community College",
+   "course_code": "MEDIA 110"
+  },
+  {
+   "id": 241538,
+   "kind": "objective",
+   "college": "Glendale Community College",
+   "course_code": "OBT 100"
+  },
+  {
+   "id": 241539,
+   "kind": "objective",
+   "college": "Glendale Community College",
+   "course_code": "OBT 11"
+  },
+  {
+   "id": 241540,
+   "kind": "objective",
+   "college": "Glendale Community College",
+   "course_code": "OBT 14"
+  },
+  {
+   "id": 241541,
+   "kind": "objective",
+   "college": "Glendale Community College",
+   "course_code": "OBT 140"
+  },
+  {
+   "id": 241542,
+   "kind": "objective",
+   "college": "Glendale Community College",
+   "course_code": "OBT 31"
+  },
+  {
+   "id": 241543,
+   "kind": "objective",
+   "college": "Glendale Community College",
+   "course_code": "OBT 35"
+  },
+  {
+   "id": 241544,
+   "kind": "objective",
+   "college": "Glendale Community College",
+   "course_code": "OBT 40"
+  },
+  {
+   "id": 241545,
+   "kind": "objective",
+   "college": "Glendale Community College",
+   "course_code": "OBT 55"
+  },
+  {
+   "id": 241546,
+   "kind": "objective",
+   "college": "Glendale Community College",
+   "course_code": "PSYCH 109"
+  },
+  {
+   "id": 241547,
+   "kind": "objective",
+   "college": "Glendale Community College",
+   "course_code": "THTR 104"
+  },
+  {
+   "id": 241548,
+   "kind": "slo",
+   "college": "Glendale Community College",
+   "course_code": "HIST 141"
+  },
+  {
+   "id": 241549,
+   "kind": "slo",
+   "college": "Glendale Community College",
+   "course_code": "MEDIA 101"
+  },
+  {
+   "id": 241550,
+   "kind": "slo",
+   "college": "Glendale Community College",
+   "course_code": "MEDIA 107"
+  },
+  {
+   "id": 241551,
+   "kind": "slo",
+   "college": "Glendale Community College",
+   "course_code": "MEDIA 110"
+  },
+  {
+   "id": 241552,
+   "kind": "slo",
+   "college": "Glendale Community College",
+   "course_code": "OBT 100"
+  },
+  {
+   "id": 241553,
+   "kind": "slo",
+   "college": "Glendale Community College",
+   "course_code": "OBT 11"
+  },
+  {
+   "id": 241554,
+   "kind": "slo",
+   "college": "Glendale Community College",
+   "course_code": "OBT 14"
+  },
+  {
+   "id": 241555,
+   "kind": "slo",
+   "college": "Glendale Community College",
+   "course_code": "OBT 140"
+  },
+  {
+   "id": 241556,
+   "kind": "slo",
+   "college": "Glendale Community College",
+   "course_code": "OBT 31"
+  },
+  {
+   "id": 241557,
+   "kind": "slo",
+   "college": "Glendale Community College",
+   "course_code": "OBT 35"
+  },
+  {
+   "id": 241558,
+   "kind": "slo",
+   "college": "Glendale Community College",
+   "course_code": "OBT 40"
+  },
+  {
+   "id": 241559,
+   "kind": "slo",
+   "college": "Glendale Community College",
+   "course_code": "OBT 55"
+  },
+  {
+   "id": 241560,
+   "kind": "slo",
+   "college": "Glendale Community College",
+   "course_code": "PSYCH 109"
+  },
+  {
+   "id": 241561,
+   "kind": "slo",
+   "college": "Glendale Community College",
+   "course_code": "THTR 104"
+  },
+  {
+   "id": 241562,
+   "kind": "objective",
+   "college": "Golden West College",
+   "course_code": "ETHS G111"
+  },
+  {
+   "id": 241563,
+   "kind": "objective",
+   "college": "Golden West College",
+   "course_code": "ETHS G121"
+  },
+  {
+   "id": 241564,
+   "kind": "objective",
+   "college": "Golden West College",
+   "course_code": "ETHS G130"
+  },
+  {
+   "id": 241565,
+   "kind": "objective",
+   "college": "Golden West College",
+   "course_code": "ETHS G136"
+  },
+  {
+   "id": 241566,
+   "kind": "objective",
+   "college": "Golden West College",
+   "course_code": "ETHS G137"
+  },
+  {
+   "id": 241567,
+   "kind": "objective",
+   "college": "Golden West College",
+   "course_code": "ETHS G150"
+  },
+  {
+   "id": 241568,
+   "kind": "objective",
+   "college": "Golden West College",
+   "course_code": "ETHS G255"
+  },
+  {
+   "id": 241569,
+   "kind": "objective",
+   "college": "Golden West College",
+   "course_code": "HIT G103"
+  },
+  {
+   "id": 241570,
+   "kind": "objective",
+   "college": "Golden West College",
+   "course_code": "MGMT G140"
+  },
+  {
+   "id": 241571,
+   "kind": "objective",
+   "college": "Golden West College",
+   "course_code": "PSCI G105"
+  },
+  {
+   "id": 241572,
+   "kind": "objective",
+   "college": "Golden West College",
+   "course_code": "PSCI G205"
+  },
+  {
+   "id": 241573,
+   "kind": "objective",
+   "college": "Golden West College",
+   "course_code": "PSYC G167"
+  },
+  {
+   "id": 241574,
+   "kind": "slo",
+   "college": "Golden West College",
+   "course_code": "ETHS G111"
+  },
+  {
+   "id": 241575,
+   "kind": "slo",
+   "college": "Golden West College",
+   "course_code": "ETHS G121"
+  },
+  {
+   "id": 241576,
+   "kind": "slo",
+   "college": "Golden West College",
+   "course_code": "ETHS G130"
+  },
+  {
+   "id": 241577,
+   "kind": "slo",
+   "college": "Golden West College",
+   "course_code": "ETHS G136"
+  },
+  {
+   "id": 241578,
+   "kind": "slo",
+   "college": "Golden West College",
+   "course_code": "ETHS G137"
+  },
+  {
+   "id": 241579,
+   "kind": "slo",
+   "college": "Golden West College",
+   "course_code": "ETHS G150"
+  },
+  {
+   "id": 241580,
+   "kind": "slo",
+   "college": "Golden West College",
+   "course_code": "ETHS G255"
+  },
+  {
+   "id": 241581,
+   "kind": "slo",
+   "college": "Golden West College",
+   "course_code": "HIT G103"
+  },
+  {
+   "id": 241582,
+   "kind": "slo",
+   "college": "Golden West College",
+   "course_code": "MGMT G140"
+  },
+  {
+   "id": 241583,
+   "kind": "slo",
+   "college": "Golden West College",
+   "course_code": "PSCI G105"
+  },
+  {
+   "id": 241584,
+   "kind": "slo",
+   "college": "Golden West College",
+   "course_code": "PSCI G205"
+  },
+  {
+   "id": 241585,
+   "kind": "slo",
+   "college": "Golden West College",
+   "course_code": "PSYC G167"
+  },
+  {
+   "id": 241586,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "BOT 109"
+  },
+  {
+   "id": 241587,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "ETHN 118"
+  },
+  {
+   "id": 241588,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "ETHN 119"
+  },
+  {
+   "id": 241589,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "GEOL 172"
+  },
+  {
+   "id": 241590,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "GEOL 173"
+  },
+  {
+   "id": 241591,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "GEOL 174"
+  },
+  {
+   "id": 241592,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "GEOL 175"
+  },
+  {
+   "id": 241593,
+   "kind": "objective",
+   "college": "Grossmont College",
+   "course_code": "PSY 125"
+  },
+  {
+   "id": 241594,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "BOT 109"
+  },
+  {
+   "id": 241595,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "ETHN 118"
+  },
+  {
+   "id": 241596,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "ETHN 119"
+  },
+  {
+   "id": 241597,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "GEOL 172"
+  },
+  {
+   "id": 241598,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "GEOL 173"
+  },
+  {
+   "id": 241599,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "GEOL 174"
+  },
+  {
+   "id": 241600,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "GEOL 175"
+  },
+  {
+   "id": 241601,
+   "kind": "slo",
+   "college": "Grossmont College",
+   "course_code": "PSY 125"
+  },
+  {
+   "id": 241602,
+   "kind": "slo",
+   "college": "Hartnell College",
+   "course_code": "ECE 11"
+  },
+  {
+   "id": 241603,
+   "kind": "objective",
+   "college": "Irvine Valley College",
+   "course_code": "BIO 102"
+  },
+  {
+   "id": 241604,
+   "kind": "objective",
+   "college": "Irvine Valley College",
+   "course_code": "BIO 109"
+  },
+  {
+   "id": 241605,
+   "kind": "objective",
+   "college": "Irvine Valley College",
+   "course_code": "BIOT 273"
+  },
+  {
+   "id": 241606,
+   "kind": "objective",
+   "college": "Irvine Valley College",
+   "course_code": "CIM 107"
+  },
+  {
+   "id": 241607,
+   "kind": "objective",
+   "college": "Irvine Valley College",
+   "course_code": "GEOL 170"
+  },
+  {
+   "id": 241608,
+   "kind": "objective",
+   "college": "Irvine Valley College",
+   "course_code": "GEOL 186"
+  },
+  {
+   "id": 241609,
+   "kind": "objective",
+   "college": "Irvine Valley College",
+   "course_code": "HUM 70"
+  },
+  {
+   "id": 241610,
+   "kind": "objective",
+   "college": "Irvine Valley College",
+   "course_code": "HUM 71"
+  },
+  {
+   "id": 241611,
+   "kind": "objective",
+   "college": "Irvine Valley College",
+   "course_code": "HUM 71H"
+  },
+  {
+   "id": 241612,
+   "kind": "objective",
+   "college": "Irvine Valley College",
+   "course_code": "HUM 72"
+  },
+  {
+   "id": 241613,
+   "kind": "objective",
+   "college": "Irvine Valley College",
+   "course_code": "HUM 72H"
+  },
+  {
+   "id": 241614,
+   "kind": "objective",
+   "college": "Irvine Valley College",
+   "course_code": "HUM 75"
+  },
+  {
+   "id": 241615,
+   "kind": "objective",
+   "college": "Irvine Valley College",
+   "course_code": "JRNL 40"
+  },
+  {
+   "id": 241616,
+   "kind": "objective",
+   "college": "Irvine Valley College",
+   "course_code": "KNES 104"
+  },
+  {
+   "id": 241617,
+   "kind": "objective",
+   "college": "Irvine Valley College",
+   "course_code": "KNES 105"
+  },
+  {
+   "id": 241618,
+   "kind": "objective",
+   "college": "Irvine Valley College",
+   "course_code": "LIT 16"
+  },
+  {
+   "id": 241619,
+   "kind": "objective",
+   "college": "Irvine Valley College",
+   "course_code": "LIT 20"
+  },
+  {
+   "id": 241620,
+   "kind": "objective",
+   "college": "Irvine Valley College",
+   "course_code": "LIT 21"
+  },
+  {
+   "id": 241621,
+   "kind": "objective",
+   "college": "Irvine Valley College",
+   "course_code": "LIT 22"
+  },
+  {
+   "id": 241622,
+   "kind": "objective",
+   "college": "Irvine Valley College",
+   "course_code": "LIT 23"
+  },
+  {
+   "id": 241623,
+   "kind": "objective",
+   "college": "Irvine Valley College",
+   "course_code": "LIT 24"
+  },
+  {
+   "id": 241624,
+   "kind": "objective",
+   "college": "Irvine Valley College",
+   "course_code": "LIT 30"
+  },
+  {
+   "id": 241625,
+   "kind": "objective",
+   "college": "Irvine Valley College",
+   "course_code": "LIT 31"
+  },
+  {
+   "id": 241626,
+   "kind": "objective",
+   "college": "Irvine Valley College",
+   "course_code": "LIT 32"
+  },
+  {
+   "id": 241627,
+   "kind": "objective",
+   "college": "Irvine Valley College",
+   "course_code": "LIT 33"
+  },
+  {
+   "id": 241628,
+   "kind": "objective",
+   "college": "Irvine Valley College",
+   "course_code": "LIT 42"
+  },
+  {
+   "id": 241629,
+   "kind": "objective",
+   "college": "Irvine Valley College",
+   "course_code": "LIT 43"
+  },
+  {
+   "id": 241630,
+   "kind": "objective",
+   "college": "Irvine Valley College",
+   "course_code": "LIT 43H"
+  },
+  {
+   "id": 241631,
+   "kind": "objective",
+   "college": "Irvine Valley College",
+   "course_code": "LIT 7"
+  },
+  {
+   "id": 241632,
+   "kind": "objective",
+   "college": "Irvine Valley College",
+   "course_code": "MGT 235"
+  },
+  {
+   "id": 241633,
+   "kind": "objective",
+   "college": "Irvine Valley College",
+   "course_code": "PS 12"
+  },
+  {
+   "id": 241634,
+   "kind": "objective",
+   "college": "Irvine Valley College",
+   "course_code": "PS 12H"
+  },
+  {
+   "id": 241635,
+   "kind": "objective",
+   "college": "Irvine Valley College",
+   "course_code": "PS 14"
+  },
+  {
+   "id": 241636,
+   "kind": "objective",
+   "college": "Irvine Valley College",
+   "course_code": "PS 14H"
+  },
+  {
+   "id": 241637,
+   "kind": "objective",
+   "college": "Irvine Valley College",
+   "course_code": "PS 17"
+  },
+  {
+   "id": 241638,
+   "kind": "objective",
+   "college": "Irvine Valley College",
+   "course_code": "PS 4"
+  },
+  {
+   "id": 241639,
+   "kind": "slo",
+   "college": "Irvine Valley College",
+   "course_code": "BIO 102"
+  },
+  {
+   "id": 241640,
+   "kind": "slo",
+   "college": "Irvine Valley College",
+   "course_code": "BIO 109"
+  },
+  {
+   "id": 241641,
+   "kind": "slo",
+   "college": "Irvine Valley College",
+   "course_code": "BIOT 273"
+  },
+  {
+   "id": 241642,
+   "kind": "slo",
+   "college": "Irvine Valley College",
+   "course_code": "CIM 107"
+  },
+  {
+   "id": 241643,
+   "kind": "slo",
+   "college": "Irvine Valley College",
+   "course_code": "GEOL 170"
+  },
+  {
+   "id": 241644,
+   "kind": "slo",
+   "college": "Irvine Valley College",
+   "course_code": "GEOL 186"
+  },
+  {
+   "id": 241645,
+   "kind": "slo",
+   "college": "Irvine Valley College",
+   "course_code": "HUM 70"
+  },
+  {
+   "id": 241646,
+   "kind": "slo",
+   "college": "Irvine Valley College",
+   "course_code": "HUM 71"
+  },
+  {
+   "id": 241647,
+   "kind": "slo",
+   "college": "Irvine Valley College",
+   "course_code": "HUM 71H"
+  },
+  {
+   "id": 241648,
+   "kind": "slo",
+   "college": "Irvine Valley College",
+   "course_code": "HUM 72"
+  },
+  {
+   "id": 241649,
+   "kind": "slo",
+   "college": "Irvine Valley College",
+   "course_code": "HUM 72H"
+  },
+  {
+   "id": 241650,
+   "kind": "slo",
+   "college": "Irvine Valley College",
+   "course_code": "HUM 75"
+  },
+  {
+   "id": 241651,
+   "kind": "slo",
+   "college": "Irvine Valley College",
+   "course_code": "JRNL 40"
+  },
+  {
+   "id": 241652,
+   "kind": "slo",
+   "college": "Irvine Valley College",
+   "course_code": "KNES 104"
+  },
+  {
+   "id": 241653,
+   "kind": "slo",
+   "college": "Irvine Valley College",
+   "course_code": "KNES 105"
+  },
+  {
+   "id": 241654,
+   "kind": "slo",
+   "college": "Irvine Valley College",
+   "course_code": "LIT 16"
+  },
+  {
+   "id": 241655,
+   "kind": "slo",
+   "college": "Irvine Valley College",
+   "course_code": "LIT 20"
+  },
+  {
+   "id": 241656,
+   "kind": "slo",
+   "college": "Irvine Valley College",
+   "course_code": "LIT 21"
+  },
+  {
+   "id": 241657,
+   "kind": "slo",
+   "college": "Irvine Valley College",
+   "course_code": "LIT 22"
+  },
+  {
+   "id": 241658,
+   "kind": "slo",
+   "college": "Irvine Valley College",
+   "course_code": "LIT 23"
+  },
+  {
+   "id": 241659,
+   "kind": "slo",
+   "college": "Irvine Valley College",
+   "course_code": "LIT 24"
+  },
+  {
+   "id": 241660,
+   "kind": "slo",
+   "college": "Irvine Valley College",
+   "course_code": "LIT 30"
+  },
+  {
+   "id": 241661,
+   "kind": "slo",
+   "college": "Irvine Valley College",
+   "course_code": "LIT 31"
+  },
+  {
+   "id": 241662,
+   "kind": "slo",
+   "college": "Irvine Valley College",
+   "course_code": "LIT 32"
+  },
+  {
+   "id": 241663,
+   "kind": "slo",
+   "college": "Irvine Valley College",
+   "course_code": "LIT 33"
+  },
+  {
+   "id": 241664,
+   "kind": "slo",
+   "college": "Irvine Valley College",
+   "course_code": "LIT 42"
+  },
+  {
+   "id": 241665,
+   "kind": "slo",
+   "college": "Irvine Valley College",
+   "course_code": "LIT 43"
+  },
+  {
+   "id": 241666,
+   "kind": "slo",
+   "college": "Irvine Valley College",
+   "course_code": "LIT 43H"
+  },
+  {
+   "id": 241667,
+   "kind": "slo",
+   "college": "Irvine Valley College",
+   "course_code": "LIT 7"
+  },
+  {
+   "id": 241668,
+   "kind": "slo",
+   "college": "Irvine Valley College",
+   "course_code": "MGT 235"
+  },
+  {
+   "id": 241669,
+   "kind": "slo",
+   "college": "Irvine Valley College",
+   "course_code": "PS 12"
+  },
+  {
+   "id": 241670,
+   "kind": "slo",
+   "college": "Irvine Valley College",
+   "course_code": "PS 12H"
+  },
+  {
+   "id": 241671,
+   "kind": "slo",
+   "college": "Irvine Valley College",
+   "course_code": "PS 14"
+  },
+  {
+   "id": 241672,
+   "kind": "slo",
+   "college": "Irvine Valley College",
+   "course_code": "PS 14H"
+  },
+  {
+   "id": 241673,
+   "kind": "slo",
+   "college": "Irvine Valley College",
+   "course_code": "PS 17"
+  },
+  {
+   "id": 241674,
+   "kind": "slo",
+   "college": "Irvine Valley College",
+   "course_code": "PS 4"
+  },
+  {
+   "id": 241675,
+   "kind": "objective",
+   "college": "Las Positas College",
+   "course_code": "KIN AF1"
+  },
+  {
+   "id": 241676,
+   "kind": "objective",
+   "college": "Las Positas College",
+   "course_code": "KIN AR1"
+  },
+  {
+   "id": 241677,
+   "kind": "objective",
+   "college": "Las Positas College",
+   "course_code": "KIN BD1"
+  },
+  {
+   "id": 241678,
+   "kind": "objective",
+   "college": "Las Positas College",
+   "course_code": "KIN BD2"
+  },
+  {
+   "id": 241679,
+   "kind": "objective",
+   "college": "Las Positas College",
+   "course_code": "KIN BD3"
+  },
+  {
+   "id": 241680,
+   "kind": "objective",
+   "college": "Las Positas College",
+   "course_code": "KIN BL1"
+  },
+  {
+   "id": 241681,
+   "kind": "objective",
+   "college": "Las Positas College",
+   "course_code": "KIN BL2"
+  },
+  {
+   "id": 241682,
+   "kind": "objective",
+   "college": "Las Positas College",
+   "course_code": "KIN BL3"
+  },
+  {
+   "id": 241683,
+   "kind": "objective",
+   "college": "Las Positas College",
+   "course_code": "KIN BL4"
+  },
+  {
+   "id": 241684,
+   "kind": "objective",
+   "college": "Las Positas College",
+   "course_code": "KIN DA1"
+  },
+  {
+   "id": 241685,
+   "kind": "objective",
+   "college": "Las Positas College",
+   "course_code": "KIN FG1"
+  },
+  {
+   "id": 241686,
+   "kind": "objective",
+   "college": "Las Positas College",
+   "course_code": "KIN FG2"
+  },
+  {
+   "id": 241687,
+   "kind": "objective",
+   "college": "Las Positas College",
+   "course_code": "KIN FG3"
+  },
+  {
+   "id": 241688,
+   "kind": "objective",
+   "college": "Las Positas College",
+   "course_code": "KIN FJW1"
+  },
+  {
+   "id": 241689,
+   "kind": "objective",
+   "college": "Las Positas College",
+   "course_code": "KIN FJW2"
+  },
+  {
+   "id": 241690,
+   "kind": "objective",
+   "college": "Las Positas College",
+   "course_code": "KIN FJW3"
+  },
+  {
+   "id": 241691,
+   "kind": "objective",
+   "college": "Las Positas College",
+   "course_code": "KIN FJW4"
+  },
+  {
+   "id": 241692,
+   "kind": "objective",
+   "college": "Las Positas College",
+   "course_code": "KIN GBW1"
+  },
+  {
+   "id": 241693,
+   "kind": "objective",
+   "college": "Las Positas College",
+   "course_code": "KIN GBW2"
+  },
+  {
+   "id": 241694,
+   "kind": "objective",
+   "college": "Las Positas College",
+   "course_code": "KIN GBW3"
+  },
+  {
+   "id": 241695,
+   "kind": "objective",
+   "college": "Las Positas College",
+   "course_code": "KIN GBW4"
+  },
+  {
+   "id": 241696,
+   "kind": "objective",
+   "college": "Las Positas College",
+   "course_code": "KIN GF1"
+  },
+  {
+   "id": 241697,
+   "kind": "objective",
+   "college": "Las Positas College",
+   "course_code": "KIN GF2"
+  },
+  {
+   "id": 241698,
+   "kind": "objective",
+   "college": "Las Positas College",
+   "course_code": "KIN GF3"
+  },
+  {
+   "id": 241699,
+   "kind": "objective",
+   "college": "Las Positas College",
+   "course_code": "KIN PIC1"
+  },
+  {
+   "id": 241700,
+   "kind": "objective",
+   "college": "Las Positas College",
+   "course_code": "KIN PIC2"
+  },
+  {
+   "id": 241701,
+   "kind": "objective",
+   "college": "Las Positas College",
+   "course_code": "KIN PIC3"
+  },
+  {
+   "id": 241702,
+   "kind": "objective",
+   "college": "Las Positas College",
+   "course_code": "KIN PIC4"
+  },
+  {
+   "id": 241703,
+   "kind": "objective",
+   "college": "Las Positas College",
+   "course_code": "KIN PL1"
+  },
+  {
+   "id": 241704,
+   "kind": "objective",
+   "college": "Las Positas College",
+   "course_code": "KIN PL2"
+  },
+  {
+   "id": 241705,
+   "kind": "objective",
+   "college": "Las Positas College",
+   "course_code": "KIN SBV1"
+  },
+  {
+   "id": 241706,
+   "kind": "objective",
+   "college": "Las Positas College",
+   "course_code": "KIN SBV2"
+  },
+  {
+   "id": 241707,
+   "kind": "objective",
+   "college": "Las Positas College",
+   "course_code": "KIN SBV3"
+  },
+  {
+   "id": 241708,
+   "kind": "objective",
+   "college": "Las Positas College",
+   "course_code": "KIN SI1"
+  },
+  {
+   "id": 241709,
+   "kind": "objective",
+   "college": "Las Positas College",
+   "course_code": "KIN SI2"
+  },
+  {
+   "id": 241710,
+   "kind": "objective",
+   "college": "Las Positas College",
+   "course_code": "KIN SO1"
+  },
+  {
+   "id": 241711,
+   "kind": "objective",
+   "college": "Las Positas College",
+   "course_code": "KIN SO2"
+  },
+  {
+   "id": 241712,
+   "kind": "objective",
+   "college": "Las Positas College",
+   "course_code": "KIN SW1"
+  },
+  {
+   "id": 241713,
+   "kind": "objective",
+   "college": "Las Positas College",
+   "course_code": "KIN SW2"
+  },
+  {
+   "id": 241714,
+   "kind": "objective",
+   "college": "Las Positas College",
+   "course_code": "KIN SW3"
+  },
+  {
+   "id": 241715,
+   "kind": "objective",
+   "college": "Las Positas College",
+   "course_code": "KIN SW4"
+  },
+  {
+   "id": 241716,
+   "kind": "objective",
+   "college": "Las Positas College",
+   "course_code": "KIN SWF1"
+  },
+  {
+   "id": 241717,
+   "kind": "objective",
+   "college": "Las Positas College",
+   "course_code": "KIN SWF2"
+  },
+  {
+   "id": 241718,
+   "kind": "objective",
+   "college": "Las Positas College",
+   "course_code": "KIN SWF3"
+  },
+  {
+   "id": 241719,
+   "kind": "objective",
+   "college": "Las Positas College",
+   "course_code": "KIN SWF4"
+  },
+  {
+   "id": 241720,
+   "kind": "objective",
+   "college": "Las Positas College",
+   "course_code": "KIN VB1"
+  },
+  {
+   "id": 241721,
+   "kind": "objective",
+   "college": "Las Positas College",
+   "course_code": "KIN VB2"
+  },
+  {
+   "id": 241722,
+   "kind": "objective",
+   "college": "Las Positas College",
+   "course_code": "KIN VB3"
+  },
+  {
+   "id": 241723,
+   "kind": "objective",
+   "college": "Las Positas College",
+   "course_code": "KIN WT1"
+  },
+  {
+   "id": 241724,
+   "kind": "objective",
+   "college": "Las Positas College",
+   "course_code": "KIN WT2"
+  },
+  {
+   "id": 241725,
+   "kind": "objective",
+   "college": "Las Positas College",
+   "course_code": "KIN WTW1"
+  },
+  {
+   "id": 241726,
+   "kind": "objective",
+   "college": "Las Positas College",
+   "course_code": "KIN WTW2"
+  },
+  {
+   "id": 241727,
+   "kind": "objective",
+   "college": "Las Positas College",
+   "course_code": "KIN YIN1"
+  },
+  {
+   "id": 241728,
+   "kind": "objective",
+   "college": "Las Positas College",
+   "course_code": "KIN YO1"
+  },
+  {
+   "id": 241729,
+   "kind": "objective",
+   "college": "Las Positas College",
+   "course_code": "KIN YO2"
+  },
+  {
+   "id": 241730,
+   "kind": "objective",
+   "college": "Las Positas College",
+   "course_code": "KIN YO3"
+  },
+  {
+   "id": 241731,
+   "kind": "objective",
+   "college": "Las Positas College",
+   "course_code": "KIN YO4"
+  },
+  {
+   "id": 241732,
+   "kind": "objective",
+   "college": "Las Positas College",
+   "course_code": "KIN ZUM1"
+  },
+  {
+   "id": 241733,
+   "kind": "objective",
+   "college": "Las Positas College",
+   "course_code": "NAUT CA1"
+  },
+  {
+   "id": 241734,
+   "kind": "objective",
+   "college": "Las Positas College",
+   "course_code": "NAUT CA2"
+  },
+  {
+   "id": 241735,
+   "kind": "objective",
+   "college": "Las Positas College",
+   "course_code": "NAUT CA3"
+  },
+  {
+   "id": 241736,
+   "kind": "objective",
+   "college": "Las Positas College",
+   "course_code": "NAUT CA4"
+  },
+  {
+   "id": 241737,
+   "kind": "objective",
+   "college": "Las Positas College",
+   "course_code": "NAUT CA5"
+  },
+  {
+   "id": 241738,
+   "kind": "objective",
+   "college": "Las Positas College",
+   "course_code": "NAUT CA6"
+  },
+  {
+   "id": 241739,
+   "kind": "objective",
+   "college": "Las Positas College",
+   "course_code": "NAUT CA7"
+  },
+  {
+   "id": 241740,
+   "kind": "objective",
+   "college": "Las Positas College",
+   "course_code": "NAUT CA8"
+  },
+  {
+   "id": 241741,
+   "kind": "objective",
+   "college": "Las Positas College",
+   "course_code": "NAUT CA9"
+  },
+  {
+   "id": 241742,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "KIN AF1"
+  },
+  {
+   "id": 241743,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "KIN AR1"
+  },
+  {
+   "id": 241744,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "KIN BD1"
+  },
+  {
+   "id": 241745,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "KIN BD2"
+  },
+  {
+   "id": 241746,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "KIN BD3"
+  },
+  {
+   "id": 241747,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "KIN BL1"
+  },
+  {
+   "id": 241748,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "KIN BL3"
+  },
+  {
+   "id": 241749,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "KIN DA1"
+  },
+  {
+   "id": 241750,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "KIN FG1"
+  },
+  {
+   "id": 241751,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "KIN FG2"
+  },
+  {
+   "id": 241752,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "KIN FG3"
+  },
+  {
+   "id": 241753,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "KIN FJW1"
+  },
+  {
+   "id": 241754,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "KIN FJW2"
+  },
+  {
+   "id": 241755,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "KIN FJW3"
+  },
+  {
+   "id": 241756,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "KIN FJW4"
+  },
+  {
+   "id": 241757,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "KIN GBW1"
+  },
+  {
+   "id": 241758,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "KIN GBW2"
+  },
+  {
+   "id": 241759,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "KIN GBW3"
+  },
+  {
+   "id": 241760,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "KIN GBW4"
+  },
+  {
+   "id": 241761,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "KIN GF1"
+  },
+  {
+   "id": 241762,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "KIN GF2"
+  },
+  {
+   "id": 241763,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "KIN GF3"
+  },
+  {
+   "id": 241764,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "KIN PIC1"
+  },
+  {
+   "id": 241765,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "KIN PIC2"
+  },
+  {
+   "id": 241766,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "KIN PIC3"
+  },
+  {
+   "id": 241767,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "KIN PIC4"
+  },
+  {
+   "id": 241768,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "KIN PL1"
+  },
+  {
+   "id": 241769,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "KIN PL2"
+  },
+  {
+   "id": 241770,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "KIN SBV1"
+  },
+  {
+   "id": 241771,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "KIN SBV2"
+  },
+  {
+   "id": 241772,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "KIN SBV3"
+  },
+  {
+   "id": 241773,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "KIN SI1"
+  },
+  {
+   "id": 241774,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "KIN SI2"
+  },
+  {
+   "id": 241775,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "KIN SO1"
+  },
+  {
+   "id": 241776,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "KIN SO2"
+  },
+  {
+   "id": 241777,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "KIN SW1"
+  },
+  {
+   "id": 241778,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "KIN SW2"
+  },
+  {
+   "id": 241779,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "KIN SW3"
+  },
+  {
+   "id": 241780,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "KIN SWF1"
+  },
+  {
+   "id": 241781,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "KIN SWF2"
+  },
+  {
+   "id": 241782,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "KIN SWF3"
+  },
+  {
+   "id": 241783,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "KIN SWF4"
+  },
+  {
+   "id": 241784,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "KIN VB1"
+  },
+  {
+   "id": 241785,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "KIN VB2"
+  },
+  {
+   "id": 241786,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "KIN VB3"
+  },
+  {
+   "id": 241787,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "KIN WT1"
+  },
+  {
+   "id": 241788,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "KIN WT2"
+  },
+  {
+   "id": 241789,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "KIN WTW1"
+  },
+  {
+   "id": 241790,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "KIN WTW2"
+  },
+  {
+   "id": 241791,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "KIN YO1"
+  },
+  {
+   "id": 241792,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "KIN YO2"
+  },
+  {
+   "id": 241793,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "KIN YO3"
+  },
+  {
+   "id": 241794,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "KIN YO4"
+  },
+  {
+   "id": 241795,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "KIN ZUM1"
+  },
+  {
+   "id": 241796,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "NAUT CA1"
+  },
+  {
+   "id": 241797,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "NAUT CA2"
+  },
+  {
+   "id": 241798,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "NAUT CA3"
+  },
+  {
+   "id": 241799,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "NAUT CA4"
+  },
+  {
+   "id": 241800,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "NAUT CA5"
+  },
+  {
+   "id": 241801,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "NAUT CA6"
+  },
+  {
+   "id": 241802,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "NAUT CA7"
+  },
+  {
+   "id": 241803,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "NAUT CA8"
+  },
+  {
+   "id": 241804,
+   "kind": "slo",
+   "college": "Las Positas College",
+   "course_code": "NAUT CA9"
+  },
+  {
+   "id": 241805,
+   "kind": "objective",
+   "college": "Long Beach City College",
+   "course_code": "ARCHT 633"
+  },
+  {
+   "id": 241806,
+   "kind": "objective",
+   "college": "Long Beach City College",
+   "course_code": "COSA 25"
+  },
+  {
+   "id": 241807,
+   "kind": "objective",
+   "college": "Long Beach City College",
+   "course_code": "COSA 55"
+  },
+  {
+   "id": 241808,
+   "kind": "objective",
+   "college": "Long Beach City College",
+   "course_code": "COSA 631"
+  },
+  {
+   "id": 241809,
+   "kind": "objective",
+   "college": "Long Beach City College",
+   "course_code": "COSK 633"
+  },
+  {
+   "id": 241810,
+   "kind": "objective",
+   "college": "Long Beach City College",
+   "course_code": "COSN 605"
+  },
+  {
+   "id": 241811,
+   "kind": "objective",
+   "college": "Long Beach City College",
+   "course_code": "CULAR 615"
+  },
+  {
+   "id": 241812,
+   "kind": "objective",
+   "college": "Long Beach City College",
+   "course_code": "LIB 602"
+  },
+  {
+   "id": 241813,
+   "kind": "objective",
+   "college": "Long Beach City College",
+   "course_code": "LIB 630"
+  },
+  {
+   "id": 241814,
+   "kind": "objective",
+   "college": "Long Beach City College",
+   "course_code": "LIB 650"
+  },
+  {
+   "id": 241815,
+   "kind": "slo",
+   "college": "Long Beach City College",
+   "course_code": "COSA 55"
+  },
+  {
+   "id": 241816,
+   "kind": "slo",
+   "college": "Long Beach City College",
+   "course_code": "COSA 60"
+  },
+  {
+   "id": 241817,
+   "kind": "slo",
+   "college": "Long Beach City College",
+   "course_code": "COSA 631"
+  },
+  {
+   "id": 241818,
+   "kind": "slo",
+   "college": "Long Beach City College",
+   "course_code": "COSA 635"
+  },
+  {
+   "id": 241819,
+   "kind": "slo",
+   "college": "Long Beach City College",
+   "course_code": "COSA 660"
+  },
+  {
+   "id": 241820,
+   "kind": "slo",
+   "college": "Long Beach City College",
+   "course_code": "FASH 645"
+  },
+  {
+   "id": 241821,
+   "kind": "slo",
+   "college": "Los Angeles Harbor College",
+   "course_code": "CHICANO 7"
+  },
+  {
+   "id": 241822,
+   "kind": "slo",
+   "college": "Los Angeles Mission College",
+   "course_code": "E.S.L. 006C"
+  },
+  {
+   "id": 241823,
+   "kind": "objective",
+   "college": "Los Angeles Southwest College",
+   "course_code": "CO SCI 683"
+  },
+  {
+   "id": 241824,
+   "kind": "slo",
+   "college": "Los Angeles Southwest College",
+   "course_code": "CO SCI 683"
+  },
+  {
+   "id": 241825,
+   "kind": "objective",
+   "college": "Los Angeles Trade Technical College",
+   "course_code": "CHICANO 8"
+  },
+  {
+   "id": 241826,
+   "kind": "objective",
+   "college": "Los Angeles Trade Technical College",
+   "course_code": "REFAC100"
+  },
+  {
+   "id": 241827,
+   "kind": "objective",
+   "college": "Los Angeles Trade Technical College",
+   "course_code": "REFAC110"
+  },
+  {
+   "id": 241828,
+   "kind": "objective",
+   "college": "Los Angeles Trade Technical College",
+   "course_code": "VOC ED 259CE"
+  },
+  {
+   "id": 241829,
+   "kind": "objective",
+   "college": "Los Angeles Trade Technical College",
+   "course_code": "WELDGE121"
+  },
+  {
+   "id": 241830,
+   "kind": "objective",
+   "college": "Los Angeles Trade Technical College",
+   "course_code": "WELDGE131"
+  },
+  {
+   "id": 241831,
+   "kind": "slo",
+   "college": "Los Angeles Trade Technical College",
+   "course_code": "CHICANO 8"
+  },
+  {
+   "id": 241832,
+   "kind": "slo",
+   "college": "Los Angeles Trade Technical College",
+   "course_code": "REFAC100"
+  },
+  {
+   "id": 241833,
+   "kind": "slo",
+   "college": "Los Angeles Trade Technical College",
+   "course_code": "REFAC110"
+  },
+  {
+   "id": 241834,
+   "kind": "slo",
+   "college": "Los Angeles Trade Technical College",
+   "course_code": "VOC ED 259CE"
+  },
+  {
+   "id": 241835,
+   "kind": "slo",
+   "college": "Los Angeles Trade Technical College",
+   "course_code": "WELDGE121"
+  },
+  {
+   "id": 241836,
+   "kind": "slo",
+   "college": "Los Angeles Trade Technical College",
+   "course_code": "WELDGE131"
+  },
+  {
+   "id": 241837,
+   "kind": "objective",
+   "college": "Los Angeles Valley College",
+   "course_code": "CO SCI 801"
+  },
+  {
+   "id": 241838,
+   "kind": "objective",
+   "college": "Los Angeles Valley College",
+   "course_code": "CO SCI 830"
+  },
+  {
+   "id": 241839,
+   "kind": "slo",
+   "college": "Los Angeles Valley College",
+   "course_code": "CO SCI 801"
+  },
+  {
+   "id": 241840,
+   "kind": "slo",
+   "college": "Los Angeles Valley College",
+   "course_code": "CO SCI 830"
+  },
+  {
+   "id": 241841,
+   "kind": "objective",
+   "college": "Los Medanos College",
+   "course_code": "COUNS 034N"
+  },
+  {
+   "id": 241842,
+   "kind": "objective",
+   "college": "Madera College",
+   "course_code": "ETHNST 32"
+  },
+  {
+   "id": 241843,
+   "kind": "slo",
+   "college": "Madera College",
+   "course_code": "ETHNST 32"
+  },
+  {
+   "id": 241844,
+   "kind": "objective",
+   "college": "Mendocino College",
+   "course_code": "ART 120C"
+  },
+  {
+   "id": 241845,
+   "kind": "objective",
+   "college": "Mendocino College",
+   "course_code": "ART 120D"
+  },
+  {
+   "id": 241846,
+   "kind": "objective",
+   "college": "Mendocino College",
+   "course_code": "ART 135A"
+  },
+  {
+   "id": 241847,
+   "kind": "objective",
+   "college": "Mendocino College",
+   "course_code": "ART 135C"
+  },
+  {
+   "id": 241848,
+   "kind": "objective",
+   "college": "Mendocino College",
+   "course_code": "ART 135D"
+  },
+  {
+   "id": 241849,
+   "kind": "objective",
+   "college": "Mendocino College",
+   "course_code": "ART 155B"
+  },
+  {
+   "id": 241850,
+   "kind": "objective",
+   "college": "Mendocino College",
+   "course_code": "ART 155C"
+  },
+  {
+   "id": 241851,
+   "kind": "objective",
+   "college": "Mendocino College",
+   "course_code": "ART 155D"
+  },
+  {
+   "id": 241852,
+   "kind": "objective",
+   "college": "Mendocino College",
+   "course_code": "HLH 103"
+  },
+  {
+   "id": 241853,
+   "kind": "slo",
+   "college": "Mendocino College",
+   "course_code": "ART 120C"
+  },
+  {
+   "id": 241854,
+   "kind": "slo",
+   "college": "Mendocino College",
+   "course_code": "ART 120D"
+  },
+  {
+   "id": 241855,
+   "kind": "slo",
+   "college": "Mendocino College",
+   "course_code": "ART 135A"
+  },
+  {
+   "id": 241856,
+   "kind": "slo",
+   "college": "Mendocino College",
+   "course_code": "ART 135C"
+  },
+  {
+   "id": 241857,
+   "kind": "slo",
+   "college": "Mendocino College",
+   "course_code": "ART 135D"
+  },
+  {
+   "id": 241858,
+   "kind": "slo",
+   "college": "Mendocino College",
+   "course_code": "ART 155B"
+  },
+  {
+   "id": 241859,
+   "kind": "slo",
+   "college": "Mendocino College",
+   "course_code": "ART 155C"
+  },
+  {
+   "id": 241860,
+   "kind": "slo",
+   "college": "Mendocino College",
+   "course_code": "ART 155D"
+  },
+  {
+   "id": 241861,
+   "kind": "slo",
+   "college": "Mendocino College",
+   "course_code": "HLH 103"
+  },
+  {
+   "id": 241862,
+   "kind": "objective",
+   "college": "Merced College",
+   "course_code": "ENGR 20"
+  },
+  {
+   "id": 241863,
+   "kind": "slo",
+   "college": "Merced College",
+   "course_code": "ENGR 20"
+  },
+  {
+   "id": 241864,
+   "kind": "objective",
+   "college": "Merritt College",
+   "course_code": "ENVMT 12"
+  },
+  {
+   "id": 241865,
+   "kind": "objective",
+   "college": "Monterey Peninsula College",
+   "course_code": "ANTH 30"
+  },
+  {
+   "id": 241866,
+   "kind": "objective",
+   "college": "Monterey Peninsula College",
+   "course_code": "COMM 35"
+  },
+  {
+   "id": 241867,
+   "kind": "objective",
+   "college": "Monterey Peninsula College",
+   "course_code": "CSIS 10A"
+  },
+  {
+   "id": 241868,
+   "kind": "objective",
+   "college": "Monterey Peninsula College",
+   "course_code": "CSIS 10B"
+  },
+  {
+   "id": 241869,
+   "kind": "objective",
+   "college": "Monterey Peninsula College",
+   "course_code": "CSIS 10C"
+  },
+  {
+   "id": 241870,
+   "kind": "objective",
+   "college": "Monterey Peninsula College",
+   "course_code": "CSIS 83A"
+  },
+  {
+   "id": 241871,
+   "kind": "objective",
+   "college": "Monterey Peninsula College",
+   "course_code": "GWOS 11"
+  },
+  {
+   "id": 241872,
+   "kind": "objective",
+   "college": "Monterey Peninsula College",
+   "course_code": "HIST 24"
+  },
+  {
+   "id": 241873,
+   "kind": "objective",
+   "college": "Monterey Peninsula College",
+   "course_code": "HIST 25"
+  },
+  {
+   "id": 241874,
+   "kind": "objective",
+   "college": "Monterey Peninsula College",
+   "course_code": "HUMA 40"
+  },
+  {
+   "id": 241875,
+   "kind": "objective",
+   "college": "Monterey Peninsula College",
+   "course_code": "NUTF 58"
+  },
+  {
+   "id": 241876,
+   "kind": "objective",
+   "college": "Monterey Peninsula College",
+   "course_code": "PHIL 40"
+  },
+  {
+   "id": 241877,
+   "kind": "objective",
+   "college": "Monterey Peninsula College",
+   "course_code": "SOCI 19"
+  },
+  {
+   "id": 241878,
+   "kind": "objective",
+   "college": "Monterey Peninsula College",
+   "course_code": "SOCI 22"
+  },
+  {
+   "id": 241879,
+   "kind": "objective",
+   "college": "Monterey Peninsula College",
+   "course_code": "WRLD 2"
+  },
+  {
+   "id": 241880,
+   "kind": "slo",
+   "college": "Monterey Peninsula College",
+   "course_code": "ANTH 30"
+  },
+  {
+   "id": 241881,
+   "kind": "slo",
+   "college": "Monterey Peninsula College",
+   "course_code": "COMM 35"
+  },
+  {
+   "id": 241882,
+   "kind": "slo",
+   "college": "Monterey Peninsula College",
+   "course_code": "CSIS 10A"
+  },
+  {
+   "id": 241883,
+   "kind": "slo",
+   "college": "Monterey Peninsula College",
+   "course_code": "CSIS 10B"
+  },
+  {
+   "id": 241884,
+   "kind": "slo",
+   "college": "Monterey Peninsula College",
+   "course_code": "CSIS 10C"
+  },
+  {
+   "id": 241885,
+   "kind": "slo",
+   "college": "Monterey Peninsula College",
+   "course_code": "CSIS 83A"
+  },
+  {
+   "id": 241886,
+   "kind": "slo",
+   "college": "Monterey Peninsula College",
+   "course_code": "GWOS 11"
+  },
+  {
+   "id": 241887,
+   "kind": "slo",
+   "college": "Monterey Peninsula College",
+   "course_code": "HIST 24"
+  },
+  {
+   "id": 241888,
+   "kind": "slo",
+   "college": "Monterey Peninsula College",
+   "course_code": "HIST 25"
+  },
+  {
+   "id": 241889,
+   "kind": "slo",
+   "college": "Monterey Peninsula College",
+   "course_code": "HUMA 40"
+  },
+  {
+   "id": 241890,
+   "kind": "slo",
+   "college": "Monterey Peninsula College",
+   "course_code": "NUTF 58"
+  },
+  {
+   "id": 241891,
+   "kind": "slo",
+   "college": "Monterey Peninsula College",
+   "course_code": "PHIL 40"
+  },
+  {
+   "id": 241892,
+   "kind": "slo",
+   "college": "Monterey Peninsula College",
+   "course_code": "SOCI 19"
+  },
+  {
+   "id": 241893,
+   "kind": "slo",
+   "college": "Monterey Peninsula College",
+   "course_code": "SOCI 22"
+  },
+  {
+   "id": 241894,
+   "kind": "slo",
+   "college": "Monterey Peninsula College",
+   "course_code": "WRLD 2"
+  },
+  {
+   "id": 241895,
+   "kind": "objective",
+   "college": "Mt. San Antonio College",
+   "course_code": "HRM 53"
+  },
+  {
+   "id": 241896,
+   "kind": "slo",
+   "college": "Mt. San Antonio College",
+   "course_code": "ANIM 167"
+  },
+  {
+   "id": 241897,
+   "kind": "slo",
+   "college": "Mt. San Antonio College",
+   "course_code": "ESL 72"
+  },
+  {
+   "id": 241898,
+   "kind": "slo",
+   "college": "Mt. San Antonio College",
+   "course_code": "ESL 81"
+  },
+  {
+   "id": 241899,
+   "kind": "slo",
+   "college": "Mt. San Antonio College",
+   "course_code": "HRM 53"
+  },
+  {
+   "id": 241900,
+   "kind": "slo",
+   "college": "Mt. San Antonio College",
+   "course_code": "VOC AGR64"
+  },
+  {
+   "id": 241901,
+   "kind": "slo",
+   "college": "Mt. San Antonio College",
+   "course_code": "VOC AR122"
+  },
+  {
+   "id": 241902,
+   "kind": "slo",
+   "college": "Mt. San Antonio College",
+   "course_code": "VOC BA76"
+  },
+  {
+   "id": 241903,
+   "kind": "slo",
+   "college": "Mt. San Antonio College",
+   "course_code": "VOC BM50"
+  },
+  {
+   "id": 241904,
+   "kind": "slo",
+   "college": "Mt. San Antonio College",
+   "course_code": "VOC BM53"
+  },
+  {
+   "id": 241905,
+   "kind": "slo",
+   "college": "Mt. San Antonio College",
+   "course_code": "VOC BS33"
+  },
+  {
+   "id": 241906,
+   "kind": "slo",
+   "college": "Mt. San Antonio College",
+   "course_code": "VOC BS34"
+  },
+  {
+   "id": 241907,
+   "kind": "slo",
+   "college": "Mt. San Antonio College",
+   "course_code": "VOC CI11"
+  },
+  {
+   "id": 241908,
+   "kind": "slo",
+   "college": "Mt. San Antonio College",
+   "course_code": "VOC CI11L"
+  },
+  {
+   "id": 241909,
+   "kind": "slo",
+   "college": "Mt. San Antonio College",
+   "course_code": "VOC CNT50"
+  },
+  {
+   "id": 241910,
+   "kind": "slo",
+   "college": "Mt. San Antonio College",
+   "course_code": "VOC CNT52"
+  },
+  {
+   "id": 241911,
+   "kind": "slo",
+   "college": "Mt. San Antonio College",
+   "course_code": "VOCCNT54"
+  },
+  {
+   "id": 241912,
+   "kind": "slo",
+   "college": "Mt. San Antonio College",
+   "course_code": "VOC CNT56"
+  },
+  {
+   "id": 241913,
+   "kind": "slo",
+   "college": "Mt. San Antonio College",
+   "course_code": "VOC CNT60"
+  },
+  {
+   "id": 241914,
+   "kind": "slo",
+   "college": "Mt. San Antonio College",
+   "course_code": "VOCCNT62"
+  },
+  {
+   "id": 241915,
+   "kind": "slo",
+   "college": "Mt. San Antonio College",
+   "course_code": "VOC CNT64"
+  },
+  {
+   "id": 241916,
+   "kind": "slo",
+   "college": "Mt. San Antonio College",
+   "course_code": "VOC CNT66"
+  },
+  {
+   "id": 241917,
+   "kind": "slo",
+   "college": "Mt. San Antonio College",
+   "course_code": "VOC CSB10"
+  },
+  {
+   "id": 241918,
+   "kind": "slo",
+   "college": "Mt. San Antonio College",
+   "course_code": "VOC CSB11"
+  },
+  {
+   "id": 241919,
+   "kind": "slo",
+   "college": "Mt. San Antonio College",
+   "course_code": "VOC CSB21"
+  },
+  {
+   "id": 241920,
+   "kind": "slo",
+   "college": "Mt. San Antonio College",
+   "course_code": "VOC CSB31"
+  },
+  {
+   "id": 241921,
+   "kind": "slo",
+   "college": "Mt. San Antonio College",
+   "course_code": "VOC CSB51"
+  },
+  {
+   "id": 241922,
+   "kind": "slo",
+   "college": "Mt. San Antonio College",
+   "course_code": "VOC CSN71"
+  },
+  {
+   "id": 241923,
+   "kind": "slo",
+   "college": "Mt. San Antonio College",
+   "course_code": "VOC EL11"
+  },
+  {
+   "id": 241924,
+   "kind": "slo",
+   "college": "Mt. San Antonio College",
+   "course_code": "VOC EL12"
+  },
+  {
+   "id": 241925,
+   "kind": "slo",
+   "college": "Mt. San Antonio College",
+   "course_code": "VOC EL50A"
+  },
+  {
+   "id": 241926,
+   "kind": "slo",
+   "college": "Mt. San Antonio College",
+   "course_code": "VOC EL51"
+  },
+  {
+   "id": 241927,
+   "kind": "slo",
+   "college": "Mt. San Antonio College",
+   "course_code": "VOC EL53"
+  },
+  {
+   "id": 241928,
+   "kind": "slo",
+   "college": "Mt. San Antonio College",
+   "course_code": "VOC EL54A"
+  },
+  {
+   "id": 241929,
+   "kind": "slo",
+   "college": "Mt. San Antonio College",
+   "course_code": "VOC EL54B"
+  },
+  {
+   "id": 241930,
+   "kind": "slo",
+   "college": "Mt. San Antonio College",
+   "course_code": "VOC EL55"
+  },
+  {
+   "id": 241931,
+   "kind": "slo",
+   "college": "Mt. San Antonio College",
+   "course_code": "VOC EL56"
+  },
+  {
+   "id": 241932,
+   "kind": "slo",
+   "college": "Mt. San Antonio College",
+   "course_code": "VOC EL62"
+  },
+  {
+   "id": 241933,
+   "kind": "slo",
+   "college": "Mt. San Antonio College",
+   "course_code": "VOC EL74"
+  },
+  {
+   "id": 241934,
+   "kind": "slo",
+   "college": "Mt. San Antonio College",
+   "course_code": "VOC EL76"
+  },
+  {
+   "id": 241935,
+   "kind": "slo",
+   "college": "Mt. San Antonio College",
+   "course_code": "VOC FSH16"
+  },
+  {
+   "id": 241936,
+   "kind": "slo",
+   "college": "Mt. San Antonio College",
+   "course_code": "VOC FSH17"
+  },
+  {
+   "id": 241937,
+   "kind": "slo",
+   "college": "Mt. San Antonio College",
+   "course_code": "VOC FSH21"
+  },
+  {
+   "id": 241938,
+   "kind": "slo",
+   "college": "Mt. San Antonio College",
+   "course_code": "VOC FSH25"
+  },
+  {
+   "id": 241939,
+   "kind": "slo",
+   "college": "Mt. San Antonio College",
+   "course_code": "VOC FSH59"
+  },
+  {
+   "id": 241940,
+   "kind": "slo",
+   "college": "Mt. San Antonio College",
+   "course_code": "VOC FSH62"
+  },
+  {
+   "id": 241941,
+   "kind": "slo",
+   "college": "Mt. San Antonio College",
+   "course_code": "VOC FSH63"
+  },
+  {
+   "id": 241942,
+   "kind": "slo",
+   "college": "Mt. San Antonio College",
+   "course_code": "VOC FSH66"
+  },
+  {
+   "id": 241943,
+   "kind": "slo",
+   "college": "Mt. San Antonio College",
+   "course_code": "VOC FSH08"
+  },
+  {
+   "id": 241944,
+   "kind": "slo",
+   "college": "Mt. San Antonio College",
+   "course_code": "VOC MF140"
+  },
+  {
+   "id": 241945,
+   "kind": "slo",
+   "college": "Mt. San Antonio College",
+   "course_code": "VOC PHO14"
+  },
+  {
+   "id": 241946,
+   "kind": "slo",
+   "college": "Mt. San Antonio College",
+   "course_code": "VOC TCH60"
+  },
+  {
+   "id": 241947,
+   "kind": "slo",
+   "college": "Mt. San Antonio College",
+   "course_code": "VOC WL40"
+  },
+  {
+   "id": 241948,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CEP 980"
+  },
+  {
+   "id": 241949,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CEP981"
+  },
+  {
+   "id": 241950,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "NURS 222"
+  },
+  {
+   "id": 241951,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "SJS 113"
+  },
+  {
+   "id": 241952,
+   "kind": "objective",
+   "college": "Mt. San Jacinto College",
+   "course_code": "SJS 113H"
+  },
+  {
+   "id": 241953,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CEP 980"
+  },
+  {
+   "id": 241954,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "CEP981"
+  },
+  {
+   "id": 241955,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "NURS 222"
+  },
+  {
+   "id": 241956,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "SJS 113"
+  },
+  {
+   "id": 241957,
+   "kind": "slo",
+   "college": "Mt. San Jacinto College",
+   "course_code": "SJS 113H"
+  },
+  {
+   "id": 241958,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "CFS 180"
+  },
+  {
+   "id": 241959,
+   "kind": "objective",
+   "college": "Napa Valley College",
+   "course_code": "HUMA 174"
+  },
+  {
+   "id": 241960,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "CFS 180"
+  },
+  {
+   "id": 241961,
+   "kind": "slo",
+   "college": "Napa Valley College",
+   "course_code": "HUMA 174"
+  },
+  {
+   "id": 241962,
+   "kind": "objective",
+   "college": "Norco College",
+   "course_code": "CIS 59"
+  },
+  {
+   "id": 241963,
+   "kind": "objective",
+   "college": "Orange Coast College",
+   "course_code": "HLED A136"
+  },
+  {
+   "id": 241964,
+   "kind": "slo",
+   "college": "Orange Coast College",
+   "course_code": "HLED A136"
+  },
+  {
+   "id": 241965,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "EMT R809"
+  },
+  {
+   "id": 241966,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "EMT R869"
+  },
+  {
+   "id": 241967,
+   "kind": "objective",
+   "college": "Oxnard College",
+   "course_code": "MATH R148"
+  },
+  {
+   "id": 241968,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "EMT R809"
+  },
+  {
+   "id": 241969,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "EMT R869"
+  },
+  {
+   "id": 241970,
+   "kind": "slo",
+   "college": "Oxnard College",
+   "course_code": "MATH R148"
+  },
+  {
+   "id": 241971,
+   "kind": "objective",
+   "college": "Reedley College",
+   "course_code": "NR36"
+  },
+  {
+   "id": 241972,
+   "kind": "slo",
+   "college": "Reedley College",
+   "course_code": "NR36"
+  },
+  {
+   "id": 241973,
+   "kind": "objective",
+   "college": "Rio Hondo College",
+   "course_code": "ANIM 260"
+  },
+  {
+   "id": 241974,
+   "kind": "objective",
+   "college": "Rio Hondo College",
+   "course_code": "NVOC 150"
+  },
+  {
+   "id": 241975,
+   "kind": "objective",
+   "college": "Rio Hondo College",
+   "course_code": "NVOC 170"
+  },
+  {
+   "id": 241976,
+   "kind": "objective",
+   "college": "Rio Hondo College",
+   "course_code": "NVOC 280"
+  },
+  {
+   "id": 241977,
+   "kind": "slo",
+   "college": "Rio Hondo College",
+   "course_code": "ANIM 260"
+  },
+  {
+   "id": 241978,
+   "kind": "objective",
+   "college": "Riverside City College",
+   "course_code": "ADM 69"
+  },
+  {
+   "id": 241979,
+   "kind": "slo",
+   "college": "Riverside City College",
+   "course_code": "ADM 69"
+  },
+  {
+   "id": 241980,
+   "kind": "slo",
+   "college": "Sacramento City College",
+   "course_code": "MET 350"
+  },
+  {
+   "id": 241981,
+   "kind": "slo",
+   "college": "Sacramento City College",
+   "course_code": "MUIV31544940"
+  },
+  {
+   "id": 241982,
+   "kind": "slo",
+   "college": "Sacramento City College",
+   "course_code": "NUTRI 302"
+  },
+  {
+   "id": 241983,
+   "kind": "slo",
+   "college": "Sacramento City College",
+   "course_code": "SOC 318"
+  },
+  {
+   "id": 241984,
+   "kind": "slo",
+   "college": "Sacramento City College",
+   "course_code": "SOC 335"
+  },
+  {
+   "id": 241985,
+   "kind": "slo",
+   "college": "Sacramento City College",
+   "course_code": "SOC 345"
+  },
+  {
+   "id": 241986,
+   "kind": "slo",
+   "college": "Sacramento City College",
+   "course_code": "SOC 347"
+  },
+  {
+   "id": 241987,
+   "kind": "slo",
+   "college": "Sacramento City College",
+   "course_code": "SOC 375"
+  },
+  {
+   "id": 241988,
+   "kind": "slo",
+   "college": "Sacramento City College",
+   "course_code": "SOC 382"
+  },
+  {
+   "id": 241989,
+   "kind": "objective",
+   "college": "Saddleback College",
+   "course_code": "HIT 100"
+  },
+  {
+   "id": 241990,
+   "kind": "slo",
+   "college": "Saddleback College",
+   "course_code": "CIM 8"
+  },
+  {
+   "id": 241991,
+   "kind": "slo",
+   "college": "Saddleback College",
+   "course_code": "CIMA 415NC"
+  },
+  {
+   "id": 241992,
+   "kind": "slo",
+   "college": "Saddleback College",
+   "course_code": "ES 33"
+  },
+  {
+   "id": 241993,
+   "kind": "slo",
+   "college": "Saddleback College",
+   "course_code": "MA 482NC"
+  },
+  {
+   "id": 241994,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ANTHRO 102"
+  },
+  {
+   "id": 241995,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ANTHRO 102H"
+  },
+  {
+   "id": 241996,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ANTHRO 125"
+  },
+  {
+   "id": 241997,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ART 105"
+  },
+  {
+   "id": 241998,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ART 107"
+  },
+  {
+   "id": 241999,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "ART 108"
+  },
+  {
+   "id": 242000,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CD 108"
+  },
+  {
+   "id": 242001,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CD 111"
+  },
+  {
+   "id": 242002,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CD 113"
+  },
+  {
+   "id": 242003,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CD 114"
+  },
+  {
+   "id": 242004,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CD 115"
+  },
+  {
+   "id": 242005,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CD 126"
+  },
+  {
+   "id": 242006,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CD 138"
+  },
+  {
+   "id": 242007,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CD 160"
+  },
+  {
+   "id": 242008,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CD 185"
+  },
+  {
+   "id": 242009,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "CD 205"
+  },
+  {
+   "id": 242010,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "SOC 110"
+  },
+  {
+   "id": 242011,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "SOC 110H"
+  },
+  {
+   "id": 242012,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "SOC 130"
+  },
+  {
+   "id": 242013,
+   "kind": "objective",
+   "college": "San Bernardino Valley College",
+   "course_code": "SOC 141"
+  },
+  {
+   "id": 242014,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "ART 105"
+  },
+  {
+   "id": 242015,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "ART 107"
+  },
+  {
+   "id": 242016,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "ART 108"
+  },
+  {
+   "id": 242017,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "CD 108"
+  },
+  {
+   "id": 242018,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "CD 111"
+  },
+  {
+   "id": 242019,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "CD 113"
+  },
+  {
+   "id": 242020,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "CD 114"
+  },
+  {
+   "id": 242021,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "CD 115"
+  },
+  {
+   "id": 242022,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "CD 138"
+  },
+  {
+   "id": 242023,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "CD 160"
+  },
+  {
+   "id": 242024,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "CD 185"
+  },
+  {
+   "id": 242025,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "CD 205"
+  },
+  {
+   "id": 242026,
+   "kind": "slo",
+   "college": "San Bernardino Valley College",
+   "course_code": "SOC 130"
+  },
+  {
+   "id": 242027,
+   "kind": "slo",
+   "college": "San Diego City College",
+   "course_code": "ENGE 210"
+  },
+  {
+   "id": 242028,
+   "kind": "objective",
+   "college": "San Diego College of Continuing Education",
+   "course_code": "OFSY 609"
+  },
+  {
+   "id": 242029,
+   "kind": "objective",
+   "college": "San Diego Mesa College",
+   "course_code": "ARCH 205"
+  },
+  {
+   "id": 242030,
+   "kind": "objective",
+   "college": "San Diego Mesa College",
+   "course_code": "BLDC 68"
+  },
+  {
+   "id": 242031,
+   "kind": "objective",
+   "college": "San Diego Mesa College",
+   "course_code": "BLDC 70"
+  },
+  {
+   "id": 242032,
+   "kind": "objective",
+   "college": "San Diego Mesa College",
+   "course_code": "BLDC 95"
+  },
+  {
+   "id": 242033,
+   "kind": "slo",
+   "college": "San Diego Mesa College",
+   "course_code": "ARCH 205"
+  },
+  {
+   "id": 242034,
+   "kind": "slo",
+   "college": "San Diego Mesa College",
+   "course_code": "BLDC 68"
+  },
+  {
+   "id": 242035,
+   "kind": "slo",
+   "college": "San Diego Mesa College",
+   "course_code": "BLDC 70"
+  },
+  {
+   "id": 242036,
+   "kind": "slo",
+   "college": "San Diego Mesa College",
+   "course_code": "BLDC 95"
+  },
+  {
+   "id": 242037,
+   "kind": "slo",
+   "college": "San Diego Miramar College",
+   "course_code": "FACD174"
+  },
+  {
+   "id": 242038,
+   "kind": "objective",
+   "college": "San Joaquin Delta College",
+   "course_code": "BIM 43"
+  },
+  {
+   "id": 242039,
+   "kind": "objective",
+   "college": "San Joaquin Delta College",
+   "course_code": "BUS 10A"
+  },
+  {
+   "id": 242040,
+   "kind": "objective",
+   "college": "San Joaquin Delta College",
+   "course_code": "BUS 11"
+  },
+  {
+   "id": 242041,
+   "kind": "objective",
+   "college": "San Joaquin Delta College",
+   "course_code": "BUS 194E"
+  },
+  {
+   "id": 242042,
+   "kind": "objective",
+   "college": "San Joaquin Delta College",
+   "course_code": "BUS 3"
+  },
+  {
+   "id": 242043,
+   "kind": "objective",
+   "college": "San Joaquin Delta College",
+   "course_code": "BUS 4"
+  },
+  {
+   "id": 242044,
+   "kind": "objective",
+   "college": "San Joaquin Delta College",
+   "course_code": "BUS 40"
+  },
+  {
+   "id": 242045,
+   "kind": "objective",
+   "college": "San Joaquin Delta College",
+   "course_code": "BUS 41"
+  },
+  {
+   "id": 242046,
+   "kind": "objective",
+   "college": "San Joaquin Delta College",
+   "course_code": "BUS 42"
+  },
+  {
+   "id": 242047,
+   "kind": "objective",
+   "college": "San Joaquin Delta College",
+   "course_code": "BUS 43"
+  },
+  {
+   "id": 242048,
+   "kind": "objective",
+   "college": "San Joaquin Delta College",
+   "course_code": "BUS 44"
+  },
+  {
+   "id": 242049,
+   "kind": "objective",
+   "college": "San Joaquin Delta College",
+   "course_code": "BUS 45"
+  },
+  {
+   "id": 242050,
+   "kind": "objective",
+   "college": "San Joaquin Delta College",
+   "course_code": "BUS 46"
+  },
+  {
+   "id": 242051,
+   "kind": "objective",
+   "college": "San Joaquin Delta College",
+   "course_code": "BUS 67"
+  },
+  {
+   "id": 242052,
+   "kind": "objective",
+   "college": "San Joaquin Delta College",
+   "course_code": "BUS 70"
+  },
+  {
+   "id": 242053,
+   "kind": "objective",
+   "college": "San Joaquin Delta College",
+   "course_code": "BUS 89"
+  },
+  {
+   "id": 242054,
+   "kind": "objective",
+   "college": "San Joaquin Delta College",
+   "course_code": "CIVIL 3"
+  },
+  {
+   "id": 242055,
+   "kind": "objective",
+   "college": "San Joaquin Delta College",
+   "course_code": "CUL ART 30B"
+  },
+  {
+   "id": 242056,
+   "kind": "objective",
+   "college": "San Joaquin Delta College",
+   "course_code": "DMEDIA 111"
+  },
+  {
+   "id": 242057,
+   "kind": "objective",
+   "college": "San Joaquin Delta College",
+   "course_code": "DMEDIA 131"
+  },
+  {
+   "id": 242058,
+   "kind": "objective",
+   "college": "San Joaquin Delta College",
+   "course_code": "ELECT 111"
+  },
+  {
+   "id": 242059,
+   "kind": "objective",
+   "college": "San Joaquin Delta College",
+   "course_code": "ELECT 112"
+  },
+  {
+   "id": 242060,
+   "kind": "objective",
+   "college": "San Joaquin Delta College",
+   "course_code": "ELECT 113A"
+  },
+  {
+   "id": 242061,
+   "kind": "objective",
+   "college": "San Joaquin Delta College",
+   "course_code": "ELECT 114B"
+  },
+  {
+   "id": 242062,
+   "kind": "objective",
+   "college": "San Joaquin Delta College",
+   "course_code": "ELECT 117"
+  },
+  {
+   "id": 242063,
+   "kind": "objective",
+   "college": "San Joaquin Delta College",
+   "course_code": "ELECT 118"
+  },
+  {
+   "id": 242064,
+   "kind": "objective",
+   "college": "San Joaquin Delta College",
+   "course_code": "E TECH 147"
+  },
+  {
+   "id": 242065,
+   "kind": "objective",
+   "college": "San Joaquin Delta College",
+   "course_code": "GRART 101A"
+  },
+  {
+   "id": 242066,
+   "kind": "objective",
+   "college": "San Joaquin Delta College",
+   "course_code": "GRART 101B"
+  },
+  {
+   "id": 242067,
+   "kind": "objective",
+   "college": "San Joaquin Delta College",
+   "course_code": "H S 170"
+  },
+  {
+   "id": 242068,
+   "kind": "objective",
+   "college": "San Joaquin Delta College",
+   "course_code": "H S 171"
+  },
+  {
+   "id": 242069,
+   "kind": "objective",
+   "college": "San Joaquin Delta College",
+   "course_code": "HUM 4"
+  },
+  {
+   "id": 242070,
+   "kind": "objective",
+   "college": "San Joaquin Delta College",
+   "course_code": "LAW 33"
+  },
+  {
+   "id": 242071,
+   "kind": "objective",
+   "college": "San Joaquin Delta College",
+   "course_code": "MCOM 105"
+  },
+  {
+   "id": 242072,
+   "kind": "objective",
+   "college": "San Joaquin Delta College",
+   "course_code": "MCOM 108"
+  },
+  {
+   "id": 242073,
+   "kind": "objective",
+   "college": "San Joaquin Delta College",
+   "course_code": "MCOM 109"
+  },
+  {
+   "id": 242074,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "BIM 43"
+  },
+  {
+   "id": 242075,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "BUS 10A"
+  },
+  {
+   "id": 242076,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "BUS 194E"
+  },
+  {
+   "id": 242077,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "BUS 3"
+  },
+  {
+   "id": 242078,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "BUS 4"
+  },
+  {
+   "id": 242079,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "BUS 40"
+  },
+  {
+   "id": 242080,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "BUS 41"
+  },
+  {
+   "id": 242081,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "BUS 42"
+  },
+  {
+   "id": 242082,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "BUS 43"
+  },
+  {
+   "id": 242083,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "BUS 44"
+  },
+  {
+   "id": 242084,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "BUS 45"
+  },
+  {
+   "id": 242085,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "BUS 46"
+  },
+  {
+   "id": 242086,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "BUS 67"
+  },
+  {
+   "id": 242087,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "BUS 70"
+  },
+  {
+   "id": 242088,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "BUS 89"
+  },
+  {
+   "id": 242089,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "CIVIL 3"
+  },
+  {
+   "id": 242090,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "CUL ART 30B"
+  },
+  {
+   "id": 242091,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DMEDIA 111"
+  },
+  {
+   "id": 242092,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "DMEDIA 131"
+  },
+  {
+   "id": 242093,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ELECT 111"
+  },
+  {
+   "id": 242094,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ELECT 112"
+  },
+  {
+   "id": 242095,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ELECT 113A"
+  },
+  {
+   "id": 242096,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ELECT 114B"
+  },
+  {
+   "id": 242097,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ELECT 117"
+  },
+  {
+   "id": 242098,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "ELECT 118"
+  },
+  {
+   "id": 242099,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "E TECH 147"
+  },
+  {
+   "id": 242100,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "GRART 101A"
+  },
+  {
+   "id": 242101,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "GRART 101B"
+  },
+  {
+   "id": 242102,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "H S 170"
+  },
+  {
+   "id": 242103,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "H S 171"
+  },
+  {
+   "id": 242104,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "HUM 4"
+  },
+  {
+   "id": 242105,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "LAW 33"
+  },
+  {
+   "id": 242106,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MCOM 105"
+  },
+  {
+   "id": 242107,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MCOM 108"
+  },
+  {
+   "id": 242108,
+   "kind": "slo",
+   "college": "San Joaquin Delta College",
+   "course_code": "MCOM 109"
+  },
+  {
+   "id": 242109,
+   "kind": "slo",
+   "college": "San Jose City College",
+   "course_code": "DMA 1"
+  },
+  {
+   "id": 242110,
+   "kind": "objective",
+   "college": "Santa Ana College",
+   "course_code": "ACCT 35"
+  },
+  {
+   "id": 242111,
+   "kind": "objective",
+   "college": "Santa Ana College",
+   "course_code": "ART 191A"
+  },
+  {
+   "id": 242112,
+   "kind": "objective",
+   "college": "Santa Ana College",
+   "course_code": "ART 193"
+  },
+  {
+   "id": 242113,
+   "kind": "objective",
+   "college": "Santa Ana College",
+   "course_code": "ERTH 150H"
+  },
+  {
+   "id": 242114,
+   "kind": "objective",
+   "college": "Santa Ana College",
+   "course_code": "HSS 90"
+  },
+  {
+   "id": 242115,
+   "kind": "objective",
+   "college": "Santa Ana College",
+   "course_code": "HSS 92"
+  },
+  {
+   "id": 242116,
+   "kind": "slo",
+   "college": "Santa Ana College",
+   "course_code": "ACCT 35"
+  },
+  {
+   "id": 242117,
+   "kind": "slo",
+   "college": "Santa Ana College",
+   "course_code": "ART 191A"
+  },
+  {
+   "id": 242118,
+   "kind": "slo",
+   "college": "Santa Ana College",
+   "course_code": "ART 193"
+  },
+  {
+   "id": 242119,
+   "kind": "slo",
+   "college": "Santa Ana College",
+   "course_code": "ERTH 150H"
+  },
+  {
+   "id": 242120,
+   "kind": "slo",
+   "college": "Santa Ana College",
+   "course_code": "HSS 90"
+  },
+  {
+   "id": 242121,
+   "kind": "slo",
+   "college": "Santa Ana College",
+   "course_code": "HSS 92"
+  },
+  {
+   "id": 242122,
+   "kind": "objective",
+   "college": "Santa Barbara City College",
+   "course_code": "801160ESL"
+  },
+  {
+   "id": 242123,
+   "kind": "objective",
+   "college": "Santa Barbara City College",
+   "course_code": "801161ESL"
+  },
+  {
+   "id": 242124,
+   "kind": "objective",
+   "college": "Santa Barbara City College",
+   "course_code": "801162ESL"
+  },
+  {
+   "id": 242125,
+   "kind": "objective",
+   "college": "Santa Barbara City College",
+   "course_code": "COMP903434"
+  },
+  {
+   "id": 242126,
+   "kind": "objective",
+   "college": "Santa Barbara City College",
+   "course_code": "COMP909280"
+  },
+  {
+   "id": 242127,
+   "kind": "objective",
+   "college": "Santa Barbara City College",
+   "course_code": "DRFT 126"
+  },
+  {
+   "id": 242128,
+   "kind": "objective",
+   "college": "Santa Barbara City College",
+   "course_code": "GDPNC051"
+  },
+  {
+   "id": 242129,
+   "kind": "objective",
+   "college": "Santa Barbara City College",
+   "course_code": "MKTNC002"
+  },
+  {
+   "id": 242130,
+   "kind": "slo",
+   "college": "Santa Barbara City College",
+   "course_code": "801160ESL"
+  },
+  {
+   "id": 242131,
+   "kind": "slo",
+   "college": "Santa Barbara City College",
+   "course_code": "801161ESL"
+  },
+  {
+   "id": 242132,
+   "kind": "slo",
+   "college": "Santa Barbara City College",
+   "course_code": "801162ESL"
+  },
+  {
+   "id": 242133,
+   "kind": "slo",
+   "college": "Santa Barbara City College",
+   "course_code": "COMP903434"
+  },
+  {
+   "id": 242134,
+   "kind": "slo",
+   "college": "Santa Barbara City College",
+   "course_code": "COMP909280"
+  },
+  {
+   "id": 242135,
+   "kind": "slo",
+   "college": "Santa Barbara City College",
+   "course_code": "DRFT 126"
+  },
+  {
+   "id": 242136,
+   "kind": "slo",
+   "college": "Santa Barbara City College",
+   "course_code": "GDPNC051"
+  },
+  {
+   "id": 242137,
+   "kind": "slo",
+   "college": "Santa Barbara City College",
+   "course_code": "MKTNC002"
+  },
+  {
+   "id": 242138,
+   "kind": "objective",
+   "college": "Santa Rosa Junior College",
+   "course_code": "CHLD 45"
+  },
+  {
+   "id": 242139,
+   "kind": "objective",
+   "college": "Santa Rosa Junior College",
+   "course_code": "HORT 6"
+  },
+  {
+   "id": 242140,
+   "kind": "objective",
+   "college": "Santa Rosa Junior College",
+   "course_code": "HORT 9"
+  },
+  {
+   "id": 242141,
+   "kind": "slo",
+   "college": "Santa Rosa Junior College",
+   "course_code": "CHLD 45"
+  },
+  {
+   "id": 242142,
+   "kind": "slo",
+   "college": "Santa Rosa Junior College",
+   "course_code": "HORT 6"
+  },
+  {
+   "id": 242143,
+   "kind": "slo",
+   "college": "Santa Rosa Junior College",
+   "course_code": "HORT 9"
+  },
+  {
+   "id": 242144,
+   "kind": "objective",
+   "college": "Santiago Canyon College",
+   "course_code": "WKPR 512"
+  },
+  {
+   "id": 242145,
+   "kind": "slo",
+   "college": "Santiago Canyon College",
+   "course_code": "WKPR 512"
+  },
+  {
+   "id": 242146,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "ARHI 134"
+  },
+  {
+   "id": 242147,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "DES 10"
+  },
+  {
+   "id": 242148,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "DES 12"
+  },
+  {
+   "id": 242149,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "DES 20"
+  },
+  {
+   "id": 242150,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "DES 21"
+  },
+  {
+   "id": 242151,
+   "kind": "objective",
+   "college": "Sierra College",
+   "course_code": "DES 22"
+  },
+  {
+   "id": 242152,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "ARHI 134"
+  },
+  {
+   "id": 242153,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "DES 10"
+  },
+  {
+   "id": 242154,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "DES 12"
+  },
+  {
+   "id": 242155,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "DES 20"
+  },
+  {
+   "id": 242156,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "DES 21"
+  },
+  {
+   "id": 242157,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "DES 22"
+  },
+  {
+   "id": 242158,
+   "kind": "slo",
+   "college": "Sierra College",
+   "course_code": "DES 0003D"
+  },
+  {
+   "id": 242159,
+   "kind": "objective",
+   "college": "Solano Community College",
+   "course_code": "DMA 15"
+  },
+  {
+   "id": 242160,
+   "kind": "objective",
+   "college": "Solano Community College",
+   "course_code": "MT 130"
+  },
+  {
+   "id": 242161,
+   "kind": "objective",
+   "college": "Solano Community College",
+   "course_code": "MT 132"
+  },
+  {
+   "id": 242162,
+   "kind": "objective",
+   "college": "Solano Community College",
+   "course_code": "MT 140"
+  },
+  {
+   "id": 242163,
+   "kind": "objective",
+   "college": "Solano Community College",
+   "course_code": "MT 142"
+  },
+  {
+   "id": 242164,
+   "kind": "slo",
+   "college": "Solano Community College",
+   "course_code": "DMA 15"
+  },
+  {
+   "id": 242165,
+   "kind": "slo",
+   "college": "Solano Community College",
+   "course_code": "MT 130"
+  },
+  {
+   "id": 242166,
+   "kind": "slo",
+   "college": "Solano Community College",
+   "course_code": "MT 132"
+  },
+  {
+   "id": 242167,
+   "kind": "slo",
+   "college": "Solano Community College",
+   "course_code": "MT 140"
+  },
+  {
+   "id": 242168,
+   "kind": "slo",
+   "college": "Solano Community College",
+   "course_code": "MT 142"
+  },
+  {
+   "id": 242169,
+   "kind": "slo",
+   "college": "Southwestern College",
+   "course_code": "FTMA 102"
+  },
+  {
+   "id": 242170,
+   "kind": "slo",
+   "college": "Southwestern College",
+   "course_code": "FTMA 111"
+  },
+  {
+   "id": 242171,
+   "kind": "slo",
+   "college": "Southwestern College",
+   "course_code": "FTMA 116"
+  },
+  {
+   "id": 242172,
+   "kind": "slo",
+   "college": "Southwestern College",
+   "course_code": "FTMA 154"
+  },
+  {
+   "id": 242173,
+   "kind": "slo",
+   "college": "Southwestern College",
+   "course_code": "FTMA 161"
+  },
+  {
+   "id": 242174,
+   "kind": "slo",
+   "college": "Southwestern College",
+   "course_code": "RA&T 100"
+  },
+  {
+   "id": 242175,
+   "kind": "slo",
+   "college": "Southwestern College",
+   "course_code": "RA&T 105"
+  },
+  {
+   "id": 242176,
+   "kind": "slo",
+   "college": "Southwestern College",
+   "course_code": "RA&T 120"
+  },
+  {
+   "id": 242177,
+   "kind": "objective",
+   "college": "Ventura College",
+   "course_code": "ART V02D"
+  },
+  {
+   "id": 242178,
+   "kind": "objective",
+   "college": "Ventura College",
+   "course_code": "ART V04"
+  },
+  {
+   "id": 242179,
+   "kind": "objective",
+   "college": "Ventura College",
+   "course_code": "ART V05"
+  },
+  {
+   "id": 242180,
+   "kind": "objective",
+   "college": "Ventura College",
+   "course_code": "ART V06"
+  },
+  {
+   "id": 242181,
+   "kind": "objective",
+   "college": "Ventura College",
+   "course_code": "ART V07"
+  },
+  {
+   "id": 242182,
+   "kind": "objective",
+   "college": "Ventura College",
+   "course_code": "ART V08"
+  },
+  {
+   "id": 242183,
+   "kind": "objective",
+   "college": "Ventura College",
+   "course_code": "ART V09A"
+  },
+  {
+   "id": 242184,
+   "kind": "objective",
+   "college": "Ventura College",
+   "course_code": "ART V09B"
+  },
+  {
+   "id": 242185,
+   "kind": "objective",
+   "college": "Ventura College",
+   "course_code": "CHST V24"
+  },
+  {
+   "id": 242186,
+   "kind": "slo",
+   "college": "Ventura College",
+   "course_code": "ART V02D"
+  },
+  {
+   "id": 242187,
+   "kind": "slo",
+   "college": "Ventura College",
+   "course_code": "ART V04"
+  },
+  {
+   "id": 242188,
+   "kind": "slo",
+   "college": "Ventura College",
+   "course_code": "ART V05"
+  },
+  {
+   "id": 242189,
+   "kind": "slo",
+   "college": "Ventura College",
+   "course_code": "ART V06"
+  },
+  {
+   "id": 242190,
+   "kind": "slo",
+   "college": "Ventura College",
+   "course_code": "ART V07"
+  },
+  {
+   "id": 242191,
+   "kind": "slo",
+   "college": "Ventura College",
+   "course_code": "ART V08"
+  },
+  {
+   "id": 242192,
+   "kind": "slo",
+   "college": "Ventura College",
+   "course_code": "ART V09A"
+  },
+  {
+   "id": 242193,
+   "kind": "slo",
+   "college": "Ventura College",
+   "course_code": "ART V09B"
+  },
+  {
+   "id": 242194,
+   "kind": "slo",
+   "college": "Ventura College",
+   "course_code": "CHST V24"
+  },
+  {
+   "id": 242195,
+   "kind": "objective",
+   "college": "Victor Valley College",
+   "course_code": "EMS 150"
+  },
+  {
+   "id": 242196,
+   "kind": "objective",
+   "college": "Victor Valley College",
+   "course_code": "ENGLH101"
+  },
+  {
+   "id": 242197,
+   "kind": "objective",
+   "college": "Victor Valley College",
+   "course_code": "KIND 166A"
+  },
+  {
+   "id": 242198,
+   "kind": "slo",
+   "college": "Victor Valley College",
+   "course_code": "EMS 150"
+  },
+  {
+   "id": 242199,
+   "kind": "slo",
+   "college": "Victor Valley College",
+   "course_code": "ENGLH101"
+  },
+  {
+   "id": 242200,
+   "kind": "slo",
+   "college": "Victor Valley College",
+   "course_code": "KIND 166A"
+  },
+  {
+   "id": 242201,
+   "kind": "objective",
+   "college": "West Los Angeles College",
+   "course_code": "FAMCS021"
+  },
+  {
+   "id": 242202,
+   "kind": "slo",
+   "college": "West Los Angeles College",
+   "course_code": "FAMCS021"
+  }
+ ],
+ "rollback": "delete from public.course_outcomes where id in (241327, 241328, 241329, 241330, 241331, 241332, 241333, 241334, 241335, 241336, 241337, 241338, 241339, 241340, 241341, 241342, 241343, 241344, 241345, 241346, 241347, 241348, 241349, 241350, 241351, 241352, 241353, 241354, 241355, 241356, 241357, 241358, 241359, 241360, 241361, 241362, 241363, 241364, 241365, 241366, 241367, 241368, 241369, 241370, 241371, 241372, 241373, 241374, 241375, 241376, 241377, 241378, 241379, 241380, 241381, 241382, 241383, 241384, 241385, 241386, 241387, 241388, 241389, 241390, 241391, 241392, 241393, 241394, 241395, 241396, 241397, 241398, 241399, 241400, 241401, 241402, 241403, 241404, 241405, 241406, 241407, 241408, 241409, 241410, 241411, 241412, 241413, 241414, 241415, 241416, 241417, 241418, 241419, 241420, 241421, 241422, 241423, 241424, 241425, 241426, 241427, 241428, 241429, 241430, 241431, 241432, 241433, 241434, 241435, 241436, 241437, 241438, 241439, 241440, 241441, 241442, 241443, 241444, 241445, 241446, 241447, 241448, 241449, 241450, 241451, 241452, 241453, 241454, 241455, 241456, 241457, 241458, 241459, 241460, 241461, 241462, 241463, 241464, 241465, 241466, 241467, 241468, 241469, 241470, 241471, 241472, 241473, 241474, 241475, 241476, 241477, 241478, 241479, 241480, 241481, 241482, 241483, 241484, 241485, 241486, 241487, 241488, 241489, 241490, 241491, 241492, 241493, 241494, 241495, 241496, 241497, 241498, 241499, 241500, 241501, 241502, 241503, 241504, 241505, 241506, 241507, 241508, 241509, 241510, 241511, 241512, 241513, 241514, 241515, 241516, 241517, 241518, 241519, 241520, 241521, 241522, 241523, 241525, 241526, 241527, 241528, 241529, 241530, 241531, 241532, 241533, 241534, 241535, 241536, 241537, 241538, 241539, 241540, 241541, 241542, 241543, 241544, 241545, 241546, 241547, 241548, 241549, 241550, 241551, 241552, 241553, 241554, 241555, 241556, 241557, 241558, 241559, 241560, 241561, 241562, 241563, 241564, 241565, 241566, 241567, 241568, 241569, 241570, 241571, 241572, 241573, 241574, 241575, 241576, 241577, 241578, 241579, 241580, 241581, 241582, 241583, 241584, 241585, 241586, 241587, 241588, 241589, 241590, 241591, 241592, 241593, 241594, 241595, 241596, 241597, 241598, 241599, 241600, 241601, 241602, 241603, 241604, 241605, 241606, 241607, 241608, 241609, 241610, 241611, 241612, 241613, 241614, 241615, 241616, 241617, 241618, 241619, 241620, 241621, 241622, 241623, 241624, 241625, 241626, 241627, 241628, 241629, 241630, 241631, 241632, 241633, 241634, 241635, 241636, 241637, 241638, 241639, 241640, 241641, 241642, 241643, 241644, 241645, 241646, 241647, 241648, 241649, 241650, 241651, 241652, 241653, 241654, 241655, 241656, 241657, 241658, 241659, 241660, 241661, 241662, 241663, 241664, 241665, 241666, 241667, 241668, 241669, 241670, 241671, 241672, 241673, 241674, 241675, 241676, 241677, 241678, 241679, 241680, 241681, 241682, 241683, 241684, 241685, 241686, 241687, 241688, 241689, 241690, 241691, 241692, 241693, 241694, 241695, 241696, 241697, 241698, 241699, 241700, 241701, 241702, 241703, 241704, 241705, 241706, 241707, 241708, 241709, 241710, 241711, 241712, 241713, 241714, 241715, 241716, 241717, 241718, 241719, 241720, 241721, 241722, 241723, 241724, 241725, 241726, 241727, 241728, 241729, 241730, 241731, 241732, 241733, 241734, 241735, 241736, 241737, 241738, 241739, 241740, 241741, 241742, 241743, 241744, 241745, 241746, 241747, 241748, 241749, 241750, 241751, 241752, 241753, 241754, 241755, 241756, 241757, 241758, 241759, 241760, 241761, 241762, 241763, 241764, 241765, 241766, 241767, 241768, 241769, 241770, 241771, 241772, 241773, 241774, 241775, 241776, 241777, 241778, 241779, 241780, 241781, 241782, 241783, 241784, 241785, 241786, 241787, 241788, 241789, 241790, 241791, 241792, 241793, 241794, 241795, 241796, 241797, 241798, 241799, 241800, 241801, 241802, 241803, 241804, 241805, 241806, 241807, 241808, 241809, 241810, 241811, 241812, 241813, 241814, 241815, 241816, 241817, 241818, 241819, 241820, 241821, 241822, 241823, 241824, 241825, 241826, 241827, 241828, 241829, 241830, 241831, 241832, 241833, 241834, 241835, 241836, 241837, 241838, 241839, 241840, 241841, 241842, 241843, 241844, 241845, 241846, 241847, 241848, 241849, 241850, 241851, 241852, 241853, 241854, 241855, 241856, 241857, 241858, 241859, 241860, 241861, 241862, 241863, 241864, 241865, 241866, 241867, 241868, 241869, 241870, 241871, 241872, 241873, 241874, 241875, 241876, 241877, 241878, 241879, 241880, 241881, 241882, 241883, 241884, 241885, 241886, 241887, 241888, 241889, 241890, 241891, 241892, 241893, 241894, 241895, 241896, 241897, 241898, 241899, 241900, 241901, 241902, 241903, 241904, 241905, 241906, 241907, 241908, 241909, 241910, 241911, 241912, 241913, 241914, 241915, 241916, 241917, 241918, 241919, 241920, 241921, 241922, 241923, 241924, 241925, 241926, 241927, 241928, 241929, 241930, 241931, 241932, 241933, 241934, 241935, 241936, 241937, 241938, 241939, 241940, 241941, 241942, 241943, 241944, 241945, 241946, 241947, 241948, 241949, 241950, 241951, 241952, 241953, 241954, 241955, 241956, 241957, 241958, 241959, 241960, 241961, 241962, 241963, 241964, 241965, 241966, 241967, 241968, 241969, 241970, 241971, 241972, 241973, 241974, 241975, 241976, 241977, 241978, 241979, 241980, 241981, 241982, 241983, 241984, 241985, 241986, 241987, 241988, 241989, 241990, 241991, 241992, 241993, 241994, 241995, 241996, 241997, 241998, 241999, 242000, 242001, 242002, 242003, 242004, 242005, 242006, 242007, 242008, 242009, 242010, 242011, 242012, 242013, 242014, 242015, 242016, 242017, 242018, 242019, 242020, 242021, 242022, 242023, 242024, 242025, 242026, 242027, 242028, 242029, 242030, 242031, 242032, 242033, 242034, 242035, 242036, 242037, 242038, 242039, 242040, 242041, 242042, 242043, 242044, 242045, 242046, 242047, 242048, 242049, 242050, 242051, 242052, 242053, 242054, 242055, 242056, 242057, 242058, 242059, 242060, 242061, 242062, 242063, 242064, 242065, 242066, 242067, 242068, 242069, 242070, 242071, 242072, 242073, 242074, 242075, 242076, 242077, 242078, 242079, 242080, 242081, 242082, 242083, 242084, 242085, 242086, 242087, 242088, 242089, 242090, 242091, 242092, 242093, 242094, 242095, 242096, 242097, 242098, 242099, 242100, 242101, 242102, 242103, 242104, 242105, 242106, 242107, 242108, 242109, 242110, 242111, 242112, 242113, 242114, 242115, 242116, 242117, 242118, 242119, 242120, 242121, 242122, 242123, 242124, 242125, 242126, 242127, 242128, 242129, 242130, 242131, 242132, 242133, 242134, 242135, 242136, 242137, 242138, 242139, 242140, 242141, 242142, 242143, 242144, 242145, 242146, 242147, 242148, 242149, 242150, 242151, 242152, 242153, 242154, 242155, 242156, 242157, 242158, 242159, 242160, 242161, 242162, 242163, 242164, 242165, 242166, 242167, 242168, 242169, 242170, 242171, 242172, 242173, 242174, 242175, 242176, 242177, 242178, 242179, 242180, 242181, 242182, 242183, 242184, 242185, 242186, 242187, 242188, 242189, 242190, 242191, 242192, 242193, 242194, 242195, 242196, 242197, 242198, 242199, 242200, 242201, 242202);",
+ "rollback_by_key_if_error": null,
+ "rollback_note": "rollback deletes the ids the responses named. rollback_by_key_if_error is filed only when error is set: a batch may have committed without its response. It takes every row of the sent kinds and (college, read_run) pairs, including any an earlier load of the same read inserted."
+}
