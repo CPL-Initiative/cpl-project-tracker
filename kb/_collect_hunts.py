@@ -25,6 +25,8 @@ This first build reads two committed sources, so every row is derived, dated and
                                  held), one row per college, ranked below every catalog and program hunt (LOW_RANK)
   kb/reference/blocked_program_colleges.json  colleges whose program pages the reader cannot reach (S764), each with
                                  the Active programs its committed summary lists as not found; it leaves when none is
+  kb/status/college_courses_list.json  one row while the nightly build leaves the College Courses list as it was: its guard
+                                 refused, or it failed (COBIx on #6109, S881). The next good night takes the row away
 A row's recheck date is RECHECK_DAYS after the date its reason was recorded; the page marks a passed date as due. A row
 with no recorded date takes SEED_RECHECK and says so (`recheck_basis`), so no row is ever without a recheck date or an
 owner (S764; tests/hunt_owner_recheck_test.py).
@@ -45,6 +47,7 @@ import zoneinfo
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import _cor_source_found as SF  # noqa: E402  (a source found, not loaded: #4455)
+import courses_list_night  # noqa: E402  (the nights the College Courses list was not rebuilt)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -439,6 +442,36 @@ def subject_not_read_rows(root):
     return out
 
 
+def courses_named(why):
+    """How many courses the guard's sentences count (kb/_build_coci_lookup.py refusals()), 0 where none does. "900 of 142,084
+    courses would leave" counts the whole list; "X would lose 30 of its 200 courses" counts one college, and colleges add up."""
+    counts = lambda words: [int(n.replace(",", "")) for s in why for n in re.findall(words, s)]
+    return max([sum(counts(r"([\d,]+) of its [\d,]+ courses"))] + counts(r"([\d,]+) of [\d,]+ courses"))
+
+
+def courses_list_rows(root):
+    """The row of the nights the daily build left the College Courses list as it was (kb/courses_list_night.py): the guard
+    refused, or the build failed. A build item for COBI, rechecked by the next night's build, which takes it away when it
+    writes the list or finds nothing to write. Its count is the guard's own, the courses at stake."""
+    night = courses_list_night.read(root)
+    if not night:
+        return []
+    refused = night["kind"] == "refused"
+    return [{"area": "courses", "pillar": "Build", "kind": "college_courses_list_not_rebuilt", "college": "Statewide",
+             "id": "hunt-courses-college-courses-list-refused",
+             "source": "The College Courses list (coci_lookup_data.js), which the daily build makes",
+             "reason": "The daily build of %s %s the College Courses list: %s. The list keeps the courses of the last good build."
+                       % (night["last_on"], "refused to write" if refused else "failed to write", "; ".join(w.rstrip(".") for w in night["why"])),
+             "examples": [], "examples_note": "the build's log names each college that loses a course" if refused
+             else "the build's log holds the whole error",
+             "found_on": night["first_on"], "recheck_on": recheck(night["last_on"], NIGHTLY), "owner": "COBI (the nightly build)",
+             "frees": {"n": courses_named(night["why"]), "what": "courses"},
+             "actions": ["Mend the source that came back short", "Meant: name the export in LOSS_OK (kb/_build_coci_lookup.py)"]
+             if refused else ["Fix the error the build stopped on"],
+             "leaves_when": "The next nightly build that writes the list, or finds nothing to write, takes this row away.",
+             "key": "college_courses_list_not_rebuilt|Statewide", "from": courses_list_night.FILE}]
+
+
 def unit(x):
     """The unit a row's count is in, from the start of its `what`: courses, credentials, CR rows, programs and so on."""
     w = str(x["frees"].get("what") or "").lower()
@@ -638,6 +671,7 @@ def build(root=ROOT):
         out.append(x)
     out.extend(false_college_rows(root))
     out.extend(subject_not_read_rows(root))
+    out.extend(courses_list_rows(root))
     for x in out:
         if len(x.get("examples") or []) < 2 and not x.get("examples_note"):
             x["examples_note"] = "one item" if len(x.get("examples") or []) == 1 else "no examples on file yet"

@@ -1,0 +1,4 @@
+{
+ "_about": "Whether the last daily build brought the College Courses list up to date. refused is null when it did. Otherwise it names the first and the last night in a row without a new list (Pacific dates), whether the guard refused or the build failed, and why. Written by the daily build (kb/courses_list_night.py); kb/_collect_hunts.py makes the hunt row from it.",
+ "refused": null
+}
