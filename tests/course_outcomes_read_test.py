@@ -2294,7 +2294,7 @@ def form_misses():
     want = [(line, "lead_in") for line, _ in LEAD_INS] + FORM_WORDS + [(line, None) for line in SAYS_MORE]
     return [line for line, why in want for kind in ("slo", "objective") if form(line, kind) != [why] * bool(why)] + [
         line for line, lead in LEAD_INS if reader._headings.lead_in(line) != (lead or line)] + [
-        line for line in ("Lab", "Lecture", "LAB:") if [form(line, "slo"), form(line, "objective")] != [["lecture_lab"], []]] + [
+        line for line in ("Lab", "Lecture", "LAB:", "Laboratory") if [form(line, "slo"), form(line, "objective")] != [["lecture_lab"], []]] + [
         RUBRIC[0]] * (reader._headings.form_lines(["Weld a joint."] + RUBRIC, OTHER_URL, "slo") != dict.fromkeys(range(1, 6), "rubric"))
 
 
@@ -2318,7 +2318,8 @@ def _():
         assert got["outcomes"] == got["objectives"] == [weld] and got["shape"] == "paragraph", (line, got)
         assert got["page_words"] == {k: {why: [line]} for k in ("slo", "objective")} and got["lead"] is None, (line, got)
     # "Lecture" and "Lab" part a long objective list, and Madera's form goes on after its SLOs alone.
-    for line, url, why in (("Lab", OTHER_URL, "lecture_lab"), ("Lecture", OTHER_URL, "lecture_lab"), ("Specifications", MADERA_URL, "section")):
+    for line, url, why in (("Lab", OTHER_URL, "lecture_lab"), ("Laboratory", OTHER_URL, "lecture_lab"), ("Lecture", OTHER_URL, "lecture_lab"),
+                           ("Specifications", MADERA_URL, "section")):
         assert lists_after([weld, line], [weld, line], url) == ([weld], [weld, line], {"slo": {why: [line]}}), line
     assert lists_after([weld, "Specifications"], (), OTHER_URL)[2] is None
     # The first lead-in is the lead wherever it stands, and what each outcome maps to moves with it.

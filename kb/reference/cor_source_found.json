@@ -8,7 +8,7 @@
   "route_found_not_built",
   "route_known_never_run"
  ],
- "count": 2,
+ "count": 3,
  "entries": [
   {
    "college": "Calbright College",
@@ -61,6 +61,32 @@
     "kb/cor_routes.json (elumen_trial)",
     "kb/status/commons_data.json cor_needed",
     "collect_hunts.json row outline_source|Compton College (the census found no course outline system; found 2026-12-06; frees 542 courses; recheck 2026-12-09)"
+   ]
+  },
+  {
+   "college": "San Bernardino Valley College",
+   "college_id": 8,
+   "slug": "san_bernardino_valley",
+   "data_type": "course objectives",
+   "state": "read_not_loaded",
+   "method": "html_reader",
+   "found": "https://craftonhills.curriqunet.com/ ; read files kb/course_outcomes/craftonhills/read_53168039907_p*.json and read_53175995400_p1of1.json",
+   "found_on": "2027-01-01",
+   "fields": [
+    "course objectives (where the report prints them)"
+   ],
+   "confidence": 90,
+   "blockers": [
+    "7 courses on Active programs have no outline of their own on the shared list: COMM 111, COMM 111H and HIST 100 stand there under a State common number, SOC 141H has two outlines of its title whose lists differ, and PSYTCH 084, 085 and 086 do not stand there. MUS 141X2 and MUS 241X2 print no objectives."
+   ],
+   "evidence": [
+    "kb/course_outline_index/index_53161185690.json"
+   ],
+   "evidence_basis": "record",
+   "evidence_text": [
+    "kb/course_outline_index/index_53161185690.json",
+    "kb/course_outcomes/craftonhills/read_53168039907_p*.json and read_53175995400_p1of1.json",
+    "hunt outline_source|San Bernardino Valley College (stale)"
    ]
   }
  ],

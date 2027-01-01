@@ -194,8 +194,8 @@ LEAD_IN_AS_TYPED = re.compile(
 BASE_COURSE = re.compile(r"Base Course: Course (?:Student Learning Outcomes|Objectives):?")
 # The term from which the outcomes under it stand (Ventura College).
 TERM_OF_EFFECT = re.compile(r"Effective (?:Fall|Winter|Spring|Summer) \d{4}:?")
-# "Lecture" or "Lab" alone, in an SLO list. An objective list is long and its headings part it, so they stay there.
-LECTURE_LAB = re.compile(r"(?:Lecture|Lab):?", re.I)
+# "Lecture", "Lab" or "Laboratory" alone, in an SLO list. An objective list is long and its headings part it, so they stay there.
+LECTURE_LAB = re.compile(r"(?:Lecture|Lab(?:oratory)?):?", re.I)
 # A heading of the form, by host: the name of a core competency alone on its line, with its number or letter and, where
 # the field is empty, "N/A" (Santa Ana and Santiago Canyon colleges). On another host's page one of these can be an item.
 FORM_HEADING_BY_HOST = {"sac.curriqunet.com": re.compile(
