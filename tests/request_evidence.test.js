@@ -181,7 +181,7 @@ const PARTS = ["Outcome", "Objective", "Description", "Assignment", "Elsewhere i
   check("⭐ D and with neither's issuer it guesses at none", !p.m && /does not hold the certification or the college this link names/.test(txt(p.body)), txt(p.body).slice(0, 120));
 
   /* The Catalog keeps a college's first courses and ends "; and 3 more": said once here (it read "and and 3 more"). And a certification
-     whose skills stand under another issuer's name alone shows them, as its page on CPL Pathways does: the NREMT's for EMT. */
+     whose skills stand under another issuer's name alone shows them, as its page on CPL Pathways does: the NREMT's for EMR. */
   const cut = DATA.credentials.find((c) => (c.a || []).some((a) => /\d: [^]*; and \d+ more$/.test(a[2] || "")));
   if (cut) {
     p = await open(q(cut.t, cut.i, "", DATA.colleges[cut.a[0][0]][0]));
