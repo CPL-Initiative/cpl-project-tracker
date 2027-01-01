@@ -1,0 +1,239 @@
+Course Outline of Record
+Course Information
+Course Information
+Course Discipline: CIS
+Course Division: Business and Industrial Studies
+Course Number: 113
+Full Course Title: Computer Information Systems
+Short Title: Intro-Comptr Info System
+TOP Code: 070200 - Computer Information Systems
+SAM Code: C - Clearly Occupational
+Is this a credit or noncredit course? D - Credit - Degree Applicable
+Transfer Status A - Transferable to both UC and CSU.
+Effective Term: Spring 2023
+Board of Trustees Approval Date:
+2022-12-19
+Course Description
+This course introduces students to the concepts and technologies used in processing information in an organization.  Topics include information systems, database management systems, networking, e-commerce, ethics and security, computer systems hardware, and applications.  Students will apply these concepts and methods through hands-on projects developing computer-based solutions using application software.
+Course Standards
+Lecture Hours:
+54.000
+Activity Hours:
+36.000
+Lab Hours:
+0.000
+Outside-of-Class Hours:
+126.000
+Min and Max Total Regularly Scheduled Hours of instruction required for student to achieve course objectives:
+Lecture Hours:
+54.000
+Activity Hours:
+36.000
+Lab Hours:
+0.000
+Outside-of-Class Hours:
+126.000
+Min and Max Total Regularly Scheduled Hours of instruction required for student to achieve course objectives:
+
+Lecture Units:
+3.000
+Activity Units:
+1.000
+Lab Units:
+0.000
+Min/Max Units:
+4.000
+
+Total Hours:
+90.000
+
+Grading Method:
+Letter grade only
+Requisites
+Recommended Prep - Courses
+Subject BUS - Business
+Requisite Course BUS 115 - Business Mathematics (Active)3.000 - 3.000
+Course Content
+Lecture
+Outline
+Information systems conceptsA. Computer systemsB.  Computer-based information systemsC.  IT impact on organizationsD.  Importance to societyE.  Business processesF.  IT support
+Approximate Time In Hours
+10.00
+Lecture
+Outline
+Communication and network concepts, systems, and applicationsA.  Network fundamentalsB.  Internet and World Wide WebC.  Network applications
+Approximate Time In Hours
+6.00
+Lecture
+Outline
+Internet usage and e-business systems
+
+Efficient search techniques
+Manufacturer and e-tailer web sites
+Communications
+Brokerage sites
+Subscription sites
+
+Approximate Time In Hours
+4.00
+Lecture
+Outline
+System infrastructure concepts
+
+Enterprise architecture
+Data warehousing
+Telecommunications networks
+Hardware
+Software
+Procedures
+
+Approximate Time In Hours
+4.00
+Lecture
+Outline
+System and Application software programs and concepts A.  System software             1.  Operating systems             2.  Network operating systems
+            3. Utility software              B.  Application software             1.  Single Purpose Software             2.  Software Suites             3.  Common features of application software             4.  Ownership rights and licensing
+Approximate Time In Hours
+8.00
+Lecture
+Outline
+Information securityA.  Ethical issuesB.  PrivacyC.  CrimeD.  ThreatsE.  ResourcesF.  Controls
+Approximate Time In Hours
+6.00
+Lecture
+Outline
+Types of information systems and their roles in businessA.  Customer Relationship Management (CRM)B.  Supply Chain ManagementC.  Business IntelligenceD.  Intelligent Systems            1. Decision Support System (DSS)            2. Management Information Systems (MIS)            3. Transaction Processing Systems            4. Geographic Information            5. Office Systems            6. Design and Manufacturing Systems            7. Artificial Intelligence
+Approximate Time In Hours
+4.00
+Lecture
+Outline
+Systems development life cycle (SDLC)
+
+Feasibility
+Analysis
+Design
+Development
+Implementation
+Maintenance
+
+Approximate Time In Hours
+4.00
+Lecture
+Outline
+Organization and management of structured and unstructured data using spreadsheets and database toolsA.  Structured data and databasesB.  Unstructured data (images, videos, email, documents and text)
+Approximate Time In Hours
+8.00
+Lab
+Outline
+Lab Practical exercises in electronic spreadsheet development and database software to solve business problemsA.  BudgetingB.  EstimatingC.  Loan EvaluationD.  Stock AnalysisE.  Financial ReportingF.  Order FulfillmentG.  SchedulingH.  Investment EvaluationI.   Product EvaluationJ.  Human Resource Tracking SystemK.  Inventory Tracking
+Approximate Time In Hours
+30.00
+Lab
+Outline
+Lab Practical exercises in Internet technologiesA.  Research methods using search enginesB.  Social mediaC.  Web-based evaluation tools
+Approximate Time In Hours
+6.00
+General Education/Transfer
+Local GE/Graduation Requirements:
+4B – Language and Rationality – Communication and Analytical Thinking
+Course Objectives
+Upon successful completion of the course, the student will demonstrate the ability to:
+Lecture
+Explain the development and use of information systems in business.
+Lecture
+Solve common business problems using appropriate information technology applications and systems.
+Lab
+Summarize the impact of the expanding scope of digital technology including career opportunities, privacy, security, ethics, and global relationships.
+Lab
+Identify and analyze existing and emerging technologies and their impact on organizations and society including computer, communication and information systems, privacy, security, crime, ethics, global relationships, and career opportunities.
+Student Learning Outcomes
+Upon completion of this course, the student should be able to:
+1. 1.Solve common business problems using appropriate information technology applications and systems design and developmental tools.
+
+
+2. 2. Demonstrate an understanding of the system development process and use of information systems within an organization.
+
+
+3. 3. Identify and analyze existing and emerging technologies and their impact on organizations and society including communication and global relationships.
+
+
+4. 4.Demonstrate knowledge of network configurations, risk management and security protocols.
+
+
+Methods of Instruction
+Demonstration
+Using multimedia technology to introduce students to Hardware parts and also taking students through steps creating files in Microsoft office environment
+Group Activities
+Assigning project such as design of LAN and diagram drawing to students in different groups. 
+Internet Presentation/Resources
+Assigning research projects to student to use the internet as the primary source of their research paper.
+Laboratory
+Lecture
+Using the white board and the internet, explaining hardware and software topics
+Multimedia presentations
+Powerpoint slides and overhead projector used to visually present the subject matters
+Methods of Evaluation
+Problem solving demonstrations (computational or non-computational)
+Exams/Quizzes
+Assignment Examples
+Writing Assignments:
+
+Kurt Lee is a financial analyst for Hardin Financial, a consulting firm in Owatonna, Minnesota.  As part of his job, he records stock market activity in Excel workbooks.  One workbook contains the recent stock market activity of Mitchell Oil.  He wants your help in creating a chart displaying the stock values.  The chart should display the stock’s opening, high, low, and closing values, and the number of shares traded for each day of the past few weeks.  The volume of shares traded should be expressed in terms of millions of shares.  In the stock market chart, the daily chart values should be graphically formatted to clearly show an increase or a decrease from the previous day.  Be sure to represent the difference between the stock’s closing and opening values, and graphically display win/loss of the stock’s value.
+
+Some assignments require critical thinking:
+
+Ted and Alice are a young couple who have been living in an apartment for the first two years of their marriage. They would like to buy their first house, but do not know whether they can afford it. Ted works as a carpenter’s apprentice, and Alice is a customer service specialist at a local bank. In last year, Ted’s “take home” wages were $24,000 after taxes and deductions, and Alice’s take-home salary was $30,000. Ted gets a 2% raise every year, and Alice gets a 3% raise. Their apartment rent is $1,200 per month ($14,400 per year), but the lease is up for renewal and the landlord said he needs to increase the rent for the next lease.
+
+Ted and Alice have been looking at houses and have found one they can buy, but they will need to borrow $200,000 for a mortgage. Their parents are helping them with the down payment and closing costs.
+
+After talking to several lenders, Ted and Alice have learned that the state legislature is voting on a first-time home buyers’ mortgage bond. If the bill passes, they will be able to get a 30-year fixed mortgage at 3% interest. Otherwise, they will have to pay 6% interest on the mortgage.
+
+Because of the depressed housing market, Ted and Alice are not figuring equity value into their calculations. In addition, although the mortgage interest and real estate taxes will be deductible on their income taxes, these deductions will not be higher than the standard allowable tax deduction, so they are not figuring on any savings there either. Ted and Alice’s other living expenses (such as car payments, food, and medical bills), the utilities expenses for either renting or buying, and estimated house maintenance expenses are listed in the Constants section (see Figure C-32).
+
+Ted and Alice’s primary concern is their cash on hand at the end of this year and next year. They are thinking of starting a family, but they know it will be difficult without adequate savings.
+
+Prepare appropriate documents that graphically analyzes the different possible scenarios covering their concerns.
+
+
+
+
+Appliance World is a national retailer of household appliances, with warehouses and stores across the country. The company’s warehouse in Louisville, Kentucky, stocks eight families of appliances: ovens and ranges, compact refrigerators, standard refrigerators, washing machines, clothes dryers, dishwashers, microwave ovens, and chest freezers.
+
+The Louisville warehouse has been operating for several years, but the new logistics manager, Harry Murvin, is concerned that the traditional operations model used for managing the inventory, known as EOQ (Economic Order Quantity), is not the most cost-efficient way to run the warehouse. The EOQ model fails to consider real-world constraints such as storage capacity and asset management. Moreover, in a recent meeting with marketing vice president Susan Barnes, Harry learned that the Louisville operation has an order service level of only 50 percent because the warehouse does not carry safety stock to deal with variation in sales demand. Susan is concerned that Appliance World is losing customers to the large home-improvement chains, which have been selling household appliances for the past several years.
+
+Harry would like to develop an inventory management DSS model that addresses these concerns while optimizing the warehouse operating cost. He also wants to identify possible improvements to the operation.
+
+You are the corporate MIS manager for Appliance World. You have traveled to the Louisville warehouse to meet with Harry and develop an optimized inventory management program in Microsoft Excel.
+
+Course Materials
+Author: Shelly Cashman series
+Title: Microsoft Office 365, Excel 2019
+Publisher: Cengage
+ISBN-13: ISBN: 9780357026403
+Year: 2019
+Rationale for older textbook:
+Newer edition is not out, also other textbooks from different publishers have no any content difference with the current textbook.
+Or Equivalent: No
+Author: Jennifer T. Campbell, Mark Ciampa, Steven M. Freund
+Title: Discovering Computers: Digital Technology
+Edition: 17th edition
+Publisher: Cengage
+ISBN-13: ISBN: 9780357026403
+Year: 2022
+Rationale for older textbook:
+The textbook content of the current text is the same as the new edition.
+Or Equivalent: No
+Author: Adamski/Finnegan
+Title: New Perspectives on Microsoft Access 2016, Introductory
+Publisher: Cengage
+Year: 2016
+Rationale for older textbook:
+The textbook content of the current text is the same as the new edition.
+Or Equivalent: No
+Other:
+Flash memory drive
+Minimum Qualification
+1. Computer Information Systems
+Condition
+
+

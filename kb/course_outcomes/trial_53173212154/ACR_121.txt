@@ -1,0 +1,278 @@
+Course Outline of Record
+Course Information
+Course Information
+Course Discipline: ACR
+Course Division: Business and Industrial Studies
+Course Number: 121
+Full Course Title: Air Conditioning Fundamentals
+Short Title: Air Cond Fundmntls
+TOP Code: 094600 - Environmental Control Technology
+SAM Code: D - Possibly Occupational
+Is this a credit or noncredit course? D - Credit - Degree Applicable
+Transfer Status B - Transferable to CSU only.
+Effective Term: Fall 2020
+Board of Trustees Approval Date:
+2020-09-08
+Course Description
+This course is designed to introduce students to air conditioning and refrigeration theory and provide an overview of the basic skills needed for employment within the HVACR industry. Topics introduced include safety, air conditioning system operation and components, brazing, electrical applications, service tools and equipment.
+ 
+ 
+ 
+Course Standards
+Lecture Hours:
+54.000
+Activity Hours:
+0.000
+Lab Hours:
+54.000
+Outside-of-Class Hours:
+108.000
+Min and Max Total Regularly Scheduled Hours of instruction required for student to achieve course objectives:
+Lecture Hours:
+54.000
+Activity Hours:
+0.000
+Lab Hours:
+54.000
+Outside-of-Class Hours:
+108.000
+Min and Max Total Regularly Scheduled Hours of instruction required for student to achieve course objectives:
+
+Lecture Units:
+3.000
+Activity Units:
+0.000
+Lab Units:
+1.000
+Min/Max Units:
+4.000
+
+Total Hours:
+108.000
+
+Grading Method:
+Letter grade only
+Course Content
+Lecture
+Outline
+AIR CONDITIONING AND REFRIGERATION OVERVIEW
+
+Shop orientation
+Safety and tools
+Employment opportunities
+
+Approximate Time In Hours
+6.00
+Lab
+Outline
+SILVER BRAZING 
+
+Safety test and practices
+Nomenclature
+Cylinders and regulators
+Torch and attachments
+
+Approximate Time In Hours
+15.00
+Lecture
+Outline
+AIR CONDITIONING THEORY
+
+Components and functions
+Refrigeration cycle
+
+Approximate Time In Hours
+12.00
+Lecture
+Outline
+ELECTRICAL FUNDAMENTALS
+
+Alternate and direct current theory
+Source, path, and load
+Units of electricity
+Basic electrical laws and codes
+Basic safety procedures
+Proper use and care of volt, ohm, ammeters
+Hermetic compressor efficiency analyzer
+
+Approximate Time In Hours
+9.00
+Lab
+Outline
+ELECTRICAL METER FUNDAMENTALS 
+
+Proper use and care of volt, ohm, ammeters
+Hermetic compressor efficiency analyzer meter
+
+Approximate Time In Hours
+10.50
+Lab
+Outline
+ELECTRICAL FUNDAMENTALS 
+
+Alternate and direct current theory
+Source, path, and load
+Units of electricity
+Basic electrical laws and codes
+Basic safety procedures
+Proper use and care of volt, ohm, ammeters
+Hermetic compressor efficiency analyzer
+
+Approximate Time In Hours
+10.50
+Lecture
+Outline
+MOTORS AND CONTROLS
+
+Types of motors
+Compressor motor terminals
+Relays, capacitors, overloads, contactors   short, open and ground'
+Air conditioning wiring diagrams
+Necessary component replacement
+Refrigerator check for recovery, pressure test
+Evacuate and charge
+
+Approximate Time In Hours
+15.00
+Lab
+Outline
+MOTORS AND CONTROLS    
+
+Types of motors
+Compressor motor terminals
+Relays, capacitors, overloads, contactors   short, open and ground
+Air conditioning wiring diagrams
+Necessary component replacement
+Refrigerator check for recovery, pressure test
+Evacuate and charge
+
+Approximate Time In Hours
+18.00
+Lecture
+Outline
+TYPES OF PRESSURE CONTROLS AND SAFETY CUT-OUTS
+
+High pressure control
+Low pressure control
+
+Approximate Time In Hours
+12.00
+Course Objectives
+Upon successful completion of the course, the student will demonstrate the ability to:
+Lecture
+Complete a safety test with 100% accuracy.
+Lecture
+Define air conditioning and methods of achieving it.
+Lecture
+Compare and contrast refrigeration and air conditioning.
+Lecture
+Diagnose operating and safety controls and switches.
+Lecture
+Interpret and apply schematic wiring diagrams for air conditioning applications.
+Lab
+Measure and relate units of electricity.
+Lab
+Perform and log refrigeration system operations.
+Lab
+Create piping project diagram that demonstrates the students brazing, bending, flaring, and swaging skills. 
+
+Lecture
+Demonstrate knowledge of system refrigeration components and refrigerant flow.
+Student Learning Outcomes
+Upon completion of this course, the student should be able to:
+1. After reading the textbook and participating in class discussions, students will apply their knowledge of appropriate lab practices, concepts and theories placing refrigeration manifold gauges on a window air conditioning unit and check for correct charge of an operating system based on the type of refrigerant used in the system.
+
+
+2. After completion of this course, students will acquire the skills necessary to successfully braze refrigeration components to meet basic industry standards.
+
+
+3. After completion of this course, students will have the knowledge necessary to perform basic HVACR service in a safe manner.
+
+
+Methods of Instruction
+Demonstration
+Instructor, student, or third party demonstrations may be used to instruct and assist in the overall learning of the topic instructed through practical hands on applications.
+
+Example of a demonstration may include, but not limited to: Attaching manifold gauges in a safe manner to measure system pressures and temperatures on an operating air condition system.
+Discussion
+Class discussions are encouraged for course participation, and help others learn and grow from different perspectives.
+
+Example of a discussion(s) may include, but not limited to the following: Asking the class a question to describe their own version of the refrigeration cycle in detail. 
+Field trips
+May include, but not limited to possible visit(s) to HVACR supply parts warehouse to become familiar with ordering parts, and everyday operation(s) that may apply to the course instruction.
+Group Activities
+Group activities may be used to encourage team building and participation between classmates.
+
+Examples of group activities may include, but not limited to: teams of students working together in refrigerant recovery, evacuation, and refrigerant charging of a air conditioning system.
+Guest Speakers
+Guest speakers may be welcomed on occasion to provide information to students that can assist in their learning.
+
+Guest speakers may include, but not limited to: Contractors looking to hire potential students, or Technicians or Contractors sharing their expertise, and knowledge.
+Internet Presentation/Resources
+Class may utilize outside online material similar to HVAC Excellence: HVACRedu.net online learning, or third party online simulators for typical HVACR controls and equipment to help assist in the students overall learning of HVACR systems.
+Laboratory
+Laboratory assignments help with overall learning from lectures, and will assist in the student demonstrating competencies for the topic(s) instructed.
+
+Examples of laboratory assignments are to demonstrate competency of: Attaching manifold gauges in a safe manner to measure system pressures and temperatures on an operating air condition system.
+Lecture
+Using the assigned textbook readings, handouts, illustrations, PPT, videos, and other useful materials -- Lectures on any given topic may utilize any or all of the above resources to deliver an understanding of the delivered topic in lecture format.
+
+Example of a lecture topic is laws of thermodynamics. Utilizing handouts and illustrations during lecturing will help the student visualize and understand laws of thermodynamics.
+Multimedia presentations
+Using:  PPT, videos, and other multimedia or interactive materials -- Lectures on any given topic may utilize any or all of the above resources to deliver an understanding of the delivered topic in lecture format.
+
+Example of use of multimedia presentation might be using a Power Point Presentation (PPT) to illustrate the topic of laws of thermodynamics. Utilizing Power Points and videos while lecturing will help the student visualize and understand laws of thermodynamics.
+Methods of Evaluation
+Skills demonstrations
+Exams/Quizzes
+If you selected "Other", please provide details.
+Exam(s), Quiz(zes), and/or Competency Demonstration(s)
+Assignment Examples
+Writing Assignments:
+
+Recover any refrigerant that may be in the system in a package air conditioner assigned to you. Evacuate the system to 500 microns and charge with electronic charging scale. Charge the system to the correct operating range. Report gauge manifold pressure and temperature readings on a two-page written data log report and submit to the instructor.
+
+Some assignments require critical thinking:
+
+Troubleshoot a faulty package air conditioning unit. Diagnose the faulty components and specify the proper steps to troubleshoot each electrical component needed for repairing the system.  Report troubleshooting findings of the air conditioning unit in a written one-page data log report and submit to the instructor.  
+
+
+
+
+Select the correct Heating, Ventilation and Air Conditioning (HVAC) components for a package air conditioning unit and assemble them on the electrical board in accordance with the electrical schematic provided. Wire in the system for proper operation of an air conditioning package unit.  Submit the completed electrical board to the instructor. 
+
+Course Materials
+Author: Amdrew Althouse, Carl Turnquist, A.F. Bracciano, D. C. Bracciano and G. M. Bracciano
+Title: Modern Refrigeration and Air Conditioning Workbook
+Edition: 20th
+Publisher: Goodheart Willcox Publisher
+ISBN-13: 978-1631263552
+Year: 2017
+Or Equivalent: No
+Author: Ronnie J. Auvil
+Title: HVAC Control Systems
+Edition: 4th
+Publisher: American Technical Publishers, Inc.
+ISBN-13: 978-0-8269-0779-0
+Year: 2017
+Or Equivalent: No
+Author: Amdrew Althouse, Carl Turnquist, A.F. Bracciano, D. C. Bracciano and G. M. Bracciano
+Title: Modern Refrigeration and Air Conditioning
+Edition: 20th
+Publisher: Goodheart Willcox Publisher
+ISBN-13: 978-1-63126-354-5
+Year: 2017
+Or Equivalent: No
+Software
+Title: HVACRedu.net
+Edition/Version: Website Login
+Publisher/Manufacturer: https://hvacredu.net/
+Other:
+Gloves
+Safety glasses
+Workbook
+Minimum Qualification
+1. Air Conditioning, Refrigeration, Heating
+Condition
+
+

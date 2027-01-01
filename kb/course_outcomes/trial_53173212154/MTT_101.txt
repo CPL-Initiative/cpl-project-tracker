@@ -1,0 +1,496 @@
+Course Outline of Record
+Course Information
+Course Information
+Course Discipline: MTT
+Course Division: Business and Industrial Studies
+Course Number: 101
+Full Course Title: Introduction to Conventional and CNC Machining
+Short Title: Intro to Conv & CNC Machining
+TOP Code: 095630 - Machining and Machine Tools
+SAM Code: C - Clearly Occupational
+Is this a credit or noncredit course? D - Credit - Degree Applicable
+Transfer Status B - Transferable to CSU only.
+Effective Term: Fall 2025
+Board of Trustees Approval Date:
+2025-06-16
+Course Description
+In this course, students will be introduced to the principles and operation of conventional and Computer Numerically Controlled (CNC) machine tools with an emphasis on safety, measurement, hand tools, power saws, drilling machines, lathes, and milling and grinding machines focusing on practices and setups used in industry.
+ 
+Note: Letter grade or pass/no pass option.
+Course Standards
+Lecture Hours:
+54.000
+Activity Hours:
+0.000
+Lab Hours:
+54.000
+Outside-of-Class Hours:
+108.000
+Min and Max Total Regularly Scheduled Hours of instruction required for student to achieve course objectives:
+Lecture Hours:
+54.000
+Activity Hours:
+0.000
+Lab Hours:
+54.000
+Outside-of-Class Hours:
+108.000
+Min and Max Total Regularly Scheduled Hours of instruction required for student to achieve course objectives:
+
+Lecture Units:
+3.000
+Activity Units:
+0.000
+Lab Units:
+1.000
+Min/Max Units:
+4.000
+
+Total Hours:
+108.000
+
+Grading Method:
+Both - Letter with Pass/No Pass Option
+Course Content
+Lecture
+Outline
+Orientation  
+
+Machine tool technology analysis
+Safe shop practices in metalworking
+Hand tools and bench work
+Safety test
+
+ 
+Approximate Time In Hours
+4.00
+Lab
+Outline
+Orientation
+
+Machine tool technology analysis
+Safe shop practices in metalworking
+Hand tools and bench work
+Safety test
+
+ 
+Approximate Time In Hours
+2.00
+Lecture
+Outline
+Machine Tool Calculations
+
+Speeds and feeds
+Lathe toolbit geometry
+
+ 
+Approximate Time In Hours
+4.00
+Lab
+Outline
+Machine Tool Calculations 
+
+Speeds and feeds
+Lathe toolbit geometry
+
+ 
+Approximate Time In Hours
+2.00
+Lecture
+Outline
+Measurement and Measuring Tools
+
+Rulers and scales
+Micrometers
+Verniers calipers
+Other hand measurement tools
+
+ 
+Approximate Time In Hours
+6.00
+Lab
+Outline
+Measurement and Measuring Tools 
+
+Rulers and scales
+Micrometers
+Verniers calipers
+Other hand measurement tools
+
+ 
+Approximate Time In Hours
+4.00
+Lecture
+Outline
+Layout Tools
+
+Layout tables
+Height gage
+Marking fluids
+Layout hand tools
+
+ 
+Approximate Time In Hours
+2.00
+Lab
+Outline
+Layout Tools  
+
+Layout tables
+Height gage
+Marking fluids
+Layout hand tools
+
+ 
+Approximate Time In Hours
+2.00
+Lecture
+Outline
+Materials of Manufacture
+
+Ferrous
+Non-ferrous
+Carbon steels
+Cast irons
+Alloys
+
+ 
+Approximate Time In Hours
+3.00
+Lab
+Outline
+Materials of Manufacture  
+
+Ferrous
+Non-ferrous
+Carbon steels
+Cast irons
+Alloys
+
+ 
+Approximate Time In Hours
+2.00
+Lecture
+Outline
+Power Saws
+
+Power hack saws
+Vertical band saws
+Horizontal band saws
+Band saw blade selection 
+Band saw operations
+
+ 
+Approximate Time In Hours
+3.00
+Lab
+Outline
+Power Saws
+
+Power Saws
+Power hack saws
+Vertical band saws
+Horizontal band saws
+Band saw blade selection 
+Band saw operations
+
+ 
+ 
+ 
+Approximate Time In Hours
+2.00
+Lecture
+Outline
+Reading Engineering Drawings
+
+Views
+Orthographic projection
+Isometric projection
+Alphabet of lines
+Detail drawing versus assembly drawing
+Drawing page layout
+
+ 
+Approximate Time In Hours
+4.00
+Lab
+Outline
+Reading Engineering Drawings
+
+Views
+Orthographic projection
+Isometric projection
+Alphabet of lines
+Detail drawing versus assembly drawing
+Drawing page layout
+
+ 
+Approximate Time In Hours
+2.00
+Lecture
+Outline
+Engine Lathes
+
+Engine lathe parts
+Lathe accessories
+Cutting speeds, feeds, and depth of cut 
+Lathe operations
+
+ 
+Approximate Time In Hours
+6.00
+Lab
+Outline
+Engine Lathes
+
+Engine lathe parts
+Lathe accessories
+Cutting speeds, feeds, and depth of cut 
+Lathe operations
+
+ 
+Approximate Time In Hours
+12.00
+Lecture
+Outline
+Threads
+
+Thread terminology
+Thread forms
+Thread fits and classifications 
+Thread calculations
+Thread cutting
+Thread measurement
+
+ 
+Approximate Time In Hours
+6.00
+Lab
+Outline
+Threads 
+
+Thread terminology
+Thread forms
+Thread fits and classifications 
+Thread calculations
+Thread cutting
+Thread measurement
+
+ 
+Approximate Time In Hours
+6.00
+Lecture
+Outline
+Drilling Operations
+
+Drill presses
+Drilling machine accessories
+Twist drills
+Cutting speeds and feeds
+Drilling holes
+Drill press operations
+
+ 
+Approximate Time In Hours
+2.00
+Lab
+Outline
+Drilling Operations
+
+Drill presses
+Drilling machine accessories
+Twist drills
+Cutting speeds and feeds
+Drilling holes
+Drill press operations
+
+ 
+Approximate Time In Hours
+6.00
+Lecture
+Outline
+Conventional Milling Machines
+
+Milling machines and accessories
+Milling cutters
+Cutting speeds, feeds and depth of cut 
+Milling machine setups
+Milling operations
+
+ 
+Approximate Time In Hours
+4.00
+Lab
+Outline
+Conventional Milling Machines 
+
+Milling machines and accessories
+Milling cutters
+Cutting speeds, feeds and depth of cut 
+Milling machine setups
+Milling operations
+
+ 
+Approximate Time In Hours
+8.00
+Lecture
+Outline
+CNC Milling Machines, Introduction and Demonstration
+
+Type of CNC milling machines
+Cartesian coordinate system
+Point-to-point positioning
+Continuous-path control
+Absolute programming
+CNC setup and operation
+
+ 
+Approximate Time In Hours
+8.00
+Lab
+Outline
+CNC Milling Machines, Introduction and Demonstration
+ 
+
+Type of CNC milling machines
+Cartesian coordinate system
+Point-to-point positioning
+Continuous-path control 
+Absolute programming
+CNC setup and operation
+
+ 
+ 
+Approximate Time In Hours
+4.00
+Lecture
+Outline
+Grinding Machines
+
+Types of grinding machines
+Surface  grinding
+Accessories
+Surface-grinding operations
+
+ 
+Approximate Time In Hours
+2.00
+Lab
+Outline
+Grinding Machines
+
+Types of grinding machines
+Surface  grinding
+Accessories
+Surface-grinding operations
+
+ 
+Approximate Time In Hours
+2.00
+Course Objectives
+Upon successful completion of the course, the student will demonstrate the ability to:
+Lecture
+Correctly apply machine shop safety practices with 100% accuracy.
+Lab
+Select and use metal working hand tools to produce assigned work within the tolerances specified on engineering drawings.
+Lab
+Measure and layout utilizing semi-precision and precision measuring tools to produce assigned work within the tolerances specified on engineering drawings.
+Lab
+Set up and operate power saws to rough finish assigned work within a minimum of 1/32 of an inch over the dimensions required on engineering drawings.
+Lab
+Center drill, drill, ream, countersink, counterbore and tap threads to produce assigned work within the tolerances specified on engineering drawings.
+Lab
+Set up and operate engine lathes to turn, face, center drill, thread, and cut off to produce assigned work within the tolerances specified on engineering drawings.
+Lab
+Set up and operate vertical and horizontal milling machines to square stock, mill flat surfaces, side mill, end mill, fly cut and slot to produce assigned work within the tolerances specified on engineering drawings.
+Lab
+Set up and operate grinding machines to sharpen lathe tool bits, and surface grind to produce assigned work within the tolerances specified on the engineering drawings.
+Lab
+Interpret orthographic projection engineering drawings that incorporate geometric dimensioning and tolerancing to produce assigned work within the tolerances specified on engineering drawings.
+Lecture
+Solve shop math problems that involve speeds and feeds, threads, engineering drawing interpretation and calculations relating to machine tools.
+Student Learning Outcomes
+Upon completion of this course, the student should be able to:
+1. SLO #1 Measuring and Recording Dimensions. Given a ground steel block of known and verified dimensions, measure and record the three dimensions of the block using a micrometer to a precision of .001 inches.
+
+
+2. SLO #2 Blue Prints - Given a Blue Print, student will use all manufacturing equipment available to manufacture the project on the Blue Print to noted specifications.
+
+
+3. SLO #3 Orthographic Projections - The student will be able to solve shop math problems and interpret orthographic projection engineering drawings that incorporate geometric dimensioning and tolerancing to produce assigned work within the tolerances specified on engineering drawings.
+
+
+Methods of Instruction
+Demonstration
+Demonstrate lecture and lab content related to course description and content; to fulfill Course Objectives and SLO's. 
+Laboratory
+Involve students with different project based lab assignments related to course description and content; to fulfill Course Objectives and SLO's. 
+Lecture
+Lecture on topics related to course description and content; to fulfill Course Objectives and SLO's. 
+Multimedia presentations
+Using the overhead projector, utilize video and PowerPoint presentation content related to course description and content; to fulfill Course Objectives and SLO's.
+Simulation
+Demonstrate and involve students with various machine operations using simulation software that emulates industry relevant machinery. 
+Methods of Evaluation
+Problem solving demonstrations (computational or non-computational)
+Exams/Quizzes
+Assignment Examples
+Writing Assignments:
+
+A drilling machine is to be set-up for drilling a .75 diameter hole in a piece of 2024-T4 aluminum:
+
+
+1. What is the Cutting Speed (CS) and
+    Feed Per Tooth (FPT) for 2024-T4
+    aluminum?
+2. What are the formulas for calculating
+    Revolutions per Minute (RPM) and
+    feed?
+3. Calculate the RPM and feed for the
+    above problem, record on a one
+    page report and submit for evaluation.
+
+Some assignments require critical thinking:
+
+Analyze the engineering specifications for part number MS-13, "C-Clamp," and determine the needed cutting tools and accessories to machine the frame. Set up a conventional vertical milling machine and perform the machining operations required to complete the part. Measure the completed part and record any part features not within the tolerance specified on a one page inspection report.
+
+
+
+
+According to the engineering specifications for the "C-Clamp Swivel Pad," a bevel must be machined on the lathe. Given the diameters and length of the part, calculate the angle for setting the compound rest. Make the necessary adjustment on the machine and take a trial cut to confirm your calculations. Finish by machining the bevel within the tolerance specified.  Submit part for evaluation.
+
+Course Materials
+Author: Rick Calverley
+Title: CNC Manufacturing Technology
+Edition: 1st
+Publisher: G-W
+ISBN-13: 978-1-63563-883-7
+Year: 2021
+Or Equivalent: No
+Author: LamNgeun Virasak
+Title: Manufacturing Processes 4-5
+Publisher: Open Oregon Educational Resources
+ISBN-13: 978-1-63635-048-6
+Year: 2023
+Or Equivalent: No
+Author: Krar, Stephen F., Arthur R. Gill and Peter Smid
+Title: Technology of Machine Tools
+Edition: 7
+Publisher: McGraw Hill
+Year: 2011
+Or Equivalent: No
+Other:
+Safety glasses or goggles
+2. Steel rule - flexible - 6"
+3. Clean shop coat/apron
+4. Lathe tool bits - 3/8" square
+5. Materials for projects
+6. Scientific calculator
+7. Pocket trigonometric tables
+
+
+Minimum Qualification
+1. Machine Tool Technology
+Condition
+
+

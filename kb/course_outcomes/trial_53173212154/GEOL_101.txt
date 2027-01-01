@@ -1,0 +1,325 @@
+Course Outline of Record
+Course Information
+Course Information
+Course Discipline: GEOL
+Course Division: Science, Technology, Engineering, and Mathematics (STEM)
+Course Number: 101
+Full Course Title: Physical Geology
+Short Title: Physical Geology
+TOP Code: 191400 - Geology
+SAM Code: E - Non-Occupational
+Is this a credit or noncredit course? D - Credit - Degree Applicable
+Transfer Status A - Transferable to both UC and CSU.
+Effective Term: Spring 2023
+Board of Trustees Approval Date:
+2022-12-19
+Course Description
+This course provides an introduction to geology, including the scientific method and the history of geology. It examines the materials, structures, and processes that compose and shape the Earth. It includes a survey of minerals, rocks, and soils; a study of plate tectonics and the forces that create volcanoes, earthquakes, and mountains; and a study of surface features due to weathering and erosion, streams, mass wasting, ground water, glaciers, wind, desert processes, and ocean waves. The course examines concepts of geologic time, relative and absolute age dating, and fossils. The course also investigates renewable and non-renewable resources as well as mining provinces that produce metals important for industry and technology.
+Note: 1 unit of laboratory science credit will be granted with concurrent or subsequent enrollment in a geology laboratory course.
+Course Standards
+Lecture Hours:
+54.000
+Activity Hours:
+Lab Hours:
+Outside-of-Class Hours:
+108.000
+Min and Max Total Regularly Scheduled Hours of instruction required for student to achieve course objectives:
+Lecture Hours:
+54.000
+Activity Hours:
+
+Lab Hours:
+
+Outside-of-Class Hours:
+108.000
+Min and Max Total Regularly Scheduled Hours of instruction required for student to achieve course objectives:
+
+Lecture Units:
+3.000
+Activity Units:
+
+Lab Units:
+
+Min/Max Units:
+3.000
+
+Total Hours:
+54.000
+
+Grading Method:
+Letter grade only
+Course Content
+Lecture
+Outline
+   Introduction to Physical Geology
+
+The scientific method
+History of geology
+Principle of Uniformitarianism
+Earth materials and the rock cycle
+Plate tectonics
+Origin of the Earth and Moon
+Evidence for plate boundaries
+Types of plate boundaries
+
+Approximate Time In Hours
+6.00
+Lecture
+Outline
+   Matter and Minerals
+
+ Particles of matter and atomic structure
+ Bonding
+ Physical properties of minerals
+ Classification and association of minerals
+
+Approximate Time In Hours
+3.00
+Lecture
+Outline
+   Origin and Occurrence of Intrusive and Volcanic Igneous Rocks
+
+ Formation, texture, and classification of igneous rocks
+ Origin of magmas
+ Types of intrusive and volcanic igneous rocks
+ Products of volcanism
+ Types of volcanoes, plate tectonics, and their distribution
+
+Approximate Time In Hours
+3.00
+Lecture
+Outline
+   Erosion, Weathering and Soils
+
+ Types of weathering
+ Rates of weathering and erosion
+ Nature and formation of soils
+
+Approximate Time In Hours
+3.00
+Lecture
+Outline
+   Sediment and Sedimentary Rocks
+
+ Formation of sediment and sedimentary rocks
+ Types and classification of sedimentary rocks
+ Features of sedimentary rocks
+ Depositional environments of sediments
+
+Approximate Time In Hours
+3.00
+Lecture
+Outline
+   Metamorphic Rocks
+
+ Metamorphic processes
+ Types of metamorphism
+ Classification of metamorphic rocks
+ Relationship to plate boundaries
+
+Approximate Time In Hours
+3.00
+Lecture
+Outline
+   Geologic Time
+
+ Principles of relative age dating
+ Principles of absolute age dating
+ Geologic time scale
+ Important aspects of fossils and fossilization
+
+Approximate Time In Hours
+3.00
+Lecture
+Outline
+   Deformation of Rocks and Mountains
+
+ Stress, strain, and strength of rocks
+ Folds and faults
+ Structural features
+ Major fault zones of California
+ Isostasy
+ Nature and origin of mountain chains
+ Processes of mountain building
+ Relationship of mountains to plate tectonics
+
+Approximate Time In Hours
+3.00
+Lecture
+Outline
+   Earthquakes and the Earth's Interior
+
+ Nature of earthquake waves
+ Records of earthquake waves
+ Interpreting earthquakes
+ Causes of earthquakes and relationship to plate tectonics
+ Earthquake forecasting
+ Structure and composition of the Earth's interior
+
+Approximate Time In Hours
+3.00
+Lecture
+Outline
+   Continental Drift and Plate Tectonics
+
+ Theory of continental drift, fossils, and glacial deposits
+ Paleomagnetism and age of seafloor
+ Sea-floor spreading
+ Types of plate boundaries and rocks
+
+Approximate Time In Hours
+3.00
+Lecture
+Outline
+   Mass Wasting
+
+ Factors that influence mass movements
+ Slow movements
+ Movements of moderate velocity
+ Rapid movements
+
+Approximate Time In Hours
+3.00
+Lecture
+Outline
+   Surface Water and the Processes of Erosion
+
+ Hydrologic cycle
+ Stream flow
+ Economy of a stream
+ Erosion due to streams
+ Landscape features of streams
+ Floods and their mitigation
+ Flood Hazards
+
+Approximate Time In Hours
+3.00
+Lecture
+Outline
+   Groundwater
+
+ Distribution and movement
+ Wells, springs, and geysers
+ Erosion by groundwater
+ Problems caused by human use and pollution
+
+Approximate Time In Hours
+3.00
+Lecture
+Outline
+   Glacial Processes
+
+ Classification and distribution of glaciers
+ Nourishment, wastage, and movement
+ Erosion due to glaciers
+ Origin of glaciers and climate change
+ Ice ages and Milankovitch Theory
+
+Approximate Time In Hours
+3.00
+Lecture
+Outline
+   Desert Processes and Wind
+
+ Distribution of deserts
+ Erosion due to wind
+ Features produced by wind and other desert processes
+
+Approximate Time In Hours
+3.00
+Lecture
+Outline
+   Oceans and Coastal Processes
+
+ Currents and waves
+ Bathymetry of the sea floor
+ Sediments on the sea floor
+ Coastal shoreline features and longshore drift
+
+Approximate Time In Hours
+3.00
+Lecture
+Outline
+   Earth Resources
+     A.     Renewable resources
+     B.     Non-renewable resources
+     C.     Metal-producing geologic provinces and mining
+Approximate Time In Hours
+3.00
+General Education/Transfer
+Local GE/Graduation Requirements:
+1 – Natural Sciences
+CSU GE:
+B1 - Physical Sciences
+IGETC GE:
+5A - Physical Science without Lab
+5A - Physical Science
+UC TCA:
+UC-S Physical and Biological Sciences
+Course Objectives
+Upon successful completion of the course, the student will demonstrate the ability to:
+Lecture
+Relate the characteristics and nature of the common rock-forming minerals and rocks to the processes that formed them.
+Lecture
+Describe the processes, hazards, and results of igneous activity.
+Lecture
+Compare and contrast the methods used to determine the age of the earth, the geologic time scale, and methods of dating rocks.
+Lecture
+Correlate the formation of earthquake waves with faults and plate tectonic forces.
+Lecture
+Relate the theory of plate tectonics to volcanism, earthquakes, mountain building, and other geologic processes.
+Lecture
+Summarize the different kinds of folds, faults, and unconformities and assess the forces that led to their formation in the context of plate tectonics theory.
+Lecture
+Explain the consequences of mass movements as related to human activities.
+Lecture
+Describe the processes of weathering and erosion of rocks, including methods by which streams, groundwater, glaciers, wind, and ocean waves shape the surface.
+Lecture
+Students recognize and articulate how the Earth affects the lives of humans and how human activities affect the Earth.
+Student Learning Outcomes
+Upon completion of this course, the student should be able to:
+1. Students recognize and can accurately articulate how the Earth affects humans’ lives and how human activities affect the Earth.
+
+
+2. Students can identify the salient features of the basic concepts of geology. (This includes the ability to recall the definitions of the specialized vocabulary of geology)
+
+
+3. Students can identify the key elements of the scientific method (hypotheses, tests, observations, conclusions/interpretation of observations) in popular accounts of scientific research in magazines, newspapers, etc.
+
+
+Methods of Instruction
+Demonstration
+Discussion
+Field trips
+Group Activities
+Lecture
+Multimedia presentations
+Methods of Evaluation
+Skills demonstrations
+Exams/Quizzes
+Assignment Examples
+Writing Assignments:
+
+In a one page essay, discuss the evidence that supports the hypothesis that the continents were combined together in one large, super continent in the past.
+
+Some assignments require critical thinking:
+
+In a one paragraph essay, explain why earthquake epicenters and active volcanic cones are located in overlapping linear belts.
+
+
+
+
+In a one paragraph essay, discuss why landslides are relatively common in Southern California as compared with the rest of the United States.
+
+Course Materials
+Author: Plummer, Carlson, Hammersley
+Title: Physcial Geology
+Edition: 21 st
+Publisher: McGraw-Hill
+Year: 2021
+Or Equivalent: No
+Minimum Qualification
+1. Earth Science
+Condition
+
+

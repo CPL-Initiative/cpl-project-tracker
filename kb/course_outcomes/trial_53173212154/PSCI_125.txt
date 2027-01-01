@@ -1,0 +1,241 @@
+Course Outline of Record
+Course Information
+Course Information
+Course Discipline: PSCI
+Course Division: Science, Technology, Engineering, and Mathematics (STEM)
+Course Number: 125
+Full Course Title: Exploring Physical Sciences
+Short Title: Exploring Physical Sciences
+TOP Code: 190100 - Physical Sciences, General
+SAM Code: E - Non-Occupational
+Is this a credit or noncredit course? D - Credit - Degree Applicable
+Transfer Status A - Transferable to both UC and CSU.
+Effective Term: Spring 2021
+Board of Trustees Approval Date:
+2020-11-17
+Course Description
+This course is a broad based introductory study of the physical sciences for future elementary and middle school educators. The topics covered are part of the California science standards and are designed to introduce physics and chemistry.  Topics include: energy, forces, motion, magnetism, electricity, gravitational interactions, properties of light and sound, changes of state, physical properties, atomic structure, and chemical changes.  Drawing from their own observations and laboratory experiments, students will develop concepts and construct models that can predict outcomes of experiments. 
+Note: Physical Sciences 125 is not designed for majors in physics, astronomy, or chemistry.
+Course Standards
+Lecture Hours:
+36.000
+Activity Hours:
+0.000
+Lab Hours:
+72.000
+Outside-of-Class Hours:
+72.000
+Min and Max Total Regularly Scheduled Hours of instruction required for student to achieve course objectives:
+Lecture Hours:
+36.000
+Activity Hours:
+0.000
+Lab Hours:
+72.000
+Outside-of-Class Hours:
+72.000
+Min and Max Total Regularly Scheduled Hours of instruction required for student to achieve course objectives:
+
+Lecture Units:
+2.000
+Activity Units:
+0.000
+Lab Units:
+1.000
+Min/Max Units:
+3.000
+
+Total Hours:
+108.000
+
+Grading Method:
+Letter grade only
+Course Content
+Lecture
+Outline
+Measurement and Fundamental Properties
+a)    Fundamentals of measuring length, area, volume and mass
+b)    Density of materials
+c)    The Scientific Method
+Approximate Time In Hours
+4.00
+Lecture
+Outline
+Motion, Forces and Energy
+a)     Motion of objects as related through the concepts of position, displacement, speed, velocity, and acceleration
+b)     The relationship between a net force and the motion of an object
+c)     The relationship between net force, work, and kinetic energy
+d)     Action and reaction forces
+e)     Basic forces in the universe including electrostatic, gravitational, and magnetic
+f)      Forms of energy including solar, chemical, magnetic, electric, nuclear, and thermal
+g)     The conservation of energy, and how energy is transformed from one form to another
+h)     The nature of heat (thermal energy) and heat transfer (conductive, convective, radiant) and their relationship to temperature and temperature measurement
+Approximate Time In Hours
+8.00
+Lecture
+Outline
+Electricity and Magnetism
+a)    Electric charge and how charge is transferred from one object to another
+b)    Models of electric current, voltage, resistance and their interrelationships
+c)    Series and parallel circuits
+d)    Magnetism
+Approximate Time In Hours
+6.00
+Lecture
+Outline
+Waves and Light
+a)     Longitudinal and transverse waves
+b)     Properties of sound
+c)     Doppler effect and interference
+d)     Electromagnetic radiation, the electromagnetic spectrum and sources of light
+e)     Relationship between wavelength and color
+f)     Color perception
+g)     Reflection and refraction of waves
+Approximate Time In Hours
+6.00
+Lecture
+Outline
+Structure of Matter
+a)     Atomic theory and basic atomic structure including the relationships between sub-atomic particles
+b)     Periodic Table of Elements and periodic trends
+c)     Atoms and bonding
+d)     Classification of matter—elements, compounds, mixtures
+e)     Basic characteristics of solutions
+f)      Acids, bases, and pH
+Approximate Time In Hours
+6.00
+Lecture
+Outline
+Matter and its changes
+a)     Phases of matter and phase changes
+b)     Chemical and physical properties and changes
+c)     Basic principles of bonding and chemical reactivity
+d)     Energy changes during chemical reactions
+Approximate Time In Hours
+6.00
+Lab
+Outline
+Laboratory Experiments and Exercises to be chosen from the following:
+ 
+Graphing Motion in Real Time
+Force, Mass and Acceleration
+Work on and Inclined Plane
+Connecting Mass to Weight
+Projectile Motion
+Orbital Geometry and Orbital Mechanics Simulation
+Density, Flotation, and Buoyancy
+Kinetic Theory
+Heat Capacity of Water
+Specific Heat
+Thermal Emission
+Circuit Basics
+Current and Magnetic Fields
+Waves
+Radioactive Half-Life
+Chemical Bonds: Electron Dot Diagrams
+Separation of a Mixture
+Chemical Reaction: Measuring Percent Oxygen in Air
+Solar Energy
+Pinhole Sun Projection
+The Size of the Sun
+Approximate Time In Hours
+72.00
+General Education/Transfer
+Local GE/Graduation Requirements:
+1 – Natural Sciences
+CSU GE:
+B1 - Physical Sciences
+B3 - Laboratory Activity
+IGETC GE:
+5A - Physical Science without Lab
+5A - Physical Science
+UC TCA:
+UC-S Physical and Biological Sciences
+Course Objectives
+Upon successful completion of the course, the student will demonstrate the ability to:
+Lab
+Learn proper measurement techniques for laboratory experiments.
+Lab
+Use Newton's First and Second Laws to predict and interpret outcomes of experiments.
+Lab
+Understand the steps of the scientific method.
+Lecture
+Understand concepts of motion, including position, displacement, speed, velocity, and acceleration.
+Lecture
+Describe different forms of energy, how energy is transformed from one form to another, and the Law of Conservation of Energy.
+Lecture
+Understand Newton's Third Law (action and reaction forces)
+Lecture
+Compare and contrast magnetic, electrostatic, and gravitational interactions.
+Lecture
+Describe properties of waves and light
+Lecture
+Use the Periodic Table to analyze basic properties of elements.
+Lecture
+Classify substances as elements of compounds.
+Lecture
+Understand matter and its phase changes.
+Lecture
+Distinguish between types of chemical bonds.
+Lab
+Perform and describe simple chemical reactions.
+Student Learning Outcomes
+Upon completion of this course, the student should be able to:
+1. identify the physical principles which are relevant in a given physical situation (floating object, falling object...) and explain how these principles are manifested in, and influence the behavior of a described physical situation.
+
+
+Methods of Instruction
+Demonstration
+The goal is to have one demonstration for each topic.  Each demonstration is described, and has a turning on point.  Each demonstration should require student involvement, including a prediction.
+
+For example, heating up a balloon (with water inside of it) with a candle flame touching the balloon.  The demonstration starts with two balloons, one with water and one without, and a burning candle.  The student is asked to describe in detail the experiment to allow for their reproduction, then they are asked for a prediction (with reasoning) what will happen when the flame touches the balloons.  The demonstration is performed and the student records their observation, and finally reflects upon the outcome.
+Discussion
+Students will participate in instructor-led, and student-led discussion about demonstrations, lectures, and labs.  The intent is for the student to recognize the pitfalls of "fast" thinking and to discover when critical thinking can be seamlessly utilized to obtain a better answer.
+Group Activities
+Group work is necessary in the larger "work" environment.  Group activities include discussions, lab work, and testing.  
+Laboratory
+Approximately every week, there will be a laboratory whose purpose is to give the student experience with collecting data and analyzing it, including error determination and error propagation.  These interactions with hardware allow student creation of viable simulations.
+Lecture
+Standard lectures will be utilized to provide a method to uncover student confusions, and to illicit discussion about specific topics in physics.  These lectures will include demonstrations, multimedia presentations (e.., from the internet), and simulations.  Presentations are meant to show the natural world, and our understanding of it.  Simulations show our ability to accurately describe nature.
+Methods of Evaluation
+Problem solving demonstrations (computational or non-computational)
+Exams/Quizzes
+Assignment Examples
+Writing Assignments:
+
+Consider the following pure substances: NaCl and H2O. Identify the bonds present between atoms and the type of bond (ionic, covalent or metallic) exhibited in each compoound. In a separate paragraph, describe the differences in the bonding present in NaCl compared to H2O.  Describe how these differences affect the physical state, melting and boiling points of the compounds.
+
+Some assignments require critical thinking:
+
+In a short paragraph, explain how you would magnetize a nail such that the head of the nail becomes a north pole and the pointed end of the nail becomes a south pole. In your explanation, include a microscopic model sketch of what might be different between the unmagnetized and the magnetized nail.
+
+ 
+
+Examine the diagram below. Rank the four identical bulbs in the circuit according to brightness using the space provided, using 1 as lowest brightness and 4 as highest brightness. In a short paragraph, explain your reasons for the ranking.
+
+ 
+
+Course Materials
+Author: Hewitt, Suchocki, Hewitt
+Title: Conceptual Physical Science
+Edition: 6
+Publisher: Pearson
+Year: 2017
+Or Equivalent: No
+Other:
+Laboratory Manual for Conceptual Physical Science,6th edition, Hewitt and Baird, 2017
+Minimum Qualification
+1. Chemistry
+Condition
+
+
+
+2. Physical Sciences
+Condition
+
+
+
+3. Physics/Astronomy
+Condition
+
+

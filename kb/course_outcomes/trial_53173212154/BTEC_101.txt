@@ -1,0 +1,320 @@
+Course Outline of Record
+Course Information
+Course Information
+Course Discipline: BTEC
+Course Division: Science, Technology, Engineering, and Mathematics (STEM)
+Course Number: 101
+Full Course Title: Introduction to Biotechnology
+Short Title: Introduction to Biotechnology
+TOP Code: 043000 - Biotechnology and Biomedical Technology
+SAM Code: D - Possibly Occupational
+Is this a credit or noncredit course? D - Credit - Degree Applicable
+Transfer Status A - Transferable to both UC and CSU.
+Effective Term: Fall 2021
+Board of Trustees Approval Date:
+2020-12-08
+Course Description
+This course introduces fundamental biology concepts with a focus on biotechnology and is appropriate for a wide range of students, including non-biology majors. Course content will include cell structure and function, patterns of inheritance, molecular biology, genetic engineering, drug development, biofuels, and discussion of utilizing living systems to address current societal challenges. Students will gain hands-on experience with biotechnology techniques and applications.
+Course Standards
+Lecture Hours:
+54.000
+Activity Hours:
+0.000
+Lab Hours:
+54.000
+Outside-of-Class Hours:
+108.000
+Min and Max Total Regularly Scheduled Hours of instruction required for student to achieve course objectives:
+Lecture Hours:
+54.000
+Activity Hours:
+0.000
+Lab Hours:
+54.000
+Outside-of-Class Hours:
+108.000
+Min and Max Total Regularly Scheduled Hours of instruction required for student to achieve course objectives:
+
+Lecture Units:
+
+Activity Units:
+
+Lab Units:
+
+Min/Max Units:
+4.000
+
+Total Hours:
+108.000
+
+Grading Method:
+Letter grade only
+Course Content
+Lecture
+Outline
+I. Biotechnology Overview
+   a.   History and overview of the biotechnology field
+   b.   Common applications of biotechnology (pharmaceutical, agricultural, bioremediation, microbial, 
+   forensics, medical, industrial)
+   c.   Regulation of biotechnology products
+   d.   Biotechnology product development and structure of biotechnology companies e.   Careers in 
+   biotechnology
+   f.   The process of science
+Approximate Time In Hours
+3.00
+Lecture
+Outline
+II.The Cell
+   a.   Prokaryotic cell, eukaryotic cell, and virus structures
+   b.   Organelles structure and function
+   c.   Membrane structure and function
+   d.   Mechanisms of transport and signaling
+Approximate Time In Hours
+8.00
+Lecture
+Outline
+III. Chemistry for Biologists
+   a.   Basic chemistry
+   b.   Chemical bonding
+   c.   pH and buffers
+   d.   Macromolecule structure and function
+      i.   Carbohydrates
+      ii.  Proteins
+         1. Structure and Folding
+         2. Protein biochemistry
+      iii.  Lipids
+      iv.  Nucleic acids
+Approximate Time In Hours
+9.00
+Lecture
+Outline
+IV. Basic Human Physiology
+   a.   Metabolism
+   b.   Cardiovascular health
+   c.   The immune system
+      i.   B cells and antibodies
+      ii.  Immunizations
+      ii.  CAR-T cell therapy
+
+Approximate Time In Hours
+9.00
+Lecture
+Outline
+V. Cellular and Viral Reproduction
+   a.   Binary fission
+   b.   Mitosis
+   c.   Viral life cycles
+
+Approximate Time In Hours
+4.00
+Lecture
+Outline
+VI.Basic Mendelian Genetics
+   a.   Inheritance of traits
+   b.   Dominant and recessive traits
+   c.   Autosomal and sex-linked disorders
+   d.   Genetic traits and evolution
+
+Approximate Time In Hours
+6.00
+Lecture
+Outline
+VII. DNA structure and function
+a.   Central dogma
+b.   Prokaryotic, eukaryotic, and viral genome structure
+c.   DNA replication and mutations
+d.   Transcription
+e.   Epigenetic modifications
+f.   Translation
+
+Approximate Time In Hours
+6.00
+Lecture
+Outline
+VIII.    Molecular biology and genetic engineering
+   a.   Recombinant DNA, restriction enzymes, cloning, plasmids
+   b.   Polymerase Chain Reaction
+   c.   Transformation
+   d.   DNA sequencing and bioinformatics
+   e.   Cell culture and stem cells
+   f.   Protein production, purification, and structural analysis
+   g.   CRISPR/Cas 9
+   h.   Bioethics
+Approximate Time In Hours
+9.00
+Lab
+Outline
+I. The Process of Science
+a.   Hypothesis development
+b.   Experimental design
+c.   Documentation
+d.   Data analysis and graphing
+e.   Communication of scientific results
+
+Approximate Time In Hours
+3.00
+Lab
+Outline
+II. Basic Lab Skills
+   a.   Lab safety
+   b.   The metric system and conversions
+   c.   Accuracy vs. precision
+   d.   Good Laboratory Practices (GLP’s)
+   e.   Standard Operating Procedures (SOP’s)
+   f.   Concentrations and dilutions
+   g.   Preparation of buffers and other solutions
+   h.   Pipetting
+   i.   Using a pH meter
+   j.   Using a light microscope
+   k.   Using a balance
+   l.   Using spectrophotometers
+   m. Culturing bacteria using aseptic technique
+Approximate Time In Hours
+27.00
+Lab
+Outline
+III. Genetic and Chromosomal Analysis
+Approximate Time In Hours
+3.00
+Lab
+Outline
+IV. Molecular Biology Techniques: DNA
+   a.   Bacterial transformation
+   b.   Isolation of plasmid DNA
+   c.   Restriction endonuclease digestion and/or PCR
+   d.   DNA electrophoresis
+Approximate Time In Hours
+6.00
+Lab
+Outline
+V. Molecular Biology Techniques: protein
+   a.   Enzymatic assay
+   b.   Protein electrophoresis
+Approximate Time In Hours
+6.00
+Lab
+Outline
+VI. Antibody-based Methods
+   a.   Blood typing
+   b.   ELISA assay
+Approximate Time In Hours
+6.00
+Lab
+Outline
+VII. Laboratory Practicum or Other Assessments
+Approximate Time In Hours
+3.00
+General Education/Transfer
+Local GE/Graduation Requirements:
+1 – Natural Sciences
+CSU GE:
+B2 - Life Science
+B3 - Laboratory Activity
+IGETC GE:
+5B - Biological Science
+5C - Lab
+UC TCA:
+UC-S Physical and Biological Sciences
+Course Objectives
+Upon successful completion of the course, the student will demonstrate the ability to:
+Lecture
+List common applications of biotechnology.
+Lecture
+Explain the process of scientific inquiry.
+Lecture
+Describe basic biological and chemical concepts relevant to biotechnology.
+Lecture
+Describe the four major classes of biological molecules.
+Lecture
+Analyze the impact of perturbations to normal human physiology.
+Lecture
+Compare and contrast structural and functional similarities and differences between prokaryotic and eukaryotic cells.
+Lecture
+Construct the flow diagram of gene expression from DNA to protein.
+Lecture
+Explain how different factors regulate the expression of genes in a cell.
+Lecture
+Evaluate methods by which the genome of an organism can be modified using current biotechnological tools.
+Lecture
+Explain how selection of inherited traits drives evolution.
+Lab
+Perform experiments by following protocols and working collaboratively in teams.
+Lab
+Explain the importance of Good Laboratory Practices (GLP) and appropriate documentation.
+Lab
+Prepare and analyze graphs of experimental data.
+Lab
+Utilize aseptic technique to culture cells and observe cells with a light microscope.
+Lab
+Explain, identify, and demonstrate use of standard laboratory equipment including spectrophotometers, centrifuges, balances, pH meters, micropipettes, and electrophoresis chambers.
+Lab
+Perform calculations and then prepare the solutions (molarity, percentage, serial dilutions, pH, and buffers).
+Lab
+Describe the basic techniques and molecular tools used in DNA manipulation.
+Student Learning Outcomes
+Upon completion of this course, the student should be able to:
+1. 1. Apply the fundamentals of cellular and molecular biology concepts to biotechnology research and its practical applications.
+
+
+2. 2. Develop and maintain accurate and concise written laboratory records.
+
+
+Methods of Instruction
+Demonstration
+Students will observe demonstrations of basic laboratory techniques.
+Discussion
+Students will discuss case studies in small groups.
+Internet Presentation/Resources
+Students will look up resources on the internet related to biotechnology.
+Laboratory
+Students will perform laboratory experiments in small groups.
+Lecture
+Students will receive didactic lectures on the course content.
+Multimedia presentations
+Multimedia presentations including videos will illustrate concepts in biotechnology,
+Methods of Evaluation
+Problem solving demonstrations (computational or non-computational)
+Skills demonstrations
+Exams/Quizzes
+Assignment Examples
+Reading Assignments:
+
+Students will participate in a course-based undergraduate research experience and write their findings in the format of a scientific poster.
+
+Writing Assignments:
+
+Demonstrate proper use and care of the compound microscope.
+
+Some assignments require critical thinking:
+
+Color blindness is a recessive, sex-linked trait. A woman with normal vision whose father was color blind marries a man with normal vision. What is the probability that their son will be color blind? What is the probability that their daughter will be color blind? Show your Punnett square to support your answer.
+
+ 
+
+Calculate how much agarose is required in order to prepare a 50 ml solution containnig 2% agarose. Show your work to support your answer.
+
+Course Materials
+Author: William J. Thieman and Michael A. Palladino
+Title: Introduction to Biotechnology
+Edition: 4th
+Publisher: Pearson
+ISBN-13: 978-0-13-465019-7
+Year: 2019
+Or Equivalent: Yes
+Course Manual
+Author: J. Kirk Brown
+Title: Biotechnology: A Laboratory Skills Course
+Edition: 2nd
+ISBN-13: 978-0-9832396-3-5
+Publisher: Bio-Rad Laboratories
+Year: 2018
+Minimum Qualification
+1. Biotechnology
+Condition
+
+
+
+2. Biological Sciences
+Condition
+
+
