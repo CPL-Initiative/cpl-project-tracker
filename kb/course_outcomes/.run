@@ -1,4 +1,4 @@
-index=kb/course_outline_index/index_rio_hondo_unread_s881.json
-slugs=rio_hondo
+catalog=long_beach_city
 parts=1
-run=2027-01-01T07:36Z S881 Rio Hondo College: course outlines no read had opened
+new_only=1
+run=2027-01-01T07:40Z S881 Long Beach City College: course outlines no read had opened
