@@ -1,0 +1,164 @@
+{
+ "_about": "Reedley College: 7 courses on Active programs that hold neither SLOs nor objectives, whose public outline no read had opened, each at the address the host's own list gives it (S881).",
+ "url": "https://reedley.curriqunet.com/",
+ "client": null,
+ "report_title": "outline",
+ "report_ids": null,
+ "status_keep": "Active",
+ "decimal_codes": true,
+ "host": "reedley",
+ "source": [
+  "kb/course_outline_index/index_53051297424.json"
+ ],
+ "index": {
+  "COMM 301": [
+   {
+    "course_id": 3999,
+    "title": "Basics of Public Speaking",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://reedley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/3999?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "COMM 303": [
+   {
+    "course_id": 4000,
+    "title": "Conflict Resolution Strategies for the Workplace",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://reedley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4000?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "COMM 305": [
+   {
+    "course_id": 4001,
+    "title": "Leadership and Communication",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://reedley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4001?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ETHNST 302": [
+   {
+    "course_id": 4489,
+    "title": "Exploring Cultural Consciousness and Equity Mindedness",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://reedley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4489?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "INTDS 304": [
+   {
+    "course_id": 5464,
+    "title": "Pathway Orientation",
+    "proposal_type": "Course Modification",
+    "reports": [
+     "https://reedley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/5464?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "INTDS 305": [
+   {
+    "course_id": 5304,
+    "title": "Pathway Study Skills",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://reedley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/5304?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "INTDS 306": [
+   {
+    "course_id": 5305,
+    "title": "Student Leadership",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://reedley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/5305?entityType=Course&reportId=362"
+    ]
+   }
+  ]
+ },
+ "courses": [
+  {
+   "code": "COMM 301",
+   "title": "Basics of Public Speaking",
+   "course_id": 3999,
+   "control_number": "CCC000633050",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Reedley College",
+   "report": "https://reedley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/3999?entityType=Course&reportId=362",
+   "college_slug": "reedley"
+  },
+  {
+   "code": "COMM 303",
+   "title": "Conflict Resolution Strategies for the Workplace",
+   "course_id": 4000,
+   "control_number": "CCC000633051",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Reedley College",
+   "report": "https://reedley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4000?entityType=Course&reportId=362",
+   "college_slug": "reedley"
+  },
+  {
+   "code": "COMM 305",
+   "title": "Leadership and Communication",
+   "course_id": 4001,
+   "control_number": "CCC000633052",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Reedley College",
+   "report": "https://reedley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4001?entityType=Course&reportId=362",
+   "college_slug": "reedley"
+  },
+  {
+   "code": "ETHNST 302",
+   "title": "Exploring Cultural Consciousness and Equity Mindedness",
+   "course_id": 4489,
+   "control_number": "CCC000633053",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Reedley College",
+   "report": "https://reedley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4489?entityType=Course&reportId=362",
+   "college_slug": "reedley"
+  },
+  {
+   "code": "INTDS 304",
+   "title": "Pathway Orientation",
+   "course_id": 5464,
+   "control_number": "CCC000640278",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Reedley College",
+   "report": "https://reedley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/5464?entityType=Course&reportId=362",
+   "college_slug": "reedley"
+  },
+  {
+   "code": "INTDS 305",
+   "title": "Pathway Study Skills",
+   "course_id": 5304,
+   "control_number": "CCC000638884",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Reedley College",
+   "report": "https://reedley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/5304?entityType=Course&reportId=362",
+   "college_slug": "reedley"
+  },
+  {
+   "code": "INTDS 306",
+   "title": "Student Leadership",
+   "course_id": 5305,
+   "control_number": "CCC000638885",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Reedley College",
+   "report": "https://reedley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/5305?entityType=Course&reportId=362",
+   "college_slug": "reedley"
+  }
+ ]
+}

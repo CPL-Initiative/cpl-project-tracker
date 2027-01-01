@@ -1,0 +1,143 @@
+{
+ "run": "53105274235",
+ "index": "kb/course_outline_index/index_cuesta_unread_s881.json",
+ "host": "https://cuesta.curriqunet.com/",
+ "system": "curriqunet",
+ "source_kind": "course_outline",
+ "slugs": "cuesta",
+ "part": 1,
+ "of": 1,
+ "wanted": 3,
+ "slice": 3,
+ "collects": [
+  "slo",
+  "objective"
+ ],
+ "objectives_printed": true,
+ "parser_fingerprint": "2629a09aeac9be1183829d0cea92009f",
+ "not_read": [],
+ "at": "2027-01-01T07:15:37Z",
+ "complete": true,
+ "summary": {
+  "read": 3,
+  "shapes": {
+   "list": 3
+  },
+  "status_not_200": 0,
+  "outcomes": 6
+ },
+ "rows": [
+  {
+   "code": "ESL 743",
+   "title": "ACADEMIC GRAMMAR, INTERMEDIATE",
+   "course_id": 7971,
+   "report": "https://cuesta.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7971?entityType=Course&reportId=441",
+   "named_by": [
+    "cuesta"
+   ],
+   "status": 200,
+   "final_url": "https://cuesta.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7971?entityType=Course&reportId=441",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 4171,
+   "text_cut": false,
+   "html_chars": 655952,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Produce statements and questions of present and past verb forms.",
+    "Use intermediate-level grammatical structures in written and spoken contexts."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "395ffc5bb594060c5f57942cffe05458",
+   "objectives": [
+    "Produce affirmative and negative statements using simple present, simple past, present progressive, past progressive, and simple future verb forms.",
+    "Produce wh- and yes/no questions using simple present, simple past, present progressive, past progressive, and future verb forms.",
+    "Produce and use irregular past tense verb forms."
+   ],
+   "objectives_heading": "Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "8892f9b589650cadcd1740ff6b08077f"
+  },
+  {
+   "code": "ESL 744",
+   "title": "ACADEMIC GRAMMAR, HIGH-INTERMEDIATE",
+   "course_id": 7972,
+   "report": "https://cuesta.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7972?entityType=Course&reportId=441",
+   "named_by": [
+    "cuesta"
+   ],
+   "status": 200,
+   "final_url": "https://cuesta.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7972?entityType=Course&reportId=441",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 4471,
+   "text_cut": false,
+   "html_chars": 658529,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Recognize and form high-intermediate level grammatical structures accurately.",
+    "Apply high-intermediate level grammatical structures to written and spoken contexts."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "e5c8b0d36d64f0ab4ad7f0f1c237b41a",
+   "objectives": [
+    "Produce and use the present perfect and present perfect progressive tenses.",
+    "Distinguish between the active and the passive voice.",
+    "Recognize and use adjective clauses.",
+    "Distinguish and use gerunds and infinitives."
+   ],
+   "objectives_heading": "Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "aea9c61dd64ad53d8da390d7f459df55"
+  },
+  {
+   "code": "CSS 789",
+   "title": "INTEGRATED READING AND WRITING",
+   "course_id": 7706,
+   "control_number": "CCC000599659",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Cuesta College",
+   "report": "https://cuesta.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7706?entityType=Course&reportId=441",
+   "college_slug": "cuesta",
+   "status": 200,
+   "final_url": "https://cuesta.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7706?entityType=Course&reportId=441",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 4820,
+   "text_cut": false,
+   "html_chars": 656949,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Identify main ideas and details and analyze text components in a variety of college level readings.",
+    "Employ the writing process to produce well organized and grammatically correct paragraphs."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "65d376d72d2d67994abc70f45b76761a",
+   "objectives": [
+    "Identify main idea, implied main idea, and supporting details in college level texts.",
+    "Describe author's tone and purpose, and analyze text organization.",
+    "Employ the writing process to produce well-organized and grammatically correct paragraphs.",
+    "Use word processing to generate and edit writing assignments."
+   ],
+   "objectives_heading": "Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "da9eb45daa4a5b85a8530f8b2de9b033"
+  }
+ ]
+}

@@ -1,0 +1,55 @@
+{
+ "_about": "Shasta College: 2 courses on Active programs that hold neither SLOs nor objectives, whose public outline no read had opened, each at the address the host's own list gives it (S881).",
+ "url": "https://shasta.curriqunet.com/",
+ "report_title": "outline",
+ "host": "shasta",
+ "source": [
+  "kb/course_outline_index/index_42972399224.json"
+ ],
+ "index": {
+  "BUAD 166": [
+   {
+    "course_id": 4561,
+    "title": "Business English",
+    "proposal_type": "Course Modification",
+    "reports": [
+     "https://shasta.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4561?entityType=Course&reportId=1"
+    ]
+   }
+  ],
+  "CULA 59": [
+   {
+    "course_id": 4084,
+    "title": "Catering and Event Planning",
+    "proposal_type": "Course Minor Modification",
+    "reports": [
+     "https://shasta.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4084?entityType=Course&reportId=1"
+    ]
+   }
+  ]
+ },
+ "courses": [
+  {
+   "code": "BUAD 166",
+   "title": "Business English",
+   "course_id": 4561,
+   "control_number": "CCC000366776",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Shasta College",
+   "report": "https://shasta.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4561?entityType=Course&reportId=1",
+   "college_slug": "shasta"
+  },
+  {
+   "code": "CULA 59",
+   "title": "Catering and Event Planning",
+   "course_id": 4084,
+   "control_number": "CCC000456774",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Shasta College",
+   "report": "https://shasta.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4084?entityType=Course&reportId=1",
+   "college_slug": "shasta"
+  }
+ ]
+}

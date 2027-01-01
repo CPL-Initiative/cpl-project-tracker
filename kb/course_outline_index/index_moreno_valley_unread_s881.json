@@ -1,0 +1,36 @@
+{
+ "_about": "Moreno Valley College: 1 course on Active programs that holds neither SLOs nor objectives, whose public outline no read had opened, each at the address the host's own list gives it (S881).",
+ "url": "https://rccd.curriqunet.com/",
+ "client": null,
+ "report_title": "outline",
+ "report_ids": null,
+ "status_keep": "Active",
+ "decimal_codes": true,
+ "host": "rccd",
+ "source": [
+  "kb/course_outline_index/index_53051260636.json"
+ ],
+ "index": {
+  "FIT C30": [
+   {
+    "course_id": 17737,
+    "title": "Intermediate Incident Command System (I-300)",
+    "proposal_type": "Course Major Modification",
+    "reports": [
+     "https://rccd.curriqunet.com/Report/Course/GetReport/17737?reportId=97"
+    ]
+   }
+  ]
+ },
+ "courses": [
+  {
+   "code": "FIT C30",
+   "title": "Intermediate Incident Command System (I-300)",
+   "course_id": 17737,
+   "report": "https://rccd.curriqunet.com/Report/Course/GetReport/17737?reportId=97",
+   "named_by": [
+    "moreno_valley"
+   ]
+  }
+ ]
+}

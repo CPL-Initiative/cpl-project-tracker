@@ -1,0 +1,586 @@
+{
+ "_about": "City College of San Francisco: 27 courses on Active programs that hold neither SLOs nor objectives, whose public outline no read had opened, each at the address the host's own list gives it (S881).",
+ "url": "https://ccsf.curricunet.com/",
+ "client": null,
+ "report_title": "outline",
+ "report_ids": [
+  28
+ ],
+ "status_keep": "Active",
+ "decimal_codes": true,
+ "host": "ccsf",
+ "source": [
+  "kb/course_outline_index/index_51527791427.json"
+ ],
+ "index": {
+  "ACCT 57": [
+   {
+    "course_id": 12519,
+    "title": "Accounting with QuickBooks",
+    "proposal_type": "A2. Credit Course (Degree-Applicable) - Modification",
+    "reports": [
+     "https://ccsf.curricunet.com/DynamicReports/AllFieldsReportByEntity/12519?entityType=Course&reportId=28"
+    ]
+   }
+  ],
+  "ART 140D": [
+   {
+    "course_id": 13203,
+    "title": "Painting Mastery",
+    "proposal_type": "A2. Credit Course (Degree-Applicable) - Modification",
+    "reports": [
+     "https://ccsf.curricunet.com/DynamicReports/AllFieldsReportByEntity/13203?entityType=Course&reportId=28"
+    ]
+   }
+  ],
+  "ART 145C": [
+   {
+    "course_id": 12069,
+    "title": "Advanced Watercolor/Water Media",
+    "proposal_type": "A2. Credit Course (Degree-Applicable) - Modification",
+    "reports": [
+     "https://ccsf.curricunet.com/DynamicReports/AllFieldsReportByEntity/12069?entityType=Course&reportId=28"
+    ]
+   }
+  ],
+  "ART 150D": [
+   {
+    "course_id": 10069,
+    "title": "Printmaking Special Topics",
+    "proposal_type": "A2. Credit Course (Degree-Applicable) - Modification",
+    "reports": [
+     "https://ccsf.curricunet.com/DynamicReports/AllFieldsReportByEntity/10069?entityType=Course&reportId=28"
+    ]
+   }
+  ],
+  "ART 180D": [
+   {
+    "course_id": 12090,
+    "title": "Metal Arts Studio",
+    "proposal_type": "A2. Credit Course (Degree-Applicable) - Modification",
+    "reports": [
+     "https://ccsf.curricunet.com/DynamicReports/AllFieldsReportByEntity/12090?entityType=Course&reportId=28"
+    ]
+   }
+  ],
+  "BOSS 4510": [
+   {
+    "course_id": 8981,
+    "title": "Business Communications",
+    "proposal_type": "C2. Noncredit Course - Modification",
+    "reports": [
+     "https://ccsf.curricunet.com/DynamicReports/AllFieldsReportByEntity/8981?entityType=Course&reportId=28"
+    ]
+   }
+  ],
+  "CDEV 8100": [
+   {
+    "course_id": 10350,
+    "title": "Child Observation",
+    "proposal_type": "C2. Noncredit Course - Modification",
+    "reports": [
+     "https://ccsf.curricunet.com/DynamicReports/AllFieldsReportByEntity/10350?entityType=Course&reportId=28"
+    ]
+   }
+  ],
+  "CDEV 8101": [
+   {
+    "course_id": 10351,
+    "title": "The Child Development Lab School",
+    "proposal_type": "C2. Noncredit Course - Modification",
+    "reports": [
+     "https://ccsf.curricunet.com/DynamicReports/AllFieldsReportByEntity/10351?entityType=Course&reportId=28"
+    ]
+   }
+  ],
+  "COMP 9900": [
+   {
+    "course_id": 9004,
+    "title": "Microsoft Excel for Business I",
+    "proposal_type": "C2. Noncredit Course - Modification",
+    "reports": [
+     "https://ccsf.curricunet.com/DynamicReports/AllFieldsReportByEntity/9004?entityType=Course&reportId=28"
+    ]
+   }
+  ],
+  "COMP 9904": [
+   {
+    "course_id": 9005,
+    "title": "Microsoft Excel for Business II",
+    "proposal_type": "C2. Noncredit Course - Modification",
+    "reports": [
+     "https://ccsf.curricunet.com/DynamicReports/AllFieldsReportByEntity/9005?entityType=Course&reportId=28"
+    ]
+   }
+  ],
+  "COMP 9905": [
+   {
+    "course_id": 9181,
+    "title": "Computer Basics for Business",
+    "proposal_type": "C2. Noncredit Course - Modification",
+    "reports": [
+     "https://ccsf.curricunet.com/DynamicReports/AllFieldsReportByEntity/9181?entityType=Course&reportId=28"
+    ]
+   }
+  ],
+  "COMP 9909": [
+   {
+    "course_id": 9222,
+    "title": "Microsoft Excel for Business III",
+    "proposal_type": "C2. Noncredit Course - Modification",
+    "reports": [
+     "https://ccsf.curricunet.com/DynamicReports/AllFieldsReportByEntity/9222?entityType=Course&reportId=28"
+    ]
+   }
+  ],
+  "COMP 9910": [
+   {
+    "course_id": 10278,
+    "title": "Microsoft Access for Business II",
+    "proposal_type": "C2. Noncredit Course - Modification",
+    "reports": [
+     "https://ccsf.curricunet.com/DynamicReports/AllFieldsReportByEntity/10278?entityType=Course&reportId=28"
+    ]
+   }
+  ],
+  "COMP 9921": [
+   {
+    "course_id": 9029,
+    "title": "Introduction to Internet and Email for Business",
+    "proposal_type": "C2. Noncredit Course - Modification",
+    "reports": [
+     "https://ccsf.curricunet.com/DynamicReports/AllFieldsReportByEntity/9029?entityType=Course&reportId=28"
+    ]
+   }
+  ],
+  "COMP 9928": [
+   {
+    "course_id": 8556,
+    "title": "PowerPoint for Business",
+    "proposal_type": "C2. Noncredit Course - Modification",
+    "reports": [
+     "https://ccsf.curricunet.com/DynamicReports/AllFieldsReportByEntity/8556?entityType=Course&reportId=28"
+    ]
+   }
+  ],
+  "CRER 62": [
+   {
+    "course_id": 15442,
+    "title": "Successful Job Search Techniques",
+    "proposal_type": "A2. Credit Course (Degree-Applicable) - Modification",
+    "reports": [
+     "https://ccsf.curricunet.com/DynamicReports/AllFieldsReportByEntity/15442?entityType=Course&reportId=28"
+    ]
+   }
+  ],
+  "ENGN 48L": [
+   {
+    "course_id": 10316,
+    "title": "Introduction to Engineering and Technology\n- Laboratory",
+    "proposal_type": "A2. Credit Course (Degree-Applicable) - Modification",
+    "reports": [
+     "https://ccsf.curricunet.com/DynamicReports/AllFieldsReportByEntity/10316?entityType=Course&reportId=28"
+    ]
+   }
+  ],
+  "FIN 133": [
+   {
+    "course_id": 8916,
+    "title": "Money and Banking",
+    "proposal_type": "A2. Credit Course (Degree-Applicable) - Modification",
+    "reports": [
+     "https://ccsf.curricunet.com/DynamicReports/AllFieldsReportByEntity/8916?entityType=Course&reportId=28"
+    ]
+   }
+  ],
+  "FIN 136": [
+   {
+    "course_id": 14515,
+    "title": "Personal Financial Planning",
+    "proposal_type": "A2. Credit Course (Degree-Applicable) - Modification",
+    "reports": [
+     "https://ccsf.curricunet.com/DynamicReports/AllFieldsReportByEntity/14515?entityType=Course&reportId=28"
+    ]
+   }
+  ],
+  "GNBS 120": [
+   {
+    "course_id": 8043,
+    "title": "Business Ethics and Social Responsibility",
+    "proposal_type": "A2. Credit Course (Degree-Applicable) - Modification",
+    "reports": [
+     "https://ccsf.curricunet.com/DynamicReports/AllFieldsReportByEntity/8043?entityType=Course&reportId=28"
+    ]
+   }
+  ],
+  "LERN 50": [
+   {
+    "course_id": 14174,
+    "title": "College Success",
+    "proposal_type": "A2. Credit Course (Degree-Applicable) - Modification",
+    "reports": [
+     "https://ccsf.curricunet.com/DynamicReports/AllFieldsReportByEntity/14174?entityType=Course&reportId=28"
+    ]
+   }
+  ],
+  "MABS 150": [
+   {
+    "course_id": 9183,
+    "title": "Project Management with Microsoft Project",
+    "proposal_type": "A1. Credit Course (Degree-Applicable) - New",
+    "reports": [
+     "https://ccsf.curricunet.com/DynamicReports/AllFieldsReportByEntity/9183?entityType=Course&reportId=28"
+    ]
+   }
+  ],
+  "MABS 70": [
+   {
+    "course_id": 9280,
+    "title": "QuickBooks for Small Business",
+    "proposal_type": "A1. Credit Course (Degree-Applicable) - New",
+    "reports": [
+     "https://ccsf.curricunet.com/DynamicReports/AllFieldsReportByEntity/9280?entityType=Course&reportId=28"
+    ]
+   }
+  ],
+  "MABS 75": [
+   {
+    "course_id": 9281,
+    "title": "QuickBooks Online for Small Business",
+    "proposal_type": "A1. Credit Course (Degree-Applicable) - New",
+    "reports": [
+     "https://ccsf.curricunet.com/DynamicReports/AllFieldsReportByEntity/9281?entityType=Course&reportId=28"
+    ]
+   }
+  ],
+  "MAKR 400": [
+   {
+    "course_id": 6925,
+    "title": "Maker Capstone",
+    "proposal_type": "A1. Credit Course (Degree-Applicable) - New",
+    "reports": [
+     "https://ccsf.curricunet.com/DynamicReports/AllFieldsReportByEntity/6925?entityType=Course&reportId=28"
+    ]
+   }
+  ],
+  "TH A 62": [
+   {
+    "course_id": 9114,
+    "title": "Introduction to Stage Design",
+    "proposal_type": "A2. Credit Course (Degree-Applicable) - Modification",
+    "reports": [
+     "https://ccsf.curricunet.com/DynamicReports/AllFieldsReportByEntity/9114?entityType=Course&reportId=28"
+    ]
+   }
+  ],
+  "WELD 144A": [
+   {
+    "course_id": 9892,
+    "title": "Survey of Welding Processes",
+    "proposal_type": "A2. Credit Course (Degree-Applicable) - Modification",
+    "reports": [
+     "https://ccsf.curricunet.com/DynamicReports/AllFieldsReportByEntity/9892?entityType=Course&reportId=28"
+    ]
+   }
+  ]
+ },
+ "courses": [
+  {
+   "code": "ACCT 57",
+   "title": "Accounting with QuickBooks",
+   "course_id": 12519,
+   "control_number": "CCC000458319",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "City College of San Francisco",
+   "report": "https://ccsf.curricunet.com/DynamicReports/AllFieldsReportByEntity/12519?entityType=Course&reportId=28",
+   "college_slug": "city_of_san_francisco"
+  },
+  {
+   "code": "ART 140D",
+   "title": "Painting Mastery",
+   "course_id": 13203,
+   "control_number": "CCC000546394",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "City College of San Francisco",
+   "report": "https://ccsf.curricunet.com/DynamicReports/AllFieldsReportByEntity/13203?entityType=Course&reportId=28",
+   "college_slug": "city_of_san_francisco"
+  },
+  {
+   "code": "ART 145C",
+   "title": "Advanced Watercolor/Water Media",
+   "course_id": 12069,
+   "control_number": "CCC000548039",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "City College of San Francisco",
+   "report": "https://ccsf.curricunet.com/DynamicReports/AllFieldsReportByEntity/12069?entityType=Course&reportId=28",
+   "college_slug": "city_of_san_francisco"
+  },
+  {
+   "code": "ART 150D",
+   "title": "Printmaking Special Topics",
+   "course_id": 10069,
+   "control_number": "CCC000547839",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "City College of San Francisco",
+   "report": "https://ccsf.curricunet.com/DynamicReports/AllFieldsReportByEntity/10069?entityType=Course&reportId=28",
+   "college_slug": "city_of_san_francisco"
+  },
+  {
+   "code": "ART 180D",
+   "title": "Metal Arts Studio",
+   "course_id": 12090,
+   "control_number": "CCC000546395",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "City College of San Francisco",
+   "report": "https://ccsf.curricunet.com/DynamicReports/AllFieldsReportByEntity/12090?entityType=Course&reportId=28",
+   "college_slug": "city_of_san_francisco"
+  },
+  {
+   "code": "BOSS 4510",
+   "title": "Business Communications",
+   "course_id": 8981,
+   "control_number": "CCC000620147",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "City College of San Francisco",
+   "report": "https://ccsf.curricunet.com/DynamicReports/AllFieldsReportByEntity/8981?entityType=Course&reportId=28",
+   "college_slug": "city_of_san_francisco"
+  },
+  {
+   "code": "CDEV 8100",
+   "title": "Child Observation",
+   "course_id": 10350,
+   "control_number": "CCC000614648",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "City College of San Francisco",
+   "report": "https://ccsf.curricunet.com/DynamicReports/AllFieldsReportByEntity/10350?entityType=Course&reportId=28",
+   "college_slug": "city_of_san_francisco"
+  },
+  {
+   "code": "CDEV 8101",
+   "title": "The Child Development Lab School",
+   "course_id": 10351,
+   "control_number": "CCC000614425",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "City College of San Francisco",
+   "report": "https://ccsf.curricunet.com/DynamicReports/AllFieldsReportByEntity/10351?entityType=Course&reportId=28",
+   "college_slug": "city_of_san_francisco"
+  },
+  {
+   "code": "COMP 9900",
+   "title": "Microsoft Excel for Business I",
+   "course_id": 9004,
+   "control_number": "CCC000614538",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "City College of San Francisco",
+   "report": "https://ccsf.curricunet.com/DynamicReports/AllFieldsReportByEntity/9004?entityType=Course&reportId=28",
+   "college_slug": "city_of_san_francisco"
+  },
+  {
+   "code": "COMP 9904",
+   "title": "Microsoft Excel for Business II",
+   "course_id": 9005,
+   "control_number": "CCC000614369",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "City College of San Francisco",
+   "report": "https://ccsf.curricunet.com/DynamicReports/AllFieldsReportByEntity/9005?entityType=Course&reportId=28",
+   "college_slug": "city_of_san_francisco"
+  },
+  {
+   "code": "COMP 9905",
+   "title": "Computer Basics for Business",
+   "course_id": 9181,
+   "control_number": "CCC000620149",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "City College of San Francisco",
+   "report": "https://ccsf.curricunet.com/DynamicReports/AllFieldsReportByEntity/9181?entityType=Course&reportId=28",
+   "college_slug": "city_of_san_francisco"
+  },
+  {
+   "code": "COMP 9909",
+   "title": "Microsoft Excel for Business III",
+   "course_id": 9222,
+   "control_number": "CCC000614515",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "City College of San Francisco",
+   "report": "https://ccsf.curricunet.com/DynamicReports/AllFieldsReportByEntity/9222?entityType=Course&reportId=28",
+   "college_slug": "city_of_san_francisco"
+  },
+  {
+   "code": "COMP 9910",
+   "title": "Microsoft Access for Business II",
+   "course_id": 10278,
+   "control_number": "CCC000614431",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "City College of San Francisco",
+   "report": "https://ccsf.curricunet.com/DynamicReports/AllFieldsReportByEntity/10278?entityType=Course&reportId=28",
+   "college_slug": "city_of_san_francisco"
+  },
+  {
+   "code": "COMP 9921",
+   "title": "Introduction to Internet and Email for Business",
+   "course_id": 9029,
+   "control_number": "CCC000614655",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "City College of San Francisco",
+   "report": "https://ccsf.curricunet.com/DynamicReports/AllFieldsReportByEntity/9029?entityType=Course&reportId=28",
+   "college_slug": "city_of_san_francisco"
+  },
+  {
+   "code": "COMP 9928",
+   "title": "PowerPoint for Business",
+   "course_id": 8556,
+   "control_number": "CCC000614442",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "City College of San Francisco",
+   "report": "https://ccsf.curricunet.com/DynamicReports/AllFieldsReportByEntity/8556?entityType=Course&reportId=28",
+   "college_slug": "city_of_san_francisco"
+  },
+  {
+   "code": "CRER 62",
+   "title": "Successful Job Search Techniques",
+   "course_id": 15442,
+   "control_number": "CCC000347831",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "City College of San Francisco",
+   "report": "https://ccsf.curricunet.com/DynamicReports/AllFieldsReportByEntity/15442?entityType=Course&reportId=28",
+   "college_slug": "city_of_san_francisco"
+  },
+  {
+   "code": "ENGN 48L",
+   "title": "Introduction to Engineering and Technology\n- Laboratory",
+   "course_id": 10316,
+   "control_number": "CCC000582839",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "City College of San Francisco",
+   "report": "https://ccsf.curricunet.com/DynamicReports/AllFieldsReportByEntity/10316?entityType=Course&reportId=28",
+   "college_slug": "city_of_san_francisco"
+  },
+  {
+   "code": "FIN 133",
+   "title": "Money and Banking",
+   "course_id": 8916,
+   "control_number": "CCC000367481",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "City College of San Francisco",
+   "report": "https://ccsf.curricunet.com/DynamicReports/AllFieldsReportByEntity/8916?entityType=Course&reportId=28",
+   "college_slug": "city_of_san_francisco"
+  },
+  {
+   "code": "FIN 136",
+   "title": "Personal Financial Planning",
+   "course_id": 14515,
+   "control_number": "CCC000606700",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "City College of San Francisco",
+   "report": "https://ccsf.curricunet.com/DynamicReports/AllFieldsReportByEntity/14515?entityType=Course&reportId=28",
+   "college_slug": "city_of_san_francisco"
+  },
+  {
+   "code": "GNBS 120",
+   "title": "Business Ethics and Social Responsibility",
+   "course_id": 8043,
+   "control_number": "CCC000607617",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "City College of San Francisco",
+   "report": "https://ccsf.curricunet.com/DynamicReports/AllFieldsReportByEntity/8043?entityType=Course&reportId=28",
+   "college_slug": "city_of_san_francisco"
+  },
+  {
+   "code": "LERN 50",
+   "title": "College Success",
+   "course_id": 14174,
+   "control_number": "CCC000380598",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "City College of San Francisco",
+   "report": "https://ccsf.curricunet.com/DynamicReports/AllFieldsReportByEntity/14174?entityType=Course&reportId=28",
+   "college_slug": "city_of_san_francisco"
+  },
+  {
+   "code": "MABS 150",
+   "title": "Project Management with Microsoft Project",
+   "course_id": 9183,
+   "control_number": "CCC000619444",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "City College of San Francisco",
+   "report": "https://ccsf.curricunet.com/DynamicReports/AllFieldsReportByEntity/9183?entityType=Course&reportId=28",
+   "college_slug": "city_of_san_francisco"
+  },
+  {
+   "code": "MABS 70",
+   "title": "QuickBooks for Small Business",
+   "course_id": 9280,
+   "control_number": "CCC000619318",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "City College of San Francisco",
+   "report": "https://ccsf.curricunet.com/DynamicReports/AllFieldsReportByEntity/9280?entityType=Course&reportId=28",
+   "college_slug": "city_of_san_francisco"
+  },
+  {
+   "code": "MABS 75",
+   "title": "QuickBooks Online for Small Business",
+   "course_id": 9281,
+   "control_number": "CCC000619319",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "City College of San Francisco",
+   "report": "https://ccsf.curricunet.com/DynamicReports/AllFieldsReportByEntity/9281?entityType=Course&reportId=28",
+   "college_slug": "city_of_san_francisco"
+  },
+  {
+   "code": "MAKR 400",
+   "title": "Maker Capstone",
+   "course_id": 6925,
+   "control_number": "CCC000592879",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "City College of San Francisco",
+   "report": "https://ccsf.curricunet.com/DynamicReports/AllFieldsReportByEntity/6925?entityType=Course&reportId=28",
+   "college_slug": "city_of_san_francisco"
+  },
+  {
+   "code": "TH A 62",
+   "title": "Introduction to Stage Design",
+   "course_id": 9114,
+   "control_number": "CCC000363205",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "City College of San Francisco",
+   "report": "https://ccsf.curricunet.com/DynamicReports/AllFieldsReportByEntity/9114?entityType=Course&reportId=28",
+   "college_slug": "city_of_san_francisco"
+  },
+  {
+   "code": "WELD 144A",
+   "title": "Survey of Welding Processes",
+   "course_id": 9892,
+   "control_number": "CCC000575381",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "City College of San Francisco",
+   "report": "https://ccsf.curricunet.com/DynamicReports/AllFieldsReportByEntity/9892?entityType=Course&reportId=28",
+   "college_slug": "city_of_san_francisco"
+  }
+ ]
+}

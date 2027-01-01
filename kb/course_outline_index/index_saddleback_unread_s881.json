@@ -1,0 +1,132 @@
+{
+ "_about": "Saddleback College: 6 courses on Active programs that hold neither SLOs nor objectives, whose public outline no read had opened, each at the address the host's own list gives it (S881).",
+ "url": "https://saddleback.curriqunet.com/",
+ "client": "^Saddleback College$",
+ "report_title": "^Course Outline$",
+ "report_ids": null,
+ "status_keep": "Active \\(Fully Approved\\)",
+ "host": "saddleback",
+ "source": [
+  "kb/course_outline_index/index_44887971233.json"
+ ],
+ "index": {
+  "AESL 760NC": [
+   {
+    "course_id": 29044,
+    "title": "ADULT EDUCATION ESL DIGITAL LITERACY I ",
+    "proposal_type": "Saddleback - SLO Revision",
+    "reports": [
+     "https://saddleback.curriqunet.com/DynamicReports/AllFieldsReportByEntity/29044?entityType=Course&reportId=201"
+    ]
+   }
+  ],
+  "AESL 761NC": [
+   {
+    "course_id": 29046,
+    "title": "ADULT EDUCATION  ESL DIGITAL LITERACY II",
+    "proposal_type": "Saddleback - SLO Revision",
+    "reports": [
+     "https://saddleback.curriqunet.com/DynamicReports/AllFieldsReportByEntity/29046?entityType=Course&reportId=201"
+    ]
+   }
+  ],
+  "CNA 425NC": [
+   {
+    "course_id": 29511,
+    "title": "ACUTE CARE NURSING ASSISTANT THEORY",
+    "proposal_type": "Saddleback - Course Modification",
+    "reports": [
+     "https://saddleback.curriqunet.com/DynamicReports/AllFieldsReportByEntity/29511?entityType=Course&reportId=201"
+    ]
+   }
+  ],
+  "CNA 426NC": [
+   {
+    "course_id": 29512,
+    "title": "ACUTE CARE NURSING ASSISTANT SKILLS LAB",
+    "proposal_type": "Saddleback - Course Modification",
+    "reports": [
+     "https://saddleback.curriqunet.com/DynamicReports/AllFieldsReportByEntity/29512?entityType=Course&reportId=201"
+    ]
+   }
+  ],
+  "CNA 427NC": [
+   {
+    "course_id": 29513,
+    "title": "ACUTE CARE NURSING ASSISTANT CLINICAL LAB",
+    "proposal_type": "Saddleback - Course Modification",
+    "reports": [
+     "https://saddleback.curriqunet.com/DynamicReports/AllFieldsReportByEntity/29513?entityType=Course&reportId=201"
+    ]
+   }
+  ],
+  "CUL 271NC": [
+   {
+    "course_id": 27898,
+    "title": "SERVSAFE IN FOOD PRODUCTION NC",
+    "proposal_type": "Saddleback - Course Modification",
+    "reports": [
+     "https://saddleback.curriqunet.com/DynamicReports/AllFieldsReportByEntity/27898?entityType=Course&reportId=201"
+    ]
+   }
+  ]
+ },
+ "courses": [
+  {
+   "code": "AESL 760NC",
+   "title": "ADULT EDUCATION ESL DIGITAL LITERACY I ",
+   "course_id": 29044,
+   "report": "https://saddleback.curriqunet.com/DynamicReports/AllFieldsReportByEntity/29044?entityType=Course&reportId=201",
+   "named_by": [
+    "saddleback"
+   ]
+  },
+  {
+   "code": "AESL 761NC",
+   "title": "ADULT EDUCATION  ESL DIGITAL LITERACY II",
+   "course_id": 29046,
+   "report": "https://saddleback.curriqunet.com/DynamicReports/AllFieldsReportByEntity/29046?entityType=Course&reportId=201",
+   "named_by": [
+    "saddleback"
+   ]
+  },
+  {
+   "code": "CNA 425NC",
+   "title": "ACUTE CARE NURSING ASSISTANT THEORY",
+   "course_id": 29511,
+   "report": "https://saddleback.curriqunet.com/DynamicReports/AllFieldsReportByEntity/29511?entityType=Course&reportId=201",
+   "named_by": [
+    "saddleback"
+   ]
+  },
+  {
+   "code": "CNA 426NC",
+   "title": "ACUTE CARE NURSING ASSISTANT SKILLS LAB",
+   "course_id": 29512,
+   "report": "https://saddleback.curriqunet.com/DynamicReports/AllFieldsReportByEntity/29512?entityType=Course&reportId=201",
+   "named_by": [
+    "saddleback"
+   ]
+  },
+  {
+   "code": "CNA 427NC",
+   "title": "ACUTE CARE NURSING ASSISTANT CLINICAL LAB",
+   "course_id": 29513,
+   "report": "https://saddleback.curriqunet.com/DynamicReports/AllFieldsReportByEntity/29513?entityType=Course&reportId=201",
+   "named_by": [
+    "saddleback"
+   ]
+  },
+  {
+   "code": "CUL 271NC",
+   "title": "SERVSAFE IN FOOD PRODUCTION NC",
+   "course_id": 27898,
+   "control_number": "CCC000648602",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Saddleback College",
+   "report": "https://saddleback.curriqunet.com/DynamicReports/AllFieldsReportByEntity/27898?entityType=Course&reportId=201",
+   "college_slug": "saddleback"
+  }
+ ]
+}
