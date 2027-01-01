@@ -1,0 +1,209 @@
+{
+ "what": "course_outcomes_load: course SLOs as printed, by college and course (Sheet 70 card 3)",
+ "host": "evc",
+ "load_run": "53160553277",
+ "reads": [
+  "kb/course_outcomes/evc/read_53150303196_p1of1.json"
+ ],
+ "kind": "missing",
+ "held_back": 0,
+ "held_back_never_posted": 0,
+ "held_back_never_posted_rows": [],
+ "left_rows": [],
+ "statewide_gives_way": 0,
+ "statewide_gives_way_rows": [],
+ "family_outlines": {
+  "posted": 0,
+  "held": [],
+  "other_title": []
+ },
+ "renamed_outlines": {
+  "posted": 0,
+  "left_out": []
+ },
+ "reparsed_held": 0,
+ "reparsed_held_rows": [],
+ "older_read_held": 0,
+ "older_read_held_rows": [],
+ "beside_other_read": 0,
+ "beside_other_read_rows": [],
+ "posted": 28,
+ "inserted": 28,
+ "kept": 0,
+ "skipped": 0,
+ "skipped_rows": [],
+ "error": null,
+ "inserted_keys": [
+  {
+   "id": 237271,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "ATH 058"
+  },
+  {
+   "id": 237272,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "ATH 064"
+  },
+  {
+   "id": 237273,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "COUNS 012"
+  },
+  {
+   "id": 237274,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "COUNS 012"
+  },
+  {
+   "id": 237275,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "COUNS 013"
+  },
+  {
+   "id": 237276,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "COUNS 013"
+  },
+  {
+   "id": 237277,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "COUNS 014"
+  },
+  {
+   "id": 237278,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "COUNS 014"
+  },
+  {
+   "id": 237279,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "DANCE 022C"
+  },
+  {
+   "id": 237280,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "FCS 050"
+  },
+  {
+   "id": 237281,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "KINS 008C"
+  },
+  {
+   "id": 237282,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "KINS 009C"
+  },
+  {
+   "id": 237283,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "KINS 009D"
+  },
+  {
+   "id": 237284,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "KINS 012C"
+  },
+  {
+   "id": 237285,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "KINS 012D"
+  },
+  {
+   "id": 237286,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "KINS 039C"
+  },
+  {
+   "id": 237287,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "KINS 047C"
+  },
+  {
+   "id": 237288,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "KINS 051C"
+  },
+  {
+   "id": 237289,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "KINS 052D"
+  },
+  {
+   "id": 237290,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "KINS 053C"
+  },
+  {
+   "id": 237291,
+   "kind": "objective",
+   "college": "Evergreen Valley College",
+   "course_code": "MATH 022"
+  },
+  {
+   "id": 237292,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "MATH 022"
+  },
+  {
+   "id": 237293,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "PED 022A"
+  },
+  {
+   "id": 237294,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "SL 001A"
+  },
+  {
+   "id": 237295,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "SL 001B"
+  },
+  {
+   "id": 237296,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "SPAN 001A"
+  },
+  {
+   "id": 237297,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "SPAN 001B"
+  },
+  {
+   "id": 237298,
+   "kind": "slo",
+   "college": "Evergreen Valley College",
+   "course_code": "VIET 001A"
+  }
+ ],
+ "rollback": "delete from public.course_outcomes where id in (237271, 237272, 237273, 237274, 237275, 237276, 237277, 237278, 237279, 237280, 237281, 237282, 237283, 237284, 237285, 237286, 237287, 237288, 237289, 237290, 237291, 237292, 237293, 237294, 237295, 237296, 237297, 237298);",
+ "rollback_by_key_if_error": null,
+ "rollback_note": "rollback deletes the ids the responses named. rollback_by_key_if_error is filed only when error is set: a batch may have committed without its response. It takes every row of the sent kinds and (college, read_run) pairs, including any an earlier load of the same read inserted."
+}
