@@ -1,0 +1,1160 @@
+{
+ "_readme": "S881, 2027-01-01. El Camino's course outlines whose links answer 404: 62 courses on Active programs that hold no SLOs. A copy stands in only for an address that is gone today: the college's robots.txt is read first, then the college's address is asked, and only a 404 or 410 opens the way to the copy (kb/_archived_outlines.py). One request at a time, 4 s between them; the first refusal ends the read. Of an outline only the course, its SLOs and its objectives are printed, as the college's own parser reads them. No model call, nothing written.",
+ "college": "El Camino College",
+ "outside_hosts": {
+  "archive.org": "the Internet Archive's Wayback Machine, which keeps dated captures of public pages: step 4 of docs/reference/blocked_sources.md, for a page its college links and that answers 404 today"
+ },
+ "questions": {
+  "lists": "Each course's outcomes and objectives, as the archived copy of its outline prints them."
+ },
+ "keywords": [
+  "outcome"
+ ],
+ "stop_on_refusal": true,
+ "pages": [
+  {
+   "url": "https://web.archive.org/web/20250424210417id_/https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/bssc/docs/ANTH%208_COR%20Fall%202019.pdf",
+   "answers": [
+    "lists"
+   ],
+   "file": "gone_outline",
+   "original": "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/bssc/docs/ANTH%208_COR%20Fall%202019.pdf",
+   "capture": "20250424210417",
+   "listed": [],
+   "college": "El Camino College",
+   "code": "ANTH 8",
+   "title": "Ancient Civil of Mesoamerica",
+   "named_by": [
+    "el_camino"
+   ],
+   "why": "the archive's copy of an outline the college has taken down"
+  },
+  {
+   "url": "https://web.archive.org/web/20250612160726id_/https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/itec/docs/ARCH%20100%20COR_Effective%20FALL%202023.pdf",
+   "answers": [
+    "lists"
+   ],
+   "file": "gone_outline",
+   "original": "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/itec/docs/ARCH%20100%20COR_Effective%20FALL%202023.pdf",
+   "capture": "20250612160726",
+   "listed": [
+    "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/dat/docs/ARCH%20100%20COR_Effective%20FALL%202023.pdf"
+   ],
+   "college": "El Camino College",
+   "code": "ARCH 100",
+   "title": "An Orientation to Architecture",
+   "named_by": [
+    "el_camino"
+   ],
+   "why": "the archive's copy of an outline the college has taken down"
+  },
+  {
+   "url": "https://web.archive.org/web/20250612170057id_/https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/itec/docs/ARCH%20104%20COR_Effective%20FALL%202023.pdf",
+   "answers": [
+    "lists"
+   ],
+   "file": "gone_outline",
+   "original": "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/itec/docs/ARCH%20104%20COR_Effective%20FALL%202023.pdf",
+   "capture": "20250612170057",
+   "listed": [
+    "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/dat/docs/ARCH%20104%20COR_Effective%20FALL%202023.pdf"
+   ],
+   "college": "El Camino College",
+   "code": "ARCH 104",
+   "title": "History of Western Architecture",
+   "named_by": [
+    "el_camino"
+   ],
+   "why": "the archive's copy of an outline the college has taken down"
+  },
+  {
+   "url": "https://web.archive.org/web/20250612163045id_/https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/itec/docs/ARCH%20121%20COR_Effective%20FALL%202023.pdf",
+   "answers": [
+    "lists"
+   ],
+   "file": "gone_outline",
+   "original": "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/itec/docs/ARCH%20121%20COR_Effective%20FALL%202023.pdf",
+   "capture": "20250612163045",
+   "listed": [
+    "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/dat/docs/ARCH%20121%20COR_Effective%20FALL%202023.pdf"
+   ],
+   "college": "El Camino College",
+   "code": "ARCH 121",
+   "title": "Building Information Modeling (BIM) I",
+   "named_by": [
+    "el_camino"
+   ],
+   "why": "the archive's copy of an outline the college has taken down"
+  },
+  {
+   "url": "https://web.archive.org/web/20250612170407id_/https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/itec/docs/ARCH%20125%20COR_Effective%20FALL%202023.pdf",
+   "answers": [
+    "lists"
+   ],
+   "file": "gone_outline",
+   "original": "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/itec/docs/ARCH%20125%20COR_Effective%20FALL%202023.pdf",
+   "capture": "20250612170407",
+   "listed": [
+    "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/dat/docs/ARCH%20125%20COR_Effective%20FALL%202023.pdf"
+   ],
+   "college": "El Camino College",
+   "code": "ARCH 125",
+   "title": "Building Information Modeling (BIM) II",
+   "named_by": [
+    "el_camino"
+   ],
+   "why": "the archive's copy of an outline the college has taken down"
+  },
+  {
+   "url": "https://web.archive.org/web/20250612162137id_/https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/itec/docs/ARCH%20172%20COR_Effective%20FALL%202023.pdf",
+   "answers": [
+    "lists"
+   ],
+   "file": "gone_outline",
+   "original": "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/itec/docs/ARCH%20172%20COR_Effective%20FALL%202023.pdf",
+   "capture": "20250612162137",
+   "listed": [
+    "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/dat/docs/ARCH%20172%20COR_Effective%20FALL%202023.pdf"
+   ],
+   "college": "El Camino College",
+   "code": "ARCH 172",
+   "title": "Architectural Color Rendering Techniques",
+   "named_by": [
+    "el_camino"
+   ],
+   "why": "the archive's copy of an outline the college has taken down"
+  },
+  {
+   "url": "https://web.archive.org/web/20250612163508id_/https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/itec/docs/ARCH%20252%20COR_Effective%20FALL%202023.pdf",
+   "answers": [
+    "lists"
+   ],
+   "file": "gone_outline",
+   "original": "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/itec/docs/ARCH%20252%20COR_Effective%20FALL%202023.pdf",
+   "capture": "20250612163508",
+   "listed": [
+    "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/dat/docs/ARCH%20252%20COR_Effective%20FALL%202023.pdf"
+   ],
+   "college": "El Camino College",
+   "code": "ARCH 252",
+   "title": "Construction Documentation II",
+   "named_by": [
+    "el_camino"
+   ],
+   "why": "the archive's copy of an outline the college has taken down"
+  },
+  {
+   "url": "https://web.archive.org/web/20250424193358id_/https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/bssc/docs/ART%20102B_COR%20Fall%202019.pdf",
+   "answers": [
+    "lists"
+   ],
+   "file": "gone_outline",
+   "original": "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/bssc/docs/ART%20102B_COR%20Fall%202019.pdf",
+   "capture": "20250424193358",
+   "listed": [],
+   "college": "El Camino College",
+   "code": "ART 102B",
+   "title": "History of Western Art - Proto-Renaissance to 19th Century",
+   "named_by": [
+    "el_camino"
+   ],
+   "why": "the archive's copy of an outline the college has taken down"
+  },
+  {
+   "url": "https://web.archive.org/web/20250613055048id_/https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/fine/docs/ART%20130_COR%20Spring%202021.pdf",
+   "answers": [
+    "lists"
+   ],
+   "file": "gone_outline",
+   "original": "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/fine/docs/ART%20130_COR%20Spring%202021.pdf",
+   "capture": "20250613055048",
+   "listed": [
+    "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/FINE/docs/ART%20130_COR%20Spring%202021.pdf"
+   ],
+   "college": "El Camino College",
+   "code": "ART 130",
+   "title": "Two-Dimensional Design I",
+   "named_by": [
+    "el_camino"
+   ],
+   "why": "the archive's copy of an outline the college has taken down"
+  },
+  {
+   "url": "https://web.archive.org/web/20250613090922id_/https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/fine/docs/ART%20131_COR%20Spring%202021.pdf",
+   "answers": [
+    "lists"
+   ],
+   "file": "gone_outline",
+   "original": "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/fine/docs/ART%20131_COR%20Spring%202021.pdf",
+   "capture": "20250613090922",
+   "listed": [
+    "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/FINE/docs/ART%20131_COR%20Spring%202021.pdf"
+   ],
+   "college": "El Camino College",
+   "code": "ART 131",
+   "title": "Typography I",
+   "named_by": [
+    "el_camino"
+   ],
+   "why": "the archive's copy of an outline the college has taken down"
+  },
+  {
+   "url": "https://web.archive.org/web/20250613092107id_/https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/fine/docs/ART%20132_COR%20Spring%202021.pdf",
+   "answers": [
+    "lists"
+   ],
+   "file": "gone_outline",
+   "original": "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/fine/docs/ART%20132_COR%20Spring%202021.pdf",
+   "capture": "20250613092107",
+   "listed": [
+    "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/FINE/docs/ART%20132_COR%20Spring%202021.pdf"
+   ],
+   "college": "El Camino College",
+   "code": "ART 132",
+   "title": "Advertising Design I",
+   "named_by": [
+    "el_camino"
+   ],
+   "why": "the archive's copy of an outline the college has taken down"
+  },
+  {
+   "url": "https://web.archive.org/web/20250613052315id_/https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/fine/docs/ART%20133_COR%20Spring%202021.pdf",
+   "answers": [
+    "lists"
+   ],
+   "file": "gone_outline",
+   "original": "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/fine/docs/ART%20133_COR%20Spring%202021.pdf",
+   "capture": "20250613052315",
+   "listed": [
+    "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/FINE/docs/ART%20133_COR%20Spring%202021.pdf"
+   ],
+   "college": "El Camino College",
+   "code": "ART 133",
+   "title": "Graphic Design",
+   "named_by": [
+    "el_camino"
+   ],
+   "why": "the archive's copy of an outline the college has taken down"
+  },
+  {
+   "url": "https://web.archive.org/web/20250613033640id_/https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/fine/docs/ART%20153_COR%20Spring%202021.pdf",
+   "answers": [
+    "lists"
+   ],
+   "file": "gone_outline",
+   "original": "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/fine/docs/ART%20153_COR%20Spring%202021.pdf",
+   "capture": "20250613033640",
+   "listed": [
+    "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/FINE/docs/ART%20153_COR%20Spring%202021.pdf"
+   ],
+   "college": "El Camino College",
+   "code": "ART 153",
+   "title": "Illustration I",
+   "named_by": [
+    "el_camino"
+   ],
+   "why": "the archive's copy of an outline the college has taken down"
+  },
+  {
+   "url": "https://web.archive.org/web/20250613093527id_/https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/fine/docs/ART%20160_COR%20Spring%202021.pdf",
+   "answers": [
+    "lists"
+   ],
+   "file": "gone_outline",
+   "original": "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/fine/docs/ART%20160_COR%20Spring%202021.pdf",
+   "capture": "20250613093527",
+   "listed": [
+    "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/FINE/docs/ART%20160_COR%20Spring%202021.pdf"
+   ],
+   "college": "El Camino College",
+   "code": "ART 160",
+   "title": "Three-Dimensional Design",
+   "named_by": [
+    "el_camino"
+   ],
+   "why": "the archive's copy of an outline the college has taken down"
+  },
+  {
+   "url": "https://web.archive.org/web/20250613062713id_/https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/fine/docs/ART%20230_COR%20Spring%202021.pdf",
+   "answers": [
+    "lists"
+   ],
+   "file": "gone_outline",
+   "original": "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/fine/docs/ART%20230_COR%20Spring%202021.pdf",
+   "capture": "20250613062713",
+   "listed": [
+    "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/FINE/docs/ART%20230_COR%20Spring%202021.pdf"
+   ],
+   "college": "El Camino College",
+   "code": "ART 230",
+   "title": "Two-Dimensional Design II",
+   "named_by": [
+    "el_camino"
+   ],
+   "why": "the archive's copy of an outline the college has taken down"
+  },
+  {
+   "url": "https://web.archive.org/web/20250613065552id_/https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/fine/docs/ART%20232_COR%20Spring%202021.pdf",
+   "answers": [
+    "lists"
+   ],
+   "file": "gone_outline",
+   "original": "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/fine/docs/ART%20232_COR%20Spring%202021.pdf",
+   "capture": "20250613065552",
+   "listed": [
+    "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/FINE/docs/ART%20232_COR%20Spring%202021.pdf"
+   ],
+   "college": "El Camino College",
+   "code": "ART 232",
+   "title": "Advertising Design II",
+   "named_by": [
+    "el_camino"
+   ],
+   "why": "the archive's copy of an outline the college has taken down"
+  },
+  {
+   "url": "https://web.archive.org/web/20250617165425id_/https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/fine/docs/ART%20233_COR%20Spring%202021.pdf",
+   "answers": [
+    "lists"
+   ],
+   "file": "gone_outline",
+   "original": "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/fine/docs/ART%20233_COR%20Spring%202021.pdf",
+   "capture": "20250617165425",
+   "listed": [
+    "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/FINE/docs/ART%20233_COR%20Spring%202021.pdf"
+   ],
+   "college": "El Camino College",
+   "code": "ART 233",
+   "title": "Graphic Design II",
+   "named_by": [
+    "el_camino"
+   ],
+   "why": "the archive's copy of an outline the college has taken down"
+  },
+  {
+   "url": "https://web.archive.org/web/20250612210358id_/https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/itec/docs/ATEC%2034%20COR_Effective%20FALL%202023.pdf",
+   "answers": [
+    "lists"
+   ],
+   "file": "gone_outline",
+   "original": "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/itec/docs/ATEC%2034%20COR_Effective%20FALL%202023.pdf",
+   "capture": "20250612210358",
+   "listed": [
+    "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/dat/docs/ATEC%2034%20COR_Effective%20FALL%202023.pdf"
+   ],
+   "college": "El Camino College",
+   "code": "ATEC 34",
+   "title": "Automatic Transmissions",
+   "named_by": [
+    "el_camino"
+   ],
+   "why": "the archive's copy of an outline the college has taken down"
+  },
+  {
+   "url": "https://web.archive.org/web/20250612162608id_/https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/itec/docs/ATEC%2035%20COR_Effective%20FALL%202023.pdf",
+   "answers": [
+    "lists"
+   ],
+   "file": "gone_outline",
+   "original": "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/itec/docs/ATEC%2035%20COR_Effective%20FALL%202023.pdf",
+   "capture": "20250612162608",
+   "listed": [
+    "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/dat/docs/ATEC%2035%20COR_Effective%20FALL%202023.pdf"
+   ],
+   "college": "El Camino College",
+   "code": "ATEC 35",
+   "title": "Manual Transmission, Drive Train and Drive Axles",
+   "named_by": [
+    "el_camino"
+   ],
+   "why": "the archive's copy of an outline the college has taken down"
+  },
+  {
+   "url": "https://web.archive.org/web/20250613092433id_/https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/itec/docs/ATEC%2051%20COR_Effective%20FALL%202023.pdf",
+   "answers": [
+    "lists"
+   ],
+   "file": "gone_outline",
+   "original": "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/itec/docs/ATEC%2051%20COR_Effective%20FALL%202023.pdf",
+   "capture": "20250613092433",
+   "listed": [
+    "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/dat/docs/ATEC%2051%20COR_Effective%20FALL%202023.pdf"
+   ],
+   "college": "El Camino College",
+   "code": "ATEC 51",
+   "title": "Introduction to Alternative Fuel Vehicles",
+   "named_by": [
+    "el_camino"
+   ],
+   "why": "the archive's copy of an outline the college has taken down"
+  },
+  {
+   "url": "https://web.archive.org/web/20250612165122id_/https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/itec/docs/ATEC%2052%20COR_Effective%20FALL%202023.pdf",
+   "answers": [
+    "lists"
+   ],
+   "file": "gone_outline",
+   "original": "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/itec/docs/ATEC%2052%20COR_Effective%20FALL%202023.pdf",
+   "capture": "20250612165122",
+   "listed": [
+    "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/dat/docs/ATEC%2052%20COR_Effective%20FALL%202023.pdf"
+   ],
+   "college": "El Camino College",
+   "code": "ATEC 52",
+   "title": "Introduction to Hybrid, Electric and Fuel-Cell Vehicle Technology",
+   "named_by": [
+    "el_camino"
+   ],
+   "why": "the archive's copy of an outline the college has taken down"
+  },
+  {
+   "url": "https://web.archive.org/web/20250612161027id_/https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/itec/docs/ATEC%2053%20COR_Effective%20FALL%202023.pdf",
+   "answers": [
+    "lists"
+   ],
+   "file": "gone_outline",
+   "original": "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/itec/docs/ATEC%2053%20COR_Effective%20FALL%202023.pdf",
+   "capture": "20250612161027",
+   "listed": [
+    "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/dat/docs/ATEC%2053%20COR_Effective%20FALL%202023.pdf"
+   ],
+   "college": "El Camino College",
+   "code": "ATEC 53",
+   "title": "Hybrid, Fuel-Cell and Electric Vehicle Diagnosis & Repair",
+   "named_by": [
+    "el_camino"
+   ],
+   "why": "the archive's copy of an outline the college has taken down"
+  },
+  {
+   "url": "https://web.archive.org/web/20250612162958id_/https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/itec/docs/ATEC%2081%20COR_Effective%20FALL%202023.pdf",
+   "answers": [
+    "lists"
+   ],
+   "file": "gone_outline",
+   "original": "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/itec/docs/ATEC%2081%20COR_Effective%20FALL%202023.pdf",
+   "capture": "20250612162958",
+   "listed": [
+    "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/dat/docs/ATEC%2081%20COR_Effective%20FALL%202023.pdf"
+   ],
+   "college": "El Camino College",
+   "code": "ATEC 81",
+   "title": "Automotive Air Conditioning",
+   "named_by": [
+    "el_camino"
+   ],
+   "why": "the archive's copy of an outline the college has taken down"
+  },
+  {
+   "url": "https://web.archive.org/web/20250417191412id_/https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/bssc/docs/CDEV%20126_COR%20Fall%202018.pdf",
+   "answers": [
+    "lists"
+   ],
+   "file": "gone_outline",
+   "original": "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/bssc/docs/CDEV%20126_COR%20Fall%202018.pdf",
+   "capture": "20250417191412",
+   "listed": [],
+   "college": "El Camino College",
+   "code": "CDEV 126",
+   "title": "Child Dvlpmnt Practicum II",
+   "named_by": [
+    "el_camino"
+   ],
+   "why": "the archive's copy of an outline the college has taken down"
+  },
+  {
+   "url": "https://web.archive.org/web/20250613103705id_/https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/fine/docs/DANC%20120B_Spring%202019.pdf",
+   "answers": [
+    "lists"
+   ],
+   "file": "gone_outline",
+   "original": "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/fine/docs/DANC%20120B_Spring%202019.pdf",
+   "capture": "20250613103705",
+   "listed": [
+    "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/FINE/docs/DANC%20120B_Spring%202019.pdf"
+   ],
+   "college": "El Camino College",
+   "code": "DANC 120B",
+   "title": "Beginning Ballet B",
+   "named_by": [
+    "el_camino"
+   ],
+   "why": "the archive's copy of an outline the college has taken down"
+  },
+  {
+   "url": "https://web.archive.org/web/20250613102505id_/https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/fine/docs/DANC%20130A_Spring%202019.pdf",
+   "answers": [
+    "lists"
+   ],
+   "file": "gone_outline",
+   "original": "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/fine/docs/DANC%20130A_Spring%202019.pdf",
+   "capture": "20250613102505",
+   "listed": [
+    "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/FINE/docs/DANC%20130A_Spring%202019.pdf"
+   ],
+   "college": "El Camino College",
+   "code": "DANC 130A",
+   "title": "Beginning Contemporary Modern Dance A",
+   "named_by": [
+    "el_camino"
+   ],
+   "why": "the archive's copy of an outline the college has taken down"
+  },
+  {
+   "url": "https://web.archive.org/web/20250613050909id_/https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/fine/docs/DANC%20130B_Spring%202019.pdf",
+   "answers": [
+    "lists"
+   ],
+   "file": "gone_outline",
+   "original": "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/fine/docs/DANC%20130B_Spring%202019.pdf",
+   "capture": "20250613050909",
+   "listed": [
+    "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/FINE/docs/DANC%20130B_Spring%202019.pdf"
+   ],
+   "college": "El Camino College",
+   "code": "DANC 130B",
+   "title": "Beginning Contemporary Modern Dance B",
+   "named_by": [
+    "el_camino"
+   ],
+   "why": "the archive's copy of an outline the college has taken down"
+  },
+  {
+   "url": "https://web.archive.org/web/20250618183038id_/https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/fine/docs/DANC%20163_COR%20Fall%202019.pdf",
+   "answers": [
+    "lists"
+   ],
+   "file": "gone_outline",
+   "original": "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/fine/docs/DANC%20163_COR%20Fall%202019.pdf",
+   "capture": "20250618183038",
+   "listed": [
+    "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/ame/docs/DANC%20163_COR%20Fall%202019.pdf"
+   ],
+   "college": "El Camino College",
+   "code": "DANC 163",
+   "title": "Beginning Belly Dancing",
+   "named_by": [
+    "el_camino"
+   ],
+   "why": "the archive's copy of an outline the college has taken down"
+  },
+  {
+   "url": "https://web.archive.org/web/20250613110406id_/https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/fine/docs/DANC%20230A_COR%20Spring%202019.pdf",
+   "answers": [
+    "lists"
+   ],
+   "file": "gone_outline",
+   "original": "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/fine/docs/DANC%20230A_COR%20Spring%202019.pdf",
+   "capture": "20250613110406",
+   "listed": [
+    "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/FINE/docs/DANC%20230A_COR%20Spring%202019.pdf"
+   ],
+   "college": "El Camino College",
+   "code": "DANC 230A",
+   "title": "Intermediate Contemporary Modern Dance A",
+   "named_by": [
+    "el_camino"
+   ],
+   "why": "the archive's copy of an outline the college has taken down"
+  },
+  {
+   "url": "https://web.archive.org/web/20250618072927id_/https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/fine/docs/DANC%20230B%20COR_Spring%202020.pdf",
+   "answers": [
+    "lists"
+   ],
+   "file": "gone_outline",
+   "original": "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/fine/docs/DANC%20230B%20COR_Spring%202020.pdf",
+   "capture": "20250618072927",
+   "listed": [
+    "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/FINE/docs/DANC%20230B%20COR_Spring%202020.pdf"
+   ],
+   "college": "El Camino College",
+   "code": "DANC 230B",
+   "title": "Intermediate Contemporary Modern Dance B",
+   "named_by": [
+    "el_camino"
+   ],
+   "why": "the archive's copy of an outline the college has taken down"
+  },
+  {
+   "url": "https://web.archive.org/web/20250612173639id_/https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/itec/docs/ECHT%20130%20COR_Effective%20FALL%202024.pdf",
+   "answers": [
+    "lists"
+   ],
+   "file": "gone_outline",
+   "original": "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/itec/docs/ECHT%20130%20COR_Effective%20FALL%202024.pdf",
+   "capture": "20250612173639",
+   "listed": [
+    "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/dat/docs/ECHT%20130%20COR_Effective%20FALL%202024.pdf"
+   ],
+   "college": "El Camino College",
+   "code": "ECHT 130",
+   "title": "Digital Systems and Computer Logic I",
+   "named_by": [
+    "el_camino"
+   ],
+   "why": "the archive's copy of an outline the college has taken down"
+  },
+  {
+   "url": "https://web.archive.org/web/20250612172724id_/https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/itec/docs/ECHT%20140%20COR_Effective%20FALL%202024.pdf",
+   "answers": [
+    "lists"
+   ],
+   "file": "gone_outline",
+   "original": "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/itec/docs/ECHT%20140%20COR_Effective%20FALL%202024.pdf",
+   "capture": "20250612172724",
+   "listed": [
+    "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/dat/docs/ECHT%20140%20COR_Effective%20FALL%202024.pdf"
+   ],
+   "college": "El Camino College",
+   "code": "ECHT 140",
+   "title": "Introduction to Computer Hardware Systems I",
+   "named_by": [
+    "el_camino"
+   ],
+   "why": "the archive's copy of an outline the college has taken down"
+  },
+  {
+   "url": "https://web.archive.org/web/20250424200707id_/https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/bssc/docs/ECON%20100_COR%20Spring%202020.pdf",
+   "answers": [
+    "lists"
+   ],
+   "file": "gone_outline",
+   "original": "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/bssc/docs/ECON%20100_COR%20Spring%202020.pdf",
+   "capture": "20250424200707",
+   "listed": [],
+   "college": "El Camino College",
+   "code": "ECON 100",
+   "title": "Fundamentals of Economics",
+   "named_by": [
+    "el_camino"
+   ],
+   "why": "the archive's copy of an outline the college has taken down"
+  },
+  {
+   "url": "https://web.archive.org/web/20250417181413id_/https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/bssc/docs/ESTU%205_COR%20Fall%202020.pdf",
+   "answers": [
+    "lists"
+   ],
+   "file": "gone_outline",
+   "original": "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/bssc/docs/ESTU%205_COR%20Fall%202020.pdf",
+   "capture": "20250417181413",
+   "listed": [
+    "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/bssc/docs/ESTU%205_COR%20Spring%202021.pdf"
+   ],
+   "college": "El Camino College",
+   "code": "ESTU 5",
+   "title": "Chicano Culture",
+   "named_by": [
+    "el_camino"
+   ],
+   "why": "the archive's copy of an outline the college has taken down"
+  },
+  {
+   "url": "https://web.archive.org/web/20241003115552id_/https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/heal/docs/FAID%201_COR%20Fall%202019.pdf",
+   "answers": [
+    "lists"
+   ],
+   "file": "gone_outline",
+   "original": "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/heal/docs/FAID%201_COR%20Fall%202019.pdf",
+   "capture": "20241003115552",
+   "listed": [],
+   "college": "El Camino College",
+   "code": "FAID 1",
+   "title": "First Aid, Cardiopulmonary Resuscitation (CPR) and Basic Emergency Care",
+   "named_by": [
+    "el_camino"
+   ],
+   "why": "the archive's copy of an outline the college has taken down"
+  },
+  {
+   "url": "https://web.archive.org/web/20250612160321id_/https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/itec/docs/FASH%2010_COR%20Fall%202019.pdf",
+   "answers": [
+    "lists"
+   ],
+   "file": "gone_outline",
+   "original": "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/itec/docs/FASH%2010_COR%20Fall%202019.pdf",
+   "capture": "20250612160321",
+   "listed": [],
+   "college": "El Camino College",
+   "code": "FASH 10",
+   "title": "Clothing Construction I",
+   "named_by": [
+    "el_camino"
+   ],
+   "why": "the archive's copy of an outline the college has taken down"
+  },
+  {
+   "url": "https://web.archive.org/web/20250612161643id_/https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/itec/docs/FASH%2015_COR%20Fall%202018.pdf",
+   "answers": [
+    "lists"
+   ],
+   "file": "gone_outline",
+   "original": "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/itec/docs/FASH%2015_COR%20Fall%202018.pdf",
+   "capture": "20250612161643",
+   "listed": [],
+   "college": "El Camino College",
+   "code": "FASH 15",
+   "title": "Beginning Fashion Illustration",
+   "named_by": [
+    "el_camino"
+   ],
+   "why": "the archive's copy of an outline the college has taken down"
+  },
+  {
+   "url": "https://web.archive.org/web/20250612183100id_/https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/itec/docs/FASH%2048_COR%20Spring%202019.pdf",
+   "answers": [
+    "lists"
+   ],
+   "file": "gone_outline",
+   "original": "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/itec/docs/FASH%2048_COR%20Spring%202019.pdf",
+   "capture": "20250612183100",
+   "listed": [],
+   "college": "El Camino College",
+   "code": "FASH 48",
+   "title": "Fashion Styling",
+   "named_by": [
+    "el_camino"
+   ],
+   "why": "the archive's copy of an outline the college has taken down"
+  },
+  {
+   "url": "https://web.archive.org/web/20241104023058id_/https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/huma/docs/JOUR%209abcd%20COR_Effective%20FALL%202024.pdf",
+   "answers": [
+    "lists"
+   ],
+   "file": "gone_outline",
+   "original": "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/huma/docs/JOUR%209abcd%20COR_Effective%20FALL%202024.pdf",
+   "capture": "20241104023058",
+   "listed": [],
+   "college": "El Camino College",
+   "code": "JOUR 9ABCD",
+   "title": "Nonfiction Storytelling for Magazines and Digital Media",
+   "named_by": [
+    "el_camino"
+   ],
+   "why": "the archive's copy of an outline the college has taken down"
+  },
+  {
+   "url": "https://web.archive.org/web/20250613030340id_/https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/fine/docs/MUSI%20183_COR_FALL%202023.pdf",
+   "answers": [
+    "lists"
+   ],
+   "file": "gone_outline",
+   "original": "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/fine/docs/MUSI%20183_COR_FALL%202023.pdf",
+   "capture": "20250613030340",
+   "listed": [],
+   "college": "El Camino College",
+   "code": "MUSI 183",
+   "title": "Keyboarding for Commercial Music",
+   "named_by": [
+    "el_camino"
+   ],
+   "why": "the archive's copy of an outline the college has taken down"
+  },
+  {
+   "url": "https://web.archive.org/web/20250628133246id_/https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/fine/docs/MUSI%20284_COR%20Fall%202019.pdf",
+   "answers": [
+    "lists"
+   ],
+   "file": "gone_outline",
+   "original": "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/fine/docs/MUSI%20284_COR%20Fall%202019.pdf",
+   "capture": "20250628133246",
+   "listed": [
+    "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/FINE/docs/MUSI%20284_COR%20Fall%202019.pdf"
+   ],
+   "college": "El Camino College",
+   "code": "MUSI 284",
+   "title": "Commercial Music Business Studies",
+   "named_by": [
+    "el_camino"
+   ],
+   "why": "the archive's copy of an outline the college has taken down"
+  },
+  {
+   "url": "https://web.archive.org/web/20250613090439id_/https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/fine/docs/MUSI%20285_COR%20Fall%202019.pdf",
+   "answers": [
+    "lists"
+   ],
+   "file": "gone_outline",
+   "original": "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/fine/docs/MUSI%20285_COR%20Fall%202019.pdf",
+   "capture": "20250613090439",
+   "listed": [
+    "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/FINE/docs/MUSI%20285_COR%20Fall%202019.pdf"
+   ],
+   "college": "El Camino College",
+   "code": "MUSI 285",
+   "title": "Songwriting for Commercial Music",
+   "named_by": [
+    "el_camino"
+   ],
+   "why": "the archive's copy of an outline the college has taken down"
+  },
+  {
+   "url": "https://web.archive.org/web/20241104023625id_/https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/huma/docs/NESL%2007A.pdf",
+   "answers": [
+    "lists"
+   ],
+   "file": "gone_outline",
+   "original": "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/huma/docs/NESL%2007A.pdf",
+   "capture": "20241104023625",
+   "listed": [],
+   "college": "El Camino College",
+   "code": "NESL 07A",
+   "title": "ESL for Math I",
+   "named_by": [
+    "el_camino"
+   ],
+   "why": "the archive's copy of an outline the college has taken down"
+  },
+  {
+   "url": "https://web.archive.org/web/20241104012837id_/https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/huma/docs/NESL%2007B.pdf",
+   "answers": [
+    "lists"
+   ],
+   "file": "gone_outline",
+   "original": "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/huma/docs/NESL%2007B.pdf",
+   "capture": "20241104012837",
+   "listed": [],
+   "college": "El Camino College",
+   "code": "NESL 07B",
+   "title": "ESL for Math II",
+   "named_by": [
+    "el_camino"
+   ],
+   "why": "the archive's copy of an outline the college has taken down"
+  },
+  {
+   "url": "https://web.archive.org/web/20241104022711id_/https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/huma/docs/NESL%2007C.pdf",
+   "answers": [
+    "lists"
+   ],
+   "file": "gone_outline",
+   "original": "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/huma/docs/NESL%2007C.pdf",
+   "capture": "20241104022711",
+   "listed": [],
+   "college": "El Camino College",
+   "code": "NESL 07C",
+   "title": "ESL for Math III",
+   "named_by": [
+    "el_camino"
+   ],
+   "why": "the archive's copy of an outline the college has taken down"
+  },
+  {
+   "url": "https://web.archive.org/web/20241104003821id_/https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/huma/docs/NESL%2052A.pdf",
+   "answers": [
+    "lists"
+   ],
+   "file": "gone_outline",
+   "original": "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/huma/docs/NESL%2052A.pdf",
+   "capture": "20241104003821",
+   "listed": [],
+   "college": "El Camino College",
+   "code": "NESL 52A",
+   "title": "Introduction to Reading and Vocabulary Building",
+   "named_by": [
+    "el_camino"
+   ],
+   "why": "the archive's copy of an outline the college has taken down"
+  },
+  {
+   "url": "https://web.archive.org/web/20241108175516id_/https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/huma/docs/NESL%2052B.pdf",
+   "answers": [
+    "lists"
+   ],
+   "file": "gone_outline",
+   "original": "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/huma/docs/NESL%2052B.pdf",
+   "capture": "20241108175516",
+   "listed": [],
+   "college": "El Camino College",
+   "code": "NESL 52B",
+   "title": "Intermediate Reading and Vocabulary Building",
+   "named_by": [
+    "el_camino"
+   ],
+   "why": "the archive's copy of an outline the college has taken down"
+  },
+  {
+   "url": "https://web.archive.org/web/20241108185437id_/https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/huma/docs/NESL%2052C.pdf",
+   "answers": [
+    "lists"
+   ],
+   "file": "gone_outline",
+   "original": "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/huma/docs/NESL%2052C.pdf",
+   "capture": "20241108185437",
+   "listed": [],
+   "college": "El Camino College",
+   "code": "NESL 52C",
+   "title": "Advanced Reading",
+   "named_by": [
+    "el_camino"
+   ],
+   "why": "the archive's copy of an outline the college has taken down"
+  },
+  {
+   "url": "https://web.archive.org/web/20241104021550id_/https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/huma/docs/NESL%2008.pdf",
+   "answers": [
+    "lists"
+   ],
+   "file": "gone_outline",
+   "original": "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/huma/docs/NESL%2008.pdf",
+   "capture": "20241104021550",
+   "listed": [],
+   "college": "El Camino College",
+   "code": "NESL 8",
+   "title": "ESL for Medical Terminology",
+   "named_by": [
+    "el_camino"
+   ],
+   "why": "the archive's copy of an outline the college has taken down"
+  },
+  {
+   "url": "https://web.archive.org/web/20241108175127id_/https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/huma/docs/NESL%2009A.pdf",
+   "answers": [
+    "lists"
+   ],
+   "file": "gone_outline",
+   "original": "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/huma/docs/NESL%2009A.pdf",
+   "capture": "20241108175127",
+   "listed": [],
+   "college": "El Camino College",
+   "code": "NESL09A",
+   "title": "ESL for Anatomy and Physiology I",
+   "named_by": [
+    "el_camino"
+   ],
+   "why": "the archive's copy of an outline the college has taken down"
+  },
+  {
+   "url": "https://web.archive.org/web/20241108184739id_/https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/huma/docs/NESL%2009B.pdf",
+   "answers": [
+    "lists"
+   ],
+   "file": "gone_outline",
+   "original": "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/huma/docs/NESL%2009B.pdf",
+   "capture": "20241108184739",
+   "listed": [],
+   "college": "El Camino College",
+   "code": "NESL09B",
+   "title": "ESL for Anatomy and Physiology II",
+   "named_by": [
+    "el_camino"
+   ],
+   "why": "the archive's copy of an outline the college has taken down"
+  },
+  {
+   "url": "https://web.archive.org/web/20241104020447id_/https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/huma/docs/NESL%2010.pdf",
+   "answers": [
+    "lists"
+   ],
+   "file": "gone_outline",
+   "original": "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/huma/docs/NESL%2010.pdf",
+   "capture": "20241104020447",
+   "listed": [],
+   "college": "El Camino College",
+   "code": "NESL10",
+   "title": "ESL for Radiologic Technology",
+   "named_by": [
+    "el_camino"
+   ],
+   "why": "the archive's copy of an outline the college has taken down"
+  },
+  {
+   "url": "https://web.archive.org/web/20250526093657id_/https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/heal/docs/NURS%20232%20COR_Effective%20FALL%202023.pdf",
+   "answers": [
+    "lists"
+   ],
+   "file": "gone_outline",
+   "original": "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/heal/docs/NURS%20232%20COR_Effective%20FALL%202023.pdf",
+   "capture": "20250526093657",
+   "listed": [],
+   "college": "El Camino College",
+   "code": "NURS 232",
+   "title": "Obstetrical Patients and the Newborn",
+   "named_by": [
+    "el_camino"
+   ],
+   "why": "the archive's copy of an outline the college has taken down"
+  },
+  {
+   "url": "https://web.archive.org/web/20241007212955id_/https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/heal/docs/PE%20140abc.pdf",
+   "answers": [
+    "lists"
+   ],
+   "file": "gone_outline",
+   "original": "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/heal/docs/PE%20140abc.pdf",
+   "capture": "20241007212955",
+   "listed": [],
+   "college": "El Camino College",
+   "code": "PE 140ABC",
+   "title": "Intercollegiate Sand Volleyball Team",
+   "named_by": [
+    "el_camino"
+   ],
+   "why": "the archive's copy of an outline the college has taken down"
+  },
+  {
+   "url": "https://web.archive.org/web/20241007205812id_/https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/heal/docs/PE%2015abc.pdf",
+   "answers": [
+    "lists"
+   ],
+   "file": "gone_outline",
+   "original": "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/heal/docs/PE%2015abc.pdf",
+   "capture": "20241007205812",
+   "listed": [
+    "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/kaps/docs/PE%2015abc.pdf"
+   ],
+   "college": "El Camino College",
+   "code": "PE 15abc",
+   "title": "Men Intrcol Bsktball Team",
+   "named_by": [
+    "el_camino"
+   ],
+   "why": "the archive's copy of an outline the college has taken down"
+  },
+  {
+   "url": "https://web.archive.org/web/20250424201723id_/https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/bssc/docs/PHIL%20105H.pdf",
+   "answers": [
+    "lists"
+   ],
+   "file": "gone_outline",
+   "original": "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/bssc/docs/PHIL%20105H.pdf",
+   "capture": "20250424201723",
+   "listed": [],
+   "college": "El Camino College",
+   "code": "PHIL 105H",
+   "title": "Honors Critical Thinking and Writing",
+   "named_by": [
+    "el_camino"
+   ],
+   "why": "the archive's copy of an outline the college has taken down"
+  },
+  {
+   "url": "https://web.archive.org/web/20250525161358id_/https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/nsci/docs/PHYS%201A_COR%20Spring%202021.pdf",
+   "answers": [
+    "lists"
+   ],
+   "file": "gone_outline",
+   "original": "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/nsci/docs/PHYS%201A_COR%20Spring%202021.pdf",
+   "capture": "20250525161358",
+   "listed": [],
+   "college": "El Camino College",
+   "code": "PHYS 1A",
+   "title": "Mechanics of Solids",
+   "named_by": [
+    "el_camino"
+   ],
+   "why": "the archive's copy of an outline the college has taken down"
+  },
+  {
+   "url": "https://web.archive.org/web/20241007200109id_/https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/heal/docs/RC%20174_COR%20Spring%202020.pdf",
+   "answers": [
+    "lists"
+   ],
+   "file": "gone_outline",
+   "original": "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/heal/docs/RC%20174_COR%20Spring%202020.pdf",
+   "capture": "20241007200109",
+   "listed": [],
+   "college": "El Camino College",
+   "code": "RC 174",
+   "title": "Intro Resp Care Equip/Procdres",
+   "named_by": [
+    "el_camino"
+   ],
+   "why": "the archive's copy of an outline the college has taken down"
+  },
+  {
+   "url": "https://web.archive.org/web/20250209090508id_/https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/busi/docs/RE%2019%20COR_Effective%20FALL%202023.pdf",
+   "answers": [
+    "lists"
+   ],
+   "file": "gone_outline",
+   "original": "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/busi/docs/RE%2019%20COR_Effective%20FALL%202023.pdf",
+   "capture": "20250209090508",
+   "listed": [],
+   "college": "El Camino College",
+   "code": "RE 19",
+   "title": "Real Property Management",
+   "named_by": [
+    "el_camino"
+   ],
+   "why": "the archive's copy of an outline the college has taken down"
+  },
+  {
+   "url": "https://web.archive.org/web/20241003100936id_/https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/heal/docs/RECR%20207.pdf",
+   "answers": [
+    "lists"
+   ],
+   "file": "gone_outline",
+   "original": "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/heal/docs/RECR%20207.pdf",
+   "capture": "20241003100936",
+   "listed": [],
+   "college": "El Camino College",
+   "code": "RECR 207",
+   "title": "Introduction to Recreation",
+   "named_by": [
+    "el_camino"
+   ],
+   "why": "the archive's copy of an outline the college has taken down"
+  },
+  {
+   "url": "https://web.archive.org/web/20241007214310id_/https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/heal/docs/RECR%20217.pdf",
+   "answers": [
+    "lists"
+   ],
+   "file": "gone_outline",
+   "original": "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/heal/docs/RECR%20217.pdf",
+   "capture": "20241007214310",
+   "listed": [],
+   "college": "El Camino College",
+   "code": "RECR 217",
+   "title": "Recreational Leadership",
+   "named_by": [
+    "el_camino"
+   ],
+   "why": "the archive's copy of an outline the college has taken down"
+  },
+  {
+   "url": "https://web.archive.org/web/20241003120011id_/https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/heal/docs/RECR%20307.pdf",
+   "answers": [
+    "lists"
+   ],
+   "file": "gone_outline",
+   "original": "https://www.elcamino.edu/academic-senate/college-curriculum-committee/course-outlines-of-record/heal/docs/RECR%20307.pdf",
+   "capture": "20241003120011",
+   "listed": [],
+   "college": "El Camino College",
+   "code": "RECR 307",
+   "title": "Camp Counsling: Ldrshp/Prgrmng",
+   "named_by": [
+    "el_camino"
+   ],
+   "why": "the archive's copy of an outline the college has taken down"
+  },
+  {
+   "url": "https://web.archive.org/web/20221005230335id_/https://www.elcamino.edu/academics/slo/SLO_Statements_Alignment_Timelines/HIST_COURSE%20SLO%20STATEMENTS%20REPORT_.pdf",
+   "answers": [
+    "lists"
+   ],
+   "file": "gone_places",
+   "original": "https://www.elcamino.edu/academics/slo/SLO_Statements_Alignment_Timelines/HIST_COURSE%20SLO%20STATEMENTS%20REPORT_.pdf",
+   "capture": "20221005230335",
+   "listed": [],
+   "college": "El Camino College",
+   "why": "how a department's SLO statements are laid out"
+  },
+  {
+   "url": "https://web.archive.org/web/20221005230216id_/https://www.elcamino.edu/academics/slo/SLO_Statements_Alignment_Timelines/BUS%20MNGMT%20MKTG_COURSE%20SLO%20STATEMENTS%20REPORT_.pdf",
+   "answers": [
+    "lists"
+   ],
+   "file": "gone_places",
+   "original": "https://www.elcamino.edu/academics/slo/SLO_Statements_Alignment_Timelines/BUS%20MNGMT%20MKTG_COURSE%20SLO%20STATEMENTS%20REPORT_.pdf",
+   "capture": "20221005230216",
+   "listed": [],
+   "college": "El Camino College",
+   "why": "how a department's SLO statements are laid out"
+  }
+ ]
+}

@@ -1035,8 +1035,30 @@ def read_robots(reader, url: str, pattern: re.Pattern) -> dict:
 SHEET_HEAD_ROWS = 4
 
 
+def read_gone(reader, url: str, target: dict) -> dict:
+    """"file": "gone_outline" | "gone_statements" | "gone_places": a page the college has taken down, by the rules of
+    kb/_archived_outlines.py. The plan's "url" is the copy's address, so a refusal of either host ends the archive's turn."""
+    import _archived_outlines as A
+    import college_files as cf
+    kind = target["file"]
+    try:
+        if kind == "gone_outline":
+            got, row = A.read(reader, target)
+            lines = [json.dumps(row, ensure_ascii=False)] if row else []
+        else:
+            got = A.fetch(reader, target)
+            data = got.pop("data", None)
+            lines = [] if data is None else cf.report_places(data) if kind == "gone_places" else cf.statement_lines(data)
+    except Exception as exc:
+        return dict(url=url, kind=kind, access="unread", excerpts=[], text="", error="%s: %s" % (type(exc).__name__, str(exc).splitlines()[0][:200] if str(exc) else ""))
+    head = "the college's address: %s%s" % (target["original"], "" if got.get("gone_status") is None else " answers %s today" % got["gone_status"])
+    return dict(got, url=url, kind=kind, excerpts=[], text="", file_lines=[head] + lines, chars=sum(len(x) for x in lines))
+
+
 def read_file(reader, url: str, target: dict) -> dict:
     import college_files as cf
+    if target["file"].startswith("gone_"):
+        return read_gone(reader, url, target)
     kind, got = target["file"], cf.fetch(reader, url)
     data = got.pop("data")
     rec = dict(got, kind=kind, bytes=len(data or b""), excerpts=[], text="")
@@ -1061,9 +1083,6 @@ def read_file(reader, url: str, target: dict) -> dict:
             rx, every = re.compile(target.get("rows") or ".", re.I), data.decode("utf-8", "replace").split("\n")
             lines = [ln.strip()[:600] for ln in every if ln.strip() and rx.search(ln)]
             lines = ["%d lines, %d match" % (len([ln for ln in every if ln.strip()]), len(lines))] + lines
-        elif kind == "archived_outline":
-            import archived_outlines
-            lines = [archived_outlines.line(reader, target, data)]
         elif kind == "pdf_text":
             lines = ["(a line left out: it may name staff)" if CONTACT_LINE.search(ln) else ln for ln in cf.pdf_lines(data).split("\n") if ln.strip()]
         elif kind == "slo_report_places":
