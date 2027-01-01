@@ -1651,3 +1651,5 @@ The front page's code: `make`, `paintAsk`, `paintFigures`, `paintChecks`, `draw`
 - Line for compact 75 posted on #3358 (names #6194, #6192, #6196, #6193, Compton, Santa Monica's asking, stars).
 - 12:59 PM PT: #6193 merged. Rule 9's count is 10 human commits since docs/session_882_handoff.md: above 6 means run the checkpoint next (a light one: lanes my-college-action-page, map-custom-reports, cpl-pathways, library, subjects, harvest; rulings rows for My College, stars, the tour live, pointer, dark titles).
 - CHECKPOINT 18 BRIEFED: briefs/checkpoint18.md, worktree wt-adult, branch claude/checkpoint18-s881, PR text aen/pr_checkpoint18.md; a checkpoint-docs helper writes it, I open it.
+- 1:09 PM PT: #6192 merged 12:59; #6197's checks are done, it merges by itself. Live looks owed: #6192 (subject codes), #6193 (Butte's funding section), #6185 dark, #6191 a school's page.
+- 1:09 PM PT: #6197 merged (the corrected panel). Next small ones: post aen/ans6100.md on #6100; reopen Cañada's December 9 export request in kb/reference/rulings_waiting.json.
