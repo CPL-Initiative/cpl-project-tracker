@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "project": "program-requirements",
-  "written_at": "2027-01-01T11:28:22Z",
+  "written_at": "2027-01-01T13:54:52Z",
   "session": 881,
   "moniker": "Sky 881",
   "run": "a session",
@@ -9,7 +9,7 @@
   "handoff": "docs/session_882_handoff.md",
   "next_step": {
     "title": "Course objectives and learning outcomes, college by college",
-    "text": "As of 3:01 AM Pacific on January 1, 14,683 of the 88,650 courses on active programs have no learning outcomes on file and 22,630 have no objectives. Three rounds of rereads are finished. Next, the state's objectives leave the courses where the college prints its own. Then the courses that still have no learning outcomes are counted by cause, college by college."
+    "text": "As of 3:01 AM Pacific on January 1, 14,683 of the 88,650 courses on active programs had no learning outcomes on file and 22,630 had no objectives. Since then 207 of them at Cañada College gained learning outcomes, 132 at Grossmont College gained both, and the outlines Palomar College was missing are on file. Next come outlines found at Foothill, Laney and Santa Ana, then 118 more at eleven colleges. Courses whose college shows no outline in public wait on that college."
   },
   "round": {
     "_what": "The Programs job's current round of the rulings (commons_front.js programsRound): the Priority List takes the job off his list while every item has a job_ruling entry JOB:programs|<key>|<item> in kb/reference/rulings_waiting.json. Hand-kept; scripts/queue_status.py carries it over when it rewrites this file.",
@@ -348,6 +348,22 @@
     "addenda": "The eight addenda amending loaded colleges' catalogs were read on Oct 14 and filed on Oct 14 as read, each with the programs and courses it changes. The other 71 listed addenda wait for the reader to reach their colleges."
   },
   "changes": [
+    {
+      "at": "2027-01-01T13:52:00Z",
+      "text": "229 courses at Palomar College gained objectives, and 160 of them learning outcomes, from outlines on the college's own list that earlier reads had passed over (PR 6147)."
+    },
+    {
+      "at": "2027-01-01T13:38:00Z",
+      "text": "132 courses at Grossmont College gained learning outcomes and objectives, from outlines the college keeps as Word files (PR 6146)."
+    },
+    {
+      "at": "2027-01-01T13:15:00Z",
+      "text": "307 courses at Cañada College gained learning outcomes, from the college's own reports of December 2018. 207 of them are on active programs and had none (PR 6144)."
+    },
+    {
+      "at": "2027-01-01T12:21:00Z",
+      "text": "76 courses at five colleges show their college's own description, where the state's list leaves it blank (PR 6142)."
+    },
     {
       "at": "2027-01-01T10:46:00Z",
       "text": "432 courses at College of San Mateo, Sierra College, Butte, Napa Valley and College of the Sequoias gained 845 lists of learning outcomes or objectives, from course outlines no read had opened."
