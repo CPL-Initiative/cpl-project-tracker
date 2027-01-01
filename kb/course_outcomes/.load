@@ -1,4 +1,3 @@
-host=sac
+host=chaffey,chabot,hancockcollege,cuesta,craftonhills,shasta,riohondo,lbcc_public
 kind=missing
-slugs=santa_ana
-run=2027-01-01T07:15Z S881 Santa Ana College: the SLOs and the objectives of 5 courses that lack them, from read 53103570291
+run=2027-01-01T08:26Z S881 Chaffey College, Chabot College, Allan Hancock College, Cuesta College, Crafton Hills College, Shasta College, Rio Hondo College and Long Beach City College: the SLOs of 25 courses and the objectives of 23 that lack them, from the reads 53103954619, 53104418415, 53104856314, 53105274235, 53106627797, 53107013353, 53107830199, 53108183710
