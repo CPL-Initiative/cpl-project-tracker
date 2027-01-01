@@ -2006,7 +2006,28 @@ LEAD_INS = [
     ("Part 2: Course Student Learning Outcomes: " + AT_THE_END + ":", AT_THE_END + ":"),
     ("Course objectives:\xa0 " + AT_THE_END + ":", AT_THE_END + ":"),
     ("I Upon satisfactory completion of the course, students will be able to:",
-     "Upon satisfactory completion of the course, students will be able to:")]
+     "Upon satisfactory completion of the course, students will be able to:"),
+    # As typed in the Los Angeles district's library (the read of November 29, 2026): FRENCH 001 and FRENCH 002 at Southwest, POL SCI
+    # 007 at West, CH DEV 022 at Harbor, VOC ED 152CE at Valley, JOURNAL 248 at Pierce, and West's ADM JUS 014, whose one SLO is this.
+    ("1. Upon successful completion of the course, the student will be able:",
+     "Upon successful completion of the course, the student will be able:"),
+    ("Upon successful completion of the course, the student wil be able:", None),
+    ("Upon successful completion of this course, the student will be able to\u2026 . (Use action verbs \u2013 see Bloom\u2019s Taxonomy below "
+     "for \u201caction verbs requiring cognitive outcomes.\u201d)", "Upon successful completion of this course, the student will be able to"),
+    ("Upon successful completion of this course, the student will be able to (use action verbs from Bloom's Taxonomy for cognitive "
+     "outcomes).", "Upon successful completion of this course, the student will be able to"),
+    ("7. Upon successful completion of this course, the student will be able to\u2026 (Use action verbs \u2013 see Bloom\u2019s Taxonomy below "
+     "for \u201caction verbs requiring cognitive outcomes.\u201d)", "Upon successful completion of this course, the student will be able to"),
+    ("Upon successful completion of this advanced course, the student will have had 'hands-on' experience in the following:", None),
+    ("At the end of the course, a successful student will be able to students will be able to",
+     "At the end of the course, a successful student will be able to")]
+# A lead-in the page broke over two lines, as Southwest's MATH 235 (twice), MATH 236 and ENGLISH 234 hold it, and the lead it makes.
+BROKEN_LEAD_INS = [
+    ("Upon completion of this course, the", "student will be able to:", "Upon completion of this course, the student will be able to:"),
+    ("As a result of this learning experience", "students can:", "As a result of this learning experience students can:"),
+    ("Upon successful completion of this", "course, the student will be able to :",
+     "Upon successful completion of this course, the student will be able to :"),
+    ("As a result of this learning experience, the", "student can:", "As a result of this learning experience, the student can:")]
 FORM_WORDS = [(HELP_LINE, "help"), ("Effective Fall 2018", "term"), ("Base Course: Course Objectives", "base_course"),
               ("Base Course: Course Student Learning Outcomes", "base_course")] + [
     (x, "part") for x in ("PART 2:", "Part 1:", "Part 2", "Part 1.", "Part I:", "Part II", "Part Two:", "Part # 1:", "I Part 1:",
@@ -2014,6 +2035,15 @@ FORM_WORDS = [(HELP_LINE, "help"), ("Effective Fall 2018", "term"), ("Base Cours
 RUBRIC = ["Rubric", "Student Action:\xa0 Identifies relevant information and principles to apply",
           "0 points - Does not meet. Answer is neither correct nor reasonable.", "1 point - Partially meets.\xa0 Partially correct "
           "and complete method used.", "Scoring 4 points of the possible 6 points meets expectations."]
+# The lists of the Los Angeles district's read that hold one, and the lines that leave, counted from 1.
+LA_TYPED = {
+    ("Harbor College", "CH DEV 022", "objective"): [1], ("Harbor College", "JOURNAL 258", "objective"): [1],
+    ("Pierce College", "JOURNAL 238", "objective"): [1, 5], ("Pierce College", "JOURNAL 248", "objective"): [1],
+    ("Pierce College", "JOURNAL 258", "objective"): [1], ("Pierce College", "JOURNAL 268", "objective"): [1],
+    ("Southwest College", "ENGLISH 234", "objective"): [39, 40], ("Southwest College", "FRENCH 001", "objective"): [1],
+    ("Southwest College", "FRENCH 002", "objective"): [1], ("Southwest College", "MATH 235", "objective"): [1, 2, 35, 36],
+    ("Southwest College", "MATH 236", "objective"): [1, 2], ("Valley College", "VOC ED 152CE", "objective"): [7],
+    ("West College", "ADM JUS 014", "slo"): [1], ("West College", "POL SCI 007", "objective"): [2]}
 # Lines of the same reads that look like them and say something: outcomes that open with a lead-in, a part or a lab; the
 # parts that have a name; the lead-ins that say which lines follow; the end of a line its page broke. The last four are
 # made up.
@@ -2038,6 +2068,12 @@ SAYS_MORE = [
     "Upon successful completion of the first semester of this course, the student should be able to:",
     "Working with material appropriate to this level, students will be able to:", "II BEHAVIORAL OBJECTIVES: The student will be able to:",
     "At the advanced beginner level, the student will:", "student will be able to:", "course, the student will be able to :",
+    # The Los Angeles district: CHEM 051, CIS 219, POL SCI 007, CAOT 064, ECONMT 183, AUTOCOR 122, LAW 010.
+    "Upon successful completion of this laboratory, the student will be able to", "COURSE OBJECTIVES \u2013 Lab",
+    "COURSE OBJECTIVES \u2013 Lecture: If applicable,", "Course objectives will vary depending on the course that the student is working on. "
+    "Some overall objectives follow:", "Students will define, describe, compare and contrast the various wiring methods permitted and "
+    "required by the NEC for:", "*Upon successful completion of this course, the student will be able to explain shop safety procedures. They will",
+    "At the end of the course, a successful student will be able to identify and use legal terminology.",
     "Lab: Perform lifeguarding skills", "Lecture 1: Explain pump theory.", "Specification in welding", "Specification sheets",
     "2 points - Meets.\xa0 Complete and correct method used.", "Effective listening and principles of constructive feedback.",
     "Rubric", "Rubrics for a weld test", "Effective Fall 2018 menus and their costs", "Base Course: Course Objectives and the honors project"]
@@ -2184,6 +2220,37 @@ def _():
     assert {r["kind"] for r in rec["inserted"]} == {"slo", "objective"}
 
 
+@check("a lead-in the page broke over two lines leaves whole and becomes the lead, and each half by itself stays")
+def _():
+    weld, cut = "Weld a joint.", "Cut a plate."
+    for start, end, lead in BROKEN_LEAD_INS:
+        row = {"outcomes": [], "shape": "none", "maps_to": None, "objectives": [start, end, weld, cut], "objectives_lead": None, "report": OTHER_URL}
+        got = reader.settle_lists(row)
+        assert (got["objectives"], got["objectives_lead"]) == ([weld, cut], lead), (start, got)
+        assert got["page_words"] == {"objective": {"lead_in": [start, end]}}, got["page_words"]
+        assert reader.settle_lists({**row, "objectives": [weld, start, end, cut], "objectives_lead": "You will:"})["objectives_lead"] == "You will:"
+        for lines in ([start, weld], [weld, end], [start, weld, end], [start, end.capitalize(), weld]):
+            assert reader.settle_lists({**row, "objectives": lines})["objectives"] == [
+                x for x in lines if x != end.capitalize() or not reader._headings.lead_in(x)], (start, lines)
+    # An outcome that opens like the first half and runs on over the line stays, both halves.
+    for lines in (["Upon completion of this course, the", "student will be able to weld a joint."], [weld, "student will be able to:"]):
+        row = {"outcomes": lines, "shape": "list", "maps_to": None, "objectives": lines, "report": OTHER_URL}
+        assert reader.settle_lists(row)["objectives"] == lines, lines
+
+
+@check("of the Los Angeles district's lists on file, 14 hold a lead-in typed another way, and the rule finds no other")
+def _():
+    headings, of = reader._headings, {}
+    for r in filed_rows("laccd", "46277024152"):
+        for kind, items in (("slo", "outcomes"), ("objective", "objectives")):
+            said = headings._said(r.get(items) or [])
+            typed = [i for i, why in headings.form_lines(said, r["report"], kind).items()
+                     if why == "lead_in" and not (said[i][:1].isupper() and headings.LEAD_IN.fullmatch(said[i]))]
+            if typed:
+                of[(r["college"].replace("Los Angeles ", ""), r["code"], kind)] = [i + 1 for i in typed]
+    assert of == LA_TYPED, of
+
+
 @check("GUARD: an outcome that opens like a lead-in stays as printed, and so do a part with a name and a lead-in that says which lines follow")
 def _():
     for url in (ELUMEN_URL, OTHER_URL, MADERA_URL, None):
@@ -2199,8 +2266,8 @@ def _():
 def _():
     headings, never = reader._headings, re.compile(r"(?!)")
     wide = lambda p: re.compile(p.pattern + ".*", p.flags)
-    bent = [(name, never) for name in ("LEAD_IN", "PART_NUMBER", "BASE_COURSE", "TERM_OF_EFFECT", "LECTURE_LAB")] + [
-        (name, wide(getattr(headings, name))) for name in ("LEAD_IN", "PART_NUMBER", "BASE_COURSE", "TERM_OF_EFFECT", "LECTURE_LAB")] + [
+    rules = ("LEAD_IN", "LEAD_IN_AS_TYPED", "PART_NUMBER", "BASE_COURSE", "TERM_OF_EFFECT", "LECTURE_LAB")
+    bent = [(name, never) for name in rules] + [(name, wide(getattr(headings, name))) for name in rules] + [
         ("HELP_TEXT", None), ("RUBRIC_NAME", None)]
     for name, other in bent:
         own = getattr(headings, name)
