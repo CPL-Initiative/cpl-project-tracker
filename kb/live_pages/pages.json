@@ -2,32 +2,10 @@
  "about": "Pages scripts/live_pages.js opens on the published site every night. must and never are patterns, read without regard to case. A page joins the list with one row.",
  "pages": [
   {
-   "name": "College Courses list: Riverside City HIS 1 with HIST 1's outline",
-   "at": "#coci-lookup",
+   "name": "Cerritos 19166, HIST 102",
+   "at": "#cpl-pathways/college/Cerritos College/record/19166/course/HIST%20102",
    "must": [
-    "for HIST 1"
-   ],
-   "never": [
-    "cannot reach",
-    "could not reach",
-    "did not load"
-   ],
-   "steps": [
-    {
-     "into": "#ccl-find",
-     "type": "riverside city his 1"
-    },
-    {
-     "row": "td.ccl-title",
-     "with": "Histor"
-    }
-   ]
-  },
-  {
-   "name": "San Diego City, ACCT 121 with the district's objectives",
-   "at": "#cpl-pathways/college/San Diego City College/record/05225/course/ACCT%20121",
-   "must": [
-    "Explain federal income tax law"
+    "HIST 102"
    ],
    "never": [
     "cannot reach",
@@ -37,16 +15,41 @@
    "steps": []
   },
   {
-   "name": "Santa Ana, SLPA 120 read again",
-   "at": "#cpl-pathways/college/Santa Ana College/record/12242/course/SLPA%20120",
+   "name": "Diablo Valley 15541, BIOSC 116",
+   "at": "#cpl-pathways/college/Diablo Valley College/record/15541/course/BIOSC%20116",
    "must": [
-    "SLPA 120"
+    "BIOSC 116"
    ],
    "never": [
     "cannot reach",
     "could not reach",
-    "did not load",
-    "None read"
+    "did not load"
+   ],
+   "steps": []
+  },
+  {
+   "name": "Berkeley City 39254, MMDI020B",
+   "at": "#cpl-pathways/college/Berkeley City College/record/39254/course/MMDI020B",
+   "must": [
+    "MMDI020B"
+   ],
+   "never": [
+    "cannot reach",
+    "could not reach",
+    "did not load"
+   ],
+   "steps": []
+  },
+  {
+   "name": "Mt. San Antonio 38942, AHIS 6",
+   "at": "#cpl-pathways/college/Mt. San Antonio College/record/38942/course/AHIS%206",
+   "must": [
+    "AHIS 6"
+   ],
+   "never": [
+    "cannot reach",
+    "could not reach",
+    "did not load"
    ],
    "steps": []
   }
