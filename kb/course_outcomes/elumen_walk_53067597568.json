@@ -1,0 +1,16 @@
+{
+ "run": "53067597568",
+ "at": "2027-01-01T01:34:23Z",
+ "tenants": [
+  {
+   "tenant": "redwoods",
+   "signed_in": true,
+   "departments": 83,
+   "listed": 685,
+   "deactivated": 0,
+   "read": 685,
+   "unread": 0,
+   "stopped": null
+  }
+ ]
+}
