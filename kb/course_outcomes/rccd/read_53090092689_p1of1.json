@@ -1,0 +1,1751 @@
+{
+ "run": "53090092689",
+ "index": "kb/course_outline_index/index_riverside_city_slos_s881.json",
+ "host": "https://rccd.curriqunet.com/",
+ "system": "curriqunet",
+ "source_kind": "course_outline",
+ "slugs": "riverside_city",
+ "part": 1,
+ "of": 1,
+ "wanted": 42,
+ "slice": 42,
+ "collects": [
+  "slo",
+  "objective"
+ ],
+ "objectives_printed": true,
+ "parser_fingerprint": "2629a09aeac9be1183829d0cea92009f",
+ "not_read": [],
+ "at": "2027-01-01T04:50:31Z",
+ "complete": true,
+ "summary": {
+  "read": 42,
+  "shapes": {
+   "paragraph": 24,
+   "list": 18
+  },
+  "status_not_200": 0,
+  "outcomes": 77
+ },
+ "rows": [
+  {
+   "code": "BAK 65",
+   "title": "Introduction to Breads, Rolls and Pastry Basics",
+   "course_id": 15663,
+   "report": "https://rccd.curriqunet.com/Report/Course/GetReport/15663?reportId=97",
+   "named_by": [
+    "riverside_city"
+   ],
+   "status": 200,
+   "final_url": "https://rccd.curriqunet.com/Report/Course/GetReport/15663?reportId=97",
+   "access": "public",
+   "title_printed": "Course Outline: Riverside Community College District",
+   "chars": 6614,
+   "text_cut": false,
+   "html_chars": 22159,
+   "html_cut": false,
+   "offered_at": [
+    "RIV"
+   ],
+   "shape": "paragraph",
+   "heading": "Student Learning Outcomes",
+   "lead": "Upon successful completion of the course, students should be able to demonstrate the following skills:",
+   "outcomes": [
+    "Understand the development of gluten, while utilizing the necessary skills and knowledge in the development of yeasted doughs."
+   ],
+   "maps_to": null,
+   "parsed_from": "html",
+   "fingerprint": "638fe6bf384d33da3d408e60fd3b6dd8",
+   "objectives": [
+    "Employ safe food handling practices, and maintain a safe and sanitary work environment.",
+    "Recognize a variety of professional bakeshop tools, major equipment and organization of a professional kitchen.",
+    "Understand measuring systems, and how to measure ingredients.",
+    "Explain the importance of weighing ingredients.",
+    "Understand leavening agents (biological, mechanical, and chemical)."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "Upon successful completion of the course, students should be able to demonstrate the following activities:",
+   "objectives_fingerprint": "85eb82ba7d36c3d1c6462980d70387dd"
+  },
+  {
+   "code": "BAK 66",
+   "title": "Artisanal and Specialty Breads",
+   "course_id": 15743,
+   "report": "https://rccd.curriqunet.com/Report/Course/GetReport/15743?reportId=97",
+   "named_by": [
+    "riverside_city"
+   ],
+   "status": 200,
+   "final_url": "https://rccd.curriqunet.com/Report/Course/GetReport/15743?reportId=97",
+   "access": "public",
+   "title_printed": "Course Outline: Riverside Community College District",
+   "chars": 6034,
+   "text_cut": false,
+   "html_chars": 21316,
+   "html_cut": false,
+   "offered_at": [
+    "RIV"
+   ],
+   "shape": "paragraph",
+   "heading": "Student Learning Outcomes",
+   "lead": "Upon successful completion of the course, students should be able to demonstrate the following skills:",
+   "outcomes": [
+    "Understand how Baker’s Percentages allow the baker to manipulate a dough and understand dough characteristics."
+   ],
+   "maps_to": null,
+   "parsed_from": "html",
+   "fingerprint": "8b11f4e03a55ac5292b2b0c24cf5bbcf",
+   "objectives": [
+    "Understanding artisan bread making techniques. Mix yeast doughs using a straight dough method, and sponge method.",
+    "Mix yeast doughs using pre-fermentation and sourdough techniques, including shaping breads and rolls.",
+    "Produce different types of rolls and breads made from lean, rich and specialty doughs."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "Upon successful completion of the course, students should be able to demonstrate the following activities:",
+   "objectives_fingerprint": "86464a39509c0e6a73a5c6a1bea9dcb6"
+  },
+  {
+   "code": "BAK 67",
+   "title": "Viennoiserie & Breakfast Pastries",
+   "course_id": 15745,
+   "report": "https://rccd.curriqunet.com/Report/Course/GetReport/15745?reportId=97",
+   "named_by": [
+    "riverside_city"
+   ],
+   "status": 200,
+   "final_url": "https://rccd.curriqunet.com/Report/Course/GetReport/15745?reportId=97",
+   "access": "public",
+   "title_printed": "Course Outline: Riverside Community College District",
+   "chars": 6399,
+   "text_cut": false,
+   "html_chars": 21812,
+   "html_cut": false,
+   "offered_at": [
+    "RIV"
+   ],
+   "shape": "paragraph",
+   "heading": "Student Learning Outcomes",
+   "lead": "Upon successful completion of the course, students should be able to demonstrate the following skills:",
+   "outcomes": [
+    "Understand the importance of laminating doughs, and how the final product is determined based on the initial forming of the dough."
+   ],
+   "maps_to": null,
+   "parsed_from": "html",
+   "fingerprint": "a49156c7cb5ce1cd133633c3ae32b838",
+   "objectives": [
+    "Understanding mixing and handling requirements for making enriched yeast breads including brioche and doughnuts.",
+    "Prepare a variety of breakfast pastries made from sweet dough",
+    "Understand the steps and techniques used in making laminated dough, including Danish, Croissants, and Puff Pastry items."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "Upon successful completion of the course, students should be able to demonstrate the following activities:",
+   "objectives_fingerprint": "87a3bb5b4902be5bb007c29805a88a12"
+  },
+  {
+   "code": "BAK 68",
+   "title": "Cookies and Brownies",
+   "course_id": 15747,
+   "report": "https://rccd.curriqunet.com/Report/Course/GetReport/15747?reportId=97",
+   "named_by": [
+    "riverside_city"
+   ],
+   "status": 200,
+   "final_url": "https://rccd.curriqunet.com/Report/Course/GetReport/15747?reportId=97",
+   "access": "public",
+   "title_printed": "Course Outline: Riverside Community College District",
+   "chars": 5891,
+   "text_cut": false,
+   "html_chars": 21190,
+   "html_cut": false,
+   "offered_at": [
+    "RIV"
+   ],
+   "shape": "paragraph",
+   "heading": "Student Learning Outcomes",
+   "lead": "Upon successful completion of the course, students should be able to demonstrate the following skills:",
+   "outcomes": [
+    "Understand the varieties of cookies and brownies, and how their mixing methods, amongst other things, can affect the final structure and textures."
+   ],
+   "maps_to": null,
+   "parsed_from": "html",
+   "fingerprint": "19aa86080f754fd8b8fcd2c07a799e2d",
+   "objectives": [
+    "Prepare a variety of cookie doughs and batters.",
+    "Understand the various mixing methods used for cookies.",
+    "Understand the various make-up methods for cookies, biscotti, and brownies.",
+    "Understand the differences in quality based on the types of ingredients used, and how they can have a major impact on the final products."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "Upon successful completion of the course, students should be able to demonstrate the following activities:",
+   "objectives_fingerprint": "bc7a021312f087ea7fc5d38c2cb58839"
+  },
+  {
+   "code": "BAK 69",
+   "title": "Custards and Creams",
+   "course_id": 15749,
+   "report": "https://rccd.curriqunet.com/Report/Course/GetReport/15749?reportId=97",
+   "named_by": [
+    "riverside_city"
+   ],
+   "status": 200,
+   "final_url": "https://rccd.curriqunet.com/Report/Course/GetReport/15749?reportId=97",
+   "access": "public",
+   "title_printed": "Course Outline: Riverside Community College District",
+   "chars": 6235,
+   "text_cut": false,
+   "html_chars": 21649,
+   "html_cut": false,
+   "offered_at": [
+    "RIV"
+   ],
+   "shape": "paragraph",
+   "heading": "Student Learning Outcomes",
+   "lead": "Upon successful completion of the course, students should be able to demonstrate the following skills:",
+   "outcomes": [
+    "Understand the importance of textures on the various cream components, and how they can impact the final structure and texture."
+   ],
+   "maps_to": null,
+   "parsed_from": "html",
+   "fingerprint": "1398ba251345d584831350378c00e836",
+   "objectives": [
+    "Prepare a variety of baked custards.",
+    "Prepare a variety of stovetop custards.",
+    "Prepare a variety of creams and cream products.",
+    "Understand the differences in custards and how they can be used further in the bakeshop.",
+    "Prepare ice cream.",
+    "Understand the mechanisms of the batch freezer, and how they are used to prepare frozen treats.",
+    "Employ safe food handling practices, and maintain a safe and sanitary work environment."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "Upon successful completion of the course, students should be able to demonstrate the following activities:",
+   "objectives_fingerprint": "6b9dd2cdffc9d018fb819813e72b797f"
+  },
+  {
+   "code": "BAK 70",
+   "title": "Cake Mixing Techniques",
+   "course_id": 15751,
+   "report": "https://rccd.curriqunet.com/Report/Course/GetReport/15751?reportId=97",
+   "named_by": [
+    "riverside_city"
+   ],
+   "status": 200,
+   "final_url": "https://rccd.curriqunet.com/Report/Course/GetReport/15751?reportId=97",
+   "access": "public",
+   "title_printed": "Course Outline: Riverside Community College District",
+   "chars": 5683,
+   "text_cut": false,
+   "html_chars": 20878,
+   "html_cut": false,
+   "offered_at": [
+    "RIV"
+   ],
+   "shape": "paragraph",
+   "heading": "Student Learning Outcomes",
+   "lead": "Upon successful completion of the course, students should be able to demonstrate the following skills:",
+   "outcomes": [
+    "Understand the various techniques for making cake batters, and the importance of the techniques used throughout the entire process."
+   ],
+   "maps_to": null,
+   "parsed_from": "html",
+   "fingerprint": "b96444af914ebe0032cc8ce1dab092e7",
+   "objectives": [
+    "Understand the various mixing methods used in the bakeshop, how heat affects the batters, and the science of taste and basic flavor principles.",
+    "Prepare a variety of cake mixing techniques.",
+    "Understand how the various cake mixing techniques have an effect on the final product.",
+    "Understand the ingredient functionality of cake batters."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "Upon successful completion of the course, students should be able to demonstrate the following activities:",
+   "objectives_fingerprint": "534ac84620dec3e4af9cc28ce9cecc8d"
+  },
+  {
+   "code": "BAK 71",
+   "title": "Pies, Tarts, and Fillings",
+   "course_id": 15753,
+   "report": "https://rccd.curriqunet.com/Report/Course/GetReport/15753?reportId=97",
+   "named_by": [
+    "riverside_city"
+   ],
+   "status": 200,
+   "final_url": "https://rccd.curriqunet.com/Report/Course/GetReport/15753?reportId=97",
+   "access": "public",
+   "title_printed": "Course Outline: Riverside Community College District",
+   "chars": 5995,
+   "text_cut": false,
+   "html_chars": 21626,
+   "html_cut": false,
+   "offered_at": [
+    "RIV"
+   ],
+   "shape": "paragraph",
+   "heading": "Student Learning Outcomes",
+   "lead": "Upon successful completion of the course, students should be able to demonstrate the following skills:",
+   "outcomes": [
+    "Recognize the various types of fillings for pies and tarts, and how to determine which type of filling should be used when necessary."
+   ],
+   "maps_to": null,
+   "parsed_from": "html",
+   "fingerprint": "85a561a45fee4d66236c7d98a2ba1929",
+   "objectives": [
+    "Produce a variety of doughs used in the assembly of pies and tarts.",
+    "Produce a variety of pies and pie fillings.",
+    "Produce a variety of tarts and tart assembly techniques.",
+    "Understand the differences in pie fillings."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "Upon successful completion of the course, students should be able to demonstrate the following activities:",
+   "objectives_fingerprint": "74fcc308d85b048dcda99c9b37737afe"
+  },
+  {
+   "code": "BAK 72",
+   "title": "Quickbreads, Muffins and Pastries",
+   "course_id": 15755,
+   "report": "https://rccd.curriqunet.com/Report/Course/GetReport/15755?reportId=97",
+   "named_by": [
+    "riverside_city"
+   ],
+   "status": 200,
+   "final_url": "https://rccd.curriqunet.com/Report/Course/GetReport/15755?reportId=97",
+   "access": "public",
+   "title_printed": "Course Outline: Riverside Community College District",
+   "chars": 5630,
+   "text_cut": false,
+   "html_chars": 20861,
+   "html_cut": false,
+   "offered_at": [
+    "RIV"
+   ],
+   "shape": "paragraph",
+   "heading": "Student Learning Outcomes",
+   "lead": "Upon successful completion of the course, students should be able to demonstrate the following skills:",
+   "outcomes": [
+    "Understand the differences in chemical leaveners, and their importance on texture and structure of baked goods."
+   ],
+   "maps_to": null,
+   "parsed_from": "html",
+   "fingerprint": "84d6b40a02ec395fc53fca60a3a75bf6",
+   "objectives": [
+    "Produce a variety of muffin batters.",
+    "Produce a variety of muffins and quickbreads.",
+    "Produce a variety of pâte à choux items.",
+    "Prepare a mini pastry display.",
+    "Understand the importance of chemical leaveners."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "Upon successful completion of the course, students should be able to demonstrate the following activities:",
+   "objectives_fingerprint": "f91e33f0a3e2728819cc0a0c89ea102d"
+  },
+  {
+   "code": "BAK 73",
+   "title": "Buttercreams and Cake Assembly Techniques",
+   "course_id": 15757,
+   "report": "https://rccd.curriqunet.com/Report/Course/GetReport/15757?reportId=97",
+   "named_by": [
+    "riverside_city"
+   ],
+   "status": 200,
+   "final_url": "https://rccd.curriqunet.com/Report/Course/GetReport/15757?reportId=97",
+   "access": "public",
+   "title_printed": "Course Outline: Riverside Community College District",
+   "chars": 5838,
+   "text_cut": false,
+   "html_chars": 21059,
+   "html_cut": false,
+   "offered_at": [
+    "RIV"
+   ],
+   "shape": "paragraph",
+   "heading": "Student Learning Outcomes",
+   "lead": "Upon successful completion of the course, students should be able to demonstrate the following skills:",
+   "outcomes": [
+    "Recognize the assembly methods necessary for cakes and pastries, including the fillings to produce a sellable product."
+   ],
+   "maps_to": null,
+   "parsed_from": "html",
+   "fingerprint": "aab59e84c862b69f0a6408c63f775dd3",
+   "objectives": [
+    "Produce a variety of buttercreams.",
+    "Basic understanding of cake assembly techniques.",
+    "Assemble a cake using an assortment of mediums.",
+    "Understand the importance of skills necessary for cake assembly."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "Upon successful completion of the course, students should be able to demonstrate the following activities:",
+   "objectives_fingerprint": "7f78458adbc0978bb5efe8d7aab4d232"
+  },
+  {
+   "code": "BAK 74",
+   "title": "Cost Control for Professional Skills in Baking",
+   "course_id": 16308,
+   "report": "https://rccd.curriqunet.com/Report/Course/GetReport/16308?reportId=97",
+   "named_by": [
+    "riverside_city"
+   ],
+   "status": 200,
+   "final_url": "https://rccd.curriqunet.com/Report/Course/GetReport/16308?reportId=97",
+   "access": "public",
+   "title_printed": "Course Outline: Riverside Community College District",
+   "chars": 6190,
+   "text_cut": false,
+   "html_chars": 21163,
+   "html_cut": false,
+   "offered_at": [
+    "RIV"
+   ],
+   "shape": "paragraph",
+   "heading": "Student Learning Outcomes",
+   "lead": "Upon successful completion of the course, students should be able to demonstrate the following skills:",
+   "outcomes": [
+    "Understand how to cost out formulas, to make sure the baker is able to make a profit from the products they are going to sell."
+   ],
+   "maps_to": null,
+   "parsed_from": "html",
+   "fingerprint": "2dc47c8dcace68363dc685b0d197e32d",
+   "objectives": [
+    "Perform basic math skills, including addition, subtraction, multiplication, and division.",
+    "Understand how to read fractions, and convert to decimals.",
+    "Understand how to read a decimal, and convert to a percentage.",
+    "Understand the cost of ingredients as purchased.",
+    "Understand the edible portion cost of ingredients.",
+    "Calculate the selling price of recipes/formulas.",
+    "Understand how to convert a recipe/formula from one yield to another.",
+    "Read and understand SPECS sheets.",
+    "Calculate the cost to produce a given recipe and the cost per portion."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "Upon successful completion of the course, students should be able to demonstrate the following activities:",
+   "objectives_fingerprint": "d06556a0370f421d7e9944aa271588bd"
+  },
+  {
+   "code": "BAK 80",
+   "title": "Plated Desserts and Sauces",
+   "course_id": 16310,
+   "report": "https://rccd.curriqunet.com/Report/Course/GetReport/16310?reportId=97",
+   "named_by": [
+    "riverside_city"
+   ],
+   "status": 200,
+   "final_url": "https://rccd.curriqunet.com/Report/Course/GetReport/16310?reportId=97",
+   "access": "public",
+   "title_printed": "Course Outline: Riverside Community College District",
+   "chars": 9993,
+   "text_cut": false,
+   "html_chars": 29076,
+   "html_cut": false,
+   "offered_at": [
+    "RIV"
+   ],
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "Upon successful completion of the course, students should be able to demonstrate the following skills:",
+   "outcomes": [
+    "Recognize the various components of a plated dessert.",
+    "Understand how to compile a fine dining plated dessert."
+   ],
+   "maps_to": null,
+   "parsed_from": "html",
+   "fingerprint": "79d1067cd474a43edb3aa94413945e5c",
+   "objectives": [
+    "Apply previously learned techniques as fine dining desserts.",
+    "Demonstrate proper techniques and applications for plated desserts.",
+    "Demonstrate the preparation of various sauces."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "Upon successful completion of the course, students should be able to demonstrate the following activities:",
+   "objectives_fingerprint": "2c6f258303b0e659872ccde4b4ac473f"
+  },
+  {
+   "code": "BAK 81",
+   "title": "Candies, Confections, and Treats",
+   "course_id": 16312,
+   "report": "https://rccd.curriqunet.com/Report/Course/GetReport/16312?reportId=97",
+   "named_by": [
+    "riverside_city"
+   ],
+   "status": 200,
+   "final_url": "https://rccd.curriqunet.com/Report/Course/GetReport/16312?reportId=97",
+   "access": "public",
+   "title_printed": "Course Outline: Riverside Community College District",
+   "chars": 9878,
+   "text_cut": false,
+   "html_chars": 28837,
+   "html_cut": false,
+   "offered_at": [
+    "RIV"
+   ],
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "Upon successful completion of the course, students should be able to demonstrate the following skills:",
+   "outcomes": [
+    "Prepare a variety of aerated confections.",
+    "Prepare a variety of cooked sugar confections.",
+    "Understand the importance of ingredient functionality, including cooking sugar."
+   ],
+   "maps_to": null,
+   "parsed_from": "html",
+   "fingerprint": "42b564e83714d91a6669cf9c32cd692e",
+   "objectives": [
+    "Demonstrate proper sugar cooking techniques.",
+    "Prepare and execute aerated confections.",
+    "Prepare and execute cooked sugar confections."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "Upon successful completion of the course, students should be able to demonstrate the following activities:",
+   "objectives_fingerprint": "1e1d16c5b2e7b195a1b96301b55b271a"
+  },
+  {
+   "code": "BAK 82",
+   "title": "Advanced Cake Decorating Techniques",
+   "course_id": 16314,
+   "report": "https://rccd.curriqunet.com/Report/Course/GetReport/16314?reportId=97",
+   "named_by": [
+    "riverside_city"
+   ],
+   "status": 200,
+   "final_url": "https://rccd.curriqunet.com/Report/Course/GetReport/16314?reportId=97",
+   "access": "public",
+   "title_printed": "Course Outline: Riverside Community College District",
+   "chars": 10505,
+   "text_cut": false,
+   "html_chars": 29656,
+   "html_cut": false,
+   "offered_at": [
+    "RIV"
+   ],
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "Upon successful completion of the course, students should be able to demonstrate the following skills:",
+   "outcomes": [
+    "Prepare and evaluate special decorative baking and presentation techniques.",
+    "Plan, prepare, and evaluate major decorative artistic pieces.",
+    "Plan and develop showpieces and counter pieces.",
+    "Demonstrate ability to prepare fine, high quality dessert products."
+   ],
+   "maps_to": null,
+   "parsed_from": "html",
+   "fingerprint": "ab0e9b46a79e55ceac9ccf9976e0c62a",
+   "objectives": [
+    "Demonstrate a stacked cake assembly.",
+    "Demonstrate the use of gumpaste, and shaping it into an assortment of flowers.",
+    "Demonstrate the skills necessary to cover cakes with rolled fondant.",
+    "Demonstrate the skills necessary using royal icing."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "Upon successful completion of the course, students should be able to demonstrate the following activities:",
+   "objectives_fingerprint": "08320ab6af67eaec07ac3c24ead5bb9f"
+  },
+  {
+   "code": "BAK 83",
+   "title": "Chocolate Techniques and Bonbons",
+   "course_id": 16316,
+   "report": "https://rccd.curriqunet.com/Report/Course/GetReport/16316?reportId=97",
+   "named_by": [
+    "riverside_city"
+   ],
+   "status": 200,
+   "final_url": "https://rccd.curriqunet.com/Report/Course/GetReport/16316?reportId=97",
+   "access": "public",
+   "title_printed": "Course Outline: Riverside Community College District",
+   "chars": 9575,
+   "text_cut": false,
+   "html_chars": 28454,
+   "html_cut": false,
+   "offered_at": [
+    "RIV"
+   ],
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "Upon successful completion of the course, students should be able to demonstrate the following skills:",
+   "outcomes": [
+    "Demonstrate the ability to temper chocolate using various techniques.",
+    "Demonstrate the execution of ganache fillings.",
+    "Demonstrate formed chocolates.",
+    "Demonstrate and execute hand formed chocolate truffles."
+   ],
+   "maps_to": null,
+   "parsed_from": "html",
+   "fingerprint": "c6dc1a2f6e9cbbc9614bbf8a64fbad16",
+   "objectives": [
+    "Master the chocolate tempering techniques.",
+    "Prepare and execute an assortment of ganaches.",
+    "Prepare and execute an assortment of chocolate truffles and bonbons."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "Upon successful completion of the course, students should be able to demonstrate the following activities:",
+   "objectives_fingerprint": "1b340ec0a7e9995a00d47794b1be711b"
+  },
+  {
+   "code": "BAK 84",
+   "title": "Sugar Artistry and Pastillage",
+   "course_id": 16319,
+   "report": "https://rccd.curriqunet.com/Report/Course/GetReport/16319?reportId=97",
+   "named_by": [
+    "riverside_city"
+   ],
+   "status": 200,
+   "final_url": "https://rccd.curriqunet.com/Report/Course/GetReport/16319?reportId=97",
+   "access": "public",
+   "title_printed": "Course Outline: Riverside Community College District",
+   "chars": 9285,
+   "text_cut": false,
+   "html_chars": 27901,
+   "html_cut": false,
+   "offered_at": [
+    "RIV"
+   ],
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "Upon successful completion of the course, students should be able to demonstrate the following skills:",
+   "outcomes": [
+    "Demonstrate the ability to cook sugar to use as a showpiece medium.",
+    "Demonstrate the ability to make pastillage."
+   ],
+   "maps_to": null,
+   "parsed_from": "html",
+   "fingerprint": "059dea0a64c6421f36ca6d70ae5fafd1",
+   "objectives": [
+    "Prepare sugar as a medium for making individual showpieces.",
+    "Prepare and execute an pastillage individual showpiece.",
+    "Demonstrate the skills necessary to work with the pulled and blown sugar."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "Upon successful completion of the course, students should be able to demonstrate the following activities:",
+   "objectives_fingerprint": "8fcf232d1088a25f01b851d053fab2c1"
+  },
+  {
+   "code": "BAK 865",
+   "title": "Introduction to Breads, Rolls and Pastry Basics",
+   "course_id": 15742,
+   "report": "https://rccd.curriqunet.com/Report/Course/GetReport/15742?reportId=97",
+   "named_by": [
+    "riverside_city"
+   ],
+   "status": 200,
+   "final_url": "https://rccd.curriqunet.com/Report/Course/GetReport/15742?reportId=97",
+   "access": "public",
+   "title_printed": "Course Outline: Riverside Community College District",
+   "chars": 6613,
+   "text_cut": false,
+   "html_chars": 22153,
+   "html_cut": false,
+   "offered_at": [
+    "RIV"
+   ],
+   "shape": "paragraph",
+   "heading": "Student Learning Outcomes",
+   "lead": "Upon successful completion of the course, students should be able to demonstrate the following skills:",
+   "outcomes": [
+    "Understand the development of gluten, while utilizing the necessary skills and knowledge in the development of yeasted doughs."
+   ],
+   "maps_to": null,
+   "parsed_from": "html",
+   "fingerprint": "638fe6bf384d33da3d408e60fd3b6dd8",
+   "objectives": [
+    "Employ safe food handling practices, and maintain a safe and sanitary work environment.",
+    "Recognize a variety of professional bakeshop tools, major equipment and organization of a professional kitchen.",
+    "Understand measuring systems, and how to measure ingredients.",
+    "Explain the importance of weighing ingredients.",
+    "Understand leavening agents (biological, mechanical, and chemical)."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "Upon successful completion of the course, students should be able to demonstrate the following activities:",
+   "objectives_fingerprint": "85eb82ba7d36c3d1c6462980d70387dd"
+  },
+  {
+   "code": "BAK 866",
+   "title": "Artisanal and Specialty Breads",
+   "course_id": 15744,
+   "report": "https://rccd.curriqunet.com/Report/Course/GetReport/15744?reportId=97",
+   "named_by": [
+    "riverside_city"
+   ],
+   "status": 200,
+   "final_url": "https://rccd.curriqunet.com/Report/Course/GetReport/15744?reportId=97",
+   "access": "public",
+   "title_printed": "Course Outline: Riverside Community College District",
+   "chars": 6034,
+   "text_cut": false,
+   "html_chars": 21321,
+   "html_cut": false,
+   "offered_at": [
+    "RIV"
+   ],
+   "shape": "paragraph",
+   "heading": "Student Learning Outcomes",
+   "lead": "Upon successful completion of the course, students should be able to demonstrate the following skills:",
+   "outcomes": [
+    "Understand how Baker’s Percentages allow the baker to manipulate a dough and understand dough characteristics."
+   ],
+   "maps_to": null,
+   "parsed_from": "html",
+   "fingerprint": "8b11f4e03a55ac5292b2b0c24cf5bbcf",
+   "objectives": [
+    "Understanding artisan bread making techniques. Mix yeast doughs using a straight dough method, and sponge method.",
+    "Mix yeast doughs using pre-fermentation and sourdough techniques, including shaping breads and rolls.",
+    "Produce different types of rolls and breads made from lean, rich and specialty doughs."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "Upon successful completion of the course, students should be able to demonstrate the following activities:",
+   "objectives_fingerprint": "86464a39509c0e6a73a5c6a1bea9dcb6"
+  },
+  {
+   "code": "BAK 867",
+   "title": "Viennoiserie and Breakfast Pastries",
+   "course_id": 15746,
+   "report": "https://rccd.curriqunet.com/Report/Course/GetReport/15746?reportId=97",
+   "named_by": [
+    "riverside_city"
+   ],
+   "status": 200,
+   "final_url": "https://rccd.curriqunet.com/Report/Course/GetReport/15746?reportId=97",
+   "access": "public",
+   "title_printed": "Course Outline: Riverside Community College District",
+   "chars": 6401,
+   "text_cut": false,
+   "html_chars": 21810,
+   "html_cut": false,
+   "offered_at": [
+    "RIV"
+   ],
+   "shape": "paragraph",
+   "heading": "Student Learning Outcomes",
+   "lead": "Upon successful completion of the course, students should be able to demonstrate the following skills:",
+   "outcomes": [
+    "Understand the importance of laminating doughs, and how the final product is determined based on the initial forming of the dough."
+   ],
+   "maps_to": null,
+   "parsed_from": "html",
+   "fingerprint": "a49156c7cb5ce1cd133633c3ae32b838",
+   "objectives": [
+    "Understanding mixing and handling requirements for making enriched yeast breads including brioche and doughnuts.",
+    "Prepare a variety of breakfast pastries made from sweet dough.",
+    "Understand the steps and techniques used in making laminated dough, including Danish, Croissants, and Puff Pastry items."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "Upon successful completion of the course, students should be able to demonstrate the following activities:",
+   "objectives_fingerprint": "43993d460d79784469638ab1febd1fde"
+  },
+  {
+   "code": "BAK 868",
+   "title": "Cookies and Brownies",
+   "course_id": 15748,
+   "report": "https://rccd.curriqunet.com/Report/Course/GetReport/15748?reportId=97",
+   "named_by": [
+    "riverside_city"
+   ],
+   "status": 200,
+   "final_url": "https://rccd.curriqunet.com/Report/Course/GetReport/15748?reportId=97",
+   "access": "public",
+   "title_printed": "Course Outline: Riverside Community College District",
+   "chars": 5890,
+   "text_cut": false,
+   "html_chars": 21189,
+   "html_cut": false,
+   "offered_at": [
+    "RIV"
+   ],
+   "shape": "paragraph",
+   "heading": "Student Learning Outcomes",
+   "lead": "Upon successful completion of the course, students should be able to demonstrate the following skills:",
+   "outcomes": [
+    "Understand the varieties of cookies and brownies, and how their mixing methods, amongst other things, can affect the final structure and textures."
+   ],
+   "maps_to": null,
+   "parsed_from": "html",
+   "fingerprint": "19aa86080f754fd8b8fcd2c07a799e2d",
+   "objectives": [
+    "Prepare a variety of cookie doughs and batters.",
+    "Understand the various mixing methods used for cookies.",
+    "Understand the various make-up methods for cookies, biscotti, and brownies.",
+    "Understand the differences in quality based on the types of ingredients used, and how they can have a major impact on the final products."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "Upon successful completion of the course, students should be able to demonstrate the following activities:",
+   "objectives_fingerprint": "bc7a021312f087ea7fc5d38c2cb58839"
+  },
+  {
+   "code": "BAK 869",
+   "title": "Custards and Creams",
+   "course_id": 15750,
+   "report": "https://rccd.curriqunet.com/Report/Course/GetReport/15750?reportId=97",
+   "named_by": [
+    "riverside_city"
+   ],
+   "status": 200,
+   "final_url": "https://rccd.curriqunet.com/Report/Course/GetReport/15750?reportId=97",
+   "access": "public",
+   "title_printed": "Course Outline: Riverside Community College District",
+   "chars": 6312,
+   "text_cut": false,
+   "html_chars": 21859,
+   "html_cut": false,
+   "offered_at": [
+    "RIV"
+   ],
+   "shape": "paragraph",
+   "heading": "Student Learning Outcomes",
+   "lead": "Upon successful completion of the course, students should be able to demonstrate the following skills:",
+   "outcomes": [
+    "Understand the importance of textures on the various cream components, and how they can impact the final structure and texture."
+   ],
+   "maps_to": null,
+   "parsed_from": "html",
+   "fingerprint": "1398ba251345d584831350378c00e836",
+   "objectives": [
+    "Prepare a variety of baked custards.",
+    "Prepare a variety of stovetop custards.",
+    "Prepare a variety of creams and cream products.",
+    "Understand the differences in custards and how they can be used further in the bakeshop.",
+    "Prepare ice cream.",
+    "Understand the mechanisms of the batch freezer, and how they are used to prepare frozen treats.",
+    "Employ safe food handling practices, and maintain a safe and sanitary work environment."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "Upon successful completion of the course, students should be able to demonstrate the following activities:",
+   "objectives_fingerprint": "6b9dd2cdffc9d018fb819813e72b797f"
+  },
+  {
+   "code": "BAK 870",
+   "title": "Cake Mixing Techniques",
+   "course_id": 15752,
+   "report": "https://rccd.curriqunet.com/Report/Course/GetReport/15752?reportId=97",
+   "named_by": [
+    "riverside_city"
+   ],
+   "status": 200,
+   "final_url": "https://rccd.curriqunet.com/Report/Course/GetReport/15752?reportId=97",
+   "access": "public",
+   "title_printed": "Course Outline: Riverside Community College District",
+   "chars": 5698,
+   "text_cut": false,
+   "html_chars": 20893,
+   "html_cut": false,
+   "offered_at": [
+    "RIV"
+   ],
+   "shape": "paragraph",
+   "heading": "Student Learning Outcomes",
+   "lead": "Upon successful completion of the course, students should be able to demonstrate the following skills:",
+   "outcomes": [
+    "Understand the various techniques for making cake batters, and the importance of the techniques used throughout the entire process."
+   ],
+   "maps_to": null,
+   "parsed_from": "html",
+   "fingerprint": "b96444af914ebe0032cc8ce1dab092e7",
+   "objectives": [
+    "Understand the various mixing methods used in the bakeshop, how heat affects the batters, and the science of taste and basic flavor principles.",
+    "Prepare a variety of cake mixing techniques.",
+    "Understand how the various cake mixing techniques have an effect on the final product.",
+    "Understand the ingredient functionality of cake batters."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "Upon successful completion of the course, students should be able to demonstrate the following activities:",
+   "objectives_fingerprint": "534ac84620dec3e4af9cc28ce9cecc8d"
+  },
+  {
+   "code": "BAK 871",
+   "title": "Pies, Tarts and Fillings",
+   "course_id": 15754,
+   "report": "https://rccd.curriqunet.com/Report/Course/GetReport/15754?reportId=97",
+   "named_by": [
+    "riverside_city"
+   ],
+   "status": 200,
+   "final_url": "https://rccd.curriqunet.com/Report/Course/GetReport/15754?reportId=97",
+   "access": "public",
+   "title_printed": "Course Outline: Riverside Community College District",
+   "chars": 5993,
+   "text_cut": false,
+   "html_chars": 21624,
+   "html_cut": false,
+   "offered_at": [
+    "RIV"
+   ],
+   "shape": "paragraph",
+   "heading": "Student Learning Outcomes",
+   "lead": "Upon successful completion of the course, students should be able to demonstrate the following skills:",
+   "outcomes": [
+    "Recognize the various types of fillings for pies and tarts, and how to determine which type of filling should be used when necessary."
+   ],
+   "maps_to": null,
+   "parsed_from": "html",
+   "fingerprint": "85a561a45fee4d66236c7d98a2ba1929",
+   "objectives": [
+    "Produce a variety of doughs used in the assembly of pies and tarts.",
+    "Produce a variety of pies and pie fillings.",
+    "Produce a variety of tarts and tart assembly techniques.",
+    "Understand the differences in pie fillings."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "Upon successful completion of the course, students should be able to demonstrate the following activities:",
+   "objectives_fingerprint": "74fcc308d85b048dcda99c9b37737afe"
+  },
+  {
+   "code": "BAK 872",
+   "title": "Quickbreads, Muffins and Pastries",
+   "course_id": 15756,
+   "report": "https://rccd.curriqunet.com/Report/Course/GetReport/15756?reportId=97",
+   "named_by": [
+    "riverside_city"
+   ],
+   "status": 200,
+   "final_url": "https://rccd.curriqunet.com/Report/Course/GetReport/15756?reportId=97",
+   "access": "public",
+   "title_printed": "Course Outline: Riverside Community College District",
+   "chars": 5629,
+   "text_cut": false,
+   "html_chars": 20860,
+   "html_cut": false,
+   "offered_at": [
+    "RIV"
+   ],
+   "shape": "paragraph",
+   "heading": "Student Learning Outcomes",
+   "lead": "Upon successful completion of the course, students should be able to demonstrate the following skills:",
+   "outcomes": [
+    "Understand the differences in chemical leaveners, and their importance on texture and structure of baked goods."
+   ],
+   "maps_to": null,
+   "parsed_from": "html",
+   "fingerprint": "84d6b40a02ec395fc53fca60a3a75bf6",
+   "objectives": [
+    "Produce a variety of muffin batters.",
+    "Produce a variety of muffins and quickbreads.",
+    "Produce a variety of pâte à choux items.",
+    "Prepare a mini pastry display.",
+    "Understand the importance of chemical leaveners."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "Upon successful completion of the course, students should be able to demonstrate the following activities:",
+   "objectives_fingerprint": "f91e33f0a3e2728819cc0a0c89ea102d"
+  },
+  {
+   "code": "BAK 873",
+   "title": "Buttercreams and Cake Assembly Techniques",
+   "course_id": 15758,
+   "report": "https://rccd.curriqunet.com/Report/Course/GetReport/15758?reportId=97",
+   "named_by": [
+    "riverside_city"
+   ],
+   "status": 200,
+   "final_url": "https://rccd.curriqunet.com/Report/Course/GetReport/15758?reportId=97",
+   "access": "public",
+   "title_printed": "Course Outline: Riverside Community College District",
+   "chars": 5837,
+   "text_cut": false,
+   "html_chars": 21058,
+   "html_cut": false,
+   "offered_at": [
+    "RIV"
+   ],
+   "shape": "paragraph",
+   "heading": "Student Learning Outcomes",
+   "lead": "Upon successful completion of the course, students should be able to demonstrate the following skills:",
+   "outcomes": [
+    "Recognize the assembly methods necessary for cakes and pastries, including the fillings to produce a sellable product."
+   ],
+   "maps_to": null,
+   "parsed_from": "html",
+   "fingerprint": "aab59e84c862b69f0a6408c63f775dd3",
+   "objectives": [
+    "Produce a variety of buttercreams.",
+    "Basic understanding of cake assembly techniques.",
+    "Assemble a cake using an assortment of mediums.",
+    "Understand the importance of skills necessary for cake assembly."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "Upon successful completion of the course, students should be able to demonstrate the following activities:",
+   "objectives_fingerprint": "7f78458adbc0978bb5efe8d7aab4d232"
+  },
+  {
+   "code": "BAK 874",
+   "title": "Cost Control for Professional Skills in Baking",
+   "course_id": 16309,
+   "report": "https://rccd.curriqunet.com/Report/Course/GetReport/16309?reportId=97",
+   "named_by": [
+    "riverside_city"
+   ],
+   "status": 200,
+   "final_url": "https://rccd.curriqunet.com/Report/Course/GetReport/16309?reportId=97",
+   "access": "public",
+   "title_printed": "Course Outline: Riverside Community College District",
+   "chars": 6366,
+   "text_cut": false,
+   "html_chars": 21500,
+   "html_cut": false,
+   "offered_at": [
+    "RIV"
+   ],
+   "shape": "paragraph",
+   "heading": "Student Learning Outcomes",
+   "lead": "Upon successful completion of the course, students should be able to demonstrate the following skills:",
+   "outcomes": [
+    "Understand how to cost out formulas, to make sure the baker is able to make a profit from the products they are going to sell."
+   ],
+   "maps_to": null,
+   "parsed_from": "html",
+   "fingerprint": "2dc47c8dcace68363dc685b0d197e32d",
+   "objectives": [
+    "Perform basic math skills, including addition, subtraction, multiplication, and division.",
+    "Understand how to read fractions, and convert to decimals.",
+    "Understand how to read a decimal, and convert to a percentage.",
+    "Understand the cost of ingredients as purchased.",
+    "Understand the edible portion cost of ingredients.",
+    "Calculate the selling price of recipes/formulas.",
+    "Understand how to convert a recipe/formula from one yield to another.",
+    "Read and understand SPECS sheets.",
+    "Calculate the cost to produce a given recipe and the cost per portion.",
+    "Identify the elements of a food cost form.",
+    "Calculate an estimated selling price given a food cost percent.",
+    "Identify the elements of a standardized recipe."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "Upon successful completion of the course, students should be able to demonstrate the following activities:",
+   "objectives_fingerprint": "7b9544be65f1b7c30185fafed8fa721d"
+  },
+  {
+   "code": "BAK 880",
+   "title": "Plated Desserts and Sauces",
+   "course_id": 16311,
+   "report": "https://rccd.curriqunet.com/Report/Course/GetReport/16311?reportId=97",
+   "named_by": [
+    "riverside_city"
+   ],
+   "status": 200,
+   "final_url": "https://rccd.curriqunet.com/Report/Course/GetReport/16311?reportId=97",
+   "access": "public",
+   "title_printed": "Course Outline: Riverside Community College District",
+   "chars": 10011,
+   "text_cut": false,
+   "html_chars": 29088,
+   "html_cut": false,
+   "offered_at": [
+    "RIV"
+   ],
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "Upon successful completion of the course, students should be able to demonstrate the following skills:",
+   "outcomes": [
+    "Recognize the various components of a plated dessert.",
+    "Understand how to compile a fine dining plated dessert."
+   ],
+   "maps_to": null,
+   "parsed_from": "html",
+   "fingerprint": "79d1067cd474a43edb3aa94413945e5c",
+   "objectives": [
+    "Apply previously learned techniques as fine dining desserts.",
+    "Demonstrate proper techniques and applications for plated desserts.",
+    "Demonstrate the preparation of various sauces."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "Upon successful completion of the course, students should be able to demonstrate the following activities:",
+   "objectives_fingerprint": "2c6f258303b0e659872ccde4b4ac473f"
+  },
+  {
+   "code": "BAK 881",
+   "title": "Candies, Confections, and Treats",
+   "course_id": 16313,
+   "report": "https://rccd.curriqunet.com/Report/Course/GetReport/16313?reportId=97",
+   "named_by": [
+    "riverside_city"
+   ],
+   "status": 200,
+   "final_url": "https://rccd.curriqunet.com/Report/Course/GetReport/16313?reportId=97",
+   "access": "public",
+   "title_printed": "Course Outline: Riverside Community College District",
+   "chars": 9879,
+   "text_cut": false,
+   "html_chars": 28898,
+   "html_cut": false,
+   "offered_at": [
+    "RIV"
+   ],
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "Upon successful completion of the course, students should be able to demonstrate the following skills:",
+   "outcomes": [
+    "Prepare a variety of aerated confections.",
+    "Prepare a variety of cooked sugar confections.",
+    "Understand the importance of ingredient functionality, including cooking sugar."
+   ],
+   "maps_to": null,
+   "parsed_from": "html",
+   "fingerprint": "42b564e83714d91a6669cf9c32cd692e",
+   "objectives": [
+    "Demonstrate proper sugar cooking techniques.",
+    "Prepare and execute aerated confections.",
+    "Prepare and execute cooked sugar confections."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "Upon successful completion of the course, students should be able to demonstrate the following activities:",
+   "objectives_fingerprint": "1e1d16c5b2e7b195a1b96301b55b271a"
+  },
+  {
+   "code": "BAK 882",
+   "title": "Advanced Cake Decorating Techniques",
+   "course_id": 16315,
+   "report": "https://rccd.curriqunet.com/Report/Course/GetReport/16315?reportId=97",
+   "named_by": [
+    "riverside_city"
+   ],
+   "status": 200,
+   "final_url": "https://rccd.curriqunet.com/Report/Course/GetReport/16315?reportId=97",
+   "access": "public",
+   "title_printed": "Course Outline: Riverside Community College District",
+   "chars": 10517,
+   "text_cut": false,
+   "html_chars": 29723,
+   "html_cut": false,
+   "offered_at": [
+    "RIV"
+   ],
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "Upon successful completion of the course, students should be able to demonstrate the following skills:",
+   "outcomes": [
+    "Prepare and evaluate special decorative baking and presentation techniques.",
+    "Plan, prepare, and evaluate major decorative artistic pieces.",
+    "Plan and develop show pieces and counter pieces.",
+    "Demonstrate ability to prepare fine, high quality dessert products."
+   ],
+   "maps_to": null,
+   "parsed_from": "html",
+   "fingerprint": "162147c700f3ebdc681f0047101884f8",
+   "objectives": [
+    "Demonstrate a stacked cake assembly.",
+    "Demonstrate the use of gumpaste, and shaping it into an assortment of flowers.",
+    "Demonstrate the skills necessary to cover cakes with rolled fondant.",
+    "Demonstrate the skills necessary using royal icing."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "Upon successful completion of the course, students should be able to demonstrate the following activities:",
+   "objectives_fingerprint": "08320ab6af67eaec07ac3c24ead5bb9f"
+  },
+  {
+   "code": "BAK 883",
+   "title": "Chocolate Techniques and Bonbons",
+   "course_id": 16317,
+   "report": "https://rccd.curriqunet.com/Report/Course/GetReport/16317?reportId=97",
+   "named_by": [
+    "riverside_city"
+   ],
+   "status": 200,
+   "final_url": "https://rccd.curriqunet.com/Report/Course/GetReport/16317?reportId=97",
+   "access": "public",
+   "title_printed": "Course Outline: Riverside Community College District",
+   "chars": 9600,
+   "text_cut": false,
+   "html_chars": 28539,
+   "html_cut": false,
+   "offered_at": [
+    "RIV"
+   ],
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "Upon successful completion of the course, students should be able to demonstrate the following skills:",
+   "outcomes": [
+    "Demonstrate the ability to temper chocolate using various techniques.",
+    "Demonstrate the execution of ganache fillings.",
+    "Demonstrate formed chocolates.",
+    "Demonstrate and execute hand formed chocolate truffles."
+   ],
+   "maps_to": null,
+   "parsed_from": "html",
+   "fingerprint": "c6dc1a2f6e9cbbc9614bbf8a64fbad16",
+   "objectives": [
+    "Master the chocolate tempering techniques.",
+    "Prepare and execute an assortment of ganaches.",
+    "Prepare and execute an assortment of chocolate truffles and bon-bons."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "Upon successful completion of the course, students should be able to demonstrate the following activities:",
+   "objectives_fingerprint": "d5ba2ebfb18199287530b442dff8d998"
+  },
+  {
+   "code": "BAK 884",
+   "title": "Sugar Artistry and Pastillage",
+   "course_id": 16318,
+   "report": "https://rccd.curriqunet.com/Report/Course/GetReport/16318?reportId=97",
+   "named_by": [
+    "riverside_city"
+   ],
+   "status": 200,
+   "final_url": "https://rccd.curriqunet.com/Report/Course/GetReport/16318?reportId=97",
+   "access": "public",
+   "title_printed": "Course Outline: Riverside Community College District",
+   "chars": 9342,
+   "text_cut": false,
+   "html_chars": 28018,
+   "html_cut": false,
+   "offered_at": [
+    "RIV"
+   ],
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "Upon successful completion of the course, students should be able to demonstrate the following skills:",
+   "outcomes": [
+    "Demonstrate the ability to cook sugar to use as a showpiece medium.",
+    "Demonstrate the ability to make pastillage."
+   ],
+   "maps_to": null,
+   "parsed_from": "html",
+   "fingerprint": "059dea0a64c6421f36ca6d70ae5fafd1",
+   "objectives": [
+    "Prepare sugar as a medium for making individual showpieces.",
+    "Prepare and execute an pastillage individual showpiece.",
+    "Demonstrate the skills necessary to work with the pulled and blown sugar."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "Upon successful completion of the course, students should be able to demonstrate the following activities:",
+   "objectives_fingerprint": "8fcf232d1088a25f01b851d053fab2c1"
+  },
+  {
+   "code": "DAN 14",
+   "title": "Internship in Pilates Education and Teaching",
+   "course_id": 15449,
+   "report": "https://rccd.curriqunet.com/Report/Course/GetReport/15449?reportId=97",
+   "named_by": [
+    "riverside_city"
+   ],
+   "status": 200,
+   "final_url": "https://rccd.curriqunet.com/Report/Course/GetReport/15449?reportId=97",
+   "access": "public",
+   "title_printed": "Course Outline: Riverside Community College District",
+   "chars": 8205,
+   "text_cut": false,
+   "html_chars": 24497,
+   "html_cut": false,
+   "offered_at": [
+    "RIV"
+   ],
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "Upon successful completion of the course, students should be able to demonstrate the following skills:",
+   "outcomes": [
+    "Assess client needs, objectives, and deficiencies in posture, alignment, and Pilates repertoire.",
+    "Perform verbal and nonverbal cueing techniques including exercise variations and modifications.",
+    "Demonstrate the ability to teach all levels of Pilates students and Special Populations"
+   ],
+   "maps_to": [
+    [
+     "Critical Thinking"
+    ],
+    [
+     "Communication Skills"
+    ],
+    [
+     "Critical Thinking"
+    ]
+   ],
+   "parsed_from": "html",
+   "fingerprint": "c0aaa4e576066b963a9a1a7da1162d8d",
+   "objectives": [
+    "Identify client needs and objectives for participating in a Pilates session.",
+    "Teach a Pilates Mat and Equipment class for all levels.",
+    "Assess client deficiencies in posture and alignment.",
+    "Teach modifications and assists when deemed necessary.",
+    "Create evaluation methods for a Pilates session.",
+    "Use safety protocol for injury prevention while teaching the Pilates Method."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "Upon successful completion of the course, students should be able to demonstrate the following activities:",
+   "objectives_fingerprint": "e4b346127540eec3b3b55ba15ebebd72"
+  },
+  {
+   "code": "DAN D26",
+   "title": "Mexican Ballet Folklorico",
+   "course_id": 16809,
+   "report": "https://rccd.curriqunet.com/Report/Course/GetReport/16809?reportId=97",
+   "named_by": [
+    "riverside_city"
+   ],
+   "status": 200,
+   "final_url": "https://rccd.curriqunet.com/Report/Course/GetReport/16809?reportId=97",
+   "access": "public",
+   "title_printed": "Course Outline: Riverside Community College District",
+   "chars": 9416,
+   "text_cut": false,
+   "html_chars": 25040,
+   "html_cut": false,
+   "offered_at": [
+    "RIV"
+   ],
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "Upon successful completion of the course, students should be able to demonstrate the following skills:",
+   "outcomes": [
+    "Demonstrate an understanding of movement patterns, footwork, and partnering techniques of Mexican Ballet Folklorico.",
+    "Perform repertoire from various traditional and regional techniques.",
+    "Identify costumes, music, and cultural influences of various regional dances throughout Mexico."
+   ],
+   "maps_to": [
+    [],
+    [
+     "Communication Skills"
+    ],
+    [
+     "Critical Thinking"
+    ]
+   ],
+   "parsed_from": "html",
+   "fingerprint": "29b2f80f31278bb4335482ce4fdeff11",
+   "objectives": [
+    "Identify and demonstrate Mexican Folklorico movement patterns using proper alignment and placement.",
+    "Learn and practice the partnering techniques of various Mexican regional dances.",
+    "Identify choreographic staging manipulations within Mexican Folklorico regional repertoire.",
+    "Understand regional musicality and the choreomusical attributes within Mexican Folklorico footwork.",
+    "Demonstrate an understanding of regional Mexican Folklorico costuming.",
+    "Explore the history and cultural influences of various regional dances throughout Mexico."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "Upon successful completion of the course, students should be able to demonstrate the following activities:",
+   "objectives_fingerprint": "8ac75ac1fe7660f93e5d7890f3b41140"
+  },
+  {
+   "code": "DAN D30A",
+   "title": "Tango",
+   "course_id": 16828,
+   "report": "https://rccd.curriqunet.com/Report/Course/GetReport/16828?reportId=97",
+   "named_by": [
+    "riverside_city"
+   ],
+   "status": 200,
+   "final_url": "https://rccd.curriqunet.com/Report/Course/GetReport/16828?reportId=97",
+   "access": "public",
+   "title_printed": "Course Outline: Riverside Community College District",
+   "chars": 7216,
+   "text_cut": false,
+   "html_chars": 22555,
+   "html_cut": false,
+   "offered_at": [
+    "RIV"
+   ],
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "Upon successful completion of the course, students should be able to demonstrate the following skills:",
+   "outcomes": [
+    "Perform Tango lead and follow techniques with partner connection.",
+    "Demonstrate spatial awareness, line of dance, and change of directions on the dance floor.",
+    "Understand the historical and cultural constructs of Tango."
+   ],
+   "maps_to": [
+    [
+     "Critical Thinking"
+    ],
+    [],
+    [
+     "Self-Development & Global Awareness"
+    ]
+   ],
+   "parsed_from": "html",
+   "fingerprint": "eff42ef22df4e361fc817bcf18681ac8",
+   "objectives": [
+    "Learn and Practice basic technical skills for a variety of tango styles.",
+    "Understand terminology and movement patterns for Lead and Follow Syllabus figures.",
+    "Understand the social and historical aspects of tango.",
+    "Understand how to combine patterns into properly made sequences."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "Upon successful completion of the course, students should be able to demonstrate the following activities:",
+   "objectives_fingerprint": "47970bee72a45cf107877b84621273c2"
+  },
+  {
+   "code": "DAN D30B",
+   "title": "Swing Dance",
+   "course_id": 8976,
+   "report": "https://rccd.curriqunet.com/Report/Course/GetReport/8976?reportId=97",
+   "named_by": [
+    "riverside_city"
+   ],
+   "status": 200,
+   "final_url": "https://rccd.curriqunet.com/Report/Course/GetReport/8976?reportId=97",
+   "access": "public",
+   "title_printed": "Course Outline: Riverside Community College District",
+   "chars": 7439,
+   "text_cut": false,
+   "html_chars": 27152,
+   "html_cut": false,
+   "offered_at": [
+    "RIV"
+   ],
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "Upon successful completion of the course, students should be able to demonstrate the following skills:",
+   "outcomes": [
+    "Perform Swing Dance lead and follow techniques with partner connection.",
+    "Demonstrate spatial awareness, line of dance, and change of directions on the dance floor.",
+    "Understand the historical and cultural constructs of Swing Dance."
+   ],
+   "maps_to": [
+    [
+     "Critical Thinking"
+    ],
+    [],
+    [
+     "Self-Development & Global Awareness"
+    ]
+   ],
+   "parsed_from": "html",
+   "fingerprint": "6b064e3c5f50fca5c68ad84dfb06d0f9",
+   "objectives": [
+    "Learn and Practice basic technical skills for a variety of swing dance styles.",
+    "Understand terminology and movement patterns for Lead and Follow Syllabus figures.",
+    "Understand the social and historical aspects of swing dance.",
+    "Understand how to combine patterns into properly made sequences."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "Upon successful completion of the course, students should be able to demonstrate the following activities:",
+   "objectives_fingerprint": "2ca6ddf67f02ca8dc6bb8bf8c7331704"
+  },
+  {
+   "code": "DAN D30C",
+   "title": "Latin Social Dance",
+   "course_id": 16866,
+   "report": "https://rccd.curriqunet.com/Report/Course/GetReport/16866?reportId=97",
+   "named_by": [
+    "riverside_city"
+   ],
+   "status": 200,
+   "final_url": "https://rccd.curriqunet.com/Report/Course/GetReport/16866?reportId=97",
+   "access": "public",
+   "title_printed": "Course Outline: Riverside Community College District",
+   "chars": 7537,
+   "text_cut": false,
+   "html_chars": 22813,
+   "html_cut": false,
+   "offered_at": [
+    "RIV"
+   ],
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "Upon successful completion of the course, students should be able to demonstrate the following skills:",
+   "outcomes": [
+    "Understand the historical and cultural constructs of Latin Dances.",
+    "Perform various Latin Dance lead and follow techniques with partner connection.",
+    "Demonstrate spatial awareness, line of dance, and change of directions on the dance floor."
+   ],
+   "maps_to": [
+    [],
+    [
+     "Communication Skills"
+    ],
+    [
+     "Critical Thinking"
+    ]
+   ],
+   "parsed_from": "html",
+   "fingerprint": "4f6faa3b0b296f0559e0c01872121070",
+   "objectives": [
+    "Learn and Practice basic technical skills for a variety of Latin dance styles.",
+    "Understand terminology and movement patterns for Lead and Follow Syllabus figures.",
+    "Understand the social and historical aspects of Latin dance.",
+    "Understand how to combine patterns into properly made sequences."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "Upon successful completion of the course, students should be able to demonstrate the following activities:",
+   "objectives_fingerprint": "958fd25e3e1154c14913642959baa34a"
+  },
+  {
+   "code": "DAN D31B",
+   "title": "Hip-Hop Dance - Intermediate",
+   "course_id": 16881,
+   "report": "https://rccd.curriqunet.com/Report/Course/GetReport/16881?reportId=97",
+   "named_by": [
+    "riverside_city"
+   ],
+   "status": 200,
+   "final_url": "https://rccd.curriqunet.com/Report/Course/GetReport/16881?reportId=97",
+   "access": "public",
+   "title_printed": "Course Outline: Riverside Community College District",
+   "chars": 10423,
+   "text_cut": false,
+   "html_chars": 26354,
+   "html_cut": false,
+   "offered_at": [
+    "RIV"
+   ],
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "Upon successful completion of the course, students should be able to demonstrate the following skills:",
+   "outcomes": [
+    "Identify and demonstrate intermediate level Hip-Hop movement idioms and vocabulary",
+    "Create and perform complex Hip-Hop combinations"
+   ],
+   "maps_to": [
+    [
+     "Critical Thinking"
+    ],
+    [
+     "Communication Skills"
+    ]
+   ],
+   "parsed_from": "html",
+   "fingerprint": "7538e3885c8dfc4c78391c4164be7422",
+   "objectives": [
+    "Identify and define intermediate level hip-hop dance terminology.",
+    "Apply complex hip-hop dance techniques to longer sequences and combinations.",
+    "Develop a progression of individual skills in intermediate hip-hop dance technique.",
+    "Learn and practice the posture, movement idioms, and body positions of intermediate Hip-Hop dance",
+    "Execute freestyle movement in conjunction to the music"
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "Upon successful completion of the course, students should be able to demonstrate the following activities:",
+   "objectives_fingerprint": "2b488cbdfcb714274ddf7036a918f187"
+  },
+  {
+   "code": "DAN D5",
+   "title": "Summer Showcase Dance Performance",
+   "course_id": 16924,
+   "report": "https://rccd.curriqunet.com/Report/Course/GetReport/16924?reportId=97",
+   "named_by": [
+    "riverside_city"
+   ],
+   "status": 200,
+   "final_url": "https://rccd.curriqunet.com/Report/Course/GetReport/16924?reportId=97",
+   "access": "public",
+   "title_printed": "Course Outline: Riverside Community College District",
+   "chars": 7506,
+   "text_cut": false,
+   "html_chars": 22780,
+   "html_cut": false,
+   "offered_at": [
+    "RIV"
+   ],
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "Upon successful completion of the course, students should be able to demonstrate the following skills:",
+   "outcomes": [
+    "Synthesize the creation of a choreographed dance piece from the rehearsal process to the performance.",
+    "Perform the choreographed movements for an audience."
+   ],
+   "maps_to": [
+    [
+     "Critical Thinking"
+    ],
+    [
+     "Communication Skills"
+    ]
+   ],
+   "parsed_from": "html",
+   "fingerprint": "ccfd8f7e604558c2af33e2216c5f11c2",
+   "objectives": [
+    "Understand and practice rehearsal protocol.",
+    "Work with a student choreographer, faculty member, and/or Guest Artist on the creation of a dance piece.",
+    "Develop targeted performance skills for a manipulated audience space.",
+    "Perform the dance piece for an invited audience."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "Upon successful completion of the course, students should be able to demonstrate the following activities:",
+   "objectives_fingerprint": "3d1cf18d294d3d78a853d97b73f705f4"
+  },
+  {
+   "code": "KIN A08A",
+   "title": "Pickleball, Beginning",
+   "course_id": 13892,
+   "report": "https://rccd.curriqunet.com/Report/Course/GetReport/13892?reportId=97",
+   "named_by": [
+    "riverside_city"
+   ],
+   "status": 200,
+   "final_url": "https://rccd.curriqunet.com/Report/Course/GetReport/13892?reportId=97",
+   "access": "public",
+   "title_printed": "Course Outline: Riverside Community College District",
+   "chars": 5775,
+   "text_cut": false,
+   "html_chars": 21207,
+   "html_cut": false,
+   "offered_at": [
+    "RIV"
+   ],
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "Upon successful completion of the course, students should be able to demonstrate the following skills:",
+   "outcomes": [
+    "Demonstrate basic knowledge of the equipment, rules, terminology, and history of the game of Pickleball.",
+    "Practice a beginning level of proficiency in the service stroke, forehand, backhand, and volley techniques.",
+    "Understand and apply game strategies for singles and doubles play.",
+    "Evaluate the fitness opportunities available through participation in Pickleball."
+   ],
+   "maps_to": [
+    [],
+    [],
+    [
+     "Critical Thinking"
+    ],
+    [
+     "Self-Development & Global Awareness"
+    ]
+   ],
+   "parsed_from": "html",
+   "fingerprint": "71efd674f84b69b5f81a558eafcfe218",
+   "objectives": [
+    "Practicing and applying the drop serve in a game situation.",
+    "Understand and explain the dimensions of a Pickleball court and net.",
+    "Recognize and demonstrate the difference between the forehand and backhand.",
+    "Practice the receive position for singles and doubles play.",
+    "Understand the importance of a proper warm-up to prepare for competition."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "Upon successful completion of the course, students should be able to demonstrate the following activities:",
+   "objectives_fingerprint": "a0bc2e14ff83d72b1e2c6fd70a1af0fc"
+  },
+  {
+   "code": "MATH 801",
+   "title": "Elementary Algebra Review - Algebraic Expressions",
+   "course_id": 14704,
+   "report": "https://rccd.curriqunet.com/Report/Course/GetReport/14704?reportId=97",
+   "named_by": [
+    "riverside_city"
+   ],
+   "status": 200,
+   "final_url": "https://rccd.curriqunet.com/Report/Course/GetReport/14704?reportId=97",
+   "access": "public",
+   "title_printed": "Course Outline: Riverside Community College District",
+   "chars": 6709,
+   "text_cut": false,
+   "html_chars": 23052,
+   "html_cut": false,
+   "offered_at": [
+    "RIV",
+    "MOV"
+   ],
+   "shape": "paragraph",
+   "heading": "Student Learning Outcomes",
+   "lead": "Upon successful completion of the course, students should be able to demonstrate the following skills:",
+   "outcomes": [
+    "Simplify algebraic expressions using correct mathematical procedures, symbols and language."
+   ],
+   "maps_to": null,
+   "parsed_from": "html",
+   "fingerprint": "579a5ade5960df5df6762324fcf31988",
+   "objectives": [
+    "Simplify expressions using the properties of real numbers.",
+    "Simplify expressions using the properties of exponents.",
+    "Simplify polynomial, rational and radical expressions.",
+    "Translate expressions into algebraic symbols."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "Upon successful completion of the course, students should be able to demonstrate the following activities:",
+   "objectives_fingerprint": "161abce91fc8350aded05963a238f8be"
+  },
+  {
+   "code": "MATH 802",
+   "title": "Elementary Algebra Review - Factoring",
+   "course_id": 14705,
+   "report": "https://rccd.curriqunet.com/Report/Course/GetReport/14705?reportId=97",
+   "named_by": [
+    "riverside_city"
+   ],
+   "status": 200,
+   "final_url": "https://rccd.curriqunet.com/Report/Course/GetReport/14705?reportId=97",
+   "access": "public",
+   "title_printed": "Course Outline: Riverside Community College District",
+   "chars": 5871,
+   "text_cut": false,
+   "html_chars": 22053,
+   "html_cut": false,
+   "offered_at": [
+    "RIV",
+    "MOV"
+   ],
+   "shape": "paragraph",
+   "heading": "Student Learning Outcomes",
+   "lead": "Upon successful completion of the course, students should be able to demonstrate the following skills:",
+   "outcomes": [
+    "Factor polynomials using various techniques based on the type of polynomial."
+   ],
+   "maps_to": null,
+   "parsed_from": "html",
+   "fingerprint": "d4e498305e89164b532c1ce1e0aba2ed",
+   "objectives": [
+    "Factor out the GCF from a polynomial.",
+    "Factor a polynomial using the factor by grouping method.",
+    "Factor trinomials.",
+    "Factor binomials."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "Upon successful completion of the course, students should be able to demonstrate the following activities:",
+   "objectives_fingerprint": "d07041c6b054ae16f799bb69cb5a432d"
+  },
+  {
+   "code": "MATH 803",
+   "title": "Elementary Algebra Review - Equation Solving",
+   "course_id": 14706,
+   "report": "https://rccd.curriqunet.com/Report/Course/GetReport/14706?reportId=97",
+   "named_by": [
+    "riverside_city"
+   ],
+   "status": 200,
+   "final_url": "https://rccd.curriqunet.com/Report/Course/GetReport/14706?reportId=97",
+   "access": "public",
+   "title_printed": "Course Outline: Riverside Community College District",
+   "chars": 6766,
+   "text_cut": false,
+   "html_chars": 23051,
+   "html_cut": false,
+   "offered_at": [
+    "RIV",
+    "MOV"
+   ],
+   "shape": "paragraph",
+   "heading": "Student Learning Outcomes",
+   "lead": "Upon successful completion of the course, students should be able to demonstrate the following skills:",
+   "outcomes": [
+    "Identify and apply appropriate methods to solve linear, quadratic, rational and radical equations."
+   ],
+   "maps_to": null,
+   "parsed_from": "html",
+   "fingerprint": "6e927f25438f5e88effd3cf517937349",
+   "objectives": [
+    "Solve linear, quadratic, polynomial, rational and radical equations.",
+    "Solve linear systems of equations in two variables using substitution and elmination.",
+    "Solve applications using linear, quadratic and rational equations and systems of linear equations.",
+    "Translate mathematical statements into algebraic symbols."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "Upon successful completion of the course, students should be able to demonstrate the following activities:",
+   "objectives_fingerprint": "a96ed43de3a0f38c5dd2acf2d4c356e0"
+  },
+  {
+   "code": "MATH 804",
+   "title": "Elementary Algebra Review - Graphing",
+   "course_id": 14707,
+   "report": "https://rccd.curriqunet.com/Report/Course/GetReport/14707?reportId=97",
+   "named_by": [
+    "riverside_city"
+   ],
+   "status": 200,
+   "final_url": "https://rccd.curriqunet.com/Report/Course/GetReport/14707?reportId=97",
+   "access": "public",
+   "title_printed": "Course Outline: Riverside Community College District",
+   "chars": 6086,
+   "text_cut": false,
+   "html_chars": 22322,
+   "html_cut": false,
+   "offered_at": [
+    "RIV",
+    "MOV"
+   ],
+   "shape": "paragraph",
+   "heading": "Student Learning Outcomes",
+   "lead": "Upon successful completion of the course, students should be able to demonstrate the following skills:",
+   "outcomes": [
+    "Graph linear and basic nonlinear functions."
+   ],
+   "maps_to": null,
+   "parsed_from": "html",
+   "fingerprint": "a84b17da97b37bc3342bd664be868231",
+   "objectives": [
+    "Write equations of lines using the slope intercept formula and the point slope formula.",
+    "Graph linear equations and inequalities in two variables.",
+    "Distinguish between functions and relations.",
+    "Graph functions using a table of values. Graph new functions using translations and reflections.",
+    "Identify the domain of a function using its definition, equation or graph.",
+    "Graph quadratic functions."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "Upon successful completion of the course, students should be able to demonstrate the following activities:",
+   "objectives_fingerprint": "75c89054bddc5b9d4080d579a52141ec"
+  }
+ ]
+}
