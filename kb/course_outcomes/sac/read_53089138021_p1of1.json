@@ -280,9 +280,7 @@
       "N/A"
      ]
     }
-   },
-   "confidence": 20,
-   "why_none": "the outline prints one list of 10 lines under both headings, and 8 of them are headings of its form (Communication Skills, Reading and Writing, Thinking and Reasoning, Critical Thinking, Information Management, Information Competency, Technology Competency N/A, Diversity), so neither list loads until a rule takes the form's headings out"
+   }
   },
   {
    "code": "HSENG 096",
