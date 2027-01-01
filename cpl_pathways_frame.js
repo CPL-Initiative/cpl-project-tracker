@@ -380,7 +380,8 @@
   /* One bar in the header of every view, the front page's own (Sam, 2027-01-01: "one search/question/anything bar and sierra
      handles the navigation and response"). o.ask(text, from) takes what was typed, and false from it leaves the words where
      they stand; o.narrow(text) hears each letter, for a page that holds a list; o.hint is the box's example. bar() with
-     nothing takes it out. What is being typed is never touched. */
+     nothing takes it out. o.value is what the page's list holds now: the box shows it, and a page with no list empties it, so
+     the words leave with the list they narrowed. What is being typed is never touched. */
   function bar(o) {
     if (!P) return null;
     var b = P.find;
@@ -404,7 +405,10 @@
       });
     }
     b.ask = o.ask || null; b.narrow = o.narrow || null;
-    b.querySelector("input").placeholder = o.hint || "A certificate, a program, a college or a question";
+    var box = b.querySelector("input"), listed = typeof o.value === "string";
+    box.placeholder = o.hint || "A certificate, a program, a college or a question";
+    if (listed ? box !== document.activeElement : b.listed) box.value = listed ? o.value : "";
+    b.listed = listed;
     if (b.parentNode !== P.head) P.head.appendChild(b);
     if (!P.head.classList.contains("has-find")) { P.head.classList.add("has-find"); paint(); }
     return b;

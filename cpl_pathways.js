@@ -5573,7 +5573,7 @@
     if (!F) return;
     var q = listBox();
     // the front page's door is its own bar, the guide asks its own questions, and the requests are the team's list
-    F.bar(/^(front|guide|requests)$/.test(up) ? null : { ask: askHere, narrow: narrowHere, hint: q ? q.placeholder + ", or a question" : "" });
+    F.bar(/^(front|guide|requests)$/.test(up) ? null : { ask: askHere, narrow: narrowHere, hint: q ? q.placeholder + ", or a question" : "", value: q ? q.value : null });
     if (q) q.hidden = true;
     if (!box) return;
     var old = box.querySelector(".cplpf-guide"), line = sierraLine(), offer = askedOffer();
