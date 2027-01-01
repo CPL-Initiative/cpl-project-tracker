@@ -2311,7 +2311,7 @@
     "MATH 5B Calculus II: MATH C2220 has no Active outline in the Dec 4 index"
    ],
    "found_on": "2026-12-04",
-   "recheck_on": "2027-01-07",
+   "recheck_on": "2027-01-10",
    "owner": "Sky (Courses)",
    "frees": {
     "n": 8,
@@ -2325,7 +2325,7 @@
    ],
    "pillar": "Collect",
    "from": "S776n night run, the 06:12Z firing, 2026-12-06 (first filed 2026-12-05)",
-   "recheck_note": "S841n, 2026-12-19 (the 13:12Z firing): not worked. The wanted-list change the Dec 16 note names (an Active-program course the index holds and no record names, tested on Reedley's 7 and Riverside City's 43) is not built, and no reread is due before it. Outcome not recorded. S872n, 2026-12-24 (the 11:12Z firing): outline queue of 11:13Z, live count 2026-12-24T09:25Z: 663 of 689, 26 left, unchanged since Dec 16. The queue asks for a fresh index first (the filed index of Dec 4 holds no outline for 26 record courses); it has not run, and the wanted-list change the Dec 16 note names is not built. S882n, 2026-12-31 (the 08:12Z firing): outline queue of 08:20Z, live count 2026-12-31T07:42Z: Reedley holds SLOs on 663 of 689, 26 left, unchanged since December 16. The queue now offers a new-only reread of 8 courses from the index of December 4 (47301412578: an outline for 730 record courses, SLOs filed for 722). It was not sent: the night's one full read was Foothill's. The wanted-list change is not built."
+   "recheck_note": "S841n, 2026-12-19 (the 13:12Z firing): not worked. The wanted-list change the Dec 16 note names (an Active-program course the index holds and no record names, tested on Reedley's 7 and Riverside City's 43) is not built, and no reread is due before it. Outcome not recorded. S872n, 2026-12-24 (the 11:12Z firing): outline queue of 11:13Z, live count 2026-12-24T09:25Z: 663 of 689, 26 left, unchanged since Dec 16. The queue asks for a fresh index first (the filed index of Dec 4 holds no outline for 26 record courses); it has not run, and the wanted-list change the Dec 16 note names is not built. S882n, 2026-12-31 (the 08:12Z firing): outline queue of 08:20Z, live count 2026-12-31T07:42Z: Reedley holds SLOs on 663 of 689, 26 left, unchanged since December 16. The queue now offers a new-only reread of 8 courses from the index of December 4 (47301412578: an outline for 730 record courses, SLOs filed for 722). It was not sent: the night's one full read was Foothill's. The wanted-list change is not built. S881, 2027-01-01: of the 19 codes Reedley's own pages show as renamed, the rule for renamed courses (renamed_evidence, kb/course_key.py) files 11: 8 by control number, and ANTHRO 2, ANTHRO 3 and ART 2 by the page. 7 stay out, because the State gives the new code a control number of its own (ENGL C1003 and C1003H, IS 19, FOR 19, FOR 36, SURV 19, WLF 19), and MATH 5B's new code, MATH C2220, has no outline on file. The new-only reread, on the index of December 31 (53051297424), asks for 15 courses, the 7 noncredit ones among them (COMM 301, 303 and 305, ETHNST 302, INTDS 304 to 306), which no program record names."
   },
   {
    "area": "programs",
@@ -2658,10 +2658,10 @@
     "Riverside City: BAK 65 to BAK 884, in the Oct 12 index, never asked for by a read"
    ],
    "found_on": "2026-12-05",
-   "recheck_on": "2026-12-28",
+   "recheck_on": "2027-01-10",
    "owner": "Sky (Courses)",
    "frees": {
-    "n": 137,
+    "n": 58,
     "what": "courses"
    },
    "actions": [
@@ -2672,7 +2672,7 @@
    ],
    "pillar": "Collect",
    "from": "S776n night run, the 10:12Z firing, 2026-12-05",
-   "recheck_note": "S872n, 2026-12-24 about 12:17Z: the outline queue's live count of 09:25Z reads 24 Active-program courses left at Norco, 36 at Moreno Valley and 77 at Riverside City, 137 in all, the figure this row was filed with. The queue offers new-only rereads of 6, 15 and 2 courses on index 38313849383 (Oct 12). Neither the 43 indexed courses' read nor the title-agreed match for the 94 renamed codes has been built."
+   "recheck_note": "S872n, 2026-12-24 about 12:17Z: the outline queue's live count of 09:25Z reads 24 Active-program courses left at Norco, 36 at Moreno Valley and 77 at Riverside City, 137 in all, the figure this row was filed with. The queue offers new-only rereads of 6, 15 and 2 courses on index 38313849383 (Oct 12). Neither the 43 indexed courses' read nor the title-agreed match for the 94 renamed codes has been built. S881, 2027-01-01: of the 80 codes a district page matches to a new one (kb/reference/renamed_course_codes_rccd_reedley.json, #5975), 79 are settled: the rule for renamed courses (renamed_evidence, kb/course_key.py) files the new code's outline under the old one by the State's control number, 33 at Riverside City, 24 at Norco and 22 at Moreno Valley. ADM 69 stays out, because the State gives ADM 69A a control number of its own. 57 have no new code, 43 at Riverside City and 14 at Moreno Valley. 43 of the 57 stand in the index of December 31 (53051260636), which keeps the host's public marks: 30 BAK, 7 DAN, KIN A08A, MATH 801 to 804 and FIT C30. A new-only reread there asks for 106 courses, these 43 among them."
   },
   {
    "area": "courses",
@@ -3069,7 +3069,7 @@
     "Allan Hancock College: SOC 101, on file as SOCI C1000"
    ],
    "found_on": "2026-12-07",
-   "recheck_on": "2026-12-26",
+   "recheck_on": "2027-01-10",
    "owner": "Sky (Courses)",
    "frees": {
     "n": 40,
@@ -3083,7 +3083,7 @@
    ],
    "pillar": "Collect",
    "from": "S776n night run, the 10:12Z firing of 2026-12-07 (docs/session_777_handoff.md)",
-   "recheck_note": "S878n, 2026-12-25 (the 09:12Z firing): the count fix is not built. New evidence, stronger than a title match: Diablo Valley's 2026-2027 course pages print the old code themselves (\"Formerly BIOSC-116 (26-27)\" on BIOL 116). kb/reference/elumen_renamed_course_pages.json (#5460) holds 20 such pairs. A live read at 09:42Z: the state's program course lists for Diablo Valley name all 20 old codes, none holds an SLO row under the old code, and each holds one under the new code. Sixteen are a subject change (BIOSC to BIOL), which the letter-for-letter title match of Dec 7 may or may not have caught: not compared with the 40. Next: the count credits an old code whose pair in that file holds SLOs, tested on these 20, then the title rule for colleges with no such line. S878n, 2026-12-25 (the 12:12Z firing): the count fix for a pair the college's own page prints is built and waits on COBIx (#5467). kb/course_key.py credits an Active-program course listed under an old code when kb/reference/elumen_renamed_course_pages.json pairs it with a new code that holds a row of that kind; the live counts and the harvest row's SQL both read it, and no key moves. A read-only live read at 12:18Z with the new SQL: 20 credited, all at Diablo Valley (885 of 987 Active-program courses with SLOs, 905 with the credit; statewide 63,987, 64,007 with it, of 88,735); none of the 20 new codes is on an Active program's list. Still open: the title rule for colleges whose pages print no Formerly line (the Dec 7 read's 40 courses at 15 colleges), not compared with these 20."
+   "recheck_note": "S878n, 2026-12-25 (the 09:12Z firing): the count fix is not built. New evidence, stronger than a title match: Diablo Valley's 2026-2027 course pages print the old code themselves (\"Formerly BIOSC-116 (26-27)\" on BIOL 116). kb/reference/elumen_renamed_course_pages.json (#5460) holds 20 such pairs. A live read at 09:42Z: the state's program course lists for Diablo Valley name all 20 old codes, none holds an SLO row under the old code, and each holds one under the new code. Sixteen are a subject change (BIOSC to BIOL), which the letter-for-letter title match of Dec 7 may or may not have caught: not compared with the 40. Next: the count credits an old code whose pair in that file holds SLOs, tested on these 20, then the title rule for colleges with no such line. S878n, 2026-12-25 (the 12:12Z firing): the count fix for a pair the college's own page prints is built and waits on COBIx (#5467). kb/course_key.py credits an Active-program course listed under an old code when kb/reference/elumen_renamed_course_pages.json pairs it with a new code that holds a row of that kind; the live counts and the harvest row's SQL both read it, and no key moves. A read-only live read at 12:18Z with the new SQL: 20 credited, all at Diablo Valley (885 of 987 Active-program courses with SLOs, 905 with the credit; statewide 63,987, 64,007 with it, of 88,735); none of the 20 new codes is on an Active program's list. Still open: the title rule for colleges whose pages print no Formerly line (the Dec 7 read's 40 courses at 15 colleges), not compared with these 20. S881, 2027-01-01: one rule now files an outline under the course it was renamed from (renamed_evidence, kb/course_key.py): by the State's control number, by a page of the college that shows the rename, or by title and number. Under a common course number the State's common title is the course's too, so Lassen's ECON 10 takes ECON C2002. A plan over the table as the receipts give it has 1,507 rows for 829 courses at 69 colleges, 599 of them with neither SLOs nor objectives. It leaves 38 such courses that a control number or a college's page also points to: 14 whose title changed under a local code, 13 whose outline is on file with no title, 8 whose new code has a control number of its own, and 3 whose number changed to one no State file names. Next: the load (host=renamed_outlines), then a recount of the 40."
   },
   {
    "area": "subjects",
@@ -4153,7 +4153,7 @@
     "College of the Sequoias, course objectives: confidence null"
    ],
    "found_on": "2026-12-10",
-   "recheck_on": "2026-12-27",
+   "recheck_on": "2027-01-07",
    "owner": "Sky (Courses)",
    "frees": {
     "n": 0,
@@ -4166,7 +4166,7 @@
    "pillar": "Collect",
    "from": "S788n night run (the 06:12Z and 08:12Z firings of 2026-12-10)",
    "leaves_when": "a job on main runs kb/_collection_paths_from_receipts.py after each census, so no load leaves the registry behind",
-   "recheck_note": "2026-12-20 (S847n, the 14:12Z firing): the fix at the source is built, kb/_collection_paths_from_receipts.py. A course SLOs or course objectives record whose path_state says not loaded takes its loaded state from the newest load receipt, only when the receipt inserted 20 or more rows of that kind for the college and kb/status/commons_data.json counts collected courses for it. It rewrote 38 records at 23 colleges (23 course SLOs, 15 course objectives), Butte's and College of the Sequoias's four among them, and kept each before value on the record. Measured by path_state, where the 12:12Z note measured by method: nine of that note's 16 colleges (Antelope Valley, Bakersfield, College of Marin, De Anza, Lemoore, Porterville, Santiago Canyon, Solano, West Valley) read sign_in and loaded_and_repeatable, which is the eLumen guest road written correctly, and were never behind. Left as written and printed by the step: Mt. San Antonio's course SLOs (partial, a judgment) and the single misfiled rows under Diablo Valley and Pasadena City. What remains: the step runs by hand. A job on main that runs it after each census would keep the registry current; that is a workflow change for COBIx's read. Until then each firing that loads outlines runs the step in its load PR."
+   "recheck_note": "2026-12-20 (S847n, the 14:12Z firing): the fix at the source is built, kb/_collection_paths_from_receipts.py. A course SLOs or course objectives record whose path_state says not loaded takes its loaded state from the newest load receipt, only when the receipt inserted 20 or more rows of that kind for the college and kb/status/commons_data.json counts collected courses for it. It rewrote 38 records at 23 colleges (23 course SLOs, 15 course objectives), Butte's and College of the Sequoias's four among them, and kept each before value on the record. Measured by path_state, where the 12:12Z note measured by method: nine of that note's 16 colleges (Antelope Valley, Bakersfield, College of Marin, De Anza, Lemoore, Porterville, Santiago Canyon, Solano, West Valley) read sign_in and loaded_and_repeatable, which is the eLumen guest road written correctly, and were never behind. Left as written and printed by the step: Mt. San Antonio's course SLOs (partial, a judgment) and the single misfiled rows under Diablo Valley and Pasadena City. What remains: the step runs by hand. A job on main that runs it after each census would keep the registry current; that is a workflow change for COBIx's read. Until then each firing that loads outlines runs the step in its load PR. S881, 2027-01-01: Butte's and College of the Sequoias's four records read right, and the step is mended: an unknown read system no longer stops it (#6071), its run on December 31 rewrote 42 records at 27 colleges, and its check finds 0 behind a live load today. The leaving rule is not met: no workflow on main runs kb/_collection_paths_from_receipts.py, so the next load leaves the registry behind again until someone runs it. Next: one step in the harvest gap census, which follows each load."
   },
   {
    "area": "courses",
@@ -4824,7 +4824,7 @@
     "San Diego College of Continuing Education AUTO 509 Fleet Service Technician (ce-cat-1112.pdf)"
    ],
    "found_on": "2026-12-15",
-   "recheck_on": "2026-12-16",
+   "recheck_on": "2027-01-10",
    "owner": "Courses area bot",
    "frees": {
     "n": 164,
@@ -4837,7 +4837,8 @@
     "No source"
    ],
    "pillar": "Collect",
-   "from": "S811 blank descriptions (SkyPlover worker)"
+   "from": "S811 blank descriptions (SkyPlover worker)",
+   "recheck_note": "S881, 2027-01-01: none of the 164 descriptions is in the repository. They stand at 96 addresses, on reports each host marks public: San Diego's district 39 pages, Feather River 18, Allan Hancock 3, Crafton Hills 3, and the 2011-12 noncredit catalog (17 courses, listed twice). City College of San Francisco's public report prints no description (6 courses). College of Alameda and Merritt (15) wait on a 6-page sample of report 314, since 416 printed none on the pages tried. Grossmont's 11 are Word files, which no reader here opens. 26 of the 164 are on an Active program."
   },
   {
    "area": "courses",
@@ -4853,7 +4854,7 @@
     "Merritt College: 143 courses"
    ],
    "found_on": "2026-12-15",
-   "recheck_on": "2026-12-16",
+   "recheck_on": "2027-01-10",
    "owner": "Courses area bot",
    "frees": {
     "n": 155,
@@ -4866,7 +4867,8 @@
     "No source"
    ],
    "pillar": "Collect",
-   "from": "S811 blank descriptions (SkyPlover worker)"
+   "from": "S811 blank descriptions (SkyPlover worker)",
+   "recheck_note": "S881, 2027-01-01: the earlier sample opened report 4, which lan.curriqunet.com does not mark public, so it is not read again. 314 and 416 are public, and 416 printed no description on the pages tried. One Historical outline (12653) on report 314 is in the 6-page sample; a list of the Historical rows is worth its run only where that page prints a description. None of the 155 is on an Active program."
   },
   {
    "area": "courses",
@@ -5114,7 +5116,7 @@
     "CHEM C180 (Coastline local code, three digits; https://catalog.cccd.edu/courses/chem-c180/ answered 404 on 2026-11-17; no row live)"
    ],
    "found_on": "2026-12-16",
-   "recheck_on": "2027-01-03",
+   "recheck_on": "2027-01-10",
    "owner": "The CPL queue (nightly)",
    "frees": {
     "n": 91,
@@ -5128,7 +5130,7 @@
    ],
    "pillar": "Collect",
    "from": "S821n night run, 2026-12-16 (the 12:12Z firing; docs/session_821_handoff.md, the night section)",
-   "recheck_note": "S872n, 2026-12-24 (the 06:12Z firing): Golden West's new-only reread 51525361657 asked 58 courses at /golden-west/courses/<code>/: 10 answered (8 print SLOs, 2 print objectives only) and 48 answered HTTP 404 at both addresses, the 11 common numbers ARTH C1100 to STAT C1000 among them (STAT C1000E and ENGL C1000E answered). Load 51527677957 inserted 50 rows (#5371). Coastline's reread is next, and its load waits on hunt-courses-golden-west-second-blocks-beside-older-read-s872n. S880n, 2026-12-27 (the 11:12Z firing; live read of course_outcomes at database time 11:23Z, outline queue's live count of 08:22Z): unchanged since the Dec 24 reads: Golden West 545 of 620 (75 left), its reread 51525361657 with 48 pages not HTTP 200; Coastline 478 of 502 (24 left), 28 pages not HTTP 200 on read 43984094171. The sandbox cannot reach the host to test another address. S880, 2026-12-29: both colleges were asked again at their own addresses. Golden West (read 52527816898): 65 asked, 63 answered HTTP 404, and MATH G064N and MATH G115S print objectives and no SLOs, as on December 24. Coastline (read 52540760915): 35 asked, 16 print SLOs, 16 answered 404, and RE C110, RE C120 and RE C140 print objectives and no SLOs (page read 52542965610). Golden West's 63 codes are 56 courses: by the state's file 41 of them belong to active programs and the catalog holds no page for them, and 8 are other spellings of courses on file (CJG 110 for CJ G110). Of Coastline's 16, 13 belong to active programs with no page, and PEC 115 is on file as PE C115.",
+   "recheck_note": "S872n, 2026-12-24 (the 06:12Z firing): Golden West's new-only reread 51525361657 asked 58 courses at /golden-west/courses/<code>/: 10 answered (8 print SLOs, 2 print objectives only) and 48 answered HTTP 404 at both addresses, the 11 common numbers ARTH C1100 to STAT C1000 among them (STAT C1000E and ENGL C1000E answered). Load 51527677957 inserted 50 rows (#5371). Coastline's reread is next, and its load waits on hunt-courses-golden-west-second-blocks-beside-older-read-s872n. S880n, 2026-12-27 (the 11:12Z firing; live read of course_outcomes at database time 11:23Z, outline queue's live count of 08:22Z): unchanged since the Dec 24 reads: Golden West 545 of 620 (75 left), its reread 51525361657 with 48 pages not HTTP 200; Coastline 478 of 502 (24 left), 28 pages not HTTP 200 on read 43984094171. The sandbox cannot reach the host to test another address. S880, 2026-12-29: both colleges were asked again at their own addresses. Golden West (read 52527816898): 65 asked, 63 answered HTTP 404, and MATH G064N and MATH G115S print objectives and no SLOs, as on December 24. Coastline (read 52540760915): 35 asked, 16 print SLOs, 16 answered 404, and RE C110, RE C120 and RE C140 print objectives and no SLOs (page read 52542965610). Golden West's 63 codes are 56 courses: by the state's file 41 of them belong to active programs and the catalog holds no page for them, and 8 are other spellings of courses on file (CJG 110 for CJ G110). Of Coastline's 16, 13 belong to active programs with no page, and PEC 115 is on file as PE C115. S881, 2027-01-01: the Coast colleges share one read folder, so Orange Coast's common-number pages hid Coastline's and Golden West's own. The reader now asks each college's own page (/coastline/courses/, /golden-west/courses/): a new-only reread asks for 16 at Coastline and 13 at Golden West, 8 and 5 of them courses with neither SLOs nor objectives. Golden West's answered 404 on December 24. Seven renumbered courses have their text on file under the new code and still wait: CHEM C180, C180L, C185 and C185L (CHEM C180C and C185C), ETHS G136 (AFS G100), ETHS G137 (ASAM G100) and MGMT G140 (BUS G140). The district's index holds no titles, so the outline has none to check. Its page prints one, which the filed read keeps as title_printed and the loader does not take yet.",
    "examples_note": "Golden West, the 63: ACCT G210; ART G105, G106; ARTH C1100, C1200; ATHL G235, G236; BUS G110; CJ G146, G151, G152; COLL G100; COMM C1000; COUN G103; CS G135; DANC G135, G136; DART G105, G222; ECON C2001, C2002; ENGL C1000, C1000E, C1002, C1003, G280, G281; ENGLG 127; ESLG 087; ETHS G101, G111, G121, G135, G136, G137, G150, G255; HIST C1001, C1002; KIN G110; MGMT G140, G152; PE G101, G108, G114, G127, G158, G176, G195; PEAC G100, G110, G150, G230; POLS C1000; PSCI G105, G120, G205; PSYC C1000, G167; SOC G101, G135; STAT C1000, C1000E. Coastline, the 28: ART C100, C101; ARTH C1100, C1200; CHEM C180, C180L, C185, C185L; COMM C1000; CST C104; CYBR C256; DMD C131; ECON C2001, C2002; EMGT C283; ENGL C1000, C1001; ESL C085N; FREN C280, C285; HIST C1001, C1002; MCOM C140; PE C102; PEC 115; POLS C1000; PSYC C1000; STAT C1000"
   },
   {
@@ -5476,14 +5478,14 @@
     "College of San Mateo: index 48633002808 holds 481; 68 to ask; it waits on the fresh link list and the 23-row retire",
     "College of the Sequoias: index 48487405316 (a PDF list on www.cos.edu) holds 706; 26 to ask"
    ],
-   "recheck_on": "2026-12-28",
+   "recheck_on": "2027-01-10",
    "frees": {
     "n": 235,
     "what": "courses"
    },
    "leaves_when": "The queue offers each of the five its new-only reread, or its fresh link list where the reread would ask for nothing, with a test; or each college's asked courses are shown to print no SLOs.",
    "key": "hunt-courses-link-list-indexes-reread-not-offered-s854",
-   "recheck_note": "S872n, 2026-12-24 (the 11:12Z firing): not built (outline queue of 11:13Z, live count 2026-12-24T09:25Z): Sierra (37 left of 597), College of San Mateo (259 of 632), College of the Sequoias (47 of 695), Gavilan (53 of 552) and Napa Valley (19 of 445) are each offered no reread, on the census verdict."
+   "recheck_note": "S872n, 2026-12-24 (the 11:12Z firing): not built (outline queue of 11:13Z, live count 2026-12-24T09:25Z): Sierra (37 left of 597), College of San Mateo (259 of 632), College of the Sequoias (47 of 695), Gavilan (53 of 552) and Napa Valley (19 of 445) are each offered no reread, on the census verdict. S881, 2027-01-01: the queue still offers none. By the reader's own count a new-only reread asks for 131 at Sierra (15 with neither SLOs nor objectives), 154 at College of San Mateo (87), 20 at Napa Valley (8) and 35 at College of the Sequoias (6). College of San Mateo's fresh link list comes first: today's indexer keeps the decimal numbers (AQUA 109.1), and 87 more of its courses stand there."
   },
   {
    "area": "courses",
@@ -6395,7 +6397,8 @@
    ],
    "pillar": "Collect",
    "from": "S880, the four colleges whose courses held no outcome and no reread was offered for (2026-12-29)",
-   "leaves_when": "City's own outcomes for these courses load from a public page or from a list the college hands over, or a reread shows City's group filled on the outlines"
+   "leaves_when": "City's own outcomes for these courses load from a public page or from a list the college hands over, or a reread shows City's group filled on the outlines",
+   "recheck_note": "S881, 2027-01-01: the district keeps one list of objectives on an outline for all its colleges, and the filed read holds it. A load (host=sdccd, kind=missing, the three colleges) gives 206 of City's courses that hold neither SLOs nor objectives their objectives, and 17 at Mesa and 9 at Miramar (flag listed_by_sister_college, 90). It adds no SLO: this row stays for those."
   },
   {
    "area": "courses",
@@ -9660,6 +9663,22 @@
     "owner": "COBIx"
    },
    "area": "skyview"
+  },
+  {
+   "id": "hunt-courses-rccd-renamed-subject-codes",
+   "kind": "correct",
+   "fields": [
+    "frees"
+   ],
+   "reason": "79 of the 137 are renamed codes whose outline the rule for renamed courses files (renamed_evidence, kb/course_key.py); 57 with no new code and ADM 69 are left, 44 at Riverside City and 14 at Moreno Valley.",
+   "on": "2027-01-01",
+   "by": "S881",
+   "before": {
+    "frees": {
+     "n": 137,
+     "what": "courses"
+    }
+   }
   }
  ]
 }
