@@ -1350,6 +1350,17 @@ def _():
     assert load.renamed_lines(own) == [], "nothing is said where no course was renamed"
 
 
+@check("⭐ the State's own renames: Delta's PSYC 7 outline also loads for PSYCH 7, the code the course list shows for the same control "
+       "number, and only under a title the State gives that course")
+def _():
+    own = _filed("san_joaquin_delta_handover", "PSYC 7")
+    assert own and {(r["college"], r["course_title"]) for r in own} == {("San Joaquin Delta College", "Abnormal Psychology")}, own
+    rows = load.renamed_rows(own)
+    assert {(r["course_code"], r["confidence"], r["flags"][-1]) for r in rows} == {("PSYCH 7", 90, load.RENAMED_COURSE)} and len(rows) == len(own), rows
+    assert load.renamed_rows([dict(r, course_title="Sport Psychology in Practice") for r in own]) == [], "the code now names another course"
+    assert len(load.renamed_rows([dict(r, course_title=None) for r in own])) == len(own), "no title to compare: the control number stands"
+
+
 @check("GUARD: the old code gets nothing from a misfiled outline, at another college, or where the same read prints an outline "
        "of its own for it")
 def _():

@@ -144,6 +144,41 @@ mblock = L.read(L.Fixture({
 check("⭐ the live read: of San Mateo's MUS.100, P.E.102 and AQUA 109.1 the first two hold the SLOs filed as MUS 100 and P.E. 102",
       mblock["program_courses"]["active_courses"] == 3 and mblock["outcomes"]["slo_courses_on_active"] == 2, mblock)
 
+# (2b'') the State's own renames: one control number under two codes (kb/_build_renamed_by_control_number.py; S881)
+import _build_renamed_by_control_number as RC  # noqa: E402
+HX = "Hx College"
+_listed = {HX: {"C1": ("PSYCH 7", "Abnormal Psychology"), "C2": ("SPAN 1", "Elementary Spanish I"), "C3": ("CIS 38", "Programming the Mobile Web"),
+                "C4": ("ENGL C1000", "Academic Reading and Writing"), "C5": ("ART 103", "Art History Ancient to Medieval"),
+                "C6": ("HUMAN 2", "Studies in Selected Cultures"), "C7": ("PSYCH 17", "Introduction to Counseling Theories"),
+                "C8": ("OLD 1", "A Closed Course"), "C9": ("ADED 731.1", "Skills"), "C10": ("SPAN 1H", "Honors Elementary Spanish I")},
+           "Gavilan College": {"G1": ("BIOS 1", "Biology")}}
+_file = lambda rows: {c: {n: {CK.pointless(k): (k, t) for k, t in codes} for n, codes in by.items()} for c, by in rows.items()}  # noqa: E731
+_program = _file({HX: {"C2": [("SPAN1H", "Honors Elementary Spanish I")], "C5": [("ARTHC1100", "Survey of Art from Prehistory to the Medieval Era")],
+                       "C6": [("HUMAN008", "Great Women in the Humanities")], "C8": [("NEW1", "A Closed Course")], "C9": [("ADED7311", "Skills")]},
+                  "Gavilan College": {"G1": [("BIOL1", "Biology")]}})
+_mis = _file({HX: {"C1": [("PSYC 7", "Abnormal Psychology")], "C3": [("CIS-120", "Data"), ("CIS-123", "Tableau")], "C4": [("ENGL 1A", "Academic Reading and Writing")],
+                   "C7": [("PSYC 17", "Intro to Counseling Theories")]}})
+_pairs, _left = RC.pairs_of(_listed, {HX: set(_listed[HX]) - {"C8"}, "Gavilan College": {"G1"}}, [(RC.PROGRAMS, _program), (RC.MIS, _mis)])
+check("⭐ one control number, two codes: a title written short and a common course number stand, and the newer file is asked first",
+      [(p["old"], p["new"], p["file"]) for p in _pairs] == [("PSYCH 7", "PSYC 7", RC.MIS), ("ART 103", "ARTHC1100", RC.PROGRAMS), ("PSYCH 17", "PSYC 17", RC.MIS)], _pairs)
+check("⭐ GUARD: a code another course holds, a control number with several codes, a local number under a common one and a title "
+      "that differs are left with their reason; a closed course, a missing decimal point and Gavilan give nothing",
+      {(x["old"], x["why"].split(" ")[0]) for x in _left} == {("SPAN 1", "another"), ("CIS 38", "the"), ("ENGL C1000", "the"), ("HUMAN 2", "the")}
+      and {x["why"] for x in _left if x["old"] in ("CIS 38", "HUMAN 2")} == {"the file gives this control number 2 other codes", RC.TITLES_DIFFER}, _left)
+check("the titles: MIS cuts a title to fit, and another course's title is never one",
+      RC.one_title("Introduction to Counseling Theories", "Intro to Counseling Theories") and RC.one_title("Stdnt Scss Hybrd Onl", "Student Success in Hybrid and Online Class")
+      and not RC.one_title("Creativ Innov Ldrshp", "The Creative Edge: Outstanding Leadership") and not RC.one_title("", "Skills"))
+with open(CK.RENAMED_BY_CONTROL, encoding="utf-8") as f:
+    RCF = json.load(f)
+_state = CK.one_control_number()
+check("⭐ the file: every pair is two codes of one control number, none at Gavilan, no outline stands for two courses, and its counts are its rows'",
+      RCF["count"] == len(RCF["rows"]) and RCF["left_count"] == sum(RCF["left_why"].values()) and not [r for r in RCF["rows"] if r["college"] in RC.LEFT_ALONE]
+      and all(CK.pointless(r["old"]) != CK.pointless(r["new"]) and r["control_number"].startswith("CCC") for r in RCF["rows"])
+      and len({(r["college"], CK.pointless(r["new"])) for r in RCF["rows"]}) == RCF["count"]
+      and _state["San Joaquin Delta College"]["PSYC7"] == [("PSYCH 7", ("Abnormal Psychology", "Abnormal Psychology"))], (RCF["count"], RCF["left_why"]))
+check("GUARD: the counts credit no pair of the State's files: only a load does", "PSYC7" not in CK.RENAMED_SQL
+      and not CK.renamed_credits(["San Joaquin Delta College"], {"PSYCH7"}, {"PSYC7"}))
+
 # (2c) a course the catalog renamed (Diablo Valley's BIOSC 116 is BIOL 116; S878n)
 DVC = "Diablo Valley College"
 RP = CK.renamed_pairs()

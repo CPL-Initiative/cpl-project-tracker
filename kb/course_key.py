@@ -96,6 +96,16 @@ def fold(raw: str | None) -> str | None:
     return FOLD_RE.sub(r"\1\2", raw) if raw else raw
 
 
+def pointless(code) -> str:
+    """The key as the State's Program Course File spells it, with no decimal point and no ampersand (Cerritos's A&P 200 is
+    AP200 there); empty for an empty code."""
+    return re.sub(r"[.&]", "", fold(raw_key(code)) or "")
+
+
+# A common course number (AB 1111): ENGL C1000, ARTH C1100H, MATH C2210.
+COMMON_NUMBER = re.compile(r"^[A-Z]{3,5}C[12]\d{3}[A-Z]{0,2}$")
+
+
 def ambiguous(*code_sets) -> set:
     """The folded keys two distinct raw keys share inside any one of the given sets (one set per source)."""
     out = set()
@@ -214,6 +224,7 @@ RENAMED_PAGES = os.path.join(_REFERENCE, "elumen_renamed_course_pages.json")
 RENAMED_CROSSWALK = os.path.join(_REFERENCE, "renamed_course_codes_rccd_reedley.json")
 RENAMED_COASTLINE = os.path.join(_REFERENCE, "renamed_course_codes_coastline.json")
 RENAMED_FILES = (RENAMED_PAGES, RENAMED_CROSSWALK, RENAMED_COASTLINE)
+RENAMED_BY_CONTROL = os.path.join(_REFERENCE, "renamed_course_codes_by_control_number.json")
 
 
 def _variants(code) -> tuple:
@@ -273,6 +284,18 @@ def listed_as(path: str = "") -> dict:
             codes = out.setdefault(name, {}).setdefault(fold(raw_key(new)), [])
             if fold(raw_key(old)) not in {fold(raw_key(c)) for c in codes}:
                 codes.append(old.strip())
+    return out
+
+
+def one_control_number(path: str = "") -> dict:
+    """{college name: {other code's pointless key: [(the code the course list shows, (its title, the other title))]}}, from
+    the State's own files (kb/_build_renamed_by_control_number.py): one control number, two codes. For the load alone. The
+    counts read no pair from here, so a course counts once its text is on file under the code the list shows."""
+    with open(path or RENAMED_BY_CONTROL, encoding="utf-8") as f:
+        rows = json.load(f)["rows"]
+    out: dict[str, dict[str, list]] = {}
+    for r in rows:
+        out.setdefault(r["college"], {}).setdefault(pointless(r["new"]), []).append((r["old"], (r["old_title"], r["new_title"])))
     return out
 
 

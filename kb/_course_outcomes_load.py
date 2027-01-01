@@ -79,8 +79,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _course_outcomes_headings import (AFTER_WORDS, MOVED, PAGE_WORDS_WHY, SHORT, TOPIC, other_course_marks,  # noqa: E402
                                        settle_lists, slos_from_list_marks)
 from _outcome_read_order import _NEVER, _when, read_ranks  # noqa: E402
-from course_key import family_members, family_names, fold, listed_as, raw_key  # noqa: E402
+from course_key import family_members, family_names, fold, listed_as, one_control_number, pointless, raw_key  # noqa: E402
 from loaded_outranks_notes import STAND_IN_FLAGS, counts_toward_loaded  # noqa: E402
+from state_courses import one_title  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT_DIR = os.path.join(HERE, "course_outcomes")
@@ -556,7 +557,9 @@ def family_rows(rows: list[dict]) -> tuple[list[dict], list[dict]]:
 # catalog year renamed it, and the outline prints the new one: Moreno Valley's ECO 7 is ECON C2002, Diablo Valley's BIOSC
 # 116 is BIOL 116. Its text loaded under the new code alone, so a reader who opens ECO 7 found none, and the course counted
 # as lacking both kinds. The outline loads under its own code as before, and also under each old code a file pairs it
-# with (listed_as in kb/course_key.py). 90: a public page of the college or its district shows the rename.
+# with (listed_as in kb/course_key.py). 90: a public page of the college or its district shows the rename, or the State
+# files both codes under the course's one control number (one_control_number) and the outline's own title is one of the
+# two titles the State gives it, so a code the college has since given to another course is not taken for the old one.
 RENAMED_COURSE = "renamed_course"
 RENAMED_CONFIDENCE = 90
 SECOND_CODE_FLAGS = {FAMILY_OUTLINE, RENAMED_COURSE}      # a row filed under a code its outline does not print alone
@@ -566,12 +569,15 @@ def renamed_rows(rows: list[dict]) -> list[dict]:
     """A row under each old code of every renamed course whose outline is in `rows`. Asked where family_rows is. A course
     with a row of its own in the same read gets none, and neither does any course from a misfiled outline."""
     own = {_posted_key(r["college"], r["course_code"], r["kind"]) for r in rows if counts_toward_loaded(r.get("flags"))}
-    pairs, out = listed_as(), []
+    pairs, state, out = listed_as(), one_control_number(), []
     about_the_code = _state_file()[0].SCORING_FLAGS | {NOT_IN_RECORDS}       # said of the new code, not of the old one
     for r in rows:
         if not counts_toward_loaded(r.get("flags")):
             continue
-        for old in (pairs.get(r["college"]) or {}).get(fold(raw_key(r["course_code"]) or ""), ()):
+        named, title = list((pairs.get(r["college"]) or {}).get(fold(raw_key(r["course_code"]) or ""), ())), r.get("course_title")
+        named += [old for old, titles in (state.get(r["college"]) or {}).get(pointless(r["course_code"]), ())
+                  if not title or any(one_title(title, t) for t in titles)]
+        for old in named:
             key = _posted_key(r["college"], old, r["kind"])
             if key not in own:
                 own.add(key)
