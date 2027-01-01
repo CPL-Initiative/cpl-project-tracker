@@ -175,6 +175,16 @@ check("the rewrite keeps the before values and the record's notes",
       and a["notes"] == "kept" and a["collected"] is None and any("course_outcomes_a_100.json" in e for e in a["evidence"]), a)
 json.dump(reg, open(os.path.join(root, PR.REGISTRY), "w"), indent=1)
 check("a second run changes nothing", PR.plan(root)[1] == [], PR.plan(root)[1])
+# A college whose SLOs stand in its own reports (Cerritos, one a subject; Cañada, two a department, S881): the filed read's
+# own head, as its load's receipt will name it.
+filed = json.load(open(os.path.join(PR.ROOT, "kb/course_outcomes/canada_slo_reports/read_53134658857_p1of1.json"), encoding="utf-8"))
+root = _fixture([_rec("Cañada College", "none_found")], {"course_outcomes_canada_1.json": _receipt("Cañada College", 30)},
+                {"Cañada College": {"slos": 25}}, {"kb/course_outcomes/x/read_1.json": filed})
+_, changes, left = PR.plan(root)
+check("a load of a college's SLO reports gives its record the reports' page and their reader",
+      [(w["college"], new["method"], new["path_state"]) for _, new, w in changes]
+      == [("Cañada College", "pdf_parse", "loaded_and_repeatable")] and left == []
+      and "canadacollege.edu/assessmentsloplo/plos.php" in changes[0][1]["source_url_or_location"], (changes, left))
 # One unknown system names its own record and holds back no other: on 2026-12-31 a hand-over nobody had added to SYSTEMS
 # stopped the whole step while the loads of 19 more colleges waited behind it.
 root = _fixture([_rec("A College", "none_found"), _rec("B College", "none_printed")],
