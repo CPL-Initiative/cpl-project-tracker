@@ -1,7 +1,7 @@
 ---
 title: "Admin tab / the side menu as data — lane state"
 created: 2026-08-28
-updated: 2026-12-30
+updated: 2027-01-01
 tags: [reference, roadmap-lane]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference/lanes
@@ -39,6 +39,10 @@ it stood before the sweep, in [`roadmap_archive_11`](../../roadmap_archive_11.md
   `orgs`. The same people may save it, the same log keeps it, and a save of the menu and *Start over* both leave it alone. *More places* offers
   the views whose *Seen by* is Everyone, then those for people who are signed in, marked *Team*; the front skips a view for a reader who may not
   open it. A view that needs a sign-in link, or is off the menu, is not offered.
+- **This week in the colleges stands in the header's right third** (Sam, January 1, 2027), one sentence at a time, seven seconds each, with the
+  colleges it names lit on the range and *Next*, *Pause* and *See all* under it. At 900 pixels and below it stands under the figures. The section
+  below the figures is gone; the daily file, `kb/status/front_week.json`, is the same. A new word in `cobi_front.js` takes its blue from `LINK`.
+- **Later, in the same place: a CPL coordinator of the week,** with a picture and a short bio the coordinator sends in (Sam: *"not yet, of course"*).
 - **On the tab today:** Front page, Arrange the menu, every menu item and what protects it, Blast Radius, the live-session banner, the Public Library list and
   the funding approvers.
 - **Three tabs read *Not checked*,** down from five: Activities, Military Partnerships and *Exhibits, Credit Recs, Adoption*. Every public table has row

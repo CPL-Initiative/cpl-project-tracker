@@ -1,18 +1,22 @@
 // The first moments of a visit to COBI (cobi_front.js, drawStill), measured in a browser.
 //
 // On a slow line the page arrives before its scripts do. Until the front can be drawn, the sky, the logo and the three
-// figures stand still. This holds the page's last script back, measures what stands there, lets the script come and
-// measures again: nothing a reader has already seen may move or change. Until then CPL Analytics stays unseen, because
-// Today is drawn above it. Six states: Today wide, on a tablet, on a phone and on a small one, where the line under a
-// figure takes two, and an open view wide and on a phone. That line, with the goal and the average for each student, waits
-// unseen until the figures are in.
+// figures stand still. This holds the page's last script back, and the file this week's sentences come from, measures what
+// stands there, lets both come and measures again: nothing a reader has already seen may move or change. Until then CPL
+// Analytics stays unseen, because Today is drawn above it. Seven states: Today wide, on a tablet, on a phone and on a small
+// one, where the line under a figure takes two, a phone in a week without news, and an open view wide and on a phone. That
+// line, with the goal and the average for each student, waits unseen until the figures are in. On a phone the week stands
+// under the figures and the sky keeps its room from the start; without news it gives the room back as soon as it knows, so
+// there only the script is held.
 //
 // It needs a browser, so `npm test` does not run it (tests/run.js runs *.test.js). `npm run a11y -- cobi-front` does.
+const { WEEK, FILE } = require("./cobi_front_contrast.js");
 const STATES = [
   { name: "Today", at: [1440, 900], figures: 3 },
   { name: "Today, tablet", at: [1024, 800], figures: 3 },
   { name: "Today, phone", at: [390, 844], figures: 3 },
   { name: "Today, small phone", at: [320, 700], figures: 3 },
+  { name: "Today, phone, a week without news", at: [390, 844], figures: 3, quiet: true },
   { name: "a view", at: [1440, 900], hash: "#cpl-news", figures: 0 },
   { name: "a view, phone", at: [390, 844], hash: "#cpl-news", figures: 0 }
 ];
@@ -42,15 +46,20 @@ module.exports = async function (page) {
     let go;
     const held = new Promise((ok) => { go = ok; });
     await page.route(isLast, async (r) => { await held; await r.fallback(); });
+    const week = async (r) => { if (!s.quiet) await held; await r.fulfill({ json: s.quiet ? { as_of: WEEK.as_of, since: null } : WEEK }); };
+    await page.route(FILE, week);
     await page.setViewportSize({ width: s.at[0], height: s.at[1] });
     await page.goto("about:blank");
     await page.goto(url + (s.hash || ""), { waitUntil: "commit" });
     /* the figures stand, and the page has come as far as the script that is held */
     const stood = await page.waitForFunction((end) => document.querySelectorAll(".cfr-still .cfr-fig").length === 3 && Array.from(document.scripts).some((n) => n.src.includes(end)), last, { timeout: 20000 }).catch(() => null);
+    if (s.quiet) await page.waitForFunction(() => !document.documentElement.hasAttribute("data-cfr-week"), null, { timeout: 20000 }).catch(() => null);
     const early = stood && await page.evaluate(places);
     go();
-    const drawn = await page.waitForSelector("html.cfr-ready", { state: "attached", timeout: 20000 }).catch(() => null), late = drawn && await page.evaluate(places);
-    await page.unroute(isLast);
+    const drawn = await page.waitForSelector("html.cfr-ready", { state: "attached", timeout: 20000 }).catch(() => null);
+    if (s.figures && !s.quiet) await page.waitForSelector(".cfr-week .cfr-now", { timeout: 20000 }).catch(() => null);
+    const late = drawn && await page.evaluate(places);
+    await page.unroute(isLast); await page.unroute(FILE, week);
     if (!early || !late) { say(false, (early ? "the front was not drawn" : "nothing stood still") + " within 20 seconds"); continue; }
     const names = Object.keys(early.all), moved = names.filter((k) => early.all[k] !== late.all[k]).map((k) => k + ": " + early.all[k] + " -> " + late.all[k]);
     if (names.length !== 4 + 3 * s.figures) moved.push("only " + names.join(", ") + " stood");
