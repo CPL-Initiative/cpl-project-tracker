@@ -94,8 +94,8 @@ the Item column, so they are never the columns that run off the edge. Every colu
 **Job tables (Sam, 2027-01-01).** A job at `#commons/lists/<list>/job/<id>` that works items one at a time also shows those items
 as a table of four short columns: #, Code (with its printed title), Recommended pick (the recommended code in bold, then its short
 name), and Page pick ("Same" and the value when it matches, or a flag and the page's value when it differs). The flag is a thin
-outline warning triangle in deep red (#9C1219), never an emoji character, with the accessible label "Differs from page". Scores stay
-regular weight. The evidence sits in a numbered list under the table, not in extra columns. A row for a local subject code shows a
+outline warning triangle in the page's red (`--red-alert`), never an emoji character, with the accessible label "Differs from page".
+Each score is the shared 0 to 100 bar, its number in regular weight. No note under the table explains it. The evidence sits in a numbered list under the table, not in extra columns. A row for a local subject code shows a
 short summary of its courses by the common subject of the M-ID card each sits on, largest group first ("MULT 11 · DRAF 5"), and a
 *Show courses* button (`aria-expanded`, never hover) opens the courses, grouped under those subjects with each group's count. The
 table and the opened courses stay within the pane at 480px.

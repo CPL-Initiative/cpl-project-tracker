@@ -251,6 +251,7 @@
     var a = jobCodeOf(st.names, rec.name || rec.text).name || rec.text, b = x.now || "";
     return String(a).toLowerCase() !== String(b).toLowerCase();
   }
+  function jobSure(score, about) { return el("div", { class: "ccol-jobt-sure" }, [bar100(Math.round(score), about)]); }
   function differsFlag() {
     var ns = "http://www.w3.org/2000/svg";
     var svg = document.createElementNS(ns, "svg");
@@ -305,9 +306,9 @@
     if (!id || !roundOf(id)) return null;
     if (!st || st.job !== id || st.loading) return el("p", { class: "ccol-src", text: "Reading the job's items…" });
     var items = st.found ? st.items : st.items.slice(st.from, st.end);
-    if (!items.length) return el("p", { class: "ccol-src", id: "ccol-job-table", text: "No item of this job is waiting, so there is no table of recommendations." });
+    if (!items.length) return el("p", { class: "ccol-src", id: "ccol-job-table", text: "No item of this job is waiting." });
     var codeJob = !!CODE_JOBS[id];
-        var box = el("section", { class: "ccol-jobt", id: "ccol-job-table", "aria-label": "The job's items" });
+    var box = el("section", { class: "ccol-jobt", id: "ccol-job-table", "aria-label": "The job's items" });
     var it = jobHere(id);
     box.appendChild(el("h4", { class: "ccol-jobt-h", text: (it && it.name ? it.name : "This job") + ": " + fmt(items.length) + (items.length === 1 ? " item" : " items") }));
     var wrap = el("div", { class: "ccol-jobt-wrap", tabindex: "0", role: "region", "aria-label": "The job's items table" });
@@ -338,7 +339,7 @@
         if (groups && groups.length) codeTd.appendChild(el("span", { class: "ccol-code ccol-under ccol-jobt-groups", text: groups.map(function (g) { return g.g + " " + g.list.length; }).join(" · ") }));
         (x.open || []).forEach(function (o) { codeTd.appendChild(el("span", { class: "ccol-code ccol-under", text: o.college + (x.open.length > 1 || !groups ? ", " + fmt(o.n) + (o.n === 1 ? " course" : " courses") : "") })); });
         var openKey = id + "|" + x.key, isOpen = !!JOBT.open[openKey];
-        var b = el("button", { type: "button", class: "ccol-word ccol-jobt-open", "aria-expanded": isOpen ? "true" : "false", text: isOpen ? "Hide courses" : "Show courses" });
+        var b = el("button", { type: "button", class: "ccol-word ccol-jobt-open", id: "ccol-jobt-open-" + encodeURIComponent(openKey), "aria-expanded": isOpen ? "true" : "false", text: isOpen ? "Hide courses" : "Show courses" });   /* paint() gives the focus back by id */
         b.addEventListener("click", function () { JOBT.open[openKey] = !isOpen; paint(); });
         codeTd.appendChild(el("div", {}, [b]));
       } else {
@@ -356,15 +357,14 @@
         if (rc.code && rc.name) recTd.appendChild(document.createTextNode(" " + rc.name));
         if (rec.also && rec.also.length) recTd.appendChild(el("span", { class: "ccol-code ccol-under", text: "Also: " + rec.also.join(", ") }));
       }
-      if (rec && rec.conf != null) recTd.appendChild(el("span", { class: "ccol-code", text: String(Math.round(rec.conf)) }));
+      if (rec && rec.conf != null) recTd.appendChild(jobSure(rec.conf, "Recommended pick"));
       tr.appendChild(recTd);
       var pageTd = el("td", { class: "ccol-left" });
-      if (differs) pageTd.appendChild(differsFlag());
       page.forEach(function (p, k) {
-        var t = codeJob ? (p.code ? p.code + (p.conf != null ? " " + Math.round(p.conf) : "") + (/^under /.test(p.text) ? "" : "") : p.text || "no common subject yet") : (p.text || "None yet");
-        if (codeJob && p.code) t = p.code + (p.conf != null ? " " + Math.round(p.conf) : "");
-        var pre = k ? "; " : differs ? " " : !rec ? "" : codeJob ? (p.code ? "Same " : "") : p.text ? "Same " : "";
-        pageTd.appendChild(el("span", { class: differs ? "" : "ccol-jobt-same", text: pre + t }));
+        var t = codeJob ? p.code || p.text || "no common subject yet" : p.text || "None yet";
+        var same = !k && !differs && rec && (codeJob ? p.code : p.text);
+        pageTd.appendChild(el("div", {}, [differs && !k ? differsFlag() : null, (same ? "Same " : "") + t]));
+        if (p.conf != null) pageTd.appendChild(jobSure(p.conf, "Page pick"));
       });
       if (!page.length) pageTd.appendChild(document.createTextNode("None yet"));
       tr.appendChild(pageTd);
@@ -394,7 +394,6 @@
         return el("li", { value: String(e.n) }, [el("span", { text: e.key + ": " + (e.why || "") + (e.also && e.also.length ? (e.why ? ". " : "") + "Other names for this code: " + e.also.slice(0, 3).map(function (t) { return t[0]; }).join(", ") : "") })]);
       })));
     }
-    box.appendChild(el("p", { class: "ccol-src ccol-jobt-note", text: "The flag marks a recommendation that differs from the page's pick. Scores are out of 100." + (codeJob ? " The courses come from each college's course list, grouped by the common subject of the M-ID card each course sits on. A course on no M-ID card is under No card yet." : "") }));
     return box;
   }
 
@@ -2961,9 +2960,9 @@
       ".ccol-wrap td{white-space:normal;overflow-wrap:break-word;vertical-align:top;}",
       ".ccol-jobt{margin:8px 0 12px;min-width:0;max-width:100%;}.ccol-jobt-h{margin:0 0 6px;font-size:15px;color:var(--cmn-heading);}.ccol-jobt-wrap{max-width:100%;overflow-x:auto;min-width:0;}",
       ".ccol-jobt-table{width:100%;table-layout:fixed;}.ccol-jobt-table td,.ccol-jobt-table th{overflow-wrap:break-word;vertical-align:top;}.ccol-jobt-n{font-weight:400;}.ccol-jobt-code{font-weight:400;}.ccol-jobt-rec{font-weight:700;}",
-      ".ccol-jobt-diff{display:inline-flex;align-items:center;color:#9C1219;vertical-align:-2px;margin-right:2px;}.ccol-jobt-flag{display:block;}.ccol-jobt-open{margin-top:2px;}",
+      ".ccol-jobt-diff{display:inline-flex;align-items:center;color:var(--red-alert);vertical-align:-2px;margin-right:2px;}.ccol-jobt-flag{display:block;}.ccol-jobt-open{margin-top:2px;}",
       ".ccol-jobt-detail td{background:var(--cmn-surface);padding:6px 10px 8px 18px;}.ccol-jobt-gh{margin:6px 0 2px;font-weight:600;}.ccol-jobt-cl{margin:0 0 4px;padding-left:18px;}.ccol-jobt-cl li{overflow-wrap:break-word;}",
-      ".ccol-jobt-eh{margin:8px 0 2px;font-weight:600;font-size:13px;}.ccol-jobt-ev{margin:0 0 4px;padding-left:22px;font-size:12px;}.ccol-jobt-ev li{overflow-wrap:anywhere;}.ccol-jobt-note{font-size:12px;}",
+      ".ccol-jobt-eh{margin:8px 0 2px;font-weight:600;font-size:13px;}.ccol-jobt-ev{margin:0 0 4px;padding-left:22px;font-size:12px;}.ccol-jobt-ev li{overflow-wrap:anywhere;}",
       /* Narrow panes (Sam, 2027-01-01): the table fills its box, cells wrap instead of clipping, and nothing pushes the table past its box. */
       ".ccol-scroller{max-width:100%;min-width:0;}.ccol-table{max-width:100%;}.ccol-table td,.ccol-table th{overflow-wrap:break-word;min-width:0;}",
       ".ccol-wrap td .ccol-item-btn,.ccol-wrap td .ccol-code,.ccol-wrap td a{white-space:normal;overflow-wrap:break-word;max-width:100%;}",

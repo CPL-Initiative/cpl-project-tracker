@@ -68,8 +68,8 @@ lightweight standing practices — honor them in normal work.
   covers both HTMLs without a Rule-4 mirror. Only the global `:root` tokens need
   the mirror.
 - **No horizontal scroll whenever feasible (Sam, 2026-06-11).** Tables/grids
-  fit the viewport at desktop widths: tighten cell padding/fonts, truncate
-  long text cells with ellipsis + the full value in `title`, fold redundant
+  fit the viewport at desktop widths: tighten cell padding/fonts, wrap
+  long text cells by default instead of truncating them (Sam, 2027-01-01), fold redundant
   suffixes ("X Community College District" → "X CCD"), shorten headers
   (`P1`/`P2`/`P3` + a `title`), and prefer drill-in rows over extra columns.
   Keep `overflow-x: auto` on the wrapper only as the narrow-screen safety
