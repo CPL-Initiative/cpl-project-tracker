@@ -28,15 +28,7 @@ const API = require("../" + SHARED);
 const PAGES = ["*.js", "*.mjs", "*.html"];
 
 // The page files still to come: each holds a copy until the second part of this change. None joins the list.
-const STILL = `activity_summaries.js admin.js adopt_panel.js annual_report.js assoc_editor.js budget_editor.js budget_ledger.js
-  card_raci.js card_updates.js cloudflare-worker-proxy.js cobi_brand.js coci_lookup.js college_briefing.js college_cpl_workbook.js
-  college_identity.js commons_canonical_lists.js comms.js contracts.js cpl_chat.js cpl_funding.js cpl_memory.js cpl_news.js
-  cpl_pathways.js cpl_session.js cpl_stories.js fact-sheet/factsheet_edit.js first_light.js governance.js gr_priorities.js
-  kb-portal/config.js library.js map_cleanup_views.js map_data_quality.js map_export.js map_team_queue.js map_users.js
-  master_report.js mission_control.js nav_overlay.js nc_learning_partners.js program_requirements.js project_lifecycle.js
-  projects_editor.js prototype/ccr_universe.js prototype/skyview.html raci.js report_generator.js reviewer_signin.js
-  sierra/sierra.js sierra_training.js statewide_interactive.js team_phrase.js team_phrases.js tests/worker_credential.test.js
-  tmc_builder.js workplan_goals.js`.split(/\s+/);
+const STILL = ["cpl_funding.js", "tests/worker_credential.test.js"];
 // The budget letters' own database is another project with its own key, in these two files.
 const OTHER_PROJECT = ["budget-support/web/config.js", "kb-portal/config.js"];
 
@@ -62,7 +54,7 @@ function keysIn(text, file) {
   return older.concat(newer);
 }
 const holders = git(["grep", "-lzE", "eyJ|sb_publishable_", "--"].concat(PAGES)).filter((f) => keysIn(read(f), f).length);
-const strays = holders.filter((f) => f !== SHARED && !STILL.includes(f));
+const strays = holders.filter((f) => f !== SHARED && !STILL.includes(f) && f !== "cloudflare-worker-proxy.js");
 check("⭐ (a) no script or page outside the list carries a copy of the key", strays.length === 0, strays.join(", ") + " (read it from " + SHARED + ": CPL_API.headers())");
 const done = STILL.filter((f) => !holders.includes(f));
 check("⭐ (a) every file on the list still carries one, so a converted file leaves the list", done.length === 0, done.join(", "));
@@ -80,18 +72,27 @@ check("(a) the shared file carries the one copy", keysIn(read(SHARED), SHARED).l
 }
 
 // ── (b) a page loads the shared file before any script that reads it ──
-const scripts = git(["ls-files", "-z", "--"].concat(PAGES)).filter((f) => !/^(tests|chatbox)\//.test(f));
-const readers = new Set(git(["grep", "-lzw", "CPL_API", "--"].concat(PAGES)).filter((f) => f !== SHARED && !/^(tests|chatbox)\//.test(f)));
-// A script that loads a reader by name is one too: the Catalog fetches evidence.js when a request opens.
-function withLoaders(set, namers) {
+// Tests, the server's own folder and the build tools are no part of a page; a11y.config.js lists pages and scripts by name.
+const OUTSIDE = /^(tests|chatbox|scripts|tools|vendor)\/|(^|\/)a11y\.config\.js$/;
+const scripts = git(["ls-files", "-z", "--"].concat(PAGES)).filter((f) => !OUTSIDE.test(f));
+const readers = new Set(git(["grep", "-lzw", "CPL_API", "--"].concat(PAGES)).filter((f) => f !== SHARED && !OUTSIDE.test(f)));
+// A script that loads a reader by name is one too: the Catalog fetches evidence.js when a request opens. `named` gives, for
+// each script, the scripts its own text names in a string.
+function withLoaders(set, named) {
   const all = new Set(set);
   for (let grew = true; grew;) {
     grew = false;
-    [...all].filter((f) => /\.m?js$/.test(f)).forEach((f) => namers(path.basename(f)).forEach((n) => { if (!all.has(n) && n !== SHARED) { all.add(n); grew = true; } }));
+    const bases = new Set([...all].map((f) => path.basename(f)));
+    Object.keys(named).forEach((f) => { if (!all.has(f) && f !== SHARED && named[f].some((n) => bases.has(n))) { all.add(f); grew = true; } });
   }
   return all;
 }
-const needs = withLoaders(readers, (base) => git(["grep", "-lzE", "[\"'`/]" + base.replace(/\./g, "\\.") + "(\\?[^\"'`]*)?[\"'`]", "--", "*.js", "*.mjs"]).filter((f) => !/^(tests|chatbox)\//.test(f) && !/(^|\/)a11y\.config\.js$/.test(f)));
+const NAMES = {};
+git(["grep", "-hoE", "--null", "-H", "[\"'`/][A-Za-z0-9_.-]+\\.m?js(\\?[^\"'`]{0,40})?[\"'`]", "--", "*.js", "*.mjs"]).join("\0").split("\n").forEach((line) => {
+  const at = line.indexOf("\0"), f = line.slice(0, at), n = (/([A-Za-z0-9_.-]+\.m?js)/.exec(line.slice(at + 1)) || [])[1];
+  if (at > 0 && n && !OUTSIDE.test(f)) (NAMES[f] = NAMES[f] || []).push(n);
+});
+const needs = withLoaders(readers, NAMES);
 // The page's fault, or "": its first script that needs the shared file, and where the shared file stands.
 function late(html, page, need) {
   const re = /<script\b([^>]*)>([\s\S]*?)<\/script>/gi, text = html.replace(/<!--[\s\S]*?-->/g, "");
@@ -113,7 +114,7 @@ check("⭐ (b) every page that loads a script reading the shared file loads the 
 const loading = pages.filter((p) => new RegExp("<script[^>]+src=[\"'][./]*" + SHARED.replace(".", "\\.")).test(read(p)));
 check("(b) the pages that load it are found: the Library, the Catalog and its evidence page", ["library/index.html", "library/adopt/index.html", "library/adopt/evidence/index.html"].every((p) => loading.includes(p)), loading.join(", "));
 check("(b) the scripts that read it are found, and the Catalog needs it for evidence.js too", ["library/public_library.js", "library/adopt/adopt.js", "library/adopt/evidence.js"].every((f) => readers.has(f))
-  && withLoaders(new Set(["library/adopt/evidence.js"]), (b) => (b === "evidence.js" && /["']\.\/evidence\.js["']/.test(read("library/adopt/adopt.js")) ? ["library/adopt/adopt.js"] : [])).has("library/adopt/adopt.js"));
+  && withLoaders(new Set(["library/adopt/evidence.js"]), NAMES).has("library/adopt/adopt.js"));
 {
   const need = new Set(["library/x.js"]), tag = (s, more) => '<script src="' + s + '"' + (more || "") + "></script>";
   const p = (...tags) => late("<body>" + tags.join("\n") + "</body>", "library/index.html", need);

@@ -16,7 +16,7 @@ import {
   SUPABASE_URL, SUPABASE_ANON, RAW_BASE, TREE_API,
   SECTIONS, TOP_LEVEL_DOCS, FALLBACK_TREE,
   REPO_OWNER, REPO_NAME, WRITE_BRANCH, PROXY_URL,
-  TEAM_SUPABASE_URL, TEAM_SUPABASE_ANON, TEAM_PASS_KEY,
+  TEAM_SUPABASE_URL, TEAM_PASS_KEY,
 } from "./config.js";
 
 const sb = createClient(SUPABASE_URL, SUPABASE_ANON, {
@@ -50,7 +50,7 @@ async function init() {
 // builder so the URL/header contract stays unit-tested.
 function verifyPhrase(phrase) {
   if (!phrase || !String(phrase).trim()) return Promise.resolve(false);
-  const req = window.KBComposer.teamPassRequest(TEAM_SUPABASE_URL, TEAM_SUPABASE_ANON, phrase);
+  const req = window.KBComposer.teamPassRequest(TEAM_SUPABASE_URL, phrase);
   return fetch(req.url, { method: req.method, headers: req.headers, body: req.body })
     .then((r) => (r.ok ? r.json() : false))
     .then((v) => v === true)

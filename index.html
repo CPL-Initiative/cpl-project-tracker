@@ -22,6 +22,10 @@
          every navigation. Rule 4: identical in both HTMLs. -->
     <script src="cpl_theme.js"></script>
 
+    <!-- The site's public key and the headers a call carries (window.CPL_API). First, because the scripts below and the
+         tabs tabs.js loads later all read it. Rule 4: identical in both HTMLs. -->
+    <script src="cpl_api.js"></script>
+
     <!-- COBI's front: the sky, the ridges of colleges and the menu across the top. It draws only when it is switched
          on, and does nothing at all until then. In <head> for the reason above: the page would otherwise paint the
          old header first. Rule 4: identical in both HTMLs. -->

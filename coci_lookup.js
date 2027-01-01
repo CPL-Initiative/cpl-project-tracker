@@ -267,7 +267,8 @@
    * the spellings a college prints its code in (ENGL 300, ENGL300, ENGL-300). A failed read
    * says so; it never passes for none. */
   var REST = (window.CPL_SUPABASE_URL || "https://hvuwhnbuahrtptokpqfh.supabase.co") + "/rest/v1";
-  var SUPABASE_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh2dXdobmJ1YWhydHB0b2twcWZoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU1NzI0ODEsImV4cCI6MjA5MTE0ODQ4MX0.p0q-93iTM0GkF2z8_q7Vvl1tsX9SFGMM-W7Wdx7WfmM";
+  // The public key comes from cpl_api.js, which the page loads first. Without that file a call carries no key and is refused.
+  function apiHeaders(token, extra) { var A = window.CPL_API; return A ? A.headers(token, extra) : (extra || {}); }
   var OUTCOME_SOURCE = { course_outline: "the course outline of record", catalog: "the catalog's course page" };
   /* The address of an outcome's source where any reader may open it, else "" and the source is named without a link
      (outline_links.js). A page that has not read that list links no report. */
@@ -300,7 +301,7 @@
         "&course_code=in.(" + codes.map(function (c) { return encodeURIComponent('"' + c.replace(/"/g, "") + '"'); }).join(",") + ")" +
         "&order=loaded_at.desc,id.desc";
       outcomeCache[key] = Promise.resolve().then(function () {
-        return fetch(url, { headers: { apikey: SUPABASE_ANON, Authorization: "Bearer " + SUPABASE_ANON } });
+        return fetch(url, { headers: apiHeaders() });
       }).then(function (res) {
         if (!res.ok) throw new Error("course_outcomes answered " + res.status);
         return res.json();
@@ -485,7 +486,7 @@
     function page(from, token) {
       return fetch(REST + "/kb_curation?" + assignSelect(token) + "&field=eq.merge_into" +
         "&course_id=like." + encodeURIComponent("CN:") + "%25&order=course_id.asc",
-        { headers: { apikey: SUPABASE_ANON, Authorization: "Bearer " + (token || SUPABASE_ANON), "Range-Unit": "items", Range: from + "-" + (from + PAGE - 1) } })
+        { headers: apiHeaders(token, { "Range-Unit": "items", Range: from + "-" + (from + PAGE - 1) }) })
         .then(function (res) { if (!res.ok) throw new Error("the service answered " + res.status); return res.json(); })
         .then(function (rows) {
           if (!Array.isArray(rows)) throw new Error("the service sent no list");
@@ -523,13 +524,13 @@
     }
     return ccFresh().then(function (sess) {
       if (!sess) { done("Your sign-in has ended. Sign in again, then assign."); return null; }
-      var auth = { apikey: SUPABASE_ANON, Authorization: "Bearer " + sess.access_token };
+      var auth = apiHeaders(sess.access_token);
       return fetch(one(sess.access_token), { headers: auth }).then(function (res) { if (!res.ok) throw new Error("the service answered " + res.status); return res.json(); })
         .then(function (rows) {
           if (!Array.isArray(rows)) throw new Error("the service sent no list");
           if (rows.length) { stands(rows[0], sess); return null; }
           return fetch(REST + "/kb_curation", { method: "POST",
-            headers: { apikey: SUPABASE_ANON, Authorization: "Bearer " + sess.access_token, "Content-Type": "application/json", Prefer: "resolution=ignore-duplicates,return=representation" },
+            headers: apiHeaders(sess.access_token, { "Content-Type": "application/json", Prefer: "resolution=ignore-duplicates,return=representation" }),
             body: JSON.stringify([{ course_id: key, field: "merge_into", value: target, reviewer_email: sess.email }]) })
             .then(function (res) {
               if (!res.ok) { done("The save did not land (the service answered " + res.status + "). Nothing changed."); return null; }
@@ -557,7 +558,7 @@
     ccFresh().then(function (sess) {
       if (!sess) { done("Your sign-in has ended. Sign in again, then take it back."); return null; }
       return fetch(REST + "/kb_curation?course_id=eq." + encodeURIComponent("CN:" + r.ctrl) + "&field=eq.merge_into&value=eq." + encodeURIComponent(was.to),
-        { method: "DELETE", headers: { apikey: SUPABASE_ANON, Authorization: "Bearer " + sess.access_token, Prefer: "return=representation" } })
+        { method: "DELETE", headers: apiHeaders(sess.access_token, { Prefer: "return=representation" }) })
         .then(function (res) {
           if (!res.ok) { done("It was not taken back (the service answered " + res.status + "). The assignment stands."); return null; }
           return res.json().then(function (gone) {
@@ -761,7 +762,7 @@
     var sess = ccSession(), token = sess && sess.access_token;
     return fetch(REST + "/kb_curation?select=course_id,value,reviewed_at" + (token ? ",reviewer_email" : "") + "&field=eq." + RULE_FIELD +
       "&course_id=like." + encodeURIComponent(RULE_PREFIX) + "%25&order=course_id.asc",
-      { headers: { apikey: SUPABASE_ANON, Authorization: "Bearer " + (token || SUPABASE_ANON), "Range-Unit": "items", Range: "0-999" } })
+      { headers: apiHeaders(token, { "Range-Unit": "items", Range: "0-999" }) })
       .then(function (res) { return res.ok ? res.json() : []; })
       .then(function (rows) {
         var by = {};
@@ -995,7 +996,7 @@
     var by = {}, PAGE = 1000, sess = ccSession(), token = sess && sess.access_token;
     function page(from) {
       return fetch(REST + "/kb_curation?select=course_id,value&field=eq." + MEMB_FIELD + "&order=course_id.asc",
-        { headers: { apikey: SUPABASE_ANON, Authorization: "Bearer " + (token || SUPABASE_ANON), "Range-Unit": "items", Range: from + "-" + (from + PAGE - 1) } })
+        { headers: apiHeaders(token, { "Range-Unit": "items", Range: from + "-" + (from + PAGE - 1) }) })
         .then(function (res) { if (!res.ok) throw new Error("the service answered " + res.status); return res.json(); })
         .then(function (rows) {
           (rows || []).forEach(function (x) { var k = String(x.course_id || ""); if (k.indexOf("CN:") === 0) by[assignKey(k.slice(3))] = String(x.value || ""); });
@@ -1338,7 +1339,7 @@
     ccFresh().then(function (sess) {
       if (!sess) return fail("Your sign-in has ended. Sign in again, then save.");
       return fetch(REST + "/kb_curation?select=value&field=eq.discipline&course_id=eq." + encodeURIComponent(c.id),
-        { headers: { apikey: SUPABASE_ANON, Authorization: "Bearer " + sess.access_token } }).then(function (res) {
+        { headers: apiHeaders(sess.access_token) }).then(function (res) {
         if (!res.ok) throw new Error("the common subject on file did not read (the server answered " + res.status + ")");
         return res.json();
       }).then(function (on) {
@@ -1498,7 +1499,7 @@
     CC.liveAsked[id] = 1;
     // No email: the card shows the saved value alone (S614, the email exposure closed).
     fetch(REST + "/kb_curation?select=field,value,reviewed_at&course_id=eq." + encodeURIComponent(id) +
-      "&field=in.(discipline,unified_title)", { headers: { apikey: SUPABASE_ANON, Authorization: "Bearer " + SUPABASE_ANON } })
+      "&field=in.(discipline,unified_title)", { headers: apiHeaders() })
       .then(function (res) { return res.ok ? res.json() : []; })
       .then(function (rows) { var by = {}; (rows || []).forEach(function (x) { by[x.field] = x; }); CC.live[id] = by; ccRedraw(); })
       .catch(function () { CC.live[id] = {}; });
@@ -1523,8 +1524,10 @@
     return S && typeof S.ensureFresh === "function" ? Promise.resolve(S.ensureFresh()).then(function () { return ccSessionStrict(); }) : Promise.resolve(ccSessionStrict());
   }
   function ccHeaders(sess) {
-    return { apikey: SUPABASE_ANON, Authorization: "Bearer " + sess.access_token, "Content-Type": "application/json",
-      Prefer: "resolution=merge-duplicates,return=minimal" };
+    return apiHeaders(sess.access_token, {
+      "Content-Type": "application/json",
+      Prefer: "resolution=merge-duplicates,return=minimal"
+    });
   }
   // Discipline names in a sentence: a semicolon between them once any carries a comma of its own.
   function ccNames(list) { return list.join(list.some(function (d) { return d.indexOf(",") >= 0; }) ? "; " : ", "); }
@@ -2203,7 +2206,7 @@
     return GATHER.loading;
   }
   function gatherReads() {
-    return { rest: REST, anon: SUPABASE_ANON, commons: gatherCommons, locals: function () { return listBuild().rows; },
+    return { rest: REST, headers: apiHeaders, commons: gatherCommons, locals: function () { return listBuild().rows; },
       session: ccSession, fresh: ccFresh, desc: withDesc, ccDesc: gatherCcDesc, outcomes: withOutcomes };
   }
 

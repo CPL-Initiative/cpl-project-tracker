@@ -20,9 +20,10 @@
 (function () {
   "use strict";
 
-  // ── Config (anon key is public + RLS-gated; mirrors cpl_news.js) ──
+  // ── Config ──
   var SUPABASE_URL = "https://hvuwhnbuahrtptokpqfh.supabase.co";
-  var SUPABASE_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh2dXdobmJ1YWhydHB0b2twcWZoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU1NzI0ODEsImV4cCI6MjA5MTE0ODQ4MX0.p0q-93iTM0GkF2z8_q7Vvl1tsX9SFGMM-W7Wdx7WfmM";
+  // The public key comes from cpl_api.js, which the page loads first. Without that file a call carries no key and is refused.
+  function apiHeaders(token, extra) { var A = window.CPL_API; return A ? A.headers(token, extra) : (extra || {}); }
   var REST = SUPABASE_URL + "/rest/v1";
   var TEAM_PASS_KEY = "cpl_team_pass";
 
@@ -66,11 +67,10 @@
   }
   function authHeaders() {
     var s = getSession();
-    // PostgREST rejects an empty/garbled Bearer with 401, so fall back to the
-    // anon key when there's no reviewer token (then the team-pass header, if any,
+    // PostgREST rejects an empty/garbled Bearer with 401, so a reader
+    // with no reviewer token sends none (then the team-pass header, if any,
     // is what unlocks the roster).
-    var token = (s && s.access_token) || SUPABASE_ANON;
-    var h = { apikey: SUPABASE_ANON, Authorization: "Bearer " + token };
+    var h = apiHeaders(s && s.access_token);
     if (s && s.teamPass) h["x-team-pass"] = s.teamPass;
     return h;
   }
@@ -233,7 +233,7 @@
   function loadSummary() {
     return fetch(REST + "/rpc/map_users_summary", {
       method: "POST",
-      headers: { apikey: SUPABASE_ANON, Authorization: "Bearer " + SUPABASE_ANON, "Content-Type": "application/json" },
+      headers: apiHeaders(null, { "Content-Type": "application/json" }),
       body: "{}",
     }).then(function (r) {
       if (!r.ok) throw new Error("summary " + r.status);
@@ -251,7 +251,7 @@
   function loadCoordinators() {
     return fetch(REST + "/rpc/map_coordinator_summary", {
       method: "POST",
-      headers: { apikey: SUPABASE_ANON, Authorization: "Bearer " + SUPABASE_ANON, "Content-Type": "application/json" },
+      headers: apiHeaders(null, { "Content-Type": "application/json" }),
       body: "{}",
     }).then(function (r) {
       if (!r.ok) throw new Error("coordinators " + r.status);

@@ -41,11 +41,12 @@ const ALLOWED_ORIGINS = [
 // /trigger and the drafting path carry the reader's own credential, verified by Postgres
 // on the Work Plan project the same way workplan-rebuild verifies it:
 //   Authorization: Bearer <reviewer JWT>  → rpc/is_allowed_reviewer
-//   x-team-pass: <team phrase>            → rpc/team_pass_ok, sent with the anon key
-// The worker holds no copy of either. The anon key below is the public one every COBI page
-// ships; env.SUPABASE_URL / env.SUPABASE_ANON_KEY override it.
+//   x-team-pass: <team phrase>            → rpc/team_pass_ok, sent with the public key
+// The worker holds no copy of either. It runs at Cloudflare, out of reach of the page's files, so it carries the
+// site's public key itself: the one in cpl_api.js, held equal by tests/public_key_one_file.test.js.
+// env.SUPABASE_URL / env.SUPABASE_ANON_KEY override it.
 const SUPABASE_URL = 'https://hvuwhnbuahrtptokpqfh.supabase.co';
-const SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh2dXdobmJ1YWhydHB0b2twcWZoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU1NzI0ODEsImV4cCI6MjA5MTE0ODQ4MX0.p0q-93iTM0GkF2z8_q7Vvl1tsX9SFGMM-W7Wdx7WfmM';
+const SUPABASE_ANON = 'sb_publishable_LOTp2s8Lh0BuVEYtJekYjg_uK8JExvu';
 const CREDENTIAL_ERROR = 'Sign in or enter the team phrase: the proxy answers only a reviewer session or the team phrase.';
 
 async function rpcTrue(env, fn, headers) {
@@ -64,7 +65,7 @@ async function rpcTrue(env, fn, headers) {
   }
 }
 
-// Resolves 'reviewer' | 'team' | null. A bearer that is the anon key itself is no credential.
+// Resolves 'reviewer' | 'team' | null. A bearer that is the public key itself is no credential.
 async function credentialOf(request, env) {
   const anon = env.SUPABASE_ANON_KEY || SUPABASE_ANON;
   const m = /^Bearer\s+(\S+)$/i.exec(request.headers.get('Authorization') || '');
@@ -74,7 +75,7 @@ async function credentialOf(request, env) {
   }
   const pass = (request.headers.get('x-team-pass') || '').trim();
   if (pass && pass.length <= 200) {
-    if (await rpcTrue(env, 'team_pass_ok', { Authorization: `Bearer ${anon}`, 'x-team-pass': pass })) return 'team';
+    if (await rpcTrue(env, 'team_pass_ok', { 'x-team-pass': pass })) return 'team';
   }
   return null;
 }
