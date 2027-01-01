@@ -1,4 +1,4 @@
-host=cos
+host=san_mateo
 kind=missing
-slugs=college_of_the_sequoias
-run=2027-01-01T10:20Z S881 College of the Sequoias: the SLOs and the objectives of 9 courses that lack them, from read 53123260667
+slugs=college_of_san_mateo
+run=2027-01-01T10:42Z S881 College of San Mateo: the SLOs of 4 courses and the objectives of 5 that lack them, from read 53125451341
