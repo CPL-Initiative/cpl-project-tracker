@@ -2663,7 +2663,7 @@
    * outcomes (record.course_outcomes) count as collected too. The two sides print a code with or without its space or
    * hyphen, so they meet on statKey. A course with nothing collected carries no word, and a failed index read leaves
    * only the record's own; it never passes for none. */
-  var OUT_SELECT = "course_code,course_title,kind,heading,lead,outcomes,shape,fingerprint,source_url,source_kind,source_system,read_run,loaded_at";
+  var OUT_SELECT = "course_code,course_title,kind,heading,lead,outcomes,shape,fingerprint,flags,source_url,source_kind,source_system,read_run,loaded_at";
   // A common course with no objectives of the college's own shows the statewide outline's (kb/_statewide_objectives.py).
   function outcomeFrom(o) { var N = window.CPL_OUTCOME_SOURCE; return N && N.from ? N.from(o) : "the college's page"; }
   function statewideRow(o) { return !!o && o.source_system === "ccn_template"; }
