@@ -197,10 +197,12 @@ def join_key(code: str | None) -> str | None:
     read PLNTSC|710, ASL|1, ASL|1. norm_code keeps one word of a subject ("SC 710"), so two subjects can share it;
     this key is tried first, norm_code after it. A hyphen between two digits stands inside the number: the outline's and
     the state list's KIN 386-1 is the program file's KIN3861, and both read KIN|3861 (S881: KIN 386-1 had read KIN|1, so
-    358 of the LACCD read's 453 outlines with such a number were filed under another course). Up to four letters after the
-    digits are in the number, and a space before them is not: MATH 300PLUS reads MATH|300PLUS, and ANT 001 L is the state
-    list's ANT 001L, never ANT 001."""
-    up = re.sub(r"(?<=\d)-(?=\d)", "", (code or "").upper().strip())
+    358 of the LACCD read's 453 outlines with such a number were filed under another course). So does a point: the program
+    file's AED3604 is Cerritos College's AED 36.04, and both read AED|3604 (S881: AED 36.04, AED 41.04 and AED 90.04 had all
+    read AED|4, and 99 of its outlines and 44 of West Valley College's stood under another course). Up to four letters after
+    the digits are in the number, and a space before them is not: MATH 300PLUS reads MATH|300PLUS, and ANT 001 L is the
+    state list's ANT 001L, never ANT 001."""
+    up = re.sub(r"(?<=\d)[-.](?=\d)", "", (code or "").upper().strip())
     # The number starts at its first digit, so a letter before it joins the subject on both sides ("A S L001" and
     # "A S L 001" read ASL|1; RCCD's "KIN-A11" reads KINA|11).
     m = re.match(r"^(.*?)[ \-]*(\d{1,5}(?: ?[A-Z]{1,4}\d{0,2})?)$", up)
@@ -488,12 +490,43 @@ def route(control: str | None, home: dict, ref: dict) -> tuple[dict, list[str]]:
     return home, []
 
 
+# A statewide common number's join key (ENGL C1000 reads ENGLC|1000; the Los Angeles district's MUSIC 341-1 is none). The
+# state gave such a course its number and title and left its control number alone, so a printed code and title unlike the
+# number's course say nothing against it.
+COMMON_NUMBER = re.compile(r"(?!MUSIC)[A-Z]{4}C\|[1-9]\d{3}[A-Z]{0,2}")
+
+
+def title_words(title: str | None) -> list[str]:
+    return re.findall(r"[a-z0-9]+", (title or "").lower())
+
+
+def neighbors_number(code, title, control, home: dict, ref: dict) -> bool:
+    """Whether an outline prints the control number of another course of its own college: its code is not that course's
+    and its title is not either, or the state lists the printed code as a course of its own with the outline's very title.
+    Cerritos College's ADN 200C, Pharmacology 3, prints the number of ADN 200B, Pharmacology 2, and its AFRS 222, African
+    Spirituality, that of AFRS 220, African Gender Systems (S881). A course the college renumbered keeps its title, so its
+    number stands, and so does a number whose title the state leaves blank or fills with the code."""
+    there = (ref.get("named") or {}).get((control or "").strip().upper())
+    key = join_key(code)
+    if not key or not there or not there[0] or there[0] in (key, campus_key(code, home["slug"])) or not title_words(title):
+        return False
+    if COMMON_NUMBER.fullmatch(key) or COMMON_NUMBER.fullmatch(there[0]):
+        return False
+    if not title_words(there[1]) or join_key(there[1]) == there[0]:
+        return False
+    if not titles_agree(title, there[1]):
+        return True
+    own = (((ref.get("slugs") or {}).get(home["slug"]) or {}).get("titles") or {}).get(key)
+    return title_words(own) == title_words(title) != title_words(there[1])
+
+
 def number_set_aside(code, title, home: dict, active: dict, ref: dict) -> dict:
-    """The score, at the college that published it, of an outline whose printed number names another college's course.
+    """The score, at the college that published it, of an outline whose printed number names another course, of this
+    college (neighbors_number) or of another one.
     That number says nothing here, so the code and the title decide, on an active program or not, and alone they stop at
     CONF_NO_CONTROL."""
     mine = confidence_of(code, title, None, home["slug"], active, ref)
-    mine["flags"].remove("control_number_absent")   # it prints a number: another course's (coci_control_elsewhere)
+    mine["flags"].remove("control_number_absent")   # it prints a number: another course's
     sref = (ref.get("slugs") or {}).get(home["slug"]) or {}
     own = (sref.get("titles") or {}).get(join_key(code) or "")
     if mine["record_code"] is None and titles_agree(title, own):
@@ -511,6 +544,8 @@ def scored(code, title, control, home: dict, active: dict, ref: dict) -> tuple[d
         # Citrus's PMET 130, Product Design and Development; S881: Modesto's PHYS 113 printed the number of Rio Hondo's
         # AUTO 350, and since that course is on an active program there the outline had gone to Rio Hondo at 95).
         return home, number_set_aside(code, title, home, active, ref), ["coci_control_elsewhere"]
+    if col is home and neighbors_number(code, title, control, home, ref):
+        return home, number_set_aside(code, title, home, active, ref), ["control_other_course"]
     conf = confidence_of(code, title, control, col["slug"], active, ref)
     if col is not home and conf["record_code"] is None:
         # The routed college's records hold no such code and the tenant's do: the tenant's course, flagged
@@ -1265,13 +1300,25 @@ def guest_version_order(course: dict) -> tuple:
             str(course.get("reviewApprovalDate") or ""), t)
 
 
+def versions_key(course: dict, college: dict, coci: dict) -> str:
+    """What the versions of one course share: the control number the state's lists give this course, which outlives a new
+    number (MATH 110, then STAT C1000); else the number with the printed code, so a number that is another course's, or no
+    course's, folds nothing but outlines of one code; else the code alone. Forty-five outlines of Cerritos College print
+    the number of CA 181, Professional Baking and Pastry, and the read had kept one of them (S881)."""
+    number, own = clean(course.get("controlNumber")).upper(), join_key(course.get("code")) or str(course.get("uuid"))
+    if not number:
+        return own
+    courses = coci.get("courses")
+    known = number in (coci.get("named") or {}) or (courses is not None and number in courses.get(college["slug"]))
+    same = known and not neighbors_number(course.get("code"), clean(course.get("name")), number, college, coci)
+    return number if same else "%s %s" % (number, own)
+
+
 def guest_rows(courses: list, tenant: str, college: dict, active: dict, coci: dict) -> list[dict]:
-    """One row per (control number, else code): the newest version (guest_version_order), the others counted in
-    versions."""
+    """One row per course (versions_key): the newest version (guest_version_order), the others counted in versions."""
     groups: dict[str, list] = {}
     for course, url in courses:
-        key = clean(course.get("controlNumber")).upper() or join_key(course.get("code")) or str(course.get("uuid"))
-        groups.setdefault(key, []).append((course, url))
+        groups.setdefault(versions_key(course, college, coci), []).append((course, url))
     rows = []
     for g in groups.values():
         course, url = max(g, key=lambda cu: guest_version_order(cu[0]))
@@ -1283,7 +1330,8 @@ def guest_rows(courses: list, tenant: str, college: dict, active: dict, coci: di
 
 
 # The flags scoring sets, so a settle replaces them and keeps the outline's own (missing_slos and its kind).
-SCORING_FLAGS = {"tenant_college_differs", "coci_control_elsewhere", "control_other_college", "control_number_absent",
+SCORING_FLAGS = {"tenant_college_differs", "coci_control_elsewhere", "control_other_college", "control_other_course",
+                 "control_number_absent",
                  "control_number_unknown", "campus_prefix_dropped", "code_norm_only", "no_code_match", "title_unchecked",
                  "title_differs", "outside_active_programs"}
 
