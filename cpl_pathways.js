@@ -4621,7 +4621,6 @@
     col.addEventListener("change", function () {
       if (viewOf("college")) { onCollege(col.value); return; }
       pickedCollege = col.value;
-      shareChoice(col.value);
       syncOpp();
       onCollege(col.value);
     });
@@ -4779,56 +4778,20 @@
     return listMem.L;
   }
 
-  /* ── one college choice for CPL Pathways and My College (Sam, 2026-10-21, step 1 of folding
-   * My College into CPL Pathways) ──
-   * A college picked in either tab is the college the other opens on, for as long as this page
-   * is open. The choice lives in memory, never in storage: My College always asks first on a
-   * new visit (Sam, 2026-08-21), and a choice made a minute ago in this page is the reader's
-   * own. The two tabs spell some colleges differently (MAP's "Mt San Antonio College", the
-   * catalog's "Mt. San Antonio College"), so a name is matched through the short-name
-   * crosswalk (college_short_names.js), never by its spelling. */
-  var CHOICE_BY = "cpl-pathways";
+  /* Sources spell some colleges differently (MAP's "Mt San Antonio College", the catalog's "Mt. San Antonio College"), so a
+   * college an address or a file names is matched through the short-name crosswalk (college_short_names.js), never by its
+   * spelling. */
   function choiceKey(name) {
     if (!name) return "";
     var f = window.cplCollegeShort;
     var k = typeof f === "function" ? f(String(name), "short") : String(name);
     return String(k || name).toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
   }
-  function shareChoice(college) {
-    window.CPL_COLLEGE_CHOICE = { college: college || null, by: CHOICE_BY };
-    shareSeen = window.CPL_COLLEGE_CHOICE; sharePending = false;
-  }
-  /* The shared choice as one of `names`, or "" when there is none or no name matches. */
-  function sharedCollegeIn(names) {
-    var C = window.CPL_COLLEGE_CHOICE;
-    if (!C || !C.college) return "";
-    var k = choiceKey(C.college);
-    for (var i = 0; i < names.length; i++) if (choiceKey(names[i]) === k) return names[i];
-    return "";
-  }
   /* The college this tab shows, kept across a re-render (the table's list landing re-renders the
      tab, and used to drop the reader's college back to All colleges). */
   var pickedCollege = "";
   // The words typed in the search box, kept across the same re-render, never stored.
   var pickedQuery = "";
-  /* A choice My College made since this tab last looked, applied once a college of that name is
-     listed here (a college may join the list only when the table's records land). The tab's own
-     writes are never applied back to it, and a cleared choice leaves this tab's college alone. */
-  var shareSeen = null, sharePending = false;
-  function takeShared(colleges) {
-    var C = window.CPL_COLLEGE_CHOICE;
-    if (C !== shareSeen) { shareSeen = C; sharePending = !!(C && C.college && C.by !== CHOICE_BY); }
-    if (!sharePending) return false;
-    var m = sharedCollegeIn(colleges);
-    if (!m) return false;
-    sharePending = false;
-    // The statewide map's Create Handout asks for the page of the college's own staff (S448, step 3).
-    if (window.CPL_COLLEGE_CHOICE && window.CPL_COLLEGE_CHOICE.open === "my-college") asStaff();
-    var moved = m !== pickedCollege;
-    pickedCollege = m;
-    return moved;
-  }
-
   /* ── a college's program data, in one line (Sam, 2026-10-21) ──
    * Complete: an active program in COCI whose record passes the three machine checks, as the
    * Program Requirements tab counts it (program_record_machine_pass). SLOs: the outcomes
@@ -5022,7 +4985,7 @@
   /* Who reads: a person signed in, a browser the team's phrase opened, or anyone. Each reads the tables open to it, so what
      was read for one is never left on the page for another. */
   function readerKey() { var P = window.CPL_TEAM_PHRASE; return ((roepSession() || {}).email || "") + (P && P.get() ? "|team" : ""); }
-  /* My College's facts for one college (college_briefing.js, facts), read when its staff's cards first ask and kept while the
+  /* One college's facts (college_briefing.js, facts), read when its staff's cards first ask and kept while the
      same reader stays on the college: undefined while they are read, null where that file or the read failed. */
   var factsRead = { of: "", facts: undefined }, readBy = null;
   function collegeFacts(college) {
@@ -5331,7 +5294,6 @@
     if (spot === "front") frontFresh();
     pickedCollege = to.college || "";
     wayAt = to.at || ""; part = noPart();
-    if (pickedCollege) shareChoice(pickedCollege);
     wantPath = to.id ? { id: to.id, step: true } : to.control ? { control: String(to.control) } : null;
     shownIdent = null; shownItem = null;
     // A pathway opened from a search or a List inside its college leaves that as it was, for the trail's way back.
@@ -5781,7 +5743,7 @@
   document.addEventListener("change", function (e) { if (e.target && e.target.closest && e.target.closest("#" + ROOT_ID)) setTimeout(writeAddress, 0); }, true);
   /* The pathway an address names, held until a render lists it: a catalog record can arrive with the table's list,
      after the first render. Any pick of the reader's drops it. */
-  var wantPath = null, arrivedCollege = false, renamed = false;
+  var wantPath = null, renamed = false;
   // A pathway whose stops are written by hand on a record: its own id opens that record's page, under the record's address.
   function handWay(id) {
     return ((window.CPL_PATHWAYS && window.CPL_PATHWAYS.programs) || []).filter(function (p) { return p.id === id && p.way && p.way.control; })[0] || null;
@@ -5826,14 +5788,11 @@
     if (!visit) return false;
     var plan = planOf(window.CPL_SESSION && CPL_SESSION.arrival ? CPL_SESSION.arrival("cpl-pathways") : null), any = plan.any;
     // The bare address is the front page, whether pressed in the side menu, reached by Back or come to from another tab: a
-    // fresh start each time (Sam, 2026-12-31). A college picked on another tab is still handed over (shareSeen, below).
+    // fresh start each time (Sam, 2026-12-31).
     spot = plan.words.guide ? "guide" : any ? "list" : "front";
     if (spot === "front") frontFresh();
     // What the address names is the whole view: the rest takes its default, and a typed search starts fresh.
-    // An address that names a view wins over a college shared before it. The bare one, come to from another tab, still takes a
-    // college picked there since this page last looked.
-    if (any || !came) { shareSeen = window.CPL_COLLEGE_CHOICE; sharePending = false; }
-    pickedCollege = plan.college || ""; arrivedCollege = !!plan.college;
+    pickedCollege = plan.college || "";
     pickedQuery = ""; wayAt = plan.at || ""; part = partIn(plan);
     shownIdent = null; shownItem = null;
     wantPath = plan.words.none ? { none: true } : plan.pathway ? { id: plan.pathway } : plan.record ? { control: plan.record } : null;
@@ -6090,7 +6049,6 @@
     // One pathway on record leaves nothing to choose: it opens with no picker, as the tab always drew it.
     var single = items.length === 1;
     var colleges = pickerColleges(items);
-    takeShared(colleges);
     function listedAs(c) {
       if (!c) return "";
       if (colleges.indexOf(c) >= 0) return c;
@@ -6113,7 +6071,6 @@
       F.seat(root, viewOf(up).draw(viewCtx(featured, colleges, listedAs, programsAt)));
       sierraBeside();
       sierraFloats();
-      if (arrivedCollege) { arrivedCollege = false; if (pickedCollege) shareChoice(pickedCollege); }
       return;
     }
     spot = "list";
@@ -6183,7 +6140,7 @@
     // A pathway at another college (a ladder's link, an address) moves the College select to that college.
     function collegeOf(i) {
       var c = listedAs(items[i] && items[i].prog && items[i].prog.college);
-      if (c && c !== pickedCollege) { picker.set(c); shareChoice(c); }
+      if (c && c !== pickedCollege) picker.set(c);
     }
     function toTop() {
       if (F) { arrived(); return; }
@@ -6675,9 +6632,6 @@
     if (rnote) container.appendChild(rnote);
     container.appendChild(body);
     seat();
-    // A college the address named, once this render has matched it to a listed one, is the shared choice too, as a
-    // pick in the College select is.
-    if (arrivedCollege) { arrivedCollege = false; if (picker.college.value) shareChoice(picker.college.value); }
     var start = single ? 0 : -1;
     if (shownIdent && shownIdent !== "none") items.forEach(function (it, j) { if (itemIdent(it, j) === shownIdent) start = j; });
     show(start);
@@ -6723,28 +6677,6 @@
   }
 
   // ── Boot ──────────────────────────────────────────────────────────────────
-  /* Coming back to this tab after My College picked a college: re-render on it, keeping
-     the reader's place otherwise. The tab boot calls activate() on the first visit only. */
-  function applySharedChoice() {
-    var L = lastRender;
-    if (!L || !L.root || L.root.isConnected === false) return;
-    var C = window.CPL_COLLEGE_CHOICE;
-    if (C === shareSeen && !sharePending) return;
-    var same = C && C.college && choiceKey(C.college) === choiceKey(pickedCollege);
-    if (same && C.open === "my-college" && C.by !== CHOICE_BY) { shareSeen = C; sharePending = false; asStaff(); }
-    else if (!C || !C.college || C.by === CHOICE_BY || same) {
-      shareSeen = C; sharePending = false; return;
-    }
-    render(L.root, L.data, L.live, L.dir, L.liveNote);
-  }
-  var sharedWired = false;
-  function wireSharedChoice() {
-    if (sharedWired) return;
-    sharedWired = true;
-    window.addEventListener("cpl-tab-activated", function (e) {
-      if (e && e.detail && e.detail.tab === "cpl-pathways") { if (!revisit()) applySharedChoice(); nameHere(); }
-    });
-  }
   // The part, the side and the map's fold an address names, on the page that is up. True where the page stays in place.
   function followPart(plan) {
     var F = frame(), was = part, who = roepView.who, lay = roepView.lay, held;
@@ -6769,11 +6701,19 @@
     if (within && L && h !== seenHash && wayUp() && page.rec && programOf(h) === programOf("#" + addressOf())) {
       seenHash = h;
       if (followPart(planOf(window.CPL_SESSION && CPL_SESSION.arrival ? CPL_SESSION.arrival("cpl-pathways") : null))) keep();
-      return true;
+      return;
     }
-    if (!arrive()) { keep(); return false; }
+    if (!arrive()) { keep(); return; }
     if (L && L.root && L.root.isConnected !== false) { render(L.root, L.data, L.live, L.dir, L.liveNote); if (within) arrived(); }
-    return true;
+  }
+  // The router activates the tab at each visit; the tab's own boot runs once.
+  var returnWired = false;
+  function wireReturn() {
+    if (returnWired) return;
+    returnWired = true;
+    window.addEventListener("cpl-tab-activated", function (e) {
+      if (e && e.detail && e.detail.tab === "cpl-pathways") { revisit(); nameHere(); }
+    });
   }
 
   function activate() {
@@ -6781,8 +6721,8 @@
     ensureSierraBar();
     var root = document.getElementById(ROOT_ID);
     if (!root) return;
-    wireSharedChoice();
-    if (root.getAttribute("data-cplpw-rendered") === "1") { if (!revisit()) applySharedChoice(); return; }
+    wireReturn();
+    if (root.getAttribute("data-cplpw-rendered") === "1") { revisit(); return; }
     root.setAttribute("data-cplpw-rendered", "1");
     arrive();
 
