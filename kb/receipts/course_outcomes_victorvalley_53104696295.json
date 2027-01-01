@@ -1,0 +1,243 @@
+{
+ "what": "course_outcomes_load: course SLOs as printed, by college and course (Sheet 70 card 3)",
+ "host": "victorvalley",
+ "load_run": "53104696295",
+ "reads": [
+  "kb/course_outcomes/victorvalley/read_53101718535_p1of1.json"
+ ],
+ "kind": "missing",
+ "held_back": 0,
+ "held_back_never_posted": 0,
+ "held_back_never_posted_rows": [],
+ "left_rows": [],
+ "statewide_gives_way": 0,
+ "statewide_gives_way_rows": [],
+ "family_outlines": {
+  "posted": 0,
+  "held": [],
+  "other_title": []
+ },
+ "renamed_outlines": {
+  "posted": 0,
+  "left_out": []
+ },
+ "reparsed_held": 0,
+ "reparsed_held_rows": [],
+ "older_read_held": 0,
+ "older_read_held_rows": [],
+ "beside_other_read": 0,
+ "beside_other_read_rows": [],
+ "posted": 22,
+ "inserted": 22,
+ "kept": 0,
+ "skipped": 0,
+ "skipped_rows": [],
+ "error": null,
+ "inserted_keys": [
+  {
+   "id": 234803,
+   "kind": "objective",
+   "college": "Victor Valley College",
+   "course_code": "APE 160A"
+  },
+  {
+   "id": 234804,
+   "kind": "slo",
+   "college": "Victor Valley College",
+   "course_code": "APE 160A"
+  },
+  {
+   "id": 234805,
+   "kind": "objective",
+   "college": "Victor Valley College",
+   "course_code": "APE 160B"
+  },
+  {
+   "id": 234806,
+   "kind": "slo",
+   "college": "Victor Valley College",
+   "course_code": "APE 160B"
+  },
+  {
+   "id": 234807,
+   "kind": "objective",
+   "college": "Victor Valley College",
+   "course_code": "APE 160C"
+  },
+  {
+   "id": 234808,
+   "kind": "slo",
+   "college": "Victor Valley College",
+   "course_code": "APE 160C"
+  },
+  {
+   "id": 234809,
+   "kind": "objective",
+   "college": "Victor Valley College",
+   "course_code": "CHDV 105"
+  },
+  {
+   "id": 234810,
+   "kind": "slo",
+   "college": "Victor Valley College",
+   "course_code": "CHDV 105"
+  },
+  {
+   "id": 234811,
+   "kind": "objective",
+   "college": "Victor Valley College",
+   "course_code": "CT 60A"
+  },
+  {
+   "id": 234812,
+   "kind": "slo",
+   "college": "Victor Valley College",
+   "course_code": "CT 60A"
+  },
+  {
+   "id": 234813,
+   "kind": "objective",
+   "college": "Victor Valley College",
+   "course_code": "CT 60B"
+  },
+  {
+   "id": 234814,
+   "kind": "slo",
+   "college": "Victor Valley College",
+   "course_code": "CT 60B"
+  },
+  {
+   "id": 234815,
+   "kind": "objective",
+   "college": "Victor Valley College",
+   "course_code": "CT 60C"
+  },
+  {
+   "id": 234816,
+   "kind": "slo",
+   "college": "Victor Valley College",
+   "course_code": "CT 60C"
+  },
+  {
+   "id": 234817,
+   "kind": "objective",
+   "college": "Victor Valley College",
+   "course_code": "CT 60D"
+  },
+  {
+   "id": 234818,
+   "kind": "slo",
+   "college": "Victor Valley College",
+   "course_code": "CT 60D"
+  },
+  {
+   "id": 234819,
+   "kind": "objective",
+   "college": "Victor Valley College",
+   "course_code": "CTPW 116A"
+  },
+  {
+   "id": 234820,
+   "kind": "slo",
+   "college": "Victor Valley College",
+   "course_code": "CTPW 116A"
+  },
+  {
+   "id": 234821,
+   "kind": "objective",
+   "college": "Victor Valley College",
+   "course_code": "CTPW 119"
+  },
+  {
+   "id": 234822,
+   "kind": "slo",
+   "college": "Victor Valley College",
+   "course_code": "CTPW 119"
+  },
+  {
+   "id": 234823,
+   "kind": "objective",
+   "college": "Victor Valley College",
+   "course_code": "PHIL 118"
+  },
+  {
+   "id": 234824,
+   "kind": "slo",
+   "college": "Victor Valley College",
+   "course_code": "PHIL 118"
+  }
+ ],
+ "rollback": "delete from public.course_outcomes where id in (234803, 234804, 234805, 234806, 234807, 234808, 234809, 234810, 234811, 234812, 234813, 234814, 234815, 234816, 234817, 234818, 234819, 234820, 234821, 234822, 234823, 234824);",
+ "rollback_by_key_if_error": null,
+ "rollback_note": "rollback deletes the ids the responses named. rollback_by_key_if_error is filed only when error is set: a batch may have committed without its response. It takes every row of the sent kinds and (college, read_run) pairs, including any an earlier load of the same read inserted.",
+ "live_check": {
+  "by": "Sky 881, one SELECT after the load",
+  "at": "2027-01-01T07:19:53.27648+00:00",
+  "expected": {
+   "Victor Valley College slo": {
+    "rows": 11,
+    "courses": 11,
+    "lines": 24
+   },
+   "Victor Valley College objective": {
+    "rows": 11,
+    "courses": 11,
+    "lines": 72
+   },
+   "confidence": {
+    "objective 90": 11,
+    "slo 90": 11
+   },
+   "flags": {
+    "objective not_in_program_records": 11,
+    "objective public_outline_read": 11,
+    "slo not_in_program_records": 11,
+    "slo public_outline_read": 11
+   },
+   "md5": {
+    "objective": "9010f5342bb586c2eb98584ed2e8709d",
+    "slo": "bc65d8aa077fe26966e2e86d4d6ac2af"
+   }
+  },
+  "result": {
+   "Victor Valley College slo": {
+    "rows": 11,
+    "courses": 11,
+    "lines": 24
+   },
+   "Victor Valley College objective": {
+    "rows": 11,
+    "courses": 11,
+    "lines": 72
+   },
+   "confidence": {
+    "objective 90": 11,
+    "slo 90": 11
+   },
+   "flags": {
+    "objective not_in_program_records": 11,
+    "objective public_outline_read": 11,
+    "slo not_in_program_records": 11,
+    "slo public_outline_read": 11
+   },
+   "md5": {
+    "objective": "9010f5342bb586c2eb98584ed2e8709d",
+    "slo": "bc65d8aa077fe26966e2e86d4d6ac2af"
+   }
+  },
+  "ids": [
+   234803,
+   234824
+  ],
+  "table_rows": 182930,
+  "active": {
+   "Victor Valley College": {
+    "courses": 842,
+    "no_objectives": 43,
+    "no_slos": 46
+   }
+  },
+  "md5_covers": "the rows of reads 5 to 8 together, from one SELECT",
+  "together": "One SELECT checked the loads of reads 5 to 8 together; both md5 values matched."
+ }
+}

@@ -110,6 +110,9 @@ function window_paint(doc) { doc.defaultView.CPL_REPAINT(); }
   const btn = doc.getElementById("edit-page-btn");
   check("1c: a signed-in curator gets Edit this page in the masthead", !btn.hidden && btn.textContent === "Edit this page");
   click(w, btn);
+  // The blue masthead (library/public_band.css) marks a pressed word, white with a gold line; a color of the editor's own turned it navy there.
+  check("1c2: while it is on, the word is the masthead's to mark, and the editor's own styles leave it alone",
+    btn.getAttribute("aria-pressed") === "true" && !!doc.getElementById("pe-css") && !/#edit-page-btn/.test(doc.getElementById("pe-css").textContent));
   check("1d: editing puts words under every block's title, Contents included, and none inside a <summary>",
     doc.body.classList.contains("page-editing") &&
     T.publicSections().every((x) => !!doc.querySelector('.pe-blk[data-pe-for="' + x.id + '"]')) &&

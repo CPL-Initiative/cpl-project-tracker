@@ -8,16 +8,16 @@
   "cte": "kb/coci_minted_courses.json"
  },
  "totals": {
-  "listed": 26,
-  "mids": 23,
-  "candidate_mids": 23,
+  "listed": 25,
+  "mids": 22,
+  "candidate_mids": 22,
   "skipped": {
    "not an M-ID": 563,
    "not CTE": 40416,
    "not credit": 1325,
    "shell title": 16,
    "few districts": 5975,
-   "already comparable": 1130
+   "already comparable": 1131
   }
  },
  "courses": [
@@ -295,22 +295,6 @@
   },
   {
    "rank": 18,
-   "college": "American River College",
-   "college_read": true,
-   "code": "FFS 1510",
-   "course_title": "Intermediate Incident Command System (I-300)",
-   "units": 0.8,
-   "mid": "FIRE M1143",
-   "mid_title": "Intermediate Incident Command System (I-300)",
-   "discipline": "Fire Technology",
-   "districts": 5,
-   "members": 5,
-   "districts_with_text": 1,
-   "class_now": "Not enough text",
-   "why": "one more district's outline makes this M-ID comparable"
-  },
-  {
-   "rank": 19,
    "college": "Compton College",
    "college_read": true,
    "code": "CIS 140",
@@ -326,7 +310,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 20,
+   "rank": 19,
    "college": "Gavilan College",
    "college_read": true,
    "code": "JFT 14",
@@ -342,7 +326,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 21,
+   "rank": 20,
    "college": "Cypress College",
    "college_read": true,
    "code": "AT 130 C",
@@ -358,7 +342,7 @@
    "why": "no district's outline prints outcomes for this M-ID yet; this is one of two"
   },
   {
-   "rank": 22,
+   "rank": 21,
    "college": "College of Alameda",
    "college_read": true,
    "code": "ATECH 40",
@@ -374,7 +358,7 @@
    "why": "no district's outline prints outcomes for this M-ID yet; this is one of two"
   },
   {
-   "rank": 23,
+   "rank": 22,
    "college": "Chabot College",
    "college_read": true,
    "code": "ADMJ 9954",
@@ -390,7 +374,7 @@
    "why": "no district's outline prints outcomes for this M-ID yet; this is one of two"
   },
   {
-   "rank": 24,
+   "rank": 23,
    "college": "Gavilan College",
    "college_read": true,
    "code": "JLE 135",
@@ -406,7 +390,7 @@
    "why": "no district's outline prints outcomes for this M-ID yet; this is one of two"
   },
   {
-   "rank": 25,
+   "rank": 24,
    "college": "American River College",
    "college_read": true,
    "code": "FIRE 1102",
@@ -422,7 +406,7 @@
    "why": "no district's outline prints outcomes for this M-ID yet; this is one of two"
   },
   {
-   "rank": 26,
+   "rank": 25,
    "college": "College of the Siskiyous",
    "college_read": true,
    "code": "FIRE 9007",

@@ -129,6 +129,9 @@ const wait = () => new Promise((r) => setTimeout(r, 40));
   const palette = fs.readFileSync("fact-sheet/factsheet.css", "utf8"), blocks = { light: /\n:root \{([\s\S]*?)\n\}/, dark: /\n {2}:root\[data-theme="dark"\] \{([\s\S]*?)\n {2}\}/ };
   const lacks = Object.keys(blocks).flatMap((t) => { const has = (blocks[t].exec(palette) || ["", ""])[1]; return Object.keys(names).filter((k) => !names[k].some((n) => new RegExp("[\\s;]" + n + ":\\s*(#|rgba\\()").test(has))).map((k) => t + " " + k); });
   check("⭐ (h) fact-sheet/factsheet.css colors the window itself, never the browser", !lacks.length, lacks);
+  // The funding page has one theme, light.
+  const fund = (/\n:root\{([\s\S]*?)\n\}/.exec(fs.readFileSync("funding-model/index.html", "utf8")) || ["", ""])[1], bare = Object.keys(names).filter((k) => !names[k].some((n) => new RegExp("[\\s;]" + n + ":#").test(fund)));
+  check("⭐ (h) funding-model/index.html colors the window itself, never the browser", !bare.length, bare);
   const chain = (v) => SRC.slice(SRC.indexOf(v + ' = "var(')).split('"')[1];
   check("⭐ (h) and the window asks for them in that order, the browser's color last", [["bg", "ground"], ["ink", "words"], ["strong", "titles"], ["link", "links"], ["edge", "lines"]].every(([v, k]) => { let at = -1; return names[k].every((t) => { const i = chain(v).indexOf("var(" + t + ","), ok = i > at; at = i; return ok; }) && /, [A-Z]\w+\)+$/.test(chain(v)); }), ["bg", "ink", "strong", "link", "edge"].map(chain));
 
@@ -141,6 +144,11 @@ const wait = () => new Promise((r) => setTimeout(r, 40));
   const wrong = told.filter((x) => x.src ? !x.root || x.word !== "Resource Links" : x.word !== "Links" && !(x.piece && x.word === "Resource Links"));
   check("⭐ (i) every library page's word is Resource Links where it loads this file, and Links where nothing gives it the list", told.length > 3 && !wrong.length, wrong);
   check("(i) the Catalog, its evidence page and the Library's front page load it", ["library/adopt/index.html", "library/adopt/evidence/index.html", "library/index.html"].every((f) => told.some((x) => x.f === f && x.root)));
+
+  // ── (j) the funding page keeps its own links, so the two words this file adds to them have to look as they do ──
+  { const sheet = fs.readFileSync("funding-model/index.html", "utf8"), bits = (sheet.match(/<style[\s\S]*?<\/style>/g) || []).concat((/<header class="cplh[\s\S]*?<\/header>/.exec(sheet) || [""])[0].replace(/<script[\s\S]*?<\/script>/g, ""));
+    const v = page(bits.join("")); await wait(); const list = [...v.document.querySelectorAll("#cplh-panel li > :first-child")], look = (el) => { const c = v.getComputedStyle(el); return ["font-weight", "font-size", "color", "min-height", "display"].map((k) => c.getPropertyValue(k)).join(" ").replace(/^normal /, "400 "); }, looks = list.map(look);
+    check("⭐ (j) on the funding page every word of the list is drawn alike, What is CPL? and Common terms with the rest", list.length === 7 && list.slice(0, 2).map(txt).join() === "What is CPL?,Common terms" && new Set(looks).size === 1 && /^400 /.test(looks[0]), list.map((el, i) => txt(el) + ": " + looks[i])); }
 
   // ── (e) the look ──
   const veil = (SRC.match(/\.cpllk::backdrop \{([^}]*)\}/) || [])[1] || "";

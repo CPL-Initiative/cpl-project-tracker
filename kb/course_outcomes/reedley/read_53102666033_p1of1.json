@@ -1,0 +1,369 @@
+{
+ "run": "53102666033",
+ "index": "kb/course_outline_index/index_reedley_unread_s881.json",
+ "host": "https://reedley.curriqunet.com/",
+ "system": "curriqunet",
+ "source_kind": "course_outline",
+ "slugs": "reedley",
+ "part": 1,
+ "of": 1,
+ "wanted": 7,
+ "slice": 7,
+ "collects": [
+  "slo",
+  "objective"
+ ],
+ "objectives_printed": true,
+ "parser_fingerprint": "2629a09aeac9be1183829d0cea92009f",
+ "not_read": [],
+ "at": "2027-01-01T06:50:53Z",
+ "complete": true,
+ "summary": {
+  "read": 7,
+  "shapes": {
+   "list": 7
+  },
+  "status_not_200": 0,
+  "outcomes": 19
+ },
+ "rows": [
+  {
+   "code": "COMM 301",
+   "title": "Basics of Public Speaking",
+   "course_id": 3999,
+   "control_number": "CCC000633050",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Reedley College",
+   "report": "https://reedley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/3999?entityType=Course&reportId=362",
+   "college_slug": "reedley",
+   "status": 200,
+   "final_url": "https://reedley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/3999?entityType=Course&reportId=362",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 4394,
+   "text_cut": false,
+   "html_chars": 660159,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "Upon successful completion of the course, students will be able to:",
+   "outcomes": [
+    "Effectively manage their fear of public speaking",
+    "Deliver effective and dynamic public speeches that are crafted for a particular audience and occasion"
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "f562abf7144cf48ca155abdc5abd6983",
+   "objectives": [
+    "Learn basic strategies for reducing public speaking anxiety",
+    "Discuss ideas designed to highlight the importance of audience analysis and active listening",
+    "Learn creative ways to organize the content for various types of public speeches",
+    "Actively participate in skills that teach strategies for effective delivery"
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "In the process of completing this course, students will:",
+   "objectives_fingerprint": "ca569caabfe5ebaf181aaef8d8e1a7f0",
+   "page_words": {
+    "objective": {
+     "lead_in": [
+      "In the process of completing this course, students will:"
+     ]
+    }
+   }
+  },
+  {
+   "code": "COMM 303",
+   "title": "Conflict Resolution Strategies for the Workplace",
+   "course_id": 4000,
+   "control_number": "CCC000633051",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Reedley College",
+   "report": "https://reedley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4000?entityType=Course&reportId=362",
+   "college_slug": "reedley",
+   "status": 200,
+   "final_url": "https://reedley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4000?entityType=Course&reportId=362",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 4457,
+   "text_cut": false,
+   "html_chars": 661510,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "Upon successful completion of the course, students will be able to:",
+   "outcomes": [
+    "Modify their behavior in order to resolve conflict in a more effective manner.",
+    "Identify the underlying reasons for conflict.",
+    "Recognize their own conflict management."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "d13e969bed8e911b47ec2e9bbd047b16",
+   "objectives": [
+    "Learn the benefits and dangers of conflict.",
+    "Be able to explain the most common types of conflict.",
+    "Recognize their conflict management strategies.",
+    "Cultivate methods to incorporate better conflict management strategies when faced with conflict."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "In the process of completing this course, students will:",
+   "objectives_fingerprint": "b18a23fb6f37282a7674cb2bc123e45d",
+   "page_words": {
+    "objective": {
+     "lead_in": [
+      "In the process of completing this course, students will:"
+     ]
+    }
+   }
+  },
+  {
+   "code": "COMM 305",
+   "title": "Leadership and Communication",
+   "course_id": 4001,
+   "control_number": "CCC000633052",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Reedley College",
+   "report": "https://reedley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4001?entityType=Course&reportId=362",
+   "college_slug": "reedley",
+   "status": 200,
+   "final_url": "https://reedley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4001?entityType=Course&reportId=362",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 4429,
+   "text_cut": false,
+   "html_chars": 661492,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "Upon successful completion of the course, students will be able to:",
+   "outcomes": [
+    "Modify their communication skills to increase their leadership potential.",
+    "Identify leadership styles and power.",
+    "Recognize verbal and nonverbal elements related to leadership."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "7501b29ce97685364176fdc462dc7661",
+   "objectives": [
+    "Learn the importance of communication skills for leaders.",
+    "Explain the use and different types of power leaders use.",
+    "Recognize leadership strategies.",
+    "Cultivate methods to incorporate better communication skills to increase their own leadership potential."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "In the process of completing this course, students will:",
+   "objectives_fingerprint": "420bd8e931a57c94a4e185d29489aa6d",
+   "page_words": {
+    "objective": {
+     "lead_in": [
+      "In the process of completing this course, students will:"
+     ]
+    }
+   }
+  },
+  {
+   "code": "ETHNST 302",
+   "title": "Exploring Cultural Consciousness and Equity Mindedness",
+   "course_id": 4489,
+   "control_number": "CCC000633053",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Reedley College",
+   "report": "https://reedley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4489?entityType=Course&reportId=362",
+   "college_slug": "reedley",
+   "status": 200,
+   "final_url": "https://reedley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4489?entityType=Course&reportId=362",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 5607,
+   "text_cut": false,
+   "html_chars": 662312,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "Upon successful completion of the course, students will be able to:",
+   "outcomes": [
+    "Demonstrate best practices to create an inclusive culture in the workplace.",
+    "Show awareness of historical events and diverse cultures in order to prevent misunderstandings in the workplace."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "cb1b84ed8632921bf389a273ff4269b1",
+   "objectives": [
+    "Define implicit and explicit bias and investigate how this affects the work environment.",
+    "Reflect on one’s assumptions, behaviors, and experiences.",
+    "Understand historical events that shape attitudes, stereotypes, and beliefs.",
+    "Develop the ability to understand, appreciate, and interact with people from cultures different from one’s own.",
+    "Examine how to create a safe environment at work for LGBTQ people and people of color.",
+    "Identify and analyze how race, gender, and inequity factor into cultural experiences."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "In the process of completing this course, students will:",
+   "objectives_fingerprint": "e966cc090e099d07f6134451d18ddfa8",
+   "page_words": {
+    "objective": {
+     "lead_in": [
+      "In the process of completing this course, students will:"
+     ]
+    }
+   }
+  },
+  {
+   "code": "INTDS 304",
+   "title": "Pathway Orientation",
+   "course_id": 5464,
+   "control_number": "CCC000640278",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Reedley College",
+   "report": "https://reedley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/5464?entityType=Course&reportId=362",
+   "college_slug": "reedley",
+   "status": 200,
+   "final_url": "https://reedley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/5464?entityType=Course&reportId=362",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 4125,
+   "text_cut": false,
+   "html_chars": 660356,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "Upon successful completion of the course, students will be able to:",
+   "outcomes": [
+    "Develop a career plan.",
+    "Understand career opportunities within a pathway",
+    "Identify campus and community resources to support academic success."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "23d5e7d038a64b4b7c62975a9b021f4a",
+   "objectives": [
+    "reflect on personal interest and academic and career goals when exploring occupations in a pathway",
+    "identify, locate, and utilize vital campus and community resources",
+    "explore college pathways, programs, degrees, and certificates"
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "In the process of completing this course, students will:",
+   "objectives_fingerprint": "adf278ec61011cf50f946b95434a4d40",
+   "page_words": {
+    "objective": {
+     "lead_in": [
+      "In the process of completing this course, students will:"
+     ]
+    }
+   }
+  },
+  {
+   "code": "INTDS 305",
+   "title": "Pathway Study Skills",
+   "course_id": 5304,
+   "control_number": "CCC000638884",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Reedley College",
+   "report": "https://reedley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/5304?entityType=Course&reportId=362",
+   "college_slug": "reedley",
+   "status": 200,
+   "final_url": "https://reedley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/5304?entityType=Course&reportId=362",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 5763,
+   "text_cut": false,
+   "html_chars": 663005,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "Upon successful completion of the course, students will be able to:",
+   "outcomes": [
+    "Implement study skills appropriate for the lecture, assignment, or assessment.",
+    "Create a study plan using student resources and time-management techniques.",
+    "Navigate and utilize a course learning management system to access resources and complete activities, tasks, and assessments."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "4b2e25b8b53ccec541aac278d31f167b",
+   "objectives": [
+    "Differentiate between the skills needed for distance learning modalities.",
+    "Compare appropriate uses of various devices (smartphone, tablet, laptop, desktop) in completing course work.",
+    "How to personalize account and notification settings in a learning management system.",
+    "Successfully complete tasks, assignments, and assessments in learning management system.",
+    "Understand plagiarism and detection tools and their use in a course.",
+    "Learn about and use student resources available on campus and online.",
+    "Differentiate time-management strategies.",
+    "Apply appropriate note-taking strategies for lectures and assignments.",
+    "Utilize appropriate reading techniques for the type of text and purpose of an assignment.",
+    "Prepare for tests by understanding traditional assessment forms: multiple choice, true and false, sentence completion, and essay writing.",
+    "Practice anxiety and stress reduction techniques for studying and test-taking.",
+    "Identify key characteristics of suitable learning spaces."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "In the process of completing this course, students will:",
+   "objectives_fingerprint": "bb7f77569ec4c7cbdce3fd7f14f4865c",
+   "page_words": {
+    "objective": {
+     "lead_in": [
+      "In the process of completing this course, students will:"
+     ]
+    }
+   }
+  },
+  {
+   "code": "INTDS 306",
+   "title": "Student Leadership",
+   "course_id": 5305,
+   "control_number": "CCC000638885",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Reedley College",
+   "report": "https://reedley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/5305?entityType=Course&reportId=362",
+   "college_slug": "reedley",
+   "status": 200,
+   "final_url": "https://reedley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/5305?entityType=Course&reportId=362",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 5727,
+   "text_cut": false,
+   "html_chars": 669004,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "Upon successful completion of the course, students will be able to:",
+   "outcomes": [
+    "Demonstrate proper application and use of organizational and personal management skills",
+    "Recognize the importance of interpersonal skills, team building, and cultural competency by working with members of the student body, faculty, staff, and administration",
+    "apply leadership theories, strategies and skills, especially pertaining to the college community"
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "22a4959563fcc87c4cce130dc8f3edd8",
+   "objectives": [
+    "Learn to utilize their leadership style and how to work effectively with other leadership styles",
+    "Critically examine student demographics as it pertains to successful leadership",
+    "Effectively work with a diverse student population",
+    "Understand and demonstrate the importance of personal responsibility and time management",
+    "Take opportunities to demonstrate personal leadership skills",
+    "Learn to resolve conflicts within a culturally diverse campus"
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "In the process of completing this course, students will:",
+   "objectives_fingerprint": "ddd0717abed8018371e507ac0250a3e2",
+   "page_words": {
+    "objective": {
+     "lead_in": [
+      "In the process of completing this course, students will:"
+     ]
+    }
+   }
+  }
+ ]
+}

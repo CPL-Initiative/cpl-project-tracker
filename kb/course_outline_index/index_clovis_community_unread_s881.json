@@ -1,0 +1,290 @@
+{
+ "_about": "Clovis Community College: 13 courses on Active programs that hold neither SLOs nor objectives, whose public outline no read had opened, each at the address the host's own list gives it (S881).",
+ "url": "https://clovis.curriqunet.com/",
+ "client": null,
+ "report_title": "outline",
+ "report_ids": null,
+ "status_keep": "Active",
+ "decimal_codes": true,
+ "host": "clovis",
+ "source": [
+  "kb/course_outline_index/index_52067596634.json"
+ ],
+ "index": {
+  "ESC 340": [
+   {
+    "course_id": 694,
+    "title": "Transition to College",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/694?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ESC 341": [
+   {
+    "course_id": 705,
+    "title": "Strategies for Academic Success",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/705?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ESC 342": [
+   {
+    "course_id": 707,
+    "title": "Professional Communication",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/707?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ESC 350": [
+   {
+    "course_id": 708,
+    "title": "Career Assessment and Awareness",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/708?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ESC 351": [
+   {
+    "course_id": 709,
+    "title": "Career Preparation",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/709?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ESC 352": [
+   {
+    "course_id": 710,
+    "title": "Career Sustainability ",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/710?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "ESC 377": [
+   {
+    "course_id": 711,
+    "title": "Computer Skills for College and Career",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/711?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "IS 70": [
+   {
+    "course_id": 1545,
+    "title": "Introduction to Information Systems Security",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1545?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "IS 71": [
+   {
+    "course_id": 1544,
+    "title": "Introduction to Cybersecurity: Ethical Hacking",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1544?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "IS 72": [
+   {
+    "course_id": 1543,
+    "title": "Computer Forensics Fundamentals",
+    "proposal_type": "Modify Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1543?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "REHT 111": [
+   {
+    "course_id": 460,
+    "title": "Rehabilitation Aide",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/460?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "REHT 112": [
+   {
+    "course_id": 461,
+    "title": "Rehabilitation Aide Externship",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/461?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "REHT 113": [
+   {
+    "course_id": 462,
+    "title": "Seminar for Rehabilitation Aide Externsh",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/462?entityType=Course&reportId=362"
+    ]
+   }
+  ]
+ },
+ "courses": [
+  {
+   "code": "ESC 340",
+   "title": "Transition to College",
+   "course_id": 694,
+   "control_number": "CCC000644767",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Clovis Community College",
+   "report": "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/694?entityType=Course&reportId=362",
+   "college_slug": "clovis_community"
+  },
+  {
+   "code": "ESC 341",
+   "title": "Strategies for Academic Success",
+   "course_id": 705,
+   "control_number": "CCC000644768",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Clovis Community College",
+   "report": "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/705?entityType=Course&reportId=362",
+   "college_slug": "clovis_community"
+  },
+  {
+   "code": "ESC 342",
+   "title": "Professional Communication",
+   "course_id": 707,
+   "control_number": "CCC000644769",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Clovis Community College",
+   "report": "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/707?entityType=Course&reportId=362",
+   "college_slug": "clovis_community"
+  },
+  {
+   "code": "ESC 350",
+   "title": "Career Assessment and Awareness",
+   "course_id": 708,
+   "control_number": "CCC000644770",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Clovis Community College",
+   "report": "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/708?entityType=Course&reportId=362",
+   "college_slug": "clovis_community"
+  },
+  {
+   "code": "ESC 351",
+   "title": "Career Preparation",
+   "course_id": 709,
+   "control_number": "CCC000644771",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Clovis Community College",
+   "report": "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/709?entityType=Course&reportId=362",
+   "college_slug": "clovis_community"
+  },
+  {
+   "code": "ESC 352",
+   "title": "Career Sustainability ",
+   "course_id": 710,
+   "control_number": "CCC000644772",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Clovis Community College",
+   "report": "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/710?entityType=Course&reportId=362",
+   "college_slug": "clovis_community"
+  },
+  {
+   "code": "ESC 377",
+   "title": "Computer Skills for College and Career",
+   "course_id": 711,
+   "control_number": "CCC000644773",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Clovis Community College",
+   "report": "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/711?entityType=Course&reportId=362",
+   "college_slug": "clovis_community"
+  },
+  {
+   "code": "IS 70",
+   "title": "Introduction to Information Systems Security",
+   "course_id": 1545,
+   "control_number": "CCC000584760",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Clovis Community College",
+   "report": "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1545?entityType=Course&reportId=362",
+   "college_slug": "clovis_community"
+  },
+  {
+   "code": "IS 71",
+   "title": "Introduction to Cybersecurity: Ethical Hacking",
+   "course_id": 1544,
+   "control_number": "CCC000584763",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Clovis Community College",
+   "report": "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1544?entityType=Course&reportId=362",
+   "college_slug": "clovis_community"
+  },
+  {
+   "code": "IS 72",
+   "title": "Computer Forensics Fundamentals",
+   "course_id": 1543,
+   "control_number": "CCC000584764",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Clovis Community College",
+   "report": "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1543?entityType=Course&reportId=362",
+   "college_slug": "clovis_community"
+  },
+  {
+   "code": "REHT 111",
+   "title": "Rehabilitation Aide",
+   "course_id": 460,
+   "control_number": "CCC000587999",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Clovis Community College",
+   "report": "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/460?entityType=Course&reportId=362",
+   "college_slug": "clovis_community"
+  },
+  {
+   "code": "REHT 112",
+   "title": "Rehabilitation Aide Externship",
+   "course_id": 461,
+   "control_number": "CCC000588000",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Clovis Community College",
+   "report": "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/461?entityType=Course&reportId=362",
+   "college_slug": "clovis_community"
+  },
+  {
+   "code": "REHT 113",
+   "title": "Seminar for Rehabilitation Aide Externsh",
+   "course_id": 462,
+   "control_number": "CCC000588001",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Clovis Community College",
+   "report": "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/462?entityType=Course&reportId=362",
+   "college_slug": "clovis_community"
+  }
+ ]
+}

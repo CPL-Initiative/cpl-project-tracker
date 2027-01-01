@@ -1,0 +1,531 @@
+{
+ "run": "53101718535",
+ "index": "kb/course_outline_index/index_victor_valley_unread_s881.json",
+ "host": "https://victorvalley.curriqunet.com/",
+ "system": "curriqunet",
+ "source_kind": "course_outline",
+ "slugs": "victor_valley",
+ "part": 1,
+ "of": 1,
+ "wanted": 11,
+ "slice": 11,
+ "collects": [
+  "slo",
+  "objective"
+ ],
+ "objectives_printed": true,
+ "parser_fingerprint": "6ca76d6d56bf1534ea92d6ada4ad3513",
+ "not_read": [],
+ "at": "2027-01-01T06:42:03Z",
+ "complete": true,
+ "summary": {
+  "read": 11,
+  "shapes": {
+   "list": 7,
+   "paragraph": 4
+  },
+  "status_not_200": 0,
+  "outcomes": 24
+ },
+ "rows": [
+  {
+   "code": "APE 160A",
+   "title": "Introduction to Adapted Physical Exercise",
+   "course_id": 6762,
+   "control_number": "CCC000292082",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Victor Valley College",
+   "report": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6762?entityType=Course&reportId=270",
+   "college_slug": "victor_valley",
+   "status": 200,
+   "final_url": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6762?entityType=Course&reportId=270",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 7053,
+   "text_cut": false,
+   "html_chars": 669589,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "GSLO: Demonstrate improvement or maintenance in strength, endurance, and flexibility.",
+    "Employ basic safety techniques in the weight room.",
+    "Develop fundamental skills of weight training including proper breathing, proper stretching, range of motion, treadmill usage, Sci-Fit stationary cycle usage."
+   ],
+   "maps_to": [
+    [
+     "Social and Personal Responsibility: Evaluate the relationship between natural, social and economic systems and the significance of sustainability; demonstrate responsible attitudes toward justice with respect to cultural diversity, citizenship, personal contribution to local and international communities, and the effect of human actions on the environment."
+    ],
+    [
+     "Creative, Critical and Analytical Thinking: Apply procedures for sound reasoning in the exercise of judgment and decision making; demonstrate intellectual curiosity, academic integrity, and a respect for learning; solve problems through analysis, synthesis, evaluation and creativity; identify, evaluate and appropriate use of multiple sources of information. Utilize the principle of charity, by which alternative viewpoints and diverse voices and are represented accurately and considered fairly."
+    ],
+    [
+     "Creative, Critical and Analytical Thinking: Apply procedures for sound reasoning in the exercise of judgment and decision making; demonstrate intellectual curiosity, academic integrity, and a respect for learning; solve problems through analysis, synthesis, evaluation and creativity; identify, evaluate and appropriate use of multiple sources of information. Utilize the principle of charity, by which alternative viewpoints and diverse voices and are represented accurately and considered fairly."
+    ]
+   ],
+   "parsed_from": "text",
+   "fingerprint": "db21e0f9a915b708192cdbb7100540b5",
+   "objectives": [
+    "Perform individualized specific weight training/aerobic exercises to the level determined by assessment.",
+    "Improve strength, flexibility and endurance through supervised exercise instruction.",
+    "Improve cardiovascular circulation and organic function through use of equipment designed for cardiovascular exercise.",
+    "Demonstrate improved kinesthetic awareness and self-reliance through movement designed specifically for each student and their disability.",
+    "Complete their IEP exercise card."
+   ],
+   "objectives_heading": "Instructional Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "fc89802072009b4732df396e94d0d7b6"
+  },
+  {
+   "code": "APE 160B",
+   "title": "Intermediate Adapted Physical Exercise",
+   "course_id": 6763,
+   "control_number": "CCC000564979",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Victor Valley College",
+   "report": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6763?entityType=Course&reportId=270",
+   "college_slug": "victor_valley",
+   "status": 200,
+   "final_url": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6763?entityType=Course&reportId=270",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 6631,
+   "text_cut": false,
+   "html_chars": 669126,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "GSLO:  Demonstrate improvement or maintenance in strength, endurance, and flexibility.",
+    "Demonstrate ability to perform intermediate adapted physical exercises specifically related to cardiovascular endurance, muscular strength and flexibility.",
+    "Develop intermediate skills of weight training including proper breathing, proper stretching, range of motion, treadmill usage, Sci-Fit stationary cycle usage."
+   ],
+   "maps_to": [
+    [
+     "Creative, Critical and Analytical Thinking: Apply procedures for sound reasoning in the exercise of judgment and decision making; demonstrate intellectual curiosity, academic integrity, and a respect for learning; solve problems through analysis, synthesis, evaluation and creativity; identify, evaluate and appropriate use of multiple sources of information. Utilize the principle of charity, by which alternative viewpoints and diverse voices and are represented accurately and considered fairly."
+    ],
+    [
+     "Creative, Critical and Analytical Thinking: Apply procedures for sound reasoning in the exercise of judgment and decision making; demonstrate intellectual curiosity, academic integrity, and a respect for learning; solve problems through analysis, synthesis, evaluation and creativity; identify, evaluate and appropriate use of multiple sources of information. Utilize the principle of charity, by which alternative viewpoints and diverse voices and are represented accurately and considered fairly."
+    ],
+    [
+     "Creative, Critical and Analytical Thinking: Apply procedures for sound reasoning in the exercise of judgment and decision making; demonstrate intellectual curiosity, academic integrity, and a respect for learning; solve problems through analysis, synthesis, evaluation and creativity; identify, evaluate and appropriate use of multiple sources of information. Utilize the principle of charity, by which alternative viewpoints and diverse voices and are represented accurately and considered fairly."
+    ]
+   ],
+   "parsed_from": "text",
+   "fingerprint": "7211cabf2e694cf1502e76ca13f54f6b",
+   "objectives": [
+    "Identify the purpose of each exercise as it relates to flexibility, muscular strength and endurance, and cardiorespiratory fitness.",
+    "Set short-term and long-term goals for the semester.",
+    "Participate in exercises to develop skills to participate in lifelong activities.",
+    "Follow safety rules and guidlines for participation in an adapted weight training program."
+   ],
+   "objectives_heading": "Instructional Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "e76ee09547764127ee9cbb773ca41084"
+  },
+  {
+   "code": "APE 160C",
+   "title": "Advanced Adapted Physical Exercise",
+   "course_id": 6764,
+   "control_number": "CCC000564978",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Victor Valley College",
+   "report": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6764?entityType=Course&reportId=270",
+   "college_slug": "victor_valley",
+   "status": 200,
+   "final_url": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6764?entityType=Course&reportId=270",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 6396,
+   "text_cut": false,
+   "html_chars": 668814,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "GSLO:  Demonstrate improvement or maintenance in strength, endurance, and flexibility.",
+    "Demonstrate ability to perform advanced adapted physical exercises specifically related to cardiovascular endurance, muscular strength and flexibility.",
+    "Develop advanced skills of weight training including proper breathing, proper stretching, range of motion, treadmill usage, Sci-Fit stationary cycle usage."
+   ],
+   "maps_to": [
+    [
+     "Creative, Critical and Analytical Thinking: Apply procedures for sound reasoning in the exercise of judgment and decision making; demonstrate intellectual curiosity, academic integrity, and a respect for learning; solve problems through analysis, synthesis, evaluation and creativity; identify, evaluate and appropriate use of multiple sources of information. Utilize the principle of charity, by which alternative viewpoints and diverse voices and are represented accurately and considered fairly."
+    ],
+    [
+     "Creative, Critical and Analytical Thinking: Apply procedures for sound reasoning in the exercise of judgment and decision making; demonstrate intellectual curiosity, academic integrity, and a respect for learning; solve problems through analysis, synthesis, evaluation and creativity; identify, evaluate and appropriate use of multiple sources of information. Utilize the principle of charity, by which alternative viewpoints and diverse voices and are represented accurately and considered fairly."
+    ],
+    [
+     "Creative, Critical and Analytical Thinking: Apply procedures for sound reasoning in the exercise of judgment and decision making; demonstrate intellectual curiosity, academic integrity, and a respect for learning; solve problems through analysis, synthesis, evaluation and creativity; identify, evaluate and appropriate use of multiple sources of information. Utilize the principle of charity, by which alternative viewpoints and diverse voices and are represented accurately and considered fairly."
+    ]
+   ],
+   "parsed_from": "text",
+   "fingerprint": "0c0b97ed52b0c3fe9c98e7b4bd1da64f",
+   "objectives": [
+    "Peer-teach other students in advanced adapted physical education movements.",
+    "Display positive and proper procedure in advanced adapted exercises.",
+    "Demonstrate ability to participate in exercises outside of class activities."
+   ],
+   "objectives_heading": "Instructional Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "79d2ee5cb68921deee276992891c0bcb"
+  },
+  {
+   "code": "CHDV 105",
+   "title": "Introduction to Elementary Education",
+   "course_id": 5745,
+   "control_number": "CCC000608570",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Victor Valley College",
+   "report": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/5745?entityType=Course&reportId=270",
+   "college_slug": "victor_valley",
+   "status": 200,
+   "final_url": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/5745?entityType=Course&reportId=270",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 10365,
+   "text_cut": false,
+   "html_chars": 679969,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Discuss the effects of historical changes and contemporary issues on the purpose of schooling.",
+    "Identify and reflect upon reasons for wanting to become a teacher and how personal characteristics and experiences could affect their teaching.",
+    "Compare and contrast teaching strategies and educational approaches as to their appropriateness in meeting the diverse needs, abilities and backgrounds of students.",
+    "Complete a minimum of 45 hours of supervised fieldwork/observation with an approved teacher that includes following established protocols, professional standards and ethics."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "8ab41373239562d2db73cc397235354a",
+   "objectives": [
+    "Students will examine personal characteristics, assumptions, beliefs, subject matter knowledge, experiences and goals, which could affect their development as a teacher.",
+    "Articulate basic purposes of schooling and trace the history of their development.",
+    "Analyze and describe the multiple roles and functions of teachers and other school personnel in meeting the diverse needs of students.",
+    "Demonstrate knowledge of professional standards, ethics, and professionalism in classroom and school visits.",
+    "Demonstrate an understanding of educational issues in a global context.",
+    "Demonstrate knowledge of the impact of diverse, cultural contexts on learning.",
+    "Analyze ecological challenges outside the classroom that impact student learning and identify school and community resources that address these challenges.",
+    "Demonstrate skill in implementing established protocols for visiting schools, classrooms and completing observations.",
+    "Relate course content to real classrooms through satisfactory completion of a minimum of 45 hours of approved fieldwork including structured assignments, observations, and reflections that demonstrate the observer’s ability to: a. Recognize and describe examples of teaching events that implement some elements of the CSTP and TPEs; b. Observe the use of state adopted academic content and performance standards; c. Compare and contrast classroom environments; d. Recognize and describe individual differences among students and identify strategies and accommodations used to address these differences."
+   ],
+   "objectives_heading": "Instructional Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "2fa1dcbb086bab74a95c1a4cbab7c1cc"
+  },
+  {
+   "code": "CT 60A",
+   "title": "Construction Lab",
+   "course_id": 6087,
+   "control_number": "CCC000266664",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Victor Valley College",
+   "report": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6087?entityType=Course&reportId=270",
+   "college_slug": "victor_valley",
+   "status": 200,
+   "final_url": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6087?entityType=Course&reportId=270",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 5434,
+   "text_cut": false,
+   "html_chars": 663857,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "paragraph",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Students will safely and effectively operate common tools and equipment and demonstrate appropriate use by successfully completing various construction or manufacturing Level 1 projects."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "6d34361c6a823468efb197b488c2b322",
+   "objectives": [
+    "Safely operate common hand and power tools and equipment in the shop environment.",
+    "Select the proper tool for each task and demonstrate appropriate use.",
+    "Understand material characteristics and be able to properly select the appropriate material and fastening method for various projects.",
+    "Design, plan and complete construction or manufacturing projects.",
+    "Understand production and professional techniques common to theirarea of emphasis."
+   ],
+   "objectives_heading": "Instructional Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "9fd80c1915101c3e0fc9aad6c1f75690"
+  },
+  {
+   "code": "CT 60B",
+   "title": "Construction Lab",
+   "course_id": 6086,
+   "control_number": "CCC000335910",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Victor Valley College",
+   "report": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6086?entityType=Course&reportId=270",
+   "college_slug": "victor_valley",
+   "status": 200,
+   "final_url": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6086?entityType=Course&reportId=270",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 6600,
+   "text_cut": false,
+   "html_chars": 670746,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "paragraph",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Students will safely and effectively operate common tools and equipment and demonstrate appropriate use by successfully completing various Level 2 construction or manufacturing projects."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "19eddfe44b35068540a02d37fa3bd7d7",
+   "objectives": [
+    "Safely operate common hand and power tools and equipment in theshop environment",
+    "Select the proper tool for each task and demonstrate appropriate use.",
+    "Understand material characteristics and be able to properly select the appropriate material and fastening method for various projects.",
+    "Design, plan and complete construction or manufacturing projects.",
+    "Understand production and professional techniques common to their area of emphasis."
+   ],
+   "objectives_heading": "Instructional Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "a96c7d99890539f3e8b38fb247011b77"
+  },
+  {
+   "code": "CT 60C",
+   "title": "Construction Lab",
+   "course_id": 6085,
+   "control_number": "CCC000247218",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Victor Valley College",
+   "report": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6085?entityType=Course&reportId=270",
+   "college_slug": "victor_valley",
+   "status": 200,
+   "final_url": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6085?entityType=Course&reportId=270",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 7603,
+   "text_cut": false,
+   "html_chars": 672250,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "paragraph",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Safely and effectively operate common tools and equipment and demonstrate appropriate use by successfully completing various Level 3 construction or manufacturing projects."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "30005a2f1fb9f2e9db8080073e007ba3",
+   "objectives": [
+    "Safely operate common hand and power tools and equipment in the shop environment.",
+    "Select the proper tool for each task and demonstrate appropriate use.",
+    "Understand material characteristics and be able to properly select the appropriate material and fastening method for various projects.",
+    "Design, plan and complete construction or manufacturing projects.",
+    "Understand production and professional techniques common to their area of emphasis"
+   ],
+   "objectives_heading": "Instructional Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "47b08a6b4808ae8ab3f221019bf73654"
+  },
+  {
+   "code": "CT 60D",
+   "title": "Construction Lab",
+   "course_id": 6084,
+   "control_number": "CCC000316960",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Victor Valley College",
+   "report": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6084?entityType=Course&reportId=270",
+   "college_slug": "victor_valley",
+   "status": 200,
+   "final_url": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6084?entityType=Course&reportId=270",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 6704,
+   "text_cut": false,
+   "html_chars": 670785,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "paragraph",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Students will safely and effectively operate common tools and equipment and demonstrate appropriate use by successfully completing various construction or manufacturing projects."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "2447031c845f29c965218c3e10fc05ab",
+   "objectives": [
+    "Safely operate common hand and power tools and equipment in the shop environment",
+    "Select the proper tool for each task and demonstrate appropriate use.",
+    "Understand material characteristics and be able to properly select the appropriate material and fastening method for various projects.",
+    "Design, plan and complete construction or manufacturing projects.",
+    "Understand production and professional techniques common to their area of emphasis."
+   ],
+   "objectives_heading": "Instructional Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "ec2bc637c8a4ab18a5903f9561d89823"
+  },
+  {
+   "code": "CTPW 116A",
+   "title": "Water Distribution Systems I",
+   "course_id": 6058,
+   "control_number": "CCC000263813",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Victor Valley College",
+   "report": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6058?entityType=Course&reportId=270",
+   "college_slug": "victor_valley",
+   "status": 200,
+   "final_url": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6058?entityType=Course&reportId=270",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 6418,
+   "text_cut": false,
+   "html_chars": 665900,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Describe the hazards involved in construction, maintenance and operation of public water distribution system and be able to develop a safety plan that incorporates appropriate safety procedures.",
+    "Formulate a plan that identifies the necessary processes for a modern water distribution system and include procedures for insuring clean safe water."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "cc16626d33267363cbfbfca2a50524b3",
+   "objectives": [
+    "Identify sources and characteristics of water.",
+    "Explain how water is produced, stored and delivered.",
+    "Identify public health problems in water treatment and supplies.",
+    "Identify types and operation of water reservoirs.",
+    "Identify types of water pipe used and how much pipe is used in the system.",
+    "Explain procedures followed in the protection of pipes.",
+    "Identify and explain pipe appurtenances and their use in pipelines.",
+    "Identify types of water meters, material, pumps and motors used in the water utility field.",
+    "Describe electrical control systems and how water systems may be automated.",
+    "Describe how workers may protect themselves and their fellow workers on the job.",
+    "Explain maps, drawings, and records required for system operation and how they are created and maintained.",
+    "Describe how a distribution system should be operated to deliver safe water.",
+    "Identify and list the elements of supervision, budgeting, and purchasing.",
+    "Describe how good public relations are created and what they mean."
+   ],
+   "objectives_heading": "Instructional Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "a54a10a91953f00bc7947ffa8103aaa0"
+  },
+  {
+   "code": "CTPW 119",
+   "title": "Wastewater Operations",
+   "course_id": 6061,
+   "control_number": "CCC000209302",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Victor Valley College",
+   "report": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6061?entityType=Course&reportId=270",
+   "college_slug": "victor_valley",
+   "status": 200,
+   "final_url": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6061?entityType=Course&reportId=270",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 7133,
+   "text_cut": false,
+   "html_chars": 667607,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Describe the hazards of the wastewater treatment and be able to reduce risks through appropriate safety procedures.",
+    "Describe the process of wastewater management and the effects of wastewater treatment, water reclamation and by-product use and disposal."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "c902618b6cd1e2a2058408bc7766334e",
+   "objectives": [
+    "Identify and list the requirements for wastewater disposal.",
+    "List the qualities and constituents of domestic wastes, the various methods of wastewater treatment for wastes involved, and the typical reuse and recycling possibilities of industrial waste.",
+    "Explain the differences between a wastewater collection system and a water distribution system.",
+    "Sketch the basic units used in wastewater treatment.",
+    "List the similarities between wastewater treatment units and water treatment units.",
+    "Explain the operation of a wastewater reclamation plant.",
+    "List the practical limits on wastewater reclamation for a given situation.",
+    "Describe the methods used for the ultimate disposal of wastewater.",
+    "List the essential requirements of an Environmental Impact Statement.",
+    "Describe the political processes involved in the public hearing of an Environmental Impact Statement.",
+    "Diagram the legislative agencies involved in wastewater management.",
+    "Explain the relationship of LAFCO to wastewater management.",
+    "List the popular mythologies existing in regards to wastewater management and disposal."
+   ],
+   "objectives_heading": "Instructional Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "059ae1a404ca8407b0c1a00ef1deff0d"
+  },
+  {
+   "code": "PHIL 118",
+   "title": "Philosophy of Science",
+   "course_id": 7971,
+   "control_number": "CCC000619781",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Victor Valley College",
+   "report": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7971?entityType=Course&reportId=270",
+   "college_slug": "victor_valley",
+   "status": 200,
+   "final_url": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7971?entityType=Course&reportId=270",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 14558,
+   "text_cut": false,
+   "html_chars": 697247,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Identify and define the basic aims, methods, issues and problems associated with the epistemology of science.",
+    "Describe and critically analyze contemporary perspectives on the nature of science, its methods and goals.",
+    "Describe and critically analyze the significance of scientific inquiry for problems in the philosophical investigation of knowledge including causality, demarcation, and induction."
+   ],
+   "maps_to": [
+    [
+     "Creative, Critical and Analytical Thinking: Apply procedures for sound reasoning in the exercise of judgment and decision making; demonstrate intellectual curiosity, academic integrity, and a respect for learning; solve problems through analysis, synthesis, evaluation and creativity; identify, evaluate and appropriate use of multiple sources of information. Utilize the principle of charity, by which alternative viewpoints and diverse voices and are represented accurately and considered fairly."
+    ],
+    [
+     "Creative, Critical and Analytical Thinking: Apply procedures for sound reasoning in the exercise of judgment and decision making; demonstrate intellectual curiosity, academic integrity, and a respect for learning; solve problems through analysis, synthesis, evaluation and creativity; identify, evaluate and appropriate use of multiple sources of information. Utilize the principle of charity, by which alternative viewpoints and diverse voices and are represented accurately and considered fairly."
+    ],
+    [
+     "Creative, Critical and Analytical Thinking: Apply procedures for sound reasoning in the exercise of judgment and decision making; demonstrate intellectual curiosity, academic integrity, and a respect for learning; solve problems through analysis, synthesis, evaluation and creativity; identify, evaluate and appropriate use of multiple sources of information. Utilize the principle of charity, by which alternative viewpoints and diverse voices and are represented accurately and considered fairly."
+    ]
+   ],
+   "parsed_from": "text",
+   "fingerprint": "47c6f64d3933ead5933cb09997cd9543",
+   "objectives": [
+    "Discuss and evaluate general epistemology, i.e. the scope of epistemology, basic epistemological theories, arguments for skepticism, and the relationship between epistemology and the philosophy of science.",
+    "Evaluate the general nature of philosophy of science and its aims, the application of philosophical methods to questions within the philosophy of science, discussions of major issues and problems associated with philosophy of science",
+    "Conceptually analyze contemporary perspectives on science pertaining the the goals of science, the development of scientific methodologies, justification or warrant for scientific knowledge claims, the epistemological status of “unobservables”: scientific realism and antirealism, and the relationship between science and metaphysics, e.g. indispensability of abstracta and ontological commitment.",
+    "Discuss and evaluate problems in the Philosophy of Science, such as the regularity of natural laws and causality, the question of demarcation between science and pseudoscience, the use of deduction, induction and abduction, and the possibility of discovery, explanation and prediction."
+   ],
+   "objectives_heading": "Instructional Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "e5f35b1e6a0773df250a2020bbdaa961"
+  }
+ ]
+}

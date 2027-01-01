@@ -1,0 +1,143 @@
+{
+ "run": "53107013353",
+ "index": "kb/course_outline_index/index_shasta_unread_s881.json",
+ "host": "https://shasta.curriqunet.com/",
+ "system": "curriqunet",
+ "source_kind": "course_outline",
+ "slugs": "shasta",
+ "part": 1,
+ "of": 1,
+ "wanted": 2,
+ "slice": 2,
+ "collects": [
+  "slo",
+  "objective"
+ ],
+ "objectives_printed": true,
+ "parser_fingerprint": "2629a09aeac9be1183829d0cea92009f",
+ "not_read": [],
+ "at": "2027-01-01T07:32:11Z",
+ "complete": true,
+ "summary": {
+  "read": 2,
+  "shapes": {
+   "list": 1,
+   "paragraph": 1
+  },
+  "status_not_200": 0,
+  "outcomes": 5
+ },
+ "rows": [
+  {
+   "code": "BUAD 166",
+   "title": "Business English",
+   "course_id": 4561,
+   "control_number": "CCC000366776",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Shasta College",
+   "report": "https://shasta.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4561?entityType=Course&reportId=1",
+   "college_slug": "shasta",
+   "status": 200,
+   "final_url": "https://shasta.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4561?entityType=Course&reportId=1",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 6571,
+   "text_cut": false,
+   "html_chars": 653953,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Students will be able to identify and use correct grammar and spelling.",
+    "Students will be able to identify and use correct punctuation.",
+    "Students will be able to identify and use parts of speech.",
+    "Students will be able to identify and use correct sentence construction."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "a35ec461fc2ab2246a6035bb29b0d323",
+   "objectives": [
+    "Define a research need.",
+    "Determine the type and scope of information required to support research.",
+    "Employ a variety of library and Internet tools to locate and retrieve relevant print and electronic information; select, evaluate, and synthesize relevant information.",
+    "In writing for the purposes of research, apply ethical and legal issues of information through appropriate documentation of resources.",
+    "Use an online research database to locate and select reliable resources to support problem resolution.",
+    "In writing sentences, apply acceptable grammar including nouns, pronouns, verbs, adjectives, adverbs, prepositions, conjunctions, and interjections.",
+    "Punctuate sentences with periods, commas, semicolons, colons, question marks, exclamation points, quotation marks, and other marks of punctuation correctly.",
+    "Capitalize words and letters appropriately.",
+    "Apply the rule for expressing numbers as a figure or a word either in writing or proofreading a sentence.",
+    "Write or proofread sentences following rules to spell abbreviations and contractions correctly.",
+    "Apply spelling rules to correctly identify and correct misspelled words in a sentence.",
+    "Use and interpret proofreaders’ marks; use proofreading skills to compare written material for errors.",
+    "Write grammatically correct sentences.",
+    "Use expository and argumentative writing styles in specific assignments."
+   ],
+   "objectives_heading": "Objectives",
+   "objectives_lead": "Upon successful completion of this course, the student will be able to:",
+   "objectives_fingerprint": "385c3bb3950d08d8e74be732541a35b8",
+   "page_words": {
+    "slo": {
+     "help": [
+      "Broader than Objectives, SLOs are often comprised of what the student can do as a result of combining several course objectives."
+     ]
+    }
+   }
+  },
+  {
+   "code": "CULA 59",
+   "title": "Catering and Event Planning",
+   "course_id": 4084,
+   "control_number": "CCC000456774",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Shasta College",
+   "report": "https://shasta.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4084?entityType=Course&reportId=1",
+   "college_slug": "shasta",
+   "status": 200,
+   "final_url": "https://shasta.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4084?entityType=Course&reportId=1",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 4288,
+   "text_cut": false,
+   "html_chars": 651241,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "paragraph",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Identify and plan a foodservice catering event including equipment and cost controls."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "62d97efe7302bf291ee4683bb8606297",
+   "objectives": [
+    "Analyze the catering industry.",
+    "Identify how clients select caterers.",
+    "Assess a caterer’s market.",
+    "Plan the details of a catering proposal.",
+    "List seven key catering functions.",
+    "Describe why planning is the first catering management function.",
+    "Describe a caterer’s operation.",
+    "Prevent food poisoning and food-borne diseases by exercising proper hygiene, food handling and storage habits.",
+    "Describe equipment and design for a caterer.",
+    "Prepare food items in a time-restricted quality-minded setting.",
+    "Describe why insurance and legal concerns are important to the catering operation.",
+    "Identify how to adapt total quality management techniques into the catering operation."
+   ],
+   "objectives_heading": "Objectives",
+   "objectives_lead": "Upon successful completion of this course, the student will be able to:",
+   "objectives_fingerprint": "d1d6a425bd86c9eb432d8e7b1cfb1bed",
+   "page_words": {
+    "slo": {
+     "help": [
+      "Broader than Objectives, SLOs are often comprised of what the student can do as a result of combining several course objectives."
+     ]
+    }
+   }
+  }
+ ]
+}

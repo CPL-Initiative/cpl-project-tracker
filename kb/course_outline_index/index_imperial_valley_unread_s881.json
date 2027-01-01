@@ -1,0 +1,560 @@
+{
+ "_about": "Imperial Valley College: 27 courses on Active programs that hold neither SLOs nor objectives, whose public outline no read had opened, each at the address the host's own list gives it (S881).",
+ "url": "https://imperial.curriqunet.com/",
+ "client": null,
+ "report_title": "outline",
+ "report_ids": null,
+ "status_keep": "Active",
+ "decimal_codes": true,
+ "host": "imperial",
+ "source": [
+  "kb/course_outline_index/index_52114499083.json"
+ ],
+ "index": {
+  "BLDC 150": [
+   {
+    "course_id": 5621,
+    "title": "Carpentry Methods, Materials, and Tools",
+    "proposal_type": "Course Revision",
+    "reports": [
+     "https://imperial.curriqunet.com/DynamicReports/AllFieldsReportByEntity/5621?entityType=Course&reportId=369"
+    ]
+   }
+  ],
+  "BLDC 190": [
+   {
+    "course_id": 5624,
+    "title": "Carpentry Trim/Detail Work",
+    "proposal_type": "Course Revision",
+    "reports": [
+     "https://imperial.curriqunet.com/DynamicReports/AllFieldsReportByEntity/5624?entityType=Course&reportId=369"
+    ]
+   }
+  ],
+  "CDEV 210": [
+   {
+    "course_id": 4393,
+    "title": "Administration I: Programs in Early Childhood Education",
+    "proposal_type": "Course Revision",
+    "reports": [
+     "https://imperial.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4393?entityType=Course&reportId=369"
+    ]
+   }
+  ],
+  "CDEV 211": [
+   {
+    "course_id": 5848,
+    "title": "Administration II: Personnel and Leadership in Early Childhood Education",
+    "proposal_type": "Course Revision",
+    "reports": [
+     "https://imperial.curriqunet.com/DynamicReports/AllFieldsReportByEntity/5848?entityType=Course&reportId=369"
+    ]
+   }
+  ],
+  "CDEV 212": [
+   {
+    "course_id": 5849,
+    "title": "Adult Supervision and Mentoring in Early Care and Education",
+    "proposal_type": "Course Revision",
+    "reports": [
+     "https://imperial.curriqunet.com/DynamicReports/AllFieldsReportByEntity/5849?entityType=Course&reportId=369"
+    ]
+   }
+  ],
+  "CDEV 220": [
+   {
+    "course_id": 5851,
+    "title": "Infant and Toddler Development",
+    "proposal_type": "Course Revision",
+    "reports": [
+     "https://imperial.curriqunet.com/DynamicReports/AllFieldsReportByEntity/5851?entityType=Course&reportId=369"
+    ]
+   }
+  ],
+  "CDEV 221": [
+   {
+    "course_id": 4397,
+    "title": "Care and Education for Infants and Toddlers",
+    "proposal_type": "Course Revision",
+    "reports": [
+     "https://imperial.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4397?entityType=Course&reportId=369"
+    ]
+   }
+  ],
+  "CDEV 240": [
+   {
+    "course_id": 5876,
+    "title": "Introduction to Children with Special Needs",
+    "proposal_type": "Course Revision",
+    "reports": [
+     "https://imperial.curriqunet.com/DynamicReports/AllFieldsReportByEntity/5876?entityType=Course&reportId=369"
+    ]
+   }
+  ],
+  "CDEV 241": [
+   {
+    "course_id": 5852,
+    "title": "Curriculum and Strategies for Children with Special Needs",
+    "proposal_type": "Course Revision",
+    "reports": [
+     "https://imperial.curriqunet.com/DynamicReports/AllFieldsReportByEntity/5852?entityType=Course&reportId=369"
+    ]
+   }
+  ],
+  "WT 130": [
+   {
+    "course_id": 4133,
+    "title": "Wastewater Treatment Operator I",
+    "proposal_type": "Course Revision",
+    "reports": [
+     "https://imperial.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4133?entityType=Course&reportId=369"
+    ]
+   }
+  ],
+  "WT 150": [
+   {
+    "course_id": 4131,
+    "title": "Wastewater Collection Systems",
+    "proposal_type": "Course Revision",
+    "reports": [
+     "https://imperial.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4131?entityType=Course&reportId=369"
+    ]
+   }
+  ],
+  "WT 230": [
+   {
+    "course_id": 4128,
+    "title": "Wastewater Treatment Operator II",
+    "proposal_type": "Course Revision",
+    "reports": [
+     "https://imperial.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4128?entityType=Course&reportId=369"
+    ]
+   }
+  ],
+  "ESL 811": [
+   {
+    "course_id": 4373,
+    "title": "Basic ESL/Civics",
+    "proposal_type": "Course Revision",
+    "reports": [
+     "https://imperial.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4373?entityType=Course&reportId=369"
+    ]
+   }
+  ],
+  "ESL 812": [
+   {
+    "course_id": 4374,
+    "title": "Basic Oral English for ESL/Civics",
+    "proposal_type": "Course Revision",
+    "reports": [
+     "https://imperial.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4374?entityType=Course&reportId=369"
+    ]
+   }
+  ],
+  "ESL 820": [
+   {
+    "course_id": 5829,
+    "title": "Literacy in English as a Second Language 1",
+    "proposal_type": "Course Revision",
+    "reports": [
+     "https://imperial.curriqunet.com/DynamicReports/AllFieldsReportByEntity/5829?entityType=Course&reportId=369"
+    ]
+   }
+  ],
+  "ESL 821": [
+   {
+    "course_id": 5830,
+    "title": "Literacy in English as a Second Language 2",
+    "proposal_type": "Course Revision",
+    "reports": [
+     "https://imperial.curriqunet.com/DynamicReports/AllFieldsReportByEntity/5830?entityType=Course&reportId=369"
+    ]
+   }
+  ],
+  "ESL 824": [
+   {
+    "course_id": 5831,
+    "title": "Beginning English as a Second Language 1",
+    "proposal_type": "Course Revision",
+    "reports": [
+     "https://imperial.curriqunet.com/DynamicReports/AllFieldsReportByEntity/5831?entityType=Course&reportId=369"
+    ]
+   }
+  ],
+  "ESL 825": [
+   {
+    "course_id": 5832,
+    "title": "Beginning English as a Second Language 2",
+    "proposal_type": "Course Revision",
+    "reports": [
+     "https://imperial.curriqunet.com/DynamicReports/AllFieldsReportByEntity/5832?entityType=Course&reportId=369"
+    ]
+   }
+  ],
+  "ESL 831": [
+   {
+    "course_id": 445,
+    "title": "ESL For Beginning Low Fluency",
+    "proposal_type": "New Course Proposal",
+    "reports": [
+     "https://imperial.curriqunet.com/DynamicReports/AllFieldsReportByEntity/445?entityType=Course&reportId=369"
+    ]
+   }
+  ],
+  "ESL 832": [
+   {
+    "course_id": 4043,
+    "title": "ESL for Beginning High Fluency",
+    "proposal_type": "Course Revision",
+    "reports": [
+     "https://imperial.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4043?entityType=Course&reportId=369"
+    ]
+   }
+  ],
+  "ESL 833": [
+   {
+    "course_id": 4044,
+    "title": "ESL for Intermed Low Fluency",
+    "proposal_type": "Course Revision",
+    "reports": [
+     "https://imperial.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4044?entityType=Course&reportId=369"
+    ]
+   }
+  ],
+  "ESL 834": [
+   {
+    "course_id": 4045,
+    "title": "ESL for Intermed High Fluency",
+    "proposal_type": "Course Revision",
+    "reports": [
+     "https://imperial.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4045?entityType=Course&reportId=369"
+    ]
+   }
+  ],
+  "ESL 835": [
+   {
+    "course_id": 4546,
+    "title": "Grammar for Advanced Fluency",
+    "proposal_type": "Course Revision",
+    "reports": [
+     "https://imperial.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4546?entityType=Course&reportId=369"
+    ]
+   }
+  ],
+  "ESL 845": [
+   {
+    "course_id": 4547,
+    "title": "Conversation for Advanced Fluency",
+    "proposal_type": "Course Revision",
+    "reports": [
+     "https://imperial.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4547?entityType=Course&reportId=369"
+    ]
+   }
+  ],
+  "ESL 855": [
+   {
+    "course_id": 4545,
+    "title": "American Slang in Social Settings 1",
+    "proposal_type": "Course Revision",
+    "reports": [
+     "https://imperial.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4545?entityType=Course&reportId=369"
+    ]
+   }
+  ],
+  "ESL 856": [
+   {
+    "course_id": 452,
+    "title": "American Slang in Social Settings 2",
+    "proposal_type": "New Course Proposal",
+    "reports": [
+     "https://imperial.curriqunet.com/DynamicReports/AllFieldsReportByEntity/452?entityType=Course&reportId=369"
+    ]
+   }
+  ],
+  "ESL 857": [
+   {
+    "course_id": 453,
+    "title": "American Slang in Social Settings 3",
+    "proposal_type": "New Course Proposal",
+    "reports": [
+     "https://imperial.curriqunet.com/DynamicReports/AllFieldsReportByEntity/453?entityType=Course&reportId=369"
+    ]
+   }
+  ]
+ },
+ "courses": [
+  {
+   "code": "BLDC 150",
+   "title": "Carpentry Methods, Materials, and Tools",
+   "course_id": 5621,
+   "report": "https://imperial.curriqunet.com/DynamicReports/AllFieldsReportByEntity/5621?entityType=Course&reportId=369",
+   "named_by": [
+    "imperial_valley"
+   ]
+  },
+  {
+   "code": "BLDC 190",
+   "title": "Carpentry Trim/Detail Work",
+   "course_id": 5624,
+   "report": "https://imperial.curriqunet.com/DynamicReports/AllFieldsReportByEntity/5624?entityType=Course&reportId=369",
+   "named_by": [
+    "imperial_valley"
+   ]
+  },
+  {
+   "code": "CDEV 210",
+   "title": "Administration I: Programs in Early Childhood Education",
+   "course_id": 4393,
+   "report": "https://imperial.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4393?entityType=Course&reportId=369",
+   "named_by": [
+    "imperial_valley"
+   ]
+  },
+  {
+   "code": "CDEV 211",
+   "title": "Administration II: Personnel and Leadership in Early Childhood Education",
+   "course_id": 5848,
+   "report": "https://imperial.curriqunet.com/DynamicReports/AllFieldsReportByEntity/5848?entityType=Course&reportId=369",
+   "named_by": [
+    "imperial_valley"
+   ]
+  },
+  {
+   "code": "CDEV 212",
+   "title": "Adult Supervision and Mentoring in Early Care and Education",
+   "course_id": 5849,
+   "report": "https://imperial.curriqunet.com/DynamicReports/AllFieldsReportByEntity/5849?entityType=Course&reportId=369",
+   "named_by": [
+    "imperial_valley"
+   ]
+  },
+  {
+   "code": "CDEV 220",
+   "title": "Infant and Toddler Development",
+   "course_id": 5851,
+   "report": "https://imperial.curriqunet.com/DynamicReports/AllFieldsReportByEntity/5851?entityType=Course&reportId=369",
+   "named_by": [
+    "imperial_valley"
+   ]
+  },
+  {
+   "code": "CDEV 221",
+   "title": "Care and Education for Infants and Toddlers",
+   "course_id": 4397,
+   "report": "https://imperial.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4397?entityType=Course&reportId=369",
+   "named_by": [
+    "imperial_valley"
+   ]
+  },
+  {
+   "code": "CDEV 240",
+   "title": "Introduction to Children with Special Needs",
+   "course_id": 5876,
+   "report": "https://imperial.curriqunet.com/DynamicReports/AllFieldsReportByEntity/5876?entityType=Course&reportId=369",
+   "named_by": [
+    "imperial_valley"
+   ]
+  },
+  {
+   "code": "CDEV 241",
+   "title": "Curriculum and Strategies for Children with Special Needs",
+   "course_id": 5852,
+   "report": "https://imperial.curriqunet.com/DynamicReports/AllFieldsReportByEntity/5852?entityType=Course&reportId=369",
+   "named_by": [
+    "imperial_valley"
+   ]
+  },
+  {
+   "code": "WT 130",
+   "title": "Wastewater Treatment Operator I",
+   "course_id": 4133,
+   "report": "https://imperial.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4133?entityType=Course&reportId=369",
+   "named_by": [
+    "imperial_valley"
+   ]
+  },
+  {
+   "code": "WT 150",
+   "title": "Wastewater Collection Systems",
+   "course_id": 4131,
+   "report": "https://imperial.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4131?entityType=Course&reportId=369",
+   "named_by": [
+    "imperial_valley"
+   ]
+  },
+  {
+   "code": "WT 230",
+   "title": "Wastewater Treatment Operator II",
+   "course_id": 4128,
+   "report": "https://imperial.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4128?entityType=Course&reportId=369",
+   "named_by": [
+    "imperial_valley"
+   ]
+  },
+  {
+   "code": "ESL 811",
+   "title": "Basic ESL/Civics",
+   "course_id": 4373,
+   "control_number": "CCC000451685",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Imperial Valley College",
+   "report": "https://imperial.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4373?entityType=Course&reportId=369",
+   "college_slug": "imperial_valley"
+  },
+  {
+   "code": "ESL 812",
+   "title": "Basic Oral English for ESL/Civics",
+   "course_id": 4374,
+   "control_number": "CCC000451686",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Imperial Valley College",
+   "report": "https://imperial.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4374?entityType=Course&reportId=369",
+   "college_slug": "imperial_valley"
+  },
+  {
+   "code": "ESL 820",
+   "title": "Literacy in English as a Second Language 1",
+   "course_id": 5829,
+   "control_number": "CCC000382248",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Imperial Valley College",
+   "report": "https://imperial.curriqunet.com/DynamicReports/AllFieldsReportByEntity/5829?entityType=Course&reportId=369",
+   "college_slug": "imperial_valley"
+  },
+  {
+   "code": "ESL 821",
+   "title": "Literacy in English as a Second Language 2",
+   "course_id": 5830,
+   "control_number": "CCC000356818",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Imperial Valley College",
+   "report": "https://imperial.curriqunet.com/DynamicReports/AllFieldsReportByEntity/5830?entityType=Course&reportId=369",
+   "college_slug": "imperial_valley"
+  },
+  {
+   "code": "ESL 824",
+   "title": "Beginning English as a Second Language 1",
+   "course_id": 5831,
+   "control_number": "CCC000438494",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Imperial Valley College",
+   "report": "https://imperial.curriqunet.com/DynamicReports/AllFieldsReportByEntity/5831?entityType=Course&reportId=369",
+   "college_slug": "imperial_valley"
+  },
+  {
+   "code": "ESL 825",
+   "title": "Beginning English as a Second Language 2",
+   "course_id": 5832,
+   "control_number": "CCC000438495",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Imperial Valley College",
+   "report": "https://imperial.curriqunet.com/DynamicReports/AllFieldsReportByEntity/5832?entityType=Course&reportId=369",
+   "college_slug": "imperial_valley"
+  },
+  {
+   "code": "ESL 831",
+   "title": "ESL For Beginning Low Fluency",
+   "course_id": 445,
+   "control_number": "CCC000436246",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Imperial Valley College",
+   "report": "https://imperial.curriqunet.com/DynamicReports/AllFieldsReportByEntity/445?entityType=Course&reportId=369",
+   "college_slug": "imperial_valley"
+  },
+  {
+   "code": "ESL 832",
+   "title": "ESL for Beginning High Fluency",
+   "course_id": 4043,
+   "control_number": "CCC000436247",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Imperial Valley College",
+   "report": "https://imperial.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4043?entityType=Course&reportId=369",
+   "college_slug": "imperial_valley"
+  },
+  {
+   "code": "ESL 833",
+   "title": "ESL for Intermed Low Fluency",
+   "course_id": 4044,
+   "control_number": "CCC000436248",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Imperial Valley College",
+   "report": "https://imperial.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4044?entityType=Course&reportId=369",
+   "college_slug": "imperial_valley"
+  },
+  {
+   "code": "ESL 834",
+   "title": "ESL for Intermed High Fluency",
+   "course_id": 4045,
+   "control_number": "CCC000436249",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Imperial Valley College",
+   "report": "https://imperial.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4045?entityType=Course&reportId=369",
+   "college_slug": "imperial_valley"
+  },
+  {
+   "code": "ESL 835",
+   "title": "Grammar for Advanced Fluency",
+   "course_id": 4546,
+   "control_number": "CCC000436250",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Imperial Valley College",
+   "report": "https://imperial.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4546?entityType=Course&reportId=369",
+   "college_slug": "imperial_valley"
+  },
+  {
+   "code": "ESL 845",
+   "title": "Conversation for Advanced Fluency",
+   "course_id": 4547,
+   "control_number": "CCC000436251",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Imperial Valley College",
+   "report": "https://imperial.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4547?entityType=Course&reportId=369",
+   "college_slug": "imperial_valley"
+  },
+  {
+   "code": "ESL 855",
+   "title": "American Slang in Social Settings 1",
+   "course_id": 4545,
+   "control_number": "CCC000436252",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Imperial Valley College",
+   "report": "https://imperial.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4545?entityType=Course&reportId=369",
+   "college_slug": "imperial_valley"
+  },
+  {
+   "code": "ESL 856",
+   "title": "American Slang in Social Settings 2",
+   "course_id": 452,
+   "control_number": "CCC000436253",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Imperial Valley College",
+   "report": "https://imperial.curriqunet.com/DynamicReports/AllFieldsReportByEntity/452?entityType=Course&reportId=369",
+   "college_slug": "imperial_valley"
+  },
+  {
+   "code": "ESL 857",
+   "title": "American Slang in Social Settings 3",
+   "course_id": 453,
+   "control_number": "CCC000436254",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Imperial Valley College",
+   "report": "https://imperial.curriqunet.com/DynamicReports/AllFieldsReportByEntity/453?entityType=Course&reportId=369",
+   "college_slug": "imperial_valley"
+  }
+ ]
+}
