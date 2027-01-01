@@ -1,0 +1,16 @@
+{
+ "run": "53057761340",
+ "at": "2027-01-01T01:02:30Z",
+ "tenants": [
+  {
+   "tenant": "cerritos",
+   "signed_in": true,
+   "departments": 128,
+   "listed": 2520,
+   "deactivated": 0,
+   "read": 2519,
+   "unread": 1,
+   "stopped": null
+  }
+ ]
+}
