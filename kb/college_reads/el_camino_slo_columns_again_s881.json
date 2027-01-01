@@ -1,0 +1,1037 @@
+{
+ "_readme": "S881, 2027-01-01, courses with no SLOs (the objectives and SLOs push, step 1). The 128 of El Camino's SLO assessment reports, 2013 to 2017, that print one of the 95 courses still without SLOs, read a second time by column: the first read ran one column into the next. Only the course, the outcome's number, name, statement and status and its page are printed, never the columns that name staff. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read.",
+ "college": "El Camino College",
+ "questions": {
+  "slos": "Each course's outcomes, as the department's report prints them."
+ },
+ "keywords": [
+  "SLO"
+ ],
+ "stop_on_refusal": true,
+ "pages": [
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2013/bssc/FA%202013%20Assessment%20Report_HIST_2014-0612.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints HIST162, HIST175"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2013/busi/FA%202013%20Assessment%20Report_ACCTG_2014-0612.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints BUS1A, BUS2A, BUS5A"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2013/busi/FA%202013%20Assessment%20Report_BUS-MGMT-MKTG_2014-0612.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints BUS17"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2013/busi/FA%202013%20Assessment%20Report_PARALGL_2014-0612.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints LAW5"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2013/busi/FA%202013%20Assessment%20Report_RL-EST_2014-1006.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints RE19"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2013/fine_arts/FA%202013%20Assessment%20Report_ART_2014-1006.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints ART131"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2013/hsa/FA%202013%20Assessment%20Report_KINES-ATHL_2014-0612.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints PE15ABC"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2013/itec/FA%202013%20Assessment%20Report_FASH_2014-0612.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints FASH15"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2013/math/FA%202013%20Assessment%20Report_GE-NONSCI-MAJ_2014-0616.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints MATH160, MATH161"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2013/nsci/FA%202013%20Assessment%20Report_ASTR_2014-0616.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints ASTR20"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2013/nsci/FA%202013%20Assessment%20Report_CHEM_2014-1006.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints CHEM21A"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2014/bssc/2015-04-28_ANTH_FA14-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints ANTH12"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2014/busi/2015-04-29_ACCTG_FA14-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints BUS1A, BUS2A, BUS3, BUS5A"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2014/busi/2015-04-29_BUS-MGT-MKTG_FA14-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints BUS11, BUS14, BUS15, BUS22"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2014/busi/2015-04-29_OFC-ADM_FA14-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints BUS27, BUS28, BUS29, BUS60A, BUS60B"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2014/fine/2015-04-29_ART_FA14-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints ART153"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2014/fine/2015-04-29_THEA_FA14-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints THEA197ABCD"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2014/heal/2015-0303_RECR_FA14-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints RECR217, RECR307"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2014/heal/2015-0303_RESP-CARE_FA14-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints RC174, RC289"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2014/heal/2015-0416_KINES-ATHL_FA14-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints PE15ABC, PE58ABC, PE70ABC, PE76ABC"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2014/itec/2015-04-30_ARCH_FA14-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints ARCH104, ARCH121, ARCH150A, ARCH158"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2014/nsci/2015-0303_CHEM_FA14-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints CHEM21A"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2014/nsci/2015-04-29_ASTR_FA14-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints ASTR20"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2015/bss/FALL-2015_BSS-Hist_4-Col-Assess-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints HIST162"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2015/bus/FALL-2015_BUS-Acctg_4-Col-Assess-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints BUS1A, BUS2A, BUS5A"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2015/bus/FALL-2015_BUS-Mgmt-Mktg_4-Col-Assess-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints BUS14, BUS15, BUS22"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2015/bus/FALL-2015_BUS-Ofc-Adm_4-Col-Assess-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints BUS27, BUS28, BUS29"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2015/bus/FALL-2015_BUS-Real-Est_4-Col-Assess-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints RE13"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2015/fa/FALL-2015_FA-Art_4-Col-Assess-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints ART106, ART153"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2015/fa/FALL-2015_FA-Music_4-Col-Assess-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints MUSI101"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2015/fa/FALL-2015_FA-Thea_4-Col-Assess-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints THEA197ABCD"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2015/hsa/FALL-2015_HSA-KinesAthl_4-Col-Assess-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints PE15ABC, PE58ABC, PE70ABC, PE76ABC"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2015/hsa/FALL-2015_HSA-Recr_4-Col-Assess-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints RECR217, RECR307"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2015/hsa/FALL-2015_HSA-RespCare_4-Col-Assess-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints RC174, RC289"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2015/itec/FALL-2015_ITEC-ECHT_4-Col-Assess-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints ECHT130"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2015/itec/FALL-2015_ITEC-FASH_4-Col-Assess-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints FASH10, FASH15"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2015/nsc/FALL-2015_NSCI-Astr_4-Col-Assess-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints ASTR20"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2015/nsc/FALL-2015_NSCI-Chem_4-Col-Assess-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints CHEM21A"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2016/bssc/FALL-2016_BSS-Anth_4-Col-Assess-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints ANTH8"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2016/bus/FALL-2016_BUS-Acctg_4-Col-Assess-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints BUS1A, BUS2A, BUS3, BUS5A"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2016/bus/FALL-2016_BUS-BusMgmt-Mktg_4-Col-Assess-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints BUS11, BUS15, BUS20, BUS21, BUS22"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2016/bus/FALL-2016_BUS-CIS_4-Col-Assess-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints CIS11"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2016/bus/FALL-2016_BUS-OfcAdmin_4-Col-Assess-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints BUS27, BUS28, BUS29"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2016/bus/FALL-2016_BUS-Paralgl_4-Col-Assess-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints LAW5"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2016/bus/FALL-2016_BUS-RealEst_4-Col-Assess-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints RE13, RE19"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2016/fa/FALL-2016_FA-Music_4-Col-Assess-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints MUSI101"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2016/fa/FALL-2016_FA-Thea_4-Col-Assess-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints THEA197ABCD"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2016/hsa/FALL-2016_HSA-KinesAth_4-Col-Assess-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints PE15ABC, PE58ABC, PE70ABC, PE76ABC"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2016/hsa/FALL-2016_HSA-Recr_4-Col-Assess-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints RECR217, RECR307"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2016/hsa/FALL-2016_HSA-RespCare_4-Col-Assess-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints RC174, RC289"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2016/itec/FALL-2016_ITEC-Arch_4-Col-Assess-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints ARCH104, ARCH121, ARCH150A, ARCH158"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2016/itec/FALL-2016_ITEC-Fash_4-Col-Assess-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints FASH10, FASH15"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2016/nsc/FALL-2016_ITEC-Chem_4-Col-Assess-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints CHEM21A"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2017/bss/2019-0122_CDev_FA17_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints CDEV126"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2017/bus/2019-0122_Acctg_FA17_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints BUS1A, BUS2A, BUS3, BUS5A"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2017/bus/2019-0122_BusMgtMktg_FA17_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints BUS14, BUS22, BUS25"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2017/bus/2019-0122_CIS_FA17_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints CIS11"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2017/bus/2019-0122_OfcAdmin_FA17_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints BUS27"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2017/bus/2019-0122_RealEst_FA17_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints RE13"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2017/fa/2019-0122_Art_FA17_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints ART219, ART220"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2017/hsa/2019-0122_KinesAthl_FA17_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints PE15ABC, PE58ABC, PE70ABC, PE76ABC"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2017/hsa/2019-0122_Recr_FA17_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints RECR217"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2017/hsa/2019-0122_RespCare_FA17_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints RC174, RC289"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2017/itec/2019-0123_Arch_FA17_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints ARCH104, ARCH121, ARCH150A, ARCH158"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2017/itec/2019-0123_ECHT_FA17_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints ECHT130"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2017/nsc/2019-0123_Astro_FA17_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints ASTR20"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2014/busi/2014-0924_BUS-MGMT-MKTG_SP14-SU14_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints BUS12, BUS17, BUS20, BUS21, BUS25"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2014/busi/2015-0303_CIS_SP14-SU14_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints CIS11, CIS142"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2014/fine/2014-1014_DANCE_SP14-SU14_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints DANC120B, DANC130A, DANC130B, DANC230A, DANC230B"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2014/fine/2015-0303_ART_SP14-SU14_SLO-Assessment-Report_Incomplete.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints ART102A, ART102B, ART106, ART130, ART131, ART132, ART133, ART217, ART219, ART220, ART230, ART232"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2014/heal/2014-0918_KIN-ATHL_SP14-SU14_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints PE57ABC"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2014/heal/2014-0918_KINES_SP14-SU14_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints FAID1, PE221, PE277"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2014/heal/2014-0918_RECR_SP14-SU14_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints RECR207"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2014/huma/2014-0924_JOUR_SP14-SU14_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints JOUR1, JOUR9ABCD"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2014/huma/2014-1007_ENGL_SP14-SU14_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints ENGL24A"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2014/itec/2014-1007_ARCH_SP14-SU14_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints ARCH100, ARCH121"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2014/math/2014-0918_GE-NONSCI_SP14-SU14_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints MATH160, MATH161"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2014/nsci/2014-0918_PHYS_SP14-SU14_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints PHYS1A"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2014/nsci/2014-0923_BIOL_SP14-SU14_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints BIOL16"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2015/bssc/2015-1013_CDEV_SP-SU15_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints CDEV126"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2015/busi/2015-1014_BUS-MGMT-MKTG_SP-SU15_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints BUS12, BUS17, BUS19"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2015/busi/2015-1027_ACCTG_SP-SU15_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints BUS1B, BUS2B"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2015/busi/2015-1027_PARALGL_SP-SU15_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints LAW5"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2015/fine/2015-1014_DANCE_SP-SU15_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints DANC120B, DANC130A, DANC130B, DANC230A, DANC230B"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2015/fine/2015-1027_ART_SP-SU15_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints ART102A, ART102B, ART130, ART131, ART132, ART133, ART160, ART217, ART219, ART220, ART230, ART232, ART233"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2015/heal/2015-1014_KINES-ATHL_SP-SU15_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints PE57ABC"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2015/heal/2015-1014_KINES_SP-SU15_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints FAID1, PE221, PE277"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2015/heal/2015-1014_RECR_SP-SU15_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints RECR207"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2015/huma/2015-1014_FOR-LANG_SP-SU15_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints ITAL22"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2015/huma/2015-1014_JOUR_SP-SU15_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints JOUR1, JOUR9ABCD"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2015/huma/2015-1027_ENGL_SP-SU15_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints ENGL24A"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2015/itec/2015-1027_ATEC_SP-SU15_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints ATEC35, ATEC81"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2015/itec/2015-1027_FASH_SP-SU15_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints FASH44"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2015/math/2015-1016_MATH-GE-NON-SCI-MAJ_SP-SU15_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints MATH160, MATH161"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2015/nsci/2015-1016_PHYS_SP-SU15_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints PHYS1A"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2016/bssc/2017-0608_ANTH_SP-SU16_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints ANTH12"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2016/bssc/2017-0608_CDEV_SP-SU16_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints CDEV126"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2016/bssc/2017-0608_HIST_SP-SU16_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints HIST145"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2016/bus/2017-0612_ACCTG_SP-SU16_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints BUS1B, BUS2B, BUS3, BUS4"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2016/bus/2017-0612_BUS-MGMT-MKTG_SP-SU16_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints BUS12, BUS17, BUS25"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2016/bus/2017-0612_CIS_SP-SU16_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints CIS142"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2016/bus/2017-0612_REAL-EST_SP-SU16_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints RE13"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2016/fa/2017-0613_DANCE_SP-SU16_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints DANC120B, DANC130A, DANC130B, DANC230A, DANC230B"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2016/hsa/2017-0613_KINES-ATH_SP-SU16_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints PE57ABC"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2016/hsa/2017-0613_KINES_SP-SU16_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints FAID1, PE221, PE277"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2016/hsa/2017-0613_RECR_SP-SU16_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints RECR207"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2016/hum/2017-0614_ENGL_SP-SU16_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints ENGL24A"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2016/hum/2017-0614_JOUR_SP-SU16_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints JOUR1"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2016/itec/2017-0614_ATEC_SP-SU16_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints ATEC81"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2016/itec/2017-0614_ECHT_SP-SU16_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints ECHT130"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2016/itec/2017-0614_FASH_SP-SU16_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints FASH44"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2016/math/2017-0615_MATH-GE-NON-SCI-MAJ_SP-SU16_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints MATH161"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2016/nsc/2017-0615_BIOL_SP-SU16_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints BIOL16"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2016/nsc/2017-0615_PHYS_SP-SU16_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints PHYS1A"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2017/bss/2019-0110_Hist_SP-SU17_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints ESTU5"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2017/bus/2019-0110_Acctg_SP-SU17_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints BUS1B, BUS2B, BUS4"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2017/bus/2019-0110_BusMgtMktg_SP-SU17_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints BUS11, BUS12, BUS14, BUS17, BUS20, BUS25"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2017/bus/2019-0110_Paralgl_SP-SU17_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints LAW5"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2017/bus/2019-0110_RealEst_SP-SU17_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints RE13"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2017/fa/2019-0114_Art_SP-SU17_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints ART102A, ART102B, ART130, ART131, ART132, ART133, ART153, ART160, ART217, ART230, ART232, ART233"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2017/fa/2019-0114_Dance_SP-SU17_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints DANC120B, DANC130A, DANC130B"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2017/fa/2019-0114_Music_SP-SU17_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints MUSI101"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2017/hsa/2019-0114_Kines-Athl_SP-SU17_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints PE57ABC"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2017/hsa/2019-0114_Kines_SP-SU17_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints FAID1, PE221, PE277"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2017/hsa/2019-0114_Recr_SP-SU17_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints RECR207"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2017/itec/2019-0114_Arch_SP-SU17_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints ARCH100, ARCH125, ARCH150B, ARCH172, ARCH199"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2017/itec/2019-0114_ECHT_SP-SU17_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints ECHT140"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2017/nsc/2019-0114_Biol_SP-SU17_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "prints BIOL16"
+  }
+ ]
+}
