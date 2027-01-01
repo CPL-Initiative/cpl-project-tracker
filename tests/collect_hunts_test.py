@@ -165,5 +165,20 @@ for _said, _want in [
     check("(9) %s" % _said, H8.shown_words(_said) == _want, H8.shown_words(_said))
 check("(9) an owner says COBI for either internal name, and the role for a person", [H8.shown_owner(x) for x in ("Sam/COBIx", "COBIx or Sky", "Sky (Programs)", "")]
       == ["the CPL curator or COBI", "COBI", "COBI (Programs)", "COBI"], [H8.shown_owner(x) for x in ("Sam/COBIx", "COBIx or Sky", "Sky (Programs)", "")])
+# (10) What only a college can bring (Sam, 2026-12-31: "Label work that waits on colleges"). The Priority List reads awaits_college from the
+# built file, so a seed's word must reach it on all three roads: a row of its own, a row it restates, a row it folds under.
+os.makedirs(os.path.join(kb, "reference"), exist_ok=True)
+_seed = lambda c, **more: dict({"area": "courses", "id": "s-" + c, "kind": "outline_no_objectives", "college": c, "source": "s", "reason": "r", "owner": "The college (Sky rechecks)",
+                                "found_on": "2026-12-31", "recheck_on": "2027-01-28", "frees": {"n": 1, "what": "courses"}, "examples": []}, **more)
+json.dump({"rows": [_seed("Alone C", awaits_college=["objectives"]), _seed("Skip C", awaits_college=["objectives", "slos"], rewords="outline_source|Skip C"),
+                    _seed("Verdict C", awaits_college=["slos"]), _seed("Hunt C")]}, open(os.path.join(kb, "reference", "area_hunt_seeds.json"), "w"))
+_ten = {r["college"]: r for r in H.build(root)["rows"]}
+_also = lambda c: [a.get("awaits_college") for a in _ten[c].get("also") or []]
+check("(10) awaits_college reaches the file on a row of its own, on the row it restates and on the row it folds under",
+      _ten["Alone C"].get("awaits_college") == ["objectives"] and _ten["Skip C"].get("awaits_college") == ["objectives", "slos"] and _ten["Skip C"].get("owner") == "The college (COBI rechecks)" and _also("Verdict C") == [["slos"]],
+      [_ten["Alone C"].get("awaits_college"), _ten["Skip C"].get("awaits_college"), _also("Verdict C")])
+check("(10) a row that says no such thing carries no such word", _also("Hunt C") == [None] and all("awaits_college" not in a for a in _ten["Hunt C"]["also"]) and "awaits_college" not in _ten["Fault C"], _ten["Hunt C"].get("also"))
+_says = [r for r in H.seed_rows(ROOT) if r.get("awaits_college")]
+check("(10) a row that says it is the college's, names slos or objectives and no other field", all(str(r["owner"]).startswith("The college") and set(r["awaits_college"]) <= {"slos", "objectives"} for r in _says), [(r["key"], r["owner"], r["awaits_college"]) for r in _says][:3])
 print("\n" + ("%d FAILED" % len(FAILS) if FAILS else "all passed"))
 sys.exit(1 if FAILS else 0)
