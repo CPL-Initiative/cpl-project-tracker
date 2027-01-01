@@ -1,0 +1,3831 @@
+{
+ "what": "course_outcomes_load: course SLOs as printed, by college and course (Sheet 70 card 3)",
+ "host": "craftonhills",
+ "load_run": "53167191158",
+ "reads": [
+  "kb/course_outcomes/craftonhills/read_44509906805_p1of2.json",
+  "kb/course_outcomes/craftonhills/read_44509906805_p2of2.json",
+  "kb/course_outcomes/craftonhills/read_52067593461_p1of1.json",
+  "kb/course_outcomes/craftonhills/read_53106627797_p1of1.json",
+  "kb/course_outcomes/craftonhills/read_53158964533_p1of1.json"
+ ],
+ "kind": "all",
+ "held_back": 0,
+ "held_back_never_posted": 0,
+ "held_back_never_posted_rows": [],
+ "left_rows": [],
+ "statewide_gives_way": 0,
+ "statewide_gives_way_rows": [],
+ "family_outlines": {
+  "posted": 0,
+  "held": [],
+  "other_title": []
+ },
+ "renamed_outlines": {
+  "posted": 26,
+  "left_out": [
+   {
+    "college": "Crafton Hills College",
+    "course_code": "THART 124X2",
+    "kind": "slo",
+    "outline": "THART/S 124X2",
+    "why": "the college has the two subjects side by side, one number and title as two courses"
+   },
+   {
+    "college": "Crafton Hills College",
+    "course_code": "THART 134X4",
+    "kind": "slo",
+    "outline": "THART/S 134X4",
+    "why": "the outline's code is another course's, by its control number"
+   },
+   {
+    "college": "Crafton Hills College",
+    "course_code": "THART 145",
+    "kind": "slo",
+    "outline": "THART/S 145",
+    "why": "the outline's code is another course's, by its control number"
+   },
+   {
+    "college": "Crafton Hills College",
+    "course_code": "THART 179",
+    "kind": "slo",
+    "outline": "THART/S 179",
+    "why": "the college has the two subjects side by side, one number and title as two courses"
+   },
+   {
+    "college": "Crafton Hills College",
+    "course_code": "CNAN633",
+    "kind": "slo",
+    "outline": "CNA/N 633",
+    "why": "the outline's code is another course's, by its control number"
+   },
+   {
+    "college": "Crafton Hills College",
+    "course_code": "THART 140X2",
+    "kind": "slo",
+    "outline": "THART/S 140X2",
+    "why": "the college has the two subjects side by side, one number and title as two courses"
+   },
+   {
+    "college": "Crafton Hills College",
+    "course_code": "THART 176",
+    "kind": "slo",
+    "outline": "THART/S 176",
+    "why": "the college has the two subjects side by side, one number and title as two courses"
+   },
+   {
+    "college": "Crafton Hills College",
+    "course_code": "SOC 106",
+    "kind": "slo",
+    "outline": "ETHS 106",
+    "why": "the outline's code is another course's, by its control number"
+   },
+   {
+    "college": "Crafton Hills College",
+    "course_code": "ANTHRO 107",
+    "kind": "slo",
+    "outline": "ETHS 107",
+    "why": "the outline's code is another course's, by its control number"
+   },
+   {
+    "college": "Crafton Hills College",
+    "course_code": "SOC 141",
+    "kind": "slo",
+    "outline": "ETHS 141",
+    "why": "the outline's code is another course's, by its control number"
+   },
+   {
+    "college": "Crafton Hills College",
+    "course_code": "SOC 141H",
+    "kind": "slo",
+    "outline": "ETHS 141H",
+    "why": "the outline's code is another course's, by its control number"
+   },
+   {
+    "college": "Crafton Hills College",
+    "course_code": "ANTHRO 107",
+    "kind": "slo",
+    "outline": "HIST 107",
+    "why": "the outline's code is another course's, by its control number"
+   },
+   {
+    "college": "Crafton Hills College",
+    "course_code": "THART 124X2",
+    "kind": "objective",
+    "outline": "THART/S 124X2",
+    "why": "the college has the two subjects side by side, one number and title as two courses"
+   },
+   {
+    "college": "Crafton Hills College",
+    "course_code": "THART 134X4",
+    "kind": "objective",
+    "outline": "THART/S 134X4",
+    "why": "the outline's code is another course's, by its control number"
+   },
+   {
+    "college": "Crafton Hills College",
+    "course_code": "THART 145",
+    "kind": "objective",
+    "outline": "THART/S 145",
+    "why": "the outline's code is another course's, by its control number"
+   },
+   {
+    "college": "Crafton Hills College",
+    "course_code": "THART 179",
+    "kind": "objective",
+    "outline": "THART/S 179",
+    "why": "the college has the two subjects side by side, one number and title as two courses"
+   },
+   {
+    "college": "Crafton Hills College",
+    "course_code": "CNAN633",
+    "kind": "objective",
+    "outline": "CNA/N 633",
+    "why": "the outline's code is another course's, by its control number"
+   },
+   {
+    "college": "Crafton Hills College",
+    "course_code": "THART 140X2",
+    "kind": "objective",
+    "outline": "THART/S 140X2",
+    "why": "the college has the two subjects side by side, one number and title as two courses"
+   },
+   {
+    "college": "Crafton Hills College",
+    "course_code": "THART 176",
+    "kind": "objective",
+    "outline": "THART/S 176",
+    "why": "the college has the two subjects side by side, one number and title as two courses"
+   },
+   {
+    "college": "Crafton Hills College",
+    "course_code": "SOC 106",
+    "kind": "objective",
+    "outline": "ETHS 106",
+    "why": "the outline's code is another course's, by its control number"
+   },
+   {
+    "college": "Crafton Hills College",
+    "course_code": "ANTHRO 107",
+    "kind": "objective",
+    "outline": "ETHS 107",
+    "why": "the outline's code is another course's, by its control number"
+   },
+   {
+    "college": "Crafton Hills College",
+    "course_code": "SOC 141",
+    "kind": "objective",
+    "outline": "ETHS 141",
+    "why": "the outline's code is another course's, by its control number"
+   },
+   {
+    "college": "Crafton Hills College",
+    "course_code": "SOC 141H",
+    "kind": "objective",
+    "outline": "ETHS 141H",
+    "why": "the outline's code is another course's, by its control number"
+   },
+   {
+    "college": "Crafton Hills College",
+    "course_code": "ANTHRO 107",
+    "kind": "objective",
+    "outline": "HIST 107",
+    "why": "the outline's code is another course's, by its control number"
+   }
+  ]
+ },
+ "reparsed_held": 0,
+ "reparsed_held_rows": [],
+ "older_read_held": 0,
+ "older_read_held_rows": [],
+ "beside_other_read": 164,
+ "beside_other_read_rows": [
+  {
+   "college": "Crafton Hills College",
+   "course_code": "ANTH 102",
+   "kind": "objective",
+   "read_run": "53158964533",
+   "fingerprint": "6c3cccc5308cd21baf348627c1f9ba65",
+   "items": 6,
+   "live_ids": [
+    37031
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "ANTH 102",
+   "kind": "slo",
+   "read_run": "53158964533",
+   "fingerprint": "0019f65c3887c61fee55e4bb71a2f4ee",
+   "items": 2,
+   "live_ids": [
+    37032
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "ANTH 102H",
+   "kind": "objective",
+   "read_run": "53158964533",
+   "fingerprint": "ad2ff0cd9a73029abb5f48269cccd93a",
+   "items": 16,
+   "live_ids": [
+    37593
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "ANTH 102H",
+   "kind": "slo",
+   "read_run": "53158964533",
+   "fingerprint": "6678b48bcc6b8369b3c7ea8b0ce8fb14",
+   "items": 4,
+   "live_ids": [
+    37594
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "ANTH 125",
+   "kind": "objective",
+   "read_run": "53158964533",
+   "fingerprint": "bbaa042b57b3aee871921127d5fa888e",
+   "items": 8,
+   "live_ids": [
+    37035
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "ANTH 125",
+   "kind": "slo",
+   "read_run": "53158964533",
+   "fingerprint": "7d2e6056dffdb4108230cbfa01dcf91f",
+   "items": 2,
+   "live_ids": [
+    37036
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "ANTH C1001H",
+   "kind": "objective",
+   "read_run": "53158964533",
+   "fingerprint": "e7c115a62397ab186976e10fdfd82b55",
+   "items": 19,
+   "live_ids": [
+    37037
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "ANTH C1001H",
+   "kind": "slo",
+   "read_run": "53158964533",
+   "fingerprint": "8697c9bb2bd0d295dd28553b4a7af3a2",
+   "items": 5,
+   "live_ids": [
+    37038
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "ARTH C1100",
+   "kind": "objective",
+   "read_run": "53158964533",
+   "fingerprint": "b6906792a06a130d8a0fab4f217853eb",
+   "items": 6,
+   "live_ids": [
+    37613
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "ARTH C1100",
+   "kind": "slo",
+   "read_run": "53158964533",
+   "fingerprint": "cdc2e8d30cc32754edffb0d77d8d7b18",
+   "items": 5,
+   "live_ids": [
+    37614
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "ARTH C1200H",
+   "kind": "objective",
+   "read_run": "53158964533",
+   "fingerprint": "693359fd4aa326b81610677e2aff1737",
+   "items": 8,
+   "live_ids": [
+    37055
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "ARTH C1200H",
+   "kind": "slo",
+   "read_run": "53158964533",
+   "fingerprint": "cf60ccc5b5ab83ab15c1ddc7ac6bedd9",
+   "items": 8,
+   "live_ids": [
+    37056
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "ASTR C1001",
+   "kind": "objective",
+   "read_run": "53158964533",
+   "fingerprint": "f94669bc851b565a5c034ded43931c5c",
+   "items": 3,
+   "live_ids": [
+    37631
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "ASTR C1001",
+   "kind": "slo",
+   "read_run": "53158964533",
+   "fingerprint": "39490da4b97621c121ff462c11a15ee8",
+   "items": 3,
+   "live_ids": [
+    37632
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "ASTR C1001L",
+   "kind": "objective",
+   "read_run": "53158964533",
+   "fingerprint": "20809d2022010d5b6cfa34531fbc1b48",
+   "items": 1,
+   "live_ids": [
+    37071
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "ASTR C1001L",
+   "kind": "slo",
+   "read_run": "53158964533",
+   "fingerprint": "38fe6e7cfe4c9607fad4669ae65033e1",
+   "items": 1,
+   "live_ids": [
+    37072
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "BUSAD 210",
+   "kind": "objective",
+   "read_run": "53158964533",
+   "fingerprint": "8a1139f4d3a18c4606a06072ae84534f",
+   "items": 18,
+   "live_ids": [
+    37084
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "BUSAD 210",
+   "kind": "slo",
+   "read_run": "53158964533",
+   "fingerprint": "542420a9fafd2416032101455ee6b04c",
+   "items": 4,
+   "live_ids": [
+    37085
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "CDEV 100",
+   "kind": "objective",
+   "read_run": "53158964533",
+   "fingerprint": "441a5d444d818a8ebfa780173b7fcc3f",
+   "items": 12,
+   "live_ids": [
+    37646
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "CDEV 100",
+   "kind": "slo",
+   "read_run": "53158964533",
+   "fingerprint": "082abe60631d99f7d1c985d1c5789890",
+   "items": 3,
+   "live_ids": [
+    37647
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "CDEV 115",
+   "kind": "objective",
+   "read_run": "53158964533",
+   "fingerprint": "9a238dcc33e31bab15ae9133bf45296a",
+   "items": 9,
+   "live_ids": [
+    37648
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "CDEV 115",
+   "kind": "slo",
+   "read_run": "53158964533",
+   "fingerprint": "69a4f086c90bdc216a4e60b1349b70df",
+   "items": 3,
+   "live_ids": [
+    37649
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "CDEV 133",
+   "kind": "objective",
+   "read_run": "53158964533",
+   "fingerprint": "2abc789e7a3c498c88a286f204a159d8",
+   "items": 7,
+   "live_ids": [
+    37090
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "CDEV 133",
+   "kind": "slo",
+   "read_run": "53158964533",
+   "fingerprint": "66e6e7e9840049f1df30174bfb5360d8",
+   "items": 4,
+   "live_ids": [
+    37091
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "CDEV 137",
+   "kind": "objective",
+   "read_run": "53158964533",
+   "fingerprint": "3af145a540d6d9aeb37f49e86fa08a50",
+   "items": 7,
+   "live_ids": [
+    37092
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "CDEV 137",
+   "kind": "slo",
+   "read_run": "53158964533",
+   "fingerprint": "10cd126407af5623e155d177551a5320",
+   "items": 3,
+   "live_ids": [
+    37093
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "CDEV 186",
+   "kind": "objective",
+   "read_run": "53158964533",
+   "fingerprint": "9633e7a7d4b709455bb891b11d5ff178",
+   "items": 8,
+   "live_ids": [
+    37656
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "CDEV 186",
+   "kind": "slo",
+   "read_run": "53158964533",
+   "fingerprint": "2a8c0099c7d258db7d2b96e0aa106cb1",
+   "items": 3,
+   "live_ids": [
+    37657
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "CDEV 244",
+   "kind": "objective",
+   "read_run": "53158964533",
+   "fingerprint": "b0e3ab8e5bc20ad8b4c5249fcd4b2655",
+   "items": 12,
+   "live_ids": [
+    37660
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "CDEV 244",
+   "kind": "slo",
+   "read_run": "53158964533",
+   "fingerprint": "a4dda1dbc6bfcddcf9ac40bc7a98edff",
+   "items": 3,
+   "live_ids": [
+    37661
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "CDEV 270",
+   "kind": "objective",
+   "read_run": "53158964533",
+   "fingerprint": "28bf43967a8751e839509baef4d91d15",
+   "items": 7,
+   "live_ids": [
+    37662
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "CDEV 271",
+   "kind": "objective",
+   "read_run": "53158964533",
+   "fingerprint": "bb3187b1595f06f9c61065c20155cf33",
+   "items": 9,
+   "live_ids": [
+    37101
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "CDEV 271",
+   "kind": "slo",
+   "read_run": "53158964533",
+   "fingerprint": "66c13deab0d05195f8d3a27fd87e833b",
+   "items": 3,
+   "live_ids": [
+    37102
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "CDEV 272",
+   "kind": "objective",
+   "read_run": "53158964533",
+   "fingerprint": "e9564e04db61246cd9a3e10018432b9a",
+   "items": 11,
+   "live_ids": [
+    37664
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "CDEV C1000",
+   "kind": "objective",
+   "read_run": "53158964533",
+   "fingerprint": "1bae24f77874a158709e5cd76f66f6ae",
+   "items": 5,
+   "live_ids": [
+    37666
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "CDEV C1000",
+   "kind": "slo",
+   "read_run": "53158964533",
+   "fingerprint": "9749c14267382538c52cfc628c88671b",
+   "items": 3,
+   "live_ids": [
+    37667
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "CHEM 151",
+   "kind": "objective",
+   "read_run": "53158964533",
+   "fingerprint": "2a1d5d3e38ca3683344f5bed1b4b9b2a",
+   "items": 28,
+   "live_ids": [
+    37672
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "CHEM 151",
+   "kind": "slo",
+   "read_run": "53158964533",
+   "fingerprint": "20588796dab61d0f2375ddbfdbf973c6",
+   "items": 5,
+   "live_ids": [
+    37673
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "COMM 140",
+   "kind": "objective",
+   "read_run": "53158964533",
+   "fingerprint": "0d7591ba8c22edf0afc8212f3ce29da1",
+   "items": 13,
+   "live_ids": [
+    37712
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "COMM 140",
+   "kind": "slo",
+   "read_run": "53158964533",
+   "fingerprint": "0f92aa3bd4b4c7392acf9ccbdec7308e",
+   "items": 2,
+   "live_ids": [
+    37713
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "COMM 174",
+   "kind": "objective",
+   "read_run": "53158964533",
+   "fingerprint": "8991465f7a3188369229dc3abe678c5a",
+   "items": 10,
+   "live_ids": [
+    37153
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "COMM 174",
+   "kind": "slo",
+   "read_run": "53158964533",
+   "fingerprint": "65c2b5ca0aae4d3a415a8dd35650ec45",
+   "items": 2,
+   "live_ids": [
+    37154
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "COMM C1000H",
+   "kind": "objective",
+   "read_run": "53158964533",
+   "fingerprint": "c53ae2ccf18c9a01204605da4d36133f",
+   "items": 33,
+   "live_ids": [
+    37155
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "COMM C1000H",
+   "kind": "slo",
+   "read_run": "53158964533",
+   "fingerprint": "b5ee3bd15e0b01877deccbc16b0d119f",
+   "items": 10,
+   "live_ids": [
+    37156
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "COMM C1004",
+   "kind": "objective",
+   "read_run": "53158964533",
+   "fingerprint": "ba9da78089d6435b1f9baec2e4cb5535",
+   "items": 11,
+   "live_ids": [
+    37718
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "COMM C1004",
+   "kind": "slo",
+   "read_run": "53158964533",
+   "fingerprint": "ec3352d65b76f0509b21662ef53a0382",
+   "items": 3,
+   "live_ids": [
+    37719
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "ECON C2001",
+   "kind": "objective",
+   "read_run": "53158964533",
+   "fingerprint": "e536a3452fecdabeebebf61f3a543a02",
+   "items": 11,
+   "live_ids": [
+    37181
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "ECON C2001",
+   "kind": "slo",
+   "read_run": "53158964533",
+   "fingerprint": "8e3b450c77085da97d7135d18586f8ba",
+   "items": 4,
+   "live_ids": [
+    37182
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "ECON C2001H",
+   "kind": "objective",
+   "read_run": "53158964533",
+   "fingerprint": "155af7f8869c9ee5349222ca0f0704a5",
+   "items": 21,
+   "live_ids": [
+    37744
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "ECON C2001H",
+   "kind": "slo",
+   "read_run": "53158964533",
+   "fingerprint": "86d43ba5ed2ce9280dd1e3a74d06af65",
+   "items": 8,
+   "live_ids": [
+    37745
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "ECON C2002H",
+   "kind": "objective",
+   "read_run": "53158964533",
+   "fingerprint": "f4454b34fc6c0cd48439ea4abb15ce3d",
+   "items": 24,
+   "live_ids": [
+    37746
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "ECON C2002H",
+   "kind": "slo",
+   "read_run": "53158964533",
+   "fingerprint": "9d7f1046942c2a4d7b4bc6d349b1fee4",
+   "items": 10,
+   "live_ids": [
+    37747
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "ENGL 163",
+   "kind": "objective",
+   "read_run": "53158964533",
+   "fingerprint": "79e293de3621351462e2cd58fc827745",
+   "items": 12,
+   "live_ids": [
+    37758
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "ENGL 163",
+   "kind": "slo",
+   "read_run": "53158964533",
+   "fingerprint": "01cc1a3f1d8788882e097f3f1effcc77",
+   "items": 3,
+   "live_ids": [
+    37759
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "ENGL 260",
+   "kind": "objective",
+   "read_run": "53158964533",
+   "fingerprint": "458fdc96f8a82dc83e8d5315b79e7e15",
+   "items": 8,
+   "live_ids": [
+    37766
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "ENGL 260",
+   "kind": "slo",
+   "read_run": "53158964533",
+   "fingerprint": "2fcea11ab0454fa4c17b0f480c580957",
+   "items": 3,
+   "live_ids": [
+    37767
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "ENGL 261",
+   "kind": "objective",
+   "read_run": "53158964533",
+   "fingerprint": "88505cca103c414572d4d42a886676f9",
+   "items": 8,
+   "live_ids": [
+    37205
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "ENGL 261",
+   "kind": "slo",
+   "read_run": "53158964533",
+   "fingerprint": "2fcea11ab0454fa4c17b0f480c580957",
+   "items": 3,
+   "live_ids": [
+    37206
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "ENGL 270",
+   "kind": "objective",
+   "read_run": "53158964533",
+   "fingerprint": "82243ec2e9c7b5c1693cf71436cb53c1",
+   "items": 8,
+   "live_ids": [
+    37768
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "ENGL 270",
+   "kind": "slo",
+   "read_run": "53158964533",
+   "fingerprint": "9aa3c50d7128582beb8f793db326f177",
+   "items": 2,
+   "live_ids": [
+    37769
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "ENGL 271",
+   "kind": "objective",
+   "read_run": "53158964533",
+   "fingerprint": "7cddd7882d2c70734a9ac4ec2a9ef532",
+   "items": 8,
+   "live_ids": [
+    37207
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "ENGL 271",
+   "kind": "slo",
+   "read_run": "53158964533",
+   "fingerprint": "7ecedad64c979381542c5eca815e5224",
+   "items": 2,
+   "live_ids": [
+    37208
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "ENGL C1000",
+   "kind": "objective",
+   "read_run": "53158964533",
+   "fingerprint": "416532c0abe85c96033406171bbe3bdb",
+   "items": 11,
+   "live_ids": [
+    37211
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "ENGL C1000",
+   "kind": "slo",
+   "read_run": "53158964533",
+   "fingerprint": "7a923234acc834530883eb6e277b53fc",
+   "items": 3,
+   "live_ids": [
+    37212
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "ENGL C1000H",
+   "kind": "objective",
+   "read_run": "53158964533",
+   "fingerprint": "b17d399b4fa9ae0ee67af8c151785050",
+   "items": 23,
+   "live_ids": [
+    37774
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "ENGL C1000H",
+   "kind": "slo",
+   "read_run": "53158964533",
+   "fingerprint": "84efa2c2167fa873beb2d1c728b7657b",
+   "items": 6,
+   "live_ids": [
+    37775
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "ENGL C1001H",
+   "kind": "objective",
+   "read_run": "53158964533",
+   "fingerprint": "f5901d4c2d64565be2479b13af9fb7b1",
+   "items": 38,
+   "live_ids": [
+    37776
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "ENGL C1001H",
+   "kind": "slo",
+   "read_run": "53158964533",
+   "fingerprint": "d9ca6643d4d0fdc94d371ffdb69b2e9c",
+   "items": 2,
+   "live_ids": [
+    37777
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "ENGL C1002",
+   "kind": "objective",
+   "read_run": "53158964533",
+   "fingerprint": "456829b87f478fc18de486878a379d01",
+   "items": 5,
+   "live_ids": [
+    37215
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "ENGL C1002",
+   "kind": "slo",
+   "read_run": "53158964533",
+   "fingerprint": "2da2312cfd1e4d692f216930a48b22fd",
+   "items": 3,
+   "live_ids": [
+    37216
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "ETHS 105",
+   "kind": "objective",
+   "read_run": "53158964533",
+   "fingerprint": "dd7f2e381bd0deaab51d60965045bdac",
+   "items": 15,
+   "live_ids": [
+    37223
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "ETHS 105",
+   "kind": "slo",
+   "read_run": "53158964533",
+   "fingerprint": "c91941630336cfeca0fb461308c99bfc",
+   "items": 3,
+   "live_ids": [
+    37224
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "ETHS 106",
+   "kind": "objective",
+   "read_run": "53158964533",
+   "fingerprint": "ca4bb12873167ad73a750d42ee6c4246",
+   "items": 13,
+   "live_ids": [
+    37786
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "ETHS 106",
+   "kind": "slo",
+   "read_run": "53158964533",
+   "fingerprint": "2b4429b8b5d6ff9ef28d2c907b488051",
+   "items": 3,
+   "live_ids": [
+    37787
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "ETHS 107",
+   "kind": "objective",
+   "read_run": "53158964533",
+   "fingerprint": "1f3001913cc89b7cadb3d206e2d70b91",
+   "items": 8,
+   "live_ids": [
+    37225
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "ETHS 107",
+   "kind": "slo",
+   "read_run": "53158964533",
+   "fingerprint": "e17cd7ef53bb44dd67920da42eaef256",
+   "items": 3,
+   "live_ids": [
+    37226
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "ETHS 141",
+   "kind": "objective",
+   "read_run": "53158964533",
+   "fingerprint": "dd399e64581fae5feb05e86893d041e4",
+   "items": 15,
+   "live_ids": [
+    37229
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "ETHS 141",
+   "kind": "slo",
+   "read_run": "53158964533",
+   "fingerprint": "6c86cf1886bac2fe2e16586b045d280f",
+   "items": 3,
+   "live_ids": [
+    37230
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "ETHS 141H",
+   "kind": "objective",
+   "read_run": "53158964533",
+   "fingerprint": "dd399e64581fae5feb05e86893d041e4",
+   "items": 15,
+   "live_ids": [
+    37792
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "ETHS 141H",
+   "kind": "slo",
+   "read_run": "53158964533",
+   "fingerprint": "6c86cf1886bac2fe2e16586b045d280f",
+   "items": 3,
+   "live_ids": [
+    37793
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "ETHS 163",
+   "kind": "objective",
+   "read_run": "53158964533",
+   "fingerprint": "79e293de3621351462e2cd58fc827745",
+   "items": 12,
+   "live_ids": [
+    37794
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "ETHS 163",
+   "kind": "slo",
+   "read_run": "53158964533",
+   "fingerprint": "01cc1a3f1d8788882e097f3f1effcc77",
+   "items": 3,
+   "live_ids": [
+    37795
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "GEOG 102",
+   "kind": "objective",
+   "read_run": "53158964533",
+   "fingerprint": "8e2dc1250ea35f961363f398e3af4907",
+   "items": 14,
+   "live_ids": [
+    37236
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "GEOG 102",
+   "kind": "slo",
+   "read_run": "53158964533",
+   "fingerprint": "e8b293f98129e171969d5722ce353d35",
+   "items": 4,
+   "live_ids": [
+    37237
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "GEOG 110",
+   "kind": "objective",
+   "read_run": "53158964533",
+   "fingerprint": "1355c5d15ca55b637eaca775a13622a4",
+   "items": 17,
+   "live_ids": [
+    37238
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "GEOG 110",
+   "kind": "slo",
+   "read_run": "53158964533",
+   "fingerprint": "4913092bd284cfe14e5d2f2e8b53747d",
+   "items": 5,
+   "live_ids": [
+    37239
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "GEOG 111",
+   "kind": "objective",
+   "read_run": "53158964533",
+   "fingerprint": "7ebfdc64ef0bbc7610c330cd5feb464e",
+   "items": 15,
+   "live_ids": [
+    37240
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "GEOG 111",
+   "kind": "slo",
+   "read_run": "53158964533",
+   "fingerprint": "4913092bd284cfe14e5d2f2e8b53747d",
+   "items": 5,
+   "live_ids": [
+    37241
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "GEOG 111H",
+   "kind": "objective",
+   "read_run": "53158964533",
+   "fingerprint": "cde42932c22f10ae7acf58f7bc018a9b",
+   "items": 34,
+   "live_ids": [
+    37804
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "GEOG 111H",
+   "kind": "slo",
+   "read_run": "53158964533",
+   "fingerprint": "4913092bd284cfe14e5d2f2e8b53747d",
+   "items": 5,
+   "live_ids": [
+    37805
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "GEOL 140",
+   "kind": "objective",
+   "read_run": "53158964533",
+   "fingerprint": "85f82dc43868fc53cf07a10fa0b784c5",
+   "items": 11,
+   "live_ids": [
+    37816
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "GEOL 140",
+   "kind": "slo",
+   "read_run": "53158964533",
+   "fingerprint": "0dc8ab8780be6437745eacd41ff25ccd",
+   "items": 4,
+   "live_ids": [
+    37817
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "GEOL 250",
+   "kind": "objective",
+   "read_run": "53158964533",
+   "fingerprint": "87aa4bc15a3d70356d4f36afd97ca50c",
+   "items": 11,
+   "live_ids": [
+    37264
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "GEOL 250",
+   "kind": "slo",
+   "read_run": "53158964533",
+   "fingerprint": "77a2e1ad7ea65b9a2f81fe6d27388034",
+   "items": 5,
+   "live_ids": [
+    37265
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "GEOL 270",
+   "kind": "objective",
+   "read_run": "53158964533",
+   "fingerprint": "b5bcc857ada998dd46c5d0670cf2ad03",
+   "items": 12,
+   "live_ids": [
+    37827
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "GEOL 270",
+   "kind": "slo",
+   "read_run": "53158964533",
+   "fingerprint": "96d57ed9e5efae224886c933d1217295",
+   "items": 5,
+   "live_ids": [
+    37828
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "HIST 107",
+   "kind": "objective",
+   "read_run": "53158964533",
+   "fingerprint": "1f3001913cc89b7cadb3d206e2d70b91",
+   "items": 8,
+   "live_ids": [
+    37833
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "HIST 107",
+   "kind": "slo",
+   "read_run": "53158964533",
+   "fingerprint": "e17cd7ef53bb44dd67920da42eaef256",
+   "items": 3,
+   "live_ids": [
+    37834
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "HIST 150",
+   "kind": "objective",
+   "read_run": "53158964533",
+   "fingerprint": "7d90408135e764aae8509c1a72164079",
+   "items": 10,
+   "live_ids": [
+    37274
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "HIST 150",
+   "kind": "slo",
+   "read_run": "53158964533",
+   "fingerprint": "10cfdf3f905c516c6734439e60886c33",
+   "items": 3,
+   "live_ids": [
+    37275
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "HIST C1001H",
+   "kind": "objective",
+   "read_run": "53158964533",
+   "fingerprint": "d5f5cd5d9430b6d9a6bc0aa1e76d8d48",
+   "items": 8,
+   "live_ids": [
+    37280
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "HIST C1001H",
+   "kind": "slo",
+   "read_run": "53158964533",
+   "fingerprint": "01eed1224cfa952c3eb949f9914cee5d",
+   "items": 7,
+   "live_ids": [
+    37281
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "HIST C1002H",
+   "kind": "objective",
+   "read_run": "53158964533",
+   "fingerprint": "3db4cba822ee47e9fe934a9805c80d5d",
+   "items": 8,
+   "live_ids": [
+    37282
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "HIST C1002H",
+   "kind": "slo",
+   "read_run": "53158964533",
+   "fingerprint": "6201bb7cceea18e7f58a61fa3a80b80b",
+   "items": 7,
+   "live_ids": [
+    37283
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "MATH 102",
+   "kind": "objective",
+   "read_run": "53158964533",
+   "fingerprint": "852498ab14cc8b49d8b321e3e3f34e3b",
+   "items": 15,
+   "live_ids": [
+    37390
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "MATH 102",
+   "kind": "slo",
+   "read_run": "53158964533",
+   "fingerprint": "2b479eb2a1f126e415003a0a6368cafd",
+   "items": 3,
+   "live_ids": [
+    37391
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "MATH 106",
+   "kind": "objective",
+   "read_run": "53158964533",
+   "fingerprint": "e37f0dca2b29e10de66d16e4ca6990e2",
+   "items": 8,
+   "live_ids": [
+    37953
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "MATH 106",
+   "kind": "slo",
+   "read_run": "53158964533",
+   "fingerprint": "1144a64f5bdb1c82b378a335209fef00",
+   "items": 3,
+   "live_ids": [
+    37954
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "MATH 115",
+   "kind": "objective",
+   "read_run": "53158964533",
+   "fingerprint": "6018898867741dfd6525ab3154775b39",
+   "items": 12,
+   "live_ids": [
+    37955
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "MATH 115",
+   "kind": "slo",
+   "read_run": "53158964533",
+   "fingerprint": "dca66e804aa272747aa5dd67d839c116",
+   "items": 3,
+   "live_ids": [
+    37956
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "MATH 141",
+   "kind": "objective",
+   "read_run": "53158964533",
+   "fingerprint": "a20f26a24efe3f96713ae302c9f21d2c",
+   "items": 17,
+   "live_ids": [
+    37394
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "MATH 141",
+   "kind": "slo",
+   "read_run": "53158964533",
+   "fingerprint": "6a87e94352c59970d3810c30d568c4cb",
+   "items": 3,
+   "live_ids": [
+    37395
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "MATH 265",
+   "kind": "objective",
+   "read_run": "53158964533",
+   "fingerprint": "b2f47b2513a1ea5815f12758381290b5",
+   "items": 14,
+   "live_ids": [
+    37398
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "MATH 265",
+   "kind": "slo",
+   "read_run": "53158964533",
+   "fingerprint": "1ea5843ebcaadd0a90d020919845359b",
+   "items": 2,
+   "live_ids": [
+    37399
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "OCEAN 101",
+   "kind": "objective",
+   "read_run": "53158964533",
+   "fingerprint": "f6da89ac56a92e28b81b014b2c24a445",
+   "items": 16,
+   "live_ids": [
+    37451
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "OCEAN 101",
+   "kind": "slo",
+   "read_run": "53158964533",
+   "fingerprint": "4bdee6b792d03166b2e4d6d7ef6711c6",
+   "items": 5,
+   "live_ids": [
+    37452
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "PHIL 101",
+   "kind": "objective",
+   "read_run": "53158964533",
+   "fingerprint": "33b73d1c2fd354924342b7084783947e",
+   "items": 4,
+   "live_ids": [
+    37453
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "PHIL 101",
+   "kind": "slo",
+   "read_run": "53158964533",
+   "fingerprint": "00c4c21efa471bd319298f460a0f0c9d",
+   "items": 3,
+   "live_ids": [
+    37454
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "PHIL 101H",
+   "kind": "objective",
+   "read_run": "53158964533",
+   "fingerprint": "39ea2a0806037ea6dccd0e432a295d69",
+   "items": 9,
+   "live_ids": [
+    38014
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "PHIL 101H",
+   "kind": "slo",
+   "read_run": "53158964533",
+   "fingerprint": "ea023a09caf601cd14419b77dd85c512",
+   "items": 7,
+   "live_ids": [
+    38015
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "PSYC 110",
+   "kind": "objective",
+   "read_run": "53158964533",
+   "fingerprint": "a8cd8328e608ab100e53824e58a4ae52",
+   "items": 16,
+   "live_ids": [
+    38036
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "PSYC 110",
+   "kind": "slo",
+   "read_run": "53158964533",
+   "fingerprint": "e18039ff5d2df5fc8439d4f1e725c922",
+   "items": 3,
+   "live_ids": [
+    38037
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "PSYC 118",
+   "kind": "objective",
+   "read_run": "53158964533",
+   "fingerprint": "7466bc4e5d4c59a20666c9222e85cbcf",
+   "items": 20,
+   "live_ids": [
+    38038
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "PSYC 118",
+   "kind": "slo",
+   "read_run": "53158964533",
+   "fingerprint": "94f3ae6916b709e2c6c863170fff02c6",
+   "items": 3,
+   "live_ids": [
+    38039
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "PSYC C1000",
+   "kind": "objective",
+   "read_run": "53158964533",
+   "fingerprint": "451b0fdbc525d7ddb26316f3af7e9d92",
+   "items": 63,
+   "live_ids": [
+    37481
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "PSYC C1000",
+   "kind": "slo",
+   "read_run": "53158964533",
+   "fingerprint": "b28b8465103ddc469e107590a357153d",
+   "items": 4,
+   "live_ids": [
+    37482
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "PSYC C1000H",
+   "kind": "objective",
+   "read_run": "53158964533",
+   "fingerprint": "3bad3c2a5af0da29531673eb27dd7e48",
+   "items": 135,
+   "live_ids": [
+    38042
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "PSYC C1000H",
+   "kind": "slo",
+   "read_run": "53158964533",
+   "fingerprint": "7766cdc4a7044ab504505438e434ad56",
+   "items": 6,
+   "live_ids": [
+    38043
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "RELIG 100",
+   "kind": "objective",
+   "read_run": "53158964533",
+   "fingerprint": "ada4b436fc65b83aeedd4734d62d186f",
+   "items": 4,
+   "live_ids": [
+    37483
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "RELIG 100",
+   "kind": "slo",
+   "read_run": "53158964533",
+   "fingerprint": "a7246b0f8def3e4b101f3c3baf1f234f",
+   "items": 3,
+   "live_ids": [
+    37484
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "RELIG 100H",
+   "kind": "objective",
+   "read_run": "53158964533",
+   "fingerprint": "ed59e15e6e16572909dcaa6cda55a14a",
+   "items": 11,
+   "live_ids": [
+    38044
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "RELIG 100H",
+   "kind": "slo",
+   "read_run": "53158964533",
+   "fingerprint": "88cb00e9da21d1464671260c048e7c0c",
+   "items": 6,
+   "live_ids": [
+    38045
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "RELIG 101",
+   "kind": "objective",
+   "read_run": "53158964533",
+   "fingerprint": "87485127d20965b272aabfd883c11950",
+   "items": 6,
+   "live_ids": [
+    37485
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "RELIG 101",
+   "kind": "slo",
+   "read_run": "53158964533",
+   "fingerprint": "3022f8dfe1da136f7f1c8b8e3f4f87ff",
+   "items": 3,
+   "live_ids": [
+    37486
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "RELIG 135",
+   "kind": "objective",
+   "read_run": "53158964533",
+   "fingerprint": "641e3e10c9f769fb4c53834f98a7b19c",
+   "items": 4,
+   "live_ids": [
+    38050
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "RELIG 135",
+   "kind": "slo",
+   "read_run": "53158964533",
+   "fingerprint": "6528176d1194f6f4753351c1f6bda9e7",
+   "items": 3,
+   "live_ids": [
+    38051
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "RELIG 176",
+   "kind": "objective",
+   "read_run": "53158964533",
+   "fingerprint": "4432afab00f6d433c5074ba93919a7d2",
+   "items": 4,
+   "live_ids": [
+    37493
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "RELIG 176",
+   "kind": "slo",
+   "read_run": "53158964533",
+   "fingerprint": "be1416efeebe5f321d4fe4541c080987",
+   "items": 3,
+   "live_ids": [
+    37494
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "SOCI 130",
+   "kind": "objective",
+   "read_run": "53158964533",
+   "fingerprint": "5d872923b64d77feb873be483c5a03fa",
+   "items": 12,
+   "live_ids": [
+    37529
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "SOCI 130",
+   "kind": "slo",
+   "read_run": "53158964533",
+   "fingerprint": "1c496a3715b412401fd1937957b80980",
+   "items": 3,
+   "live_ids": [
+    37530
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "SOCI 141",
+   "kind": "objective",
+   "read_run": "53158964533",
+   "fingerprint": "dd399e64581fae5feb05e86893d041e4",
+   "items": 15,
+   "live_ids": [
+    38092
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "SOCI 141",
+   "kind": "slo",
+   "read_run": "53158964533",
+   "fingerprint": "6c86cf1886bac2fe2e16586b045d280f",
+   "items": 3,
+   "live_ids": [
+    38093
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "SOCI 141H",
+   "kind": "objective",
+   "read_run": "53158964533",
+   "fingerprint": "dd399e64581fae5feb05e86893d041e4",
+   "items": 15,
+   "live_ids": [
+    37533
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "SOCI 141H",
+   "kind": "slo",
+   "read_run": "53158964533",
+   "fingerprint": "6c86cf1886bac2fe2e16586b045d280f",
+   "items": 3,
+   "live_ids": [
+    37534
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "SOCI 150",
+   "kind": "objective",
+   "read_run": "53158964533",
+   "fingerprint": "5a794694c75fef18dd699a655d777e39",
+   "items": 14,
+   "live_ids": [
+    37535
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "SOCI 150",
+   "kind": "slo",
+   "read_run": "53158964533",
+   "fingerprint": "7554abcaa7cd1b2cc18b96d6a0c4a8c6",
+   "items": 3,
+   "live_ids": [
+    37536
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "SOCI C1000",
+   "kind": "objective",
+   "read_run": "53158964533",
+   "fingerprint": "34f9d7906d0b7bda1669d52c889b0800",
+   "items": 6,
+   "live_ids": [
+    38096
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "SOCI C1000",
+   "kind": "slo",
+   "read_run": "53158964533",
+   "fingerprint": "052bf670590c3288573bea0d42095aea",
+   "items": 3,
+   "live_ids": [
+    38097
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "SOCI C1000H",
+   "kind": "objective",
+   "read_run": "53158964533",
+   "fingerprint": "60ca433091996fb06faa85f9e739994d",
+   "items": 7,
+   "live_ids": [
+    37537
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "SOCI C1000H",
+   "kind": "slo",
+   "read_run": "53158964533",
+   "fingerprint": "812f2e60fcd43bcfcfc6c27e6475126d",
+   "items": 4,
+   "live_ids": [
+    37538
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "SPAN 102H",
+   "kind": "objective",
+   "read_run": "53158964533",
+   "fingerprint": "98491e7329079690001fd5efd403592c",
+   "items": 16,
+   "live_ids": [
+    37541
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "SPAN 102H",
+   "kind": "slo",
+   "read_run": "53158964533",
+   "fingerprint": "47feb03a75712791d1222ddc690b477a",
+   "items": 5,
+   "live_ids": [
+    37542
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "SPAN 104",
+   "kind": "objective",
+   "read_run": "53158964533",
+   "fingerprint": "09ed6c3d49865950827cfe364ca2bd3e",
+   "items": 7,
+   "live_ids": [
+    37543
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "SPAN 104",
+   "kind": "slo",
+   "read_run": "53158964533",
+   "fingerprint": "8999fb65bf0b5f80a19038b3c1d3c1d4",
+   "items": 5,
+   "live_ids": [
+    37544
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "STAT C1000",
+   "kind": "objective",
+   "read_run": "53158964533",
+   "fingerprint": "cc66fdebc47aa1d95270ff9265a3bd6d",
+   "items": 31,
+   "live_ids": [
+    38104
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "STAT C1000",
+   "kind": "slo",
+   "read_run": "53158964533",
+   "fingerprint": "23856f574eacf4849d10962f5b33f39b",
+   "items": 3,
+   "live_ids": [
+    38105
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "STAT C1000H",
+   "kind": "objective",
+   "read_run": "53158964533",
+   "fingerprint": "19aa8f3f2dec9b96195118aa58549966",
+   "items": 35,
+   "live_ids": [
+    37545
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "STAT C1000H",
+   "kind": "slo",
+   "read_run": "53158964533",
+   "fingerprint": "23856f574eacf4849d10962f5b33f39b",
+   "items": 3,
+   "live_ids": [
+    37546
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "THART 100",
+   "kind": "objective",
+   "read_run": "53158964533",
+   "fingerprint": "0cbc6bfe4e69b6ffbea1b7b564c4c7f8",
+   "items": 7,
+   "live_ids": [
+    38106
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "THART 100",
+   "kind": "slo",
+   "read_run": "53158964533",
+   "fingerprint": "6b796284d6564d17ba15691e90ab9397",
+   "items": 3,
+   "live_ids": [
+    38107
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "THART 100H",
+   "kind": "objective",
+   "read_run": "53158964533",
+   "fingerprint": "6c491e820f7abcdaf0e699d7566962f1",
+   "items": 18,
+   "live_ids": [
+    37547
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "THART 100H",
+   "kind": "slo",
+   "read_run": "53158964533",
+   "fingerprint": "ea0d3af24fe81a45a1f932629aa9e4fc",
+   "items": 6,
+   "live_ids": [
+    37548
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "CD 115",
+   "kind": "slo",
+   "read_run": "53158964533",
+   "fingerprint": "69a4f086c90bdc216a4e60b1349b70df",
+   "items": 3,
+   "live_ids": [
+    232740
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  },
+  {
+   "college": "Crafton Hills College",
+   "course_code": "CD 115",
+   "kind": "objective",
+   "read_run": "53158964533",
+   "fingerprint": "9a238dcc33e31bab15ae9133bf45296a",
+   "items": 9,
+   "live_ids": [
+    232750
+   ],
+   "live_read_runs": [
+    "44509906805"
+   ],
+   "why": "posted beside an older read's row; this block is the current one"
+  }
+ ],
+ "posted": 1284,
+ "inserted": 168,
+ "kept": 1116,
+ "skipped": 21,
+ "skipped_rows": [
+  {
+   "course_code": "BIOL 130",
+   "status": 200,
+   "shape": "none",
+   "course_id": 7138,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 24 objective(s) load as their own row"
+  },
+  {
+   "course_code": "CDEV 185",
+   "status": 200,
+   "shape": "none",
+   "course_id": 6899,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 8 objective(s) load as their own row"
+  },
+  {
+   "course_code": "FIRET 049",
+   "status": 200,
+   "shape": "none",
+   "course_id": 6174,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 45 objective(s) load as their own row"
+  },
+  {
+   "course_code": "MICRO 102",
+   "status": 200,
+   "shape": "none",
+   "course_id": 6801,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 12 objective(s) load as their own row"
+  },
+  {
+   "course_code": "BIOL 130H",
+   "status": 200,
+   "shape": "none",
+   "course_id": 7139,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 60 objective(s) load as their own row"
+  },
+  {
+   "course_code": "GEOL 150",
+   "status": 200,
+   "shape": "none",
+   "course_id": 7667,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 14 objective(s) load as their own row"
+  },
+  {
+   "course_code": "MICRO 150",
+   "status": 200,
+   "shape": "none",
+   "course_id": 6811,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 12 objective(s) load as their own row"
+  },
+  {
+   "course_code": "MUSIC 141X4",
+   "status": 200,
+   "shape": "none",
+   "course_id": 7657,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "OCEAN 100",
+   "status": 200,
+   "shape": "none",
+   "course_id": 6036,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 16 objective(s) load as their own row"
+  },
+  {
+   "course_code": "BIOL 130",
+   "status": 200,
+   "shape": "none",
+   "course_id": 7138,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 24 objective(s) load as their own row"
+  },
+  {
+   "course_code": "BIOL 130H",
+   "status": 200,
+   "shape": "none",
+   "course_id": 7139,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 60 objective(s) load as their own row"
+  },
+  {
+   "course_code": "CDEV 185",
+   "status": 200,
+   "shape": "none",
+   "course_id": 6899,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 8 objective(s) load as their own row"
+  },
+  {
+   "course_code": "ENGR 101",
+   "status": 200,
+   "shape": "none",
+   "course_id": 6987,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 11 objective(s) load as their own row"
+  },
+  {
+   "course_code": "FIRET 049",
+   "status": 200,
+   "shape": "none",
+   "course_id": 6174,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 45 objective(s) load as their own row"
+  },
+  {
+   "course_code": "GEOL 150",
+   "status": 200,
+   "shape": "none",
+   "course_id": 7667,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 14 objective(s) load as their own row"
+  },
+  {
+   "course_code": "MICRO 102",
+   "status": 200,
+   "shape": "none",
+   "course_id": 6801,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 12 objective(s) load as their own row"
+  },
+  {
+   "course_code": "MICRO 150",
+   "status": 200,
+   "shape": "none",
+   "course_id": 6811,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 12 objective(s) load as their own row"
+  },
+  {
+   "course_code": "MUSIC 141X4",
+   "status": 200,
+   "shape": "none",
+   "course_id": 7657,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "OCEAN 100",
+   "status": 200,
+   "shape": "none",
+   "course_id": 6036,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 16 objective(s) load as their own row"
+  },
+  {
+   "course_code": "CDEV 270",
+   "status": 200,
+   "shape": "none",
+   "course_id": 6920,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 7 objective(s) load as their own row"
+  },
+  {
+   "course_code": "CDEV 272",
+   "status": 200,
+   "shape": "none",
+   "course_id": 6919,
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 11 objective(s) load as their own row"
+  }
+ ],
+ "error": null,
+ "inserted_keys": [
+  {
+   "id": 238529,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "ANTH 102"
+  },
+  {
+   "id": 238530,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "ANTH 102"
+  },
+  {
+   "id": 238531,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "ANTH 102H"
+  },
+  {
+   "id": 238532,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "ANTH 102H"
+  },
+  {
+   "id": 238533,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "ANTH 125"
+  },
+  {
+   "id": 238534,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "ANTH 125"
+  },
+  {
+   "id": 238535,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "ANTH C1001H"
+  },
+  {
+   "id": 238536,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "ANTH C1001H"
+  },
+  {
+   "id": 238537,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "ARTH C1100"
+  },
+  {
+   "id": 238538,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "ARTH C1100"
+  },
+  {
+   "id": 238539,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "ARTH C1200H"
+  },
+  {
+   "id": 238540,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "ARTH C1200H"
+  },
+  {
+   "id": 238541,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "ASTR C1001"
+  },
+  {
+   "id": 238542,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "ASTR C1001"
+  },
+  {
+   "id": 238543,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "ASTR C1001L"
+  },
+  {
+   "id": 238544,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "ASTR C1001L"
+  },
+  {
+   "id": 238545,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "BUSAD 210"
+  },
+  {
+   "id": 238546,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "BUSAD 210"
+  },
+  {
+   "id": 238547,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "CDEV 100"
+  },
+  {
+   "id": 238548,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "CDEV 100"
+  },
+  {
+   "id": 238549,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "CDEV 115"
+  },
+  {
+   "id": 238550,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "CDEV 115"
+  },
+  {
+   "id": 238551,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "CDEV 133"
+  },
+  {
+   "id": 238552,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "CDEV 133"
+  },
+  {
+   "id": 238553,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "CDEV 137"
+  },
+  {
+   "id": 238554,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "CDEV 137"
+  },
+  {
+   "id": 238555,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "CDEV 186"
+  },
+  {
+   "id": 238556,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "CDEV 186"
+  },
+  {
+   "id": 238557,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "CDEV 244"
+  },
+  {
+   "id": 238558,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "CDEV 244"
+  },
+  {
+   "id": 238559,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "CDEV 270"
+  },
+  {
+   "id": 238560,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "CDEV 271"
+  },
+  {
+   "id": 238561,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "CDEV 271"
+  },
+  {
+   "id": 238562,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "CDEV 272"
+  },
+  {
+   "id": 238563,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "CDEV C1000"
+  },
+  {
+   "id": 238564,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "CDEV C1000"
+  },
+  {
+   "id": 238565,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "CHEM 151"
+  },
+  {
+   "id": 238566,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "CHEM 151"
+  },
+  {
+   "id": 238567,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "COMM 140"
+  },
+  {
+   "id": 238568,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "COMM 140"
+  },
+  {
+   "id": 238569,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "COMM 174"
+  },
+  {
+   "id": 238570,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "COMM 174"
+  },
+  {
+   "id": 238571,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "COMM C1000H"
+  },
+  {
+   "id": 238572,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "COMM C1000H"
+  },
+  {
+   "id": 238573,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "COMM C1004"
+  },
+  {
+   "id": 238574,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "COMM C1004"
+  },
+  {
+   "id": 238575,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "ECON C2001"
+  },
+  {
+   "id": 238576,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "ECON C2001"
+  },
+  {
+   "id": 238577,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "ECON C2001H"
+  },
+  {
+   "id": 238578,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "ECON C2001H"
+  },
+  {
+   "id": 238579,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "ECON C2002H"
+  },
+  {
+   "id": 238580,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "ECON C2002H"
+  },
+  {
+   "id": 238581,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "ENGL 163"
+  },
+  {
+   "id": 238582,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "ENGL 163"
+  },
+  {
+   "id": 238583,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "ENGL 260"
+  },
+  {
+   "id": 238584,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "ENGL 260"
+  },
+  {
+   "id": 238585,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "ENGL 261"
+  },
+  {
+   "id": 238586,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "ENGL 261"
+  },
+  {
+   "id": 238587,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "ENGL 270"
+  },
+  {
+   "id": 238588,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "ENGL 270"
+  },
+  {
+   "id": 238589,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "ENGL 271"
+  },
+  {
+   "id": 238590,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "ENGL 271"
+  },
+  {
+   "id": 238591,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "ENGL C1000"
+  },
+  {
+   "id": 238592,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "ENGL C1000"
+  },
+  {
+   "id": 238593,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "ENGL C1000H"
+  },
+  {
+   "id": 238594,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "ENGL C1000H"
+  },
+  {
+   "id": 238595,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "ENGL C1001H"
+  },
+  {
+   "id": 238596,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "ENGL C1001H"
+  },
+  {
+   "id": 238597,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "ENGL C1002"
+  },
+  {
+   "id": 238598,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "ENGL C1002"
+  },
+  {
+   "id": 238599,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "ETHS 105"
+  },
+  {
+   "id": 238600,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "ETHS 105"
+  },
+  {
+   "id": 238601,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "ETHS 106"
+  },
+  {
+   "id": 238602,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "ETHS 106"
+  },
+  {
+   "id": 238603,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "ETHS 107"
+  },
+  {
+   "id": 238604,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "ETHS 107"
+  },
+  {
+   "id": 238605,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "ETHS 141"
+  },
+  {
+   "id": 238606,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "ETHS 141"
+  },
+  {
+   "id": 238607,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "ETHS 141H"
+  },
+  {
+   "id": 238608,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "ETHS 141H"
+  },
+  {
+   "id": 238609,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "ETHS 163"
+  },
+  {
+   "id": 238610,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "ETHS 163"
+  },
+  {
+   "id": 238611,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "GEOG 102"
+  },
+  {
+   "id": 238612,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "GEOG 102"
+  },
+  {
+   "id": 238613,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "GEOG 110"
+  },
+  {
+   "id": 238614,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "GEOG 110"
+  },
+  {
+   "id": 238615,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "GEOG 111"
+  },
+  {
+   "id": 238616,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "GEOG 111"
+  },
+  {
+   "id": 238617,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "GEOG 111H"
+  },
+  {
+   "id": 238618,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "GEOG 111H"
+  },
+  {
+   "id": 238619,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "GEOL 140"
+  },
+  {
+   "id": 238620,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "GEOL 140"
+  },
+  {
+   "id": 238621,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "GEOL 250"
+  },
+  {
+   "id": 238622,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "GEOL 250"
+  },
+  {
+   "id": 238623,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "GEOL 270"
+  },
+  {
+   "id": 238624,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "GEOL 270"
+  },
+  {
+   "id": 238625,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "HIST 107"
+  },
+  {
+   "id": 238626,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "HIST 107"
+  },
+  {
+   "id": 238627,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "HIST 150"
+  },
+  {
+   "id": 238628,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "HIST 150"
+  },
+  {
+   "id": 238629,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "HIST C1001H"
+  },
+  {
+   "id": 238630,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "HIST C1001H"
+  },
+  {
+   "id": 238631,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "HIST C1002H"
+  },
+  {
+   "id": 238632,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "HIST C1002H"
+  },
+  {
+   "id": 238633,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "MATH 102"
+  },
+  {
+   "id": 238634,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "MATH 102"
+  },
+  {
+   "id": 238635,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "MATH 106"
+  },
+  {
+   "id": 238636,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "MATH 106"
+  },
+  {
+   "id": 238637,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "MATH 115"
+  },
+  {
+   "id": 238638,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "MATH 115"
+  },
+  {
+   "id": 238639,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "MATH 141"
+  },
+  {
+   "id": 238640,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "MATH 141"
+  },
+  {
+   "id": 238641,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "MATH 265"
+  },
+  {
+   "id": 238642,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "MATH 265"
+  },
+  {
+   "id": 238643,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "OCEAN 101"
+  },
+  {
+   "id": 238644,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "OCEAN 101"
+  },
+  {
+   "id": 238645,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "PHIL 101"
+  },
+  {
+   "id": 238646,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "PHIL 101"
+  },
+  {
+   "id": 238647,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "PHIL 101H"
+  },
+  {
+   "id": 238648,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "PHIL 101H"
+  },
+  {
+   "id": 238649,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "PSYC 110"
+  },
+  {
+   "id": 238650,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "PSYC 110"
+  },
+  {
+   "id": 238651,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "PSYC 118"
+  },
+  {
+   "id": 238652,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "PSYC 118"
+  },
+  {
+   "id": 238653,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "PSYC C1000"
+  },
+  {
+   "id": 238654,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "PSYC C1000"
+  },
+  {
+   "id": 238655,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "PSYC C1000H"
+  },
+  {
+   "id": 238656,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "PSYC C1000H"
+  },
+  {
+   "id": 238657,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "RELIG 100"
+  },
+  {
+   "id": 238658,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "RELIG 100"
+  },
+  {
+   "id": 238659,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "RELIG 100H"
+  },
+  {
+   "id": 238660,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "RELIG 100H"
+  },
+  {
+   "id": 238661,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "RELIG 101"
+  },
+  {
+   "id": 238662,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "RELIG 101"
+  },
+  {
+   "id": 238663,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "RELIG 135"
+  },
+  {
+   "id": 238664,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "RELIG 135"
+  },
+  {
+   "id": 238665,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "RELIG 176"
+  },
+  {
+   "id": 238666,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "RELIG 176"
+  },
+  {
+   "id": 238667,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "SOCI 130"
+  },
+  {
+   "id": 238668,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "SOCI 130"
+  },
+  {
+   "id": 238669,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "SOCI 141"
+  },
+  {
+   "id": 238670,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "SOCI 141"
+  },
+  {
+   "id": 238671,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "SOCI 141H"
+  },
+  {
+   "id": 238672,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "SOCI 141H"
+  },
+  {
+   "id": 238673,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "SOCI 150"
+  },
+  {
+   "id": 238674,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "SOCI 150"
+  },
+  {
+   "id": 238675,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "SOCI C1000"
+  },
+  {
+   "id": 238676,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "SOCI C1000"
+  },
+  {
+   "id": 238677,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "SOCI C1000H"
+  },
+  {
+   "id": 238678,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "SOCI C1000H"
+  },
+  {
+   "id": 238679,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "SPAN 102H"
+  },
+  {
+   "id": 238680,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "SPAN 102H"
+  },
+  {
+   "id": 238681,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "SPAN 104"
+  },
+  {
+   "id": 238682,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "SPAN 104"
+  },
+  {
+   "id": 238683,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "STAT C1000"
+  },
+  {
+   "id": 238684,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "STAT C1000"
+  },
+  {
+   "id": 238685,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "STAT C1000H"
+  },
+  {
+   "id": 238686,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "STAT C1000H"
+  },
+  {
+   "id": 238687,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "THART 100"
+  },
+  {
+   "id": 238688,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "THART 100"
+  },
+  {
+   "id": 238689,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "THART 100H"
+  },
+  {
+   "id": 238690,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "THART 100H"
+  },
+  {
+   "id": 238693,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "CD 115"
+  },
+  {
+   "id": 238696,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "SOC 141"
+  },
+  {
+   "id": 238697,
+   "kind": "slo",
+   "college": "Crafton Hills College",
+   "course_code": "SOC 141H"
+  },
+  {
+   "id": 238706,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "CD 115"
+  },
+  {
+   "id": 238709,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "SOC 141"
+  },
+  {
+   "id": 238710,
+   "kind": "objective",
+   "college": "Crafton Hills College",
+   "course_code": "SOC 141H"
+  }
+ ],
+ "rollback": "delete from public.course_outcomes where id in (238529, 238530, 238531, 238532, 238533, 238534, 238535, 238536, 238537, 238538, 238539, 238540, 238541, 238542, 238543, 238544, 238545, 238546, 238547, 238548, 238549, 238550, 238551, 238552, 238553, 238554, 238555, 238556, 238557, 238558, 238559, 238560, 238561, 238562, 238563, 238564, 238565, 238566, 238567, 238568, 238569, 238570, 238571, 238572, 238573, 238574, 238575, 238576, 238577, 238578, 238579, 238580, 238581, 238582, 238583, 238584, 238585, 238586, 238587, 238588, 238589, 238590, 238591, 238592, 238593, 238594, 238595, 238596, 238597, 238598, 238599, 238600, 238601, 238602, 238603, 238604, 238605, 238606, 238607, 238608, 238609, 238610, 238611, 238612, 238613, 238614, 238615, 238616, 238617, 238618, 238619, 238620, 238621, 238622, 238623, 238624, 238625, 238626, 238627, 238628, 238629, 238630, 238631, 238632, 238633, 238634, 238635, 238636, 238637, 238638, 238639, 238640, 238641, 238642, 238643, 238644, 238645, 238646, 238647, 238648, 238649, 238650, 238651, 238652, 238653, 238654, 238655, 238656, 238657, 238658, 238659, 238660, 238661, 238662, 238663, 238664, 238665, 238666, 238667, 238668, 238669, 238670, 238671, 238672, 238673, 238674, 238675, 238676, 238677, 238678, 238679, 238680, 238681, 238682, 238683, 238684, 238685, 238686, 238687, 238688, 238689, 238690, 238693, 238696, 238697, 238706, 238709, 238710);",
+ "rollback_by_key_if_error": null,
+ "rollback_note": "rollback deletes the ids the responses named. rollback_by_key_if_error is filed only when error is set: a batch may have committed without its response. It takes every row of the sent kinds and (college, read_run) pairs, including any an earlier load of the same read inserted."
+}
