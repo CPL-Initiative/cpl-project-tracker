@@ -19,6 +19,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 spec = importlib.util.spec_from_file_location("load", os.path.join(ROOT, "kb", "_course_outcomes_load.py"))
 load = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(load)
+# The state's files name the renamed courses, and one is a spreadsheet: tests/renamed_outline_test.py opens them, alone.
+load._state_codes = lambda: {}
 TRIAL = os.path.join(ROOT, "kb", "course_outcomes", "trial_38317539422", "read.json")
 SQL = os.path.join(ROOT, "chatbox", "supabase_course_outcomes.sql")
 
@@ -646,8 +648,8 @@ def _():
         "if: failure() on the load step": wf.replace(load_head, load_head + "        if: ${{ failure() }}\n"),
         "|| true on the test": wf.replace("run: python3 tests/course_outcomes_objectives_standing_test.py",
                                           "run: python3 tests/course_outcomes_objectives_standing_test.py || true"),
-        "continue-on-error on the job": wf.replace("    timeout-minutes: 20\n",
-                                                   "    timeout-minutes: 20\n    continue-on-error: true\n", 1),
+        "continue-on-error on the job": wf.replace("    timeout-minutes: 40\n",
+                                                   "    timeout-minutes: 40\n    continue-on-error: true\n", 1),
     }
     passed = [k for k, v in mutants.items() if v == wf or standing_test_gates_load(v) is None]
     assert not passed, "mutants the gate lets through: %s" % passed
@@ -918,7 +920,8 @@ def _():
     assert code == 2 and rec is None and posted == [], (code, rec, len(posted))
     src = open(os.path.join(ROOT, "kb", "_course_outcomes_load.py")).read()
     body = src[src.index("def main("):]
-    assert body.index("reparsed_split(rows, live_blocks(rows, key))") < body.index("_rpc("), "checked after the post"
+    assert body.index("blocks = live_blocks(rows, key)") < body.index("reparsed_split(rows, blocks)") < body.index(
+        "= posted(rows, a.run, key)") and "_rpc(" not in body, "checked after the post"
 
 
 
@@ -1059,7 +1062,7 @@ def _():
                    and r["fingerprint"] == a["fingerprint"] for r in posted), "the held block was posted"
     src = open(os.path.join(ROOT, "kb", "_course_outcomes_load.py")).read()
     body = src[src.index("def main("):]
-    at = [body.find(x) for x in ("live_courses(rows + held_rows, key)", "other_read_split(rows, live,", "_rpc(")]
+    at = [body.find(x) for x in ("live_courses(rows + held_rows, key)", "other_read_split(rows, live,", "= posted(rows, a.run, key)")]
     assert -1 not in at and at == sorted(at), "checked after the post, or without the held-back rows' colleges"
 
 
@@ -1298,7 +1301,7 @@ def _():
         (c, k) for c in ("GEOG 16A", "GEOG 16B", "GEOG 16C") for k in ("objective", "slo")], (rows, other)
     for r in rows:
         mine = next(x for x in own if x["kind"] == r["kind"])
-        assert r["confidence"] == 85 and r["flags"][-1] == load.FAMILY_OUTLINE and not set(r["flags"]) & {
+        assert r["confidence"] == 85 and r["flags"][-2:] == [load.FAMILY_OUTLINE, "outline_of:GEOG 16ABC"] and not set(r["flags"]) & {
             "title_unchecked", "title_differs", load.NOT_IN_RECORDS}, r
         assert {k: v for k, v in r.items() if k not in ("course_code", "confidence", "flags")} == {
             k: v for k, v in mine.items() if k not in ("course_code", "confidence", "flags")}, "only the code and the marks change"
@@ -1364,7 +1367,8 @@ def _():
             assert [(h["course_code"], h["kind"]) for h in fam["held"]] == [("ART 5B", "slo")], (argv, fam)
             assert "family outline held, the course has an outline of its own: Hx College ART 5B (slo)" in text, text
             assert rec["rollback"].count(",") == len(got) - 1, rec["rollback"]
-            assert all(r["confidence"] == 85 for r in table if load.FAMILY_OUTLINE in (r.get("flags") or [])), table
+            shared = [r for r in table if load.FAMILY_OUTLINE in (r.get("flags") or [])]
+            assert shared and all(r["confidence"] == 85 and load.outline_of(r["flags"]) == "ART 5ABC" for r in shared), table
     finally:
         load._active_titles = saved
 

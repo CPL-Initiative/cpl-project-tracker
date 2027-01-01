@@ -456,7 +456,7 @@ def _():
     assert "unreachable" in L.scored_columns_problem(scored, "k", probe=boom)
     src = open(os.path.join(ROOT, "kb", "_course_outcomes_load.py")).read()
     main_src = src.split("def main(", 1)[1]
-    assert main_src.index("scored_columns_problem(rows, key)") < main_src.index("_rpc("), "probe after the post"
+    assert main_src.index("scored_columns_problem(rows, key)") < main_src.index("= posted(rows, a.run, key)"), "probe after the post"
 
 
 @check("road 2 keeps the newest version of a course, not the first read")
