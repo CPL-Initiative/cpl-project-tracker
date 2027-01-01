@@ -50,6 +50,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 
+import credential_issuers  # noqa: E402  (who issues a credential whose source names another body)
 import _build_roep_display as roep  # noqa: E402  (PR B's credit-version rule, one place)
 from _college_identity_latest import latest_crosswalk_path  # noqa: E402
 
@@ -209,6 +210,18 @@ def build(core: dict) -> tuple[dict, dict]:
     return block, report
 
 
+def settle_issuers(core: dict, settled) -> int:
+    """Each group's catalog rows name the issuer the Credential Catalog shows (the board, where the inventory named its
+    department), because the page's link opens a certification by its name and its issuer. Returns the names changed."""
+    changed = 0
+    for f in core["fams"]:
+        for row in f.get("catalog") or []:
+            issuer = settled.issuer(row[1], row[0])
+            if issuer != row[1]:
+                row[1], changed = issuer, changed + 1
+    return changed
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
@@ -225,8 +238,10 @@ def main() -> int:
     cab = block["colleges"].get("Cabrillo")
     if cab:
         print("Cabrillo: %d programs, %d with exam credit" % (len(cab["programs"]), sum(1 for p in cab["programs"] if p[2])))
+    issuers = settle_issuers(core, credential_issuers.settled(ROOT))
+    print("%-26s %d" % ("issuers_settled", issuers))
     if a.check:
-        if core.get("noncredit") != block:
+        if core.get("noncredit") != block or issuers:
             print("STALE: rerun python3 kb/_build_adult_ed_noncredit_exam.py")
             return 1
         return 0

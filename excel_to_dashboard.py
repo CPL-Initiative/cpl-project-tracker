@@ -4457,11 +4457,28 @@ def compute_pathways_with_cpl():
     return _PATHWAYS_RESULT
 
 
+def _snapshot_day(live_data, now=None):
+    """The Pacific day a daily entry belongs to: the day its figures were scraped.
+
+    A build that scrapes before midnight and writes after it filed one day's figures under the next, and the
+    day itself had no entry (December 31, 2026; Critical Rule 3). A scrape more than six hours old is a file a
+    failed scrape kept, so the entry takes today's date, as it always did.
+    """
+    now = now or _now_pt()
+    try:
+        scraped = datetime.fromisoformat(str((live_data or {}).get("scraped_at")).replace("Z", "+00:00"))
+        scraped = scraped.astimezone(_PT).replace(tzinfo=None)
+    except ValueError:
+        return now.strftime("%Y-%m-%d")
+    fresh = timedelta(0) <= now - scraped <= timedelta(hours=6)
+    return (scraped if fresh else now).strftime("%Y-%m-%d")
+
+
 def log_daily_snapshot(live_data, exhibit_data):
-    """Append today's metric snapshot to kpi_history.json (idempotent — overwrites same-day entry).
+    """Append the day's metric snapshot to kpi_history.json (idempotent — overwrites same-day entry).
     Returns the full sorted history list.
     """
-    today = _now_pt().strftime("%Y-%m-%d")
+    today = _snapshot_day(live_data)
     raw = (live_data or {}).get("raw", {})
     tiers = (live_data or {}).get("tiers", {})
 
