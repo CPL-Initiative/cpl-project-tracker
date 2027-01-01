@@ -10,6 +10,7 @@
 //   (G) a common subject's details lead to its local codes;
 //   (H) no internal word for a source reaches the page;
 //   (K) a link is a web page, never a file of ours, and a code marked as not a subject stands under none (COBIx on #5512);
+//   (M) the pick an item shows is that college's own, and one that rests on the letters alone says it is statewide;
 //   (L) an address without a code shows the whole list again, and Refresh or a new sign-in keeps the code that was looked up (the same).
 //   Run: node tests/cc_local_subject_codes.test.js
 "use strict";
@@ -42,6 +43,19 @@ const items = J.JOBS.codes.pick(F).round, asked = new Set(), open = new Set(rows
 items.forEach((x) => x.open.forEach((o) => asked.add(o.id.replace(/^SUBJ:|\|credit$/g, ""))));
 check("(D) ⭐ the open rows are the ones the round asks about, no more and no fewer", open.size === asked.size && [...open].every((k) => asked.has(k)) && open.size > 0, open.size + " open, " + asked.size + " asked");
 
+/* (M) the pick shown is that college's own wherever it has one, and every other one says it is statewide (COBIx on #3358, 2027-01-01) */
+const PICK = {}, ROW = {}, NAMED = F["kb/discipline_canonical_subj4.json"].disciplines, codeOf = (n) => (NAMED[n] || {}).canonical_subj4;
+(F["kb/status/local_subject_recommendations.json"].colleges || []).forEach((x) => x.rows.forEach((r) => { PICK[x.slug + "|" + r.code] = r.common; }));
+raw.forEach((d) => { ROW[d.slug + "|" + d.code] = d; });
+const wrong = [], shownAs = { own: 0, statewide: 0, none: 0 };
+items.forEach((x) => {
+  const id = x.open[0].id.replace(/^SUBJ:|\|credit$/g, ""), d = ROW[id], r = PICK[id], first = x.reads[0];
+  const own = d.common ? (/^(cobi|family_rule)$/.test(d.common_source) ? d.common : "") : r && r.code && r.from !== "same_code_statewide" ? r.code : "";
+  shownAs[!first ? "none" : first.statewide ? "statewide" : "own"] += 1;
+  if (own ? !first || first.statewide || codeOf(first.to[0]) !== own : first && !first.statewide) wrong.push(id + ": " + (first ? first.to[0] : "none") + (own ? ", its own is " + own : ", unlabeled"));
+});
+check("(M) ⭐ each item is one college's code, and its pick is that college's own, else one marked statewide", items.every((x) => x.open.length === 1) && shownAs.own > 0 && !wrong.length, JSON.stringify(shownAs) + " " + wrong.slice(0, 4).join("; "));
+
 /* (E) */
 const find = J.JOBS.codes.pick(F).find, credit = rows.filter((r) => r.credit), tried = credit.filter((r, i) => i % 45 === 0 || /[^A-Z0-9 ]/.test(r.code) && i % 5 === 0 || /,/.test(r.code) || /^(Mission College|West )/.test(r.college) && i % 6 === 0);
 const lost = [], other = [];
@@ -52,9 +66,10 @@ tried.forEach((r) => {
 });
 check("(E) ⭐ a row's link finds its own code first (" + tried.length + " tried)", tried.length > 150 && !lost.length, lost.slice(0, 4).join("; "));
 check("(E) ⭐ and no other college's", !other.length, other.slice(0, 4).join("; "));
-const west = find("ENGL, west", {})[0];
-check("(E) a part of a name still finds every college that holds it", !!west && west.open.length > 1);
-check("(E) a code alone still finds every college that prints it", find("ENGL", {}).reduce((n, x) => n + x.open.length, 0) > 20);
+const west = find("ENGL, west", {});
+check("(E) a part of a name still finds every college that holds it", west.length > 1 && west.every((x) => /west/i.test(x.open[0].college)), west.length);
+const engl = credit.filter((r) => r.code === "ENGL");
+check("(E) ⭐ a code alone finds every college that prints it, each once and none left out", engl.length > 20 && engl.every((r) => find("ENGL", {}).filter((x) => x.open[0].college === r.college).length === 1), engl.length + " colleges, " + find("ENGL", {}).length + " found");
 
 /* The page, on the committed files. */
 function mount(tail) {
@@ -108,8 +123,8 @@ const num = (n) => n.toLocaleString("en-US");
   const link = p.$("#ccol-code-round"), to = link && link.getAttribute("href");
   check("(F) a code's details name its common subject as not curated, and offer to change it", row && link && txt(link) === "Edit this code" && link.getAttribute("aria-label") === "Edit this code: its common subject or its name" && /, not curated/.test(p.all()), one.code + " at " + one.college + ": " + txt(link));
   if (to) await p.go(to.slice("#commons/lists/".length));
-  check("(F) ⭐ the link opens the round on that code at that college alone", p.round().indexOf(one.code) >= 0 && (p.round().match(new RegExp("Taught at:.*?(?=Other names|Some courses|File it|$)")) || [""])[0].indexOf(one.college) >= 0
-    && new RegExp("at 1 college, " + num(one.credit) + " credit").test(p.round()), p.round().slice(0, 260));
+  check("(F) ⭐ the link opens the round on that code at that college alone", /Item 1 of 1 for /.test(p.round()) && txt(p.$("#ccol-round .ccol-ai-name")) === one.code + ", " + one.college
+    && new RegExp("\\. " + num(one.credit) + " credit").test(p.round()), p.round().slice(0, 260));
   check("(F) ⭐ and the address keeps it", decodeURIComponent(p.hash()) === "#commons/lists/subjects/job/codes/" + one.code + ", " + one.college, p.hash());
   const back = p.$("#ccol-find-back"); if (back) await p.press(back);
   check("(F) ⭐ Back to the list returns to every waiting code, at the round's own address", back && p.hash() === "#commons/lists/subjects/job/codes" && /10 in this batch/.test(p.round()), p.hash() + " " + p.round().slice(0, 120));

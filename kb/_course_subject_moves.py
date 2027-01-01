@@ -372,8 +372,8 @@ def number(courses, recode, honors, planned, to_read, cards, m, by_subject, src)
     stands = {e["home"]: e["to"] for e in planned if e["route"] == "mint" and e["home"]}
     moves = dict({card: r["to"] for card, r in recode.items()}, **stands)
     alloc = rec.Allocator(used | er.ever_minted_ids() | er.skyview_ids(), rec.load_id_reservations())
-    new = {}
-    for card in sorted(moves):
+    new = {card: (card, "already under this code") for card in moves if card.split(" ")[0] == moves[card]}    # its id never changes
+    for card in sorted(set(moves) - set(new)):
         want = rec.kept_number(card, moves[card])
         if alloc.free(want):
             new[card] = (want, "kept number")
@@ -406,7 +406,7 @@ def number(courses, recode, honors, planned, to_read, cards, m, by_subject, src)
         twins = {answer([x for x in near(m, c["control_number"], by_subject[r["to"]]) if x[0] != card]) for c in courses
                  if c["route"] == "recode" and c["card"] == card} - {None}
         r["same_course_as"] = sorted({new[t][0] if t in new else t for t in twins})
-    return finish(courses, recode, planned, to_read, {k: v[0] for k, v in new.items()}, cards, src)
+    return finish(courses, recode, planned, to_read, {k: v[0] for k, v in new.items() if v[0] != k}, cards, src)
 
 
 def finish(courses, recode, planned, to_read, alias, cards, src):
@@ -490,6 +490,13 @@ def select(p):
             "   or (field in ('discipline', 'merge_into') and course_id = any(cards))\n"
             "   or (field = 'course_subject_decision' and course_id like 'CRS:%%'));\n"
             % (two.lit("CN:" + start), two.lit(",".join(n[len(start):] for n in names)), two.lit(cards)))
+
+
+def saved_rows(read):
+    """A live read in the shape route() takes: [id, field, value] for each row a person saved. The apply's read names who saved each row
+    and when, and holds the passes' rows too; those fall away here."""
+    fields = {"merge_into", "mid_member_confirm", "discipline", "course_subject_decision"}
+    return {"read_at": read["read_at"], "rows": [r[:3] for r in read["rows"] if len(r) == 3 or r[1] in fields and (not two.is_bot(r[3]) or r[5])]}
 
 
 # ---- the pages before and after --------------------------------------------------------------------------------------
@@ -674,12 +681,12 @@ def page(p, kept):
     L += ["", "## Steps, each with its undo", "",
           "1. **Read the live saves** (`--select`), file the standing rulings (the playbook's *File the live rulings first*), then run `--plan "
           "--live` and `--dry-run` again. Undo: none needed, nothing live changes.",
-          "2. **Write the apply** on `kb/_misfile_remint_apply.py` and `kb/_eths_remint.py`: `alias` is its map, `groups` its new records, "
-          "`rows` its merge rows. It does not exist yet. Undo: delete the branch.",
+          "2. **Plan the apply** with `kb/_course_subject_moves_apply.py --fresh-read`: it writes the map, the live SQL with its undo, and the "
+          "order of the land in `kb/course_subject_moves_out/2027-01-01/report.md`. Undo: delete the branch.",
           "3. **Re-key the five identity files in one commit** with the map registered in `kb/alias_chain.py`, then "
-          "`kb/_post_apply_chain.py`, the flag builders and the SkyView rebuild. Undo: its `rollback.json`, then `git revert`.",
-          "4. **Re-key the live rows** (`supabase-rekey.yml`), then one migration for the merge rows and the bulk approvals that name the "
-          "old subject. Undo: the migration's rollback first, then the undo map.",
+          "`kb/_post_apply_chain.py`, the flag builders and the SkyView rebuild (`--apply`). Undo: `--undo`, from `rollback.json` alone.",
+          "4. **Write the live rows**, then re-key them: the migration first, since it names the numbers of before the re-key, then "
+          "`supabase-rekey.yml`. Undo: the undo map first, then the migration's rollback.",
           "5. **Run the daily build, then** the C-ID pattern folds refresh, and one live SELECT on the receipt. Undo: the next daily build "
           "after steps 3 and 4 are undone.",
           "", "## Travel Services (TRVL to TOUR) in the same run", "",
@@ -744,7 +751,7 @@ def main(argv=None):
         print(select(json.loads(two.read(PLAN))))
         return 0
     if a.plan:
-        p, kept = build(json.load(open(a.live, encoding="utf-8")) if a.live else None)
+        p, kept = build(saved_rows(json.load(open(a.live, encoding="utf-8"))) if a.live else None)
         bad = plan_problems(listed(), p)
         if bad:
             raise SystemExit("not written, the plan is wrong:\n" + "\n".join(bad[:20]))

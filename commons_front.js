@@ -1248,15 +1248,15 @@
       holds: "A title in conflict with the reference waits in its own list." });
     var LC = M.codes;
     if (LC && LC.n > 0) add({ key: "codes", pillar: "Curate", n: LC.n, x: LC.n, covers: { codes: LC.at || [], band: "credit" }, awaits: { question: "local_code_subject", keys: (LC.at || []).map(function (a) { return a.join("|"); }) }, to: "#commons/lists/subjects/job/codes", frees: LC.courses,
-      metric: plural(LC.n, "local code", "local codes") + " at " + plural(LC.pairs, "college listing", "college listings")
+      metric: plural(LC.n, "local code", "local codes") + " at " + plural(LC.colleges, "college", "colleges")
         + (LC.sure ? "; COBI is 90 or more sure of " + fmt(LC.sure) + ", listed first" : ""),
-      sub: "One answer is for one local code and the name the catalog prints for it, at every college that prints it that way.",
+      sub: "One answer is for one local code at one college.",
       counted: "kb/status/local_subject_titles.json: the credit codes with no common subject, or one below 90 that no person gave; a code marked as no subject is left out; they hold " + plural(LC.courses, "credit course", "credit courses") + ", on a program active in COCI or not",
       first: LC.first, rule: "The common subject for each local subject code.",
       holds: "A college that saved its own answer keeps it. TOP never decides a common subject." });
     var LN = LC && LC.names;
     if (LN && LN.n > 0) add({ key: "codenames", pillar: "Curate", n: LN.n, x: LN.n, covers: { codes: LN.at || [], band: "credit" }, awaits: { question: "local_code_subject", keys: (LN.at || []).map(function (a) { return a.join("|"); }) }, to: "#commons/lists/subjects/job/codenames", frees: LN.courses,
-      metric: plural(LN.n, "local code", "local codes") + " at " + plural(LN.pairs, "college listing", "college listings")
+      metric: plural(LN.n, "local code", "local codes") + " at " + plural(LN.colleges, "college", "colleges")
         + (LN.sure ? "; COBI is 90 or more sure of " + fmt(LN.sure) + ", listed first" : ""),
       sub: "One statewide answer covers every college that uses the same letters. At these colleges the catalog prints a name that most colleges file under another common subject.",
       counted: "kb/status/local_subject_titles.json: the credit codes under the statewide answer whose printed name at least 3 colleges, and 3 times as many as here, file under one other common subject; they hold " + plural(LN.courses, "credit course", "credit courses") + ", on a program active in COCI or not",

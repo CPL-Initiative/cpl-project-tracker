@@ -18,9 +18,9 @@ Sam typed in session on January 1, 2027, 8:13 AM Pacific: *"Move all 551"*. Noth
 
 | Route | Courses | What happens | One real course |
 |---|---|---|---|
-| recode | 288 | The common course takes the new subject's code: 265 common courses, 124 keep their number and the rest take the next free one. | American River College AT 343, Electric Vehicle Construction, Diagnosis and Repair: INDT M10MW to AUTO M11PY |
+| recode | 288 | The common course takes the new subject's code: 265 common courses, 124 keep their number and the rest take the next free one. | American River College AT 343, Electric Vehicle Construction, Diagnosis and Repair: INDT M10MW to AUTO M11PW |
 | join | 8 | The course joins one that already teaches it: 2 homes, no new number. | Reedley College IS 16, Word Processing: ITIS M1475 to BSOT M10QB |
-| mint | 222 | The course leaves for a home of its own in the new subject: 173 homes, 66 of them an earlier card that stands again under the new code and 107 a new number. | Allan Hancock College AT 323, Power Trains: DIES M1027 to AUTO M11QD |
+| mint | 222 | The course leaves for a home of its own in the new subject: 173 homes, 66 of them an earlier card that stands again under the new code and 107 a new number. | Allan Hancock College AT 323, Power Trains: DIES M1027 to AUTO M11QB |
 | stays | 33 | It carries a C-ID or a common course number, or the course pages show it on one (24); no record holds this control number (6); its control number names more than one course (2); the list names it twice, and it moves once (1). | Reedley College BA 12, Introduction to Hospitality: BUSI M1327 |
 
 ## Largest groups
@@ -61,9 +61,9 @@ The course pages were built before and after on a copy. All 518 courses are on t
 ## Steps, each with its undo
 
 1. **Read the live saves** (`--select`), file the standing rulings (the playbook's *File the live rulings first*), then run `--plan --live` and `--dry-run` again. Undo: none needed, nothing live changes.
-2. **Write the apply** on `kb/_misfile_remint_apply.py` and `kb/_eths_remint.py`: `alias` is its map, `groups` its new records, `rows` its merge rows. It does not exist yet. Undo: delete the branch.
-3. **Re-key the five identity files in one commit** with the map registered in `kb/alias_chain.py`, then `kb/_post_apply_chain.py`, the flag builders and the SkyView rebuild. Undo: its `rollback.json`, then `git revert`.
-4. **Re-key the live rows** (`supabase-rekey.yml`), then one migration for the merge rows and the bulk approvals that name the old subject. Undo: the migration's rollback first, then the undo map.
+2. **Plan the apply** with `kb/_course_subject_moves_apply.py --fresh-read`: it writes the map, the live SQL with its undo, and the order of the land in `kb/course_subject_moves_out/2027-01-01/report.md`. Undo: delete the branch.
+3. **Re-key the five identity files in one commit** with the map registered in `kb/alias_chain.py`, then `kb/_post_apply_chain.py`, the flag builders and the SkyView rebuild (`--apply`). Undo: `--undo`, from `rollback.json` alone.
+4. **Write the live rows**, then re-key them: the migration first, since it names the numbers of before the re-key, then `supabase-rekey.yml`. Undo: the undo map first, then the migration's rollback.
 5. **Run the daily build, then** the C-ID pattern folds refresh, and one live SELECT on the receipt. Undo: the next daily build after steps 3 and 4 are undone.
 
 ## Travel Services (TRVL to TOUR) in the same run

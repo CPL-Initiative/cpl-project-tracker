@@ -60,6 +60,7 @@ _held = {"rows": [{"group": "look", "mid_today": "A", "filed_under": "Art"}, {"g
 check("a held row whose card changed subject is named, a ready one is not",
       jr.held_rows_that_moved(_held, {"A": {"discipline": "Dance"}}) == ["A"]
       and jr.held_rows_that_moved(_held, {"A": {"discipline": "Art"}}) == [])
+check("one whose move was ruled since waits no longer", jr.held_rows_that_moved(_held, {"A": {"discipline": "Dance"}}, {"A"}) == [])
 r = subprocess.run([sys.executable, os.path.join(ROOT, "kb", "_misfile_joint_read.py"), "--check"],
                    capture_output=True, text=True)
 check("the committed files are current", r.returncode == 0)

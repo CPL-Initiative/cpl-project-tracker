@@ -45,6 +45,7 @@ const BOTS = J("kb/reference/cobi_area_bots.json");
     JSON.stringify(raw.map((it) => [it.key, it.pillar])) === JSON.stringify(items.map((x) => [x.id, x.pillar])));
   check("(I1) each item's pillars are jobStates' output", raw.every((it, i) => JSON.stringify(F.jobStates(it)) === JSON.stringify(items[i].pillars)));
   check("(I1) each item's metric, count, owner and recheck are the page's", raw.every((it, i) => it.metric === items[i].metric && it.n === items[i].n && it.owner === items[i].owner && it.recheck === items[i].recheck));
+  check("(I1) the two local-code jobs say how many colleges they wait at", items.filter((x) => /^code(s|names)$/.test(x.id)).every((x) => /^[\d,]+ local codes? at [1-9][\d,]* colleges?\b/.test(x.metric)), items.filter((x) => /^code/.test(x.id)).map((x) => x.metric));
   check("(I1) each item's prompt is the page's jobNote, by its place (a sweep note where nothing awaits a person)",
     raw.every((it, i) => J0.F.jobNote(it, i + 1, raw.length) === items[i].prompt) && items.every((x) => (x.list === "cobi") === /, sweep: /.test(x.prompt.split("\n")[0]) && x.prompt.split("\n")[0].indexOf("job " + x.list_n + " of " + items.length) > 0), items.map((x) => x.prompt.split("\n")[0]).slice(0, 3));
   J0.w.close();

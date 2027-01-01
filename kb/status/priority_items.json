@@ -246,8 +246,8 @@
   ]
  },
  "about": "The CPL Commons Priority List as data, written by scripts/build_priority_items.js from the page's own code (commons_front.js jobItems, jobNote, jobStates, nextNeed, rowActs) over the committed files, on main after each merge. items is the list in the page's order: size.courses, the courses of active programs the job adds data to or connects, most first, and a job whose size is not known last. waits_on names who the work waits on and parts its shares. order_of_operations carries each gate as computed and each card's stage and edges, a label since December 31, 2026; card_items holds one entry per Commons card short of 100 percent, off the list. No live read: live_overlay names what the page adds in a browser.",
- "generated_at": "2027-01-01T20:48:49Z",
- "head": "2038299544c4f2aab753c23868ceb78d9dacb55a",
+ "generated_at": "2027-01-01T21:20:15Z",
+ "head": "aebc90f1856e26babf76a9e00b170d366d2386f7",
  "items": [
   {
    "id": "objectives",
@@ -269,17 +269,18 @@
    "parts": [
     {
      "who": "cobi",
-     "n": 92,
+     "n": 90,
      "names": null,
-     "courses": 4381
+     "courses": 2613
     },
     {
      "who": "college",
-     "n": 25,
+     "n": 27,
      "names": [
       "City College of San Francisco",
       "American River College",
       "Fullerton College",
+      "Santa Monica College",
       "Pasadena City College",
       "Sacramento City College",
       "Cypress College",
@@ -291,6 +292,7 @@
       "Hartnell College",
       "MiraCosta College",
       "Los Medanos College",
+      "Cañada College",
       "Taft College",
       "Feather River College",
       "North Orange Continuing Education",
@@ -303,11 +305,12 @@
       "El Camino College",
       "Cerritos College"
      ],
-     "courses": 16404,
+     "courses": 18172,
      "each": {
       "City College of San Francisco": 1563,
       "American River College": 1549,
       "Fullerton College": 1409,
+      "Santa Monica College": 1343,
       "Pasadena City College": 1318,
       "Sacramento City College": 1143,
       "Cypress College": 1070,
@@ -319,6 +322,7 @@
       "Hartnell College": 533,
       "MiraCosta College": 528,
       "Los Medanos College": 434,
+      "Cañada College": 425,
       "Taft College": 356,
       "Feather River College": 317,
       "North Orange Continuing Education": 309,
@@ -343,6 +347,10 @@
       {
        "name": "Fullerton College",
        "why": "You are already on these with the college"
+      },
+      {
+       "name": "Santa Monica College",
+       "why": "outlines closed to automated reading"
       },
       {
        "name": "Pasadena City College",
@@ -388,6 +396,10 @@
       {
        "name": "Los Medanos College",
        "why": "outlines print none"
+      },
+      {
+       "name": "Cañada College",
+       "why": "export requested December 9, 2026"
       },
       {
        "name": "Taft College",
@@ -480,28 +492,28 @@
    "pillar": "Collect",
    "wave": false,
    "card": "colleges",
-   "metric": "331 sources; 97 due for a recheck (18 programs item1 page not found, 6 outline blocked site, 6 reader fix, 5 programs finder not found, 4 credentials review, 4 programs tool gap, 3 outline sites with no route, 3 programs blocked site, 3 programs reader fault, 2 count fix, 2 outline reads with a fault, 2 programs unlanded branch, 2 rechecks not run, 1 coci cn collision, 1 confidence rule wrong accept, 1 cr map cr id, 1 exhibit no articulated course, 1 exhibit subject held dec4 filing, 1 exhibit subject skipped on load, 1 exhibits held no course, 1 failed read, 1 map landing exhibit search, 1 map landing no course param, 1 nc institution no exhibits, 1 noncredit program not in coci, 1 page check refuses filed source, 1 pile mint course moves, 1 programs addenda unread, 1 programs capture short, 1 programs collection lane, 1 programs item1 page held, 1 programs item1 pdf page candidate, 1 programs item1 pin refused heading, 1 programs item1 pin untried, 1 programs item1 weak heading, 1 programs lookup held, 1 programs lookup off, 1 programs named holds, 1 programs no current catalog, 1 programs old edition, 1 programs record on sibling page, 1 programs rule a recall, 1 queue backlog, 1 read not run, 1 reader shows superseded row, 1 run left no record, 1 signin magic link template, 1 source field, 1 subject code remint, 1 unlanded branch); 2 whose recheck passed with no outcome recorded, each with its cause and a new recheck date on the view (1 outline read with a fault, 1 outline source found, not loaded)",
-   "n": 331,
+   "metric": "330 sources; 97 due for a recheck (18 programs item1 page not found, 6 outline blocked site, 6 reader fix, 5 programs finder not found, 4 credentials review, 4 programs tool gap, 3 outline sites with no route, 3 programs blocked site, 3 programs reader fault, 2 count fix, 2 outline reads with a fault, 2 programs unlanded branch, 2 rechecks not run, 1 coci cn collision, 1 confidence rule wrong accept, 1 cr map cr id, 1 exhibit no articulated course, 1 exhibit subject held dec4 filing, 1 exhibit subject skipped on load, 1 exhibits held no course, 1 failed read, 1 map landing exhibit search, 1 map landing no course param, 1 nc institution no exhibits, 1 noncredit program not in coci, 1 page check refuses filed source, 1 pile mint course moves, 1 programs addenda unread, 1 programs capture short, 1 programs collection lane, 1 programs item1 page held, 1 programs item1 pdf page candidate, 1 programs item1 pin refused heading, 1 programs item1 pin untried, 1 programs item1 weak heading, 1 programs lookup held, 1 programs lookup off, 1 programs named holds, 1 programs no current catalog, 1 programs old edition, 1 programs record on sibling page, 1 programs rule a recall, 1 queue backlog, 1 read not run, 1 reader shows superseded row, 1 run left no record, 1 signin magic link template, 1 source field, 1 subject code remint, 1 unlanded branch); 2 whose recheck passed with no outcome recorded, each with its cause and a new recheck date on the view (1 outline read with a fault, 1 outline source found, not loaded)",
+   "n": 330,
    "metric_lines": [
-    "331 sources",
+    "330 sources",
     "97 due for a recheck",
     "2 rechecks passed with no outcome recorded"
    ],
    "list": "cobi",
    "list_n": 2,
    "size": {
-    "courses": 14277,
+    "courses": 14275,
     "by": "sources",
-    "items": 331,
-    "matched": 124
+    "items": 330,
+    "matched": 123
    },
    "waits_on": "cobi",
    "parts": [
     {
      "who": "cobi",
-     "n": 331,
+     "n": 330,
      "names": null,
-     "courses": 14277
+     "courses": 14275
     }
    ],
    "open_question": null,
@@ -529,8 +541,8 @@
    },
    "parked": [],
    "sam_acted": [],
-   "prompt": "COBI Courses bot, sweep: Sources COBI cannot read yet on CPL Commons (Collect), job 2 of 22.\nNothing on this job awaits a ruling. The work left is yours.\nMetric: 331 sources; 97 due for a recheck (18 programs item1 page not found, 6 outline blocked site, 6 reader fix, 5 programs finder not found, 4 credentials review, 4 programs tool gap, 3 outline sites with no route, 3 programs blocked site, 3 programs reader fault, 2 count fix, 2 outline reads with a fault, 2 programs unlanded branch, 2 rechecks not run, 1 coci cn collision, 1 confidence rule wrong accept, 1 cr map cr id, 1 exhibit no articulated course, 1 exhibit subject held dec4 filing, 1 exhibit subject skipped on load, 1 exhibits held no course, 1 failed read, 1 map landing exhibit search, 1 map landing no course param, 1 nc institution no exhibits, 1 noncredit program not in coci, 1 page check refuses filed source, 1 pile mint course moves, 1 programs addenda unread, 1 programs capture short, 1 programs collection lane, 1 programs item1 page held, 1 programs item1 pdf page candidate, 1 programs item1 pin refused heading, 1 programs item1 pin untried, 1 programs item1 weak heading, 1 programs lookup held, 1 programs lookup off, 1 programs named holds, 1 programs no current catalog, 1 programs old edition, 1 programs record on sibling page, 1 programs rule a recall, 1 queue backlog, 1 read not run, 1 reader shows superseded row, 1 run left no record, 1 signin magic link template, 1 source field, 1 subject code remint, 1 unlanded branch); 2 whose recheck passed with no outcome recorded, each with its cause and a new recheck date on the view (1 outline read with a fault, 1 outline source found, not loaded).\nView: https://cpl-initiative.github.io/cpl-project-tracker/#collect/hunts\nOwner: COBI. Recheck Jan 2, 2027.\nNext need: Collect: COBI is working on it; Curate: waits on Collect; Connect: waits on Collect.\nHolds: A row leaves when a read succeeds or you resolve it. Nothing goes to a college from COBI.\nWork the rest and hand back what you found. If an item turns up that needs a ruling, file it unruled; the job returns to the ruling list on its own. A recheck date passing does not bring it back.",
-   "sweep_prompt": "COBI Courses bot, sweep: job 2 of 22 on CPL Commons (Collect), Sources COBI cannot read yet.\nState hash: 906e048a7b846da806c507dc1d4c74891491a5ee332bc242967121b71f4e43c1. If kb/status/priority_items.json carries a different hash for job hunts when you start, the job moved; read the new item first.\nMetric: 331 sources; 97 due for a recheck (18 programs item1 page not found, 6 outline blocked site, 6 reader fix, 5 programs finder not found, 4 credentials review, 4 programs tool gap, 3 outline sites with no route, 3 programs blocked site, 3 programs reader fault, 2 count fix, 2 outline reads with a fault, 2 programs unlanded branch, 2 rechecks not run, 1 coci cn collision, 1 confidence rule wrong accept, 1 cr map cr id, 1 exhibit no articulated course, 1 exhibit subject held dec4 filing, 1 exhibit subject skipped on load, 1 exhibits held no course, 1 failed read, 1 map landing exhibit search, 1 map landing no course param, 1 nc institution no exhibits, 1 noncredit program not in coci, 1 page check refuses filed source, 1 pile mint course moves, 1 programs addenda unread, 1 programs capture short, 1 programs collection lane, 1 programs item1 page held, 1 programs item1 pdf page candidate, 1 programs item1 pin refused heading, 1 programs item1 pin untried, 1 programs item1 weak heading, 1 programs lookup held, 1 programs lookup off, 1 programs named holds, 1 programs no current catalog, 1 programs old edition, 1 programs record on sibling page, 1 programs rule a recall, 1 queue backlog, 1 read not run, 1 reader shows superseded row, 1 run left no record, 1 signin magic link template, 1 source field, 1 subject code remint, 1 unlanded branch); 2 whose recheck passed with no outcome recorded, each with its cause and a new recheck date on the view (1 outline read with a fault, 1 outline source found, not loaded).\nNext need: Collect: COBI is working on it; Curate: waits on Collect; Connect: waits on Collect.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#collect/hunts\nYou may: write a packet for this job, and write a hunt row (the kb/status/collect_hunts.json row shape: college, kind, source, reason, what_is_unreachable, found_on, recheck_on, frees, owner) for each source you cannot read.\nYou may not: save a ruling or any curation, contact a college, sign in anywhere, or spend money. Each of those waits on a person.\nPacket shape (JSON): { \"job\": \"hunts\", \"state_hash\": \"906e048a7b846da806c507dc1d4c74891491a5ee332bc242967121b71f4e43c1\", \"written\": <UTC time, Z>, \"bot\": \"Courses\", \"items\": [{ \"item\": <the college, course, code or title>, \"evidence\": <a link or the quoted source>, \"proposal\": <what to load or change>, \"confidence\": <0-100> }], \"hunt_rows\": [<rows in the collect_hunts shape>], \"next_need\": <what is still open> }.\nHand the packet back; a person or a reviewed load files it.",
+   "prompt": "COBI Courses bot, sweep: Sources COBI cannot read yet on CPL Commons (Collect), job 2 of 22.\nNothing on this job awaits a ruling. The work left is yours.\nMetric: 330 sources; 97 due for a recheck (18 programs item1 page not found, 6 outline blocked site, 6 reader fix, 5 programs finder not found, 4 credentials review, 4 programs tool gap, 3 outline sites with no route, 3 programs blocked site, 3 programs reader fault, 2 count fix, 2 outline reads with a fault, 2 programs unlanded branch, 2 rechecks not run, 1 coci cn collision, 1 confidence rule wrong accept, 1 cr map cr id, 1 exhibit no articulated course, 1 exhibit subject held dec4 filing, 1 exhibit subject skipped on load, 1 exhibits held no course, 1 failed read, 1 map landing exhibit search, 1 map landing no course param, 1 nc institution no exhibits, 1 noncredit program not in coci, 1 page check refuses filed source, 1 pile mint course moves, 1 programs addenda unread, 1 programs capture short, 1 programs collection lane, 1 programs item1 page held, 1 programs item1 pdf page candidate, 1 programs item1 pin refused heading, 1 programs item1 pin untried, 1 programs item1 weak heading, 1 programs lookup held, 1 programs lookup off, 1 programs named holds, 1 programs no current catalog, 1 programs old edition, 1 programs record on sibling page, 1 programs rule a recall, 1 queue backlog, 1 read not run, 1 reader shows superseded row, 1 run left no record, 1 signin magic link template, 1 source field, 1 subject code remint, 1 unlanded branch); 2 whose recheck passed with no outcome recorded, each with its cause and a new recheck date on the view (1 outline read with a fault, 1 outline source found, not loaded).\nView: https://cpl-initiative.github.io/cpl-project-tracker/#collect/hunts\nOwner: COBI. Recheck Jan 2, 2027.\nNext need: Collect: COBI is working on it; Curate: waits on Collect; Connect: waits on Collect.\nHolds: A row leaves when a read succeeds or you resolve it. Nothing goes to a college from COBI.\nWork the rest and hand back what you found. If an item turns up that needs a ruling, file it unruled; the job returns to the ruling list on its own. A recheck date passing does not bring it back.",
+   "sweep_prompt": "COBI Courses bot, sweep: job 2 of 22 on CPL Commons (Collect), Sources COBI cannot read yet.\nState hash: 73840b218c7a7f221db3804429cdd27513dde68eb3c7b7b08afe31e92f38ea83. If kb/status/priority_items.json carries a different hash for job hunts when you start, the job moved; read the new item first.\nMetric: 330 sources; 97 due for a recheck (18 programs item1 page not found, 6 outline blocked site, 6 reader fix, 5 programs finder not found, 4 credentials review, 4 programs tool gap, 3 outline sites with no route, 3 programs blocked site, 3 programs reader fault, 2 count fix, 2 outline reads with a fault, 2 programs unlanded branch, 2 rechecks not run, 1 coci cn collision, 1 confidence rule wrong accept, 1 cr map cr id, 1 exhibit no articulated course, 1 exhibit subject held dec4 filing, 1 exhibit subject skipped on load, 1 exhibits held no course, 1 failed read, 1 map landing exhibit search, 1 map landing no course param, 1 nc institution no exhibits, 1 noncredit program not in coci, 1 page check refuses filed source, 1 pile mint course moves, 1 programs addenda unread, 1 programs capture short, 1 programs collection lane, 1 programs item1 page held, 1 programs item1 pdf page candidate, 1 programs item1 pin refused heading, 1 programs item1 pin untried, 1 programs item1 weak heading, 1 programs lookup held, 1 programs lookup off, 1 programs named holds, 1 programs no current catalog, 1 programs old edition, 1 programs record on sibling page, 1 programs rule a recall, 1 queue backlog, 1 read not run, 1 reader shows superseded row, 1 run left no record, 1 signin magic link template, 1 source field, 1 subject code remint, 1 unlanded branch); 2 whose recheck passed with no outcome recorded, each with its cause and a new recheck date on the view (1 outline read with a fault, 1 outline source found, not loaded).\nNext need: Collect: COBI is working on it; Curate: waits on Collect; Connect: waits on Collect.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#collect/hunts\nYou may: write a packet for this job, and write a hunt row (the kb/status/collect_hunts.json row shape: college, kind, source, reason, what_is_unreachable, found_on, recheck_on, frees, owner) for each source you cannot read.\nYou may not: save a ruling or any curation, contact a college, sign in anywhere, or spend money. Each of those waits on a person.\nPacket shape (JSON): { \"job\": \"hunts\", \"state_hash\": \"73840b218c7a7f221db3804429cdd27513dde68eb3c7b7b08afe31e92f38ea83\", \"written\": <UTC time, Z>, \"bot\": \"Courses\", \"items\": [{ \"item\": <the college, course, code or title>, \"evidence\": <a link or the quoted source>, \"proposal\": <what to load or change>, \"confidence\": <0-100> }], \"hunt_rows\": [<rows in the collect_hunts shape>], \"next_need\": <what is still open> }.\nHand the packet back; a person or a reviewed load files it.",
    "owner_bot": {
     "area": "Courses",
     "id": "443424f4-5f22-4634-ab4f-f050d97d910b"
@@ -541,7 +553,7 @@
      "id": "445013ca-40b6-4029-b430-82a2336a24ea"
     }
    ],
-   "state_hash": "906e048a7b846da806c507dc1d4c74891491a5ee332bc242967121b71f4e43c1",
+   "state_hash": "73840b218c7a7f221db3804429cdd27513dde68eb3c7b7b08afe31e92f38ea83",
    "live_overlay": null
   },
   {
@@ -624,15 +636,16 @@
    "parts": [
     {
      "who": "cobi",
-     "n": 94,
+     "n": 92,
      "names": null,
-     "courses": 5156
+     "courses": 3592
     },
     {
      "who": "college",
-     "n": 18,
+     "n": 20,
      "names": [
       "Fullerton College",
+      "Santa Monica College",
       "Pasadena City College",
       "Cypress College",
       "Citrus College",
@@ -642,6 +655,7 @@
       "North Orange Continuing Education",
       "Southwestern College",
       "Skyline College",
+      "Cañada College",
       "Copper Mountain College",
       "Cosumnes River College",
       "Cerritos College",
@@ -651,9 +665,10 @@
       "Cerro Coso Community College",
       "Folsom Lake College"
      ],
-     "courses": 7861,
+     "courses": 9425,
      "each": {
       "Fullerton College": 1409,
+      "Santa Monica College": 1343,
       "Pasadena City College": 1318,
       "Cypress College": 1070,
       "Citrus College": 1007,
@@ -663,6 +678,7 @@
       "North Orange Continuing Education": 309,
       "Southwestern College": 278,
       "Skyline College": 266,
+      "Cañada College": 221,
       "Copper Mountain College": 192,
       "Cosumnes River College": 102,
       "Cerritos College": 82,
@@ -676,6 +692,10 @@
       {
        "name": "Fullerton College",
        "why": "You are already on these with the college"
+      },
+      {
+       "name": "Santa Monica College",
+       "why": "outlines closed to automated reading"
       },
       {
        "name": "Pasadena City College",
@@ -713,6 +733,10 @@
       {
        "name": "Skyline College",
        "export": "2026-12-09"
+      },
+      {
+       "name": "Cañada College",
+       "why": "export requested December 9, 2026"
       },
       {
        "name": "Copper Mountain College",
@@ -1084,8 +1108,8 @@
    "pillar": "Curate",
    "wave": false,
    "card": "subjects",
-   "metric": "408 local codes at 519 college listings; COBI is 90 or more sure of 37, listed first",
-   "n": 408,
+   "metric": "519 local codes at 106 colleges; COBI is 90 or more sure of 78, listed first",
+   "n": 519,
    "list": "sam",
    "list_n": 8,
    "size": {
@@ -1098,7 +1122,7 @@
    "parts": [
     {
      "who": "person",
-     "n": 408,
+     "n": 519,
      "names": null,
      "courses": 2610
     }
@@ -1129,14 +1153,14 @@
    },
    "parked": [],
    "sam_acted": [],
-   "prompt": "COBI, lightning round: job 8 of 22 (codes) on CPL Commons (Curate).\nJob: Local subject codes with no curated common subject.\nMetric: 408 local codes at 519 college listings; COBI is 90 or more sure of 37, listed first.\nOne answer is for one local code and the name the catalog prints for it, at every college that prints it that way.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#commons/lists/subjects/job/codes\nHow it was counted: kb/status/local_subject_titles.json: the credit codes with no common subject, or one below 90 that no person gave; a code marked as no subject is left out; they hold 4,896 credit courses, on a program active in COCI or not.\nStart with: NS, Nursing Science: Printed as Nursing Science at 4 colleges, 99 credit courses.\nI can rule on: The common subject for each local subject code.\nHolds: A college that saved its own answer keeps it. TOP never decides a common subject.\nGo one item at a time. Give me your call and the evidence; I answer keep / change / skip. Nothing goes live without me.",
+   "prompt": "COBI, lightning round: job 8 of 22 (codes) on CPL Commons (Curate).\nJob: Local subject codes with no curated common subject.\nMetric: 519 local codes at 106 colleges; COBI is 90 or more sure of 78, listed first.\nOne answer is for one local code at one college.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#commons/lists/subjects/job/codes\nHow it was counted: kb/status/local_subject_titles.json: the credit codes with no common subject, or one below 90 that no person gave; a code marked as no subject is left out; they hold 4,896 credit courses, on a program active in COCI or not.\nStart with: PEAC, Chabot College: Named Physical Education Activity by a person. 99 credit courses.\nI can rule on: The common subject for each local subject code.\nHolds: A college that saved its own answer keeps it. TOP never decides a common subject.\nGo one item at a time. Give me your call and the evidence; I answer keep / change / skip. Nothing goes live without me.",
    "sweep_prompt": null,
    "owner_bot": {
     "area": "Subjects",
     "id": "fc69e60c-acc4-43ab-a643-bdcb91bc21f2"
    },
    "assist_bots": [],
-   "state_hash": "a7c0335263b72eb3ed0e1b7e679c8fdf0cb2fadb492a589eb4901c551c8bdc1a",
+   "state_hash": "bb09f302cfa00eae1e3253ce53a22847af18cb9aec202d032f1ff8b68ec7ba62",
    "live_overlay": "its round reads the answers filed since the build (kb_curation, field subject_decision): an answered item leaves the round"
   },
   {
@@ -1632,8 +1656,8 @@
    "pillar": "Curate",
    "wave": false,
    "card": "subjects",
-   "metric": "57 local codes at 96 college listings; COBI is 90 or more sure of 30, listed first",
-   "n": 57,
+   "metric": "96 local codes at 65 colleges; COBI is 90 or more sure of 52, listed first",
+   "n": 96,
    "list": "sam",
    "list_n": 14,
    "size": {
@@ -1646,7 +1670,7 @@
    "parts": [
     {
      "who": "person",
-     "n": 57,
+     "n": 96,
      "names": null,
      "courses": 622
     }
@@ -1677,14 +1701,14 @@
    },
    "parked": [],
    "sam_acted": [],
-   "prompt": "COBI, lightning round: job 14 of 22 (codenames) on CPL Commons (Curate).\nJob: Local subject codes whose name points to another common subject.\nMetric: 57 local codes at 96 college listings; COBI is 90 or more sure of 30, listed first.\nOne statewide answer covers every college that uses the same letters. At these colleges the catalog prints a name that most colleges file under another common subject.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#commons/lists/subjects/job/codenames\nHow it was counted: kb/status/local_subject_titles.json: the credit codes under the statewide answer whose printed name at least 3 colleges, and 3 times as many as here, file under one other common subject; they hold 848 credit courses, on a program active in COCI or not.\nStart with: PS, Political Science: Printed as Political Science at 8 colleges, 65 credit courses.\nI can rule on: The common subject for each of these codes: where its name points, or where it sits now.\nHolds: A college that saved its own answer keeps it. TOP never decides a common subject.\nGo one item at a time. Give me your call and the evidence; I answer keep / change / skip. Nothing goes live without me.",
+   "prompt": "COBI, lightning round: job 14 of 22 (codenames) on CPL Commons (Curate).\nJob: Local subject codes whose name points to another common subject.\nMetric: 96 local codes at 65 colleges; COBI is 90 or more sure of 52, listed first.\nOne statewide answer covers every college that uses the same letters. At these colleges the catalog prints a name that most colleges file under another common subject.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#commons/lists/subjects/job/codenames\nHow it was counted: kb/status/local_subject_titles.json: the credit codes under the statewide answer whose printed name at least 3 colleges, and 3 times as many as here, file under one other common subject; they hold 848 credit courses, on a program active in COCI or not.\nStart with: ES, De Anza College: Printed as Environmental Studies. 34 credit courses.\nI can rule on: The common subject for each of these codes: where its name points, or where it sits now.\nHolds: A college that saved its own answer keeps it. TOP never decides a common subject.\nGo one item at a time. Give me your call and the evidence; I answer keep / change / skip. Nothing goes live without me.",
    "sweep_prompt": null,
    "owner_bot": {
     "area": "Subjects",
     "id": "fc69e60c-acc4-43ab-a643-bdcb91bc21f2"
    },
    "assist_bots": [],
-   "state_hash": "e4adca165af0f551a563245885471d0aabd3f27c439de832c2c1705e93129675",
+   "state_hash": "adf905282d82ff6bc8119d792e480f527a8c5537525443d1fe6ace818b169e1a",
    "live_overlay": "its round reads the answers filed since the build (kb_curation, field subject_decision): an answered item leaves the round"
   },
   {
@@ -6284,9 +6308,9 @@
     {
      "label": "Hunt rows for course outlines",
      "metric": "course_hunt_rows",
-     "n": 131,
+     "n": 130,
      "of": null,
-     "value": "131 rows",
+     "value": "130 rows",
      "met": false
     }
    ],

@@ -2,13 +2,13 @@
   "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (ruling, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
   "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
   "totals": {
-    "rows": 332,
-    "frees": 21961,
+    "rows": 331,
+    "frees": 20993,
     "frees_by_unit": {
       "CR rows": 31055,
       "addenda": 71,
       "colleges": 20,
-      "courses": 21961,
+      "courses": 20993,
       "credentials": 852,
       "other": 4724,
       "programs": 2767
@@ -45,10 +45,6 @@
       "outline_no_objectives": {
         "rows": 5,
         "frees": 2052
-      },
-      "outline_source_blocked": {
-        "rows": 2,
-        "frees": 1036
       },
       "outline_reader_not_run": {
         "rows": 3,
@@ -145,6 +141,10 @@
       "programs_addenda_unread": {
         "rows": 1,
         "frees": 71
+      },
+      "outline_source_blocked": {
+        "rows": 1,
+        "frees": 68
       },
       "outline_read_fault": {
         "rows": 6,
@@ -563,7 +563,21 @@
         "Needs a sign-in",
         "No source"
       ],
-      "key": "outline_source|Santa Monica College"
+      "key": "outline_source|Santa Monica College",
+      "also": [
+        {
+          "key": "hunt-courses-santa-monica-objectives-wait-on-college-s881",
+          "source": "https://santamonica.curriqunet.com, the college's public outline search, whose robots.txt closes every page to automated reading (recorded December 8, 2026, kb/reference/blocked_hosts.json); its catalog, catalog.smc.edu, which prints descriptions and units only",
+          "reason": "1,343 courses on Active programs hold no objectives from the college, and none of them holds outcomes. 12 carry a statewide common course number and show the State's objectives, so 1,331 show none. The robots.txt of the college's outline search closes every page to automated reading, and COBI opens none of them. Its catalog prints descriptions and units only. An export from the college brings both lists. No request for one is on record (January 1, 2027).",
+          "owner": "The college (COBI rechecks)",
+          "recheck_on": "2027-01-15",
+          "awaits_college": [
+            "objectives",
+            "slos"
+          ],
+          "awaits_why": "outlines closed to automated reading"
+        }
+      ]
     },
     {
       "kind": "outline_reread",
@@ -710,37 +724,6 @@
       "pillar": "Collect",
       "from": "S881, the course objectives and SLOs push (docs/plans/objectives_slos_push_plan.md)",
       "leaves_when": "The college's objectives load, from outlines it fills in or from a list it hands over"
-    },
-    {
-      "area": "courses",
-      "id": "hunt-courses-san-bernardino-valley-objectives-wait-on-college-s881",
-      "key": "hunt-courses-san-bernardino-valley-objectives-wait-on-college-s881",
-      "kind": "outline_source_blocked",
-      "college": "San Bernardino Valley College",
-      "rewords": "outline_reread|San Bernardino Valley College",
-      "source": "The college's public list of outcomes, a PDF of October 2024 (kb/course_outcomes/grok_san_bernardino_valley); valleycollege.curriqunet.com, which asks for a sign-in",
-      "reason": "968 courses on Active programs hold no objectives, and 159 of them hold no outcomes either. Its public list of outcomes, a PDF of October 2024, prints no objectives. Its course outlines stand behind a sign-in. A list or an export from the college's curriculum office brings both.",
-      "examples": [
-        "ACCT 010 Bookkeeping: 4 outcomes on file, no objectives printed, https://www.valleycollege.edu/accreditation/comprehensive_slo_spreadsheet.pdf",
-        "ACR 020 Non-Structural Body Repair: 2 outcomes on file, no objectives printed, https://www.valleycollege.edu/accreditation/comprehensive_slo_spreadsheet.pdf",
-        "ADJUS 101 Introduction to Administration of Justice: 3 outcomes on file, no objectives printed, https://www.valleycollege.edu/accreditation/comprehensive_slo_spreadsheet.pdf"
-      ],
-      "found_on": "2026-12-31",
-      "recheck_on": "2027-01-02",
-      "owner": "The college (COBI rechecks)",
-      "frees": {
-        "n": 968,
-        "what": "courses with no objectives"
-      },
-      "actions": [
-        "Paste a URL",
-        "Name a contact",
-        "No source"
-      ],
-      "pillar": "Collect",
-      "from": "S881, the course objectives and SLOs push (docs/plans/objectives_slos_push_plan.md)",
-      "leaves_when": "The college hands over its outlines or a list, or opens a public page that prints them, and its objectives load",
-      "recheck_note": "S881, 2027-01-01, 10:08 AM PT: the college's outlines stand on a public list it shares with Crafton Hills College, craftonhills.curriqunet.com, where each row names its college. The CPL curator asked for the read that morning. All 989 outlines of its courses on Active programs answered: every one prints outcomes and 987 print objectives (reads 53168039907 and 53175995400). Nothing waits on the college. The row closes when the load (host=craftonhills, kind=missing, slugs=san_bernardino_valley) is live. The college's own site still asks for a sign-in and is not read."
     },
     {
       "kind": "outline_source",
@@ -1486,16 +1469,16 @@
     {
       "kind": "outline_reread",
       "college": "Cañada College",
-      "source": "Course outlines (SLOs and objectives)",
-      "reason": "SLOs are loaded with courses left, and the census found no course outline system",
-      "found_on": "2026-12-27",
+      "source": "The San Mateo district's outline site, www.curricunet.com/SMCCCD, whose robots.txt closes every page to automated reading (recorded December 9, 2026, kb/reference/blocked_hosts.json); the college's public outcome reports of December 2018, https://canadacollege.edu/assessmentsloplo/plos.php (kb/course_outcomes/canada_slo_reports/read_53134658857_p1of1.json)",
+      "reason": "425 courses on Active programs hold no objectives from the college, and 221 of them hold no outcomes either. 21 carry a statewide common course number and show the State's objectives, so 404 show none. The college's public reports of December 2018 gave 307 courses their outcomes and print no objectives. Its course outlines stand on the San Mateo district's outline site, and that site's robots.txt closes every page to automated reading, so COBI opens none of them. The CPL curator requested an export through the district on December 9, 2026, and no answer is on record. One answer from the district opens Skyline College's outlines too.",
+      "found_on": "2027-01-01",
       "frees": {
         "n": 221,
         "what": "courses"
       },
       "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-      "recheck_on": "2027-01-03",
-      "owner": "COBI (the source hunt)",
+      "recheck_on": "2027-01-15",
+      "owner": "The college (COBI rechecks)",
       "pillar": "Collect",
       "examples": [
         "ACTG 100",
@@ -1508,7 +1491,13 @@
         "Needs a sign-in",
         "No source"
       ],
-      "key": "outline_reread|Cañada College"
+      "key": "outline_reread|Cañada College",
+      "awaits_college": [
+        "objectives",
+        "slos"
+      ],
+      "awaits_why": "export requested December 9, 2026",
+      "reworded_by": "hunt-courses-canada-objectives-wait-on-college-s881"
     },
     {
       "area": "courses",
@@ -3242,7 +3231,7 @@
       "kind": "read_not_run",
       "college": "Statewide",
       "source": "kb/reference/local_course_descriptions.json rows flagged public_outline_found_not_read (164 of them outside Peralta); the Courses bot's blank-descriptions list, cobix/handoff-20261214 fae1860",
-      "reason": "32 local courses with no COCI description have a public address we found and no description from it: College of Alameda 10 and Merritt 5 (Peralta's report 314; a sample of 6 pages waits), City College of San Francisco 6 (its public report prints no description) and 11 Grossmont outlines (Word files no reader here opens). 132 of the row's 164 were read on January 1, 2027 (S881): 124 took the college's own description (San Diego's district, Feather River, Allan Hancock, Crafton Hills), and 8 stand in the 2011-12 San Diego Continuing Education catalog with a title alone. Each read replaces its row in kb/reference/local_course_descriptions.json through kb/_local_descriptions_load.py (confidence 80, or 60 when the title is weak).",
+      "reason": "32 local courses with no COCI description have a public address we found and no description from it: College of Alameda 10 and Merritt 5 (Peralta's report 314; a sample of 6 pages waits), City College of San Francisco 6 (its public report prints no description) and 11 Grossmont outlines (Word files: since January 1, 2027 COBI's reader opens them and takes SLOs and objectives, and it does not take the description yet). 132 of the row's 164 were read on January 1, 2027 (S881): 124 took the college's own description (San Diego's district, Feather River, Allan Hancock, Crafton Hills), and 8 stand in the 2011-12 San Diego Continuing Education catalog with a title alone. Each read replaces its row in kb/reference/local_course_descriptions.json through kb/_local_descriptions_load.py (confidence 80, or 60 when the title is weak).",
       "examples": [
         "Allan Hancock College AB 354 Selected Auto Body Paint Projects (hancockcollege.curriqunet.com report 595)",
         "Grossmont College CD 136 Adult Supervision: Master Teacher's Role (136-cd-2011-05-17.doc)",

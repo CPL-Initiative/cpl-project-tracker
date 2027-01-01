@@ -28,6 +28,7 @@ SWEEP = os.path.join(D, "s850_weak_flags_review.json")
 SESSION = os.path.join(D, "s861_session_misfile_read.json")
 COBIX = os.path.join(D, "s861_cobix_misfile_read.json")
 OUT = os.path.join(D, "s861_misfile_recommendations")
+RULINGS = os.path.join(HERE, "reference", "misfile_rulings.json")
 READY = 75
 CALLS = {"move", "stay", "split"}
 
@@ -105,9 +106,10 @@ def load(p):
         return json.load(fh)
 
 
-def held_rows_that_moved(doc, courses):
-    """The rows still waiting on Sam whose card no longer stands at the id and subject he will read."""
-    return [r["mid_today"] for r in doc["rows"] if r["group"] != "ready" and
+def held_rows_that_moved(doc, courses, ruled=()):
+    """The rows still waiting on Sam whose card no longer stands at the id and subject he will read. A card in `ruled` waits no longer: he
+    has since ruled where it goes (kb/reference/misfile_rulings.json)."""
+    return [r["mid_today"] for r in doc["rows"] if r["group"] != "ready" and r["mid_today"] not in ruled and
             (courses.get(r["mid_today"]) or {}).get("discipline") != r["filed_under"]]
 
 
@@ -123,7 +125,8 @@ def main():
         # no longer all open: this file is the record of what he ruled on. The 130 he held must still read true.
         import _eths_remint as er
         docs = er.load_docs()
-        moved = held_rows_that_moved(load(OUT + ".json"), {**docs["courses"]["courses"], **docs["singletons"]["courses"]})
+        moved = held_rows_that_moved(load(OUT + ".json"), {**docs["courses"]["courses"], **docs["singletons"]["courses"]},
+                                     {r["mid"] for r in load(RULINGS)["rulings"] if r["ruling"] == "move"})
         if moved:
             sys.exit("held rows whose card moved since: %s" % moved[:10])
         print("the recommendations are Sam's ruled record; the held rows still stand")
