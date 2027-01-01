@@ -1,27 +1,24 @@
 {
- "read_at": "2027-01-01T21:48Z",
+ "read_at": "2027-01-01T21:50Z",
  "site": "https://cpl-initiative.github.io/cpl-project-tracker/",
  "pages": 1,
- "failing": 1,
+ "failing": 0,
  "rows": [
   {
    "name": "A school's page",
-   "at": "#cpl-pathways/schools/Norco%20Adult%20School",
+   "at": "#cpl-pathways/schools/Chino%20Valley%20Adult%20School",
    "width": 1440,
-   "ok": false,
+   "ok": true,
    "settled": true,
-   "missing": [
-    "Copy link",
-    "Print"
-   ],
+   "missing": [],
    "found": [],
    "sideways": 0,
-   "words": "Skip to the page CPL Pathways COBI CPL Pathways Schools Norco Adult School Resource Links Norco Adult School College Every college Search or ask Sierra Search No school by this name teaches toward a certification. Every figure here begins with a college’s CPL team, its evaluators and its faculty. Figures of January 01, 2027 at 12:12 AM PT. Published by the California Community Colleges Chancellor’s Office. Skylines drawn from U.S. Geological Survey elevation data. Alpha: figures may be wrong. Double-check and revise as needed. COBI answers from our own curated knowledge base: no personal information, no outside data sources.",
+   "words": "Skip to the page CPL Pathways COBI CPL Pathways Schools Chino Valley Adult School Resource Links Chino Valley Adult School Adult school, San Bernardino County. Its 2 classes lead to CPL. West End Corridor/Chaffey Regional AE Consortium. College Every college Search or ask Sierra Search Classes that lead to CPL Classes that lead to CPL at Chino Valley Adult School Class Certification Closest CPL Emergency Medical Technician (EMT) Classes Emergency Medical Technician Up to 25 units at Chaffey College Same consortium Microsoft Office Excel – Intermediate & Advanced Levels Microsoft Office Specialist Microsoft Office Specialist: Access Expert Microsoft Office Specialist: Associate 9 more Up to 3 units at Chaffey College Same consortium Copy link Print Colleges nearby Colleges near Chino Valley Adult School that give CPL College Certifications that earn CPL Place Chaffey College 6 Same consortium Riverside City College 7 Inland Empire/Desert Norco College 6 Inland Empire/Desert San Bernardino Valley College 3 Inland Empire/Desert Mt. San Antonio College 1 Los Angeles Moreno Valley College 6 Inland Empire/Desert See all 13 Every figure here begins with a college’s CPL team, its evaluator",
    "picture": "01.jpg",
-   "ms": 4263,
+   "ms": 4695,
    "errors": [],
    "stopped": [],
-   "tries": 2
+   "tries": 1
   }
  ]
 }
