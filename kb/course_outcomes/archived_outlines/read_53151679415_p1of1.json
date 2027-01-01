@@ -1,0 +1,121 @@
+{
+ "run": "53151679415",
+ "index": "https://web.archive.org/cdx/search/cdx",
+ "system": "other",
+ "source_kind": "course_outline",
+ "collects": [
+  "slo",
+  "objective"
+ ],
+ "objectives_printed": true,
+ "host": "https://catalog.foothill.edu/course-outlines/",
+ "slugs": "foothill",
+ "part": 1,
+ "of": 1,
+ "at": "2027-01-01T14:30:32Z",
+ "complete": true,
+ "wanted": 2,
+ "slice": 2,
+ "summary": {
+  "read": 2,
+  "shapes": {
+   "list": 2
+  },
+  "outcomes": 5,
+  "objectives": 9
+ },
+ "rows": [
+  {
+   "code": "APPT 190",
+   "title": "PIPE FITTING WITH A CALCULATOR",
+   "course_id": null,
+   "report": "https://web.archive.org/web/20251021194811/https://catalog.foothill.edu/course-outlines/APPT-190/",
+   "named_by": [
+    "foothill"
+   ],
+   "status": 200,
+   "final_url": "https://web.archive.org/web/20251021194811id_/https://catalog.foothill.edu/course-outlines/APPT-190/",
+   "access": "public",
+   "title_printed": "APPT 190: PIPE FITTING WITH A CALCULATOR < Foothill College",
+   "chars": 3779,
+   "html_chars": 12807,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "A student will be able to demonstrate the use of special tools and equipment for setting fixtures.",
+    "A student will be able to describe operation of diaphragm direct flush valves.",
+    "A student will be able to list components of gas water heaters."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "ffb28e6b82082c78594b4399c9b642bf",
+   "objectives": [
+    "Demonstrate the application of mathematics required in the plumbing industry.",
+    "Demonstrate the application of pipe lay out required in the plumbing industry."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "The student will be able to:",
+   "objectives_fingerprint": "cd91c9ac7192f7d0839304245011fd81",
+   "report_gone": "https://catalog.foothill.edu/course-outlines/APPT-190/",
+   "gone_status": 404,
+   "gone_on": "2027-01-01",
+   "copy_at": "20251021194811",
+   "confidence": 65,
+   "flags": [
+    "archived_copy",
+    "copy_dated_2025_10_21"
+   ],
+   "read_in_run": "53151679415"
+  },
+  {
+   "code": "DANC 002A",
+   "title": "BEGINNING MODERN DANCE",
+   "course_id": null,
+   "report": "https://web.archive.org/web/20240613065936/https://catalog.foothill.edu/course-outlines/DANC-2A/",
+   "named_by": [
+    "foothill"
+   ],
+   "status": 200,
+   "final_url": "https://web.archive.org/web/20240613065936id_/https://catalog.foothill.edu/course-outlines/DANC-2A/",
+   "access": "public",
+   "title_printed": "DANC 2A: BEGINNING MODERN DANCE < Foothill College",
+   "chars": 4294,
+   "html_chars": 13250,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Create modern dance sequences and express individuality through dance, demonstrating correct body placement and positions while exhibiting flexibility, coordination and core strength",
+    "Identify modern dance steps and movement phrases with correct terminology and analyze rhythmic patterns."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "88867b8071c19ed5d2cd7a836c7da7ce",
+   "objectives": [
+    "Perform the fundamental exercises of beginning modern dance, including center floor combinations",
+    "Define the traditional vocabulary of positions and steps in the beginning modern dance class syllabus",
+    "Identify and explain the progression exercises of the specific order of individual classroom exercises",
+    "Analyze the historical development of modern dance",
+    "Increase body awareness and confidence",
+    "Recognize modern dance relationship to artistic references",
+    "Appreciate classical and contemporary music as an integral part of the dance class"
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "The student will be able to:",
+   "objectives_fingerprint": "31b7517c6c21896a6ccf77c7f4c8a073",
+   "report_gone": "https://catalog.foothill.edu/course-outlines/DANC-2A/",
+   "gone_status": 404,
+   "gone_on": "2027-01-01",
+   "copy_at": "20240613065936",
+   "confidence": 65,
+   "flags": [
+    "archived_copy",
+    "copy_dated_2024_06_13"
+   ],
+   "read_in_run": "53151679415"
+  }
+ ]
+}

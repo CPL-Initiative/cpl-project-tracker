@@ -1,0 +1,976 @@
+{
+ "run": "53151679415",
+ "system": "slo_report",
+ "source_kind": "other",
+ "slugs": "el_camino",
+ "collects": [
+  "slo"
+ ],
+ "objectives_printed": false,
+ "index": "https://web.archive.org/cdx/search/cdx",
+ "host": "https://www.elcamino.edu/academics/slo/SLO_Statements_Alignment_Timelines.aspx",
+ "part": 1,
+ "of": 1,
+ "at": "2027-01-01T14:30:32Z",
+ "complete": true,
+ "wanted": 19,
+ "slice": 19,
+ "summary": {
+  "read": 19,
+  "shapes": {
+   "list": 11,
+   "paragraph": 5,
+   "none": 3
+  },
+  "outcomes": 41,
+  "objectives": 0
+ },
+ "rows": [
+  {
+   "code": "BUS 11",
+   "title": "Accounting for Small Business",
+   "course_id": null,
+   "named_by": [
+    "el_camino"
+   ],
+   "report": "https://web.archive.org/web/20221005230216/https://www.elcamino.edu/academics/slo/SLO_Statements_Alignment_Timelines/BUS%20MNGMT%20MKTG_COURSE%20SLO%20STATEMENTS%20REPORT_.pdf#page=1",
+   "status": 200,
+   "shape": "list",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Define accounting terminology and explain the importance of accounting information.",
+    "Process accounting information, including records related to banking and payroll.",
+    "Complete all steps of the accounting cycle and prepare financial statements."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": "c1adf1f3172f03d75f95810558ac456d",
+   "code_printed": "BUS 11",
+   "title_printed": "Accounting for Small Business",
+   "report_date": "October 28, 2019",
+   "confidence": 55,
+   "flags": [
+    "slo_list_2019",
+    "report_dated_2019_10_28",
+    "archived_copy",
+    "copy_dated_2022_10_05"
+   ],
+   "objectives": [],
+   "report_gone": "https://www.elcamino.edu/academics/slo/SLO_Statements_Alignment_Timelines/BUS%20MNGMT%20MKTG_COURSE%20SLO%20STATEMENTS%20REPORT_.pdf",
+   "gone_status": 404,
+   "gone_on": "2027-01-01",
+   "copy_at": "20221005230216",
+   "lines_from": [
+    {
+     "n": 1,
+     "name": "Terminology",
+     "set_on": "01/29/2014",
+     "page": 1
+    },
+    {
+     "n": 2,
+     "name": "Process",
+     "set_on": "01/29/2014",
+     "page": 1
+    },
+    {
+     "n": 3,
+     "name": "Prepare",
+     "set_on": "01/29/2014",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "code": "BUS 12",
+   "title": "Advertising",
+   "course_id": null,
+   "named_by": [
+    "el_camino"
+   ],
+   "report": "https://web.archive.org/web/20221005230216/https://www.elcamino.edu/academics/slo/SLO_Statements_Alignment_Timelines/BUS%20MNGMT%20MKTG_COURSE%20SLO%20STATEMENTS%20REPORT_.pdf#page=1",
+   "status": 200,
+   "shape": "list",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Learn a comprehensive working vocabulary of advertising-related terminology and apply concepts to organizational needs.",
+    "Identify appropriate strategies and tactics for creating an effective advertising campaign.",
+    "Create advertising messages and campaigns, tailored toward the specific needs and motivations of the audience, which achieve organizational objectives."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": "60b180fefb3b34c95eda423afee7fdbe",
+   "code_printed": "BUS 12",
+   "title_printed": "Advertising",
+   "report_date": "October 28, 2019",
+   "confidence": 55,
+   "flags": [
+    "slo_list_2019",
+    "report_dated_2019_10_28",
+    "archived_copy",
+    "copy_dated_2022_10_05"
+   ],
+   "objectives": [],
+   "report_gone": "https://www.elcamino.edu/academics/slo/SLO_Statements_Alignment_Timelines/BUS%20MNGMT%20MKTG_COURSE%20SLO%20STATEMENTS%20REPORT_.pdf",
+   "gone_status": 404,
+   "gone_on": "2027-01-01",
+   "copy_at": "20221005230216",
+   "lines_from": [
+    {
+     "n": 1,
+     "name": "Advertising Terms",
+     "set_on": "11/12/2013",
+     "page": 1
+    },
+    {
+     "n": 2,
+     "name": "Campaign Strategies",
+     "set_on": "11/12/2013",
+     "page": 1
+    },
+    {
+     "n": 3,
+     "name": "Integrated Marketing Plan",
+     "set_on": "11/12/2013",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "code": "BUS 14",
+   "title": "Marketing",
+   "course_id": null,
+   "named_by": [
+    "el_camino"
+   ],
+   "report": "https://web.archive.org/web/20221005230216/https://www.elcamino.edu/academics/slo/SLO_Statements_Alignment_Timelines/BUS%20MNGMT%20MKTG_COURSE%20SLO%20STATEMENTS%20REPORT_.pdf#page=1",
+   "status": 200,
+   "shape": "list",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Explain the concept of a brand and analyze strategies for positioning a brand relative to competitors.",
+    "Develop a marketing plan that achieves organizational objectives and incorporates ROI and other controlling metrics.",
+    "Articulate the principles of product development, pricing decisions, distribution options, and promotional strategies; their importance to consumers; and how they integrate to create a total product offering."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": "60de1fbf2f52a52b407b84e220d09baa",
+   "code_printed": "BUS 14",
+   "title_printed": "Marketing",
+   "report_date": "October 28, 2019",
+   "confidence": 55,
+   "flags": [
+    "slo_list_2019",
+    "report_dated_2019_10_28",
+    "archived_copy",
+    "copy_dated_2022_10_05"
+   ],
+   "objectives": [],
+   "report_gone": "https://www.elcamino.edu/academics/slo/SLO_Statements_Alignment_Timelines/BUS%20MNGMT%20MKTG_COURSE%20SLO%20STATEMENTS%20REPORT_.pdf",
+   "gone_status": 404,
+   "gone_on": "2027-01-01",
+   "copy_at": "20221005230216",
+   "lines_from": [
+    {
+     "n": 1,
+     "name": "Brand Management",
+     "set_on": "11/25/2013",
+     "page": 1
+    },
+    {
+     "n": 2,
+     "name": "Marketing Plan",
+     "set_on": "11/25/2013",
+     "page": 1
+    },
+    {
+     "n": 3,
+     "name": "Marketing Mix",
+     "set_on": "11/25/2013",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "code": "BUS 15",
+   "title": "Business Mathematics",
+   "course_id": null,
+   "named_by": [
+    "el_camino"
+   ],
+   "report": "https://web.archive.org/web/20221005230216/https://www.elcamino.edu/academics/slo/SLO_Statements_Alignment_Timelines/BUS%20MNGMT%20MKTG_COURSE%20SLO%20STATEMENTS%20REPORT_.pdf#page=1",
+   "status": 200,
+   "shape": "list",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Interpret and convert word problems into equations, solve mathematical equations, and produce/interpret results in numerical or graphical form.",
+    "Utilize tables and algebraic formulas to perform calculations necessary to determine business, financial, and contractual obligations.",
+    "Explain basic accounting procedures and prepare accounting reports and basic financial statements.",
+    "Calculate and interpret statistical data and apply them to business decision making processes."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": "80a8b7c3eab65ad686350f19616078bd",
+   "code_printed": "BUS 15",
+   "title_printed": "Business Mathematics",
+   "report_date": "October 28, 2019",
+   "confidence": 55,
+   "flags": [
+    "slo_list_2019",
+    "report_dated_2019_10_28",
+    "archived_copy",
+    "copy_dated_2022_10_05"
+   ],
+   "objectives": [],
+   "report_gone": "https://www.elcamino.edu/academics/slo/SLO_Statements_Alignment_Timelines/BUS%20MNGMT%20MKTG_COURSE%20SLO%20STATEMENTS%20REPORT_.pdf",
+   "gone_status": 404,
+   "gone_on": "2027-01-01",
+   "copy_at": "20221005230216",
+   "lines_from": [
+    {
+     "n": 1,
+     "name": "Word Problems into Equations",
+     "set_on": "11/25/2013",
+     "page": 1
+    },
+    {
+     "n": 2,
+     "name": "Algebraic Formulas",
+     "set_on": "11/25/2013",
+     "page": 1
+    },
+    {
+     "n": 3,
+     "name": "Procedures and Reports",
+     "set_on": "11/25/2013",
+     "page": 1
+    },
+    {
+     "n": 4,
+     "name": "Business Statistics",
+     "set_on": "11/25/2013",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "code": "BUS 17",
+   "title": "Personal Finance",
+   "course_id": null,
+   "named_by": [
+    "el_camino"
+   ],
+   "report": "https://web.archive.org/web/20221005230216/https://www.elcamino.edu/academics/slo/SLO_Statements_Alignment_Timelines/BUS%20MNGMT%20MKTG_COURSE%20SLO%20STATEMENTS%20REPORT_.pdf#page=1",
+   "status": 200,
+   "shape": "list",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Students learn how to develop short and long-term goals and create a budget to achieve life goals.",
+    "Students learn how to develop financial plans that assist in building financial security at retirement and other major life stages; understand investment options; and how to analyze and choose appropriate investments including stocks, bonds, and real estate.",
+    "Students learn the basic concepts of financial management, examine how personal financial decisions integrate with social and economic influences and calculate the financial impacts of money management decisions."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": "1a456302baefe05d0c0dfc5eb29349cf",
+   "code_printed": "BUS 17",
+   "title_printed": "Personal Finance",
+   "report_date": "October 28, 2019",
+   "confidence": 55,
+   "flags": [
+    "slo_list_2019",
+    "report_dated_2019_10_28",
+    "archived_copy",
+    "copy_dated_2022_10_05"
+   ],
+   "objectives": [],
+   "report_gone": "https://www.elcamino.edu/academics/slo/SLO_Statements_Alignment_Timelines/BUS%20MNGMT%20MKTG_COURSE%20SLO%20STATEMENTS%20REPORT_.pdf",
+   "gone_status": 404,
+   "gone_on": "2027-01-01",
+   "copy_at": "20221005230216",
+   "lines_from": [
+    {
+     "n": 1,
+     "name": "Develop Financial Goals",
+     "set_on": "11/25/2013",
+     "page": 1
+    },
+    {
+     "n": 2,
+     "name": "Develop Financial Plans",
+     "set_on": "11/25/2013",
+     "page": 1
+    },
+    {
+     "n": 3,
+     "name": "Financial Impacts on Life",
+     "set_on": "12/05/2018",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "code": "BUS 19",
+   "title": "Principles of Retailing Management",
+   "course_id": null,
+   "named_by": [
+    "el_camino"
+   ],
+   "report": "https://web.archive.org/web/20221005230216/https://www.elcamino.edu/academics/slo/SLO_Statements_Alignment_Timelines/BUS%20MNGMT%20MKTG_COURSE%20SLO%20STATEMENTS%20REPORT_.pdf#page=2",
+   "status": 200,
+   "shape": "list",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Utilize a comprehensive working vocabulary of retailing and merchandising terminology.",
+    "Students will identify appropriate strategies and tactics for addressing the product selection, merchandising, security, staffing, and promotional needs of a retail store.",
+    "Students will distinguish between the function of \"brick and mortar\" and online retail businesses, and explain current trends of each model."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": "70eb391ea77e429e18c70bd37a3df264",
+   "code_printed": "BUS 19",
+   "title_printed": "Principles of Retail Management",
+   "report_date": "October 28, 2019",
+   "confidence": 55,
+   "flags": [
+    "slo_list_2019",
+    "report_dated_2019_10_28",
+    "archived_copy",
+    "copy_dated_2022_10_05"
+   ],
+   "objectives": [],
+   "report_gone": "https://www.elcamino.edu/academics/slo/SLO_Statements_Alignment_Timelines/BUS%20MNGMT%20MKTG_COURSE%20SLO%20STATEMENTS%20REPORT_.pdf",
+   "gone_status": 404,
+   "gone_on": "2027-01-01",
+   "copy_at": "20221005230216",
+   "lines_from": [
+    {
+     "n": 1,
+     "name": "Understand Marketplace Terminology",
+     "set_on": "03/18/2014",
+     "page": 2
+    },
+    {
+     "n": 2,
+     "name": "Strategies for Developing a Retail Business",
+     "set_on": "03/18/2014",
+     "page": 2
+    },
+    {
+     "n": 3,
+     "name": "Recognize Differences Between Traditional and Online Retail Business",
+     "set_on": "03/18/2014",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "code": "BUS 20",
+   "title": "Business Management",
+   "course_id": null,
+   "named_by": [
+    "el_camino"
+   ],
+   "report": "https://web.archive.org/web/20221005230216/https://www.elcamino.edu/academics/slo/SLO_Statements_Alignment_Timelines/BUS%20MNGMT%20MKTG_COURSE%20SLO%20STATEMENTS%20REPORT_.pdf#page=2",
+   "status": 200,
+   "shape": "list",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Explain key managerial functions including: planning, organizing, leading and controlling.",
+    "Apply the strategic planning process to a business scenario and recommend an action plan.",
+    "Analyze and express how all aspects of an organization (marketing, accounting, operations, human resources etc.) interrelate to support the goals of the large organization."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": "1443f3ec1b49724a9fa3859d33b99d81",
+   "code_printed": "BUS 20",
+   "title_printed": "Business Management",
+   "report_date": "October 28, 2019",
+   "confidence": 55,
+   "flags": [
+    "slo_list_2019",
+    "report_dated_2019_10_28",
+    "archived_copy",
+    "copy_dated_2022_10_05"
+   ],
+   "objectives": [],
+   "report_gone": "https://www.elcamino.edu/academics/slo/SLO_Statements_Alignment_Timelines/BUS%20MNGMT%20MKTG_COURSE%20SLO%20STATEMENTS%20REPORT_.pdf",
+   "gone_status": 404,
+   "gone_on": "2027-01-01",
+   "copy_at": "20221005230216",
+   "lines_from": [
+    {
+     "n": 1,
+     "name": "Managerial Functions",
+     "set_on": "11/25/2013",
+     "page": 2
+    },
+    {
+     "n": 2,
+     "name": "Strategic Planning",
+     "set_on": "11/25/2013",
+     "page": 2
+    },
+    {
+     "n": 3,
+     "name": "Integrated Planning",
+     "set_on": "11/25/2013",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "code": "BUS 21",
+   "title": "Human Resources Management",
+   "course_id": null,
+   "named_by": [
+    "el_camino"
+   ],
+   "report": "https://web.archive.org/web/20221005230216/https://www.elcamino.edu/academics/slo/SLO_Statements_Alignment_Timelines/BUS%20MNGMT%20MKTG_COURSE%20SLO%20STATEMENTS%20REPORT_.pdf#page=2",
+   "status": 200,
+   "shape": "list",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Students will explain key human resources concepts including: human resource strategy development and planning, as well as recruitment and selection practices.",
+    "Students will analyze and explain the laws pertaining to human resources management such as: Affirmative Action, Equal Employment Opportunity, sexual harassment, and hostile work environment.",
+    "Students will demonstrate a clear understanding of the methods used to respond in situations of an over-supply and under-supply of labor."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": "43a641594a4edd9b98ce6035fa49a0b6",
+   "code_printed": "BUS 21",
+   "title_printed": "Human Resources Management",
+   "report_date": "October 28, 2019",
+   "confidence": 55,
+   "flags": [
+    "slo_list_2019",
+    "report_dated_2019_10_28",
+    "archived_copy",
+    "copy_dated_2022_10_05"
+   ],
+   "objectives": [],
+   "report_gone": "https://www.elcamino.edu/academics/slo/SLO_Statements_Alignment_Timelines/BUS%20MNGMT%20MKTG_COURSE%20SLO%20STATEMENTS%20REPORT_.pdf",
+   "gone_status": 404,
+   "gone_on": "2027-01-01",
+   "copy_at": "20221005230216",
+   "lines_from": [
+    {
+     "n": 1,
+     "name": "Human Resource Process",
+     "set_on": "11/25/2013",
+     "page": 2
+    },
+    {
+     "n": 2,
+     "name": "Laws and Personnel Management",
+     "set_on": "11/25/2013",
+     "page": 2
+    },
+    {
+     "n": 3,
+     "name": "Labor Management",
+     "set_on": "11/25/2013",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "code": "BUS 22",
+   "title": "Human Relations in Organizations",
+   "course_id": null,
+   "named_by": [
+    "el_camino"
+   ],
+   "report": "https://web.archive.org/web/20221005230216/https://www.elcamino.edu/academics/slo/SLO_Statements_Alignment_Timelines/BUS%20MNGMT%20MKTG_COURSE%20SLO%20STATEMENTS%20REPORT_.pdf#page=2",
+   "status": 200,
+   "shape": "list",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Evaluate interacting variables that occur in human behavior, such as motivation, perception, frustration, psychological conflicts, attitude, and values.",
+    "Compare and contrast the theories of popular behavioral scientists, such as Abraham Maslow, Eric Burne, Frederich Herzberg, Victor Vroom, Douglas McGregor, B.F. Skinner, David McClelland, and W. Edwards Deming as they apply to organizations and the workplace.",
+    "Explain how culture, ethics, and diversity impact behavioral theory and identify strategies for effective interpersonal relationships within multi-cultural organizations."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": "4cfb712b7f5f73e4bbba7b64e48e183c",
+   "code_printed": "BUS 22",
+   "title_printed": "Human Relations in Organizations",
+   "report_date": "October 28, 2019",
+   "confidence": 55,
+   "flags": [
+    "slo_list_2019",
+    "report_dated_2019_10_28",
+    "archived_copy",
+    "copy_dated_2022_10_05"
+   ],
+   "objectives": [],
+   "report_gone": "https://www.elcamino.edu/academics/slo/SLO_Statements_Alignment_Timelines/BUS%20MNGMT%20MKTG_COURSE%20SLO%20STATEMENTS%20REPORT_.pdf",
+   "gone_status": 404,
+   "gone_on": "2027-01-01",
+   "copy_at": "20221005230216",
+   "lines_from": [
+    {
+     "n": 1,
+     "name": "Interacting Variables",
+     "set_on": "11/25/2013",
+     "page": 2
+    },
+    {
+     "n": 2,
+     "name": "Compare Psychological and Sociological Theories",
+     "set_on": "08/31/2015",
+     "page": 2
+    },
+    {
+     "n": 3,
+     "name": "Diversity, Culture, and Ethics",
+     "set_on": "08/31/2015",
+     "page": 3
+    }
+   ]
+  },
+  {
+   "code": "BUS 25",
+   "title": "Introduction to Business",
+   "course_id": null,
+   "named_by": [
+    "el_camino"
+   ],
+   "report": "https://web.archive.org/web/20221005230216/https://www.elcamino.edu/academics/slo/SLO_Statements_Alignment_Timelines/BUS%20MNGMT%20MKTG_COURSE%20SLO%20STATEMENTS%20REPORT_.pdf#page=3",
+   "status": 200,
+   "shape": "list",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Students will demonstrate their understanding of how economics affect a business and the various economic indicators.",
+    "Students will explain how a business is organized by applying organizational models.",
+    "Students will demonstrate their knowledge of managing and motivating employees by applying various compensation and motivational models.",
+    "Students will explain how marketing activities help to create consumer wants and sell products and services.",
+    "Students will demonstrate how to make financial decisions by understanding basic accounting and financial statements."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": "d7e725ea739a62f793b5701c91a022f9",
+   "code_printed": "BUS 25",
+   "title_printed": "Introduction to Business",
+   "report_date": "October 28, 2019",
+   "confidence": 55,
+   "flags": [
+    "slo_list_2019",
+    "report_dated_2019_10_28",
+    "archived_copy",
+    "copy_dated_2022_10_05"
+   ],
+   "objectives": [],
+   "report_gone": "https://www.elcamino.edu/academics/slo/SLO_Statements_Alignment_Timelines/BUS%20MNGMT%20MKTG_COURSE%20SLO%20STATEMENTS%20REPORT_.pdf",
+   "gone_status": 404,
+   "gone_on": "2027-01-01",
+   "copy_at": "20221005230216",
+   "lines_from": [
+    {
+     "n": 1,
+     "name": "Economic Indicators",
+     "set_on": "11/25/2013",
+     "page": 3
+    },
+    {
+     "n": 2,
+     "name": "Organizational Structures",
+     "set_on": "11/25/2013",
+     "page": 3
+    },
+    {
+     "n": 3,
+     "name": "Management of Human Resources",
+     "set_on": "11/25/2013",
+     "page": 3
+    },
+    {
+     "n": 4,
+     "name": "Marketing",
+     "set_on": "11/25/2013",
+     "page": 3
+    },
+    {
+     "n": 5,
+     "name": "Managing Financial Resources",
+     "set_on": "11/25/2013",
+     "page": 3
+    }
+   ]
+  },
+  {
+   "code": "ESTU 5",
+   "title": "Chicano Culture",
+   "course_id": null,
+   "named_by": [
+    "el_camino"
+   ],
+   "report": "https://web.archive.org/web/20221005230335/https://www.elcamino.edu/academics/slo/SLO_Statements_Alignment_Timelines/HIST_COURSE%20SLO%20STATEMENTS%20REPORT_.pdf#page=1",
+   "status": 200,
+   "shape": "list",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Upon completion of Chicano Culture, students will be able to describe the elements that make up a culture and how they apply to the Chicano cultural experience, making use of appropriate terminology and theoretical frameworks.",
+    "Upon completion of Chicano Culture, students will be able to identify, critically examine and interpret components and expressions of Chicano culture found in language, values and belief systems, customs and rituals and the arts.",
+    "Upon completion of Chicano Culture, students will be able to explain and analyze the major historical factors that have contributed to the formation of Chicano culture."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": "d09357fd6d1ab0c7ab6bf1ee7e64f798",
+   "code_printed": "ESTU 5",
+   "title_printed": "Chicano Culture",
+   "report_date": "October 28, 2019",
+   "confidence": 55,
+   "flags": [
+    "slo_list_2019",
+    "report_dated_2019_10_28",
+    "archived_copy",
+    "copy_dated_2022_10_05"
+   ],
+   "objectives": [],
+   "report_gone": "https://www.elcamino.edu/academics/slo/SLO_Statements_Alignment_Timelines/HIST_COURSE%20SLO%20STATEMENTS%20REPORT_.pdf",
+   "gone_status": 404,
+   "gone_on": "2027-01-01",
+   "copy_at": "20221005230335",
+   "lines_from": [
+    {
+     "n": 1,
+     "name": "Elements of the Chicano Cultural Experience",
+     "set_on": "08/24/2015",
+     "page": 1
+    },
+    {
+     "n": 2,
+     "name": "Examination of Components and Expressions of the Chicano Culture",
+     "set_on": "08/24/2015",
+     "page": 1
+    },
+    {
+     "n": 3,
+     "name": "Historical Formation of the Chicano Culture",
+     "set_on": "08/24/2015",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "code": "HIST 145",
+   "title": "History of World Religions",
+   "course_id": null,
+   "named_by": [
+    "el_camino"
+   ],
+   "report": "https://web.archive.org/web/20221005230335/https://www.elcamino.edu/academics/slo/SLO_Statements_Alignment_Timelines/HIST_COURSE%20SLO%20STATEMENTS%20REPORT_.pdf#page=3",
+   "status": 200,
+   "shape": "paragraph",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Upon completion of History of World Religions, students will be able to develop and persuasively argue a historical thesis in a written assignment that identifies and explains major social, economic, political and/or cultural historical themes or patterns in the history of world religions and apply appropriate historical methods to analyze and use primary and/or secondary sources as evidence to support the thesis."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": "3ec26f53328c3fd33983c09ee0c70ec3",
+   "code_printed": "HIST 145",
+   "title_printed": "History of World Religions",
+   "report_date": "October 28, 2019",
+   "confidence": 55,
+   "flags": [
+    "slo_list_2019",
+    "report_dated_2019_10_28",
+    "archived_copy",
+    "copy_dated_2022_10_05"
+   ],
+   "objectives": [],
+   "report_gone": "https://www.elcamino.edu/academics/slo/SLO_Statements_Alignment_Timelines/HIST_COURSE%20SLO%20STATEMENTS%20REPORT_.pdf",
+   "gone_status": 404,
+   "gone_on": "2027-01-01",
+   "copy_at": "20221005230335",
+   "lines_from": [
+    {
+     "n": 1,
+     "name": "Developing and Arguing a Persuasive Historical Thesis",
+     "set_on": "12/12/2013",
+     "page": 3
+    }
+   ]
+  },
+  {
+   "code": "HIST 162",
+   "title": "History of Early Britain",
+   "course_id": null,
+   "named_by": [
+    "el_camino"
+   ],
+   "report": "https://web.archive.org/web/20221005230335/https://www.elcamino.edu/academics/slo/SLO_Statements_Alignment_Timelines/HIST_COURSE%20SLO%20STATEMENTS%20REPORT_.pdf#page=4",
+   "status": 200,
+   "shape": "paragraph",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Upon completion of History of Early Britain, students will be able to develop and persuasively argue a historical thesis in a written assignment that identifies and explains major social, economic, political and/or cultural historical themes or patterns in early British history and apply appropriate historical methods to analyze and use primary and/or secondary sources as evidence to support the thesis."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": "f4b3f72a9b92a63893b039c3895ecafd",
+   "code_printed": "HIST 162",
+   "title_printed": "History of Early Britain",
+   "report_date": "October 28, 2019",
+   "confidence": 55,
+   "flags": [
+    "slo_list_2019",
+    "report_dated_2019_10_28",
+    "archived_copy",
+    "copy_dated_2022_10_05"
+   ],
+   "objectives": [],
+   "report_gone": "https://www.elcamino.edu/academics/slo/SLO_Statements_Alignment_Timelines/HIST_COURSE%20SLO%20STATEMENTS%20REPORT_.pdf",
+   "gone_status": 404,
+   "gone_on": "2027-01-01",
+   "copy_at": "20221005230335",
+   "lines_from": [
+    {
+     "n": 1,
+     "name": "Developing and Arguing a Persuasive Historical Thesis",
+     "set_on": "12/12/2013",
+     "page": 4
+    }
+   ]
+  },
+  {
+   "code": "HIST 163",
+   "title": "History of Modern Britain",
+   "course_id": null,
+   "named_by": [
+    "el_camino"
+   ],
+   "report": "https://web.archive.org/web/20221005230335/https://www.elcamino.edu/academics/slo/SLO_Statements_Alignment_Timelines/HIST_COURSE%20SLO%20STATEMENTS%20REPORT_.pdf#page=4",
+   "status": 200,
+   "shape": "none",
+   "heading": null,
+   "lead": null,
+   "outcomes": [],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": null,
+   "code_printed": "HIST 163",
+   "title_printed": "History of Modern Britain",
+   "report_date": "October 28, 2019",
+   "confidence": 55,
+   "flags": [
+    "slo_list_2019",
+    "report_dated_2019_10_28",
+    "archived_copy",
+    "copy_dated_2022_10_05"
+   ],
+   "objectives": [],
+   "report_gone": "https://www.elcamino.edu/academics/slo/SLO_Statements_Alignment_Timelines/HIST_COURSE%20SLO%20STATEMENTS%20REPORT_.pdf",
+   "gone_status": 404,
+   "gone_on": "2027-01-01",
+   "copy_at": "20221005230335",
+   "why_none": "the college's SLO list of October 2019 marks its one SLO inactive"
+  },
+  {
+   "code": "HIST 175",
+   "title": "History of Asian Civilizations to 1600",
+   "course_id": null,
+   "named_by": [
+    "el_camino"
+   ],
+   "report": "https://web.archive.org/web/20221005230335/https://www.elcamino.edu/academics/slo/SLO_Statements_Alignment_Timelines/HIST_COURSE%20SLO%20STATEMENTS%20REPORT_.pdf#page=4",
+   "status": 200,
+   "shape": "none",
+   "heading": null,
+   "lead": null,
+   "outcomes": [],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": null,
+   "code_printed": "HIST 175",
+   "title_printed": "History of Asian Civilizations to 1600",
+   "report_date": "October 28, 2019",
+   "confidence": 55,
+   "flags": [
+    "slo_list_2019",
+    "report_dated_2019_10_28",
+    "archived_copy",
+    "copy_dated_2022_10_05"
+   ],
+   "objectives": [],
+   "report_gone": "https://www.elcamino.edu/academics/slo/SLO_Statements_Alignment_Timelines/HIST_COURSE%20SLO%20STATEMENTS%20REPORT_.pdf",
+   "gone_status": 404,
+   "gone_on": "2027-01-01",
+   "copy_at": "20221005230335",
+   "why_none": "the college's SLO list of October 2019 marks its one SLO inactive"
+  },
+  {
+   "code": "HIST 176",
+   "title": "History of Asian Civilizations from 1600 to the Present",
+   "course_id": null,
+   "named_by": [
+    "el_camino"
+   ],
+   "report": "https://web.archive.org/web/20221005230335/https://www.elcamino.edu/academics/slo/SLO_Statements_Alignment_Timelines/HIST_COURSE%20SLO%20STATEMENTS%20REPORT_.pdf#page=4",
+   "status": 200,
+   "shape": "paragraph",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Upon completion of History of Asian Civilizations from 1600 to the present, students will be able to develop and persuasively argue a historical thesis in a written assignment that identifies and explains major social, economic, political and/or cultural historical themes or patterns in Asian history from 1600 to the present and apply appropriate historical methods to analyze and use primary and/or secondary sources as evidence to support the thesis."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": "9217faad864fca56132f5c6687bdf02f",
+   "code_printed": "HIST 176",
+   "title_printed": "History of Asian Civilizations from 1600 to the Present",
+   "report_date": "October 28, 2019",
+   "confidence": 55,
+   "flags": [
+    "slo_list_2019",
+    "report_dated_2019_10_28",
+    "archived_copy",
+    "copy_dated_2022_10_05"
+   ],
+   "objectives": [],
+   "report_gone": "https://www.elcamino.edu/academics/slo/SLO_Statements_Alignment_Timelines/HIST_COURSE%20SLO%20STATEMENTS%20REPORT_.pdf",
+   "gone_status": 404,
+   "gone_on": "2027-01-01",
+   "copy_at": "20221005230335",
+   "lines_from": [
+    {
+     "n": 1,
+     "name": "Developing and Arguing a Persuasive Historical Thesis",
+     "set_on": "12/12/2013",
+     "page": 4
+    }
+   ]
+  },
+  {
+   "code": "HIST 178",
+   "title": "History of China",
+   "course_id": null,
+   "named_by": [
+    "el_camino"
+   ],
+   "report": "https://web.archive.org/web/20221005230335/https://www.elcamino.edu/academics/slo/SLO_Statements_Alignment_Timelines/HIST_COURSE%20SLO%20STATEMENTS%20REPORT_.pdf#page=4",
+   "status": 200,
+   "shape": "none",
+   "heading": null,
+   "lead": null,
+   "outcomes": [],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": null,
+   "code_printed": "HIST 178",
+   "title_printed": "History of China",
+   "report_date": "October 28, 2019",
+   "confidence": 55,
+   "flags": [
+    "slo_list_2019",
+    "report_dated_2019_10_28",
+    "archived_copy",
+    "copy_dated_2022_10_05"
+   ],
+   "objectives": [],
+   "report_gone": "https://www.elcamino.edu/academics/slo/SLO_Statements_Alignment_Timelines/HIST_COURSE%20SLO%20STATEMENTS%20REPORT_.pdf",
+   "gone_status": 404,
+   "gone_on": "2027-01-01",
+   "copy_at": "20221005230335",
+   "why_none": "the college's SLO list of October 2019 marks its one SLO inactive"
+  },
+  {
+   "code": "HIST 183",
+   "title": "Introduction to African History, Prehistory to 1885",
+   "course_id": null,
+   "named_by": [
+    "el_camino"
+   ],
+   "report": "https://web.archive.org/web/20221005230335/https://www.elcamino.edu/academics/slo/SLO_Statements_Alignment_Timelines/HIST_COURSE%20SLO%20STATEMENTS%20REPORT_.pdf#page=5",
+   "status": 200,
+   "shape": "paragraph",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Upon completion of Introduction to African History, Prehistory to 1885, students will be able to develop and persuasively argue a historical thesis in a written assignment that identifies and explains major social, economic, political and/or cultural historical themes or patterns in African history to 1885 and apply appropriate historical methods to analyze and use primary and/or secondary sources as evidence to support the thesis."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": "d389ad08c2213ac627eb0a83fad01b71",
+   "code_printed": "HIST 183",
+   "title_printed": "Introduction to African History, Prehistory to 1885",
+   "report_date": "October 28, 2019",
+   "confidence": 55,
+   "flags": [
+    "slo_list_2019",
+    "report_dated_2019_10_28",
+    "archived_copy",
+    "copy_dated_2022_10_05"
+   ],
+   "objectives": [],
+   "report_gone": "https://www.elcamino.edu/academics/slo/SLO_Statements_Alignment_Timelines/HIST_COURSE%20SLO%20STATEMENTS%20REPORT_.pdf",
+   "gone_status": 404,
+   "gone_on": "2027-01-01",
+   "copy_at": "20221005230335",
+   "lines_from": [
+    {
+     "n": 1,
+     "name": "Developing and Arguing a Persuasive Historical Thesis",
+     "set_on": "12/12/2013",
+     "page": 5
+    }
+   ]
+  },
+  {
+   "code": "HIST 184",
+   "title": "Introduction to African History, 1885 to the Present",
+   "course_id": null,
+   "named_by": [
+    "el_camino"
+   ],
+   "report": "https://web.archive.org/web/20221005230335/https://www.elcamino.edu/academics/slo/SLO_Statements_Alignment_Timelines/HIST_COURSE%20SLO%20STATEMENTS%20REPORT_.pdf#page=5",
+   "status": 200,
+   "shape": "paragraph",
+   "heading": null,
+   "lead": null,
+   "outcomes": [
+    "Upon completion of Introduction to African History, 1855 to the Present, students will be able to develop and persuasively argue a historical thesis in a written assignment that identifies and explains major social, economic, political and/or cultural historical themes or patterns in African history since 1855 and apply appropriate historical methods to analyze and use primary and/or secondary sources as evidence to support the thesis."
+   ],
+   "maps_to": null,
+   "parsed_from": "slo_report",
+   "fingerprint": "4498f66c4befbd221b98794fdb196183",
+   "code_printed": "HIST 184",
+   "title_printed": "Introduction to African History, 1885 to the Present",
+   "report_date": "October 28, 2019",
+   "confidence": 55,
+   "flags": [
+    "slo_list_2019",
+    "report_dated_2019_10_28",
+    "archived_copy",
+    "copy_dated_2022_10_05"
+   ],
+   "objectives": [],
+   "report_gone": "https://www.elcamino.edu/academics/slo/SLO_Statements_Alignment_Timelines/HIST_COURSE%20SLO%20STATEMENTS%20REPORT_.pdf",
+   "gone_status": 404,
+   "gone_on": "2027-01-01",
+   "copy_at": "20221005230335",
+   "lines_from": [
+    {
+     "n": 1,
+     "name": "Developing and Arguing a Persuasive Historical Thesis",
+     "set_on": "12/12/2013",
+     "page": 5
+    }
+   ]
+  }
+ ]
+}

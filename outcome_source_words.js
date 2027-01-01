@@ -7,7 +7,10 @@
 // from(row) says where the outcomes were printed, after "As printed in": a program page, a class syllabus or a list of SLOs by
 // what it is, though its rows may be filed as an outline's, then an outline or a catalog page by its kind. Where the outline
 // carries another code than the course (a course its college renamed, or several courses in one outline: the flag
-// outline_of:HIST 2 of kb/_course_outcomes_load.py), it names that code: the course outline of record for HIST 2.
+// outline_of:HIST 2 of kb/_course_outcomes_load.py), it names that code: the course outline of record for HIST 2. A dated copy
+// of a page the college has taken down says so, by the flag copy_dated_2025_06_12: ", archived copy of June 2025". An SLO
+// report says its month or term, by the flag report_dated_2022_09_15 or report_dated_fall_2016, and where a course's SLOs come
+// from several reports (lines_from_several_reports), the newest one's: "the college's SLO reports, the newest of fall 2016".
 //
 // lines(items) gives the list as those pages show it. An outline often carries its own numbers ("1. ", "SLO #2: ") or letters
 // ("A. "), and the page numbers the list too, so a line read "1. 1. Assess". Where every line opens with the very number the
@@ -50,10 +53,26 @@
     var flag = ((row && row.flags) || []).filter(function (f) { return String(f).indexOf("outline_of:") === 0; })[0], code = flag ? flag.slice(11).trim() : "";
     return code && bare(code) !== bare(row.course_code) ? " for " + code : "";
   }
+  var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  function flagged(row, pattern) {
+    return ((row && row.flags) || []).map(function (f) { return pattern.exec(String(f)); }).filter(Boolean)[0];
+  }
+  function month(row, kind) {
+    var day = flagged(row, new RegExp("^" + kind + "_dated_(\\d{4})_(0[1-9]|1[0-2])_\\d{2}$"));
+    return day ? MONTHS[Number(day[2]) - 1] + " " + day[1] : "";
+  }
+  function copied(row) { var day = month(row, "copy"); return day ? ", archived copy of " + day : ""; }
+  // [what stands before the outline's own code, what stands after it]
+  function printed(row, system) {
+    var term = system === "slo_report" && flagged(row, /^report_dated_(spring_summer|winter|spring|summer|fall)_(\d{4})$/);
+    var when = system !== "slo_report" ? "" : term ? term[1].replace("_", " and ") + " " + term[2] : month(row, "report");
+    if (!when) return [named(PRINTED, system), ""];
+    return flagged(row, /^lines_from_several_reports$/) ? ["the college's SLO reports", ", the newest of " + when] : [PRINTED.slo_report + " of " + when, ""];
+  }
   function from(row) {
-    var system = row && row.source_system;
-    return (named(PRINTED, system) || named(KINDS, row && row.source_kind) || (system === "handover" ? "the college's SLO list" : "the college's page"))
-      + ownCode(row);
+    var system = row && row.source_system, said = printed(row, system);
+    return (said[0] || named(KINDS, row && row.source_kind) || (system === "handover" ? "the college's SLO list" : "the college's page"))
+      + ownCode(row) + said[1] + copied(row);
   }
   return { word: function (system) { return named(WORDS, system); }, from: from, lines: lines };
 });

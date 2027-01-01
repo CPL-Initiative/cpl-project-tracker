@@ -368,17 +368,17 @@ its curriculum committee's page.
 ## Six colleges where most courses hold neither list (January 1, 2027)
 
 At 3:00 AM PT, 850 courses on Active programs at six colleges held neither SLOs nor objectives. COBI looked at each one for a
-public source. 255 of them had a public outline that COBI had not read, and those are read now. Two colleges' own lists of SLOs
-cover 169 more:
+public source. 255 of them had a public outline that COBI had not read, and those are read now. 15 more are read from dated
+copies in the Internet Archive, of outlines their college has taken down. Two colleges' own lists of SLOs cover 162 more:
 
 | College | Neither list | Read now | The college's own SLO list | Left | Why they are left |
 |---|---|---|---|---|---|
 | Grossmont | 257 | 132, both lists | | 125 | 72 have no outline on the curriculum committee's page (CSIS 20, OTA 11, PHIL 7). Links to 46 answer "not found" (BOT 40, GEOL 6). 7 links open another course's outline: BUS 258, ES 4, PHIL 155, PHYC 202, PSY 125, THTR 112B and THTR 112D |
 | Santa Ana | 158 | 23: 22 both lists, 1 SLOs alone | | 135 | 128 are not on the college's public list of 1,902 outlines (ART 27, OTA 11, KNPR 8). 7 outlines print neither list: ART 150, ART 154, HSRDG 93, HSS 90, HSS 92, PSC 117 and PSC 118 |
-| El Camino | 143 | | 91, in reports of 2013 to 2017 | 52 | Links to 22 answer "not found" (NESL 11, ATEC 4). 5 outlines print neither list: ACR 21, CHEM 4H, ECHT 142, LAW 95 and PE 2A. The rest are on no list (HIST 6, SLAN 4, ESL 3) |
+| El Camino | 143 | 13, from archived copies: 12 both lists, 1 SLOs alone | 84: 16 in lists of October 2019, 68 in reports of 2013 to 2017 | 46 | 21 have an archived copy that is not read, because the archive refused (NESL 9, ATEC 4). Links to ASL 130 and NESL 53C answer "not found". 5 outlines print neither list: ACR 21, CHEM 4H, ECHT 142, LAW 95 and PE 2A. The rest are on no list of outlines (HIST 4, SLAN 4, ESL 3), and the list of October 2019 marks the one SLO of HIST 163, 175 and 178 inactive. These causes add to 47: the filed reads count 144 courses where the live table counts 143 |
 | Laney | 109 | 31, both lists | 78, in the sheet of fall 2025 | 0 | |
 | Cuesta | 92 | | | 92 | None is on the college's public list of 1,041 outlines (WKFP 22, CNET 8, LIBT 7, PLGL 7) |
-| Foothill | 91 | 69, both lists | | 22 | None has an outline page (DANC 9, APSM 7, KINS 2, four more subjects with 1). robots.txt closes the archived catalogs |
+| Foothill | 91 | 71, both lists: 69 from its pages, 2 from archived copies | | 20 | None has an outline page (DANC 8, APSM 7, KINS 2, three more subjects with 1). 17 have an archived copy that is not read, because the archive refused. robots.txt closes the archived catalogs |
 
 Earlier reads had covered all six, and these courses stood outside them:
 
@@ -392,6 +392,13 @@ Earlier reads had covered all six, and these courses stood outside them:
 - **Laney** has 31 outlines that no read had asked for. Of the other 78, 38 have only a retired outline on the district's list,
   CIS 25 has only Berkeley City's, and 39 folk dance courses have none. The college's SLO sheet for fall 2025 prints SLOs for
   all 78. For the 25 courses that have both, the sheet and the outline give the same SLOs, word for word.
+- **El Camino** moved its outlines' folders, and the links of 58 of these courses lead nowhere. The Internet Archive lists dated
+  copies for 53 of them and for 9 courses that stand on no list. It gave 14, then refused the connection, so 48 are not read and
+  nothing more is asked there ([`blocked_sources`](../reference/blocked_sources.md)). 13 of the 14 are filed. The copy for ART 132 prints the
+  title and both lists of ART 131, so it is left out. Two departments' SLO lists of October 2019 came from the same archive, and
+  128 assessment reports of 2013 to 2017 still stand on the college's site. The reports hold up: of the 37 SLOs they print for 14
+  courses on the 2019 lists, 35 stood there word for word, one had been replaced and one was marked inactive. They can miss one:
+  BUS 19 has three SLOs, and its report prints the first.
 
 The loads, each of what a course lacks alone:
 
@@ -401,12 +408,21 @@ The loads, each of what a course lacks alone:
 | `host=lan`, `slugs=laney`, `kind=missing` | 31 | 31 | the ids on its receipt |
 | `host=sac`, `slugs=santa_ana`, `kind=missing` | 23 | 22 | the ids on its receipt |
 | `host=laney_slo_sheet`, `slugs=laney`, `kind=missing_slo` | 78 | | `select public.course_outcomes_delete_by_flag('slo_sheet_2025', false);` |
+| `host=archived_outlines`, `slugs=el_camino,foothill`, `kind=missing` | 15 | 14 | the ids on its receipt |
+| `host=el_camino_slo_reports`, `slugs=el_camino`, `kind=missing_slo` | 87 | | `select public.course_outcomes_delete_by_flag('slo_list_2019', false);` and the same for `slo_reports_2013_2017` |
 
 The sheet's rows stand at confidence 60, as the SLO lists of Southwestern and San Bernardino Valley do. It prints no course
 title, so each row says so.
 
+An archived outline stands at 65, or at 55 where its course number could not be read: below a current outline of its college.
+El Camino's lists of October 2019 stand at 55 and its older reports at 50. Where a report's title differs from the course's
+today, the row says so and stands at 30 or 20. 87 rows load and 84 of their courses held neither list: ARCH 199, PE 57ABC and
+PE 58ABC hold objectives already. Each page names the source and its date, as in "the course outline of record, archived copy of
+June 2025" and "the college's SLO report of fall 2016". The college's own current outline wins when it returns.
+
 The courses in the column "Left" wait on their college. A search of its catalog, department and assessment pages found no second
-public source for them, with one exception: Grossmont's mathematics department prints the SLOs of MATH 125 on its own page.
+public source for them, with two exceptions: Grossmont's mathematics department prints the SLOs of MATH 125 on its own page, and
+the archived copies at El Camino and Foothill wait on hunt row `hunt-courses-internet-archive-refused-68-outlines-s881`.
 
 ## What waits on a college
 
