@@ -1,0 +1,581 @@
+{
+ "_what": "Receipt for kb/migrations/2027-01-01_s881_subject_codes_job8_b1_b3.sql: thirty rows for 13 local subject codes at 27 colleges, 406 credit courses, each code under its common subject. kb_curation INSERTs under three cohorts.",
+ "migration": "kb/migrations/2027-01-01_s881_subject_codes_job8_b1_b3.sql",
+ "rollback": "kb/migrations/2027-01-01_s881_subject_codes_job8_b1_b3_rollback.sql",
+ "table": "public.kb_curation",
+ "field": "subject_decision",
+ "cohort_reviewer_email": [
+  "subjects-lr-job8-b1-20270101@bot",
+  "subjects-lr-job8-b2-20270101@bot",
+  "subjects-lr-job8-b3-20270101@bot"
+ ],
+ "status": "not applied yet",
+ "ruling": "Sam, January 1, 2027, 3:18 PM PT, in session: \"File all 30\"",
+ "staged_by": {
+  "who": "COBIx, #3358",
+  "batch_1_refile_sql_sha256": "63d1834b3295b064bca85b9d7f4ab757dea7e1b52eea7e69deac45ce1715de2b",
+  "batch_2_refile_sql_sha256": "36a4ef06bbf2c053125edccfa75021544a7bba31125c278d5811ac601b05af96",
+  "batch_3_refile_sql_sha256": "ea7dfda082c397b88ba8b3dad6a2cba0d08b1b2bacec5fd1ae8c49ff3cb4b289",
+  "differs_from_staged": [
+   "source: the words of Sam's typed yes, in place of the relayed answer",
+   "decided_at: the day of that yes",
+   "a refusal while the yes is not filled in"
+  ]
+ },
+ "live_read_before": {
+  "at": "2027-01-01T23:07:52Z",
+  "query": "the 30 keys, any field",
+  "result": "none of the 30 keys"
+ },
+ "declared_rows": "-- declared-rows: public.kb_curation 30 max (add-only)",
+ "counted": {
+  "main": "2a173406c1",
+  "credit_courses": 406,
+  "batch_1": 149,
+  "batch_2": 72,
+  "batch_3": 185,
+  "credit_courses_on_active_programs": 283,
+  "noncredit_courses_left_alone": 47,
+  "moved_since_staged": 0,
+  "codes_with_no_common_subject": 22,
+  "codes_with_this_common_subject_already": 6,
+  "codes_with_another_common_subject": 2
+ },
+ "hosp_read": {
+  "condition": "on all the hosp just make sure they aren't specifically culinary at the colleges",
+  "condition_from": "Sam, batch 2, as COBIx relayed it on #3358",
+  "a_cooking_course": "one that teaches cooking, baking or culinary technique, by its title and catalog description",
+  "listings": [
+   {
+    "college": "san_diego_mesa",
+    "filed_under": "HOSP",
+    "credit_courses": 14,
+    "cooking_courses": 0,
+    "which": []
+   },
+   {
+    "college": "shasta",
+    "filed_under": "HOSP",
+    "credit_courses": 11,
+    "cooking_courses": 0,
+    "which": []
+   },
+   {
+    "college": "college_of_marin",
+    "filed_under": "HOSP",
+    "credit_courses": 7,
+    "cooking_courses": 1,
+    "which": [
+     "160"
+    ]
+   },
+   {
+    "college": "college_of_the_canyons",
+    "filed_under": "HOSP",
+    "credit_courses": 7,
+    "cooking_courses": 0,
+    "which": []
+   },
+   {
+    "college": "santa_rosa_junior",
+    "filed_under": "HOSP",
+    "credit_courses": 7,
+    "cooking_courses": 0,
+    "which": []
+   },
+   {
+    "college": "miracosta",
+    "filed_under": "HOSP",
+    "credit_courses": 9,
+    "cooking_courses": 0,
+    "which": []
+   },
+   {
+    "college": "moorpark",
+    "filed_under": "HOSP",
+    "credit_courses": 7,
+    "cooking_courses": 0,
+    "which": []
+   },
+   {
+    "college": "san_bernardino_valley",
+    "filed_under": "HOSP",
+    "credit_courses": 5,
+    "cooking_courses": 1,
+    "which": [
+     "160"
+    ]
+   },
+   {
+    "college": "monterey_peninsula",
+    "filed_under": "CULN",
+    "credit_courses": 29,
+    "cooking_courses": 14,
+    "which": [
+     "20",
+     "21",
+     "22",
+     "23",
+     "24",
+     "27",
+     "77",
+     "78",
+     "81",
+     "82",
+     "83",
+     "84",
+     "87",
+     "88"
+    ]
+   },
+   {
+    "college": "pasadena_city",
+    "filed_under": "CULN",
+    "credit_courses": 18,
+    "cooking_courses": 7,
+    "which": [
+     "14",
+     "15",
+     "60",
+     "121",
+     "122",
+     "140",
+     "141"
+    ]
+   },
+   {
+    "college": "porterville",
+    "filed_under": "HOSP",
+    "credit_courses": 10,
+    "cooking_courses": 2,
+    "which": [
+     "P050",
+     "P160"
+    ]
+   },
+   {
+    "college": "allan_hancock",
+    "filed_under": "RMGT",
+    "credit_courses": 6,
+    "cooking_courses": 0,
+    "which": []
+   }
+  ]
+ },
+ "rows": [
+  {
+   "course_id": "SUBJ:allan_hancock|HOSP|credit",
+   "common_code": "RMGT",
+   "local_title": "Hospitality Management",
+   "was": {
+    "common_code": null,
+    "common_source": null
+   },
+   "credit_courses": 6,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": 3
+  },
+  {
+   "course_id": "SUBJ:american_river|ARTPH|credit",
+   "common_code": "PHOT",
+   "local_title": "Art Photography",
+   "was": {
+    "common_code": "PHOT",
+    "common_source": "cobi"
+   },
+   "credit_courses": 18,
+   "noncredit_courses": 0,
+   "active_credit_courses": 13,
+   "batch": 3
+  },
+  {
+   "course_id": "SUBJ:butte|FN|credit",
+   "common_code": "FDNT",
+   "local_title": "Foods and Nutrition",
+   "was": {
+    "common_code": null,
+    "common_source": null
+   },
+   "credit_courses": 8,
+   "noncredit_courses": 0,
+   "active_credit_courses": 5,
+   "batch": 2
+  },
+  {
+   "course_id": "SUBJ:cerritos|WMT|credit",
+   "common_code": "WWKF",
+   "local_title": "Woodworking Manufacturing Technologies",
+   "was": {
+    "common_code": "WWKC",
+    "common_source": "cobi"
+   },
+   "credit_courses": 67,
+   "noncredit_courses": 0,
+   "active_credit_courses": 14,
+   "batch": 3
+  },
+  {
+   "course_id": "SUBJ:citrus|REC|credit",
+   "common_code": "MUSC",
+   "local_title": "Recording Technology",
+   "was": {
+    "common_code": "MUSC",
+    "common_source": "cobi"
+   },
+   "credit_courses": 16,
+   "noncredit_courses": 0,
+   "active_credit_courses": 15,
+   "batch": 3
+  },
+  {
+   "course_id": "SUBJ:college_of_marin|HOSP|credit",
+   "common_code": "HOSP",
+   "local_title": "Hospitality",
+   "was": {
+    "common_code": null,
+    "common_source": null
+   },
+   "credit_courses": 7,
+   "noncredit_courses": 0,
+   "active_credit_courses": 7,
+   "batch": 1
+  },
+  {
+   "course_id": "SUBJ:college_of_the_canyons|HOSP|credit",
+   "common_code": "HOSP",
+   "local_title": "Hospitality Management",
+   "was": {
+    "common_code": null,
+    "common_source": null
+   },
+   "credit_courses": 7,
+   "noncredit_courses": 0,
+   "active_credit_courses": 7,
+   "batch": 1
+  },
+  {
+   "course_id": "SUBJ:cosumnes_river|SONOG|credit",
+   "common_code": "SONO",
+   "local_title": "Diagnostic Medical Sonography",
+   "was": {
+    "common_code": "SONO",
+    "common_source": "cobi"
+   },
+   "credit_courses": 13,
+   "noncredit_courses": 0,
+   "active_credit_courses": 13,
+   "batch": 3
+  },
+  {
+   "course_id": "SUBJ:crafton_hills|THARTS|credit",
+   "common_code": "THES",
+   "local_title": null,
+   "was": {
+    "common_code": null,
+    "common_source": null
+   },
+   "credit_courses": 6,
+   "noncredit_courses": 0,
+   "active_credit_courses": 6,
+   "batch": 2
+  },
+  {
+   "course_id": "SUBJ:cuyamaca|KUMY|credit",
+   "common_code": "ETHA",
+   "local_title": "Kumeyaay Studies",
+   "was": {
+    "common_code": "ETHS",
+    "common_source": "cobi"
+   },
+   "credit_courses": 15,
+   "noncredit_courses": 0,
+   "active_credit_courses": 15,
+   "batch": 3
+  },
+  {
+   "course_id": "SUBJ:lassen|CA|credit",
+   "common_code": "BSOT",
+   "local_title": "Computer Applications",
+   "was": {
+    "common_code": null,
+    "common_source": null
+   },
+   "credit_courses": 8,
+   "noncredit_courses": 1,
+   "active_credit_courses": 1,
+   "batch": 2
+  },
+  {
+   "course_id": "SUBJ:madera|FN|credit",
+   "common_code": "FDNT",
+   "local_title": "Foods and Nutrition",
+   "was": {
+    "common_code": null,
+    "common_source": null
+   },
+   "credit_courses": 2,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": 3
+  },
+  {
+   "course_id": "SUBJ:madera|OT|credit",
+   "common_code": "BSOT",
+   "local_title": "Office Technology",
+   "was": {
+    "common_code": null,
+    "common_source": null
+   },
+   "credit_courses": 14,
+   "noncredit_courses": 0,
+   "active_credit_courses": 5,
+   "batch": 2
+  },
+  {
+   "course_id": "SUBJ:miracosta|HOSP|credit",
+   "common_code": "HOSP",
+   "local_title": "Hospitality",
+   "was": {
+    "common_code": null,
+    "common_source": null
+   },
+   "credit_courses": 9,
+   "noncredit_courses": 0,
+   "active_credit_courses": 6,
+   "batch": 2
+  },
+  {
+   "course_id": "SUBJ:monterey_peninsula|HOSP|credit",
+   "common_code": "CULN",
+   "local_title": "Hospitality",
+   "was": {
+    "common_code": null,
+    "common_source": null
+   },
+   "credit_courses": 29,
+   "noncredit_courses": 24,
+   "active_credit_courses": 27,
+   "batch": 1
+  },
+  {
+   "course_id": "SUBJ:moorpark|HOSP|credit",
+   "common_code": "HOSP",
+   "local_title": "Hospitality",
+   "was": {
+    "common_code": null,
+    "common_source": null
+   },
+   "credit_courses": 7,
+   "noncredit_courses": 0,
+   "active_credit_courses": 6,
+   "batch": 2
+  },
+  {
+   "course_id": "SUBJ:mt_san_antonio|HTL|credit",
+   "common_code": "HTEC",
+   "local_title": "Histotechnology",
+   "was": {
+    "common_code": "HTEC",
+    "common_source": "cobi"
+   },
+   "credit_courses": 14,
+   "noncredit_courses": 0,
+   "active_credit_courses": 14,
+   "batch": 3
+  },
+  {
+   "course_id": "SUBJ:orange_coast|FN|credit",
+   "common_code": "FDNT",
+   "local_title": "Foods & Nutrition",
+   "was": {
+    "common_code": null,
+    "common_source": null
+   },
+   "credit_courses": 15,
+   "noncredit_courses": 0,
+   "active_credit_courses": 11,
+   "batch": 1
+  },
+  {
+   "course_id": "SUBJ:pasadena_city|HOSP|credit",
+   "common_code": "CULN",
+   "local_title": "Hospitality",
+   "was": {
+    "common_code": null,
+    "common_source": null
+   },
+   "credit_courses": 18,
+   "noncredit_courses": 0,
+   "active_credit_courses": 13,
+   "batch": 1
+  },
+  {
+   "course_id": "SUBJ:porterville|HOSP|credit",
+   "common_code": "HOSP",
+   "local_title": "Hospitality",
+   "was": {
+    "common_code": null,
+    "common_source": null
+   },
+   "credit_courses": 10,
+   "noncredit_courses": 0,
+   "active_credit_courses": 8,
+   "batch": 1
+  },
+  {
+   "course_id": "SUBJ:reedley|FN|credit",
+   "common_code": "FDNT",
+   "local_title": "Foods and Nutrition",
+   "was": {
+    "common_code": null,
+    "common_source": null
+   },
+   "credit_courses": 3,
+   "noncredit_courses": 1,
+   "active_credit_courses": 2,
+   "batch": 2
+  },
+  {
+   "course_id": "SUBJ:reedley|OT|credit",
+   "common_code": "BSOT",
+   "local_title": "Office Technology",
+   "was": {
+    "common_code": null,
+    "common_source": null
+   },
+   "credit_courses": 23,
+   "noncredit_courses": 21,
+   "active_credit_courses": 20,
+   "batch": 1
+  },
+  {
+   "course_id": "SUBJ:san_bernardino_valley|FN|credit",
+   "common_code": "FDNT",
+   "local_title": "Foods and Nutrition",
+   "was": {
+    "common_code": null,
+    "common_source": null
+   },
+   "credit_courses": 5,
+   "noncredit_courses": 0,
+   "active_credit_courses": 4,
+   "batch": 2
+  },
+  {
+   "course_id": "SUBJ:san_bernardino_valley|HOSP|credit",
+   "common_code": "HOSP",
+   "local_title": "Hospitality Management",
+   "was": {
+    "common_code": null,
+    "common_source": null
+   },
+   "credit_courses": 5,
+   "noncredit_courses": 0,
+   "active_credit_courses": 5,
+   "batch": 2
+  },
+  {
+   "course_id": "SUBJ:san_diego_mesa|HOSP|credit",
+   "common_code": "HOSP",
+   "local_title": "Hospitality",
+   "was": {
+    "common_code": null,
+    "common_source": null
+   },
+   "credit_courses": 14,
+   "noncredit_courses": 0,
+   "active_credit_courses": 12,
+   "batch": 1
+  },
+  {
+   "course_id": "SUBJ:santa_monica|DMPOST|credit",
+   "common_code": "MULT",
+   "local_title": "Digital Media Post-Production",
+   "was": {
+    "common_code": "MULT",
+    "common_source": "cobi"
+   },
+   "credit_courses": 17,
+   "noncredit_courses": 0,
+   "active_credit_courses": 13,
+   "batch": 3
+  },
+  {
+   "course_id": "SUBJ:santa_rosa_junior|HOSP|credit",
+   "common_code": "HOSP",
+   "local_title": "Hospitality",
+   "was": {
+    "common_code": null,
+    "common_source": null
+   },
+   "credit_courses": 7,
+   "noncredit_courses": 0,
+   "active_credit_courses": 7,
+   "batch": 2
+  },
+  {
+   "course_id": "SUBJ:shasta|HOSP|credit",
+   "common_code": "HOSP",
+   "local_title": "Hospitality",
+   "was": {
+    "common_code": null,
+    "common_source": null
+   },
+   "credit_courses": 11,
+   "noncredit_courses": 0,
+   "active_credit_courses": 10,
+   "batch": 1
+  },
+  {
+   "course_id": "SUBJ:solano_community|OT|credit",
+   "common_code": "BSOT",
+   "local_title": "Office Technology",
+   "was": {
+    "common_code": null,
+    "common_source": null
+   },
+   "credit_courses": 15,
+   "noncredit_courses": 0,
+   "active_credit_courses": 10,
+   "batch": 1
+  },
+  {
+   "course_id": "SUBJ:yuba|PSYCT|credit",
+   "common_code": "NURP",
+   "local_title": "Psychiatric Technology",
+   "was": {
+    "common_code": "NURP",
+    "common_source": "cobi"
+   },
+   "credit_courses": 17,
+   "noncredit_courses": 0,
+   "active_credit_courses": 14,
+   "batch": 3
+  }
+ ],
+ "rows_md5": "aa2a676a2a0f3250e9263ab8f55aed44",
+ "rows_md5_rule": "md5 of each INSERT row's course_id, a tab and its value, joined by newline, in course_id order",
+ "left_alone": [
+  "the 47 noncredit courses under monterey_peninsula HOSP (24), reedley OT (21), reedley FN (1) and lassen CA (1)",
+  "crafton_hills THARTS: no title saved, its page keeps the generated one"
+ ],
+ "m_id_flags": {
+  "courses_with_another_discipline": 120,
+  "of_credit_courses": 406,
+  "note": "COBIx's count at its read (36 in batch 1, 19 in batch 2, 65 in batch 3). No M-ID card changes here, and no list of moves is made; those courses are the Courses lane's work under the December 10 rule."
+ },
+ "done_when": {
+  "expect": {
+   "batch_1": 10,
+   "batch_2": 10,
+   "batch_3": 10,
+   "yes_not_filled_in": 0
+  },
+  "sql": "select json_build_object('batch_1', count(*) filter (where reviewer_email = 'subjects-lr-job8-b1-20270101@bot'), 'batch_2', count(*) filter (where reviewer_email = 'subjects-lr-job8-b2-20270101@bot'), 'batch_3', count(*) filter (where reviewer_email = 'subjects-lr-job8-b3-20270101@bot'), 'yes_not_filled_in', count(*) filter (where value like '%SAMS_YES%')) from public.kb_curation where field = 'subject_decision' and reviewer_email in ('subjects-lr-job8-b1-20270101@bot', 'subjects-lr-job8-b2-20270101@bot', 'subjects-lr-job8-b3-20270101@bot')",
+  "then": "the daily sync carries the 30 keys into kb/status/subject_decisions.json"
+ },
+ "undo": "Apply kb/migrations/2027-01-01_s881_subject_codes_job8_b1_b3_rollback.sql through kb/migrations/.apply: it deletes the three cohorts' rows whose value is unchanged; a key a person saved since stays.",
+ "tested": "on a throwaway Postgres 16 inside the runner's own nets (scripts/supabase_migrate.py wrap()): refused with nothing written while the yes is not filled in; with a sample yes, 30 rows and nothing beside them, the words read back as typed, the done_when as expected, rows_md5 equal to the table's; a second run changes nothing; the rollback restores the table and a second one is refused; a person's earlier save stays. kb/subject_decisions.py, read with the 30 decisions in place, gives each of the 30 its approved subject ahead of the 8 older picks. kb/_build_local_subject_titles.py, run the same way, changes those 30 rows of 10,442 and no other: each shows the approved subject as a person's decision, and the printed names, the generated title and the noncredit decisions stay",
+ "porterville": "Sam ruled on January 1, 2027, in session, that Porterville's HOSP goes to HOSP Hotel and Motel Services; COBIx's file had CULN. Eight of its ten courses teach hotel and hospitality management, two teach cooking."
+}
