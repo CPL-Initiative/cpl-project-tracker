@@ -1056,6 +1056,10 @@ def read_file(reader, url: str, target: dict) -> dict:
                 if seen[sheet] <= SHEET_HEAD_ROWS or rx.search(" | ".join(cells)):
                     lines.append("%s!%d | %s" % (sheet, n, " | ".join(cells)[:3000]))
             lines = ["sheets: %s" % seen] + lines
+        elif kind == "slo_report":
+            rows, none = cf.slo_reports(cf.pdf_lines(data))
+            lines = ["%d outcomes, %d course headings without one" % (len(rows), none)] + [
+                "%s | %s | %d | %s | %s" % (r["code"], r["title"], r["n"], r["name"], r["statement"]) for r in rows]
         else:
             lines = ["(a line left out: it may name staff)" if CONTACT_LINE.search(ln) else ln for ln in cf.word_text(data).split("\n") if ln.strip()]
     except Exception as exc:

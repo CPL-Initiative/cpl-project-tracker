@@ -130,3 +130,42 @@ def word_text(data: bytes) -> str:
     if data[:5] == b"{\\rtf":
         return re.sub(r"\\'[0-9a-f]{2}|\\[a-z]+-?\d* ?|[{}]", "", data.decode("latin-1").replace("\\par", "\n"))
     return doc_text(data)
+
+
+def pdf_lines(data: bytes) -> str:
+    """A PDF's text, page after page (pypdf, installed on the runner)."""
+    from pypdf import PdfReader
+    return "\n".join((p.extract_text() or "") for p in PdfReader(io.BytesIO(data)).pages)
+
+
+# El Camino's SLO assessment reports (2013 to 2017, one a department and term) print each course as "ECC: BUS 1A:Financial
+# Accounting" and each outcome as "SLO #1 Evaluation - Evaluate the ...", in the first of four columns. The other columns
+# name staff, so only the course, the outcome's number and name and its statement are taken. The older form prints both on
+# one line, "ECC: ARCH 100 - An Orientation to Architecture - SLO #1 Urban - Given ... (Created By ...)".
+SLO_END = r"(?=\n?\s*(?:\(\s*Created\s+By|\(?\s*Created\s*\n\s*By|Inactive\s+Date\s*:|Course\s+SLO\s+Status\s*:|Course\s+SLO\s+Assessment\s+Cycle\s*:|Input\s+Date\s*:|Comments\s*::?|Assessment\s+Method\s+Description\s*:|Assessment\s+Cycle\s*:))"
+REPORT_COURSE = re.compile(r"ECC:\s*([A-Z][A-Z/& ]{0,7}?)\s*(\d{1,3}[A-Za-z]{0,6}(?:/\d{1,3}[A-Za-z]{0,6})*)\s*([:\-–])\s*")
+REPORT_SLO = re.compile(r"SLO\s*#\s*(\d+)\s*(.+?)" + SLO_END, re.S)
+
+
+def slo_reports(text: str) -> tuple[list[dict], int]:
+    """(each outcome of a report: {"code", "title", "n", "name", "statement"}, the course headings that gave none)."""
+    text, out, none, seen = re.sub(r"\[pdf page \d+\]", "", text), [], 0, set()
+    heads = list(REPORT_COURSE.finditer(text))
+    one = lambda s: re.sub(r"\s+", " ", s or "").strip(" -–")
+    for i, m in enumerate(heads):
+        part = text[m.end():heads[i + 1].start() if i + 1 < len(heads) else len(text)]
+        code, got = one("%s %s" % (m.group(1), m.group(2))), 0
+        title = one(re.split(r"\s[-–]\s*SLO\s*#", part, maxsplit=1)[0] if m.group(3) != ":" else part.split("\n", 1)[0])
+        for s in REPORT_SLO.finditer(part):
+            before = part[:s.start()].rstrip(" ")
+            if m.group(3) == ":" and before and not before.endswith("\n"):
+                continue                    # "the results for SLO #2 were": a mention in another column
+            name, dash, said = one(s.group(2)).partition(" - ")
+            row = {"code": code, "title": title[:120], "n": int(s.group(1)), "name": name if dash else "", "statement": said if dash else name}
+            got += 1
+            key = (code, row["n"], row["statement"])
+            if key not in seen and len(row["statement"]) < 1500:
+                seen.add(key)
+                out.append(row)
+        none += not got
+    return out, none

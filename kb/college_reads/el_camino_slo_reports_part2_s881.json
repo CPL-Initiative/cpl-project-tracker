@@ -1,0 +1,1365 @@
+{
+ "_readme": "S881, 2027-01-01, courses with neither SLOs nor objectives (the objectives and SLOs push, step 1). El Camino's outcomes office links its departments' SLO assessment reports, 2013 to 2017, which print each course's outcomes under the number the State's programs still list. Only the course, the outcome's number and name and its statement are printed, never the columns that name staff. robots.txt first, 4 s between loads, no model call, nothing written. A refusal ends the read. Part 2 of 2.",
+ "college": "El Camino College",
+ "questions": {
+  "slos": "Each course's outcomes, as the department's report prints them."
+ },
+ "keywords": [
+  "SLO"
+ ],
+ "stop_on_refusal": true,
+ "pages": [
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2015/hsa/FALL-2015_HSA-EDev_4-Col-Assess-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Educational Development"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2015/hsa/FALL-2015_HSA-Kines_4-Col-Assess-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Kinesiology"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2015/hsa/FALL-2015_HSA-KinesAthl_4-Col-Assess-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Kinesiology Athletics"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2015/hsa/FALL-2015_HSA-Nurs_4-Col-Assess-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Nursing"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2015/hsa/FALL-2015_HSA-Recr_4-Col-Assess-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Recreation"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2015/hsa/FALL-2015_HSA-RespCare_4-Col-Assess-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Respiratory Care"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2015/hsa/FALL-2015_HSA-SLan_4-Col-Assess-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Sign Language/Interpreter Training"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2015/hum/FALL-2015_HUM-AcadStrat_4-Col-Assess-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Academic Strategies"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2015/hum/FALL-2015_HUM-Engl_4-Col-Assess-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "English"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2015/hum/FALL-2015_HUM-ESL_4-Col-Assess-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "ESL (English as a Second Language)"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2015/hum/FALL-2015_HUM-ForLang_4-Col-Assess-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Foreign Languages"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2015/hum/FALL-2015_HUM-Jour_4-Col-Assess-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Journalism"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2015/itec/FALL-2015_ITEC-ACRP_4-Col-Assess-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Auto Collision Repair & Painting"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2015/itec/FALL-2015_ITEC-ATEC_4-Col-Assess-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Automotive Technology"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2015/itec/FALL-2015_ITEC-ECHT_4-Col-Assess-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Electronics & Computer Hardware Technology (ECHT)"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2015/itec/FALL-2015_ITEC-FASH_4-Col-Assess-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Fashion"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2015/math/FALL-2015_MATH-Math-Sci-Maj_4-Col-Assess-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Math (Math & Science Majors)"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2015/math/FALL-2015_MATH-Elem-Teach_4-Col-Assess-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Math (Prospective Elementary School Teachers)"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2015/nsc/FALL-2015_NSCI-Astr_4-Col-Assess-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Astronomy"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2015/nsc/FALL-2015_NSCI-Chem_4-Col-Assess-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Chemistry"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2015/bssc/2015-1013_ANTH_SP-SU15_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Anthropology"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2015/bssc/2015-1013_CDEV_SP-SU15_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Childhood Education/Education"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2015/bssc/2015-1027_ECON_SP-SU15_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Economics"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2015/bssc/2015-1014_HIST_SP-SU15_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "History"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2015/bssc/2015-1014_HDEV_SP-SU15_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Human Development"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2015/bssc/2015-1014_PHIL_SP-SU15_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Philosophy"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2015/bssc/2015-1014_PSYCH_SP-SU15_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Psychology"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2015/busi/2015-1027_ACCTG_SP-SU15_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Accounting"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2015/busi/2015-1014_BUS-MGMT-MKTG_SP-SU15_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Business Management & Marketing"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2015/busi/2015-1027_CIS_SP-SU15_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Computer Information Systems (CIS)"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2015/busi/2015-1014_OFC-ADMIN_SP-SU15_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Office Administration"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2015/busi/2015-1027_PARALGL_SP-SU15_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Paralegal Studies"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2015/fine/2015-1027_ART_SP-SU15_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Art"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2015/fine/2015-1014_COMS_SP-SU15_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Communication Studies"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2015/fine/2015-1014_DANCE_SP-SU15_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Dance"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2015/fine/2015-1027_MUSIC_SP-SU15_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Music"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2015/fine/2015-1014_THEA_SP-SU15_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Theatre"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2015/heal/2015-1014_ADAPT-PE_SP-SU15_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Adapted P.E."
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2015/heal/2015-1014_EDEV_SP-SU15_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Educational Development (formerly SRC)"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2015/heal/2015-1014_KINES_SP-SU15_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Kinesiology"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2015/heal/2015-1014_KINES-ATHL_SP-SU15_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Kinesiology Athletics"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2015/heal/2015-1015_NURS_SP-SU15_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Nursing"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2015/heal/2015-1014_RECR_SP-SU15_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Recreation"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2015/heal/2015-1014_RESP-CARE_SP-SU15_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Respiratory Care"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2015/heal/2015-1014_SLAN_SP-SU15_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Sign Language/Interpreter Training"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2015/huma/2015-1014_ACAD-STR_SP-SU2015_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Academic Strategies"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2015/huma/2015-1027_ENGL_SP-SU15_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "English"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2015/huma/2015-1014_ESL_SP-SU15_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "ESL (English as a Second Language)"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2015/huma/2015-1014_FOR-LANG_SP-SU15_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Foreign Languages"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2015/huma/2015-1014_JOUR_SP-SU15_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Journalism"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2015/itec/2015-1015_ACRP_SP-SU15_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Auto Collision Repair & Painting"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2015/itec/2015-1027_ATEC_SP-SU15_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Automotive Technology"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2015/itec/2015-1015_ECHT_SP-SU15_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Electronics & Computer Hardware Technology (ECHT)"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2015/itec/2015-1027_FASH_SP-SU15_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Fashion"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2015/math/2015-1016_DEV-MATH_SP-SU15_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Math (Developmental Math)"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2015/math/2015-1016_MATH-GE-NON-SCI-MAJ_SP-SU15_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Math (G.E. and Non-Science Majors)"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2015/math/2015-1016_MATH-PROSP-ELEM_SP-SU15_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Math (Prospective Elementary School Teachers)"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2015/math/2015-1016_PRE-ENGRG_SP-SU15_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Pre-Engineering"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2015/nsci/2015-1027_ASTRO_SP-SU15_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Astronomy"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2015/nsci/2015-1027_BIOL_SP-SU15_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Biology"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2015/nsci/2015-1016_PHYS_SP-SU15_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Physics"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2014/bssc/2015-04-28_ANTH_FA14-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Anthropology"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2014/bssc/2015-04-28_CH-ED_FA14-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Childhood Education/Education"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2014/bssc/2015-04-28_HIST_FA14-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "History"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2014/bssc/2015-04-28_HDEV_FA14-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Human Development"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2014/bssc/2015-04-28_PHIL_FA14-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Philosophy"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2014/bssc/2015-05-06_PSYCH_FA14-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Psychology"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2014/busi/2015-04-29_ACCTG_FA14-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Accounting"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2014/busi/2015-04-29_BUS-MGT-MKTG_FA14-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Business Management & Marketing"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2014/busi/2015-04-29_CIS_FA14-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Computer Information Systems (CIS)"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2014/busi/2015-04-29_OFC-ADM_FA14-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Office Administration"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2014/busi/2015-04-29_PARALGL_FA14-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Paralegal Studies"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2014/fine/2015-04-29_ART_FA14-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Art"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2014/fine/2015-04-29_COMS_FA14-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Communication Studies"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2014/fine/2015-04-29_DANCE_FA14-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Dance"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2014/fine/2015-04-29_THEA_FA14-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Theatre"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2014/heal/2015-0303_ADPE_FA14-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Adapted P.E."
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2014/heal/2015-04-29_KINES_FA14-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Kinesiology"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2014/heal/2015-0416_KINES-ATHL_FA14-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Kinesiology Athletics"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2014/heal/2015-06-04_NURS_FA14-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Nursing"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2014/heal/2015-0303_RECR_FA14-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Recreation"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2014/heal/2015-0303_RESP-CARE_FA14-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Respiratory Care"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2014/heal/2015-06-04_SLAN_FA14-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Sign Language/Interpreter Training"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2014/huma/2015-04-29_ACAD-STR_FA14-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Academic Strategies"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2014/huma/2015-04-29_ENGL_FA14-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "English"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2014/huma/2015-04-29_ESL_FA14-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "ESL (English as a Second Language)"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2014/huma/2015-04-29_FOR-LANG_FA14-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Foreign Languages"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2014/huma/2015-04-29_JOUR_FA14-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Journalism"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2014/itec/2015-04-30_ARCH_FA14-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Architecture"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2014/itec/2015-04-30_ACRP_FA14-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Auto Collision Repair & Painting"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2014/itec/2015-04-30_ATEC_FA14-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Automotive Technology"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2014/itec/2015-04-30_ECHT_FA14-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Electronics & Computer Hardware Technology (ECHT)"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2014/itec/2015-06-04_FTEC_FA14-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Fashion"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2014/math/2015-0303_MATH-SCI-MAJ_FA14-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Math (Math & Science Majors)"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2014/math/2015-0303_PROSP-ELEM_FA14-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Math (Prospective Elementary School Teachers)"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2014/nsci/2015-04-29_ASTR_FA14-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Astronomy"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2014/nsci/2015-0416_BIOL_FA14-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Biology"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2014/nsci/2015-0303_CHEM_FA14-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Chemistry"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2014/nsci/2015-0416_PHYS_FA14-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Physics"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2014/bssc/2014-1009_ANTHRO_SP14-SU14_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Anthropology"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2014/bssc/2014-0923_CHILD-ED-EDUC_SP14-SU14_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Childhood Education/Education"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2014/bssc/2014-0923_ECON_SP14-SU14_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Economics"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2014/bssc/2014-0923_HIST_SP14-SU14_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "History"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2014/bssc/2014-0923_HDEV_SP14-SU14_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Human Development"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2014/bssc/2014-0923_PHIL_SP14-SU14_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Philosophy"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2014/bssc/2014-0923_PSYCH_SP14-SU14_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Psychology"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2014/busi/2014-0924_BUS-MGMT-MKTG_SP14-SU14_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Business Management & Marketing"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2014/busi/2015-0303_CIS_SP14-SU14_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Computer Information Systems (CIS)"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2014/busi/2014-0924_PARALGL_SP14-SU14_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Paralegal Studies"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2014/fine/2015-0303_ART_SP14-SU14_SLO-Assessment-Report_Incomplete.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Art"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2014/fine/2014-0924_COMS_SP14-SU14_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Communication Studies"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2014/fine/2014-1014_DANCE_SP14-SU14_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Dance"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2014/fine/2014-0924_THEA_SP14-SU14_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Theatre"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2014/heal/2014-0918_ADAPT-PE_SP14-SU14_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Adapted P.E."
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2014/heal/2014-0918_KINES_SP14-SU14_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Kinesiology"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2014/heal/2014-0918_KIN-ATHL_SP14-SU14_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Kinesiology Athletics"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2014/heal/2014-0918_NURS_SP14-SU14_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Nursing"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2014/heal/2014-0918_RECR_SP14-SU14_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Recreation"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2014/heal/2014-0918_RESP-CARE_SP14-SU14_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Respiratory Care"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2014/heal/2014-0918_SLAN_SP14-SU14_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Sign Language/Interpreter Training"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2014/huma/2014-0924_ACAD-STR_SP14-SU14_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Academic Strategies"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2014/huma/2014-1007_ENGL_SP14-SU14_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "English"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2014/huma/2014-0924_ESL_SP14-SU14_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "English as a Second Language (ESL)"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2014/huma/2014-0924_FOR-LANG_SP14-SU14_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Foreign Languages"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2014/huma/2014-0924_JOUR_SP14-SU14_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Journalism"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2014/itec/2014-1007_ARCH_SP14-SU14_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Architecture"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2014/itec/2014-1007_ACRP_SP14-SU14_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Auto Collision Repair and Painting"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2014/itec/2014-0924_ECHT_SP14-SU14_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Electronics & Computer Hardware Technology (ECHT)"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2014/itec/2014-1007_FASH_SP14-SU14_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Fashion"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2014/math/2014-0918_DEV-MATH_SP14-SU14_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Developmental Math"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2014/math/2014-0918_GE-NONSCI_SP14-SU14_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Math (G.E. & Non-Science Majors)"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2014/math/2014-0918_MATH-SCI-MAJ_SP14-SU14_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Math (Math & Science Majors)"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2014/math/2014-0918_PROSP-ELEM_SP14-SU14_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Math (Prospective Elementary School Teachers)"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2014/math/2014-0918_PRE-ENGR_SP14-SU14_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Pre-Engineering"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2014/nsci/2014-0923_ASTRO_SP14-SU14_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Astronomy"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2014/nsci/2014-0923_BIOL_SP14-SU14_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Biology"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2014/nsci/2014-0918_LIFE-SCI_SP14-SU14_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Life Sciences"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/spring-summer_2014/nsci/2014-0918_PHYS_SP14-SU14_SLO-Assessment-Report.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Physics"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2013/bssc/FA%202013%20Assessment%20Report_ANTH_2014-0612.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Anthropology"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2013/bssc/FA%202013%20Assessment%20Report_CHILD-ED_2014-0612.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Childhood Education/Education"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2013/bssc/FA%202013%20Assessment%20Report_HIST_2014-0612.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "History"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2013/bssc/FA%202013%20Assessment%20Report_PSYCH_2014-0612.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Psychology"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2013/busi/FA%202013%20Assessment%20Report_ACCTG_2014-0612.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Accounting"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2013/busi/FA%202013%20Assessment%20Report_BUS-MGMT-MKTG_2014-0612.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Business Management & Marketing"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2013/busi/FA%202013%20Assessment%20Report_CIS_2014-0612.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Computer Information Systems (CIS)"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2013/busi/FA%202013%20Assessment%20Report_OFC-ADM_2014-0612.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Office Administration"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2013/busi/FA%202013%20Assessment%20Report_PARALGL_2014-0612.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Paralegal Studies"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2013/busi/FA%202013%20Assessment%20Report_RL-EST_2014-1006.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Real Estate"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2013/fine_arts/FA%202013%20Assessment%20Report_ART_2014-1006.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Art"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2013/fine_arts/FA%202013%20Assessment%20Report_DANC_2014-0612.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Dance"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2013/fine_arts/FA%202013%20Assessment%20Report_MUSIC_2014-1006.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Music"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2013/fine_arts/FA%202013%20Assessment%20Report_THEA_2014-0612.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Theatre"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2013/hsa/FA%202013%20Assessment%20Report_ADAPT-PE_2014-0612.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Adapted P.E."
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2013/hsa/FA%202013%20Assessment%20Report_KINES_2014-0714.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Kinesiology"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2013/hsa/FA%202013%20Assessment%20Report_KINES-ATHL_2014-0612.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Kinesiology Athletics"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2013/hsa/FA%202013%20Assessment%20Report_NURS_2014-0612.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Nursing"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2013/hsa/FA%202013%20Assessment%20Report_RESP-CARE_2014-0612.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Respiratory Care"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2013/huma/FA%202013%20Assessment%20Report_ENGL_2014-1006.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "English"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2013/huma/FA%202013%20Assessment%20Report_FOR-LANG_2014-0612.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Foreign Languages"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2013/itec/FA%202013%20Assessment%20Report_ACRP_2014-0612.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Auto Collision Repair and Painting"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2013/itec/FA%202013%20Assessment%20Report_ECHT_2014-0612.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Electronics & Computer Hardware Technology (ECHT)"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2013/itec/FA%202013%20Assessment%20Report_FASH_2014-0612.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Fashion"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2013/math/FA%202013%20Assessment%20Report_DEV-MATH_2014-0616.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Developmental Math"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2013/math/FA%202013%20Assessment%20Report_GE-NONSCI-MAJ_2014-0616.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Math (G.E. & Non-Science Majors)"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2013/math/FA%202013%20Assessment%20Report_MATH-SCI-MAJ_2014-0616.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Math (Math & Science Majors)"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2013/math/FA%202013%20Assessment%20Report_PROSP-ELEM_2014-0616.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Math (Prospective Elementary School Teachers)"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2013/nsci/FA%202013%20Assessment%20Report_ASTR_2014-0616.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Astronomy"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2013/nsci/FA%202013%20Assessment%20Report_CHEM_2014-1006.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Chemistry"
+  },
+  {
+   "url": "https://www.elcamino.edu/academics/slo/docs/slo_assessments_bydivision/fall_2013/nsci/FA%202013%20Assessment%20Report_PHYS_2014-0616.pdf",
+   "answers": [
+    "slos"
+   ],
+   "file": "slo_report",
+   "why": "Physics"
+  }
+ ]
+}
