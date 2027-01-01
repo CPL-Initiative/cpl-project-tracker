@@ -1,0 +1,784 @@
+{
+ "run": "53149780693",
+ "index": "kb/course_outline_index/index_santa_barbara_city_unread_fourth_s881.json",
+ "host": "https://sbcc.curriqunet.com/",
+ "system": "curriqunet",
+ "source_kind": "course_outline",
+ "slugs": "santa_barbara_city",
+ "part": 1,
+ "of": 1,
+ "wanted": 15,
+ "slice": 15,
+ "collects": [
+  "slo",
+  "objective"
+ ],
+ "objectives_printed": true,
+ "parser_fingerprint": "bd135920144841b1e370bcb9cbb7a116",
+ "not_read": [],
+ "at": "2027-01-01T14:14:00Z",
+ "complete": true,
+ "summary": {
+  "read": 15,
+  "shapes": {
+   "list": 15
+  },
+  "status_not_200": 0,
+  "outcomes": 47
+ },
+ "rows": [
+  {
+   "code": "CIS 120",
+   "title": "Introduction to NoSQL Databases",
+   "course_id": 8674,
+   "control_number": "CCC000562448",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Santa Barbara City College",
+   "report": "https://sbcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8674?entityType=Course&reportId=316",
+   "college_slug": "santa_barbara_city",
+   "status": 200,
+   "final_url": "https://sbcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8674?entityType=Course&reportId=316",
+   "access": "public",
+   "title_printed": "Santa Barbara City College Course Outline",
+   "chars": 2341,
+   "text_cut": false,
+   "html_chars": 647248,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Explain the applications for NoSQL databases.",
+    "Compare and contrast features of NoSQL products.",
+    "Demonstrate the ability to manipulate large data sets using NoSQL databases."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "ecc63584111f2a83fe8e88e032deee17",
+   "objectives": [
+    "Define NoSQL",
+    "Interact with NoSQL products.",
+    "Explain the storage architecture of NoSQL products.",
+    "Demonstrate CRUD operations and querying mechanisms.",
+    "Describe the features of various NoSQL products.",
+    "Demonstrate the use of tools and utilities that can be used with NoSQL databases."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "dc61bebff0b65bfedb6780abeb98ac4f",
+   "labels_off": {
+    "slo": [
+     "CIS120 SLO1 - ",
+     "CIS120 SLO2 - ",
+     "CIS120 SLO3 - "
+    ]
+   }
+  },
+  {
+   "code": "CIS 222",
+   "title": "MS Azure Cloud Administration",
+   "course_id": 8935,
+   "control_number": "CCC000577338",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Santa Barbara City College",
+   "report": "https://sbcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8935?entityType=Course&reportId=316",
+   "college_slug": "santa_barbara_city",
+   "status": 200,
+   "final_url": "https://sbcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8935?entityType=Course&reportId=316",
+   "access": "public",
+   "title_printed": "Santa Barbara City College Course Outline",
+   "chars": 3763,
+   "text_cut": false,
+   "html_chars": 649327,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Install and deploy virtualization using Microsoft Azure cloud services.",
+    "Use the appropriate tools to audit, monitor, manage, backup and restore virtualization using Microsoft Azure.",
+    "Demonstrate the ability to manage virtualized resources using Microsoft Azure."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "8d2468d4d168373511a5cd39f4693b62",
+   "objectives": [
+    "Install, upgrade and configure virtualization using Microsoft Azure",
+    "Manage, monitor, and troubleshoot virtualization",
+    "Perform and manage storage and backups",
+    "Create and clone virtual machines and virtual disks",
+    "Configure virtual networking",
+    "Configure remote administration",
+    "Manage identities"
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "30b5057d7dd726db1bb75090275acb8e",
+   "labels_off": {
+    "slo": [
+     "CIS222 SLO1 - ",
+     "CIS222 SLO2 - ",
+     "CIS222 SLO3 - "
+    ]
+   }
+  },
+  {
+   "code": "CIS 231",
+   "title": "SQL Server Design&Programming",
+   "course_id": 6449,
+   "control_number": "CCC000593406",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Santa Barbara City College",
+   "report": "https://sbcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6449?entityType=Course&reportId=316",
+   "college_slug": "santa_barbara_city",
+   "status": 200,
+   "final_url": "https://sbcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6449?entityType=Course&reportId=316",
+   "access": "public",
+   "title_printed": "Santa Barbara City College Course Outline",
+   "chars": 3597,
+   "text_cut": false,
+   "html_chars": 649690,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Design and construct the tables and constraints for applications in Microsoft SQL Server.",
+    "Write SQL statements to retrieve, insert, update, and delete table data in Microsoft SQL Server.",
+    "Write stored procedures, user-defined functions, and triggers in Microsoft SQL Server."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "b2109750e7e588f103190fae02fed369",
+   "objectives": [
+    "Implement relationships and enforce integrity constraints.",
+    "Define physical database storage and describe system tables and system stored procedures.",
+    "Manage databases, tables, table constraints, and transaction logs.",
+    "Retrieve, modify, insert, and delete data using Transact-SQL.",
+    "Create and manage different types of indexes.",
+    "Implement views, scripts, stored procedures, and triggers.",
+    "Manage database controls such as transactions, locks, and cursors.",
+    "Access data from distributed environments.",
+    "Import, export, and bulk load data from external sources.",
+    "Design and implement a database using SQL Server tools."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "f63e82fae93d321fad1bc28f2376f95a",
+   "labels_off": {
+    "slo": [
+     "CIS231 SLO1 - ",
+     "CIS231 SLO2 - ",
+     "CIS231 SLO3 - "
+    ]
+   }
+  },
+  {
+   "code": "CIS 232",
+   "title": "SQL Server Database Administration",
+   "course_id": 8705,
+   "control_number": "CCC000593407",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Santa Barbara City College",
+   "report": "https://sbcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8705?entityType=Course&reportId=316",
+   "college_slug": "santa_barbara_city",
+   "status": 200,
+   "final_url": "https://sbcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8705?entityType=Course&reportId=316",
+   "access": "public",
+   "title_printed": "Santa Barbara City College Course Outline",
+   "chars": 3242,
+   "text_cut": false,
+   "html_chars": 648834,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Install, configure, and secure a Microsoft SQL Server system.",
+    "Optimize a Microsoft SQL Server system.",
+    "Create a disaster recovery plan for Microsoft SQL Server system."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "dc76be10a3eb26eed0534773e20ce5f3",
+   "objectives": [
+    "Explain the SQL Server architecture.",
+    "Implement, configure, monitor, and tune SQL Server.",
+    "Manage database files.",
+    "Manage database security.",
+    "Automate various database tasks.",
+    "Backup and recover databases.",
+    "Transfer data from external sources.",
+    "Select a replication model and implement replication."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "6a4d1b1d1a3eb3201ac0d028d8a53f2b",
+   "labels_off": {
+    "slo": [
+     "CIS232 SLO1 - ",
+     "CIS232 SLO2 - ",
+     "CIS232 SLO3 - "
+    ]
+   }
+  },
+  {
+   "code": "CIS 237",
+   "title": "Advanced SQL Programming",
+   "course_id": 8726,
+   "control_number": "CCC000593408",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Santa Barbara City College",
+   "report": "https://sbcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8726?entityType=Course&reportId=316",
+   "college_slug": "santa_barbara_city",
+   "status": 200,
+   "final_url": "https://sbcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8726?entityType=Course&reportId=316",
+   "access": "public",
+   "title_printed": "Santa Barbara City College Course Outline",
+   "chars": 3314,
+   "text_cut": false,
+   "html_chars": 649455,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Write SQL queries to find and clean \"dirty\" data, i.e., corrupted, duplicate, or orphaned data.",
+    "Code queries reflecting relational operations like union, intersection, different, and division.",
+    "Access object-relational data, query within JSON string fields.",
+    "Use SQL to generate SQL."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "11ef6a9ff5a8b0f55e2ea99d44bda97f",
+   "objectives": [
+    "Write SQL queries to find and clean corrupted (“dirty”) data.",
+    "Write correlated subqueries and correlated deletes in SQL.",
+    "Use numbering schemes to autonumber, create row numbers, find the top N or every Nth value, and create running totals.",
+    "Tune SQL queries for better performance.",
+    "Dynamically write SQL queries, i.e. use SQL to generate SQL.",
+    "Code relational intersection, difference, and division.",
+    "Perform recursive common table expression (CTE) retrievals.",
+    "Access object-relational data, query within JSON string fields.",
+    "Reformat and consolidate data for export to data warehouses."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "834e490dc160378d04ecf6b96732b042",
+   "labels_off": {
+    "slo": [
+     "CIS237 SLO1 - ",
+     "CIS237 SLO2 - ",
+     "CIS237 SLO3 - ",
+     "CIS237 SLO4 - "
+    ]
+   }
+  },
+  {
+   "code": "CIS 238",
+   "title": "Data Warehousing with SQL Server",
+   "course_id": 7884,
+   "control_number": "CCC000582198",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Santa Barbara City College",
+   "report": "https://sbcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7884?entityType=Course&reportId=316",
+   "college_slug": "santa_barbara_city",
+   "status": 200,
+   "final_url": "https://sbcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7884?entityType=Course&reportId=316",
+   "access": "public",
+   "title_printed": "Santa Barbara City College Course Outline",
+   "chars": 3615,
+   "text_cut": false,
+   "html_chars": 651719,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Explain the purpose of a data warehouse and the role of dimensions, hierarchies, fact tables, and dimension tables in a data warehouse.",
+    "Create, process, and browse cubes.",
+    "Create star and snowflake schemas.",
+    "Create advanced dimentions and cubes which include customer rollup operators, drillthrough capability, and virtual cubes.",
+    "Analyze warehouse data using pivot tables.",
+    "Create multidimentional expressions (MDX) to retrieve data."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "02f322f57a0d63a6656c79f5ca6cdf62",
+   "objectives": [
+    "Describe the purpose of a data warehouse.",
+    "Describe the use of dimensions, hierarchies, fact tables, and dimension tables.",
+    "Create, process, and browse cubes.",
+    "Create different dimensions, including star schema, snowflake, time, and parent-child dimensions.",
+    "Create advanced dimensions and cubes, including custom rollup operators, drillthrough capability, and virtual cubes.",
+    "Analyze warehoused data using pivot tables.",
+    "Create multidimensional expressions (MDX) and queries to retrieve data.",
+    "Create, install, and implement packages.",
+    "Perform auditing and logging activities on a data warehouse.",
+    "Troubleshoot and tune a data warehouse."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "db4b54c21cf426fb034720aa00b455d7",
+   "labels_off": {
+    "slo": [
+     "CIS238 SLO1 - ",
+     "CIS238 SLO2 - ",
+     "CIS238 SLO3 - ",
+     "CIS238 SLO4 - ",
+     "CIS238 SLO5 - ",
+     "CIS238 SLO6 - "
+    ]
+   }
+  },
+  {
+   "code": "CIS 239",
+   "title": "Crystal Reports",
+   "course_id": 6359,
+   "control_number": "CCC000574815",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Santa Barbara City College",
+   "report": "https://sbcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6359?entityType=Course&reportId=316",
+   "college_slug": "santa_barbara_city",
+   "status": 200,
+   "final_url": "https://sbcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6359?entityType=Course&reportId=316",
+   "access": "public",
+   "title_printed": "Santa Barbara City College Course Outline",
+   "chars": 2817,
+   "text_cut": false,
+   "html_chars": 648207,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Create reports using Crystal Reports.",
+    "Demonstrate the ability to work with a variety of data sources using Crystal Reports.",
+    "Utilize advanced reporting features of Crystal Reports, such as formulas and cross-tab reports."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "e4987721b341fd2973b3b30343a2f2d9",
+   "objectives": [
+    "Create reports from using Crystal Reports.",
+    "Demonstrate the ability to work with a variety of data sources using Crystal Reports.",
+    "Utilize formulas in reports.",
+    "Create cross tabs reports."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "a13c87bc63588b0a6bdcaa933eb6b420",
+   "labels_off": {
+    "slo": [
+     "CIS239 SLO1 - ",
+     "CIS239 SLO2 - ",
+     "CIS239 SLO3 - "
+    ]
+   }
+  },
+  {
+   "code": "CIS 251",
+   "title": "Advanced SQL Server Programming",
+   "course_id": 6871,
+   "control_number": "CCC000583134",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Santa Barbara City College",
+   "report": "https://sbcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6871?entityType=Course&reportId=316",
+   "college_slug": "santa_barbara_city",
+   "status": 200,
+   "final_url": "https://sbcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6871?entityType=Course&reportId=316",
+   "access": "public",
+   "title_printed": "Santa Barbara City College Course Outline",
+   "chars": 3212,
+   "text_cut": false,
+   "html_chars": 648664,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Create advanced SQL queries to work with arrays, sets, hierarchies, and cursors.",
+    "Optimize  the performance of Transact-SQL queries.",
+    "Create advanced stored procedures, functions, and triggers using the Common Language Runtime component of SQL Server (SQLCLR)."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "4c77b2720305ad31ae623f3851543d8d",
+   "objectives": [
+    "Write advanced SQL SELECT queries using Transact-SQL.",
+    "Create statistical functions, runs, and sequences using Transact-SQL.",
+    "Work with array, sets, hierarchies, and cursors.",
+    "Create advanced stored procedures, triggers, and functions using Transact-SQL.",
+    "Tune the performance of Transact-SQL queries, inserts, and updates.",
+    "Create advanced stored procedures, triggers, and functions using the Common Language Runtime integration in SQL Server."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "1d3dd3f0d84de7e34748636870d21018",
+   "labels_off": {
+    "slo": [
+     "CIS251 SLO1 - ",
+     "CIS251 SLO2 - ",
+     "CIS251 SLO3 - "
+    ]
+   }
+  },
+  {
+   "code": "CIS 252",
+   "title": "MySQL Design and Programming",
+   "course_id": 8671,
+   "control_number": "CCC000593409",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Santa Barbara City College",
+   "report": "https://sbcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8671?entityType=Course&reportId=316",
+   "college_slug": "santa_barbara_city",
+   "status": 200,
+   "final_url": "https://sbcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8671?entityType=Course&reportId=316",
+   "access": "public",
+   "title_printed": "Santa Barbara City College Course Outline",
+   "chars": 3583,
+   "text_cut": false,
+   "html_chars": 650652,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Write SQL queries, functions, and updates in MySQL.",
+    "Write stored procedures and triggers in MySQL.",
+    "Install and administer a MySQL system for personal use."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "5bfc6a5a521c1cc64c938eb4c0bedaec",
+   "objectives": [
+    "Create SQL queries, subqueries, correlated subqueries, and views in MySQL.",
+    "Insert, delete, update, commit, and rollback data.",
+    "Create and alter tables, indexes, and databases.",
+    "Generate SQL.",
+    "Work with XML in MySQL",
+    "Create, execute, and maintain basic procedures, functions, and events",
+    "Create “prepared” statements for rapid execution.",
+    "Administer and secure MySQL tables.",
+    "Implement multi-user transaction processing."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "d02579f9ce80511511c73b9b5de15cf1",
+   "labels_off": {
+    "slo": [
+     "CIS252 SLO1 - ",
+     "CIS252 SLO2 - ",
+     "CIS252 SLO3 - "
+    ]
+   }
+  },
+  {
+   "code": "CIS 253",
+   "title": "Business Intelligence with Microsoft SQL Server",
+   "course_id": 7883,
+   "control_number": "CCC000593849",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Santa Barbara City College",
+   "report": "https://sbcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7883?entityType=Course&reportId=316",
+   "college_slug": "santa_barbara_city",
+   "status": 200,
+   "final_url": "https://sbcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7883?entityType=Course&reportId=316",
+   "access": "public",
+   "title_printed": "Santa Barbara City College Course Outline",
+   "chars": 3604,
+   "text_cut": false,
+   "html_chars": 650060,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Describe the process for developing a multidimensional database.",
+    "Develop a business intelligence infrastructure.",
+    "Implement business intelligence reporting and data models."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "7620f700a11e3a4658338c0e51d34446",
+   "objectives": [
+    "Build an analysis services multidimensional database",
+    "Manage, maintain, and troubleshoot SQL Server Analysis Services database",
+    "Build a tablular report model.",
+    "Build a report with SQL Server Reporting Services.",
+    "Plan business intelligence infrastructure.",
+    "Design business intelligence infrastructure.",
+    "Design a reporting solution.",
+    "Design business intelligence data models.",
+    "Design an ETL (extract, transform, load) solution."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "edc5dfec662dd074eee3e2e5c335a4a8",
+   "labels_off": {
+    "slo": [
+     "CIS253 SLO1 - ",
+     "CIS253 SLO2 - ",
+     "CIS253 SLO3 - "
+    ]
+   }
+  },
+  {
+   "code": "CIS 254",
+   "title": "MongoDB Design and Programming",
+   "course_id": 7889,
+   "control_number": "CCC000593850",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Santa Barbara City College",
+   "report": "https://sbcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7889?entityType=Course&reportId=316",
+   "college_slug": "santa_barbara_city",
+   "status": 200,
+   "final_url": "https://sbcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7889?entityType=Course&reportId=316",
+   "access": "public",
+   "title_printed": "Santa Barbara City College Course Outline",
+   "chars": 2972,
+   "text_cut": false,
+   "html_chars": 648586,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Compose MongoDB queries.",
+    "Demonstrate the ability to write MongoDB query scripts using aggregation pipeline operators, sorting, and functions.",
+    "Design and create MongoDB databases and system architectures."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "4dddb0372df0597488ca70158fe31a9d",
+   "objectives": [
+    "Create, update, delete, and query data in a MongoDB",
+    "Implement efficiencies in a MongoDB, such as indexing and collection types.",
+    "Utilize aggregation, pipeline operators, and replica sets in MongoDB.",
+    "Administer a MongoDB database.",
+    "Implement and administer sharding in a MongoDB database.",
+    "Administer a MongoDB database and deploy MongoDB."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "a4605c5116dcb649bf19dc38faabcee4",
+   "labels_off": {
+    "slo": [
+     "CIS254 SLO1 -  ",
+     "CIS254 SLO2 - ",
+     "CIS254 SLO3 - "
+    ]
+   }
+  },
+  {
+   "code": "CIS 255",
+   "title": "Apache Cassandra Design and Programming",
+   "course_id": 7890,
+   "control_number": "CCC000593851",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Santa Barbara City College",
+   "report": "https://sbcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7890?entityType=Course&reportId=316",
+   "college_slug": "santa_barbara_city",
+   "status": 200,
+   "final_url": "https://sbcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7890?entityType=Course&reportId=316",
+   "access": "public",
+   "title_printed": "Santa Barbara City College Course Outline",
+   "chars": 2695,
+   "text_cut": false,
+   "html_chars": 648284,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Install, configure, and monitor a Cassandra database cluster.",
+    "Design and create a Cassandra database.",
+    "Demonstrate the ability to manipulate data in a Cassandra database."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "f3ceaa467552b21f5be083a1a91af595",
+   "objectives": [
+    "Install a Cassandra database.",
+    "Utilize the Cassandra query language",
+    "Develop Cassandra data models.",
+    "Configure a Cassandra database.",
+    "Monitor, maintain, and tune a Cassandra database.",
+    "Deploy and integrate a Cassandra database."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "7435e3e1983aeb525b90691cd16385eb",
+   "labels_off": {
+    "slo": [
+     "CIS255 SLO1 - ",
+     "CIS255 SLO2 - ",
+     "CIS255 SLO3 - "
+    ]
+   }
+  },
+  {
+   "code": "CIS 264",
+   "title": "AWS Cloud Computing Architecture",
+   "course_id": 9601,
+   "control_number": "CCC000624275",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Santa Barbara City College",
+   "report": "https://sbcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/9601?entityType=Course&reportId=316",
+   "college_slug": "santa_barbara_city",
+   "status": 200,
+   "final_url": "https://sbcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/9601?entityType=Course&reportId=316",
+   "access": "public",
+   "title_printed": "Santa Barbara City College Course Outline",
+   "chars": 3199,
+   "text_cut": false,
+   "html_chars": 649058,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Describe the AWS infrastructure and tools available to system administrators.",
+    "Design an AWS environment using the recommended \"four pillars\".",
+    "Demonstrate the steps required troubleshoot AWS issues."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "aa361404c9a7fdfecc8587c954d3e64f",
+   "objectives": [
+    "Use the AWS Platform",
+    "Utilize AWS Infrastructure and Tools",
+    "Implement AWS core services.",
+    "Create a design for AWS implementation.",
+    "Diagnose AWS issues.",
+    "Designing a well-architected AWS framework."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "793a8edf45b7d041ff33a6c2501e1eeb",
+   "labels_off": {
+    "slo": [
+     "CIS264 SLO1 - ",
+     "CIS264 SLO2 - ",
+     "CIS264 SLO3 - "
+    ]
+   }
+  },
+  {
+   "code": "FR 130",
+   "title": "Intermediate Conversation",
+   "course_id": 3446,
+   "control_number": "CCC000395061",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Santa Barbara City College",
+   "report": "https://sbcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/3446?entityType=Course&reportId=316",
+   "college_slug": "santa_barbara_city",
+   "status": 200,
+   "final_url": "https://sbcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/3446?entityType=Course&reportId=316",
+   "access": "public",
+   "title_printed": "Santa Barbara City College Course Outline",
+   "chars": 4231,
+   "text_cut": false,
+   "html_chars": 647433,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Develop proficiency in conversational Italian using vocabulary related to daily tasks,work, school, the news, identity, social and personal needs, greetings and descriptions. Communication may contain pauses, reformulation and self corrections.",
+    "Compare the differences in the various French speaking countries and regions."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "d1af3f9c315fecd71c8a37b1a5158b8c",
+   "objectives": [
+    "Demonstrate his/her communication skills in the French language, with the instructor and classmates, utilizing vocabulary and syntactical structures learned in previous study, augmenting such knowledge by means of analytical discussions in class, on a variety of topics.",
+    "Speak and comprehend at his/her level of preparation, and to advance steadily from that starting point, through a series of \"polemique,\" the ability to think analytically and critically in French within the framework of an assigned topic.",
+    "Verbally communicate in French as the sole language of the class, so that each student may steadily gain confidence and take pride in his/her communication skills.",
+    "Demonstrate his/her broader comprehension of speaking vocabulary to meet fourth semester requirements and, through consistent speaking practice in a group situation, advance his/her conversational skills to meet the standards of a fourth-semester language level."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "c59caa6aad8c2ac1ca9a233989f45331",
+   "labels_off": {
+    "slo": [
+     "FR130 SLO1 - ",
+     "FR130 SLO2 - "
+    ]
+   }
+  },
+  {
+   "code": "FR 140",
+   "title": "Intermediate Conversation",
+   "course_id": 3448,
+   "control_number": "CCC000385634",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Santa Barbara City College",
+   "report": "https://sbcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/3448?entityType=Course&reportId=316",
+   "college_slug": "santa_barbara_city",
+   "status": 200,
+   "final_url": "https://sbcc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/3448?entityType=Course&reportId=316",
+   "access": "public",
+   "title_printed": "Santa Barbara City College Course Outline",
+   "chars": 4051,
+   "text_cut": false,
+   "html_chars": 647333,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Using a wide vocabulary converse in French with ease and confidence when dealing with most routine tasks and social situations such that what is said will be understood by native speakers unaccustomed to dealing with non-natives.",
+    "Compare the different values, customs and lifestyles in the various French speaking countries and regions, drawing conclusions about major socio-political,historical and cultural aspects of French and francophone culture."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "2bf58c1faf9bf286764b2923a5b8cb98",
+   "objectives": [
+    "Demonstrate his/her communication skills in the French language, with the instructor and classmates, utilizing vocabulary and syntactical structures learned in previous study, augmenting such knowledge by means of analytical discussions in class, on a variety of topics.",
+    "Speak and comprehend at his/her level of preparation, and to advance steadily from that starting point, through a series of \"polemique,\" the ability to think analytically and critically in French within the framework of an assigned topic.",
+    "Verbally communicate in French as the sole language of the class, so that each student may steadily gain confidence and take pride in his/her communication skills.",
+    "Demonstrate his/her broader comprehension of speaking vocabulary to meet fourth semester requirements and, through consistent speaking practice in a group situation, advance his/her conversational skills to meet the standards of a fourth-semester language level."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "c59caa6aad8c2ac1ca9a233989f45331",
+   "labels_off": {
+    "slo": [
+     "FR140 SLO1 - ",
+     "FR140 SLO2 - "
+    ]
+   }
+  }
+ ]
+}
