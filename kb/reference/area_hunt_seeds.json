@@ -4757,7 +4757,7 @@
    "kind": "read_not_run",
    "college": null,
    "source": "kb/reference/local_course_descriptions.json rows flagged public_outline_found_not_read (164 of them outside Peralta); the Courses bot's blank-descriptions list, cobix/handoff-20261214 fae1860",
-   "reason": "164 local courses with no COCI description have a public outline or catalog we found and have not read: 119 indexed currIQunet outline reports (SDCCE 70, Feather River 18, College of Alameda 10, City College of San Francisco 6, Merritt 5, San Diego City 4, Allan Hancock 3, Crafton Hills 3), 11 Grossmont outline files and the SDCCE 2011-12 catalog PDF (34 courses). The S811 session could not reach the hosts (its network denies them), so the reads need a runner that can: a course-outline read on a claude/* branch, as kb/_course_outcomes_read.py runs. Each read replaces its row in kb/reference/local_course_descriptions.json through kb/_local_descriptions_load.py (confidence 80, or 60 when the title differs; Grossmont 75; SDCCE 65). It leaves when the 164 rows are read.",
+   "reason": "32 local courses with no COCI description have a public address we found and no description from it: College of Alameda 10 and Merritt 5 (Peralta's report 314; a sample of 6 pages waits), City College of San Francisco 6 (its public report prints no description) and 11 Grossmont outlines (Word files no reader here opens). 132 of the row's 164 were read on January 1, 2027 (S881): 124 took the college's own description (San Diego's district, Feather River, Allan Hancock, Crafton Hills), and 8 stand in the 2011-12 San Diego Continuing Education catalog with a title alone. Each read replaces its row in kb/reference/local_course_descriptions.json through kb/_local_descriptions_load.py (confidence 80, or 60 when the title is weak).",
    "examples": [
     "Allan Hancock College AB 354 Selected Auto Body Paint Projects (hancockcollege.curriqunet.com report 595)",
     "Grossmont College CD 136 Adult Supervision: Master Teacher's Role (136-cd-2011-05-17.doc)",
@@ -4767,7 +4767,7 @@
    "recheck_on": "2027-01-10",
    "owner": "Courses area bot",
    "frees": {
-    "n": 164,
+    "n": 32,
     "what": "courses"
    },
    "actions": [
@@ -4778,7 +4778,7 @@
    ],
    "pillar": "Collect",
    "from": "S811 blank descriptions (SkyPlover worker)",
-   "recheck_note": "S881, 2027-01-01: none of the 164 descriptions is in the repository. They stand at 96 addresses, on reports each host marks public: San Diego's district 39 pages, Feather River 18, Allan Hancock 3, Crafton Hills 3, and the 2011-12 noncredit catalog (17 courses, listed twice). City College of San Francisco's public report prints no description (6 courses). College of Alameda and Merritt (15) wait on a 6-page sample of report 314, since 416 printed none on the pages tried. Grossmont's 11 are Word files, which no reader here opens. 26 of the 164 are on an Active program."
+   "recheck_note": "S881, 2027-01-01: the five reads ran (runs 53133795761, 53133800007, 53133804502, 53133810506, 53133816284) and 124 descriptions are filed. Left: Peralta's report 314 (15 courses, a 6-page sample first), City College of San Francisco (6, its public report prints no description) and Grossmont's 11 Word files."
   },
   {
    "area": "courses",
@@ -9784,6 +9784,22 @@
    "before": {
     "frees": {
      "n": 15,
+     "what": "courses"
+    }
+   }
+  },
+  {
+   "id": "hunt-courses-blank-desc-public-outlines-s811",
+   "kind": "correct",
+   "fields": [
+    "frees"
+   ],
+   "reason": "132 of the 164 were read on January 1, 2027: 124 descriptions filed, 8 rows print none",
+   "on": "2027-01-01",
+   "by": "Sky 881",
+   "before": {
+    "frees": {
+     "n": 164,
      "what": "courses"
     }
    }
