@@ -1,0 +1,58 @@
+{
+ "_about": "Saddleback College: 2 courses that COBI counts (2 on an Active program) with no SLOs and no objectives on file, whose public outline no read had opened, each at the address the college's own list gives it (S881).",
+ "url": "https://saddleback.curriqunet.com/",
+ "client": "^Saddleback College$",
+ "report_title": "^Course Outline$",
+ "report_ids": null,
+ "status_keep": "Active \\(Fully Approved\\)",
+ "host": "saddleback",
+ "source": [
+  "kb/course_outline_index/index_44887971233.json"
+ ],
+ "index": {
+  "CDE 119": [
+   {
+    "course_id": 30247,
+    "title": "CHALLENGING BEHAVIORS",
+    "proposal_type": "Saddleback - Course Modification",
+    "reports": [
+     "https://saddleback.curriqunet.com/DynamicReports/AllFieldsReportByEntity/30247?entityType=Course&reportId=201"
+    ]
+   }
+  ],
+  "CDE 31": [
+   {
+    "course_id": 30056,
+    "title": "EDUCATIONAL PSYCHOLOGY",
+    "proposal_type": "Saddleback - Course Modification",
+    "reports": [
+     "https://saddleback.curriqunet.com/DynamicReports/AllFieldsReportByEntity/30056?entityType=Course&reportId=201"
+    ]
+   }
+  ]
+ },
+ "courses": [
+  {
+   "code": "CDE 119",
+   "title": "CHALLENGING BEHAVIORS",
+   "course_id": 30247,
+   "control_number": "CCC000612072",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Saddleback College",
+   "report": "https://saddleback.curriqunet.com/DynamicReports/AllFieldsReportByEntity/30247?entityType=Course&reportId=201",
+   "college_slug": "saddleback"
+  },
+  {
+   "code": "CDE 31",
+   "title": "EDUCATIONAL PSYCHOLOGY",
+   "course_id": 30056,
+   "control_number": "CCC000589912",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Saddleback College",
+   "report": "https://saddleback.curriqunet.com/DynamicReports/AllFieldsReportByEntity/30056?entityType=Course&reportId=201",
+   "college_slug": "saddleback"
+  }
+ ]
+}

@@ -435,7 +435,8 @@ for url in ("https://www.cuyamaca.edu/committees/curriculum/outlines/files/soc/s
 # sign-in form reads as public, so the address it landed on says it.
 for host in [h + ".curriqunet.com" for h in ("sac", "rccd", "riohondo", "frc", "lan", "imperial", "madera", "clovis", "victorvalley",
                                              "laspositas", "reedley", "saddleback", "chabot", "hancockcollege", "cuesta", "sdccd",
-                                             "craftonhills", "shasta")] + ["ccsf.curricunet.com"]:
+                                             "craftonhills", "shasta", "evc", "sbcc", "palomar")] + ["ccsf.curricunet.com",
+                                                                                                     "delta.curricunet.com"]:
     site = "https://%s/" % host
     url = site + "DynamicReports/AllFieldsReportByEntity/1?entityType=Course&reportId=1"
     front = {"status": 200, "title": "Dashboard", "final_url": site + "?ReturnUrl=%2fReport%2fCourse%2fReportNotFound%2f1",
