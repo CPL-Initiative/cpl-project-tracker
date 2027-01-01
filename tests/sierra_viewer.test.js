@@ -258,7 +258,7 @@ block("(4)", function () {
 block("(5)", function () {
   const call = CHAT.slice(CHAT.indexOf("fetch(CHAT_URL, {"), CHAT.indexOf("body: JSON.stringify({", CHAT.indexOf("fetch(CHAT_URL, {")));
   check("(5) ⭐ the chat request's headers come from credentialHeaders()",
-    /headers: credentialHeaders\(\),/.test(call) && !/'Bearer ' \+ SUPABASE_ANON/.test(call));
+    /headers: credentialHeaders\(\),/.test(call) && !/apiHeaders\(/.test(call));
   const body = (CHAT.match(/body: JSON\.stringify\(\{\s*query: query,[\s\S]*?\}\),/) || [""])[0];
   check("(5) ⭐ the request body still names no viewer",
     body.length > 0 && !/\bviewer\b/.test(body) && /surface: hostSurface,/.test(body));

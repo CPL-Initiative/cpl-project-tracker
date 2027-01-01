@@ -125,12 +125,12 @@ Headers (convention used by all first-party clients):
 
 ```
 Content-Type:  application/json
-apikey:        <Supabase anon key>
-Authorization: Bearer <Supabase anon key>
+apikey:        <public key>
 ```
 
-The anon key is the project's public, RLS-gated publishable key (the same one
-shipped in `cpl_chat.js:29` and other public JS in this repo). `OPTIONS`
+The public key is the project's RLS-gated publishable key, held in
+`cpl_api.js`, which every first-party page loads first. A reviewer's own
+token, and nothing else, goes on `Authorization`. `OPTIONS`
 returns a 204 preflight; any method other than `POST`/`OPTIONS` returns 405.
 
 ### 3.2 Request body
@@ -325,7 +325,8 @@ rules are all read live at query time.
 ## 7. Client surfaces — implementation notes
 
 All three first-party clients are framework-free vanilla JS (IIFE), each
-self-configured by a small CONFIG block (Supabase URL + anon key + endpoint).
+self-configured by a small CONFIG block (Supabase URL + endpoint; the public
+key comes from `cpl_api.js`).
 They share byte-identical core logic (asserted by tests):
 
 - **SSE consumption:** `resp.body.getReader()` + `TextDecoder`; buffer split
@@ -389,7 +390,7 @@ They share byte-identical core logic (asserted by tests):
 | Output → DOM | Escape-first rendering, http(s)-only links | XSS from model output |
 | `verify_jwt` | **Must stay `false`** | The function does its own gating; flipping it to true 401s every existing caller (including the production widget). Deploy tooling defaults it to true — it must be passed `false` explicitly on every deploy. |
 
-The anon key is public by design (it appears in the repo's public JS).
+The public key is public by design (`cpl_api.js` ships it to every visitor).
 Consequently the chat endpoint is *effectively public*: anyone can script
 against it. The data it can surface is public-facing CPL information; the
 real exposure of an unauthenticated flood is **cost** (see the integration

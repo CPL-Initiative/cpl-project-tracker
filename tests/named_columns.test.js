@@ -23,7 +23,6 @@ const { JSDOM } = require("jsdom");
 const results = [];
 function check(name, cond, why) { results.push([name, !!cond, why]); }
 const read = (f) => fs.readFileSync(f, "utf8");
-const ANON = /SUPABASE_ANON = "([^"]+)"/.exec(read("raci.js"))[1];
 const WRITER = read("cpl_writer.js");
 const URL_ = "https://cpl-initiative.github.io/cpl-project-tracker/";
 
@@ -66,7 +65,7 @@ function standIn(opts) {
     const u = new URL(String(url), URL_), m = /\/rest\/v1\/([a-z_0-9]+)$/.exec(u.pathname);
     if (!m || !db[m[1]]) return answer(200, []);
     const t = m[1], h = init.headers || {}, method = init.method || "GET", prefer = h.Prefer || "", given = GIVEN[t];
-    const own = !!h.Authorization && h.Authorization !== "Bearer " + ANON;
+    const own = !!h.Authorization;
     const cols = (u.searchParams.get("select") || "*").split(",");
     const filters = Array.from(u.searchParams).filter((p) => ["select", "order", "limit", "on_conflict"].indexOf(p[0]) < 0);
     const order = (u.searchParams.get("order") || "").split(",").filter(Boolean).map((o) => o.split(".")[0]);

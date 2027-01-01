@@ -264,7 +264,7 @@ block("(3b)", function () {
     const call = m.calls.filter(function (c) { return /rpc\/cpl_library_set_public$/.test(c.url); })[0];
     check("(3b) with the phrase and no sign-in the call is sent", !!call);
     const h = call ? call.init.headers : {};
-    check("(3b) with the phrase and the anon key, never a reviewer token", h["x-team-pass"] === "phrase" && h.Authorization === "Bearer " + h.apikey);
+    check("(3b) with the phrase and the public key, never a reviewer token", h["x-team-pass"] === "phrase" && h.apikey === require("../cpl_api.js").key && !("Authorization" in h));
     check("(3b) and it does not ask for a sign-in", !/needs the team phrase or your reviewer sign-in/.test(m.root.textContent));
   });
 });

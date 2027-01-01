@@ -780,6 +780,9 @@ JSON) and Saves/Resumes to Supabase `tmc_submissions`.
 ### 8. Supabase Database (Separate System)
 
 - **Project**: `hvuwhnbuahrtptokpqfh.supabase.co`
+- **The public key** is in one file, `cpl_api.js`, which a page loads before any script that calls. The key goes on
+  `apikey` alone and a person's own token on `Authorization`: `CPL_API.headers(token, extra)`. A Python job reads it
+  through `kb/public_key.py`; the Cloudflare worker carries its own copy. Guard: `tests/public_key_one_file.test.js`.
 - **Tables**: projects, budget_expenditures, personnel, workplan_goals
 - **`projects` writes (Session 95):** INSERT/UPDATE gated `is_allowed_reviewer() OR team_pass_ok()` (widened in S95 for the since-retired `project_add.js` flow, migration `projects_write_team_phrase_widen`; the Annual Goals add dialog writes under the same policy); DELETE reviewer-only; public SELECT. Schema of record: `kb/supabase_projects_rls_tighten.sql`.
 - **Team-phrase widening Phase 1 (2026-07-03, migrations `team_phrase_widen_p1`

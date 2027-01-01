@@ -59,6 +59,7 @@ function boot(opts) {
     '<div class="cpl-tab-pane" data-tab="first-light"><div id="first-light-root">Loading</div></div></body></html>',
     { url: "https://example.org/index.html" + (opts.hash || ""), runScripts: "outside-only", pretendToBeVisual: true });
   const w = dom.window;
+  w.CPL_API = require("../cpl_api.js");   // the page loads it first
   w.localStorage.setItem("cplFirstLight.seen.v1", new Date().toDateString());
   w.sessionStorage.setItem("cpl_sb", JSON.stringify({ access_token: TOKEN, email: "r@example.org", exp: Date.now() + 3600e3 }));
   const db = { marks: (opts.marks || []).slice(), reqs: (opts.reqs || []).slice(), posts: [], absent: !!opts.absent, nextId: 100, reads: 0 };

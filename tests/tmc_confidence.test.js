@@ -42,6 +42,7 @@ const html = `<!DOCTYPE html><html><body>
 const dom = new JSDOM(html, { runScripts: "outside-only", url: "https://example.org/" });
 const { window } = dom;
 const document = window.document;
+window.CPL_API = require("../cpl_api.js");   // the page loads it first
 
 window.CPL_TMC_TEMPLATES = {
   _meta: { draft: true, sources: {} },

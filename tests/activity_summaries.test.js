@@ -112,6 +112,7 @@ function makeDom(opts) {
       header(3, "Scale CPL Access") + header(4, "Coordinate CPL Sprints") + "</div></div></body></html>",
     { runScripts: "outside-only", url: "https://cpl-initiative.github.io/cpl-project-tracker/" });
   const w = dom.window;
+  w.CPL_API = require("../cpl_api.js");   // the page loads it first
   if (opts.reviewer) w.sessionStorage.setItem("cpl_sb", JSON.stringify({ access_token: "aaaa.bbbb.cccc", email: "map@rccd.edu" }));
   if (opts.phrase) w.localStorage.setItem("cpl_team_pass", "phrase");
   w.CPL_REPORT_PROXY_URL = "https://proxy.example/";

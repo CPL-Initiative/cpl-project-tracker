@@ -29,6 +29,7 @@ function build() {
   const dom = new JSDOM(
     '<!doctype html><html><body><div class="header"><h1>COBI</h1></div></body></html>',
     { runScripts: "dangerously", pretendToBeVisual: true, url: "https://example.org/index.html" });
+  dom.window.CPL_API = require("../cpl_api.js");   // the page loads it first
   dom.window.eval(SRC);
   return dom;
 }
@@ -133,8 +134,8 @@ const LINK = "https://claude.ai/code/session_01PmWfWVNTwivV5D4KYkmA9R";
     const hp = w2.COBI_BRAND.liveAuthHeaders();
     check("⭐ the shared team phrase alone opens it — no sign-in needed",
       !!hp && hp["x-team-pass"] === "a-phrase", JSON.stringify(hp));
-    check("...and the anon key rides as the bearer, since PostgREST 401s on an empty one",
-      !!hp && hp.Authorization === "Bearer " + hp.apikey);
+    check("...with the public key on apikey and no bearer, since PostgREST 401s on an empty one",
+      !!hp && hp.apikey === w2.CPL_API.key && !("Authorization" in hp));
     try { w2.localStorage.removeItem("cpl_team_pass"); } catch (e) {}
 
     const jwt = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.cccccccccccccccccccc";

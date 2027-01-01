@@ -62,7 +62,6 @@ function loadModule(opts) {
 // the URLs the tab builds the way PostgREST would: select items with aliases and JSON paths
 // (->, ->>, an array index), eq/in/is filters, Range pages with Content-Range, and the computed
 // requirements_fp refused under the anon key (anon holds no EXECUTE on it).
-const ANON = (/SUPABASE_ANON = "([^"]+)"/.exec(SRC) || [])[1];
 function splitTop(str) {
   const out = []; let cur = "", q = false;
   for (let i = 0; i < str.length; i++) {
@@ -112,7 +111,7 @@ function restDb(opts) {
     const select = qp.get("select") || "*";
     const items = select.split(",");
     const auth = h.Authorization || "";
-    const a = { url: url, select: items, filters: {}, range: h.Range, prefer: h.Prefer, auth: auth, anon: auth === "Bearer " + ANON };
+    const a = { url: url, select: items, filters: {}, range: h.Range, prefer: h.Prefer, auth: auth, anon: !auth };
     qp.forEach(function (v, k) { if (k !== "select" && k !== "order" && k !== "limit") a.filters[k] = v; });
     db.asked.push(a);
     if (opts.fail) { const st = opts.fail(a); if (st) return res(st, { message: "failed" }); }

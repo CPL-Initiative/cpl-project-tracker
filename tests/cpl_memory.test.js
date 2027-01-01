@@ -25,7 +25,7 @@ check("exposes CPL_MEMORY.activate (mount fn, cip pattern)", /window\.CPL_MEMORY
 check("mounts into #memory-root", /ROOT_ID\s*=\s*"memory-root"/.test(src));
 check("reads the cpl_memory table ordered by updated_at.desc", /cpl_memory\?select=\*&order=updated_at\.desc/.test(src));
 check("posts to the cpl_memory_log audit table", /cpl_memory_log/.test(src));
-check("carries the committed anon key (team-gated read)", src.indexOf("eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9") !== -1);
+check("reads the site's public key from the shared file (team-gated read)", /window\.CPL_API/.test(src) && src.indexOf("eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9") === -1);
 check("wires writes through decorateHeaders + Prefer:return=representation + checkWrite", /decorateHeaders/.test(src) && /return=representation/.test(src) && /checkWrite/.test(src));
 check("handles a rotated/expired phrase (handleWriteFailure + re-unlock message)", /handleWriteFailure/.test(src) && /may have expired/.test(src));
 check("renders the shared unlockRow when locked", /unlockRow/.test(src) && /unlock to view \+ curate/.test(src));
@@ -216,8 +216,8 @@ function boot(dom, { withPhrase, withMagicLink, fetchRows } = {}) {
     await tick(); await tick();
     const rootP = domP.window.document.getElementById("memory-root");
     const readP = domP.window.__calls.filter((c) => /cpl_memory\?/.test(c.url))[0];
-    check("a phrase-only session still bears anon + rides x-team-pass",
-      readP && /Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9/.test(readP.init.headers.Authorization)
+    check("a phrase-only session sends the public key, no bearer, and x-team-pass",
+      readP && readP.init.headers.apikey === require("../cpl_api.js").key && !readP.init.headers.Authorization
         && readP.init.headers["x-team-pass"] === "team-secret");
     check("a phrase-only session is named as the team phrase, not the magic link",
       /signed in by team phrase/.test(rootP.textContent));

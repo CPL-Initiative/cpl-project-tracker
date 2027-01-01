@@ -2332,6 +2332,5 @@
     _applyDraftToForm: applyDraftToForm,
     _buildEntryForm: buildEntryForm,
     SUPABASE_URL: SUPABASE_URL,
-    SUPABASE_ANON: SUPABASE_ANON,
   };
 })();

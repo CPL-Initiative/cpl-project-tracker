@@ -36,6 +36,7 @@ function tab(opts) {
   const dom = new JSDOM('<!doctype html><html><head></head><body><div id="college-identity-root"></div></body></html>',
     { url: "https://example.org/", runScripts: "dangerously" });
   const w = dom.window, calls = [];
+  w.CPL_API = require("../cpl_api.js");   // the page loads it first
   if (opts.reviewer !== false) w.sessionStorage.setItem("cpl_sb", JSON.stringify({ access_token: "aaaa.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.cccc" }));
   w.fetch = function (url, init) {
     url = String(url); init = init || {};

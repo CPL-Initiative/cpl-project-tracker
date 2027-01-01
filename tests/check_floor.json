@@ -547,7 +547,7 @@
     "program_requirements_page.test.js": 18,
     "project_lifecycle.test.js": 53,
     "public_adopt.test.js": 143,
-    "public_key_one_file.test.js": 21,
+    "public_key_one_file.test.js": 29,
     "public_library.test.js": 138,
     "public_pages_a11y.test.js": 44,
     "public_target_floor.test.js": 22,

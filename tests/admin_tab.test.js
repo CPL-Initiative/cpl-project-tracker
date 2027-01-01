@@ -141,6 +141,7 @@ function makeWin(opts) {
     <div id="admin-root"></div></body></html>`,
     { url: "https://example.org/", runScripts: "dangerously" });
   const w = dom.window;
+  w.CPL_API = require("../cpl_api.js");   // the page loads it first
   if (opts.jwt !== false) {
     w.sessionStorage.setItem("cpl_sb", JSON.stringify({
       access_token: "aaaaaaaaaaaaaaaaaaaa.bbbbbbbbbbbbbbbbbbbb.cccccccccccccccccccc",

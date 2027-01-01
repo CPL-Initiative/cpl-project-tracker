@@ -84,6 +84,7 @@ function tab(opts) {
   const dom = new JSDOM('<!doctype html><html><head></head><body><div class="main-container"><div id="coci-lookup-root">Loading…</div></div></body></html>',
     { url: "https://example.org/" + (opts.hash || "#coci-lookup/list/doubt"), runScripts: "dangerously" });
   const w = dom.window, writes = [], reads = [];
+  w.CPL_API = require("../cpl_api.js");   // the page loads it first
   w.CPL_COCI_LOOKUP = JSON.parse(JSON.stringify(LOOKUP));
   const ok = (v) => Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve(JSON.parse(JSON.stringify(v))) });
   w.fetch = function (url, init) {
