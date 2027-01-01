@@ -1,0 +1,85 @@
+{
+ "_readme": "S881: descriptions of courses on the State's list that stand blank on our pages (kb/reference/local_course_descriptions.json, flag public_outline_found_not_read). Each page prints its description section and nothing else. A sample: 5 of the 15 courses with an Active outline, and the one Historical outline known by its number. Report 416 printed no description on the pages tried, and the host marks report 314 public too. Where these print one, the other 10 follow, and a list of the Historical outlines for the other 155. robots.txt is obeyed, 4 seconds between loads, and the host is asked nothing more once it says no. The text is filed afterwards with kb/_local_descriptions_load.py --csv.",
+ "college": "College of Alameda",
+ "questions": {
+  "description": "The catalog description the college's own outline prints for each course, word for word."
+ },
+ "keywords": [
+  "description"
+ ],
+ "stop_on_refusal": true,
+ "pages": [
+  {
+   "answers": [
+    "description"
+   ],
+   "url": "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/15559?entityType=Course&reportId=314",
+   "why": "APPR 452 CHASSIS SYSTEMS II",
+   "part": {
+    "from": "^\\W*(?:course )?(?:catalog|schedule|catalog/schedule)\\s+description",
+    "to": "^\\W*(?:course outcomes?|outcomes|requisites|prerequisite|units|course content|student learning outcomes)",
+    "lines": 14
+   }
+  },
+  {
+   "answers": [
+    "description"
+   ],
+   "url": "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/16781?entityType=Course&reportId=314",
+   "why": "DENTL 223 CHAIRSIDE PROCEDURES",
+   "part": {
+    "from": "^\\W*(?:course )?(?:catalog|schedule|catalog/schedule)\\s+description",
+    "to": "^\\W*(?:course outcomes?|outcomes|requisites|prerequisite|units|course content|student learning outcomes)",
+    "lines": 14
+   }
+  },
+  {
+   "answers": [
+    "description"
+   ],
+   "url": "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/18903?entityType=Course&reportId=314",
+   "why": "DENTL 228B CLINICAL ROTATIONS & REVIEW",
+   "part": {
+    "from": "^\\W*(?:course )?(?:catalog|schedule|catalog/schedule)\\s+description",
+    "to": "^\\W*(?:course outcomes?|outcomes|requisites|prerequisite|units|course content|student learning outcomes)",
+    "lines": 14
+   }
+  },
+  {
+   "answers": [
+    "description"
+   ],
+   "url": "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/3565?entityType=Course&reportId=314",
+   "why": "M/LAT 002C LATIN-AMER FOLKLORE",
+   "part": {
+    "from": "^\\W*(?:course )?(?:catalog|schedule|catalog/schedule)\\s+description",
+    "to": "^\\W*(?:course outcomes?|outcomes|requisites|prerequisite|units|course content|student learning outcomes)",
+    "lines": 14
+   }
+  },
+  {
+   "answers": [
+    "description"
+   ],
+   "url": "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/21771?entityType=Course&reportId=314",
+   "why": "ENGL 044B MASTERPIECES WLD LIT",
+   "part": {
+    "from": "^\\W*(?:course )?(?:catalog|schedule|catalog/schedule)\\s+description",
+    "to": "^\\W*(?:course outcomes?|outcomes|requisites|prerequisite|units|course content|student learning outcomes)",
+    "lines": 14
+   }
+  },
+  {
+   "answers": [
+    "description"
+   ],
+   "url": "https://lan.curriqunet.com/DynamicReports/AllFieldsReportByEntity/12653?entityType=Course&reportId=314",
+   "why": "a Historical outline, one of the 155 courses that stand in none of the Active rows",
+   "part": {
+    "from": "^\\W*(?:course )?(?:catalog|schedule|catalog/schedule)\\s+description",
+    "to": "^\\W*(?:course outcomes?|outcomes|requisites|prerequisite|units|course content|student learning outcomes)",
+    "lines": 14
+   }
+  }
+ ]
+}
