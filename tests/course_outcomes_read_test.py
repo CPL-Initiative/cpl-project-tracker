@@ -2820,6 +2820,34 @@ Methods of Instruction may include, but are not limited to, the following:
 Lab"""
 
 
+@check("a line of text is no SLO heading: six lists of San Diego Continuing Education stood under one, and its outlines now file objectives alone")
+def _():
+    with open(os.path.join(ROOT, "kb", "course_outcomes", "sdccd", "read_45018663453_p1of1.json")) as f:
+        rows = {r["code"]: r for r in json.load(f)["rows"]}
+    before = {code: r for code, r in rows.items() if r.get("outcomes")}
+    assert sorted(before) == ["AUTO 507", "AUTO 507A", "AUTO 507B", "HSDP 409", "HSDP 411", "HSDP 507"], sorted(before)
+    after = {code: reader.settle_lists(r) for code, r in rows.items()}
+    assert not any(r.get("outcomes") for r in after.values()) and all(r.get("objectives") for r in after.values())
+    line, auto = before["AUTO 507"]["heading"], after["AUTO 507"]
+    assert line.startswith("Student Learning Outcomes 1. To provide instruction in the operational theory of") and len(line) == 646, line
+    assert (auto["shape"], auto["heading"], auto["lead"], auto["fingerprint"]) == ("none", None, None, None), auto
+    assert auto["page_words"]["slo"] == {"other_fields": ["Disciplines", "Minimum Qualification", "Minimum Qualification Vocational "
+        "(short-term): Noncredit", "Additional Required Qualifications", "Condition"]}, auto["page_words"]
+    # The same lines read from a page again, as the outline prints them: the parser takes the line for a heading, the rule does not.
+    text = "\n".join([line] + before["AUTO 507"]["outcomes"])
+    report = "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1?entityType=Course&reportId=4"
+    got = [{"report": report, "status": 200, **reader.parse_page("", text, "curriqunet", report)}]
+    assert got[0]["outcomes"] == before["AUTO 507"]["outcomes"], got[0]
+    reader.settle_row(got, {**got[0], "_text": text})
+    assert got[0]["outcomes"] == [] and got[0]["heading"] is None, got[0]
+    # A heading keeps its list, and so does Riverside's long lead-in.
+    for heading in ("Student Learning Outcomes", "Upon successful completion of the course, students should be able to demonstrate the "
+                    "following activities:"):
+        kept = {"report": report, "status": 200, "shape": "list", "heading": heading, "lead": None, "outcomes": ["Weld a joint."],
+                "objectives": ["Cut a plate."]}
+        assert reader.settle_lists(kept) is kept, heading
+
+
 @check("an outline that prints objectives and no SLO files its objectives once: Palomar's AP C 701, whose lead-in the base parse reads as an SLO heading")
 def _():
     def read(course_id, text):
@@ -2838,7 +2866,7 @@ def _():
              "fingerprint": carpentry["objectives_fingerprint"]}
     twice.pop("page_words")
     assert reader.settle_lists(twice) is twice
-    # An SLO list under a lead-in that says something else than the objectives stays (San Diego's HSDP 409).
+    # An SLO list under a lead-in that says something else than the objectives stays.
     own = {**twice, "heading": "Upon successful completion of the course, students will", "outcomes": ["Weld a joint.", "Cut a plate."]}
     assert reader.settle_lists(own)["outcomes"] == own["outcomes"]
     # The filed reads: the rule takes Palomar's 105 lists, each under the lead-in, and no list under an SLO heading. The load

@@ -1,0 +1,244 @@
+{
+ "_about": "Chabot College: 11 courses that COBI counts (11 on an approved program and no Active one) with no SLOs and no objectives on file, whose public outline no read had opened, each at the address the college's own list gives it (S881).",
+ "url": "https://chabot.curriqunet.com/",
+ "report_title": "outline",
+ "host": "chabot",
+ "source": [
+  "kb/course_outline_index/index_44253437890.json"
+ ],
+ "index": {
+  "ENGR 211": [
+   {
+    "course_id": 8880,
+    "title": "Engineering Project Prototyping",
+    "proposal_type": "New Noncredit Course Proposal",
+    "reports": [
+     "https://chabot.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8880?entityType=Course&reportId=347"
+    ]
+   }
+  ],
+  "ENGR 222": [
+   {
+    "course_id": 8996,
+    "title": "Computer Aided Drafting",
+    "proposal_type": "New Noncredit Course Proposal",
+    "reports": [
+     "https://chabot.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8996?entityType=Course&reportId=347"
+    ]
+   }
+  ],
+  "ENGR 225": [
+   {
+    "course_id": 8999,
+    "title": "MATLAB",
+    "proposal_type": "New Noncredit Course Proposal",
+    "reports": [
+     "https://chabot.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8999?entityType=Course&reportId=347"
+    ]
+   }
+  ],
+  "ESL 240C": [
+   {
+    "course_id": 8896,
+    "title": "High Intermediate Reading, Writing, and Grammar",
+    "proposal_type": "New Noncredit Course Proposal",
+    "reports": [
+     "https://chabot.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8896?entityType=Course&reportId=347"
+    ]
+   }
+  ],
+  "ESL 242C": [
+   {
+    "course_id": 8957,
+    "title": "High Intermediate Listening and Speaking",
+    "proposal_type": "New Noncredit Course Proposal",
+    "reports": [
+     "https://chabot.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8957?entityType=Course&reportId=347"
+    ]
+   }
+  ],
+  "PMED 1": [
+   {
+    "course_id": 8439,
+    "title": "Paramedicine Theory 1",
+    "proposal_type": "New Credit Course Proposal",
+    "reports": [
+     "https://chabot.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8439?entityType=Course&reportId=347"
+    ]
+   }
+  ],
+  "PMED 2": [
+   {
+    "course_id": 8440,
+    "title": "Paramedicine Theory 2",
+    "proposal_type": "New Credit Course Proposal",
+    "reports": [
+     "https://chabot.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8440?entityType=Course&reportId=347"
+    ]
+   }
+  ],
+  "PMED 3": [
+   {
+    "course_id": 8441,
+    "title": "Paramedicine Laboratory 1",
+    "proposal_type": "New Credit Course Proposal",
+    "reports": [
+     "https://chabot.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8441?entityType=Course&reportId=347"
+    ]
+   }
+  ],
+  "PMED 4": [
+   {
+    "course_id": 8442,
+    "title": "Paramedicine Laboratory 2",
+    "proposal_type": "New Credit Course Proposal",
+    "reports": [
+     "https://chabot.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8442?entityType=Course&reportId=347"
+    ]
+   }
+  ],
+  "PMED 95A": [
+   {
+    "course_id": 8561,
+    "title": "Paramedicine Clinical Occupational Work Experience",
+    "proposal_type": "New Credit Course Proposal",
+    "reports": [
+     "https://chabot.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8561?entityType=Course&reportId=347"
+    ]
+   }
+  ],
+  "PMED 95B": [
+   {
+    "course_id": 8560,
+    "title": "Paramedicine Field Occupational Work Experience",
+    "proposal_type": "New Credit Course Proposal",
+    "reports": [
+     "https://chabot.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8560?entityType=Course&reportId=347"
+    ]
+   }
+  ]
+ },
+ "courses": [
+  {
+   "code": "ENGR 211",
+   "title": "Engineering Project Prototyping",
+   "course_id": 8880,
+   "control_number": "CCC000656633",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Chabot College",
+   "report": "https://chabot.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8880?entityType=Course&reportId=347",
+   "college_slug": "chabot"
+  },
+  {
+   "code": "ENGR 222",
+   "title": "Computer Aided Drafting",
+   "course_id": 8996,
+   "control_number": "CCC000658722",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Chabot College",
+   "report": "https://chabot.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8996?entityType=Course&reportId=347",
+   "college_slug": "chabot"
+  },
+  {
+   "code": "ENGR 225",
+   "title": "MATLAB",
+   "course_id": 8999,
+   "control_number": "CCC000658723",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Chabot College",
+   "report": "https://chabot.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8999?entityType=Course&reportId=347",
+   "college_slug": "chabot"
+  },
+  {
+   "code": "ESL 240C",
+   "title": "High Intermediate Reading, Writing, and Grammar",
+   "course_id": 8896,
+   "control_number": "CCC000658292",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Chabot College",
+   "report": "https://chabot.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8896?entityType=Course&reportId=347",
+   "college_slug": "chabot"
+  },
+  {
+   "code": "ESL 242C",
+   "title": "High Intermediate Listening and Speaking",
+   "course_id": 8957,
+   "control_number": "CCC000656635",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Chabot College",
+   "report": "https://chabot.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8957?entityType=Course&reportId=347",
+   "college_slug": "chabot"
+  },
+  {
+   "code": "PMED 1",
+   "title": "Paramedicine Theory 1",
+   "course_id": 8439,
+   "control_number": "CCC000650801",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Chabot College",
+   "report": "https://chabot.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8439?entityType=Course&reportId=347",
+   "college_slug": "chabot"
+  },
+  {
+   "code": "PMED 2",
+   "title": "Paramedicine Theory 2",
+   "course_id": 8440,
+   "control_number": "CCC000651311",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Chabot College",
+   "report": "https://chabot.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8440?entityType=Course&reportId=347",
+   "college_slug": "chabot"
+  },
+  {
+   "code": "PMED 3",
+   "title": "Paramedicine Laboratory 1",
+   "course_id": 8441,
+   "control_number": "CCC000650802",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Chabot College",
+   "report": "https://chabot.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8441?entityType=Course&reportId=347",
+   "college_slug": "chabot"
+  },
+  {
+   "code": "PMED 4",
+   "title": "Paramedicine Laboratory 2",
+   "course_id": 8442,
+   "control_number": "CCC000650803",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Chabot College",
+   "report": "https://chabot.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8442?entityType=Course&reportId=347",
+   "college_slug": "chabot"
+  },
+  {
+   "code": "PMED 95A",
+   "title": "Paramedicine Clinical Occupational Work Experience",
+   "course_id": 8561,
+   "control_number": "CCC000651312",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Chabot College",
+   "report": "https://chabot.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8561?entityType=Course&reportId=347",
+   "college_slug": "chabot"
+  },
+  {
+   "code": "PMED 95B",
+   "title": "Paramedicine Field Occupational Work Experience",
+   "course_id": 8560,
+   "control_number": "CCC000651313",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Chabot College",
+   "report": "https://chabot.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8560?entityType=Course&reportId=347",
+   "college_slug": "chabot"
+  }
+ ]
+}

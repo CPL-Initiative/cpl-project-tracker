@@ -1,0 +1,338 @@
+{
+ "run": "53151801266",
+ "index": "kb/course_outline_index/index_riverside_city_unread_fourth_s881.json",
+ "host": "https://rccd.curriqunet.com/",
+ "system": "curriqunet",
+ "source_kind": "course_outline",
+ "slugs": "riverside_city",
+ "part": 1,
+ "of": 1,
+ "wanted": 7,
+ "slice": 7,
+ "collects": [
+  "slo",
+  "objective"
+ ],
+ "objectives_printed": true,
+ "parser_fingerprint": "2629a09aeac9be1183829d0cea92009f",
+ "not_read": [],
+ "at": "2027-01-01T14:30:50Z",
+ "complete": true,
+ "summary": {
+  "read": 7,
+  "shapes": {
+   "list": 7
+  },
+  "status_not_200": 0,
+  "outcomes": 16
+ },
+ "rows": [
+  {
+   "code": "HCA 1",
+   "title": "Professional Aspects of Anesthesia Technology",
+   "course_id": 17138,
+   "control_number": "CCC000643010",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Riverside City College",
+   "report": "https://rccd.curriqunet.com/Report/Course/GetReport/17138?reportId=97",
+   "college_slug": "riverside_city",
+   "status": 200,
+   "final_url": "https://rccd.curriqunet.com/Report/Course/GetReport/17138?reportId=97",
+   "access": "public",
+   "title_printed": "Course Outline: Riverside Community College District",
+   "chars": 7096,
+   "text_cut": false,
+   "html_chars": 22994,
+   "html_cut": false,
+   "offered_at": [
+    "RIV"
+   ],
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "Upon successful completion of the course, students should be able to demonstrate the following skills:",
+   "outcomes": [
+    "Applies basic principles of professional aspects of anesthesia technology and how these principles assist to guide practice.",
+    "Analyzes current anesthesia related literature to affect change in future practice."
+   ],
+   "maps_to": null,
+   "parsed_from": "html",
+   "fingerprint": "e7c931fc5f9f2a2ad998c75adcd8e520",
+   "objectives": [
+    "Communicate effectively with the anesthesia care team and other health professionals.",
+    "Apply principles related to the function of the Certified Anesthesia Technologist.",
+    "Compare professional anesthesia roles including the scope of practice and function of each Anesthesia Care Provider.",
+    "Contrast the role of the various professional societies and associations in the delivery of quality anesthesia care.",
+    "Discuss quality measures that affect patient care delivery.",
+    "Understand patient safety requirements in the care of the surgical patient.",
+    "Define the standards that govern the educational requirements of anesthesia technology programs.",
+    "Describe the effect of national certification on the delivery of safe effective quality patient care."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "Upon successful completion of the course, students should be able to demonstrate the following activities:",
+   "objectives_fingerprint": "5a05d107153868a104b33c7f3fecb12c"
+  },
+  {
+   "code": "HCA 2",
+   "title": "Basic Principles of Anesthesia Technology",
+   "course_id": 17139,
+   "control_number": "CCC000643011",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Riverside City College",
+   "report": "https://rccd.curriqunet.com/Report/Course/GetReport/17139?reportId=97",
+   "college_slug": "riverside_city",
+   "status": 200,
+   "final_url": "https://rccd.curriqunet.com/Report/Course/GetReport/17139?reportId=97",
+   "access": "public",
+   "title_printed": "Course Outline: Riverside Community College District",
+   "chars": 7725,
+   "text_cut": false,
+   "html_chars": 23962,
+   "html_cut": false,
+   "offered_at": [
+    "RIV"
+   ],
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "Upon successful completion of the course, students should be able to demonstrate the following skills:",
+   "outcomes": [
+    "Analyzes current anesthesia related literature to affect change in future practice.",
+    "Applies theoretical knowledge of functions of the basic anesthesia equipment appropriate for surgical procedures.",
+    "Applies concepts and theoretical knowledge in the preparation of various basic anesthesia equipment to assist anesthesia providers for surgical procedures."
+   ],
+   "maps_to": null,
+   "parsed_from": "html",
+   "fingerprint": "4ce8d89228ba8eaba07a107702ce790e",
+   "objectives": [
+    "Develop proper basic anesthesia set-up for a variety of surgical cases.",
+    "Communicate concepts and theoretical knowledge of functioning as an Anesthesia Technologist in the surgical environment.",
+    "Describe the techniques used for basic anesthesia set-up, and daily anesthesia machine check.",
+    "Differentiate between the various medications used in the anesthesia drug cart.",
+    "Compare and contrast the various sterilization and cleaning procedures used to clean anesthesia equipment.",
+    "Discuss the types of non-invasive and invasive monitoring modalities used in patient care.",
+    "Describe the necessary equipment used in the function of the anesthesia gas machine.",
+    "Collaborate effectively with both the anesthesia care team and perioperative healthcare team in the delivery of patient care."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "Upon successful completion of the course, students should be able to demonstrate the following activities:",
+   "objectives_fingerprint": "47a990323ea05e10c4b9b5da792c8788"
+  },
+  {
+   "code": "HCA 3",
+   "title": "Advanced Principles of Anesthesia Technology",
+   "course_id": 17141,
+   "control_number": "CCC000643012",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Riverside City College",
+   "report": "https://rccd.curriqunet.com/Report/Course/GetReport/17141?reportId=97",
+   "college_slug": "riverside_city",
+   "status": 200,
+   "final_url": "https://rccd.curriqunet.com/Report/Course/GetReport/17141?reportId=97",
+   "access": "public",
+   "title_printed": "Course Outline: Riverside Community College District",
+   "chars": 9752,
+   "text_cut": false,
+   "html_chars": 27365,
+   "html_cut": false,
+   "offered_at": [
+    "RIV"
+   ],
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "Upon successful completion of the course, students should be able to demonstrate the following skills:",
+   "outcomes": [
+    "Applies theoretical knowledge of functions of the advanced anesthesia equipment appropriate for complex surgical procedures.",
+    "Applies concepts and theoretical knowledge in the preparation of various advanced anesthesia equipment and hemodynamic monitors to assist anesthesia providers for surgical procedures."
+   ],
+   "maps_to": null,
+   "parsed_from": "html",
+   "fingerprint": "7437a7254786d315599763ed3bdf99c0",
+   "objectives": [
+    "Prepare advanced anesthesia equipment for proper disposal, cleaning, and sterilization.",
+    "Demonstrate psychomotor skills in the preparation of advanced anesthesia equipment complex surgical cases and procedures in anesthesia.",
+    "Use effective communication skills when interacting with anesthesia care providers.",
+    "Differentiate between the various types of airway equipment used in the difficult airway cart.",
+    "Differentiate between the various types of anesthesia used in complex surgical cases.",
+    "Select appropriate anesthesia equipment for complex surgical cases.",
+    "Calibrate advanced hemodynamic monitors used in complex surgical cases."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "Upon successful completion of the course, students should be able to demonstrate the following activities:",
+   "objectives_fingerprint": "204f1183700c0815a05b810322bc7042"
+  },
+  {
+   "code": "HCA 4",
+   "title": "Anesthesia Technology Pharmacology",
+   "course_id": 17144,
+   "control_number": "CCC000643013",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Riverside City College",
+   "report": "https://rccd.curriqunet.com/Report/Course/GetReport/17144?reportId=97",
+   "college_slug": "riverside_city",
+   "status": 200,
+   "final_url": "https://rccd.curriqunet.com/Report/Course/GetReport/17144?reportId=97",
+   "access": "public",
+   "title_printed": "Course Outline: Riverside Community College District",
+   "chars": 7019,
+   "text_cut": false,
+   "html_chars": 23199,
+   "html_cut": false,
+   "offered_at": [
+    "RIV"
+   ],
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "Upon successful completion of the course, students should be able to demonstrate the following skills:",
+   "outcomes": [
+    "Apply theoretical knowledge in the differentiation of various categories of anesthetic and adjunct medications.",
+    "Apply theoretical knowledge and concepts of the proper use and administration of anesthetic and adjunct medications.",
+    "Apply theoretical knowledge and concepts in the appropriate storage of anesthesia medications."
+   ],
+   "maps_to": null,
+   "parsed_from": "html",
+   "fingerprint": "e42d68f7d33488f737a5955cf0e8cd50",
+   "objectives": [
+    "Describe safe and effective methods to order, categorize, and store medications in the anesthesia environment.",
+    "Use effective communication skills when interacting with anesthesia providers in assisting with the administration of medications.",
+    "Perform proper psychomotor skills in assisting anesthesia providers in the handling and use of anesthesia and adjunct medications.",
+    "Differentiate between the various types of intravenous medications.",
+    "Compare and contrast the side effects of the inhalational agents.",
+    "Differentiate between the various types of intravenous fluids and blood products.",
+    "Describe the proper labeling of anesthetic medications."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "Upon successful completion of the course, students should be able to demonstrate the following activities:",
+   "objectives_fingerprint": "78d4c4c3a04c22cada686c623f4561ad"
+  },
+  {
+   "code": "HCA 5",
+   "title": "Anesthesia Technology Clinical Experience I",
+   "course_id": 17145,
+   "control_number": "CCC000657611",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Riverside City College",
+   "report": "https://rccd.curriqunet.com/Report/Course/GetReport/17145?reportId=97",
+   "college_slug": "riverside_city",
+   "status": 200,
+   "final_url": "https://rccd.curriqunet.com/Report/Course/GetReport/17145?reportId=97",
+   "access": "public",
+   "title_printed": "Course Outline: Riverside Community College District",
+   "chars": 8231,
+   "text_cut": false,
+   "html_chars": 24566,
+   "html_cut": false,
+   "offered_at": [
+    "RIV"
+   ],
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "Upon successful completion of the course, students should be able to demonstrate the following skills:",
+   "outcomes": [
+    "Apply theoretical knowledge in the preparation of basic and complex anesthesia equipment and technology used in anesthesia care delivery of the surgical patient at a beginning level.",
+    "Apply theoretical knowledge of the role of the anesthesia technologist in the anesthesia care delivery of the surgical patient at a beginning level."
+   ],
+   "maps_to": null,
+   "parsed_from": "html",
+   "fingerprint": "5be3c36302193d9eca0f5ab445250c87",
+   "objectives": [
+    "Differentiate between the various equipment used in the anesthesia care of surgical patients.",
+    "Develop a comprehensive plan of care in conjunction with the anesthesia provider in the anesthesia care delivery of surgical patients.",
+    "Demonstrate proper psychomotor skills in preparation and utilization of a variety of anesthesia equipment and technologies used in the anesthesia care delivery of surgical patients.",
+    "Demonstrate decision making skills used in assisting the anesthesia provider in the delivery of anesthesia care to surgical patients.",
+    "Communicate and collaborate with anesthesia providers in the delivery of anesthesia care to surgical patients."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "Upon successful completion of the course, students should be able to demonstrate the following activities:",
+   "objectives_fingerprint": "c268d16e1d450d2d924734b68375e4ce"
+  },
+  {
+   "code": "HCA 6",
+   "title": "Anesthesia Technology Clinical Experience II",
+   "course_id": 17146,
+   "control_number": "CCC000657612",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Riverside City College",
+   "report": "https://rccd.curriqunet.com/Report/Course/GetReport/17146?reportId=97",
+   "college_slug": "riverside_city",
+   "status": 200,
+   "final_url": "https://rccd.curriqunet.com/Report/Course/GetReport/17146?reportId=97",
+   "access": "public",
+   "title_printed": "Course Outline: Riverside Community College District",
+   "chars": 8520,
+   "text_cut": false,
+   "html_chars": 24875,
+   "html_cut": false,
+   "offered_at": [
+    "RIV"
+   ],
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "Upon successful completion of the course, students should be able to demonstrate the following skills:",
+   "outcomes": [
+    "Apply theoretical knowledge in the preparation of basic and complex anesthesia equipment and technology used in anesthesia care delivery of the surgical patient at an advanced level.",
+    "Apply theoretical knowledge of the role of the anesthesia technologist in the anesthesia care delivery of the surgical patient at an advanced level."
+   ],
+   "maps_to": null,
+   "parsed_from": "html",
+   "fingerprint": "482e0ae4d7294430c1779a6806d9da1a",
+   "objectives": [
+    "Differentiate between the various equipment used in the anesthesia care of surgical patients.",
+    "Develop a comprehensive plan of care in conjunction with the anesthesia provider in the anesthesia care delivery of surgical patients.",
+    "Demonstrate proper psychomotor skills in preparation and utilization of a variety of anesthesia equipment and technologies used in the anesthesia care delivery of surgical patients.",
+    "Demonstrate decision-making skills used in assisting the anesthesia provider in the delivery of anesthesia care to surgical patients.",
+    "Communicate and collaborate with anesthesia providers in the delivery of anesthesia care to surgical patients."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "Upon successful completion of the course, students should be able to demonstrate the following activities:",
+   "objectives_fingerprint": "002381c68304503db108f71f179a9e73"
+  },
+  {
+   "code": "HCA 7",
+   "title": "Anesthesia Technology Case Study Development and Program Review",
+   "course_id": 17147,
+   "control_number": "CCC000643016",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Riverside City College",
+   "report": "https://rccd.curriqunet.com/Report/Course/GetReport/17147?reportId=97",
+   "college_slug": "riverside_city",
+   "status": 200,
+   "final_url": "https://rccd.curriqunet.com/Report/Course/GetReport/17147?reportId=97",
+   "access": "public",
+   "title_printed": "Course Outline: Riverside Community College District",
+   "chars": 10508,
+   "text_cut": false,
+   "html_chars": 28417,
+   "html_cut": false,
+   "offered_at": [
+    "RIV"
+   ],
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": "Upon successful completion of the course, students should be able to demonstrate the following skills:",
+   "outcomes": [
+    "Apply theoretical knowledge to effectively perform the function of the Certified Anesthesia Technologist.",
+    "Apply concepts and theoretical knowledge used to effectively collaborate with the perioperative and anesthesia care teams."
+   ],
+   "maps_to": null,
+   "parsed_from": "html",
+   "fingerprint": "4b1eeebaead9f94ecf28092005eb4e4d",
+   "objectives": [
+    "Develop clinical scenarios and case studies in the plan, implementation, and evaluation of anesthesia care delivery of the surgical patient.",
+    "Demonstrate acquired knowledge through clinical simulation of critical events.",
+    "Demonstrate effective communication when interacting with all members of anesthesia and surgical teams.",
+    "Analyze evidence-based research data used to develop, implement, and evaluate anesthesia technology case studies.",
+    "Demonstrate understanding of all didactic and clinical program theories and concepts through performance on a comprehensive mock anesthesia technology national certification examination.",
+    "Understand the process of the application and completion process of the Anesthesia Technology National Certification Examination (AT NCE)."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "Upon successful completion of the course, students should be able to demonstrate the following activities:",
+   "objectives_fingerprint": "d0420291809a814c63354c62a11820b5"
+  }
+ ]
+}

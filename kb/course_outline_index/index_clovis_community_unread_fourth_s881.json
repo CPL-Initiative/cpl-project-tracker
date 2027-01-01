@@ -1,0 +1,164 @@
+{
+ "_about": "Clovis Community College: 7 courses that COBI counts (7 on a program in teach-out alone) with no SLOs and no objectives on file, whose public outline no read had opened, each at the address the college's own list gives it (S881).",
+ "url": "https://clovis.curriqunet.com/",
+ "client": null,
+ "report_title": "outline",
+ "report_ids": null,
+ "status_keep": "Active",
+ "decimal_codes": true,
+ "host": "clovis",
+ "source": [
+  "kb/course_outline_index/index_52067596634.json"
+ ],
+ "index": {
+  "FSAP 1": [
+   {
+    "course_id": 246,
+    "title": "Introduction to Food Microbiology",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/246?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "FSAP 130": [
+   {
+    "course_id": 247,
+    "title": "Introduction to Food Safety",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/247?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "FSAP 131": [
+   {
+    "course_id": 248,
+    "title": "Agricultural Practices for Food Safety",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/248?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "FSAP 132": [
+   {
+    "course_id": 249,
+    "title": "Food Safety Management",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/249?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "FSAP 133": [
+   {
+    "course_id": 250,
+    "title": "Facility Management for Food Safety",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/250?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "FSAP 134": [
+   {
+    "course_id": 251,
+    "title": "Environmental Effects on Food Borne Path",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/251?entityType=Course&reportId=362"
+    ]
+   }
+  ],
+  "FSAP 2": [
+   {
+    "course_id": 252,
+    "title": "Food Processing, Packaging, and Agricultural: Laws & Regulations",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/252?entityType=Course&reportId=362"
+    ]
+   }
+  ]
+ },
+ "courses": [
+  {
+   "code": "FSAP 1",
+   "title": "Introduction to Food Microbiology",
+   "course_id": 246,
+   "control_number": "CCC000591851",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Clovis Community College",
+   "report": "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/246?entityType=Course&reportId=362",
+   "college_slug": "clovis_community"
+  },
+  {
+   "code": "FSAP 130",
+   "title": "Introduction to Food Safety",
+   "course_id": 247,
+   "control_number": "CCC000575193",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Clovis Community College",
+   "report": "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/247?entityType=Course&reportId=362",
+   "college_slug": "clovis_community"
+  },
+  {
+   "code": "FSAP 131",
+   "title": "Agricultural Practices for Food Safety",
+   "course_id": 248,
+   "control_number": "CCC000575192",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Clovis Community College",
+   "report": "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/248?entityType=Course&reportId=362",
+   "college_slug": "clovis_community"
+  },
+  {
+   "code": "FSAP 132",
+   "title": "Food Safety Management",
+   "course_id": 249,
+   "control_number": "CCC000575191",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Clovis Community College",
+   "report": "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/249?entityType=Course&reportId=362",
+   "college_slug": "clovis_community"
+  },
+  {
+   "code": "FSAP 133",
+   "title": "Facility Management for Food Safety",
+   "course_id": 250,
+   "control_number": "CCC000575190",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Clovis Community College",
+   "report": "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/250?entityType=Course&reportId=362",
+   "college_slug": "clovis_community"
+  },
+  {
+   "code": "FSAP 134",
+   "title": "Environmental Effects on Food Borne Path",
+   "course_id": 251,
+   "control_number": "CCC000575189",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Clovis Community College",
+   "report": "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/251?entityType=Course&reportId=362",
+   "college_slug": "clovis_community"
+  },
+  {
+   "code": "FSAP 2",
+   "title": "Food Processing, Packaging, and Agricultural: Laws & Regulations",
+   "course_id": 252,
+   "control_number": "CCC000591852",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Clovis Community College",
+   "report": "https://clovis.curriqunet.com/DynamicReports/AllFieldsReportByEntity/252?entityType=Course&reportId=362",
+   "college_slug": "clovis_community"
+  }
+ ]
+}

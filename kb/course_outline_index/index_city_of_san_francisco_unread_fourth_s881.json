@@ -1,0 +1,292 @@
+{
+ "_about": "City College of San Francisco: 13 courses that COBI counts (13 on a program in teach-out alone) with no SLOs and no objectives on file, whose public outline no read had opened, each at the address the college's own list gives it (S881).",
+ "url": "https://ccsf.curricunet.com/",
+ "client": null,
+ "report_title": "outline",
+ "report_ids": [
+  28
+ ],
+ "status_keep": "Active",
+ "decimal_codes": true,
+ "host": "ccsf",
+ "source": [
+  "kb/course_outline_index/index_51527791427.json"
+ ],
+ "index": {
+  "BSL 2": [
+   {
+    "course_id": 12002,
+    "title": "Business Law II",
+    "proposal_type": "A2. Credit Course (Degree-Applicable) - Modification",
+    "reports": [
+     "https://ccsf.curricunet.com/DynamicReports/AllFieldsReportByEntity/12002?entityType=Course&reportId=28"
+    ]
+   }
+  ],
+  "PLS 1": [
+   {
+    "course_id": 15767,
+    "title": "Introduction to Paralegal Studies",
+    "proposal_type": "A2. Credit Course (Degree-Applicable) - Modification",
+    "reports": [
+     "https://ccsf.curricunet.com/DynamicReports/AllFieldsReportByEntity/15767?entityType=Course&reportId=28"
+    ]
+   }
+  ],
+  "PLS 12": [
+   {
+    "course_id": 11931,
+    "title": "Family Law",
+    "proposal_type": "A2. Credit Course (Degree-Applicable) - Modification",
+    "reports": [
+     "https://ccsf.curricunet.com/DynamicReports/AllFieldsReportByEntity/11931?entityType=Course&reportId=28"
+    ]
+   }
+  ],
+  "PLS 13": [
+   {
+    "course_id": 9069,
+    "title": "Intellectual Property",
+    "proposal_type": "A2. Credit Course (Degree-Applicable) - Modification",
+    "reports": [
+     "https://ccsf.curricunet.com/DynamicReports/AllFieldsReportByEntity/9069?entityType=Course&reportId=28"
+    ]
+   }
+  ],
+  "PLS 14": [
+   {
+    "course_id": 11932,
+    "title": "Immigration Law",
+    "proposal_type": "A2. Credit Course (Degree-Applicable) - Modification",
+    "reports": [
+     "https://ccsf.curricunet.com/DynamicReports/AllFieldsReportByEntity/11932?entityType=Course&reportId=28"
+    ]
+   }
+  ],
+  "PLS 16": [
+   {
+    "course_id": 13339,
+    "title": "Paralegal Work Experience",
+    "proposal_type": "A2. Credit Course (Degree-Applicable) - Modification",
+    "reports": [
+     "https://ccsf.curricunet.com/DynamicReports/AllFieldsReportByEntity/13339?entityType=Course&reportId=28"
+    ]
+   }
+  ],
+  "PLS 2": [
+   {
+    "course_id": 15768,
+    "title": "Legal Research and Writing I",
+    "proposal_type": "A2. Credit Course (Degree-Applicable) - Modification",
+    "reports": [
+     "https://ccsf.curricunet.com/DynamicReports/AllFieldsReportByEntity/15768?entityType=Course&reportId=28"
+    ]
+   }
+  ],
+  "PLS 3": [
+   {
+    "course_id": 11921,
+    "title": "Legal Research and Writing II",
+    "proposal_type": "A2. Credit Course (Degree-Applicable) - Modification",
+    "reports": [
+     "https://ccsf.curricunet.com/DynamicReports/AllFieldsReportByEntity/11921?entityType=Course&reportId=28"
+    ]
+   }
+  ],
+  "PLS 4": [
+   {
+    "course_id": 11922,
+    "title": "Litigation I",
+    "proposal_type": "A2. Credit Course (Degree-Applicable) - Modification",
+    "reports": [
+     "https://ccsf.curricunet.com/DynamicReports/AllFieldsReportByEntity/11922?entityType=Course&reportId=28"
+    ]
+   }
+  ],
+  "PLS 5": [
+   {
+    "course_id": 11923,
+    "title": "Litigation II",
+    "proposal_type": "A2. Credit Course (Degree-Applicable) - Modification",
+    "reports": [
+     "https://ccsf.curricunet.com/DynamicReports/AllFieldsReportByEntity/11923?entityType=Course&reportId=28"
+    ]
+   }
+  ],
+  "PLS 6": [
+   {
+    "course_id": 11926,
+    "title": "Law Office Management and Procedures",
+    "proposal_type": "A2. Credit Course (Degree-Applicable) - Modification",
+    "reports": [
+     "https://ccsf.curricunet.com/DynamicReports/AllFieldsReportByEntity/11926?entityType=Course&reportId=28"
+    ]
+   }
+  ],
+  "PLS 7": [
+   {
+    "course_id": 11927,
+    "title": "Corporate Law",
+    "proposal_type": "A2. Credit Course (Degree-Applicable) - Modification",
+    "reports": [
+     "https://ccsf.curricunet.com/DynamicReports/AllFieldsReportByEntity/11927?entityType=Course&reportId=28"
+    ]
+   }
+  ],
+  "PLS 9": [
+   {
+    "course_id": 11930,
+    "title": "Wills, Trusts, and Probate Administration",
+    "proposal_type": "A2. Credit Course (Degree-Applicable) - Modification",
+    "reports": [
+     "https://ccsf.curricunet.com/DynamicReports/AllFieldsReportByEntity/11930?entityType=Course&reportId=28"
+    ]
+   }
+  ]
+ },
+ "courses": [
+  {
+   "code": "BSL 2",
+   "title": "Business Law II",
+   "course_id": 12002,
+   "control_number": "CCC000581175",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "City College of San Francisco",
+   "report": "https://ccsf.curricunet.com/DynamicReports/AllFieldsReportByEntity/12002?entityType=Course&reportId=28",
+   "college_slug": "city_of_san_francisco"
+  },
+  {
+   "code": "PLS 1",
+   "title": "Introduction to Paralegal Studies",
+   "course_id": 15767,
+   "control_number": "CCC000372408",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "City College of San Francisco",
+   "report": "https://ccsf.curricunet.com/DynamicReports/AllFieldsReportByEntity/15767?entityType=Course&reportId=28",
+   "college_slug": "city_of_san_francisco"
+  },
+  {
+   "code": "PLS 12",
+   "title": "Family Law",
+   "course_id": 11931,
+   "control_number": "CCC000365095",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "City College of San Francisco",
+   "report": "https://ccsf.curricunet.com/DynamicReports/AllFieldsReportByEntity/11931?entityType=Course&reportId=28",
+   "college_slug": "city_of_san_francisco"
+  },
+  {
+   "code": "PLS 13",
+   "title": "Intellectual Property",
+   "course_id": 9069,
+   "control_number": "CCC000359126",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "City College of San Francisco",
+   "report": "https://ccsf.curricunet.com/DynamicReports/AllFieldsReportByEntity/9069?entityType=Course&reportId=28",
+   "college_slug": "city_of_san_francisco"
+  },
+  {
+   "code": "PLS 14",
+   "title": "Immigration Law",
+   "course_id": 11932,
+   "control_number": "CCC000352948",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "City College of San Francisco",
+   "report": "https://ccsf.curricunet.com/DynamicReports/AllFieldsReportByEntity/11932?entityType=Course&reportId=28",
+   "college_slug": "city_of_san_francisco"
+  },
+  {
+   "code": "PLS 16",
+   "title": "Paralegal Work Experience",
+   "course_id": 13339,
+   "control_number": "CCC000585470",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "City College of San Francisco",
+   "report": "https://ccsf.curricunet.com/DynamicReports/AllFieldsReportByEntity/13339?entityType=Course&reportId=28",
+   "college_slug": "city_of_san_francisco"
+  },
+  {
+   "code": "PLS 2",
+   "title": "Legal Research and Writing I",
+   "course_id": 15768,
+   "control_number": "CCC000366004",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "City College of San Francisco",
+   "report": "https://ccsf.curricunet.com/DynamicReports/AllFieldsReportByEntity/15768?entityType=Course&reportId=28",
+   "college_slug": "city_of_san_francisco"
+  },
+  {
+   "code": "PLS 3",
+   "title": "Legal Research and Writing II",
+   "course_id": 11921,
+   "control_number": "CCC000382587",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "City College of San Francisco",
+   "report": "https://ccsf.curricunet.com/DynamicReports/AllFieldsReportByEntity/11921?entityType=Course&reportId=28",
+   "college_slug": "city_of_san_francisco"
+  },
+  {
+   "code": "PLS 4",
+   "title": "Litigation I",
+   "course_id": 11922,
+   "control_number": "CCC000369209",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "City College of San Francisco",
+   "report": "https://ccsf.curricunet.com/DynamicReports/AllFieldsReportByEntity/11922?entityType=Course&reportId=28",
+   "college_slug": "city_of_san_francisco"
+  },
+  {
+   "code": "PLS 5",
+   "title": "Litigation II",
+   "course_id": 11923,
+   "control_number": "CCC000363051",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "City College of San Francisco",
+   "report": "https://ccsf.curricunet.com/DynamicReports/AllFieldsReportByEntity/11923?entityType=Course&reportId=28",
+   "college_slug": "city_of_san_francisco"
+  },
+  {
+   "code": "PLS 6",
+   "title": "Law Office Management and Procedures",
+   "course_id": 11926,
+   "control_number": "CCC000355027",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "City College of San Francisco",
+   "report": "https://ccsf.curricunet.com/DynamicReports/AllFieldsReportByEntity/11926?entityType=Course&reportId=28",
+   "college_slug": "city_of_san_francisco"
+  },
+  {
+   "code": "PLS 7",
+   "title": "Corporate Law",
+   "course_id": 11927,
+   "control_number": "CCC000529844",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "City College of San Francisco",
+   "report": "https://ccsf.curricunet.com/DynamicReports/AllFieldsReportByEntity/11927?entityType=Course&reportId=28",
+   "college_slug": "city_of_san_francisco"
+  },
+  {
+   "code": "PLS 9",
+   "title": "Wills, Trusts, and Probate Administration",
+   "course_id": 11930,
+   "control_number": "CCC000357997",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "City College of San Francisco",
+   "report": "https://ccsf.curricunet.com/DynamicReports/AllFieldsReportByEntity/11930?entityType=Course&reportId=28",
+   "college_slug": "city_of_san_francisco"
+  }
+ ]
+}

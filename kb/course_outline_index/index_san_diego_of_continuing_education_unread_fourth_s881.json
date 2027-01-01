@@ -1,0 +1,680 @@
+{
+ "_about": "San Diego College of Continuing Education: 32 courses that COBI counts (31 on an Active program, 1 on a program in teach-out alone) with no SLOs and no objectives on file, whose public outline no read had opened, each at the address the college's own list gives it (S881).",
+ "url": "https://sdccd.curriqunet.com/",
+ "client": null,
+ "report_title": "^All Fields$",
+ "report_ids": null,
+ "status_keep": "Active",
+ "host": "sdccd",
+ "source": [
+  "kb/course_outline_index/index_45016944119.json"
+ ],
+ "index": {
+  "COMM 667": [
+   {
+    "course_id": 18228,
+    "title": "MOTION GRAPHICS",
+    "proposal_type": "New Non-Credit Course",
+    "reports": [
+     "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/18228?entityType=Course&reportId=4"
+    ]
+   }
+  ],
+  "COMM 668": [
+   {
+    "course_id": 18227,
+    "title": "VIDEO PRODUCTION",
+    "proposal_type": "New Non-Credit Course",
+    "reports": [
+     "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/18227?entityType=Course&reportId=4"
+    ]
+   }
+  ],
+  "COMP 642": [
+   {
+    "course_id": 18258,
+    "title": "SERVER ADMIN FUNDAMENTALS",
+    "proposal_type": "New Non-Credit Course",
+    "reports": [
+     "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/18258?entityType=Course&reportId=4"
+    ]
+   }
+  ],
+  "OFSY 500": [
+   {
+    "course_id": 18521,
+    "title": "BASIC BUSINESS MATH 1",
+    "proposal_type": "New Non-Credit Course",
+    "reports": [
+     "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/18521?entityType=Course&reportId=4"
+    ]
+   }
+  ],
+  "BUSN 600": [
+   {
+    "course_id": 18132,
+    "title": "BUSINESS ON THE INTERNET",
+    "proposal_type": "New Non-Credit Course",
+    "reports": [
+     "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/18132?entityType=Course&reportId=4"
+    ]
+   }
+  ],
+  "BUSN 603": [
+   {
+    "course_id": 18139,
+    "title": "LEGAL ISSUES ON THE INTERNET",
+    "proposal_type": "New Non-Credit Course",
+    "reports": [
+     "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/18139?entityType=Course&reportId=4"
+    ]
+   }
+  ],
+  "COMM 618": [
+   {
+    "course_id": 18214,
+    "title": "WEB SITE CREATION",
+    "proposal_type": "New Non-Credit Course",
+    "reports": [
+     "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/18214?entityType=Course&reportId=4"
+    ]
+   }
+  ],
+  "COMM 622": [
+   {
+    "course_id": 18215,
+    "title": "WRITING FOR THE INTERNET",
+    "proposal_type": "New Non-Credit Course",
+    "reports": [
+     "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/18215?entityType=Course&reportId=4"
+    ]
+   }
+  ],
+  "COMP 603": [
+   {
+    "course_id": 18234,
+    "title": "WIDE AREA NETWORK DESIGN",
+    "proposal_type": "New Non-Credit Course",
+    "reports": [
+     "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/18234?entityType=Course&reportId=4"
+    ]
+   }
+  ],
+  "COMP 635": [
+   {
+    "course_id": 18254,
+    "title": "INFORMATION ARCHITECTURE",
+    "proposal_type": "New Non-Credit Course",
+    "reports": [
+     "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/18254?entityType=Course&reportId=4"
+    ]
+   }
+  ],
+  "COMP 651": [
+   {
+    "course_id": 18263,
+    "title": "VIRTUAL DATACENTER 1",
+    "proposal_type": "New Non-Credit Course",
+    "reports": [
+     "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/18263?entityType=Course&reportId=4"
+    ]
+   }
+  ],
+  "COMP 652": [
+   {
+    "course_id": 18264,
+    "title": "VIRTUAL DATACENTER 2",
+    "proposal_type": "New Non-Credit Course",
+    "reports": [
+     "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/18264?entityType=Course&reportId=4"
+    ]
+   }
+  ],
+  "COMP 699": [
+   {
+    "course_id": 18277,
+    "title": "EMERGING TOPICS-COMPUTERS",
+    "proposal_type": "New Non-Credit Course",
+    "reports": [
+     "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/18277?entityType=Course&reportId=4"
+    ]
+   }
+  ],
+  "FDNT 681": [
+   {
+    "course_id": 18378,
+    "title": "CULINARY ARTS AND SCIENCES I",
+    "proposal_type": "New Non-Credit Course",
+    "reports": [
+     "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/18378?entityType=Course&reportId=4"
+    ]
+   }
+  ],
+  "HMDV 678": [
+   {
+    "course_id": 18429,
+    "title": "ADOPTIVE PARENTING",
+    "proposal_type": "New Non-Credit Course",
+    "reports": [
+     "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/18429?entityType=Course&reportId=4"
+    ]
+   }
+  ],
+  "MECT 400": [
+   {
+    "course_id": 18505,
+    "title": "APPLIANCE/REFRIGERATION REPAIR",
+    "proposal_type": "New Non-Credit Course",
+    "reports": [
+     "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/18505?entityType=Course&reportId=4"
+    ]
+   }
+  ],
+  "OFSY 510": [
+   {
+    "course_id": 18526,
+    "title": "DATABASE SYSTEMS:BEGINNING",
+    "proposal_type": "New Non-Credit Course",
+    "reports": [
+     "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/18526?entityType=Course&reportId=4"
+    ]
+   }
+  ],
+  "OFSY 516": [
+   {
+    "course_id": 18528,
+    "title": "INTERNET BASICS",
+    "proposal_type": "New Non-Credit Course",
+    "reports": [
+     "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/18528?entityType=Course&reportId=4"
+    ]
+   }
+  ],
+  "OFSY 525": [
+   {
+    "course_id": 18532,
+    "title": "DISK OPERATING SYSTEMS",
+    "proposal_type": "New Non-Credit Course",
+    "reports": [
+     "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/18532?entityType=Course&reportId=4"
+    ]
+   }
+  ],
+  "OFSY 535": [
+   {
+    "course_id": 18535,
+    "title": "DATA ENTRY",
+    "proposal_type": "New Non-Credit Course",
+    "reports": [
+     "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/18535?entityType=Course&reportId=4"
+    ]
+   }
+  ],
+  "OFSY 550": [
+   {
+    "course_id": 18538,
+    "title": "MEDICAL INSURANCE",
+    "proposal_type": "New Non-Credit Course",
+    "reports": [
+     "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/18538?entityType=Course&reportId=4"
+    ]
+   }
+  ],
+  "OFSY 552": [
+   {
+    "course_id": 18540,
+    "title": "COMPUTERIZED MEDICAL OFFICE",
+    "proposal_type": "New Non-Credit Course",
+    "reports": [
+     "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/18540?entityType=Course&reportId=4"
+    ]
+   }
+  ],
+  "OFSY 554": [
+   {
+    "course_id": 18542,
+    "title": "MEDICAL TRANSCRIPTION",
+    "proposal_type": "New Non-Credit Course",
+    "reports": [
+     "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/18542?entityType=Course&reportId=4"
+    ]
+   }
+  ],
+  "OFSY 555": [
+   {
+    "course_id": 18543,
+    "title": "MICROCOMPUTER BASICS",
+    "proposal_type": "New Non-Credit Course",
+    "reports": [
+     "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/18543?entityType=Course&reportId=4"
+    ]
+   }
+  ],
+  "OFSY 560": [
+   {
+    "course_id": 18544,
+    "title": "OFFICE SKILLS LABORATORY",
+    "proposal_type": "New Non-Credit Course",
+    "reports": [
+     "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/18544?entityType=Course&reportId=4"
+    ]
+   }
+  ],
+  "OFSY 580": [
+   {
+    "course_id": 18547,
+    "title": "SURVEY OF BUSINESS SOFTWARE",
+    "proposal_type": "New Non-Credit Course",
+    "reports": [
+     "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/18547?entityType=Course&reportId=4"
+    ]
+   }
+  ],
+  "OFSY 603": [
+   {
+    "course_id": 18552,
+    "title": "DIGITAL EDITING",
+    "proposal_type": "New Non-Credit Course",
+    "reports": [
+     "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/18552?entityType=Course&reportId=4"
+    ]
+   }
+  ],
+  "OFSY 606": [
+   {
+    "course_id": 18553,
+    "title": "VECTOR GRAPHICS",
+    "proposal_type": "New Non-Credit Course",
+    "reports": [
+     "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/18553?entityType=Course&reportId=4"
+    ]
+   }
+  ],
+  "OFSY 612": [
+   {
+    "course_id": 18554,
+    "title": "3D MODELING",
+    "proposal_type": "New Non-Credit Course",
+    "reports": [
+     "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/18554?entityType=Course&reportId=4"
+    ]
+   }
+  ],
+  "OFSY 615": [
+   {
+    "course_id": 18551,
+    "title": "WEB DATABASES",
+    "proposal_type": "New Non-Credit Course",
+    "reports": [
+     "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/18551?entityType=Course&reportId=4"
+    ]
+   }
+  ],
+  "OFSY 618": [
+   {
+    "course_id": 18555,
+    "title": "WEB MARKETING",
+    "proposal_type": "New Non-Credit Course",
+    "reports": [
+     "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/18555?entityType=Course&reportId=4"
+    ]
+   }
+  ],
+  "OFSY 699": [
+   {
+    "course_id": 18558,
+    "title": "EMERGING TOPICS-OFFICE SYSTEMS",
+    "proposal_type": "New Non-Credit Course",
+    "reports": [
+     "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/18558?entityType=Course&reportId=4"
+    ]
+   }
+  ]
+ },
+ "courses": [
+  {
+   "code": "COMM 667",
+   "title": "MOTION GRAPHICS",
+   "course_id": 18228,
+   "report": "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/18228?entityType=Course&reportId=4",
+   "named_by": [
+    "san_diego_of_continuing_education"
+   ]
+  },
+  {
+   "code": "COMM 668",
+   "title": "VIDEO PRODUCTION",
+   "course_id": 18227,
+   "report": "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/18227?entityType=Course&reportId=4",
+   "named_by": [
+    "san_diego_of_continuing_education"
+   ]
+  },
+  {
+   "code": "COMP 642",
+   "title": "SERVER ADMIN FUNDAMENTALS",
+   "course_id": 18258,
+   "report": "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/18258?entityType=Course&reportId=4",
+   "named_by": [
+    "san_diego_of_continuing_education"
+   ]
+  },
+  {
+   "code": "OFSY 500",
+   "title": "BASIC BUSINESS MATH 1",
+   "course_id": 18521,
+   "report": "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/18521?entityType=Course&reportId=4",
+   "named_by": [
+    "san_diego_of_continuing_education"
+   ]
+  },
+  {
+   "code": "BUSN 600",
+   "title": "BUSINESS ON THE INTERNET",
+   "course_id": 18132,
+   "control_number": "CCC000286448",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "San Diego College of Continuing Education",
+   "report": "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/18132?entityType=Course&reportId=4",
+   "college_slug": "san_diego_of_continuing_education"
+  },
+  {
+   "code": "BUSN 603",
+   "title": "LEGAL ISSUES ON THE INTERNET",
+   "course_id": 18139,
+   "control_number": "CCC000164746",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "San Diego College of Continuing Education",
+   "report": "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/18139?entityType=Course&reportId=4",
+   "college_slug": "san_diego_of_continuing_education"
+  },
+  {
+   "code": "COMM 618",
+   "title": "WEB SITE CREATION",
+   "course_id": 18214,
+   "control_number": "CCC000243674",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "San Diego College of Continuing Education",
+   "report": "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/18214?entityType=Course&reportId=4",
+   "college_slug": "san_diego_of_continuing_education"
+  },
+  {
+   "code": "COMM 622",
+   "title": "WRITING FOR THE INTERNET",
+   "course_id": 18215,
+   "control_number": "CCC000444378",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "San Diego College of Continuing Education",
+   "report": "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/18215?entityType=Course&reportId=4",
+   "college_slug": "san_diego_of_continuing_education"
+  },
+  {
+   "code": "COMP 603",
+   "title": "WIDE AREA NETWORK DESIGN",
+   "course_id": 18234,
+   "control_number": "CCC000066449",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "San Diego College of Continuing Education",
+   "report": "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/18234?entityType=Course&reportId=4",
+   "college_slug": "san_diego_of_continuing_education"
+  },
+  {
+   "code": "COMP 635",
+   "title": "INFORMATION ARCHITECTURE",
+   "course_id": 18254,
+   "control_number": "CCC000067571",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "San Diego College of Continuing Education",
+   "report": "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/18254?entityType=Course&reportId=4",
+   "college_slug": "san_diego_of_continuing_education"
+  },
+  {
+   "code": "COMP 651",
+   "title": "VIRTUAL DATACENTER 1",
+   "course_id": 18263,
+   "control_number": "CCC000583357",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "San Diego College of Continuing Education",
+   "report": "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/18263?entityType=Course&reportId=4",
+   "college_slug": "san_diego_of_continuing_education"
+  },
+  {
+   "code": "COMP 652",
+   "title": "VIRTUAL DATACENTER 2",
+   "course_id": 18264,
+   "control_number": "CCC000583356",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "San Diego College of Continuing Education",
+   "report": "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/18264?entityType=Course&reportId=4",
+   "college_slug": "san_diego_of_continuing_education"
+  },
+  {
+   "code": "COMP 699",
+   "title": "EMERGING TOPICS-COMPUTERS",
+   "course_id": 18277,
+   "control_number": "CCC000069989",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "San Diego College of Continuing Education",
+   "report": "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/18277?entityType=Course&reportId=4",
+   "college_slug": "san_diego_of_continuing_education"
+  },
+  {
+   "code": "FDNT 681",
+   "title": "CULINARY ARTS AND SCIENCES I",
+   "course_id": 18378,
+   "control_number": "CCC000566564",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "San Diego College of Continuing Education",
+   "report": "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/18378?entityType=Course&reportId=4",
+   "college_slug": "san_diego_of_continuing_education"
+  },
+  {
+   "code": "HMDV 678",
+   "title": "ADOPTIVE PARENTING",
+   "course_id": 18429,
+   "control_number": "CCC000248721",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "San Diego College of Continuing Education",
+   "report": "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/18429?entityType=Course&reportId=4",
+   "college_slug": "san_diego_of_continuing_education"
+  },
+  {
+   "code": "MECT 400",
+   "title": "APPLIANCE/REFRIGERATION REPAIR",
+   "course_id": 18505,
+   "control_number": "CCC000126436",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "San Diego College of Continuing Education",
+   "report": "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/18505?entityType=Course&reportId=4",
+   "college_slug": "san_diego_of_continuing_education"
+  },
+  {
+   "code": "OFSY 510",
+   "title": "DATABASE SYSTEMS:BEGINNING",
+   "course_id": 18526,
+   "control_number": "CCC000119668",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "San Diego College of Continuing Education",
+   "report": "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/18526?entityType=Course&reportId=4",
+   "college_slug": "san_diego_of_continuing_education"
+  },
+  {
+   "code": "OFSY 516",
+   "title": "INTERNET BASICS",
+   "course_id": 18528,
+   "control_number": "CCC000213733",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "San Diego College of Continuing Education",
+   "report": "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/18528?entityType=Course&reportId=4",
+   "college_slug": "san_diego_of_continuing_education"
+  },
+  {
+   "code": "OFSY 525",
+   "title": "DISK OPERATING SYSTEMS",
+   "course_id": 18532,
+   "control_number": "CCC000150969",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "San Diego College of Continuing Education",
+   "report": "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/18532?entityType=Course&reportId=4",
+   "college_slug": "san_diego_of_continuing_education"
+  },
+  {
+   "code": "OFSY 535",
+   "title": "DATA ENTRY",
+   "course_id": 18535,
+   "control_number": "CCC000120210",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "San Diego College of Continuing Education",
+   "report": "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/18535?entityType=Course&reportId=4",
+   "college_slug": "san_diego_of_continuing_education"
+  },
+  {
+   "code": "OFSY 550",
+   "title": "MEDICAL INSURANCE",
+   "course_id": 18538,
+   "control_number": "CCC000087540",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "San Diego College of Continuing Education",
+   "report": "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/18538?entityType=Course&reportId=4",
+   "college_slug": "san_diego_of_continuing_education"
+  },
+  {
+   "code": "OFSY 552",
+   "title": "COMPUTERIZED MEDICAL OFFICE",
+   "course_id": 18540,
+   "control_number": "CCC000246193",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "San Diego College of Continuing Education",
+   "report": "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/18540?entityType=Course&reportId=4",
+   "college_slug": "san_diego_of_continuing_education"
+  },
+  {
+   "code": "OFSY 554",
+   "title": "MEDICAL TRANSCRIPTION",
+   "course_id": 18542,
+   "control_number": "CCC000444391",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "San Diego College of Continuing Education",
+   "report": "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/18542?entityType=Course&reportId=4",
+   "college_slug": "san_diego_of_continuing_education"
+  },
+  {
+   "code": "OFSY 555",
+   "title": "MICROCOMPUTER BASICS",
+   "course_id": 18543,
+   "control_number": "CCC000215000",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "San Diego College of Continuing Education",
+   "report": "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/18543?entityType=Course&reportId=4",
+   "college_slug": "san_diego_of_continuing_education"
+  },
+  {
+   "code": "OFSY 560",
+   "title": "OFFICE SKILLS LABORATORY",
+   "course_id": 18544,
+   "control_number": "CCC000056745",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "San Diego College of Continuing Education",
+   "report": "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/18544?entityType=Course&reportId=4",
+   "college_slug": "san_diego_of_continuing_education"
+  },
+  {
+   "code": "OFSY 580",
+   "title": "SURVEY OF BUSINESS SOFTWARE",
+   "course_id": 18547,
+   "control_number": "CCC000337475",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "San Diego College of Continuing Education",
+   "report": "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/18547?entityType=Course&reportId=4",
+   "college_slug": "san_diego_of_continuing_education"
+  },
+  {
+   "code": "OFSY 603",
+   "title": "DIGITAL EDITING",
+   "course_id": 18552,
+   "control_number": "CCC000119067",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "San Diego College of Continuing Education",
+   "report": "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/18552?entityType=Course&reportId=4",
+   "college_slug": "san_diego_of_continuing_education"
+  },
+  {
+   "code": "OFSY 606",
+   "title": "VECTOR GRAPHICS",
+   "course_id": 18553,
+   "control_number": "CCC000244192",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "San Diego College of Continuing Education",
+   "report": "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/18553?entityType=Course&reportId=4",
+   "college_slug": "san_diego_of_continuing_education"
+  },
+  {
+   "code": "OFSY 612",
+   "title": "3D MODELING",
+   "course_id": 18554,
+   "control_number": "CCC000303423",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "San Diego College of Continuing Education",
+   "report": "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/18554?entityType=Course&reportId=4",
+   "college_slug": "san_diego_of_continuing_education"
+  },
+  {
+   "code": "OFSY 615",
+   "title": "WEB DATABASES",
+   "course_id": 18551,
+   "control_number": "CCC000272942",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "San Diego College of Continuing Education",
+   "report": "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/18551?entityType=Course&reportId=4",
+   "college_slug": "san_diego_of_continuing_education"
+  },
+  {
+   "code": "OFSY 618",
+   "title": "WEB MARKETING",
+   "course_id": 18555,
+   "control_number": "CCC000151430",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "San Diego College of Continuing Education",
+   "report": "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/18555?entityType=Course&reportId=4",
+   "college_slug": "san_diego_of_continuing_education"
+  },
+  {
+   "code": "OFSY 699",
+   "title": "EMERGING TOPICS-OFFICE SYSTEMS",
+   "course_id": 18558,
+   "control_number": "CCC000122169",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "San Diego College of Continuing Education",
+   "report": "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/18558?entityType=Course&reportId=4",
+   "college_slug": "san_diego_of_continuing_education"
+  }
+ ]
+}

@@ -1,0 +1,80 @@
+{
+ "run": "53147992874",
+ "index": "kb/course_outline_index/index_san_diego_city_unread_fourth_s881.json",
+ "host": "https://sdccd.curriqunet.com/",
+ "system": "curriqunet",
+ "source_kind": "course_outline",
+ "slugs": "san_diego_city",
+ "part": 1,
+ "of": 1,
+ "wanted": 1,
+ "slice": 1,
+ "collects": [
+  "slo",
+  "objective"
+ ],
+ "objectives_printed": true,
+ "parser_fingerprint": "2629a09aeac9be1183829d0cea92009f",
+ "not_read": [],
+ "at": "2027-01-01T13:57:24Z",
+ "complete": true,
+ "summary": {
+  "read": 1,
+  "shapes": {
+   "groups": 1
+  },
+  "status_not_200": 0,
+  "outcomes": 1
+ },
+ "rows": [
+  {
+   "code": "DRAM 270",
+   "title": "Theatre Arts Internship / Work Experience",
+   "course_id": 11790,
+   "control_number": "CCC000589883",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "San Diego City College",
+   "report": "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11790?entityType=Course&reportId=4",
+   "college_slug": "san_diego_city",
+   "status": 200,
+   "final_url": "https://sdccd.curriqunet.com/DynamicReports/AllFieldsReportByEntity/11790?entityType=Course&reportId=4",
+   "access": "public",
+   "title_printed": "All Fields",
+   "chars": 10427,
+   "text_cut": false,
+   "html_chars": 717143,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "groups",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [],
+   "maps_to": null,
+   "groups": [
+    {
+     "group": "City",
+     "heading": "Student Learning Outcomes",
+     "lead": null,
+     "outcomes": [
+      "Students will be able to apply knowledge of Dramatic Arts & Theatre and utilize hands-on experience to demonstrate readiness within the field."
+     ],
+     "maps_to": null,
+     "shape": "paragraph",
+     "fingerprint": "e5cbf7d54bf0e97a215e863a96f8940e"
+    }
+   ],
+   "parsed_from": "html",
+   "fingerprint": null,
+   "objectives": [
+    "Convert related classroom instruction to the employment environment through development of job-related behavioral learning objectives.",
+    "Develop necessary competencies for successful employment through actual on-the-job and related in-school experiences.",
+    "Apply critical thinking strategies to resolve problems in the workplace.",
+    "Develop organizational skills by completing required paperwork accurately and on time and by attending required Work Experience sessions and conferences with instructor-coordinator and supervisor."
+   ],
+   "objectives_heading": "Student Learning Objectives",
+   "objectives_lead": "Upon successful completion of the course the student will be able to:",
+   "objectives_fingerprint": "1d5d8c0de1a4127374f73dc7400b75f7"
+  }
+ ]
+}

@@ -43,6 +43,9 @@ OBJECTIVES_ON_SOME_OUTLINES = {
     "sjcc.curriqunet.com/352": "San Jose City College's Course Outline of Record prints Course Objectives on 75 of the "
                                "603 outlines of read 48526216401, between Student Learning Outcomes and Course Lecture "
                                "Content, and on none of the five outlines of trials 48524033829 and 48525417151.",
+    "evc.curriqunet.com/41": "Evergreen Valley College's outline heads a section Objectives between Learning Outcomes and "
+                             "Course Lecture Content, and leaves it empty on 20 of the 24 outlines of read 53150303196 and "
+                             "on 253 of the 425 that an outside reader filed on December 5, 2026.",
 }
 
 

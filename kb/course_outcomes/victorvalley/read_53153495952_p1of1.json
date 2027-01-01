@@ -1,0 +1,82 @@
+{
+ "run": "53153495952",
+ "index": "kb/course_outline_index/index_victor_valley_unread_fourth_s881.json",
+ "host": "https://victorvalley.curriqunet.com/",
+ "system": "curriqunet",
+ "source_kind": "course_outline",
+ "slugs": "victor_valley",
+ "part": 1,
+ "of": 1,
+ "wanted": 1,
+ "slice": 1,
+ "collects": [
+  "slo",
+  "objective"
+ ],
+ "objectives_printed": true,
+ "parser_fingerprint": "6ca76d6d56bf1534ea92d6ada4ad3513",
+ "not_read": [],
+ "at": "2027-01-01T14:45:12Z",
+ "complete": true,
+ "summary": {
+  "read": 1,
+  "shapes": {
+   "list": 1
+  },
+  "status_not_200": 0,
+  "outcomes": 5
+ },
+ "rows": [
+  {
+   "code": "GEOG 110",
+   "title": "Introduction to Geographic Information Systems (GIS) with lab",
+   "course_id": 4378,
+   "control_number": "CCC000530180",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Victor Valley College",
+   "report": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4378?entityType=Course&reportId=270",
+   "college_slug": "victor_valley",
+   "status": 200,
+   "final_url": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4378?entityType=Course&reportId=270",
+   "access": "public",
+   "title_printed": "Course Outline",
+   "chars": 6371,
+   "text_cut": false,
+   "html_chars": 673088,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Identify fundamental concepts in Geography Information Systems and understand how to use them in spatial analysis.",
+    "Identify GIS data sources.",
+    "Demonstrate how GPS navigational devices are used in GIS.",
+    "Create a map of an area and understand how GIS assists in the spatial analysis of the region.",
+    "Plan, evaluate and execute a GIS project."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "771838efe21017df395f54c8c0dbcc05",
+   "objectives": [
+    "Describe the history and development of GIS within Geography.",
+    "Explain the importance of GIS in the spatial analysis of global regions.",
+    "Explain how the application of GIS follows the scientific method.",
+    "Define and demonstrate how GIS can be used to analyze spatial problems related to such features as the physical environment, population and transportation flows.",
+    "Analyze GIS case studies and identify how the use of GIS resulted in solutions to problems.",
+    "Define basic terms in GIS.",
+    "Explain the significance of 'fields' and 'objects' in GIS.",
+    "Explain the use of 'vector' and 'rastor' in GIS.",
+    "Collect locational data of at least three attributes within an area using a GPS navigation system and apply this data to develop a map using GIS.",
+    "Spatially analyze the GIS map and explain its value in depicting real world interactions.",
+    "Identify a GIS problem and develop a strategy to solve the problem using GIS.",
+    "Determine necessary date collection needed to solve the problem identified.",
+    "Using the map created, spatially analyze the solution to the problem."
+   ],
+   "objectives_heading": "Instructional Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "b8e92317590c94afcf40d050276ed8f5"
+  }
+ ]
+}

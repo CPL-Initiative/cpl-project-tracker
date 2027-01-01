@@ -1,0 +1,38 @@
+{
+ "_about": "Victor Valley College: 1 course that COBI counts (1 on a program in teach-out alone) with no SLOs and no objectives on file, whose public outline no read had opened, each at the address the college's own list gives it (S881).",
+ "url": "https://victorvalley.curriqunet.com/",
+ "client": null,
+ "report_title": "outline",
+ "report_ids": null,
+ "status_keep": "Active",
+ "decimal_codes": true,
+ "host": "victorvalley",
+ "source": [
+  "kb/course_outline_index/index_50931905814.json"
+ ],
+ "index": {
+  "GEOG 110": [
+   {
+    "course_id": 4378,
+    "title": "Introduction to Geographic Information Systems (GIS) with lab",
+    "proposal_type": "01. Course Substantial Revision",
+    "reports": [
+     "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4378?entityType=Course&reportId=270"
+    ]
+   }
+  ]
+ },
+ "courses": [
+  {
+   "code": "GEOG 110",
+   "title": "Introduction to Geographic Information Systems (GIS) with lab",
+   "course_id": 4378,
+   "control_number": "CCC000530180",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Victor Valley College",
+   "report": "https://victorvalley.curriqunet.com/DynamicReports/AllFieldsReportByEntity/4378?entityType=Course&reportId=270",
+   "college_slug": "victor_valley"
+  }
+ ]
+}
