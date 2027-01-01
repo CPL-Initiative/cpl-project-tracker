@@ -1,0 +1,308 @@
+{
+ "run": "53103954619",
+ "index": "kb/course_outline_index/index_chaffey_unread_s881.json",
+ "host": "https://chaffey.curriqunet.com/",
+ "system": "curriqunet",
+ "source_kind": "course_outline",
+ "slugs": "chaffey",
+ "part": 1,
+ "of": 1,
+ "collects": [
+  "slo",
+  "objective"
+ ],
+ "objectives_printed": true,
+ "parser_fingerprint": "9e0f51276eab24b5e522cfc2b601e445",
+ "user_agent": "Mozilla/5.0 (compatible; CPLInitiativeCatalogCensus/1.0 (California Community Colleges CPL Initiative; +https://cpl-initiative.github.io/cpl-project-tracker/))",
+ "wanted": 4,
+ "slice": 4,
+ "catalog": {
+  "to_read": 4,
+  "not_read": 0,
+  "named_by_records": 4
+ },
+ "not_read": [],
+ "at": "2027-01-01T07:03:34Z",
+ "complete": true,
+ "summary": {
+  "read": 4,
+  "shapes": {
+   "list": 4
+  },
+  "status_not_200": 0,
+  "outcomes": 21
+ },
+ "outline_counts": {
+  "rows": 4,
+  "with_slos": 4,
+  "objectives_only": 0,
+  "no_list": 0,
+  "from_pdf": 0,
+  "slo_lines": 21,
+  "aces_ilo_lines": 4,
+  "objectives": 43,
+  "skips": {}
+ },
+ "rows": [
+  {
+   "code": "JOUR 10",
+   "title": "Introduction to Newswriting",
+   "course_id": 8542,
+   "report": "https://chaffey.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8542?entityType=Course&reportId=225",
+   "named_by": [
+    "chaffey"
+   ],
+   "college_from_file": true,
+   "college": "Chaffey College",
+   "status": 200,
+   "final_url": "https://chaffey.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8542?entityType=Course&reportId=225",
+   "access": "ok",
+   "chars": 105207,
+   "html_chars": 105207,
+   "text_cut": false,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Information Prioritization: Evaluates the order of importance of gathered information for effective storytelling. (JOURNALISM)",
+    "Interviewing Techniques: Conducts interviews while documenting responses accurately. (JOURNALISM)",
+    "Multimedia Storytelling: Produces short and long form news stories using a combination of written, visual, audio, and video formats. (JOURNALISM)",
+    "Editing and Production: Edits multimedia content for accuracy, clarity, and professional presentation. (JOURNALISM)",
+    "Decision-Making: Applies ethical considerations in news gathering, writing, and multimedia storytelling. (JOURNALISM)"
+   ],
+   "maps_to": null,
+   "parsed_from": "html",
+   "fingerprint": "05ed6c810cddf09a5a909fcd417753a3",
+   "institutional_outcomes": [
+    {
+     "text": "Content Development: Develops and/or adapts content that is intentional in its ability to convey a message to a particular audience. (ACES-ILO: Communication)",
+     "ilo": "Communication"
+    }
+   ],
+   "objectives": [
+    "Evaluate issues and events for news value using a variety of criteria.",
+    "Recognize and define legal issues as they apply to news writing.",
+    "Articulate ethical considerations of news writing.",
+    "Plan, prepare, conduct, and properly document interviews.",
+    "Critically observe and document meetings, speeches, press conferences, and other newsworthy events.",
+    "Organize notes and other documentation in a logical, cohesive manner.",
+    "Write simple leads",
+    "Write simple and complex/long form news articles using the inverted pyramid and other formats",
+    "Perform complex thinking and writing tasks under pressure of deadlines.",
+    "Apply Associated Press style to articles",
+    "Edit own and others’ articles for proper spelling, grammar and AP Style",
+    "Interpret and apply legal issues to works created."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "b7951bd988561d60de1621e478e2ee9e",
+   "code_printed": "JOUR 10",
+   "title_printed": "Introduction to Newswriting",
+   "sections_printed": [
+    "Course Objectives",
+    "Student Learning Outcomes"
+   ],
+   "confidence": 90,
+   "flags": [
+    "source_chaffey_outline_report",
+    "aces_ilo_lines_split_out"
+   ]
+  },
+  {
+   "code": "JOUR 11",
+   "title": "Introduction to Multimedia Reporting",
+   "course_id": 8543,
+   "report": "https://chaffey.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8543?entityType=Course&reportId=225",
+   "named_by": [
+    "chaffey"
+   ],
+   "college_from_file": true,
+   "college": "Chaffey College",
+   "status": 200,
+   "final_url": "https://chaffey.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8543?entityType=Course&reportId=225",
+   "access": "ok",
+   "chars": 93782,
+   "html_chars": 93782,
+   "text_cut": false,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Information Prioritization: Evaluates the order of importance of gathered information for effective storytelling. (JOURNALISM)",
+    "Interviewing Techniques: Conducts interviews while documenting responses accurately. (JOURNALISM)",
+    "Multimedia Storytelling: Produces short and long form news stories using a combination of written, visual, audio, and video formats. (JOURNALISM)",
+    "Decision-Making: Applies ethical considerations in news gathering, writing, and multimedia storytelling. (JOURNALISM)"
+   ],
+   "maps_to": null,
+   "parsed_from": "html",
+   "fingerprint": "f65d04120407e05e0c8c41399aeb9938",
+   "institutional_outcomes": [
+    {
+     "text": "Content Development: Develops and/or adapts content that is intentional in its ability to convey a message to a particular audience. (ACES-ILO: Communication)",
+     "ilo": "Communication"
+    }
+   ],
+   "objectives": [
+    "Write an in-depth report about a specific event.",
+    "Decide order of importance of information gathered.",
+    "Observe an event and accurately report on it.",
+    "Clearly summarize an event.",
+    "Write an in-depth feature story.",
+    "Write a concise letter to the editor using standard argumentative logic.",
+    "Research in detail using all sources, including the Internet and interviews.",
+    "Identify and correct misspelling and grammar problems common to journalism.",
+    "Construct news stories through blog and social media posts.",
+    "Produce news stories using audio and video.",
+    "Edit audio and video.",
+    "Interpret and apply legal issues to works created.",
+    "Assess digital storytelling strategies, knowing when and how to use traditional print, audio, video, multimedia, and other visual and social media.",
+    "Develop digital research strategies."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "43fe6a5f99889165e64d195d479853af",
+   "code_printed": "JOUR 11",
+   "title_printed": "Introduction to Multimedia Reporting",
+   "sections_printed": [
+    "Course Objectives",
+    "Student Learning Outcomes"
+   ],
+   "confidence": 90,
+   "flags": [
+    "source_chaffey_outline_report",
+    "aces_ilo_lines_split_out"
+   ]
+  },
+  {
+   "code": "JOUR 30",
+   "title": "Introduction to Community Reporting",
+   "course_id": 8545,
+   "report": "https://chaffey.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8545?entityType=Course&reportId=225",
+   "named_by": [
+    "chaffey"
+   ],
+   "college_from_file": true,
+   "college": "Chaffey College",
+   "status": 200,
+   "final_url": "https://chaffey.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8545?entityType=Course&reportId=225",
+   "access": "ok",
+   "chars": 91410,
+   "html_chars": 91410,
+   "text_cut": false,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Interviewing Techniques: Conducts interviews while documenting responses accurately. (JOURNALISM)",
+    "Editing and Production: Edits multimedia content for accuracy, clarity, and professional presentation. (JOURNALISM)",
+    "Decision-Making: Applies ethical considerations in news gathering, writing, and multimedia storytelling. (JOURNALISM)",
+    "Media Law Application: Assesses digital storytelling strategies while considering media law, fair use, and copyright regulations. (JOURNALISM)",
+    "News Assignment and Delegation: Manages relevant news stories within a team setting. (JOURNALISM)",
+    "Deadline and Workflow Management: Organizes production deadlines efficiently while ensuring content accuracy and coherence. (JOURNALISM)"
+   ],
+   "maps_to": null,
+   "parsed_from": "html",
+   "fingerprint": "a7cfc343bcdb7062a1dff7cfb743f6df",
+   "institutional_outcomes": [
+    {
+     "text": "Professional/Discipline Norms: Understands discipline norms and expectations around codes of conduct and how to apply them in their academic and career endeavors. (ACES-ILO: Professionalism)",
+     "ilo": "Professionalism"
+    }
+   ],
+   "objectives": [
+    "Define relevant news content",
+    "Gather news information weekly",
+    "Edit basic news and information into publishable form, with attention to accuracy, clarity, thoroughness, fairness, AP style, and media law and ethics",
+    "Identify legal issues affecting media",
+    "Identify ethical issues affecting media",
+    "Develop a basic understanding of effective newspaper design/layout",
+    "Recognize the different formats of news stories, such as written, visual, audio, or multimedia",
+    "Build a portfolio of completed projects for student media that demonstrates a range of basic storytelling formats/styles"
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "9db9526da07b12cf45333f2e94c55a6d",
+   "code_printed": "JOUR 30",
+   "title_printed": "Introduction to Community Reporting",
+   "sections_printed": [
+    "Course Objectives",
+    "Student Learning Outcomes"
+   ],
+   "confidence": 90,
+   "flags": [
+    "source_chaffey_outline_report",
+    "aces_ilo_lines_split_out"
+   ]
+  },
+  {
+   "code": "JOUR 31",
+   "title": "Introduction to Editorial Leadership",
+   "course_id": 8546,
+   "report": "https://chaffey.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8546?entityType=Course&reportId=225",
+   "named_by": [
+    "chaffey"
+   ],
+   "college_from_file": true,
+   "college": "Chaffey College",
+   "status": 200,
+   "final_url": "https://chaffey.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8546?entityType=Course&reportId=225",
+   "access": "ok",
+   "chars": 91176,
+   "html_chars": 91176,
+   "text_cut": false,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Interviewing Techniques: Conducts interviews while documenting responses accurately. (JOURNALISM)",
+    "Multimedia Storytelling: Produces short and long form news stories using a combination of written, visual, audio, and video formats. (JOURNALISM)",
+    "Decision-Making: Applies ethical considerations in news gathering, writing, and multimedia storytelling. (JOURNALISM)",
+    "Media Law Application: Assesses digital storytelling strategies while considering media law, fair use, and copyright regulations. (JOURNALISM)",
+    "News Assignment and Delegation: Manages relevant news stories within a team setting. (JOURNALISM)",
+    "Deadline and Workflow Management: Organizes production deadlines efficiently while ensuring content accuracy and coherence. (JOURNALISM)"
+   ],
+   "maps_to": null,
+   "parsed_from": "html",
+   "fingerprint": "e43fc63b349f0d55874cb4535d361e58",
+   "institutional_outcomes": [
+    {
+     "text": "Professional/Discipline Norms: Understands discipline norms and expectations around codes of conduct and how to apply them in their academic and career endeavors. (ACES-ILO: Professionalism)",
+     "ilo": "Professionalism"
+    }
+   ],
+   "objectives": [
+    "Identify and assign relevant news stories.",
+    "Gather news information weekly",
+    "Edit advanced news and information into publishable form, with attention to accuracy, clarity, thoroughness, fairness, AP style, and media law and ethics",
+    "Analyze legal issues affecting media",
+    "Analyze ethical issues affecting media",
+    "Develop leadership and management skills as an editor",
+    "Design effective layout for story presentation",
+    "Collaborate to produce news and feature stories using written, visual, audio, video or other multimedia formats",
+    "Build a portfolio of completed projects for student media that demonstrates a range of advanced storytelling formats/styles."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "cb33817ee9fee1497b8ea41b0d914352",
+   "code_printed": "JOUR 31",
+   "title_printed": "Introduction to Editorial Leadership",
+   "sections_printed": [
+    "Course Objectives",
+    "Student Learning Outcomes"
+   ],
+   "confidence": 90,
+   "flags": [
+    "source_chaffey_outline_report",
+    "aces_ilo_lines_split_out"
+   ]
+  }
+ ]
+}
