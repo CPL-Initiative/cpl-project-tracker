@@ -1755,7 +1755,7 @@ def renamed_on(sent: list[dict], left: list[dict]) -> dict:
 # The one load of outlines already on file (host=renamed_outlines in kb/course_outcomes/.load): it reads no page and no filed
 # read, only the table, and adds the rows renamed_rows() gives. slugs= keeps the colleges named; none means every college.
 RENAMED_HOST = "renamed_outlines"
-RENAMED_CEILING = 1100   # the plan that was read filed 992 rows; a rule that widened files none until a person reads its plan
+RENAMED_CEILING = 0   # this branch only: print the whole plan from the live table and post nothing
 ROW_SELECT = ("course_outcomes?select=id,college,course_code,course_title,kind,heading,lead,outcomes,maps_to,shape,fingerprint,"
               "source_url,source_kind,source_system,read_run&order=id&id=in.(%s)")
 
