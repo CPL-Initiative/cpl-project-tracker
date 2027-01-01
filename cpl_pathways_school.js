@@ -154,7 +154,7 @@
     asks.sort(function (a, b) { return b.names.length - a.names.length || a.c.t.localeCompare(b.c.t); });
     other.sort(function (a, b) { return a.localeCompare(b); });
     if (!V.share) V.share = K.share(V.at);
-    R().fill(V.top, [V.share]);
+    R().fill(V.top, []);
     R().fill(V.credit, credit.length ? [R().heading("Classes that lead to CPL")].concat(K.table("Classes that lead to CPL at " + s.school, ["Class", "Certification", "Closest CPL"], credit, FEW, function (r) {
       var a = r.at, says = (a.units ? "Up to " + w.many(a.units, "unit") + " at " : "") + a.college, b = F().word(says, function () { now.go({ college: a.college, cred: a.cred.t }); });
       b.setAttribute("aria-label", says + ": " + a.cred.t);
@@ -172,6 +172,8 @@
         .concat(taught ? [K.td(r.at ? [r.at.college, el("span", "cplpcr-c", w.said(K.few(r.at.codes)))] : "", "Taught at")] : [], [K.td(b ? [b] : "", "Request")]);
     })) : []);
     R().fill(V.other, other.length ? [R().heading("Other classes")].concat(K.table("Classes that lead to no single certification", ["Class"], other, FEW, function (n) { return [K.th(n)]; })) : []);
+    // Copy link and Print stand in the first card, as on a credential's and a partner's page: above it runs the header's blue.
+    ([V.credit, V.near, V.asks, V.other].filter(function (n) { return n.firstChild; })[0] || V.top).appendChild(V.share);
   }
   function lead(s) {
     var n = s.classes.length, c = s.classes.filter(function (x) { return x.leads.length; }).length, w = W();
@@ -228,7 +230,7 @@
       IN + ".cplpsc-names { list-style:none; margin:0; padding:0; } " + IN + ".cplpsc-names li { margin:0 0 4px; }",
       IN + ".cplpsc-list { list-style:none; margin:0; padding:0; columns:3 240px; column-gap:28px; } " + IN + ".cplpsc-list li { break-inside:avoid; padding:6px 0; } " + IN + ".cplpsc-list small { display:block; color:var(--text-muted); }",
       IN + ".cplpsc-find { display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; margin:14px 0; } " + IN + ".cplpsc-find[hidden] { display:none; } " + IN + ".cplpsc-find label { font-weight:600; } " + IN + ".cplpsc-find input { flex:0 1 320px; min-height:44px; padding:8px 12px; border:1px solid var(--field-edge, var(--text-muted)); border-radius:8px; background:var(--surface-opaque); color:var(--text-body); font:inherit; } " + IN + ".cplpsc-count { color:var(--text-muted); }",
-      IN + ".cplpsc-top .cplpcr-share { padding:0; margin:12px 0; } " + IN + "section:empty { display:none; }"
+      IN + ".cplpsc-top ~ .cplpf-box .cplpcr-share { padding:12px 0 0; } " + IN + "section:empty { display:none; }"
     ].join("\n");
     document.head.appendChild(s);
   }

@@ -142,6 +142,8 @@ const CLASSES = { regions: ["Inland Empire/Desert", "Los Angeles"], colleges: { 
   page = SC.draw(Object.assign(sctx("Grossmont Adult School"), { rows: G, data: { colleges: three, credentials: [{ t: CNA, a: [[0, 6, []], [1, 3, []], [2, 3, []]] }] }, collegeName: (k) => three[k][0] }));
   check("⭐ (j) the closest college is the nearest one, not the one with more units", /Los Angeles (Pierce|Mission) College/.test(txt(page.querySelector("tbody tr"))) && !/Lemoore/.test(txt(page.querySelector("tbody tr"))), txt(page).slice(0, 300));
   check("(j) every school in the index has a place to measure from", REAL.schools.every((x) => (REAL.points || {})[x[0]]), REAL.schools.filter((x) => !(REAL.points || {})[x[0]]).map((x) => x[0]));
+  const tools = page.querySelectorAll(".cplpcr-share"), firstCard = Array.from(page.querySelectorAll(".cplpf-box")).find((b) => b.querySelector("h3"));
+  check("(k) Copy link and Print stand once, in the page's first card: above it runs the header's blue, where a blue word is faint in dark mode", tools.length === 1 && !!firstCard && firstCard.contains(tools[0]) && /Copy link.*Print/.test(txt(tools[0])), tools.length);
   const far = SC.near(CNA, "Palo Verde College"), chaffey = SC.near("Emergency Medical Technician", "Chaffey College");
   check("(j) a class across the region is not nearby: Palo Verde lists none from the Inland Empire's cities", far && !far.here.some((x) => /Chino|Corona|Riverside|San Bernardino|Fontana/.test(x.school)), far && far.here.map((x) => x.school));
   check("(j) and Chaffey still lists Chino Valley's EMT class", chaffey.here.some((x) => x.school === "Chino Valley Adult School"), chaffey.here.map((x) => x.school));
