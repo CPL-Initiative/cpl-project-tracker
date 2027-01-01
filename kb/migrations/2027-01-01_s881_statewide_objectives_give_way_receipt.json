@@ -1,0 +1,1977 @@
+{
+ "_what": "A statewide objective list gives way to the college's own: 220 statewide rows at 16 colleges that stood beside the college's own objectives leave, each by its id, and add_statewide_objectives() takes such a row away by itself from now on. Written by kb/_statewide_objectives.py from this receipt and kb/reference/ccn_courses.json.",
+ "migration": "kb/migrations/2027-01-01_s881_statewide_objectives_give_way.sql",
+ "rollback": "kb/migrations/2027-01-01_s881_statewide_objectives_give_way_rollback.sql",
+ "table": "public.course_outcomes (220 rows leave; kind objective, source_system ccn_template, flag statewide_template)",
+ "ruling": "The lead, 2026-12-31: \"Keep the labeled statewide substitutes where a college publishes nothing.\" (memory row r-objectives-and-slos-next-collect-push-sam-2026-12-31)",
+ "read_live": {
+  "at": "2027-01-01T08:54:54.818262+00:00",
+  "table_rows": 183019,
+  "statewide": 898,
+  "colleges": 72,
+  "beside_own": 220
+ },
+ "by_college": {
+  "Cabrillo College": 20,
+  "Cerritos College": 18,
+  "Coastline Community College": 14,
+  "College of the Redwoods": 22,
+  "College of the Siskiyous": 2,
+  "Columbia College": 16,
+  "Contra Costa College": 21,
+  "El Camino College": 1,
+  "Fresno City College": 12,
+  "Lake Tahoe Community College": 9,
+  "Los Medanos College": 11,
+  "Mission College": 21,
+  "Modesto Junior College": 16,
+  "San Joaquin Delta College": 17,
+  "San Jose City College": 17,
+  "Santa Rosa Junior College": 3
+ },
+ "the_page_showed_the_statewide_list": {
+  "why": "A page shows the newest read of a kind. At these courses the college's own list is older than the statewide row: the outlines print the code as \"ARTHC 1100\", the function as it first stood did not know that as ARTH C1100, and it added a statewide row over a list already on file.",
+  "courses": {
+   "College of the Siskiyous": [
+    "ARTH C1100",
+    "ARTH C1200"
+   ],
+   "El Camino College": [
+    "ARTH C1100"
+   ],
+   "Santa Rosa Junior College": [
+    "BIOL C1000",
+    "CDEV C1000",
+    "SOCI C1000"
+   ]
+  }
+ },
+ "loaded_at": "2026-12-31T06:27:28.388506+00:00",
+ "removed": {
+  "Cabrillo College": {
+   "ARTH C1100": 215309,
+   "ARTH C1200": 215310,
+   "COMM C1000": 215311,
+   "COMM C1000H": 215312,
+   "ECON C2001": 215313,
+   "ECON C2002": 215314,
+   "ENGL C1000": 215315,
+   "ENGL C1000H": 215316,
+   "ENGL C1001": 215317,
+   "ENGL C1001H": 215318,
+   "ENGL C1002": 215319,
+   "ENGL C1002H": 215320,
+   "HIST C1001": 215321,
+   "HIST C1001H": 215322,
+   "HIST C1002": 215323,
+   "HIST C1002H": 215324,
+   "POLS C1000": 215325,
+   "POLS C1000H": 215326,
+   "PSYC C1000": 215327,
+   "STAT C1000": 215328
+  },
+  "Cerritos College": {
+   "ARTH C1100": 215352,
+   "CDEV C1000": 215353,
+   "COMM C1000": 215354,
+   "COMM C1004": 215355,
+   "ECON C2001": 215356,
+   "ECON C2002": 215357,
+   "ENGL C1000": 215358,
+   "ENGL C1000E": 215359,
+   "ENGL C1001": 215360,
+   "ENGL C1002": 215361,
+   "ENGL C1003": 215362,
+   "HIST C1001": 215363,
+   "HIST C1002": 215364,
+   "POLS C1000": 215365,
+   "PSYC C1000": 215366,
+   "SOCI C1000": 215367,
+   "STAT C1000": 215368,
+   "STAT C1000E": 215369
+  },
+  "Coastline Community College": {
+   "ARTH C1100": 215399,
+   "ARTH C1200": 215400,
+   "COMM C1000": 215401,
+   "ECON C2001": 215402,
+   "ECON C2002": 215403,
+   "ENGL C1000": 215404,
+   "ENGL C1001": 215405,
+   "ENGL C1002": 215406,
+   "ENGL C1003": 215407,
+   "HIST C1001": 215408,
+   "HIST C1002": 215409,
+   "POLS C1000": 215410,
+   "PSYC C1000": 215411,
+   "STAT C1000": 215412
+  },
+  "College of the Redwoods": {
+   "ANTH C1001": 215466,
+   "ANTH C1001L": 215467,
+   "ARTH C1100": 215468,
+   "ARTH C1200": 215469,
+   "ASTR C1001": 215470,
+   "BIOL C1000": 215471,
+   "CDEV C1000": 215472,
+   "COMM C1000": 215473,
+   "COMM C1004": 215474,
+   "ECON C2001": 215475,
+   "ECON C2002": 215476,
+   "ENGL C1000": 215477,
+   "ENGL C1001": 215478,
+   "ENGL C1002": 215479,
+   "HIST C1001": 215480,
+   "HIST C1002": 215481,
+   "MATH C2210": 215482,
+   "MATH C2220": 215483,
+   "PSYC C1000": 215484,
+   "SOCI C1000": 215485,
+   "STAT C1000": 215486,
+   "STAT C1000E": 215487
+  },
+  "College of the Siskiyous": {
+   "ARTH C1100": 215495,
+   "ARTH C1200": 215496
+  },
+  "Columbia College": {
+   "ARTH C1100": 215498,
+   "ARTH C1200": 215499,
+   "COMM C1000": 215500,
+   "ECON C2001": 215501,
+   "ECON C2002": 215502,
+   "ENGL C1000": 215503,
+   "ENGL C1000E": 215504,
+   "ENGL C1001": 215505,
+   "ENGL C1002": 215506,
+   "HIST C1001": 215507,
+   "HIST C1002": 215508,
+   "MATH C2210": 215509,
+   "MATH C2220": 215510,
+   "POLS C1000": 215511,
+   "PSYC C1000": 215512,
+   "STAT C1000": 215513
+  },
+  "Contra Costa College": {
+   "ARTH C1100": 215536,
+   "ARTH C1200": 215537,
+   "ASTR C1001": 215538,
+   "BIOL C1000": 215539,
+   "CDEV C1000": 215540,
+   "COMM C1000": 215541,
+   "COMM C1004": 215542,
+   "ECON C2001": 215543,
+   "ECON C2002": 215544,
+   "ENGL C1000": 215545,
+   "ENGL C1000E": 215546,
+   "ENGL C1001": 215547,
+   "ENGL C1003": 215548,
+   "HIST C1001": 215549,
+   "HIST C1002": 215550,
+   "MATH C2210": 215551,
+   "MATH C2220": 215552,
+   "POLS C1000": 215553,
+   "PSYC C1000": 215554,
+   "SOCI C1000": 215555,
+   "STAT C1000": 215556
+  },
+  "El Camino College": {
+   "ARTH C1100": 215646
+  },
+  "Fresno City College": {
+   "ARTH C1100H": 215681,
+   "ARTH C1200H": 215682,
+   "ECON C2001": 215683,
+   "ECON C2001H": 215684,
+   "ECON C2002": 215685,
+   "ECON C2002H": 215686,
+   "ENGL C1000H": 215687,
+   "ENGL C1001H": 215688,
+   "HIST C1002H": 215689,
+   "POLS C1000H": 215690,
+   "PSYC C1000H": 215691,
+   "SOCI C1000H": 215692
+  },
+  "Lake Tahoe Community College": {
+   "COMM C1000": 215798,
+   "ECON C2001": 215799,
+   "ECON C2002": 215800,
+   "ENGL C1000": 215801,
+   "ENGL C1001": 215802,
+   "ENGL C1002": 215803,
+   "POLS C1000": 215804,
+   "PSYC C1000": 215805,
+   "STAT C1000": 215806
+  },
+  "Los Medanos College": {
+   "COMM C1000": 215823,
+   "ECON C2001": 215824,
+   "ECON C2002": 215825,
+   "ENGL C1000": 215826,
+   "ENGL C1000E": 215827,
+   "ENGL C1001": 215828,
+   "HIST C1001": 215829,
+   "HIST C1002": 215830,
+   "POLS C1000": 215831,
+   "PSYC C1000": 215832,
+   "STAT C1000": 215833
+  },
+  "Mission College": {
+   "ARTH C1100": 215885,
+   "ARTH C1200": 215886,
+   "COMM C1000": 215887,
+   "COMM C1000H": 215888,
+   "ECON C2001": 215889,
+   "ECON C2002": 215890,
+   "ENGL C1000": 215891,
+   "ENGL C1000E": 215892,
+   "ENGL C1001": 215893,
+   "ENGL C1003": 215894,
+   "HIST C1001": 215895,
+   "HIST C1001H": 215896,
+   "HIST C1002": 215897,
+   "HIST C1002H": 215898,
+   "POLS C1000": 215899,
+   "POLS C1000H": 215900,
+   "PSYC C1000": 215901,
+   "PSYC C1000H": 215902,
+   "STAT C1000": 215903,
+   "STAT C1000E": 215904,
+   "STAT C1000H": 215905
+  },
+  "Modesto Junior College": {
+   "ANTH C1000": 215906,
+   "ANTH C1001": 215907,
+   "ARTH C1100": 215908,
+   "ARTH C1200": 215909,
+   "COMM C1000": 215910,
+   "ECON C2001": 215911,
+   "ECON C2002": 215912,
+   "ENGL C1000": 215913,
+   "ENGL C1000E": 215914,
+   "ENGL C1001": 215915,
+   "ENGL C1002": 215916,
+   "HIST C1001": 215917,
+   "HIST C1002": 215918,
+   "POLS C1000": 215919,
+   "PSYC C1000": 215920,
+   "STAT C1000": 215921
+  },
+  "San Joaquin Delta College": {
+   "ARTH C1100": 216062,
+   "ARTH C1200": 216063,
+   "COMM C1000": 216064,
+   "ECON C2001": 216065,
+   "ECON C2002": 216066,
+   "ENGL C1000": 216067,
+   "ENGL C1000E": 216068,
+   "ENGL C1001": 216069,
+   "ENGL C1002": 216070,
+   "ENGL C1003": 216071,
+   "HIST C1001": 216072,
+   "HIST C1002": 216073,
+   "POLS C1000": 216074,
+   "POLS C1000H": 216075,
+   "PSYC C1000": 216076,
+   "STAT C1000": 216077,
+   "STAT C1000E": 216078
+  },
+  "San Jose City College": {
+   "ARTH C1100": 216079,
+   "COMM C1000": 216081,
+   "COMM C1000H": 216082,
+   "ECON C2001": 216083,
+   "ECON C2002": 216084,
+   "ENGL C1000": 216085,
+   "ENGL C1001": 216086,
+   "ENGL C1002": 216087,
+   "HIST C1001": 216088,
+   "HIST C1001H": 216089,
+   "HIST C1002": 216090,
+   "HIST C1002H": 216091,
+   "POLS C1000": 216092,
+   "POLS C1000H": 216093,
+   "PSYC C1000": 216094,
+   "PSYC C1000H": 216095,
+   "STAT C1000": 216096
+  },
+  "Santa Rosa Junior College": {
+   "BIOL C1000": 216110,
+   "CDEV C1000": 216111,
+   "SOCI C1000": 216112
+  }
+ },
+ "beside": {
+  "_what": "The ids of the college's own rows, in the order of `removed`.",
+  "Cabrillo College": {
+   "ARTH C1100": [
+    219333
+   ],
+   "ARTH C1200": [
+    219332
+   ],
+   "COMM C1000": [
+    219754
+   ],
+   "COMM C1000H": [
+    219755
+   ],
+   "ECON C2001": [
+    219977
+   ],
+   "ECON C2002": [
+    219978
+   ],
+   "ENGL C1000": [
+    220020
+   ],
+   "ENGL C1000H": [
+    220021
+   ],
+   "ENGL C1001": [
+    220022
+   ],
+   "ENGL C1001H": [
+    220023
+   ],
+   "ENGL C1002": [
+    220024
+   ],
+   "ENGL C1002H": [
+    220025
+   ],
+   "HIST C1001": [
+    220301
+   ],
+   "HIST C1001H": [
+    220302
+   ],
+   "HIST C1002": [
+    220324
+   ],
+   "HIST C1002H": [
+    220325
+   ],
+   "POLS C1000": [
+    220840
+   ],
+   "POLS C1000H": [
+    220841
+   ],
+   "PSYC C1000": [
+    220845
+   ],
+   "STAT C1000": [
+    220956
+   ]
+  },
+  "Cerritos College": {
+   "ARTH C1100": [
+    229322
+   ],
+   "CDEV C1000": [
+    229476
+   ],
+   "COMM C1000": [
+    228272
+   ],
+   "COMM C1004": [
+    229549
+   ],
+   "ECON C2001": [
+    228377
+   ],
+   "ECON C2002": [
+    229654
+   ],
+   "ENGL C1000": [
+    228438
+   ],
+   "ENGL C1000E": [
+    229719
+   ],
+   "ENGL C1001": [
+    228439
+   ],
+   "ENGL C1002": [
+    229720
+   ],
+   "ENGL C1003": [
+    228440
+   ],
+   "HIST C1001": [
+    229856
+   ],
+   "HIST C1002": [
+    228570
+   ],
+   "POLS C1000": [
+    230203
+   ],
+   "PSYC C1000": [
+    230213
+   ],
+   "SOCI C1000": [
+    230260
+   ],
+   "STAT C1000": [
+    230282
+   ],
+   "STAT C1000E": [
+    228998
+   ]
+  },
+  "Coastline Community College": {
+   "ARTH C1100": [
+    234936
+   ],
+   "ARTH C1200": [
+    234938
+   ],
+   "COMM C1000": [
+    234940
+   ],
+   "ECON C2001": [
+    234942
+   ],
+   "ECON C2002": [
+    234944
+   ],
+   "ENGL C1000": [
+    234946
+   ],
+   "ENGL C1001": [
+    234948
+   ],
+   "ENGL C1002": [
+    234950
+   ],
+   "ENGL C1003": [
+    234952
+   ],
+   "HIST C1001": [
+    234954
+   ],
+   "HIST C1002": [
+    234956
+   ],
+   "POLS C1000": [
+    234958
+   ],
+   "PSYC C1000": [
+    234960
+   ],
+   "STAT C1000": [
+    234962
+   ]
+  },
+  "College of the Redwoods": {
+   "ANTH C1001": [
+    231444
+   ],
+   "ANTH C1001L": [
+    231445
+   ],
+   "ARTH C1100": [
+    231490
+   ],
+   "ARTH C1200": [
+    231491
+   ],
+   "ASTR C1001": [
+    231500
+   ],
+   "BIOL C1000": [
+    231518
+   ],
+   "CDEV C1000": [
+    231539
+   ],
+   "COMM C1000": [
+    231569
+   ],
+   "COMM C1004": [
+    231570
+   ],
+   "ECON C2001": [
+    231663
+   ],
+   "ECON C2002": [
+    231664
+   ],
+   "ENGL C1000": [
+    231691
+   ],
+   "ENGL C1001": [
+    231692
+   ],
+   "ENGL C1002": [
+    231693
+   ],
+   "HIST C1001": [
+    231874
+   ],
+   "HIST C1002": [
+    231875
+   ],
+   "MATH C2210": [
+    231955
+   ],
+   "MATH C2220": [
+    231956
+   ],
+   "PSYC C1000": [
+    232098
+   ],
+   "SOCI C1000": [
+    232198
+   ],
+   "STAT C1000": [
+    232209
+   ],
+   "STAT C1000E": [
+    232210
+   ]
+  },
+  "College of the Siskiyous": {
+   "ARTH C1100": [
+    36704
+   ],
+   "ARTH C1200": [
+    36706
+   ]
+  },
+  "Columbia College": {
+   "ARTH C1100": [
+    221070
+   ],
+   "ARTH C1200": [
+    221071
+   ],
+   "COMM C1000": [
+    221180
+   ],
+   "ECON C2001": [
+    221204
+   ],
+   "ECON C2002": [
+    221205
+   ],
+   "ENGL C1000": [
+    221236
+   ],
+   "ENGL C1000E": [
+    221237
+   ],
+   "ENGL C1001": [
+    221238
+   ],
+   "ENGL C1002": [
+    221239
+   ],
+   "HIST C1001": [
+    221432
+   ],
+   "HIST C1002": [
+    221433
+   ],
+   "MATH C2210": [
+    221501
+   ],
+   "MATH C2220": [
+    221502
+   ],
+   "POLS C1000": [
+    221597
+   ],
+   "PSYC C1000": [
+    221601
+   ],
+   "STAT C1000": [
+    221637
+   ]
+  },
+  "Contra Costa College": {
+   "ARTH C1100": [
+    230495
+   ],
+   "ARTH C1200": [
+    230496
+   ],
+   "ASTR C1001": [
+    230497
+   ],
+   "BIOL C1000": [
+    230525
+   ],
+   "CDEV C1000": [
+    230587
+   ],
+   "COMM C1000": [
+    230619
+   ],
+   "COMM C1004": [
+    230620
+   ],
+   "ECON C2001": [
+    230792
+   ],
+   "ECON C2002": [
+    230793
+   ],
+   "ENGL C1000": [
+    230827
+   ],
+   "ENGL C1000E": [
+    230828
+   ],
+   "ENGL C1001": [
+    230829
+   ],
+   "ENGL C1003": [
+    230822
+   ],
+   "HIST C1001": [
+    230963
+   ],
+   "HIST C1002": [
+    230964
+   ],
+   "MATH C2210": [
+    231035
+   ],
+   "MATH C2220": [
+    231036
+   ],
+   "POLS C1000": [
+    231306
+   ],
+   "PSYC C1000": [
+    231311
+   ],
+   "SOCI C1000": [
+    231338
+   ],
+   "STAT C1000": [
+    231368
+   ]
+  },
+  "El Camino College": {
+   "ARTH C1100": [
+    141158
+   ]
+  },
+  "Fresno City College": {
+   "ARTH C1100H": [
+    218754
+   ],
+   "ARTH C1200H": [
+    218756
+   ],
+   "ECON C2001": [
+    218888
+   ],
+   "ECON C2001H": [
+    218890
+   ],
+   "ECON C2002": [
+    218892
+   ],
+   "ECON C2002H": [
+    218894
+   ],
+   "ENGL C1000H": [
+    218918
+   ],
+   "ENGL C1001H": [
+    218920
+   ],
+   "HIST C1002H": [
+    219022
+   ],
+   "POLS C1000H": [
+    219094
+   ],
+   "PSYC C1000H": [
+    219108
+   ],
+   "SOCI C1000H": [
+    219124
+   ]
+  },
+  "Lake Tahoe Community College": {
+   "COMM C1000": [
+    221893
+   ],
+   "ECON C2001": [
+    222035
+   ],
+   "ECON C2002": [
+    222036
+   ],
+   "ENGL C1000": [
+    222068
+   ],
+   "ENGL C1001": [
+    222070
+   ],
+   "ENGL C1002": [
+    222071
+   ],
+   "POLS C1000": [
+    222648
+   ],
+   "PSYC C1000": [
+    222658
+   ],
+   "STAT C1000": [
+    222796
+   ]
+  },
+  "Los Medanos College": {
+   "COMM C1000": [
+    224964
+   ],
+   "ECON C2001": [
+    224990
+   ],
+   "ECON C2002": [
+    224991
+   ],
+   "ENGL C1000": [
+    225004
+   ],
+   "ENGL C1000E": [
+    225005
+   ],
+   "ENGL C1001": [
+    225003
+   ],
+   "HIST C1001": [
+    225038
+   ],
+   "HIST C1002": [
+    225039
+   ],
+   "POLS C1000": [
+    225179
+   ],
+   "PSYC C1000": [
+    225180
+   ],
+   "STAT C1000": [
+    225202
+   ]
+  },
+  "Mission College": {
+   "ARTH C1100": [
+    223117
+   ],
+   "ARTH C1200": [
+    223118
+   ],
+   "COMM C1000": [
+    223350
+   ],
+   "COMM C1000H": [
+    223351
+   ],
+   "ECON C2001": [
+    223383
+   ],
+   "ECON C2002": [
+    223384
+   ],
+   "ENGL C1000": [
+    226419
+   ],
+   "ENGL C1000E": [
+    226421
+   ],
+   "ENGL C1001": [
+    226423
+   ],
+   "ENGL C1003": [
+    226424
+   ],
+   "HIST C1001": [
+    226639
+   ],
+   "HIST C1001H": [
+    226640
+   ],
+   "HIST C1002": [
+    226641
+   ],
+   "HIST C1002H": [
+    226642
+   ],
+   "POLS C1000": [
+    227094
+   ],
+   "POLS C1000H": [
+    227095
+   ],
+   "PSYC C1000": [
+    227108
+   ],
+   "PSYC C1000H": [
+    227109
+   ],
+   "STAT C1000": [
+    227154
+   ],
+   "STAT C1000E": [
+    227155
+   ],
+   "STAT C1000H": [
+    227156
+   ]
+  },
+  "Modesto Junior College": {
+   "ANTH C1000": [
+    223538
+   ],
+   "ANTH C1001": [
+    223539
+   ],
+   "ARTH C1100": [
+    223607
+   ],
+   "ARTH C1200": [
+    223608
+   ],
+   "COMM C1000": [
+    223854
+   ],
+   "ECON C2001": [
+    223919
+   ],
+   "ECON C2002": [
+    223920
+   ],
+   "ENGL C1000": [
+    224056
+   ],
+   "ENGL C1000E": [
+    224057
+   ],
+   "ENGL C1001": [
+    224058
+   ],
+   "ENGL C1002": [
+    224059
+   ],
+   "HIST C1001": [
+    224216
+   ],
+   "HIST C1002": [
+    224217
+   ],
+   "POLS C1000": [
+    224702
+   ],
+   "PSYC C1000": [
+    224714
+   ],
+   "STAT C1000": [
+    224827
+   ]
+  },
+  "San Joaquin Delta College": {
+   "ARTH C1100": [
+    225487
+   ],
+   "ARTH C1200": [
+    225974
+   ],
+   "COMM C1000": [
+    226047
+   ],
+   "ECON C2001": [
+    225663
+   ],
+   "ECON C2002": [
+    226151
+   ],
+   "ENGL C1000": [
+    225692
+   ],
+   "ENGL C1000E": [
+    226180
+   ],
+   "ENGL C1001": [
+    225693
+   ],
+   "ENGL C1002": [
+    226181
+   ],
+   "ENGL C1003": [
+    225694
+   ],
+   "HIST C1001": [
+    226240
+   ],
+   "HIST C1002": [
+    225754
+   ],
+   "POLS C1000": [
+    225868
+   ],
+   "POLS C1000H": [
+    226354
+   ],
+   "PSYC C1000": [
+    226363
+   ],
+   "STAT C1000": [
+    226394
+   ],
+   "STAT C1000E": [
+    225909
+   ]
+  },
+  "San Jose City College": {
+   "ARTH C1100": [
+    227250
+   ],
+   "COMM C1000": [
+    227257
+   ],
+   "COMM C1000H": [
+    227258
+   ],
+   "ECON C2001": [
+    227273
+   ],
+   "ECON C2002": [
+    227274
+   ],
+   "ENGL C1000": [
+    227275
+   ],
+   "ENGL C1001": [
+    227276
+   ],
+   "ENGL C1002": [
+    227277
+   ],
+   "HIST C1001": [
+    227284
+   ],
+   "HIST C1001H": [
+    227285
+   ],
+   "HIST C1002": [
+    227286
+   ],
+   "HIST C1002H": [
+    227287
+   ],
+   "POLS C1000": [
+    227295
+   ],
+   "POLS C1000H": [
+    227296
+   ],
+   "PSYC C1000": [
+    227297
+   ],
+   "PSYC C1000H": [
+    227298
+   ],
+   "STAT C1000": [
+    227306
+   ]
+  },
+  "Santa Rosa Junior College": {
+   "BIOL C1000": [
+    137745,
+    137755
+   ],
+   "CDEV C1000": [
+    137791,
+    137825
+   ],
+   "SOCI C1000": [
+    139213,
+    139227
+   ]
+  }
+ },
+ "images": {
+  "_what": "Every other column of a removed row, by its course code: the same at each college.",
+  "ANTH C1000": {
+   "confidence": 90,
+   "course_title": "Introduction to Biological Anthropology with Lab",
+   "fingerprint": "a93039bf76fe85790f182ff35182d032",
+   "flags": [
+    "statewide_template"
+   ],
+   "heading": "Course Objectives/Outcomes",
+   "kind": "objective",
+   "lead": "At the conclusion of this course, the student should be able to",
+   "maps_to": null,
+   "outcomes": [
+    "Demonstrate an understanding of the scientific method and an ability to interpret data to arrive at reasoned conclusions.",
+    "Identify the principles of human inheritance, molecular biology, genetics, and evolutionary processes from the perspective of biological anthropology.",
+    "Identify the biological and cultural factors responsible for human variation.",
+    "Identify and compare primate and hominin species in terms of their osteological, morphological, and/or behavioral adaptations."
+   ],
+   "read_run": 20261231,
+   "shape": "list",
+   "source_kind": "other",
+   "source_system": "ccn_template",
+   "source_url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-anth-c1000-introduction-to-biological-anthropology-with-lab-a11y.pdf?la=en&hash=3564B6C06E77A235BBF2CB3DB9AF8FA58BCCED1D"
+  },
+  "ANTH C1001": {
+   "confidence": 90,
+   "course_title": "Introduction to Biological Anthropology",
+   "fingerprint": "a93039bf76fe85790f182ff35182d032",
+   "flags": [
+    "statewide_template"
+   ],
+   "heading": "Course Objectives/Outcomes",
+   "kind": "objective",
+   "lead": "At the conclusion of this course, the student should be able to",
+   "maps_to": null,
+   "outcomes": [
+    "Demonstrate an understanding of the scientific method and an ability to interpret data to arrive at reasoned conclusions.",
+    "Identify the principles of human inheritance, molecular biology, genetics, and evolutionary processes from the perspective of biological anthropology.",
+    "Identify the biological and cultural factors responsible for human variation.",
+    "Identify and compare primate and hominin species in terms of their osteological, morphological, and/or behavioral adaptations."
+   ],
+   "read_run": 20261231,
+   "shape": "list",
+   "source_kind": "other",
+   "source_system": "ccn_template",
+   "source_url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-anth-c1001-introduction-to-biological-anthropology-a11y.pdf?la=en&hash=96286B9DA22E5D2BC2BB4D75DAC4B9A3DF89ACC5"
+  },
+  "ANTH C1001L": {
+   "confidence": 90,
+   "course_title": "Biological Anthropology Lab",
+   "fingerprint": "55b5b172d499bda68243b1b6cb42dc1a",
+   "flags": [
+    "statewide_template"
+   ],
+   "heading": "Course Objectives/Outcomes",
+   "kind": "objective",
+   "lead": "At the conclusion of this course, the student should be able to",
+   "maps_to": null,
+   "outcomes": [
+    "Demonstrate an understanding of the scientific method and an ability to interpret data to arrive at reasoned conclusions.",
+    "Describe the principles of human inheritance, genetics, and evolutionary processes.",
+    "Identify and compare primate and hominin species in terms of their osteological, morphological, and/or behavioral adaptations."
+   ],
+   "read_run": 20261231,
+   "shape": "list",
+   "source_kind": "other",
+   "source_system": "ccn_template",
+   "source_url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-anth-c1001l-biological-anthropology-lab-a11y.pdf?la=en&hash=EA74453D6C49CCE335173A442F719244F7E3E35D"
+  },
+  "ARTH C1100": {
+   "confidence": 90,
+   "course_title": "Survey of Art from Prehistory to the Medieval Era",
+   "fingerprint": "682fb2db9c444e135e7a1d3ca5d6fe5a",
+   "flags": [
+    "statewide_template"
+   ],
+   "heading": "Course Objectives/Outcomes",
+   "kind": "objective",
+   "lead": "At the conclusion of this course, the student should be able to",
+   "maps_to": null,
+   "outcomes": [
+    "Identify, examine, and assess representative works of art and architecture from prehistory to the medieval era employing appropriate art historical terminology.",
+    "Analyze works of art and architecture in terms of aesthetic, socio-political, religious, historical, technological, and cultural contexts in which they were created.",
+    "Develop critical thinking, information literacy, and problem solving through an engagement with art, architecture, artists, and patrons from prehistory to the medieval era."
+   ],
+   "read_run": 20261231,
+   "shape": "list",
+   "source_kind": "other",
+   "source_system": "ccn_template",
+   "source_url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-arth-c1100-survey-of-art-from-prehistory-to-the-medieval-era-jan2025-v2-a11y.pdf?la=en&hash=4A5CDC6E82EF8AC8A2C47F378B741F00A17AEE1F"
+  },
+  "ARTH C1100H": {
+   "confidence": 90,
+   "course_title": "Survey of Art from Prehistory to the Medieval Era - Honors",
+   "fingerprint": "682fb2db9c444e135e7a1d3ca5d6fe5a",
+   "flags": [
+    "statewide_template"
+   ],
+   "heading": "Course Objectives/Outcomes",
+   "kind": "objective",
+   "lead": "At the conclusion of this course, the student should be able to",
+   "maps_to": null,
+   "outcomes": [
+    "Identify, examine, and assess representative works of art and architecture from prehistory to the medieval era employing appropriate art historical terminology.",
+    "Analyze works of art and architecture in terms of aesthetic, socio-political, religious, historical, technological, and cultural contexts in which they were created.",
+    "Develop critical thinking, information literacy, and problem solving through an engagement with art, architecture, artists, and patrons from prehistory to the medieval era."
+   ],
+   "read_run": 20261231,
+   "shape": "list",
+   "source_kind": "other",
+   "source_system": "ccn_template",
+   "source_url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccncoursetemplatearthc1100hsurveyofartfromprehistorytothemedievalerahonorsjan2025v2a11y.pdf?la=en&hash=344CCBBBC57C37EEFDC0B39B4FB0A36534BEA7CD"
+  },
+  "ARTH C1200": {
+   "confidence": 90,
+   "course_title": "Survey of Art from the Renaissance to Contemporary",
+   "fingerprint": "594c451e66897978e7689d7a0df89378",
+   "flags": [
+    "statewide_template"
+   ],
+   "heading": "Course Objectives/Outcomes",
+   "kind": "objective",
+   "lead": "At the conclusion of this course, the student should be able to",
+   "maps_to": null,
+   "outcomes": [
+    "Identify, examine, and assess representative works of art and architecture from the Renaissance to the contemporary period employing appropriate art historical terminology.",
+    "Analyze works of art and architecture and critique them in terms of aesthetic, socio-political, religious, historical, technological, and cultural contexts in which they were created.",
+    "Develop critical thinking, information literacy, and problem solving through an engagement with art, architecture, artists, and patrons from the Renaissance to the contemporary period."
+   ],
+   "read_run": 20261231,
+   "shape": "list",
+   "source_kind": "other",
+   "source_system": "ccn_template",
+   "source_url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-arth-c1200-survey-of-art-from-the-renaissance-to-contemporary-jan2025-v2-a11y.pdf?la=en&hash=814A7BC9F5BD6278F55C31D5826622BFDF28D150"
+  },
+  "ARTH C1200H": {
+   "confidence": 90,
+   "course_title": "Survey of Art from the Renaissance to Contemporary - Honors",
+   "fingerprint": "594c451e66897978e7689d7a0df89378",
+   "flags": [
+    "statewide_template"
+   ],
+   "heading": "Course Objectives/Outcomes",
+   "kind": "objective",
+   "lead": "At the conclusion of this course, the student should be able to",
+   "maps_to": null,
+   "outcomes": [
+    "Identify, examine, and assess representative works of art and architecture from the Renaissance to the contemporary period employing appropriate art historical terminology.",
+    "Analyze works of art and architecture and critique them in terms of aesthetic, socio-political, religious, historical, technological, and cultural contexts in which they were created.",
+    "Develop critical thinking, information literacy, and problem solving through an engagement with art, architecture, artists, and patrons from the Renaissance to the contemporary period."
+   ],
+   "read_run": 20261231,
+   "shape": "list",
+   "source_kind": "other",
+   "source_system": "ccn_template",
+   "source_url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccncoursetemplatearthc1200hsurveyofartfromtherenaissancetocontemporaryhonorsjan2025v2a11y.pdf?la=en&hash=8849A2E5006AFD332DB8AC62858B87B9F4C04A3A"
+  },
+  "ASTR C1001": {
+   "confidence": 90,
+   "course_title": "Introduction to Astronomy",
+   "fingerprint": "f94669bc851b565a5c034ded43931c5c",
+   "flags": [
+    "statewide_template"
+   ],
+   "heading": "Course Objectives/Outcomes",
+   "kind": "objective",
+   "lead": "At the conclusion of this course, the student should be able to",
+   "maps_to": null,
+   "outcomes": [
+    "Apply fundamental theoretical principles and evidence-based reasoning to explain how observations and data inform our current understanding of the universe and everyday phenomena.",
+    "Distinguish and compare the size, scale, and structure of astronomical objects.",
+    "Describe the diverse perspectives and contributions that have shaped humanity's understanding of the universe through the field of astronomy."
+   ],
+   "read_run": 20261231,
+   "shape": "list",
+   "source_kind": "other",
+   "source_system": "ccn_template",
+   "source_url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-astr-c1001-introduction-to-astronomy-a11y.pdf?la=en&hash=25FF84AE0D86BE4E22271187FEBDD741E35C37F8"
+  },
+  "BIOL C1000": {
+   "confidence": 90,
+   "course_title": "Introduction to Biology with Lab",
+   "fingerprint": "98cfc6789f96c591eb8f4535deec36ba",
+   "flags": [
+    "statewide_template"
+   ],
+   "heading": "Course Objectives/Outcomes",
+   "kind": "objective",
+   "lead": "At the conclusion of this course, the student should be able to",
+   "maps_to": null,
+   "outcomes": [
+    "Apply the scientific method, including recognizing the elements of experimental design, gathering and analyzing data, and interpreting results.",
+    "Demonstrate scientific literacy by evaluating social, ethical, and equity issues connected to biological sciences",
+    "Describe how living things are made of smaller structures that work together to enable the organism to survive.",
+    "Compare how living things depend on each other and the physical environment as they interact to obtain, change, and exchange matter and energy.",
+    "Explain how the diversity of living things is the result of evolution of organisms through mechanisms such as heredity, random change, and natural selection.",
+    "Collaborate on laboratory investigations of the biological content using appropriate, safe methods and equipment."
+   ],
+   "read_run": 20261231,
+   "shape": "list",
+   "source_kind": "other",
+   "source_system": "ccn_template",
+   "source_url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-biol-c1000-introduction-to-biology-with-lab-ca-a11y.pdf?la=en&hash=2FC5355FBCB34D63CF969926132E2E44EDB9BA6D"
+  },
+  "CDEV C1000": {
+   "confidence": 90,
+   "course_title": "Child Growth and Development",
+   "fingerprint": "1bae24f77874a158709e5cd76f66f6ae",
+   "flags": [
+    "statewide_template"
+   ],
+   "heading": "Course Objectives/Outcomes",
+   "kind": "objective",
+   "lead": "At the conclusion of this course, the student should be able to",
+   "maps_to": null,
+   "outcomes": [
+    "Identify the typical progression of development across all domains.",
+    "Describe the impact of multiple factors on development and well-being, including those related to biology, environment, culture, and social interactions.",
+    "Summarize major theories of child development.",
+    "Apply objective and ethical techniques and skills when observing, describing, and evaluating behavior in children.",
+    "Differentiate characteristics of typical and atypical development."
+   ],
+   "read_run": 20261231,
+   "shape": "list",
+   "source_kind": "other",
+   "source_system": "ccn_template",
+   "source_url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-cdev-c1000-child-growth-and-development-a11y.pdf?la=en&hash=6300C784D377C808D3F8CE264E3170A97FD79DC6"
+  },
+  "COMM C1000": {
+   "confidence": 90,
+   "course_title": "Introduction to Public Speaking",
+   "fingerprint": "56f942c5b10eb9dc1d2e332e45e0f633",
+   "flags": [
+    "statewide_template"
+   ],
+   "heading": "Course Objectives/Outcomes",
+   "kind": "objective",
+   "lead": "At the conclusion of this course, the student should be able to",
+   "maps_to": null,
+   "outcomes": [
+    "Apply rhetorical theories to create and analyze public speeches in a variety of contexts including historical and/or contemporary.",
+    "Formulate and implement effective research strategies to gather information and ideas from primary and secondary sources, evaluating them for credibility, accuracy, and relevancy.",
+    "Employ sound reasoning and construct compelling arguments in support of a guiding thesis and organizational pattern appropriate for the audience, occasion, and purpose",
+    "Demonstrate rhetorical sensitivity to diversity, equity, inclusion, accessibility, and belonging and adhere to ethical communication practices which include truthfulness, accuracy, honesty, and reason.",
+    "Compose and deliver a variety of speeches, including Informative and Persuasive speeches, to a live audience (one to many) using effective delivery practices.",
+    "Employ effective listening practices."
+   ],
+   "read_run": 20261231,
+   "shape": "list",
+   "source_kind": "other",
+   "source_system": "ccn_template",
+   "source_url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/template/ccn-template-final-introduction-to-public-speaking-august2024-c1000-a11y.pdf?la=en&hash=3E4E5D10D974799B3962D057AFCCB1D80E0B8D36"
+  },
+  "COMM C1000H": {
+   "confidence": 90,
+   "course_title": "Introduction to Public Speaking - Honors",
+   "fingerprint": "56f942c5b10eb9dc1d2e332e45e0f633",
+   "flags": [
+    "statewide_template"
+   ],
+   "heading": "Course Objectives/Outcomes",
+   "kind": "objective",
+   "lead": "At the conclusion of this course, the student should be able to",
+   "maps_to": null,
+   "outcomes": [
+    "Apply rhetorical theories to create and analyze public speeches in a variety of contexts including historical and/or contemporary.",
+    "Formulate and implement effective research strategies to gather information and ideas from primary and secondary sources, evaluating them for credibility, accuracy, and relevancy.",
+    "Employ sound reasoning and construct compelling arguments in support of a guiding thesis and organizational pattern appropriate for the audience, occasion, and purpose",
+    "Demonstrate rhetorical sensitivity to diversity, equity, inclusion, accessibility, and belonging and adhere to ethical communication practices which include truthfulness, accuracy, honesty, and reason.",
+    "Compose and deliver a variety of speeches, including Informative and Persuasive speeches, to a live audience (one to many) using effective delivery practices.",
+    "Employ effective listening practices."
+   ],
+   "read_run": 20261231,
+   "shape": "list",
+   "source_kind": "other",
+   "source_system": "ccn_template",
+   "source_url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/template/ccn-template-final-introduction-to-public-speaking-honors-aug2024c1000h-a11y.pdf?la=en&hash=8C762635E23D3BCC5930C31DDA5077A1806E9D58"
+  },
+  "COMM C1004": {
+   "confidence": 90,
+   "course_title": "Interpersonal Communication",
+   "fingerprint": "95fa0b7f56a79345f6f08308744939ff",
+   "flags": [
+    "statewide_template"
+   ],
+   "heading": "Course Objectives/Outcomes",
+   "kind": "objective",
+   "lead": "At the conclusion of this course, the student should be able to",
+   "maps_to": null,
+   "outcomes": [
+    "Evaluate and apply research methods and theories of interpersonal communication.",
+    "Analyze the ways that communication can create, develop and shape perceptions of personal and social identities including variables such as but not limited to culture, gender, ethnicity, race, age, and orientation.",
+    "Evaluate the influences of culture, gender, ethnicity, race, age, accessibility, and orientation on the development, maintenance, and dissolution of interpersonal relationships.",
+    "Critically assess and utilize ethical communication practices within interpersonal relationships as part of interpersonal communication competency.",
+    "Critically assess sources of conflict in interpersonal relationships and implement appropriate conflict management strategies."
+   ],
+   "read_run": 20261231,
+   "shape": "list",
+   "source_kind": "other",
+   "source_system": "ccn_template",
+   "source_url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-comm-c1004-interpersonal-communication-a11y.pdf?la=en&hash=CB6ECCD2C4E58841859B640E2FFD24E1873ED147"
+  },
+  "ECON C2001": {
+   "confidence": 90,
+   "course_title": "Principles of Microeconomics",
+   "fingerprint": "abc4430c6567a8be61ce145f4f555128",
+   "flags": [
+    "statewide_template"
+   ],
+   "heading": "Course Objectives/Outcomes",
+   "kind": "objective",
+   "lead": "At the conclusion of this course, the student should be able to",
+   "maps_to": null,
+   "outcomes": [
+    "Perform and interpret microeconomic calculations.",
+    "Apply microeconomic models to analyze market outcomes, including market failures and government policies.",
+    "Model how consumers and firms make decisions under a variety of market structures."
+   ],
+   "read_run": 20261231,
+   "shape": "list",
+   "source_kind": "other",
+   "source_system": "ccn_template",
+   "source_url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccncoursetemplateeconc2001principlesofmicroeconomicsjan2025v21a11y.pdf?la=en&hash=C63FA6DAE9337EF3B970F2BD5EA102E11EBE9978"
+  },
+  "ECON C2001H": {
+   "confidence": 90,
+   "course_title": "Principles of Microeconomics - Honors",
+   "fingerprint": "abc4430c6567a8be61ce145f4f555128",
+   "flags": [
+    "statewide_template"
+   ],
+   "heading": "Course Objectives/Outcomes",
+   "kind": "objective",
+   "lead": "At the conclusion of this course, the student should be able to",
+   "maps_to": null,
+   "outcomes": [
+    "Perform and interpret microeconomic calculations.",
+    "Apply microeconomic models to analyze market outcomes, including market failures and government policies.",
+    "Model how consumers and firms make decisions under a variety of market structures."
+   ],
+   "read_run": 20261231,
+   "shape": "list",
+   "source_kind": "other",
+   "source_system": "ccn_template",
+   "source_url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-econ-c2001h-principles-of-microeconomics-honors-jan2025-v2-a11y.pdf?la=en&hash=4E7D070D05DD294709070EE651302BE03784AFB3"
+  },
+  "ECON C2002": {
+   "confidence": 90,
+   "course_title": "Principles of Macroeconomics",
+   "fingerprint": "747e8d81ca5f34e63d30c955e42f2e7e",
+   "flags": [
+    "statewide_template"
+   ],
+   "heading": "Course Objectives/Outcomes",
+   "kind": "objective",
+   "lead": "At the conclusion of this course, the student should be able to",
+   "maps_to": null,
+   "outcomes": [
+    "Interpret and analyze domestic and international macroeconomic data.",
+    "Apply macroeconomic models to explain economic issues and outcomes.",
+    "Analyze the effects of macroeconomic policies."
+   ],
+   "read_run": 20261231,
+   "shape": "list",
+   "source_kind": "other",
+   "source_system": "ccn_template",
+   "source_url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-econ-c2002-principles-of-mamcroeconomics-jan2025-v2-a11y.pdf?la=en&hash=88616BC287210F9E8690DD3EFC85F2C6935C1EF1"
+  },
+  "ECON C2002H": {
+   "confidence": 90,
+   "course_title": "Principles of Macroeconomics - Honors",
+   "fingerprint": "747e8d81ca5f34e63d30c955e42f2e7e",
+   "flags": [
+    "statewide_template"
+   ],
+   "heading": "Course Objectives/Outcomes",
+   "kind": "objective",
+   "lead": "At the conclusion of this course, the student should be able to",
+   "maps_to": null,
+   "outcomes": [
+    "Interpret and analyze domestic and international macroeconomic data.",
+    "Apply macroeconomic models to explain economic issues and outcomes.",
+    "Analyze the effects of macroeconomic policies."
+   ],
+   "read_run": 20261231,
+   "shape": "list",
+   "source_kind": "other",
+   "source_system": "ccn_template",
+   "source_url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-econ-c2002h-principles-of-macroeconomics-honors-jan2025-v2-a11y.pdf?la=en&hash=1F0A7B5A4AF57D5B233135446D32F546D6E7C75A"
+  },
+  "ENGL C1000": {
+   "confidence": 90,
+   "course_title": "Academic Reading and Writing",
+   "fingerprint": "193df4028f455c05ca114ad0597bb1a7",
+   "flags": [
+    "statewide_template"
+   ],
+   "heading": "Course Objectives/Outcomes",
+   "kind": "objective",
+   "lead": "At the completion of this course, the student should be able to",
+   "maps_to": null,
+   "outcomes": [
+    "Read analytically to understand and respond to diverse academic texts.",
+    "Compose thesis-driven academic writing that demonstrates analysis and synthesis of sources as appropriate to the rhetorical situation.",
+    "Demonstrate strategies for planning, outlining, drafting, revising, editing, and proofreading written work."
+   ],
+   "read_run": 20261231,
+   "shape": "list",
+   "source_kind": "other",
+   "source_system": "ccn_template",
+   "source_url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/template/ccn-template-final-academic-reading-and-writing-aug2024c1000-a11y.pdf?la=en&hash=BA0658FCC4395754046989A1054424AD17F91F37"
+  },
+  "ENGL C1000E": {
+   "confidence": 90,
+   "course_title": "Academic Reading and Writing",
+   "fingerprint": "193df4028f455c05ca114ad0597bb1a7",
+   "flags": [
+    "statewide_template"
+   ],
+   "heading": "Course Objectives/Outcomes",
+   "kind": "objective",
+   "lead": "At the completion of this course, the student should be able to",
+   "maps_to": null,
+   "outcomes": [
+    "Read analytically to understand and respond to diverse academic texts.",
+    "Compose thesis-driven academic writing that demonstrates analysis and synthesis of sources as appropriate to the rhetorical situation.",
+    "Demonstrate strategies for planning, outlining, drafting, revising, editing, and proofreading written work."
+   ],
+   "read_run": 20261231,
+   "shape": "list",
+   "source_kind": "other",
+   "source_system": "ccn_template",
+   "source_url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/template/ccn-template-final-academic-reading-and-writing-embeddedsupport-aug2024c1000e-a11y.pdf?la=en&hash=454F7EC0757942A673888F637FCDA0228094433A"
+  },
+  "ENGL C1000H": {
+   "confidence": 90,
+   "course_title": "Academic Reading and Writing - Honors",
+   "fingerprint": "193df4028f455c05ca114ad0597bb1a7",
+   "flags": [
+    "statewide_template"
+   ],
+   "heading": "Course Objectives/Outcomes",
+   "kind": "objective",
+   "lead": "At the completion of this course, the student should be able to",
+   "maps_to": null,
+   "outcomes": [
+    "Read analytically to understand and respond to diverse academic texts.",
+    "Compose thesis-driven academic writing that demonstrates analysis and synthesis of sources as appropriate to the rhetorical situation.",
+    "Demonstrate strategies for planning, outlining, drafting, revising, editing, and proofreading written work."
+   ],
+   "read_run": 20261231,
+   "shape": "list",
+   "source_kind": "other",
+   "source_system": "ccn_template",
+   "source_url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/template/ccn-template-final-academic-reading-and-writing-honors-aug2024c1000h-a11y.pdf?la=en&hash=5D7E972FDA1459477EB2069D534B72030FCA3298"
+  },
+  "ENGL C1001": {
+   "confidence": 90,
+   "course_title": "Critical Thinking and Writing",
+   "fingerprint": "b06a131c3a0958b78ebb638b777fce6b",
+   "flags": [
+    "statewide_template"
+   ],
+   "heading": "Course Objectives/Outcomes",
+   "kind": "objective",
+   "lead": "At the conclusion of this course, the student should be able to",
+   "maps_to": null,
+   "outcomes": [
+    "Define, recognize, and utilize forms of critical reasoning, including deductive and inductive reasoning, in a variety of rhetorical contexts.",
+    "Reflect critically on one’s own thought processes to identify and avoid cognitive biases and common fallacies of language and thought.",
+    "Employ critical reading and research strategies to locate and evaluate complex texts representative of diverse experiences, perspectives, and forms of authority.",
+    "Evaluate and document evidence to construct arguments in a variety of rhetorical situations, distinguishing knowledge from belief and fact from judgment.",
+    "Draft written arguments to respond appropriately to texts, with attention to intended audience, purpose, and social context, and revise for clarity, cogency, persuasiveness, and soundness."
+   ],
+   "read_run": 20261231,
+   "shape": "list",
+   "source_kind": "other",
+   "source_system": "ccn_template",
+   "source_url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/template/ccn-template-final-critical-thinking-and-writing-aug2024-v2c1001-a11y.pdf?la=en&hash=B5BDC332D0D52C911453213508FB955DE6E471DC"
+  },
+  "ENGL C1001H": {
+   "confidence": 90,
+   "course_title": "Critical Thinking and Writing - Honors",
+   "fingerprint": "999dccd22dd50082215ae4c38bdadd28",
+   "flags": [
+    "statewide_template"
+   ],
+   "heading": "Course Objectives/Outcomes",
+   "kind": "objective",
+   "lead": "At the conclusion of this course, the student should be able to",
+   "maps_to": null,
+   "outcomes": [
+    "Define, recognize, and utilize forms of critical reasoning, including deductive and inductive reasoning, in a variety of rhetorical contexts.",
+    "Reflect critically on one’s own thought processes to identify and avoid cognitive biases and common fallacies of language and thought.",
+    "Employ critical reading and research strategies to locate and evaluate complex texts, primarily non-fiction, representative of diverse experiences, perspectives, and forms of authority.",
+    "Evaluate and document evidence to construct arguments in a variety of rhetorical situations, distinguishing knowledge from belief and fact from judgment.",
+    "Draft written arguments to respond appropriately to texts, with attention to intended audience, purpose, and social context, and revise for clarity, cogency, persuasiveness, and soundness."
+   ],
+   "read_run": 20261231,
+   "shape": "list",
+   "source_kind": "other",
+   "source_system": "ccn_template",
+   "source_url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/template/ccn-template-final-critical-thinking-and-writing-honors-aug2024-v2c1001h-a11y.pdf?la=en&hash=3B32F5A84E2BF23FE77015545354B5760DC968C4"
+  },
+  "ENGL C1002": {
+   "confidence": 90,
+   "course_title": "Introduction to Literature",
+   "fingerprint": "456829b87f478fc18de486878a379d01",
+   "flags": [
+    "statewide_template"
+   ],
+   "heading": "Course Objectives/Outcomes",
+   "kind": "objective",
+   "lead": "At the conclusion of this course, the student should be able to",
+   "maps_to": null,
+   "outcomes": [
+    "Interpret and analyze a variety of diverse texts.",
+    "Identify key elements of major literary genres (including poetry, drama, fiction) in order to analyze and interpret texts.",
+    "Define common literary terms and apply them to the analysis of specific texts.",
+    "Compose formal written analyses of texts by diverse authors that demonstrate appropriate academic discourse and the conventions of literary analysis.",
+    "Integrate research, including primary and secondary sources, applying documentation skills responsibly and effectively."
+   ],
+   "read_run": 20261231,
+   "shape": "list",
+   "source_kind": "other",
+   "source_system": "ccn_template",
+   "source_url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-engl-c1002-introduction-to-literature-jan2025-v2-a11y.pdf?la=en&hash=3F6BC598908749AC1C0C99E068477C6C1440B5F9"
+  },
+  "ENGL C1002H": {
+   "confidence": 90,
+   "course_title": "Introduction to Literature - Honors",
+   "fingerprint": "456829b87f478fc18de486878a379d01",
+   "flags": [
+    "statewide_template"
+   ],
+   "heading": "Course Objectives/Outcomes",
+   "kind": "objective",
+   "lead": "At the conclusion of this course, the student should be able to",
+   "maps_to": null,
+   "outcomes": [
+    "Interpret and analyze a variety of diverse texts.",
+    "Identify key elements of major literary genres (including poetry, drama, fiction) in order to analyze and interpret texts.",
+    "Define common literary terms and apply them to the analysis of specific texts.",
+    "Compose formal written analyses of texts by diverse authors that demonstrate appropriate academic discourse and the conventions of literary analysis.",
+    "Integrate research, including primary and secondary sources, applying documentation skills responsibly and effectively."
+   ],
+   "read_run": 20261231,
+   "shape": "list",
+   "source_kind": "other",
+   "source_system": "ccn_template",
+   "source_url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-engl-c1002h-introduction-to-literature-honors-jan2025-v2-a11y.pdf?la=en&hash=DC01778F4AFD7F911F4A52118AB1622892A27155"
+  },
+  "ENGL C1003": {
+   "confidence": 90,
+   "course_title": "Critical Thinking and Writing through Literature",
+   "fingerprint": "280f13459978d7474ce8fbebf4a43e57",
+   "flags": [
+    "statewide_template"
+   ],
+   "heading": "Course Objectives/Outcomes",
+   "kind": "objective",
+   "lead": "At the conclusion of this course, the student should be able to",
+   "maps_to": null,
+   "outcomes": [
+    "Critically read, analyze, compare, and evaluate diverse complex literary texts.",
+    "Reflect critically on one’s own thought processes to identify and avoid cognitive biases and common fallacies of language and thought.",
+    "Compose thesis-driven arguments to suit a variety of rhetorical situations, including interpretation, evaluation, and literary analysis, supporting them with a variety of appropriate textual evidence and examples.",
+    "Identify a text's premise(s) and/or assumptions in various social, historical, cultural, psychological, or aesthetic contexts.",
+    "Analyze and employ logical and structural methods such as inductive and deductive reasoning, causation, and supporting claims with reasons, evidence, and responding to diverse perspectives and values.",
+    "Find, analyze, interpret, and evaluate primary and secondary sources, incorporating them into written work using appropriate documentation format without plagiarism.",
+    "Draft and revise writing for style, diction, and tone showing awareness of audience and social context, and the purpose of the specific writing task; engage in a revision process so that language use does not impede clarity or disrupt meaning.",
+    "Identify key elements of major genres (including poetry, drama, fiction) in order to analyze and interpret texts.",
+    "Define common literary terms and apply these to analysis of specific texts."
+   ],
+   "read_run": 20261231,
+   "shape": "list",
+   "source_kind": "other",
+   "source_system": "ccn_template",
+   "source_url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-engl-c1003-critical-thinking-and-writing-through-literature-jan2025-v2-a11y.pdf?la=en&hash=AF5EFEF0719AA42759D85598EC98F2067C5D9C5B"
+  },
+  "HIST C1001": {
+   "confidence": 90,
+   "course_title": "United States History to 1877",
+   "fingerprint": "4b45ff4d1ec21f9bf745d7611f454217",
+   "flags": [
+    "statewide_template"
+   ],
+   "heading": "Course Objectives/Outcomes",
+   "kind": "objective",
+   "lead": "At the conclusion of this course, the student should be able to",
+   "maps_to": null,
+   "outcomes": [
+    "Demonstrate the ability to interpret primary and secondary sources and to compose an argument which uses supportive evidence.",
+    "Demonstrate an understanding of U.S. History through analytical categories such as race, class, gender, sexuality, ethnicity.",
+    "Analyze economic, political, and cultural developments as well as social movements and assess their historical significance.",
+    "Analyze the relevance of Early American History to the present day."
+   ],
+   "read_run": 20261231,
+   "shape": "list",
+   "source_kind": "other",
+   "source_system": "ccn_template",
+   "source_url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-hist-c1001-united-states-history-to-1877-jan2025-v2-a11y.pdf?la=en&hash=26FD49DA7B1630CCC3394391ACF68740F2AFEE00"
+  },
+  "HIST C1001H": {
+   "confidence": 90,
+   "course_title": "United States History to 1877 - Honors",
+   "fingerprint": "4b45ff4d1ec21f9bf745d7611f454217",
+   "flags": [
+    "statewide_template"
+   ],
+   "heading": "Course Objectives/Outcomes",
+   "kind": "objective",
+   "lead": "At the conclusion of this course, the student should be able to",
+   "maps_to": null,
+   "outcomes": [
+    "Demonstrate the ability to interpret primary and secondary sources and to compose an argument which uses supportive evidence.",
+    "Demonstrate an understanding of U.S. History through analytical categories such as race, class, gender, sexuality, ethnicity.",
+    "Analyze economic, political, and cultural developments as well as social movements and assess their historical significance.",
+    "Analyze the relevance of Early American History to the present day."
+   ],
+   "read_run": 20261231,
+   "shape": "list",
+   "source_kind": "other",
+   "source_system": "ccn_template",
+   "source_url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-hist-c1001h-united-states-history-to-1877-honors-jan2025-v2-a11y.pdf?la=en&hash=353F8D6B39AD8C44D99BCC9DE23F5394B326B620"
+  },
+  "HIST C1002": {
+   "confidence": 90,
+   "course_title": "United States History since 1865",
+   "fingerprint": "09af0a318f6ab032bffe8e0ee2332051",
+   "flags": [
+    "statewide_template"
+   ],
+   "heading": "Course Objectives/Outcomes",
+   "kind": "objective",
+   "lead": "At the conclusion of this course, the student should be able to",
+   "maps_to": null,
+   "outcomes": [
+    "Demonstrate the ability to interpret primary and secondary sources and to compose an argument which uses supportive evidence.",
+    "Demonstrate an understanding of U.S. History through analytical categories such as race, class, gender, sexuality, and ethnicity.",
+    "Analyze economic, political, and cultural developments as well as social movements and assess their historical significance",
+    "Analyze the relevance of Modern American History to the present day."
+   ],
+   "read_run": 20261231,
+   "shape": "list",
+   "source_kind": "other",
+   "source_system": "ccn_template",
+   "source_url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-hist-c1002-united-states-since-1865-jan2025-v2-a11y.pdf?la=en&hash=9EF81DC7A972606224CBCCFA27A8713E25E7ADCE"
+  },
+  "HIST C1002H": {
+   "confidence": 90,
+   "course_title": "United States History since 1865 - Honors",
+   "fingerprint": "09af0a318f6ab032bffe8e0ee2332051",
+   "flags": [
+    "statewide_template"
+   ],
+   "heading": "Course Objectives/Outcomes",
+   "kind": "objective",
+   "lead": "At the conclusion of this course, the student should be able to",
+   "maps_to": null,
+   "outcomes": [
+    "Demonstrate the ability to interpret primary and secondary sources and to compose an argument which uses supportive evidence.",
+    "Demonstrate an understanding of U.S. History through analytical categories such as race, class, gender, sexuality, and ethnicity.",
+    "Analyze economic, political, and cultural developments as well as social movements and assess their historical significance",
+    "Analyze the relevance of Modern American History to the present day."
+   ],
+   "read_run": 20261231,
+   "shape": "list",
+   "source_kind": "other",
+   "source_system": "ccn_template",
+   "source_url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-hist-c1002h-united-states-since-1865-honors-jan2025-v2-a11y.pdf?la=en&hash=5E623D803C7EA48F528AF9523F5E0184B122B215"
+  },
+  "MATH C2210": {
+   "confidence": 90,
+   "course_title": "Calculus I: Early Transcendentals",
+   "fingerprint": "fe4069e98f7fa7c1ca41c370e1b23c92",
+   "flags": [
+    "statewide_template"
+   ],
+   "heading": "Course Objectives/Outcomes",
+   "kind": "objective",
+   "lead": "At the conclusion of this course, the student should be able to",
+   "maps_to": null,
+   "outcomes": [
+    "Compute the limit of a function and evaluate indeterminate forms using L'Hôpital's Rule.",
+    "Determine the continuity of a function.",
+    "Find the derivative of a function as a limit.",
+    "Find the equation of a tangent line to the graph of a function.",
+    "Compute derivatives using differentiation formulas.",
+    "Use differentiation to solve applications such as related rate problems and optimization problems.",
+    "Use implicit differentiation and find derivatives of transcendental functions.",
+    "Graph functions using methods of calculus.",
+    "Evaluate a definite integral as a limit.",
+    "Evaluate integrals using the Fundamental Theorem of Calculus.",
+    "Apply integration to find areas."
+   ],
+   "read_run": 20261231,
+   "shape": "list",
+   "source_kind": "other",
+   "source_system": "ccn_template",
+   "source_url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-math-c2210-calculus-i-early-transcendentals-a11y.pdf?la=en&hash=341BF921BF7CAF04DB5F469B1DE6A08D6A6BE93A"
+  },
+  "MATH C2220": {
+   "confidence": 90,
+   "course_title": "Calculus II: Early Transcendentals",
+   "fingerprint": "a59939b8063b66186505ea1173546909",
+   "flags": [
+    "statewide_template"
+   ],
+   "heading": "Course Objectives/Outcomes",
+   "kind": "objective",
+   "lead": "At the conclusion of this course, the student should be able to",
+   "maps_to": null,
+   "outcomes": [
+    "Apply integration to find areas and volumes.",
+    "Evaluate definite and indefinite integrals using a variety of integration formulas and techniques.",
+    "Use integration to solve applications such as work or length of a curve.",
+    "Evaluate improper integrals.",
+    "Determine convergence of sequences and series.",
+    "Represent functions as power series.",
+    "Graph, differentiate, and integrate functions in polar and parametric form."
+   ],
+   "read_run": 20261231,
+   "shape": "list",
+   "source_kind": "other",
+   "source_system": "ccn_template",
+   "source_url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-math-c2220-calculus-ii-early-transcendentals-a11y.pdf?la=en&hash=8249E60A2FE7845CDDF712B2B752E08949417BCF"
+  },
+  "POLS C1000": {
+   "confidence": 90,
+   "course_title": "American Government and Politics",
+   "fingerprint": "9ac875ebe72c8a94e01ba81863a9cc45",
+   "flags": [
+    "statewide_template"
+   ],
+   "heading": "Course Objectives/Outcomes",
+   "kind": "objective",
+   "lead": "At the conclusion of this course, the student should be able to",
+   "maps_to": null,
+   "outcomes": [
+    "Explain the founding and development of the U.S. and California Constitution.",
+    "Critique governing institutions and political processes within the United States and California.",
+    "Employ introductory political science research methods to contextualize contemporary political issues and operations in the United States and California",
+    "Assess civil liberties and civil rights of individuals and groups as articulated in the U.S. and California Constitutions and subsequent court decisions.",
+    "Investigate the role of identity and political ideology in shaping public opinion and public policy in the United States and California.",
+    "Analyze how to effectively participate in politics at the national, state, county, and/or city levels."
+   ],
+   "read_run": 20261231,
+   "shape": "list",
+   "source_kind": "other",
+   "source_system": "ccn_template",
+   "source_url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/template/ccn-template-final-american-government-and-politics-july2024c1000-a11y.pdf?la=en&hash=36CC76CCBBCE1A45179BB616CF31887121FA5735"
+  },
+  "POLS C1000H": {
+   "confidence": 90,
+   "course_title": "American Government and Politics - Honors",
+   "fingerprint": "9ac875ebe72c8a94e01ba81863a9cc45",
+   "flags": [
+    "statewide_template"
+   ],
+   "heading": "Course Objectives/Outcomes",
+   "kind": "objective",
+   "lead": "At the conclusion of this course, the student should be able to",
+   "maps_to": null,
+   "outcomes": [
+    "Explain the founding and development of the U.S. and California Constitution.",
+    "Critique governing institutions and political processes within the United States and California.",
+    "Employ introductory political science research methods to contextualize contemporary political issues and operations in the United States and California",
+    "Assess civil liberties and civil rights of individuals and groups as articulated in the U.S. and California Constitutions and subsequent court decisions.",
+    "Investigate the role of identity and political ideology in shaping public opinion and public policy in the United States and California.",
+    "Analyze how to effectively participate in politics at the national, state, county, and/or city levels."
+   ],
+   "read_run": 20261231,
+   "shape": "list",
+   "source_kind": "other",
+   "source_system": "ccn_template",
+   "source_url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/template/ccn-template-final-american-government-and-politics-honors-july2024c1000h-a11y.pdf?la=en&hash=6DB7744EE573FBCFE1BE3F6B5082DE75785C6244"
+  },
+  "PSYC C1000": {
+   "confidence": 90,
+   "course_title": "Introduction to Psychology",
+   "fingerprint": "4f5994aa4bbf2db38654108d80bc7743",
+   "flags": [
+    "statewide_template"
+   ],
+   "heading": "Course Objectives/Outcomes",
+   "kind": "objective",
+   "lead": "At the conclusion of this course, the student should be able to",
+   "maps_to": null,
+   "outcomes": [
+    "Demonstrate fundamental knowledge and comprehension of major concepts, theoretical perspectives, historical and cultural contexts, and empirical findings within the broad discipline of psychology.",
+    "Use a scientific approach (including critical and creative thinking) to understand individuals’ mind and behavior within psychological, biological, sociocultural, and ethnocultural contexts while recognizing that biases filter experiences.",
+    "Apply psychological theories, concepts, and values to individual, interpersonal, group, and societal issues to demonstrate awareness of self and others.",
+    "Draw logical and objective conclusions about the mind and behavior from evidence to show how psychology evaluates, modifies, and supports its claims and counters unsubstantiated statements, opinions or beliefs."
+   ],
+   "read_run": 20261231,
+   "shape": "list",
+   "source_kind": "other",
+   "source_system": "ccn_template",
+   "source_url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/template/ccn-template-final-introduction-to-psychology-aug2024c1000-a11y.pdf?la=en&hash=FFC14366EAD2DCF64574CB3A25CBE7767F198F0B"
+  },
+  "PSYC C1000H": {
+   "confidence": 90,
+   "course_title": "Introduction to Psychology - Honors",
+   "fingerprint": "e973594a9b8deda9bdb3d4389c584463",
+   "flags": [
+    "statewide_template"
+   ],
+   "heading": "Course Objectives/Outcomes",
+   "kind": "objective",
+   "lead": "At the completion of this course, the student should be able to",
+   "maps_to": null,
+   "outcomes": [
+    "Demonstrate fundamental knowledge and comprehension of major concepts, theoretical perspectives, historical and cultural contexts, and empirical findings within the broad discipline of psychology.",
+    "Use a scientific approach (including critical and creative thinking) to understand individuals’ mind and behavior within psychological, biological, sociocultural, and ethnocultural contexts while recognizing that biases filter experiences.",
+    "Apply psychological theories, concepts, and values to individual, interpersonal, group, and societal issues to demonstrate awareness of self and others.",
+    "Draw logical and objective conclusions about the mind and behavior from evidence to show how psychology evaluates, modifies, and supports its claims and counters unsubstantiated statements, opinions, or beliefs."
+   ],
+   "read_run": 20261231,
+   "shape": "list",
+   "source_kind": "other",
+   "source_system": "ccn_template",
+   "source_url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/template/ccn-template-final-introduction-to-psychology-honors-aug2024c1000h-a11y.pdf?la=en&hash=B3E36EA3E6E8C495DDAF8239F8264E6E1E20CAE1"
+  },
+  "SOCI C1000": {
+   "confidence": 90,
+   "course_title": "Introduction to Sociology",
+   "fingerprint": "fd8a6a55749bff9ac6e355bc4f2015d1",
+   "flags": [
+    "statewide_template"
+   ],
+   "heading": "Course Objectives/Outcomes",
+   "kind": "objective",
+   "lead": "At the conclusion of this course, the student should be able to",
+   "maps_to": null,
+   "outcomes": [
+    "Define and apply the sociological imagination to everyday life.",
+    "Compare a variety of major sociological theories and concepts and apply them to socially-constructed dynamics.",
+    "Explain what makes sociology a social/behavioral science and the methods sociologists use to ethically conduct research.",
+    "Analyze the origins and processes of social inequality, systemic oppression, and social change using an intersectional approach.",
+    "Identify and evaluate the social forces and structures that shape, guide, and influence individual and group behaviors in society."
+   ],
+   "read_run": 20261231,
+   "shape": "list",
+   "source_kind": "other",
+   "source_system": "ccn_template",
+   "source_url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-soci-c1000-introduction-to-sociology-ca-nc-a11y.pdf?la=en&hash=2651CD6437EEBD6E7AC944B8659DBE2B530A395B"
+  },
+  "SOCI C1000H": {
+   "confidence": 90,
+   "course_title": "Introduction to Sociology - Honors",
+   "fingerprint": "fd8a6a55749bff9ac6e355bc4f2015d1",
+   "flags": [
+    "statewide_template"
+   ],
+   "heading": "Course Objectives/Outcomes",
+   "kind": "objective",
+   "lead": "At the conclusion of this course, the student should be able to",
+   "maps_to": null,
+   "outcomes": [
+    "Define and apply the sociological imagination to everyday life.",
+    "Compare a variety of major sociological theories and concepts and apply them to socially-constructed dynamics.",
+    "Explain what makes sociology a social/behavioral science and the methods sociologists use to ethically conduct research.",
+    "Analyze the origins and processes of social inequality, systemic oppression, and social change using an intersectional approach.",
+    "Identify and evaluate the social forces and structures that shape, guide, and influence individual and group behaviors in society."
+   ],
+   "read_run": 20261231,
+   "shape": "list",
+   "source_kind": "other",
+   "source_system": "ccn_template",
+   "source_url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/common-course-numbering/ccn-course-template-soci-c1000h-introduction-to-sociology-honors-ca-nc-a11y.pdf?la=en&hash=109C3AA48D7F62E19F70F3E7C1D85FF7E9E92744"
+  },
+  "STAT C1000": {
+   "confidence": 90,
+   "course_title": "Introduction to Statistics",
+   "fingerprint": "1a6b8749c06951a0f54b82e25d4f7de6",
+   "flags": [
+    "statewide_template"
+   ],
+   "heading": "Course Objectives/Outcomes",
+   "kind": "objective",
+   "lead": "At the conclusion of this course, the student should be able to",
+   "maps_to": null,
+   "outcomes": [
+    "Assess how data were collected and recognize how data collection affects what conclusions can be drawn from the data.",
+    "Identify appropriate graphs and summary statistics for variables and relationships between them and correctly interpret information from graphs and summary statistics.",
+    "Describe and apply probability concepts and distributions.",
+    "Demonstrate an understanding of, and ability to use, basic ideas of statistical processes, including hypothesis tests and confidence interval estimation.",
+    "Identify appropriate statistical techniques and use technology-based statistical analysis to describe, interpret, and communicate results.",
+    "Evaluate ethical issues in statistical practice."
+   ],
+   "read_run": 20261231,
+   "shape": "list",
+   "source_kind": "other",
+   "source_system": "ccn_template",
+   "source_url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/template/ccn-template-final-introduction-to-statistics-aug2024c1000-a11y.pdf?la=en&hash=62144BADEAF2F069CC639B58D2A1B8DD824AF0AD"
+  },
+  "STAT C1000E": {
+   "confidence": 90,
+   "course_title": "Introduction to Statistics",
+   "fingerprint": "1a6b8749c06951a0f54b82e25d4f7de6",
+   "flags": [
+    "statewide_template"
+   ],
+   "heading": "Course Objectives/Outcomes",
+   "kind": "objective",
+   "lead": "At the conclusion of this course, the student should be able to",
+   "maps_to": null,
+   "outcomes": [
+    "Assess how data were collected and recognize how data collection affects what conclusions can be drawn from the data.",
+    "Identify appropriate graphs and summary statistics for variables and relationships between them and correctly interpret information from graphs and summary statistics.",
+    "Describe and apply probability concepts and distributions.",
+    "Demonstrate an understanding of, and ability to use, basic ideas of statistical processes, including hypothesis tests and confidence interval estimation.",
+    "Identify appropriate statistical techniques and use technology-based statistical analysis to describe, interpret, and communicate results.",
+    "Evaluate ethical issues in statistical practice."
+   ],
+   "read_run": 20261231,
+   "shape": "list",
+   "source_kind": "other",
+   "source_system": "ccn_template",
+   "source_url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/template/ccn-template-final-introduction-to-statistics-support-aug2024c1000e-a11y.pdf?la=en&hash=80B5309C57C1E742C07A2A99A45BF5191DCFB037"
+  },
+  "STAT C1000H": {
+   "confidence": 90,
+   "course_title": "Introduction to Statistics - Honors",
+   "fingerprint": "1a6b8749c06951a0f54b82e25d4f7de6",
+   "flags": [
+    "statewide_template"
+   ],
+   "heading": "Course Objectives/Outcomes",
+   "kind": "objective",
+   "lead": "At the conclusion of this course, the student should be able to",
+   "maps_to": null,
+   "outcomes": [
+    "Assess how data were collected and recognize how data collection affects what conclusions can be drawn from the data.",
+    "Identify appropriate graphs and summary statistics for variables and relationships between them and correctly interpret information from graphs and summary statistics.",
+    "Describe and apply probability concepts and distributions.",
+    "Demonstrate an understanding of, and ability to use, basic ideas of statistical processes, including hypothesis tests and confidence interval estimation.",
+    "Identify appropriate statistical techniques and use technology-based statistical analysis to describe, interpret, and communicate results.",
+    "Evaluate ethical issues in statistical practice."
+   ],
+   "read_run": 20261231,
+   "shape": "list",
+   "source_kind": "other",
+   "source_system": "ccn_template",
+   "source_url": "https://www.cccco.edu/-/media/CCCCO-Website/docs/template/ccn-template-final-introduction-to-statistics-honors-aug2024c1000h-a11y.pdf?la=en&hash=581CB43B9378F3DABACC8E5A1E718C295F5CE63D"
+  }
+ },
+ "function": {
+  "what_changed": [
+   "It compares a code by its letters and digits, so \"ARTHC 1100\" is ARTH C1100.",
+   "At each run, a statewide row that stands beside the college's own list leaves first, and its copy goes to course_outcomes_flag_backup in the same statement.",
+   "A list whose control number belongs to another course (control_number_conflict) no longer counts as the college's own, here as in the counts of what is loaded (kb/loaded_outranks_notes.py).",
+   "It answers with both numbers: added and removed."
+  ],
+  "limits": {
+   "rows_one_run_may_add": 1100,
+   "rows_one_run_may_remove": 400
+  },
+  "grants": "as they were: public, anon and authenticated cannot run it"
+ },
+ "done_when": {
+  "sql": "with s as (select o.id, o.college, regexp_replace(upper(o.course_code), '[^A-Z0-9]', '', 'g') as k from public.course_outcomes o where o.kind = 'objective' and o.flags @> array['statewide_template']), own as (select distinct o.college, regexp_replace(upper(o.course_code), '[^A-Z0-9]', '', 'g') as k from public.course_outcomes o where o.kind = 'objective' and jsonb_array_length(o.outcomes) > 0 and not (coalesce(o.flags, '{}'::text[]) && array['control_number_conflict', 'statewide_template'])) select jsonb_build_object('statewide', (select count(*) from s), 'beside_own', (select count(*) from s join own on own.college = s.college and own.k = s.k), 'removed_still_there', (select count(*) from s where s.id = any('{215309,215310,215311,215312,215313,215314,215315,215316,215317,215318,215319,215320,215321,215322,215323,215324,215325,215326,215327,215328,215352,215353,215354,215355,215356,215357,215358,215359,215360,215361,215362,215363,215364,215365,215366,215367,215368,215369,215399,215400,215401,215402,215403,215404,215405,215406,215407,215408,215409,215410,215411,215412,215466,215467,215468,215469,215470,215471,215472,215473,215474,215475,215476,215477,215478,215479,215480,215481,215482,215483,215484,215485,215486,215487,215495,215496,215498,215499,215500,215501,215502,215503,215504,215505,215506,215507,215508,215509,215510,215511,215512,215513,215536,215537,215538,215539,215540,215541,215542,215543,215544,215545,215546,215547,215548,215549,215550,215551,215552,215553,215554,215555,215556,215646,215681,215682,215683,215684,215685,215686,215687,215688,215689,215690,215691,215692,215798,215799,215800,215801,215802,215803,215804,215805,215806,215823,215824,215825,215826,215827,215828,215829,215830,215831,215832,215833,215885,215886,215887,215888,215889,215890,215891,215892,215893,215894,215895,215896,215897,215898,215899,215900,215901,215902,215903,215904,215905,215906,215907,215908,215909,215910,215911,215912,215913,215914,215915,215916,215917,215918,215919,215920,215921,216062,216063,216064,216065,216066,216067,216068,216069,216070,216071,216072,216073,216074,216075,216076,216077,216078,216079,216081,216082,216083,216084,216085,216086,216087,216088,216089,216090,216091,216092,216093,216094,216095,216096,216110,216111,216112}'::bigint[]))) as live",
+  "expect": {
+   "statewide": 678,
+   "beside_own": 0,
+   "removed_still_there": 0
+  }
+ },
+ "undo": "The rollback file carries the 220 rows (`removed` and `images`) and brings each back with its id and every column; the function takes its first text again. The runner's own copy of the rows is the table course_outcomes_backup_m<version> that its receipt names.",
+ "proof": [
+  "tests/statewide_objectives_sql_proof.py"
+ ],
+ "applied": null
+}

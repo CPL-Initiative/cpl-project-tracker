@@ -2,16 +2,20 @@
 """A common course with no objectives on file shows the statewide outline's, and never outranks the college's own (S881, 2026-12-31).
 
 WHY. The Chancellor's Office template of a common course number prints objectives that are the same at every college. 898 college courses
-had none on file. This holds the migration kb/_statewide_objectives.py writes to its word, on a throwaway Postgres over invented rows:
+had none on file. On 2027-01-01, 220 of those statewide rows stood beside the college's own list, and six of them hid it. This holds the
+function kb/_statewide_objectives.py writes, and its migration, to their word, on a throwaway Postgres over invented rows:
   (1) one row for each college and common course named by the state's program list or by a catalog record, however the code is spaced;
   (2) a course that has objectives is skipped, a course with outcomes alone gains objectives, a number with no template gains nothing;
   (3) the words are the template's, word for word, and the row names the template, its flag and a read older than every real one;
   (4) a run past its limit adds nothing, a second run adds nothing, a new program adds its own course alone, and a college's own objectives read later are the newest read;
   (5) a visitor cannot run the function;
   (6) the file applies through the runner's own safety nets, twice, and the undo takes out these rows and the function alone;
-  (7) the nightly run stands before the unique lists' and clear of the other jobs, and a statewide row counts for no college's collection.
+  (7) the nightly run stands before the unique lists' and clear of the other jobs, and a statewide row counts for no college's collection;
+  (8) at each run a statewide row leaves where the college's own list stands, however its code is spaced, with a copy kept; it leaves for no
+      other reason, no other row leaves, it comes back when the own list goes, and a run past a limit changes nothing;
+  (9) the migration takes away the receipt's 220 rows by id, all or none, and its undo brings back each of them and the function's first text.
 
-With no Postgres binaries, (7) and the file's match with the reference still run and the rest prints SKIP.
+With no Postgres binaries, (7) and the files' match with the reference and the receipt still run and the rest prints SKIP.
 Run: python3 tests/statewide_objectives_sql_proof.py
 """
 import importlib.util
@@ -23,6 +27,12 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MIG = os.path.join(ROOT, "kb/migrations/2026-12-31_s881_statewide_objectives")
 FORWARD, ROLLBACK, SCHEDULE = (open(MIG + s, encoding="utf-8").read() for s in (".sql", "_rollback.sql", "_schedule.sql"))
+GIVE_WAY = os.path.join(ROOT, "kb/migrations/2027-01-01_s881_statewide_objectives_give_way")
+LEAVE, COME_BACK = (open(GIVE_WAY + s, encoding="utf-8").read() for s in (".sql", "_rollback.sql"))
+RECEIPT = json.load(open(GIVE_WAY + "_receipt.json", encoding="utf-8"))
+# The backup table as the migration that made it says (2026-12-01_s761_course_outcomes_flags.sql).
+_flags = open(os.path.join(ROOT, "kb/migrations/2026-12-01_s761_course_outcomes_flags.sql"), encoding="utf-8").read()
+BACKUP = _flags[_flags.index("create table if not exists public.course_outcomes_flag_backup"):_flags.index("alter table public.course_outcomes_flag_backup enable")]
 
 
 def load(name, path):
@@ -69,10 +79,10 @@ def listed(college, *codes):
     return "".join("insert into public.coci_program_courses values (%s, '00001', %s);" % (lit(college), lit(c)) for c in codes)
 
 
-def own(college, code, kind, run, words):
-    return ("insert into public.course_outcomes (college, course_code, outcomes, shape, fingerprint, source_url, source_kind, read_run, kind) "
-            "values (%s, %s, %s, 'list', md5(%s), 'https://college.edu/outline', 'course_outline', %d, '%s');"
-            % (lit(college), lit(code), lit([words]), lit(words), run, kind))
+def own(college, code, kind, run, words, flags=None):
+    return ("insert into public.course_outcomes (college, course_code, outcomes, shape, fingerprint, source_url, source_kind, read_run, kind, flags) "
+            "values (%s, %s, %s, 'list', md5(%s), 'https://college.edu/outline', 'course_outline', %d, '%s', %s);"
+            % (lit(college), lit(code), lit([words]), lit(words), run, kind, "array[%s]" % ", ".join(map(lit, flags)) if flags else "null"))
 
 
 def against_postgres():
@@ -89,7 +99,7 @@ def against_postgres():
                                    "from course_outcomes where flags @> array['statewide_template'];") or "[]")
     try:
         record = {"requirements": [{"title": "Core", "courses": [{"code": "STAT-C1000"}, {"code": "ART 1"}, {"options": [{"code": "COMM C1000"}]}]}]}
-        ok, _, err = c.psql(STUBS + listed("Alpha College", "BIOL C1000", " biol c1000h ", "BIOLC1000", "BIOL 105", "ENGL C1000", "MATH C9999")
+        ok, _, err = c.psql(STUBS + BACKUP + listed("Alpha College", "BIOL C1000", " biol c1000h ", "BIOLC1000", "BIOL 105", "ENGL C1000", "MATH C9999")
                             + listed("Delta College", "PSYC C1000")
                             + "insert into public.program_requirement_records values ('Beta College', '00002', %s);" % lit(record)
                             + own("Alpha College", "ENGLC1000", "objective", 41000000000, "The college's own objective.")
@@ -98,10 +108,13 @@ def against_postgres():
         rows, rewrites, why = runner.declarations(FORWARD)
         ok, _, err = c.psql(runner.wrap(FORWARD, rows, rewrites, "20261231000001"))
         check("(6) the file applies through the runner's safety nets, and adds no row by itself", ok and not why and added() == [], err or why)
+        # From here on the function stands as the migration of 2027-01-01 leaves it.
+        ok, _, err = c.psql(S.function(REFERENCE))
+        check("the function takes its new text", ok, err)
         ok, _, err = c.psql("select add_statewide_objectives(4);")
-        check("(4) a run that would add more than it may raises, and adds nothing", not ok and "nothing was added" in err and added() == [], err)
+        check("(4) a run that would add more than it may raises, and adds nothing", not ok and "nothing was changed" in err and added() == [], err)
         got = val("select add_statewide_objectives();")
-        check("(1) the first run says what it added", got == '{"added": 5, "colleges": 3}', got)
+        check("(1) the first run says what it added", got == '{"added": 5, "removed": 0, "colleges": 3}', got)
         want = [["Alpha College", "BIOL C1000"], ["Alpha College", "BIOL C1000H"], ["Beta College", "COMM C1000"], ["Beta College", "STAT C1000"],
                 ["Delta College", "PSYC C1000"]]
         check("(1)(2) one row for each common course with none on file, from either list, and no other", added() == want, added())
@@ -114,28 +127,167 @@ def against_postgres():
             ("objective", "other", "ccn_template", ["statewide_template"], 90, S.fingerprint(r["outcomes"])) for r in rows), rows[:1])
         check("(3) and its read is older than any real read's", all(r["read_run"] < 40000000000 for r in rows))
         check("(2) the college's own rows stand as they were", val("select count(*) from course_outcomes where flags is null;") == "2")
-        check("(4) a second run adds nothing", val("select add_statewide_objectives();") == '{"added": 0, "colleges": 0}')
+        check("(4) a second run adds nothing", val("select add_statewide_objectives();") == '{"added": 0, "removed": 0, "colleges": 0}')
         got = c.psql(listed("Gamma College", "SOCI C1000") + "select add_statewide_objectives();")[1]
-        check("(4) a new program adds its own course alone", got == '{"added": 1, "colleges": 1}' and len(added()) == 6, got)
+        check("(4) a new program adds its own course alone", got == '{"added": 1, "removed": 0, "colleges": 1}' and len(added()) == 6, got)
         c.psql(own("Alpha College", "BIOL C1000", "objective", 53000000000, "The college's newer objective."))
         check("(4) a college's own objectives, read later, are the newest read", val(
             "select outcomes ->> 0 from course_outcomes where college = 'Alpha College' and course_code = 'BIOL C1000' order by read_run desc limit 1;")
             == "The college's newer objective.")
-        for role in ("anon", "authenticated"):
+        c.psql("do $$ begin if not exists (select 1 from pg_roles where rolname = 'stranger') then create role stranger nologin; end if; end $$;"
+               "grant usage on schema public to stranger;")   # a role with no grant of its own has PUBLIC's alone
+        for role in ("anon", "authenticated", "stranger"):
             ok, _, err = c.psql("select add_statewide_objectives();", "set role %s;" % role)
             check("(5) %s cannot run the function" % role, not ok and "permission denied" in err, err)
+        gives_way(c, val, added)
         ok, _, err = c.psql("begin;" + FORWARD + "commit;")
         check("(6) the file is safe to run twice", ok and len(added()) == 6, err)
         ok, _, err = c.psql("begin;" + ROLLBACK + "commit;")
         check("(6) the undo takes out these rows and the function, and no row of a college", ok and added() == []
               and val("select count(*) from course_outcomes;") == "3" and val("select "
               "to_regprocedure('public.add_statewide_objectives(integer)') is null;") == "t", err)
+        removal(c, runner)
     finally:
         c.stop()
 
 
+def gives_way(c, val, added):
+    """(8), over the rows of (1) to (5): Alpha College holds the state's BIOL C1000 and, since (4), its own."""
+    run = lambda most=1100: c.psql("select add_statewide_objectives(%d);" % most)
+    says = lambda a, gone, colleges=0: '{"added": %d, "removed": %d, "colleges": %d}' % (a, gone, colleges)
+    rows = lambda: val("select md5(string_agg(to_jsonb(o)::text, '|' order by id)) from course_outcomes o;")
+    copies = lambda: val("select count(*) from course_outcomes_flag_backup;")
+    image = lambda table: val("select to_jsonb(o) - '_op' - '_at' - '_flag' from %s o where college = 'Alpha College' and course_code = 'BIOL C1000' "
+                              "and source_system = 'ccn_template';" % table)
+    first = image("course_outcomes")
+    # A new course and a statewide row to take away in one run that may add nothing: both wait.
+    c.psql(listed("Gamma College", "HIST C1001"))
+    before = rows()
+    ok, _, err = run(0)
+    check("(8) a run past the limit for new rows takes nothing away either", not ok and "nothing was changed" in err and rows() == before and copies() == "0", err)
+    got = run()[1]
+    check("(8) the college's own list arrived: the statewide row leaves, and the run says so", got == says(1, 1, 1)
+          and ["Alpha College", "BIOL C1000"] not in added(), (got, added()))
+    check("(8) its copy is the row as it stood, named by its flag", image("course_outcomes_flag_backup") == first and
+          val("select _op || ' ' || _flag from course_outcomes_flag_backup;") == "DELETE statewide_template", first[:80])
+    check("(8) the college's own rows stand", val("select count(*) from course_outcomes where college = 'Alpha College' and flags is null;") == "2")
+    c.psql("delete from course_outcomes where college = 'Alpha College' and course_code = 'BIOL C1000' and flags is null;")
+    got = run()[1]
+    back = json.loads(image("course_outcomes") or "{}")
+    check("(8) the own list goes: the next run puts the statewide row back, word for word", got == says(1, 0, 1) and back
+          and {**json.loads(first), "id": 0, "loaded_at": 0} == {**back, "id": 0, "loaded_at": 0}, got)
+    # However the code is spaced: "ARTHC 1100" is ARTH C1100, on a course with a statewide row and on one without.
+    c.psql(listed("Zeta College", "ARTH C1100"))
+    check("(8) a course named by a new program takes the state's list", run()[1] == says(1, 0, 1))
+    c.psql(own("Zeta College", "ARTHC 1100", "objective", 44000000000, "The college's own, older and spaced another way.")
+           + own("Eta College", "ARTHC 1100", "objective", 44000000000, "Another college's own.") + listed("Eta College", "ARTH C1100"))
+    got = run()[1]
+    check("(8) a list under \"ARTHC 1100\" is the college's own for ARTH C1100: the statewide row leaves, and none is added",
+          got == says(0, 1) and not [x for x in added() if x[1] == "ARTH C1100"], (got, added()))
+    # Not the college's own: a list that belongs to another course, and learning outcomes.
+    c.psql(listed("Theta College", "SOCI C1000", "STAT C1000"))
+    check("(8) two more courses take the state's lists", run()[1] == says(2, 0, 1))
+    c.psql(own("Theta College", "SOCI C1000", "objective", 53000000000, "Another course's list.", ["control_number_conflict"])
+           + own("Theta College", "STAT C1000", "slo", 53000000000, "A learning outcome.") + own("Iota College", "STAT C1000", "objective", 53000000000,
+           "The list of another course.", ["printed_code_differs", "control_number_conflict"]) + listed("Iota College", "STAT C1000"))
+    got = run()[1]
+    check("(8) a list that belongs to another course, or learning outcomes alone, move no statewide row, and a course with only such a list takes one",
+          got == says(1, 0, 1) and [x for x in added() if x[0] in ("Theta College", "Iota College")]
+          == [["Iota College", "STAT C1000"], ["Theta College", "SOCI C1000"], ["Theta College", "STAT C1000"]], (got, added()))
+    # The limit for rows that leave.
+    kept = val("select count(*) from course_outcomes;")
+    c.psql("insert into course_outcomes (college, course_code, outcomes, shape, fingerprint, source_url, source_kind, source_system, read_run, kind, flags) "
+           "select 'College ' || n, 'PSYC C1000', '[\"x\"]', 'list', md5('x'), 'https://x.edu/' || s, 'other', s, 1, 'objective', "
+           "case when s = 'ccn_template' then array['statewide_template'] end from generate_series(1, 401) n, unnest(array['ccn_template', 'own']) s;")
+    before, had = rows(), copies()
+    ok, _, err = run()
+    check("(8) a run that would take away more than 400 raises, and changes nothing", not ok and "401 rows to remove, more than the 400" in err
+          and rows() == before and copies() == had, err)
+    c.psql("delete from course_outcomes where college = 'College 401';")
+    check("(8) 400 may leave in one run", run()[1] == says(0, 400) and int(copies()) == int(had) + 400)
+    c.psql("delete from course_outcomes where college like 'College %';")
+    check("(8) and no other row left", val("select count(*) from course_outcomes;") == kept)
+    c.psql(own("Alpha College", "BIOL C1000", "objective", 53000000000, "The college's newer objective.")
+           + "delete from course_outcomes where college in ('Zeta College', 'Eta College', 'Theta College', 'Iota College') or course_code = 'HIST C1001';"
+           "delete from coci_program_courses where college in ('Zeta College', 'Eta College', 'Theta College', 'Iota College') or course_code = 'HIST C1001';")
+
+
+def removal(c, runner):
+    """(9) The migration, over the receipt's own rows with the college's list beside each, and six rows it must leave alone."""
+    c.db = "statewide_give_way_proof_%d" % os.getpid()
+    if not c.createdb():
+        check("(9) a second database", False)
+        return
+    val = lambda q: c.psql(q)[1]
+    run = lambda sql: c.psql(runner.wrap(sql, *runner.declarations(sql)[:2], "20270101%06d" % run.n))
+    ours, rows, n = {(h, k) for h, ks in RECEIPT["the_page_showed_the_statewide_list"]["courses"].items() for k in ks}, [], 900000
+    for college, codes in RECEIPT["removed"].items():
+        for code, i in codes.items():
+            state = {**RECEIPT["images"][code], "id": i, "college": college, "course_code": code, "loaded_at": RECEIPT["loaded_at"]}
+            subject, number = code.split(" C")
+            printed = "%sC %s" % (subject, number) if (college, code) in ours else code if i % 2 else code.replace(" ", "")
+            n += 1
+            rows += [state, {**state, "id": n, "course_code": printed, "outcomes": ["The college's own."], "fingerprint": "%032x" % n, "read_run": 53000000000,
+                             "source_url": "https://college.edu/%d" % n, "source_kind": "course_outline", "source_system": "elumen", "flags": None}]
+    some, alone = rows[0], dict(course_code="SOCI C1000", college="Alpha College")
+    rows += [{**some, **alone, "id": 1}, {**some, **alone, "id": 2, "college": "Beta College"},
+             {**rows[1], **alone, "id": 3, "college": "Beta College", "flags": ["control_number_conflict"]},
+             {**some, **alone, "id": 4, "college": "Gamma College"}, {**rows[1], **alone, "id": 5, "college": "Gamma College"},
+             {**rows[1], **alone, "id": 6, "college": "Delta College", "outcomes": some["outcomes"], "fingerprint": some["fingerprint"]}]
+    ok, _, err = c.psql(STUBS + BACKUP + FORWARD + "insert into course_outcomes overriding system value select * from jsonb_populate_recordset("
+                        "null::course_outcomes, %s::jsonb); create table before as select * from course_outcomes;" % lit(rows))
+    check("(9) the receipt's rows stand beside the college's own", ok and val("select count(*) from before;") == str(2 * 220 + 6), err)
+    unlike = lambda: [int(val("select count(*) from (select * from %s except select * from %s) x;" % pair)) for pair in
+                      (("before", "course_outcomes"), ("course_outcomes", "before"))]
+    first_text = val("select md5(pg_get_functiondef('add_statewide_objectives(integer)'::regprocedure));")
+    text = lambda: val("select md5(pg_get_functiondef('add_statewide_objectives(integer)'::regprocedure));") == first_text
+    gone = "{%s}" % ",".join(str(i) for codes in RECEIPT["removed"].values() for i in codes.values())
+    run.n = 1
+    ok, out, err = run(LEAVE)
+    check("(9) the file applies through the runner's safety nets, and declares its 220 rows", ok and not runner.declarations(LEAVE)[2]
+          and runner.declarations(LEAVE)[0] == {("public", "course_outcomes"): 220}, err)
+    check("(9) the 220 rows leave, by their ids, and no other row changes", unlike() == [220, 0] and not text()
+          and val("select count(*) from course_outcomes where id = any('%s'::bigint[]);" % gone) == "0", unlike())
+    check("(9) the runner keeps a copy of each, every column", val("select count(*) from (select %s from course_outcomes_backup_m20270101000001 intersect "
+                                                                   "select %s from before) x;" % (S.COLUMNS, S.COLUMNS)) == "220")
+    want = RECEIPT["done_when"]["expect"]
+    got = json.loads(val(RECEIPT["done_when"]["sql"] + ";") or "{}")
+    check("(9) the receipt's own question is answered as it says, but for the invented rows", got == {**want, "statewide": 3, "beside_own": 1}, got)
+    run.n = 2
+    ok, _, err = run(LEAVE)
+    check("(9) a second run is refused, and changes nothing", not ok and "0 of 220 statewide rows" in err and unlike() == [220, 0], err)
+    run.n = 3
+    ok, _, err = run(COME_BACK)
+    check("(9) the undo brings back every row as it was, and the function's first text", ok and unlike() == [0, 0] and text(), (err, unlike()))
+    run.n = 4
+    ok, _, err = run(COME_BACK)
+    check("(9) a second undo is refused", not ok and "220 of the 220 rows are back already" in err and unlike() == [0, 0], err)
+    run.n = 5
+    ok, _, err = run(LEAVE)
+    run.n = 6
+    again, _, why = run(COME_BACK)
+    check("(9) both run once more, and every row is back as it was", ok and again and unlike() == [0, 0], err or why)
+    for why, change in (("one own list is gone", "delete from course_outcomes where id = 900001;"),
+                        ("one own list turns out to be another course's", "update course_outcomes set flags = array['control_number_conflict'] where id = 900001;"),
+                        ("one row is no longer a statewide one", "update course_outcomes set flags = null where id = %d;" % rows[0]["id"]),
+                        ("one id stands for another course", "update course_outcomes set course_code = 'ARTH C1299' where id = %d;" % rows[0]["id"])):
+        c.psql(change)
+        run.n += 1
+        had = unlike()
+        ok, _, err = run(LEAVE)
+        check("(9) where %s, nothing leaves and the function keeps its text" % why, not ok and "219 of 220 statewide rows" in err and unlike() == had and text(), err)
+        c.psql("delete from course_outcomes; insert into course_outcomes overriding system value select * from before;")
+    run.n += 1
+    ok, _, err = run(LEAVE)
+    got = val("select add_statewide_objectives();")
+    check("(9) a row that came to stand beside an own list later leaves at the function's next run", ok and got == '{"added": 0, "removed": 1, "colleges": 0}'
+          and val("select string_agg(id::text, ' ' order by id) from course_outcomes where id < 10;") == "1 2 3 5 6", (err, got))
+
+
 def main():
-    check("the committed file is what the builder writes from the reference", S.migration(REFERENCE) == FORWARD)
+    check("the committed migration and its undo are what the builder writes from the reference and the receipt",
+          (S.migration(REFERENCE, RECEIPT), S.undo(RECEIPT)) == (LEAVE, COME_BACK))
+    check("the undo gives the function the text of the migration that made it", COME_BACK.endswith(FORWARD[FORWARD.index("create or replace function"):]))
     minute, hour = map(int, re.search(r"'statewide-objectives-nightly', '(\d+) (\d+) \* \* \*'", SCHEDULE).groups())
     lists = open(os.path.join(ROOT, "kb/migrations/2026-12-30_s881_outcome_statements_schedule.sql"), encoding="utf-8").read()
     after = int(re.search(r"'outcome-statements-nightly', '(\d+) 3 \* \* \*'", lists).group(1))
