@@ -455,14 +455,26 @@ check("6 GUARD: a read's index must keep the client its counted trial's index ke
       not sb_as_ivc["ok"] and "client" in sb_as_ivc["why"] and not ivc_as_sb["ok"] and "client" in ivc_as_sb["why"]
       and read.recall_for(sbh_host, "irvine_valley", ivc_index)["ok"]
       and read.recall_for(sbh_host, "saddleback", sb_index)["ok"], (sb_as_ivc, ivc_as_sb))
-try:
-    read.main(["--index", os.path.join(ROOT, "kb", "course_outline_index", "index_44887971233.json"),
-               "--slugs", "irvine_valley", "--part", "1", "--of", "2"])
-    main_refused = ""
-except SystemExit as exc:
-    main_refused = str(exc)
+def _main_refuses():
+    """What a full read of Saddleback's index says with Irvine Valley's slug."""
+    try:
+        read.main(["--index", os.path.join(ROOT, "kb", "course_outline_index", "index_44887971233.json"),
+                   "--slugs", "irvine_valley", "--part", "1", "--of", "2"])
+    except SystemExit as exc:
+        return str(exc)
+    return ""
+
+
+_own, by_college = read.outline_colleges.own, _main_refuses()
+try:    # the count's own gate behind it, with the first one out of the way
+    read.outline_colleges.own = lambda index, slugs, filed=(): (index, None)
+    main_refused = _main_refuses()
+finally:
+    read.outline_colleges.own = _own
 check("6 GUARD: the full read itself refuses Saddleback's index with slugs=irvine_valley before it loads a page",
       "self-recall" in main_refused and "client" in main_refused, main_refused)
+check("6 GUARD: and before that gate it says the list names Saddleback College alone (S881)",
+      "none under irvine_valley" in by_college, by_college)
 _mv = dict(ivc_index, report_title="outline", report_ids=None)
 check("6 GUARD: a read's index whose report differs from the counted trial's is refused too",
       "report_title" in (read.recall_for(sbh_host, "irvine_valley", _mv)["why"] or ""))

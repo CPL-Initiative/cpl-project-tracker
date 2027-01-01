@@ -1,0 +1,552 @@
+college,local_code,course_number,title,control_number,common_course,subject_from,subject_to,batch,active_in_state_list
+American River College,AT,343,"Electric Vehicle Construction, Diagnosis and Repair",CCC000646731,INDT M10MW,INDT,AUTO,1,yes
+American River College,AT,345,"Hybrid Electric Vehicle Technology, Service and Repair",CCC000646732,INDT M10QH,INDT,AUTO,1,yes
+American River College,AT,347,Advanced Hybrid and Electric Vehicle Technology Service and Repair,CCC000646733,INDT M10ED,INDT,AUTO,1,yes
+Cypress College,AT,120 C,Auto Engine Repair and Machining,CCC000632173,MACH M10DX,MACH,AUTO,1,yes
+Allan Hancock College,AT,323,Power Trains,CCC000130165,DIES M1027,DIES,AUTO,1,yes
+Allan Hancock College,AT,370,SkillsUSA,CCC000570005,AUTB M1046,AUTB,AUTO,1,yes
+Southwestern College,AT,131,"Automotive Heating, Cooling, and Air Conditioning",CCC000092954,HVAC M1110,HVAC,AUTO,1,yes
+Southwestern College,AT,191,"Basic Hybrid, Electric, and Alternative Fuel Vehicle Concepts",CCC000628995,INDT M1018,INDT,AUTO,1,yes
+Southwestern College,AT,192,"Intermediate Hybrid, Electric, and Alternative Fuel Vehicle Electronics",CCC000636763,ELET M10CX,ELET,AUTO,1,yes
+Oxnard College,AT,R102,Introduction to Alternative Fuel Systems,CCC000629203,INDT M10FK,INDT,AUTO,1,no
+Palomar College,AT,165,"Automotive Heating, Ventilation, and Air Conditioning (HVAC) Systems",CCC000649939,DIES M1042,DIES,AUTO,1,no
+Reedley College,BA,12,Introduction to Hospitality,CCC000437981,BUSI M1327,BUSI,HOSP,1,yes
+Reedley College,BA,27,Collegiate Entrepreneurs Organization,CCC000170124,BUSI M1233,BUSI,ENTR,1,yes
+Reedley College,BA,38,Operation of a Small Business,CCC000200317,BUSI M1204,BUSI,ENTR,1,yes
+Reedley College,BA,39,Finite Mathematics for Business,CCC000336093,BUSI M1176,BUSI,MATH,1,yes
+Reedley College,BA,52,Introduction to Entrepreneurship,CCC000458163,BUSI M1286,BUSI,ENTR,1,no
+Ohlone College,BA,109B,Computerized Accounting for Small Business,CCC000336542,BUSI M10DE,BUSI,ACCT,1,no
+Ohlone College,BA,116,Business English and Communication,CCC000145253,BSOT M1477,BSOT,BUSI,1,yes
+Ohlone College,BA,121B,Legal Aspects of Small Business,CCC000074692,BUSI M9041,BUSI,ENTR,1,yes
+Ohlone College,BA,150,Introduction to Entrepreneurial Thinking and Behavior,CCC000629366,BUSI M10OE,BUSI,ENTR,1,yes
+College of the Siskiyous,BA,1015,Human Relations,CCC000354054,MGMT M1025,MGMT,BUSI,1,no
+College of the Siskiyous,BA,1016,Introduction to Entrepreneurship,CCC000643527,BUSI M1286,BUSI,ENTR,1,no
+College of the Siskiyous,BA,1524,Intermediate Spreadsheets,CCC000631536,BUSI M11NG,BUSI,BSOT,1,yes
+College of the Siskiyous,BA,920,Practical Accounting,CCC000639902,BUSI M1084,BUSI,ACCT,1,yes
+College of the Siskiyous,BA,985,Introduction to Entrepreneurship,CCC000572001,BUSI M1286,BUSI,ENTR,1,no
+Fresno City College,BA,38,Operation of the Small Business,CCC000335221,BUSI M1204,BUSI,ENTR,1,yes
+Fresno City College,BA,5,Workplace Communication,CCC000317560,BSOT M1108,BSOT,BUSI,1,yes
+Fresno City College,BA,52,Introduction to Entrepreneurship,CCC000319714,BUSI M1286,BUSI,ENTR,1,yes
+Madera College,BA,27,Collegiate Entrepreneurs Organization,CCC000626159,BUSI M1233,BUSI,ENTR,1,no
+Madera College,BA,38,Operation of a Small Business,CCC000615773,BUSI M1204,BUSI,ENTR,1,yes
+Madera College,BA,39,Finite Mathematics for Business,CCC000615263,BUSI M1176,BUSI,MATH,1,yes
+Madera College,BA,52,Introduction to Entrepreneurship,CCC000615776,BUSI M1286,BUSI,ENTR,1,yes
+Clovis Community College,BA,12,Introduction to Hospitality,CCC000563387,BUSI M1327,BUSI,HOSP,1,yes
+Clovis Community College,BA,38,Operation of the Small Business,CCC000563383,BUSI M1204,BUSI,ENTR,1,yes
+Clovis Community College,BA,52,Introduction to Entrepreneurship,CCC000563379,BUSI M1286,BUSI,ENTR,1,yes
+Palo Verde College,FST,121,First Receiver Operations & Decontamination for Healthcare,CCC000639826,ENVS M10HI,ENVS,FIRE,1,no
+Palo Verde College,FST,157,Haz Mat Specialist 1F: Specialized Mitigation Techniques,CCC000581404,ENVS M10SG,ENVS,FIRE,1,yes
+Palo Verde College,FST,250,HAZMAT - Technician/Specialist Refresher I,CCC000581400,ENVS M10MT,ENVS,FIRE,1,yes
+Palo Verde College,FST,251,Hazardous Material Technician Specialist Refresher II,CCC000577182,ENVS M10MR,ENVS,FIRE,1,yes
+Palo Verde College,FST,266,HazMat Emergency Response:First Responder Operations-Decontamination,CCC000582536,ENVS M10HH,ENVS,FIRE,1,yes
+Palo Verde College,FST,268,HazMat/Weapons of Mass Destruction: Assist Safety Officer,CCC000580765,ENVS M10DJ,ENVS,FIRE,1,yes
+Palo Verde College,FST,269,Hazardous Materials Emergency Response Technician-Private Industry,CCC000580769,ENVS M10JJ,ENVS,FIRE,1,yes
+Palo Verde College,FST,86,Explorer Academy,CCC000559124,CRIM M1036,CRIM,FIRE,1,no
+Grossmont College,CA,166,Menu Management,CCC000331786,ITIS M12JW,ITIS,CULN,1,yes
+Grossmont College,CA,175,Healthy Lifestyle Cuisine,CCC000358664,ITIS M11QA,ITIS,CULN,1,yes
+Santa Barbara City College,CA,134,Hospitality Supervision,CCC000421876,FCSH M1038,FCSH,RMGT,1,no
+Santa Barbara City College,CA,204,Advanced Restaurant and Culinary,CCC000419107,RMGT M1001,RMGT,CULN,1,yes
+Santa Barbara City College,CA,261,Restaurant Ownership,CCC000389851,FCSH M10IT,FCSH,RMGT,1,yes
+Southwestern College,CA,173,Food and Culture,CCC000445927,FDNT M1061,FDNT,CULN,1,yes
+Reedley College,IS,16,Word Processing,CCC000178009,ITIS M1475,ITIS,BSOT,1,no
+Reedley College,IS,31,Introduction to Programming,CCC000542109,ITIS M1427,ITIS,COMP,1,yes
+Reedley College,IS,33,Beginning Java Programming,CCC000023957,ITIS M1151,ITIS,COMP,1,no
+Reedley College,IS,47,Visual Basic,CCC000272497,ITIS M1148,ITIS,COMP,1,yes
+Reedley College,IS,50A,Introduction to Game Programming,CCC000438192,ITIS M1372,ITIS,COMP,1,no
+Clovis Community College,IS,16,Word Processing,CCC000563233,ITIS M1475,ITIS,BSOT,1,yes
+Clovis Community College,IS,31,Introduction to Programming,CCC000563089,ITIS M1427,ITIS,COMP,1,yes
+Clovis Community College,IS,33,Beginning Java Programming,CCC000563229,ITIS M1151,ITIS,COMP,1,yes
+Clovis Community College,IS,47,Visual Basic,CCC000563225,ITIS M1148,ITIS,COMP,1,yes
+Clovis Community College,IS,50A,Introduction to Game Programming,CCC000563224,ITIS M1372,ITIS,COMP,1,yes
+Madera College,IS,16,Word Processing,CCC000615581,ITIS M1475,ITIS,BSOT,1,no
+Madera College,IS,31,Introduction to Programming,CCC000615586,ITIS M1427,ITIS,COMP,1,yes
+Madera College,IS,33,Beginning Java Programming,CCC000615587,ITIS M1151,ITIS,COMP,1,yes
+Madera College,IS,47,Visual Basic,CCC000615590,ITIS M1148,ITIS,COMP,1,yes
+Madera College,IS,50A,Introduction to Game Programming,CCC000615591,ITIS M1372,ITIS,COMP,1,yes
+Cerro Coso Community College,IT,C292,Linux System Administration II,CCC000617427,COMP M1490,COMP,ITIS,1,yes
+Sierra College,IT,65,Data Analytics/Visualization using Tableau,CCC000592238,BSOT M1043,BSOT,ITIS,1,yes
+Santa Ana College,BA,125,Microsoft Word,CCC000602023,ITIS M1459,ITIS,BSOT,1,yes
+Santa Ana College,BA,126,Microsoft Outlook,CCC000589517,ITIS M1458,ITIS,BSOT,1,yes
+Santa Ana College,BA,127,Microsoft Teams,CCC000621664,BUSI M11SC,BUSI,BSOT,1,yes
+Santa Ana College,BA,146,Computer Fundamentals,CCC000622241,BUSI M1246,BUSI,ITIS,1,yes
+Santa Ana College,BA,147,"Microsoft Windows, OneDrive & OneNote",CCC000602024,BUSI M11SB,BUSI,ITIS,1,yes
+Santa Ana College,BA,154,Google Analytics & SEO Applications,CCC000640840,BUSI M10KV,BUSI,MRKT,1,yes
+Santa Ana College,BA,155,WordPress,CCC000599814,BUSI M1444,BUSI,ITIS,1,yes
+Santa Ana College,BA,156,Canva,CCC000655662,BUSI M10XD,BUSI,GFCD,1,yes
+Santa Ana College,BA,159,Drones for Mapping,CCC000621670,BUSI M11EC,BUSI,UASY,1,yes
+Santa Ana College,BA,160,Microsoft Designer – AI Design,CCC000657603,BUSI M10JZ,BUSI,GFCD,1,yes
+Santa Ana College,BA,161,Drones & The Law,CCC000621671,BUSI M11EB,BUSI,UASY,1,yes
+Santa Ana College,BA,169,"Adobe Dreamweaver – Web Design, SEO",CCC000602149,BUSI M10ID,BUSI,ITIS,1,yes
+Santa Ana College,BA,170,Adobe InDesign – Page Layout,CCC000602150,ARTS M1557,ARTS,GFCD,1,yes
+Santa Ana College,BA,172,Adobe After Effects,CCC000643758,GFCD M9002,GFCD,MULT,1,yes
+Santa Ana College,BA,173,Adobe Animate,CCC000643759,ITIS M1060,ITIS,MULT,1,yes
+Santa Ana College,BA,18,Office Technology & Professional Skills,CCC000424307,BUSI M11SL,BUSI,BSOT,1,no
+Santa Ana College,BA,182,Google Apps & Google Drive,CCC000598771,BUSI M10MC,BUSI,BSOT,1,yes
+Santa Ana College,BA,183,Microsoft Word,CCC000408303,ITIS M1459,ITIS,BSOT,1,no
+Santa Ana College,BA,187,GRAPHICS AND SCANNING,CCC000417606,BUSI M11LG,BUSI,GFCD,1,no
+Santa Ana College,BA,188,Microsoft Excel,CCC000602235,ITIS M1358,ITIS,BSOT,1,yes
+Santa Ana College,BA,34,MACHINE CALCULATION,CCC000418657,BUSI M1217,BUSI,BSOT,1,no
+Santa Ana College,BA,35,Computer Fundamentals,CCC000409742,BUSI M1246,BUSI,ITIS,1,no
+Santa Ana College,BA,38,TELEPHONE TECHNIQUES,CCC000384415,BUSI M11TQ,BUSI,BSOT,1,no
+Santa Ana College,BA,47,INTRODUCTION TO THE LEGAL OFFI,CCC000415736,BUSI M11NX,BUSI,BSOT,1,no
+Saddleback College,HS,112,CONFLICT RESOLUTION AND MEDIATION,CCC000544446,HUMA M1057,HUMA,COUN,1,yes
+Saddleback College,HS,131,MULTICULTURAL AND DIVERSE POPULATIONS IN THE UNITED STATES,CCC000503281,HLTH M10UT,HLTH,COUN,1,yes
+Saddleback College,HS,171,"SUBSTANCE ABUSE - INTERVENTION, TREATMENT AND RECOVERY",CCC000405069,COUN M10BA,COUN,ADDS,1,yes
+Saddleback College,HS,177,FAMILY DYNAMICS OF ADDICTION AND ABUSE,CCC000503283,COUN M10AF,COUN,ADDS,1,yes
+Fresno City College,HS,10,Introduction to Aging Studies,CCC000578932,SOCS M1008,SOCS,GERO,1,yes
+Fresno City College,HS,25,ASSERTIVENESS TRAINING,CCC000304199,SOCS M1020,SOCS,COUN,1,yes
+Fresno City College,HS,40,"Alcohol and Drug Abuse Counseling: Law and Ethics, Prevention, Education, Outreach and Referral",CCC000290151,COUN M10AK,COUN,ADDS,1,yes
+San Joaquin Delta College,H S,19,Human Development,CCC000588206,CDEV M1183,CDEV,PSYC,1,yes
+San Joaquin Delta College,H S,70,Nurse Assistant Training,CCC000633458,HLTH M1033,HLTH,HTEC,1,no
+San Joaquin Delta College,H S,71,Home Health Aide,CCC000371837,NRSR M1028,NRSR,HTEC,1,no
+Cypress College,HS,070 C,Health Care Communication,CCC000549932,NRSR M1052,NRSR,HLTH,1,no
+Cabrillo College,HS,12,Stress Management,CCC000371372,KINE M1806,KINE,HLTH,1,yes
+Cabrillo College,HS,24,Environmental Health,CCC000508291,COUN M10SD,COUN,HLTH,1,yes
+Coalinga College,HS,5,Medical Terminology,CCC000381112,NRSR M1171,NRSR,HTEC,1,no
+Coalinga College,HS,61,Nurse Assistant Training,CCC000521547,HLTH M1033,HLTH,HTEC,1,no
+Coalinga College,HS,82,Medical Assisting Administrative,CCC000645881,HLTH M1005,HLTH,HTEC,1,yes
+Coalinga College,HS,84,Medical Assisting Clinical,CCC000645882,HLTH M1038,HLTH,HTEC,1,yes
+Lemoore College,HS,5,Medical Terminology,CCC000382779,NRSR M1171,NRSR,HTEC,1,yes
+Lemoore College,HS,51,Medical Assisting Back Office,CCC000545831,HLTH M1035,HLTH,HTEC,1,no
+Lemoore College,HS,52,Medical Assisting-Administrative,CCC000529934,HLTH M1005,HLTH,HTEC,1,no
+Lemoore College,HS,61,Nurse Assistant Training,CCC000521873,HLTH M1033,HLTH,HTEC,1,no
+American River College,ET,193,Introduction to Robotics and Sensors,CCC000580821,ELET M1076,ELET,ROBO,1,yes
+American River College,ET,197,Introduction to Mechatronics,CCC000556197,INDT M1100,INDT,ELMT,1,yes
+American River College,ET,260,Introduction to Medical Ultrasound Equipment,CCC000518773,SONO M10CV,SONO,MDIR,1,yes
+American River College,ET,262,Introduction to Respiratory Therapy Ventilators,CCC000518775,RSPT M1074,RSPT,MDIR,1,yes
+American River College,ET,263,Introduction to Medical X-ray Imaging Equipment,CCC000518776,INDT M10SS,INDT,MDIR,1,yes
+American River College,ET,380,Introduction to Electronic Communications,CCC000203980,INDT M1053,INDT,ELET,1,yes
+American River College,ET,381,Electronic Communication Regulations,CCC000320321,INDT M1051,INDT,ELET,1,yes
+American River College,ET,421,Advanced Electronic Communications,CCC000569127,INDT M10DW,INDT,ELET,1,no
+Sacramento City College,ET,140,Smart Computing Device System Repair I,CCC000551296,INDT M10MF,INDT,ELCT,1,no
+Sacramento City College,ET,141,Smart Computing Device System Repair II,CCC000551693,INDT M10MG,INDT,ELCT,1,no
+Sacramento City College,ET,340,Basic Microprocessors,CCC000578660,INDT M10IR,INDT,ELET,1,yes
+Sacramento City College,ET,362,Modern Electronic Control Technology,CCC000569236,INDT M10NG,INDT,ELET,1,yes
+Sacramento City College,ET,380,Introduction to Electronic Communications,CCC000595633,INDT M1053,INDT,ELET,1,no
+Sacramento City College,ET,381,Electronic Communication Regulations,CCC000580497,INDT M1051,INDT,ELET,1,no
+Glendale Community College,NS,102,VOC NURSING SEMINAR II,CCC000208049,NRSR M1210,NRSR,VNRS,2,no
+Glendale Community College,NS,107,VOC NURSING PHARMACOLOGY II,CCC000268628,NRSR M1210,NRSR,VNRS,2,no
+Glendale Community College,NS,111,MED-SURG VOC NURSING I,CCC000304022,NRSR M1199,NRSR,VNRS,2,no
+Glendale Community College,NS,112,MED-SURG VOC NURSING II,CCC000340793,NRSR M1208,NRSR,VNRS,2,no
+Glendale Community College,NS,113,MED-SURG VOC NURSING III,CCC000248695,NRSR M1215,NRSR,VNRS,2,no
+Glendale Community College,NS,124,VOCATIONAL MCH NURSING,CCC000332697,NRSR M11OV,NRSR,VNRS,2,no
+Glendale Community College,NS,130,VOC NURSING FUND LAB,CCC000253193,NRSR M11EF,NRSR,VNRS,2,no
+Glendale Community College,NS,131,M-S VOC NURSING I LAB,CCC000329607,NRSR M11HJ,NRSR,VNRS,2,no
+Glendale Community College,NS,132,M-S VOC NURSING II LAB,CCC000288727,NRSR M11IS,NRSR,VNRS,2,no
+Glendale Community College,NS,133,M-S VOC NURSING III LAB,CCC000171579,NRSR M11JY,NRSR,VNRS,2,no
+Glendale Community College,NS,200,NURSING PERSPECTIVES,CCC000246046,VNRS M1017,VNRS,NRSR,2,yes
+Glendale Community College,NS,205,Essentials Of Medication Administration,CCC000306388,HLTH M1053,HLTH,NRSR,2,yes
+Moorpark College,NS,M15,Role Transitions: LVN to RN,CCC000603245,HLTH M1160,HLTH,NRSR,2,no
+Moorpark College,NS,M19,Medical Terminology,CCC000433012,NRSR M1171,NRSR,HTEC,2,no
+Moorpark College,NS,M20,Pharmacology,CCC000638004,DENT M1105,DENT,NRSR,2,yes
+Cabrillo College,RT,83,Transition to the Professional Role,CCC000533670,HLTH M1226,HLTH,RADT,2,yes
+Foothill College,R T,062A,ADVANCED MODALITIES IN IMAGING,CCC000169985,PTAS M1006,PTAS,RADT,2,no
+San Joaquin Delta College,A-IND,77A,Mechanical Fundamentals,CCC000347230,MANU M10HU,MANU,IMNT,2,yes
+San Joaquin Delta College,A-IND,77B,"Bearings, Pumps, and Turbines",CCC000347678,MANU M10DW,MANU,IMNT,2,yes
+San Joaquin Delta College,A-IND,77D,Plant Auxiliary Equipment,CCC000348765,MANU M10DO,MANU,IMNT,2,yes
+San Joaquin Delta College,A-IND,77E,Hydraulics,CCC000633448,AGMA M1114,AGRI,IMNT,2,yes
+San Joaquin Delta College,A-IND,77F,Pneumatics,CCC000350093,MANU M10KF,MANU,IMNT,2,yes
+San Joaquin Delta College,A-IND,77G,Governor Systems,CCC000350680,MANU M10IB,MANU,IMNT,2,yes
+San Joaquin Delta College,A-IND,77H,Computers in Hydro-Electric Plants,CCC000351123,MANU M10FS,MANU,IMNT,2,yes
+San Joaquin Delta College,A-IND,77M,Air Conditioning,CCC000354087,MANU M1016,MANU,HVAC,2,yes
+San Joaquin Delta College,A-IND,78D,Surveying and Flood Control Systems,CCC000381266,MANU M10FX,MANU,CNST,2,yes
+San Joaquin Delta College,A-IND,78E,"Soils, Asphalt, and Concrete",CCC000382113,MANU M10DH,MANU,CNST,2,yes
+San Joaquin Delta College,A-IND,78H,Protective Coatings,CCC000345921,MANU M10FQ,MANU,IMNT,2,no
+San Joaquin Delta College,A-IND,78K,Mobile Cranes and Rigging,CCC000347692,MANU M10GG,MANU,CNST,2,yes
+San Joaquin Delta College,A-IND,78L,Motor Grader Operation,CCC000348084,MANU M10IC,MANU,CNST,2,yes
+San Joaquin Delta College,A-IND,78M,"Tractor Operations, Trenching, and Shoring",CCC000348645,MANU M10KE,MANU,CNST,2,yes
+Santa Barbara City College,FS,112A,French Film,CCC000546177,FREN M11IB,FLNG,FTVE,2,yes
+Santa Barbara City College,FS,113,Experimental Film,CCC000598139,FIRE M11HD,FIRE,FTVE,2,yes
+Santa Barbara City College,FS,114,History of Animation,CCC000558607,MULT M1042,MULT,FTVE,2,yes
+Santa Barbara City College,FS,115,The Vietnam War In Film,CCC000395010,FCSH M10GG,FCSH,FTVE,2,yes
+Santa Barbara City College,FS,120,Visionary Filmmakers,CCC000414596,FIRE M11HX,FIRE,FTVE,2,yes
+Santa Barbara City College,FS,174,Screenwriting II,CCC000595663,BRDC M1016,BRDC,FTVE,2,yes
+Ohlone College,RT,103,Basic Patient Care,CCC000300074,HTEC M1030,HTEC,RSPT,2,no
+Ohlone College,RT,108,Basic Principles of Respiratory Pathophysiology,CCC000179665,VNRS M1027,VNRS,RSPT,2,no
+Ohlone College,RT,138,Specialty Rotations in Respiratory Care,CCC000268697,EMST M1098,EMST,RSPT,2,no
+Ohlone College,RT,223,Basic Patient Care,CCC000621785,HTEC M1030,HTEC,RSPT,2,yes
+Ohlone College,RT,258,Patient Care II: Respiratory Pathophysiology,CCC000621788,PTAS M1030,PTAS,RSPT,2,yes
+Ohlone College,RT,302,Mechanical Ventilation III and Advanced Lab,CCC000621794,RADT M10CI,RADT,RSPT,2,yes
+Ohlone College,RT,340,Advanced Clinical Rotation,CCC000621798,DENT M1007,DENT,RSPT,2,yes
+Rio Hondo College,ET,130,Health Effects of Environmental Hazardous Materials,CCC000617258,HVAC M10QI,HVAC,ENVS,2,yes
+Rio Hondo College,ET,181,Home Energy Management and Auditing,CCC000517866,HVAC M1017,HVAC,ENVS,2,yes
+Rio Hondo College,ET,182,Industrial Energy Management and Auditing,CCC000517867,HVAC M1017,HVAC,ENVS,2,yes
+Rio Hondo College,ET,250,Fundamentals of Safety and Health I,CCC000423059,ELET M10MM,ELET,ENVS,2,yes
+Irvine Valley College,ET,116,INDUSTRIAL ELECTRONICS,CCC000415009,ELCT M1016,ELCT,ELET,2,yes
+Irvine Valley College,ET,120,INTRODUCTION TO MIRCROPROCESSORS AND MICROCONTROLLERS,CCC000404368,ELEC M10GU,ELEC,ELET,2,yes
+Saddleback College,ET,135,SEMICONDUCTOR DEVICES AND CIRCUITS,CCC000397564,ELCT M1012,ELCT,ELET,2,yes
+Saddleback College,ET,250,MOTORS AND CONTROLS AND PROGRAMMABLE LOGIC CONTROLLERS,CCC000633396,IMNT M1006,IMNT,ELET,2,yes
+Saddleback College,ET,255,MECHATRONICS FUNDAMENTALS,CCC000640021,ELET M1068,ELET,ELMT,2,yes
+Southwestern College,FS,165,Behavioral Health and Cancer Awareness 1A,CCC000628996,PUBS M1002,PUBS,FIRE,2,yes
+Diablo Valley College,HOSP,238,Restaurant Management,CCC000651192,FCSH M1040,FCSH,RMGT,2,yes
+Diablo Valley College,HOSP,239,Production Management,CCC000651193,AUTB M1043,AUTB,CULN,2,yes
+Merced College,ELCT,36,Networking Topologies and Cabling,CCC000361149,ELCT M10BX,ELCT,ITIS,2,yes
+Merced College,ELCT,42A,Principles and Applications of Programmable Logic Controllers,CCC000350015,IMNT M1006,IMNT,ELCT,2,yes
+Merced College,ELCT,53A,Solar Installer Course 1,CCC000535334,CNST M1138,CNST,ELEC,2,no
+Merced College,ELCT,55,Electrical Conduit Bending Theory and Techniques,CCC000351329,ELCT M1021,ELCT,ELEC,2,yes
+Merced College,ELCT,56,Introduction to Mechatronics,CCC000535993,INDT M1100,INDT,ELMT,2,yes
+Merced College,ELCT,58,Electrical Printreading for Installation and Troubleshooting,CCC000578691,ELCT M10DO,ELCT,ELEC,2,yes
+Merced College,ELCT,59,Electrical Safety and Industrial Skills,CCC000591798,ELCT M10DN,ELCT,ELEC,2,yes
+Merced College,ELCT,60,Commercial Electrical Wiring and Installation,CCC000618176,ELCT M10CO,ELCT,ELEC,2,no
+Merced College,ELCT,61,Introduction to Residential Wiring Techniques and Devices,CCC000618177,ELCT M10DE,ELCT,ELEC,2,no
+Allan Hancock College,ET,104,Introduction to Robotics and Mechatronics,CCC000384905,INDT M1100,INDT,ELMT,3,yes
+Allan Hancock College,ET,128,Intro to Renewable Energy,CCC000437208,INDT M1073,INDT,ENGT,3,yes
+Allan Hancock College,ET,133,Mechatronic Systems 1,CCC000437214,INDT M1001,INDT,ELMT,3,no
+Allan Hancock College,ET,140,Engineering Drawing,CCC000135862,ENGR M1037,ENGR,DRAF,3,yes
+Allan Hancock College,ET,189,ET 189,CCC000105799,MUSI M1466,MUSI,ENGT,3,no
+Allan Hancock College,ET,189,ET 189,CCC000091124,MUSI M1466,MUSI,ENGT,3,no
+Allan Hancock College,ET,189,Independent Projects,CCC000282170,MUSI M1466,MUSI,ENGT,3,no
+Allan Hancock College,ET,370,SkillsUSA,CCC000574055,AUTB M1046,AUTB,ENGT,3,no
+Allan Hancock College,ET,389,ET 389,CCC000436436,MUSI M1466,MUSI,ENGT,3,no
+Allan Hancock College,ET,389,ET 389,CCC000128449,MUSI M1466,MUSI,ENGT,3,no
+Allan Hancock College,ET,389,Independent Projects,CCC000339697,MUSI M1466,MUSI,ENGT,3,no
+City College of San Francisco,ET,104,Introduction to Engineering Drawing and Manufacturing,CCC000359637,ELET M10KH,ELET,DRAF,3,yes
+City College of San Francisco,ET,130,Applied Fluid Mechanics for Mechanical Engineering Technology,CCC000576754,HVAC M10IN,HVAC,ENGT,3,yes
+San Joaquin Delta College,A-ELE,75F,Electrical Motors and Controls,CCC000375046,INDT M1060,INDT,ELEC,3,yes
+Lassen College,FS,86,Emergency Vehicle Operations,CCC000530644,CRIM M1214,CRIM,FIRE,3,no
+Madera College,IT,22,Fluid Power Systems,CCC000637960,MANU M1047,MANU,IMNT,3,yes
+Madera College,IT,30,Electrical Systems,CCC000615484,AUTO M1185,AUTO,ELEC,3,yes
+College of the Redwoods,IT,60,Basic Blueprint Reading,CCC000630879,WELD M10MM,WELD,DRAF,3,no
+Lassen College,IT,72,Facilities Maintenance - Welding,CCC000137405,HVAC M1030,HVAC,WELD,3,yes
+El Camino College,IT,15,EXPLRNG CAREER-INDSTRY/TCHNLGY,CCC000074066,ITIS M11BU,ITIS,INDT,3,no
+Santiago Canyon College,ELCT,102,Direct Current Fundamentals,CCC000657040,ELCT M1010,ELCT,ELEC,3,yes
+Santiago Canyon College,ELCT,103,Alternating Current Fundamentals,CCC000657041,ELCT M1002,ELCT,ELEC,3,yes
+Santiago Canyon College,ELCT,106,Alternative Energy Solutions,CCC000657042,ELCT M10BC,ELCT,ELEC,3,yes
+Santiago Canyon College,ELCT,41,General Electrician 1,CCC000522527,ELCT M10AC,ELCT,ELEC,3,no
+Santiago Canyon College,ELCT,42,General Electrician 2,CCC000522528,ELCT M10AH,ELCT,ELEC,3,no
+Santiago Canyon College,ELCT,43,General Electrician 3,CCC000522529,ELCT M10AI,ELCT,ELEC,3,no
+Santiago Canyon College,ELCT,44,General Electrician 4,CCC000522530,ELCT M10AK,ELCT,ELEC,3,no
+Santiago Canyon College,ELCT,45,General Electrician 5,CCC000522531,ELCT M10AL,ELCT,ELEC,3,no
+Santiago Canyon College,ELCT,46,General Electrician 6,CCC000522532,ELCT M10AM,ELCT,ELEC,3,no
+Santiago Canyon College,ELCT,47,General Electrician 7,CCC000522533,ELCT M1083,ELCT,ELEC,3,no
+Santiago Canyon College,ELCT,48,General Electrician 8,CCC000522534,INDT M1119,INDT,ELEC,3,no
+Santiago Canyon College,ELCT,49,General Electrician 9,CCC000532135,ELCT M10AP,ELCT,ELEC,3,no
+Santiago Canyon College,ELCT,50,General Electrician 10,CCC000532136,ELCT M10AF,ELCT,ELEC,3,no
+Santiago Canyon College,ELCT,51,Quality Safety Program and First Aid,CCC000532508,ELCT M10BB,ELCT,ELEC,3,no
+Santiago Canyon College,ELCT,74,"Lab and General Safety Practices, and Conduit bending",CCC000657034,ELCT M10BR,ELCT,ELEC,3,yes
+Santiago Canyon College,ELCT,75,"Wiring Methods- Residential, Commercial, and Industrial",CCC000657035,ELCT M10CQ,ELCT,ELEC,3,yes
+Santiago Canyon College,ELCT,77,Circuit Controllers and Distribution Systems General Information,CCC000657036,ELCT M10CF,ELCT,ELEC,3,yes
+Santiago Canyon College,ELCT,78,National Electrical Code Part 2,CCC000657037,ELCT M10AG,ELCT,ELEC,3,yes
+Santiago Canyon College,ELCT,79,Grounding and Bonding,CCC000657038,ELCT M10BV,ELCT,ELEC,3,yes
+Santiago Canyon College,ELCT,82,NEC Study Level 1,CCC000564629,ELCT M10AE,ELCT,ELEC,3,no
+Santiago Canyon College,ELCT,83,Code Calculations,CCC000564630,ELCT M10BY,ELCT,ELEC,3,no
+Santiago Canyon College,ELCT,84,Math Skills for the Electrician,CCC000564628,ELCT M10DS,ELCT,ELEC,3,no
+Santiago Canyon College,ELCT,90,Blueprint Reading,CCC000657039,CNST M1181,CNST,ELEC,3,yes
+Lassen College,AT,72,Engine Repair and Machining-Short Block,CCC000543393,MACH M10ET,MACH,AUTO,3,no
+Lassen College,AT,74,Engine Repair and Machining-Cylinder Heads,CCC000543394,MACH M10HX,MACH,AUTO,3,no
+San Diego City College,ELCT,111,Electrical Theory I,CCC000188914,HVAC M1048,HVAC,ELEC,3,yes
+San Diego City College,ELCT,111L,Electrical Laboratory I,CCC000176884,ELCT M10DJ,ELCT,ELEC,3,yes
+San Diego City College,ELCT,121L,Electrical Laboratory II,CCC000226605,ELCT M10DK,ELCT,ELEC,3,yes
+San Diego City College,ELCT,131,Electrical Theory III,CCC000128740,ELCT M10DM,ELCT,ELEC,3,yes
+San Diego City College,ELCT,131L,Electrical Laboratory III,CCC000123026,ELCT M10DL,ELCT,ELEC,3,yes
+San Diego City College,ELCT,141,Electrical Theory IV,CCC000097300,ELCT M10DQ,ELCT,ELEC,3,yes
+San Diego City College,ELCT,141L,Electrical Laboratory IV,CCC000172611,ELCT M10DP,ELCT,ELEC,3,yes
+San Diego City College,ELCT,200,Electrical Control Systems,CCC000228896,ELCT M10CY,ELCT,ELEC,3,yes
+San Diego City College,ELCT,200L,Electrical Control Systems Laboratory,CCC000236927,ELCT M10CX,ELCT,ELEC,3,yes
+San Diego City College,ELCT,30,Modern Commercial Wiring,CCC000442839,ELCT M10CS,ELCT,ELEC,3,no
+San Diego City College,ELCT,40,"Data, Voice, and Video Cabling for Electricians",CCC000442840,ELCT M1022,ELCT,ELEC,3,no
+College of the Desert,HS,16,Certified Dietary Manager,CCC000657743,HLTH M10OJ,HLTH,FDNT,3,no
+College of the Desert,HS,17,Certified Dietary Manager: Clinical Lab Experience,CCC000639964,HLTH M10OI,HLTH,FDNT,3,no
+College of the Desert,HS,61,Medical Terminology,CCC000635366,NRSR M1171,NRSR,HTEC,3,yes
+College of the Desert,HS,64,Nurse Assistant,CCC000642976,HLTH M1033,HLTH,HTEC,3,no
+College of the Desert,HS,65,Basic Pharmacology,CCC000228880,HEIT M1014,HEIT,HLTH,3,yes
+College of the Desert,HS,66,Home Health Aide,CCC000227096,NRSR M1028,NRSR,HTEC,3,no
+Rio Hondo College,HS,050L,Nurse Assistant Pre-Certification Training Course Lab,CCC000620610,HLTH M10IW,HLTH,HTEC,3,no
+Rio Hondo College,HS,051L,Certified Nurse Assistant Acute Care Training Course Lab,CCC000600550,HLTH M10CJ,HLTH,HTEC,3,no
+Rio Hondo College,HS,052L,Home Health Aide Training Course Lab,CCC000561980,HLTH M1021,HLTH,HTEC,3,no
+Rio Hondo College,HS,50,Nurse Assistant Pre-Certification Training Course,CCC000620609,HLTH M10IX,HLTH,HTEC,3,no
+Rio Hondo College,HS,51,Certified Nurse Assist Acute,CCC000561983,HLTH M10CI,HLTH,HTEC,3,no
+Rio Hondo College,HS,52,Home Health Aide Training Course,CCC000561981,HLTH M1022,HLTH,HTEC,3,no
+Rio Hondo College,HS,54,Beginning Terminology for Healthcare Workers,CCC000598839,HLTH M10KX,HLTH,HTEC,3,no
+Rio Hondo College,HS,70,Introduction to Ambulatory Care Nursing,CCC000549063,HEIT M1019,HEIT,NRSR,3,no
+Copper Mountain College,HS,61,Medical Terminology,CCC000561143,NRSR M1171,NRSR,HTEC,3,no
+Copper Mountain College,HS,65,Basic Pharmacology,CCC000639363,HEIT M1014,HEIT,HLTH,3,no
+Ventura College,HS,V10,Certified Nurse Assistant,CCC000526885,NRSR M1034,NRSR,HTEC,3,no
+Ventura College,HS,V12,Home Health Aide,CCC000550140,NRSR M1028,NRSR,HTEC,3,no
+Victor Valley College,ELCT,100,A+ Operating Systems Technologies,CCC000660064,ELCT M1018,ELCT,ITIS,3,no
+Victor Valley College,ELCT,131,Dc Circuit Theory and Analysis,CCC000288004,ELET M1003,ELET,ELCT,3,no
+Victor Valley College,ELCT,133,Solid State Devices and Circuits,CCC000298749,ELET M1048,ELET,ELCT,3,yes
+Victor Valley College,ELCT,134,Solid State Circuit Analysis,CCC000331393,INDT M1022,INDT,ELCT,3,yes
+Victor Valley College,ELCT,1500,DC Circuit Theory and Analysis,CCC000288004,ELET M1003,ELET,ELCT,3,yes
+Victor Valley College,ELCT,50,A+ Operating Systems Technologies,CCC000261542,ELCT M1018,ELCT,ITIS,3,no
+Victor Valley College,ELCT,77A,NETWORKING TECH I,CCC000175969,ELCT M10EF,ELCT,ITIS,3,no
+Victor Valley College,ELCT,77B,NETWORKING TECH II,CCC000058113,ELCT M10EG,ELCT,ITIS,3,no
+Victor Valley College,ELCT,78B,Cisco Networking Academy II,CCC000329526,ELCT M10AS,ELCT,ITIS,3,no
+Victor Valley College,ELCT,78C,Cisco Networking Academy III,CCC000187912,ELCT M10AT,ELCT,ITIS,3,no
+Victor Valley College,ELCT,78D,Cisco Networking Academy IV,CCC000237652,ELCT M10AU,ELCT,ITIS,3,no
+Victor Valley College,ELCT,78E,Cisco Networking Academy V,CCC000306946,ELCT M10AV,ELCT,ITIS,3,no
+Victor Valley College,ELCT,78F,CISCO NETWORKING ACADEMY VI,CCC000248040,ELCT M10AW,ELCT,ITIS,3,no
+Victor Valley College,ELCT,78G,Cisco Networking Academy Vii,CCC000317423,ELCT M10AX,ELCT,ITIS,3,no
+Victor Valley College,ELCT,78H,CISCO NETWORKING ACADEMY VIII,CCC000109536,ELCT M10AY,ELCT,ITIS,3,no
+Victor Valley College,ELCT,78I,Fundamentals of Network Security,CCC000225247,ELCT M10ED,ELCT,ITIS,3,no
+Victor Valley College,ELCT,78J,FUNDAMENTALS OF WIRELESS LANS,CCC000036060,ELCT M10EC,ELCT,ITIS,3,no
+Victor Valley College,ELCT,78K,Voice Over Ip (voip) Foundations,CCC000548188,ELCT M10EB,ELCT,ITIS,3,no
+Fresno City College,FN,2,Advanced Food Preparation,CCC000545234,FDNT M10DS,FDNT,CULN,4,yes
+Las Positas College,FST,161,Pumping Apparatus Operations 1B,CCC000643232,ENVS M10SC,ENVS,FIRE,4,no
+Pasadena City College,AT,110,Professional Aspects of Anesthesia Technology,CCC000636172,HTEC M1109,HTEC,HLTH,4,no
+Barstow Community College,ELCT,70A,Electrical Safety and Hand Bending,CCC000515170,ELCT M10BS,ELCT,ELEC,4,yes
+Barstow Community College,ELCT,70B,Fasteners and Electrical Theory,CCC000501889,ELCT M10DI,ELCT,ELEC,4,yes
+Barstow Community College,ELCT,70C,"Electrical Test Equipment, National Electrical Code (NEC)",CCC000573818,ELCT M10CL,ELCT,ELEC,4,yes
+Barstow Community College,ELCT,70D,Introduction to Electrical Blueprints,CCC000515171,ELCT M1055,ELCT,ELEC,4,yes
+Barstow Community College,ELCT,70E,Electrical Level 1 Performance Testing,CCC000514899,ELCT M10AB,ELCT,ELEC,4,yes
+Barstow Community College,ELCT,71A,"Foundations of Electrical Systems: Safety, Tools, and Basic Wiring Skills",CCC000654619,ELCT M10BP,ELCT,ELEC,4,no
+Barstow Community College,ELCT,71B,"Applied Electrical Systems: Circuits, Conduit Bending, and Construction Drawings",CCC000654620,ELCT M1021,ELCT,ELEC,4,no
+American River College,IS,310,Peace and Conflict,CCC000589453,ETHS M1187,ETHS,PCST,4,yes
+Allan Hancock College,RT,101,Introduction to Radiography,CCC000648042,DENT M1082,DENT,RADT,4,yes
+Modesto Junior College,VETT,201,Veterinary Laboratory Procedures,CCC000654736,AGAS M10VK,AGRI,VETT,4,yes
+Modesto Junior College,VETT,202,Veterinary Medical Office Procedures,CCC000654738,AGAS M1129,AGRI,VETT,4,yes
+Santa Monica College,ET,85C,INTRO COMMERCLS,CCC000421378,BUSI M10YX,BUSI,MULT,5,no
+College of the Sequoias,IS,210,Leadership Development,CCC000545998,CRIM M1202,CRIM,IDST,5,no
+Coalinga College,IS,51,Portfolio Development,CCC000593785,ARTS M1338,ARTS,IDST,5,no
+Lemoore College,IS,51,Portfolio Development,CCC000594941,ARTS M1338,ARTS,IDST,5,no
+San Joaquin Delta College,A-CON,87B,Related Math and Rigging,CCC000612548,STMF M1077,STMF,PLMB,5,no
+San Joaquin Delta College,A-CON,88A,"Drawing, Plan Reading and Science",CCC000613399,INDT M10PV,INDT,PLMB,5,no
+San Joaquin Delta College,A-CON,90A,"Advanced Plan Reading, Fixtures and Appliances",CCC000613401,INDT M1121,INDT,PLMB,5,no
+Saddleback College,FN,120,SUSTAINABLE MEALS,CCC000608932,FDNT M10DG,FDNT,CULN,5,no
+El Camino College,C H,4,HIV/AIDS AWARENESS,CCC000124384,PHSC M10AQ,PHSC,HLTH,5,no
+Orange Coast College,ID,A175,Applied Color and Design Theory,CCC000506226,FASH M1020,FASH,INTD,5,yes
+Orange Coast College,ID,A245,Portfolio Development,CCC000552451,ARTS M1338,ARTS,INTD,5,yes
+College of the Canyons,ID,190,Design II - Design Process,CCC000343485,ARCH M1112,ARCH,INTD,5,yes
+College of the Canyons,ID,90,Home Staging and Visual Merchandising,CCC000631619,FASH M1094,FASH,INTD,5,yes
+Ohlone College,ID,153,History of Decorative Arts,CCC000282613,ARTS M1164,ARTS,ARTH,5,yes
+Palomar College,ID,125,Visual Communication,CCC000619485,ARCH M1102,ARCH,INTD,5,no
+Palomar College,ID,150,BEGINNING COMPUTER AIDED DRAFTING,CCC000541701,ARCH M1019,ARCH,DRAF,5,yes
+Foothill College,LINC,051C,ARTIFICIAL INTELLIGENCE LITERACY & ETHICS IN EDUCATION,CCC000647814,CSIS M12NT,CSIS,EDTC,5,yes
+Foothill College,LINC,051D,ARTIFICIAL INTELLIGENCE INTEGRATION IN EDUCATIONAL PRACTICES,CCC000647815,CSIS M12NW,CSIS,EDTC,5,yes
+Foothill College,LINC,051E,STUDENT-CENTERED ARTIFICIAL INTELLIGENCE PROJECTS,CCC000655783,CSIS M12NN,CSIS,EDTC,5,no
+Foothill College,LINC,051F,ARTIFICIAL INTELLIGENCE LEADERSHIP & EMERGING EDUCATIONAL TRENDS,CCC000655784,CSIS M1496,CSIS,EDTC,5,no
+Foothill College,LINC,073H,ADOBE ILLUSTRATOR OVERVIEW,CCC000534160,EDTC M1002,EDTC,GFCD,5,yes
+Foothill College,LINC,084D,VECTOR-BASED GRAPHIC DESIGN FOR MAKERSPACES,CCC000622592,MAKR M10AE,MAKR,EDTC,5,no
+Foothill College,LINC,84,FUNDAMENTALS OF MAKERSPACE DESIGN & INSTRUCTION,CCC000622591,MAKR M10AL,MAKR,EDTC,5,yes
+Foothill College,LINC,88,INTRODUCTION TO COMPUTER OPERATING SYSTEMS,CCC000546418,COMP M1053,COMP,ITIS,5,yes
+Palomar College,CFT,122,CABINETMAKING CONSTRUCTION LAB,CCC000508020,WWKF M10BF,WWKF,WWKC,5,no
+Palomar College,CFT,128,STRINGED INSTRUMENTS LAB,CCC000508022,WWKF M10DY,WWKF,MIRE,5,yes
+Palomar College,CFT,132A,UKULELE MAKING I/TENOR UKULELE,CCC000525467,WWKF M10DQ,WWKF,MIRE,5,yes
+Palomar College,CFT,132B,UKULELE MAKING II,CCC000555802,WWKF M10DU,WWKF,MIRE,5,yes
+Palomar College,CFT,133A,GUITAR TECHNICIAN I/SET-UP,CCC000525468,WWKF M10DL,WWKF,MIRE,5,yes
+Palomar College,CFT,133B,GUITAR TECHNICIAN II/MAJOR REPAIR,CCC000595439,WWKF M10DM,WWKF,MIRE,5,yes
+Palomar College,CFT,134A,ELECTRIC GUITAR CONSTRUCTION I/SOLID BODY,CCC000525469,WWKF M10AV,WWKF,MIRE,5,yes
+Palomar College,CFT,134B,ELECTRIC GUITAR CONSTRUCTION II/CUSTOM,CCC000595440,WWKF M10CR,WWKF,MIRE,5,yes
+Palomar College,CFT,135A,ACOUSTIC GUITAR MAKING I,CCC000525470,WWKF M10AA,WWKF,MIRE,5,yes
+Palomar College,CFT,135B,ACOUSTIC GUITAR MAKING II,CCC000525471,WWKF M10AB,WWKF,MIRE,5,yes
+Palomar College,CFT,165A,CABINETRY DESIGN/FACE FRAME,CCC000234202,WWKF M1013,WWKF,WWKC,5,yes
+Palomar College,CFT,165B,CABINETRY DESIGN/EUROPEAN,CCC000153457,WWKF M1012,WWKF,WWKC,5,yes
+Palomar College,CFT,167A,CABINETRY PRODUCTION/FACE FRAME,CCC000555806,WWKF M1013,WWKF,WWKC,5,yes
+Palomar College,CFT,167B,CABINETRY PRODUCTION/EUROPEAN,CCC000555805,WWKF M1012,WWKF,WWKC,5,yes
+Palomar College,CFT,168,CABINETMAKING/ARCHITECTURAL MILLWORK,CCC000176296,CNST M1012,CNST,WWKC,5,yes
+Palomar College,CFT,169,CABINETMAKING/COMPUTER CABINET LAYOUT,CCC000528861,WWKF M10BA,WWKF,WWKC,5,yes
+Palomar College,CFT,185,MACHINE TOOL SET-UP AND MAINTENANCE,CCC000269368,MANU M1031,MANU,WWKF,5,yes
+De Anza College,DMT,060A,SolidWorks (Introduction),CCC000548606,MANU M1057,MANU,DRAF,6,yes
+De Anza College,DMT,060B,SolidWorks (Introduction),CCC000374888,MANU M1057,MANU,DRAF,6,yes
+De Anza College,DMT,060C,SolidWorks (Introduction),CCC000452105,MANU M1057,MANU,DRAF,6,yes
+De Anza College,DMT,060D,SolidWorks (Introduction),CCC000511475,MANU M1057,MANU,DRAF,6,yes
+De Anza College,DMT,060E,SolidWorks (Introduction),CCC000519312,MANU M1057,MANU,DRAF,6,yes
+De Anza College,DMT,061A,SolidWorks (Intermediate),CCC000548605,MANU M1057,MANU,DRAF,6,yes
+De Anza College,DMT,061B,SolidWorks (Intermediate),CCC000359487,MANU M1057,MANU,DRAF,6,no
+De Anza College,DMT,061C,SolidWorks (Intermediate),CCC000452106,MANU M1057,MANU,DRAF,6,no
+De Anza College,DMT,061D,SolidWorks (Intermediate),CCC000511476,MANU M1057,MANU,DRAF,6,no
+De Anza College,DMT,061E,SolidWorks (Intermediate),CCC000519313,MANU M1057,MANU,DRAF,6,no
+De Anza College,DMT,065A,Creo Parametric (Introduction),CCC000548604,MANU M1036,MANU,DRAF,6,yes
+De Anza College,DMT,065B,Creo Parametric (Introduction),CCC000583507,MANU M1036,MANU,DRAF,6,yes
+De Anza College,DMT,065C,Creo Parametric (Introduction),CCC000583508,MANU M1036,MANU,DRAF,6,yes
+De Anza College,DMT,065D,Creo Parametric (Introduction),CCC000583509,MANU M1036,MANU,DRAF,6,yes
+De Anza College,DMT,065E,Creo Parametric (Introduction),CCC000583510,MANU M1036,MANU,DRAF,6,yes
+De Anza College,DMT,066A,Creo Parametric (Intermediate),CCC000548603,MANU M1036,MANU,DRAF,6,yes
+De Anza College,DMT,066B,Creo Parametric (Intermediate),CCC000583511,MANU M1036,MANU,DRAF,6,no
+De Anza College,DMT,066C,Creo Parametric (Intermediate),CCC000583506,MANU M1036,MANU,DRAF,6,no
+De Anza College,DMT,066D,Creo Parametric (Intermediate),CCC000583504,MANU M1036,MANU,DRAF,6,no
+De Anza College,DMT,066E,Creo Parametric (Intermediate),CCC000583505,MANU M1036,MANU,DRAF,6,no
+De Anza College,DMT,068A,Creo Parametric Surface Modeling,CCC000618093,MANU M1036,MANU,DRAF,6,no
+De Anza College,DMT,068B,Creo Parametric Surface Modeling,CCC000618094,MANU M1036,MANU,DRAF,6,no
+De Anza College,DMT,068C,Creo Parametric Surface Modeling,CCC000618095,MANU M1036,MANU,DRAF,6,no
+De Anza College,DMT,068D,Creo Parametric Surface Modeling,CCC000618096,MANU M1036,MANU,DRAF,6,no
+De Anza College,DMT,068E,Creo Parametric Surface Modeling,CCC000618097,MANU M1036,MANU,DRAF,6,no
+De Anza College,DMT,073A,Introduction to Computer Aided Design Using Autodesk Inventor,CCC000574471,MANU M1013,MANU,DRAF,6,no
+De Anza College,DMT,073B,Introduction to Computer Aided Design Using Autodesk Inventor,CCC000578671,MANU M1013,MANU,DRAF,6,no
+De Anza College,DMT,073C,Introduction to Computer Aided Design Using Autodesk Inventor,CCC000578228,MANU M1013,MANU,DRAF,6,no
+De Anza College,DMT,073D,Introduction to Computer Aided Design Using Autodesk Inventor,CCC000578669,MANU M1013,MANU,DRAF,6,no
+De Anza College,DMT,073E,Introduction to Computer Aided Design Using Autodesk Inventor,CCC000578670,MANU M1013,MANU,DRAF,6,no
+De Anza College,DMT,075B,Introduction to Computer Aided Design Using Siemens NX,CCC000578668,MANU M1014,MANU,DRAF,6,no
+De Anza College,DMT,075C,Introduction to Computer Aided Design Using Siemens NX,CCC000578667,MANU M1014,MANU,DRAF,6,no
+De Anza College,DMT,075D,Introduction to Computer Aided Design Using Siemens NX,CCC000578666,MANU M1014,MANU,DRAF,6,no
+De Anza College,DMT,075E,Introduction to Computer Aided Design Using Siemens NX,CCC000578665,MANU M1014,MANU,DRAF,6,no
+De Anza College,DMT,101,CAD Technology Laboratory Creo Parametric (Beginning),CCC000527494,MANU M10DX,MANU,DRAF,6,no
+De Anza College,DMT,102,CAD Technology Laboratory Solidworks (Beginning),CCC000527498,MANU M10DY,MANU,DRAF,6,no
+De Anza College,DMT,103,CAD Technology Laboratory Creo Parametric (Intermediate),CCC000527517,MANU M10EJ,MANU,DRAF,6,no
+De Anza College,DMT,104,CAD Technology Laboratory Solidworks (Intermediate),CCC000527521,MANU M10EN,MANU,DRAF,6,no
+De Anza College,DMT,105,CAD Technology Laboratory Creo Parametric (Advanced),CCC000527525,MANU M10BW,MANU,DRAF,6,no
+De Anza College,DMT,106,CAD Technology Laboratory Solidworks (Advanced),CCC000547048,MANU M10BX,MANU,DRAF,6,no
+De Anza College,DMT,107,CAD Technology Laboratory Creo Parametric (Surfaces),CCC000544386,MANU M10EL,MANU,DRAF,6,no
+De Anza College,DMT,108,CAD Technology Laboratory SolidWorks (Surfaces),CCC000544390,MANU M10EO,MANU,DRAF,6,no
+De Anza College,DMT,109,CAD Technology Laboratory Creo Parametric (Sheetmetal),CCC000544394,MANU M10EK,MANU,DRAF,6,no
+De Anza College,DMT,110,CAD Technology Laboratory Geometric Dimensioning and Tolerancing,CCC000544398,MANU M10EM,MANU,DRAF,6,no
+De Anza College,DMT,53,Introduction to 3D Printing/Additive Manufacturing,CCC000573663,INDT M1117,INDT,MANU,6,yes
+De Anza College,DMT,54,3D Printing/Additive Manufacturing: Applications and Practice,CCC000592141,ENGT M1001,ENGT,MANU,6,yes
+De Anza College,DMT,57,Design for Additive Manufacturing (DfAM),CCC000624628,ENGT M1001,ENGT,MANU,6,yes
+Moorpark College,ANCT,M01A,Animal Care & Handling I,CCC000579270,AGAS M10GH,AGRI,ANTM,6,yes
+Moorpark College,ANCT,M01AL,Animal Care & Handling Lab I,CCC000582952,AGAS M10GI,AGRI,ANTM,6,yes
+Moorpark College,ANCT,M01B,Animal Care & Handling II,CCC000426492,AGAS M1008,AGRI,ANTM,6,yes
+Moorpark College,ANCT,M01BL,Animal Care & Handling Lab II,CCC000434417,AGAS M10GK,AGRI,ANTM,6,yes
+Moorpark College,ANCT,M02A,Zoo Work Skills First Year Fall,CCC000579268,AGAS M1018,AGRI,ANTM,6,yes
+Moorpark College,ANCT,M02C,Zoo Work Skills First Year Spring,CCC000579269,AGAS M1018,AGRI,ANTM,6,yes
+Moorpark College,ANCT,M02D,Zoo Work Skills Second Year-Summer,CCC000579720,AGAS M1021,AGRI,ANTM,6,yes
+Moorpark College,ANCT,M02E,Zoo Work Skills Second Year-Fall,CCC000579719,AGAS M1021,AGRI,ANTM,6,yes
+Moorpark College,ANCT,M02F,Zoo Work Skills Second Year-Spring,CCC000432321,AGAS M1021,AGRI,ANTM,6,yes
+Moorpark College,ANCT,M02G,EATM Animal Care Skills Review,CCC000639243,AGAS M10GG,AGRI,ANTM,6,no
+Moorpark College,ANCT,M08,Applied Wildlife Conservation,CCC000640712,AGRI M1127,AGRI,ENVR,6,yes
+Moorpark College,ANCT,M09,Animal Behavior,CCC000431042,BIOL M1036,BIOL,ANTM,6,yes
+Moorpark College,ANCT,M09L,Animal Behavior Lab,CCC000631554,AGAS M1033,AGRI,ANTM,6,yes
+Moorpark College,ANCT,M14A,Projects I,CCC000530226,AGAS M10UE,AGRI,ANTM,6,yes
+Moorpark College,ANCT,M14B,Projects II,CCC000579267,AGAS M10UJ,AGRI,ANTM,6,yes
+Moorpark College,ANCT,M17,Animal Diversity,CCC000632383,AGAS M1037,AGRI,BIOL,6,yes
+Moorpark College,ANCT,M18,Animal Health and Safety,CCC000428842,AGAS M10HH,AGRI,ANTM,6,yes
+Moorpark College,ANCT,M21A,Animal Training I,CCC000579266,AGAS M10HK,AGRI,ANTM,6,yes
+Moorpark College,ANCT,M21AL,Animal Training I Lab,CCC000580452,AGAS M10HJ,AGRI,ANTM,6,yes
+Moorpark College,ANCT,M21B,Animal Training II,CCC000580451,AGAS M10HM,AGRI,ANTM,6,yes
+Moorpark College,ANCT,M21BL,Animal Training II Lab,CCC000580450,AGAS M10HL,AGRI,ANTM,6,yes
+Moorpark College,ANCT,M21C,Animal Training III,CCC000452433,AGAS M10HN,AGRI,ANTM,6,no
+Moorpark College,ANCT,M24,Avian and Herptile Care,CCC000452434,AGAS M10JF,AGRI,ANTM,6,yes
+Moorpark College,ANCT,M26,Applied Primate Behavior,CCC000432040,AGAS M10IH,AGRI,ANTM,6,yes
+Moorpark College,ANCT,M26L,Applied Primate Behavior Lab,CCC000427120,AGAS M10IG,AGRI,ANTM,6,yes
+Moorpark College,ANCT,M27,Animal Ethical and Legal Issues,CCC000430038,AGAS M10GY,AGRI,ANTM,6,yes
+Moorpark College,ANCT,M30A,Zoo Days I,CCC000430632,AGAS M10NO,AGRI,ANTM,6,yes
+Moorpark College,ANCT,M30B,Zoo Days II,CCC000427274,AGAS M10NP,AGRI,ANTM,6,yes
+Moorpark College,ANCT,M34,Practical Résumés for Animal Professionals,CCC000642442,AGAS M1043,AGRI,ANTM,6,no
+Moorpark College,ANCT,M36,Effective Interviews for Animal Professionals,CCC000642443,AGAS M1038,AGRI,ANTM,6,no
+Mt. San Antonio College,R-TV,17,Introduction to Podcasting,CCC000617806,FMED M1115,FMED,BRDC,6,yes
+Mt. San Antonio College,R-TV,24,American Film History,CCC000535275,BRDC M1036,BRDC,FTVE,6,yes
+College of the Desert,RTV,007B,Advanced Podcasting/Radio Production,CCC000581974,FMED M1115,FMED,BRDC,6,yes
+College of the Desert,RTV,7,Introduction to Podcasting/Radio Production,CCC000559866,FMED M1115,FMED,BRDC,6,yes
+City College of San Francisco,BCST,124A,Pro Tools Editing Essentials,CCC000588718,MULT M10VM,MULT,BRDC,6,yes
+City College of San Francisco,BCST,124B,Pro Tools Mixing with Plugins,CCC000588719,MULT M10ZD,MULT,BRDC,6,yes
+City College of San Francisco,BCST,125A,Music Recording Studio,CCC000636379,BRDC M10JQ,BRDC,MUSC,6,yes
+City College of San Francisco,BCST,125B,Music Mixing Studio,CCC000636380,BRDC M10JN,BRDC,MUSC,6,yes
+City College of San Francisco,BCST,135,Audio for the Web/Podcasting,CCC000576771,MULT M10KB,MULT,BRDC,6,yes
+City College of San Francisco,BCST,136,Video for the Web,CCC000576765,MULT M10ZU,MULT,BRDC,6,yes
+City College of San Francisco,BCST,143,Digital Video Editing - AVID,CCC000576750,FTVE M1033,FTVE,BRDC,6,no
+City College of San Francisco,BCST,144A,Video Editing Premiere Pro - Introduction,CCC000640133,GFCD M1008,GFCD,BRDC,6,yes
+City College of San Francisco,BCST,144B,Video Editing Premiere Pro - Intermediate,CCC000640134,GFCD M1008,GFCD,BRDC,6,yes
+City College of San Francisco,BCST,147,Edit & Color DaVinci Resolve,CCC000640137,FMED M1110,FMED,BRDC,6,yes
+Bakersfield College,MCAG,B13,Hydraulics,CCC000587754,AGMA M1114,AGRI,AGEN,6,yes
+Bakersfield College,MCAG,B14,Heavy Equipment Systems,CCC000587753,AGMA M10QV,AGRI,AGEN,6,yes
+Bakersfield College,MCAG,B15,Advanced Mobile Hydraulics,CCC000656344,AGMA M10BE,AGRI,AGEN,6,yes
+Bakersfield College,MCAG,B16,Heavy Equipment Troubleshooting,CCC000656345,AGMA M10QW,AGRI,AGEN,6,yes
+Bakersfield College,MCAG,B2,Introduction to Mechanized Agriculture,CCC000553012,AGMA M1023,AGRI,AGEN,6,yes
+Bakersfield College,MCAG,B3,Small Gas Engines,CCC000560631,AGMA M1073,AGRI,SMEN,6,yes
+Bakersfield College,MCAG,B4,Agriculture Safety,CCC000559762,OSHA M1003,OSHA,AGEN,6,yes
+Bakersfield College,MCAG,B5,Agriculture Irrigation Technology,CCC000559695,AGPS M1008,AGRI,AGEN,6,yes
+Bakersfield College,MCAG,B9,Mobile Equipment Electrical Systems,CCC000656346,AGMA M10PJ,AGRI,AGEN,6,yes
+Saddleback College,CIMA,130,INTRODUCTION TO ARTIFICIAL INTELLIGENCE,CCC000648640,ITIS M1131,ITIS,CSIS,6,no
+Saddleback College,CIMA,136,INTRODUCTION TO MACHINE LEARNING,CCC000654323,ITIS M1414,ITIS,CSIS,6,yes
+Saddleback College,CIMA,30,INTRODUCTION TO ARTIFICIAL INTELLIGENCE,CCC000658447,ITIS M1131,ITIS,CSIS,6,no
+Cerritos College,IWAP,40.05,IW- Welding lll,CCC000644362,INDT M1153,INDT,WELD,6,yes
+Cerritos College,IWAP,40.07,FIW - Orientation,CCC000644363,WELD M9046,WELD,CNST,6,yes
+Cerritos College,IWAP,40.09,IW - GEN Rigging,CCC000584440,MANU M10HZ,MANU,CNST,6,yes
+Cerritos College,IWAP,40.11,Welding ll- Reinforcing,CCC000644365,INDT M1152,INDT,WELD,6,yes
+Cerritos College,IWAP,40.12,IW - Reinforcing Iron l,CCC000587327,WELD M1111,WELD,CNST,6,yes
+Cerritos College,IWAP,40.15,IW - Post Tension l,CCC000587326,INDT M1153,INDT,CNST,6,yes
+Cerritos College,IWAP,40.21,Structural Steel l,CCC000644366,WELD M1120,WELD,CNST,6,yes
+Cerritos College,IWAP,40.22,IW - Cranes,CCC000587320,INDT M10OD,INDT,CNST,6,yes
+Cerritos College,IWAP,40.26,Metal Building Erection /Foreman Training,CCC000644367,MANU M10ED,MANU,CNST,6,yes
+Cerritos College,IWAP,40.5,IW - Mixed Base - Reinforcing,CCC000584530,WELD M9012,WELD,CNST,6,yes
+Cerritos College,IWAP,40.53,IW - Detailing/Reinforcing Iron,CCC000587321,WELD M1111,WELD,CNST,6,yes
+Cerritos College,IWAP,40.55,IWS - Reinforcing Foreman Training,CCC000587335,INDT M10TW,INDT,CNST,6,yes
+Cerritos College,IWAP,40.56,IW - Trade Science/Ironworker History,CCC000587334,MANU M10IH,MANU,CNST,6,yes
+Cerritos College,IWAP,40.6,Structural Arch Orn l,CCC000644368,INDT M1026,INDT,CNST,6,yes
+Cerritos College,IWAP,40.6,Structural Arch Orn l,CCC000644368,INDT M1026,INDT,CNST,6,yes
+Cerritos College,IWAP,40.61,IW - Structural Precast Concrete/Qualified Rigger,CCC000587331,MANU M10FT,MANU,CNST,6,yes
+Cerritos College,IWAP,40.63,IW - Structural Lead Hazard,CCC000644369,INDT M1149,INDT,CNST,6,yes
+Cerritos College,IWAP,41.03,IW - Reinforcing ll,CCC000587328,INDT M1152,INDT,CNST,6,yes
+Cerritos College,IWAP,41.04,IW - Architectural lll,CCC000644370,INDT M1153,INDT,CNST,6,yes
+Cerritos College,IWAP,41.05,IW - Architectural ll,CCC000644371,INDT M1152,INDT,CNST,6,yes
+Cerritos College,IWAP,41.06,IW - Structural Steel ll,CCC000644372,INDT M1152,INDT,CNST,6,yes
+Cerritos College,IWAP,41.07,Post - Tension ll,CCC000644373,INDT M1150,INDT,CNST,6,yes
+Cerritos College,IWAP,41.08,IW - Post - Tension lll,CCC000587325,INDT M1153,INDT,CNST,6,yes
+Merritt College,ENVMT,002L,PRIN OF ECOLOGY LAB,CCC000367209,ENVS M10IO,ENVS,ECOL,6,no
+Merritt College,ENVMT,033AB,WATERSHED RESTR/GENL,CCC000506029,ENVS M10MM,ENVS,ENVR,6,no
+Merritt College,ENVMT,033B,WATERSHED: HYDROLOGY,CCC000359541,ENVS M10ND,ENVS,ENVR,6,no
+Merritt College,ENVMT,033C,WATERSHED:WATER CHEM,CCC000356672,ENVS M10FS,ENVS,ENVR,6,no
+Merritt College,ENVMT,039C,Geographical Information Systems Applications,CCC000629571,ENVS M10CX,ENVS,GEOG,6,yes
+Merritt College,ENVMT,061H,Natural History of the Bay Area: Butterflies and Moths,CCC000636194,AGRI M10IO,AGRI,ENVR,6,yes
+Merritt College,ENVMT,14,Environmental Impact Reports,CCC000626933,ENVR M10CX,ENVR,ENVS,6,yes
+Merritt College,ENVMT,16,Introduction to Healthy Community Systems,CCC000617550,AGRI M10MD,AGRI,ENVS,6,no
+Merritt College,ENVMT,2,Introduction to Sustainable Environmental Systems,CCC000625602,ENVR M10CY,ENVR,ENVS,6,yes
+De Anza College,ICS,002A,"Introduction to Peer Mentoring, Leadership, and Community Building",CCC000573665,ETHS M10MJ,ETHS,COUN,6,yes
+De Anza College,ICS,078W,Special Group Projects in Intercultural Studies,CCC000001521,ETHS M1229,ETHS,IDST,6,no
+De Anza College,ICS,078X,Special Group Projects in Intercultural Studies,CCC000221934,ETHS M1229,ETHS,IDST,6,no
+De Anza College,ICS,078Y,Special Group Projects in Intercultural Studies,CCC000567518,ETHS M1229,ETHS,IDST,6,no
+De Anza College,ICS,078Z,Special Group Projects in Intercultural Studies,CCC000191814,ETHS M1229,ETHS,IDST,6,no
+De Anza College,ICS,78,Special Group Projects in Intercultural Studies,CCC000366009,ETHS M1229,ETHS,IDST,6,no
+Santa Rosa Junior College,WINE,1,"Introduction to Viticulture, Winemaking, Wines of the World",CCC000455400,CULN M1141,CULN,AGPR,6,yes
+Santa Rosa Junior College,WINE,101,Wine Sales,CCC000335205,CULN M1157,CULN,MRKT,6,yes
+Santa Rosa Junior College,WINE,102,Wine Marketing,CCC000110599,AGPR M1021,AGPR,MRKT,6,yes
+Santa Rosa Junior College,WINE,103,Wine Direct to Consumer Sales,CCC000335562,AGPR M1013,AGPR,MRKT,6,yes
+Santa Rosa Junior College,WINE,109,"Wine Club Creation, Maintenance, and Promotion",CCC000583989,AGPR M10CR,AGPR,MRKT,6,yes
+Santa Rosa Junior College,WINE,112,Wine Regions of California,CCC000186431,CULN M1066,CULN,AGPR,6,yes
+Santa Rosa Junior College,WINE,128,Developing and Maintaining Wine Social Media Campaigns,CCC000591381,AGPR M10CJ,AGPR,MRKT,6,yes
+Santa Rosa Junior College,WINE,130,Wine Service and Hospitality,CCC000577188,AGPR M1113,AGPR,CULN,6,yes
+Santa Rosa Junior College,WINE,131,Wine Industry Event Planning,CCC000329374,AGPR M10EB,AGPR,MRKT,6,yes
+Santa Barbara City College,MDT,100,Skin and SCUBA Diving,CCC000405136,INDT M10PT,INDT,MDTC,7,no
+Santa Barbara City College,MDT,101,Information and Introduction to Marine Diving Technology,CCC000424562,INDT M10PP,INDT,MDTC,7,yes
+Santa Barbara City College,MDT,104,Fundamentals and Practices of Diving,CCC000573032,INDT M10PN,INDT,MDTC,7,yes
+Santa Barbara City College,MDT,105,Advanced Scuba Techniques,CCC000418304,INDT M10ET,INDT,MDTC,7,yes
+Santa Barbara City College,MDT,106,Open Water Navigation And Rescue,CCC000573482,INDT M10YP,INDT,MDTC,7,yes
+Santa Barbara City College,MDT,107,Hyperbaric Chamber Operations,CCC000415202,INDT M10KR,INDT,MDTC,7,yes
+Santa Barbara City College,MDT,108,Rigging,CCC000573481,CARP M1059,CARP,MDTC,7,yes
+Santa Barbara City College,MDT,111,First Aid For The Diving Professional,CCC000415295,INDT M10FC,INDT,MDTC,7,yes
+Santa Barbara City College,MDT,141,Commercial Diving Equipment,CCC000572368,INDT M10LF,INDT,MDTC,7,yes
+Santa Barbara City College,MDT,143,Mixed Gas Diving,CCC000573480,INDT M10PO,INDT,MDTC,7,yes
+Santa Barbara City College,MDT,145,Principles Of Underwater Cutting And Welding,CCC000573860,WELD M1166,WELD,MDTC,7,yes
+Santa Barbara City College,MDT,146,Advanced Underwater Cutting And Welding,CCC000573034,WELD M1166,WELD,MDTC,7,yes
+Santa Barbara City College,MDT,147,Ocean Structures,CCC000573479,INDT M10YT,INDT,MDTC,7,yes
+Santa Barbara City College,MDT,148,Hydraulics I,CCC000573478,INDT M10VA,INDT,MDTC,7,yes
+Santa Barbara City College,MDT,152,Underwater Tools And Inspection,CCC000573477,WELD M10VE,WELD,MDTC,7,yes
+Santa Barbara City College,MDT,154,Bell And Saturation Diving Procedures,CCC000573803,INDT M10IU,INDT,MDTC,7,yes
+Santa Barbara City College,MDT,179,Nitrox Diving,CCC000391000,INDT M10PQ,INDT,MDTC,7,yes
+Santa Barbara City College,MDT,190,Diving Competence,CCC000573037,INDT M10LL,INDT,MDTC,7,yes
+Orange Coast College,NDT,A110,Basic Electroencephalography,CCC000649574,HLTH M1044,HLTH,SONO,7,yes
+Orange Coast College,NDT,A115,Advanced EEG,CCC000150357,HLTH M10EP,HLTH,SONO,7,yes
+Orange Coast College,NDT,A116,Clinical Experience 1,CCC000646790,RADT M1087,RADT,SONO,7,yes
+Orange Coast College,NDT,A117,Clinical Experience 2,CCC000646767,RADT M1088,RADT,SONO,7,yes
+Orange Coast College,NDT,A190,Intro Neuroanat & Phys,CCC000305540,HLTH M11DD,HLTH,SONO,7,yes
+Orange Coast College,NDT,A191,EEG Record Rev-Normal,CCC000300850,HLTH M10VU,HLTH,SONO,7,yes
+Orange Coast College,NDT,A200,NDT Lab Practice,CCC000638704,HLTH M11DS,HLTH,SONO,7,yes
+Orange Coast College,NDT,A279,Pediatric Electroencephalography,CCC000634626,HLTH M10WD,HLTH,SONO,7,yes
+Orange Coast College,NDT,A280,Neurologic Disorders,CCC000109419,HLTH M1098,HLTH,SONO,7,yes
+Orange Coast College,NDT,A282,NDT ABRET Registry Exam Prep,CCC000637033,HLTH M10CA,HLTH,SONO,7,yes
+Orange Coast College,NDT,A284,Transcranial Doppler,CCC000089907,HLTH M1209,HLTH,SONO,7,yes
+Orange Coast College,NDT,A285,Intr Nrve Cond Velocity,CCC000085261,HLTH M10SV,HLTH,SONO,7,yes
+Orange Coast College,NDT,A286,Clinical Experience 3,CCC000646768,RADT M1089,RADT,SONO,7,yes
+Orange Coast College,NDT,A287,EEG Record Review-Abnormal,CCC000649745,HLTH M1177,HLTH,SONO,7,yes
+Orange Coast College,NDT,A288,Evoked Potentials,CCC000453002,HLTH M1111,HLTH,SONO,7,yes
+Orange Coast College,NDT,A289,Clinical Experience 4,CCC000646769,HLTH M1227,HLTH,SONO,7,yes
+Orange Coast College,NDT,A296,Introduction to Intraoperative Monitoring,CCC000649746,HLTH M1156,HLTH,SONO,7,yes
+Orange Coast College,NDT,A297,Microcomputer Applications in Neurodiagnostics,CCC000649747,HLTH M1031,HLTH,SONO,7,yes
+San Diego Miramar College,PSMA,425,Strategic Planning in Public Safety Management,CCC000645836,FIRE M1132,FIRE,PUBS,7,yes
+American River College,IW,100,Orientation and History of the Trade,CCC000623249,INDT M10UX,INDT,CNST,7,yes
+American River College,IW,101,OSHA 30 for Ironworkers,CCC000623250,INDT M10CB,INDT,CNST,7,yes
+American River College,IW,110,Mixed Base,CCC000185761,INDT M1032,INDT,CNST,7,yes
+American River College,IW,120,Rigging,CCC000166569,CARP M1059,CARP,CNST,7,yes
+American River College,IW,130,Reinforcing I,CCC000166244,WELD M10UI,WELD,CNST,7,yes
+American River College,IW,131,Reinforcing II/Post Tension,CCC000290955,INDT M1150,INDT,CNST,7,yes
+American River College,IW,140,Precast Concrete and Metal Buildings,CCC000325392,INDT M1040,INDT,CNST,7,yes
+American River College,IW,160,Lead Hazard,CCC000623251,INDT M1149,INDT,CNST,7,yes
+American River College,IW,170,Structural I,CCC000292837,WELD M1181,WELD,CNST,7,yes
+American River College,IW,171,Structural II,CCC000275518,INDT M1094,INDT,CNST,7,yes
+American River College,IW,180,Architectural/Ornamental I,CCC000132811,INDT M10HD,INDT,CNST,7,yes
+American River College,IW,183,The History of Ironworkers,CCC000633245,OSHA M1014,INDT,CNST,7,yes
+American River College,IW,186,Architectural/Ornamental II,CCC000311955,INDT M10HE,INDT,CNST,7,yes
+Santa Rosa Junior College,APTE,168,3D Animation: Introduction to Virtual Reality,CCC000588094,JOUR M1095,JOUR,MULT,7,yes
+Santa Rosa Junior College,APTE,191,Problem Solving in Civil Engineering Technology,CCC000564696,CNSM M10CO,CNSM,ENGT,7,yes
+Santa Rosa Junior College,APTE,57,Advanced AutoCAD,CCC000045000,ARCH M1009,ARCH,DRAF,7,no
+Santa Rosa Junior College,APTE,72,Intermediate Textures for 3D (RVPA),CCC000643236,DRAF M10CC,DRAF,MULT,7,yes
+Santa Rosa Junior College,APTE,73,Intermediate Digital Sculpting (RVPA),CCC000643237,DRAF M10JK,DRAF,MULT,7,yes
+Sacramento City College,GAME,301,Video Game Design,CCC000468895,COMP M1070,COMP,MULT,7,yes
+Sacramento City College,MUSM,322,Introduction to Film Music,CCC000052952,MUSI M1336,MUSI,MUSC,7,yes
+Sacramento City College,MUSM,358,Pro Tools for Game Audio,CCC000553207,MUSI M1091,MUSI,MUSC,7,no
+Glendale Community College,MOA,192,Healthcare Quality Management and Performance,CCC000626197,HLTH M11BM,HLTH,HEIT,7,yes
+Glendale Community College,MOA,194,International Classification of Diseases (ICD) Clinical Modifications (CM) Version 10,CCC000613235,BUSI M10AJ,BUSI,HEIT,7,yes
+Glendale Community College,MOA,195,International Classification of Diseases: Procedure Classification System,CCC000613236,BUSI M10YH,BUSI,HEIT,7,yes
+Glendale Community College,MOA,197,Body System Diseases & Diagnoses for Medical Office Staff,CCC000616228,BUSI M10OU,BUSI,HEIT,7,yes
+Monterey Peninsula College,WRLD,20,The Classical World (1200 BCE - 14 CE),CCC000221892,SOCS M10AB,SOCS,HIST,7,yes
+Monterey Peninsula College,WRLD,4B,The Roman Empire (14 - 600 CE),CCC000509053,SOCS M9001,SOCS,HIST,7,yes

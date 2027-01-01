@@ -63,6 +63,7 @@ census = _load("program_source_census", "_program_source_census.py")
 cor = _load("course_outline_census", "_course_outline_census.py")
 index_mod = _load("course_outline_index", "_course_outline_index.py")
 public_reports = index_mod.public_reports  # which reports a host marks public: the only ones a read asks for (S881)
+outline_colleges = index_mod.outline_colleges  # whose outline a row of a shared list is: a read takes its own alone (S881)
 routes_mod = _load("cor_route_templates", "cor_route_templates.py")
 # Santa Rosa Junior College's SRweb portal: its outline's parser, the courses to ask for, and its gate (S880).
 srweb = _load("course_outcomes_srweb", "_course_outcomes_srweb.py")
@@ -1318,7 +1319,7 @@ def wanted_courses(index: dict, slugs: list[str]) -> list[dict]:
         if reports:
             out.append({"code": code, "title": entries[0].get("title"), "course_id": entries[0].get("course_id"),
                         "report": reports[0], "named_by": sorted(by_code[code]),
-                        **{k: entries[0][k] for k in ("list_term", "file_code") if entries[0].get(k)},
+                        **{k: entries[0][k] for k in ("list_term", "file_code", outline_colleges.KEY) if entries[0].get(k)},
                         **({"alt_reports": entries[0]["alt_reports"]} if entries[0].get("alt_reports") else {})})
     # The Active-program courses no loaded record names, where the college's index lists them (Santa Rosa, S880), or where
     # the index holds an outline of theirs: on 2027-01-01, 133 courses with neither SLOs nor objectives at 19 colleges stood
@@ -1387,6 +1388,16 @@ def not_public_unread(index: dict, slugs: list[str]) -> list[dict]:
             if why:
                 out.append({"college": slug, "code": code, "why": why})
     return out
+
+
+def other_college_unread(index: dict, slugs: list[str]) -> list[dict]:
+    """Each (college, code) its records name whose code the host's list holds only under another college's name, so the
+    read takes no page for it (outline_colleges.own, S881): named in the read's not_read, never dropped in silence."""
+    others = index.get("other_colleges") or {}
+    return [{"college": slug, "code": code, "why": "the list holds this code only under %s" % " and ".join(others[code])}
+            for slug, codes in (index_mod.record_codes(slugs, index_mod.index_decimals(index), index_mod.index_subjects(index)).items()
+                                if others else ())
+            for code in sorted({index_mod.index_key(x, others, index.get("url")) for x in codes} & set(others))]
 
 
 # An eLumen course page prints its outcomes inside the accordion its heading opens, in
@@ -4464,6 +4475,12 @@ def main(argv=None) -> int:
         nothing = public_reports.none_public(index)
         if nothing:
             raise SystemExit("%s: no read. %s." % (os.path.relpath(a.index, os.path.dirname(HERE)), nothing))
+        # And only the rows the host's list names for the college the read files for (kb/outline_colleges.py): a list two
+        # colleges share gave Crafton Hills College 82 outlines of San Bernardino Valley College's (S881).
+        index, others = outline_colleges.own(index, [s for s in a.slugs.split(",") if s], public_reports.filed_indexes(
+            os.path.dirname(os.path.abspath(a.index)), public_reports.host_of(index)))
+        if others:
+            raise SystemExit("%s: no read. %s." % (os.path.relpath(a.index, os.path.dirname(HERE)), others))
     else:
         ap.error("--index FILE or --catalog SLUG (or --reparse FOLDER)")
     if outcomes_only(index["url"]) and not a.trial:
@@ -4559,6 +4576,8 @@ def main(argv=None) -> int:
             # And what a college's own lists hold that its route leaves unread, each with its reason (left_out, S880).
             "not_read": (shared_code_unread(index, [s for s in a.slugs.split(",") if s])
                          + folded_unread(index, [s for s in a.slugs.split(",") if s]) + renamed_unread(index)
+                         # And the codes the host's list holds only under another college's name (S881).
+                         + other_college_unread(index, [s for s in a.slugs.split(",") if s])
                          # And the courses whose outline the host marks not public (not_public_unread, S881).
                          + (not_public_unread(index, [s for s in a.slugs.split(",") if s])
                             if public_reports.lists_reports(index) else [])

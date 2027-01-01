@@ -716,6 +716,35 @@ with tempfile.TemporaryDirectory() as root:
     check("(S880) what a read found is counted the same way", (gains["san_diego_city"]["reads"][-1]["found"],
           gains["san_diego_mesa"]["reads"][-1]["found"]) == (4, 1) and not gains["san_diego_city"]["fault"], gains)
 
+# S881: a list two colleges share (craftonhills.curriqunet.com). An index that dropped the college each row names is never
+# reread: the row offers a fresh index first. One that keeps it counts the college's own outlines alone.
+with tempfile.TemporaryDirectory() as root:
+    name, other = "Crafton Hills College", "San Bernardino Valley College"
+    write(root, "exhibits_adoption.json", {"colleges": [name], "credentials": {"Cred 0": {"a": {"0": [1.0, []]}}}})
+    cen = [indexed(root, "crafton_hills", name, "craftonhills", 4, "2026-11-19T00:00:00Z", "2026-11-19T12:00:00Z", 900)]
+    write(root, "course_outline_census/census_1.json", {"rows": cen})
+    live(root, {"crafton_hills": (6, 4, 0)})
+    path = os.path.join(root, "course_outline_index", "index_900.json")
+    ix = json.load(open(path))
+    ix["rows_seen"] = {"client_labels": {name: 4101, other: 6273}}
+    write(root, "course_outline_index/index_900.json", ix)
+    row = M.queue(root)[0][0]
+    check("(S881) GUARD: an index that does not say which college each row of a shared list is gets a fresh index, never a reread",
+          row.get("prep") is True and row["trigger"][0] == "kb/course_outline_index/.run" and "slugs=crafton_hills" in row["trigger"][1]
+          and M.WHOSE.FRESH in row["why"] and M.reread_asks(root)("crafton_hills", "%s/course_outline_index/index_900.json" % os.path.basename(root))["asks"] == 0, row)
+    for i, rows in enumerate(ix["index"].values()):
+        rows[0][M.WHOSE.KEY] = other if i == 5 else name
+    write(root, "course_outline_index/index_900.json", ix)
+    row = M.queue(root)[0][0]
+    check("(S881) GUARD: where the index keeps the names, a reread asks for the college's own outlines alone: 1 of the 2 it lacks",
+          row.get("asks") == 1 and row["trigger"][0] == "kb/course_outcomes/.run" and "new_only=1" in row["trigger"][1], row)
+    ix["coverage"]["san_bernardino_valley"] = {"courses": 1, "with_outline": 1}
+    write(root, "course_outline_index/index_900.json", ix)
+    row, entry = M.queue(root)[0][0], M.indexes(root)["craftonhills.curriqunet.com"]["by_slug"]
+    check("(S881) GUARD: one index of both colleges takes a read each, since the reader refuses the two in one",
+          "slugs=crafton_hills" in row["trigger"][1] and {s: e["slugs"] for s, e in entry.items()} == {
+              "crafton_hills": "crafton_hills", "san_bernardino_valley": "san_bernardino_valley"}, (row, {s: e["slugs"] for s, e in entry.items()}))
+
 # S880: a reread whose every outline a read has opened since the index was filed keeps its offer and ranks behind one
 # with an outline nobody has opened (San Diego City led the queue with 284 courses, all of them opened).
 with tempfile.TemporaryDirectory() as root:

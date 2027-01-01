@@ -6,10 +6,12 @@ failure modes these checks pin: an outcome reworded or merged with the next
 section, a slice that drops or repeats a course, and a read that writes a table.
 Pure-stdlib python.
 """
+import contextlib
 import glob
 import gzip
 import importlib.util
 import inspect
+import io
 import json
 import os
 import re
@@ -538,6 +540,84 @@ def _():
     closed = {"DES 0010": [dict(ix["index"]["DES 0010"][0], reports=[], withheld={reader.public_reports.NOT_PUBLIC: [25]})]}
     got, left = reader.state_listed({"url": ix["url"], "index": closed}, ["sierra"])
     assert got == [] and [x["why"] for x in left] == [reader.public_reports.WHYS[0]], "an outline the host keeps closed is named, never asked for"
+
+
+CRAFTON, VALLEY, SHARED_LIST = "Crafton Hills College", "San Bernardino Valley College", "https://craftonhills.curriqunet.com/"
+
+
+def shared_entry(course_id, college=None, report=343):
+    return {"course_id": course_id, "title": "Small Group Communication", "proposal_type": "New Course",
+            "reports": ["%sDynamicReports/AllFieldsReportByEntity/%d?entityType=Course&reportId=%d" % (SHARED_LIST, course_id, report)],
+            **({reader.outline_colleges.KEY: college} if college else {})}
+
+
+def shared_index(index, **more):
+    return {"url": SHARED_LIST, reader.public_reports.PUBLIC_ONLY: True, "index": index,
+            "rows_seen": {"client_labels": {VALLEY: 6273, CRAFTON: 4101, "client 57": 2}}, **more}
+
+
+@check("⭐ GUARD: where two colleges share a list, a read takes the outline the list names for its college, never the first under "
+       "that number, and names each code that only the other college holds (S881)")
+def _():
+    own = reader.outline_colleges.own
+    ix = shared_index({"COMM 140": [shared_entry(7101, VALLEY), shared_entry(8411, CRAFTON, 337)], "BUSAD 100": [shared_entry(7102, VALLEY)]})
+    first = {c["code"]: c["report"] for c in reader.wanted_courses(ix, ["crafton_hills"])}
+    assert "/7101?" in first["COMM 140"] and "BUSAD 100" in first, "without the rule the read opens the other college's outline: %s" % first
+    for slug, comm in (("crafton_hills", "/8411?"), ("san_bernardino_valley", "/7101?")):
+        mine, why = own(ix, [slug])
+        got = {c["code"]: c for c in reader.wanted_courses(mine, [slug])}
+        assert why is None and comm in got["COMM 140"]["report"] and got["COMM 140"][reader.outline_colleges.KEY] in (CRAFTON, VALLEY), (slug, why, got)
+        assert ("BUSAD 100" in got) == (slug == "san_bernardino_valley"), (slug, sorted(got))
+    left = reader.other_college_unread(own(ix, ["crafton_hills"])[0], ["crafton_hills"])
+    assert [(x["college"], x["code"]) for x in left] == [("crafton_hills", "BUSAD 100")] and VALLEY in left[0]["why"], left
+    assert reader.other_college_unread(own(ix, ["san_bernardino_valley"])[0], ["san_bernardino_valley"]) == []
+
+
+@check("⭐ GUARD: a read refuses an index that does not say whose outline each row of a shared list is, and a list that names "
+       "another college alone (S881)")
+def _():
+    whose = reader.outline_colleges
+    says = lambda *a: whose.why_not(*a) or "the read may go on"     # noqa: E731
+    bare = {"COMM 140": [shared_entry(7101), shared_entry(8411, None, 337)]}
+    assert whose.FRESH in says(shared_index(bare), ["crafton_hills"])
+    assert whose.why_not(shared_index(bare, client="^%s$" % CRAFTON), ["crafton_hills"]) is None, "its client line took that college's rows alone"
+    assert whose.FRESH in says(dict(shared_index(bare), rows_seen=None), ["crafton_hills"], [shared_index({})]), "another index of the host names the two"
+    by_hand = [{"code": "COMM 140", "report": shared_entry(8411)["reports"][0], "named_by": ["crafton_hills"]}]
+    named = {"COMM 140": [shared_entry(8411, CRAFTON)]}
+    assert whose.FRESH in says(shared_index(named, courses=by_hand), ["crafton_hills"]), "a list made by hand names the college too"
+    assert whose.why_not(shared_index(named, courses=[dict(by_hand[0], **{whose.KEY: CRAFTON})]), ["crafton_hills"]) is None
+    assert "apart" in says(shared_index(named), ["crafton_hills", "san_bernardino_valley"]), "one college a read"
+    ana = dict(shared_index({"COMM 140": [shared_entry(1, "Santa Ana")]}), url="https://sac.curriqunet.com/", rows_seen={"client_labels": {"Santa Ana": 1902}})
+    assert "none under santiago_canyon" in says(ana, ["santiago_canyon"]) and whose.why_not(ana, ["santa_ana"]) is None
+    district = dict(ana, url="https://rccd.curriqunet.com/", index={}, rows_seen={"client_labels": {"Riverside Community College District": 9}})
+    assert whose.why_not(district, ["norco", "riverside_city", "moreno_valley"]) is None, "a district's list serves each of its colleges"
+    unnamed = lambda host: {"url": "https://%s/" % host, "index": bare}
+    assert whose.why_not(unnamed("sac.curriqunet.com"), ["santa_ana"]) is None and whose.FRESH in says(unnamed("sac.curriqunet.com"), ["santiago_canyon"])
+    assert [whose.why_not(unnamed(h), [s]) for h, s in (("frc.curriqunet.com", "feather_river"), ("laspositas.curriqunet.com", "las_positas"),
+                                                       ("sdccd.curriqunet.com", "san_diego_mesa"))] == [None] * 3, "a host with the college's own name"
+
+
+@check("⭐ GUARD: the two November indexes that gave 332 courses another college's outline are refused before any page is asked for (S881)")
+def _():
+    from types import ModuleType
+
+    def opens():
+        raise AssertionError("the read went on to open a browser")
+    stand_in, held = ModuleType("playwright.sync_api"), {k: sys.modules.get(k) for k in ("playwright", "playwright.sync_api")}
+    stand_in.sync_playwright = opens        # so no site is asked for a page even where the guard is gone
+    sys.modules.update({"playwright": ModuleType("playwright"), "playwright.sync_api": stand_in})
+    try:
+        for name, slug in (("index_44477383894.json", "crafton_hills"), ("index_44253588454.json", "santiago_canyon")):
+            try:
+                with contextlib.redirect_stdout(io.StringIO()):
+                    reader.main(["--index", os.path.join(ROOT, "kb", "course_outline_index", name), "--slugs", slug, "--part", "9000", "--of", "9000"])
+            except SystemExit as stop:
+                assert "no read" in str(stop) and reader.outline_colleges.FRESH in str(stop), (name, str(stop))
+            else:
+                raise AssertionError("%s was read for %s" % (name, slug))
+    finally:
+        for k, v in held.items():
+            sys.modules.pop(k) if v is None else sys.modules.update({k: v})
 
 
 @check("⭐ a course the State's file alone names keeps its college through an outcomes-only host's filed row, and a new-only reread "
@@ -2325,6 +2405,10 @@ def _():
     for slug in ("santa_ana", "santiago_canyon"):
         for r in load.rows_from(load.read_files("sac", [slug]), "sac")[0]:
             filed[(r["college"], r["course_code"], r["kind"])] = r
+    # Santiago Canyon's rows of this change held Santa Ana's outlines: a later correction takes them out, so the load files none.
+    with open(os.path.join(ROOT, "kb", "migrations", "2027-01-01_s881_santiago_canyon_own_outlines_receipt.json"), encoding="utf-8") as f:
+        gone = {r["id"] for r in json.load(f)["removed"]}
+    assert {e["college"] for e in rec["updated"] if e["id"] in gone} == {"Santiago Canyon College"}, "the later correction's rows"
     for e in rec["updated"]:
         said = {i: why for i, why in reader._headings.form_lines(e["before"], e["source_url"], e["kind"]).items()}
         stay = [x for i, x in enumerate(e["before"]) if i not in said]
@@ -2332,7 +2416,8 @@ def _():
             e["from"], e["to"]), (e["id"], said)
         assert "(%d, '%s', '%s', '%s', array[%s]::int[], '%s', '%s')" % (e["id"], e["college"], e["course_code"], e["kind"], ", ".join(
             map(str, e["places"])), e["from"], e["to"]) in up and "(%d, '%s', '%s', '%s', " % (e["id"], e["kind"], e["to"], e["from"]) in undo, e["id"]
-        assert filed[(e["college"], e["course_code"], e["kind"])]["outcomes"] == stay, (e["id"], "the load files another list")
+        mine = filed.get((e["college"], e["course_code"], e["kind"]))
+        assert (mine is None) if e["id"] in gone else mine["outcomes"] == stay, (e["id"], "the load files another list")
     # Santa Ana's HSENG 065 held no list: the two rows are what the load files from its outline.
     for r in rec["inserted"]:
         mine = filed[(r["college"], r["course_code"], r["kind"])]

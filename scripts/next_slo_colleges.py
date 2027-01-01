@@ -50,6 +50,10 @@ public, its row waits on the college (waits_on "college") and says so. An index 
 of its first row alone: where no filed index of the host marks a report, the row offers a fresh index, which files
 them. A run that asked for another report and found it not public never stands in for the index that lists a public one.
 
+ONLY A COLLEGE'S OWN ROWS OF A SHARED LIST ARE ASKED FOR (S881; kb/outline_colleges.py). One host can list two colleges'
+outlines and name the college on each row. The queue counts the college's own rows alone, and a list that names two
+colleges apart takes a read each. Where an index does not say whose a row is, its row offers a fresh index, never a read.
+
 THE QUEUE COUNTS A REREAD BEFORE IT OFFERS ONE (S854; hunt-courses-census-outline-verdict-withholds-reread-s852). On
 an indexed host, reread_asks() counts the courses a new-only reread would ask for with the reader's own functions
 (the record courses the filed index holds an outline for, less those a complete filed read already printed SLOs for).
@@ -134,6 +138,9 @@ CCCD = "catalog.cccd.edu"
 _spec = importlib.util.spec_from_file_location("public_outline_reports", os.path.join(KB, "public_outline_reports.py"))
 PUBLIC = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(PUBLIC)
+_spec = importlib.util.spec_from_file_location("outline_colleges", os.path.join(KB, "outline_colleges.py"))
+WHOSE = importlib.util.module_from_spec(_spec)      # whose outline a row of a shared list is (S881)
+_spec.loader.exec_module(WHOSE)
 
 
 def _json(path):
@@ -447,7 +454,8 @@ def indexes(root=KB):
     index of it needs: the report pattern, the status words and the client it was built with. Each entry counts its
     course codes by what the host lets anyone read (PUBLIC.standing: public, not_public, no_mark), and an index that
     asked for a report the host marks not public never replaces one that lists a public report. slugs: the line a read or a
-    trial of it carries (index_slugs)."""
+    trial of it carries (index_slugs); in by_slug, for the colleges one read serves with that one: a list that names two
+    colleges apart takes a read each (WHOSE). whose: {slug: why the index does not say which outlines are its own}."""
     out, filed = {}, {}
     paths = sorted(glob.glob(os.path.join(root, "course_outline_index", "index_*.json")), key=_run_of)
     docs = [(path, _json(path)) for path in paths]
@@ -460,12 +468,14 @@ def indexes(root=KB):
                "wanted_with_outline": d.get("wanted_with_outline"), "run": str(d.get("run") or _run_of(path)),
                "at": d.get("at") or "", "report_title": d.get("report_title"), "status": d.get("status_keep"),
                "client": d.get("client"), "marks": PUBLIC.marks_of(d), "slugs": index_slugs(host, d.get("coverage") or {}),
+               "whose": {s: why for s in d.get("coverage") or {} for why in [WHOSE.why_not(d, [s], filed[PUBLIC.host_of(d)])] if why},
                **PUBLIC.standing(PUBLIC.public_only(d, filed[PUBLIC.host_of(d)]))}
         by_slug = dict((out.get(host) or {}).get("by_slug") or {})
         for s in one["coverage"]:
             if one["not_public"] and not one["public"] and (by_slug.get(s) or {}).get("public"):
                 continue
-            by_slug[s] = one
+            by_slug[s] = dict(one, slugs=index_slugs(host, [t for t in one["coverage"] if t == s or not WHOSE.why_not(
+                d, [s, t], filed[PUBLIC.host_of(d)])]))
         out[host] = dict(one, by_slug=by_slug)
     return out
 
@@ -477,9 +487,9 @@ def _recall_path():
 
 
 def index_slugs(host, listed):
-    """The slugs= line of a read or a trial of an index that lists these colleges: all of them, since one read serves them
-    all. Where the host's recall file counts them, its own line: the reader's gate compares the two lines as written and
-    refuses any other, and the recall file's trial must name the same colleges (S881: a read of Laney alone)."""
+    """The slugs= line of a read or a trial that serves these colleges of an index: all of them in one read. Where the
+    host's recall file counts them, its own line: the reader's gate compares the two lines as written and refuses any
+    other, and the recall file's trial must name the same colleges (S881: a read of Laney alone)."""
     line = ",".join(listed)
     path = _recall_path()(host, line)
     counted = str(_json(path).get("slugs") or "") if path and os.path.exists(path) else ""
@@ -543,8 +553,8 @@ def sampled_steps(row, slug, host, have, trial, census_says, asks):
 
 
 def index_reread(slug, have, asks):
-    """(the trigger of a new-only reread of a filed index, its words for the row): for every college the index lists, in
-    parts for the courses of them all. No words where the index lists one college."""
+    """(the trigger of a new-only reread of a filed index, its words for the row): for every college one read of it
+    serves, in parts for the courses of them all. No words where it serves one college."""
     whole, n = asks(have["slugs"], have["path"])["asks"], have["slugs"].count(",") + 1
     return (trigger("read", slug, whole, index=have, new_only=True),
             "; the read serves the %d colleges of that index and asks for %d courses in all" % (n, whole) if n > 1 else "")
@@ -611,8 +621,12 @@ def reread_asks(root=KB):
         if (slug, index_rel) not in cache:
             rd = state.get("rd") or state.setdefault("rd", _reader(root))
             filed_index = rd.catalog_index(slug) if index_rel is None else _json(os.path.join(os.path.dirname(root), index_rel))
-            index = PUBLIC.public_only(filed_index, host_indexes(PUBLIC.host_of(filed_index))) if index_rel else filed_index
-            slugs = slug.split(",")
+            slugs, there = slug.split(","), host_indexes(PUBLIC.host_of(filed_index)) if index_rel else []
+            # The rows the list names for these colleges alone, as the read takes them; none where it refuses the index.
+            filed_index, whose = WHOSE.own(filed_index, slugs, there) if index_rel else (filed_index, None)
+            if whose:
+                filed_index = dict(filed_index, index={}, courses=[])
+            index = PUBLIC.public_only(filed_index, there) if index_rel else filed_index
             courses = rd.wanted_courses(index, slugs)
             folder, void = index.get("host") or rd.host_slug(index["url"]), {str(k) for k in never_load(root)}
             have = rd.held_outcomes(os.path.join(root, "course_outcomes"), folder, index.get("url") or "", slugs, void)
@@ -783,8 +797,9 @@ def trigger(kind, slug, codes, host=None, index=None, trial=False, report=None, 
             only=None):
     """The lines of the trigger file a session writes and pushes on its claude/ branch. new_only: the reread of a loaded
     college, which asks only for the courses no filed read holds SLOs for (the reader's --new-only); codes is then the
-    courses it asks for, counted by the reader's rule (reread_asks). index: the filed index's entry (indexes()); its read
-    or trial names every college it lists, whichever college's row prints the line, so codes counts the courses of them all."""
+    courses it asks for, counted by the reader's rule (reread_asks). index: the filed index's entry for the college
+    (indexes()); its read or trial names every college it serves, whichever college's row prints the line, so codes counts
+    the courses of them all."""
     if kind == "index":
         lines = ["run=<today's date>", "discover=", "index=https://" + host + "/", "slugs=%s" % slug,
                  "report=%s" % (report or "")]
@@ -895,6 +910,13 @@ def queue(root=KB):
                         else:
                             row["why"] += ("; no reread to offer: a new-only reread would ask for 0 courses (%s); the gap "
                                            "is courses the records do not name or a code the two spell apart" % said)
+                elif have and have["whose"].get(slug):
+                    # The reader refuses this index: it does not say which outlines of a shared list are the college's.
+                    row["why"] += "; no reread to offer: index %s: %s" % (have["run"], have["whose"][slug])
+                    if WHOSE.FRESH in have["whose"][slug]:
+                        row.update(prep=True, index_lacks=(have["coverage"].get(slug) or {}).get("with_outline") or 0,
+                                   trigger=trigger("index", slug, 0, host=where, report=have["report_title"], client=have["client"],
+                                                   status=have["status"] if have["status"] != "Active" else None))
                 elif have and have["not_public"] and not have["public"]:
                     row["waits_on"] = "college"
                     row["why"] += "; no reread to offer: " + waits_words(where, have)
@@ -1008,6 +1030,11 @@ def queue(root=KB):
                 row.update(state="index", why="no course index for %s names it" % where,
                            trigger=trigger("index", slug, 0, host=where))
                 continue
+            if have["whose"].get(slug):
+                row["why"] = "index %s: %s" % (have["run"], have["whose"][slug])
+                if WHOSE.FRESH in row["why"]:
+                    row.update(state="reindex", trigger=trigger("index", slug, 0, host=where, report=have["report_title"]))
+                continue
             if have["not_public"] and not have["public"]:
                 # No trial, no read and no other report: the row waits on the college, and the hunt list shows it.
                 row.update(waits_on="college", why=waits_words(where, have))
@@ -1034,7 +1061,7 @@ def queue(root=KB):
         if folder_name in proven or (trial and trial_verdict(trial)[0] == "pass"):
             why = "host %s proved by a load" % folder_name if folder_name in proven else \
                 "trial %s parsed %d of %d pages" % ((trial or {}).get("run"), *trial_verdict(trial)[1:])
-            # A read of a shared index asks for the courses of every college it lists.
+            # A read of a shared index asks for the courses of every college it serves.
             pages = asks(index["slugs"], index["path"])["wanted"] if index and "," in index["slugs"] else row["courses"]
             row.update(state="read", why=why, trigger=trigger("read", slug, pages, index=index))
             continue

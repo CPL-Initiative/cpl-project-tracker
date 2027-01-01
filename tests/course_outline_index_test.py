@@ -6,6 +6,8 @@ One spelling per course code, as the program records and the outline lists print
 them, and the courses the loaded records name for the three RCCD colleges. Pure
 stdlib; run from the repo root.
 """
+import contextlib
+import io
 import gzip
 import importlib.util
 import json
@@ -577,6 +579,41 @@ with tempfile.TemporaryDirectory() as tmp:       # one college's rows of the Sta
 check("14 the State's file gives the courses COBI counts, whichever counted status they hold, and an Active one speaks for its code",
       idx.states.COUNTED == build_program_courses.KEEP_STATUS
       and counted == {"CCC3": ("ART100", "Introduction to Art"), "CCC1": ("PWM50", "Introduction to Public Works")}, counted)
+
+# 15. S881, January 1, 2027: whose outline a row is (kb/outline_colleges.py). craftonhills.curriqunet.com lists two colleges'
+# outlines and names the college on each row. Index 44477383894 dropped the name, and read 44509906805 took San Bernardino
+# Valley College's outline for 82 course numbers that Crafton Hills College uses too.
+WHOSE, CHC, SBVC, SHARED = idx.outline_colleges, "Crafton Hills College", "San Bernardino Valley College", "https://craftonhills.curriqunet.com/"
+two_rows = [dict(lo_row(i, subject, number, title, kind), ClientTitle=college) for i, subject, number, title, kind, college in (
+    (7101, "COMM", "140", "Small Group Communication", "Course Modification", SBVC),
+    (8411, "COMM", "140", "Small Group Communication", "New Course", CHC),
+    (7102, "WELD", "010", "Introduction to Welding", "Course Modification", SBVC),
+    (7103, "ART", "144", "Typography and Visual Communication", "New Course With Distance Education", SBVC),
+    (8412, "ART", "126", "Two-Dimensional Design", "Distance Education Modify", CHC))]
+two_ix = idx.build_index(two_rows, SHARED)
+check("15 GUARD: an index keeps the college a shared list names on each row, and one number two colleges use stays two rows",
+      [(e["course_id"], e.get(WHOSE.KEY)) for e in two_ix["COMM 140"]] == [(7101, SBVC), (8411, CHC)], two_ix["COMM 140"])
+two_today = {idx.states.key(c): {"code": c, "named_by": ["crafton_hills"]} for c in ("COMM 140", "WELD 010", "ART 144", "ART 126")}
+two_over = idx.passed_over(two_rows, two_ix, two_today, SHARED)
+check("15 GUARD: a row the index passes over is asked for only for the college the list names on it",
+      [(c["code"], c["course_id"], c.get(WHOSE.KEY)) for c in two_over["courses"]] == [("ART 126", 8412, CHC)] and two_over["rows"] == 1, two_over)
+with tempfile.TemporaryDirectory() as tmp:
+    keep, idx.OUT_DIR = idx.OUT_DIR, tmp
+    wanted = {s: {"COMM 140", "WELD 010"} for s in ("crafton_hills", "san_bernardino_valley")}
+    with contextlib.redirect_stdout(io.StringIO()):
+        idx.write_index(SHARED, {"rows": [dict(r) for r in two_rows]}, wanted, 1)
+    idx.OUT_DIR = keep
+    two_filed = json.load(open(glob.glob(os.path.join(tmp, "index_*.json"))[0]))
+check("15 GUARD: a college's coverage counts its own outlines alone, never the other college's under its number",
+      {s: c["with_outline"] for s, c in two_filed["coverage"].items()} == {"crafton_hills": 1, "san_bernardino_valley": 2}, two_filed["coverage"])
+check("15 a list's own words name a college with or without College and Community, a district names each of its colleges, and "
+      "words that are no college's name none",
+      [WHOSE.colleges_of(x) for x in ("Santa Ana", "Clovis", "Madera Community College", "San Jose City College",
+                                      "Riverside Community College District", "client 57", "New Course")]
+      == [("santa_ana",), ("clovis_community",), ("madera",), ("san_jose_city",), ("moreno_valley", "norco", "riverside_city"), (), ()])
+check("15 a row with no client field takes its college from its proposal type only where that names one",
+      [idx.list_college(r) for r in ({"ProposalTypeTitle": "Saddleback - New"}, {"ProposalTypeTitle": "New Course", "MetaReports": [{"ClientId": 6}]})]
+      == [{WHOSE.KEY: "Saddleback"}, {}])
 
 passed = sum(1 for _, ok, _ in results if ok)
 for name, ok, why in results:
