@@ -109,8 +109,8 @@
       + "Start with thumbs-down — those are the answers someone thought were wrong.",
     audience: "Who Sierra thought she was talking to — a student, a college, or the MAP team. "
       + "She answers differently for each, so a bad answer for one audience may be fine for another.",
-    page: "Which page the person was chatting on. Useful for telling a question asked from "
-      + "My College apart from one asked on the public assistant.",
+    page: "Which page the person was chatting on. Useful for telling a question asked inside "
+      + "COBI apart from one asked on the public assistant.",
     status: "How far the team has got with each item. “Still to do” is the working view: "
       + "everything except the ones marked Done.",
     note: "Show only items where the person typed a comment explaining what was wrong. "
@@ -131,9 +131,8 @@
     ruleOff: "Turned off — Sierra never sees this one. Kept as a record of what was tried.",
     testInSierra: "Opens Sierra in a side panel beside this tab and asks her this exact question, so you can see "
       + "whether she answers it better now. Close, or Escape, shuts the panel; this tab stays where you left it.",
-    testInMyCollege: "Opens Sierra on the My College tab with this exact question filled in. There she answers "
-      + "for the college picked on that tab; if none is picked yet, pick one and the question waits in her box. "
-      + "It does not send it; you press Enter yourself.",
+    testInMyCollege: "Opens a college\u2019s page in CPL Pathways with this exact question in the bar at its top: the "
+      + "college last open there, or the front page, where you pick one. It does not send it; you press Enter yourself.",
     // The five number cards (round 1, Sam's approval 2026-09-28). A card that
     // filters says so AND says how to undo it, because a lit card is a filter the
     // reader set and may not remember setting.
@@ -343,25 +342,26 @@
    * screen over this tab and sends, so one click asks. The question box here is
    * already editable, which is what the old fill-without-sending was for.
    *
-   * TEST_Q_KEY is the same-origin sessionStorage key cpl_chat.js reads. "Try it
-   * in: My College" still writes it, and the default writes it only when the
-   * chat module cannot open (see testInSierra). */
+   * TEST_Q_KEY is the same-origin sessionStorage key cpl_chat.js reads, written
+   * only when the chat module cannot open (see testInSierra). */
   var TEST_Q_KEY = "cplSierraTestQ.v1";
-  /* "Try it in: My College" (round 1, Sam's approval 2026-09-28). The question
-   * stays a plain string under TEST_Q_KEY — college_briefing.js and the tests
-   * write it that way — and a SECOND key names the destination. cpl_chat.js
-   * reads and clears both, delivering into My College's own box the moment that
-   * box is built, never into another one.
-   *
-   * ⚠ The destination cannot be inferred on the other side: without this key a
-   * My College hand-off would land in Sierra AI's own box and burn the key. */
-  var TEST_DEST_KEY = "cplSierraTestDest.v1";
-  var DEST_MY_COLLEGE = "college-briefing";
+  /* "Try it in: My College" (round 1, Sam's approval 2026-09-28): a college's own
+   * page in CPL Pathways, with the question in the bar at its top, never sent. The
+   * hand-off is in memory and cpl_pathways.js reads it once (Sam, 2026-10-21: tabs
+   * never remember a pick). */
+  var DEST_MY_COLLEGE = "my-college";
+  function tryInMyCollege(q) {
+    var P = window.CPL_PATHWAYS_TAB, c = P && typeof P.college === "function" ? P.college() : "";
+    var at = (c ? "college/" + encodeURIComponent(c) + "/" : "") + "mine";
+    window.CPL_PATHWAYS_QUESTION = String(q || "").slice(0, 1000);
+    if (window.CPL_TABS && typeof window.CPL_TABS.navigate === "function") window.CPL_TABS.navigate("cpl-pathways", at);
+    else location.hash = "#cpl-pathways/" + at;
+  }
 
   /* One argument asks Sierra AI over this tab (p1 and guidance_edit call it that
-   * way); `dest` === DEST_MY_COLLEGE sends the question to My College's Sierra
-   * box instead, filled and not sent. `from` is the control that asked, so focus
-   * returns to it when she closes. */
+   * way); `dest` === DEST_MY_COLLEGE opens a college's page with the question
+   * waiting instead. `from` is the control that asked, so focus returns to it when
+   * she closes. */
   // The default opens the current Sierra (sierra/index.html) in the side bar beside this
   // tab and sends the question there (Sam, 2026-11-01: "Save and Ask Sierra or Try it on
   // Sierra, both lead to what looks like a dead version of sierra--should go to the
@@ -388,43 +388,26 @@
     return true;
   }
   function testInSierra(q, dest, from) {
-    var toMyCollege = dest === DEST_MY_COLLEGE;
-    if (!toMyCollege) {
-      if (askInBar(q, from)) return;
-      if (window.CPL_TABS && typeof window.CPL_TABS.loadScript === "function") {
-        window.CPL_TABS.loadScript("sierra/sidebar.js", "CPL_SIERRA_BAR", function () {
-          if (!askInBar(q, from)) legacyAsk(q, from);
-        });
-        return;
-      }
+    if (dest === DEST_MY_COLLEGE) { tryInMyCollege(q); return; }
+    if (askInBar(q, from)) return;
+    if (window.CPL_TABS && typeof window.CPL_TABS.loadScript === "function") {
+      window.CPL_TABS.loadScript("sierra/sidebar.js", "CPL_SIERRA_BAR", function () {
+        if (!askInBar(q, from)) legacyAsk(q, from);
+      });
+      return;
     }
-    if (toMyCollege) { handOff(q, dest); return; }
     legacyAsk(q, from);
   }
   function legacyAsk(q, from) {
     var C = window.CPL_CHAT;
     if (C && typeof C.open === "function"
         && C.open({ question: String(q || "").slice(0, 1000), send: true, from: from || null })) return;
-    handOff(q, null);
-  }
-  function handOff(q, dest) {
-    var toMyCollege = dest === DEST_MY_COLLEGE;
-    try {
-      sessionStorage.setItem(TEST_Q_KEY, String(q || "").slice(0, 1000));
-      // The default carries NO destination; a stale one left by an earlier My
-      // College hop must not redirect it.
-      if (toMyCollege) sessionStorage.setItem(TEST_DEST_KEY, DEST_MY_COLLEGE);
-      else sessionStorage.removeItem(TEST_DEST_KEY);
-    } catch (e) {}
-    // With no chat module to open, the default goes by the retired tab's
+    // With no chat module to open, the question goes by the retired tab's
     // address: a #chatbot link opens Sierra AI wherever cpl_chat.js is loaded,
     // and fills her box with the question waiting under TEST_Q_KEY.
-    var host = toMyCollege ? DEST_MY_COLLEGE : "chatbot";
-    if (window.CPL_TABS && typeof window.CPL_TABS.navigate === "function") {
-      window.CPL_TABS.navigate(host);
-    } else {
-      location.hash = "#" + host;
-    }
+    try { sessionStorage.setItem(TEST_Q_KEY, String(q || "").slice(0, 1000)); } catch (e) {}
+    if (window.CPL_TABS && typeof window.CPL_TABS.navigate === "function") window.CPL_TABS.navigate("chatbot");
+    else location.hash = "#chatbot";
   }
 
   // Testing an instruction no longer leaves this tab — Sierra AI opens over it,
@@ -747,7 +730,7 @@
    * the tab drew: every answer, question and title read centered inside a dashed
    * box (round 1, item 3). Cleared here rather than in the HTML, because the
    * placeholder still has a job before this module loads and one JS edit needs
-   * no Rule-4 mirror — the same fix college_briefing.js made for My College.
+   * no Rule-4 mirror.
    * Idempotent, and it only removes what the placeholder sets. */
   function shedPlaceholder(root) {
     if (!root || !root.style || root.getAttribute("data-sit-shed") === "1") return;
@@ -1150,9 +1133,7 @@
    * written before 2026-08-22 is, and the right default: a rule is usually about
    * what Sierra SAYS, not about who is asking.
    *
-   * ⚠ THE LABELS ARE THE PLACES A READER RECOGNIZES, not the internal keys. A
-   * curator scoping a rule is thinking "this only makes sense on the My College
-   * tab", not "my-college".
+   * ⚠ THE LABELS ARE THE PLACES A READER RECOGNIZES, not the internal keys.
    *
    * ⚠ MUST STAY EQUAL to KNOWN_SURFACES in the edge function and to the CHECK
    * constraint on sierra_guidance.surface. A value in none of the three scopes a
@@ -1161,10 +1142,14 @@
    *
    * "cobi-assistant" keeps its stored value (the CHECK constraint and past rows
    * carry it) and names what it is now: Sierra AI opened over a COBI tab, which
-   * is nobody's college page. The CPL Assistant tab it once named retired S398. */
+   * is nobody's college page. The CPL Assistant tab it once named retired S398.
+   *
+   * "my-college" stays for the rules that carry it, and its label says no page
+   * asks from there now: a college's page is in CPL Pathways since S881, and its
+   * bar asks as the public page does. */
   var SURFACES = [
     { k: "", label: "Everywhere (default)" },
-    { k: "my-college", label: "Only the My College tab" },
+    { k: "my-college", label: "Only the My College tab, now retired" },
     { k: "cobi-assistant", label: "Only Sierra AI over a COBI tab, where no college is picked" },
     { k: "public", label: "Only the public Sierra page" },
     { k: "fact-sheet", label: "Only the Fact Sheet drawer" },
@@ -2576,7 +2561,7 @@
     // ── Pane 3: guidance layer (Phase 2) ──
     html += '<h3 id="sit-h-guid" tabindex="-1">Instructions for Sierra <span class="sit-meta">Plain-English rules '
       + "she follows. They reach her within a minute, with nothing to deploy.</span></h3>";
-    html += '<p class="sit-guid-warn">⚠ These change <b>every</b> place Sierra appears, including My College '
+    html += '<p class="sit-guid-warn">⚠ These change <b>every</b> place Sierra appears, including CPL Pathways '
       + "and the public assistant. Sierra receives the newest <b>" + GUIDANCE_SENT_CAP + "</b> switched-on "
       + "instructions with every question, plus up to <b>" + GUIDANCE_DISPLAY_CAP + "</b> display rules, which "
       + "have their own count and never take a slot from an instruction. To retire one, switch it off; the "
@@ -2639,7 +2624,7 @@
         + '<option value="directive"' + (state.draftKind === "display" ? "" : " selected") + ">Instruction</option>"
         + '<option value="display"' + (state.draftKind === "display" ? " selected" : "") + ">Display rule</option>"
         + "</select></label>"
-        + '<label class="sit-meta" title="Sierra is one assistant used in several places — the My College tab, Sierra AI over any COBI tab, the public page, the Fact Sheet drawer, and when drafting a memory row. Most instructions belong everywhere. Narrow this only when the instruction names something one place has and the others do not — an instruction about \'the selected institution\' means nothing on a page where nothing is selected.">'
+        + '<label class="sit-meta" title="Sierra is one assistant used in several places — Sierra AI over any COBI tab, the public page, the Fact Sheet drawer, and when drafting a memory row. Most instructions belong everywhere. Narrow this only when the instruction names something one place has and the others do not — an instruction about \'the selected institution\' means nothing on a page where nothing is selected.">'
         + "Applies: "
         + surfaceSelect("data-guid-surface", state.draftSurface)
         + "</label>"
@@ -2681,7 +2666,7 @@
     html += renderRulesPane();
 
     html += '<p class="sit-gov">Sierra receives every switched-on instruction with every question, wherever '
-      + "she appears, including the Sierra section of <b>My College</b>, so a change here shows up in her next "
+      + "she appears, including the bar in <b>CPL Pathways</b>, so a change here shows up in her next "
       + "answer with nothing to deploy. Still to come: adding documents to her knowledge so she can quote them. "
       + "This tab never writes to the public CPL Knowledge Base; that stays behind its human-reviewed curation "
       + "pipeline.</p>";
@@ -3211,7 +3196,6 @@
     _bulkTriage: bulkTriage,
     _testInSierra: testInSierra,
     TEST_Q_KEY: TEST_Q_KEY,
-    TEST_DEST_KEY: TEST_DEST_KEY,
     DEST_MY_COLLEGE: DEST_MY_COLLEGE,
     // round 1: the cards, the Showing lines, the scroll boxes
     _pressCard: pressCard,

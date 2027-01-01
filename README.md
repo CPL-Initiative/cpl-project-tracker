@@ -91,7 +91,7 @@ The whole ecosystem, end-to-end:
    metrics, and 2,300+ statewide exhibits; it talks to the shared `cpl-chat`
    Supabase Edge Function that also powers the live map.rccd.edu widget; she
    opens full screen over any tab — from Sierra Training, the Where To? box or
-   a `#chatbot` link — and docks in My College, and she replaced the separate
+   a `#chatbot` link — and she replaced the separate
    CPL Assistant tab on 2026-10-16),
    a **Sierra Training** tab (team-only: the assistant's improvement loop —
    the thumbs-up / thumbs-down feedback queue from both chat surfaces with a
@@ -99,7 +99,7 @@ The whole ecosystem, end-to-end:
    knowledge base had no good source for, and the plain-English **instructions**
    Sierra follows on every question — five numbers at the top that filter the
    lists they count, editable instructions, and a test question you can put
-   to Sierra AI over the tab or in My College; round 1 of Sam's redesign,
+   to Sierra AI over the tab or on a college's page; round 1 of Sam's redesign,
    2026-09-29), a **⚖️ Governance** tab (team-only: the decision-rights
    register — who decides what, how far each input is trusted, and which cadences
    actually run; it measures itself rather than asserting compliance, so a loop
@@ -114,7 +114,7 @@ The whole ecosystem, end-to-end:
    carries both layers separately so it doubles as the correction list to work
    through in MAP — nothing here writes to MAP, which has no write API, and
    these proposals are deliberately invisible to Sierra, who answers only from
-   what MAP holds), a **🤝 Noncredit & Learning Partners** tab (the noncredit / not-for-credit / adult-school / ROP / high-school-Cx / apprenticeship register — the six modes of Learning Partner CPL, a self-refreshing dormant-statewide-exhibit worklist, and an in-place ✎ Add insight affordance), a **🎓 CPL Pathways** tab (audience-facing; since December 27, 2026 it opens on a front page with two ways in, browsing or *Guided by Sierra*, and three pathways that reach a bachelor's degree, and since December 28 a program opens on one page that draws its pathway from *Before college* to the career; since December 30 each credential has a page too, at `#cpl-pathways/credential/<title>`, with the route from a class to work, the colleges that give credit, the classes toward it and its skills; since December 31 a program with no catalog record of its own shows the state's course list, each card marked *Not matched with the catalog yet*; its list of programs, at `#cpl-pathways/programs`, has a College filter, a Search box and an alphabetical Pathway list, and for a chosen college its My College sections; it also lists each harvested catalog record with its confidence, laid out by requirement or by term, topped by a compact row of the programs it stacks into
+   what MAP holds), a **🤝 Noncredit & Learning Partners** tab (the noncredit / not-for-credit / adult-school / ROP / high-school-Cx / apprenticeship register — the six modes of Learning Partner CPL, a self-refreshing dormant-statewide-exhibit worklist, and an in-place ✎ Add insight affordance), a **🎓 CPL Pathways** tab (audience-facing; since December 27, 2026 it opens on a front page with two ways in, browsing or *Guided by Sierra*, and three pathways that reach a bachelor's degree, and since December 28 a program opens on one page that draws its pathway from *Before college* to the career; since December 30 each credential has a page too, at `#cpl-pathways/credential/<title>`, with the route from a class to work, the colleges that give credit, the classes toward it and its skills; since December 31 a program with no catalog record of its own shows the state's course list, each card marked *Not matched with the catalog yet*; its list of programs, at `#cpl-pathways/programs`, has a College filter, a Search box and an alphabetical Pathway list, and a chosen college opens its own page; it also lists each harvested catalog record with its confidence, laid out by requirement or by term, topped by a compact row of the programs it stacks into
    apprenticeship-to-baccalaureate course maps with CPL check-offs derived
    live from the MAP articulation data — Cerritos's Field Ironworker
    Supervisor BS (31.5 units of journeyworker CPL) plus Foothill's Dental
@@ -173,19 +173,17 @@ The whole ecosystem, end-to-end:
    news feed — California-first, then national, plus adjacent systems
    (Career Passport, CA Master Plan, workforce/upskilling) and CA budget
    items; harvested daily from free sources + a suggest-a-story queue and
-   Claude-triaged, read live so it never goes stale), a **My College** tab
-   (off the menu since 2026-10-22: its sections now open inside CPL Pathways' college view, and `#college-briefing` still opens it; open to colleges and the public since 2026-09-17, reading published
-   copies with small student counts removed before publication, while the
-   protected tables behind it keep their protection: one page, not 123 — pick a college and get where it stands
-   against the goals, what its already-articulated-and-waiting credit actually
-   consists of, its CPL funding (the seed grant, the implementation max award,
-   the three minimum conditions with its own state, the funding its current
-   outcomes demonstrate, and each priority's target),
-   its tier with the missing criteria named, who MAP has on file for it, what
-   occupations in its region it could already give credit for — matched against
-   its own catalog, with the accuracy disclosed — and a
-   Sierra AI box with questions computed from that college's own figures, which
-   fills the screen while she answers), and
+   Claude-triaged, read live so it never goes stale), a college's own page
+   in **CPL Pathways** as its staff read it (`#cpl-pathways/college/<name>/mine`; the
+   My College tab's home since 2027-01-01, and its `#college-briefing` links open it;
+   open to colleges and the public, reading published copies with small student counts
+   removed before publication, while the protected tables behind it keep their
+   protection: one page, not 123 — the college's next steps, the credentials and the
+   programs with CPL to adopt, the program records to review, its progress with the
+   credit its students have waiting, its CPL funding, who MAP has on file for it, and
+   what occupations in its region it could already give credit for — matched against
+   its own catalog, with the accuracy disclosed; *Briefing* downloads the page as a
+   Word file), and
    a **Pipeline** progress board.
 2. **The data pipeline** — daily GitHub Actions cron pulls fresh statewide
    metrics from the CCCCO MAP CPL Dashboard via a Cloudflare Worker proxy,

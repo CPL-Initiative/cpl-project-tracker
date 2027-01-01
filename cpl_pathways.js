@@ -5194,7 +5194,9 @@
       tools.node.appendChild(tools.words);
       tools.col.addEventListener("change", function () {
         var c = tools.col.value, q = viewUp() === "search" ? listMem.L.q : "", cred = listMem.L.cred;
-        if (cred) goTo({ college: c, cred: cred, school: listMem.L.school, still: true }); else if (c || q) goTo({ college: c, words: q, still: true }); else goTo({ list: true });
+        if (cred) goTo({ college: c, cred: cred, school: listMem.L.school, still: true });
+        else if (c && listMem.L.lens === "jobs") goTo({ college: c, lens: "jobs", f: filterOn(listMem.L), still: true });   // from one college's occupations to the next one's
+        else if (c || q) goTo({ college: c, words: q, still: true }); else goTo({ list: true });
       });
     }
     if (tools.names !== names) {
@@ -5621,12 +5623,22 @@
     // the front page's door is its own bar, the guide asks its own questions, and the requests are the team's list
     F.bar(/^(front|guide|requests)$/.test(up) ? null : { ask: askHere, narrow: narrowHere, hint: q ? q.placeholder + ", or a question" : "", value: q ? q.value : null });
     if (q) q.hidden = true;
+    handed(up);
     if (!box) return;
     var old = box.querySelector(".cplpf-guide"), line = sierraLine(), offer = askedOffer();
     if (up !== "front") sierraFloats();
     if (!F.say.guided || !line && !offer) { if (old) box.removeChild(old); return; }
     var strip = F.strip(line, old, { offer: offer });
     if (!old) box.insertBefore(strip, box.firstChild);
+  }
+  /* A question another tab hands over (Sierra Training, "Try it in: My College"): read once, and left in the page's own box
+     for the reader to send. */
+  function handed(up) {
+    var q = window.CPL_PATHWAYS_QUESTION, box = q && document.querySelector(up === "front" ? "#cplpf-words" : ".cplpf-find input");
+    if (!box) return;
+    window.CPL_PATHWAYS_QUESTION = null;
+    box.value = q;
+    setTimeout(function () { box.focus({ preventScroll: true }); }, 0);   // after the page's own arrival, which takes the keyboard to its title
   }
   function sierraLine() {
     var it = shownIdent !== "none" ? shownItem : null;
@@ -6822,6 +6834,8 @@
 
   window.CPL_PATHWAYS_TAB = {
     activate: activate,
+    // The college on screen or last opened here, for a tab that opens its page.
+    college: function () { return pickedCollege; },
     // The parts a program's page is built from, for the files that draw it.
     parts: PARTS,
     // exposed for tests
@@ -6855,7 +6869,6 @@
     _paintCollegeStatus: paintCollegeStatus,
     _readCollegeStatus: readCollegeStatus,
     _choiceKey: choiceKey,
-    _pickedCollege: function () { return pickedCollege; },
     _roepAdoptChip: roepAdoptChip,
     _outcomeSlot: outcomeSlot,
     _fillOutcomeSlots: fillOutcomeSlots,

@@ -449,6 +449,7 @@ publish cpl_letter.js
 publish cpl_memory.js
 publish cpl_news.js
 publish cpl_pathways.js
+publish cpl_pathways_briefing.js
 publish cpl_pathways_ccr_data.js
 publish cpl_pathways_certs.js
 publish cpl_pathways_college.js
@@ -461,6 +462,7 @@ publish cpl_pathways_guide.js
 publish cpl_pathways_list.js
 publish cpl_pathways_membership_data.js
 publish cpl_pathways_mine.js
+publish cpl_pathways_occupations.js
 publish cpl_pathways_partner.js
 publish cpl_pathways_partner_facts.js
 publish cpl_pathways_requests.js

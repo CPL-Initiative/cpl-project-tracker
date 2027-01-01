@@ -9,7 +9,9 @@
  *   · CPL_CHAT.open() builds ONE body-level box and opens it full screen over
  *     whatever COBI tab is showing. A #chatbot link, the retired tab's address,
  *     opens it over the home tab.
- *   · CPL_CHAT.mountInto(host, surface) docks a box inside a tab (My College).
+ *   · CPL_CHAT.mountInto(host, surface) docks a box inside a tab. My College was
+ *     its one host and retired in S881, so no page docks her now; what follows
+ *     names My College where a rule was written for that box.
  *
  * It talks DIRECTLY to the
  * shared Supabase Edge Function `cpl-chat` (the same RAG backend that powers the
@@ -1683,56 +1685,23 @@
   // the button "took me to the old assistant--I was expecting it to copy the
   // question to Sierra AI and see if the outcome is improved").
   //
-  // A question can still arrive through sessionStorage. "Try it in: My College"
-  // writes one (below), and the default destination still has a reader: a
-  // #chatbot link opens Sierra AI and fills her box with a question waiting
-  // under TEST_Q_KEY, never sending it, so the reviewer can tweak it first. That
-  // is the path a page without CPL_CHAT.open() takes (sierra_training.js and
-  // college_briefing.js fall back to it).
+  // A question can still arrive through sessionStorage: a #chatbot link opens
+  // Sierra AI and fills her box with a question waiting under TEST_Q_KEY, never
+  // sending it, so the reviewer can tweak it first. That is the path a page
+  // without CPL_CHAT.open() takes (sierra_training.js falls back to it). "Try it
+  // in: My College" opens a college's page in CPL Pathways since S881, and its
+  // question goes to that page's own bar.
   var TEST_Q_KEY = 'cplSierraTestQ.v1';
 
-  // ── Where a hand-off is addressed (Sierra Training "Try it in", round 1,
-  // Sam's approval 2026-09-28) ──────────────────────────────────────────────
-  // The question stays a plain string under TEST_Q_KEY; college_briefing.js and
-  // the tests write it that way. A SECOND key names the destination, and only
-  // "Try it in: My College" writes one. ABSENT means the default: Sierra AI's
-  // own box, the COBI-wide one.
-  //
-  // ⚠ The destination cannot be read off the activated tab. A My College
-  // hand-off typed into whichever box happened to exist would land in the wrong
-  // one and burn the key (the CPL Assistant pane did exactly that). And My
-  // College builds its box lazily — after data loads, inside a collapsible
-  // section — so its hand-off is delivered from mountInto(), the moment that box
-  // exists, and never on activation.
-  var TEST_DEST_KEY = 'cplSierraTestDest.v1';
-  var DEST_MY_COLLEGE = 'college-briefing';
-  function testDest() {
-    try { return sessionStorage.getItem(TEST_DEST_KEY) || ''; } catch (e) { return ''; }
-  }
-  // My College's own input, and only inside the host a mount just built.
-  function myCollegeInputEl(host) {
-    var pane = document.getElementById('tab-' + DEST_MY_COLLEGE);
-    if (!host || !pane || !pane.contains(host)) return null;
-    return host.querySelector('#cplchat-input, .cplchat-input');
-  }
-  // My College's Sierra is a collapsible section, and Collapse all closes her.
-  // A question typed into a closed section is a question nobody can see.
-  function openSectionsAround(el) {
-    for (var n = el && el.parentNode; n && n.nodeType === 1; n = n.parentNode) {
-      if (n.tagName === 'DETAILS' && !n.open) n.open = true;
-    }
-  }
-
-  // The default lands in the COBI-wide box's OWN input, never in whichever box
+  // The question lands in the COBI-wide box's OWN input, never in whichever box
   // was built last. (Sam, 2026-08-13: "tried to use Try it With Sierra but it
   // didn't copy the question into Sierra" — a re-pointed module input had typed
   // it into a hidden box.)
-  function consumeTestQuestion(host) {
+  function consumeTestQuestion() {
     var q = null;
     try { q = sessionStorage.getItem(TEST_Q_KEY); } catch (e) { return; }
     if (!q) return;
-    var toMyCollege = testDest() === DEST_MY_COLLEGE;
-    var el = toMyCollege ? myCollegeInputEl(host) : ((cobiBox && cobiBox.input) || null);
+    var el = (cobiBox && cobiBox.input) || null;
     // KEY IS NOT REMOVED ON FAILURE. It used to be deleted before the input was
     // known to exist, so an activation that fired before the widget was built
     // consumed the question and dropped it — and because the key was gone, the
@@ -1740,11 +1709,7 @@
     // handoff now survives until it is actually delivered.
     if (!el) return;
     el.value = q.slice(0, 1000);
-    try {
-      sessionStorage.removeItem(TEST_Q_KEY);
-      sessionStorage.removeItem(TEST_DEST_KEY);
-    } catch (e) { /* storage unavailable */ }
-    if (toMyCollege) openSectionsAround(el);
+    try { sessionStorage.removeItem(TEST_Q_KEY); } catch (e) { /* storage unavailable */ }
     try { el.focus(); } catch (e) { /* hidden pane */ }
   }
 
@@ -1968,9 +1933,6 @@
       pendingAsk = null;
       if (carried && audience && !audienceConfirmed) confirmAudience(b);
     }
-    // A Sierra Training hand-off addressed to My College lands in the box this
-    // mount just built. The default hand-off is never consumed here.
-    if (testDest() === DEST_MY_COLLEGE) consumeTestQuestion(host);
     /* Re-expand once the host has finished with its new box, not now: My College
      * goes on to hoist the box's heading into its <summary> and hand it the
      * scope and questions, and it looks for the box inside its own section. A
@@ -2000,12 +1962,12 @@
     // `meta` frame is what calls it in use, on the box the question was asked in).
     noteViewer: function (meta) { noteViewer(meta, apiBox()); },
     escapeHtml: escapeHtml, inlineMd: inlineMd, renderMarkdown: renderMarkdown,
-    SIERRA_MARK: SIERRA_MARK, TEST_Q_KEY: TEST_Q_KEY, TEST_DEST_KEY: TEST_DEST_KEY,
+    SIERRA_MARK: SIERRA_MARK, TEST_Q_KEY: TEST_Q_KEY,
     consumeTestQuestion: consumeTestQuestion,
     /* Sierra AI over whatever COBI tab is showing (S398): { question?, send?,
      * from? }. The one way in for Sierra Training's "Try it in: Sierra" and
-     * "Save & ask Sierra", the Where To? router, My College's last resort and a
-     * #chatbot link. Returns false only when there is no page to open over. */
+     * "Save & ask Sierra", the Where To? router and a #chatbot link. Returns
+     * false only when there is no page to open over. */
     open: open,
     // The growing-log follow (tests/my_college_refinement.test.js). jsdom has no
     // layout, so the only way to exercise the below-the-fold branch is to stub
