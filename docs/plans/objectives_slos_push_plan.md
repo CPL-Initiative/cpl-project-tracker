@@ -452,6 +452,37 @@ The courses in the column "Left" wait on their college. A search of its catalog,
 public source for them, with two exceptions: Grossmont's mathematics department prints the SLOs of MATH 125 on its own page, and
 the archived copies at El Camino and Foothill wait on hunt row `hunt-courses-internet-archive-refused-68-outlines-s881`.
 
+## Two colleges that held another college's outlines (January 1, 2027)
+
+Some districts keep two colleges' outlines on one public list. Each row of the list names its college, and COBI's index dropped
+that name. Where both colleges use a course number, the read took the first of the two outlines.
+
+| College | Rows that hold another college's outline | Courses | Whose outline | Filed |
+|---|---|---|---|---|
+| Crafton Hills | 166 | 83 | San Bernardino Valley College | November 19; CD 115's two on December 31 |
+| Santiago Canyon | 498 | 250 | Santa Ana College | November 18 |
+
+- Every row of both lists was held to the college that the list names for it. So was every row of the other lists that serve more
+  than one college: Peralta, Saddleback and Irvine Valley, Los Angeles, the Coast district, Ventura, Riverside, San Diego and
+  Yuba. None of those files one college's outline as another's.
+- A copy of a wrong row is wrong too. 69 rows at the two colleges are copies, filed under an older course code from another row
+  of the college. Each was traced to its source row: CD 115's two came from a wrong row (CDEV 115), and the other 67 came from
+  the college's own outlines.
+
+**Crafton Hills.** The college's own outline of each of the 82 courses is read (read 53158964533): 82 objective lists and 80 SLO
+lists. Two steps, in this order:
+
+1. The load: `host=craftonhills`, `kind=all`. It adds 168 rows: the 162 lists, and six copies for older codes that Active programs
+   still list (CD 115, SOC 141 and SOC 141H).
+2. The correction: [`2027-01-01_s881_crafton_hills_own_outlines.sql`](../../kb/migrations/2027-01-01_s881_crafton_hills_own_outlines.sql).
+   The 166 rows leave, each only while the college's own list stands at its course. The undo puts all 166 back as they were.
+
+No course at Crafton Hills is left without a list. CDEV 270 and CDEV 272 keep their objectives and hold no SLOs, because their
+outlines print none. The November read keeps the 82 wrong outlines under `set_aside`, so no later load posts them.
+
+**Santiago Canyon.** The shared list holds no outline of the college's own: every one of its 1,902 rows names Santa Ana. The
+college's own outlines are in its eLumen view, read on December 7. Its correction is a pull request of its own.
+
 ## What waits on a college
 
 | Who | Courses | Neither | What stops us | What would open it |
