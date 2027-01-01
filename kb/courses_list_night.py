@@ -23,6 +23,7 @@ ABOUT = ("Whether the last daily build brought the College Courses list up to da
          "names the first and the last night in a row without a new list (Pacific dates), whether the guard refused or the "
          "build failed, and why. Written by the daily build (kb/courses_list_night.py); kb/_collect_hunts.py makes the hunt "
          "row from it.")
+FIELDS = ("first_on", "last_on", "kind", "why")
 GUARD = 3   # the builder's exit code where its guard refused; it has written the night itself by then
 
 
@@ -40,10 +41,10 @@ def read(root=ROOT):
 
 
 def on_file(root):
-    """read(), where a file that cannot be read says nothing but still needs writing."""
+    """read(), where a file that cannot be read, or lacks a field, is {}: it says nothing but still needs writing."""
     try:
         night = read(root)
-        return night if night is None or isinstance(night, dict) else {}
+        return night if night is None or (isinstance(night, dict) and all(k in night for k in FIELDS)) else {}
     except (ValueError, KeyError, TypeError):
         return {}
 
