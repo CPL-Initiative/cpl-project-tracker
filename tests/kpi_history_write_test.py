@@ -80,6 +80,20 @@ check("file on disk matches", json.load(open(path)) == out)
 check("no .tmp left behind", not os.path.exists(path + ".tmp"))
 check("one short of committed is allowed (a dropped day)", len(gen._write_kpi_history(path, snap, 4)) == 3)
 
+# 6. An entry takes the day its figures were scraped. January 1, 2027: a build scraped at 11:57 PM PT on December 31 and
+#    wrote at 12:02 AM, so January 1 held December 31's figures, short of the six population keys, and December 31 had none.
+at = lambda *a: gen.datetime(*a)
+day = lambda scraped, now: gen._snapshot_day({"scraped_at": scraped}, now)
+check("scraped before midnight, written after it: the day of the scrape",
+      day("2027-01-01T07:57:58.973Z", at(2027, 1, 1, 0, 2)) == "2026-12-31")
+check("scraped and written on one day: that day", day("2027-01-01T07:10:00Z", at(2026, 12, 31, 23, 20)) == "2026-12-31")
+check("in summer the day is Pacific too", day("2026-07-02T06:30:00+00:00", at(2026, 7, 2, 0, 5)) == "2026-07-01")
+check("a file a failed scrape kept is today's entry, as before", day("2026-12-30T07:15:00Z", at(2026, 12, 31, 23, 20)) == "2026-12-31")
+check("no scrape time, or one not readable: today", {day(None, at(2027, 1, 1, 9, 0)), day("soon", at(2027, 1, 1, 9, 0)),
+      gen._snapshot_day(None, at(2027, 1, 1, 9, 0))} == {"2027-01-01"})
+src = open(gen.__file__, encoding="utf-8").read()
+check("the daily entry asks for that day", "today = _snapshot_day(live_data)" in src[src.index("def log_daily_snapshot("):][:600])
+
 # 5. The committed history is readable from git HEAD.
 n = gen._committed_history_length(gen.HISTORY_FILE)
 check(f"committed kpi_history.json length read from git ({n})", isinstance(n, int) and n > 30)
