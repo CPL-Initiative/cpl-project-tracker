@@ -59,6 +59,13 @@ Where the form's own words came from (the committed reads and the same table, 20
   and Santiago Canyon colleges print each name on a line of its own ("1. Communication Skills:", "A. Reading and
   Writing"), with the outcomes under it: 14 lists, where a third to four fifths of the lines were names. In other outlines
   there a name opens an outcome ("Critical Thinking - Students will ..."), and that line stays.
+- The Los Angeles district's library, as read on December 31, 2026, holds 15 more lead-ins, in 13 objective lists, typed
+  another way: after the item's own number or with a slip of the pen (Southwest's FRENCH 001 and FRENCH 002), with the form's
+  word to the writer behind it ("(use action verbs from Bloom's Taxonomy ...)", 3 lists), in the journalism courses' words
+  ("... will have had 'hands-on' experience in the following:", 5 lists), or broken by the page over two lines (Southwest's
+  MATH 235, MATH 236 and ENGLISH 234). The district's form also begins every SLO with "At the end of the course, a successful
+  student will be able to"; West Los Angeles' ADM JUS 014 holds that and a second beginning, and no outcome. None of the
+  173,321 lists on file that day for other colleges holds such a line.
 
 Where the labels came from (the committed reads and the same table):
 - Santa Barbara City, Allan Hancock and Lemoore colleges print the course's code and the outcome's number before each
@@ -161,6 +168,15 @@ _WHEN = (r"(?:(?:up)?on|after|as a result of)(?: the)?(?: successful(?:ly)?| sat
 LEAD_IN = re.compile(r"(?:I )?(?:" + _PART + r" ?[:.-]? ?)?(?:(?:course )?(?:student learning )?(?:outcomes|objectives):? )?"
                      r"(?P<lead>(?:(?:" + _WHEN + r") ?,? ?)?(?:(?:a|the|successful) ){0,2}students? (?:will|should|shall|can)"
                      r"(?: be able to)?(?: ?:)?)(?:" + _NOTE + r"|[ :\u2013\u2026-]|\.{3,})*", re.I)
+# The same lead-in as it was typed: after the item's own number, without its "to" or with a slip in "will", with the form's
+# word to the writer behind it, or as the journalism courses say it. A second beginning after the first is the form's too:
+# what follows is the outcome, and here nothing does. "Upon successful completion of this laboratory, ..." parts a list as
+# "LAB OBJECTIVES" does, and stays.
+LEAD_IN_AS_TYPED = re.compile(
+    r"(?:\d{1,2}[.)] ?)?(?P<lead>(?:" + _WHEN.replace(_COURSE, r"(?:this|the) (?:advanced )?(?:course|class|semester)")
+    + r") ?,? ?(?:(?:a|the|successful) ){0,2}students? (?:will?|should|shall|can) (?:be able(?: to)?"
+    r"|have had ['\u2018\u2019]hands-on['\u2018\u2019] experience in the following)(?: ?:)?)"
+    r"(?: students? will be able to)?(?:[ .\u2026]*\(use action verbs\b.*\)\.?)?[ :.\u2013\u2026-]*", re.I)
 # The form's mark, in an honors course, over the lines that its base course has too (Crafton Hills College).
 BASE_COURSE = re.compile(r"Base Course: Course (?:Student Learning Outcomes|Objectives):?")
 # The term from which the outcomes under it stand (Ventura College).
@@ -478,11 +494,18 @@ def _words_out(row: dict, find) -> dict:
 
 
 def lead_in(line: str | None) -> str | None:
-    """The lead-in that a line is, in its own words, and None for every other line. It opens with a capital: a small
-    "student will be able to:" is the end of a line its page broke, and stays beside the start."""
+    """The lead-in that a line is, in its own words, and None for every other line. It opens with a capital or with its
+    item's number: a small "student will be able to:" is the end of a line its page broke (broken_lead_in)."""
     said = " ".join((line or "").split())
-    m = LEAD_IN.fullmatch(said) if said[:1].isupper() else None
+    m = (LEAD_IN.fullmatch(said) or LEAD_IN_AS_TYPED.fullmatch(said)) if re.match(r"[A-Z\d]", said) else None
     return m["lead"] if m else None
+
+
+def broken_lead_in(line: str | None, below: str | None) -> str | None:
+    """The lead-in that a line and the one under it make, where the page broke it: "Upon completion of this course, the"
+    and "student will be able to:". The second opens small. None where either line says more."""
+    below = " ".join((below or "").split())
+    return lead_in("%s %s" % (line, below)) if below[:1].islower() and not lead_in(line) else None
 
 
 def form_lines(lines: list[str], url: str | None, kind: str) -> dict[int, str]:
@@ -493,10 +516,14 @@ def form_lines(lines: list[str], url: str | None, kind: str) -> dict[int, str]:
         ((LECTURE_LAB, HALF),) if kind == "slo" else ()) + (((heading, NAMED),) if heading else ())
     said = _said(lines)
     for i, (line, below) in enumerate(zip(said, said[1:] + [""])):
+        if i in out:   # the second half of a broken lead-in
+            continue
         if line == HELP_TEXT:
             out[i] = HELP
         elif lead_in(line):
             out[i] = LEAD
+        elif broken_lead_in(line, below):
+            out[i] = out[i + 1] = LEAD
         elif RUBRIC_LINE.fullmatch(below if line == RUBRIC_NAME else line) and (line == RUBRIC_NAME or out.get(i - 1) == RUBRIC):
             out[i] = RUBRIC
         else:
@@ -511,7 +538,8 @@ def _form_out(row: dict) -> dict:
 
     def led(block: dict, kind: str, key: str, items: str) -> dict:
         words = ((block.get("page_words") or {}).get(kind) or {}).get(LEAD)
-        return {**block, key: lead_in(words[0])} if words and block.get(items) and not block.get(key) else block
+        return {**block, key: lead_in(words[0]) or broken_lead_in(*words[:2])} if (
+            words and block.get(items) and not block.get(key)) else block
     if new is row:
         return row
     new = led(led(new, "slo", "lead", "outcomes"), "objective", "objectives_lead", "objectives")

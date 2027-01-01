@@ -1,0 +1,81 @@
+{
+ "run": "53112685685",
+ "index": "catalog:mission",
+ "host": "https://mission.elumenapp.com/catalog/24-25/cataloghome",
+ "system": "elumen",
+ "source_kind": "catalog",
+ "slugs": "mission",
+ "part": 1,
+ "of": 1,
+ "wanted": 1,
+ "slice": 1,
+ "collects": [
+  "slo",
+  "objective"
+ ],
+ "objectives_printed": "template",
+ "parser_fingerprint": "2629a09aeac9be1183829d0cea92009f",
+ "not_read": [],
+ "new_only": {
+  "wanted_all": 770,
+  "already_read": 693,
+  "asked": 1,
+  "why": "a complete filed read already holds SLOs for the courses not asked again",
+  "already_loaded": 70,
+  "loaded_why": "its SLOs and its objectives are both loaded already, from another page",
+  "opened_with_nothing": 6,
+  "opened_runs": {
+   "52539516426": 6
+  },
+  "opened_codes": [
+   "ENG 001B",
+   "ETH 016A",
+   "ETH 018H",
+   "ETH 18",
+   "PSY 001",
+   "PSY 001H"
+  ],
+  "opened_why": "its newest read, by this parser and no older than 30 days, opened the page and found no outcome for the college, or no page (HTTP 404); asked again after a parser change or 30 days"
+ },
+ "at": "2027-01-01T08:27:10Z",
+ "complete": true,
+ "summary": {
+  "read": 1,
+  "shapes": {
+   "none": 1
+  },
+  "status_not_200": 0,
+  "outcomes": 0
+ },
+ "rows": [
+  {
+   "code": "GDS 014",
+   "title": null,
+   "course_id": null,
+   "report": "https://api-prod.elumenapp.com/catalog/sites/publish/content/24-25,course,gds014?tenant=mission.elumenapp.com",
+   "named_by": [
+    "mission"
+   ],
+   "status": 200,
+   "final_url": "https://api-prod.elumenapp.com/catalog/sites/publish/content/24-25,course,gds014?tenant=mission.elumenapp.com",
+   "access": "public",
+   "title_printed": "",
+   "chars": 0,
+   "text_cut": false,
+   "html_chars": 39,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "none",
+   "heading": null,
+   "lead": null,
+   "outcomes": [],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": null,
+   "objectives": [],
+   "objectives_heading": null,
+   "objectives_lead": null,
+   "objectives_fingerprint": null
+  }
+ ]
+}

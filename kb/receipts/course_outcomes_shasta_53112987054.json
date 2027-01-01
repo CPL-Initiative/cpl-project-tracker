@@ -1,0 +1,161 @@
+{
+ "what": "course_outcomes_load: course SLOs as printed, by college and course (Sheet 70 card 3)",
+ "host": "shasta",
+ "load_run": "53112987054",
+ "reads": [
+  "kb/course_outcomes/shasta/read_53046982126_p1of1.json",
+  "kb/course_outcomes/shasta/read_53107013353_p1of1.json"
+ ],
+ "kind": "missing",
+ "held_back": 10,
+ "held_back_never_posted": 0,
+ "held_back_never_posted_rows": [],
+ "left_rows": [
+  {
+   "college": "Shasta College",
+   "kind": "objective",
+   "why": "the college's own objectives are on file and stay the current ones",
+   "courses": [
+    "ADJU 20",
+    "AGEH 38",
+    "FIRS 104",
+    "FIRS 70",
+    "FTWO 125"
+   ]
+  },
+  {
+   "college": "Shasta College",
+   "kind": "slo",
+   "why": "the college's own SLOs are on file and stay the current ones",
+   "courses": [
+    "ADJU 20",
+    "AGEH 38",
+    "FIRS 104",
+    "FIRS 70",
+    "FTWO 125"
+   ]
+  }
+ ],
+ "statewide_gives_way": 0,
+ "statewide_gives_way_rows": [],
+ "family_outlines": {
+  "posted": 0,
+  "held": [],
+  "other_title": []
+ },
+ "renamed_outlines": {
+  "posted": 0,
+  "left_out": []
+ },
+ "reparsed_held": 0,
+ "reparsed_held_rows": [],
+ "older_read_held": 0,
+ "older_read_held_rows": [],
+ "beside_other_read": 0,
+ "beside_other_read_rows": [],
+ "posted": 4,
+ "inserted": 4,
+ "kept": 0,
+ "skipped": 0,
+ "skipped_rows": [],
+ "error": null,
+ "inserted_keys": [
+  {
+   "id": 234911,
+   "kind": "objective",
+   "college": "Shasta College",
+   "course_code": "BUAD 166"
+  },
+  {
+   "id": 234912,
+   "kind": "slo",
+   "college": "Shasta College",
+   "course_code": "BUAD 166"
+  },
+  {
+   "id": 234913,
+   "kind": "objective",
+   "college": "Shasta College",
+   "course_code": "CULA 59"
+  },
+  {
+   "id": 234914,
+   "kind": "slo",
+   "college": "Shasta College",
+   "course_code": "CULA 59"
+  }
+ ],
+ "rollback": "delete from public.course_outcomes where id in (234911, 234912, 234913, 234914);",
+ "rollback_by_key_if_error": null,
+ "rollback_note": "rollback deletes the ids the responses named. rollback_by_key_if_error is filed only when error is set: a batch may have committed without its response. It takes every row of the sent kinds and (college, read_run) pairs, including any an earlier load of the same read inserted.",
+ "live_check": {
+  "by": "Sky 881, one SELECT after the load",
+  "at": "2027-01-01T08:49:28Z",
+  "expected": {
+   "Shasta College slo": {
+    "rows": 2,
+    "courses": 2,
+    "lines": 5
+   },
+   "Shasta College objective": {
+    "rows": 2,
+    "courses": 2,
+    "lines": 26
+   },
+   "confidence": {
+    "objective 90": 2,
+    "slo 90": 2
+   },
+   "flags": {
+    "objective not_in_program_records": 2,
+    "objective public_outline_read": 2,
+    "slo not_in_program_records": 2,
+    "slo public_outline_read": 2
+   },
+   "md5": {
+    "objective": "3a676c3598b5a0e758610bd8fc3959bb",
+    "slo": "6a7da6da02ad84341fdc58d5d8b71f7b"
+   }
+  },
+  "result": {
+   "Shasta College slo": {
+    "rows": 2,
+    "courses": 2,
+    "lines": 5
+   },
+   "Shasta College objective": {
+    "rows": 2,
+    "courses": 2,
+    "lines": 26
+   },
+   "confidence": {
+    "objective 90": 2,
+    "slo 90": 2
+   },
+   "flags": {
+    "objective not_in_program_records": 2,
+    "objective public_outline_read": 2,
+    "slo not_in_program_records": 2,
+    "slo public_outline_read": 2
+   },
+   "md5": {
+    "objective": "3a676c3598b5a0e758610bd8fc3959bb",
+    "slo": "6a7da6da02ad84341fdc58d5d8b71f7b"
+   }
+  },
+  "ids": [
+   234911,
+   234914
+  ],
+  "table_rows": 183019,
+  "active": {
+   "Shasta College": {
+    "courses": 872,
+    "no_objectives": 15,
+    "no_slos": 14
+   }
+  },
+  "md5_covers": "the rows of reads 10 to 20 together, from one SELECT",
+  "together": "One run loaded reads 10 to 20 but 14, 15 and 18."
+ }
+}

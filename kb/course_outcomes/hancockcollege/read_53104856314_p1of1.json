@@ -1,0 +1,287 @@
+{
+ "run": "53104856314",
+ "index": "kb/course_outline_index/index_allan_hancock_unread_s881.json",
+ "host": "https://hancockcollege.curriqunet.com/",
+ "system": "curriqunet",
+ "source_kind": "course_outline",
+ "slugs": "allan_hancock",
+ "part": 1,
+ "of": 1,
+ "wanted": 4,
+ "slice": 4,
+ "collects": [
+  "slo",
+  "objective"
+ ],
+ "objectives_printed": true,
+ "parser_fingerprint": "2629a09aeac9be1183829d0cea92009f",
+ "not_read": [],
+ "at": "2027-01-01T07:11:46Z",
+ "complete": true,
+ "summary": {
+  "read": 4,
+  "shapes": {
+   "list": 4
+  },
+  "status_not_200": 0,
+  "outcomes": 12
+ },
+ "rows": [
+  {
+   "code": "BARB 7007",
+   "title": "Barbering 1",
+   "course_id": 8801,
+   "report": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8801?entityType=Course&reportId=503",
+   "named_by": [
+    "allan_hancock"
+   ],
+   "status": 200,
+   "final_url": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8801?entityType=Course&reportId=503",
+   "access": "public",
+   "title_printed": "Non-Credit Course Outline",
+   "chars": 10876,
+   "text_cut": false,
+   "html_chars": 659894,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Technical Skills — Demonstrate proficiency in haircutting, hairstyling, shaving, chemical services, sanitation practices, client consultations, and grooming techniques while ensuring safety and professional standards.",
+    "Professional Skills — Exhibit professionalism, strong communication, industry terminology, and basic business practices while preparing résumés, practicing interviews, and demonstrating job-readiness.",
+    "Personal & Workplace Readiness — Demonstrate personal responsibility, goal setting, teamwork, professionalism, and commitment to lifelong learning in the barbering profession.",
+    "Licensure Preparation — Complete required training and demonstrate the knowledge and skills to pass the California State Board licensing exams."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "cf8813e1edd1c6e05c7ebf83cffd9f46",
+   "objectives": [
+    "Technical Skills:",
+    "Demonstrate proficiency in haircutting, hairstyling, and shaving techniques using professional tools and equipment.",
+    "Safely perform chemical services (color, bleach, perm, relaxer, and corrective services) in compliance with industry and Board standards.",
+    "Apply sanitation, disinfection, and infection control procedures to ensure client and workplace safety.",
+    "Provide client consultations, perform hair/scalp analysis, and recommend appropriate services.",
+    "Demonstrate proficiency in blow-drying,  braiding and styling.",
+    "Apply facial massage, shaving, and beard grooming techniques.",
+    "Professional Skills:",
+    "Exhibit professional work habits, ethics, and customer service in a salon/barbershop environment.",
+    "Demonstrate effective communication and listening skills when interacting with clients and peers.",
+    "Use correct career and industry terminology in both written and verbal form.",
+    "Apply basic business practices, including recordkeeping, marketing, and booth rental principles.",
+    "Prepare a professional résumé, practice interview skills, and demonstrate job-readiness for entry-level positions.",
+    "Personal & Workplace Readiness:",
+    "Demonstrate personal development, self-discipline, and responsibility for their actions.",
+    "Set realistic career goals and develop plans to achieve them.",
+    "Work effectively as part of a team and show respect for the rights and property of others.",
+    "Exhibit professional dress, grooming, and image appropriate to the industry.",
+    "Recognize the importance of lifelong learning and continuing education in the barbering  profession.",
+    "Licensure Preparation:",
+    "Successfully complete all required hours of training and practical operations as mandated by the California Board of Barbering & Cosmetology.",
+    "Demonstrate the knowledge and skills necessary to pass the California State Board written and practical licensing examinations."
+   ],
+   "objectives_heading": "Objectives",
+   "objectives_lead": "At the end of the course, the student will be able to:",
+   "objectives_fingerprint": "9530ac3ebe00fccc3fbdcfbd396a7979",
+   "page_words": {
+    "objective": {
+     "lead_in": [
+      "At the end of the course, the student will be able to:"
+     ]
+    }
+   },
+   "labels_off": {
+    "slo": [
+     "BARB 7007 SLO1 - ",
+     "BARB 7007 SLO2 - ",
+     "BARB 7007 SLO3 - ",
+     "BARB 7007 SLO4 - "
+    ]
+   }
+  },
+  {
+   "code": "BARB 7011",
+   "title": "Barbering 2",
+   "course_id": 8802,
+   "report": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8802?entityType=Course&reportId=503",
+   "named_by": [
+    "allan_hancock"
+   ],
+   "status": 200,
+   "final_url": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8802?entityType=Course&reportId=503",
+   "access": "public",
+   "title_printed": "Non-Credit Course Outline",
+   "chars": 10873,
+   "text_cut": false,
+   "html_chars": 659912,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Technical Skills — Demonstrate proficiency in haircutting, hairstyling, shaving, chemical services, sanitation practices, client consultations, and grooming techniques while ensuring safety and professional standards.",
+    "Professional Skills — Exhibit professionalism, strong communication, industry terminology, and basic business practices while preparing résumés, practicing interviews, and demonstrating job-readiness.",
+    "Personal & Workplace Readiness — Demonstrate personal responsibility, goal setting, teamwork, professionalism, and commitment to lifelong learning in the barbering profession.",
+    "Licensure Preparation — Complete required training and demonstrate the knowledge and skills to pass the California State Board licensing exams."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "cf8813e1edd1c6e05c7ebf83cffd9f46",
+   "objectives": [
+    "Technical Skills:",
+    "Demonstrate proficiency in haircutting, hairstyling, and shaving techniques using professional tools and equipment.",
+    "Safely perform chemical services (color, bleach, perm, relaxer, and corrective services) in compliance with industry and Board standards.",
+    "Apply sanitation, disinfection, and infection control procedures to ensure client and workplace safety.",
+    "Provide client consultations, perform hair/scalp analysis, and recommend appropriate services.",
+    "Demonstrate proficiency in blow-drying,  braiding and styling.",
+    "Apply facial massage, shaving, and beard grooming techniques.",
+    "Professional Skills:",
+    "Exhibit professional work habits, ethics, and customer service in a salon/barbershop environment.",
+    "Demonstrate effective communication and listening skills when interacting with clients and peers.",
+    "Use correct career and industry terminology in both written and verbal form.",
+    "Apply basic business practices, including recordkeeping, marketing, and booth rental principles.",
+    "Prepare a professional résumé, practice interview skills, and demonstrate job-readiness for entry-level positions.",
+    "Personal & Workplace Readiness:",
+    "Demonstrate personal development, self-discipline, and responsibility for their actions.",
+    "Set realistic career goals and develop plans to achieve them.",
+    "Work effectively as part of a team and show respect for the rights and property of others.",
+    "Exhibit professional dress, grooming, and image appropriate to the industry.",
+    "Recognize the importance of lifelong learning and continuing education in the barbering  profession.",
+    "Licensure Preparation:",
+    "Successfully complete all required hours of training and practical operations as mandated by the California Board of Barbering & Cosmetology.",
+    "Demonstrate the knowledge and skills necessary to pass the California State Board written and practical licensing examinations."
+   ],
+   "objectives_heading": "Objectives",
+   "objectives_lead": "At the end of the course, the student will be able to:",
+   "objectives_fingerprint": "9530ac3ebe00fccc3fbdcfbd396a7979",
+   "page_words": {
+    "objective": {
+     "lead_in": [
+      "At the end of the course, the student will be able to:"
+     ]
+    }
+   },
+   "labels_off": {
+    "slo": [
+     "BARB 7011 SLO1 - ",
+     "BARB 7011 SLO2 - ",
+     "BARB 7011 SLO3 - ",
+     "BARB 7011 SLO4 - "
+    ]
+   }
+  },
+  {
+   "code": "HLTH 7200",
+   "title": "CR Central Service Technician Concepts  ",
+   "course_id": 3933,
+   "control_number": "CCC000623163",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Allan Hancock College",
+   "report": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/3933?entityType=Course&reportId=503",
+   "college_slug": "allan_hancock",
+   "status": 200,
+   "final_url": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/3933?entityType=Course&reportId=503",
+   "access": "public",
+   "title_printed": "Non-Credit Course Outline",
+   "chars": 4690,
+   "text_cut": false,
+   "html_chars": 652600,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Demonstrate application of medical terminology and other concepts as these relate to central services.",
+    "Identify applications of safety guidelines and quality assurance in various critical processes and work areas."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "e6b9c1cf4b21c04e5915eabedc1b59de",
+   "objectives": [
+    "understand medical terminology used to refer to surgical procedures.",
+    "explain the roles and responsibilities of the regulatory agencies.",
+    "discuss the importance of breaking the chain of infection.",
+    "discuss the safety guidelines for transporting soiled items.",
+    "explain the importance of personal protective equipment and standard precautions.",
+    "explain disinfection quality assurance practices.",
+    "define basic categories of surgical instruments based on their functions.",
+    "discuss procedures to care for and effectively process powered surgical instruments.",
+    "discuss basic requirements important for all low-temperature sterilization systems.",
+    "describe the components of central service quality program.",
+    "discuss common safety hazards applicable to central service functions and work areas."
+   ],
+   "objectives_heading": "Objectives",
+   "objectives_lead": "At the end of the course, the student will be able to:",
+   "objectives_fingerprint": "a2b376b08fecc1c6b3155a0d9567579c",
+   "page_words": {
+    "objective": {
+     "lead_in": [
+      "At the end of the course, the student will be able to:"
+     ]
+    }
+   },
+   "labels_off": {
+    "slo": [
+     "HLTH 7200 SLO1 - ",
+     "HLTH 7200 SLO2 - "
+    ]
+   }
+  },
+  {
+   "code": "HLTH 7201",
+   "title": "CR Central Service Technician Applications ",
+   "course_id": 3938,
+   "control_number": "CCC000623187",
+   "named_by": [],
+   "college_from_file": true,
+   "college": "Allan Hancock College",
+   "report": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/3938?entityType=Course&reportId=503",
+   "college_slug": "allan_hancock",
+   "status": 200,
+   "final_url": "https://hancockcollege.curriqunet.com/DynamicReports/AllFieldsReportByEntity/3938?entityType=Course&reportId=503",
+   "access": "public",
+   "title_printed": "Non-Credit Course Outline",
+   "chars": 6755,
+   "text_cut": false,
+   "html_chars": 659993,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "outcomes": [
+    "Demonstrate competency in various central supply procedures and processes.",
+    "Adhere to regulatory and safety standards and quality improvement and assurance."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "e28cbcb4cb7aa3a56dedd9aa1f854523",
+   "objectives": [
+    "demonstrate appropriate and safe decontamination processes.",
+    "prepare and package instruments.",
+    "discuss and demonstrate various sterilization and disinfection procedures.",
+    "demonstrate storage and distribution of central supplies.",
+    "identify and participate in various quality assurance processes."
+   ],
+   "objectives_heading": "Objectives",
+   "objectives_lead": "At the end of the course, the student will be able to:",
+   "objectives_fingerprint": "64baaf337cb597f026cff3173035ab25",
+   "page_words": {
+    "objective": {
+     "lead_in": [
+      "At the end of the course, the student will be able to:"
+     ]
+    }
+   },
+   "labels_off": {
+    "slo": [
+     "HLTH 7201 SLO1 - ",
+     "HLTH 7201 SLO2 - "
+    ]
+   }
+  }
+ ]
+}

@@ -86,6 +86,15 @@ then the new-only reread where the trial parsed SLOs. A trial that parsed few le
 the row says both. A college's own read counts for the host it asked (own_index_host), so an outside reader's folder
 counts too (grok_evergreen_valley, read from evc.curriqunet.com).
 
+A READ OF A FILED INDEX NAMES EVERY COLLEGE THE INDEX LISTS (S881). One index can hold several colleges' outlines:
+Peralta's four on lan.curriqunet.com; San Diego City, Mesa and Miramar; Riverside City, Moreno Valley and Norco. The
+queue printed the row's own college alone. At Peralta's host the reader refused that line, since its recall file counts
+the four together. At the other two a read of one college files a second set of colleges in the host's folder, and every
+later load there must name its colleges. The slugs line now comes from the index (index_slugs), and the parts count the
+courses of all its colleges. A row's own count and rank stay its college's, and --skip passes over every college the same
+run names. Colleges indexed apart on one host (Saddleback and Irvine Valley, Santa Ana and Santiago Canyon) keep a read
+each.
+
 Each college gets one state, in this order: done, gap (loaded, Active courses left), a verdict
 from queue.json (no read filed), load (a complete read is filed and not loaded), reading (part
 of a read is filed), reindex, read, trial, index, or skip with the census's reason. The read
@@ -102,6 +111,7 @@ Usage, from the repo root:
 from __future__ import annotations
 
 import argparse
+import functools
 import glob
 import importlib.util
 import json
@@ -436,7 +446,8 @@ def indexes(root=KB):
     Canyon's), so the host's newest file alone hid the colleges it does not name (S854). Each entry keeps what a fresh
     index of it needs: the report pattern, the status words and the client it was built with. Each entry counts its
     course codes by what the host lets anyone read (PUBLIC.standing: public, not_public, no_mark), and an index that
-    asked for a report the host marks not public never replaces one that lists a public report."""
+    asked for a report the host marks not public never replaces one that lists a public report. slugs: the line a read or a
+    trial of it carries (index_slugs)."""
     out, filed = {}, {}
     paths = sorted(glob.glob(os.path.join(root, "course_outline_index", "index_*.json")), key=_run_of)
     docs = [(path, _json(path)) for path in paths]
@@ -448,7 +459,7 @@ def indexes(root=KB):
                "report_titles": d.get("report_titles") or [],
                "wanted_with_outline": d.get("wanted_with_outline"), "run": str(d.get("run") or _run_of(path)),
                "at": d.get("at") or "", "report_title": d.get("report_title"), "status": d.get("status_keep"),
-               "client": d.get("client"), "marks": PUBLIC.marks_of(d),
+               "client": d.get("client"), "marks": PUBLIC.marks_of(d), "slugs": index_slugs(host, d.get("coverage") or {}),
                **PUBLIC.standing(PUBLIC.public_only(d, filed[PUBLIC.host_of(d)]))}
         by_slug = dict((out.get(host) or {}).get("by_slug") or {})
         for s in one["coverage"]:
@@ -457,6 +468,22 @@ def indexes(root=KB):
             by_slug[s] = one
         out[host] = dict(one, by_slug=by_slug)
     return out
+
+
+@functools.lru_cache(maxsize=1)
+def _recall_path():
+    """The reader's own table of the recall file that opens a host's full read, read once a run."""
+    return _reader().recall_path
+
+
+def index_slugs(host, listed):
+    """The slugs= line of a read or a trial of an index that lists these colleges: all of them, since one read serves them
+    all. Where the host's recall file counts them, its own line: the reader's gate compares the two lines as written and
+    refuses any other, and the recall file's trial must name the same colleges (S881: a read of Laney alone)."""
+    line = ",".join(listed)
+    path = _recall_path()(host, line)
+    counted = str(_json(path).get("slugs") or "") if path and os.path.exists(path) else ""
+    return counted if set(listed) <= set(counted.split(",")) else line
 
 
 def index_for(idx, host, slug):
@@ -499,19 +526,28 @@ def sampled_steps(row, slug, host, have, trial, census_says, asks):
     if not trial:
         offer("a trial of %d pages first (the preparation run), then the reread: no filed read of the college asked %s, "
               "and %s on the one page it opened" % (TRIAL_PAGES, host, census_says),
-              trigger("trial", slug, row["courses"], index=have["path"], trial=True), prep=True)
+              trigger("trial", slug, row["courses"], index=have, trial=True), prep=True)
         return
     verdict, hits, pages = trial_verdict(trial)
     found = "trial %s parsed SLOs on %d of the %d pages that answered, %d asked" % (
         trial.get("run"), hits, pages, len(trial.get("rows") or []))
     a = asks(slug, have["path"]) if verdict == "pass" else None
     if a and a["asks"]:
-        offer("a new-only reread asks for %d courses (%s, so the trial outranks the census here)" % (a["asks"], found),
-              trigger("read", slug, a["asks"], index=have["path"], new_only=True), asks=a["asks"])
+        lines, shared = index_reread(slug, have, asks)
+        offer("a new-only reread asks for %d courses (%s, so the trial outranks the census here)%s" % (a["asks"], found, shared),
+              lines, asks=a["asks"])
     elif a:
         row["why"] += "; no reread to offer: a new-only reread would ask for 0 courses (%s)" % found
     else:
         row["why"] += "; no reread to offer: %s; %s" % (found, census_says)
+
+
+def index_reread(slug, have, asks):
+    """(the trigger of a new-only reread of a filed index, its words for the row): for every college the index lists, in
+    parts for the courses of them all. No words where the index lists one college."""
+    whole, n = asks(have["slugs"], have["path"])["asks"], have["slugs"].count(",") + 1
+    return (trigger("read", slug, whole, index=have, new_only=True),
+            "; the read serves the %d colleges of that index and asks for %d courses in all" % (n, whole) if n > 1 else "")
 
 
 def _reader(root=KB):
@@ -538,25 +574,26 @@ def aside_words(a):
             "the college, or no page (%s)" % (a["aside"], ", ".join("run %s: %d" % x for x in sorted(a["aside_runs"].items()))))
 
 
-def opened_since(root, folder, slug, since, void):
-    """{outline address: run} of the outlines a complete read of slug, filed under the host's folder after `since` (the
-    filed index's own date), opened with HTTP 200."""
+def opened_since(root, folder, slugs, since, void):
+    """{outline address: run} of the outlines a complete read of one of these colleges, filed under the host's folder after
+    `since` (the filed index's own date), opened with HTTP 200."""
     out = {}
     for path in sorted(glob.glob(os.path.join(root, "course_outcomes", folder, "read_*.json"))):
         d = _json(path)
         named = {x.strip() for x in str(d.get("slugs") or "").split(",")}
-        if d.get("complete") and slug in named and str(d.get("run")) not in void and since and (d.get("at") or "") > since:
+        if d.get("complete") and named & set(slugs) and str(d.get("run")) not in void and since and (d.get("at") or "") > since:
             out.update({r["report"]: str(d["run"]) for r in d.get("rows") or [] if r.get("status") == 200 and r.get("report")})
     return out
 
 
 def reread_asks(root=KB):
     """A function (slug, index path) -> {wanted, held, asks, opened}: the courses a new-only reread of slug on that filed index
-    would ask for, counted by the reader's own rule. wanted: the courses the loaded records name that the index holds
-    a public outline for; held: those a complete filed read under the host's folder already printed SLOs for; asks: the
-    rest. A reread that asks 0 reads nothing (S854: Palomar led the queue with 0 to ask, the night after read
-    50750366432 took its last 10), so the queue offers a fresh index instead. opened: {run: how many of the asks a
-    complete read has opened since the index was filed}, empty on a catalog route, which has no filed index.
+    would ask for, counted by the reader's own rule. slug is one college, or the whole slugs line of an index several
+    colleges share. wanted: the courses the loaded records name that the index holds a public outline for; held: those a
+    complete filed read under the host's folder already printed SLOs for; asks: the rest. A reread that asks 0 reads
+    nothing (S854: Palomar led the queue with 0 to ask, the night after read 50750366432 took its last 10), so the queue
+    offers a fresh index instead. opened: {run: how many of the asks a complete read has opened since the index was
+    filed}, empty on a catalog route, which has no filed index.
     unmarked and closed appear only where the public rule leaves out courses that hold no SLOs yet: unmarked, those
     whose outline report no filed index marks; closed, those whose outline report the host marks not public."""
     state, cache = {}, {}
@@ -575,17 +612,18 @@ def reread_asks(root=KB):
             rd = state.get("rd") or state.setdefault("rd", _reader(root))
             filed_index = rd.catalog_index(slug) if index_rel is None else _json(os.path.join(os.path.dirname(root), index_rel))
             index = PUBLIC.public_only(filed_index, host_indexes(PUBLIC.host_of(filed_index))) if index_rel else filed_index
-            courses = rd.wanted_courses(index, [slug])
+            slugs = slug.split(",")
+            courses = rd.wanted_courses(index, slugs)
             folder, void = index.get("host") or rd.host_slug(index["url"]), {str(k) for k in never_load(root)}
-            have = rd.held_outcomes(os.path.join(root, "course_outcomes"), folder, index.get("url") or "", [slug], void)
+            have = rd.held_outcomes(os.path.join(root, "course_outcomes"), folder, index.get("url") or "", slugs, void)
             # The read's own rule, with the read's own second list: the courses its newest read opened and found
             # nothing for (opened_with_nothing), which a new-only reread leaves out.
             aside = rd.opened_with_nothing(os.path.join(root, "course_outcomes", folder),
                                            rd.parser_fingerprint(index.get("url") or ""), void=void,
-                                           only=rd.page_slugs(index.get("url") or "", [slug]))
-            loaded = rd.both_loaded([slug])       # SLOs and objectives both loaded, from whatever page (S881)
+                                           only=rd.page_slugs(index.get("url") or "", slugs))
+            loaded = rd.both_loaded(slugs)        # SLOs and objectives both loaded, from whatever page (S881)
             left, n = rd.new_only(courses, have, aside, loaded)
-            seen = opened_since(root, folder, slug, index.get("at"), void) if index_rel else {}
+            seen = opened_since(root, folder, slugs, index.get("at"), void) if index_rel else {}
             opened = {}
             for c in left:
                 if c["report"] in seen:
@@ -595,8 +633,8 @@ def reread_asks(root=KB):
                                         "aside_runs": n["opened_runs"]}
             if index is not filed_index:
                 # The courses the public rule leaves out, less those that hold SLOs already.
-                why = {x["code"]: x["why"] for x in rd.not_public_unread(index, [slug]) + rd.state_listed(index, [slug])[1]}
-                listed = rd.wanted_courses(filed_index, [slug])
+                why = {x["code"]: x["why"] for x in rd.not_public_unread(index, slugs) + rd.state_listed(index, slugs)[1]}
+                listed = rd.wanted_courses(filed_index, slugs)
                 for name, words in (("closed", PUBLIC.WHYS[0]), ("unmarked", PUBLIC.WHYS[1])):
                     short = len(rd.new_only([c for c in listed if why.get(c["code"]) == words], have, aside, loaded)[0])
                     if short:
@@ -745,7 +783,8 @@ def trigger(kind, slug, codes, host=None, index=None, trial=False, report=None, 
             only=None):
     """The lines of the trigger file a session writes and pushes on its claude/ branch. new_only: the reread of a loaded
     college, which asks only for the courses no filed read holds SLOs for (the reader's --new-only); codes is then the
-    courses it asks for, counted by the reader's rule (reread_asks)."""
+    courses it asks for, counted by the reader's rule (reread_asks). index: the filed index's entry (indexes()); its read
+    or trial names every college it lists, whichever college's row prints the line, so codes counts the courses of them all."""
     if kind == "index":
         lines = ["run=<today's date>", "discover=", "index=https://" + host + "/", "slugs=%s" % slug,
                  "report=%s" % (report or "")]
@@ -755,7 +794,7 @@ def trigger(kind, slug, codes, host=None, index=None, trial=False, report=None, 
     if kind == "load":
         # only: one kind of row, for this college alone (the SLOs an objectives load held back).
         return "kb/course_outcomes/.load", ["host=%s" % host] + (["kind=%s" % only, "slugs=%s" % slug] if only else [])
-    lines = ["catalog=%s" % slug] if index is None else ["index=%s" % index, "slugs=%s" % slug]
+    lines = ["catalog=%s" % slug] if index is None else ["index=%s" % index["path"], "slugs=%s" % index["slugs"]]
     lines.append("trial=%d" % TRIAL_PAGES if trial else "parts=%d" % max(1, math.ceil(codes / PAGES_PER_PART)))
     if new_only and not trial:
         lines.append("new_only=1")
@@ -885,8 +924,8 @@ def queue(root=KB):
                             census_says + "; " if census_says else "", said)
                     elif a["asks"]:
                         row["asks"] = a["asks"]
-                        row["trigger"] = trigger("read", slug, a["asks"], index=have["path"], new_only=True)
-                        row["why"] += "; a new-only reread asks for %d courses (%s)" % (a["asks"], said)
+                        row["trigger"], shared = index_reread(slug, have, asks)
+                        row["why"] += "; a new-only reread asks for %d courses (%s)%s" % (a["asks"], said, shared)
                         if sum(a["opened"].values()) == a["asks"]:
                             again = ("a read has opened every one of those outlines since the index was filed, and none "
                                      "printed an SLO for the college (%s); it ranks behind the colleges with an outline "
@@ -962,7 +1001,7 @@ def queue(root=KB):
             else:
                 row.update(state="reading", why="read %s: %d of %s slices filed complete" % (run, got, r["of"]))
             continue
-        index_file = None
+        index = None
         if kind == "index":
             have = index_for(idx, where, slug)
             if not have:
@@ -980,7 +1019,7 @@ def queue(root=KB):
                                            report=have["report_title"], client=have["client"],
                                            status=have["status"] if have["status"] != "Active" else None))
                 continue
-            index_file = have["path"]
+            index = have
             want = report_id((cen.get(name) or {}).get("cor_outline_url"))
             chosen = [t for t in have["report_titles"] if t.get("read")]
             listed = [t for t in have["report_titles"] if t.get("id") == want and not t.get("comparison")
@@ -995,7 +1034,9 @@ def queue(root=KB):
         if folder_name in proven or (trial and trial_verdict(trial)[0] == "pass"):
             why = "host %s proved by a load" % folder_name if folder_name in proven else \
                 "trial %s parsed %d of %d pages" % ((trial or {}).get("run"), *trial_verdict(trial)[1:])
-            row.update(state="read", why=why, trigger=trigger("read", slug, row["courses"], index=index_file))
+            # A read of a shared index asks for the courses of every college it lists.
+            pages = asks(index["slugs"], index["path"])["wanted"] if index and "," in index["slugs"] else row["courses"]
+            row.update(state="read", why=why, trigger=trigger("read", slug, pages, index=index))
             continue
         if trial:
             verdict, hits, pages = trial_verdict(trial)
@@ -1007,7 +1048,7 @@ def queue(root=KB):
                 # Most pages did not answer (a WAF challenge, a refusal): a hunt row, never a verdict to record and never
                 # routed around; the trial is offered again each night at the back of the line (Sam, 2026-12-02;
                 # COBIx on #4074: Long Beach City's route answers HTTP 202 with an AWS WAF challenge).
-                row.update(state="trial", hunt=True, trial_at=str(trial.get("at") or "")[:10] or None, trigger=trigger("trial", slug, row["courses"], index=index_file, trial=True),
+                row.update(state="trial", hunt=True, trial_at=str(trial.get("at") or "")[:10] or None, trigger=trigger("trial", slug, row["courses"], index=index, trial=True),
                            why="trial %s: %d of %d pages did not answer HTTP 200 (%s): a hunt row; the trial is offered "
                                "again each night, behind the other work" % (trial.get("run"), blocked, sum(codes.values()),
                                ", ".join("HTTP %s: %d" % (k, v) for k, v in sorted(codes.items(), key=lambda kv: str(kv[0])))))
@@ -1017,17 +1058,24 @@ def queue(root=KB):
                        % (trial.get("run"), verdict, hits, pages))
             continue
         row.update(state="trial", why="host %s unproven: 12 pages first" % folder_name,
-                   trigger=trigger("trial", slug, row["courses"], index=index_file, trial=True))
+                   trigger=trigger("trial", slug, row["courses"], index=index, trial=True))
     out.sort(key=lambda r: (-r["articulations"], r["college"]))
     return out, census_file
+
+
+def run_slugs(row):
+    """The colleges a row's trigger file names on its slugs line: none for a catalog read, which names its own college."""
+    return [s for lines in (row.get("trigger") or ())[1:] for line in lines if line.startswith("slugs=")
+            for s in line[len("slugs="):].split(",") if s]
 
 
 def todo(rows, skip=()):
     """The actions, in order: the colleges with no rows yet by articulations (Sam, 2026-11-01), then the loaded
     colleges with a gap, largest gap first: those with filed SLOs no load has posted (S880: a load, no page read), those
     with a reread to offer, then those whose last reread found nothing new (PR 20: lower, never held), then those with
-    no reread to offer."""
-    act = [r for r in rows if r["state"] in ACTIONS and r["slug"] not in skip]
+    no reread to offer. skip: the colleges with an open pull request, and with them every college whose own run names one
+    of them: one read serves every college an index lists, so a second copy would only open the same outlines (S881)."""
+    act = [r for r in rows if r["state"] in ACTIONS and not {r["slug"], *run_slugs(r)} & set(skip)]
     first = [r for r in act if r["state"] != "gap" and not r.get("hunt")]
     hunts = [r for r in act if r["state"] != "gap" and r.get("hunt")]
     # A reread ranks by the courses it asks for (asks: counted by the reader's rule on an indexed host and a catalog route),

@@ -38,8 +38,8 @@ the usual sign-off."*
    *Courses to read again*).
 8. **Outlines the colleges publish under a newer code, or that no read had opened, filled more gaps the same evening.** 622
    renamed courses took the outline on file (#6089, 1,139 rows at 59 colleges, load run 53087896755). Five rereads then
-   brought SLOs to 179 courses and objectives to 149 (*SLOs: what is left*). What is left needs another source, or the
-   college.
+   brought SLOs to 179 courses and objectives to 149, and a second round on January 1 brought SLOs to 159 and objectives to
+   133 (*SLOs: what is left*). What is left needs another source, or the college.
 9. **San Diego's three colleges share one list of objectives on an outline,** which prints the SLOs college by college. The
    load gave the objectives only to a college whose SLOs it prints. Since #6104 they go to each college whose records name the
    course: 235 courses, City 208, Mesa 17 and Miramar 10 (load run 53095708640). That brings no SLOs, and City still lacks
@@ -219,7 +219,7 @@ sent and the rows on the Collect list, and COBI holds 7,378. A reread reaches fe
 |---|---|---|
 | The outline is on file under the course's newer code | 375 at 50 colleges: De Anza 60, Riverside City 30, Grossmont 26, San Joaquin Delta 26 and 46 more | Done that evening: the load of renamed courses (#6089) filed 589 SLO lists |
 | The same, under a State common number and its title (ECON 220 is ECON C2002 now) | 134 at 35: Santiago Canyon 13, Allan Hancock 11, Santa Ana 10 and 32 more | The same load filed 68 of them. Where the title changed with the number, 150 are left: the state files one control number under both codes, and the rule for that is being built |
-| A public outline is listed, and no read had opened it | 230 at 17, and 148 at 22 by the count of 10:04 PM PT | A reread. Five colleges are done. Since #6104 the reader also asks for the courses only the State's list names, so 148 are left, in the order below |
+| A public outline is listed, and no read had opened it | 230 at 17, and 148 at 22 by the count of 10:04 PM PT | Done: two rounds of rereads, below |
 | The outline was opened and prints none for the college | 676 at 12: San Diego City 283, San Diego Continuing Education 267, San Diego Mesa 47, San Diego Miramar 42, Saddleback 21, seven more with 16 | The college writes them |
 | eLumen's public view lists no outline | 521: Compton 491, Calbright 30 | The college publishes its outlines |
 | The college takes no automated reads | 1,343 at Santa Monica | The college's own list |
@@ -245,11 +245,44 @@ Santiago Canyon, and HSENG 097 at Santa Ana. One change (`kb/migrations/2026-12-
 them out. It also files the two real lines of Santa Ana's HSENG 065, whose lists the load had held back. The same names stand
 alone on a line in 23 lists at other hosts, and those need a look.
 
-**The second round of rereads:** San Francisco 27, Imperial Valley 27, Madera 16, Clovis 13, Victor Valley 11, Las Positas 8,
-Reedley 7, Saddleback 6, Santa Ana 5, four each at Chaffey, Chabot and Hancock, Cuesta 3, two each at Coastline, Crafton
-Hills, San Diego Mesa and Shasta, and one each at Long Beach, Mission, Moreno Valley, Rio Hondo and San Diego City. All 148
-courses stand on Active programs and lack both kinds. The branch `claude/slo-rereads-second-s881` holds one list for each
-host, and one trigger reads one host.
+**The second round of rereads ended on January 1, 2027.** It asked 21 hosts for 166 outlines: those of the 148 courses that were
+left, all on Active programs, and 18 more that the catalogs of Coastline and Long Beach print. None was refused. Each load
+added only what a course lacked:
+
+| College | Outlines read | SLO rows | Objective rows | Active courses left with no SLOs, no objectives | Load run |
+|---|---|---|---|---|---|
+| City College of San Francisco | 27 | 27 | 0 | 80, 1555 | 53100133916 |
+| Imperial Valley | 27 | 25 | 27 | 31, 29 | 53100672491 |
+| Madera | 16 | 16 | 16 | 33, 36 | 53101225860 |
+| Clovis Community | 13 | 9 | 9 | 25, 23 | 53101705477 |
+| Victor Valley | 11 | 11 | 11 | 46, 43 | 53104696295 |
+| Las Positas | 8 | 8 | 8 | 32, 14 | 53104696295 |
+| Reedley | 7 | 7 | 7 | 8, 8 | 53104696295 |
+| Saddleback | 6 | 6 | 6 | 82, 49 | 53105168121 |
+| Santa Ana | 5 | 5 | 5 | 158, 162 | 53105614405 |
+| Chaffey | 4 | 4 | 4 | 45, 37 | 53112987054 |
+| Chabot | 4 | 4 | 4 | 3, 3 | 53112987054 |
+| Allan Hancock | 4 | 4 | 4 | 26, 21 | 53112987054 |
+| Cuesta | 3 | 3 | 3 | 94, 92 | 53112987054 |
+| San Diego Mesa and San Diego City | 3 | 3 | 4 | City 297, 14; Mesa 55, 9 | 53113745938 |
+| Coastline Community | 16 | 16 | 16 | 12, 14 | 53114226876 |
+| Crafton Hills | 2 | 2 | 2 | 29, 22 | 53112987054 |
+| Shasta | 2 | 2 | 2 | 14, 15 | 53112987054 |
+| Moreno Valley | 1 | 1 | 1 | 13, 45 | 53114724339 |
+| Rio Hondo | 1 | 1 | 1 | 68, 73 | 53112987054 |
+| Long Beach City | 5 | 5 | 3 | 29, 122 | 53112987054 |
+| **All** | **165** | **159** | **133** | | |
+
+- San Francisco's outlines print no objectives, and neither do Long Beach's ESL 602C and ESL 602F. Imperial Valley's ESL 856
+  and ESL 857 print no SLOs. Clovis' ESC 350, ESC 351, ESC 352 and ESC 377 and Mission's GDS 014 print neither.
+- At Coastline, 14 common courses held only the statewide objectives until then. The college's own now stand beside them, and
+  the statewide ones leave (`kb/migrations/2027-01-01_s881_statewide_objectives_give_way.sql`).
+- Three of Santa Ana's courses were held back, rightly: a migration had taken the form's own headings out of their live lists
+  less than an hour before, and the load's branch was older than that rule (the note stands on its receipt).
+
+**Los Angeles was read again whole that night:** 9,861 outlines of the district's public library (read 53097304408). Its load
+added 62 rows for 33 courses, 30 SLO lists and 32 objective lists (load run 53115852444). Of the nine colleges' 6,536 courses on
+Active programs, 277 still hold no SLOs (294 before) and 240 no objectives (257 before).
 
 **The queue asks for more** (1,073 outlines at 34 colleges). It counts every course in the program records, and outlines that
 an older reader opened. Of Moreno Valley's 46, one belongs to a course on an Active program. It should rank by those.
