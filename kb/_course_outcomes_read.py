@@ -3047,9 +3047,9 @@ def san_mateo_number(k: int):
 
 
 def san_mateo_letter(k: int):
-    """The k-th letter as an outline that numbers with letters prints it after an item: "...basic elements of musicA."
-    (MUS 202), never a letter of an initialism (U.S.A.)."""
-    return re.compile(r"(?<![A-Z.])%s\.(?=\s|$)" % chr(64 + k))
+    """The k-th letter as an outline that numbers with letters prints it after an item: "...basic elements of musicA.",
+    or after the item's own period, "...and world music.A." (MUS 202), never a letter of an initialism (U.S.A.)."""
+    return re.compile(r"(?<![A-Z])(?<![A-Z]\.)%s\.(?=\s|$)" % chr(64 + k))
 
 
 # A page that ends inside a list (S881). The outline is one numbered list of sections, and pypdf prints a number after

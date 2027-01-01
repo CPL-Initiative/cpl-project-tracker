@@ -249,6 +249,10 @@ check("MUS 202: items lettered A., B., C. after their text are a list, and one l
          "U.S.A. and of EuropeC. 5.") == (["Define the basic elements of music", "Recognize the basic elements of music aurally",
                                            "Understand the traditions of the U.S.A. and of Europe"], "")
       and sm("Describe vitamin A. and its sources")[0] == [])
+paln, left = sm("Interpret graphical representations associated with dimensionless speed and radiometric dating. A. Interpret "
+                "geologic maps, cross sections and stratigraphic columns.B. Draw appropriate conclusions in writing and diagrams. C. 5.")
+check("PALN 111: a letter straight after the item's own period is that item's, as one after a space is",
+      len(paln) == 3 and paln[1] == "Interpret geologic maps, cross sections and stratigraphic columns." and left == "", (paln, left))
 phys, left = sm(ONE_TO(2) + " General objectives: Upon completion of this course, the student will be better able to: Follow "
                 "scientific arguments.1. Use the language of physics. 2. 5.")
 check("PHYS 260: a second list under its own heading follows the first, without the heading and its lead-in",
