@@ -1117,6 +1117,35 @@ def _():
                    "CA 180": ("d1", 1), "LAW 104": ("d2", 1), "STAT C1000E": ("e2", 2)}, got
 
 
+@check("GUARD: the district's list keeps the outline of each course where two courses print one control number (S881)")
+def _():
+    info, ref, act = _neighbors()
+    here = {"here": info["here"]}
+    for number, code, title in (("CCC000548969", "DANCETQ 121", "Jazz Dance Techniques I"), ("CCC000000227", "STAT C1000", "Introduction to Statistics")):
+        ref["ctrl_college"][number], ref["named"][number] = "111", (R.join_key(code), title)
+
+    def made(iid, subj, num, title, number, day, slo, status="APPROVED"):
+        return item(iid, "here", subj, num, outline(number, title, subj, num, [slo], []), date=day, status=status)
+    # DANCETQ 122's SLO and number are the ones its outline prints (run 46277024152); the outline of 121 is made up.
+    jazz = "1. Perform a given elementary jazz dance combination to musical accompaniment."
+    rows = R.build_rows([made(1, "DANCETQ", "121", "Jazz Dance Techniques I", "CCC000548969", "2021-01-01", "Made up: name a jazz step."),
+                         made(2, "DANCETQ", "122", "Jazz Dance Techniques II", "CCC000548969", "2023-01-01", jazz),
+                         made(3, "DANCETQ", "122", "Jazz Dance Techniques II", "CCC000548969", "2018-01-01", "An older outline."),
+                         # One course, renumbered: the newest outline alone. A later draft never stands for it.
+                         made(4, "MATH", "227", "Statistics", "CCC000000227", "2019-01-01", "An older outline."),
+                         made(5, "STAT", "C1000", "Introduction to Statistics", "CCC000000227", "2025-01-01", "Read a graph."),
+                         made(6, "STAT", "C1000", "Introduction to Statistics", "CCC000000227", "2026-01-01", "A draft.", "DRAFT"),
+                         # No number, and a number the state does not know: the code tells the courses apart.
+                         made(7, "KIN", "046-1", "Adapted Strength Training I", "", "2023-01-01", "Lift."),
+                         made(8, "KIN", "046-1", "Adapted Strength Training I", "", "2020-01-01", "An older outline."),
+                         made(9, "MUSIC", "248", "Music Notation: Sibelius Fundamentals", "CCC00061036", "2023-01-01", "Set a score."),
+                         made(10, "MUSIC", "249", "Music Notation: Advanced", "CCC00061036", "2022-01-01", "Arrange a score.")], here, act, ref)
+    got = {r["code_printed"]: (r["course_id"], r["versions"], r["outcomes"][0]) for r in rows}
+    assert got == {"DANCETQ 121": (1, 1, "Made up: name a jazz step."), "DANCETQ 122": (2, 2, jazz), "STAT C1000": (5, 3, "Read a graph."),
+                   "KIN 046-1": (7, 2, "Lift."), "MUSIC 248": (9, 1, "Set a score."), "MUSIC 249": (10, 1, "Arrange a score.")}, got
+    assert {r["code_printed"]: r["code"] for r in rows if r["code_printed"].startswith("DANCETQ")} == {"DANCETQ 121": "DANCETQ 121", "DANCETQ 122": "DANCETQ 122"}
+
+
 @check("SETTLE scores filed rows again in place: its words and its own flags stay, and a second pass moves nothing")
 def _():
     info, ref, act = _two_colleges()
