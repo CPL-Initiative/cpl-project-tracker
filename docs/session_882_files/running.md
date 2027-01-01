@@ -1663,3 +1663,4 @@ The front page's code: `make`, `paintAsk`, `paintFigures`, `paintChecks`, `draw`
 - **SAM, 1:27 PM PT:** *"that sounds cool!"* (the turning headlines). The builder is out in wt-cc, branch claude/front-week-in-header-s881, brief briefs/front_week.md; its PR text will be aen/pr_front_week.md. cpl_memory row filed. The checkpoint helper was sent the ruling's row.
 - Line for compact 76 posted on #3358.
 - 1:29 PM PT: THE TOUR'S LONG CHECK FAILED at 1:22 PM PT on one test (public_key_one_file: the request named the shared key file directly); mended and pushed to #6194; the long check runs again (15 to 33 minutes).
+- 1:30 PM PT: dark mode looked at live (front page, CPL Pathways, Butte's page): titles are the very light gray. ONE MISS: the four large figures on COBI's front page (+20,648 and so on) are still blue in the dark; sent to the front page builder as an addition. A live look at Butte's funding section (after #6193) is running: aen/live_fund.txt.
