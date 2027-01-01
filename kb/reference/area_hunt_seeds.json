@@ -2661,7 +2661,7 @@
    "recheck_on": "2027-01-07",
    "owner": "Sky (Courses)",
    "frees": {
-    "n": 70,
+    "n": 28,
     "what": "courses"
    },
    "actions": [
@@ -2672,7 +2672,7 @@
    ],
    "pillar": "Collect",
    "from": "S776n night run, the 10:12Z firing, 2026-12-05",
-   "recheck_note": "S872n, 2026-12-24 about 12:17Z: the outline queue's live count of 09:25Z reads 24 Active-program courses left at Norco, 36 at Moreno Valley and 77 at Riverside City, 137 in all, the figure this row was filed with. The queue offers new-only rereads of 6, 15 and 2 courses on index 38313849383 (Oct 12). Neither the 43 indexed courses' read nor the title-agreed match for the 94 renamed codes has been built. S881, 2026-12-31 (8:28 PM PT): 69 courses at the three colleges took the outline their district files under the newer code (Riverside City 30, Norco 20, Moreno Valley 19), all by the state's control number (load 53087896755; HIS 2 reads HIST 2, ECO 7 reads ECON C2002). Live, 70 Active-program courses are left without SLOs: Riverside City 49, Moreno Valley 17, Norco 4. 42 of Riverside City's are on the SLO rereads' list; the rest are indexed courses no read asked for, and codes with no outline."
+   "recheck_note": "S872n, 2026-12-24 about 12:17Z: the outline queue's live count of 09:25Z reads 24 Active-program courses left at Norco, 36 at Moreno Valley and 77 at Riverside City, 137 in all, the figure this row was filed with. The queue offers new-only rereads of 6, 15 and 2 courses on index 38313849383 (Oct 12). Neither the 43 indexed courses' read nor the title-agreed match for the 94 renamed codes has been built. S881, 2026-12-31 (8:28 PM PT): 69 courses at the three colleges took the outline their district files under the newer code (Riverside City 30, Norco 20, Moreno Valley 19), all by the state's control number (load 53087896755; HIS 2 reads HIST 2, ECO 7 reads ECON C2002). Live, 70 Active-program courses are left without SLOs: Riverside City 49, Moreno Valley 17, Norco 4. 42 of Riverside City's are on the SLO rereads' list; the rest are indexed courses no read asked for, and codes with no outline. S881, 2026-12-31 (9:19 PM PT): those 42 are read and live, each with SLOs and objectives (read 53090092689, load 53093147000), and so are Moreno Valley's MATH 801 to 804. 28 courses are left: Riverside City 7, Moreno Valley 17, Norco 4."
   },
   {
    "area": "courses",
@@ -6368,7 +6368,7 @@
    "pillar": "Collect",
    "from": "S880, the four colleges whose courses held no outcome and no reread was offered for (2026-12-29)",
    "leaves_when": "City's own outcomes for these courses load from a public page or from a list the college hands over, or a reread shows City's group filled on the outlines",
-   "recheck_note": "S881, 2027-01-01: the district keeps one list of objectives on an outline for all its colleges, and the filed read holds it. A load (host=sdccd, kind=missing, the three colleges) gives 206 of City's courses that hold neither SLOs nor objectives their objectives, and 17 at Mesa and 9 at Miramar (flag listed_by_sister_college, 90). It adds no SLO: this row stays for those."
+   "recheck_note": "S881, 2027-01-01: the district keeps one list of objectives on an outline for all its colleges, and the filed read holds it. A load (host=sdccd, kind=missing, the three colleges) gives 206 of City's courses that hold neither SLOs nor objectives their objectives, and 17 at Mesa and 9 at Miramar (flag listed_by_sister_college, 90). It adds no SLO: this row stays for those. Live since 2026-12-31, 9:44 PM PT (load run 53095708640): City 208 rows, Mesa 17, Miramar 10. City then lacks SLOs on 297 of its 870 Active-program courses, and objectives on 15."
   },
   {
    "area": "courses",
@@ -9737,6 +9737,22 @@
     "owner": "COBIx"
    },
    "area": "skyview"
+  },
+  {
+   "id": "hunt-courses-rccd-renamed-subject-codes",
+   "kind": "correct",
+   "fields": [
+    "frees"
+   ],
+   "reason": "42 of Riverside City's courses took their SLOs and objectives from the outlines no read had opened (read 53090092689, load 53093147000). The live read of 2027-01-01T05:19Z leaves Riverside City 7 and Moreno Valley 17; Norco's 4 are from the live read of 04:28Z.",
+   "on": "2027-01-01",
+   "by": "Sky 881",
+   "before": {
+    "frees": {
+     "n": 70,
+     "what": "courses"
+    }
+   }
   }
  ]
 }

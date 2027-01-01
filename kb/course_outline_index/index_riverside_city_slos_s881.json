@@ -1,0 +1,815 @@
+{
+ "_about": "Riverside City College: 42 courses on Active programs that hold no SLOs, whose public outline no read had opened, each at the address the host's own list gives it (S881).",
+ "url": "https://rccd.curriqunet.com/",
+ "client": null,
+ "report_title": "outline",
+ "report_ids": null,
+ "status_keep": "Active",
+ "decimal_codes": true,
+ "host": "rccd",
+ "source": [
+  "kb/course_outline_index/index_53051260636.json"
+ ],
+ "index": {
+  "BAK 65": [
+   {
+    "course_id": 15663,
+    "title": "Introduction to Breads, Rolls and Pastry Basics",
+    "proposal_type": "Course Major Modification",
+    "reports": [
+     "https://rccd.curriqunet.com/Report/Course/GetReport/15663?reportId=97"
+    ]
+   }
+  ],
+  "BAK 66": [
+   {
+    "course_id": 15743,
+    "title": "Artisanal and Specialty Breads",
+    "proposal_type": "Course Major Modification",
+    "reports": [
+     "https://rccd.curriqunet.com/Report/Course/GetReport/15743?reportId=97"
+    ]
+   }
+  ],
+  "BAK 67": [
+   {
+    "course_id": 15745,
+    "title": "Viennoiserie & Breakfast Pastries",
+    "proposal_type": "Course Major Modification",
+    "reports": [
+     "https://rccd.curriqunet.com/Report/Course/GetReport/15745?reportId=97"
+    ]
+   }
+  ],
+  "BAK 68": [
+   {
+    "course_id": 15747,
+    "title": "Cookies and Brownies",
+    "proposal_type": "Course Major Modification",
+    "reports": [
+     "https://rccd.curriqunet.com/Report/Course/GetReport/15747?reportId=97"
+    ]
+   }
+  ],
+  "BAK 69": [
+   {
+    "course_id": 15749,
+    "title": "Custards and Creams",
+    "proposal_type": "Course Major Modification",
+    "reports": [
+     "https://rccd.curriqunet.com/Report/Course/GetReport/15749?reportId=97"
+    ]
+   }
+  ],
+  "BAK 70": [
+   {
+    "course_id": 15751,
+    "title": "Cake Mixing Techniques",
+    "proposal_type": "Course Major Modification",
+    "reports": [
+     "https://rccd.curriqunet.com/Report/Course/GetReport/15751?reportId=97"
+    ]
+   }
+  ],
+  "BAK 71": [
+   {
+    "course_id": 15753,
+    "title": "Pies, Tarts, and Fillings",
+    "proposal_type": "Course Major Modification",
+    "reports": [
+     "https://rccd.curriqunet.com/Report/Course/GetReport/15753?reportId=97"
+    ]
+   }
+  ],
+  "BAK 72": [
+   {
+    "course_id": 15755,
+    "title": "Quickbreads, Muffins and Pastries",
+    "proposal_type": "Course Major Modification",
+    "reports": [
+     "https://rccd.curriqunet.com/Report/Course/GetReport/15755?reportId=97"
+    ]
+   }
+  ],
+  "BAK 73": [
+   {
+    "course_id": 15757,
+    "title": "Buttercreams and Cake Assembly Techniques",
+    "proposal_type": "Course Major Modification",
+    "reports": [
+     "https://rccd.curriqunet.com/Report/Course/GetReport/15757?reportId=97"
+    ]
+   }
+  ],
+  "BAK 74": [
+   {
+    "course_id": 16308,
+    "title": "Cost Control for Professional Skills in Baking",
+    "proposal_type": "Course Minor Modification",
+    "reports": [
+     "https://rccd.curriqunet.com/Report/Course/GetReport/16308?reportId=97"
+    ]
+   }
+  ],
+  "BAK 80": [
+   {
+    "course_id": 16310,
+    "title": "Plated Desserts and Sauces",
+    "proposal_type": "Course Minor Modification",
+    "reports": [
+     "https://rccd.curriqunet.com/Report/Course/GetReport/16310?reportId=97"
+    ]
+   }
+  ],
+  "BAK 81": [
+   {
+    "course_id": 16312,
+    "title": "Candies, Confections, and Treats",
+    "proposal_type": "Course Minor Modification",
+    "reports": [
+     "https://rccd.curriqunet.com/Report/Course/GetReport/16312?reportId=97"
+    ]
+   }
+  ],
+  "BAK 82": [
+   {
+    "course_id": 16314,
+    "title": "Advanced Cake Decorating Techniques",
+    "proposal_type": "Course Minor Modification",
+    "reports": [
+     "https://rccd.curriqunet.com/Report/Course/GetReport/16314?reportId=97"
+    ]
+   }
+  ],
+  "BAK 83": [
+   {
+    "course_id": 16316,
+    "title": "Chocolate Techniques and Bonbons",
+    "proposal_type": "Course Minor Modification",
+    "reports": [
+     "https://rccd.curriqunet.com/Report/Course/GetReport/16316?reportId=97"
+    ]
+   }
+  ],
+  "BAK 84": [
+   {
+    "course_id": 16319,
+    "title": "Sugar Artistry and Pastillage",
+    "proposal_type": "Course Minor Modification",
+    "reports": [
+     "https://rccd.curriqunet.com/Report/Course/GetReport/16319?reportId=97"
+    ]
+   }
+  ],
+  "BAK 865": [
+   {
+    "course_id": 15742,
+    "title": "Introduction to Breads, Rolls and Pastry Basics",
+    "proposal_type": "Course Major Modification",
+    "reports": [
+     "https://rccd.curriqunet.com/Report/Course/GetReport/15742?reportId=97"
+    ]
+   }
+  ],
+  "BAK 866": [
+   {
+    "course_id": 15744,
+    "title": "Artisanal and Specialty Breads",
+    "proposal_type": "Course Major Modification",
+    "reports": [
+     "https://rccd.curriqunet.com/Report/Course/GetReport/15744?reportId=97"
+    ]
+   }
+  ],
+  "BAK 867": [
+   {
+    "course_id": 15746,
+    "title": "Viennoiserie and Breakfast Pastries",
+    "proposal_type": "Course Major Modification",
+    "reports": [
+     "https://rccd.curriqunet.com/Report/Course/GetReport/15746?reportId=97"
+    ]
+   }
+  ],
+  "BAK 868": [
+   {
+    "course_id": 15748,
+    "title": "Cookies and Brownies",
+    "proposal_type": "Course Major Modification",
+    "reports": [
+     "https://rccd.curriqunet.com/Report/Course/GetReport/15748?reportId=97"
+    ]
+   }
+  ],
+  "BAK 869": [
+   {
+    "course_id": 15750,
+    "title": "Custards and Creams",
+    "proposal_type": "Course Major Modification",
+    "reports": [
+     "https://rccd.curriqunet.com/Report/Course/GetReport/15750?reportId=97"
+    ]
+   }
+  ],
+  "BAK 870": [
+   {
+    "course_id": 15752,
+    "title": "Cake Mixing Techniques",
+    "proposal_type": "Course Major Modification",
+    "reports": [
+     "https://rccd.curriqunet.com/Report/Course/GetReport/15752?reportId=97"
+    ]
+   }
+  ],
+  "BAK 871": [
+   {
+    "course_id": 15754,
+    "title": "Pies, Tarts and Fillings",
+    "proposal_type": "Course Major Modification",
+    "reports": [
+     "https://rccd.curriqunet.com/Report/Course/GetReport/15754?reportId=97"
+    ]
+   }
+  ],
+  "BAK 872": [
+   {
+    "course_id": 15756,
+    "title": "Quickbreads, Muffins and Pastries",
+    "proposal_type": "Course Major Modification",
+    "reports": [
+     "https://rccd.curriqunet.com/Report/Course/GetReport/15756?reportId=97"
+    ]
+   }
+  ],
+  "BAK 873": [
+   {
+    "course_id": 15758,
+    "title": "Buttercreams and Cake Assembly Techniques",
+    "proposal_type": "Course Major Modification",
+    "reports": [
+     "https://rccd.curriqunet.com/Report/Course/GetReport/15758?reportId=97"
+    ]
+   }
+  ],
+  "BAK 874": [
+   {
+    "course_id": 16309,
+    "title": "Cost Control for Professional Skills in Baking",
+    "proposal_type": "Course Minor Modification",
+    "reports": [
+     "https://rccd.curriqunet.com/Report/Course/GetReport/16309?reportId=97"
+    ]
+   }
+  ],
+  "BAK 880": [
+   {
+    "course_id": 16311,
+    "title": "Plated Desserts and Sauces",
+    "proposal_type": "Course Minor Modification",
+    "reports": [
+     "https://rccd.curriqunet.com/Report/Course/GetReport/16311?reportId=97"
+    ]
+   }
+  ],
+  "BAK 881": [
+   {
+    "course_id": 16313,
+    "title": "Candies, Confections, and Treats",
+    "proposal_type": "Course Minor Modification",
+    "reports": [
+     "https://rccd.curriqunet.com/Report/Course/GetReport/16313?reportId=97"
+    ]
+   }
+  ],
+  "BAK 882": [
+   {
+    "course_id": 16315,
+    "title": "Advanced Cake Decorating Techniques",
+    "proposal_type": "Course Minor Modification",
+    "reports": [
+     "https://rccd.curriqunet.com/Report/Course/GetReport/16315?reportId=97"
+    ]
+   }
+  ],
+  "BAK 883": [
+   {
+    "course_id": 16317,
+    "title": "Chocolate Techniques and Bonbons",
+    "proposal_type": "Course Minor Modification",
+    "reports": [
+     "https://rccd.curriqunet.com/Report/Course/GetReport/16317?reportId=97"
+    ]
+   }
+  ],
+  "BAK 884": [
+   {
+    "course_id": 16318,
+    "title": "Sugar Artistry and Pastillage",
+    "proposal_type": "Course Minor Modification",
+    "reports": [
+     "https://rccd.curriqunet.com/Report/Course/GetReport/16318?reportId=97"
+    ]
+   }
+  ],
+  "DAN 14": [
+   {
+    "course_id": 15449,
+    "title": "Internship in Pilates Education and Teaching",
+    "proposal_type": "Course Minor Modification",
+    "reports": [
+     "https://rccd.curriqunet.com/Report/Course/GetReport/15449?reportId=97"
+    ]
+   }
+  ],
+  "DAN D26": [
+   {
+    "course_id": 16809,
+    "title": "Mexican Ballet Folklorico",
+    "proposal_type": "Course Minor Modification",
+    "reports": [
+     "https://rccd.curriqunet.com/Report/Course/GetReport/16809?reportId=97"
+    ]
+   }
+  ],
+  "DAN D30A": [
+   {
+    "course_id": 16828,
+    "title": "Tango",
+    "proposal_type": "Course Minor Modification",
+    "reports": [
+     "https://rccd.curriqunet.com/Report/Course/GetReport/16828?reportId=97"
+    ]
+   }
+  ],
+  "DAN D30B": [
+   {
+    "course_id": 8976,
+    "title": "Swing Dance",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://rccd.curriqunet.com/Report/Course/GetReport/8976?reportId=97"
+    ]
+   }
+  ],
+  "DAN D30C": [
+   {
+    "course_id": 16866,
+    "title": "Latin Social Dance",
+    "proposal_type": "Course Minor Modification",
+    "reports": [
+     "https://rccd.curriqunet.com/Report/Course/GetReport/16866?reportId=97"
+    ]
+   }
+  ],
+  "DAN D31B": [
+   {
+    "course_id": 16881,
+    "title": "Hip-Hop Dance - Intermediate",
+    "proposal_type": "Course Minor Modification",
+    "reports": [
+     "https://rccd.curriqunet.com/Report/Course/GetReport/16881?reportId=97"
+    ]
+   }
+  ],
+  "DAN D5": [
+   {
+    "course_id": 16924,
+    "title": "Summer Showcase Dance Performance",
+    "proposal_type": "Course Minor Modification",
+    "reports": [
+     "https://rccd.curriqunet.com/Report/Course/GetReport/16924?reportId=97"
+    ]
+   }
+  ],
+  "KIN A08A": [
+   {
+    "course_id": 13892,
+    "title": "Pickleball, Beginning",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://rccd.curriqunet.com/Report/Course/GetReport/13892?reportId=97"
+    ]
+   }
+  ],
+  "MATH 801": [
+   {
+    "course_id": 14704,
+    "title": "Elementary Algebra Review - Algebraic Expressions",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://rccd.curriqunet.com/Report/Course/GetReport/14704?reportId=97"
+    ]
+   }
+  ],
+  "MATH 802": [
+   {
+    "course_id": 14705,
+    "title": "Elementary Algebra Review - Factoring",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://rccd.curriqunet.com/Report/Course/GetReport/14705?reportId=97"
+    ]
+   }
+  ],
+  "MATH 803": [
+   {
+    "course_id": 14706,
+    "title": "Elementary Algebra Review - Equation Solving",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://rccd.curriqunet.com/Report/Course/GetReport/14706?reportId=97"
+    ]
+   }
+  ],
+  "MATH 804": [
+   {
+    "course_id": 14707,
+    "title": "Elementary Algebra Review - Graphing",
+    "proposal_type": "New Course",
+    "reports": [
+     "https://rccd.curriqunet.com/Report/Course/GetReport/14707?reportId=97"
+    ]
+   }
+  ]
+ },
+ "courses": [
+  {
+   "code": "BAK 65",
+   "title": "Introduction to Breads, Rolls and Pastry Basics",
+   "course_id": 15663,
+   "report": "https://rccd.curriqunet.com/Report/Course/GetReport/15663?reportId=97",
+   "named_by": [
+    "riverside_city"
+   ]
+  },
+  {
+   "code": "BAK 66",
+   "title": "Artisanal and Specialty Breads",
+   "course_id": 15743,
+   "report": "https://rccd.curriqunet.com/Report/Course/GetReport/15743?reportId=97",
+   "named_by": [
+    "riverside_city"
+   ]
+  },
+  {
+   "code": "BAK 67",
+   "title": "Viennoiserie & Breakfast Pastries",
+   "course_id": 15745,
+   "report": "https://rccd.curriqunet.com/Report/Course/GetReport/15745?reportId=97",
+   "named_by": [
+    "riverside_city"
+   ]
+  },
+  {
+   "code": "BAK 68",
+   "title": "Cookies and Brownies",
+   "course_id": 15747,
+   "report": "https://rccd.curriqunet.com/Report/Course/GetReport/15747?reportId=97",
+   "named_by": [
+    "riverside_city"
+   ]
+  },
+  {
+   "code": "BAK 69",
+   "title": "Custards and Creams",
+   "course_id": 15749,
+   "report": "https://rccd.curriqunet.com/Report/Course/GetReport/15749?reportId=97",
+   "named_by": [
+    "riverside_city"
+   ]
+  },
+  {
+   "code": "BAK 70",
+   "title": "Cake Mixing Techniques",
+   "course_id": 15751,
+   "report": "https://rccd.curriqunet.com/Report/Course/GetReport/15751?reportId=97",
+   "named_by": [
+    "riverside_city"
+   ]
+  },
+  {
+   "code": "BAK 71",
+   "title": "Pies, Tarts, and Fillings",
+   "course_id": 15753,
+   "report": "https://rccd.curriqunet.com/Report/Course/GetReport/15753?reportId=97",
+   "named_by": [
+    "riverside_city"
+   ]
+  },
+  {
+   "code": "BAK 72",
+   "title": "Quickbreads, Muffins and Pastries",
+   "course_id": 15755,
+   "report": "https://rccd.curriqunet.com/Report/Course/GetReport/15755?reportId=97",
+   "named_by": [
+    "riverside_city"
+   ]
+  },
+  {
+   "code": "BAK 73",
+   "title": "Buttercreams and Cake Assembly Techniques",
+   "course_id": 15757,
+   "report": "https://rccd.curriqunet.com/Report/Course/GetReport/15757?reportId=97",
+   "named_by": [
+    "riverside_city"
+   ]
+  },
+  {
+   "code": "BAK 74",
+   "title": "Cost Control for Professional Skills in Baking",
+   "course_id": 16308,
+   "report": "https://rccd.curriqunet.com/Report/Course/GetReport/16308?reportId=97",
+   "named_by": [
+    "riverside_city"
+   ]
+  },
+  {
+   "code": "BAK 80",
+   "title": "Plated Desserts and Sauces",
+   "course_id": 16310,
+   "report": "https://rccd.curriqunet.com/Report/Course/GetReport/16310?reportId=97",
+   "named_by": [
+    "riverside_city"
+   ]
+  },
+  {
+   "code": "BAK 81",
+   "title": "Candies, Confections, and Treats",
+   "course_id": 16312,
+   "report": "https://rccd.curriqunet.com/Report/Course/GetReport/16312?reportId=97",
+   "named_by": [
+    "riverside_city"
+   ]
+  },
+  {
+   "code": "BAK 82",
+   "title": "Advanced Cake Decorating Techniques",
+   "course_id": 16314,
+   "report": "https://rccd.curriqunet.com/Report/Course/GetReport/16314?reportId=97",
+   "named_by": [
+    "riverside_city"
+   ]
+  },
+  {
+   "code": "BAK 83",
+   "title": "Chocolate Techniques and Bonbons",
+   "course_id": 16316,
+   "report": "https://rccd.curriqunet.com/Report/Course/GetReport/16316?reportId=97",
+   "named_by": [
+    "riverside_city"
+   ]
+  },
+  {
+   "code": "BAK 84",
+   "title": "Sugar Artistry and Pastillage",
+   "course_id": 16319,
+   "report": "https://rccd.curriqunet.com/Report/Course/GetReport/16319?reportId=97",
+   "named_by": [
+    "riverside_city"
+   ]
+  },
+  {
+   "code": "BAK 865",
+   "title": "Introduction to Breads, Rolls and Pastry Basics",
+   "course_id": 15742,
+   "report": "https://rccd.curriqunet.com/Report/Course/GetReport/15742?reportId=97",
+   "named_by": [
+    "riverside_city"
+   ]
+  },
+  {
+   "code": "BAK 866",
+   "title": "Artisanal and Specialty Breads",
+   "course_id": 15744,
+   "report": "https://rccd.curriqunet.com/Report/Course/GetReport/15744?reportId=97",
+   "named_by": [
+    "riverside_city"
+   ]
+  },
+  {
+   "code": "BAK 867",
+   "title": "Viennoiserie and Breakfast Pastries",
+   "course_id": 15746,
+   "report": "https://rccd.curriqunet.com/Report/Course/GetReport/15746?reportId=97",
+   "named_by": [
+    "riverside_city"
+   ]
+  },
+  {
+   "code": "BAK 868",
+   "title": "Cookies and Brownies",
+   "course_id": 15748,
+   "report": "https://rccd.curriqunet.com/Report/Course/GetReport/15748?reportId=97",
+   "named_by": [
+    "riverside_city"
+   ]
+  },
+  {
+   "code": "BAK 869",
+   "title": "Custards and Creams",
+   "course_id": 15750,
+   "report": "https://rccd.curriqunet.com/Report/Course/GetReport/15750?reportId=97",
+   "named_by": [
+    "riverside_city"
+   ]
+  },
+  {
+   "code": "BAK 870",
+   "title": "Cake Mixing Techniques",
+   "course_id": 15752,
+   "report": "https://rccd.curriqunet.com/Report/Course/GetReport/15752?reportId=97",
+   "named_by": [
+    "riverside_city"
+   ]
+  },
+  {
+   "code": "BAK 871",
+   "title": "Pies, Tarts and Fillings",
+   "course_id": 15754,
+   "report": "https://rccd.curriqunet.com/Report/Course/GetReport/15754?reportId=97",
+   "named_by": [
+    "riverside_city"
+   ]
+  },
+  {
+   "code": "BAK 872",
+   "title": "Quickbreads, Muffins and Pastries",
+   "course_id": 15756,
+   "report": "https://rccd.curriqunet.com/Report/Course/GetReport/15756?reportId=97",
+   "named_by": [
+    "riverside_city"
+   ]
+  },
+  {
+   "code": "BAK 873",
+   "title": "Buttercreams and Cake Assembly Techniques",
+   "course_id": 15758,
+   "report": "https://rccd.curriqunet.com/Report/Course/GetReport/15758?reportId=97",
+   "named_by": [
+    "riverside_city"
+   ]
+  },
+  {
+   "code": "BAK 874",
+   "title": "Cost Control for Professional Skills in Baking",
+   "course_id": 16309,
+   "report": "https://rccd.curriqunet.com/Report/Course/GetReport/16309?reportId=97",
+   "named_by": [
+    "riverside_city"
+   ]
+  },
+  {
+   "code": "BAK 880",
+   "title": "Plated Desserts and Sauces",
+   "course_id": 16311,
+   "report": "https://rccd.curriqunet.com/Report/Course/GetReport/16311?reportId=97",
+   "named_by": [
+    "riverside_city"
+   ]
+  },
+  {
+   "code": "BAK 881",
+   "title": "Candies, Confections, and Treats",
+   "course_id": 16313,
+   "report": "https://rccd.curriqunet.com/Report/Course/GetReport/16313?reportId=97",
+   "named_by": [
+    "riverside_city"
+   ]
+  },
+  {
+   "code": "BAK 882",
+   "title": "Advanced Cake Decorating Techniques",
+   "course_id": 16315,
+   "report": "https://rccd.curriqunet.com/Report/Course/GetReport/16315?reportId=97",
+   "named_by": [
+    "riverside_city"
+   ]
+  },
+  {
+   "code": "BAK 883",
+   "title": "Chocolate Techniques and Bonbons",
+   "course_id": 16317,
+   "report": "https://rccd.curriqunet.com/Report/Course/GetReport/16317?reportId=97",
+   "named_by": [
+    "riverside_city"
+   ]
+  },
+  {
+   "code": "BAK 884",
+   "title": "Sugar Artistry and Pastillage",
+   "course_id": 16318,
+   "report": "https://rccd.curriqunet.com/Report/Course/GetReport/16318?reportId=97",
+   "named_by": [
+    "riverside_city"
+   ]
+  },
+  {
+   "code": "DAN 14",
+   "title": "Internship in Pilates Education and Teaching",
+   "course_id": 15449,
+   "report": "https://rccd.curriqunet.com/Report/Course/GetReport/15449?reportId=97",
+   "named_by": [
+    "riverside_city"
+   ]
+  },
+  {
+   "code": "DAN D26",
+   "title": "Mexican Ballet Folklorico",
+   "course_id": 16809,
+   "report": "https://rccd.curriqunet.com/Report/Course/GetReport/16809?reportId=97",
+   "named_by": [
+    "riverside_city"
+   ]
+  },
+  {
+   "code": "DAN D30A",
+   "title": "Tango",
+   "course_id": 16828,
+   "report": "https://rccd.curriqunet.com/Report/Course/GetReport/16828?reportId=97",
+   "named_by": [
+    "riverside_city"
+   ]
+  },
+  {
+   "code": "DAN D30B",
+   "title": "Swing Dance",
+   "course_id": 8976,
+   "report": "https://rccd.curriqunet.com/Report/Course/GetReport/8976?reportId=97",
+   "named_by": [
+    "riverside_city"
+   ]
+  },
+  {
+   "code": "DAN D30C",
+   "title": "Latin Social Dance",
+   "course_id": 16866,
+   "report": "https://rccd.curriqunet.com/Report/Course/GetReport/16866?reportId=97",
+   "named_by": [
+    "riverside_city"
+   ]
+  },
+  {
+   "code": "DAN D31B",
+   "title": "Hip-Hop Dance - Intermediate",
+   "course_id": 16881,
+   "report": "https://rccd.curriqunet.com/Report/Course/GetReport/16881?reportId=97",
+   "named_by": [
+    "riverside_city"
+   ]
+  },
+  {
+   "code": "DAN D5",
+   "title": "Summer Showcase Dance Performance",
+   "course_id": 16924,
+   "report": "https://rccd.curriqunet.com/Report/Course/GetReport/16924?reportId=97",
+   "named_by": [
+    "riverside_city"
+   ]
+  },
+  {
+   "code": "KIN A08A",
+   "title": "Pickleball, Beginning",
+   "course_id": 13892,
+   "report": "https://rccd.curriqunet.com/Report/Course/GetReport/13892?reportId=97",
+   "named_by": [
+    "riverside_city"
+   ]
+  },
+  {
+   "code": "MATH 801",
+   "title": "Elementary Algebra Review - Algebraic Expressions",
+   "course_id": 14704,
+   "report": "https://rccd.curriqunet.com/Report/Course/GetReport/14704?reportId=97",
+   "named_by": [
+    "riverside_city"
+   ]
+  },
+  {
+   "code": "MATH 802",
+   "title": "Elementary Algebra Review - Factoring",
+   "course_id": 14705,
+   "report": "https://rccd.curriqunet.com/Report/Course/GetReport/14705?reportId=97",
+   "named_by": [
+    "riverside_city"
+   ]
+  },
+  {
+   "code": "MATH 803",
+   "title": "Elementary Algebra Review - Equation Solving",
+   "course_id": 14706,
+   "report": "https://rccd.curriqunet.com/Report/Course/GetReport/14706?reportId=97",
+   "named_by": [
+    "riverside_city"
+   ]
+  },
+  {
+   "code": "MATH 804",
+   "title": "Elementary Algebra Review - Graphing",
+   "course_id": 14707,
+   "report": "https://rccd.curriqunet.com/Report/Course/GetReport/14707?reportId=97",
+   "named_by": [
+    "riverside_city"
+   ]
+  }
+ ]
+}

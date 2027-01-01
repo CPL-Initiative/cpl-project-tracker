@@ -1,0 +1,602 @@
+{
+ "_about": "Feather River College: 31 courses on Active programs that hold no SLOs, whose public outline no read had opened, each at the address the host's own list gives it (S881).",
+ "url": "https://frc.curriqunet.com/",
+ "report_title": "outline",
+ "host": "frc",
+ "source": [
+  "kb/course_outline_index/index_44531705083.json"
+ ],
+ "index": {
+  "AGAB 335": [
+   {
+    "course_id": 1656,
+    "title": "Equine and Ranch Management Entrepreneurship",
+    "proposal_type": "Course Revision",
+    "reports": [
+     "https://frc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1656?entityType=Course&reportId=485"
+    ]
+   }
+  ],
+  "AGAB 364": [
+   {
+    "course_id": 1483,
+    "title": "Promotion and Marketing in the Equine and Beef Cattle Industry",
+    "proposal_type": "Course Revision",
+    "reports": [
+     "https://frc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1483?entityType=Course&reportId=485"
+    ]
+   }
+  ],
+  "AGAB 410": [
+   {
+    "course_id": 1476,
+    "title": "Equine and Ranch Management Leadership Seminar",
+    "proposal_type": "Course Revision",
+    "reports": [
+     "https://frc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1476?entityType=Course&reportId=485"
+    ]
+   }
+  ],
+  "AGAB 465": [
+   {
+    "course_id": 1661,
+    "title": "Equine and Ranch Enterprises",
+    "proposal_type": "Course Revision",
+    "reports": [
+     "https://frc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1661?entityType=Course&reportId=485"
+    ]
+   }
+  ],
+  "AGAS 302": [
+   {
+    "course_id": 1619,
+    "title": "Advanced Techniques in Equine Training-Fall",
+    "proposal_type": "Course Revision",
+    "reports": [
+     "https://frc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1619?entityType=Course&reportId=485"
+    ]
+   }
+  ],
+  "AGAS 303": [
+   {
+    "course_id": 1620,
+    "title": "Advanced Techniques in Equine Training Spring",
+    "proposal_type": "Course Revision",
+    "reports": [
+     "https://frc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1620?entityType=Course&reportId=485"
+    ]
+   }
+  ],
+  "AGAS 307": [
+   {
+    "course_id": 1792,
+    "title": "Advanced Techniques in Equine Sale Preparation I",
+    "proposal_type": "Course Revision",
+    "reports": [
+     "https://frc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1792?entityType=Course&reportId=485"
+    ]
+   }
+  ],
+  "AGAS 308": [
+   {
+    "course_id": 1793,
+    "title": "Advanced Techniques in Equine Sale Preparation II ",
+    "proposal_type": "Course Revision",
+    "reports": [
+     "https://frc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1793?entityType=Course&reportId=485"
+    ]
+   }
+  ],
+  "AGAS 313": [
+   {
+    "course_id": 1726,
+    "title": "Equine and Bovine Health and the Prevention and Control of Disease",
+    "proposal_type": "Course Revision",
+    "reports": [
+     "https://frc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1726?entityType=Course&reportId=485"
+    ]
+   }
+  ],
+  "AGAS 350": [
+   {
+    "course_id": 1773,
+    "title": "Reproduction, Breeding Systems, and Genetics of Livestock",
+    "proposal_type": "Course Revision",
+    "reports": [
+     "https://frc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1773?entityType=Course&reportId=485"
+    ]
+   }
+  ],
+  "AGAS 360": [
+   {
+    "course_id": 1488,
+    "title": "Technical Veterinary Skills",
+    "proposal_type": "Course Revision",
+    "reports": [
+     "https://frc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1488?entityType=Course&reportId=485"
+    ]
+   }
+  ],
+  "AGAS 421": [
+   {
+    "course_id": 1711,
+    "title": "Equine Production and Management",
+    "proposal_type": "Course Revision",
+    "reports": [
+     "https://frc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1711?entityType=Course&reportId=485"
+    ]
+   }
+  ],
+  "AGAS 423": [
+   {
+    "course_id": 1659,
+    "title": "Beef Cattle Production and Management",
+    "proposal_type": "Course Revision",
+    "reports": [
+     "https://frc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1659?entityType=Course&reportId=485"
+    ]
+   }
+  ],
+  "AGAS 450": [
+   {
+    "course_id": 874,
+    "title": "Applied Beef Cattle Reproductive Management",
+    "proposal_type": "Course Substantial Revision",
+    "reports": [
+     "https://frc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/874?entityType=Course&reportId=485"
+    ]
+   }
+  ],
+  "AGAS 455": [
+   {
+    "course_id": 876,
+    "title": "Applied Equine Reproductive Management",
+    "proposal_type": "Course Substantial Revision",
+    "reports": [
+     "https://frc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/876?entityType=Course&reportId=485"
+    ]
+   }
+  ],
+  "AGMA 404": [
+   {
+    "course_id": 1721,
+    "title": "Ranch Facilities Maintenance and Management",
+    "proposal_type": "Course Revision",
+    "reports": [
+     "https://frc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1721?entityType=Course&reportId=485"
+    ]
+   }
+  ],
+  "AGPS 300": [
+   {
+    "course_id": 1660,
+    "title": "Pasture, Rangeland and Forage Management ",
+    "proposal_type": "Course Revision",
+    "reports": [
+     "https://frc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1660?entityType=Course&reportId=485"
+    ]
+   }
+  ],
+  "AGPS 370": [
+   {
+    "course_id": 1475,
+    "title": "Soil Fertility and Plant Nutrition",
+    "proposal_type": "Course Revision",
+    "reports": [
+     "https://frc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1475?entityType=Course&reportId=485"
+    ]
+   }
+  ],
+  "BIOL 320": [
+   {
+    "course_id": 1825,
+    "title": "Botany and Tree Taxonomy ",
+    "proposal_type": "New Credit Course",
+    "reports": [
+     "https://frc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1825?entityType=Course&reportId=485"
+    ]
+   }
+  ],
+  "CWEE 370": [
+   {
+    "course_id": 1752,
+    "title": "Internship in Ecosystem Restoration and Applied Fire Management",
+    "proposal_type": "Course Revision",
+    "reports": [
+     "https://frc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1752?entityType=Course&reportId=485"
+    ]
+   }
+  ],
+  "CWEE 418": [
+   {
+    "course_id": 1617,
+    "title": "Equine and Ranch Management Internship",
+    "proposal_type": "Course Substantial Revision",
+    "reports": [
+     "https://frc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1617?entityType=Course&reportId=485"
+    ]
+   }
+  ],
+  "ENGL 310": [
+   {
+    "course_id": 1613,
+    "title": "Applied Professional and Technical Communication and Composition",
+    "proposal_type": "Course Revision",
+    "reports": [
+     "https://frc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1613?entityType=Course&reportId=485"
+    ]
+   }
+  ],
+  "ENGL 416": [
+   {
+    "course_id": 1614,
+    "title": "Research Methods: Current Topics and Issues",
+    "proposal_type": "Course Revision",
+    "reports": [
+     "https://frc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1614?entityType=Course&reportId=485"
+    ]
+   }
+  ],
+  "ENVR 310": [
+   {
+    "course_id": 1597,
+    "title": "Environmental Monitoring and Analysis",
+    "proposal_type": "New Credit Course",
+    "reports": [
+     "https://frc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1597?entityType=Course&reportId=485"
+    ]
+   }
+  ],
+  "ENVR 380": [
+   {
+    "course_id": 1596,
+    "title": "Environmental Management and Planning",
+    "proposal_type": "New Credit Course",
+    "reports": [
+     "https://frc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1596?entityType=Course&reportId=485"
+    ]
+   }
+  ],
+  "ENVR 410": [
+   {
+    "course_id": 1599,
+    "title": "Restoration Ecology",
+    "proposal_type": "New Credit Course",
+    "reports": [
+     "https://frc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1599?entityType=Course&reportId=485"
+    ]
+   }
+  ],
+  "ENVR 420": [
+   {
+    "course_id": 1601,
+    "title": "Advanced Forest Ecology and Management ",
+    "proposal_type": "New Credit Course",
+    "reports": [
+     "https://frc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1601?entityType=Course&reportId=485"
+    ]
+   }
+  ],
+  "ENVR 425": [
+   {
+    "course_id": 1598,
+    "title": "Forest Disturbance and Health",
+    "proposal_type": "New Credit Course",
+    "reports": [
+     "https://frc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1598?entityType=Course&reportId=485"
+    ]
+   }
+  ],
+  "ENVR 430": [
+   {
+    "course_id": 1600,
+    "title": "Advanced Fire Ecology and Management ",
+    "proposal_type": "New Credit Course",
+    "reports": [
+     "https://frc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1600?entityType=Course&reportId=485"
+    ]
+   }
+  ],
+  "ENVR 460": [
+   {
+    "course_id": 1602,
+    "title": "Advanced Riparian Restoration and Management",
+    "proposal_type": "New Credit Course",
+    "reports": [
+     "https://frc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1602?entityType=Course&reportId=485"
+    ]
+   }
+  ],
+  "ENVR 480": [
+   {
+    "course_id": 746,
+    "title": "Human Dimensions of Natural Resources",
+    "proposal_type": "New Credit Course",
+    "reports": [
+     "https://frc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/746?entityType=Course&reportId=485"
+    ]
+   }
+  ]
+ },
+ "courses": [
+  {
+   "code": "AGAB 335",
+   "title": "Equine and Ranch Management Entrepreneurship",
+   "course_id": 1656,
+   "report": "https://frc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1656?entityType=Course&reportId=485",
+   "named_by": [
+    "feather_river"
+   ]
+  },
+  {
+   "code": "AGAB 364",
+   "title": "Promotion and Marketing in the Equine and Beef Cattle Industry",
+   "course_id": 1483,
+   "report": "https://frc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1483?entityType=Course&reportId=485",
+   "named_by": [
+    "feather_river"
+   ]
+  },
+  {
+   "code": "AGAB 410",
+   "title": "Equine and Ranch Management Leadership Seminar",
+   "course_id": 1476,
+   "report": "https://frc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1476?entityType=Course&reportId=485",
+   "named_by": [
+    "feather_river"
+   ]
+  },
+  {
+   "code": "AGAB 465",
+   "title": "Equine and Ranch Enterprises",
+   "course_id": 1661,
+   "report": "https://frc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1661?entityType=Course&reportId=485",
+   "named_by": [
+    "feather_river"
+   ]
+  },
+  {
+   "code": "AGAS 302",
+   "title": "Advanced Techniques in Equine Training-Fall",
+   "course_id": 1619,
+   "report": "https://frc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1619?entityType=Course&reportId=485",
+   "named_by": [
+    "feather_river"
+   ]
+  },
+  {
+   "code": "AGAS 303",
+   "title": "Advanced Techniques in Equine Training Spring",
+   "course_id": 1620,
+   "report": "https://frc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1620?entityType=Course&reportId=485",
+   "named_by": [
+    "feather_river"
+   ]
+  },
+  {
+   "code": "AGAS 307",
+   "title": "Advanced Techniques in Equine Sale Preparation I",
+   "course_id": 1792,
+   "report": "https://frc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1792?entityType=Course&reportId=485",
+   "named_by": [
+    "feather_river"
+   ]
+  },
+  {
+   "code": "AGAS 308",
+   "title": "Advanced Techniques in Equine Sale Preparation II ",
+   "course_id": 1793,
+   "report": "https://frc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1793?entityType=Course&reportId=485",
+   "named_by": [
+    "feather_river"
+   ]
+  },
+  {
+   "code": "AGAS 313",
+   "title": "Equine and Bovine Health and the Prevention and Control of Disease",
+   "course_id": 1726,
+   "report": "https://frc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1726?entityType=Course&reportId=485",
+   "named_by": [
+    "feather_river"
+   ]
+  },
+  {
+   "code": "AGAS 350",
+   "title": "Reproduction, Breeding Systems, and Genetics of Livestock",
+   "course_id": 1773,
+   "report": "https://frc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1773?entityType=Course&reportId=485",
+   "named_by": [
+    "feather_river"
+   ]
+  },
+  {
+   "code": "AGAS 360",
+   "title": "Technical Veterinary Skills",
+   "course_id": 1488,
+   "report": "https://frc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1488?entityType=Course&reportId=485",
+   "named_by": [
+    "feather_river"
+   ]
+  },
+  {
+   "code": "AGAS 421",
+   "title": "Equine Production and Management",
+   "course_id": 1711,
+   "report": "https://frc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1711?entityType=Course&reportId=485",
+   "named_by": [
+    "feather_river"
+   ]
+  },
+  {
+   "code": "AGAS 423",
+   "title": "Beef Cattle Production and Management",
+   "course_id": 1659,
+   "report": "https://frc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1659?entityType=Course&reportId=485",
+   "named_by": [
+    "feather_river"
+   ]
+  },
+  {
+   "code": "AGAS 450",
+   "title": "Applied Beef Cattle Reproductive Management",
+   "course_id": 874,
+   "report": "https://frc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/874?entityType=Course&reportId=485",
+   "named_by": [
+    "feather_river"
+   ]
+  },
+  {
+   "code": "AGAS 455",
+   "title": "Applied Equine Reproductive Management",
+   "course_id": 876,
+   "report": "https://frc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/876?entityType=Course&reportId=485",
+   "named_by": [
+    "feather_river"
+   ]
+  },
+  {
+   "code": "AGMA 404",
+   "title": "Ranch Facilities Maintenance and Management",
+   "course_id": 1721,
+   "report": "https://frc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1721?entityType=Course&reportId=485",
+   "named_by": [
+    "feather_river"
+   ]
+  },
+  {
+   "code": "AGPS 300",
+   "title": "Pasture, Rangeland and Forage Management ",
+   "course_id": 1660,
+   "report": "https://frc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1660?entityType=Course&reportId=485",
+   "named_by": [
+    "feather_river"
+   ]
+  },
+  {
+   "code": "AGPS 370",
+   "title": "Soil Fertility and Plant Nutrition",
+   "course_id": 1475,
+   "report": "https://frc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1475?entityType=Course&reportId=485",
+   "named_by": [
+    "feather_river"
+   ]
+  },
+  {
+   "code": "BIOL 320",
+   "title": "Botany and Tree Taxonomy ",
+   "course_id": 1825,
+   "report": "https://frc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1825?entityType=Course&reportId=485",
+   "named_by": [
+    "feather_river"
+   ]
+  },
+  {
+   "code": "CWEE 370",
+   "title": "Internship in Ecosystem Restoration and Applied Fire Management",
+   "course_id": 1752,
+   "report": "https://frc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1752?entityType=Course&reportId=485",
+   "named_by": [
+    "feather_river"
+   ]
+  },
+  {
+   "code": "CWEE 418",
+   "title": "Equine and Ranch Management Internship",
+   "course_id": 1617,
+   "report": "https://frc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1617?entityType=Course&reportId=485",
+   "named_by": [
+    "feather_river"
+   ]
+  },
+  {
+   "code": "ENGL 310",
+   "title": "Applied Professional and Technical Communication and Composition",
+   "course_id": 1613,
+   "report": "https://frc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1613?entityType=Course&reportId=485",
+   "named_by": [
+    "feather_river"
+   ]
+  },
+  {
+   "code": "ENGL 416",
+   "title": "Research Methods: Current Topics and Issues",
+   "course_id": 1614,
+   "report": "https://frc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1614?entityType=Course&reportId=485",
+   "named_by": [
+    "feather_river"
+   ]
+  },
+  {
+   "code": "ENVR 310",
+   "title": "Environmental Monitoring and Analysis",
+   "course_id": 1597,
+   "report": "https://frc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1597?entityType=Course&reportId=485",
+   "named_by": [
+    "feather_river"
+   ]
+  },
+  {
+   "code": "ENVR 380",
+   "title": "Environmental Management and Planning",
+   "course_id": 1596,
+   "report": "https://frc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1596?entityType=Course&reportId=485",
+   "named_by": [
+    "feather_river"
+   ]
+  },
+  {
+   "code": "ENVR 410",
+   "title": "Restoration Ecology",
+   "course_id": 1599,
+   "report": "https://frc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1599?entityType=Course&reportId=485",
+   "named_by": [
+    "feather_river"
+   ]
+  },
+  {
+   "code": "ENVR 420",
+   "title": "Advanced Forest Ecology and Management ",
+   "course_id": 1601,
+   "report": "https://frc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1601?entityType=Course&reportId=485",
+   "named_by": [
+    "feather_river"
+   ]
+  },
+  {
+   "code": "ENVR 425",
+   "title": "Forest Disturbance and Health",
+   "course_id": 1598,
+   "report": "https://frc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1598?entityType=Course&reportId=485",
+   "named_by": [
+    "feather_river"
+   ]
+  },
+  {
+   "code": "ENVR 430",
+   "title": "Advanced Fire Ecology and Management ",
+   "course_id": 1600,
+   "report": "https://frc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1600?entityType=Course&reportId=485",
+   "named_by": [
+    "feather_river"
+   ]
+  },
+  {
+   "code": "ENVR 460",
+   "title": "Advanced Riparian Restoration and Management",
+   "course_id": 1602,
+   "report": "https://frc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1602?entityType=Course&reportId=485",
+   "named_by": [
+    "feather_river"
+   ]
+  },
+  {
+   "code": "ENVR 480",
+   "title": "Human Dimensions of Natural Resources",
+   "course_id": 746,
+   "report": "https://frc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/746?entityType=Course&reportId=485",
+   "named_by": [
+    "feather_river"
+   ]
+  }
+ ]
+}

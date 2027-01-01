@@ -1,0 +1,1660 @@
+{
+ "run": "53090925545",
+ "index": "kb/course_outline_index/index_rio_hondo_slos_s881.json",
+ "host": "https://riohondo.curriqunet.com/",
+ "system": "curriqunet",
+ "source_kind": "course_outline",
+ "slugs": "rio_hondo",
+ "part": 1,
+ "of": 1,
+ "wanted": 36,
+ "slice": 36,
+ "collects": [
+  "slo",
+  "objective"
+ ],
+ "objectives_printed": true,
+ "parser_fingerprint": "2629a09aeac9be1183829d0cea92009f",
+ "not_read": [],
+ "at": "2027-01-01T04:58:31Z",
+ "complete": true,
+ "summary": {
+  "read": 36,
+  "shapes": {
+   "list": 34,
+   "paragraph": 2
+  },
+  "status_not_200": 0,
+  "outcomes": 130
+ },
+ "rows": [
+  {
+   "code": "AUTO 300",
+   "title": "Assessment of the Automotive Industry",
+   "course_id": 7784,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7784?entityType=Course&reportId=358",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "status": 200,
+   "final_url": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7784?entityType=Course&reportId=358",
+   "access": "public",
+   "chars": 14244,
+   "text_cut": false,
+   "html_chars": 667835,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcome",
+   "lead": null,
+   "outcomes": [
+    "Students will be able to analyze systems, components, and/or processes to identify, formulate, and solve challenges per industry standards. (Benchmark: 70%)",
+    "Students will perform tasks that use learned techniques, skills, and modern tools necessary for practical technical obligations per industry standards. (Benchmark: 70%)",
+    "Students will possess abilities to communicate effectively using written, oral, and presentation skills per industry standards. (Benchmark: 70%)"
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "3d2227872d445ef50a647474d4ca06f1",
+   "objectives": [
+    "Apply and demonstrate the dangers of various hazards found in a typical modern vehicle service and repair facility, especially involving the service and repair of the systems relevant to the Automotive Service Excellence (ASE) Automotive Certification Tests.",
+    "Explain, compare, and contrast the different types of modern vehicle repair shops, including service and repair procedures, parts supply, and warranty issues.",
+    "Apply and demonstrate their knowledge, skills and abilities in identifying the different methods of charging customers and systems of getting paid for services rendered, including hourly rates, flat-rate, and commission, as well as substantiate workplace and social ethics.",
+    "Explain, compare, and contrast methods of customer satisfaction surveys and indexes.",
+    "Explain, compare, and contrast industry-approved marketing and advertising techniques, including the interactive roles of the service, parts, and sales departments.",
+    "Explain, compare, and contrast the current ASE Certification areas to become certified as an ASE Master-level Automotive Technician (A1 thru A8), including Passenger Car Diesel Technician (A9), General Service Technician (G1), Undercar & Exhaust Technician (X1), Service Consultant (C1), Parts Specialist (P2), Advanced Engine Performance Technician (L1), and an EPA-Authorized Section 609 Vehicle Refrigerant Recovery, Recycling, and Recharging Technician.",
+    "Apply and demonstrate generic knowledge and skills that will enable them to advance their employment in the vehicle after-sales Field operations management spectrum."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "The Student Will Be Able To:",
+   "objectives_fingerprint": "b807fd05dc8a790b1a2ab9f258781401",
+   "section_heads": [
+    "COURSE DESCRIPTION",
+    "ADVISORY",
+    "V. COURSE OBJECTIVES",
+    "STUDENT LEARNING OUTCOME",
+    "TEXTBOOKS"
+   ]
+  },
+  {
+   "code": "AUTO 310",
+   "title": "The Global Development and Advancement of the Automobile",
+   "course_id": 7785,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7785?entityType=Course&reportId=358",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "status": 200,
+   "final_url": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7785?entityType=Course&reportId=358",
+   "access": "public",
+   "chars": 12074,
+   "text_cut": false,
+   "html_chars": 664775,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcome",
+   "lead": null,
+   "outcomes": [
+    "Students will be able to apply and demonstrate knowledge and skills that will enable them to advance their employment within their specific industry. (Benchmark: 70%)",
+    "Students will be able to design and conduct research, as well as analyze and interpret data per Industry Standards. (Benchmark: 70%)",
+    "Students will recognize the need for, and the capacity to persist in life-long learning while achieving a balance of workplace and personal goals per Industry Standards. (Benchmark: 70%)"
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "f555899d52dde87586c921612e568ea4",
+   "objectives": [
+    "Understand, compare, and contrast the different types of propulsion mechanisms of wheeled including wind, water, animal, human, and motorized power.",
+    "Apply and demonstrate their knowledge, skills and abilities in identifying the different methods of self- propelled transportation over land, air, and sea.",
+    "Understand, compare, and contrast how standards were set and evolved over time by motorized road transport, including time savings, individual mobility, and free-range transportation.",
+    "Understand, compare, and contrast the socio-economic issues that were spawned by mass motorization, including traffic accidents, energy consumption, dwindling resources, environmental pollution, and climate change.",
+    "Apply and demonstrate their knowledge, skills and abilities in characterizing the automobile from technological, economic, and ecological perspectives.",
+    "Apply and demonstrate generic knowledge and skills that will enable them to advance their employment in the Vehicle After-Sales Field Operations Management spectrum."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "The Student Will Be Able To:",
+   "objectives_fingerprint": "5a9d6f2dcac0c59dc4e073a5d352d0f9",
+   "section_heads": [
+    "COURSE DESCRIPTION",
+    "ADVISORY",
+    "V. COURSE OBJECTIVES",
+    "STUDENT LEARNING OUTCOME",
+    "TEXTBOOKS"
+   ]
+  },
+  {
+   "code": "AUTO 320",
+   "title": "The Progressive Growth of Automotive Technology",
+   "course_id": 7787,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7787?entityType=Course&reportId=358",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "status": 200,
+   "final_url": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7787?entityType=Course&reportId=358",
+   "access": "public",
+   "chars": 12846,
+   "text_cut": false,
+   "html_chars": 667466,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcome",
+   "lead": null,
+   "outcomes": [
+    "Students will be able to apply the knowledge and skills of science, math, and technical operations per industry standards. (Benchmark: 70%)",
+    "Students will be able to design and conduct research, as well as analyze and interpret data per Industry Standards. (Benchmark: 70%)",
+    "Students will understand the importance of the technological changes that have evolved from both engineering improvements and cultural changes within the industry. (Benchmark: 70%)"
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "3377d303987075b623892f0ba1b7177b",
+   "objectives": [
+    "Compare, and contrast the different types of automotive technology systems that have evolved over time, including propulsion, chassis, body, and electrical systems.",
+    "Apply and demonstrate their knowledge, skills and abilities in identifying the different types of automotive technology functional groups that evolved over time, such as engines, drivetrains, suspension, steering, brakes, safety, comfort, and convenience systems.",
+    "Compare and contrast the evolution of automotive technology towards computerization and electronic control.",
+    "Compare, and contrast the distant but crucial relationships that exist between the automotive technology engineer, producer, manufacturer, consumer, and user.",
+    "Apply and demonstrate their knowledge, skills and abilities in discussing the evolutionary development of automotive technology and the main trends that drive and govern it.",
+    "Apply and demonstrate generic knowledge and skills that will enable them to advance their employment in the vehicle after-sales field operations management spectrum."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "The Student Will Be Able To:",
+   "objectives_fingerprint": "7faceb02b0dcc8578b3c479379a075f9",
+   "section_heads": [
+    "COURSE DESCRIPTION",
+    "ADVISORY",
+    "V. COURSE OBJECTIVES",
+    "STUDENT LEARNING OUTCOME",
+    "TEXTBOOKS"
+   ]
+  },
+  {
+   "code": "AUTO 330",
+   "title": "Hybrid/Electric Vehicles",
+   "course_id": 7276,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7276?entityType=Course&reportId=358",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "status": 200,
+   "final_url": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7276?entityType=Course&reportId=358",
+   "access": "public",
+   "chars": 11211,
+   "text_cut": false,
+   "html_chars": 664271,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcome",
+   "lead": null,
+   "outcomes": [
+    "Students will be able to outline various electric and hybrid vehicle architectures, demonstrating knowledge of system configurations and operational characteristics per industry standards.",
+    "Students will gain proficiency in explaining the operation of modern electric vehicles (EVs) and hybrid electric vehicles (HEVs), understanding the integration of propulsion systems, energy storage, and power electronics, aligned with industry standards.",
+    "Students will analyze vehicle characteristics, driving cycles, and performance parameters, applying industry-standard methodologies to assess energy consumption and efficiency.",
+    "Students will assess technology and sizing of electric machines, power electronics, and energy storage systems for electric and hybrid vehicles, meeting industry standards for component selection and optimization.",
+    "Students will compare and contrast modern hybrid/electrical vehicle systems, evaluating their efficiency, performance, and environmental impact according to industry standards.",
+    "Students will demonstrate proficiency in identifying and diagnosing issues within hybrid/electrical vehicle systems using industry-approved diagnostic techniques and failure analysis methods.",
+    "Students will exhibit familiarity with design materials, schematics, and logic trees related to hybrid/electronic vehicle systems, meeting industry standards for interpreting and applying design concepts.",
+    "Students will develop knowledge of key electro-mechanical components used in hybrid/electronic vehicles, demonstrating understanding of integration and operation per industry standards."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "6979561a6e77507d367c48151526e6f7",
+   "objectives": [
+    "Outline electric and hybrid vehicle operation and architectures",
+    "Explain the operation of modern electric vehicles",
+    "Understand vehicle characteristics, driving cycles, and performance parameters of the vehicle operation",
+    "Assess the technology and sizing of the components – electric machines, power electronics, and energy storage systems",
+    "Compare and contrast modern vehicle hybrid/electrical systems.",
+    "Apply and demonstrate knowledge, skills, and abilities in identifying modern vehicle hybrid/electrical systems",
+    "Compare and contrast methods of diagnosing modern vehicle hybrid/electrical systems using failure analysis techniques",
+    "Demonstrate familiarity with design and reference materials such as schematics, flow charts, logic trees, programming and power regeneration systems",
+    "Demonstrate developed knowledge of the electro-mechanical components used on modern hybrid/electronic vehicles"
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "The Student Will Be Able To:",
+   "objectives_fingerprint": "ecf820e02f7126a0c631766a74fdbdf3",
+   "section_heads": [
+    "COURSE DESCRIPTION",
+    "V. COURSE OBJECTIVES",
+    "STUDENT LEARNING OUTCOME",
+    "TEXTBOOKS"
+   ]
+  },
+  {
+   "code": "AUTO 340",
+   "title": "Analyzing Vehicle Electrical/Electronic Systems",
+   "course_id": 7788,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7788?entityType=Course&reportId=358",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "status": 200,
+   "final_url": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7788?entityType=Course&reportId=358",
+   "access": "public",
+   "chars": 13512,
+   "text_cut": false,
+   "html_chars": 668555,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcome",
+   "lead": null,
+   "outcomes": [
+    "Students will be able to analyze systems, components, and/or processes to identify, formulate, and solve challenges per industry standards. (Benchmark: 70%)",
+    "Students will gain an understanding of the emerging technologies to improve their area of expertise per Industry Standards. (Benchmark: 70%)",
+    "Students will understand computerized vehicle controls and diagnostic strategies as it pertains to the function, operation, and vehicle on- board diagnostic and communication systems of the engine, powertrain, brakes, suspension, safety, convenience, and emission control systems. (Benchmark: 70%)"
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "09d55166dc94002bc9a4503b026e2c64",
+   "objectives": [
+    "Apply and demonstrate the dangers of various hazards found in a typical modern vehicle service and repair facility, especially involving the service and repair of electrical and electronic and related systems.",
+    "Compare, and contrast modern vehicle electrical and electronic management systems, including vehicle on-board diagnostic and communication network systems.",
+    "Apply and demonstrate their knowledge, skills and abilities in identifying modern vehicle electrical and electronic management systems, including vehicle on-board diagnostic communication network systems.",
+    "Compare, and contrast methods of reprogramming electronically controlled vehicle systems.",
+    "Apply and demonstrate their knowledge, skills and abilities in reprogramming electronically controlled vehicle systems.",
+    "Compare, and contrast industry-approved diagnostic and troubleshooting techniques of modern vehicle electrical and electronic management systems, including vehicle on-board diagnostic and communication network systems.",
+    "Apply and demonstrate their knowledge, skills and abilities of industry-approved diagnostic and troubleshooting techniques of modern vehicle electrical and electronic management systems, including vehicle on-board diagnostic and communication network systems.",
+    "Apply and demonstrate technical-specific knowledge and skills that will enable them to advance their employment in the vehicle after-sales field operations management spectrum."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "The Student Will Be Able To:",
+   "objectives_fingerprint": "35ded8bcacc6b1fbb926a3a13f06fdf4",
+   "section_heads": [
+    "COURSE DESCRIPTION",
+    "V. COURSE OBJECTIVES",
+    "STUDENT LEARNING OUTCOME",
+    "TEXTBOOKS"
+   ]
+  },
+  {
+   "code": "AUTO 360",
+   "title": "Analyzing Vehicle Fuels, Lubricants, and Combustion",
+   "course_id": 7789,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7789?entityType=Course&reportId=358",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "status": 200,
+   "final_url": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7789?entityType=Course&reportId=358",
+   "access": "public",
+   "chars": 14329,
+   "text_cut": false,
+   "html_chars": 673767,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcome",
+   "lead": null,
+   "outcomes": [
+    "Students will be able to design and conduct research, as well as analyze and interpret data per Industry Standards. (Benchmark: 70%)",
+    "Students will develop the broad education necessary to recognize the impact of technological ramifications in a global, economic, environmental, and societal context per Industry Standards. (Benchmark: 70%)",
+    "Students will understand the physical and chemical properties of fuels, lubricants, and combustion, including diagnostic strategies as it pertains to the function, operation, and every-day use of the systems and sub-systems of the automotive internal combustion engine and related powertrain components. (Benchmark: 70%)"
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "ad369ceb2d85eaf251b030c980cbb293",
+   "objectives": [
+    "Apply and demonstrate the dangers of various hazards found in a typical modern vehicle service and repair facility, especially involving the service and repair of internal combustion engines and related powertrain systems.",
+    "Compare and contrast the properties and operation of modern vehicle fuels, lubricants, and combustion processes.",
+    "Apply and demonstrate their knowledge, skills and abilities in identifying the properties of modern vehicle fuels, lubricants, and combustion.",
+    "Interpret and describe the function of modern vehicle fuels, lubricants, and combustion.",
+    "Apply and demonstrate their knowledge, skills and abilities in diagnosing modern vehicle fuels, lubricants, and combustion processes of internal combustion engines and related powertrain components using failure analysis techniques.",
+    "Compare and contrast industry-approved diagnostic and troubleshooting techniques of modern vehicle fuels, lubricants, and combustion processes of internal combustion engines and related powertrain components.",
+    "Apply and demonstrate their knowledge, skills and abilities of industry-approved diagnostic and troubleshooting techniques of modern vehicle fuels, lubricants, and combustion of internal combustion engines and related powertrain components.",
+    "Apply and demonstrate technical-specific knowledge and skills that will enable them to advance their employment in the vehicle after-sales field operations management spectrum."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "The Student Will Be Able To:",
+   "objectives_fingerprint": "e3a2f3206e6936f2e72afc518722bf68",
+   "section_heads": [
+    "COURSE DESCRIPTION",
+    "ADVISORY",
+    "V. COURSE OBJECTIVES",
+    "STUDENT LEARNING OUTCOME",
+    "TEXTBOOKS"
+   ]
+  },
+  {
+   "code": "AUTO 375",
+   "title": "The Future of Mobility",
+   "course_id": 7273,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7273?entityType=Course&reportId=358",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "status": 200,
+   "final_url": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7273?entityType=Course&reportId=358",
+   "access": "public",
+   "chars": 8739,
+   "text_cut": false,
+   "html_chars": 659102,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcome",
+   "lead": null,
+   "outcomes": [
+    "Students will discuss the historical evolution of automobiles and analyze its impact on societal lifestyles, demonstrating an understanding of key historical milestones and cultural shifts.",
+    "Students will describe changes in automobile ownership costs over time, examining factors influencing cost trends and their implications for consumer behaviors.",
+    "Students will compare and contrast various methods of owning and operating automobiles, including purchasing, leasing, and vehicle membership services, applying industry-relevant perspectives.",
+    "Students will discuss and evaluate alternative modes of transportation beyond traditional vehicle ownership, including ridesharing, vehicle subscription services, and other mobility solutions.",
+    "Students will describe anticipated future trends in vehicle ownership and transportation modes, incorporating technological advancements and changing consumer preferences into their analysis."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "5eef57d5447f0a93955ca0a0a0960f00",
+   "objectives": [
+    "Discuss the history of automobiles and how it changed lifestyles.",
+    "Describe how ownership costs of an automobile have changed over time.",
+    "Compare and contrast the various ways of owning and operating an automobile.",
+    "Discuss the many alternative modes of transportation.",
+    "Describe the future of vehicle ownership and modes of transportation."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "The Student Will Be Able To:",
+   "objectives_fingerprint": "5bdeb9221a4ac858add2fe86fc620a60",
+   "section_heads": [
+    "COURSE DESCRIPTION",
+    "V. COURSE OBJECTIVES",
+    "STUDENT LEARNING OUTCOME",
+    "TEXTBOOKS"
+   ]
+  },
+  {
+   "code": "AUTO 400",
+   "title": "Analyzing Vehicle Stability, Dynamics, and NVH",
+   "course_id": 7791,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7791?entityType=Course&reportId=358",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "status": 200,
+   "final_url": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7791?entityType=Course&reportId=358",
+   "access": "public",
+   "chars": 12644,
+   "text_cut": false,
+   "html_chars": 668830,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcome",
+   "lead": null,
+   "outcomes": [
+    "Students will be able to design and conduct research, as well as analyze and interpret data per Industry Standards.",
+    "Students will exhibit the competence to function with multidisciplinary teams within realistic constraints per Industry Standards.",
+    "Students will gain knowledge of the practical application of stability, dynamics, and noise-vibration-harshness (NVH) of the modern automobile."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "25d71da3ccb877277690699520f0ed9f",
+   "objectives": [
+    "Apply and demonstrate the dangers of various hazards found in a typical modern vehicle service and repair facility, especially involving the service and repair of brakes, steering, and suspension and related systems.",
+    "Understand, compare, and contrast modern vehicle brakes, steering, and suspension systems.",
+    "Apply and demonstrate their knowledge, skills and abilities in identifying modern vehicle brakes, steering, and suspension systems.",
+    "Compare and contrast methods of diagnosing modern vehicle brakes, steering, and suspension systems using failure analysis techniques.",
+    "Apply and demonstrate their knowledge, skills and abilities in diagnosing modern vehicle brakes, steering, and suspension systems using failure analysis techniques.",
+    "Compare and contrast industry-approved diagnostic and troubleshooting techniques of modern vehicle brakes, steering, and suspension systems.",
+    "Apply and demonstrate their knowledge, skills and abilities of industry-approved diagnostic and trouble-shooting techniques of modern vehicle brakes, steering, and suspension systems.",
+    "Apply and demonstrate technical-specific knowledge and skills that will enable them to advance their employment in the vehicle after-sales field operations management spectrum."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "The Student Will Be Able To:",
+   "objectives_fingerprint": "f9dd6cce8c770e2e61bb4d3f619b21fb",
+   "section_heads": [
+    "COURSE DESCRIPTION",
+    "ADVISORY",
+    "V. COURSE OBJECTIVES",
+    "STUDENT LEARNING OUTCOME",
+    "TEXTBOOKS"
+   ]
+  },
+  {
+   "code": "AUTO 410",
+   "title": "Digital Marketing for the Automotive Industry",
+   "course_id": 7792,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7792?entityType=Course&reportId=358",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "status": 200,
+   "final_url": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7792?entityType=Course&reportId=358",
+   "access": "public",
+   "chars": 13209,
+   "text_cut": false,
+   "html_chars": 669604,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcome",
+   "lead": null,
+   "outcomes": [
+    "Students will be able to design and conduct research, as well as analyze and interpret data per Industry Standards. (Benchmark: 70%)",
+    "Students will gain an understanding of the various internet and social media marketing strategies, including category-based guidelines impacting the operations of the automotive wholesale and retail business. (Benchmark: 70%)",
+    "Students will possess abilities to communicate effectively using written, oral, and presentation skills per industry standards. (Benchmark: 70%)"
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "d0fd993a2503c9d51796a20214e1eb80",
+   "objectives": [
+    "Discuss the core software products that should be used on automotive websites.",
+    "Compare and contrast the differences between on-site and offsite search engine optimization strategies and how to use research tools.",
+    "Demonstrate website design content and merchandising strategies to develop a strong on-line presence.",
+    "Create a sustainable on-line monitoring and management process.",
+    "Analyze campaign strategy and components in Google AdWords.",
+    "Evaluate popular social media platforms that can be used on an automotive websites.",
+    "Apply digital advertising strategies that can be used on social media platforms like Facebook or Twitter.",
+    "Evaluate best practices for inventory merchandising and syndication.",
+    "Discuss the importance of coordinating offline media strategy with online marketing.",
+    "Evaluate automotive market data for content and effectiveness and make recommendations for improvement."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "The Student Will Be Able To:",
+   "objectives_fingerprint": "95d182045ac5de178ecfa57d5dc7cbf4",
+   "section_heads": [
+    "COURSE DESCRIPTION",
+    "CONTENT",
+    "V. COURSE OBJECTIVES",
+    "STUDENT LEARNING OUTCOME",
+    "TEXTBOOKS"
+   ]
+  },
+  {
+   "code": "AUTO 420",
+   "title": "Analyzing Dynamic Functions of Vehicle Drivetrain Systems",
+   "course_id": 7794,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7794?entityType=Course&reportId=358",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "status": 200,
+   "final_url": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7794?entityType=Course&reportId=358",
+   "access": "public",
+   "chars": 12456,
+   "text_cut": false,
+   "html_chars": 667720,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcome",
+   "lead": null,
+   "outcomes": [
+    "Students will be able to analyze systems, components, and/or processes to identify, formulate, and solve challenges per industry standards. (Benchmark: 70%)",
+    "Students will gain knowledge of the practical application of electro-mechanical and hydraulic functions of transmission and drivetrain systems of the modern automobile. (Benchmark: 70%)",
+    "Students will possess abilities to communicate effectively using written, oral, and presentation skills per industry standards. (Benchmark: 70%)"
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "4661b111231c7354e975820b3aba9f1b",
+   "objectives": [
+    "Apply and demonstrate the dangers of various hazards found in a typical modern vehicle service and repair facility, especially involving the service and repair of transmission and drivetrain and related systems.",
+    "Compare and contrast modern vehicle transmission and drivetrain systems.",
+    "Apply and demonstrate their knowledge, skills and abilities in identifying modern vehicle transmission and drivetrain systems.",
+    "Compare and contrast methods of diagnosing modern vehicle transmission and drivetrain systems using failure analysis techniques.",
+    "Apply and demonstrate their knowledge, skills and abilities in diagnosing modern vehicle transmission and drivetrain systems using failure analysis techniques.",
+    "Compare and contrast industry-approved diagnostic and troubleshooting techniques of modern vehicle transmission and drivetrain systems.",
+    "Apply and demonstrate their knowledge, skills and abilities of industry-approved diagnostic and trouble- shooting techniques of modern vehicle techniques of modern vehicle.",
+    "Apply and demonstrate technical-specific knowledge and skills that will enable them to advance their employment in the Vehicle After-Sales Field Operations Management spectrum."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "The Student Will Be Able To:",
+   "objectives_fingerprint": "ef38411b62aa895207af2f4297d207f0",
+   "section_heads": [
+    "COURSE DESCRIPTION",
+    "ADVISORY",
+    "V. COURSE OBJECTIVES",
+    "STUDENT LEARNING OUTCOME",
+    "TEXTBOOKS"
+   ]
+  },
+  {
+   "code": "AUTO 435",
+   "title": "Automotive Manufacturers ",
+   "course_id": 7278,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7278?entityType=Course&reportId=358",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "status": 200,
+   "final_url": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7278?entityType=Course&reportId=358",
+   "access": "public",
+   "chars": 9209,
+   "text_cut": false,
+   "html_chars": 661021,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcome",
+   "lead": null,
+   "outcomes": [
+    "Students will interpret and explain the functions of an Original Equipment Manufacturer (OEM), demonstrating comprehension of OEM roles within the automotive industry.",
+    "Students will discuss and analyze the range of products and services offered by OEMs, including mobility products, parts, financing, and support services, aligning their understanding with industry standards.",
+    "Students will define and interpret Antitrust laws relevant to automotive manufacturing, demonstrating knowledge of legal frameworks and their implications for OEM operations.",
+    "Students will explain strategies for building \"client lifetime owner loyalty\" within an automotive manufacturing context, integrating customer retention techniques into business practices.",
+    "Students will describe and evaluate various OEM partnerships, demonstrating an understanding of collaborative ventures and strategic alliances within the automotive industry.",
+    "Students will discuss different types of partnerships between OEMs, dealers, and suppliers, analyzing the roles and relationships involved in automotive supply chains and distribution networks.",
+    "Students will demonstrate understanding of franchise and network agreements in the automotive manufacturing sector, including their structure, legal considerations, and operational implications."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "5ffb55ec851b1966c66222ae6f76142e",
+   "objectives": [
+    "Interpret and define the functions of OEM.",
+    "Discuss the products and services OEM provides.",
+    "Define and interpret Anti-trust laws.",
+    "Explain how to build \"client lifetime owner loyalty\".",
+    "Describe the various partnerships with other OEMs.",
+    "Discuss the various types of partnerships with dealers and suppliers.",
+    "Understand franchise and network agreements."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "The Student Will Be Able To:",
+   "objectives_fingerprint": "bcad7e8deb53989764b1ac760bba498e",
+   "section_heads": [
+    "COURSE DESCRIPTION",
+    "V. COURSE OBJECTIVES",
+    "STUDENT LEARNING OUTCOME",
+    "TEXTBOOKS"
+   ]
+  },
+  {
+   "code": "AUTO 440",
+   "title": "Analyzing Vehicle Safety, Comfort, and Security Systems",
+   "course_id": 7834,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7834?entityType=Course&reportId=358",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "status": 200,
+   "final_url": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7834?entityType=Course&reportId=358",
+   "access": "public",
+   "chars": 13837,
+   "text_cut": false,
+   "html_chars": 672111,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcome",
+   "lead": null,
+   "outcomes": [
+    "Students will be able to apply and demonstrate knowledge and skills that will enable them to advance their employment within their specific industry. (Benchmark: 70%)",
+    "Students will be able to demonstrate professional and ethical responsibilities related to economic, environmental, social, health and safety issues per industry standards. (Benchmark: 70%)",
+    "Students will gain an understanding of the various integrated vehicle and driving protection safety devices that protect against hazardous and inadvertent situations, as well as occupant amenities, including diagnostic strategies as it pertains to the function, operation, and everyday use of active/passive safety, comfort, and convenience systems. (Benchmark: 70%)"
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "21b38a26a85e209c6a57450e7d1a4f6b",
+   "objectives": [
+    "Construct frequency distributions and various graphs, and interpret data displayed in tables and graphically. (STAT C1000/H)",
+    "Demonstrate proper MLA documentation. (ENGL C1001/H)",
+    "Demonstrate conceptual reasoning and skills to build models of common everyday physical systems. (PHY 120)",
+    "Apply and demonstrate the dangers of various hazards found in a typical modern vehicle service and repair facility, especially involving the service and repair of safety, comfort, and convenience and related systems.",
+    "Compare and contrast modern vehicle safety, comfort, and convenience systems.",
+    "Apply and demonstrate their knowledge, skills and abilities in identifying modern vehicle safety, comfort, and convenience systems.",
+    "Compare and contrast methods of diagnosing modern vehicle safety, comfort, and convenience systems using failure analysis techniques.",
+    "Apply and demonstrate their knowledge, skills and abilities in diagnosing modern vehicle safety, comfort, and convenience systems using failure analysis techniques.",
+    "Compare and contrast industry-approved diagnostic and troubleshooting techniques of modern vehicles safety, comfort, and convenience systems.",
+    "Apply and demonstrate their knowledge, skills and abilities of industry-approved diagnostic and troubleshooting techniques of modern vehicle safety, comfort, and convenience systems.",
+    "Apply and demonstrate technical-specific knowledge and skills that will enable them to advance their employment in the Vehicle After-Sales Field Operations Management spectrum."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "The Student Will Be Able To:",
+   "objectives_fingerprint": "fbc195b04a3cd848ddc96a0c6819709e",
+   "section_heads": [
+    "COURSE DESCRIPTION",
+    "ADVISORY",
+    "V. COURSE OBJECTIVES",
+    "STUDENT LEARNING OUTCOME",
+    "TEXTBOOKS"
+   ]
+  },
+  {
+   "code": "AUTO 480",
+   "title": "Special Topics in Transportation",
+   "course_id": 7277,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7277?entityType=Course&reportId=358",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "status": 200,
+   "final_url": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7277?entityType=Course&reportId=358",
+   "access": "public",
+   "chars": 9284,
+   "text_cut": false,
+   "html_chars": 660183,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcome",
+   "lead": null,
+   "outcomes": [
+    "Students will plan and outline a project within the Automotive Technology discipline, demonstrating the ability to define project scope, objectives, and methodologies.",
+    "Students will conduct project work using appropriate research methods, such as literature review, fieldwork, or laboratory experimentation, aligning with discipline-specific standards and practices.",
+    "Students will identify and summarize key concepts acquired from assignments, projects, and research activities, synthesizing complex information into coherent insights.",
+    "Students will effectively present project findings through written reports, oral presentations, or alternative formats as agreed upon, showcasing professional communication skills and comprehension of project outcomes.",
+    "Students will compare and contrast industry-approved techniques for diagnosing modern vehicle systems as assigned, demonstrating critical analysis and understanding of diagnostic methodologies.",
+    "Students will apply acquired knowledge, skills, and abilities to assigned topics within the transportation industry, demonstrating practical application through projects, assignments, and assessments."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "2c5d3ba0b5647d65affdc8029d49e310",
+   "objectives": [
+    "Plan a project in either the Technical or Business Marketing disciplines of the Automotive Technology Bachelor of Science degree.",
+    "Conduct the project by means of literature research, field or laboratory work or by other means as appropriate for the discipline.",
+    "Identify key concepts from assignments, projects and/or research.",
+    "Present project findings in a written or oral report or by some other means as determined by the contract.",
+    "Compare and contrast industry approved techniques for diagnosing modern vehicle systems as assigned.",
+    "Apply and demonstrate knowledge, skills, and abilities in topics assigned."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "The Student Will Be Able To:",
+   "objectives_fingerprint": "51693af624844e0e4e9907708af9c40a",
+   "section_heads": [
+    "COURSE DESCRIPTION",
+    "V. COURSE OBJECTIVES",
+    "STUDENT LEARNING OUTCOME"
+   ]
+  },
+  {
+   "code": "ENGL 325",
+   "title": "Technical and Professional Writing",
+   "course_id": 7832,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7832?entityType=Course&reportId=358",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "status": 200,
+   "final_url": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7832?entityType=Course&reportId=358",
+   "access": "public",
+   "chars": 13398,
+   "text_cut": false,
+   "html_chars": 667770,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcome",
+   "lead": null,
+   "outcomes": [
+    "Analyze specific audiences and rhetorical situations to inform effective technical and professional communication strategies.",
+    "Demonstrate an understanding of how text organization and overall design and delivery format contributes to document effectiveness.",
+    "Demonstrate an understanding of the writing process as it occurs in professional settings, including: Working collaboratively with experts, editors, and other writers; Revising documents in response to feedback from experts, editors, and other writers; Testing documents with actual users to demonstrate an understanding of how people read, use, and respond to documents; and Understanding and practicing principles of ethical communication.",
+    "Demonstrate techniques for communicating technical material to non-expert audiences.",
+    "Demonstrate techniques for improving the clarity and conciseness of a readable technical prose style.",
+    "Write in a variety of genres and formats common in technical and professional writing, such as instructions, procedures, definitions, descriptions, specifications, proposals, reports, manuals, white papers, and studies."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "5938d5b452827abd890142b97cbb24b2",
+   "objectives": [
+    "Learn and apply key concepts for achieving a readable technical prose style.",
+    "Communicate effectively to both expert and lay audiences.",
+    "Utilize a writing process in planning and developing documents.",
+    "Understand the stages of project management through the writing process (planning, pre-writing, developing, revising, editing, submitting for approval).",
+    "Create documents written with clear and effective prose with few, if any, errors.",
+    "Develop documents which meet industry standards and objectives.",
+    "Understand ethical considerations in technical communication and document production."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "The Student Will Be Able To:",
+   "objectives_fingerprint": "06ae88e8fc47db3ee7f018dbbafc6d7f",
+   "section_heads": [
+    "COURSE DESCRIPTION",
+    "PREREQUISITE",
+    "V. COURSE OBJECTIVES",
+    "STUDENT LEARNING OUTCOME",
+    "TEXTBOOKS"
+   ]
+  },
+  {
+   "code": "GEOG 310",
+   "title": "Environmental Geography",
+   "course_id": 8232,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8232?entityType=Course&reportId=358",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "status": 200,
+   "final_url": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8232?entityType=Course&reportId=358",
+   "access": "public",
+   "chars": 12129,
+   "text_cut": false,
+   "html_chars": 677008,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcome",
+   "lead": null,
+   "outcomes": [
+    "Given a specific antipollution regulation, students will be able to justify the need for the regulation and its effects.",
+    "Student will have an in depth understanding about the relationship between human behavior and it's effect on the non-human ecosystems.",
+    "Student will have an in depth understanding about the role economics play in regards to the phenomena of environmental degradation, as it relates to global ecosystems.",
+    "Students will be able to describe the most significant cycles and systems in each of the earth’s spheres.",
+    "Students will be able to formulate hypotheses to explain various environmental issues."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "00d27b543f8862885e6567e6b1556bfe",
+   "objectives": [
+    "Organize, reduce, present, and interpret data.",
+    "Research topics related to assigned environmental case studies.",
+    "Describe the most significant cycles and systems in each of the earth’s spheres.",
+    "Formulate hypotheses to explain various environmental issues."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "The Student Will Be Able To:",
+   "objectives_fingerprint": "958a815aeada56c029683215f548c639",
+   "section_heads": [
+    "COURSE DESCRIPTION",
+    "PREREQUISITE",
+    "V. COURSE OBJECTIVES",
+    "STUDENT LEARNING OUTCOME",
+    "TEXTBOOKS"
+   ]
+  },
+  {
+   "code": "HIST 325",
+   "title": "History of Science and Technology",
+   "course_id": 8187,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8187?entityType=Course&reportId=358",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "status": 200,
+   "final_url": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8187?entityType=Course&reportId=358",
+   "access": "public",
+   "chars": 11051,
+   "text_cut": false,
+   "html_chars": 662698,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcome",
+   "lead": null,
+   "outcomes": [
+    "Students will accurately identify and explain the historical facts of a specific historical period or topic.",
+    "Given a specific historical topic, students will analyze the causes and consequences of significant historical events/terms as specified by the instructor.",
+    "Students will identify and examine historical context when examining primary and/or secondary sources.",
+    "Students will describe, compare, and evaluate historical interpretations (secondary sources) of the period studied, judging them for their relative quality, accuracy, and persuasiveness."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "d1fe5cd4fbe1868c1710f1f131ded7d4",
+   "objectives": [
+    "Demonstrate a knowledge of the central figures in the developments of science",
+    "Demonstrate a knowledge of the central events in the history of science",
+    "Provide examples of key figures in the developments of technology",
+    "Provide examples of key events in the history of technology",
+    "Determine how developments in science impacts societies over time",
+    "Determine how developments in technology impacts societies over time",
+    "Offer an insightful analysis of the connection between science and technology and its impact in the 21st century"
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "The Student Will Be Able To:",
+   "objectives_fingerprint": "719f4168a4ca4023ec89733d2593ffe9",
+   "section_heads": [
+    "COURSE DESCRIPTION",
+    "V. COURSE OBJECTIVES",
+    "STUDENT LEARNING OUTCOME",
+    "TEXTBOOKS"
+   ]
+  },
+  {
+   "code": "MUST 300A",
+   "title": "Electronic Digital Instrument Practices I",
+   "course_id": 7551,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7551?entityType=Course&reportId=358",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "status": 200,
+   "final_url": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7551?entityType=Course&reportId=358",
+   "access": "public",
+   "chars": 7066,
+   "text_cut": false,
+   "html_chars": 659971,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcome",
+   "lead": null,
+   "outcomes": [
+    "Students will be able to begin improvising as well as constructing melodic and harmonic lines over basic accompaniment tracks using their voice and EDI.",
+    "Students will be able to perform diatonic and synthetic scales, and modern modes on an EDI.",
+    "Students will be able to perform basic triad and seventh chords in a few voicings on an EDI."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "5933543d0a71748edce0f5b7633b222f",
+   "objectives": [
+    "Perform in a stylistically appropriate manner suitable to the style of the genre.",
+    "Perform improvised solos and accompaniments as applicable.",
+    "Program musically useful mappings between MIDI controllers and appropriate computer software."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "The Student Will Be Able To:",
+   "objectives_fingerprint": "4861a81ab69c31d5486172b9cc86bc14",
+   "section_heads": [
+    "COURSE DESCRIPTION",
+    "ADVISORY",
+    "V. COURSE OBJECTIVES",
+    "STUDENT LEARNING OUTCOME",
+    "TEXTBOOKS"
+   ]
+  },
+  {
+   "code": "MUST 300B",
+   "title": "Electronic Digital Instrument Practices II",
+   "course_id": 7552,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7552?entityType=Course&reportId=358",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "status": 200,
+   "final_url": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7552?entityType=Course&reportId=358",
+   "access": "public",
+   "chars": 7408,
+   "text_cut": false,
+   "html_chars": 660641,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcome",
+   "lead": null,
+   "outcomes": [
+    "Students will be able to perform with their voices to create percussive sounds.",
+    "Students will be able to layer performances in real time to create complex rhythmic patterns.",
+    "Students will be able to begin improvising rhythmic patterns over accompaniment tracks."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "25d27fe941de92500dcc3b87f6b3edc6",
+   "objectives": [
+    "Perform intermediate-level rhythmic patterns suitable to the style of the genre.",
+    "Perform improvised rhythmic beats and percussive accompaniments as applicable.",
+    "Program musically layered percussive and beat material by creating live multitrack overdubs using MIDI controllers and appropriate computer software."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "The Student Will Be Able To:",
+   "objectives_fingerprint": "ba6c1ab588d4f37e02870d2eacdf01af",
+   "section_heads": [
+    "COURSE DESCRIPTION",
+    "PREREQUISITE",
+    "V. COURSE OBJECTIVES",
+    "STUDENT LEARNING OUTCOME",
+    "TEXTBOOKS"
+   ]
+  },
+  {
+   "code": "MUST 305",
+   "title": "Critical Listening for the Electronic Musician",
+   "course_id": 7558,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7558?entityType=Course&reportId=358",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "status": 200,
+   "final_url": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7558?entityType=Course&reportId=358",
+   "access": "public",
+   "chars": 6717,
+   "text_cut": false,
+   "html_chars": 657165,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcome",
+   "lead": null,
+   "outcomes": [
+    "Students will be able to identify various frequency ranges.",
+    "Students will be able to identify various synthesis and filter types.",
+    "Students will be able to critique and identify audio problems and make corrections."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "98d9fb346f27de8dd77a5f0142990c28",
+   "objectives": [
+    "Properly discern sounds and identify subtle problems with audio.",
+    "Understand audio and psychoacoustic theories to inform and expand their critical listening practice.",
+    "Identify frequencies, hear hidden distortions, and instinctively reconcile conflicts in the EQ of instruments, audio elements, and vocals."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "The Student Will Be Able To:",
+   "objectives_fingerprint": "a94cca0983f09be94e987f3f1ce85671",
+   "section_heads": [
+    "COURSE DESCRIPTION",
+    "V. COURSE OBJECTIVES",
+    "STUDENT LEARNING OUTCOME",
+    "TEXTBOOKS"
+   ]
+  },
+  {
+   "code": "MUST 312",
+   "title": "Styles and Structures of Electronic Music",
+   "course_id": 7559,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7559?entityType=Course&reportId=358",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "status": 200,
+   "final_url": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7559?entityType=Course&reportId=358",
+   "access": "public",
+   "chars": 7235,
+   "text_cut": false,
+   "html_chars": 661508,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcome",
+   "lead": null,
+   "outcomes": [
+    "Students will be able to analyze and write electronic popular music using various synthesis techniques.",
+    "Students will be able to analyze and write electronic popular music using various music techniques.",
+    "Students will be able to use random functions and generative and algorithmic techniques to add interest to their electronic popular music."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "45c877ee326ae2b6cf3f060e5efa7aa2",
+   "objectives": [
+    "Compose pieces that employ contemporary techniques.",
+    "Add algorithmic techniques to create variation and development to pieces.",
+    "Compose in various electronic popular music styles."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "The Student Will Be Able To:",
+   "objectives_fingerprint": "287f60ebafa893c2639b0483e82ad4c1",
+   "section_heads": [
+    "COURSE DESCRIPTION",
+    "ADVISORY",
+    "V. COURSE OBJECTIVES",
+    "STUDENT LEARNING OUTCOME",
+    "TEXTBOOKS"
+   ]
+  },
+  {
+   "code": "MUST 316",
+   "title": "Songwriting and Demo Production in Electronic Music",
+   "course_id": 7566,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7566?entityType=Course&reportId=358",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "status": 200,
+   "final_url": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7566?entityType=Course&reportId=358",
+   "access": "public",
+   "chars": 7770,
+   "text_cut": false,
+   "html_chars": 663087,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcome",
+   "lead": null,
+   "outcomes": [
+    "Students will have the ability to demonstrate production skills to create original electronic popular song demos.",
+    "Students will have the ability to analyze more intricate and involved songs for genre, form, structure, groove, and lyrical elements.",
+    "Students will have the ability to complete a recorded demo with electronic accompaniment instruments."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "8451c6a76e218150a714cf1f9787e7b7",
+   "objectives": [
+    "Ability to create a lead sheet, score and parts for electronic digital instruments EDI ensembles.",
+    "Ability to analyze complex songs for genre, form, structure, groove, and lyrical elements.",
+    "Ability to compose original songs and lyrics, and stylized covers in specified genres.",
+    "Ability to perform original songs with an ensemble or electronic accompiament."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "The Student Will Be Able To:",
+   "objectives_fingerprint": "968f466976d49a84e031aa9c5180f9eb",
+   "section_heads": [
+    "COURSE DESCRIPTION",
+    "ADVISORY",
+    "V. COURSE OBJECTIVES",
+    "STUDENT LEARNING OUTCOME",
+    "TEXTBOOKS"
+   ]
+  },
+  {
+   "code": "MUST 351",
+   "title": "History and Evolution of Electronic and Computer Music",
+   "course_id": 7576,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7576?entityType=Course&reportId=358",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "status": 200,
+   "final_url": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7576?entityType=Course&reportId=358",
+   "access": "public",
+   "chars": 8996,
+   "text_cut": false,
+   "html_chars": 661425,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcome",
+   "lead": null,
+   "outcomes": [
+    "Students will be able to hear the defining characteristics from a wide range of modern and contemporary electronic and computer music.",
+    "Students will learn to delve into the philosophical, and musical points of view from very influential composers and thinkers.",
+    "Students will be able to understand the impact and influences of the progress of technology and how it informs composers and musicians of electronic and computer music."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "c0187c47f50859cdf32ea97859aebda5",
+   "objectives": [
+    "Students will be able to describe the writings of early 20th-century writers from Luigi Russolo to John Cage and their influence on Electronic and Experimental Music.",
+    "Students will be able to describe the influence of magnetic tape composition and fundamental concepts of early electronic music on modern electronic music.",
+    "Students will be able to describe the significance of Musique Concrète in France (Pierre Schaeffer) and Elektronische Musik in Germany (Karlheinz Stockhausen) on modern forms of electronic music."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "The Student Will Be Able To:",
+   "objectives_fingerprint": "e631be97d67daf85fdd4d67598103921",
+   "section_heads": [
+    "COURSE DESCRIPTION",
+    "ADVISORY",
+    "V. COURSE OBJECTIVES",
+    "STUDENT LEARNING OUTCOME",
+    "TEXTBOOKS"
+   ]
+  },
+  {
+   "code": "MUST 361",
+   "title": "Crossroads Electronic Digital Instrument Pop Collective",
+   "course_id": 7560,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7560?entityType=Course&reportId=358",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "status": 200,
+   "final_url": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7560?entityType=Course&reportId=358",
+   "access": "public",
+   "chars": 7342,
+   "text_cut": false,
+   "html_chars": 658620,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcome",
+   "lead": null,
+   "outcomes": [
+    "Students will be able to explore self-expression and creativity within the realm of technology.",
+    "Students will be able to show basic understanding of audio software.",
+    "Students will be able to produce original music for popular electronic music groups.",
+    "Students will be able to develop expressive electronic popular music performances in solo and small group settings."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "77e5afdbdbf8cd7901eb5bfca262b4c8",
+   "objectives": [
+    "Listen and evaluate the various musical demands, lines, volume level, and tone production as they apply to small group (chamber ensemble) playing.",
+    "Identify the appropriate musical characteristics as they apply to pieces from different electronic musical styles.",
+    "Analyze and interpret musical passages for appropriate solo and small group interpretation."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "The Student Will Be Able To:",
+   "objectives_fingerprint": "1a6afd80da9ef4076b24b33818e5ccb9",
+   "section_heads": [
+    "COURSE DESCRIPTION",
+    "ADVISORY",
+    "V. COURSE OBJECTIVES",
+    "STUDENT LEARNING OUTCOME"
+   ]
+  },
+  {
+   "code": "MUST 365",
+   "title": "Electronic Digital Instrument Experimental Orchestra",
+   "course_id": 7561,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7561?entityType=Course&reportId=358",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "status": 200,
+   "final_url": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7561?entityType=Course&reportId=358",
+   "access": "public",
+   "chars": 7409,
+   "text_cut": false,
+   "html_chars": 658790,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcome",
+   "lead": null,
+   "outcomes": [
+    "Students will be able to collaborate within a large ensemble to create live performance projects.",
+    "Students will be able to utilize real-time performance software Max and Ableton Live.",
+    "Students will be able to experiment with the use of controllers and spatial placement in the performance environment.",
+    "Students will be able to explore self-expression and creativity within the realm of technology."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "da6f1a8a371dbb40a742b9c2bb8c4805",
+   "objectives": [
+    "Listen and evaluate the various musical demands, lines, volume level, and tone production as they apply to large ensemble playing.",
+    "Identify the appropriate musical characteristics as they apply to pieces from different styles of texturally-driven, off-grid-based electronic music.",
+    "Analyze and interpret musical passages for appropriate large ensemble interpretation."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "The Student Will Be Able To:",
+   "objectives_fingerprint": "552eef2887a6d16012c30f5ffcb006ec",
+   "section_heads": [
+    "COURSE DESCRIPTION",
+    "PREREQUISITE",
+    "V. COURSE OBJECTIVES",
+    "STUDENT LEARNING OUTCOME"
+   ]
+  },
+  {
+   "code": "MUST 397",
+   "title": "Production Companies and Independent Record Labels ",
+   "course_id": 7562,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7562?entityType=Course&reportId=358",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "status": 200,
+   "final_url": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7562?entityType=Course&reportId=358",
+   "access": "public",
+   "chars": 9098,
+   "text_cut": false,
+   "html_chars": 661884,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcome",
+   "lead": null,
+   "outcomes": [
+    "Students will be able to publish their own electronic popular music.",
+    "Students will be able to incorporate contracts into their workflow,",
+    "Students will be able to release electronic popular music and understand sales revenues."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "7c54a5bde1643cfaf0fca51a1e395070",
+   "objectives": [
+    "Students will be able to copywrite and publish their own original music.",
+    "Students will be able to upload their original work to various streaming channels and track engagement.",
+    "Students will be able to understand modern recording contracts including 360-degree deals, and incorporate them into their workflow."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "The Student Will Be Able To:",
+   "objectives_fingerprint": "24d46a042d49cbe5bedefeaf6e31145a",
+   "section_heads": [
+    "COURSE DESCRIPTION",
+    "ADVISORY",
+    "V. COURSE OBJECTIVES",
+    "STUDENT LEARNING OUTCOME",
+    "TEXTBOOKS"
+   ]
+  },
+  {
+   "code": "MUST 398",
+   "title": "Music Sales and Promotion: From Branding to Marketing",
+   "course_id": 7563,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7563?entityType=Course&reportId=358",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "status": 200,
+   "final_url": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7563?entityType=Course&reportId=358",
+   "access": "public",
+   "chars": 8216,
+   "text_cut": false,
+   "html_chars": 660668,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcome",
+   "lead": null,
+   "outcomes": [
+    "Students will be able to create a marketing plan.",
+    "Students will be able to develop their own brand.",
+    "Students will be able to create a website within an integrated social media platform."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "c4f12e23c62276df7a0b8ba969ca948f",
+   "objectives": [
+    "Build a brand through a strategic marketing plan.",
+    "Leverage social media to create brand awareness and self-promotion.",
+    "Market their own music to build an online audience as well as audiences for their concerts and recitals."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "The Student Will Be Able To:",
+   "objectives_fingerprint": "880c616b66b58c414051f14246153063",
+   "section_heads": [
+    "COURSE DESCRIPTION",
+    "ADVISORY",
+    "CONTENT",
+    "V. COURSE OBJECTIVES",
+    "STUDENT LEARNING OUTCOME",
+    "TEXTBOOKS"
+   ]
+  },
+  {
+   "code": "MUST 400A",
+   "title": "Electronic Digital Instrument Practices III",
+   "course_id": 7553,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7553?entityType=Course&reportId=358",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "status": 200,
+   "final_url": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7553?entityType=Course&reportId=358",
+   "access": "public",
+   "chars": 7747,
+   "text_cut": false,
+   "html_chars": 662857,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcome",
+   "lead": null,
+   "outcomes": [
+    "Students will be able to create live loops from contrasting materials and perform live sets.",
+    "Students will be able to produce audio assets from a variety of sources and use them in live performances.",
+    "Students will be able to improvise with motivically developed sound-objects"
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "08b8b3119554b10d06614ec34b5e1955",
+   "objectives": [
+    "Perform intermediate to advanced-level loop patterns suitable to the style of the genre.",
+    "Analyze spectral content for musical compatibility using a spectral analyzer and music theory skills.",
+    "Program musically layered sample material by creating live multitrack overdubs using MIDI controllers and appropriate computer software."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "The Student Will Be Able To:",
+   "objectives_fingerprint": "502fc8be711dd77af8fde0fe57365510",
+   "section_heads": [
+    "COURSE DESCRIPTION",
+    "PREREQUISITE",
+    "V. COURSE OBJECTIVES",
+    "STUDENT LEARNING OUTCOME",
+    "TEXTBOOKS",
+    "TEXTBOOK"
+   ]
+  },
+  {
+   "code": "MUST 400B",
+   "title": "Electronic Digital Instrument Practices IV",
+   "course_id": 7554,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7554?entityType=Course&reportId=358",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "status": 200,
+   "final_url": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7554?entityType=Course&reportId=358",
+   "access": "public",
+   "chars": 7584,
+   "text_cut": false,
+   "html_chars": 660599,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcome",
+   "lead": null,
+   "outcomes": [
+    "Students will be able to perform in solo and ensemble settings, taking on melodic, harmonic, rhythmic, and textural roles as well as arranging, mixing, remixing, and real-time compositional musical roles using all parts of one’s performance system.",
+    "Students will be able to begin improvising as well as constructing melodic and harmonic lines over basic accompaniment tracks using their voice and EDI.",
+    "Students will be able to map gesture controllers and modulate synthesizer parameters in a live performance."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "923cb478e90736e1d1656de0d6ea2e4c",
+   "objectives": [
+    "Perform while using advanced-level mappings suitable to the style of the genre.",
+    "Use Max and Max for Live programming language in order to capture human gestures and expressions.",
+    "Perform pieces while creating non-repetitive structures and complex variations."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "The Student Will Be Able To:",
+   "objectives_fingerprint": "2602fb3965b8e08efc9968c9f57b411e",
+   "section_heads": [
+    "COURSE DESCRIPTION",
+    "PREREQUISITE",
+    "V. COURSE OBJECTIVES",
+    "STUDENT LEARNING OUTCOME",
+    "TEXTBOOKS"
+   ]
+  },
+  {
+   "code": "MUST 421",
+   "title": "Samples and Sound Libraries in Electronic Music",
+   "course_id": 7567,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7567?entityType=Course&reportId=358",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "status": 200,
+   "final_url": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7567?entityType=Course&reportId=358",
+   "access": "public",
+   "chars": 7721,
+   "text_cut": false,
+   "html_chars": 661631,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcome",
+   "lead": null,
+   "outcomes": [
+    "Students will be able to create and organize a sound library.",
+    "Students will be able to deconstruct real-world sounds and create musically interesting samples.",
+    "Students will be able to manipulate sounds with and without clear pitch content."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "b0b1d28ef75e75c0304fab0dc01f13d1",
+   "objectives": [
+    "Orchestrate sound libraries in the service of electronic popular music styles.",
+    "Arrange samples to create musical textures.",
+    "Analyze sound objects and manipulate them in order to make them musically useful in a piece of music."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "The Student Will Be Able To:",
+   "objectives_fingerprint": "6f143a040ba576663b06b2b5941f39bf",
+   "section_heads": [
+    "COURSE DESCRIPTION",
+    "ADVISORY",
+    "V. COURSE OBJECTIVES",
+    "STUDENT LEARNING OUTCOME",
+    "TEXTBOOKS"
+   ]
+  },
+  {
+   "code": "MUST 422",
+   "title": "Live Interaction in Electronic Music",
+   "course_id": 7569,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7569?entityType=Course&reportId=358",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "status": 200,
+   "final_url": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7569?entityType=Course&reportId=358",
+   "access": "public",
+   "chars": 9360,
+   "text_cut": false,
+   "html_chars": 667716,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcome",
+   "lead": null,
+   "outcomes": [
+    "Students will be able to create generative, and algorithmic processes using follow actions for live electronic music performance",
+    "Students will be able to integrate an electronic digital instrument with Ableton Live, and Max for Live.",
+    "Students will be able to create and perform an improvised electronic popular music piece using the electronic digital instrument."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "a234b7e1ae011fb14a68813873a7aef8",
+   "objectives": [
+    "Students will be able to use the tools and functions available in Ableton Live, and Max for Live in order to make interactive music.",
+    "Students will be able to program in the Max programming language to create MIDI effects, instruments, and Audio effects.",
+    "Students will be able to interact with computer processes to generate musical elements algorithmically using Max for Live as well as various devices in Ableton Live."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "The Student Will Be Able To:",
+   "objectives_fingerprint": "115448e31d713a9b1310862730e97916",
+   "section_heads": [
+    "COURSE DESCRIPTION",
+    "ADVISORY",
+    "V. COURSE OBJECTIVES",
+    "STUDENT LEARNING OUTCOME",
+    "TEXTBOOKS"
+   ]
+  },
+  {
+   "code": "MUST 441",
+   "title": "Advanced Production Techniques in Electronic Music",
+   "course_id": 7570,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7570?entityType=Course&reportId=358",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "status": 200,
+   "final_url": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7570?entityType=Course&reportId=358",
+   "access": "public",
+   "chars": 9021,
+   "text_cut": false,
+   "html_chars": 669109,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcome",
+   "lead": null,
+   "outcomes": [
+    "Students will be able to utilize plug-in synthesizers and modulate effects to create a professional quality produced track.",
+    "Students will be able to identify common modern production techniques.",
+    "Students will be able to produce a song from creation to finished product."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "61beb7c1cd59450420d0e0261a056cce",
+   "objectives": [
+    "Produce an entire track of electronic popular music in a DAW (Digital Audio Workstation).",
+    "Execute various techniques of sidechaining to a produced track.",
+    "Write an original electronic popular music song or piece which is professionally recorded and produced."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "The Student Will Be Able To:",
+   "objectives_fingerprint": "8a2435468cfb895f4d894a5324bfc571",
+   "section_heads": [
+    "COURSE DESCRIPTION",
+    "ADVISORY",
+    "V. COURSE OBJECTIVES",
+    "STUDENT LEARNING OUTCOME",
+    "TEXTBOOKS"
+   ]
+  },
+  {
+   "code": "MUST 497",
+   "title": "Senior Electronic Digital Instrument Project",
+   "course_id": 7564,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7564?entityType=Course&reportId=358",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "status": 200,
+   "final_url": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7564?entityType=Course&reportId=358",
+   "access": "public",
+   "chars": 6276,
+   "text_cut": false,
+   "html_chars": 655296,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "paragraph",
+   "heading": "Student Learning Outcome",
+   "lead": null,
+   "outcomes": [
+    "Students will be able to write, perform, and produce a full-length album that demonstrates their degree progress."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "6082331db07f31fbd54681a435ae6f0d",
+   "objectives": [
+    "Students will compose, perform, and produce a full-length album (approximately 45 minutes) of original music."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "The Student Will Be Able To:",
+   "objectives_fingerprint": "555eb1778e441ff91d9a238990942a43",
+   "section_heads": [
+    "COURSE DESCRIPTION",
+    "PREREQUISITE",
+    "V. COURSE OBJECTIVES",
+    "STUDENT LEARNING OUTCOME"
+   ]
+  },
+  {
+   "code": "MUST 498",
+   "title": "Senior Electronic Digital Instrument Concert",
+   "course_id": 7565,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7565?entityType=Course&reportId=358",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "status": 200,
+   "final_url": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7565?entityType=Course&reportId=358",
+   "access": "public",
+   "chars": 6650,
+   "text_cut": false,
+   "html_chars": 656016,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "paragraph",
+   "heading": "Student Learning Outcome",
+   "lead": null,
+   "outcomes": [
+    "Students will be able to produce an evening-length recital (approximately 45 minutes) of original music that is written, scored, rehearsed, and performed by the student with help from other live musicians."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "34ecb992a17e9c27f474da6b186076d3",
+   "objectives": [
+    "Produce an evening-length recital (approximately 45 minutes) of original music that is written, scored, rehearsed, and performed by the student with help from other live musicians."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "The Student Will Be Able To:",
+   "objectives_fingerprint": "ac87c9e331184508cb7a99a38af57aa4",
+   "section_heads": [
+    "COURSE DESCRIPTION",
+    "PREREQUISITE",
+    "V. COURSE OBJECTIVES",
+    "STUDENT LEARNING OUTCOME"
+   ]
+  },
+  {
+   "code": "NBAS 044",
+   "title": "American Government",
+   "course_id": 7236,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7236?entityType=Course&reportId=359",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "status": 200,
+   "final_url": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7236?entityType=Course&reportId=359",
+   "access": "public",
+   "chars": 8287,
+   "text_cut": false,
+   "html_chars": 655998,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcome",
+   "lead": null,
+   "outcomes": [
+    "Students will explain the importance of citizen engagement in a democratic setting.",
+    "Students will describe the main ways Americans can influence and become engaged in government.",
+    "Students will correctly identify the most salient features of the U.S. Constitution."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "821935127f246f3ecccb885eba71023a",
+   "objectives": [
+    "Given the various institutions which exist in the American governmental system, students will describe and assess the impact of Congressional legislation, Supreme Court decisions, political parties, and interest groups on the American political system.",
+    "Presented with a model, students will correctly identify the most salient features of the U.S. Constitution.",
+    "Given an example, students will explain the importance of citizen engagement in a democracy.",
+    "While participating in a real-life problem, students will describe the main ways Americans can influence and become engaged in government."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "The Student Will Be Able To:",
+   "objectives_fingerprint": "b55058c2dc844214dd3ce0f852663e35",
+   "section_heads": [
+    "V. COURSE OBJECTIVES",
+    "STUDENT LEARNING OUTCOME",
+    "TEXTBOOKS"
+   ]
+  },
+  {
+   "code": "NBAS 045",
+   "title": "Principles of Economics",
+   "course_id": 7237,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7237?entityType=Course&reportId=359",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "status": 200,
+   "final_url": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7237?entityType=Course&reportId=359",
+   "access": "public",
+   "chars": 8333,
+   "text_cut": false,
+   "html_chars": 655925,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcome",
+   "lead": null,
+   "outcomes": [
+    "Students will examine and report on the economy and the issues faced by countries other than the U.S.",
+    "Students will assemble and interpret historical data of the U.S. Gross Domestic Product, unemployment rate, and inflation rate.",
+    "Students will synthesize how economists think and apply economic tools to decision-making processes."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "161d6528e03d60cf8b1acce878e1656a",
+   "objectives": [
+    "Demonstrate an understanding of how economists think and apply economic tools in decision-making processes.",
+    "Compare and contrast different economic systems and examine the American economic system.",
+    "Explain how markets work and how prices are determined in the market by analyzing demand and supply diagrams.",
+    "Explain the role of money, banks, and financial markets in the economic system and identify the advantages and disadvantages of different investment choices.",
+    "Collect and interpret historical data of U.S. Gross Domestic Product, unemployment rate, and inflation rate.",
+    "Investigate and report on the economy and the issues faced by countries other than the U.S."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "The Student Will Be Able To:",
+   "objectives_fingerprint": "2ccf2001153efaff11eaaacae73fe878",
+   "section_heads": [
+    "V. COURSE OBJECTIVES",
+    "STUDENT LEARNING OUTCOME",
+    "TEXTBOOKS"
+   ]
+  },
+  {
+   "code": "PHIL 325",
+   "title": "Applied and Professional Ethics",
+   "course_id": 6226,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6226?entityType=Course&reportId=358",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "status": 200,
+   "final_url": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6226?entityType=Course&reportId=358",
+   "access": "public",
+   "chars": 9946,
+   "text_cut": false,
+   "html_chars": 662848,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcome",
+   "lead": null,
+   "outcomes": [
+    "Given a theoretical orientation to a relevant Code of Ethics, students will apply the basic elements of that Code to a \"real life\" scenario.",
+    "Given an ethical theory students will apply the basic elements of that theory to a professional scenario.",
+    "Given prior exposure to various Codes of Ethics, students will form their own specific COE.",
+    "Given prior instruction and readings, students will demonstrate knowledge of major ethical theories.",
+    "Given prior instruction, students will correctly identify the ethical issue, paraphrase it, and resolve it based on an ethical theory.",
+    "Having been provided the relevant theoretical background, students will compare and contrast the basic concepts, values, and principles.",
+    "Presented with a workplace problem, students will write an argumentative essay demonstrating knowledge/application of the relevant concepts."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "95434a52a1ae5132a7ec7d4d4deb1fc1",
+   "objectives": [
+    "Demonstrate knowledge of major ethical theories, including Kantianism, Utilitarianism, and Virtue Theory.",
+    "Apply knowledge of major ethical theories to contemporary moral problems.",
+    "Compare and contrast competing ethical theories and subject them to critical analysis in applied contexts.",
+    "Demonstrate knowledge of codes of ethics.",
+    "Apply the concept of personal responsibility to the chosen profession.",
+    "Articulate the role of character in one’s professional and personal life."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "The Student Will Be Able To:",
+   "objectives_fingerprint": "b7ba8b9689e533dbd581319bb23b766f",
+   "section_heads": [
+    "COURSE DESCRIPTION",
+    "V. COURSE OBJECTIVES",
+    "STUDENT LEARNING OUTCOME",
+    "TEXTBOOKS"
+   ]
+  }
+ ]
+}

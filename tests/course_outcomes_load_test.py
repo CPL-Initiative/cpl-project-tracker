@@ -935,9 +935,10 @@ def _():
 
 
 def _main_with(live_get, argv):
-    """load.main against the pinned trial read, a recording post and a given live read: (exit, receipt, posted rows)."""
+    """load.main against the pinned trial read, a recording post and a given live read: (exit, receipt, posted rows). The
+    pinned read is the folder's only one: a second college set among the committed reads (Riverside City's own) asks for slugs=."""
     saved = (load.read_files, load._rpc, load.RECEIPTS, load._get_page, load._probe,
-             os.environ.get("SUPABASE_SERVICE_KEY"))
+             os.environ.get("SUPABASE_SERVICE_KEY"), load.OUT_DIR)
     tmp, posted = tempfile.mkdtemp(prefix="co_reparsed_"), []
 
     def rpc(body, key):
@@ -946,11 +947,13 @@ def _main_with(live_get, argv):
                                    "course_code": r["course_code"]} for i, r in enumerate(body["p_rows"])], "kept": 0}
     load.read_files = lambda host, slugs=None: [TRIAL]
     load._rpc, load.RECEIPTS, load._get_page, load._probe = rpc, tmp, live_get, (lambda path, key: 200)
+    load.OUT_DIR = os.path.join(tmp, "reads")
     os.environ["SUPABASE_SERVICE_KEY"] = "dummy"
     try:
         code = load.main(argv)
     finally:
         load.read_files, load._rpc, load.RECEIPTS, load._get_page, load._probe = saved[:5]
+        load.OUT_DIR = saved[6]
         if saved[5] is None:
             os.environ.pop("SUPABASE_SERVICE_KEY", None)
         else:
