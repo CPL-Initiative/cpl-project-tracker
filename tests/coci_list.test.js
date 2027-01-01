@@ -24,7 +24,7 @@ function check(name, cond) { results.push([name, !!cond]); }
 function txt(el) { return (el && el.textContent || "").trim().replace(/\s+/g, " "); }
 const SRC = fs.readFileSync("coci_lookup.js", "utf8");
 // The site loads this file first: it says in words where a course's outcomes were printed.
-const WORDS_SRC = fs.readFileSync("outcome_source_words.js", "utf8");
+const WORDS_SRC = fs.readFileSync("outcome_source_words.js", "utf8") + "\n" + fs.readFileSync("outcome_read_order.js", "utf8");
 const LIST_SRC = fs.readFileSync("commons_list.js", "utf8");
 
 // rows: [collegeIdx, ctrl, subj, num, title, units, credit, top, cid, ccn, mid (the extract's, 2026-07-09)]

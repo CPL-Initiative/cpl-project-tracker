@@ -1944,25 +1944,8 @@
         text: "The courses' learning outcomes could not be read (" + (err && err.message || "no answer") + ")." }));
     });
   }
-  // The newer read wins by its date, never by the run number's size (Sam, 2026-11-30, r-cor-read-ranking-newer-read-wins-
-  // sam-2026-11-30): a 14-digit Grok run must not outrank a later tracker reread. The table keeps no read date, so the
-  // row's loaded_at stands for it; the run number breaks a tie. Returns the read_run of the newest read among rows.
-  function newestReadRun(rows) {
-    var best = null;
-    rows.forEach(function (r) {
-      var t = Date.parse(r.loaded_at || ""), k = [isNaN(t) ? -Infinity : t, Number(r.read_run) || 0];
-      if (!best || k[0] > best[0] || (k[0] === best[0] && k[1] > best[1])) best = k;
-    });
-    return best ? best[1] : 0;
-  }
-  function currentOutcomes(rows) {
-    var top = newestReadRun(rows), seen = {};
-    return rows.filter(function (r) {
-      if ((Number(r.read_run) || 0) !== top || seen[r.fingerprint]) return false;
-      seen[r.fingerprint] = true;
-      return true;
-    });
-  }
+  // The newest read, each printed list once (outcome_read_order.js).
+  function currentOutcomes(rows) { return window.CPL_OUTCOME_ORDER.current(rows); }
   function outcomesBlock(o) {
     var maps = o.maps_to || [], items = outcomeLines(o);
     var list = o.shape === "paragraph" && items.length === 1 ? el("p", { text: items[0] })

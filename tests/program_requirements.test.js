@@ -31,7 +31,7 @@ function block(label, fn) {
   } catch (e) { check(label + " — driver threw: " + (e && e.message), false); }
 }
 
-const SRC = fs.readFileSync("outcome_source_words.js", "utf8") + "\n" + fs.readFileSync("program_requirements.js", "utf8");
+const SRC = fs.readFileSync("outcome_source_words.js", "utf8") + "\n" + fs.readFileSync("outcome_read_order.js", "utf8") + "\n" + fs.readFileSync("program_requirements.js", "utf8");
 // The Commons' shared Progress module (S419): the tab's boot block loads it first, so the harness does too.
 const COMMONS = fs.readFileSync("commons_progress.js", "utf8");
 const DASH = fs.readFileSync("CPL_Dashboard.html", "utf8");

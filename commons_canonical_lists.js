@@ -3481,8 +3481,9 @@
     var turn = ++deckTurn;
     /* The learning outcomes of the example slide's courses, from the college's own syllabi. */
     function outcomes(college, codes) {
-      return restGet("course_outcomes?select=course_code,kind,outcomes,source_url&college=eq." + encodeURIComponent(college) + "&course_code=in.(" + encodeURIComponent(codes.map(function (c) { return '"' + c + '"'; }).join(",")) + ")&order=loaded_at,id")   /* oldest first: the last of a kind stands, so the newest read does */
-        .then(function (r) { var by = {}; (r.rows || r.body || r || []).forEach(function (x) { var L = (x.outcomes || []).map(function (y) { return typeof y === "string" ? y : y.text || ""; }).filter(Boolean); if (!L.length) return;
+      return restGet("course_outcomes?select=course_code,kind,outcomes,fingerprint,source_url,read_run,loaded_at&college=eq." + encodeURIComponent(college) + "&course_code=in.(" + encodeURIComponent(codes.map(function (c) { return '"' + c + '"'; }).join(",")) + ")&order=loaded_at.desc,id.desc")   /* the newest read of each course (outcome_read_order.js); of its lists, the last one filed */
+        .then(function (r) { var by = {}, rows = (r.rows || r.body || r || []).filter(function (x) { return (x.outcomes || []).length; });
+          [].concat.apply([], codes.map(function (c) { return window.CPL_OUTCOME_ORDER.current(rows.filter(function (x) { return x.course_code === c; })); })).reverse().forEach(function (x) { var L = x.outcomes.map(function (y) { return typeof y === "string" ? y : y.text || ""; }).filter(Boolean); if (!L.length) return;
           var c = by[x.course_code] = by[x.course_code] || { said: [], aims: [], at: "" }; if (x.kind === "objective") c.aims = L; else { c.said = L; c.at = (/^https:.+/.exec(sourcePage(x.source_url)) || [""])[0]; } }); return by; });
     }
     function show(got) {

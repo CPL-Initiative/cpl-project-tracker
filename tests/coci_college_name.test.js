@@ -42,6 +42,7 @@ const wait = (ms) => new Promise((go) => setTimeout(go, ms));
       outcomes: ["Frame a wall to code."], maps_to: null, shape: "list", fingerprint: "a".repeat(32), source_url: "https://example.org/carp110",
       source_kind: "course_outline", source_system: "curriqunet", read_run: 20, loaded_at: "2026-12-31T20:00:00Z" }] : []);
   };
+  w.eval(fs.readFileSync("outcome_read_order.js", "utf8"));
   w.eval(fs.readFileSync("coci_lookup.js", "utf8"));
   w.CPL_COCI_LOOKUP_TAB.activate();
   await wait(60);

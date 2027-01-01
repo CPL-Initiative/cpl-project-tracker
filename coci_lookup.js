@@ -285,17 +285,6 @@
   /* Its lines, numbered once and able to wrap (the same file). */
   function outcomeLines(o) { var N = window.CPL_OUTCOME_SOURCE, items = o.outcomes || []; return N && N.lines ? N.lines(items) : items; }
   var outcomeCache = {};
-  // The newer read wins by its date, never by the run number's size (Sam, 2026-11-30, r-cor-read-ranking-newer-read-wins-
-  // sam-2026-11-30): a 14-digit Grok run must not outrank a later tracker reread. The table keeps no read date, so the
-  // row's loaded_at stands for it; the run number breaks a tie. Returns the read_run of the newest read among rows.
-  function newestReadRun(rows) {
-    var best = null;
-    rows.forEach(function (r) {
-      var t = Date.parse(r.loaded_at || ""), k = [isNaN(t) ? -Infinity : t, Number(r.read_run) || 0];
-      if (!best || k[0] > best[0] || (k[0] === best[0] && k[1] > best[1])) best = k;
-    });
-    return best ? best[1] : 0;
-  }
   /* A college's name as the college writes it. COCI's extract spells Cañada College in the wrong letters (CaÃ±ada College); the
      live tables, and a link to the college's courses, hold the right name, so the wrong one found none of its outcomes. */
   function collegeName(c) { return String(c || "").trim().replace(/Ã±/g, "ñ"); }
@@ -312,14 +301,7 @@
       }).then(function (res) {
         if (!res.ok) throw new Error("course_outcomes answered " + res.status);
         return res.json();
-      }).then(function (rows) {
-        var top = newestReadRun(rows || []), seen = {};
-        return (rows || []).filter(function (o) {
-          if ((Number(o.read_run) || 0) !== top || seen[o.fingerprint]) return false;
-          seen[o.fingerprint] = true;
-          return true;
-        });
-      });
+      }).then(function (rows) { return window.CPL_OUTCOME_ORDER.current(rows); });   // the newest read, each printed list once (outcome_read_order.js)
       outcomeCache[key].catch(function () { delete outcomeCache[key]; });
     }
     outcomeCache[key].then(function (rows) { cb(null, rows); }, function (err) { cb(err, null); });

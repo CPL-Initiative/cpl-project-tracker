@@ -16,7 +16,7 @@ const results = [];
 function check(name, cond, got) { results.push([name, !!cond]); if (!cond && got !== undefined) console.log("    " + name + ": " + JSON.stringify(got).slice(0, 400)); }
 function txt(el) { return (el && el.textContent || "").trim().replace(/\s+/g, " "); }
 const read = (f) => fs.readFileSync(f, "utf8");
-const SRC = read("coci_lookup.js"), WORDS_SRC = read("outcome_source_words.js"), LIST_SRC = read("commons_list.js");
+const SRC = read("coci_lookup.js"), WORDS_SRC = read("outcome_source_words.js") + "\n" + read("outcome_read_order.js"), LIST_SRC = read("commons_list.js");
 const VECTORS = JSON.parse(read("tests/fixtures/course_text_keys.json"));
 
 const COLLEGES = ["Alpha College", "Compton College", "San Jose City College", "Citrus College", "College of the Desert"];

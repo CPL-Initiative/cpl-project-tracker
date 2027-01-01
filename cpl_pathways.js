@@ -2762,29 +2762,7 @@
     });
   }
   // The newest read of each kind, one row per printed list.
-  // The newer read wins by its date, never by the run number's size (Sam, 2026-11-30, r-cor-read-ranking-newer-read-wins-
-  // sam-2026-11-30): a 14-digit Grok run must not outrank a later tracker reread. The table keeps no read date, so the
-  // row's loaded_at stands for it; the run number breaks a tie. Returns the read_run of the newest read among rows.
-  function newestReadRun(rows) {
-    var best = null;
-    rows.forEach(function (r) {
-      var t = Date.parse(r.loaded_at || ""), k = [isNaN(t) ? -Infinity : t, Number(r.read_run) || 0];
-      if (!best || k[0] > best[0] || (k[0] === best[0] && k[1] > best[1])) best = k;
-    });
-    return best ? best[1] : 0;
-  }
-  function currentOutcomeRows(rows) {
-    var top = {}, seen = {};
-    ["slo", "objective"].concat(rows.map(function (r) { return r.kind || "slo"; })).forEach(function (k) {
-      if (!(k in top)) top[k] = newestReadRun(rows.filter(function (r) { return (r.kind || "slo") === k; }));
-    });
-    return rows.filter(function (r) {
-      var k = r.kind || "slo", f = k + "|" + r.fingerprint;
-      if ((Number(r.read_run) || 0) !== top[k] || seen[f]) return false;
-      seen[f] = true;
-      return true;
-    });
-  }
+  function currentOutcomeRows(rows) { return window.CPL_OUTCOME_ORDER.current(rows); }   // outcome_read_order.js
   function outcomeList(items, paragraph) {
     if (paragraph && items.length === 1) return el("p", null, items[0]);
     var ol = el("ol");

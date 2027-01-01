@@ -41,7 +41,7 @@ const file = (f) => fs.readFileSync(path.join(ROOT, f), "utf8");
   const key = (k) => deck().dispatchEvent(new w.KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true }));
   check("(1) ⭐ the header carries the words Slide deck beside Procedures, as a button that opens a dialog", !!word() && word().tagName === "BUTTON" && txt(word()) === "Slide deck" && word().getAttribute("aria-haspopup") === "dialog" && word().previousElementSibling === d.getElementById("ccol-how-open"), word() && word().outerHTML);
   check("(1) neither file is read until it is asked for", !w.CPL_COMMONS_DECK);
-  ["commons_how.js", "commons_deck.js"].forEach((f) => w.eval(file(f)));   /* a page with no script loader reads the files here */
+  ["outcome_read_order.js", "commons_how.js", "commons_deck.js"].forEach((f) => w.eval(file(f)));   /* a page with no script loader reads the files here */
   word().click(); await until(deck, 5000);
   check("(2) ⭐ it opens a dialog named by its slide, inside the Commons, with the focus on the title", !!deck() && deck().tagName === "DIALOG" && !!deck().closest("#tab-commons") && deck().getAttribute("aria-labelledby") === "commons-deck-h" && title() === "College Collections" && d.activeElement.id === "commons-deck-h", [title(), d.activeElement && d.activeElement.id]);
   check("(2) ⭐ it has an address of its own while it is open", w.location.hash === "#commons/lists/slides", w.location.hash);
