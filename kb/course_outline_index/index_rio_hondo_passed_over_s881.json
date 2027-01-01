@@ -1,0 +1,579 @@
+{
+ "_about": "Rio Hondo College: 52 courses on Active programs that lack a list and whose outline no read had opened, each at the address the college's own list gives it (S881).",
+ "url": "https://riohondo.curriqunet.com/",
+ "client": null,
+ "report_title": "^Outline w/SLO$",
+ "report_ids": null,
+ "status_keep": "Active",
+ "decimal_codes": true,
+ "rows_seen": {
+  "client_labels": {
+   "Rio Hondo": 6170
+  }
+ },
+ "host": "riohondo",
+ "source": [
+  "kb/course_outline_index/index_53160104525.json"
+ ],
+ "index": {},
+ "courses": [
+  {
+   "code": "KINA 151",
+   "title": "Strength and Conditioning for Intercollegiate Athletics",
+   "course_id": 6758,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6758?entityType=Course&reportId=358",
+   "named_by": [
+    "rio_hondo"
+   ]
+  },
+  {
+   "code": "NVOC 140",
+   "title": "Civil Drafting Fundamentals",
+   "course_id": 1087,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1087?entityType=Course&reportId=359",
+   "named_by": [
+    "rio_hondo"
+   ]
+  },
+  {
+   "code": "NVOC 150",
+   "title": "AutoCAD for Basic CADD Applicaitons",
+   "course_id": 7645,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7645?entityType=Course&reportId=359",
+   "named_by": [
+    "rio_hondo"
+   ]
+  },
+  {
+   "code": "NVOC 170",
+   "title": "Microstation for Basic CADD Applications",
+   "course_id": 7542,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7542?entityType=Course&reportId=359",
+   "named_by": [
+    "rio_hondo"
+   ]
+  },
+  {
+   "code": "NVOC 260",
+   "title": "Advanced Architecture Using Revit and 3D Software",
+   "course_id": 1094,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1094?entityType=Course&reportId=359",
+   "named_by": [
+    "rio_hondo"
+   ]
+  },
+  {
+   "code": "NVOC 261",
+   "title": "Revit for Advanced BIM Architectural, Structural and MEP Applications",
+   "course_id": 1095,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1095?entityType=Course&reportId=359",
+   "named_by": [
+    "rio_hondo"
+   ]
+  },
+  {
+   "code": "NVOC 280",
+   "title": "Advanced MicroStation for CADD & BIM Applications",
+   "course_id": 1099,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1099?entityType=Course&reportId=359",
+   "named_by": [
+    "rio_hondo"
+   ]
+  },
+  {
+   "code": "ACCT 105",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "title": "Income Tax Accounting",
+   "course_id": 7352,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7352?entityType=Course&reportId=358",
+   "proposal_type": "Request for Distance Education",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "ACCT 204",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "title": "Forensic Accounting",
+   "course_id": 8330,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8330?entityType=Course&reportId=358",
+   "proposal_type": "Request for Distance Education",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "ACCT 205",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "title": "Auditing",
+   "course_id": 8395,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8395?entityType=Course&reportId=358",
+   "proposal_type": "Request for Distance Education",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "ADN 234",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "title": "Nursing Health and Illness Concepts IV",
+   "course_id": 8326,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8326?entityType=Course&reportId=358",
+   "proposal_type": "Request for Distance Education",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "ANTH 101H",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "title": "Introduction to Physical Anthropology Honors",
+   "course_id": 6595,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6595?entityType=Course&reportId=358",
+   "proposal_type": "Request for Distance Education",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "ARCH 103",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "title": "History of Architecture: Renaissance to Present",
+   "course_id": 7186,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7186?entityType=Course&reportId=358",
+   "proposal_type": "Request for Distance Education",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "ART 109",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "title": "History of American Art",
+   "course_id": 7676,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7676?entityType=Course&reportId=358",
+   "proposal_type": "Request for Distance Education",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "ART 110",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "title": "Understanding Visual Art",
+   "course_id": 6538,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6538?entityType=Course&reportId=358",
+   "proposal_type": "Request for Distance Education",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "ASL 120",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "title": "Introduction to Deaf Studies",
+   "course_id": 7272,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7272?entityType=Course&reportId=358",
+   "proposal_type": "Request for Distance Education",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "ASL 124",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "title": "Deaf Culture",
+   "course_id": 6442,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6442?entityType=Course&reportId=358",
+   "proposal_type": "Request for Distance Education",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "ASTR 110",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "title": "General Astronomy",
+   "course_id": 6714,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6714?entityType=Course&reportId=358",
+   "proposal_type": "Request for Distance Education",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "AUTO 450",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "title": "Variable and Fixed Operations of the Automotive Industry",
+   "course_id": 6684,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6684?entityType=Course&reportId=358",
+   "proposal_type": "Request for Distance Education",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "BIOL 101",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "title": "General Biology",
+   "course_id": 7695,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7695?entityType=Course&reportId=358",
+   "proposal_type": "Request for Distance Education",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "BIOL 105L",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "title": "Human Biology Laboratory",
+   "course_id": 6399,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6399?entityType=Course&reportId=358",
+   "proposal_type": "Request for Distance Education",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "BIOL 226",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "title": "Human Physiology",
+   "course_id": 6273,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6273?entityType=Course&reportId=358",
+   "proposal_type": "Request for Distance Education",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "CD 120",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "title": "Experiences in Language Arts",
+   "course_id": 6649,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6649?entityType=Course&reportId=358",
+   "proposal_type": "Request for Distance Education",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "CD 229",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "title": "Literacy Development for Children",
+   "course_id": 6073,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6073?entityType=Course&reportId=358",
+   "proposal_type": "Request for Distance Education",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "CIT 176",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "title": "Cloud+",
+   "course_id": 8345,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8345?entityType=Course&reportId=358",
+   "proposal_type": "Request for Distance Education",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "ENGR 212",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "title": "Computational Methods in MATLAB/Octave",
+   "course_id": 7462,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7462?entityType=Course&reportId=358",
+   "proposal_type": "Request for Distance Education",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "ENGR 235",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "title": "Engineering Mechanics: Statics",
+   "course_id": 7463,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7463?entityType=Course&reportId=358",
+   "proposal_type": "Request for Distance Education",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "FTVE 115",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "title": "Introduction to Screenwriting",
+   "course_id": 8266,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8266?entityType=Course&reportId=358",
+   "proposal_type": "Request for Distance Education",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "GLST 101",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "title": "Introduction to Global Studies",
+   "course_id": 8346,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8346?entityType=Course&reportId=358",
+   "proposal_type": "Request for Distance Education",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "GLST 102",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "title": "Global Issues",
+   "course_id": 8348,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8348?entityType=Course&reportId=358",
+   "proposal_type": "Request for Distance Education",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "HIST 156",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "title": "Black American Experience to 1865",
+   "course_id": 6063,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6063?entityType=Course&reportId=358",
+   "proposal_type": "Request for Distance Education",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "HOND 045-1",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "title": "Honda/Acura Chassis Electrical Systems",
+   "course_id": 7013,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7013?entityType=Course&reportId=358",
+   "proposal_type": "Credit Course Revision",
+   "passed_over_as": "kept under a shorter code"
+  },
+  {
+   "code": "HUSR 135",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "title": "Law and Ethics in Human Services ",
+   "course_id": 6705,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6705?entityType=Course&reportId=358",
+   "proposal_type": "Request for Distance Education",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "HUSR 136",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "title": "Diverse Populations in Human Services",
+   "course_id": 6706,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6706?entityType=Course&reportId=358",
+   "proposal_type": "Request for Distance Education",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "JOUR 230",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "title": "Magazine Production",
+   "course_id": 6378,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6378?entityType=Course&reportId=358",
+   "proposal_type": "Request for Distance Education",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "JOUR 231",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "title": "Digital Magazine Production",
+   "course_id": 6379,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6379?entityType=Course&reportId=358",
+   "proposal_type": "Request for Distance Education",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "LIT 144A",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "title": "World Literature: Antiquity through the 16th Century",
+   "course_id": 6613,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6613?entityType=Course&reportId=358",
+   "proposal_type": "Request for Distance Education",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "LIT 144AH",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "title": "World Literature: Antiquity through the 16th Century Honors",
+   "course_id": 8118,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8118?entityType=Course&reportId=358",
+   "proposal_type": "Request for Distance Education",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "LIT 144B",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "title": "World Literature: 16th Century to the Present",
+   "course_id": 8116,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8116?entityType=Course&reportId=358",
+   "proposal_type": "Request for Distance Education",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "LIT 144BH",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "title": "World Literature: 16th Century to the Present Honors",
+   "course_id": 8117,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8117?entityType=Course&reportId=358",
+   "proposal_type": "Request for Distance Education",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "MGMT 147",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "title": "Global Business and Culture ",
+   "course_id": 7332,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7332?entityType=Course&reportId=358",
+   "proposal_type": "Request for Distance Education",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "MUS 101",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "title": "Fundamentals of Music",
+   "course_id": 5034,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/5034?entityType=Course&reportId=358",
+   "proposal_type": "Request for Distance Education",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "NCOM 012",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "title": "Academic Enrichment",
+   "course_id": 7317,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7317?entityType=Course&reportId=359",
+   "proposal_type": "Noncredit Course Modification for Distance Education",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "PHIL 101H",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "title": "Introduction to Philosophy Honors",
+   "course_id": 6328,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6328?entityType=Course&reportId=358",
+   "proposal_type": "Request for Distance Education",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "PHIL 102H",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "title": "Introduction to Philosophy: Global Perspectives Honors",
+   "course_id": 7944,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7944?entityType=Course&reportId=358",
+   "proposal_type": "Request for Distance Education",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "PHIL 110H",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "title": "Critical Thinking Honors",
+   "course_id": 7878,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7878?entityType=Course&reportId=358",
+   "proposal_type": "Request for Distance Education",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "PHIL 112H",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "title": "Introduction to Logic Honors",
+   "course_id": 7945,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7945?entityType=Course&reportId=358",
+   "proposal_type": "Request for Distance Education",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "PSY 127",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "title": "Introduction to the Physiological Effects of Drugs of Abuse",
+   "course_id": 6440,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6440?entityType=Course&reportId=358",
+   "proposal_type": "Request for Distance Education",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "RDIO 104",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "title": "Radio Broadcasting",
+   "course_id": 6397,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6397?entityType=Course&reportId=358",
+   "proposal_type": "Request for Distance Education",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "RDIO 136",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "title": "Radio Production",
+   "course_id": 6398,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6398?entityType=Course&reportId=358",
+   "proposal_type": "Request for Distance Education",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "SOC 116",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "title": "Power, Oppression, and Privilege: Race and Ethnic Relations ",
+   "course_id": 6128,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6128?entityType=Course&reportId=358",
+   "proposal_type": "Request for Distance Education",
+   "passed_over_as": "a distance education row"
+  },
+  {
+   "code": "SOC 127",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "title": "Introduction to Criminology",
+   "course_id": 6129,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6129?entityType=Course&reportId=358",
+   "proposal_type": "Request for Distance Education",
+   "passed_over_as": "a distance education row"
+  }
+ ]
+}

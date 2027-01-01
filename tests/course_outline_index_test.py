@@ -108,6 +108,34 @@ check("5 a link counts only on this host and for a CourseId the search returned;
                        "https://other.curriqunet.com/DynamicReports/AllFieldsReportByEntity/18607?entityType=Course&reportId=493"],
                       sd_rows, sd) is None and idx.report_form([], sd_rows, sd) is None)
 
+# A page that shows no outline link as it loads says nothing of its form: the host's newest filed index that learned it does (S881).
+import contextlib
+import io
+with tempfile.TemporaryDirectory() as tmp:
+    kept, idx.OUT_DIR, run_id = idx.OUT_DIR, tmp, os.environ.get("GITHUB_RUN_ID")
+    form_of = {}
+    try:
+        for run, links in (("1", []), ("2", sd_links), ("3", []), ("4", [])):
+            os.environ["GITHUB_RUN_ID"] = run
+            with contextlib.redirect_stdout(io.StringIO()):
+                idx.write_index(sd, {"rows": list(sd_rows), "outline_links": links}, {}, 1)
+            d = json.load(open(os.path.join(tmp, "index_%s.json" % run)))
+            form_of[run] = (d["report_form"] == form, d["report_form_from"])
+            # Then file the first as a form the host has since left, and the third as Rio Hondo's of January 1 stands: RCCD's form.
+            was = {"1": ("Old/{course_id}?reportId={report_id}", idx.OWN_LINKS), "3": (idx.LEGACY_FORM, "RCCD's default")}.get(run)
+            if was:
+                with open(os.path.join(tmp, "index_%s.json" % run), "w") as f:
+                    json.dump({**d, "report_form": was[0], "report_form_from": was[1]}, f)
+        other = idx.form_on_file("https://rccd.curriqunet.com/")
+    finally:
+        idx.OUT_DIR = kept
+        os.environ.pop("GITHUB_RUN_ID", None)
+        if run_id is not None:
+            os.environ["GITHUB_RUN_ID"] = run_id
+check("5 an index whose page shows no outline link takes the form of the host's last index that learned it, and RCCD's only before one",
+      form_of == {"1": (False, "RCCD's default"), "2": (True, idx.OWN_LINKS), "3": (True, "the host's own links, in an earlier index"),
+                  "4": (True, "the host's own links, in an earlier index")} and other is None, form_of)
+
 # 6. A trigger file main already holds starts nothing (S376): a branch that merged main
 # carried #2065's .run, and its next push re-ran the SDCCD index. Every workflow a
 # kb/ dot-file starts must gate its work on that file differing from main's.
