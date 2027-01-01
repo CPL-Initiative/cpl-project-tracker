@@ -192,11 +192,14 @@ const at = (a) => decodeURIComponent((a.getAttribute("href").split("#cpl-pathway
     !wide.join("") && beside.every((v) => v === "calc(100vw - var(--sw))") && !over.join("") && /html\.sbar-open #view\.beside :is\(\.cplh,\.hero\)\{--band-page:calc\(100vw - var\(--sierra-bar-w,420px\) - var\(--sw\)\)\}/.test(HTML), [wide, beside, both, over]);
 
   // ── (h) one Ask Sierra ──
-  const eyes = [], one2 = await load("", (win) => { win.IntersectionObserver = function (cb, o) { this.cb = cb; this.o = o; eyes.push(this); }; win.IntersectionObserver.prototype.observe = function (e) { this.el = e; }; });
+  const eyes = [], one2 = await load("", (win) => { win.IntersectionObserver = function (cb, o) { this.cb = cb; this.o = o; eyes.push(this); }; win.IntersectionObserver.prototype.observe = function (e) { (this.els = this.els || []).push(e); }; });
   const sd = one2.d, hers = sd.createElement("button"), bar = sd.createElement("div"); hers.id = "sbar-chip"; bar.id = "sbar"; bar.innerHTML = "<button>Close</button>"; sd.body.append(hers, bar);
-  const shown = () => one2.w.getComputedStyle(hers).display !== "none", line = (part) => eyes[0].cb([{ intersectionRatio: part }]), steps = [shown()];
+  const shown = () => one2.w.getComputedStyle(hers).display !== "none", sees = (e, part) => eyes[0].cb([{ target: e, intersectionRatio: part, isIntersecting: part > 0 }]), line = (part) => sees(eyes[0].els[0], part), steps = [shown()];
   line(1); steps.push(shown()); line(0); steps.push(shown()); line(1); steps.push(shown());
-  check("⭐ (h) her button waits while the question line is in sight, from the first moment, and shows once it is out of sight", eyes.length === 1 && eyes[0].el.id === "ask-form" && steps.join() === "false,false,true,false", steps);
+  check("⭐ (h) her button waits while the question line is in sight, from the first moment, and shows once it is out of sight", eyes.length === 1 && eyes[0].els[0].id === "ask-form" && steps.join() === "false,false,true,false", steps);
+  const fields = eyes[0].els[1], past = []; line(0); [0.02, 1, 0].forEach((part) => { sees(fields, part); past.push(shown()); }); line(1);
+  check("⭐ (h) and while any of the search and filters is in sight, so it stands over no field (on a phone it covered the end of the search box)",
+    !!fields && fields.contains(one2.$("q")) && fields.querySelectorAll("select").length >= 5 && past.join() === "false,false,true", past);
   one2.$("side").hidden = false; one2.w.innerWidth = 390; one2.w.dispatchEvent(new one2.w.Event("resize")); const covered = shown();
   one2.$("side").hidden = true; one2.w.innerWidth = 1280; one2.w.dispatchEvent(new one2.w.Event("resize"));
   check("(h) and shows where the side panel covers the line, on a phone", covered && !shown(), [covered, shown()]);
