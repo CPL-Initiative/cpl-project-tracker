@@ -2795,6 +2795,8 @@
   function sourcePage(url) { var L = window.CPL_OUTLINE_LINKS; return L ? L.page(url) : /[?&]reportId=/i.test(url || "") ? "" : url || ""; }
   /* The system an outcome was read from, in parentheses, or "" where it has no name to print (outcome_source_words.js). */
   function sourceName(o) { var N = window.CPL_OUTCOME_SOURCE, name = N ? N.word(o.source_system) : ""; return name ? " (" + name + ")" : ""; }
+  /* Its lines, numbered once and able to wrap (the same file). */
+  function outcomeLines(o) { var N = window.CPL_OUTCOME_SOURCE, items = o.outcomes || []; return N && N.lines ? N.lines(items) : items; }
   function outcomeSource(url, words) {
     url = sourcePage(url);
     if (!url) return words;
@@ -2804,7 +2806,7 @@
   }
   function outcomeBlock(o) {
     var box = el("section", "cplpw-outblock");
-    var items = o.outcomes || [];
+    var items = outcomeLines(o);
     var kindWords = OUT_KIND[o.kind] || OUT_KIND.slo;
     box.appendChild(el("h3", null, kindWords + " (" + items.length + ")"));
     if (o.heading && String(o.heading).toLowerCase() !== kindWords.toLowerCase()) box.appendChild(el("p", "cplpw-outsrc", "Printed under " + o.heading));
