@@ -138,24 +138,6 @@
    "slugs": "columbia"
   },
   {
-   "path": "kb/course_outcomes/compton/read_53173824932_p1of1.json",
-   "at": "2027-01-01T18:13:08Z",
-   "wanted": 530,
-   "slice": 530,
-   "trial": false,
-   "branch": "claude/compton-outline-index-s881",
-   "slugs": "compton"
-  },
-  {
-   "path": "kb/course_outcomes/compton/read_53173824932_p1of1.json",
-   "at": "2027-01-01T18:13:08Z",
-   "wanted": 530,
-   "slice": 530,
-   "trial": false,
-   "branch": "claude/lecture-lab-labels-s881",
-   "slugs": "compton"
-  },
-  {
    "path": "kb/course_outcomes/trial_53173212154/read.json",
    "at": "2027-01-01T17:31:27Z",
    "wanted": 530,
