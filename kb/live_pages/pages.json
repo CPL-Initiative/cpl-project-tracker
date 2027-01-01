@@ -1,8 +1,4 @@
-{"about": "One bar on every page of CPL Pathways, the pointer on the front page, and the student's line on a results row (Sam, January 1, 2027)",
- "pages": [
-  {"name": "Front page, before a choice", "at": "#cpl-pathways", "root": "body", "must": ["Choose your view", "Student", "College", "Partner"], "never": [], "steps": []},
-  {"name": "A college's page", "at": "#cpl-pathways/college/Norco%20College", "root": "body", "must": ["Search or ask Sierra", "programs"], "never": ["Ask about this page"], "steps": []},
-  {"name": "A search, as a student", "at": "#cpl-pathways/search/welding", "root": "body", "must": ["Search or ask Sierra", "Confirm with the college.s catalog and a counselor"], "never": ["Uncertain candidate page", "filed by hand", "Ask about this page"], "steps": []},
-  {"name": "A list, narrowed as the words are typed", "at": "#cpl-pathways/programs", "root": "body", "must": ["Search or ask Sierra", "[Ww]eld"], "never": ["Ask about this page"], "steps": [{"into": ".cplpf-find input", "type": "welding"}]},
-  {"name": "A college's page on a phone", "at": "#cpl-pathways/college/Norco%20College", "root": "body", "width": 390, "must": ["Search or ask Sierra"], "never": ["Ask about this page"], "steps": []}
- ]}
+{"about": "My College inside CPL Pathways, every section open, for the review Sam asked for on January 1, 2027", "pages": [
+ {"name": "Butte College, My College open", "at": "#cpl-pathways/college/Butte%20College", "root": "body", "must": ["My College"], "never": [], "steps": ["College", "My College: Butte College", "Expand all"]},
+ {"name": "Norco College, My College open", "at": "#cpl-pathways/college/Norco%20College", "root": "body", "must": ["My College"], "never": [], "steps": ["College", "My College: Norco College", "Expand all"]}
+]}
