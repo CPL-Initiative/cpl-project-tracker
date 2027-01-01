@@ -150,9 +150,12 @@ crs = {k: json.loads(r["value"]) for k, r in by_key.items() if r["field"] == F.C
 check("(2) the three course moves, VOCE, band N, no M-ID to move from",
       set(crs) == set(MOVES) and all(v["common_code"] == "VOCE" and v["band"] == "N" and v["from_mid"] is None
                                      and v["title"] == MOVES[k] for k, v in crs.items()))
-MINTED = {"7201B": "PHOT M9004", "7203B": "PHOT M1142", "7205": "PHOT M90BL", "7206": "PHOT M90AW"}
-check("(2) the four PHOT-minted Hancock courses hold their M-IDs and take no move",
-      all(F.course_mid("allan_hancock", "PHTO", n) == m for n, m in MINTED.items())
+# Which common course each of the four stands on is the College Courses list's to say, and the list follows the common
+# courses every night since January 1, 2027: that day 7201B, Basic Digital Photography, came to stand with its credit
+# course on ARTS 260 (PHOT M9004 before). The saves move none of them, which is what this file answers for.
+MINTED = ("7201B", "7203B", "7205", "7206")
+check("(2) the four PHOT-minted Hancock courses stand on a common course and take no move",
+      all(F.course_mid("allan_hancock", "PHTO", n) for n in MINTED)
       and not any(k.endswith("|PHTO|" + n) for k in by_key for n in MINTED))
 check("(2) Coastline SPED: its noncredit band only",
       [k for k in by_key if k.startswith("SUBJ:coastline_community|SPED|")]
