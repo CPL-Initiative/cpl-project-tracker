@@ -827,3 +827,7 @@ Four lines of the lane, as they stood on December 30, 2026:
 ## Moved from INDEX.md, *Update history* (S881, fourteenth checkpoint)
 
 - **2026-12-30 UTC (Sky 880, a twentieth checkpoint, full, that saves):** 61 catalog records at 14 colleges, Sierra's count of colleges worked out in code, and 1,540 courses that programs name and our course list lacks. The handoff is [`session_881_handoff.md`](session_881_handoff.md).
+
+## Moved from INDEX.md, *Update history* (S881, fifteenth checkpoint)
+
+- **2026-12-30 UTC (Sky 880, a twenty-first checkpoint, full, that closes):** a printed common course number finds its card at every college, Sierra names the credit already on record, 44 more catalog records, the missing courses plan past its second step, and Sam's words on the SLO and PLO lists. The handoff is [`session_881_handoff.md`](session_881_handoff.md).

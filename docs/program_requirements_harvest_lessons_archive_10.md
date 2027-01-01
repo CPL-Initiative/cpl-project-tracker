@@ -492,6 +492,32 @@ The lane's paragraphs as they stood on January 1, 2027, before 3:30 AM PT.
 
 - **NEXT, in this order:** (1) #6120. **DECIDED** `d-statewide-objectives-give-way-to-own-s881`: the state's list leaves where the college prints its own. 220 stand beside one at 16 colleges, and six show in its place (the outline prints *ARTHC 1100* for ARTH C1100). Then its `.apply` alone, one SELECT, and the nightly run. (2) **DECIDED** `d-lead-in-or-form-line-is-no-outcome-s881`: the form's own beginning (*the student will be able to:*) and its word to the writer are no outcome. 14 lists in Los Angeles hold one: the rule first (`claude/lead-in-rule-s881`), then one migration, its `.apply` alone. (3) The third round of rereads, running (`claude/slo-rereads-third-s881`): College of San Mateo first, up to 174 courses with neither list, then Sierra, Clovis, Butte, Napa Valley and the Sequoias. (4) The records: `claude/slo-rereads-second-records-s881`, `claude/la-library-records-s881`. (5) San Joaquin Delta's ENG 49A (rows 233526, 233559): two of the state's files give ENGL 49A two control numbers. (6) 4,099 courses at 89 colleges need the count Cerritos got (the plan).
 
+## Moved from the lane (S881, fifteenth checkpoint)
+
+The lane's paragraphs as they stood on January 1, 2027, before 5:54 AM PT.
+
+- **Nothing to read:** San Diego Continuing Education prints no course outcomes (its 198 outlines are live with their objectives); Compton's and Calbright's guest lists are empty (recheck January 7); MiraCosta and Pasadena stand as they were.
+
+- **LIVE, the night into January 1:** renamed courses take the outline on file under their newer code, 1,560 rows in three loads (flag `renamed_outline`; #6102, #6111); no program page changed, for its record prints the newer code. Three rounds of rereads: 336 rows at six colleges (#6106), 292 lists at 21 (#6124), and 845 lists for 432 courses at College of San Mateo, Sierra, Butte, Napa Valley and the Sequoias. San Diego's three colleges share one list of objectives: 235 rows (flag `listed_by_sister_college`, #6104). The Los Angeles library gives 62 lists (#6123): of its 6,536 courses on Active programs, 277 lack SLOs and 240 objectives. The outline form's headings left 12 lists at Santa Ana and Santiago Canyon (#6110, #6114).
+
+- **NEXT: a queue of applies, held since 2:56 AM PT, January 1,** because the apply workflow's access token is refused (run 53128444733, *401*; nothing changed live). Only Sam can renew it; loads go on, except at the colleges of (5). Then one at a time, each with one live SELECT: (1) #6120's, by its failed job run again. **DECIDED** `d-statewide-objectives-give-way-to-own-s881`: the state's list leaves where the college prints its own. (2) Los Angeles (#6131, 21 rows). **DECIDED** `d-lead-in-or-form-line-is-no-outcome-s881`: the form's own beginning (*the student will be able to:*) and its word to the writer are no outcome. (3) College of San Mateo's 84 older rows (#6137). (4) Three of the state's titles with a broken dash (#6138). (5) 432 lists at 14 colleges that show a line break as `\n` (#6139, which says when their loads and new reads wait). Also open: seven San Mateo outlines (#6136 names them), public outlines for MiraCosta, Cañada, Skyline and Palomar, and the count Cerritos got for the courses no reread reaches (the plan).
+
+- **A short read adds to a college's full read and never stands for it** (the Commons card, #6105; the loader, #6111). A reread asks too for courses only the State's list names (#6104). The reader stops at the first refusal or sign-in page on 22 more hosts (#6107, #6112).
+
+- **A load posts only what a college lacks** (`kind=missing` in `.load`, #5992; `missing_slo` where the outlines print no objectives, #6051). The SLO list a page shows stays the one it shows, every skip is named, a page's newest read speaks for it (#6046), and a college's own objectives take the statewide outline's place. Each row carries a flag and a confidence (#5999).
+
+- **Outlines on their own course:** 678 rows at nine Los Angeles colleges (#6014, #6019) and 169 at 15 colleges (#6096, #6099; undo: `kb/migrations/2026-12-31_s881_own_course_rollback.sql`) left another course's page, and one outline that names several courses loads for each (#6021, flag `family_outline`).
+
+- **Source links open pages meant for readers** (#5993): a report is linked only where its college's list marks it public (`outline_links.js`, by `kb/_build_outline_links.py`; eight more colleges, #6050), an eLumen source links the college's public page, and a report no list covers is named without a link.
+
+- **Waiting on the college:** Los Rios (4,249 courses; its robots.txt closes the outline site, #6052), Southwestern and San Bernardino Valley, whose three letters are with Sam; Taft, asked about December 11, and Cerritos's and Cerro Coso's own share (#6100); San Francisco; Feather River; Evergreen Valley, whose objectives sections are empty. Hartnell prints none.
+
+**Monterey Peninsula's catalog (COBIx on #3358, comment 8122228028, Dec 27):** the reader skips `catalog.mpc.edu`, listed in `kb/reference/blocked_hosts.json` since Dec 8; asked by hand under the CPL Initiative's name, it answered. **NEXT:** Sam or COBIx says whether the host may leave the list, then one free capture mends both chemistry records (36656, 39344; `hunt-programs-mpc-catalog-challenge-s878n`).
+
+From *Course outlines and the guest road*: Its first offer, San Diego City, has 283 opened outlines that print no SLOs.
+
+From *the missing pieces run*: (December 30; rounds 23 and 24 filed about 16 since).
+
 ## Moved from the lessons document at S881's ninth checkpoint (December 31, 2026)
 
 The two sections below stood in [`program_requirements_harvest_lessons`](program_requirements_harvest_lessons.md), and moved here word for word when that file passed its size.

@@ -14,7 +14,7 @@ Areas: Courses, Programs, Subjects, Exhibits, Common CRs, Commons Clarity, Viz, 
 
 ## Two rules the code enforces (kept here, not in CLAUDE.md)
 - **Misfiled rows are kept, not counted.** A row flagged `control_number_conflict` is left out of every loaded count. A row flagged `tenant_college_differs` counts: since December 31 (#6003) the reader files it there only where the course has the outline's code or title.
-- **One course key.** Uppercase, spaces and hyphens removed, a subject's period removed (`MUS.100` is `MUS 100`; `AQUA 109.1` keeps its point), leading zeros folded where the match is one to one (`ACCT 1` is `ACCT 001`). SQL, scheduler and pages share it: `kb/course_key.py`. **A count by hand takes `COURSE_KEY_SQL` and `FOLD_SQL` from that file.** A key typed by hand kept the period and read College of San Mateo at 133 courses with neither list; 62 was right (January 1, 2027).
+- **One course key.** Uppercase, spaces and hyphens removed, a subject's period removed (`MUS.100` is `MUS 100`; `AQUA 109.1` keeps its point), leading zeros folded where the match is one to one (`ACCT 1` is `ACCT 001`). SQL, scheduler and pages share it: `kb/course_key.py`. **A count by hand takes `COURSE_KEY_SQL` and `FOLD_SQL` from that file.** A key typed by hand kept the period and read College of San Mateo at 133 courses with neither list; 62 was right (January 1, 2027). **One outline counts once:** where an early index dropped the decimals, AQUA 109.1's outline stands under AQUA 109 too, and the whole number leaves the count (`counted_once` in `kb/_build_commons_data_status.py`, #6141).
 
 ## Before a load
 - [ ] Count what is already loaded for this college and dataset (live, Active programs), and what the file holds.
@@ -35,6 +35,7 @@ Areas: Courses, Programs, Subjects, Exhibits, Common CRs, Commons Clarity, Viz, 
 
 ## Reads
 - [ ] Current catalog year only: name a missing year's link, never read an older edition. **Exception (Sam, Dec 2, 6:58 to 6:59 AM PT, relayed by COBIx):** Palo Verde is read from its public 2025-26 eLumen catalog under his Nov 29 eLumen guest ruling, because its 2026-27 catalog moved to Acalog and no course-page parser exists for it.
+- [ ] **Before you write *nothing to read*:** count the current rows on the college's own list against the rows our index kept, and name each one it passed over. Then look on its curriculum, department and assessment pages for outlines kept as Word files and for SLO reports. At seven colleges, courses that looked empty on January 1, 2027, had one of the three (the harvest lessons).
 
 ## Hunt rows (Sam, 2026-12-02)
 Nothing goes quiet (Sam, Dec 2, 3:31 AM PT, relayed by COBIx): any wait has a visible reason and a recheck date. Anything a run cannot reach, read, land or finish becomes a hunt row: a refused read (a WAF or bot challenge, robots.txt, a sign-in other than eLumen's guest sign-in, a paywall), a held item, a permission-check denial, a block, a pause line, a failed or timed-out read, and a college held under a test floor. A block is never routed around, and a floor is never lowered.

@@ -172,10 +172,11 @@ Sam, December 30, about 1:15 PM PT: *"pick the best features from each view and 
 3. **222 programs with no catalog record and no verdict** are a reading list, the
    [program requirements lane](program-requirements-harvest.md)'s (*the missing pieces run*).
 4. **Left of a request:** *Request Adopt* on a phone, and `/sent`, which draws only once a request is saved.
-5. ***Colleges that teach it*, rules still to write:** notary public, loan signing agent and dialysis technician. College of the Canyons'
-   *Medical Assisting* exhibit, whose units sit in two screenwriting courses, is to be read in MAP first (the lessons, *Next, 1 to 8*).
-6. **Live pages** (`kb/live_pages/pages.json`, `live-pages.yml`): 17 working pages open every night at 12:19 UTC with the live database, and
-   a page joins with one row; its first scheduled run is to be seen January 1. A session asks for its own look by a new line in
+5. ***Colleges that teach it*, rules still to write:** notary public, loan signing agent and dialysis technician. Two
+   *Medical Assisting* exhibits at College of the Canyons credit screenwriting courses: their own titles are written and wait for Sam's yes
+   (`claude/two-screenwriting-exhibits-s881`).
+6. **Live pages** (`kb/live_pages/pages.json`, `live-pages.yml`): 17 working pages open every night with the live database, and
+   a page joins with one row; the first scheduled run passed December 31, 11:56 AM PT, hours after its 12:19 UTC. A session asks for its own look by a new line in
    `kb/live_pages/.run` on a `claude/` branch. Left: dark and the signed-in views; Safari and Firefox; one CVC chip at rest.
 7. **Retiring the Adult Ed page** is Sam's to say.
 
