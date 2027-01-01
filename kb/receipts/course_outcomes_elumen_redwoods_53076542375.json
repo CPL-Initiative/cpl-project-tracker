@@ -1,0 +1,6180 @@
+{
+ "what": "course_outcomes_load: course SLOs as printed, by college and course (Sheet 70 card 3)",
+ "host": "elumen_redwoods",
+ "load_run": "53076542375",
+ "reads": [
+  "kb/course_outcomes/elumen_redwoods/read_53067597568_p1of1.json"
+ ],
+ "kind": "missing",
+ "held_back": 426,
+ "held_back_never_posted": 0,
+ "held_back_never_posted_rows": [],
+ "left_rows": [
+  {
+   "college": "College of the Redwoods",
+   "kind": "objective",
+   "why": "the college's own objectives are on file and stay the current ones",
+   "courses": [
+    "ADCT17",
+    "AQUA2",
+    "AQUA4",
+    "AT12",
+    "AT20",
+    "BIOL 3",
+    "BIOL2",
+    "BIOL40",
+    "BIOL41",
+    "BIOL6",
+    "BIOL7",
+    "CET10",
+    "CET10L",
+    "CIS12",
+    "CIS18",
+    "CIS35",
+    "CIS37",
+    "CIS50",
+    "CT 55",
+    "CT135",
+    "CT16",
+    "DA153",
+    "DA167",
+    "DRAMA 24",
+    "DRAMA30B",
+    "ENVSC10",
+    "ESL221",
+    "ESL231",
+    "FNR10",
+    "FNR60",
+    "MATH55",
+    "NURS1",
+    "NURS2",
+    "NURS20",
+    "NURS3",
+    "NURS4",
+    "PHYS 2A",
+    "PHYS 2B",
+    "POLS C1000",
+    "POLSC1",
+    "PTEC101",
+    "PTEC102",
+    "SNLAN 2A",
+    "SWHS1",
+    "SWHS3",
+    "SWHS4",
+    "VNC101",
+    "VNC102",
+    "VNC103",
+    "WT81"
+   ]
+  },
+  {
+   "college": "College of the Redwoods",
+   "kind": "slo",
+   "why": "the college's own SLOs are on file and stay the current ones",
+   "courses": [
+    "ADCT10",
+    "ADCT11",
+    "ADCT12",
+    "ADCT15",
+    "ADCT16",
+    "ADCT17",
+    "ADCT18",
+    "ADCT19",
+    "ADCT42",
+    "AG 35",
+    "AG 44",
+    "AG 67",
+    "AG 68",
+    "AG 69",
+    "AG15",
+    "AG17",
+    "AG21",
+    "AG22",
+    "AG23",
+    "AG25",
+    "AG27",
+    "AG30",
+    "AG32",
+    "AG33",
+    "AG42",
+    "AG43",
+    "AG5",
+    "AG51",
+    "AG60",
+    "AG63",
+    "AJ1",
+    "AJ10",
+    "AJ3",
+    "AJ4",
+    "AJ6",
+    "AJ7",
+    "AJ8",
+    "AJ81",
+    "AJ82",
+    "AJ83",
+    "ANTH 4",
+    "ANTH 7",
+    "ANTH C1001",
+    "ANTH2",
+    "ANTH3",
+    "ANTH5",
+    "ANTH6",
+    "AQUA1",
+    "AQUA2",
+    "AQUA3",
+    "AQUA4",
+    "ART10",
+    "ART17",
+    "ART18",
+    "ART19",
+    "ART23",
+    "ART31A",
+    "ART35",
+    "ART3A",
+    "ART41",
+    "ART42",
+    "ART60",
+    "ART77",
+    "ART9",
+    "ARTHC1100",
+    "ARTHC1200",
+    "ASTRC1001",
+    "AT10",
+    "AT12",
+    "AT14",
+    "AT16",
+    "AT20",
+    "AT21",
+    "AT24",
+    "AT26",
+    "AT30",
+    "AT35",
+    "BIOL 3",
+    "BIOL 4",
+    "BIOL 5",
+    "BIOL 8",
+    "BIOL C1000",
+    "BIOL15",
+    "BIOL18",
+    "BIOL2",
+    "BIOL20",
+    "BIOL27",
+    "BIOL40",
+    "BIOL41",
+    "BIOL6",
+    "BIOL7",
+    "BUS 52",
+    "BUS10",
+    "BUS14",
+    "BUS18",
+    "BUS180",
+    "BUS1A",
+    "BUS1B",
+    "BUS34",
+    "BUS35",
+    "BUS4",
+    "BUS68",
+    "BUS69",
+    "CDEVC1000",
+    "CE41",
+    "CE42",
+    "CET10",
+    "CET10L",
+    "CHEM 1A",
+    "CHEM 1B",
+    "CHEM2",
+    "CHEM3",
+    "CINE1",
+    "CINE2",
+    "CINE3",
+    "CIS1",
+    "CIS12",
+    "CIS18",
+    "CIS30",
+    "CIS31",
+    "CIS33",
+    "CIS35",
+    "CIS37",
+    "CIS50",
+    "CIS98",
+    "COMM 3",
+    "COMM C1000",
+    "COMM C1004",
+    "COMM2",
+    "COMM4",
+    "COMM5",
+    "COMM6",
+    "COMM8",
+    "CT 55",
+    "CT135",
+    "CT152",
+    "CT16",
+    "CT21A",
+    "CT21B",
+    "CT25",
+    "CT32",
+    "CT40",
+    "CT42",
+    "CT56",
+    "CT57A",
+    "CT57B",
+    "CT57C",
+    "CT57D",
+    "CT70",
+    "CT72",
+    "CT78A",
+    "CT78B",
+    "CT78C",
+    "CT78D",
+    "CT80",
+    "CT81",
+    "CT90",
+    "CT91",
+    "CT94",
+    "CT95",
+    "CT96",
+    "DA150",
+    "DA153",
+    "DA154",
+    "DA155",
+    "DA156",
+    "DA156C",
+    "DA163",
+    "DA164",
+    "DA165",
+    "DA166",
+    "DA167",
+    "DRAMA 24",
+    "DRAMA30A",
+    "DRAMA30B",
+    "DT 25",
+    "DT23",
+    "DT71",
+    "ECE1",
+    "ECE10",
+    "ECE12",
+    "ECE13",
+    "ECE18",
+    "ECE5",
+    "ECE6",
+    "ECE7",
+    "ECE9",
+    "ECON C2001",
+    "ECONC2002",
+    "ENGL 10",
+    "ENGL 17",
+    "ENGL 18",
+    "ENGL 30",
+    "ENGL 36",
+    "ENGL 60",
+    "ENGL 61",
+    "ENGL 9",
+    "ENGL C1000",
+    "ENGL C1001",
+    "ENGL C1002",
+    "ENVSC10",
+    "ENVSC12",
+    "ESL210",
+    "ESL211",
+    "ESL220",
+    "ESL221",
+    "ESL224",
+    "ESL225",
+    "ESL230",
+    "ESL231",
+    "FNR1",
+    "FNR10",
+    "FNR3",
+    "FNR31",
+    "FNR32",
+    "FNR33",
+    "FNR46",
+    "FNR5",
+    "FNR51",
+    "FNR52",
+    "FNR54",
+    "FNR60",
+    "FNR77",
+    "FNR80",
+    "FNR87",
+    "FRNC1A",
+    "FRNC1B",
+    "GEOG1",
+    "GEOG2",
+    "GEOL 10",
+    "GEOL1",
+    "GEOL15",
+    "GEOL2",
+    "HE1",
+    "HE7",
+    "HIST C1001",
+    "HIST C1002",
+    "HIST11",
+    "HIST12",
+    "HIST20",
+    "HIST21",
+    "HIST22",
+    "HIST23",
+    "HIST4",
+    "HIST5",
+    "HO 159",
+    "HO110",
+    "HO15",
+    "HO170A",
+    "HO170C",
+    "KINS42",
+    "KINS63",
+    "KINS64",
+    "KINS65",
+    "KINS66",
+    "KINS68",
+    "MATH 25",
+    "MATH 30",
+    "MATH 32",
+    "MATH C2210",
+    "MATH C2220",
+    "MATH10",
+    "MATH31",
+    "MATH45",
+    "MATH5",
+    "MATH50C",
+    "MATH55",
+    "MUS1",
+    "MUS10",
+    "MUS12",
+    "MUS24A",
+    "MUS24B",
+    "MUS25A",
+    "MUS25B",
+    "MUS2A",
+    "MUS2B",
+    "MUS3A",
+    "MUS3B",
+    "NAS 1",
+    "NAS21",
+    "NURS1",
+    "NURS2",
+    "NURS20",
+    "NURS3",
+    "NURS4",
+    "OCEAN 10L",
+    "OCEAN10",
+    "OCEAN12",
+    "PE10",
+    "PE11",
+    "PE12",
+    "PE13",
+    "PE14",
+    "PE15",
+    "PE17",
+    "PE18",
+    "PE19",
+    "PE20",
+    "PE21",
+    "PE22",
+    "PE23",
+    "PE24",
+    "PE25",
+    "PE27",
+    "PE32",
+    "PE8A",
+    "PE9",
+    "PHIL1",
+    "PHIL10",
+    "PHIL12",
+    "PHIL13",
+    "PHIL14",
+    "PHIL15",
+    "PHIL16",
+    "PHIL2",
+    "PHIL20",
+    "PHYS 2A",
+    "PHYS 2B",
+    "PHYS 4A",
+    "PHYS 4B",
+    "PHYS10",
+    "PHYS4C",
+    "POLS C1000",
+    "POLSC1",
+    "POLSC12",
+    "POLSC2",
+    "POLSC20",
+    "POLSC3",
+    "POLSC30",
+    "PSYC C1000",
+    "PSYCH 11",
+    "PSYCH 2",
+    "PSYCH 20",
+    "PSYCH 3",
+    "PSYCH 30",
+    "PSYCH 33",
+    "PSYCH 38",
+    "PTEC101",
+    "PTEC102",
+    "PTEC103",
+    "SNLAN 2A",
+    "SNLAN 2B",
+    "SNLAN1A",
+    "SNLAN1B",
+    "SOC10",
+    "SOC16",
+    "SOC17",
+    "SOC18",
+    "SOC2",
+    "SOC5",
+    "SOCIC1000",
+    "SPAN 2A",
+    "SPAN 2B",
+    "SPAN1A",
+    "SPAN1B",
+    "STAT C1000",
+    "STAT C1000E",
+    "SWHS1",
+    "SWHS3",
+    "SWHS4",
+    "VNC101",
+    "VNC102",
+    "VNC103",
+    "WT40",
+    "WT53",
+    "WT56",
+    "WT60",
+    "WT61",
+    "WT63",
+    "WT64",
+    "WT67",
+    "WT80",
+    "WT81",
+    "WT90",
+    "WT91",
+    "YUR1A"
+   ]
+  }
+ ],
+ "statewide_gives_way": 22,
+ "statewide_gives_way_rows": [
+  {
+   "college": "College of the Redwoods",
+   "course_code": "ANTH C1001",
+   "kind": "objective",
+   "live_ids": [
+    215466
+   ]
+  },
+  {
+   "college": "College of the Redwoods",
+   "course_code": "ANTH C1001L",
+   "kind": "objective",
+   "live_ids": [
+    215467
+   ]
+  },
+  {
+   "college": "College of the Redwoods",
+   "course_code": "ARTHC1100",
+   "kind": "objective",
+   "live_ids": [
+    215468
+   ]
+  },
+  {
+   "college": "College of the Redwoods",
+   "course_code": "ARTHC1200",
+   "kind": "objective",
+   "live_ids": [
+    215469
+   ]
+  },
+  {
+   "college": "College of the Redwoods",
+   "course_code": "ASTRC1001",
+   "kind": "objective",
+   "live_ids": [
+    215470
+   ]
+  },
+  {
+   "college": "College of the Redwoods",
+   "course_code": "BIOL C1000",
+   "kind": "objective",
+   "live_ids": [
+    215471
+   ]
+  },
+  {
+   "college": "College of the Redwoods",
+   "course_code": "CDEVC1000",
+   "kind": "objective",
+   "live_ids": [
+    215472
+   ]
+  },
+  {
+   "college": "College of the Redwoods",
+   "course_code": "COMM C1000",
+   "kind": "objective",
+   "live_ids": [
+    215473
+   ]
+  },
+  {
+   "college": "College of the Redwoods",
+   "course_code": "COMM C1004",
+   "kind": "objective",
+   "live_ids": [
+    215474
+   ]
+  },
+  {
+   "college": "College of the Redwoods",
+   "course_code": "ECON C2001",
+   "kind": "objective",
+   "live_ids": [
+    215475
+   ]
+  },
+  {
+   "college": "College of the Redwoods",
+   "course_code": "ECONC2002",
+   "kind": "objective",
+   "live_ids": [
+    215476
+   ]
+  },
+  {
+   "college": "College of the Redwoods",
+   "course_code": "ENGL C1000",
+   "kind": "objective",
+   "live_ids": [
+    215477
+   ]
+  },
+  {
+   "college": "College of the Redwoods",
+   "course_code": "ENGL C1001",
+   "kind": "objective",
+   "live_ids": [
+    215478
+   ]
+  },
+  {
+   "college": "College of the Redwoods",
+   "course_code": "ENGL C1002",
+   "kind": "objective",
+   "live_ids": [
+    215479
+   ]
+  },
+  {
+   "college": "College of the Redwoods",
+   "course_code": "HIST C1001",
+   "kind": "objective",
+   "live_ids": [
+    215480
+   ]
+  },
+  {
+   "college": "College of the Redwoods",
+   "course_code": "HIST C1002",
+   "kind": "objective",
+   "live_ids": [
+    215481
+   ]
+  },
+  {
+   "college": "College of the Redwoods",
+   "course_code": "MATH C2210",
+   "kind": "objective",
+   "live_ids": [
+    215482
+   ]
+  },
+  {
+   "college": "College of the Redwoods",
+   "course_code": "MATH C2220",
+   "kind": "objective",
+   "live_ids": [
+    215483
+   ]
+  },
+  {
+   "college": "College of the Redwoods",
+   "course_code": "PSYC C1000",
+   "kind": "objective",
+   "live_ids": [
+    215484
+   ]
+  },
+  {
+   "college": "College of the Redwoods",
+   "course_code": "SOCIC1000",
+   "kind": "objective",
+   "live_ids": [
+    215485
+   ]
+  },
+  {
+   "college": "College of the Redwoods",
+   "course_code": "STAT C1000",
+   "kind": "objective",
+   "live_ids": [
+    215486
+   ]
+  },
+  {
+   "college": "College of the Redwoods",
+   "course_code": "STAT C1000E",
+   "kind": "objective",
+   "live_ids": [
+    215487
+   ]
+  }
+ ],
+ "family_outlines": {
+  "posted": 0,
+  "held": [],
+  "other_title": []
+ },
+ "reparsed_held": 0,
+ "reparsed_held_rows": [],
+ "older_read_held": 0,
+ "older_read_held_rows": [],
+ "beside_other_read": 0,
+ "beside_other_read_rows": [],
+ "posted": 918,
+ "inserted": 918,
+ "kept": 0,
+ "skipped": 2,
+ "skipped_rows": [
+  {
+   "course_code": "MA 152",
+   "status": 200,
+   "shape": "none",
+   "kind": "objective",
+   "course_id": "506e1faf-7e39-11e8-b228-03df16f25fe6",
+   "why": "the objective list held only the page's own words ([none])"
+  },
+  {
+   "course_code": "PE 300",
+   "status": 200,
+   "shape": "none",
+   "kind": "objective",
+   "course_id": "688f7e42-7e39-11e8-b228-959635c03620",
+   "why": "the objective list held only the page's own words ([none])"
+  }
+ ],
+ "error": null,
+ "inserted_keys": [
+  {
+   "id": 231373,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "ADCT 210"
+  },
+  {
+   "id": 231374,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "ADCT 210"
+  },
+  {
+   "id": 231375,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "ADCT10"
+  },
+  {
+   "id": 231376,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "ADCT11"
+  },
+  {
+   "id": 231377,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "ADCT12"
+  },
+  {
+   "id": 231378,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "ADCT15"
+  },
+  {
+   "id": 231379,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "ADCT16"
+  },
+  {
+   "id": 231380,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "ADCT18"
+  },
+  {
+   "id": 231381,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "ADCT19"
+  },
+  {
+   "id": 231382,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "ADCT42"
+  },
+  {
+   "id": 231383,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "AFAM 1"
+  },
+  {
+   "id": 231384,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "AFAM 1"
+  },
+  {
+   "id": 231385,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "AFAM 2"
+  },
+  {
+   "id": 231386,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "AFAM 2"
+  },
+  {
+   "id": 231387,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "AFAM 3"
+  },
+  {
+   "id": 231388,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "AFAM 3"
+  },
+  {
+   "id": 231389,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "AG 35"
+  },
+  {
+   "id": 231390,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "AG 44"
+  },
+  {
+   "id": 231391,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "AG 67"
+  },
+  {
+   "id": 231392,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "AG 68"
+  },
+  {
+   "id": 231393,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "AG 69"
+  },
+  {
+   "id": 231394,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "AG15"
+  },
+  {
+   "id": 231395,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "AG17"
+  },
+  {
+   "id": 231396,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "AG21"
+  },
+  {
+   "id": 231397,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "AG22"
+  },
+  {
+   "id": 231398,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "AG23"
+  },
+  {
+   "id": 231399,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "AG25"
+  },
+  {
+   "id": 231400,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "AG27"
+  },
+  {
+   "id": 231401,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "AG30"
+  },
+  {
+   "id": 231402,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "AG32"
+  },
+  {
+   "id": 231403,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "AG33"
+  },
+  {
+   "id": 231404,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "AG42"
+  },
+  {
+   "id": 231405,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "AG43"
+  },
+  {
+   "id": 231406,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "AG5"
+  },
+  {
+   "id": 231407,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "AG51"
+  },
+  {
+   "id": 231408,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "AG60"
+  },
+  {
+   "id": 231409,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "AG63"
+  },
+  {
+   "id": 231410,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "AJ 100"
+  },
+  {
+   "id": 231411,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "AJ 100"
+  },
+  {
+   "id": 231412,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "AJ 101"
+  },
+  {
+   "id": 231413,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "AJ 101"
+  },
+  {
+   "id": 231414,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "AJ 103"
+  },
+  {
+   "id": 231415,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "AJ 103"
+  },
+  {
+   "id": 231416,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "AJ 105"
+  },
+  {
+   "id": 231417,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "AJ 105"
+  },
+  {
+   "id": 231418,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "AJ 106"
+  },
+  {
+   "id": 231419,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "AJ 106"
+  },
+  {
+   "id": 231420,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "AJ 107"
+  },
+  {
+   "id": 231421,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "AJ 107"
+  },
+  {
+   "id": 231422,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "AJ 108"
+  },
+  {
+   "id": 231423,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "AJ 108"
+  },
+  {
+   "id": 231424,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "AJ 170"
+  },
+  {
+   "id": 231425,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "AJ 170"
+  },
+  {
+   "id": 231426,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "AJ 190F"
+  },
+  {
+   "id": 231427,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "AJ 190F"
+  },
+  {
+   "id": 231428,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "AJ 190S"
+  },
+  {
+   "id": 231429,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "AJ 190S"
+  },
+  {
+   "id": 231430,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "AJ1"
+  },
+  {
+   "id": 231431,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "AJ10"
+  },
+  {
+   "id": 231432,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "AJ3"
+  },
+  {
+   "id": 231433,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "AJ4"
+  },
+  {
+   "id": 231434,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "AJ6"
+  },
+  {
+   "id": 231435,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "AJ7"
+  },
+  {
+   "id": 231436,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "AJ8"
+  },
+  {
+   "id": 231437,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "AJ81"
+  },
+  {
+   "id": 231438,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "AJ82"
+  },
+  {
+   "id": 231439,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "AJ83"
+  },
+  {
+   "id": 231440,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "ANTH 4"
+  },
+  {
+   "id": 231441,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "ANTH 40"
+  },
+  {
+   "id": 231442,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "ANTH 40"
+  },
+  {
+   "id": 231443,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "ANTH 7"
+  },
+  {
+   "id": 231444,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "ANTH C1001"
+  },
+  {
+   "id": 231445,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "ANTH C1001L"
+  },
+  {
+   "id": 231446,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "ANTH C1001L"
+  },
+  {
+   "id": 231447,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "ANTH2"
+  },
+  {
+   "id": 231448,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "ANTH3"
+  },
+  {
+   "id": 231449,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "ANTH5"
+  },
+  {
+   "id": 231450,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "ANTH6"
+  },
+  {
+   "id": 231451,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "AQUA 5"
+  },
+  {
+   "id": 231452,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "AQUA 5"
+  },
+  {
+   "id": 231453,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "AQUA1"
+  },
+  {
+   "id": 231454,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "AQUA3"
+  },
+  {
+   "id": 231455,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "ART 15"
+  },
+  {
+   "id": 231456,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "ART 15"
+  },
+  {
+   "id": 231457,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "ART 2"
+  },
+  {
+   "id": 231458,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "ART 2"
+  },
+  {
+   "id": 231459,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "ART 30"
+  },
+  {
+   "id": 231460,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "ART 30"
+  },
+  {
+   "id": 231461,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "ART 31B"
+  },
+  {
+   "id": 231462,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "ART 31B"
+  },
+  {
+   "id": 231463,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "ART 4"
+  },
+  {
+   "id": 231464,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "ART 4"
+  },
+  {
+   "id": 231465,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "ART 40"
+  },
+  {
+   "id": 231466,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "ART 40"
+  },
+  {
+   "id": 231467,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "ART 44"
+  },
+  {
+   "id": 231468,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "ART 44"
+  },
+  {
+   "id": 231469,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "ART 50L"
+  },
+  {
+   "id": 231470,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "ART 50L"
+  },
+  {
+   "id": 231471,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "ART 60L"
+  },
+  {
+   "id": 231472,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "ART 60L"
+  },
+  {
+   "id": 231473,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "ART10"
+  },
+  {
+   "id": 231474,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "ART11"
+  },
+  {
+   "id": 231475,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "ART11"
+  },
+  {
+   "id": 231476,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "ART14"
+  },
+  {
+   "id": 231477,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "ART14"
+  },
+  {
+   "id": 231478,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "ART17"
+  },
+  {
+   "id": 231479,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "ART18"
+  },
+  {
+   "id": 231480,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "ART19"
+  },
+  {
+   "id": 231481,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "ART23"
+  },
+  {
+   "id": 231482,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "ART31A"
+  },
+  {
+   "id": 231483,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "ART35"
+  },
+  {
+   "id": 231484,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "ART3A"
+  },
+  {
+   "id": 231485,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "ART41"
+  },
+  {
+   "id": 231486,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "ART42"
+  },
+  {
+   "id": 231487,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "ART60"
+  },
+  {
+   "id": 231488,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "ART77"
+  },
+  {
+   "id": 231489,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "ART9"
+  },
+  {
+   "id": 231490,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "ARTHC1100"
+  },
+  {
+   "id": 231491,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "ARTHC1200"
+  },
+  {
+   "id": 231492,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "ASAM 1"
+  },
+  {
+   "id": 231493,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "ASAM 1"
+  },
+  {
+   "id": 231494,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "ASAM 2"
+  },
+  {
+   "id": 231495,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "ASAM 2"
+  },
+  {
+   "id": 231496,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "ASTR 11"
+  },
+  {
+   "id": 231497,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "ASTR 11"
+  },
+  {
+   "id": 231498,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "ASTR 99"
+  },
+  {
+   "id": 231499,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "ASTR 99"
+  },
+  {
+   "id": 231500,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "ASTRC1001"
+  },
+  {
+   "id": 231501,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "ASTRO30"
+  },
+  {
+   "id": 231502,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "ASTRO30"
+  },
+  {
+   "id": 231503,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "AT10"
+  },
+  {
+   "id": 231504,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "AT14"
+  },
+  {
+   "id": 231505,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "AT16"
+  },
+  {
+   "id": 231506,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "AT21"
+  },
+  {
+   "id": 231507,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "AT24"
+  },
+  {
+   "id": 231508,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "AT26"
+  },
+  {
+   "id": 231509,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "AT30"
+  },
+  {
+   "id": 231510,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "AT35"
+  },
+  {
+   "id": 231511,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "BIOL 11"
+  },
+  {
+   "id": 231512,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "BIOL 11"
+  },
+  {
+   "id": 231513,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "BIOL 21"
+  },
+  {
+   "id": 231514,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "BIOL 21"
+  },
+  {
+   "id": 231515,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "BIOL 4"
+  },
+  {
+   "id": 231516,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "BIOL 5"
+  },
+  {
+   "id": 231517,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "BIOL 8"
+  },
+  {
+   "id": 231518,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "BIOL C1000"
+  },
+  {
+   "id": 231519,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "BIOL15"
+  },
+  {
+   "id": 231520,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "BIOL18"
+  },
+  {
+   "id": 231521,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "BIOL20"
+  },
+  {
+   "id": 231522,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "BIOL27"
+  },
+  {
+   "id": 231523,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "BUS 40"
+  },
+  {
+   "id": 231524,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "BUS 40"
+  },
+  {
+   "id": 231525,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "BUS 42"
+  },
+  {
+   "id": 231526,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "BUS 42"
+  },
+  {
+   "id": 231527,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "BUS 52"
+  },
+  {
+   "id": 231528,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "BUS10"
+  },
+  {
+   "id": 231529,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "BUS14"
+  },
+  {
+   "id": 231530,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "BUS18"
+  },
+  {
+   "id": 231531,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "BUS180"
+  },
+  {
+   "id": 231532,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "BUS1A"
+  },
+  {
+   "id": 231533,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "BUS1B"
+  },
+  {
+   "id": 231534,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "BUS34"
+  },
+  {
+   "id": 231535,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "BUS35"
+  },
+  {
+   "id": 231536,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "BUS4"
+  },
+  {
+   "id": 231537,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "BUS68"
+  },
+  {
+   "id": 231538,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "BUS69"
+  },
+  {
+   "id": 231539,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "CDEVC1000"
+  },
+  {
+   "id": 231540,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "CE41"
+  },
+  {
+   "id": 231541,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "CE42"
+  },
+  {
+   "id": 231542,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "CHEM 100"
+  },
+  {
+   "id": 231543,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "CHEM 100"
+  },
+  {
+   "id": 231544,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "CHEM 12A"
+  },
+  {
+   "id": 231545,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "CHEM 12A"
+  },
+  {
+   "id": 231546,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "CHEM 12AL"
+  },
+  {
+   "id": 231547,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "CHEM 12AL"
+  },
+  {
+   "id": 231548,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "CHEM 12B"
+  },
+  {
+   "id": 231549,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "CHEM 12B"
+  },
+  {
+   "id": 231550,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "CHEM 12BL"
+  },
+  {
+   "id": 231551,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "CHEM 12BL"
+  },
+  {
+   "id": 231552,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "CHEM 1A"
+  },
+  {
+   "id": 231553,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "CHEM 1B"
+  },
+  {
+   "id": 231554,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "CHEM2"
+  },
+  {
+   "id": 231555,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "CHEM3"
+  },
+  {
+   "id": 231556,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "CINE 11"
+  },
+  {
+   "id": 231557,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "CINE 11"
+  },
+  {
+   "id": 231558,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "CINE1"
+  },
+  {
+   "id": 231559,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "CINE2"
+  },
+  {
+   "id": 231560,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "CINE3"
+  },
+  {
+   "id": 231561,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "CIS 42"
+  },
+  {
+   "id": 231562,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "CIS 42"
+  },
+  {
+   "id": 231563,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "CIS1"
+  },
+  {
+   "id": 231564,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "CIS30"
+  },
+  {
+   "id": 231565,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "CIS31"
+  },
+  {
+   "id": 231566,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "CIS33"
+  },
+  {
+   "id": 231567,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "CIS98"
+  },
+  {
+   "id": 231568,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "COMM 3"
+  },
+  {
+   "id": 231569,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "COMM C1000"
+  },
+  {
+   "id": 231570,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "COMM C1004"
+  },
+  {
+   "id": 231571,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "COMM2"
+  },
+  {
+   "id": 231572,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "COMM4"
+  },
+  {
+   "id": 231573,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "COMM5"
+  },
+  {
+   "id": 231574,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "COMM6"
+  },
+  {
+   "id": 231575,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "COMM8"
+  },
+  {
+   "id": 231576,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "CT 15"
+  },
+  {
+   "id": 231577,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "CT 15"
+  },
+  {
+   "id": 231578,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "CT 20"
+  },
+  {
+   "id": 231579,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "CT 20"
+  },
+  {
+   "id": 231580,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "CT 24"
+  },
+  {
+   "id": 231581,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "CT 24"
+  },
+  {
+   "id": 231582,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "CT 260"
+  },
+  {
+   "id": 231583,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "CT 260"
+  },
+  {
+   "id": 231584,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "CT 33"
+  },
+  {
+   "id": 231585,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "CT 33"
+  },
+  {
+   "id": 231586,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "CT 82"
+  },
+  {
+   "id": 231587,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "CT 82"
+  },
+  {
+   "id": 231588,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "CT 83A"
+  },
+  {
+   "id": 231589,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "CT 83A"
+  },
+  {
+   "id": 231590,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "CT 83B"
+  },
+  {
+   "id": 231591,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "CT 83B"
+  },
+  {
+   "id": 231592,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "CT 89"
+  },
+  {
+   "id": 231593,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "CT 89"
+  },
+  {
+   "id": 231594,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "CT 9"
+  },
+  {
+   "id": 231595,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "CT 9"
+  },
+  {
+   "id": 231596,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "CT 98"
+  },
+  {
+   "id": 231597,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "CT 98"
+  },
+  {
+   "id": 231598,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "CT152"
+  },
+  {
+   "id": 231599,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "CT21A"
+  },
+  {
+   "id": 231600,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "CT21B"
+  },
+  {
+   "id": 231601,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "CT25"
+  },
+  {
+   "id": 231602,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "CT32"
+  },
+  {
+   "id": 231603,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "CT40"
+  },
+  {
+   "id": 231604,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "CT42"
+  },
+  {
+   "id": 231605,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "CT56"
+  },
+  {
+   "id": 231606,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "CT57A"
+  },
+  {
+   "id": 231607,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "CT57B"
+  },
+  {
+   "id": 231608,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "CT57C"
+  },
+  {
+   "id": 231609,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "CT57D"
+  },
+  {
+   "id": 231610,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "CT70"
+  },
+  {
+   "id": 231611,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "CT72"
+  },
+  {
+   "id": 231612,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "CT78A"
+  },
+  {
+   "id": 231613,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "CT78B"
+  },
+  {
+   "id": 231614,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "CT78C"
+  },
+  {
+   "id": 231615,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "CT78D"
+  },
+  {
+   "id": 231616,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "CT80"
+  },
+  {
+   "id": 231617,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "CT81"
+  },
+  {
+   "id": 231618,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "CT90"
+  },
+  {
+   "id": 231619,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "CT91"
+  },
+  {
+   "id": 231620,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "CT94"
+  },
+  {
+   "id": 231621,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "CT95"
+  },
+  {
+   "id": 231622,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "CT96"
+  },
+  {
+   "id": 231623,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "DA150"
+  },
+  {
+   "id": 231624,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "DA154"
+  },
+  {
+   "id": 231625,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "DA155"
+  },
+  {
+   "id": 231626,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "DA156"
+  },
+  {
+   "id": 231627,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "DA156C"
+  },
+  {
+   "id": 231628,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "DA163"
+  },
+  {
+   "id": 231629,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "DA164"
+  },
+  {
+   "id": 231630,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "DA165"
+  },
+  {
+   "id": 231631,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "DA166"
+  },
+  {
+   "id": 231632,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "DATA 1"
+  },
+  {
+   "id": 231633,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "DATA 1"
+  },
+  {
+   "id": 231634,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "DATA 5"
+  },
+  {
+   "id": 231635,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "DATA 5"
+  },
+  {
+   "id": 231636,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "DRAMA30A"
+  },
+  {
+   "id": 231637,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "DT 25"
+  },
+  {
+   "id": 231638,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "DT23"
+  },
+  {
+   "id": 231639,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "DT71"
+  },
+  {
+   "id": 231640,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "ECE 11"
+  },
+  {
+   "id": 231641,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "ECE 11"
+  },
+  {
+   "id": 231642,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "ECE 14"
+  },
+  {
+   "id": 231643,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "ECE 14"
+  },
+  {
+   "id": 231644,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "ECE 20"
+  },
+  {
+   "id": 231645,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "ECE 20"
+  },
+  {
+   "id": 231646,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "ECE 23"
+  },
+  {
+   "id": 231647,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "ECE 23"
+  },
+  {
+   "id": 231648,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "ECE 31"
+  },
+  {
+   "id": 231649,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "ECE 31"
+  },
+  {
+   "id": 231650,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "ECE 34"
+  },
+  {
+   "id": 231651,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "ECE 34"
+  },
+  {
+   "id": 231652,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "ECE 35"
+  },
+  {
+   "id": 231653,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "ECE 35"
+  },
+  {
+   "id": 231654,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "ECE1"
+  },
+  {
+   "id": 231655,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "ECE10"
+  },
+  {
+   "id": 231656,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "ECE12"
+  },
+  {
+   "id": 231657,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "ECE13"
+  },
+  {
+   "id": 231658,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "ECE18"
+  },
+  {
+   "id": 231659,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "ECE5"
+  },
+  {
+   "id": 231660,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "ECE6"
+  },
+  {
+   "id": 231661,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "ECE7"
+  },
+  {
+   "id": 231662,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "ECE9"
+  },
+  {
+   "id": 231663,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "ECON C2001"
+  },
+  {
+   "id": 231664,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "ECONC2002"
+  },
+  {
+   "id": 231665,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "EDUC 1"
+  },
+  {
+   "id": 231666,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "EDUC 1"
+  },
+  {
+   "id": 231667,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "EDUC 201"
+  },
+  {
+   "id": 231668,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "EDUC 201"
+  },
+  {
+   "id": 231669,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "EDUC 203"
+  },
+  {
+   "id": 231670,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "EDUC 203"
+  },
+  {
+   "id": 231671,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "EDUC 207"
+  },
+  {
+   "id": 231672,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "EDUC 207"
+  },
+  {
+   "id": 231673,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "EDUC 210"
+  },
+  {
+   "id": 231674,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "EDUC 210"
+  },
+  {
+   "id": 231675,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "EDUC 220"
+  },
+  {
+   "id": 231676,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "EDUC 220"
+  },
+  {
+   "id": 231677,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "EDUC 225"
+  },
+  {
+   "id": 231678,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "EDUC 225"
+  },
+  {
+   "id": 231679,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "ENGL 10"
+  },
+  {
+   "id": 231680,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "ENGL 17"
+  },
+  {
+   "id": 231681,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "ENGL 18"
+  },
+  {
+   "id": 231682,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "ENGL 1S"
+  },
+  {
+   "id": 231683,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "ENGL 1S"
+  },
+  {
+   "id": 231684,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "ENGL 30"
+  },
+  {
+   "id": 231685,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "ENGL 36"
+  },
+  {
+   "id": 231686,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "ENGL 40"
+  },
+  {
+   "id": 231687,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "ENGL 40"
+  },
+  {
+   "id": 231688,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "ENGL 60"
+  },
+  {
+   "id": 231689,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "ENGL 61"
+  },
+  {
+   "id": 231690,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "ENGL 9"
+  },
+  {
+   "id": 231691,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "ENGL C1000"
+  },
+  {
+   "id": 231692,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "ENGL C1001"
+  },
+  {
+   "id": 231693,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "ENGL C1002"
+  },
+  {
+   "id": 231694,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "ENGL C1003"
+  },
+  {
+   "id": 231695,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "ENGL C1003"
+  },
+  {
+   "id": 231696,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "ENGR 23"
+  },
+  {
+   "id": 231697,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "ENGR 23"
+  },
+  {
+   "id": 231698,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "ENVSC 11"
+  },
+  {
+   "id": 231699,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "ENVSC 11"
+  },
+  {
+   "id": 231700,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "ENVSC12"
+  },
+  {
+   "id": 231701,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "ESL 200"
+  },
+  {
+   "id": 231702,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "ESL 200"
+  },
+  {
+   "id": 231703,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "ESL 201"
+  },
+  {
+   "id": 231704,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "ESL 201"
+  },
+  {
+   "id": 231705,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "ESL 205"
+  },
+  {
+   "id": 231706,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "ESL 205"
+  },
+  {
+   "id": 231707,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "ESL 215"
+  },
+  {
+   "id": 231708,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "ESL 215"
+  },
+  {
+   "id": 231709,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "ESL210"
+  },
+  {
+   "id": 231710,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "ESL211"
+  },
+  {
+   "id": 231711,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "ESL220"
+  },
+  {
+   "id": 231712,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "ESL224"
+  },
+  {
+   "id": 231713,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "ESL225"
+  },
+  {
+   "id": 231714,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "ESL230"
+  },
+  {
+   "id": 231715,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "FNR 17"
+  },
+  {
+   "id": 231716,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "FNR 17"
+  },
+  {
+   "id": 231717,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "FNR 201"
+  },
+  {
+   "id": 231718,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "FNR 201"
+  },
+  {
+   "id": 231719,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "FNR 203"
+  },
+  {
+   "id": 231720,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "FNR 203"
+  },
+  {
+   "id": 231721,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "FNR 205"
+  },
+  {
+   "id": 231722,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "FNR 205"
+  },
+  {
+   "id": 231723,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "FNR 205L"
+  },
+  {
+   "id": 231724,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "FNR 205L"
+  },
+  {
+   "id": 231725,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "FNR 242"
+  },
+  {
+   "id": 231726,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "FNR 242"
+  },
+  {
+   "id": 231727,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "FNR 246"
+  },
+  {
+   "id": 231728,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "FNR 246"
+  },
+  {
+   "id": 231729,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "FNR 288"
+  },
+  {
+   "id": 231730,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "FNR 288"
+  },
+  {
+   "id": 231731,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "FNR 289"
+  },
+  {
+   "id": 231732,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "FNR 289"
+  },
+  {
+   "id": 231733,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "FNR 40"
+  },
+  {
+   "id": 231734,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "FNR 40"
+  },
+  {
+   "id": 231735,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "FNR 42"
+  },
+  {
+   "id": 231736,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "FNR 42"
+  },
+  {
+   "id": 231737,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "FNR 88"
+  },
+  {
+   "id": 231738,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "FNR 88"
+  },
+  {
+   "id": 231739,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "FNR 89"
+  },
+  {
+   "id": 231740,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "FNR 89"
+  },
+  {
+   "id": 231741,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "FNR1"
+  },
+  {
+   "id": 231742,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "FNR3"
+  },
+  {
+   "id": 231743,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "FNR31"
+  },
+  {
+   "id": 231744,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "FNR32"
+  },
+  {
+   "id": 231745,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "FNR33"
+  },
+  {
+   "id": 231746,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "FNR46"
+  },
+  {
+   "id": 231747,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "FNR5"
+  },
+  {
+   "id": 231748,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "FNR51"
+  },
+  {
+   "id": 231749,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "FNR52"
+  },
+  {
+   "id": 231750,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "FNR54"
+  },
+  {
+   "id": 231751,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "FNR5L"
+  },
+  {
+   "id": 231752,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "FNR5L"
+  },
+  {
+   "id": 231753,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "FNR77"
+  },
+  {
+   "id": 231754,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "FNR80"
+  },
+  {
+   "id": 231755,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "FNR87"
+  },
+  {
+   "id": 231756,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "FRNC1A"
+  },
+  {
+   "id": 231757,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "FRNC1B"
+  },
+  {
+   "id": 231758,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "FT 100"
+  },
+  {
+   "id": 231759,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "FT 100"
+  },
+  {
+   "id": 231760,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "FT 121"
+  },
+  {
+   "id": 231761,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "FT 121"
+  },
+  {
+   "id": 231762,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "FT 122"
+  },
+  {
+   "id": 231763,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "FT 122"
+  },
+  {
+   "id": 231764,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "FT 123"
+  },
+  {
+   "id": 231765,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "FT 123"
+  },
+  {
+   "id": 231766,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "FT 127"
+  },
+  {
+   "id": 231767,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "FT 127"
+  },
+  {
+   "id": 231768,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "FT 130"
+  },
+  {
+   "id": 231769,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "FT 130"
+  },
+  {
+   "id": 231770,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "FT 135A"
+  },
+  {
+   "id": 231771,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "FT 135A"
+  },
+  {
+   "id": 231772,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "FT 135B"
+  },
+  {
+   "id": 231773,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "FT 135B"
+  },
+  {
+   "id": 231774,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "FT 137"
+  },
+  {
+   "id": 231775,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "FT 137"
+  },
+  {
+   "id": 231776,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "FT 138A"
+  },
+  {
+   "id": 231777,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "FT 138A"
+  },
+  {
+   "id": 231778,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "FT 138B"
+  },
+  {
+   "id": 231779,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "FT 138B"
+  },
+  {
+   "id": 231780,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "FT 138C"
+  },
+  {
+   "id": 231781,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "FT 138C"
+  },
+  {
+   "id": 231782,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "FT 138D"
+  },
+  {
+   "id": 231783,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "FT 138D"
+  },
+  {
+   "id": 231784,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "FT 138E"
+  },
+  {
+   "id": 231785,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "FT 138E"
+  },
+  {
+   "id": 231786,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "FT 201"
+  },
+  {
+   "id": 231787,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "FT 201"
+  },
+  {
+   "id": 231788,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "FT 202"
+  },
+  {
+   "id": 231789,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "FT 202"
+  },
+  {
+   "id": 231790,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "FT 210"
+  },
+  {
+   "id": 231791,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "FT 210"
+  },
+  {
+   "id": 231792,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "GEOG1"
+  },
+  {
+   "id": 231793,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "GEOG2"
+  },
+  {
+   "id": 231794,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "GEOL 10"
+  },
+  {
+   "id": 231795,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "GEOL1"
+  },
+  {
+   "id": 231796,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "GEOL15"
+  },
+  {
+   "id": 231797,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "GEOL2"
+  },
+  {
+   "id": 231798,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "GS 1"
+  },
+  {
+   "id": 231799,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "GS 1"
+  },
+  {
+   "id": 231800,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "GS 7"
+  },
+  {
+   "id": 231801,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "GS 7"
+  },
+  {
+   "id": 231802,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "GUID 143"
+  },
+  {
+   "id": 231803,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "GUID 143"
+  },
+  {
+   "id": 231804,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "GUID 145"
+  },
+  {
+   "id": 231805,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "GUID 145"
+  },
+  {
+   "id": 231806,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "GUID 146"
+  },
+  {
+   "id": 231807,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "GUID 146"
+  },
+  {
+   "id": 231808,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "GUID 147"
+  },
+  {
+   "id": 231809,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "GUID 147"
+  },
+  {
+   "id": 231810,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "GUID 148"
+  },
+  {
+   "id": 231811,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "GUID 148"
+  },
+  {
+   "id": 231812,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "GUID 204"
+  },
+  {
+   "id": 231813,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "GUID 204"
+  },
+  {
+   "id": 231814,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "GUID 205"
+  },
+  {
+   "id": 231815,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "GUID 205"
+  },
+  {
+   "id": 231816,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "GUID 206"
+  },
+  {
+   "id": 231817,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "GUID 206"
+  },
+  {
+   "id": 231818,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "GUID 207"
+  },
+  {
+   "id": 231819,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "GUID 207"
+  },
+  {
+   "id": 231820,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "GUID 208"
+  },
+  {
+   "id": 231821,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "GUID 208"
+  },
+  {
+   "id": 231822,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "GUID 209"
+  },
+  {
+   "id": 231823,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "GUID 209"
+  },
+  {
+   "id": 231824,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "GUID 210"
+  },
+  {
+   "id": 231825,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "GUID 210"
+  },
+  {
+   "id": 231826,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "GUID 211"
+  },
+  {
+   "id": 231827,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "GUID 211"
+  },
+  {
+   "id": 231828,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "GUID 212"
+  },
+  {
+   "id": 231829,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "GUID 212"
+  },
+  {
+   "id": 231830,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "GUID 213"
+  },
+  {
+   "id": 231831,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "GUID 213"
+  },
+  {
+   "id": 231832,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "GUID 214"
+  },
+  {
+   "id": 231833,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "GUID 214"
+  },
+  {
+   "id": 231834,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "GUID 215"
+  },
+  {
+   "id": 231835,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "GUID 215"
+  },
+  {
+   "id": 231836,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "GUID 220"
+  },
+  {
+   "id": 231837,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "GUID 220"
+  },
+  {
+   "id": 231838,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "GUID 230"
+  },
+  {
+   "id": 231839,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "GUID 230"
+  },
+  {
+   "id": 231840,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "GUID 231"
+  },
+  {
+   "id": 231841,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "GUID 231"
+  },
+  {
+   "id": 231842,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "GUID 232"
+  },
+  {
+   "id": 231843,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "GUID 232"
+  },
+  {
+   "id": 231844,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "GUID 233"
+  },
+  {
+   "id": 231845,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "GUID 233"
+  },
+  {
+   "id": 231846,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "GUID 234"
+  },
+  {
+   "id": 231847,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "GUID 234"
+  },
+  {
+   "id": 231848,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "GUID 235"
+  },
+  {
+   "id": 231849,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "GUID 235"
+  },
+  {
+   "id": 231850,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "GUID 236"
+  },
+  {
+   "id": 231851,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "GUID 236"
+  },
+  {
+   "id": 231852,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "GUID 237"
+  },
+  {
+   "id": 231853,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "GUID 237"
+  },
+  {
+   "id": 231854,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "GUID 241"
+  },
+  {
+   "id": 231855,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "GUID 241"
+  },
+  {
+   "id": 231856,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "GUID 244"
+  },
+  {
+   "id": 231857,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "GUID 244"
+  },
+  {
+   "id": 231858,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "GUID 245"
+  },
+  {
+   "id": 231859,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "GUID 245"
+  },
+  {
+   "id": 231860,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "GUID 246"
+  },
+  {
+   "id": 231861,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "GUID 246"
+  },
+  {
+   "id": 231862,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "GUID 247"
+  },
+  {
+   "id": 231863,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "GUID 247"
+  },
+  {
+   "id": 231864,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "GUID 252"
+  },
+  {
+   "id": 231865,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "GUID 252"
+  },
+  {
+   "id": 231866,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "GUID 47"
+  },
+  {
+   "id": 231867,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "GUID 47"
+  },
+  {
+   "id": 231868,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "GUID 50"
+  },
+  {
+   "id": 231869,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "GUID 50"
+  },
+  {
+   "id": 231870,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "GUID 8"
+  },
+  {
+   "id": 231871,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "GUID 8"
+  },
+  {
+   "id": 231872,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "HE1"
+  },
+  {
+   "id": 231873,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "HE7"
+  },
+  {
+   "id": 231874,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "HIST C1001"
+  },
+  {
+   "id": 231875,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "HIST C1002"
+  },
+  {
+   "id": 231876,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "HIST11"
+  },
+  {
+   "id": 231877,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "HIST12"
+  },
+  {
+   "id": 231878,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "HIST20"
+  },
+  {
+   "id": 231879,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "HIST21"
+  },
+  {
+   "id": 231880,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "HIST22"
+  },
+  {
+   "id": 231881,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "HIST23"
+  },
+  {
+   "id": 231882,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "HIST4"
+  },
+  {
+   "id": 231883,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "HIST5"
+  },
+  {
+   "id": 231884,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "HLTH 208"
+  },
+  {
+   "id": 231885,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "HLTH 208"
+  },
+  {
+   "id": 231886,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "HO 1"
+  },
+  {
+   "id": 231887,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "HO 1"
+  },
+  {
+   "id": 231888,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "HO 159"
+  },
+  {
+   "id": 231889,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "HO 201"
+  },
+  {
+   "id": 231890,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "HO 201"
+  },
+  {
+   "id": 231891,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "HO 202"
+  },
+  {
+   "id": 231892,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "HO 202"
+  },
+  {
+   "id": 231893,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "HO 207"
+  },
+  {
+   "id": 231894,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "HO 207"
+  },
+  {
+   "id": 231895,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "HO 208"
+  },
+  {
+   "id": 231896,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "HO 208"
+  },
+  {
+   "id": 231897,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "HO 209"
+  },
+  {
+   "id": 231898,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "HO 209"
+  },
+  {
+   "id": 231899,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "HO 212"
+  },
+  {
+   "id": 231900,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "HO 212"
+  },
+  {
+   "id": 231901,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "HO 241"
+  },
+  {
+   "id": 231902,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "HO 241"
+  },
+  {
+   "id": 231903,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "HO 242"
+  },
+  {
+   "id": 231904,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "HO 242"
+  },
+  {
+   "id": 231905,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "HO 250"
+  },
+  {
+   "id": 231906,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "HO 250"
+  },
+  {
+   "id": 231907,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "HO 261"
+  },
+  {
+   "id": 231908,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "HO 261"
+  },
+  {
+   "id": 231909,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "HO 51"
+  },
+  {
+   "id": 231910,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "HO 51"
+  },
+  {
+   "id": 231911,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "HO110"
+  },
+  {
+   "id": 231912,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "HO15"
+  },
+  {
+   "id": 231913,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "HO170A"
+  },
+  {
+   "id": 231914,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "HO170C"
+  },
+  {
+   "id": 231915,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "HUPA 1A"
+  },
+  {
+   "id": 231916,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "HUPA 1A"
+  },
+  {
+   "id": 231917,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "HUPA 1B"
+  },
+  {
+   "id": 231918,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "HUPA 1B"
+  },
+  {
+   "id": 231919,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "IT 225"
+  },
+  {
+   "id": 231920,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "IT 225"
+  },
+  {
+   "id": 231921,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "IT 25"
+  },
+  {
+   "id": 231922,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "IT 25"
+  },
+  {
+   "id": 231923,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "IT 60"
+  },
+  {
+   "id": 231924,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "IT 60"
+  },
+  {
+   "id": 231925,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "IT 70"
+  },
+  {
+   "id": 231926,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "IT 70"
+  },
+  {
+   "id": 231927,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "KINS 15"
+  },
+  {
+   "id": 231928,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "KINS 15"
+  },
+  {
+   "id": 231929,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "KINS42"
+  },
+  {
+   "id": 231930,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "KINS63"
+  },
+  {
+   "id": 231931,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "KINS64"
+  },
+  {
+   "id": 231932,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "KINS65"
+  },
+  {
+   "id": 231933,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "KINS66"
+  },
+  {
+   "id": 231934,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "KINS68"
+  },
+  {
+   "id": 231935,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "LCAM 1"
+  },
+  {
+   "id": 231936,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "LCAM 1"
+  },
+  {
+   "id": 231937,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "LIBR 5"
+  },
+  {
+   "id": 231938,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "LIBR 5"
+  },
+  {
+   "id": 231939,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "MA 152"
+  },
+  {
+   "id": 231940,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "MA 201"
+  },
+  {
+   "id": 231941,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "MA 201"
+  },
+  {
+   "id": 231942,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "MA 201A"
+  },
+  {
+   "id": 231943,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "MA 201A"
+  },
+  {
+   "id": 231944,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "MATH 204"
+  },
+  {
+   "id": 231945,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "MATH 204"
+  },
+  {
+   "id": 231946,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "MATH 230"
+  },
+  {
+   "id": 231947,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "MATH 230"
+  },
+  {
+   "id": 231948,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "MATH 25"
+  },
+  {
+   "id": 231949,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "MATH 30"
+  },
+  {
+   "id": 231950,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "MATH 30S"
+  },
+  {
+   "id": 231951,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "MATH 30S"
+  },
+  {
+   "id": 231952,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "MATH 32"
+  },
+  {
+   "id": 231953,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "MATH 50AS"
+  },
+  {
+   "id": 231954,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "MATH 50AS"
+  },
+  {
+   "id": 231955,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "MATH C2210"
+  },
+  {
+   "id": 231956,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "MATH C2220"
+  },
+  {
+   "id": 231957,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "MATH10"
+  },
+  {
+   "id": 231958,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "MATH31"
+  },
+  {
+   "id": 231959,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "MATH45"
+  },
+  {
+   "id": 231960,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "MATH5"
+  },
+  {
+   "id": 231961,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "MATH50C"
+  },
+  {
+   "id": 231962,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "MUS 22B"
+  },
+  {
+   "id": 231963,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "MUS 22B"
+  },
+  {
+   "id": 231964,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "MUS 22P"
+  },
+  {
+   "id": 231965,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "MUS 22P"
+  },
+  {
+   "id": 231966,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "MUS 22W"
+  },
+  {
+   "id": 231967,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "MUS 22W"
+  },
+  {
+   "id": 231968,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "MUS 26A"
+  },
+  {
+   "id": 231969,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "MUS 26A"
+  },
+  {
+   "id": 231970,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "MUS 26B"
+  },
+  {
+   "id": 231971,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "MUS 26B"
+  },
+  {
+   "id": 231972,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "MUS 27A"
+  },
+  {
+   "id": 231973,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "MUS 27A"
+  },
+  {
+   "id": 231974,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "MUS 27B"
+  },
+  {
+   "id": 231975,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "MUS 27B"
+  },
+  {
+   "id": 231976,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "MUS 29A"
+  },
+  {
+   "id": 231977,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "MUS 29A"
+  },
+  {
+   "id": 231978,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "MUS 29B"
+  },
+  {
+   "id": 231979,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "MUS 29B"
+  },
+  {
+   "id": 231980,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "MUS 29C"
+  },
+  {
+   "id": 231981,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "MUS 29C"
+  },
+  {
+   "id": 231982,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "MUS 40"
+  },
+  {
+   "id": 231983,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "MUS 40"
+  },
+  {
+   "id": 231984,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "MUS 51"
+  },
+  {
+   "id": 231985,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "MUS 51"
+  },
+  {
+   "id": 231986,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "MUS 59"
+  },
+  {
+   "id": 231987,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "MUS 59"
+  },
+  {
+   "id": 231988,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "MUS 61"
+  },
+  {
+   "id": 231989,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "MUS 61"
+  },
+  {
+   "id": 231990,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "MUS 62"
+  },
+  {
+   "id": 231991,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "MUS 62"
+  },
+  {
+   "id": 231992,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "MUS 65"
+  },
+  {
+   "id": 231993,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "MUS 65"
+  },
+  {
+   "id": 231994,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "MUS1"
+  },
+  {
+   "id": 231995,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "MUS10"
+  },
+  {
+   "id": 231996,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "MUS12"
+  },
+  {
+   "id": 231997,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "MUS24A"
+  },
+  {
+   "id": 231998,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "MUS24B"
+  },
+  {
+   "id": 231999,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "MUS25A"
+  },
+  {
+   "id": 232000,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "MUS25B"
+  },
+  {
+   "id": 232001,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "MUS2A"
+  },
+  {
+   "id": 232002,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "MUS2B"
+  },
+  {
+   "id": 232003,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "MUS3A"
+  },
+  {
+   "id": 232004,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "MUS3B"
+  },
+  {
+   "id": 232005,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "NAS 1"
+  },
+  {
+   "id": 232006,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "NAS21"
+  },
+  {
+   "id": 232007,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "OCEAN 10L"
+  },
+  {
+   "id": 232008,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "OCEAN10"
+  },
+  {
+   "id": 232009,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "OCEAN12"
+  },
+  {
+   "id": 232010,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "PE 29"
+  },
+  {
+   "id": 232011,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "PE 29"
+  },
+  {
+   "id": 232012,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "PE 298"
+  },
+  {
+   "id": 232013,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "PE 298"
+  },
+  {
+   "id": 232014,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "PE 30"
+  },
+  {
+   "id": 232015,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "PE 30"
+  },
+  {
+   "id": 232016,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "PE 300"
+  },
+  {
+   "id": 232017,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "PE 302"
+  },
+  {
+   "id": 232018,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "PE 302"
+  },
+  {
+   "id": 232019,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "PE 36"
+  },
+  {
+   "id": 232020,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "PE 36"
+  },
+  {
+   "id": 232021,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "PE 39"
+  },
+  {
+   "id": 232022,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "PE 39"
+  },
+  {
+   "id": 232023,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "PE 49"
+  },
+  {
+   "id": 232024,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "PE 49"
+  },
+  {
+   "id": 232025,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "PE 50"
+  },
+  {
+   "id": 232026,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "PE 50"
+  },
+  {
+   "id": 232027,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "PE 51"
+  },
+  {
+   "id": 232028,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "PE 51"
+  },
+  {
+   "id": 232029,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "PE 52"
+  },
+  {
+   "id": 232030,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "PE 52"
+  },
+  {
+   "id": 232031,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "PE 53"
+  },
+  {
+   "id": 232032,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "PE 53"
+  },
+  {
+   "id": 232033,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "PE 54"
+  },
+  {
+   "id": 232034,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "PE 54"
+  },
+  {
+   "id": 232035,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "PE 56"
+  },
+  {
+   "id": 232036,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "PE 56"
+  },
+  {
+   "id": 232037,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "PE 57"
+  },
+  {
+   "id": 232038,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "PE 57"
+  },
+  {
+   "id": 232039,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "PE 58"
+  },
+  {
+   "id": 232040,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "PE 58"
+  },
+  {
+   "id": 232041,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "PE 59"
+  },
+  {
+   "id": 232042,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "PE 59"
+  },
+  {
+   "id": 232043,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "PE 62"
+  },
+  {
+   "id": 232044,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "PE 62"
+  },
+  {
+   "id": 232045,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "PE 63"
+  },
+  {
+   "id": 232046,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "PE 63"
+  },
+  {
+   "id": 232047,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "PE 67"
+  },
+  {
+   "id": 232048,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "PE 67"
+  },
+  {
+   "id": 232049,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "PE 67B"
+  },
+  {
+   "id": 232050,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "PE 67B"
+  },
+  {
+   "id": 232051,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "PE 80"
+  },
+  {
+   "id": 232052,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "PE 80"
+  },
+  {
+   "id": 232053,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "PE 90"
+  },
+  {
+   "id": 232054,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "PE 90"
+  },
+  {
+   "id": 232055,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "PE 98"
+  },
+  {
+   "id": 232056,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "PE 98"
+  },
+  {
+   "id": 232057,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "PE10"
+  },
+  {
+   "id": 232058,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "PE11"
+  },
+  {
+   "id": 232059,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "PE12"
+  },
+  {
+   "id": 232060,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "PE13"
+  },
+  {
+   "id": 232061,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "PE14"
+  },
+  {
+   "id": 232062,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "PE15"
+  },
+  {
+   "id": 232063,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "PE17"
+  },
+  {
+   "id": 232064,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "PE18"
+  },
+  {
+   "id": 232065,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "PE19"
+  },
+  {
+   "id": 232066,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "PE20"
+  },
+  {
+   "id": 232067,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "PE21"
+  },
+  {
+   "id": 232068,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "PE22"
+  },
+  {
+   "id": 232069,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "PE23"
+  },
+  {
+   "id": 232070,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "PE24"
+  },
+  {
+   "id": 232071,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "PE25"
+  },
+  {
+   "id": 232072,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "PE27"
+  },
+  {
+   "id": 232073,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "PE32"
+  },
+  {
+   "id": 232074,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "PE8A"
+  },
+  {
+   "id": 232075,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "PE9"
+  },
+  {
+   "id": 232076,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "PHIL1"
+  },
+  {
+   "id": 232077,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "PHIL10"
+  },
+  {
+   "id": 232078,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "PHIL12"
+  },
+  {
+   "id": 232079,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "PHIL13"
+  },
+  {
+   "id": 232080,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "PHIL14"
+  },
+  {
+   "id": 232081,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "PHIL15"
+  },
+  {
+   "id": 232082,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "PHIL16"
+  },
+  {
+   "id": 232083,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "PHIL2"
+  },
+  {
+   "id": 232084,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "PHIL20"
+  },
+  {
+   "id": 232085,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "PHYS 4A"
+  },
+  {
+   "id": 232086,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "PHYS 4B"
+  },
+  {
+   "id": 232087,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "PHYS10"
+  },
+  {
+   "id": 232088,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "PHYS4C"
+  },
+  {
+   "id": 232089,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "PMED 170B"
+  },
+  {
+   "id": 232090,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "PMED 170B"
+  },
+  {
+   "id": 232091,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "PMED 170D"
+  },
+  {
+   "id": 232092,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "PMED 170D"
+  },
+  {
+   "id": 232093,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "POLSC12"
+  },
+  {
+   "id": 232094,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "POLSC2"
+  },
+  {
+   "id": 232095,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "POLSC20"
+  },
+  {
+   "id": 232096,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "POLSC3"
+  },
+  {
+   "id": 232097,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "POLSC30"
+  },
+  {
+   "id": 232098,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "PSYC C1000"
+  },
+  {
+   "id": 232099,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "PSYCH 11"
+  },
+  {
+   "id": 232100,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "PSYCH 2"
+  },
+  {
+   "id": 232101,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "PSYCH 20"
+  },
+  {
+   "id": 232102,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "PSYCH 3"
+  },
+  {
+   "id": 232103,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "PSYCH 30"
+  },
+  {
+   "id": 232104,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "PSYCH 33"
+  },
+  {
+   "id": 232105,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "PSYCH 35"
+  },
+  {
+   "id": 232106,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "PSYCH 35"
+  },
+  {
+   "id": 232107,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "PSYCH 38"
+  },
+  {
+   "id": 232108,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "PTEC103"
+  },
+  {
+   "id": 232109,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "READ 10"
+  },
+  {
+   "id": 232110,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "READ 10"
+  },
+  {
+   "id": 232111,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "READ 260"
+  },
+  {
+   "id": 232112,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "READ 260"
+  },
+  {
+   "id": 232113,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "REC 60"
+  },
+  {
+   "id": 232114,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "REC 60"
+  },
+  {
+   "id": 232115,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "REC 62"
+  },
+  {
+   "id": 232116,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "REC 62"
+  },
+  {
+   "id": 232117,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "RESP 1"
+  },
+  {
+   "id": 232118,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "RESP 1"
+  },
+  {
+   "id": 232119,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "RESP 11"
+  },
+  {
+   "id": 232120,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "RESP 11"
+  },
+  {
+   "id": 232121,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "RESP 12"
+  },
+  {
+   "id": 232122,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "RESP 12"
+  },
+  {
+   "id": 232123,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "RESP 13"
+  },
+  {
+   "id": 232124,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "RESP 13"
+  },
+  {
+   "id": 232125,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "RESP 200"
+  },
+  {
+   "id": 232126,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "RESP 200"
+  },
+  {
+   "id": 232127,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "RESP 21"
+  },
+  {
+   "id": 232128,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "RESP 21"
+  },
+  {
+   "id": 232129,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "RESP 22"
+  },
+  {
+   "id": 232130,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "RESP 22"
+  },
+  {
+   "id": 232131,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "RESP 23"
+  },
+  {
+   "id": 232132,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "RESP 23"
+  },
+  {
+   "id": 232133,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "RESP 24"
+  },
+  {
+   "id": 232134,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "RESP 24"
+  },
+  {
+   "id": 232135,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "RESP 30"
+  },
+  {
+   "id": 232136,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "RESP 30"
+  },
+  {
+   "id": 232137,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "RESP 31"
+  },
+  {
+   "id": 232138,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "RESP 31"
+  },
+  {
+   "id": 232139,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "RESP 32"
+  },
+  {
+   "id": 232140,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "RESP 32"
+  },
+  {
+   "id": 232141,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "RESP 33"
+  },
+  {
+   "id": 232142,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "RESP 33"
+  },
+  {
+   "id": 232143,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "RESP 34"
+  },
+  {
+   "id": 232144,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "RESP 34"
+  },
+  {
+   "id": 232145,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "RESP 41"
+  },
+  {
+   "id": 232146,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "RESP 41"
+  },
+  {
+   "id": 232147,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "RESP 43"
+  },
+  {
+   "id": 232148,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "RESP 43"
+  },
+  {
+   "id": 232149,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "RESP 53"
+  },
+  {
+   "id": 232150,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "RESP 53"
+  },
+  {
+   "id": 232151,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "RESP 54"
+  },
+  {
+   "id": 232152,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "RESP 54"
+  },
+  {
+   "id": 232153,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "RNSG 10A"
+  },
+  {
+   "id": 232154,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "RNSG 10A"
+  },
+  {
+   "id": 232155,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "RNSG 10B"
+  },
+  {
+   "id": 232156,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "RNSG 10B"
+  },
+  {
+   "id": 232157,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "RNSG 11A"
+  },
+  {
+   "id": 232158,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "RNSG 11A"
+  },
+  {
+   "id": 232159,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "RNSG 11B"
+  },
+  {
+   "id": 232160,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "RNSG 11B"
+  },
+  {
+   "id": 232161,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "RNSG 12"
+  },
+  {
+   "id": 232162,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "RNSG 12"
+  },
+  {
+   "id": 232163,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "RNSG 13"
+  },
+  {
+   "id": 232164,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "RNSG 13"
+  },
+  {
+   "id": 232165,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "RNSG 20A"
+  },
+  {
+   "id": 232166,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "RNSG 20A"
+  },
+  {
+   "id": 232167,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "RNSG 20B"
+  },
+  {
+   "id": 232168,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "RNSG 20B"
+  },
+  {
+   "id": 232169,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "RNSG 21A"
+  },
+  {
+   "id": 232170,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "RNSG 21A"
+  },
+  {
+   "id": 232171,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "RNSG 21B"
+  },
+  {
+   "id": 232172,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "RNSG 21B"
+  },
+  {
+   "id": 232173,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "RNSG 22A"
+  },
+  {
+   "id": 232174,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "RNSG 22A"
+  },
+  {
+   "id": 232175,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "RNSG 22B"
+  },
+  {
+   "id": 232176,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "RNSG 22B"
+  },
+  {
+   "id": 232177,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "RNSG 31A"
+  },
+  {
+   "id": 232178,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "RNSG 31A"
+  },
+  {
+   "id": 232179,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "RNSG 31B"
+  },
+  {
+   "id": 232180,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "RNSG 31B"
+  },
+  {
+   "id": 232181,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "RNSG 41A"
+  },
+  {
+   "id": 232182,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "RNSG 41A"
+  },
+  {
+   "id": 232183,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "RNSG 41B"
+  },
+  {
+   "id": 232184,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "RNSG 41B"
+  },
+  {
+   "id": 232185,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "RNSG 42A"
+  },
+  {
+   "id": 232186,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "RNSG 42A"
+  },
+  {
+   "id": 232187,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "RNSG 42B"
+  },
+  {
+   "id": 232188,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "RNSG 42B"
+  },
+  {
+   "id": 232189,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "SNLAN 2B"
+  },
+  {
+   "id": 232190,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "SNLAN1A"
+  },
+  {
+   "id": 232191,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "SNLAN1B"
+  },
+  {
+   "id": 232192,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "SOC10"
+  },
+  {
+   "id": 232193,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "SOC16"
+  },
+  {
+   "id": 232194,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "SOC17"
+  },
+  {
+   "id": 232195,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "SOC18"
+  },
+  {
+   "id": 232196,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "SOC2"
+  },
+  {
+   "id": 232197,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "SOC5"
+  },
+  {
+   "id": 232198,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "SOCIC1000"
+  },
+  {
+   "id": 232199,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "SPAN 2A"
+  },
+  {
+   "id": 232200,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "SPAN 2B"
+  },
+  {
+   "id": 232201,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "SPAN 9"
+  },
+  {
+   "id": 232202,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "SPAN 9"
+  },
+  {
+   "id": 232203,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "SPAN1A"
+  },
+  {
+   "id": 232204,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "SPAN1B"
+  },
+  {
+   "id": 232205,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "SR 220"
+  },
+  {
+   "id": 232206,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "SR 220"
+  },
+  {
+   "id": 232207,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "SR 222"
+  },
+  {
+   "id": 232208,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "SR 222"
+  },
+  {
+   "id": 232209,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "STAT C1000"
+  },
+  {
+   "id": 232210,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "STAT C1000E"
+  },
+  {
+   "id": 232211,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "SURG 101"
+  },
+  {
+   "id": 232212,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "SURG 101"
+  },
+  {
+   "id": 232213,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "SURG 101L"
+  },
+  {
+   "id": 232214,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "SURG 101L"
+  },
+  {
+   "id": 232215,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "SURG 102"
+  },
+  {
+   "id": 232216,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "SURG 102"
+  },
+  {
+   "id": 232217,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "SURG 102L"
+  },
+  {
+   "id": 232218,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "SURG 102L"
+  },
+  {
+   "id": 232219,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "SURG 103"
+  },
+  {
+   "id": 232220,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "SURG 103"
+  },
+  {
+   "id": 232221,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "SURG 103L"
+  },
+  {
+   "id": 232222,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "SURG 103L"
+  },
+  {
+   "id": 232223,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "SURG 104"
+  },
+  {
+   "id": 232224,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "SURG 104"
+  },
+  {
+   "id": 232225,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "SURG 200"
+  },
+  {
+   "id": 232226,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "SURG 200"
+  },
+  {
+   "id": 232227,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "SWHS 5"
+  },
+  {
+   "id": 232228,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "SWHS 5"
+  },
+  {
+   "id": 232229,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "SWHS 6"
+  },
+  {
+   "id": 232230,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "SWHS 6"
+  },
+  {
+   "id": 232231,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "SWHS 7"
+  },
+  {
+   "id": 232232,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "SWHS 7"
+  },
+  {
+   "id": 232233,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "TOLD 1A"
+  },
+  {
+   "id": 232234,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "TOLD 1A"
+  },
+  {
+   "id": 232235,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "VOC 230"
+  },
+  {
+   "id": 232236,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "VOC 230"
+  },
+  {
+   "id": 232237,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "VOC 251"
+  },
+  {
+   "id": 232238,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "VOC 251"
+  },
+  {
+   "id": 232239,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "WORK 201"
+  },
+  {
+   "id": 232240,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "WORK 201"
+  },
+  {
+   "id": 232241,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "WORK 215"
+  },
+  {
+   "id": 232242,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "WORK 215"
+  },
+  {
+   "id": 232243,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "WORK 220"
+  },
+  {
+   "id": 232244,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "WORK 220"
+  },
+  {
+   "id": 232245,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "WORK 221"
+  },
+  {
+   "id": 232246,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "WORK 221"
+  },
+  {
+   "id": 232247,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "WORK 222"
+  },
+  {
+   "id": 232248,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "WORK 222"
+  },
+  {
+   "id": 232249,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "WORK 223"
+  },
+  {
+   "id": 232250,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "WORK 223"
+  },
+  {
+   "id": 232251,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "WORK 224"
+  },
+  {
+   "id": 232252,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "WORK 224"
+  },
+  {
+   "id": 232253,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "WORK 225"
+  },
+  {
+   "id": 232254,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "WORK 225"
+  },
+  {
+   "id": 232255,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "WORK 226"
+  },
+  {
+   "id": 232256,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "WORK 226"
+  },
+  {
+   "id": 232257,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "WORK 227"
+  },
+  {
+   "id": 232258,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "WORK 227"
+  },
+  {
+   "id": 232259,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "WORK 228"
+  },
+  {
+   "id": 232260,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "WORK 228"
+  },
+  {
+   "id": 232261,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "WORK 229"
+  },
+  {
+   "id": 232262,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "WORK 229"
+  },
+  {
+   "id": 232263,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "WORK 230"
+  },
+  {
+   "id": 232264,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "WORK 230"
+  },
+  {
+   "id": 232265,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "WORK 250"
+  },
+  {
+   "id": 232266,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "WORK 250"
+  },
+  {
+   "id": 232267,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "WORK 252"
+  },
+  {
+   "id": 232268,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "WORK 252"
+  },
+  {
+   "id": 232269,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "WORK 271"
+  },
+  {
+   "id": 232270,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "WORK 271"
+  },
+  {
+   "id": 232271,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "WORK 274"
+  },
+  {
+   "id": 232272,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "WORK 274"
+  },
+  {
+   "id": 232273,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "WORK 280"
+  },
+  {
+   "id": 232274,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "WORK 280"
+  },
+  {
+   "id": 232275,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "WORK 282"
+  },
+  {
+   "id": 232276,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "WORK 282"
+  },
+  {
+   "id": 232277,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "WT 42"
+  },
+  {
+   "id": 232278,
+   "kind": "slo",
+   "college": "College of the Redwoods",
+   "course_code": "WT 42"
+  },
+  {
+   "id": 232279,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "WT40"
+  },
+  {
+   "id": 232280,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "WT53"
+  },
+  {
+   "id": 232281,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "WT56"
+  },
+  {
+   "id": 232282,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "WT60"
+  },
+  {
+   "id": 232283,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "WT61"
+  },
+  {
+   "id": 232284,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "WT63"
+  },
+  {
+   "id": 232285,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "WT64"
+  },
+  {
+   "id": 232286,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "WT67"
+  },
+  {
+   "id": 232287,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "WT80"
+  },
+  {
+   "id": 232288,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "WT90"
+  },
+  {
+   "id": 232289,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "WT91"
+  },
+  {
+   "id": 232290,
+   "kind": "objective",
+   "college": "College of the Redwoods",
+   "course_code": "YUR1A"
+  }
+ ],
+ "rollback": "delete from public.course_outcomes where id in (231373, 231374, 231375, 231376, 231377, 231378, 231379, 231380, 231381, 231382, 231383, 231384, 231385, 231386, 231387, 231388, 231389, 231390, 231391, 231392, 231393, 231394, 231395, 231396, 231397, 231398, 231399, 231400, 231401, 231402, 231403, 231404, 231405, 231406, 231407, 231408, 231409, 231410, 231411, 231412, 231413, 231414, 231415, 231416, 231417, 231418, 231419, 231420, 231421, 231422, 231423, 231424, 231425, 231426, 231427, 231428, 231429, 231430, 231431, 231432, 231433, 231434, 231435, 231436, 231437, 231438, 231439, 231440, 231441, 231442, 231443, 231444, 231445, 231446, 231447, 231448, 231449, 231450, 231451, 231452, 231453, 231454, 231455, 231456, 231457, 231458, 231459, 231460, 231461, 231462, 231463, 231464, 231465, 231466, 231467, 231468, 231469, 231470, 231471, 231472, 231473, 231474, 231475, 231476, 231477, 231478, 231479, 231480, 231481, 231482, 231483, 231484, 231485, 231486, 231487, 231488, 231489, 231490, 231491, 231492, 231493, 231494, 231495, 231496, 231497, 231498, 231499, 231500, 231501, 231502, 231503, 231504, 231505, 231506, 231507, 231508, 231509, 231510, 231511, 231512, 231513, 231514, 231515, 231516, 231517, 231518, 231519, 231520, 231521, 231522, 231523, 231524, 231525, 231526, 231527, 231528, 231529, 231530, 231531, 231532, 231533, 231534, 231535, 231536, 231537, 231538, 231539, 231540, 231541, 231542, 231543, 231544, 231545, 231546, 231547, 231548, 231549, 231550, 231551, 231552, 231553, 231554, 231555, 231556, 231557, 231558, 231559, 231560, 231561, 231562, 231563, 231564, 231565, 231566, 231567, 231568, 231569, 231570, 231571, 231572, 231573, 231574, 231575, 231576, 231577, 231578, 231579, 231580, 231581, 231582, 231583, 231584, 231585, 231586, 231587, 231588, 231589, 231590, 231591, 231592, 231593, 231594, 231595, 231596, 231597, 231598, 231599, 231600, 231601, 231602, 231603, 231604, 231605, 231606, 231607, 231608, 231609, 231610, 231611, 231612, 231613, 231614, 231615, 231616, 231617, 231618, 231619, 231620, 231621, 231622, 231623, 231624, 231625, 231626, 231627, 231628, 231629, 231630, 231631, 231632, 231633, 231634, 231635, 231636, 231637, 231638, 231639, 231640, 231641, 231642, 231643, 231644, 231645, 231646, 231647, 231648, 231649, 231650, 231651, 231652, 231653, 231654, 231655, 231656, 231657, 231658, 231659, 231660, 231661, 231662, 231663, 231664, 231665, 231666, 231667, 231668, 231669, 231670, 231671, 231672, 231673, 231674, 231675, 231676, 231677, 231678, 231679, 231680, 231681, 231682, 231683, 231684, 231685, 231686, 231687, 231688, 231689, 231690, 231691, 231692, 231693, 231694, 231695, 231696, 231697, 231698, 231699, 231700, 231701, 231702, 231703, 231704, 231705, 231706, 231707, 231708, 231709, 231710, 231711, 231712, 231713, 231714, 231715, 231716, 231717, 231718, 231719, 231720, 231721, 231722, 231723, 231724, 231725, 231726, 231727, 231728, 231729, 231730, 231731, 231732, 231733, 231734, 231735, 231736, 231737, 231738, 231739, 231740, 231741, 231742, 231743, 231744, 231745, 231746, 231747, 231748, 231749, 231750, 231751, 231752, 231753, 231754, 231755, 231756, 231757, 231758, 231759, 231760, 231761, 231762, 231763, 231764, 231765, 231766, 231767, 231768, 231769, 231770, 231771, 231772, 231773, 231774, 231775, 231776, 231777, 231778, 231779, 231780, 231781, 231782, 231783, 231784, 231785, 231786, 231787, 231788, 231789, 231790, 231791, 231792, 231793, 231794, 231795, 231796, 231797, 231798, 231799, 231800, 231801, 231802, 231803, 231804, 231805, 231806, 231807, 231808, 231809, 231810, 231811, 231812, 231813, 231814, 231815, 231816, 231817, 231818, 231819, 231820, 231821, 231822, 231823, 231824, 231825, 231826, 231827, 231828, 231829, 231830, 231831, 231832, 231833, 231834, 231835, 231836, 231837, 231838, 231839, 231840, 231841, 231842, 231843, 231844, 231845, 231846, 231847, 231848, 231849, 231850, 231851, 231852, 231853, 231854, 231855, 231856, 231857, 231858, 231859, 231860, 231861, 231862, 231863, 231864, 231865, 231866, 231867, 231868, 231869, 231870, 231871, 231872, 231873, 231874, 231875, 231876, 231877, 231878, 231879, 231880, 231881, 231882, 231883, 231884, 231885, 231886, 231887, 231888, 231889, 231890, 231891, 231892, 231893, 231894, 231895, 231896, 231897, 231898, 231899, 231900, 231901, 231902, 231903, 231904, 231905, 231906, 231907, 231908, 231909, 231910, 231911, 231912, 231913, 231914, 231915, 231916, 231917, 231918, 231919, 231920, 231921, 231922, 231923, 231924, 231925, 231926, 231927, 231928, 231929, 231930, 231931, 231932, 231933, 231934, 231935, 231936, 231937, 231938, 231939, 231940, 231941, 231942, 231943, 231944, 231945, 231946, 231947, 231948, 231949, 231950, 231951, 231952, 231953, 231954, 231955, 231956, 231957, 231958, 231959, 231960, 231961, 231962, 231963, 231964, 231965, 231966, 231967, 231968, 231969, 231970, 231971, 231972, 231973, 231974, 231975, 231976, 231977, 231978, 231979, 231980, 231981, 231982, 231983, 231984, 231985, 231986, 231987, 231988, 231989, 231990, 231991, 231992, 231993, 231994, 231995, 231996, 231997, 231998, 231999, 232000, 232001, 232002, 232003, 232004, 232005, 232006, 232007, 232008, 232009, 232010, 232011, 232012, 232013, 232014, 232015, 232016, 232017, 232018, 232019, 232020, 232021, 232022, 232023, 232024, 232025, 232026, 232027, 232028, 232029, 232030, 232031, 232032, 232033, 232034, 232035, 232036, 232037, 232038, 232039, 232040, 232041, 232042, 232043, 232044, 232045, 232046, 232047, 232048, 232049, 232050, 232051, 232052, 232053, 232054, 232055, 232056, 232057, 232058, 232059, 232060, 232061, 232062, 232063, 232064, 232065, 232066, 232067, 232068, 232069, 232070, 232071, 232072, 232073, 232074, 232075, 232076, 232077, 232078, 232079, 232080, 232081, 232082, 232083, 232084, 232085, 232086, 232087, 232088, 232089, 232090, 232091, 232092, 232093, 232094, 232095, 232096, 232097, 232098, 232099, 232100, 232101, 232102, 232103, 232104, 232105, 232106, 232107, 232108, 232109, 232110, 232111, 232112, 232113, 232114, 232115, 232116, 232117, 232118, 232119, 232120, 232121, 232122, 232123, 232124, 232125, 232126, 232127, 232128, 232129, 232130, 232131, 232132, 232133, 232134, 232135, 232136, 232137, 232138, 232139, 232140, 232141, 232142, 232143, 232144, 232145, 232146, 232147, 232148, 232149, 232150, 232151, 232152, 232153, 232154, 232155, 232156, 232157, 232158, 232159, 232160, 232161, 232162, 232163, 232164, 232165, 232166, 232167, 232168, 232169, 232170, 232171, 232172, 232173, 232174, 232175, 232176, 232177, 232178, 232179, 232180, 232181, 232182, 232183, 232184, 232185, 232186, 232187, 232188, 232189, 232190, 232191, 232192, 232193, 232194, 232195, 232196, 232197, 232198, 232199, 232200, 232201, 232202, 232203, 232204, 232205, 232206, 232207, 232208, 232209, 232210, 232211, 232212, 232213, 232214, 232215, 232216, 232217, 232218, 232219, 232220, 232221, 232222, 232223, 232224, 232225, 232226, 232227, 232228, 232229, 232230, 232231, 232232, 232233, 232234, 232235, 232236, 232237, 232238, 232239, 232240, 232241, 232242, 232243, 232244, 232245, 232246, 232247, 232248, 232249, 232250, 232251, 232252, 232253, 232254, 232255, 232256, 232257, 232258, 232259, 232260, 232261, 232262, 232263, 232264, 232265, 232266, 232267, 232268, 232269, 232270, 232271, 232272, 232273, 232274, 232275, 232276, 232277, 232278, 232279, 232280, 232281, 232282, 232283, 232284, 232285, 232286, 232287, 232288, 232289, 232290);",
+ "rollback_by_key_if_error": null,
+ "rollback_note": "rollback deletes the ids the responses named. rollback_by_key_if_error is filed only when error is set: a batch may have committed without its response. It takes every row of the sent kinds and (college, read_run) pairs, including any an earlier load of the same read inserted."
+}
