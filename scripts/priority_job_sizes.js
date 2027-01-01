@@ -11,7 +11,9 @@
      pathways     a candidate pathway that lacks a stage counts as the courses of its program and of the programs that feed it
                   (kb/reference/cpl_pathways_candidates.json).
      mids         a common course counts as its member courses.
-     codes        a local subject code at a college counts as the courses under it.
+     codes        a local subject code at a college counts as the courses under it: a credit job (`band: "credit"`) the credit
+                  courses alone, a noncredit job (`band: "noncredit"`) the noncredit and noncredit enhanced ones, and a job
+                  about the whole code, which names no band, all of them.
      courses      a course counts as itself, where an active program at that college holds it.
      credentials  a credential or exhibit counts as the courses it is credited toward, or could be by the course match on
                   file (library/adopt/adopt_data.json `a` and `c`, library/adopt/adopt_more.json `ab` and `ax`).
@@ -33,6 +35,11 @@ const LIVE = "kb/status/commons_data.json", COURSES = "kb/reference/coci_program
   PATHWAYS = "kb/reference/cpl_pathways_candidates.json";
 /* The course statuses the live table keeps (chatbox/build_program_courses.py). */
 const TAUGHT = new Set(["Active", "Approved", "Active - Teachout Only"]);
+
+/* The bands of a subject list's rows (kb/_build_subject_courses.py): C credit, N noncredit, E noncredit enhanced. A course the
+   catalog alone lists has none, so it counts only where the job is about the whole code. */
+const BANDS = { credit: ["C"], noncredit: ["N", "E"] };
+const inBand = (band, mark) => { if (!band) return true; if (!BANDS[band]) throw new Error("no such band: " + band); return BANDS[band].indexOf(mark) >= 0; };
 
 /* kb/course_key.py, raw_key then fold: upper case, no spaces or hyphens, leading zeros of a number dropped. */
 const keyOf = (s) => String(s == null ? "" : s).toUpperCase().replace(/[\s-]+/g, "").replace(/(^|[^0-9.])0+(?=[0-9])/g, "$1");
@@ -91,17 +98,17 @@ function load(root, files) {
     return n == null ? null : Math.max(n - (o.slo_courses_on_active || 0), n - (o.objective_courses_on_active || 0));
   };
 
-  /* The subject lists: each course's spelling by its control number, and the courses under each local code. */
+  /* The subject lists: each course's spelling by its control number, and the courses under each local code, each with its band. */
   const lists = () => once("lists", [], () => {
     const control = {}, codes = {};
     dir(LISTS, ".json").forEach((d) => {
       if (!d || !d.codes || !Array.isArray(d.columns)) return;
-      const id = colleges().by[nameOf(d.college)], nI = d.columns.indexOf("number"), cI = d.columns.indexOf("control");
+      const id = colleges().by[nameOf(d.college)], nI = d.columns.indexOf("number"), cI = d.columns.indexOf("control"), bI = d.columns.indexOf("band");
       if (!id) return;
       Object.keys(d.codes).forEach((code) => d.codes[code].forEach((r) => {
         const n = String(r[nI] || ""), k = keyOf(keyOf(n).indexOf(keyOf(code)) === 0 ? n : code + " " + n), at = id + "|" + code.toUpperCase().trim();
         if (r[cI]) control[String(r[cI])] = { id, key: k };
-        (codes[at] = codes[at] || []).push(k);
+        (codes[at] = codes[at] || []).push([k, r[bI]]);
       }));
     });
     return { control, codes };
@@ -217,7 +224,7 @@ function load(root, files) {
     if (covers.heldExhibits) return of({ courses: heldExhibits() });
     if (covers.letters) {
       const want = covers.letters.map((x) => String(x).toUpperCase().trim());
-      return of({ codes: Object.keys(lists().codes).map((k) => k.split("|")).filter((k) => want.indexOf(k[1]) >= 0), byId: true });
+      return of({ codes: Object.keys(lists().codes).map((k) => k.split("|")).filter((k) => want.indexOf(k[1]) >= 0), byId: true, band: covers.band });
     }
     if (covers.colleges) {
       const n = covers.colleges.map((c) => activeAt(collegeId(c)));
@@ -237,7 +244,7 @@ function load(root, files) {
     let by = null;
     if (covers.courses) { by = "courses"; each(covers.courses, ([c, code], add) => add(pair(c, code))); }
     else if (covers.programs) { by = "programs"; each(covers.programs, (cn, add) => [].concat(cn).forEach((k) => (A.programs[k] || []).forEach(add))); }
-    else if (covers.codes) { by = "codes"; each(covers.codes, ([c, code], add) => { const id = covers.byId ? c : collegeId(c); (lists().codes[id + "|" + String(code).toUpperCase().trim()] || []).forEach((k) => add(id + "|" + k)); }); }
+    else if (covers.codes) { by = "codes"; each(covers.codes, ([c, code], add) => { const id = covers.byId ? c : collegeId(c); (lists().codes[id + "|" + String(code).toUpperCase().trim()] || []).forEach(([k, mark]) => { if (inBand(covers.band, mark)) add(id + "|" + k); }); }); }
     else if (covers.mids) {
       const M = members();
       if (!M) return null;
