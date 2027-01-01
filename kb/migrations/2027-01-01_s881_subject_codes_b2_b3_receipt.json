@@ -8,8 +8,8 @@
   "subjects-lr-job7-b2-20261231@bot",
   "subjects-lr-job7-b3-20261231@bot"
  ],
- "status": "not applied: waits for Sam's typed yes",
- "ruling": "__SAMS_YES__",
+ "status": "not applied yet",
+ "ruling": "Sam, January 1, 2027, 6:28 AM PT, in session: \"Renewed, all three\"",
  "staged_by": {
   "who": "COBIx, #3358",
   "batch_2_refile_sql_sha256": "339ec850c93fb0112f57ae3ec35b88112a06e33e79378233f8d9c795e05c1527",
@@ -333,8 +333,8 @@
    "batch": 3
   }
  ],
- "rows_md5": "08c5461496b7c844a9eaf813b6859c41",
- "rows_md5_rule": "md5 of each INSERT row's course_id, a tab and its value, joined by newline, in course_id order; taken again once the yes is filled in",
+ "rows_md5": "e430deee6332da2a13bd63b9921f3fa6",
+ "rows_md5_rule": "md5 of each INSERT row's course_id, a tab and its value, joined by newline, in course_id order",
  "left_alone": [
   "SUBJ:chabot|PEACBTC|credit: the title a person saved on November 26, 2026"
  ],
