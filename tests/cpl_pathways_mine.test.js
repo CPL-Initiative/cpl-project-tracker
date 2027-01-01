@@ -175,6 +175,7 @@ const number = (s) => Number(String(s).replace(/[^\d.]/g, ""));
   check("⭐ (d) no small count of people is printed anywhere on the page: veterans, transcripts, students", !/\b(6|2|4)( of \d+)? (veterans|students|CPL students|Joint)/.test(txt(p.root)), txt(p.root).slice(0, 900));
   p.fig("statewide benchmarks").click(); await p.settle();
   check("⭐ (d) nor in the benchmarks, which a public file carries", counts(p.panel())["CPL students"] === "<10 of 500", counts(p.panel()));
+  check("⭐ (b) the benchmarks' units are the applied ones, and say so", counts(p.panel())["Applied units"] === "30 of 3,000" && !/eligible/i.test(txt(p.panel())), counts(p.panel()));
   p.w.close();
 
   // ── (e) every link and every control leads somewhere ──

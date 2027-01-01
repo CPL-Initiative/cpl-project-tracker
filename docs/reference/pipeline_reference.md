@@ -123,10 +123,15 @@ breakdowns).
 | # | Criterion | Threshold |
 |---|-----------|-----------|
 | 1 | Student Volume | Students ≥ 500 |
-| 2 | Articulation Depth | Eligible Units ≥ 3,000 |
-| 3 | Avg Eligible Units/Student | AverageUnits ≥ 5 |
+| 2 | Articulation Depth | Applied units (`Units`) ≥ 3,000 |
+| 3 | Avg Applied Units/Student | AverageUnits ≥ 5 |
 | 4 | Transcription Rate | TranscribedUnits/Units ≥ 25% |
 | 5 | Avg Transcribed Units/Student | TranscribedAverage ≥ 3 |
+
+⚠️ The feed's `Units`, and so the Worker's *ELIGIBLE UNITS*, is MAP's **applied** units: it equals
+`map_dash_student_totals_daily.applied_units` at every college and never `eligible_units` (measured 2027-01-01: 111 of
+111; 317,264 applied, 1,809,720 eligible). A 0 there is true: nothing is applied yet. Pages say *Applied units* (Sam,
+2026-12-06); `tests/benchmark_units_are_applied.test.js` holds both.
 
 - **Leading**: meets ≥ 3 of 5
 - **Advancing**: not Leading and not Inactive

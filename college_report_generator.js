@@ -672,7 +672,7 @@
             + '## Statewide Benchmarks (all ' + statewide.count + ' colleges)\n'
             + '- Students served: ' + fmtNum(statewide.students) + ' (avg ' + fmtNum(statewide.students_avg) + '/college)\n'
             + '- Veterans: ' + fmtNum(statewide.veterans) + ' (avg ' + fmtNum(statewide.veterans_avg) + '/college)\n'
-            + '- Eligible units: ' + fmtNum(statewide.eligible_units) + ' (avg ' + fmtNum(statewide.eligible_units_avg) + '/college)\n'
+            + '- Applied units: ' + fmtNum(statewide.eligible_units) + ' (avg ' + fmtNum(statewide.eligible_units_avg) + '/college)\n'
             + '- Transcribed units: ' + fmtNum(statewide.transcribed_units) + ' (avg ' + fmtNum(statewide.transcribed_units_avg) + '/college)\n'
             + '- Credit recs: ' + fmtNum(statewide.credit_recs) + ' (avg ' + fmtNum(statewide.credit_recs_avg) + '/college)\n'
             + '- Savings: ' + fmtDollar(statewide.savings) + ' (avg ' + fmtDollar(statewide.savings_avg) + '/college)\n\n';
@@ -681,7 +681,7 @@
             var b = tiers[t]; if (!b) return;
             benchHeader += '### ' + t + ' tier (' + b.count + ' colleges, per-college averages)\n'
                 + '- Students: ' + fmtNum(b.students_avg) + ' | Veterans: ' + fmtNum(b.veterans_avg)
-                + ' | Eligible units: ' + fmtNum(b.eligible_units_avg) + ' | Transcribed: ' + fmtNum(b.transcribed_units_avg)
+                + ' | Applied units: ' + fmtNum(b.eligible_units_avg) + ' | Transcribed: ' + fmtNum(b.transcribed_units_avg)
                 + ' | Credit recs: ' + fmtNum(b.credit_recs_avg) + ' | Trans rate: ' + fmtPct(b.trans_rate_avg)
                 + ' | Savings: ' + fmtDollar(b.savings_avg) + '\n';
         });
@@ -696,7 +696,7 @@
                 + '- Students served: ' + fmtNum(c.students)
                     + (vsTierStudents != null ? ' (' + vsTierStudents.toFixed(2) + 'x ' + c.tier + '-tier avg)' : '') + '\n'
                 + '- Population mix: ' + fmtNum(c.veterans) + ' veterans, ' + fmtNum(c.working_adults) + ' working adults, ' + fmtNum(c.apprentices) + ' apprentices\n'
-                + '- Eligible units: ' + fmtNum(c.eligible_units) + ' | Transcribed: ' + fmtNum(c.transcribed_units)
+                + '- Applied units: ' + fmtNum(c.eligible_units) + ' | Transcribed: ' + fmtNum(c.transcribed_units)
                     + ' (trans rate ' + fmtPct(c.trans_rate) + ')'
                     + (vsTierTrans != null ? ', ' + vsTierTrans.toFixed(2) + 'x ' + c.tier + '-tier avg transcribed' : '') + '\n'
                 + '- MAP Exhibits: ' + fmtNum(c.exhibits) + ' | Credit recs: ' + fmtNum(c.credit_recs) + ' | Disciplines covered: ' + fmtNum(c.disciplines) + '\n'

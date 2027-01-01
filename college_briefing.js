@@ -2268,28 +2268,37 @@
    * from the UNROUNDED ratio for the same reason `met` does.
    *
    * `noun` is what the criterion counts and `need` the number it asks for, for
-   * a list that prints the college's own figure beside it. */
+   * a list that prints the college's own figure beside it.
+   *
+   * ⚠ THE UNITS ARE MAP'S APPLIED UNITS. The feed's Units field equals the
+   * student totals' applied units at every college, and never the units its
+   * students are eligible for (2027-01-01: 13 colleges read 0 here while their
+   * students are eligible for 403 to 45,402 units). So the word is *applied*
+   * (Sam, 2026-12-06: the public term is Applied units, never Eligible units),
+   * and a 0 is true: none has been applied yet.
+   *
+   * `reads` names the figures a criterion is worked out from. */
   var TIER_CRITERIA = [
-    { label: "At least 500 CPL students", short: "500 CPL students", noun: "CPL students", need: 500, kind: "size",
+    { label: "At least 500 CPL students", short: "500 CPL students", noun: "CPL students", need: 500, kind: "size", reads: ["students"],
       get: function (c) { return num(c.students); },
       met: function (c) { return num(c.students) >= 500; },
       ratio: function (c) { return (num(c.students) || 0) / 500; },
       show: function (c) { return fmt(num(c.students)); } },
-    { label: "At least 3,000 units of eligible credit", short: "3,000 units of eligible credit", noun: "Eligible units", need: 3000, kind: "size",
+    { label: "At least 3,000 applied units", short: "3,000 applied units", noun: "Applied units", need: 3000, kind: "size", reads: ["units"],
       get: function (c) { return num(c.units); },
       met: function (c) { return num(c.units) >= 3000; },
       ratio: function (c) { return (num(c.units) || 0) / 3000; },
       show: function (c) { return fmt(Math.round(num(c.units))); } },
-    { label: "At least 5 eligible units per student", short: "5 eligible units per student", noun: "Eligible units per student", need: 5, kind: "depth",
+    { label: "At least 5 applied units per student", short: "5 applied units per student", noun: "Applied units per student", need: 5, kind: "depth", reads: ["avgUnits"],
       met: function (c) { return num(c.avgUnits) >= 5; },
       ratio: function (c) { return (num(c.avgUnits) || 0) / 5; },
       show: function (c) { return String(Math.round(num(c.avgUnits) * 10) / 10); } },
-    { label: "At least 25% of eligible units marked transcribed in MAP",
-      short: "25% of eligible units marked transcribed in MAP", noun: "Eligible units marked transcribed in MAP", kind: "mark",
+    { label: "At least 25% of applied units marked transcribed in MAP",
+      short: "25% of applied units marked transcribed in MAP", noun: "Applied units marked transcribed in MAP", kind: "mark", reads: ["units", "transcribedUnits"],
       met: function (c) { return num(c.units) > 0 && (num(c.transcribedUnits) / num(c.units)) >= 0.25; },
       ratio: function (c) { return num(c.units) > 0 ? (num(c.transcribedUnits) / num(c.units)) / 0.25 : 0; },
       show: function (c) { return (num(c.transcriptionRate) || 0) + "%"; } },
-    { label: "At least 3 transcribed units per student", short: "3 transcribed units per student", noun: "Transcribed units per student", need: 3, kind: "mark",
+    { label: "At least 3 transcribed units per student", short: "3 transcribed units per student", noun: "Transcribed units per student", need: 3, kind: "mark", reads: ["avgTranscribed"],
       met: function (c) { return num(c.avgTranscribed) >= 3; },
       ratio: function (c) { return (num(c.avgTranscribed) || 0) / 3; },
       show: function (c) { return String(Math.round(num(c.avgTranscribed) * 100) / 100); } }
@@ -2306,6 +2315,10 @@
       });
     });
     if (!found) return null;
+    /* A figure the file does not hold is unknown, and num(null) is 0: every
+     * line, the tier's own name among them, would then be built on a zero
+     * nobody reported. So a college with one unknown has no standing at all. */
+    if (TIER_CRITERIA.some(function (cr) { return cr.reads.some(function (k) { return numN(found[k]) == null; }); })) return null;
     var list = TIER_CRITERIA.map(function (cr) {
       return { label: cr.label, short: cr.short, noun: cr.noun, need: cr.need, kind: cr.kind, met: !!cr.met(found),
                actual: cr.show(found), ratio: cr.ratio(found) };
@@ -3346,7 +3359,7 @@
       var tierBody = "";
       tierBody += '<div class="cb-note" style="margin-top:-4px">Every college is placed in one of three tiers by the same '
         + "five criteria: <b>Leading</b> meets three or more, <b>Advancing</b> one or two, <b>Inactive</b> has "
-        + "essentially no CPL recorded. The five count students, eligible units, units per student, and how much "
+        + "essentially no CPL recorded. The five count students, applied units, units per student, and how much "
         + "of that credit is <b>marked transcribed in MAP</b>.</div>";
       tierBody += '<div class="cb-tier">';
       if (ts.mismatch) {
@@ -3356,7 +3369,7 @@
           + "that disagrees with the figure above it, we are holding the list back.</p>";
       } else if (ts.tier === "inactive") {
         tierBody += "<p><b>Inactive</b> is assigned when a college has almost no CPL recorded in MAP at all — fewer than "
-          + "ten students and no eligible units — rather than by counting the five criteria. It reflects what has "
+          + "ten students and no applied units — rather than by counting the five criteria. It reflects what has "
           + "been <b>recorded</b>, so if CPL is happening here it is not reaching MAP, and that is the thing to "
           + "fix first.</p>";
       } else {
