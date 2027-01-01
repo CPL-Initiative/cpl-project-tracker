@@ -259,7 +259,7 @@
     ".cplpw-list .cplpwc-act { display:inline-block; min-height:24px; margin:0; padding:0; border:0; background:none; font:inherit; font-weight:600; color: var(--cobalt); text-underline-offset:3px; text-align:left; white-space:normal; cursor:pointer; }",
     ".cplpw-list .cplpwc-act:focus-visible { outline:2px solid var(--cobalt); outline-offset:2px; }",
     ".cplpw-list .cplpwc-right { display:block; }",
-    ".cplpw-list .cplpwc-nowrap td { vertical-align:middle; }",   // one line a row: its words to press stand level with the rest
+    ".cplpw-list :is(.cplpwc-nowrap, .cplpwo-nowrap) td { vertical-align:middle; }",   // one line a row: its words to press stand level with the rest
     ".cplpw-backrow { margin:14px 0 6px; }",
     /* Programs or Credentials, and the recommended credentials a college could adopt (Sam, 2026-11-06, the mock). */
     ".cplpw-lens { display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 24px; margin:6px 0 4px; padding-bottom:8px; border-bottom:1px solid var(--border); }",

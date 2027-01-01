@@ -69,14 +69,14 @@
   }
 
   function list(o) {
-    var all = rows(o.block, o.meta), W = window.CPL_PATHWAYS_WAY.words;
+    var all = rows(o.block, o.meta), many = window.CPL_PATHWAYS_WAY.words.many, num = window.CPL_PATHWAYS_SEARCH.rows.num;
     function names(list) { return list.map(function (x) { return x.t; }).join("; "); }
     function count(f) { return all.filter(function (r) { return r.f === f; }).length; }
     function lead(f) {
       var n = all.filter(function (r) { return !r.off; }).length, k = count(f || "adopt-now"), confirm = " Faculty confirm each match.";
-      if (f === NONE) return W.many(k, "occupation") + " of " + o.meta.region + " with no program matched at " + o.college + ".";
-      if (f) return W.num(k) + " of " + W.many(n, "occupation") + " at " + o.college + "." + confirm;
-      return W.many(n, "occupation") + (n === 1 ? " lines" : " line") + " up with programs or courses at " + o.college + "." + (k ? " " + W.num(k) + (k === 1 ? " has" : " have") + " CPL to adopt now." : "") + confirm;
+      if (f === NONE) return many(k, "occupation") + " of " + o.meta.region + " with no program matched at " + o.college + ".";
+      if (f) return num(k) + " of " + many(n, "occupation") + " at " + o.college + "." + confirm;
+      return many(n, "occupation") + (n === 1 ? " lines" : " line") + " up with programs or courses at " + o.college + "." + (k ? " " + num(k) + (k === 1 ? " has" : " have") + " CPL to adopt now." : "") + confirm;
     }
     var spec = {
       prefix: "cplpwo-", frPrefix: "cplpwo-fr-", fixedRows: true, findWords: true,
