@@ -1,0 +1,2442 @@
+{
+ "run": "53170464280",
+ "index": "kb/course_outline_index/index_rio_hondo_passed_over_s881.json",
+ "host": "https://riohondo.curriqunet.com/",
+ "system": "curriqunet",
+ "source_kind": "course_outline",
+ "slugs": "rio_hondo",
+ "part": 1,
+ "of": 1,
+ "wanted": 52,
+ "slice": 52,
+ "collects": [
+  "slo",
+  "objective"
+ ],
+ "objectives_printed": true,
+ "parser_fingerprint": "2629a09aeac9be1183829d0cea92009f",
+ "not_read": [],
+ "at": "2027-01-01T17:12:11Z",
+ "complete": true,
+ "summary": {
+  "read": 52,
+  "shapes": {
+   "none": 1,
+   "list": 48,
+   "paragraph": 3
+  },
+  "status_not_200": 0,
+  "outcomes": 229
+ },
+ "rows": [
+  {
+   "code": "KINA 151",
+   "title": "Strength and Conditioning for Intercollegiate Athletics",
+   "course_id": 6758,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6758?entityType=Course&reportId=358",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "status": 200,
+   "final_url": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6758?entityType=Course&reportId=358",
+   "access": "public",
+   "chars": 8088,
+   "text_cut": false,
+   "html_chars": 661930,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "none",
+   "heading": null,
+   "lead": null,
+   "outcomes": [],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": null,
+   "objectives": [
+    "Demonstrate safe free weight lifting techniques. Safety to include spotting the lifter.",
+    "Analyze sport specific needs for cardiovascular endurance and physical strength.",
+    "Demonstrate proper running techniques and training methods.",
+    "Evaluate the dietary needs of their specific sport.",
+    "Recognize importance of core body fitness.",
+    "Identify main muscular and skeletal structural groups in the body.",
+    "Identify target aerobic and anaerobic fitness levels for in-season and out of season.",
+    "Use technology to monitor, assess and evaluate efficiency of fitness activity.",
+    "Evaluate physical demands of the sport for in-season vs. out of season and incorporate recovery methods into training."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "The Student Will Be Able To:",
+   "objectives_fingerprint": "d908e19843a02f4d9bec12edb4957f21",
+   "section_heads": [
+    "COURSE DESCRIPTION",
+    "V. COURSE OBJECTIVES"
+   ]
+  },
+  {
+   "code": "NVOC 140",
+   "title": "Civil Drafting Fundamentals",
+   "course_id": 1087,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1087?entityType=Course&reportId=359",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "status": 200,
+   "final_url": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1087?entityType=Course&reportId=359",
+   "access": "public",
+   "chars": 1987,
+   "text_cut": false,
+   "html_chars": 637411,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcome",
+   "lead": null,
+   "outcomes": [
+    "Given a classroom / lab environment that simulates industry professional workstations, during lesson and lab activities, students will model professional behavior, professional ethics and professional social responsibility.",
+    "Students will apply basic Civil Engineering concepts to identify problems and use provided formulas to calculate reasonable solutions.",
+    "Students will differentiate between various sub-disciplines within the field of Civil Engineering by recognizing specific tasks and areas of expertise between the sub-disciplines. Areas of focus include: Transportation Engineering, Geotechnical Engineering, Environmental & Water Resources Engineering, Construction Engineering, and Structural Engineering.",
+    "Students will identify the steps required for licensure as a Professional Civil Engineer and the rights and responsibilities of this role.",
+    "Students will illustrate appropriate use of Civil drafting terminology, symbology, linework, and other conventions to prepare basic construction drawings & sketches for various Civil Engineering projects."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "a2ac95efb6ae76ceafa8fddcac12a38a",
+   "objectives": [],
+   "objectives_heading": null,
+   "objectives_lead": null,
+   "objectives_fingerprint": null,
+   "section_heads": [
+    "STUDENT LEARNING OUTCOME"
+   ]
+  },
+  {
+   "code": "NVOC 150",
+   "title": "AutoCAD for Basic CADD Applicaitons",
+   "course_id": 7645,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7645?entityType=Course&reportId=359",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "status": 200,
+   "final_url": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7645?entityType=Course&reportId=359",
+   "access": "public",
+   "chars": 2328,
+   "text_cut": false,
+   "html_chars": 637771,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcome",
+   "lead": null,
+   "outcomes": [
+    "Starting from a blank \"drawing\" but provided with a set of drafting standards, students will establish a drawing template that includes all required layers/levels for drafted items with typical line types, line weights, colors, and other parameters correctly applied.",
+    "Given an appropriate subject for a drafting project, students will utilize the necessary commands and options within the CAD software to create the required objects such as lines, arcs, circles, polygons, polylines, text, and other relevant items.",
+    "Given an appropriate drafting task, students will employ the necessary steps to modify objects using the appropriate software commands. Such modifications include moving, copying, rotating, elongating, resizing, mirroring, duplicating, erasing, and other common adjustments.",
+    "Given a set of text and dimension standards, students will create the necessary styles - including all associated enhancements - within the drafting software and use the appropriate commands to annotate a drawing.",
+    "For a given (or completed) drawing, students will correctly consider the requested plot parameters (drawing size, paper size, printer, colors, line weights, etc.) to provide a \"printed\" image of the subject with all components shown at the correct size/scale within a presentation title block created similar to industry standards."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "3b5d2d79da776f25d3884e914a6a7020",
+   "objectives": [],
+   "objectives_heading": null,
+   "objectives_lead": null,
+   "objectives_fingerprint": null,
+   "section_heads": [
+    "STUDENT LEARNING OUTCOME"
+   ]
+  },
+  {
+   "code": "NVOC 170",
+   "title": "Microstation for Basic CADD Applications",
+   "course_id": 7542,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7542?entityType=Course&reportId=359",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "status": 200,
+   "final_url": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7542?entityType=Course&reportId=359",
+   "access": "public",
+   "chars": 2337,
+   "text_cut": false,
+   "html_chars": 637793,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcome",
+   "lead": null,
+   "outcomes": [
+    "Starting from a blank \"drawing\" but provided with a set of drafting standards, students will establish a drawing template that includes all required layers/levels for drafted items with typical line types, line weights, colors, and other parameters correctly applied.",
+    "Given an appropriate subject for a drafting project, students will utilize the necessary commands and options within the CAD software to create the required objects such as lines, arcs, circles, polygons, polylines, text, and other relevant items.",
+    "Given an appropriate drafting task, students will employ the necessary steps to modify objects using the appropriate software commands.  Such modifications include moving, copying, rotating, elongating, resizing, mirroring, duplicating, erasing, and other common adjustments.",
+    "Given a set of text and dimension standards, students will create the necessary styles - including all associated enhancements - within the drafting software and use the appropriate commands to annotate a drawing.",
+    "For a given (or completed) drawing, students will correctly consider the requested plot parameters (drawing size, paper size, printer, colors, line weights, etc.) to provide a \"printed\" image of the subject with all components shown at the correct size/scale within a presentation title block created similar to industry standards."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "24d45a826c7fed16f55044c8bff1c7fd",
+   "objectives": [],
+   "objectives_heading": null,
+   "objectives_lead": null,
+   "objectives_fingerprint": null,
+   "section_heads": [
+    "STUDENT LEARNING OUTCOME"
+   ]
+  },
+  {
+   "code": "NVOC 260",
+   "title": "Advanced Architecture Using Revit and 3D Software",
+   "course_id": 1094,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1094?entityType=Course&reportId=359",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "status": 200,
+   "final_url": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1094?entityType=Course&reportId=359",
+   "access": "public",
+   "chars": 3006,
+   "text_cut": false,
+   "html_chars": 638448,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcome",
+   "lead": null,
+   "outcomes": [
+    "Creation of 3-dimensional (3D) building information model (BIM) to industry standards for level of detail and content. This shall include the use of and compliance with state and local building codes and the ADA codes for disabled person’s access to buildings.",
+    "Develop an understanding for the need of and adherence to common architectural office standards including both electronic and manual file organization including file naming, project template items and project folders",
+    "Develop visualization capabilities using digital perspectives, rendering and animation components of the BIM software to illustrate the design project and provide for clash detection of major building components",
+    "Develop visualization capabilities using digital perspectives, rendering and animation components of the BIM software to illustrate the design project and provide for clash detection of major building components",
+    "Generation of 2-dimensional drawings from an electronic 3-Dimensional Building Information Model (BIM) for simulation of the preparation of construction documents following American Institute of Architects standards of sheet naming, sheet content and sheet organization.",
+    "Given three-dimensional computer software and a defined design outline. Student will produce an electronic model with sufficient data to allow others to visually experience the design intent. The electronic model will be developed such that other persons can experience the design model and understand the solutions based on the project requirements.",
+    "Utilize electronic data and programs to extract information from 3D BIM models to generate schedules of doors, windows, building areas and room finishes for building cost and construction estimations",
+    "Work in team environment for an assignment to provide group organizational and collaborative solutions to a given set of requirements."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "724928ac27404cc1cb7870a7f518fe91",
+   "objectives": [],
+   "objectives_heading": null,
+   "objectives_lead": null,
+   "objectives_fingerprint": null,
+   "section_heads": [
+    "STUDENT LEARNING OUTCOME"
+   ]
+  },
+  {
+   "code": "NVOC 261",
+   "title": "Revit for Advanced BIM Architectural, Structural and MEP Applications",
+   "course_id": 1095,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1095?entityType=Course&reportId=359",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "status": 200,
+   "final_url": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1095?entityType=Course&reportId=359",
+   "access": "public",
+   "chars": 3470,
+   "text_cut": false,
+   "html_chars": 638888,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcome",
+   "lead": null,
+   "outcomes": [
+    "Given three-dimensional Building Information Modeling computer software and a defined design outline. Student will produce an electronic model with sufficient data to allow others to graphically experience the design intent and retrieve building information. The electronic model will be developed such that other persons can access the design for architectural, structural, mechanical, electrical and plumbing information as well as providing a three-dimensional virtual experience of the design solution",
+    "Given three-dimensional Building Information Modeling computer software and a defined design outline. Student will produce an electronic model with sufficient data to allow others to graphically experience the design intent and retrieve building information. The electronic model will be developed such that other persons can access the design for architectural, structural, mechanical, electrical and plumbing information as well as providing a three-dimensional virtual experience of the design solution",
+    "Given three-dimensional Building Information Modeling computer software and a defined design outline. Student will produce an electronic model with sufficient data to allow others to graphically experience the design intent and retrieve building information. The electronic model will be developed such that other persons can access the design for architectural, structural, mechanical, electrical and plumbing information as well as providing a three-dimensional virtual experience of the design solution",
+    "Given three-dimensional Building Information Modeling computer software and a defined design outline. Student will produce an electronic model with sufficient data to allow others to graphically experience the design intent and retrieve building information. The electronic model will be developed such that other persons can access the design for architectural, structural, mechanical, electrical and plumbing information as well as providing a three-dimensional virtual experience of the design solution",
+    "Given three-dimensional Building Information Modeling computer software and a defined design outline. Student will produce an electronic model with sufficient data to allow others to graphically experience the design intent and retrieve building information. The electronic model will be developed such that other persons can access the design for architectural, structural, mechanical, electrical and plumbing information as well as providing a three-dimensional virtual experience of the design solution"
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "9e1370b5816d4a840eb64fb96dcebd3b",
+   "objectives": [],
+   "objectives_heading": null,
+   "objectives_lead": null,
+   "objectives_fingerprint": null,
+   "section_heads": [
+    "STUDENT LEARNING OUTCOME"
+   ]
+  },
+  {
+   "code": "NVOC 280",
+   "title": "Advanced MicroStation for CADD & BIM Applications",
+   "course_id": 1099,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1099?entityType=Course&reportId=359",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "status": 200,
+   "final_url": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1099?entityType=Course&reportId=359",
+   "access": "public",
+   "chars": 4224,
+   "text_cut": false,
+   "html_chars": 639649,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcome",
+   "lead": null,
+   "outcomes": [
+    "Given the current version of the 3D MicroStation and Bentley Architecture computer aided design software programs and a CAD production drawing problem that involves reference files and multiple drawing sheets, student will be able to use the necessary commands within the software to produce an accurate 2D and 3D electronic model and a scaled hard copy. The finished solution will be completed in a timely manner according to industry mechanical drafting or architectural drawing and design standards complete with dimensions and notes required for production drawings used for fabrication and/or to illustrate design intent",
+    "Given the current version of the 3D MicroStation and Bentley Architecture computer aided design software programs and a CAD production drawing problem that involves reference files and multiple drawing sheets, student will be able to use the necessary commands within the software to produce an accurate 2D and 3D electronic model and a scaled hard copy. The finished solution will be completed in a timely manner according to industry mechanical drafting or architectural drawing and design standards complete with dimensions and notes required for production drawings used for fabrication and/or to illustrate design intent",
+    "Given the current version of the 3D MicroStation and Bentley Architecture computer aided design software programs and a CAD production drawing problem that involves reference files and multiple drawing sheets, student will be able to use the necessary commands within the software to produce an accurate 2D and 3D electronic model and a scaled hard copy. The finished solution will be completed in a timely manner according to industry mechanical drafting or architectural drawing and design standards complete with dimensions and notes required for production drawings used for fabrication and/or to illustrate design intent",
+    "Given the current version of the 3D MicroStation and Bentley Architecture computer aided design software programs and a CAD production drawing problem that involves reference files and multiple drawing sheets, student will be able to use the necessary commands within the software to produce an accurate 2D and 3D electronic model and a scaled hard copy. The finished solution will be completed in a timely manner according to industry mechanical drafting or architectural drawing and design standards complete with dimensions and notes required for production drawings used for fabrication and/or to illustrate design intent",
+    "Given the current version of the 3D MicroStation and Bentley Architecture computer aided design software programs and a CAD production drawing problem that involves reference files and multiple drawing sheets, student will be able to use the necessary commands within the software to produce an accurate 2D and 3D electronic model and a scaled hard copy. The finished solution will be completed in a timely manner according to industry mechanical drafting or architectural drawing and design standards complete with dimensions and notes required for production drawings used for fabrication and/or to illustrate design intent"
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "73ae7b872412e96376f5254e0eaf4f2f",
+   "objectives": [],
+   "objectives_heading": null,
+   "objectives_lead": null,
+   "objectives_fingerprint": null,
+   "section_heads": [
+    "STUDENT LEARNING OUTCOME"
+   ]
+  },
+  {
+   "code": "ACCT 105",
+   "title": "Income Tax Accounting",
+   "course_id": 7352,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7352?entityType=Course&reportId=358",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "status": 200,
+   "final_url": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7352?entityType=Course&reportId=358",
+   "access": "public",
+   "chars": 10738,
+   "text_cut": false,
+   "html_chars": 663187,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcome",
+   "lead": null,
+   "outcomes": [
+    "Students are able to conduct tax research and assist in identifying economic transactions that minimize income tax obligations for individuals and small business entities.",
+    "Students are able to prepare the Federal and California State tax returns for individuals and small businesses entities.",
+    "Students are able to recognize the ethical obligations of both the tax preparer and the taxpayer.",
+    "Students are able to record and analyze inclusions and exclusions to gross income, itemized deductions, exemptions, and tax obligations for individuals."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "7f8f96ce721e355fc6adbce3c2d444f4",
+   "objectives": [
+    "Analyze and explain the Federal and California State tax structures as they apply to individuals and small businesses.",
+    "Prepare the Federal and California State tax returns for individuals and small businesses entities.",
+    "Conduct tax research and assist in identifying economic transactions that minimize income tax obligations for individuals and small business entities.",
+    "Recognize the ethical obligations of both the tax preparer and the tax payer.",
+    "Record and analyze inclusions and exclusions to gross income, itemized deductions, exemptions, and tax obligations for individuals.",
+    "Record and analyze the tax obligations for small business entities based on review of revenue and expense transactions.",
+    "Understand the importance of maintaining updated knowledge of both the Federal and California State tax structures annually."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "The Student Will Be Able To:",
+   "objectives_fingerprint": "8f3f171fa0846237762b12972a0fbb6b",
+   "section_heads": [
+    "COURSE DESCRIPTION",
+    "ADVISORY",
+    "V. COURSE OBJECTIVES",
+    "STUDENT LEARNING OUTCOME",
+    "TEXTBOOKS"
+   ]
+  },
+  {
+   "code": "ACCT 204",
+   "title": "Forensic Accounting",
+   "course_id": 8330,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8330?entityType=Course&reportId=358",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "status": 200,
+   "final_url": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8330?entityType=Course&reportId=358",
+   "access": "public",
+   "chars": 12653,
+   "text_cut": false,
+   "html_chars": 664433,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcome",
+   "lead": null,
+   "outcomes": [
+    "Students will be able to evaluate fraud risks and propose appropriate prevention methods, including internal controls and remediation strategies after fraud has been identified.",
+    "Students will be able to identify and describe the types of software tools commonly used in forensic accounting and explain how these tools assist in detecting and analyzing fraud through data analysis and auditing.",
+    "Students will be able to recognize, categorize, and explain different types of fraud schemes, including asset misappropriation, corruption, and financial statement fraud.",
+    "Students will be able to explain the role of forensic accounting in fraud detection and legal processes."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "1e81add6bfd62be40149d4a810b790e5",
+   "objectives": [
+    "Assess the role of forensic accountants in legal proceedings, including their responsibilities in providing expert witness testimony, supporting litigation efforts, and recommending remediation strategies after fraud detection.",
+    "Analyze data sets using investigative tools and differentiate between legitimate transactions and potential fraud indicators based on forensic accounting techniques.",
+    "Demonstrate the ability to detect and analyze common fraud schemes, including asset misappropriation, cash receipt/disbursement schemes, and financial statement fraud, using practical case studies.",
+    "Explain the psychological traits and behavioral motivations of people who commit fraud, and describe how these factors contribute to fraudulent behavior in various organizational contexts.",
+    "Identify key concepts and definitions related to forensic accounting and fraud examination, including the legal and regulatory environment, fraud detection methods, and the investigative process."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "The Student Will Be Able To:",
+   "objectives_fingerprint": "00851b30667887d1a4aa343987da60c1",
+   "section_heads": [
+    "COURSE DESCRIPTION",
+    "PREREQUISITE",
+    "V. COURSE OBJECTIVES",
+    "STUDENT LEARNING OUTCOME",
+    "TEXTBOOKS"
+   ]
+  },
+  {
+   "code": "ACCT 205",
+   "title": "Auditing",
+   "course_id": 8395,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8395?entityType=Course&reportId=358",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "status": 200,
+   "final_url": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8395?entityType=Course&reportId=358",
+   "access": "public",
+   "chars": 10163,
+   "text_cut": false,
+   "html_chars": 659848,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcome",
+   "lead": null,
+   "outcomes": [
+    "Students will be able to construct a well-supported audit opinion based on collected evidence and articulate their findings in a clear and professional audit report.",
+    "Students will be able to apply audit techniques such as sampling and substantive testing to collect, organize, and critically analyze audit evidence.",
+    "Students will be able to explain the key auditing standards, including GAAS and PCAOB, and apply ethical principles to real-world auditing scenarios to ensure compliance and professional integrity.",
+    "Students will be able to evaluate key risks in an organization’s financial statements and design an effective audit strategy based on the identified risks."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "5eeffcd27baac53fa4c6b6100d3d1c83",
+   "objectives": [
+    "Demonstrate understanding of completing an audit, drafting audit reports, and communicating audit findings, including the formation of an opinion on the financial statements' accuracy.",
+    "Apply auditing techniques such as sampling, substantive testing, and analytical procedures to gather and evaluate audit evidence.",
+    "Evaluate the effectiveness of an organization’s internal controls, and determine their impact on audit scope and procedures.",
+    "Assess audit risk, utilize risk assessment techniques, and develop an appropriate audit strategy tailored to the identified risks in financial reporting.",
+    "Describe the purpose of auditing, the auditor’s ethical and legal responsibilities, and the professional standards that guide the auditing process."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "The Student Will Be Able To:",
+   "objectives_fingerprint": "a180d7f091daba55d588a18464cc2537",
+   "section_heads": [
+    "COURSE DESCRIPTION",
+    "PREREQUISITE",
+    "V. COURSE OBJECTIVES",
+    "STUDENT LEARNING OUTCOME",
+    "TEXTBOOKS"
+   ]
+  },
+  {
+   "code": "ADN 234",
+   "title": "Nursing Health and Illness Concepts IV",
+   "course_id": 8326,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8326?entityType=Course&reportId=358",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "status": 200,
+   "final_url": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8326?entityType=Course&reportId=358",
+   "access": "public",
+   "chars": 9407,
+   "text_cut": false,
+   "html_chars": 659800,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcome",
+   "lead": null,
+   "outcomes": [
+    "Engage in nursing practice that is patient-centered and culturally appropriate for individuals, families, and communities.",
+    "Integrate principles of quality improvement and safety into nursing practice within healthcare organization and systems..",
+    "Utilize evidence-based practice in providing nursing care to patients across the lifespan..",
+    "Demonstrate leadership and professional behaviors that influence individuals and groups in the delivery of nursing care.",
+    "Communicate effectively and collaboratively with the healthcare team, patient, family, and community in the delivery of nursing care",
+    "Utilize technologies for the management of information and the delivery of patient care."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "6757c0aed5891e18c3d40c86dafeb3bf",
+   "objectives": [
+    "Analyze the concepts of safety, informatics and technology, quality improvement, evidence based practice, system based care, and ethics, and its impact on health care.",
+    "Evaluate the application of the nursing process and clinical judgment as it relates to nursing care.",
+    "Incorporate patient education in the provision of nursing care.",
+    "Apply effective therapeutic communication, collaboration and documentation to patient care situations.",
+    "Integrate the patients’ cultural, ethnic, or spiritual needs on the patient’s plan of care.",
+    "Demonstrate collaboration and leadership behaviors in making clinical decisions."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "The Student Will Be Able To:",
+   "objectives_fingerprint": "36961cdf7be5c7b2d4eb81f6c2b6ee69",
+   "section_heads": [
+    "COURSE DESCRIPTION",
+    "PREREQUISITE",
+    "COREQUISITE",
+    "V. COURSE OBJECTIVES",
+    "STUDENT LEARNING OUTCOME",
+    "TEXTBOOKS"
+   ]
+  },
+  {
+   "code": "ANTH 101H",
+   "title": "Introduction to Physical Anthropology Honors",
+   "course_id": 6595,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6595?entityType=Course&reportId=358",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "status": 200,
+   "final_url": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6595?entityType=Course&reportId=358",
+   "access": "public",
+   "chars": 11016,
+   "text_cut": false,
+   "html_chars": 669593,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcome",
+   "lead": null,
+   "outcomes": [
+    "Students will be able to describe the relationship between human adaptations and various environments.",
+    "Students will be able to identify the elements of natural selection.",
+    "Students will be able to identify the major milestones in human evolution.",
+    "Students will be able to identify the major processes associated with inheritance and variation.",
+    "Students will be able to identify the significant features of the major primate groups."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "dd2f75d9a37cbb98023a989b90da27c1",
+   "objectives": [
+    "Describe the scientific process as a methodology for understanding the natural world.",
+    "Define the scope of anthropology and discuss the role of biological anthropology within the discipline.",
+    "Identify the main contributors to the development of evolutionary theory.",
+    "Describe how the process of evolution by natural selection can lead to adaptation.",
+    "Identify the major processes underlying independent assortment, particulate inheritance, meiosis, mitosis, protein synthesis, and population genetics.",
+    "Describe the processes of sexual selection, kin selection, and reciprocal altruism.",
+    "Demonstrate an understanding of classification, morphology and behavior of living primates.",
+    "Summarize methods used in interpreting the fossil record, including dating techniques.",
+    "Recognize the major groups of hominin fossils and describe alternate phylogenies for human evolution.",
+    "Describe the major developments of life forms on Earth.",
+    "Identify the major milestones in hominid evolution.",
+    "Describe why race is a meaningless concept from a biological perspective.",
+    "Identify the relationship between human adaptations and various environments.",
+    "Describe how natural selection has shaped human morphology, physiology, and behavior.",
+    "Conduct research on primates and apply that research to observations of primates. [Honors]"
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "The Student Will Be Able To:",
+   "objectives_fingerprint": "e6bdde4388622c686fbf01224c397fc0",
+   "section_heads": [
+    "COURSE DESCRIPTION",
+    "PREREQUISITE",
+    "V. COURSE OBJECTIVES",
+    "STUDENT LEARNING OUTCOME",
+    "TEXTBOOKS"
+   ]
+  },
+  {
+   "code": "ARCH 103",
+   "title": "History of Architecture: Renaissance to Present",
+   "course_id": 7186,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7186?entityType=Course&reportId=358",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "status": 200,
+   "final_url": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7186?entityType=Course&reportId=358",
+   "access": "public",
+   "chars": 9263,
+   "text_cut": false,
+   "html_chars": 660867,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcome",
+   "lead": null,
+   "outcomes": [
+    "Given an image of 19th century architecture, students will correctly identify the architect's style and explain the style's social-historical context.",
+    "Presented with works ranging from Renaissance to Modern Architecture, students will effectively analyze and describe the artists' style and use of formal elements, materials, and processes.",
+    "Presented with a set of images, students will effectively analyze, interpret, and differentiate between works of Renaissance Architecture in terms of functions, roles in society, cultural value, historical context and iconography."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "5b0610ab5e4ba09893fc6cb258fffa0e",
+   "objectives": [
+    "Identify historical architectural examples from the Renaissance to Contemporary period according to contextual conditions.",
+    "Demonstrate an understanding of the historical relationship of architecture and art to cultural ideas.",
+    "Utilize research from a range of academic sources to formulate conclusions about the significance of historical architecture.",
+    "Develop a critique of contemporary architecture using architectural history and theory.",
+    "Apply skillful usage of relevant architectural historical vocabulary.",
+    "Explain how works in architecture relate to the social, historical, religious, political, cultural, and economic contexts in which they were produced."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "The Student Will Be Able To:",
+   "objectives_fingerprint": "1a574eb96b6f72f87f9c69da22c7b8e4",
+   "section_heads": [
+    "COURSE DESCRIPTION",
+    "V. COURSE OBJECTIVES",
+    "STUDENT LEARNING OUTCOME",
+    "TEXTBOOKS"
+   ]
+  },
+  {
+   "code": "ART 109",
+   "title": "History of American Art",
+   "course_id": 7676,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7676?entityType=Course&reportId=358",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "status": 200,
+   "final_url": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7676?entityType=Course&reportId=358",
+   "access": "public",
+   "chars": 11204,
+   "text_cut": false,
+   "html_chars": 663719,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcome",
+   "lead": null,
+   "outcomes": [
+    "Presented with a set of images, students will effectively analyze, interpret, and differentiate between works of American art and architecture (Colonial period to the early 20th century) in terms of their functions, roles in society, cultural value, historical context and iconography.",
+    "Presented with representative work(s) of American art and architecture (Colonial period to the early 20th century), students will effectively describe and analyze the artists' style and use of formal elements, media, materials, and processes.",
+    "Presented with unnamed images, students will correctly attribute representative examples of American art and architecture (Colonial period to the early 20th century) to the works’ origins—artist, time, place, culture -- while providing a rationale for their choices using relevant art historical terminology."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "148ff181fb2bd53a313a23791c0a2326",
+   "objectives": [
+    "Recognize representative examples of American architecture, sculpture, painting, and other artistic media.",
+    "Analyze the formal elements of works of American art and architecture.",
+    "Relate stylistic trends to specific dates, periods, American cultures, regions, and artists.",
+    "Demonstrate a knowledge of media, materials and techniques applied in the production of American art.",
+    "Apply skillful usage of relevant terms and art historical vocabulary and methodologies.",
+    "Explain how works of American art and architecture relate to the social, historical, religious, political, and economic contexts in which they were produced."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "The Student Will Be Able To:",
+   "objectives_fingerprint": "3d5184d7de77c40336ceebe576ac6b79",
+   "section_heads": [
+    "COURSE DESCRIPTION",
+    "V. COURSE OBJECTIVES",
+    "STUDENT LEARNING OUTCOME",
+    "TEXTBOOKS"
+   ]
+  },
+  {
+   "code": "ART 110",
+   "title": "Understanding Visual Art",
+   "course_id": 6538,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6538?entityType=Course&reportId=358",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "status": 200,
+   "final_url": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6538?entityType=Course&reportId=358",
+   "access": "public",
+   "chars": 10196,
+   "text_cut": false,
+   "html_chars": 662839,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcome",
+   "lead": null,
+   "outcomes": [
+    "Presented with a set of images, students will examine various methodologies of analyzing and interpreting works of art and architecture from diverse periods and cultures to demonstrate (using relevant terminology) how works of art communicate cultural, personal, historical, and/or symbolic meaning visually.",
+    "Presented with representative work(s) of art and architecture from diverse periods and cultures, students will effectively describe and analyze the artists’ style and use of formal elements, principles of design, media, materials, and processes.",
+    "Presented with unnamed images, students will correctly attribute representative examples of art and architecture from diverse periods and cultures to the works’ origins—artist, time, place, culture—and describe the roles and functions of these works within their societies."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "c3212835e5e89ea638df8a8195ad0877",
+   "objectives": [
+    "Identify selected works of art and attribute them to the correct artist.",
+    "Distinguish between broad categories of style used in two-dimensional, three-dimensional, and time-based art.",
+    "Identify and describe (using relevant terminology) various artistic media, processes, and materials used in painting, printmaking, sculpture, architecture, photography, installation art, video art, and/or mixed media",
+    "Identify and describe (using relevant terminology) visual elements and principles of design in two-dimensional, three-dimensional, and time-based art.",
+    "Apply art historical terminology and methodology in analyzing and interpreting works of art.",
+    "Explain how works of art communicate cultural, personal, historical, and/or symbolic meaning visually.",
+    "Thoughtfully describe several of the main roles and functions of art in society."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "The Student Will Be Able To:",
+   "objectives_fingerprint": "53797c7e1f020f1e4e541a16341a90c7",
+   "section_heads": [
+    "COURSE DESCRIPTION",
+    "V. COURSE OBJECTIVES",
+    "STUDENT LEARNING OUTCOME",
+    "TEXTBOOKS"
+   ]
+  },
+  {
+   "code": "ASL 120",
+   "title": "Introduction to Deaf Studies",
+   "course_id": 7272,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7272?entityType=Course&reportId=358",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "status": 200,
+   "final_url": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7272?entityType=Course&reportId=358",
+   "access": "public",
+   "chars": 8170,
+   "text_cut": false,
+   "html_chars": 657898,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcome",
+   "lead": null,
+   "outcomes": [
+    "Students will be able to describe several laws, both domestic and Internationally pertaining to the civil rights of deaf people.",
+    "Students will be able to describe the difference between hearing loss and Cultural Deafness.",
+    "Students will be able to describe the variety of career paths available to those who complete a Deaf Studies degree.",
+    "Students will be able to list several accommodations available for D/deaf individuals and demonstrate appropriate decision making skills to determine the best fit for the D/deaf person."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "7e56fd34fb0cdc3001dee3411769fd28",
+   "objectives": [
+    "Identify the origins of ASL and Deaf culture in America.",
+    "Explain how Deaf education has progressed in America.",
+    "Describe segregation within the Deaf community and how it relates to the broader hearing culture.",
+    "Discuss Deaf clubs in America and how they evolved over time.",
+    "Identify and discuss current trends in studying Deaf culture in America."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "The Student Will Be Able To:",
+   "objectives_fingerprint": "e7ee4820878ea6ee684d4627cd942b5c",
+   "section_heads": [
+    "COURSE DESCRIPTION",
+    "PREREQUISITE",
+    "V. COURSE OBJECTIVES",
+    "STUDENT LEARNING OUTCOME",
+    "TEXTBOOKS"
+   ]
+  },
+  {
+   "code": "ASL 124",
+   "title": "Deaf Culture",
+   "course_id": 6442,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6442?entityType=Course&reportId=358",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "status": 200,
+   "final_url": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6442?entityType=Course&reportId=358",
+   "access": "public",
+   "chars": 10337,
+   "text_cut": false,
+   "html_chars": 662442,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcome",
+   "lead": null,
+   "outcomes": [
+    "Students will develop an understanding of American Deaf culture that will allow them to interact in culturally appropriate ways with mem",
+    "Students will discuss the American Deaf experience, past and present.",
+    "Students will identify major events in Deaf history that has led to current practices, laws, and methods.",
+    "Students will use appropriate terms and labels when interacting with Deaf individuals and the Deaf community.",
+    "Students will discuss important historical and current issues that encompass the Deaf community."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "30c9133c571eddf43c0a7a1681a163c6",
+   "objectives": [
+    "Identify factors causing oppression of the Deaf minority culture in America.",
+    "Identify the causes and solutions of both Deaf President Now movements and how they connect to the current struggles of the Deaf community.",
+    "Clearly describe the difference between \"d\" and \"D\" as it relates to Deaf culture.",
+    "Identify the shared cultural values of Deaf people around the world.",
+    "Describe the significance of Gallaudet University to the Deaf community and the relationship it has with Schools for the Deaf.",
+    "Explain the different educational models of Residential Schools, Special Day Schools, and Mainstream programs and the impact they have on the Deaf community.",
+    "Clearly explain the difference between the Deaf culture and the Deaf community and identify how and where they fit into either one."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "The Student Will Be Able To:",
+   "objectives_fingerprint": "df4907642d85e749f40547f2935b5678",
+   "section_heads": [
+    "COURSE DESCRIPTION",
+    "PREREQUISITE",
+    "V. COURSE OBJECTIVES",
+    "STUDENT LEARNING OUTCOME",
+    "TEXTBOOKS"
+   ]
+  },
+  {
+   "code": "ASTR 110",
+   "title": "General Astronomy",
+   "course_id": 6714,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6714?entityType=Course&reportId=358",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "status": 200,
+   "final_url": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6714?entityType=Course&reportId=358",
+   "access": "public",
+   "chars": 9089,
+   "text_cut": false,
+   "html_chars": 663779,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcome",
+   "lead": null,
+   "outcomes": [
+    "Identify the structure, size and age of the Milky Way galaxy",
+    "Students will be able to compare and contrast novae and supernovae",
+    "Students will be able to compare and contrast terrestrial and Jovian planets",
+    "Students will be able to compare and contrast the refracting and reflecting telescopes",
+    "Students will be able to demonstrate an understanding of the scientific method and the methods of acquiring and analyzing astronomical data",
+    "Students will be able to describe and discuss stellar properties such as distance, motions, magnitudes, and multiple systems",
+    "Students will be able to describe the stellar evolution of stars based on their mass",
+    "Students will be able to explain how relativity and black holes are connected",
+    "Students will be able to identify apparent motions of the celestial objects as seen from Earth",
+    "Students will be able to identify the current methods employed by astronomers in the search of extraterrestrial life",
+    "Students will be able to identify the historical figures that have made significant contributions to astronomy",
+    "Students will be able to recognize the significance of the Copernican Revolution and its impact on our current view of the cosmos"
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "3c4a427ab286b3c1e33b1e0c908f6186",
+   "objectives": [
+    "Identify the apparent motions of the celestial objects as seen from Earth.",
+    "Demonstrate an understanding of the scientific method and the methods of acquiring and analyzing astronomical data.",
+    "Identify the historical figures that have made significant contributions to astronomy.",
+    "Compare and contrast the refracting and reflecting telescopes.",
+    "Recognize the significance of the Copernican Revolution and its impact on our current view of the cosmos.",
+    "Compare and contrast terrestrial and Jovian planets.",
+    "Describe and discuss stellar properties such as distance, motions, magnitudes, and multiple systems.",
+    "Discuss the stellar evolution of stars based on their mass.",
+    "Compare and contrast novae and supernovae.",
+    "Explain how relativity and black holes are connected.",
+    "Discuss the structure, size and age of the Milky Way galaxy.",
+    "Discuss the current methods employed by astronomers in the search for extraterrestrial life."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "The Student Will Be Able To:",
+   "objectives_fingerprint": "cc654ef2a1c6f1397596c164db8a004e",
+   "section_heads": [
+    "COURSE DESCRIPTION",
+    "V. COURSE OBJECTIVES",
+    "TEXT",
+    "STUDENT LEARNING OUTCOME",
+    "TEXTBOOKS"
+   ]
+  },
+  {
+   "code": "AUTO 450",
+   "title": "Variable and Fixed Operations of the Automotive Industry",
+   "course_id": 6684,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6684?entityType=Course&reportId=358",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "status": 200,
+   "final_url": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6684?entityType=Course&reportId=358",
+   "access": "public",
+   "chars": 10845,
+   "text_cut": false,
+   "html_chars": 664721,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcome",
+   "lead": null,
+   "outcomes": [
+    "Students will be able to apply the knowledge and skills of science, math, and technical operations per industry standards. (Benchmark: 70%)",
+    "Students will be able to design and conduct research, as well as analyze and interpret data per Industry Standards. (Benchmark: 70%)",
+    "Students will gain an understanding business models of new and used vehicle operations and the operations of service and parts. (Benchmark: 70%)"
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "63c535625987829e6159eb55be6d7771",
+   "objectives": [
+    "Understand sales operations and the use of direct mail, newspaper ads, point of sale materials, brochures and the internet.",
+    "Interpret financial statments and explain analysis and profit.",
+    "Describe the operation of the parts department in the dealership.",
+    "Discuss why marketing is important and how it effects profit.",
+    "Describe Service Operations at the dealership and the effect that this department has on a dealership.",
+    "Compare Used Car Operations to New Car Operations at the dealeship.",
+    "Compare and contrast how consistency can lead to positive and productive habits for service operations."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "The Student Will Be Able To:",
+   "objectives_fingerprint": "7028eaaa62c21d0d7339740ccdaa72bd",
+   "section_heads": [
+    "COURSE DESCRIPTION",
+    "V. COURSE OBJECTIVES",
+    "STUDENT LEARNING OUTCOME",
+    "TEXTBOOKS"
+   ]
+  },
+  {
+   "code": "BIOL 101",
+   "title": "General Biology",
+   "course_id": 7695,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7695?entityType=Course&reportId=358",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "status": 200,
+   "final_url": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7695?entityType=Course&reportId=358",
+   "access": "public",
+   "chars": 9723,
+   "text_cut": false,
+   "html_chars": 662022,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcome",
+   "lead": null,
+   "outcomes": [
+    "Define and correctly use scientific terminology in regard to biological organisms and processes.",
+    "Demonstrate an understanding of evolution and its relationship to the unity and diversity of living things.",
+    "Demonstrate and apply knowledge of basic principles of chemistry as they apply to biological processes.",
+    "Identify cell structures, their constituent molecules and describe their functions.",
+    "Students critique and interpret data presented in appropriate graphical and/or verbal formats."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "9800294da5c85374e3f70de6c13308f7",
+   "objectives": [
+    "Demonstrate an understanding of basic biological principles with an emphasis on: life as a chemical phenomenon, cell structure and function, energy relationships, mechanisms of gene expression and inheritance, principles of evolution, the unity and diversity of living organisms and ecological relationships.",
+    "Compare and contrast the basic life processes common to all plant and animal life forms, including humans.",
+    "Explain the role of contemporary biological research in dealing with problems in our society.",
+    "Demonstrate skills in observation, quantification of data, and critical thinking."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "The Student Will Be Able To:",
+   "objectives_fingerprint": "f33d236fe353172e6a714389fee00bfa",
+   "section_heads": [
+    "COURSE DESCRIPTION",
+    "V. COURSE OBJECTIVES",
+    "STUDENT LEARNING OUTCOME",
+    "TEXTBOOKS"
+   ]
+  },
+  {
+   "code": "BIOL 105L",
+   "title": "Human Biology Laboratory",
+   "course_id": 6399,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6399?entityType=Course&reportId=358",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "status": 200,
+   "final_url": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6399?entityType=Course&reportId=358",
+   "access": "public",
+   "chars": 7040,
+   "text_cut": false,
+   "html_chars": 657591,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcome",
+   "lead": null,
+   "outcomes": [
+    "Students will apply knowledge of human cell structure, biological macromolecules and basic metabolic processes through laboratory investigation.",
+    "Students will apply knowledge of the basic anatomy and physiology (structure versus function) of the human body systems through laboratory investigation.",
+    "Students will demonstrate the ability to apply the processes of scientific inquiry and experimental design to the study of concepts relating to human biology.",
+    "Students will demonstrate understanding of how human body systems function in order to maintain homeostasis."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "8568684ab7cd3bc619da7cf3aad9ff3d",
+   "objectives": [
+    "Identify and demonstrate proper use of laboratory equipment.",
+    "Explain the basic functions of the major organs of the body.",
+    "Describe the interconnectedness of different parts of the body.",
+    "Describe the ways in which genetics affect the function of organs in the body.",
+    "Describe the effects of environmental conditions on the functioning of the human body.",
+    "Describe the effect of disease on the human body."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "The Student Will Be Able To:",
+   "objectives_fingerprint": "aaf08283d08ab35e1d51241c02b45cc0",
+   "section_heads": [
+    "COURSE DESCRIPTION",
+    "PREREQUISITE",
+    "V. COURSE OBJECTIVES",
+    "STUDENT LEARNING OUTCOME",
+    "TEXTBOOKS"
+   ]
+  },
+  {
+   "code": "BIOL 226",
+   "title": "Human Physiology",
+   "course_id": 6273,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6273?entityType=Course&reportId=358",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "status": 200,
+   "final_url": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6273?entityType=Course&reportId=358",
+   "access": "public",
+   "chars": 9911,
+   "text_cut": false,
+   "html_chars": 663174,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcome",
+   "lead": null,
+   "outcomes": [
+    "Students will appraise cellular activity using chemical and physical principles",
+    "Students will demonstrate higher level critical thinking skills, solving problems, and following directions.",
+    "Students will observe physiological phenomena, record and analyze data, and infer from data.",
+    "Students will predict the role of body systems and mechanisms in maintaining homeostasis.",
+    "Students will reconstruct and describe physiological processes of body systems in detail and on an appropriate level (knowledge, comprehension, application and analysis).",
+    "Students will use quantitative information to evaluate and understand physiological processes.",
+    "Students will work effectively in a group and work safely in a lab setting."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "780968947c690bdf92240b2925555f2c",
+   "objectives": [
+    "Demonstrate an understanding of the functions of human cells, tissues, organs and organ systems.",
+    "Relate the functions of the nervous and endocrine system to the maintenance of a stable internal environment (homeostasis) in the human body.",
+    "Explain how substances move across cellular membranes in response to gradients and molecular interactions.",
+    "Demonstrate an understanding of metabolism and the organic molecules involved in maintaining energy balance.",
+    "Describe how the urinary and renal systems play a vital role in absorption, secretion, and filtration."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "The Student Will Be Able To:",
+   "objectives_fingerprint": "fc7d3adb568e60dc8b1c508e4673bc7d",
+   "section_heads": [
+    "COURSE DESCRIPTION",
+    "PREREQUISITE",
+    "ADVISORY",
+    "V. COURSE OBJECTIVES",
+    "STUDENT LEARNING OUTCOME",
+    "TEXTBOOKS"
+   ]
+  },
+  {
+   "code": "CD 120",
+   "title": "Experiences in Language Arts",
+   "course_id": 6649,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6649?entityType=Course&reportId=358",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "status": 200,
+   "final_url": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6649?entityType=Course&reportId=358",
+   "access": "public",
+   "chars": 11474,
+   "text_cut": false,
+   "html_chars": 716889,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcome",
+   "lead": null,
+   "outcomes": [
+    "Students will analyze and determine the developmental appropriateness of various works of literature for children",
+    "Students will develop a theoretical foundation for stimulating language and literacy experiences in children and identify its practical application.",
+    "Students will discuss the key theories of language development in children.",
+    "Students will distinguish among the sequential stages of language acquisition in the human development process.",
+    "Students will evaluate and select appropriate language arts materials to be used in the classroom.",
+    "Students will identify how research in language emergence has contributed to the changes in educational practices."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "6d13c0fbf6e65310870859642d9fc272",
+   "objectives": [
+    "Discuss the key theories of language development in children.",
+    "Identify how research in language emergence has contributed to the changes in educational practices.",
+    "Develop a theoretical foundation for stimulating language and literacy experiences in children and identify its practical application.",
+    "Distinguish among the sequential stages of language acquisition in the human development process.",
+    "Evaluate and select appropriate language arts materials to be used in the classroom.",
+    "Analyze and determine the developmental appropriateness of various works of literature for children."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "The Student Will Be Able To:",
+   "objectives_fingerprint": "1103e53bc7b663b4664ef54309826a0b",
+   "section_heads": [
+    "COURSE DESCRIPTION",
+    "V. COURSE OBJECTIVES",
+    "STUDENT LEARNING OUTCOME",
+    "TEXTBOOKS"
+   ]
+  },
+  {
+   "code": "CD 229",
+   "title": "Literacy Development for Children",
+   "course_id": 6073,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6073?entityType=Course&reportId=358",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "status": 200,
+   "final_url": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6073?entityType=Course&reportId=358",
+   "access": "public",
+   "chars": 11008,
+   "text_cut": false,
+   "html_chars": 663858,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcome",
+   "lead": null,
+   "outcomes": [
+    "The student will compare the concepts of Emergent Literacy to the theories of language development.",
+    "The student will define and discuss the aspects of Emergent Literacy.",
+    "The student will demonstrate the application of Developmentally Appropriate Practices for Infants and Toddlers, Preschoolers, School-Age children and Adolescence.",
+    "The student will describe the aspects of a balanced approach to reading instructions.",
+    "The student will explain the process of meaning construction in both reading and writing.",
+    "The student will illustrate the importance of prior knowledge and techniques to address challenges in this area."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "3c471f98c5aff9c6d31f92739399d96c",
+   "objectives": [
+    "Define and discuss the aspects of Emergent Literacy.",
+    "Compare the concepts of Emergent Literacy to the theories of language development.",
+    "Demonstrate the application of Developmentally Appropriate Practices for Infants and Toddlers, Preschoolers, School-Age children and Adolescence.",
+    "Illustrate the importance of prior knowledge and techniques to address challenges in this area.",
+    "Explain the process of meaning construction in both reading and writing.",
+    "List the aspects of Balanced Literacy Instruction.",
+    "Identify the components of the English Sound System.",
+    "Relate the principles of effective Assessment to Educational Philosophies, Goals, Standards, Objectives and Curriculum."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "The Student Will Be Able To:",
+   "objectives_fingerprint": "e18ce8a8d2fd4467a3568d70a47cb3a0",
+   "section_heads": [
+    "COURSE DESCRIPTION",
+    "TEXTS",
+    "CONTENT",
+    "TEXTBOOKS",
+    "V. COURSE OBJECTIVES",
+    "STUDENT LEARNING OUTCOME",
+    "TEXTBOOKS"
+   ]
+  },
+  {
+   "code": "CIT 176",
+   "title": "Cloud+",
+   "course_id": 8345,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8345?entityType=Course&reportId=358",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "status": 200,
+   "final_url": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8345?entityType=Course&reportId=358",
+   "access": "public",
+   "chars": 9381,
+   "text_cut": false,
+   "html_chars": 660102,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcome",
+   "lead": null,
+   "outcomes": [
+    "Describe the architecture, components, and design principles of cloud computing environments.",
+    "Secure, monitor, and troubleshoot cloud services using industry-standard tools.",
+    "Apply cloud deployment models in a real-world scenario using IaaS platforms"
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "4837fd6eeb78cf9fd39bbdec9771f238",
+   "objectives": [
+    "Explain the importance and benefits of cloud computing, the various cloud services (IaaS, PaaS, and SaaS), and its rapid adoption.",
+    "Present and use a roadmap for building cloud infrastructure using a cloud computing reference model or adoption framework.",
+    "Explain the software-defined approach to managing IT infrastructure including virtualization, core services (compute, storage, network, and database), and deployment models (public/private, hybrid and multi-cloud).",
+    "Explain business continuity options and address common security concerns in a cloud environment.",
+    "Describe service management activities in cloud computing."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "The Student Will Be Able To:",
+   "objectives_fingerprint": "9e649de58d8e125da246950135de8fe6",
+   "section_heads": [
+    "COURSE DESCRIPTION",
+    "PREREQUISITE",
+    "V. COURSE OBJECTIVES",
+    "STUDENT LEARNING OUTCOME",
+    "TEXTBOOKS"
+   ]
+  },
+  {
+   "code": "ENGR 212",
+   "title": "Computational Methods in MATLAB/Octave",
+   "course_id": 7462,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7462?entityType=Course&reportId=358",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "status": 200,
+   "final_url": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7462?entityType=Course&reportId=358",
+   "access": "public",
+   "chars": 14169,
+   "text_cut": false,
+   "html_chars": 667391,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcome",
+   "lead": null,
+   "outcomes": [
+    "Create simple embedded programs on microcontrollers (such as those found in Arduino boards) to control simple electronic measuring devices found throughout engineering and the physical sciences with the use of MATLAB.",
+    "Develop, test, and maintain working MATLAB/Octave code constructed using an object-oriented approach to solve problems in engineering and the physical sciences.",
+    "Students should be able manipulate large data sets in a computational setting and apply the appropriate statistical techniques to display and communicate mathematical trends in said data in a meaningful way i.e. perform descriptive statistics, linear regressions, and curve fitting.",
+    "Students should be able to properly format and summarize the results of computational methods via the construction of the appropriate tables, graphs, and figures up to the standards of the engineering and physical science community."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "d34e731551cd28d17a46d893ac3e821d",
+   "objectives": [
+    "Student should be able to apply computational methods in MATLAB/Octave to solve basic problems in the physical sciences, engineering, and associated mathematical formulas.",
+    "Develop, test, and maintain working MATLAB/Octave code constructed using an object-oriented approach.",
+    "Create simple embedded programs on microcontrollers (such as those found in Arduino boards) to control simple electronic measuring devices found throughout engineering and the physical sciences.",
+    "Students should be able to identify problems in engineering and the physical sciences that are amenable to computational methods, and construct algorithms to solve said problems.",
+    "Students should be able to properly format and summarize the results of computational methods via the construction of the appropriate tables, graphs, and figures up to the standards of the engineering and physical science community.",
+    "Students should be able manipulate large data sets in a computational setting and apply the appropriate statistical techniques to display and communicate mathematical trends in said data in a meaningful way i.e. perform descriptive statistics, linear regressions, and curve fitting.",
+    "Students should be able to solve linear partial differential equations in rectilinear geometries with boundary conditions via a MATLAB/Octave algorithm."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "The Student Will Be Able To:",
+   "objectives_fingerprint": "eefff0c13b0e91cd2636b6d17f585a1e",
+   "section_heads": [
+    "COURSE DESCRIPTION",
+    "PREREQUISITE",
+    "V. COURSE OBJECTIVES",
+    "STUDENT LEARNING OUTCOME",
+    "TEXTBOOKS"
+   ]
+  },
+  {
+   "code": "ENGR 235",
+   "title": "Engineering Mechanics: Statics",
+   "course_id": 7463,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7463?entityType=Course&reportId=358",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "status": 200,
+   "final_url": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7463?entityType=Course&reportId=358",
+   "access": "public",
+   "chars": 10270,
+   "text_cut": false,
+   "html_chars": 664306,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcome",
+   "lead": null,
+   "outcomes": [
+    "Students know how to apply Newton's Equations of motion to a rigid body in static equilibrium and know how to calculate various physical parameters of interest, including forces and moments. Students know how to calculate geometric and material properties of interest for a rigid body including surfaces of revolution, centroids, center of gravity and moments of inertia.",
+    "Students understand how to perform calculations involving vectors in 2-D and 3-D systems using the appropriate coordinate systems for a given physical system. Students know how to apply Newton's Equations of motion to a system of particles in static equilibrium and know how to calculate various physical parameters of interest.",
+    "Students understand the internal forces within an extended/rigid body including shear, moment, and distributed forces in the context of beams and simple fluids.",
+    "Students understand the moment (torque) associated with a force and know that the sum of moments in a physical system in static equilibrium is zero. Students can correctly perform moment calculations using the appropriate vector manipulations and coordinate systems where applicable."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "9d7610dfb35ba43aa8a62c83ff003e57",
+   "objectives": [
+    "Find the equivalent force / couple system for a system of forces.",
+    "Resolve a force into a force and a couple at a given point.",
+    "Find the equivalent of a distributed force such as a distributed load on a beam or a distributed force on a submerged surface.",
+    "Determine the center of mass, center of gravity, and centroids of different shapes.",
+    "Draw the free-body diagram and write equilibrium equations for particles and rigid bodies.",
+    "Write and solve equilibrium equations for trusses, frames and machines.",
+    "Determine the internal forces in structure members and draw shear and bending moment diagrams.",
+    "Find the tension forces in flexible cables under concentrated and distributed loads.",
+    "Solve problems involving friction.",
+    "Use the method of virtual work to solve equilibrium problems.",
+    "Find the potential energy of a system at equilibrium.",
+    "Determine the state of equilibrium of a system from the derivatives of its potential energy."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "The Student Will Be Able To:",
+   "objectives_fingerprint": "c866ac663abb551f8791f4b955e0f8f9",
+   "section_heads": [
+    "COURSE DESCRIPTION",
+    "PREREQUISITE",
+    "UNITS",
+    "V. COURSE OBJECTIVES",
+    "STUDENT LEARNING OUTCOME",
+    "TEXTBOOKS"
+   ]
+  },
+  {
+   "code": "FTVE 115",
+   "title": "Introduction to Screenwriting",
+   "course_id": 8266,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8266?entityType=Course&reportId=358",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "status": 200,
+   "final_url": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8266?entityType=Course&reportId=358",
+   "access": "public",
+   "chars": 8895,
+   "text_cut": false,
+   "html_chars": 660328,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcome",
+   "lead": null,
+   "outcomes": [
+    "Analyze the attributes of screenwriting structure in terms of plot, character, and scene development that create conflict and sustain suspense.",
+    "Create development documents that include a synopsis, a treatment, and a step outline--formatted according to film and television industry standards.",
+    "Understanding the business of screenwriting from the pitch to getting a script produced."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "8a225975a19f00b24a5cdb428113bb98",
+   "objectives": [
+    "Analyze the attributes of screenwriting structure in terms of plot, character, and scene development that create conflict and sustain suspense for today’s audiences.",
+    "Create development documents that include a synopsis, a treatment, and a step outline--formatted according to film and television industry standards.",
+    "Present a pitch to appeal to the industry for the purpose of getting a script produced."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "The Student Will Be Able To:",
+   "objectives_fingerprint": "8fd6f517aca5fc567ec2dcba10b2cd41",
+   "section_heads": [
+    "COURSE DESCRIPTION",
+    "V. COURSE OBJECTIVES",
+    "STUDENT LEARNING OUTCOME",
+    "TEXTBOOKS"
+   ]
+  },
+  {
+   "code": "GLST 101",
+   "title": "Introduction to Global Studies",
+   "course_id": 8346,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8346?entityType=Course&reportId=358",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "status": 200,
+   "final_url": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8346?entityType=Course&reportId=358",
+   "access": "public",
+   "chars": 9694,
+   "text_cut": false,
+   "html_chars": 672339,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcome",
+   "lead": null,
+   "outcomes": [
+    "The student will demonstrate understanding of key concepts and theories in global studies by accurately explaining and applying them to contemporary global issues.",
+    "The student will analyze the effects of globalization on cultures, economies, and political systems, using interdisciplinary approaches to assess both positive and negative impacts.",
+    "The student will identify and critically assess global challenges related to environmental sustainability, inequality, health, and security, providing evidence-based evaluations of their causes and potential solutions.",
+    "The student will evaluate the role of international institutions, governments, and NGOs in addressing global issues, and compare their effectiveness in promoting cooperation and resolving conflicts.",
+    "The student will formulate informed perspectives on global citizenship and social responsibility, demonstrating an awareness of individual and collective roles in contributing to and resolving global challenges."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "a35efb4af4e3e104dc5fa84ab5ad70b1",
+   "objectives": [
+    "Develop informed perspectives on global citizenship and social responsibility.",
+    "Examine the role of international institutions, governments, and NGOs in addressing global issues.",
+    "Identify global challenges related to the environment, inequality, health, and security.",
+    "Analyze the impact of globalization on cultures, economies, and political systems.",
+    "Understand and explain key concepts and theories in global studies."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "The Student Will Be Able To:",
+   "objectives_fingerprint": "865d377aff79cf51265e9a8a713c8914",
+   "section_heads": [
+    "COURSE DESCRIPTION",
+    "ADVISORY",
+    "V. COURSE OBJECTIVES",
+    "STUDENT LEARNING OUTCOME",
+    "TEXTBOOKS"
+   ]
+  },
+  {
+   "code": "GLST 102",
+   "title": "Global Issues",
+   "course_id": 8348,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8348?entityType=Course&reportId=358",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "status": 200,
+   "final_url": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8348?entityType=Course&reportId=358",
+   "access": "public",
+   "chars": 11959,
+   "text_cut": false,
+   "html_chars": 667295,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcome",
+   "lead": null,
+   "outcomes": [
+    "The student will be able to explain major global issues such as climate change, migration, and economic inequality, identifying their root causes and global impacts.",
+    "The student will be able to evaluate global systems and trends, understanding how different regions and nations are interconnected through political, economic, and social frameworks.",
+    "The student will be able to critically analyze the effectiveness of international institutions and policies aimed at solving global problems, such as the United Nations, World Health Organization, and the International Monetary Fund.",
+    "The student will be able to propose potential solutions to global issues by drawing on multiple perspectives (e.g., political, economic, environmental).",
+    "The student will be able to articulate informed viewpoints on global citizenship, demonstrating awareness of individual and collective responsibility in a globalized world."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "a43b20ba92054dafa82b89f768570a98",
+   "objectives": [
+    "Understand and explain the complexity of major global issues such as climate change, migration, human rights, and international conflict.",
+    "Analyze the interconnectedness of global systems and how local events are influenced by broader global trends.",
+    "Critically evaluate the roles of international organizations, national governments, and non-governmental organizations in addressing global problems.",
+    "Propose and assess solutions to key global challenges from diverse disciplinary perspectives.",
+    "Develop informed opinions on current global issues and their potential long-term impacts."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "The Student Will Be Able To:",
+   "objectives_fingerprint": "8999dd1faa1d159fa4388883b6bd3a3d",
+   "section_heads": [
+    "COURSE DESCRIPTION",
+    "ADVISORY",
+    "V. COURSE OBJECTIVES",
+    "STUDENT LEARNING OUTCOME",
+    "TEXTBOOKS"
+   ]
+  },
+  {
+   "code": "HIST 156",
+   "title": "Black American Experience to 1865",
+   "course_id": 6063,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6063?entityType=Course&reportId=358",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "status": 200,
+   "final_url": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6063?entityType=Course&reportId=358",
+   "access": "public",
+   "chars": 13647,
+   "text_cut": false,
+   "html_chars": 667494,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcome",
+   "lead": null,
+   "outcomes": [
+    "Given a primary or secondary source relating to the history of the United States, students will accurately identify the source and then apply appropriate historical methods to explain what the source reveals about its historical context.",
+    "Given a specific historical subject, students will demonstrate an understanding of the historical significance of the topic.",
+    "Given a specific historical topic students will support generalizations with concrete historical evidence and draw relevant conclusions in a written or oral assignment.",
+    "Given a specific historical topic, students will analyze the causes and consequences of significant historical events/terms as specified by the instructor.",
+    "Students will accurately identify and explain the historical facts of a specific historical period or topic.",
+    "Students will describe, compare, and evaluate historical interpretations (secondary sources) of the period studied, judging them for their relative quality, accuracy, and persuasiveness."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "ba7d258e67b3f138a2e9044ecf1b8dad",
+   "objectives": [
+    "Identify the factors that contributed to a unique African American culture.",
+    "Identify the economic, political, and cultural factors that led to the development of the Atlantic Slave Trade.",
+    "Analyze the role that chattel slavery played in the economic development of the New World in general, and the United States in particular.",
+    "Identify and examine the different forms of resistance employed to challenge slavery and economic and political disfranchisement.",
+    "Compare and contrast the divergent experiences and commonalities of blacks in the northern colonies/states to blacks in southern colonies/states.",
+    "Identify major figures in black American history and their contributions.",
+    "Analyze how the war time efforts of black Americans (during the War for Independence, War of 1812 and the Civil War) enabled the larger black community to agitate for greater political and economic rights."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "The Student Will Be Able To:",
+   "objectives_fingerprint": "90bf7237581845703b85c53b7e433b02",
+   "section_heads": [
+    "COURSE DESCRIPTION",
+    "V. COURSE OBJECTIVES",
+    "STUDENT LEARNING OUTCOME",
+    "TEXTBOOKS"
+   ]
+  },
+  {
+   "code": "HOND 045-1",
+   "title": "Honda/Acura Chassis Electrical Systems",
+   "course_id": 7013,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7013?entityType=Course&reportId=358",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "status": 200,
+   "final_url": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7013?entityType=Course&reportId=358",
+   "access": "public",
+   "chars": 8681,
+   "text_cut": false,
+   "html_chars": 660327,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcome",
+   "lead": null,
+   "outcomes": [
+    "Honda Pact students will complete assigned advance electrical training modules from Honda's learning management online software.",
+    "Honda PACT students will identify, test, and evaluate semi- conductor function as they apply to Honda/ Acura electrical circuits.",
+    "Honda PACT students will practice shop safety regularly to industry standards and complete a written safety examination.",
+    "Students in the PACT program will test and evaluate CAN/ multiplex circuit operation on Honda/ Acura vehicles."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "1d55c51f9db0d4e2d21fdca659c251b6",
+   "objectives": [
+    "Predict circuit voltage values at different parts of a circuit.",
+    "Differentiate voltage values between switch to ground vs load to ground circuits.",
+    "Define CAN system operation.",
+    "Differentiate passive circuit components from active components.",
+    "Apply various testing strategies to diagnose on vehicle problems."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "The Student Will Be Able To:",
+   "objectives_fingerprint": "73501e69dfd4eab4d3404650fd3099dc",
+   "section_heads": [
+    "COURSE DESCRIPTION",
+    "PREREQUISITE",
+    "V. COURSE OBJECTIVES",
+    "STUDENT LEARNING OUTCOME",
+    "TEXTBOOKS"
+   ]
+  },
+  {
+   "code": "HUSR 135",
+   "title": "Law and Ethics in Human Services ",
+   "course_id": 6705,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6705?entityType=Course&reportId=358",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "status": 200,
+   "final_url": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6705?entityType=Course&reportId=358",
+   "access": "public",
+   "chars": 13816,
+   "text_cut": false,
+   "html_chars": 669335,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcome",
+   "lead": null,
+   "outcomes": [
+    "Students will understand their responsibility of maintaining clients' confidential records .",
+    "Students will demonstrate an understanding of the \" duty to warn \" , when working with a client .",
+    "The student will understand the responsibility of confidentiality , and to know when they are legally required to break confidentiality when working with a client .",
+    "The student will recognize and understand the Certified Addiction Treatment Counselors (CATC) “scope of competence “when working with clients.In comparison to other licensed therapists/counselors ( i.e. , LCSW , LMFT , or LPCC ) ."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "4d9434c8970ba555aa38c06346095b56",
+   "objectives": [
+    "Describe ways that licensed professionals psychotherapists (i.e., LCSW, LMFT, and LPCC) differ from certificated addiction treatment counselors (CATC) in their education, training, and scope of competence when working with clients in addiction recovery.",
+    "Identify the key aspects under which conditions counselors are allowed/not allowed to share confidential information with other persons working with clients and examine which conditions “must” be met before confidential information can be shared.",
+    "Demonstrate the ability to assess under what conditions or situations counselors may or may not break confidentiality in order to report to proper authorities.",
+    "Demonstrate the ability to comprehend and determine when a counselor's behavior may have met the criteria for malpractice.",
+    "Describe the three main safeguards of HIPAA's (Health Insurance Portability Accounting Act) security rule.",
+    "Describe the necessity for a \"strong\" code of ethics needed to work as a professional in the field of Alcohol and Drug Counseling.",
+    "Identify how “standards of care” influences the relationship between counselor and client and discuss how poor standards of care can adversely affect the counselor/client relationship.",
+    "Identify and describe the limits to the development of personal relationships with clients and former clients and examine how these limits have evolved and are now law."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "The Student Will Be Able To:",
+   "objectives_fingerprint": "90d3891e4fb397c81bd8e81c6e8eafcf",
+   "section_heads": [
+    "COURSE DESCRIPTION",
+    "V. COURSE OBJECTIVES",
+    "STUDENT LEARNING OUTCOME",
+    "TEXTBOOKS"
+   ]
+  },
+  {
+   "code": "HUSR 136",
+   "title": "Diverse Populations in Human Services",
+   "course_id": 6706,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6706?entityType=Course&reportId=358",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "status": 200,
+   "final_url": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6706?entityType=Course&reportId=358",
+   "access": "public",
+   "chars": 10734,
+   "text_cut": false,
+   "html_chars": 665741,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcome",
+   "lead": null,
+   "outcomes": [
+    "Identify common psychological characteristics and experiences of culturally diverse clients and related treatment approaches.",
+    "Identify the impact of social, political, and racial attitudes on the human services delivery system and communicate an understanding of how individuals from different ethnic, racial, and gender groups may have different values from one’s own value set.",
+    "Demonstrate knowledge of the multicultural and diverse populations within the United States and how to work with various cultures and communities in human service settings. Identify the impact of social, political, and racial attitudes on the human services delivery system and communicate an understanding of how individuals from different ethnic, gender, and racial groups may have different values from one’s own value set. Identify common psychological characteristics and experiences of culturally diverse clients and related treatment approaches."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "a4d53139b2d24b4b563239e29adfc830",
+   "objectives": [
+    "Define culture and identify cultural differences among populations.",
+    "Distinguish between the different dimensions of culture.",
+    "Identify cross-cultural treatment models.",
+    "Exhibit an understanding of the subjective mental health experiences (of diagnoses and treatment) of diverse ethnic and racial populations and treatment implications.",
+    "Identify the shifts in the current cultural demographics of the United States.",
+    "Demonstrate professional and ethical standards related to cultural competency.",
+    "Communicate an understanding of the methods for developing a cultural alliance.",
+    "Identify the key aspects of the helping profession as they relate to multicultural counseling.",
+    "Demonstrate cultural sensitivity and cultural competency in working with diverse populations.",
+    "Demonstrate awareness of changing societal trends and the impact they have on cultural trends."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "The Student Will Be Able To:",
+   "objectives_fingerprint": "a22c07c27f90ad775da6b84e6cb28d53",
+   "section_heads": [
+    "COURSE DESCRIPTION",
+    "V. COURSE OBJECTIVES",
+    "STUDENT LEARNING OUTCOME",
+    "TEXTBOOKS"
+   ]
+  },
+  {
+   "code": "JOUR 230",
+   "title": "Magazine Production",
+   "course_id": 6378,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6378?entityType=Course&reportId=358",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "status": 200,
+   "final_url": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6378?entityType=Course&reportId=358",
+   "access": "public",
+   "chars": 7538,
+   "text_cut": false,
+   "html_chars": 658871,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "paragraph",
+   "heading": "Student Learning Outcome",
+   "lead": null,
+   "outcomes": [
+    "Students will learn to write, edit, publish and design magazine."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "57a54f3a9b9c889084807f5654b23005",
+   "objectives": [
+    "Evaluate, analyze, and organize stories, layout, photos and editing by producing the college magazine",
+    "Write news stories using a variety of organizational patterns and lead styles",
+    "Interview, research, write and rewrite topical news stories, feature stories and commentaries",
+    "Assess, formulate and design graphic design support with art, graphics and photography",
+    "Finalize working design models for magazine",
+    "Use Quark Express for basic design development and proofreading",
+    "Evaluate how effectively a magazine incorporates theme with art, typography, design, and editorial content"
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "The Student Will Be Able To:",
+   "objectives_fingerprint": "1273540c8e54f8a7cc64618bcdc12a8d",
+   "section_heads": [
+    "COURSE DESCRIPTION",
+    "ADVISORY",
+    "V. COURSE OBJECTIVES",
+    "STUDENT LEARNING OUTCOME",
+    "TEXTBOOKS"
+   ]
+  },
+  {
+   "code": "JOUR 231",
+   "title": "Digital Magazine Production",
+   "course_id": 6379,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6379?entityType=Course&reportId=358",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "status": 200,
+   "final_url": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6379?entityType=Course&reportId=358",
+   "access": "public",
+   "chars": 10725,
+   "text_cut": false,
+   "html_chars": 667170,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "paragraph",
+   "heading": "Student Learning Outcome",
+   "lead": null,
+   "outcomes": [
+    "Students will learn to write, edit, produce and publish an online magazine then upload it to issuu.com"
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "1970545d6cb7abefddfdf2c75071e8a7",
+   "objectives": [
+    "Analyze online management methods involved in the online magazine production process.",
+    "Justify the professional standards and responsibilities required in online magazine production.",
+    "Analyze the aesthetics involved in online magazine production and photography.",
+    "Finalize working design models for online magazine production.",
+    "Use InDesign and Photoshop for basic design development and proofreading.",
+    "Evaluate and critique the talent and management performance of the online magazine.",
+    "Become proficient at layout and online design including converting files to PDF, resizing to fit media platform www.issuu.com",
+    "Identify where their magazine fits in the marketplace.",
+    "Create advertisements."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "The Student Will Be Able To:",
+   "objectives_fingerprint": "18865f76481b351b8e4c648629a0502d",
+   "section_heads": [
+    "COURSE DESCRIPTION",
+    "ADVISORY",
+    "V. COURSE OBJECTIVES",
+    "STUDENT LEARNING OUTCOME",
+    "TEXTBOOKS"
+   ]
+  },
+  {
+   "code": "LIT 144A",
+   "title": "World Literature: Antiquity through the 16th Century",
+   "course_id": 6613,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6613?entityType=Course&reportId=358",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "status": 200,
+   "final_url": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6613?entityType=Course&reportId=358",
+   "access": "public",
+   "chars": 9535,
+   "text_cut": false,
+   "html_chars": 660752,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcome",
+   "lead": null,
+   "outcomes": [
+    "The student will integrate relevant source material smoothly and effectively in written assignments.",
+    "The student will explain and analyze diverse literary works within the appropriate contexts in which they were produced.",
+    "The student will interpret a selection of literature utilizing rhetorical (literary) analysis."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "dd7b1d81b5c6e242a2bea4f684c5a606",
+   "objectives": [
+    "Compare and contrast major literary figures in world literature from the ancient world to the sixteenth century",
+    "Write clear thesis statements and use textual evidence for support in literary analysis",
+    "Explain the relationships between literature and relevant related areas such as philosophy, religion, music, science, history, and politics",
+    "Explain, in writing and class discussion, the function of literature as it both shapes and reflects individual identity and wider cultural events and beliefs."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "The Student Will Be Able To:",
+   "objectives_fingerprint": "14bda09ba5e08a38e381c6b05ccc7a2c",
+   "section_heads": [
+    "COURSE DESCRIPTION",
+    "PREREQUISITE",
+    "V. COURSE OBJECTIVES",
+    "STUDENT LEARNING OUTCOME",
+    "TEXTBOOKS"
+   ]
+  },
+  {
+   "code": "LIT 144AH",
+   "title": "World Literature: Antiquity through the 16th Century Honors",
+   "course_id": 8118,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8118?entityType=Course&reportId=358",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "status": 200,
+   "final_url": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8118?entityType=Course&reportId=358",
+   "access": "public",
+   "chars": 10884,
+   "text_cut": false,
+   "html_chars": 663792,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcome",
+   "lead": null,
+   "outcomes": [
+    "The student will integrate valid and reliable secondary source material smoothly and effectively into a literature-based research essay.",
+    "The student will interpret a selection of literature utilizing rhetorical (literary) analysis.",
+    "The student will explain and analyze diverse literary works within the appropriate contexts in which they were produced.",
+    "The student will integrate relevant source material smoothly and effectively in written assignments."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "db601ddc8562a27d83e1e075a4ab7f23",
+   "objectives": [
+    "Compare and contrast major literary figures in world literature from the ancient world to the sixteenth century",
+    "Write clear thesis statements and use textual evidence for support in literary analysis",
+    "Explain the relationships between literature and relevant related areas such as philosophy, religion, music, science, history, and politics",
+    "Explain, in writing and class discussion, the function of literature as it both shapes and reflects individual identity and wider cultural events and beliefs.",
+    "Demonstrate familiarity with major sources of secondary literary research, both in print and online. (HONORS CONTENT)",
+    "Apply new critical, Marxist, feminist, new historical, deconstructionist, and ethnographic theories to assigned literature. (HONORS CONTENT)"
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "The Student Will Be Able To:",
+   "objectives_fingerprint": "23d072e6538c801bf4336ff78b8bf4f9",
+   "section_heads": [
+    "COURSE DESCRIPTION",
+    "PREREQUISITE",
+    "V. COURSE OBJECTIVES",
+    "STUDENT LEARNING OUTCOME",
+    "TEXTBOOKS"
+   ]
+  },
+  {
+   "code": "LIT 144B",
+   "title": "World Literature: 16th Century to the Present",
+   "course_id": 8116,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8116?entityType=Course&reportId=358",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "status": 200,
+   "final_url": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8116?entityType=Course&reportId=358",
+   "access": "public",
+   "chars": 9497,
+   "text_cut": false,
+   "html_chars": 660424,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcome",
+   "lead": null,
+   "outcomes": [
+    "The student will interpret a selection of literature utilizing rhetorical (literary) analysis.",
+    "The student will explain and analyze diverse literary works within the appropriate contexts in which they were produced.",
+    "The student will integrate relevant source material smoothly and effectively in written assignments."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "a397f9466dc2580f57b630a81c70e21a",
+   "objectives": [
+    "Compare and contrast major literary figures in world literature from the seventeenth century to the present",
+    "Write clear thesis statements and use textual evidence for support in literary analysis",
+    "Explain the relationships between literature and relevant related areas such as philosophy, religion, music, science, history, and politics.",
+    "Explain, in writing and class discussion, the function of literature as it both shapes and reflects individual identity and wider cultural events and beliefs."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "The Student Will Be Able To:",
+   "objectives_fingerprint": "8f7773e744bd9f394186caef0edb4cbd",
+   "section_heads": [
+    "COURSE DESCRIPTION",
+    "PREREQUISITE",
+    "V. COURSE OBJECTIVES",
+    "STUDENT LEARNING OUTCOME",
+    "TEXTBOOKS"
+   ]
+  },
+  {
+   "code": "LIT 144BH",
+   "title": "World Literature: 16th Century to the Present Honors",
+   "course_id": 8117,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8117?entityType=Course&reportId=358",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "status": 200,
+   "final_url": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/8117?entityType=Course&reportId=358",
+   "access": "public",
+   "chars": 10858,
+   "text_cut": false,
+   "html_chars": 663283,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcome",
+   "lead": null,
+   "outcomes": [
+    "The student will integrate valid and reliable secondary source material smoothly and effectively into a literature-based research essay.",
+    "The student will interpret a selection of literature utilizing rhetorical (literary) analysis.",
+    "The student will explain and analyze diverse literary works within the appropriate contexts in which they were produced.",
+    "The student will integrate relevant source material smoothly and effectively in written assignments."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "db601ddc8562a27d83e1e075a4ab7f23",
+   "objectives": [
+    "Compare and contrast major literary figures in world literature from the seventeenth century to the present",
+    "Write clear thesis statements and use textual evidence for support in literary analysis",
+    "Explain the relationships between literature and relevant related areas such as philosophy, religion, music, science, history, and politics.",
+    "Explain, in writing and class discussion, the function of literature as it both shapes and reflects individual identity and wider cultural events and beliefs.",
+    "Demonstrate familiarity with major sources of secondary literary research, both in print and online (HONORS CONTENT)",
+    "Apply new critical, Marxist, feminist, new historical, deconstructionist, and ethonographic theories to assigned literature (HONORS CONTENT)"
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "The Student Will Be Able To:",
+   "objectives_fingerprint": "a9e7558cca0876fd4a42228c8e3ffde3",
+   "section_heads": [
+    "COURSE DESCRIPTION",
+    "PREREQUISITE",
+    "V. COURSE OBJECTIVES",
+    "STUDENT LEARNING OUTCOME",
+    "TEXTBOOKS"
+   ]
+  },
+  {
+   "code": "MGMT 147",
+   "title": "Global Business and Culture ",
+   "course_id": 7332,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7332?entityType=Course&reportId=358",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "status": 200,
+   "final_url": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7332?entityType=Course&reportId=358",
+   "access": "public",
+   "chars": 10150,
+   "text_cut": false,
+   "html_chars": 667130,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcome",
+   "lead": null,
+   "outcomes": [
+    "Provided a hypothetical situation, students will describe prominent global cultures and differentiate between common business protocols used in international business settings.",
+    "Presented with an international business situation, students will analyze the interconnectivity of global cultures and business systems and prescribe strategies, techniques, and social customs to be successful in the international business environment.",
+    "Given a case study, examination, or project, students will identify communication challenges in both domestic and international contexts."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "8e904daf8b06da379feb8f63adba56df",
+   "objectives": [
+    "Recognize the components of the global business environment.",
+    "Study intercultural communication in business contexts",
+    "Understand prominent global cultures, customs, and traditions.",
+    "Identify international business protocols.",
+    "Analyze the interconnectivity of global cultures and business systems"
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "The Student Will Be Able To:",
+   "objectives_fingerprint": "3bf8eb75bb73677174208aafd1df6da6",
+   "section_heads": [
+    "COURSE DESCRIPTION",
+    "V. COURSE OBJECTIVES",
+    "STUDENT LEARNING OUTCOME",
+    "TEXTBOOKS"
+   ]
+  },
+  {
+   "code": "MUS 101",
+   "title": "Fundamentals of Music",
+   "course_id": 5034,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/5034?entityType=Course&reportId=358",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "status": 200,
+   "final_url": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/5034?entityType=Course&reportId=358",
+   "access": "public",
+   "chars": 6465,
+   "text_cut": false,
+   "html_chars": 656590,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcome",
+   "lead": null,
+   "outcomes": [
+    "Students will accurately construct major and minor scales (natural minor, harmonic minor and melodic minor) in any key, using the appropriate key signature and required accidentals.",
+    "Students will accurately notate and/or interpret rhythmic groupings in various meters.",
+    "Students will be able to write major, minor, augmented, and diminished forms of the triad."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "850496601d12a00fb01acc8d14af7c67",
+   "objectives": [
+    "Demonstrate the ability to notate and interpret different rhythmic groupings in various meters.",
+    "Demonstrate the ability to notate and identify various pitches in Treble and Bass Clef, including the different types of accidentals.",
+    "Construct major scales.",
+    "Construct all three forms of the minor scales.",
+    "Name the main tempo terms of music and qualifying adjectives.",
+    "Demonstrate the ability to write the major, minor, augmented and diminished forms of the triad."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "The Student Will Be Able To:",
+   "objectives_fingerprint": "34d3ef95b2e3ea756c0ecd5a5fc1ba9f",
+   "section_heads": [
+    "COURSE DESCRIPTION",
+    "V. COURSE OBJECTIVES",
+    "STUDENT LEARNING OUTCOME",
+    "TEXTBOOKS"
+   ]
+  },
+  {
+   "code": "NCOM 012",
+   "title": "Academic Enrichment",
+   "course_id": 7317,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7317?entityType=Course&reportId=359",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "status": 200,
+   "final_url": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7317?entityType=Course&reportId=359",
+   "access": "public",
+   "chars": 8147,
+   "text_cut": false,
+   "html_chars": 655748,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcome",
+   "lead": null,
+   "outcomes": [
+    "Locate and accurately use a variety of research materials.",
+    "Read and understand text formats with increased clarity.",
+    "Incorporate various memory techniques into the study of class content.",
+    "Recognize different test formats and adjust test-taking skills accordingly.",
+    "Apply personal note-taking techniques to be used in lecture classes.",
+    "Design a time management plan for educational, personal, and professional commitments."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "517da34e330bffd6fc78df1a91ec5f70",
+   "objectives": [
+    "Design a time management plan for educational, personal, and professional commitments.",
+    "Apply personal note-taking techniques to be used in lecture classes.",
+    "Recognize different test formats and adjust test-taking skills accordingly.",
+    "Incorporate various memory techniques into the study of class content.",
+    "Read and understand text formats with increased clarity.",
+    "Locate and accurately use a variety of research materials."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "The Student Will Be Able To:",
+   "objectives_fingerprint": "d294e801a1e282a5ac9e77c88a0c96d9",
+   "section_heads": [
+    "V. COURSE OBJECTIVES",
+    "STUDENT LEARNING OUTCOME",
+    "TEXTBOOKS"
+   ]
+  },
+  {
+   "code": "PHIL 101H",
+   "title": "Introduction to Philosophy Honors",
+   "course_id": 6328,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6328?entityType=Course&reportId=358",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "status": 200,
+   "final_url": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6328?entityType=Course&reportId=358",
+   "access": "public",
+   "chars": 9607,
+   "text_cut": false,
+   "html_chars": 660601,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcome",
+   "lead": null,
+   "outcomes": [
+    "Given a philosophical work, students will demonstrate an understanding through a competent paraphrase of it",
+    "Given a research topic, students will write an argumentative paper.",
+    "Given previous instruction in a philosophical theory the student will correctly identify and explain the basic elements of that theory.",
+    "Provided with a philosophical argument, students will defend a point of view.",
+    "Provided with a real world scenario, students will correctly apply a philosophical theory to it."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "fad4a423cac24f3bab995c53e40ecc3e",
+   "objectives": [
+    "Demonstrate a basic understanding of philosophical methods.",
+    "Demonstrate the ability to articulate ideas about philosophical issues.",
+    "Use philosophical methods, assumptions and principles to analyze philosophical ideas and positions.",
+    "Evaluate philosophical arguments, methods, assumptions, and principles for consistency, relevance, and truth.",
+    "Evaluate ideas, philosophers, teachings, doctrines, which impact on all facets of human life.",
+    "Employ philosophy oneself, and explain how the philosophical method can have daily practical significance.",
+    "Conduct research on a philosophical topic culminating in an argumentative paper using at least two primary sources, from two different periods. (HONORS)"
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "The Student Will Be Able To:",
+   "objectives_fingerprint": "027b4693a229c6896ff28eefd0671b19",
+   "section_heads": [
+    "COURSE DESCRIPTION",
+    "PREREQUISITE",
+    "V. COURSE OBJECTIVES",
+    "STUDENT LEARNING OUTCOME",
+    "TEXTBOOKS"
+   ]
+  },
+  {
+   "code": "PHIL 102H",
+   "title": "Introduction to Philosophy: Global Perspectives Honors",
+   "course_id": 7944,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7944?entityType=Course&reportId=358",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "status": 200,
+   "final_url": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7944?entityType=Course&reportId=358",
+   "access": "public",
+   "chars": 8890,
+   "text_cut": false,
+   "html_chars": 667170,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcome",
+   "lead": null,
+   "outcomes": [
+    "Provided with a philosophical argument, students will defend a point of view.",
+    "Given a philosophical work, students will demonstrate an understanding through a competent paraphrase of it.",
+    "Given previous instruction in a philosophical theory the student will correctly identify and explain the basic elements of that theory.",
+    "Given a research topic, students will write an argumentative paper. (Honors)"
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "43d4c3e2134bfa31ad56e71ea49e480f",
+   "objectives": [
+    "Demonstrate a basic understanding of philosophical methods.",
+    "Demonstrate the ability to articulate ideas about philosophical issues.",
+    "Use philosophical methods, assumptions and principles to analyze philosophical ideas and positions as they arise in primary texts.",
+    "As presented in primary texts, evaluate philosophical arguments, methods, assumptions, and principles for consistency, relevance, and truth.",
+    "Evaluate ideas, philosophers, teachings, doctrines, which impact on all facets of human life.",
+    "Employ philosophy oneself, and explain how the philosophical method can have daily practical significance.",
+    "Conduct research on a philosophical topic culminating in an argumentative paper using at least two primary sources, from two different periods. (HONORS)"
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "The Student Will Be Able To:",
+   "objectives_fingerprint": "cb09f1882c55da2d0c993091ebc99ac9",
+   "section_heads": [
+    "COURSE DESCRIPTION",
+    "PREREQUISITE",
+    "V. COURSE OBJECTIVES",
+    "STUDENT LEARNING OUTCOME",
+    "TEXTBOOKS"
+   ]
+  },
+  {
+   "code": "PHIL 110H",
+   "title": "Critical Thinking Honors",
+   "course_id": 7878,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7878?entityType=Course&reportId=358",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "status": 200,
+   "final_url": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7878?entityType=Course&reportId=358",
+   "access": "public",
+   "chars": 11673,
+   "text_cut": false,
+   "html_chars": 666152,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcome",
+   "lead": null,
+   "outcomes": [
+    "Given a lengthy source, students will correctly summarize a single sentence paraphrase.",
+    "Given a real world source, students will accurately schematize its argument.",
+    "Presented with a research topic, students will demonstrate an ability to write an argumentative essay.",
+    "Presented with an argument, students will correctly articulate the relevance of reasons to conclusions",
+    "Presented with examples of each, students will distinguish fact from opinion."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "5939b8a08f671cb7fd85d25eac49b68f",
+   "objectives": [
+    "Assess, in written form, the strength of the connection between premises and conclusions, with respect to relevance.",
+    "Demonstrate, in written form, the ability to understand the relationship between language and reasoning, and recognize, explain, and avoid mere rhetoric or propaganda.",
+    "Demonstrate, in written form, the ability to recognize and avoid common informal logical fallacies.",
+    "Identify in written form, both ambiguity and vagueness, distinguish between the two, and avoid such errors in one’s own writing.",
+    "Construct and present logically proper arguments, and be able to refute poorly reasoned arguments, through the medium of writing.",
+    "Construct a coherent, researched, properly structured sustained written argumentative essay.",
+    "Apply argument analysis to outside research and incorporate it into a critical essay. (HONORS)",
+    "Articulate and explain the differences between informal and formal reasoning with respect to persuasion and understanding. (HONORS)"
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "The Student Will Be Able To:",
+   "objectives_fingerprint": "06908a90005526b185edd0a553048781",
+   "section_heads": [
+    "COURSE DESCRIPTION",
+    "PREREQUISITE",
+    "V. COURSE OBJECTIVES",
+    "STUDENT LEARNING OUTCOME",
+    "TEXTBOOKS"
+   ]
+  },
+  {
+   "code": "PHIL 112H",
+   "title": "Introduction to Logic Honors",
+   "course_id": 7945,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7945?entityType=Course&reportId=358",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "status": 200,
+   "final_url": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/7945?entityType=Course&reportId=358",
+   "access": "public",
+   "chars": 10378,
+   "text_cut": false,
+   "html_chars": 665271,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcome",
+   "lead": null,
+   "outcomes": [
+    "Given a deductive argument, students will properly differentiate validity from soundness.",
+    "Given a deductive argument, students will use a formal means to assess validity.",
+    "Given a research topic, students will demonstrate an ability to write an argumentative paper.",
+    "Provided with a natural language passage, students will translate from natural language to formal language accurately.",
+    "Provided with a set of well-formed formulas, students will distinguish consistent formulas from inconsistent formulas.",
+    "Provided with argument examples, students will correctly classify inductive and deductive arguments."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "a71ab919ba3cf7e4028ed072fe94a140",
+   "objectives": [
+    "Demonstrate an understanding of basic logical concepts including argument formation, argument evaluation, truth-values and formal languages.",
+    "Demonstrate understanding of deductive reasoning and competence in some methods of formal logic including propositional and categorical logic.",
+    "Distinguish between valid/invalid, and/or sound/unsound arguments in syllogistic and propositional logic.",
+    "Identify and avoid common formal fallacies and explain how they weaken arguments in which they appear.",
+    "Identify arguments, translate them, and evaluate them with respect to validity using formal means in syllogistic and propositional logic.",
+    "Distinguish between types of meaning, statements, and definitions.",
+    "Conduct research on a topic in the philosophy of logic resulting in a written presentation on a logician or logical concept. (HONORS)",
+    "Identify and solve multiple assumption deductive proofs. (HONORS)"
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "The Student Will Be Able To:",
+   "objectives_fingerprint": "16032fbadee2e0c479aede82ce0c9b9b",
+   "section_heads": [
+    "COURSE DESCRIPTION",
+    "PREREQUISITE",
+    "V. COURSE OBJECTIVES",
+    "STUDENT LEARNING OUTCOME",
+    "TEXTBOOKS"
+   ]
+  },
+  {
+   "code": "PSY 127",
+   "title": "Introduction to the Physiological Effects of Drugs of Abuse",
+   "course_id": 6440,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6440?entityType=Course&reportId=358",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "status": 200,
+   "final_url": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6440?entityType=Course&reportId=358",
+   "access": "public",
+   "chars": 8154,
+   "text_cut": false,
+   "html_chars": 658169,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcome",
+   "lead": null,
+   "outcomes": [
+    "Given a specific situation and drug, students will be able to discuss the impact of the various forms of drug administration.",
+    "Given the main drugs (alcohol, opium, cocaine, meth, marijuana, nicotine), students will be able to describe the physical and mental effects on the user.",
+    "Students will be able to contrast the defining properties of an agonist and an antagonist.",
+    "Students will be able to describe the structure and function of the brain areas involved in addiction.",
+    "Students will describe and/or evaluate the role that both genetics and environment (nature and nurture) play in the development of addiction.",
+    "When presented with a list of symptoms, students will be able to make predictions about likely neurotransmitter systems that have been affected."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "135a00d1349676fe2093531d3ce812ec",
+   "objectives": [
+    "Explain and apply the terminology used when discussing the effects of psychoactive substances.",
+    "Demonstrate an understanding of the various forms of drug administration and how this impacts drug effects.",
+    "Compare and contrast the physiological effects of different drugs on the human system.",
+    "Describe the behavioral and psychological effects of the various classes of drugs and how they relate to the drugs' mechanism(s) of action.",
+    "Demonstrate knowledge of current pharmacological developments and their possible impact on drug use and and the development of substance use disorders.",
+    "Explain the different forms that drug interactions take."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "The Student Will Be Able To:",
+   "objectives_fingerprint": "1ac8228a3b9916cb88ee23f61e2b3d16",
+   "section_heads": [
+    "COURSE DESCRIPTION",
+    "V. COURSE OBJECTIVES",
+    "STUDENT LEARNING OUTCOME",
+    "TEXTBOOKS"
+   ]
+  },
+  {
+   "code": "RDIO 104",
+   "title": "Radio Broadcasting",
+   "course_id": 6397,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6397?entityType=Course&reportId=358",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "status": 200,
+   "final_url": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6397?entityType=Course&reportId=358",
+   "access": "public",
+   "chars": 8246,
+   "text_cut": false,
+   "html_chars": 660278,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcome",
+   "lead": null,
+   "outcomes": [
+    "Students will learn how to record podcasts, edit, and upload to online medium.",
+    "Students will learn how to write for radio.",
+    "Students will understand the guidelines placed by the Federal Communications Commission.",
+    "The history and fundamentals of radio broadcasting"
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "9bf05fae3a97d0444607751e23c3c54e",
+   "objectives": [
+    "Explain the importance and responsibility of the radio and television industry as they relate to our society.",
+    "Explain the requirements and preparation of television and radio broadcasting standards and practices.",
+    "Articulate the complexities of the organization and specific problems relating to radio and television broadcasting",
+    "Evaluate, critique, and offer alternatives to the present programming of the radio and television industry",
+    "Develop a programming concept for simulated production",
+    "Create and design a complete radio or television station, aimed at achieving their own objectives for broadcasting."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "The Student Will Be Able To:",
+   "objectives_fingerprint": "ea92133b277ce8e2e4c416621d845245",
+   "section_heads": [
+    "COURSE DESCRIPTION",
+    "V. COURSE OBJECTIVES",
+    "STUDENT LEARNING OUTCOME",
+    "TEXTBOOKS"
+   ]
+  },
+  {
+   "code": "RDIO 136",
+   "title": "Radio Production",
+   "course_id": 6398,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6398?entityType=Course&reportId=358",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "status": 200,
+   "final_url": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6398?entityType=Course&reportId=358",
+   "access": "public",
+   "chars": 8539,
+   "text_cut": false,
+   "html_chars": 661834,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "paragraph",
+   "heading": "Student Learning Outcome",
+   "lead": null,
+   "outcomes": [
+    "Students will learn how to produce a radio broadcast."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "04141f8d10bce300961a4c765df2e04e",
+   "objectives": [
+    "Analyze the radio industry and the production and management methods involved in broadcasting.",
+    "Evaluate the obligation that the talent and management in a mass media owe the public.",
+    "Explain and exhibit the professional standards and responsibility required in production.",
+    "Analyze the aesthetics involved in radio production.",
+    "Operate the basic equipment used in broadcasting such as analogy and digital tape recorders, microphones, mp3. and wav. formats, turntables, hard-drive storage space, the function of a computer server, and digital editing facilities.",
+    "Use their voice and body in an effective manner for broadcasting.",
+    "Evaluate and critique the talent and management performance of daily radio station operations."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "The Student Will Be Able To:",
+   "objectives_fingerprint": "924c8118ccf20994313ddfc65e3d6c45",
+   "section_heads": [
+    "COURSE DESCRIPTION",
+    "V. COURSE OBJECTIVES",
+    "STUDENT LEARNING OUTCOME",
+    "TEXTBOOKS"
+   ]
+  },
+  {
+   "code": "SOC 116",
+   "title": "Power, Oppression, and Privilege: Race and Ethnic Relations ",
+   "course_id": 6128,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6128?entityType=Course&reportId=358",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "status": 200,
+   "final_url": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6128?entityType=Course&reportId=358",
+   "access": "public",
+   "chars": 10999,
+   "text_cut": false,
+   "html_chars": 667416,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcome",
+   "lead": null,
+   "outcomes": [
+    "Given a specific example, students will distinguish between the general facets of race and ethnic relations, and how it impacts interactions within the social world.",
+    "In a writing prompt, students correctly identify and explain the barriers to the development of a multi-cultural world and the global benefits its creates.",
+    "In a written assignment, students will explain the different forms of structural and individual racism that exist within the social structure of society",
+    "Provided with a specific example, students will accurately recognize and apply the multiple sociological theories of race and ethnicity.",
+    "Through reading assignments, Students will explain changes in race and ethnic social and political capital",
+    "While participating in a classroom discussion, students will effectively analyze race and ethnicity in a global context, looking at ways countries and cultures are interconnected."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "f7f9634ad2e52eaa157bf3b26df20a04",
+   "objectives": [
+    "Demonstrate an awareness of the complexity of defining and addressing race and ethnic relations.",
+    "Compare and contrast the distinctions between personal expressions of race and ethnic relations and larger institutionalized patterns in society.",
+    "Demonstrate a sense of personal awareness through examination of historical and contemporary aspects of race and ethnic relations.",
+    "Describe the development of different attitudes and values in American culture regarding race and ethnic relations."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "The Student Will Be Able To:",
+   "objectives_fingerprint": "b453793938b33d2bd157bc6e342932bf",
+   "section_heads": [
+    "COURSE DESCRIPTION",
+    "V. COURSE OBJECTIVES",
+    "STUDENT LEARNING OUTCOME",
+    "TEXTBOOKS"
+   ]
+  },
+  {
+   "code": "SOC 127",
+   "title": "Introduction to Criminology",
+   "course_id": 6129,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6129?entityType=Course&reportId=358",
+   "named_by": [
+    "rio_hondo"
+   ],
+   "status": 200,
+   "final_url": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/6129?entityType=Course&reportId=358",
+   "access": "public",
+   "chars": 11036,
+   "text_cut": false,
+   "html_chars": 661513,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcome",
+   "lead": null,
+   "outcomes": [
+    "Given a specific example, students will successfully utilize (a) the three major criminological theories in social research and (b) the researchers associated with them.",
+    "Given an article on a specific crime, the student will evaluate how the circumstances come to be defined as a crime and how the problem impacts the participants and others",
+    "In a classroom discussion, students will discern the differences between corporal and capital punishment from a cross cultural perspective.",
+    "In a reading assignment, students will correctly identify the social and historical differences in the levels of incarceration in the United States.",
+    "In a writing assignment, students will successfully distinguish between the biological, psychological and sociological explanation of criminal behavior.",
+    "In a writing prompt, students will effectively analyze the process of the criminal justice system."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "34bacd3ea1cb87f65f13e112d1f920d6",
+   "objectives": [
+    "Develop an awareness and appreciation of the complexity of defining and addressing crime and delinquency.",
+    "Demonstrate an understanding of the distinctions and interrelationships between personal socialization to societal norms and larger institutionalized patterns of crime and delinquency.",
+    "Develop a sense of personal responsibility and control through an examination of historical and contemporary aspects of crime and delinquency.",
+    "Exhibit an understanding of the development of different attitudes and values in American culture regarding causes and control of crime and delinquency.",
+    "Explain the historical and contemporary causes of attitudes and behaviors in the area of crime and delinquency."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "The Student Will Be Able To:",
+   "objectives_fingerprint": "6230eede7debb9932d339a709e54243c",
+   "section_heads": [
+    "COURSE DESCRIPTION",
+    "V. COURSE OBJECTIVES",
+    "STUDENT LEARNING OUTCOME",
+    "TEXTBOOKS"
+   ]
+  }
+ ]
+}
