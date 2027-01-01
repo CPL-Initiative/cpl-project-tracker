@@ -1,0 +1,229 @@
+{
+ "_readme": "S881: descriptions of courses on the State's list that stand blank on our pages (kb/reference/local_course_descriptions.json, flag public_outline_found_not_read). Each page prints its description section and nothing else. Report 485 is the course outline the host marks public. robots.txt is obeyed, 4 seconds between loads, and the host is asked nothing more once it says no. The text is filed afterwards with kb/_local_descriptions_load.py --csv.",
+ "college": "Feather River College",
+ "questions": {
+  "description": "The catalog description the college's own outline prints for each course, word for word."
+ },
+ "keywords": [
+  "description"
+ ],
+ "stop_on_refusal": true,
+ "pages": [
+  {
+   "answers": [
+    "description"
+   ],
+   "url": "https://frc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1732?entityType=Course&reportId=485",
+   "why": "AGEQ 280 ADV RODEO TECH SKILLS MEN'S",
+   "part": {
+    "from": "^\\W*(?:course )?(?:catalog|schedule|catalog/schedule)\\s+description",
+    "to": "^\\W*(?:justification for this course|requisites|prerequisite|co-?requisite|advisory|units|student learning outcomes|course content)",
+    "lines": 14
+   }
+  },
+  {
+   "answers": [
+    "description"
+   ],
+   "url": "https://frc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1358?entityType=Course&reportId=485",
+   "why": "ART 166 ART OF MODERN PERIOD",
+   "part": {
+    "from": "^\\W*(?:course )?(?:catalog|schedule|catalog/schedule)\\s+description",
+    "to": "^\\W*(?:justification for this course|requisites|prerequisite|co-?requisite|advisory|units|student learning outcomes|course content)",
+    "lines": 14
+   }
+  },
+  {
+   "answers": [
+    "description"
+   ],
+   "url": "https://frc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/200?entityType=Course&reportId=485",
+   "why": "HES 167 THEORY INTERC WOMEN'S VOLLEYBL",
+   "part": {
+    "from": "^\\W*(?:course )?(?:catalog|schedule|catalog/schedule)\\s+description",
+    "to": "^\\W*(?:justification for this course|requisites|prerequisite|co-?requisite|advisory|units|student learning outcomes|course content)",
+    "lines": 14
+   }
+  },
+  {
+   "answers": [
+    "description"
+   ],
+   "url": "https://frc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/201?entityType=Course&reportId=485",
+   "why": "HES 168 THEORY INTERC WOMEN'S SOFTBALL",
+   "part": {
+    "from": "^\\W*(?:course )?(?:catalog|schedule|catalog/schedule)\\s+description",
+    "to": "^\\W*(?:justification for this course|requisites|prerequisite|co-?requisite|advisory|units|student learning outcomes|course content)",
+    "lines": 14
+   }
+  },
+  {
+   "answers": [
+    "description"
+   ],
+   "url": "https://frc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/204?entityType=Course&reportId=485",
+   "why": "HES 174 INTERMEDIATE LIFE LONG FITNESS",
+   "part": {
+    "from": "^\\W*(?:course )?(?:catalog|schedule|catalog/schedule)\\s+description",
+    "to": "^\\W*(?:justification for this course|requisites|prerequisite|co-?requisite|advisory|units|student learning outcomes|course content)",
+    "lines": 14
+   }
+  },
+  {
+   "answers": [
+    "description"
+   ],
+   "url": "https://frc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/206?entityType=Course&reportId=485",
+   "why": "HES 176 ADV. LIFE LONG FITNESS",
+   "part": {
+    "from": "^\\W*(?:course )?(?:catalog|schedule|catalog/schedule)\\s+description",
+    "to": "^\\W*(?:justification for this course|requisites|prerequisite|co-?requisite|advisory|units|student learning outcomes|course content)",
+    "lines": 14
+   }
+  },
+  {
+   "answers": [
+    "description"
+   ],
+   "url": "https://frc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/216?entityType=Course&reportId=485",
+   "why": "HES 220 MGMT & CARE ATHLETIC INJURIES",
+   "part": {
+    "from": "^\\W*(?:course )?(?:catalog|schedule|catalog/schedule)\\s+description",
+    "to": "^\\W*(?:justification for this course|requisites|prerequisite|co-?requisite|advisory|units|student learning outcomes|course content)",
+    "lines": 14
+   }
+  },
+  {
+   "answers": [
+    "description"
+   ],
+   "url": "https://frc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1167?entityType=Course&reportId=485",
+   "why": "HES 222 MGMT CARE ATHLETIC INJURIES II",
+   "part": {
+    "from": "^\\W*(?:course )?(?:catalog|schedule|catalog/schedule)\\s+description",
+    "to": "^\\W*(?:justification for this course|requisites|prerequisite|co-?requisite|advisory|units|student learning outcomes|course content)",
+    "lines": 14
+   }
+  },
+  {
+   "answers": [
+    "description"
+   ],
+   "url": "https://frc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/219?entityType=Course&reportId=485",
+   "why": "HES 238 ADVANCED WOMEN'S SOFTBALL",
+   "part": {
+    "from": "^\\W*(?:course )?(?:catalog|schedule|catalog/schedule)\\s+description",
+    "to": "^\\W*(?:justification for this course|requisites|prerequisite|co-?requisite|advisory|units|student learning outcomes|course content)",
+    "lines": 14
+   }
+  },
+  {
+   "answers": [
+    "description"
+   ],
+   "url": "https://frc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/273?entityType=Course&reportId=485",
+   "why": "NCA 3 PROFESSIONAL CHEF COOKING II",
+   "part": {
+    "from": "^\\W*(?:course )?(?:catalog|schedule|catalog/schedule)\\s+description",
+    "to": "^\\W*(?:justification for this course|requisites|prerequisite|co-?requisite|advisory|units|student learning outcomes|course content)",
+    "lines": 14
+   }
+  },
+  {
+   "answers": [
+    "description"
+   ],
+   "url": "https://frc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/274?entityType=Course&reportId=485",
+   "why": "NCA 4 FOOD SERVICE COST CONTROLS",
+   "part": {
+    "from": "^\\W*(?:course )?(?:catalog|schedule|catalog/schedule)\\s+description",
+    "to": "^\\W*(?:justification for this course|requisites|prerequisite|co-?requisite|advisory|units|student learning outcomes|course content)",
+    "lines": 14
+   }
+  },
+  {
+   "answers": [
+    "description"
+   ],
+   "url": "https://frc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1808?entityType=Course&reportId=485",
+   "why": "NURS 114 NURSING FOUNDATIONS LAB",
+   "part": {
+    "from": "^\\W*(?:course )?(?:catalog|schedule|catalog/schedule)\\s+description",
+    "to": "^\\W*(?:justification for this course|requisites|prerequisite|co-?requisite|advisory|units|student learning outcomes|course content)",
+    "lines": 14
+   }
+  },
+  {
+   "answers": [
+    "description"
+   ],
+   "url": "https://frc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/303?entityType=Course&reportId=485",
+   "why": "NURS 225 ADV MEDICAL SURGICAL NURS LAB",
+   "part": {
+    "from": "^\\W*(?:course )?(?:catalog|schedule|catalog/schedule)\\s+description",
+    "to": "^\\W*(?:justification for this course|requisites|prerequisite|co-?requisite|advisory|units|student learning outcomes|course content)",
+    "lines": 14
+   }
+  },
+  {
+   "answers": [
+    "description"
+   ],
+   "url": "https://frc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1059?entityType=Course&reportId=485",
+   "why": "ORL 140 INTRODUCTION TO SEA KAYAKING",
+   "part": {
+    "from": "^\\W*(?:course )?(?:catalog|schedule|catalog/schedule)\\s+description",
+    "to": "^\\W*(?:justification for this course|requisites|prerequisite|co-?requisite|advisory|units|student learning outcomes|course content)",
+    "lines": 14
+   }
+  },
+  {
+   "answers": [
+    "description"
+   ],
+   "url": "https://frc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1056?entityType=Course&reportId=485",
+   "why": "ORL 142 INTERMEDIATE SEA KAYAKING",
+   "part": {
+    "from": "^\\W*(?:course )?(?:catalog|schedule|catalog/schedule)\\s+description",
+    "to": "^\\W*(?:justification for this course|requisites|prerequisite|co-?requisite|advisory|units|student learning outcomes|course content)",
+    "lines": 14
+   }
+  },
+  {
+   "answers": [
+    "description"
+   ],
+   "url": "https://frc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1047?entityType=Course&reportId=485",
+   "why": "ORL 150 BEGINNING WHITEWATER RAFTING",
+   "part": {
+    "from": "^\\W*(?:course )?(?:catalog|schedule|catalog/schedule)\\s+description",
+    "to": "^\\W*(?:justification for this course|requisites|prerequisite|co-?requisite|advisory|units|student learning outcomes|course content)",
+    "lines": 14
+   }
+  },
+  {
+   "answers": [
+    "description"
+   ],
+   "url": "https://frc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1049?entityType=Course&reportId=485",
+   "why": "ORL 160 BEGINNING BACKPACKING",
+   "part": {
+    "from": "^\\W*(?:course )?(?:catalog|schedule|catalog/schedule)\\s+description",
+    "to": "^\\W*(?:justification for this course|requisites|prerequisite|co-?requisite|advisory|units|student learning outcomes|course content)",
+    "lines": 14
+   }
+  },
+  {
+   "answers": [
+    "description"
+   ],
+   "url": "https://frc.curriqunet.com/DynamicReports/AllFieldsReportByEntity/373?entityType=Course&reportId=485",
+   "why": "SPAN 102 BEGIN. SPANISH II",
+   "part": {
+    "from": "^\\W*(?:course )?(?:catalog|schedule|catalog/schedule)\\s+description",
+    "to": "^\\W*(?:justification for this course|requisites|prerequisite|co-?requisite|advisory|units|student learning outcomes|course content)",
+    "lines": 14
+   }
+  }
+ ]
+}
