@@ -1,0 +1,83 @@
+{
+ "run": "53107830199",
+ "index": "kb/course_outline_index/index_rio_hondo_unread_s881.json",
+ "host": "https://riohondo.curriqunet.com/",
+ "system": "curriqunet",
+ "source_kind": "course_outline",
+ "slugs": "rio_hondo",
+ "part": 1,
+ "of": 1,
+ "wanted": 1,
+ "slice": 1,
+ "collects": [
+  "slo",
+  "objective"
+ ],
+ "objectives_printed": true,
+ "parser_fingerprint": "2629a09aeac9be1183829d0cea92009f",
+ "not_read": [],
+ "at": "2027-01-01T07:39:36Z",
+ "complete": true,
+ "summary": {
+  "read": 1,
+  "shapes": {
+   "list": 1
+  },
+  "status_not_200": 0,
+  "outcomes": 3
+ },
+ "rows": [
+  {
+   "code": "CIT 103",
+   "title": "Microsoft® Word®",
+   "course_id": 1723,
+   "report": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1723?entityType=Course&reportId=358",
+   "named_by": [],
+   "status": 200,
+   "final_url": "https://riohondo.curriqunet.com/DynamicReports/AllFieldsReportByEntity/1723?entityType=Course&reportId=358",
+   "access": "public",
+   "chars": 9210,
+   "text_cut": false,
+   "html_chars": 664802,
+   "html_cut": false,
+   "offered_at": null,
+   "shape": "list",
+   "heading": "Student Learning Outcome",
+   "lead": null,
+   "outcomes": [
+    "Students will be able to create and edit a word document with columns and graphics.",
+    "Students will be able to create business letterheads and create professional documents with tables and imported images",
+    "Students will be able to create properly formatted research documents, including footnotes, bibliographies, and citations."
+   ],
+   "maps_to": null,
+   "parsed_from": "text",
+   "fingerprint": "d703de1a68d96f1035fcc51f7d0e06bd",
+   "objectives": [
+    "Comprehend basic word processing concepts",
+    "Create and edit documents",
+    "Format and customize documents",
+    "Work with multipage documents",
+    "Use tables, columns and graphics",
+    "Use templates and Mail Merged",
+    "Work with shared documents",
+    "Automate tasks using templates and macros",
+    "Work with forms and master documents",
+    "Use web apps and online storage"
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": "The Student Will Be Able To:",
+   "objectives_fingerprint": "157da62b87ce221e5076a18bf4921f03",
+   "section_heads": [
+    "COURSE DESCRIPTION",
+    "ADVISORY",
+    "V. COURSE OBJECTIVES",
+    "STUDENT LEARNING OUTCOME",
+    "TEXTBOOKS"
+   ],
+   "college": "Rio Hondo College",
+   "college_slug": "rio_hondo",
+   "college_from_file": true,
+   "control_number": "CCC000591187"
+  }
+ ]
+}
