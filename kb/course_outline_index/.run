@@ -1,8 +1,8 @@
-run=2027-01-01T15:44Z S881 San Joaquin Delta College, a fresh outline index that names the current rows it passes over
+run=2027-01-01T15:48Z S881 San Bernardino Valley College, the outlines the district's public list holds under its name (the lead's yes of January 1, 2027)
 discover=
-index=https://delta.curricunet.com/
+index=https://craftonhills.curriqunet.com/
 pdflist=
-slugs=san_joaquin_delta
+slugs=san_bernardino_valley
 report=outline
 status=
-client=
+client=^San Bernardino Valley College$
