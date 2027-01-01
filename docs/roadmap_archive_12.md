@@ -815,3 +815,7 @@ Four lines of the lane, as they stood on December 30, 2026:
 ## Moved from INDEX.md, *Update history* (S881, ninth checkpoint)
 
 - **2026-12-29 (Sky 880, a seventeenth checkpoint, full, that saves):** one answer on a credential from the page and from Sierra; no page waits without end; a refresh that stopped the database, and the rule it leaves; rounds 12, 13 and 15 of the missing catalog records. The handoff is [`session_881_handoff.md`](session_881_handoff.md).
+
+## Moved from INDEX.md, *Update history* (S881, twelfth checkpoint)
+
+- **2026-12-30 UTC (Sky 880, an eighteenth checkpoint, full, that saves):** the refresh that writes only what changed, proven on every college; 102 catalog records at 13 colleges and 47 read again; Sierra's exhibit search in 76 ms. The handoff is [`session_881_handoff.md`](session_881_handoff.md).
