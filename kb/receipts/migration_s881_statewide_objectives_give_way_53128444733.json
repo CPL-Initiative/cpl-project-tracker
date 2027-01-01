@@ -2,7 +2,7 @@
  "what": "supabase-migrate: one committed SQL file applied through the Management API",
  "file": "kb/migrations/2027-01-01_s881_statewide_objectives_give_way.sql",
  "name": "s881_statewide_objectives_give_way",
- "version": "20270101105656",
+ "version": "20270101143612",
  "sha256": "6894778680a65d0551aba1f585602a87bc1514b0b696b40fd30dbf8e63639d06",
  "run": "53128444733",
  "project": "work-plan",
@@ -14,10 +14,11 @@
   },
   "rewrites": [],
   "backup_tables": {
-   "public.course_outcomes": "public.course_outcomes_backup_m20270101105656"
+   "public.course_outcomes": "public.course_outcomes_backup_m20270101143612"
   },
   "note": "a backup table with no rows is dropped; one that holds rows is the undo's source"
  },
- "status": 401,
- "response": "{\"message\":\"Invalid access token\"}"
+ "status": 201,
+ "ledger_status": 201,
+ "ledger_response": "[]"
 }
