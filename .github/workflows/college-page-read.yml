@@ -52,7 +52,7 @@ jobs:
 
       - name: Install Playwright + Chromium, pypdf, pdfminer, openpyxl, antiword, catdoc
         run: |
-          pip install --quiet playwright pypdf pdfminer.six openpyxl
+          pip install --quiet playwright pypdf pdfminer.six pdfplumber openpyxl
           sudo apt-get install -y -qq antiword catdoc > /dev/null
           bash scripts/install_browser.sh
 
