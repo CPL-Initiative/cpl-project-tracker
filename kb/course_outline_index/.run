@@ -1,8 +1,8 @@
-run=2027-01-01T15:55Z S881 Chaffey College, a fresh outline index that names the current rows it passes over
+run=2027-01-01T16:02Z S881 Saddleback College, a fresh outline index that names the current rows it passes over
 discover=
-index=https://chaffey.curriqunet.com/
+index=https://saddleback.curriqunet.com/
 pdflist=
-slugs=chaffey
-report=outline
-status=
-client=
+slugs=saddleback
+report=^Course Outline$
+status=Active \(Fully Approved\)
+client=^Saddleback College$
