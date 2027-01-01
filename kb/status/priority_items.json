@@ -246,8 +246,8 @@
   ]
  },
  "about": "The CPL Commons Priority List as data, written by scripts/build_priority_items.js from the page's own code (commons_front.js jobItems, jobNote, jobStates, nextNeed, rowActs) over the committed files, on main after each merge. items is the list in the page's order: size.courses, the courses of active programs the job adds data to or connects, most first, and a job whose size is not known last. waits_on names who the work waits on and parts its shares. order_of_operations carries each gate as computed and each card's stage and edges, a label since December 31, 2026; card_items holds one entry per Commons card short of 100 percent, off the list. No live read: live_overlay names what the page adds in a browser.",
- "generated_at": "2027-01-01T21:20:15Z",
- "head": "aebc90f1856e26babf76a9e00b170d366d2386f7",
+ "generated_at": "2027-01-01T21:50:06Z",
+ "head": "8442d9ed4be4690c6a524d326c234e538ec45d9b",
  "items": [
   {
    "id": "objectives",
@@ -1047,23 +1047,23 @@
    "pillar": "Curate",
    "wave": false,
    "card": "courses",
-   "metric": "986 M-IDs ready against the trigger of 300; 535 ready M-IDs are not on the list pinned Dec 9, 2026, and 113 of the 564 pinned no longer pass; the remint runs only when the CPL curator says go",
-   "n": 535,
+   "metric": "987 M-IDs ready against the trigger of 300; 536 ready M-IDs are not on the list pinned Dec 9, 2026, and 113 of the 564 pinned no longer pass; the remint runs only when the CPL curator says go",
+   "n": 536,
    "list": "sam",
    "list_n": 7,
    "size": {
-    "courses": 3850,
+    "courses": 3870,
     "by": "mids",
-    "items": 535,
-    "matched": 530
+    "items": 536,
+    "matched": 531
    },
    "waits_on": "person",
    "parts": [
     {
      "who": "person",
-     "n": 535,
+     "n": 536,
      "names": null,
-     "courses": 3850
+     "courses": 3870
     }
    ],
    "open_question": "remint_go",
@@ -1092,14 +1092,14 @@
    },
    "parked": [],
    "sam_acted": [],
-   "prompt": "COBI, lightning round: job 7 of 22 (remint) on CPL Commons (Curate).\nJob: Second mapped remint.\nMetric: 986 M-IDs ready against the trigger of 300; 535 ready M-IDs are not on the list pinned Dec 9, 2026, and 113 of the 564 pinned no longer pass; the remint runs only when the CPL curator says go.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#coci-lookup/courses\nHow it was counted: kb/status/mapped_remint_readiness.json (kb/_mid_mapped_readiness.py): ready_ids against the pinned list kb/reference/mapped_mids.json.\nStart with: ACCT M1110, ACCT M1111, ACCT M1112.\nI can rule on: Pull the trigger: pin the ready M-IDs for a second mapped remint, run under the re-mint playbook.\nHolds: A pinned M-ID that no longer passes keeps its label until the next pin; nothing is deleted.\nGo one item at a time. Give me your call and the evidence; I answer keep / change / skip. Nothing goes live without me.",
+   "prompt": "COBI, lightning round: job 7 of 22 (remint) on CPL Commons (Curate).\nJob: Second mapped remint.\nMetric: 987 M-IDs ready against the trigger of 300; 536 ready M-IDs are not on the list pinned Dec 9, 2026, and 113 of the 564 pinned no longer pass; the remint runs only when the CPL curator says go.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#coci-lookup/courses\nHow it was counted: kb/status/mapped_remint_readiness.json (kb/_mid_mapped_readiness.py): ready_ids against the pinned list kb/reference/mapped_mids.json.\nStart with: ACCT M1110, ACCT M1111, ACCT M1112.\nI can rule on: Pull the trigger: pin the ready M-IDs for a second mapped remint, run under the re-mint playbook.\nHolds: A pinned M-ID that no longer passes keeps its label until the next pin; nothing is deleted.\nGo one item at a time. Give me your call and the evidence; I answer keep / change / skip. Nothing goes live without me.",
    "sweep_prompt": null,
    "owner_bot": {
     "area": "Courses",
     "id": "443424f4-5f22-4634-ab4f-f050d97d910b"
    },
    "assist_bots": [],
-   "state_hash": "4f7063acf1f3ea233a0d2a926d32df463d69bcfc611763b0f436eab2519420a4",
+   "state_hash": "511491eb48a03397eab68e7f18e80c0dd6acf6201cf16f0c2d601377d6e458e8",
    "live_overlay": null
   },
   {

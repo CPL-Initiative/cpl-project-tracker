@@ -15,9 +15,9 @@
   "state_list": "coci_lookup_data.js (band and category where a catalog is not filed)",
   "outcomes_compare": "kb/status/mid_outcomes_compare_2027-01-01.json.gz",
   "outcomes_compare_rows": 186073,
-  "outcomes_reads_rows": 193576,
-  "outcomes_current": true,
-  "outcomes_stale_mids": 0
+  "outcomes_reads_rows": 194592,
+  "outcomes_current": false,
+  "outcomes_stale_mids": 8
  },
  "folds_not_applied": {
   "n": 0,
@@ -29,8 +29,8 @@
    "code": "AED",
    "why": "AED (Adult Education) gave 45 shared M-IDs an ELEC prefix through the subject map (f-aed-electricity-gave-elec-m90-s707); AED is unmapped since #3693.",
    "mids": 129,
-   "ready": 78,
-   "held": 51,
+   "ready": 74,
+   "held": 55,
    "members": 3084,
    "member_status": {
     "settled": 2808,
@@ -2459,15 +2459,13 @@
       "PHOT": 1
      },
      "shape": "splits along code",
-     "outcomes": {
-      "class": "Split",
-      "level": "limited"
-     },
+     "outcomes": null,
      "reasons": [
       "19 college not read",
       "11 call below Confident",
       "2 category has no common code",
-      "112 no noncredit category"
+      "112 no noncredit category",
+      "the outcomes comparison has not run on the current reads (7 members read since)"
      ],
      "held": [
       [
@@ -2688,13 +2686,11 @@
       "BSKL": 1
      },
      "shape": "splits along code",
-     "outcomes": {
-      "class": "Split",
-      "level": "limited"
-     },
+     "outcomes": null,
      "reasons": [
       "14 college not read",
-      "54 no noncredit category"
+      "54 no noncredit category",
+      "the outcomes comparison has not run on the current reads (2 members read since)"
      ],
      "held": [
       [
@@ -2900,7 +2896,7 @@
      ]
     },
     "HIST M9004": {
-     "ready": true,
+     "ready": false,
      "members": 7,
      "settled": 7,
      "held_members": {},
@@ -2908,15 +2904,14 @@
       "BSKL": 7
      },
      "shape": "one code",
-     "outcomes": {
-      "class": "Not enough text",
-      "level": null
-     },
-     "reasons": [],
+     "outcomes": null,
+     "reasons": [
+      "the outcomes comparison has not run on the current reads (1 member read since)"
+     ],
      "held": []
     },
     "HIST M9050": {
-     "ready": true,
+     "ready": false,
      "members": 5,
      "settled": 5,
      "held_members": {},
@@ -2925,7 +2920,9 @@
      },
      "shape": "one code",
      "outcomes": null,
-     "reasons": [],
+     "reasons": [
+      "the outcomes comparison has not run on the current reads (1 member read since)"
+     ],
      "held": []
     },
     "IDST M9053": {
@@ -3066,7 +3063,8 @@
      "shape": "one code",
      "outcomes": null,
      "reasons": [
-      "1 no noncredit category"
+      "1 no noncredit category",
+      "the outcomes comparison has not run on the current reads (1 member read since)"
      ],
      "held": [
       [
@@ -3115,7 +3113,8 @@
      "shape": "one code",
      "outcomes": null,
      "reasons": [
-      "1 no noncredit category"
+      "1 no noncredit category",
+      "the outcomes comparison has not run on the current reads (1 member read since)"
      ],
      "held": [
       [
@@ -3183,7 +3182,7 @@
      ]
     },
     "SPAN M9011": {
-     "ready": true,
+     "ready": false,
      "members": 3,
      "settled": 3,
      "held_members": {},
@@ -3191,15 +3190,14 @@
       "BSKL": 3
      },
      "shape": "one code",
-     "outcomes": {
-      "class": "Not enough text",
-      "level": null
-     },
-     "reasons": [],
+     "outcomes": null,
+     "reasons": [
+      "the outcomes comparison has not run on the current reads (1 member read since)"
+     ],
      "held": []
     },
     "SPAN M9012": {
-     "ready": true,
+     "ready": false,
      "members": 3,
      "settled": 3,
      "held_members": {},
@@ -3207,11 +3205,10 @@
       "BSKL": 3
      },
      "shape": "one code",
-     "outcomes": {
-      "class": "Not enough text",
-      "level": null
-     },
-     "reasons": [],
+     "outcomes": null,
+     "reasons": [
+      "the outcomes comparison has not run on the current reads (1 member read since)"
+     ],
      "held": []
     },
     "SPAN M90AG": {
