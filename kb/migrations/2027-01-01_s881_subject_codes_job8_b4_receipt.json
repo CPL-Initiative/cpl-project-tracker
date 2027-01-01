@@ -1,0 +1,205 @@
+{
+ "_what": "Receipt for kb/migrations/2027-01-01_s881_subject_codes_job8_b4.sql: ten rows for 10 local subject codes at 9 colleges, 124 credit courses, each code under its common subject. kb_curation INSERTs under one cohort.",
+ "migration": "kb/migrations/2027-01-01_s881_subject_codes_job8_b4.sql",
+ "rollback": "kb/migrations/2027-01-01_s881_subject_codes_job8_b4_rollback.sql",
+ "table": "public.kb_curation",
+ "field": "subject_decision",
+ "cohort_reviewer_email": [
+  "subjects-lr-job8-b4-20270101@bot"
+ ],
+ "status": "not applied: waits for Sam's typed yes",
+ "ruling": "__SAMS_YES__",
+ "staged_by": {
+  "who": "COBIx, #3358",
+  "batch_4_refile_sql_sha256": "2598de3c327deb490e047ecd2b177ec5c6bdeb9b3efc13aa4664ba2fff81ae4b",
+  "differs_from_staged": [
+   "source: the words of Sam's typed yes, in place of the relayed answer",
+   "decided_at: the day of that yes",
+   "a refusal while the yes is not filled in",
+   "a read-back that names the 10 keys"
+  ]
+ },
+ "live_read_before": {
+  "at": null,
+  "query": "the 10 keys, any field",
+  "result": "not read yet"
+ },
+ "declared_rows": "-- declared-rows: public.kb_curation 10 max (add-only)",
+ "counted": {
+  "main": "849af07500",
+  "credit_courses": 124,
+  "batch_4": 124,
+  "credit_courses_on_active_programs": 107,
+  "noncredit_courses_left_alone": 7,
+  "moved_since_staged": 0,
+  "codes_with_no_common_subject": 0,
+  "codes_with_this_common_subject_already": 6,
+  "codes_with_another_common_subject": 4
+ },
+ "rows": [
+  {
+   "course_id": "SUBJ:bakersfield|ELET|credit",
+   "common_code": "ELET",
+   "local_title": "Electronics Technology",
+   "was": {
+    "common_code": "ELET",
+    "common_source": "cobi"
+   },
+   "credit_courses": 14,
+   "noncredit_courses": 0,
+   "active_credit_courses": 11,
+   "batch": 4
+  },
+  {
+   "course_id": "SUBJ:bakersfield|INDA|credit",
+   "common_code": "MANU",
+   "local_title": "Industrial Automation",
+   "was": {
+    "common_code": "ELMT",
+    "common_source": "cobi"
+   },
+   "credit_courses": 16,
+   "noncredit_courses": 2,
+   "active_credit_courses": 12,
+   "batch": 4
+  },
+  {
+   "course_id": "SUBJ:long_beach_city|MTFAB|credit",
+   "common_code": "SMTL",
+   "local_title": "Metal Fabrication",
+   "was": {
+    "common_code": "SMTL",
+    "common_source": "cobi"
+   },
+   "credit_courses": 12,
+   "noncredit_courses": 5,
+   "active_credit_courses": 10,
+   "batch": 4
+  },
+  {
+   "course_id": "SUBJ:los_medanos|RA|credit",
+   "common_code": "MUSC",
+   "local_title": "Recording Arts",
+   "was": {
+    "common_code": "MUSC",
+    "common_source": "cobi"
+   },
+   "credit_courses": 13,
+   "noncredit_courses": 0,
+   "active_credit_courses": 10,
+   "batch": 4
+  },
+  {
+   "course_id": "SUBJ:orange_coast|PSG|credit",
+   "common_code": "SONO",
+   "local_title": "Polysomnography",
+   "was": {
+    "common_code": "HLTH",
+    "common_source": "cobi"
+   },
+   "credit_courses": 14,
+   "noncredit_courses": 0,
+   "active_credit_courses": 12,
+   "batch": 4
+  },
+  {
+   "course_id": "SUBJ:palomar|DMT|credit",
+   "common_code": "DIES",
+   "local_title": "Diesel Mechanics Technology",
+   "was": {
+    "common_code": "MANU",
+    "common_source": "subject_map"
+   },
+   "credit_courses": 10,
+   "noncredit_courses": 0,
+   "active_credit_courses": 10,
+   "batch": 4
+  },
+  {
+   "course_id": "SUBJ:rio_hondo|HEFR|credit",
+   "common_code": "CNST",
+   "local_title": "Heat and Frost",
+   "was": {
+    "common_code": "PLMB",
+    "common_source": "cobi"
+   },
+   "credit_courses": 11,
+   "noncredit_courses": 0,
+   "active_credit_courses": 10,
+   "batch": 4
+  },
+  {
+   "course_id": "SUBJ:santa_ana|OS|credit",
+   "common_code": "OCTA",
+   "local_title": "Occupational Studies",
+   "was": {
+    "common_code": "OCTA",
+    "common_source": "cobi"
+   },
+   "credit_courses": 10,
+   "noncredit_courses": 0,
+   "active_credit_courses": 10,
+   "batch": 4
+  },
+  {
+   "course_id": "SUBJ:santa_monica|AQUA|credit",
+   "common_code": "AGPR",
+   "local_title": "Aquaculture",
+   "was": {
+    "common_code": "AGPR",
+    "common_source": "cobi"
+   },
+   "credit_courses": 12,
+   "noncredit_courses": 0,
+   "active_credit_courses": 10,
+   "batch": 4
+  },
+  {
+   "course_id": "SUBJ:santa_rosa_junior|SUAG|credit",
+   "common_code": "AGPR",
+   "local_title": "Sustainable Agriculture",
+   "was": {
+    "common_code": "AGPR",
+    "common_source": "cobi"
+   },
+   "credit_courses": 12,
+   "noncredit_courses": 0,
+   "active_credit_courses": 12,
+   "batch": 4
+  }
+ ],
+ "rows_md5": "352feeb05c939c1a2704013faf80d8fa",
+ "rows_md5_rule": "md5 of each INSERT row's course_id, a tab and its value, joined by newline, in course_id order; taken again once the yes is filled in",
+ "left_alone": [
+  "the 7 noncredit courses under bakersfield INDA (2) and long_beach_city MTFAB (5)",
+  "the December 16 hold on the letters AQUA statewide (kb/reference/subjects_d1_peer_votes_2026-12-16.csv, line 66): the row names Santa Monica's listing alone"
+ ],
+ "m_id_flags": {
+  "courses_with_another_discipline": 89,
+  "of_credit_courses": 124,
+  "on_common_courses": 81,
+  "note": "COBIx's count at its read, each course checked here as a member of its common course. No M-ID card changes here, and no list of moves is made; those courses are the Courses lane's work under the December 10 rule."
+ },
+ "done_when": {
+  "expect": {
+   "batch_4": 10,
+   "yes_not_filled_in": 0,
+   "keys": {
+    "SUBJ:bakersfield|ELET|credit": "ELET",
+    "SUBJ:bakersfield|INDA|credit": "MANU",
+    "SUBJ:long_beach_city|MTFAB|credit": "SMTL",
+    "SUBJ:los_medanos|RA|credit": "MUSC",
+    "SUBJ:orange_coast|PSG|credit": "SONO",
+    "SUBJ:palomar|DMT|credit": "DIES",
+    "SUBJ:rio_hondo|HEFR|credit": "CNST",
+    "SUBJ:santa_ana|OS|credit": "OCTA",
+    "SUBJ:santa_monica|AQUA|credit": "AGPR",
+    "SUBJ:santa_rosa_junior|SUAG|credit": "AGPR"
+   }
+  },
+  "sql": "with asked(key) as (values ('SUBJ:bakersfield|ELET|credit'), ('SUBJ:bakersfield|INDA|credit'), ('SUBJ:long_beach_city|MTFAB|credit'), ('SUBJ:los_medanos|RA|credit'), ('SUBJ:orange_coast|PSG|credit'), ('SUBJ:palomar|DMT|credit'), ('SUBJ:rio_hondo|HEFR|credit'), ('SUBJ:santa_ana|OS|credit'), ('SUBJ:santa_monica|AQUA|credit'), ('SUBJ:santa_rosa_junior|SUAG|credit') ) select json_build_object( 'batch_4', count(*) filter (where k.reviewer_email = 'subjects-lr-job8-b4-20270101@bot'), 'yes_not_filled_in', count(*) filter (where k.value like '%SAMS_YES%'), 'keys', json_object_agg(a.key, case when k.course_id is null then 'missing' when k.reviewer_email is distinct from 'subjects-lr-job8-b4-20270101@bot' then 'another save stands' else k.value::json->>'common_code' end order by a.key)) from asked a left join public.kb_curation k on k.course_id = a.key and k.field = 'subject_decision'",
+  "then": "the daily sync carries the 10 keys into kb/status/subject_decisions.json"
+ },
+ "undo": "Apply kb/migrations/2027-01-01_s881_subject_codes_job8_b4_rollback.sql through kb/migrations/.apply: it deletes the cohort's rows whose value is unchanged; a key a person saved since stays.",
+ "tested": "on a throwaway Postgres 16 inside the runner's own nets (scripts/supabase_migrate.py wrap()): refused with nothing written while the yes is not filled in; with a sample yes, 10 rows and nothing beside them, the words read back as typed, the done_when as expected with the ten keys by name, the file's own read-back the same, rows_md5 equal to the table's; a second run changes nothing; the rollback restores the table, each key then reads missing, and a second one is refused; a person's earlier save stays, and the read-back says so beside its key. kb/subject_decisions.py, read with the 10 decisions in place, gives each of the 10 its approved subject ahead of the older code. kb/_build_local_subject_titles.py, run the same way, changes those 10 rows of 10,442 and no other: each shows the approved subject as a person's decision, and the printed names and the noncredit decisions stay"
+}
