@@ -2,69 +2,82 @@
  "about": "Pages scripts/live_pages.js opens on the published site every night. must and never are patterns, read without regard to case. A page joins the list with one row.",
  "pages": [
   {
-   "name": "American River, a program page",
-   "at": "#cpl-pathways/college/American River College/record/04518/course/ACCT%20101",
+   "name": "Sierra, one question",
+   "at": "sierra/",
    "must": [
-    "As printed in the college.s program page"
+    "Credit for Prior Learning"
    ],
    "never": [
-    "sign in to",
+    "could not reach",
+    "cannot reach"
+   ],
+   "steps": [
+    {
+     "into": "Ask",
+     "type": "What is CPL?"
+    },
+    "Ask"
+   ]
+  },
+  {
+   "name": "CPL News, a count",
+   "at": "#cpl-news",
+   "must": [
+    "[1-9][0-9,]* of [1-9][0-9,]*"
+   ],
+   "never": [
+    "cannot reach",
     "could not be read"
    ]
   },
   {
-   "name": "San Bernardino Valley, an SLO list",
-   "at": "#cpl-pathways/college/San Bernardino Valley College/record/04863/course/ACCT%20200",
+   "name": "CPL opportunities, Norco",
+   "at": "library/cpl-opportunity/?college=Norco%20College",
    "must": [
-    "As printed in the college.s SLO list"
+    "Catalog page"
    ],
    "never": [
-    "sign in to",
-    "could not be read"
+    "cannot reach"
    ]
   },
   {
-   "name": "Hartnell, an SLO list handed over",
-   "at": "#cpl-pathways/college/Hartnell College/record/40051/course/AAT%20100",
+   "name": "SkyView",
+   "at": "prototype/skyview.html",
    "must": [
-    "As printed in the college.s SLO list"
+    "SkyView"
    ],
    "never": [
-    "sign in to",
-    "could not be read"
+    "Saved moves could not be read"
    ]
   },
   {
-   "name": "Cerritos, a class syllabus",
-   "at": "#cpl-pathways/college/Cerritos College/record/02202/course/A%26P%20120",
+   "name": "The Fact Sheet",
+   "at": "fact-sheet/",
    "must": [
-    "As printed in the class syllabus"
+    "Credit for Prior Learning"
    ],
    "never": [
-    "sign in to",
-    "could not be read"
+    "cannot reach"
    ]
   },
   {
-   "name": "Cerritos, an SLO report",
-   "at": "#cpl-pathways/college/Cerritos College/record/02202/course/A%26P%20200",
+   "name": "Memory",
+   "at": "#memory",
    "must": [
-    "As printed in the college.s SLO report"
+    "signed in by|team phrase|Team phrase"
    ],
    "never": [
-    "sign in to",
-    "could not be read"
+    "cannot reach"
    ]
   },
   {
-   "name": "Southwestern, an SLO list",
-   "at": "#cpl-pathways/college/Southwestern College/record/05375/course/ACCT%20101",
+   "name": "College Courses list",
+   "at": "#coci-lookup",
    "must": [
-    "As printed in the college.s SLO list"
+    "course"
    ],
    "never": [
-    "sign in to",
-    "could not be read"
+    "cannot reach"
    ]
   }
  ]
