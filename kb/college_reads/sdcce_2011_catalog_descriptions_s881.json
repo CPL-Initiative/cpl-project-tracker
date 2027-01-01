@@ -1,0 +1,107 @@
+{
+ "_readme": "S881: descriptions of courses on the State's list that stand blank on our pages (kb/reference/local_course_descriptions.json, flag public_outline_found_not_read). Each page prints its description section and nothing else. The 2011-2012 noncredit catalog is one public PDF; each part opens at one course's code and ends at the next course's. robots.txt is obeyed, 4 seconds between loads, and the host is asked nothing more once it says no. The text is filed afterwards with kb/_local_descriptions_load.py --csv.",
+ "college": "San Diego College of Continuing Education",
+ "questions": {
+  "description": "The catalog description the college's own outline prints for each course, word for word."
+ },
+ "keywords": [
+  "description"
+ ],
+ "stop_on_refusal": true,
+ "pages": [
+  {
+   "answers": [
+    "description"
+   ],
+   "url": "https://sdcce.edu/sites/default/files/ce-cat-1112.pdf",
+   "why": "17 courses of the 2011-2012 noncredit catalog: ABED 416, AUTO 509, COMP 638, DSPS 606D, DSPS 610D, ELRN 439, ESLA 421, ESLA 422, ESLA 423, FDNT 605, FDNT 615, FDNT 635, FDNT 660, OFSY 630, OFSY 631, PASV 557, PASV 610",
+   "part": [
+    {
+     "from": "^\\W*ABED\\s*416\\b",
+     "to": "^\\W*[A-Z]{3,5}\\s*\\d{3}[A-Z]?\\b",
+     "lines": 16
+    },
+    {
+     "from": "^\\W*AUTO\\s*509\\b",
+     "to": "^\\W*[A-Z]{3,5}\\s*\\d{3}[A-Z]?\\b",
+     "lines": 16
+    },
+    {
+     "from": "^\\W*COMP\\s*638\\b",
+     "to": "^\\W*[A-Z]{3,5}\\s*\\d{3}[A-Z]?\\b",
+     "lines": 16
+    },
+    {
+     "from": "^\\W*DSPS\\s*606D\\b",
+     "to": "^\\W*[A-Z]{3,5}\\s*\\d{3}[A-Z]?\\b",
+     "lines": 16
+    },
+    {
+     "from": "^\\W*DSPS\\s*610D\\b",
+     "to": "^\\W*[A-Z]{3,5}\\s*\\d{3}[A-Z]?\\b",
+     "lines": 16
+    },
+    {
+     "from": "^\\W*ELRN\\s*439\\b",
+     "to": "^\\W*[A-Z]{3,5}\\s*\\d{3}[A-Z]?\\b",
+     "lines": 16
+    },
+    {
+     "from": "^\\W*ESLA\\s*421\\b",
+     "to": "^\\W*[A-Z]{3,5}\\s*\\d{3}[A-Z]?\\b",
+     "lines": 16
+    },
+    {
+     "from": "^\\W*ESLA\\s*422\\b",
+     "to": "^\\W*[A-Z]{3,5}\\s*\\d{3}[A-Z]?\\b",
+     "lines": 16
+    },
+    {
+     "from": "^\\W*ESLA\\s*423\\b",
+     "to": "^\\W*[A-Z]{3,5}\\s*\\d{3}[A-Z]?\\b",
+     "lines": 16
+    },
+    {
+     "from": "^\\W*FDNT\\s*605\\b",
+     "to": "^\\W*[A-Z]{3,5}\\s*\\d{3}[A-Z]?\\b",
+     "lines": 16
+    },
+    {
+     "from": "^\\W*FDNT\\s*615\\b",
+     "to": "^\\W*[A-Z]{3,5}\\s*\\d{3}[A-Z]?\\b",
+     "lines": 16
+    },
+    {
+     "from": "^\\W*FDNT\\s*635\\b",
+     "to": "^\\W*[A-Z]{3,5}\\s*\\d{3}[A-Z]?\\b",
+     "lines": 16
+    },
+    {
+     "from": "^\\W*FDNT\\s*660\\b",
+     "to": "^\\W*[A-Z]{3,5}\\s*\\d{3}[A-Z]?\\b",
+     "lines": 16
+    },
+    {
+     "from": "^\\W*OFSY\\s*630\\b",
+     "to": "^\\W*[A-Z]{3,5}\\s*\\d{3}[A-Z]?\\b",
+     "lines": 16
+    },
+    {
+     "from": "^\\W*OFSY\\s*631\\b",
+     "to": "^\\W*[A-Z]{3,5}\\s*\\d{3}[A-Z]?\\b",
+     "lines": 16
+    },
+    {
+     "from": "^\\W*PASV\\s*557\\b",
+     "to": "^\\W*[A-Z]{3,5}\\s*\\d{3}[A-Z]?\\b",
+     "lines": 16
+    },
+    {
+     "from": "^\\W*PASV\\s*610\\b",
+     "to": "^\\W*[A-Z]{3,5}\\s*\\d{3}[A-Z]?\\b",
+     "lines": 16
+    }
+   ]
+  }
+ ]
+}
