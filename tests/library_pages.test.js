@@ -158,10 +158,12 @@ for (const p of HEADERED) {
   const nav = d.querySelector('.cplh nav[aria-label="CPL pages"]');
   const links = nav ? Array.from(nav.querySelectorAll("a")) : [];
   // A page that loads resource_links.js carries What is CPL? in its list, and its word says Resource Links (Sam, 2026-12-31).
-  // A piece's own markup keeps Links: library/piece_header.js gives it the name and the shared list (tests/library_piece_header.test.js).
-  const says = /<script src="[^"]*resource_links\.js"/.test(p.html) ? "Resource Links" : "Links";
-  check(`(6) ${p.name}: ⭐ the links sit behind one word, ${says}: a button, collapsed, controlling a hidden panel`,
-    !!word && word.textContent.trim() === says && word.getAttribute("type") === "button" &&
+  // A piece's own markup says Links, or Resource Links where it was made from the newer header.html. A reader meets Resource Links and the
+  // shared list on both: library/piece_header.js, which Sierra's script brings, gives them (tests/library_piece_header.test.js).
+  const loads = (file) => new RegExp('<script src="[^"]*' + file + '"').test(p.html);
+  const says = loads("resource_links\\.js") ? ["Resource Links"] : loads("sierra/sidebar\\.js") ? ["Links", "Resource Links"] : ["Links"];
+  check(`(6) ${p.name}: ⭐ the links sit behind one word, ${says.join(" or ")}: a button, collapsed, controlling a hidden panel`,
+    !!word && says.includes(word.textContent.trim()) && word.getAttribute("type") === "button" &&
     word.getAttribute("aria-expanded") === "false" && !!panel && panel.hidden && nav.contains(word) &&
     d.querySelectorAll("[data-cplh-links]").length === 1 && links.length >= 5 && links.every((a) => panel.contains(a)));
   const described = links.map((a) => {
