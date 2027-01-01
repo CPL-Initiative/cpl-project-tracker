@@ -3,22 +3,13 @@
  "days": 14,
  "entries": [
   {
-   "path": "kb/course_outcomes/hancockcollege/read_53104856314_p1of1.json",
-   "at": "2027-01-01T07:11:46Z",
-   "wanted": 4,
-   "slice": 4,
+   "path": "kb/course_outcomes/butte/read_53123186683_p1of1.json",
+   "at": "2027-01-01T10:10:35Z",
+   "wanted": 44,
+   "slice": 44,
    "trial": false,
-   "branch": "claude/slo-rereads-second-records-s881",
-   "slugs": "allan_hancock"
-  },
-  {
-   "path": "kb/course_outcomes/hancockcollege/read_53104856314_p1of1.json",
-   "at": "2027-01-01T07:11:46Z",
-   "wanted": 4,
-   "slice": 4,
-   "trial": false,
-   "branch": "claude/slo-rereads-second-s881",
-   "slugs": "allan_hancock"
+   "branch": "claude/slo-rereads-third-s881",
+   "slugs": "butte"
   },
   {
    "path": "kb/course_outcomes/elumen_trial_cabrillo_53002974932/read.json",
@@ -84,94 +75,22 @@
    "slugs": "cerro_coso_community"
   },
   {
-   "path": "kb/course_outcomes/chabot/read_53104418415_p1of1.json",
-   "at": "2027-01-01T07:07:48Z",
-   "wanted": 4,
-   "slice": 4,
+   "path": "kb/course_outcomes/san_mateo/read_53120281923_p1of1.json",
+   "at": "2027-01-01T09:52:19Z",
+   "wanted": 243,
+   "slice": 243,
    "trial": false,
-   "branch": "claude/slo-rereads-second-records-s881",
-   "slugs": "chabot"
+   "branch": "claude/slo-rereads-third-s881",
+   "slugs": "college_of_san_mateo"
   },
   {
-   "path": "kb/course_outcomes/chabot/read_53104418415_p1of1.json",
-   "at": "2027-01-01T07:07:48Z",
-   "wanted": 4,
-   "slice": 4,
+   "path": "kb/course_outcomes/san_mateo/read_53125451341_p1of1.json",
+   "at": "2027-01-01T10:35:30Z",
+   "wanted": 55,
+   "slice": 55,
    "trial": false,
-   "branch": "claude/slo-rereads-second-s881",
-   "slugs": "chabot"
-  },
-  {
-   "path": "kb/course_outcomes/chaffey/read_53103954619_p1of1.json",
-   "at": "2027-01-01T07:03:34Z",
-   "wanted": 4,
-   "slice": 4,
-   "trial": false,
-   "branch": "claude/slo-rereads-second-records-s881",
-   "slugs": "chaffey"
-  },
-  {
-   "path": "kb/course_outcomes/chaffey/read_53103954619_p1of1.json",
-   "at": "2027-01-01T07:03:34Z",
-   "wanted": 4,
-   "slice": 4,
-   "trial": false,
-   "branch": "claude/slo-rereads-second-s881",
-   "slugs": "chaffey"
-  },
-  {
-   "path": "kb/course_outcomes/ccsf/read_53099072974_p1of1.json",
-   "at": "2027-01-01T06:18:21Z",
-   "wanted": 27,
-   "slice": 27,
-   "trial": false,
-   "branch": "claude/slo-rereads-second-records-s881",
-   "slugs": "city_of_san_francisco"
-  },
-  {
-   "path": "kb/course_outcomes/ccsf/read_53099072974_p1of1.json",
-   "at": "2027-01-01T06:18:21Z",
-   "wanted": 27,
-   "slice": 27,
-   "trial": false,
-   "branch": "claude/slo-rereads-second-s881",
-   "slugs": "city_of_san_francisco"
-  },
-  {
-   "path": "kb/course_outcomes/clovis/read_53101076976_p1of1.json",
-   "at": "2027-01-01T06:36:07Z",
-   "wanted": 13,
-   "slice": 13,
-   "trial": false,
-   "branch": "claude/slo-rereads-second-records-s881",
-   "slugs": "clovis_community"
-  },
-  {
-   "path": "kb/course_outcomes/clovis/read_53101076976_p1of1.json",
-   "at": "2027-01-01T06:36:07Z",
-   "wanted": 13,
-   "slice": 13,
-   "trial": false,
-   "branch": "claude/slo-rereads-second-s881",
-   "slugs": "clovis_community"
-  },
-  {
-   "path": "kb/course_outcomes/cccd/read_53106168044_p1of1.json",
-   "at": "2027-01-01T07:24:33Z",
-   "wanted": 16,
-   "slice": 16,
-   "trial": false,
-   "branch": "claude/slo-rereads-second-records-s881",
-   "slugs": "coastline_community"
-  },
-  {
-   "path": "kb/course_outcomes/cccd/read_53106168044_p1of1.json",
-   "at": "2027-01-01T07:24:33Z",
-   "wanted": 16,
-   "slice": 16,
-   "trial": false,
-   "branch": "claude/slo-rereads-second-s881",
-   "slugs": "coastline_community"
+   "branch": "claude/slo-rereads-third-s881",
+   "slugs": "college_of_san_mateo"
   },
   {
    "path": "kb/course_outcomes/elumen_trial_redwoods_53055322535/read.json",
@@ -181,6 +100,15 @@
    "trial": false,
    "branch": "claude/elumen-scan-s881",
    "slugs": "college_of_the_redwoods"
+  },
+  {
+   "path": "kb/course_outcomes/cos/read_53123260667_p1of1.json",
+   "at": "2027-01-01T10:15:28Z",
+   "wanted": 35,
+   "slice": 35,
+   "trial": false,
+   "branch": "claude/slo-rereads-third-s881",
+   "slugs": "college_of_the_sequoias"
   },
   {
    "path": "kb/course_outcomes/elumen_trial_siskiyous_53056598512/read.json",
@@ -246,42 +174,6 @@
    "slugs": "contra_costa"
   },
   {
-   "path": "kb/course_outcomes/craftonhills/read_53106627797_p1of1.json",
-   "at": "2027-01-01T07:28:15Z",
-   "wanted": 2,
-   "slice": 2,
-   "trial": false,
-   "branch": "claude/slo-rereads-second-records-s881",
-   "slugs": "crafton_hills"
-  },
-  {
-   "path": "kb/course_outcomes/craftonhills/read_53106627797_p1of1.json",
-   "at": "2027-01-01T07:28:15Z",
-   "wanted": 2,
-   "slice": 2,
-   "trial": false,
-   "branch": "claude/slo-rereads-second-s881",
-   "slugs": "crafton_hills"
-  },
-  {
-   "path": "kb/course_outcomes/cuesta/read_53105274235_p1of1.json",
-   "at": "2027-01-01T07:15:37Z",
-   "wanted": 3,
-   "slice": 3,
-   "trial": false,
-   "branch": "claude/slo-rereads-second-records-s881",
-   "slugs": "cuesta"
-  },
-  {
-   "path": "kb/course_outcomes/cuesta/read_53105274235_p1of1.json",
-   "at": "2027-01-01T07:15:37Z",
-   "wanted": 3,
-   "slice": 3,
-   "trial": false,
-   "branch": "claude/slo-rereads-second-s881",
-   "slugs": "cuesta"
-  },
-  {
    "path": "kb/course_outcomes/elumen_trial_dvc_53002974932/read.json",
    "at": "2026-12-31T16:53:53Z",
    "wanted": 4,
@@ -334,249 +226,6 @@
    "trial": false,
    "branch": "claude/objectives-push-s881",
    "slugs": "diablo_valley"
-  },
-  {
-   "path": "kb/course_outcomes/laccd/read_53097304408_p1of9.json",
-   "at": "2027-01-01T08:23:18Z",
-   "wanted": 9869,
-   "slice": 1096,
-   "trial": false,
-   "branch": "claude/la-library-load-s881",
-   "slugs": "east_los_angeles,los_angeles_city,los_angeles_harbor,los_angeles_mission,los_angeles_pierce,los_angeles_southwest,los_angeles_trade_technical,los_angeles_valley,west_los_angeles"
-  },
-  {
-   "path": "kb/course_outcomes/laccd/read_53097304408_p1of9.json",
-   "at": "2027-01-01T08:23:18Z",
-   "wanted": 9869,
-   "slice": 1096,
-   "trial": false,
-   "branch": "claude/la-library-read-s881",
-   "slugs": "east_los_angeles,los_angeles_city,los_angeles_harbor,los_angeles_mission,los_angeles_pierce,los_angeles_southwest,los_angeles_trade_technical,los_angeles_valley,west_los_angeles"
-  },
-  {
-   "path": "kb/course_outcomes/laccd/read_53097304408_p1of9.json",
-   "at": "2027-01-01T08:23:18Z",
-   "wanted": 9869,
-   "slice": 1096,
-   "trial": false,
-   "branch": "claude/la-library-records-s881",
-   "slugs": "east_los_angeles,los_angeles_city,los_angeles_harbor,los_angeles_mission,los_angeles_pierce,los_angeles_southwest,los_angeles_trade_technical,los_angeles_valley,west_los_angeles"
-  },
-  {
-   "path": "kb/course_outcomes/laccd/read_53097304408_p2of9.json",
-   "at": "2027-01-01T08:23:18Z",
-   "wanted": 9869,
-   "slice": 1096,
-   "trial": false,
-   "branch": "claude/la-library-load-s881",
-   "slugs": "east_los_angeles,los_angeles_city,los_angeles_harbor,los_angeles_mission,los_angeles_pierce,los_angeles_southwest,los_angeles_trade_technical,los_angeles_valley,west_los_angeles"
-  },
-  {
-   "path": "kb/course_outcomes/laccd/read_53097304408_p2of9.json",
-   "at": "2027-01-01T08:23:18Z",
-   "wanted": 9869,
-   "slice": 1096,
-   "trial": false,
-   "branch": "claude/la-library-read-s881",
-   "slugs": "east_los_angeles,los_angeles_city,los_angeles_harbor,los_angeles_mission,los_angeles_pierce,los_angeles_southwest,los_angeles_trade_technical,los_angeles_valley,west_los_angeles"
-  },
-  {
-   "path": "kb/course_outcomes/laccd/read_53097304408_p2of9.json",
-   "at": "2027-01-01T08:23:18Z",
-   "wanted": 9869,
-   "slice": 1096,
-   "trial": false,
-   "branch": "claude/la-library-records-s881",
-   "slugs": "east_los_angeles,los_angeles_city,los_angeles_harbor,los_angeles_mission,los_angeles_pierce,los_angeles_southwest,los_angeles_trade_technical,los_angeles_valley,west_los_angeles"
-  },
-  {
-   "path": "kb/course_outcomes/laccd/read_53097304408_p3of9.json",
-   "at": "2027-01-01T08:23:18Z",
-   "wanted": 9869,
-   "slice": 1096,
-   "trial": false,
-   "branch": "claude/la-library-load-s881",
-   "slugs": "east_los_angeles,los_angeles_city,los_angeles_harbor,los_angeles_mission,los_angeles_pierce,los_angeles_southwest,los_angeles_trade_technical,los_angeles_valley,west_los_angeles"
-  },
-  {
-   "path": "kb/course_outcomes/laccd/read_53097304408_p3of9.json",
-   "at": "2027-01-01T08:23:18Z",
-   "wanted": 9869,
-   "slice": 1096,
-   "trial": false,
-   "branch": "claude/la-library-read-s881",
-   "slugs": "east_los_angeles,los_angeles_city,los_angeles_harbor,los_angeles_mission,los_angeles_pierce,los_angeles_southwest,los_angeles_trade_technical,los_angeles_valley,west_los_angeles"
-  },
-  {
-   "path": "kb/course_outcomes/laccd/read_53097304408_p3of9.json",
-   "at": "2027-01-01T08:23:18Z",
-   "wanted": 9869,
-   "slice": 1096,
-   "trial": false,
-   "branch": "claude/la-library-records-s881",
-   "slugs": "east_los_angeles,los_angeles_city,los_angeles_harbor,los_angeles_mission,los_angeles_pierce,los_angeles_southwest,los_angeles_trade_technical,los_angeles_valley,west_los_angeles"
-  },
-  {
-   "path": "kb/course_outcomes/laccd/read_53097304408_p4of9.json",
-   "at": "2027-01-01T08:23:18Z",
-   "wanted": 9869,
-   "slice": 1096,
-   "trial": false,
-   "branch": "claude/la-library-load-s881",
-   "slugs": "east_los_angeles,los_angeles_city,los_angeles_harbor,los_angeles_mission,los_angeles_pierce,los_angeles_southwest,los_angeles_trade_technical,los_angeles_valley,west_los_angeles"
-  },
-  {
-   "path": "kb/course_outcomes/laccd/read_53097304408_p4of9.json",
-   "at": "2027-01-01T08:23:18Z",
-   "wanted": 9869,
-   "slice": 1096,
-   "trial": false,
-   "branch": "claude/la-library-read-s881",
-   "slugs": "east_los_angeles,los_angeles_city,los_angeles_harbor,los_angeles_mission,los_angeles_pierce,los_angeles_southwest,los_angeles_trade_technical,los_angeles_valley,west_los_angeles"
-  },
-  {
-   "path": "kb/course_outcomes/laccd/read_53097304408_p4of9.json",
-   "at": "2027-01-01T08:23:18Z",
-   "wanted": 9869,
-   "slice": 1096,
-   "trial": false,
-   "branch": "claude/la-library-records-s881",
-   "slugs": "east_los_angeles,los_angeles_city,los_angeles_harbor,los_angeles_mission,los_angeles_pierce,los_angeles_southwest,los_angeles_trade_technical,los_angeles_valley,west_los_angeles"
-  },
-  {
-   "path": "kb/course_outcomes/laccd/read_53097304408_p5of9.json",
-   "at": "2027-01-01T08:23:19Z",
-   "wanted": 9869,
-   "slice": 1096,
-   "trial": false,
-   "branch": "claude/la-library-load-s881",
-   "slugs": "east_los_angeles,los_angeles_city,los_angeles_harbor,los_angeles_mission,los_angeles_pierce,los_angeles_southwest,los_angeles_trade_technical,los_angeles_valley,west_los_angeles"
-  },
-  {
-   "path": "kb/course_outcomes/laccd/read_53097304408_p5of9.json",
-   "at": "2027-01-01T08:23:19Z",
-   "wanted": 9869,
-   "slice": 1096,
-   "trial": false,
-   "branch": "claude/la-library-read-s881",
-   "slugs": "east_los_angeles,los_angeles_city,los_angeles_harbor,los_angeles_mission,los_angeles_pierce,los_angeles_southwest,los_angeles_trade_technical,los_angeles_valley,west_los_angeles"
-  },
-  {
-   "path": "kb/course_outcomes/laccd/read_53097304408_p5of9.json",
-   "at": "2027-01-01T08:23:19Z",
-   "wanted": 9869,
-   "slice": 1096,
-   "trial": false,
-   "branch": "claude/la-library-records-s881",
-   "slugs": "east_los_angeles,los_angeles_city,los_angeles_harbor,los_angeles_mission,los_angeles_pierce,los_angeles_southwest,los_angeles_trade_technical,los_angeles_valley,west_los_angeles"
-  },
-  {
-   "path": "kb/course_outcomes/laccd/read_53097304408_p6of9.json",
-   "at": "2027-01-01T08:23:19Z",
-   "wanted": 9869,
-   "slice": 1096,
-   "trial": false,
-   "branch": "claude/la-library-load-s881",
-   "slugs": "east_los_angeles,los_angeles_city,los_angeles_harbor,los_angeles_mission,los_angeles_pierce,los_angeles_southwest,los_angeles_trade_technical,los_angeles_valley,west_los_angeles"
-  },
-  {
-   "path": "kb/course_outcomes/laccd/read_53097304408_p6of9.json",
-   "at": "2027-01-01T08:23:19Z",
-   "wanted": 9869,
-   "slice": 1096,
-   "trial": false,
-   "branch": "claude/la-library-read-s881",
-   "slugs": "east_los_angeles,los_angeles_city,los_angeles_harbor,los_angeles_mission,los_angeles_pierce,los_angeles_southwest,los_angeles_trade_technical,los_angeles_valley,west_los_angeles"
-  },
-  {
-   "path": "kb/course_outcomes/laccd/read_53097304408_p6of9.json",
-   "at": "2027-01-01T08:23:19Z",
-   "wanted": 9869,
-   "slice": 1096,
-   "trial": false,
-   "branch": "claude/la-library-records-s881",
-   "slugs": "east_los_angeles,los_angeles_city,los_angeles_harbor,los_angeles_mission,los_angeles_pierce,los_angeles_southwest,los_angeles_trade_technical,los_angeles_valley,west_los_angeles"
-  },
-  {
-   "path": "kb/course_outcomes/laccd/read_53097304408_p7of9.json",
-   "at": "2027-01-01T08:23:19Z",
-   "wanted": 9869,
-   "slice": 1095,
-   "trial": false,
-   "branch": "claude/la-library-load-s881",
-   "slugs": "east_los_angeles,los_angeles_city,los_angeles_harbor,los_angeles_mission,los_angeles_pierce,los_angeles_southwest,los_angeles_trade_technical,los_angeles_valley,west_los_angeles"
-  },
-  {
-   "path": "kb/course_outcomes/laccd/read_53097304408_p7of9.json",
-   "at": "2027-01-01T08:23:19Z",
-   "wanted": 9869,
-   "slice": 1095,
-   "trial": false,
-   "branch": "claude/la-library-read-s881",
-   "slugs": "east_los_angeles,los_angeles_city,los_angeles_harbor,los_angeles_mission,los_angeles_pierce,los_angeles_southwest,los_angeles_trade_technical,los_angeles_valley,west_los_angeles"
-  },
-  {
-   "path": "kb/course_outcomes/laccd/read_53097304408_p7of9.json",
-   "at": "2027-01-01T08:23:19Z",
-   "wanted": 9869,
-   "slice": 1095,
-   "trial": false,
-   "branch": "claude/la-library-records-s881",
-   "slugs": "east_los_angeles,los_angeles_city,los_angeles_harbor,los_angeles_mission,los_angeles_pierce,los_angeles_southwest,los_angeles_trade_technical,los_angeles_valley,west_los_angeles"
-  },
-  {
-   "path": "kb/course_outcomes/laccd/read_53097304408_p8of9.json",
-   "at": "2027-01-01T08:23:19Z",
-   "wanted": 9869,
-   "slice": 1095,
-   "trial": false,
-   "branch": "claude/la-library-load-s881",
-   "slugs": "east_los_angeles,los_angeles_city,los_angeles_harbor,los_angeles_mission,los_angeles_pierce,los_angeles_southwest,los_angeles_trade_technical,los_angeles_valley,west_los_angeles"
-  },
-  {
-   "path": "kb/course_outcomes/laccd/read_53097304408_p8of9.json",
-   "at": "2027-01-01T08:23:19Z",
-   "wanted": 9869,
-   "slice": 1095,
-   "trial": false,
-   "branch": "claude/la-library-read-s881",
-   "slugs": "east_los_angeles,los_angeles_city,los_angeles_harbor,los_angeles_mission,los_angeles_pierce,los_angeles_southwest,los_angeles_trade_technical,los_angeles_valley,west_los_angeles"
-  },
-  {
-   "path": "kb/course_outcomes/laccd/read_53097304408_p8of9.json",
-   "at": "2027-01-01T08:23:19Z",
-   "wanted": 9869,
-   "slice": 1095,
-   "trial": false,
-   "branch": "claude/la-library-records-s881",
-   "slugs": "east_los_angeles,los_angeles_city,los_angeles_harbor,los_angeles_mission,los_angeles_pierce,los_angeles_southwest,los_angeles_trade_technical,los_angeles_valley,west_los_angeles"
-  },
-  {
-   "path": "kb/course_outcomes/laccd/read_53097304408_p9of9.json",
-   "at": "2027-01-01T08:23:19Z",
-   "wanted": 9869,
-   "slice": 1095,
-   "trial": false,
-   "branch": "claude/la-library-load-s881",
-   "slugs": "east_los_angeles,los_angeles_city,los_angeles_harbor,los_angeles_mission,los_angeles_pierce,los_angeles_southwest,los_angeles_trade_technical,los_angeles_valley,west_los_angeles"
-  },
-  {
-   "path": "kb/course_outcomes/laccd/read_53097304408_p9of9.json",
-   "at": "2027-01-01T08:23:19Z",
-   "wanted": 9869,
-   "slice": 1095,
-   "trial": false,
-   "branch": "claude/la-library-read-s881",
-   "slugs": "east_los_angeles,los_angeles_city,los_angeles_harbor,los_angeles_mission,los_angeles_pierce,los_angeles_southwest,los_angeles_trade_technical,los_angeles_valley,west_los_angeles"
-  },
-  {
-   "path": "kb/course_outcomes/laccd/read_53097304408_p9of9.json",
-   "at": "2027-01-01T08:23:19Z",
-   "wanted": 9869,
-   "slice": 1095,
-   "trial": false,
-   "branch": "claude/la-library-records-s881",
-   "slugs": "east_los_angeles,los_angeles_city,los_angeles_harbor,los_angeles_mission,los_angeles_pierce,los_angeles_southwest,los_angeles_trade_technical,los_angeles_valley,west_los_angeles"
   },
   {
    "path": "kb/course_outcomes/trial_53005512832/read.json",
@@ -633,24 +282,6 @@
    "slugs": "fresno_city"
   },
   {
-   "path": "kb/course_outcomes/imperial/read_53099702449_p1of1.json",
-   "at": "2027-01-01T06:24:14Z",
-   "wanted": 27,
-   "slice": 27,
-   "trial": false,
-   "branch": "claude/slo-rereads-second-records-s881",
-   "slugs": "imperial_valley"
-  },
-  {
-   "path": "kb/course_outcomes/imperial/read_53099702449_p1of1.json",
-   "at": "2027-01-01T06:24:14Z",
-   "wanted": 27,
-   "slice": 27,
-   "trial": false,
-   "branch": "claude/slo-rereads-second-s881",
-   "slugs": "imperial_valley"
-  },
-  {
    "path": "kb/course_outcomes/trial_52115200890/read.json",
    "at": "2026-12-27T13:28:30Z",
    "wanted": 537,
@@ -705,24 +336,6 @@
    "slugs": "lake_tahoe_community"
   },
   {
-   "path": "kb/course_outcomes/laspositas/read_53102194047_p1of1.json",
-   "at": "2027-01-01T06:46:40Z",
-   "wanted": 8,
-   "slice": 8,
-   "trial": false,
-   "branch": "claude/slo-rereads-second-records-s881",
-   "slugs": "las_positas"
-  },
-  {
-   "path": "kb/course_outcomes/laspositas/read_53102194047_p1of1.json",
-   "at": "2027-01-01T06:46:40Z",
-   "wanted": 8,
-   "slice": 8,
-   "trial": false,
-   "branch": "claude/slo-rereads-second-s881",
-   "slugs": "las_positas"
-  },
-  {
    "path": "kb/course_outcomes/trial_53030632867/read.json",
    "at": "2026-12-31T20:11:26Z",
    "wanted": 776,
@@ -730,24 +343,6 @@
    "trial": true,
    "branch": "claude/outline-reread-s881",
    "slugs": "las_positas"
-  },
-  {
-   "path": "kb/course_outcomes/lbcc_public/read_53108183710_p1of1.json",
-   "at": "2027-01-01T07:43:55Z",
-   "wanted": 5,
-   "slice": 5,
-   "trial": false,
-   "branch": "claude/slo-rereads-second-records-s881",
-   "slugs": "long_beach_city"
-  },
-  {
-   "path": "kb/course_outcomes/lbcc_public/read_53108183710_p1of1.json",
-   "at": "2027-01-01T07:43:55Z",
-   "wanted": 5,
-   "slice": 5,
-   "trial": false,
-   "branch": "claude/slo-rereads-second-s881",
-   "slugs": "long_beach_city"
   },
   {
    "path": "kb/course_outcomes/elumen_trial_lmc_53002974932/read.json",
@@ -804,24 +399,6 @@
    "slugs": "los_medanos"
   },
   {
-   "path": "kb/course_outcomes/madera/read_53100509366_p1of1.json",
-   "at": "2027-01-01T06:31:17Z",
-   "wanted": 16,
-   "slice": 16,
-   "trial": false,
-   "branch": "claude/slo-rereads-second-records-s881",
-   "slugs": "madera"
-  },
-  {
-   "path": "kb/course_outcomes/madera/read_53100509366_p1of1.json",
-   "at": "2027-01-01T06:31:17Z",
-   "wanted": 16,
-   "slice": 16,
-   "trial": false,
-   "branch": "claude/slo-rereads-second-s881",
-   "slugs": "madera"
-  },
-  {
    "path": "kb/course_outcomes/trial_52115204957/read.json",
    "at": "2026-12-27T13:28:55Z",
    "wanted": 459,
@@ -876,24 +453,6 @@
    "slugs": "mission"
   },
   {
-   "path": "kb/course_outcomes/mission/read_53112685685_p1of1.json",
-   "at": "2027-01-01T08:27:10Z",
-   "wanted": 1,
-   "slice": 1,
-   "trial": false,
-   "branch": "claude/slo-rereads-second-records-s881",
-   "slugs": "mission"
-  },
-  {
-   "path": "kb/course_outcomes/mission/read_53112685685_p1of1.json",
-   "at": "2027-01-01T08:27:10Z",
-   "wanted": 1,
-   "slice": 1,
-   "trial": false,
-   "branch": "claude/slo-rereads-second-s881",
-   "slugs": "mission"
-  },
-  {
    "path": "kb/course_outcomes/elumen_trial_mjc_53002974932/read.json",
    "at": "2026-12-31T16:55:16Z",
    "wanted": 4,
@@ -939,24 +498,6 @@
    "slugs": "modesto_junior"
   },
   {
-   "path": "kb/course_outcomes/rccd/read_53107433487_p1of1.json",
-   "at": "2027-01-01T07:35:57Z",
-   "wanted": 1,
-   "slice": 1,
-   "trial": false,
-   "branch": "claude/slo-rereads-second-records-s881",
-   "slugs": "moreno_valley"
-  },
-  {
-   "path": "kb/course_outcomes/rccd/read_53107433487_p1of1.json",
-   "at": "2027-01-01T07:35:57Z",
-   "wanted": 1,
-   "slice": 1,
-   "trial": false,
-   "branch": "claude/slo-rereads-second-s881",
-   "slugs": "moreno_valley"
-  },
-  {
    "path": "kb/course_outcomes/napa_valley/read_53119039150_p1of1.json",
    "at": "2027-01-01T09:29:17Z",
    "wanted": 20,
@@ -964,78 +505,6 @@
    "trial": false,
    "branch": "claude/slo-rereads-third-s881",
    "slugs": "napa_valley"
-  },
-  {
-   "path": "kb/course_outcomes/reedley/read_53102666033_p1of1.json",
-   "at": "2027-01-01T06:50:53Z",
-   "wanted": 7,
-   "slice": 7,
-   "trial": false,
-   "branch": "claude/slo-rereads-second-records-s881",
-   "slugs": "reedley"
-  },
-  {
-   "path": "kb/course_outcomes/reedley/read_53102666033_p1of1.json",
-   "at": "2027-01-01T06:50:53Z",
-   "wanted": 7,
-   "slice": 7,
-   "trial": false,
-   "branch": "claude/slo-rereads-second-s881",
-   "slugs": "reedley"
-  },
-  {
-   "path": "kb/course_outcomes/riohondo/read_53107830199_p1of1.json",
-   "at": "2027-01-01T07:39:36Z",
-   "wanted": 1,
-   "slice": 1,
-   "trial": false,
-   "branch": "claude/slo-rereads-second-records-s881",
-   "slugs": "rio_hondo"
-  },
-  {
-   "path": "kb/course_outcomes/riohondo/read_53107830199_p1of1.json",
-   "at": "2027-01-01T07:39:36Z",
-   "wanted": 1,
-   "slice": 1,
-   "trial": false,
-   "branch": "claude/slo-rereads-second-s881",
-   "slugs": "rio_hondo"
-  },
-  {
-   "path": "kb/course_outcomes/saddleback/read_53103128291_p1of1.json",
-   "at": "2027-01-01T06:55:18Z",
-   "wanted": 6,
-   "slice": 6,
-   "trial": false,
-   "branch": "claude/slo-rereads-second-records-s881",
-   "slugs": "saddleback"
-  },
-  {
-   "path": "kb/course_outcomes/saddleback/read_53103128291_p1of1.json",
-   "at": "2027-01-01T06:55:18Z",
-   "wanted": 6,
-   "slice": 6,
-   "trial": false,
-   "branch": "claude/slo-rereads-second-s881",
-   "slugs": "saddleback"
-  },
-  {
-   "path": "kb/course_outcomes/sdccd/read_53105685334_p1of1.json",
-   "at": "2027-01-01T07:20:06Z",
-   "wanted": 3,
-   "slice": 3,
-   "trial": false,
-   "branch": "claude/slo-rereads-second-records-s881",
-   "slugs": "san_diego_mesa,san_diego_city"
-  },
-  {
-   "path": "kb/course_outcomes/sdccd/read_53105685334_p1of1.json",
-   "at": "2027-01-01T07:20:06Z",
-   "wanted": 3,
-   "slice": 3,
-   "trial": false,
-   "branch": "claude/slo-rereads-second-s881",
-   "slugs": "san_diego_mesa,san_diego_city"
   },
   {
    "path": "kb/course_outcomes/trial_53031359939/read.json",
@@ -1056,58 +525,13 @@
    "slugs": "san_joaquin_delta"
   },
   {
-   "path": "kb/course_outcomes/sac/read_53103570291_p1of1.json",
-   "at": "2027-01-01T06:59:27Z",
-   "wanted": 5,
-   "slice": 5,
+   "path": "kb/course_outcomes/sierra/read_53120409913_p1of1.json",
+   "at": "2027-01-01T10:04:04Z",
+   "wanted": 131,
+   "slice": 131,
    "trial": false,
-   "branch": "claude/slo-rereads-second-records-s881",
-   "slugs": "santa_ana"
-  },
-  {
-   "path": "kb/course_outcomes/sac/read_53103570291_p1of1.json",
-   "at": "2027-01-01T06:59:27Z",
-   "wanted": 5,
-   "slice": 5,
-   "trial": false,
-   "branch": "claude/slo-rereads-second-s881",
-   "slugs": "santa_ana"
-  },
-  {
-   "path": "kb/course_outcomes/shasta/read_53107013353_p1of1.json",
-   "at": "2027-01-01T07:32:11Z",
-   "wanted": 2,
-   "slice": 2,
-   "trial": false,
-   "branch": "claude/slo-rereads-second-records-s881",
-   "slugs": "shasta"
-  },
-  {
-   "path": "kb/course_outcomes/shasta/read_53107013353_p1of1.json",
-   "at": "2027-01-01T07:32:11Z",
-   "wanted": 2,
-   "slice": 2,
-   "trial": false,
-   "branch": "claude/slo-rereads-second-s881",
-   "slugs": "shasta"
-  },
-  {
-   "path": "kb/course_outcomes/victorvalley/read_53101718535_p1of1.json",
-   "at": "2027-01-01T06:42:03Z",
-   "wanted": 11,
-   "slice": 11,
-   "trial": false,
-   "branch": "claude/slo-rereads-second-records-s881",
-   "slugs": "victor_valley"
-  },
-  {
-   "path": "kb/course_outcomes/victorvalley/read_53101718535_p1of1.json",
-   "at": "2027-01-01T06:42:03Z",
-   "wanted": 11,
-   "slice": 11,
-   "trial": false,
-   "branch": "claude/slo-rereads-second-s881",
-   "slugs": "victor_valley"
+   "branch": "claude/slo-rereads-third-s881",
+   "slugs": "sierra"
   }
  ],
  "skipped": []
