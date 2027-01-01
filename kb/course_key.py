@@ -299,24 +299,27 @@ def renamed_names(outlines, have: set, state: dict, prefixes=()) -> tuple[list, 
     for key, spelled in state["pages"]:
         if key in state["active"] and key not in have:
             by_page.setdefault(spelled, set()).add(key)
-    fits, no, seen = {}, [], set()
-    for code, title in sorted(outlines, key=lambda x: not x[1]):   # of one code's rows, one that prints the title speaks
+    best, refused = {}, {}      # one code can be on file under two titles, or under none: the strongest of its rows speaks
+    for code, title in outlines:
         words, spelled = title_words(title), state_spelling(code)
         named = by_page.get(spelled, set()) | (by_title.get(words, set()) if words else set())
         if common_number(code):
             numbers = state["titled"].get((spelled, words), ()) if words else state["stands"].get(spelled, ())
             named = named.union(*(by_control.get(c, ()) for c in numbers))
         for key in sorted(named):
-            if key == fold(raw_key(code)) or (key, fold(raw_key(code))) in seen:
+            pair = (key, fold(raw_key(code)))
+            if pair[0] == pair[1]:
                 continue
-            seen.add((key, fold(raw_key(code))))
             how, why = renamed_evidence(key, code, title, state, prefixes)
             if how:
-                changed = not any(same_title(title, t) for t in state["active"][key].values())
-                fits.setdefault((PROOFS.index(how), changed), []).append((key, code, how))
+                step = (PROOFS.index(how), not any(same_title(title, t) for t in state["active"][key].values()))
+                best[pair] = min(best.get(pair, (step, code)), (step, code))
             else:
-                no.append((key, code, why))
-    out = []
+                refused.setdefault(pair, (key, code, why))
+    fits = {}
+    for (key, _), (step, code) in best.items():
+        fits.setdefault(step, []).append((key, code, PROOFS[step[0]]))
+    out, no = [], [x for pair, x in refused.items() if pair not in best]
     for step in sorted(fits):
         settled = {c for c, _, _ in out}
         mine = [x for x in fits[step] if x[0] not in settled]

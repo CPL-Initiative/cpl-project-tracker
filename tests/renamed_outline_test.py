@@ -233,6 +233,10 @@ def _():
     for title, why in (("Critical Thinking through Literature", "the titles differ"), (None, "the outline prints no title")):
         got, _, left = filed(st, [("ENGL 20", title)])
         assert got == {} and {x["why"] for x in left} == {why}, (title, left)
+        rows = [("ENGL 20", title), ("ENGL-20", "Critical Thinking")]
+        for o in (rows, rows[::-1]):
+            got, _, left = filed(st, o)
+            assert got[("ENGL 2", "slo")][1] == COLLEGE_PAGE and left == [], "the row under the page's title speaks for the code"
     got, _, left = filed(state(course, [("ENGL20", "CCC2", "Critical Thinking")], pages=page), [("ENGL 20", "Critical Thinking")])
     assert got == {} and {x["why"] for x in left} == {"the outline's code is another course's, by its control number"}, (got, left)
     own = {(HX, "ENGL 2", "slo"): [{"id": 1, "flags": [], "course_title": "Critical Reading"}]}
