@@ -2664,9 +2664,8 @@
    * hyphen, so they meet on statKey. A course with nothing collected carries no word, and a failed index read leaves
    * only the record's own; it never passes for none. */
   var OUT_SELECT = "course_code,course_title,kind,heading,lead,outcomes,shape,fingerprint,source_url,source_kind,source_system,read_run,loaded_at";
-  var OUT_SOURCE = { course_outline: "the course outline of record", catalog: "the catalog's course page" };
   // A common course with no objectives of the college's own shows the statewide outline's (kb/_statewide_objectives.py).
-  function outcomeFrom(o) { return statewideRow(o) ? "the statewide course outline" : OUT_SOURCE[o.source_kind] || "the college's page"; }
+  function outcomeFrom(o) { var N = window.CPL_OUTCOME_SOURCE; return N && N.from ? N.from(o) : "the college's page"; }
   function statewideRow(o) { return !!o && o.source_system === "ccn_template"; }
   var OUT_KIND = { slo: "Student learning outcomes", objective: "Course objectives" };
   var outIndex = {};

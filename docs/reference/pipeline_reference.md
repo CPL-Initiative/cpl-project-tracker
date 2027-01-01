@@ -779,6 +779,8 @@ JSON) and Saves/Resumes to Supabase `tmc_submissions`.
 
 ### 8. Supabase Database (Separate System)
 
+**The public key lives in one file, `cpl_api.js`** (Sam's yes, 2026-12-31; #6076). A page loads that file before its own scripts and asks it for the address and the key. A page without it says that it cannot reach the data, and never falls back to a key of its own. The newer public key goes on the `apikey` header alone. It is no token: on `Authorization: Bearer` a server function with the platform check refuses it. A signed-in person's own token stays on `Authorization`. Both kinds of key work side by side, and the older one stays on until every page reads the shared file; turning it off is Sam's call.
+
 - **Project**: `hvuwhnbuahrtptokpqfh.supabase.co`
 - **The public key** is in one file, `cpl_api.js`, which a page loads before any script that calls. The key goes on
   `apikey` alone and a person's own token on `Authorization`: `CPL_API.headers(token, extra)`. A Python job reads it

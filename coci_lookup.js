@@ -269,7 +269,7 @@
   var REST = (window.CPL_SUPABASE_URL || "https://hvuwhnbuahrtptokpqfh.supabase.co") + "/rest/v1";
   // The public key comes from cpl_api.js, which the page loads first. Without that file a call carries no key and is refused.
   function apiHeaders(token, extra) { var A = window.CPL_API; return A ? A.headers(token, extra) : (extra || {}); }
-  var OUTCOME_SOURCE = { course_outline: "the course outline of record", catalog: "the catalog's course page" };
+  function outcomeFrom(o) { var N = window.CPL_OUTCOME_SOURCE; return N && N.from ? N.from(o) : "the college's page"; }
   /* The address of an outcome's source where any reader may open it, else "" and the source is named without a link
      (outline_links.js). A page that has not read that list links no report. */
   function sourcePage(url) { var L = window.CPL_OUTLINE_LINKS; return L ? L.page(url) : /[?&]reportId=/i.test(url || "") ? "" : url || ""; }
@@ -363,7 +363,7 @@
           if (maps[i] && maps[i].length) li.appendChild(el("span", { class: "muted maps" }, ["Maps to: " + maps[i].join("; ")]));
           return li;
         })));
-      var a = OUTCOME_SOURCE[o.source_kind] || "the college's page", page = sourcePage(o.source_url);
+      var a = outcomeFrom(o), page = sourcePage(o.source_url);
       if (page) a = el("a", { href: page, target: "_blank", rel: "noopener" }, [a]);
       box.appendChild(el("span", { class: "muted src" }, ["As printed in ", a,
         sourceName(o) + ", read " + String(o.loaded_at || "").slice(0, 10) + "."]));

@@ -34,6 +34,8 @@ HEAD = """/* outline_links.js: which course outline addresses a page may link.
  * The address an eLumen outline is read from opens for a program only. A person reads the same outline on the college's
  * public view, https://<college>.elumenapp.com/public/, so that is where such a link goes.
  *
+ * A file a college sent us is filed under the address of our own work on it. That is no page of the college's, so it links nowhere.
+ *
  * Written by kb/_build_outline_links.py from the lists in kb/course_outline_index. Do not edit it by hand.
  */
 (function (root) {
@@ -44,6 +46,7 @@ TAIL = """;
     var u = String(url || ""), host = /^https?:\\/\\/([^\\/?#]+)/i.exec(u), report = /[?&]reportId=(\\d+)/i.exec(u);
     var view = /^https:\\/\\/api-prod\\.elumenapp\\.com\\/curriculum\\/api\\/.*[?&]tenant=([a-z0-9-]+\\.elumenapp\\.com)/i.exec(u);
     if (view) return "https://" + view[1].toLowerCase() + "/public/";
+    if (/^https?:\\/\\/(?:www\\.)?github\\.com\\//i.test(u)) return "";
     if (!host || !report) return u;
     return (PUBLIC[host[1].toLowerCase()] || []).indexOf(Number(report[1])) > -1 ? u : "";
   }

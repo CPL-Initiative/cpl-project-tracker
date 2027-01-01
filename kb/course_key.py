@@ -55,7 +55,24 @@ Active programs list one by one. family_names() says which courses such an outli
 It is a rule, not a count: kb/_course_outcomes_load.py files the outline under each such course (family_rows), so the
 counts, the queue and every page find it by the course's own code, and nothing here needs a second key for it.
 
-Guard: tests/loaded_outranks_notes_test.py, and tests/queue_status_test.py for the SQL.
+A RENAMED OUTLINE (S881, 2027-01-01). A college renames a subject and its outlines follow at once, while the course list
+behind the Active programs keeps the older code: Riverside City College's HIS 2 stands there and its outline is on file as
+HIST 2, World History since 1500. renamed_evidence() says whether an outline is an Active-program course's own, and on what:
+  - its title is the state's title for the course, word for word, in every case;
+  - "control_number": the state files the course's control number under the outline's code too, in its course list or its
+    newer Program Course File. Where the two codes differ in punctuation alone (CSIS 211 and CS/IS 211), the program file's
+    spelling proves nothing, because it drops every mark, so no other control number may stand under the outline's code;
+  - "title_and_number": the state's two files hold the outline's code for no course at the college, so no control number can
+    speak; the number is the same (or the new code is a common course number); and the two subjects are one name spelled two
+    ways (DANC and DANCE), or control numbers at the college moved from the one to the other, or the code is the outline's with
+    a prefix PROGRAM_CODE_PREFIXES lists. No number and title may stand at the college under both subjects as two courses,
+    only one of the college's outlines may fit the course, and only one of its courses the outline.
+A control number that stands under the outline's code and is not the course's means another course, and nothing is filed: a
+cross-listed pair (Mt. San Jacinto's LIT 207 and ENGL 207) and a noncredit twin (Canyons' NCMEA 208 and MEA 208) share a title
+and a number and are two courses. Like family_names() it is a rule, not a count: kb/_course_outcomes_load.py files the rows
+(renamed_rows), so RENAMED_SQL and renamed_credits() stay for the pages the college itself prints "Formerly" on.
+
+Guard: tests/loaded_outranks_notes_test.py, tests/queue_status_test.py for the SQL, tests/renamed_outline_test.py for the last.
 """
 from __future__ import annotations
 
@@ -153,10 +170,14 @@ def family_members(code) -> list:
     return [m[1] + letter for letter in m[2]]
 
 
+def title_words(title) -> str:
+    """A title's words in their order, capitals and punctuation aside ("&" reads as "and")."""
+    return " ".join(re.findall(r"[a-z0-9]+", str(title or "").lower().replace("&", " and ")))
+
+
 def same_title(a, b) -> bool:
-    """The same words in the same order, capitals and punctuation aside ("&" reads as "and")."""
-    x, y = (re.findall(r"[a-z0-9]+", str(t or "").lower().replace("&", " and ")) for t in (a, b))
-    return bool(x) and x == y
+    """The same words in the same order (title_words)."""
+    return bool(title_words(a)) and title_words(a) == title_words(b)
 
 
 def family_names(code, title, active: dict) -> tuple[list, list]:
@@ -167,6 +188,103 @@ def family_names(code, title, active: dict) -> tuple[list, list]:
     named = [] if fold(raw_key(code)) in active else [c for c in family_members(code) if fold(raw_key(c)) in active]
     same = [c for c in named if any(same_title(title, t) for t in active[fold(raw_key(c))])]
     return same, [c for c in named if c not in same]
+
+
+# A renamed outline (see the docstring). `state` is one college's view of the state's two files, built by
+# kb/_course_outcomes_load.py (_state_codes):
+#   active    {course key: {control number: title}}   the courses on its Active programs, as the live list spells them
+#   printed   {course key: the code as that list spells it}
+#   stands    {state_spelling: {control number: title}}   every code either file gives a course at the college
+#   exact     {course key: {control numbers}}   the course list's own spelling, marks kept
+#   moves     {(subject, new subject): {control numbers}}   the codes that changed between the two files, number kept
+#   twins     {frozenset of two subjects}   the subjects one number and title stand under as two courses
+CONTROL_NUMBER, TITLE_AND_NUMBER = "control_number", "title_and_number"
+COMMON_NUMBER_RE = re.compile(r"C\d{4}[A-Z]{0,2}$")
+
+
+def state_spelling(code) -> str:
+    """A code as the state's Program Course File spells it: letters and digits alone ("F/TV 2A" and "FTV2A" read FTV2A)."""
+    return re.sub(r"[^A-Z0-9]", "", fold(raw_key(code)) or "")
+
+
+def subject_and_number(code) -> tuple[str, str]:
+    """("HIST", "2") for "HIST 002": the letters before the first digit, and the rest. A code with no digit has no number."""
+    s = state_spelling(code)
+    m = re.search(r"\d", s)
+    return (s[:m.start()], s[m.start():]) if m else (s, "")
+
+
+def one_subject_two_ways(a: str, b: str) -> bool:
+    """One subject code spelled two ways: the same first letter, and the shorter one's letters stand in the longer one's in
+    order (DANC in DANCE, CDEV in CHDEV). LIT and ENGL are two subjects."""
+    short, long_ = sorted((a, b), key=len)
+    rest = iter(long_)
+    return len(short) > 1 and short[0] == long_[0] and all(x in rest for x in short)
+
+
+def renamed_evidence(course, outline, title, state: dict, prefixes=()) -> tuple[str | None, str]:
+    """(the evidence that the outline is the Active-program course's own, or None, and the reason when none)."""
+    key, spelled = fold(raw_key(course)), state_spelling(outline)
+    mine = state["active"].get(key) or {}
+    if not spelled or not any(same_title(title, t) for t in mine.values()):
+        return None, "the titles differ"
+    there = state["stands"].get(spelled) or {}
+    others = {c: t for c, t in there.items() if c not in mine}
+    if set(mine) & set(there):
+        if state_spelling(course) == spelled and state["exact"].get(fold(raw_key(outline)), set()) - set(mine):
+            return None, "the outline's code is another course's, by its control number"
+        if any(not same_title(title, t) for t in others.values()):
+            return None, "the state gives the outline's code to a course of another title too"
+        return CONTROL_NUMBER, ""
+    if others:
+        return None, "the outline's code is another course's, by its control number"
+    (a, n), (b, m) = subject_and_number(course), subject_and_number(outline)
+    if any(a.startswith(p) for p in prefixes):     # a prefixed code is the code without the prefix, and no other
+        if n == m and any(a == p + b for p in prefixes):
+            return TITLE_AND_NUMBER, ""
+        return None, "the code without its prefix is another one"
+    common = COMMON_NUMBER_RE.search(spelled)
+    if common:                                     # ECON C2001: the C belongs to the number
+        b = spelled[:common.start()]
+    elif not n or n != m:
+        return None, "the numbers differ, and the state names the outline's code nowhere"
+    if a != b and frozenset((a, b)) in state["twins"]:
+        return None, "the college has the two subjects side by side, one number and title as two courses"
+    if a == b or one_subject_two_ways(a, b) or state["moves"].get((a, b)):
+        return TITLE_AND_NUMBER, ""
+    return None, "the subjects differ, and no control number shows a move from one to the other"
+
+
+def renamed_names(outlines, have: set, state: dict, prefixes=()) -> tuple[list, list]:
+    """([(course, outline, evidence)], [(course, outline, why not)]) at one college, for its outlines [(code, title)], each
+    course as the live list spells it. have: the course keys that hold an outline of their own; they are not asked.
+
+    One outline is proven, or none: where title_and_number fits two outlines of a course, or two courses of an outline,
+    neither is filed; a control number speaks before it."""
+    by_title: dict[str, set] = {}
+    for key, mine in state["active"].items():
+        if key not in have:
+            for t in mine.values():
+                by_title.setdefault(title_words(t), set()).add(key)
+    fits, no = {CONTROL_NUMBER: [], TITLE_AND_NUMBER: []}, []
+    seen = set()
+    for code, title in outlines:
+        for key in sorted(by_title.get(title_words(title), ())) if title_words(title) else ():
+            if key == fold(raw_key(code)) or (key, fold(raw_key(code))) in seen:
+                continue
+            seen.add((key, fold(raw_key(code))))
+            how, why = renamed_evidence(key, code, title, state, prefixes)
+            (fits[how].append((key, code, how)) if how else no.append((key, code, why)))
+    out = []
+    for how in (CONTROL_NUMBER, TITLE_AND_NUMBER):
+        settled = {c for c, _, _ in out}
+        mine = [x for x in fits[how] if x[0] not in settled]
+        for x in mine:
+            alone = sum(1 for y in mine if y[0] == x[0]) == 1 and (
+                how == CONTROL_NUMBER or sum(1 for y in mine if y[1] == x[1]) == 1)
+            (out.append(x) if alone else no.append((x[0], x[1], "two outlines or two courses fit, and none is proven")))
+    printed = state["printed"]
+    return [(printed[c], o, how) for c, o, how in out], [(printed[c], o, why) for c, o, why in no]
 
 
 def _prefix_values() -> str:

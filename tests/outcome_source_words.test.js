@@ -19,7 +19,7 @@ const read = (f) => fs.readFileSync(path.join(ROOT, f), "utf8");
 const results = [], check = (name, ok, why) => results.push([name, !!ok, why]);
 const txt = (n) => String((n && n.textContent) || "").replace(/\s+/g, " ").trim();
 const until = async (get) => { for (let i = 0; i < 200; i++) { const got = get(); if (got) return got; await new Promise((go) => setTimeout(go, 20)); } return get(); };   // up to 4 seconds, on a busy machine
-const { word, lines } = require("../outcome_source_words.js");
+const api = require("../outcome_source_words.js"), { word, lines } = api;
 const WORDS = read("outcome_source_words.js");
 const PAGES = ["coci_lookup.js", "commons_data.js", "cpl_pathways.js", "program_requirements.js"];
 
@@ -45,12 +45,26 @@ check("A each name is the one its makers and readers use", [["elumen", "eLumen"]
 check("⭐ A nothing where a name says nothing, for the statewide outline, and for a system the file does not list",
   ["other", "handover", "program_page", "srweb", "cams", "ccn_template", "a_new_reader", "constructor", "", null, undefined].every((s) => word(s) === ""));
 
+// Where the outcomes were printed (S881): rows of a program page or a list of SLOs are filed as an outline's, so the page asks
+// the system first. No name is our code, and none says an outline for what is not one.
+const from = (system, kind) => api.from({ source_system: system, source_kind: kind });
+check("an outline and a catalog page are named by their kind", from("curriqunet", "course_outline") === "the course outline of record"
+  && from("elumen", "catalog") === "the catalog's course page" && from("handover", "course_outline") === "the course outline of record" && from("pdf", "course_outline") === "the course outline of record");
+check("a program page, a syllabus and a list of SLOs are named as what they are, whatever kind they were filed under",
+  [["program_page", "course_outline", "the college's program page"], ["slo_spreadsheet_pdf", "course_outline", "the college's SLO list"], ["oats_xlsx", "course_outline", "the college's SLO list"],
+    ["slo_report", "other", "the college's SLO report"], ["simple_syllabus", "other", "the class syllabus"], ["handover", "other", "the college's SLO list"], ["ccn_template", "other", "the statewide course outline"]]
+    .every(([s, k, w]) => from(s, k) === w));
+check("a source not listed here is the college's page, never our code", ["a_new_reader", "constructor", "", null, undefined].every((s) => from(s, "other") === "the college's page" && from(s, "toString") === "the college's page") && api.from(null) === "the college's page");
+const linkTo = (() => { const w = {}; new Function(read("outline_links.js")).call(w); return w.CPL_OUTLINE_LINKS.page; })();
+check("a file a college sent us links nowhere, and a college's own page links as it stands", linkTo("https://github.com/CPL-Initiative/cpl-project-tracker/pull/5254") === ""
+  && linkTo("https://www.github.com/x") === "" && linkTo("https://www.valleycollege.edu/accreditation/comprehensive_slo_spreadsheet.pdf").endsWith("spreadsheet.pdf") && linkTo("https://scc.losrios.edu/world-languages?tab=2").includes("losrios"));
+
 /* B. No script prints the field. What a script may do with it: ask for it in a read's columns, hand it to the one function, and
    tell the statewide outline by it. */
 const scripts = (dir) => fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? (dir ? scripts(dir + e.name + "/") : []) : /\.js$/.test(e.name) ? [dir + e.name] : []));
 const prints = (src) => src.split("\n").filter((line) => !/^\s*(\/\/|\/\*|\*)/.test(line) && /source_system/.test(line.replace(/\.word\(\w+\.source_system\)/g, "")
   .replace(/[\w\]]\.source_system === "ccn_template"/g, "").replace(/,source_system,/g, ","))).map((line) => line.trim().slice(0, 160));
-const all = scripts("").concat(scripts("library/"), scripts("sierra/")), named = all.filter((f) => fs.readFileSync(path.join(ROOT, f)).includes("source_system"));
+const all = scripts("").concat(scripts("library/"), scripts("sierra/")), named = all.filter((f) => f !== "outcome_source_words.js" && fs.readFileSync(path.join(ROOT, f)).includes("source_system"));   // the one file that reads it, held by part A
 const printed = named.flatMap((f) => prints(read(f)).map((line) => f + ": " + line));
 check("⭐ B no script prints source_system itself", !printed.length, printed.join("\n       "));
 check("B the scan reads the four pages, and would name a script that prints it", PAGES.every((f) => named.includes(f))
