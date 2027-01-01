@@ -2182,7 +2182,8 @@ function adoptLinkForLine(idx: any, college: string, key: string, statewide: boo
 
 // One credential at the named college; null when the college approved none of it or all of it,
 // or when its record holds more lines than the two reads returned.
-// d = { title, rec, peers (the college's), own (its exhibit rows), rows (every college's), more }.
+// d = { title, rec, peers (the college's), own (its exhibit rows), rows (every college's), more,
+// unread (a limit left some college's exhibits or lines out, so "none was found" is not known) }.
 function shapePartlyApproved(d: any, college: string, idx: any): any {
   const approved = approvedLines(d.peers || [], d.own || []);
   if (approved.size === 0 || !d.rec || !Array.isArray(d.rec.recs)) return null;
@@ -2199,6 +2200,10 @@ function shapePartlyApproved(d: any, college: string, idx: any): any {
       label: (x.cid ? `C-ID ${x.cid}, ` : "") + (x.credit || x.title), colleges: x.colleges || null,
       approved: !!hit, courses: hit ? hit.courses : [],
       link: hit ? null : adoptLinkForLine(idx, college, key, statewide, d.rows || [], d.more || []),
+      // A college with two cut exhibits of it: its full list holds the line, and names neither.
+      unread: !!d.unread || (d.rows || []).some((r: any) => r.college !== college && exhibitRowCut(r)
+        && d.rows.filter((x: any) => x.college === r.college).length > 1
+        && (d.more || []).some((p: any) => p.college === r.college && creditLineKey(p.credit_rec) === key)),
     };
   });
   if (lines.every((l: any) => l.approved)) return null;
@@ -2213,6 +2218,7 @@ function renderPartlyApproved(s: any, college: string): string {
     const label = l.label + (l.colleges ? ` (${l.colleges} ${l.colleges === 1 ? "college gives" : "colleges give"} this)` : "");
     if (l.approved) out += `  - APPROVED: ${label}${named(l.courses)}\n`;
     else if (l.link) out += `  - NOT YET APPROVED: ${label}. Request Quick Adopt in MAP: ${l.link.college} built ${l.link.id}, ${l.link.url}\n`;
+    else if (l.unread) out += `  - NOT YET APPROVED: ${label}. No link was read: not every college's exhibit of this credential was read.\n`;
     else out += `  - NOT YET APPROVED: ${label}. No other college's exhibit with a MAP link was found for this line; no link.\n`;
   }
   if (s.ownWording.length > 0) {
@@ -2239,7 +2245,7 @@ function buildPartlyApprovedContext(shaped: any, college: string | null, forColl
     + `HOW TO USE THIS: when you name one of these credentials, say what ${college} has approved, then list each line not yet `
     + `approved with its link, as a markdown link named for the building college, for example `
     + `[Request Quick Adopt: Saddleback College's exhibit](URL). Use only the URL on that line. An approved line gets no `
-    + `link; where a line says no link, say that none was found. Request Quick Adopt needs no MAP sign-in and asks `
+    + `link; where a line has none, say only what it says: none was found, or none was read. Request Quick Adopt needs no MAP sign-in and asks `
     + `${college}'s CPL initiator to adopt the exhibit; the college's faculty decide. "Not yet approved" means MAP holds no `
     + `such line at ${college} today, never that the college declined it. Credit approved in the college's own wording may `
     + `already cover a line; say so where the two read alike.\n`;
@@ -2282,7 +2288,8 @@ async function fetchPartlyApproved(college: string, titles: string[], recs: any,
     if (held.length === PARTLY_MAX_CREDENTIALS) break;
   }
   if (held.length === 0) return null;
-  // A name with a double quote breaks PostgREST's in-list (4 of MAP's exhibit titles); it is left out.
+  // A name with a double quote breaks PostgREST's in-list (4 of MAP's exhibit titles); it is left out,
+  // and its credential is marked unread.
   const wanted = [...new Set(held.flatMap((d: any) => names.get(d.title) || [d.title]))].filter((n: any) => !String(n).includes('"'));
   // In parts of PARTLY_MAX_URL: one AP exam goes by 56 names, and a request line has a limit.
   const parts: any[] = [[]];
@@ -2301,18 +2308,26 @@ async function fetchPartlyApproved(college: string, titles: string[], recs: any,
     return null;
   }
   const exhibits = reads.flatMap((r: any) => r.data);
-  const withRows = held.map((d: any) => ({ ...d, rows: exhibits.filter((r: any) => d.keys.has(exhibitNameKey(r.exhibit_title))) }));
+  const full = reads.some((r: any) => r.data.length >= 1000);
+  const withRows = held.map((d: any) => ({ ...d, rows: exhibits.filter((r: any) => d.keys.has(exhibitNameKey(r.exhibit_title))),
+    unread: full || (names.get(d.title) || [d.title]).some((n: any) => String(n).includes('"')) }));
   let shaped = withRows.map((d: any) => shapePartlyApproved(d, college, idx));
   // A line with no link, and a cut row that may hold it: read that college's full list once.
   const short = withRows.filter((_d: any, i: number) => shaped[i].lines.some((l: any) => !l.approved && !l.link));
-  const cutAt = [...new Set(short.flatMap((d: any) => d.rows.filter((r: any) => r.college !== college && exhibitRowCut(r)).map((r: any) => r.college)))];
+  const cutOf = (d: any) => d.rows.filter((r: any) => r.college !== college && exhibitRowCut(r)).map((r: any) => r.college);
+  const cutAt = [...new Set(short.flatMap((d: any) => cutOf(d)))];
   if (cutAt.length > 0) {
     const more = await sb.from("chatbox_peer_articulations").select(peerCols)
       .in("unified_title", short.map((d: any) => d.title)).in("college", cutAt.slice(0, 40)).limit(1000);
-    if (!more.error && more.data) {
-      shaped = withRows.map((d: any) => shapePartlyApproved(
-        { ...d, more: more.data.filter((p: any) => p.unified_title === d.title) }, college, idx));
+    if (more.error || !more.data) {
+      console.error("partly approved, peer lines unavailable:", more.error && more.error.message);
+      return null;
     }
+    const past = cutAt.slice(40);
+    shaped = withRows.map((d: any) => shapePartlyApproved({
+      ...d, more: more.data.filter((p: any) => p.unified_title === d.title),
+      unread: d.unread || more.data.length >= 1000 || cutOf(d).some((c: any) => past.includes(c)),
+    }, college, idx));
   }
   return shaped;
 }

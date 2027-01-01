@@ -18,6 +18,7 @@
  */
 const fs = require("fs");
 const path = require("path");
+const { spawnSync } = require("child_process");
 const { stripTypes } = require("./lib/lift_ts");
 
 const src = fs.readFileSync(path.join(__dirname, "..", "chatbox", "supabase", "functions", "cpl-chat", "index.ts"), "utf8");
@@ -71,12 +72,14 @@ const base = () => ({
   ],
 });
 // A PostgREST stand-in: eq, in and limit over the rows; `fail` names a table whose read errors.
+// A name may carry the read to fail: "chatbox_peer_articulations:2" fails that table's second.
 const client = (db, fail) => ({ calls: [], from(table) {
   const self = this; self.calls.push(table);
+  const nth = table + ":" + self.calls.filter((x) => x === table).length;
   let rows = db[table];
   const q = { select: () => q, eq: (c, v) => { rows = rows.filter((r) => r[c] === v); return q; },
     in: (c, v) => { rows = rows.filter((r) => v.includes(r[c])); return q; }, limit: (n) => { rows = rows.slice(0, n); return q; },
-    then: (a, b) => Promise.resolve(fail === table ? { data: null, error: { message: "57014" } } : { data: rows, error: null }).then(a, b) };
+    then: (a, b) => Promise.resolve(fail === table || fail === nth ? { data: null, error: { message: "57014" } } : { data: rows, error: null }).then(a, b) };
   return q;
 } });
 const lineOf = (text, words) => text.split("\n").find((l) => l.startsWith("  - ") && l.includes(words)) || "";
@@ -155,7 +158,39 @@ async function suite(L) {
   big.chatbox_peer_articulations.push(peer("Lassen College", LINES[1], "WT", "50", "Advanced"));
   t("6 a line past the five a row keeps is found on a one-exhibit college's full list", ids(await ask(big)).includes("EX-BIG-1"));
   big.chatbox_exhibits.push(ex("Lassen College", T, "EX-SAFE-1", [LINES[2]]));
-  t("6 …and never guessed between that college's two exhibits", !ids(await ask(big)).includes("EX-BIG-1"));
+  const two = await ask(big);
+  t("6 …and never guessed between that college's two exhibits: no link was read",
+    !ids(two).includes("EX-BIG-1") && /No link was read/.test(lineOf(two, "Advanced Widget Welding")), two);
+  /* 7. A failed or limited second read never ends in "none was found" (COBIx on #6128). */
+  const NONE = /No other college's exhibit with a MAP link was found/, UNREAD = /No link was read: not every college's exhibit/;
+  // `n` colleges whose row is cut, none of them linked; only the last one's full list holds the line.
+  const wide = (n) => {
+    const db = base();
+    db.chatbox_exhibits = db.chatbox_exhibits.filter((r) => r.exhibit_id !== "EX-ADV-1");
+    for (let i = 0; i < n; i++) db.chatbox_exhibits.push(ex(`College ${i}`, "WW Cert", "EX-BIG-1", many, { rec_count: 9 }));
+    db.chatbox_peer_articulations.push(peer(`College ${n - 1}`, LINES[1], "WT", "50", "Advanced"));
+    return db;
+  };
+  const adv = (x) => lineOf(x, "Advanced Widget Welding");
+  t("7 the full-list read fails: the section stays out", (await ask(wide(3), { fail: "chatbox_peer_articulations:2" })) === "");
+  t("7 40 cut colleges are all read: the last one's line is linked", ids(await ask(wide(40))).includes("EX-BIG-1"));
+  const w41 = adv(await ask(wide(41)));
+  t("7 the 41st is not read: the line says no link was read", UNREAD.test(w41) && !NONE.test(w41), w41);
+  const thousand = wide(3);
+  thousand.chatbox_peer_articulations.unshift(...Array.from({ length: 1000 }, (_, i) => peer("College 0", `1 hours in Filler ${i}`, "X", String(i), "F")));
+  const k = adv(await ask(thousand));
+  t("7 the full-list read comes back at its limit: no link was read", UNREAD.test(k) && !NONE.test(k), k);
+  const quoted = base();
+  quoted.chatbox_exhibits = quoted.chatbox_exhibits.filter((r) => r.exhibit_id !== "EX-ADV-1");
+  quoted.chatbox_credentials[0].raw_variants.push('The "Gold" Widget Card');
+  quoted.chatbox_exhibits.push(ex("Lassen College", 'The "Gold" Widget Card', "EX-ADV-1", [LINES[1]]));
+  const qd = adv(await ask(quoted));
+  t("7 a name with a double quote is not asked for: no link was read", UNREAD.test(qd) && !NONE.test(qd), qd);
+  const packed = base();
+  packed.chatbox_exhibits = packed.chatbox_exhibits.filter((r) => r.exhibit_id !== "EX-ADV-1");
+  packed.chatbox_exhibits.push(...Array.from({ length: 1000 }, (_, i) => ex(`Filler ${i}`, "WW Cert", "EX-NONE", [])));
+  const pk = adv(await ask(packed));
+  t("7 an exhibits read at its limit: no link was read", UNREAD.test(pk) && !NONE.test(pk), pk);
   const group = base();
   group.chatbox_peer_articulations = [peer(HERE, LINES[0], "WELD", "10", "Intro to Widgets", "group_wide"),
     peer(HERE, LINES[0], "MACH", "77", "Another College's Course", "group_wide")];
@@ -184,7 +219,7 @@ async function suite(L) {
   console.error = () => {}; // the failed-read checks log what the function logs
   for (const [ok, name, msg] of await suite(load(SOURCE))) check(name, ok, msg);
 
-  /* ── 7. Each guard, turned off, turns its checks red ───────────────────────── */
+  /* ── 8. Each guard, turned off, turns its checks red ───────────────────────── */
   const OFF = [
     ["approved lines read as open", "const hit = approved.get(key);", "const hit = null;", "1 "],
     ["every exhibit holds every line", "if (!holds) continue;", "", "1 "],
@@ -192,20 +227,50 @@ async function suite(L) {
     ["the college's own exhibit stands", "l.college && l.college !== college) || null", "true) || null", "3 "],
     ["a cut read counts as whole", "return n >= EXHIBIT_SAMPLE &&", "return false &&", "5 "],
     ["a failed read counts as empty", "if (bad || peers.data.length", "for (const r of [peers, creds, own]) r.data = r.data || [];\n  if (peers.data.length", "5 "],
+    ["a failed full-list read is passed over", "if (more.error || !more.data) {", "if (more.error) more.data = [];\n    if (false) {", "7 the full-list read fails"],
+    ["colleges past 40 are forgotten", " || cutOf(d).some((c: any) => past.includes(c))", "", "7 the 41st"],
+    ["a full-list read at its limit counts as whole", " || more.data.length >= 1000", "", "7 the full-list read comes back"],
+    ["a dropped name is forgotten", "unread: full || (names.get(d.title) || [d.title]).some((n: any) => String(n).includes('\"'))", "unread: full", "7 a name with"],
+    ["an exhibits read at its limit counts as whole", "const full = reads.some((r: any) => r.data.length >= 1000);", "const full = false;", "7 an exhibits read"],
   ];
   for (const [name, on, off, where] of OFF) {
-    if (!SOURCE.includes(on)) { check(`7 guard off: ${name}`, false, "the guard's text moved: " + on); continue; }
+    if (!SOURCE.includes(on)) { check(`8 guard off: ${name}`, false, "the guard's text moved: " + on); continue; }
     const red = (await suite(load(SOURCE.replace(on, off)))).filter(([ok, n]) => !ok && n.startsWith(where));
-    check(`7 guard off: ${name} (${red.length} red in section ${where.trim()})`, red.length > 0, "every check stayed green");
+    check(`8 guard off: ${name} (${red.length} red under ${where.trim()})`, red.length > 0, "every check stayed green");
   }
 
-  /* ── 8. Wiring in the handler ──────────────────────────────────────────────── */
-  check("8 the reader test is fromCollege, on the audience and the visitor's words",
+  /* ── 9. Wiring in the handler ──────────────────────────────────────────────── */
+  check("9 the reader test is fromCollege, on the audience and the visitor's words",
     /const collegeReader = !!singleProfile\?\.college\s+&& fromCollege\(audienceKey, `\$\{trimmedQuery\}\. \$\{priorUserText\}`, singleProfile\.college\);\s+if \(collegeReader && recsMap && mapIdx\)/.test(src));
-  check("8 the block joins the credential section, for that reader",
+  check("9 the block joins the credential section, for that reader",
     /credentialContext \+= buildPartlyApprovedContext\(shaped, singleProfile\.college, collegeReader\);/.test(src));
-  check("8 the reads stay on tables that existed (no new function, no new table)",
+  check("9 the reads stay on tables that existed (no new function, no new table)",
     !/\.rpc\(/.test(decl("async function fetchPartlyApproved(")));
+
+  /* ── 10. Smoke 4b reads MAP's lines first and skips, with a log line, once both are approved ── */
+  const SMOKE = fs.readFileSync(path.join(__dirname, "..", "chatbox", "smoke_test.sh"), "utf8");
+  const cutFrom = SMOKE.indexOf("open_4b=yes"), cutTo = SMOKE.indexOf("# Multi-turn refinement");
+  const smoke = (rows, text, modes) => {
+    const script = SMOKE.slice(0, SMOKE.indexOf('\nrun "1 general"')) + `
+curl() { case "$*" in *chatbox_peer_articulations*) printf '%s' "$ROWS" ;; *) echo "PAID" >&2; printf 'event: text\\ndata: %s\\n\\n' "$SSE" ;; esac; }
+sleep() { :; }
+${SMOKE.slice(cutFrom, cutTo)}
+echo "RESULT $fail $asked"`;
+    const p = spawnSync("bash", ["-c", script], { encoding: "utf8", env: Object.assign({}, process.env,
+      { SMOKE_MODES: modes || "", SMOKE_ANSWER_CHECKS: "fail", ROWS: rows, SSE: JSON.stringify({ text }) }) });
+    return { res: (/RESULT (\d+ \d+)/.exec(p.stdout) || [])[1], paid: (p.stderr.match(/PAID/g) || []).length, out: p.stdout + p.stderr };
+  };
+  const CIS = { credit_rec: "3 hours in Computer Information Systems" }, ITC = { credit_rec: "4 hours in Intro to IT Concepts and Applications" };
+  const good = "COMS 101 is approved. [Request Quick Adopt](https://x/insights/exhibit-courses?Exhibit=MAPICI-CTC-1-001)";
+  const both = smoke(JSON.stringify([CIS, ITC]), "no link");
+  check("10 both lines approved: skipped with a log line, no answer bought, no fail",
+    both.res === "0 1" && both.paid === 0 && /::notice::skipped 4b/.test(both.out), both.out);
+  check("10 one approved: asked, and a right answer passes", smoke(JSON.stringify([CIS]), good).res === "0 1");
+  const wrong = smoke(JSON.stringify([CIS]), "COMS 101 is approved.");
+  check("10 one approved and no link in the answer: it fails", /^1 /.test(wrong.res || "") && wrong.paid === 1, wrong.out);
+  check("10 a read that did not come back never skips", smoke('{"code":"42501"}', good).paid === 1 && smoke("[]", good).paid === 1);
+  const other = smoke(JSON.stringify([CIS, ITC]), good, "7c");
+  check("10 another mode named: nothing read, nothing asked", other.res === "0 0" && !/::notice::/.test(other.out), other.out);
 
   let fail = 0;
   for (const [ok, name] of results) { console.log(`${ok ? "  ok " : "  FAIL"} ${name}`); if (!ok) fail++; }
