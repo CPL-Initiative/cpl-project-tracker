@@ -1,50 +1,87 @@
 {
- "about": "The third round of rereads on course pages: one course each at Butte, San Mateo, the Sequoias and Sierra (S881)",
+ "about": "After the newer public key reached the funding page and the sign-in file (#6118), and two courses of the third round of rereads.",
  "pages": [
   {
-   "name": "Butte MATH 7",
-   "at": "#cpl-pathways/college/Butte College/record/44891/course/MATH 7",
+   "name": "Funding page, computer",
+   "at": "funding-model/",
    "root": "body",
    "must": [
-    "Recognize and analyze both inductive and deductive arguments"
+    "Credit for Prior Learning Initiative",
+    "Resource Links"
    ],
    "never": [
-    "\\\\n"
+    "cannot reach",
+    "could not reach",
+    "did not load"
+   ],
+   "steps": []
+  },
+  {
+   "name": "Funding page, phone",
+   "at": "funding-model/",
+   "root": "body",
+   "width": 390,
+   "must": [
+    "Credit for Prior Learning Initiative"
+   ],
+   "never": [
+    "cannot reach",
+    "could not reach",
+    "did not load"
+   ],
+   "steps": []
+  },
+  {
+   "name": "Funding memo",
+   "at": "funding-model/memo/",
+   "root": "body",
+   "must": [
+    "funding"
+   ],
+   "never": [
+    "cannot reach",
+    "could not reach"
+   ],
+   "steps": []
+  },
+  {
+   "root": "body",
+   "never": [],
+   "name": "MAP Users, signed out",
+   "at": "#map-users",
+   "must": [
+    "sign in|Sign in"
+   ],
+   "steps": []
+  },
+  {
+   "root": "body",
+   "never": [],
+   "name": "College Courses, GEOL 100",
+   "at": "#coci-lookup",
+   "must": [
+    "Survey of Geology"
+   ],
+   "steps": [
+    {
+     "into": "#ccl-find",
+     "type": "GEOL 100"
+    },
+    {
+     "row": "td.ccl-title",
+     "with": "Survey of Geology"
+    }
    ]
   },
   {
-   "name": "San Mateo BUS 176",
-   "at": "#cpl-pathways/college/College of San Mateo/record/42094/course/BUS. 176",
    "root": "body",
-   "must": [
-    "Complete a pitch-deck"
-   ],
-   "never": [
-    "\\\\n"
-   ]
-  },
-  {
-   "name": "Sequoias ITEC 270",
-   "at": "#cpl-pathways/college/College of the Sequoias/record/42410/course/ITEC 270",
-   "root": "body",
-   "must": [
-    "I/O addressing structure",
-    "ladder logic programs"
-   ],
-   "never": [
-    "\\\\n"
-   ]
-  },
-  {
-   "name": "Sierra AAD 73",
-   "at": "#cpl-pathways/college/Sierra College/record/21533/course/AAD 73",
-   "root": "body",
+   "never": [],
+   "name": "Sierra AAD 0073",
+   "at": "#cpl-pathways/college/Sierra College/record/21533/course/AAD 0073",
    "must": [
     "contemporary approaches, language, aesthetics"
    ],
-   "never": [
-    "\\\\n"
-   ]
+   "steps": []
   }
  ]
 }
