@@ -29,7 +29,44 @@
  },
  "undo": "file=kb/migrations/2027-01-01_s881_los_angeles_outline_lists_rollback.sql in kb/migrations/.apply puts each row below back as it was read, every column, and takes ART 101's two copies out",
  "how_to_read": "shorter: one entry for each list that loses lines. places: the lines that leave, counted from 0. lead: the list's new lead (it had none). from, to: the fingerprint before and after. before: the list as it stood. given: a row that takes another outline or another code; was and becomes hold the columns that change. deleted: each row whole. copied: the rows ART 101's two lists are copied from.",
- "applied": null,
+ "applied": {
+  "at": "2027-01-01T15:05Z (7:05 AM PT)",
+  "by": "supabase-migrate.yml on main, after #6152 merged",
+  "run": "53155900754",
+  "receipt": "kb/receipts/migration_s881_los_angeles_outline_lists_53155900754.json",
+  "live": {
+   "at": "2027-01-01T15:06:23Z",
+   "course_outcomes_rows": 184987,
+   "lists_mended": 17,
+   "west_art": [
+    [
+     "ART 101",
+     "objective",
+     "https://portalapi-laccd.elumenapp.com/public/courses/43267",
+     90
+    ],
+    [
+     "ART 101",
+     "slo",
+     "https://portalapi-laccd.elumenapp.com/public/courses/43267",
+     90
+    ],
+    [
+     "ARTH C1200",
+     "objective",
+     "https://portalapi-laccd.elumenapp.com/public/courses/43268",
+     90
+    ],
+    [
+     "ARTH C1200",
+     "slo",
+     "https://portalapi-laccd.elumenapp.com/public/courses/43268",
+     90
+    ]
+   ],
+   "removed_still_there": 0
+  }
+ },
  "shorter": [
   {
    "id": 57594,

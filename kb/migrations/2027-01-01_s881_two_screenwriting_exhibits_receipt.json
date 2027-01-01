@@ -1,0 +1,109 @@
+{
+ "what": "Two College of the Canyons exhibits take the titles of the courses they credit: 2 guarded updates and 2 inserts in kb_curation",
+ "migration": "kb/migrations/2027-01-01_s881_two_screenwriting_exhibits.sql",
+ "rollback": "kb/migrations/2027-01-01_s881_two_screenwriting_exhibits_rollback.sql",
+ "table": "public.kb_curation",
+ "status": "not applied yet",
+ "ruling": "Sam, January 1, 2027, 6:28 AM PT, in session: \"Renewed, all three\", answering \"Once the token is renewed, may I update Sierra, rename the two screenwriting exhibits and file the 20 subject codes?\"",
+ "exhibits": [
+  {
+   "id": "MAPCXN-CNAC1-1-001",
+   "local_title": "Completed NC.MEA-108 at College of the Canyons",
+   "credit": "3 hours in Scriptwriting Fundamentals",
+   "from": "Medical Assisting",
+   "to": "Scriptwriting Fundamentals"
+  },
+  {
+   "id": "MAPCXN-CNAC2-1-001",
+   "local_title": "Completed NC.MEA-208 at College of the Canyons",
+   "credit": "3 hours in Advanced Screenwriting",
+   "from": "Medical Assisting",
+   "to": "Advanced Screenwriting"
+  }
+ ],
+ "declared_rows": "-- declared-rows: public.kb_curation 4 (2 updates, 2 inserts)",
+ "before": {
+  "at": "2027-01-01T12:03:13Z",
+  "saved_by": "a person, both titles and both issuers",
+  "unified_title_supersedes": "no row under either key (read live, 2027-01-01); the guard checks again at the apply",
+  "rows": [
+   {
+    "course_id": "_UNCLASSIFIED::Completed NC.MEA-108 at College of the Canyons",
+    "field": "unified_title_assignment",
+    "value": "Medical Assisting",
+    "reviewed_at": "2026-10-31T16:29:30.441732+00:00"
+   },
+   {
+    "course_id": "_UNCLASSIFIED::Completed NC.MEA-208 at College of the Canyons",
+    "field": "unified_title_assignment",
+    "value": "Medical Assisting",
+    "reviewed_at": "2026-10-31T16:29:36.745561+00:00"
+   }
+  ]
+ },
+ "after": [
+  {
+   "course_id": "_UNCLASSIFIED::Completed NC.MEA-108 at College of the Canyons",
+   "field": "unified_title_assignment",
+   "value": "Scriptwriting Fundamentals",
+   "saved_by": "the reviewer as saved",
+   "reviewed_at": "the time of the apply"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Completed NC.MEA-108 at College of the Canyons",
+   "field": "unified_title_supersedes",
+   "value": "Medical Assisting",
+   "saved_by": "the reviewer as saved",
+   "reviewed_at": "the time of the apply"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Completed NC.MEA-208 at College of the Canyons",
+   "field": "unified_title_assignment",
+   "value": "Advanced Screenwriting",
+   "saved_by": "the reviewer as saved",
+   "reviewed_at": "the time of the apply"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Completed NC.MEA-208 at College of the Canyons",
+   "field": "unified_title_supersedes",
+   "value": "Medical Assisting",
+   "saved_by": "the reviewer as saved",
+   "reviewed_at": "the time of the apply"
+  }
+ ],
+ "left_alone": [
+  {
+   "course_id": "_UNCLASSIFIED::Completed NC.MEA-108 at College of the Canyons",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "reviewed_at": "2026-10-31T16:29:30.298021+00:00"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Completed NC.MEA-208 at College of the Canyons",
+   "field": "issuing_agency_assignment",
+   "value": "California Community Colleges",
+   "reviewed_at": "2026-10-31T16:29:36.74561+00:00"
+  }
+ ],
+ "why_the_second_row": {
+  "rule": "kb/_fold_unclassified.py, revise lane: the nightly build moves a title a person placed only when a newer save names the title it replaces",
+  "classify_on_the_files_of_main_4662a152bd": {
+   "the new title alone": "stale, both",
+   "the new title and its time": "conflict (held), both",
+   "the new title, its time and unified_title_supersedes": "revise, both"
+  },
+  "dry_run": "with the four rows: 2 revised, 0 held, 0 in conflict, 0 articulation rows to move, both gates pass. No exhibit keeps the title Medical Assisting, so its credential record retires."
+ },
+ "done_when": {
+  "expect": {
+   "new_titles": 2,
+   "supersedes": 2,
+   "issuers": 2,
+   "old_titles": 0
+  },
+  "sql": "select json_build_object('new_titles', count(*) filter (where field = 'unified_title_assignment' and value = case when course_id like '%MEA-108%' then 'Scriptwriting Fundamentals' else 'Advanced Screenwriting' end), 'supersedes', count(*) filter (where field = 'unified_title_supersedes' and value = 'Medical Assisting'), 'issuers', count(*) filter (where field = 'issuing_agency_assignment' and value = 'California Community Colleges'), 'old_titles', count(*) filter (where field = 'unified_title_assignment' and value = 'Medical Assisting')) from public.kb_curation where course_id in ('_UNCLASSIFIED::Completed NC.MEA-108 at College of the Canyons', '_UNCLASSIFIED::Completed NC.MEA-208 at College of the Canyons')",
+  "then": "the next nightly build writes both titles to kb/unified_titles.json"
+ },
+ "undo": "Apply kb/migrations/2027-01-01_s881_two_screenwriting_exhibits_rollback.sql through kb/migrations/.apply: both titles and their times return and the two added rows go. After a nightly build has carried the new titles, the two entries of kb/unified_titles.json also return by git revert of that build's change.",
+ "tested": "on a throwaway Postgres 16 inside the runner's own nets (scripts/supabase_migrate.py wrap()), 11 of 11: four rows as planned and the 2 old rows in the backup; a second run refused; the rollback restores every row, and a second one is refused; a changed title, a changed time, a missing row, a machine's reviewer and a standing unified_title_supersedes row each refuse the file with nothing written; the rollback refuses over a later save"
+}

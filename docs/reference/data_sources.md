@@ -88,6 +88,7 @@ at least once), Scheduled (read on a routine). An entry states its current stage
 | Department pages that print one list of outcomes: Sierra, Mt. San Jacinto, Victor Valley, Cañada | Read once (S880) | Programs (outcomes) | Read them again with the 2027-28 catalogs, for the records they leave empty |
 | Cañada's SLO reports of December 2018, two a department | Read once (S881) | Courses (outcomes) | Ask the college for its current outlines: the reports are eight years old and print no objectives |
 | Laney's SLO sheets, one a term since fall 2020 | Read once (S881) | Courses (outcomes) | Read the next term's sheet when the college posts it: it lists courses the district's outline list no longer carries |
+| El Camino's SLO reports of 2013 to 2017, and two of its SLO lists of October 2019 | Read once (S881) | Courses (outcomes) | Ask the college for its list of today: the newest of these is seven years old and prints no objectives |
 | San Diego College of Continuing Education's outcomes page | Connected, read once; 100 program records live (S880, #5627) | Programs (outcomes) | Read it again when the college reviews its outcomes |
 | Colleges' public eLumen view, for program outcomes | Connected, read for two colleges (S880, #5621) | Programs (outcomes) | Read it for a college on eLumen whose catalog prints few or none |
 
@@ -524,6 +525,20 @@ day: the same SLOs, word for word, in all 25. Plug-in: SLOs for the 78 of Laney'
 have no current outline (as of 2027-01-01), under the flag `slo_sheet_2025` and at confidence 60. Connection: a page read by hand
 (run 53135403543); the filed read is `kb/course_outcomes/laney_slo_sheet/`. Plan:
 [`objectives_slos_push_plan`](../plans/objectives_slos_push_plan.md).
+
+### El Camino's SLO reports of 2013 to 2017, and its lists of October 2019
+Found by Sky 881, 2027-01-01. Holder: the college's outcomes office, at
+https://www.elcamino.edu/academics/outcomes/course-level-learning-outcomes/slo-assessment-reports.php, one public page that
+links a PDF for each department and term from fall 2013 to fall 2017 (128 opened). What they hold: the student learning
+outcomes of each course assessed that term, beside results that name staff, which are never filed. They print no objectives,
+and a report can hold some of a course's outcomes. In October 2019 the college printed a fuller list, one PDF a department.
+Those addresses answer 404 today, and the Internet Archive lists copies of 58. Two are read, History and Business; the archive
+then refused the connection ([`blocked_sources`](blocked_sources.md)), so nobody has read the other 56. Measured: of the 37
+outcomes the reports print for 14 courses on those two lists, 35 stood there word for word. Plug-in: outcomes for 87 of the
+college's courses on an Active program that held none (as of 2027-01-01, from the filed reads): 71 from the reports, under the
+flag `slo_reports_2013_2017` and at confidence 20 to 50 by how well the two titles agree, and 16 from the lists, under
+`slo_list_2019` and at 55. Connection: pages read by hand (runs 53148165206 and 53151679415); the filed reads are in
+`kb/course_outcomes/el_camino_slo_reports/`. Plan: [`objectives_slos_push_plan`](../plans/objectives_slos_push_plan.md).
 
 ### San Diego College of Continuing Education's outcomes page
 Found by Sky 880 on 2026-12-27, after its course outlines turned out to print no outcomes. Holder: the college, at

@@ -437,7 +437,7 @@
    "requirements|#program-requirements/list/unread|active programs with no record yet": 1119
   },
   "2027-01-01": {
-   "course|#coci-lookup/list/nodesc|blank descriptions": 537,
+   "course|#coci-lookup/list/nodesc|blank descriptions": 501,
    "exhibit|#exhibits/list/nosubj|credentials with no Common SUBJ (# exhibits); the nightly subject fill takes what courses and issuer families settle, the rest wait on a person in the worklist": 22,
    "requirements|#program-requirements/list/fail|active programs whose record fails a check": 3005,
    "requirements|#program-requirements/list/unread|active programs with no record yet": 1119
@@ -670,8 +670,8 @@
    88735
   ],
   "2027-01-01": [
-   74594,
-   65939,
+   74703,
+   65994,
    88735
   ]
  },
@@ -2441,7 +2441,7 @@
   },
   "2027-01-01": {
    "course": [
-    12140,
+    12163,
     16020,
     null
    ],

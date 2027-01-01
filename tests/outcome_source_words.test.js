@@ -7,7 +7,9 @@
 //   C. a page that draws the sentence with a code in it, or with empty parentheses;
 //   D. COBI opening without the file, and a page losing the outcomes when the file has not loaded;
 //   E. a list numbered twice ("1. 1. Assess"), a number that is part of the statement cut off, a list whose numbers are not the
-//      page's own losing them, and a line of no-break spaces, which cannot wrap.
+//      page's own losing them, and a line of no-break spaces, which cannot wrap;
+//   F. a filed copy of a page its college took down that gives another day than its own address, stands as high as a current
+//      outline, hides the address that is gone, or comes from a host that has said no.
 //
 // Run from repo root: `npm test` (or `node tests/outcome_source_words.test.js`).
 const fs = require("fs");
@@ -59,10 +61,49 @@ check("⭐ an outline that carries another code than the course is named with it
   && under("HIS 2", OWN, "slo_report") === "the college's SLO report for HIST 2", under("HIS 2", OWN));
 check("the same code in another spelling, and a row with no such flag, name the outline alone", [["HIST-2", OWN], ["HIST2", OWN], ["HIS 2", ["renamed_code"]], ["HIS 2", ["outline_of:"]], ["HIS 2", []], ["HIS 2", null], ["HIS 2", undefined]]
   .every(([c, f]) => under(c, f) === "the course outline of record"));
+// A page its college took down, read in a dated copy (kb/_archived_outlines.py): the page says so, and from when.
+const COPY = ["archived_copy", "copy_dated_2025_06_12", "source_elcamino_cor_pdf"];
+check("⭐ an archived copy is named as one, with its month", under("ARCH 100", COPY) === "the course outline of record, archived copy of June 2025"
+  && under("HIS 2", COPY.concat("outline_of:HIST 2")) === "the course outline of record for HIST 2, archived copy of June 2025"
+  && under("HIST 163", ["archived_copy", "copy_dated_2022_10_05"], "slo_report") === "the college's SLO report, archived copy of October 2022", under("ARCH 100", COPY));
+check("a flag that gives no month of a year adds nothing", ["archived_copy", "copy_dated_2025", "copy_dated_2025_13_01", "copy_dated_2025_00_01", "report_dated_2018_12_06", "xcopy_dated_2025_06_12"]
+  .every((f) => under("HIS 2", [f]) === "the course outline of record"));
+// A college's SLO report says its month or its term: El Camino's are of 2013 to 2017, so a reader sees how old the words are.
+const REPORT = (flags, code) => under(code || "PE 9A", flags, "slo_report"), SEVERAL = ["report_dated_fall_2016", "lines_from_several_reports"];
+check("⭐ an SLO report is named with its month or its term", REPORT(["slo_report_2022", "report_dated_2022_09_15"]) === "the college's SLO report of September 2022"
+  && REPORT(["report_dated_fall_2016"]) === "the college's SLO report of fall 2016" && REPORT(["report_dated_spring_summer_2017"]) === "the college's SLO report of spring and summer 2017"
+  && REPORT(["report_dated_2019_10_28", "archived_copy", "copy_dated_2022_10_05"]) === "the college's SLO report of October 2019, archived copy of October 2022", REPORT(["report_dated_fall_2016"]));
+check("SLOs from several reports name the newest, and a renamed course's old code stays beside the report", REPORT(SEVERAL) === "the college's SLO reports, the newest of fall 2016"
+  && REPORT(SEVERAL.concat("outline_of:PE 221"), "PE 219A") === "the college's SLO reports for PE 221, the newest of fall 2016"
+  && REPORT(["report_dated_fall_2016", "outline_of:PE 221"], "PE 219A") === "the college's SLO report of fall 2016 for PE 221", REPORT(SEVERAL));
+check("a report flag with no date, and a date on another source, add nothing", ["report_dated_2016", "report_dated_autumn_2016", "report_dated_2022_19_15", "lines_from_several_reports"].every((f) => REPORT([f]) === "the college's SLO report")
+  && under("PE 9A", SEVERAL) === "the course outline of record" && under("PE 9A", SEVERAL, "slo_spreadsheet_pdf") === "the college's SLO list");
 check("a source not listed here is the college's page, never our code", ["a_new_reader", "constructor", "", null, undefined].every((s) => from(s, "other") === "the college's page" && from(s, "toString") === "the college's page") && api.from(null) === "the college's page");
 const linkTo = (() => { const w = {}; new Function(read("outline_links.js")).call(w); return w.CPL_OUTLINE_LINKS.page; })();
 check("a file a college sent us links nowhere, and a college's own page links as it stands", linkTo("https://github.com/CPL-Initiative/cpl-project-tracker/pull/5254") === ""
   && linkTo("https://www.github.com/x") === "" && linkTo("https://www.valleycollege.edu/accreditation/comprehensive_slo_spreadsheet.pdf").endsWith("spreadsheet.pdf") && linkTo("https://scc.losrios.edu/world-languages?tab=2").includes("losrios"));
+
+/* F. Every filed copy from the Internet Archive. Its row's source is the archive's dated address, and the flag the words are
+   made from gives the same day. A copy stands in for a page that is gone alone, and never for one its college closed. */
+const CLOSED = ["c-id.net", "caljac.org", "fctconline.org", "dir.ca.gov", "gavilan.edu", "smc.edu", "losrios.edu", "fullcoll.edu", "cypresscollege.edu", "noce.edu", "nocccd.edu"]
+  .concat(JSON.parse(read("kb/reference/blocked_hosts.json")).entries.map((e) => e.host));
+const faults = (row) => {
+  const at = /^https:\/\/web\.archive\.org\/web\/(\d{4})(\d\d)(\d\d)\d{6}\/(https?:\/\/([^/?#:]+).*)$/.exec(row.report || ""), days = (row.flags || []).filter((f) => /^copy_dated_/.test(f));
+  if (!at) return ["its source is no dated address of the archive"];
+  return [days.length === 1 && days[0] === ["copy_dated", at[1], at[2], at[3]].join("_") ? "" : "its flag gives another day than its address",
+    row.confidence > 0 && row.confidence <= 65 ? "" : "it stands as high as a current outline", [404, 410].includes(row.gone_status) ? "" : "the college's own address is not known to be gone",
+    CLOSED.some((h) => at[5] === h || at[5].endsWith("." + h)) ? "its host has said no" : "", / archived copy of [A-Z][a-z]+ \d{4}$/.test(api.from({ flags: row.flags })) ? "" : "the page would not say it is a copy"].filter(Boolean);
+};
+const copies = fs.readdirSync(path.join(ROOT, "kb/course_outcomes")).filter((d) => fs.statSync(path.join(ROOT, "kb/course_outcomes", d)).isDirectory()).flatMap((d) => fs.readdirSync(path.join(ROOT, "kb/course_outcomes", d)).filter((f) => /^read.*\.json$/.test(f)).flatMap((f) => {
+  const text = read("kb/course_outcomes/" + d + "/" + f);
+  return /web\.archive\.org|"archived_copy"/.test(text) ? JSON.parse(text).rows.filter((r) => (r.flags || []).includes("archived_copy") || /web\.archive\.org/.test(r.report || "")).map((r) => [d + " " + r.code, r]) : [];
+}));
+const wrong = copies.map(([name, r]) => [name, faults(r)]).filter((x) => x[1].length);
+check("⭐ F every filed archived copy says its day, stands below a current outline and comes from an open host (" + copies.length + " rows)", copies.length && !wrong.length, wrong.slice(0, 6).map((x) => x[0] + ": " + x[1].join("; ")).join("\n       "));
+const GOOD = { report: "https://web.archive.org/web/20250612081530/https://www.elcamino.edu/a/ARCH%20100.pdf", flags: ["archived_copy", "copy_dated_2025_06_12"], confidence: 65, gone_status: 404 };
+check("F the check names each fault it guards", !faults(GOOD).length && [{ flags: ["archived_copy", "copy_dated_2025_06_13"] }, { flags: ["archived_copy"] }, { confidence: 70 }, { gone_status: 200 }, { gone_status: 403 },
+  { report: GOOD.report.replace("www.elcamino.edu", "www.gavilan.edu") }, { report: GOOD.report.replace("www.elcamino.edu", "santamonica.curriqunet.com") }, { report: "https://www.elcamino.edu/a/ARCH%20100.pdf" }]
+  .every((more) => faults({ ...GOOD, ...more }).length));
 
 /* B. No script prints the field. What a script may do with it: ask for it in a read's columns, hand it to the one function, and
    tell the statewide outline by it. */

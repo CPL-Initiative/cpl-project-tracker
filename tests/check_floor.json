@@ -332,6 +332,7 @@
     "cpl_theme.test.js": 65,
     "cr_reference.test.js": 45,
     "credential_family.test.js": 11,
+    "credential_skills_aliases.test.js": 13,
     "credential_skills_panel.test.js": 25,
     "credential_submissions.test.js": 35,
     "csm_workspace_guide_stamp.test.js": 2,
