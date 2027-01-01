@@ -72,7 +72,8 @@ check("print sets the figures back to the data face at 800",
 const screenOnly = code.replace(print || "", "");
 check("seal navy is never screen text except as --seal-blue-text",
   !/(^|[;{\s])color:\s*var\(--seal-blue\)/m.test(screenOnly));
-check("dark lifts the seal ink to the on-dark grade", /--seal-blue-text:\s*#7DA1D4/.test(darkPick || ""));
+const darkOf = (name) => (new RegExp("--" + name + ":\\s*(#[0-9A-Fa-f]{6})").exec(darkPick || "") || ["", ""])[1].toUpperCase();
+check("dark sets titles and figures in the very light gray, never the links' blue (Sam, 2027-01-01)", darkOf("seal-blue-text") !== "" && darkOf("seal-blue-text") === darkOf("ink") && darkOf("seal-blue-text") !== darkOf("cobalt"));
 
 // ── the page follows COBI's one theme control ──
 check("index.html reads cpl_theme before the stylesheet, and follows a change in another tab",
