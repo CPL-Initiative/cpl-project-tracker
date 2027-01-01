@@ -83,6 +83,10 @@ _spec = importlib.util.spec_from_file_location(
     "course_outcomes_elcamino", os.path.join(HERE, "_course_outcomes_elcamino.py"))
 elcamino = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(elcamino)
+# The one course key, and a college's Active courses as its own list spells them.
+_spec = importlib.util.spec_from_file_location("state_courses", os.path.join(HERE, "state_courses.py"))
+states = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(states)
 
 # A course code as catalogs and outline lists print it: a one-word subject of
 # letters (& and / allowed), then a number with an optional letter
@@ -439,16 +443,20 @@ def client_of(row: dict) -> str:
     return "client " + ",".join(ids) if ids else ""
 
 
-def keep_row(row: dict, status: str = STATUS_KEEP, client: str = "") -> bool:
-    """A current course outline: a status the host's words name (Active unless the .run says otherwise), the college
-    the .run's client= names when it names one, and not a distance education addendum."""
+DISTANCE = re.compile(r"distance education", re.I)
+
+
+def is_current(row: dict, status: str = STATUS_KEEP, client: str = "") -> bool:
+    """A row under a status the host's words name (Active unless the .run says otherwise), of the college the .run's
+    client= names when it names one."""
     if not re.fullmatch(status or STATUS_KEEP, (row.get("StatusTitle") or "").strip(), re.I):
         return False
-    if client and not re.search(client, client_of(row), re.I):
-        return False
-    if re.search(r"distance education", row.get("ProposalTypeTitle") or "", re.I):
-        return False
-    return True
+    return not (client and not re.search(client, client_of(row), re.I))
+
+
+def keep_row(row: dict, status: str = STATUS_KEEP, client: str = "") -> bool:
+    """A current course outline, and not a distance education row (an addendum at Riverside; passed_over counts them)."""
+    return is_current(row, status, client) and not DISTANCE.search(row.get("ProposalTypeTitle") or "")
 
 
 def row_code(row: dict, subjects=()) -> str | None:
@@ -606,6 +614,83 @@ def build_index(rows: list[dict], base: str, form: str = LEGACY_FORM, title: str
     return index
 
 
+# The current rows build_index passes over (S881, January 1, 2027). keep_row passes over every distance education row, and
+# norm_code reads no code where a subject ends in one letter ("AP C 701") and drops what follows a second hyphen
+# ("NURS 118-OB" reads NURS 118). No run said so. At Palomar 334 of the 1,710 Active rows are passed over (index run
+# 53138161291), and 196 of those are the only current outline of a course the college offers today. 184 of its 199 courses
+# with no SLOs on file stood among the 196: 117 under a "Distance Education Modify" proposal, whose report prints the whole
+# outline, 59 carpentry classes and 8 in nursing. So each row passed over is counted with its reason, and one that is the
+# only current outline of a course is asked for. A code kept without a prefix that the one course key joins to it
+# (Palomar's AP AC 731, read as AC 731) is not passed over.
+NOT_READ = {"distance": "a distance education row", "no_code": "no course code read", "cut": "kept under a shorter code"}
+NOT_ASKED = {"held": "its course has another current outline", "none": "no course of the college today",
+             "title": "the college gives the code another title today", "no_report": "no outline report"}
+
+
+def courses_today(slugs: list[str]) -> dict[str, dict]:
+    """{course key: the course as a read asks for it}: each course the loaded records name, under the code they print, with
+    the colleges whose records name it, then each course of the State's file that COBI counts and no record names
+    (listed_courses in kb/state_courses.py)."""
+    out: dict[str, dict] = {}
+    for slug in slugs:
+        printed: dict[str, str] = {}
+        for raw in _record_raw_codes(slug):
+            code = " ".join(undotted(raw).upper().split())
+            if states.key(code):
+                printed.setdefault(states.key(code), code)
+        for k, code in printed.items():
+            out.setdefault(k, {"code": code, "named_by": []})["named_by"].append(slug)
+        college, mis = states._names().get(slug) or ("", "")
+        for c in states.listed_courses(slug, college, mis, list(printed.values()))[0] if mis else []:
+            out.setdefault(states.key(c["code"]), {**c, "college_slug": slug})
+    return out
+
+
+def joined_codes(today: dict[str, dict], index: dict) -> set[str]:
+    """The keys of today's courses (courses_today) whose outline the index holds under the code without the college's program
+    prefix, where the counts read the two as one course (prefix_aliases in kb/course_key.py)."""
+    held, of = {states.key(c) for c in index}, {}
+    for k, c in today.items():
+        for slug in c["named_by"] or [c["college_slug"]]:
+            of.setdefault(slug, set()).add(k)
+    return {k for slug, mine in of.items() for k in
+            states.course_key.prefix_aliases([(states._names().get(slug) or ("",))[0]], mine, held)}
+
+
+def passed_over(rows: list[dict], index: dict, today: dict[str, dict], base: str, form: str = LEGACY_FORM,
+                title: str = REPORT_TITLE, ids=None, status: str = STATUS_KEEP, client: str = "", subjects=(),
+                joined=frozenset()) -> dict:
+    """The current rows build_index passes over: how many for which reason, the courses a read asks for because the row is
+    their only current outline (today: courses_today), and every other row with why it is not asked for. joined: the courses
+    the index holds under a shorter code that is as good as their own (joined_codes)."""
+    held = {states.key(code) for code, entries in index.items() if any(e.get("reports") for e in entries)}
+    why: dict[str, int] = {}
+    courses, rest = {}, []
+    for row in sorted(rows, key=lambda r: -int(r.get("CourseId") or 0)):      # the newest proposal of a course speaks for it
+        if not is_current(row, status, client):
+            continue                                  # an older status, or another college's row (counted in rows_seen)
+        distance = bool(DISTANCE.search(row.get("ProposalTypeTitle") or ""))
+        printed = " ".join(("%s %s" % (row.get("SubjectCode") or "", row.get("CourseNumber") or "")).upper().split())
+        k, code = states.key(printed), row_code(row, subjects)
+        reason = ("distance" if distance else "no_code" if not code else
+                  "cut" if len(states.key(code)) < len(k) and k not in joined else None)
+        if not reason:
+            continue
+        why[NOT_READ[reason]] = why.get(NOT_READ[reason], 0) + 1
+        course, reports = today.get(k), outline_reports(row, base, form, title, ids)
+        closed = [r.get("Id") for r in row.get("MetaReports") or [] if fits(r, title, ids)]      # where none is public
+        stop = (NOT_ASKED["held"] if k in held or k in courses else NOT_ASKED["none"] if not course else
+                public_reports.why_held([{"withheld": {public_reports.NOT_PUBLIC: closed}}]) or NOT_ASKED["no_report"] if not reports else
+                NOT_ASKED["title"] if states.same_title(row.get("Title"), course.get("title")) is False else None)
+        if stop:
+            rest.append([printed, row.get("Title"), NOT_READ[reason], stop])
+        else:
+            courses[k] = {**course, "title": row.get("Title") or course.get("title"), "course_id": row.get("CourseId"),
+                          "report": reports[0], "proposal_type": row.get("ProposalTypeTitle"), "passed_over_as": NOT_READ[reason]}
+    return {"rows": sum(why.values()), "why": dict(sorted(why.items())), "courses": [c for _, c in sorted(courses.items())],
+            "not_asked": {w: sum(1 for r in rest if r[3] == w) for w in sorted({r[3] for r in rest})}, "not_asked_rows": sorted(rest, key=str)}
+
+
 def known_request(url: str) -> dict | None:
     """The search request a KNOWN_SEARCH host is read with: its own NewSearch address, the checked JSON body."""
     rec = known_search(url)
@@ -707,7 +792,12 @@ def write_index(url: str, searched: dict, wanted: dict, loads: int, title: str =
     wanted = {slug: sorted({index_key(c, index, url) for c in codes}) for slug, codes in wanted.items()}
     union = set().union(*wanted.values()) if wanted else set()
     with_report = {c for c, v in index.items() if any(x["reports"] for x in v)}
-    coverage = {slug: {"courses": len(codes), "with_outline": sum(1 for c in codes if c in with_report)}
+    today = courses_today(sorted(wanted))
+    left = passed_over(rows, index, today, base, form, title, ids, status, client, subjects, joined_codes(today, index))
+    # The records' key of such a course can be a cut one too ("AP SC 702" reads SC 702).
+    found = {states.key(k) for c in left["courses"] for k in (c["code"], norm_code(undotted(c["code"]), subjects=subjects))}
+    reached = with_report | {c for c in union if states.key(c) in found}
+    coverage = {slug: {"courses": len(codes), "with_outline": sum(1 for c in codes if c in reached)}
                 for slug, codes in wanted.items()}
     run = os.environ.get("GITHUB_RUN_ID", "local")
     out = {"run": run, "at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "url": url,
@@ -721,8 +811,8 @@ def write_index(url: str, searched: dict, wanted: dict, loads: int, title: str =
            # not_public, and waits on the college (S881).
            public_reports.PUBLIC_ONLY: True, "not_public": public_reports.standing({"index": index})[public_reports.NOT_PUBLIC],
            "active_codes": len(index), "active_with_report": len(with_report),
-           "wanted_union": len(union), "wanted_with_outline": len(union & with_report),
-           "coverage": coverage, "missing": sorted(union - with_report),
+           "wanted_union": len(union), "wanted_with_outline": len(union & reached),
+           "coverage": coverage, "missing": sorted(union - reached), "passed_over": left,
            **({TWO_PART_MARK: list(subjects)} if subjects else {}), DECIMAL_MARK: True, "index": index}
     os.makedirs(OUT_DIR, exist_ok=True)
     path = os.path.join(OUT_DIR, "index_%s.json" % run)
@@ -732,6 +822,8 @@ def write_index(url: str, searched: dict, wanted: dict, loads: int, title: str =
                                           "wanted_with_outline", "coverage", "report_form", "report_titles",
                                           "status_keep", "client", "rows_seen")}, indent=1))
     print("search:", {k: v for k, v in searched.items()})
+    print("current rows the index passes over: %d, %s; asked for as a course's only current outline: %d; not asked for: %s" % (
+        left["rows"], left["why"], len(left["courses"]), left["not_asked"]))
     print("wrote", os.path.relpath(path, os.path.dirname(HERE)))
     return 0
 

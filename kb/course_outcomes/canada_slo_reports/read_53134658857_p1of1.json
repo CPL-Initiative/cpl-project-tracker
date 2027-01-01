@@ -13,7 +13,7 @@
  "objectives_printed": false,
  "at": "2027-01-01T11:57:43Z",
  "complete": true,
- "reparsed_at": "2027-01-01T12:31:59Z",
+ "reparsed_at": "2027-01-01T13:20:22Z",
  "parser_fingerprint": "4ab759cb09f345f6c59e394b61687287",
  "wanted": 718,
  "slice": 718,
@@ -1048,7 +1048,7 @@
   },
   {
    "code": "ARTH 102",
-   "title": "History of Art II",
+   "title": "Late Medieval, Renaissance and Baroque Art History",
    "course_id": null,
    "named_by": [
     "ca_ada"
@@ -1080,7 +1080,7 @@
   },
   {
    "code": "ARTH 103",
-   "title": "History of Art III",
+   "title": "History of Art from the Baroque Period to Post-Impressionism",
    "course_id": null,
    "named_by": [
     "ca_ada"
@@ -1112,7 +1112,7 @@
   },
   {
    "code": "ARTH 104",
-   "title": "Art of the 20th Century",
+   "title": "History of Modern Art",
    "course_id": null,
    "named_by": [
     "ca_ada"
@@ -1133,11 +1133,11 @@
    "code_printed": "ART 104",
    "title_printed": "Art of the 20th Century",
    "report_date": "2018-12-06",
-   "confidence": 45,
+   "confidence": 35,
    "flags": [
     "slo_report_2018",
     "report_dated_2018_12_06",
-    "title_unchecked",
+    "title_differs",
     "renamed_outline",
     "renamed_by_control_number",
     "outline_of:ART 104"
@@ -1146,7 +1146,7 @@
   },
   {
    "code": "ARTH 105",
-   "title": null,
+   "title": "Art of Asia and the Near East",
    "course_id": null,
    "named_by": [
     "ca_ada"
@@ -1173,7 +1173,7 @@
   },
   {
    "code": "ARTH 113",
-   "title": null,
+   "title": "Great Museums of America",
    "course_id": null,
    "named_by": [
     "ca_ada"
@@ -1200,7 +1200,7 @@
   },
   {
    "code": "ARTH 114",
-   "title": null,
+   "title": "The Art History of Paris",
    "course_id": null,
    "named_by": [
     "ca_ada"
@@ -1227,7 +1227,7 @@
   },
   {
    "code": "ARTH 116",
-   "title": null,
+   "title": "The Art of Great Britain",
    "course_id": null,
    "named_by": [
     "ca_ada"
@@ -1254,7 +1254,7 @@
   },
   {
    "code": "ARTH 118",
-   "title": null,
+   "title": "The Art and Architecture of Spain",
    "course_id": null,
    "named_by": [
     "ca_ada"
@@ -1281,7 +1281,7 @@
   },
   {
    "code": "ARTH 128",
-   "title": null,
+   "title": "Great Museums of California",
    "course_id": null,
    "named_by": [
     "ca_ada"
@@ -1308,7 +1308,7 @@
   },
   {
    "code": "ARTH 131",
-   "title": null,
+   "title": "Art History Goes to the Movies",
    "course_id": null,
    "named_by": [
     "ca_ada"
@@ -1335,7 +1335,7 @@
   },
   {
    "code": "ARTH 250",
-   "title": null,
+   "title": "The Art History of Rome",
    "course_id": null,
    "named_by": [
     "ca_ada"

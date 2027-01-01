@@ -84,6 +84,11 @@ Where the written-out line breaks came from (the committed reads, 2027-01-01):
   the others a break cuts a sentence, stands between two outcomes, or follows the form's own word ("Part 2:\\\\nIdentify
   many of ...").
 - Oxnard's FT R170 prints a whole fire academy so: ten items, each a heading and up to 286 numbered objectives.
+
+Where the objectives filed twice came from (Palomar's reads 44695267546 and 50750366432, 2027-01-01):
+- 105 of Palomar's outlines, most of them apprenticeship classes, print "Specific Course Objectives" and no SLO. Each was
+  filed with its objectives as its SLOs too. No other host's read on file holds such a list; where a page prints the same
+  statements under both headings (593 filed rows, 151 of them Porterville's), both lists stay.
 """
 from __future__ import annotations
 
@@ -214,6 +219,7 @@ HELP, LEAD, PART, BASE, TERM, HALF, RUBRIC = "help", "lead_in", "part", "base_co
 NAMED = "form_heading"
 TOPIC = "content_topic"
 SHORT = "cut_short"
+TWICE = "objectives_list"
 PAGE_WORDS_WHY = {BUTTON: "the page's button", SECTION: "the lines of the page's next section",
                   EMPTY: "the mark of an empty field", LABEL: "the label of an empty field",
                   APPROVALS: "the course's approvals (general education areas, C-ID descriptors and their status)",
@@ -223,7 +229,8 @@ PAGE_WORDS_WHY = {BUTTON: "the page's button", SECTION: "the lines of the page's
                   TERM: "the term the outcomes under it took effect", HALF: "\"Lecture\" or \"Lab\" alone on a line",
                   RUBRIC: "a scoring rubric", NAMED: "a heading of the form: a core competency's name alone",
                   TOPIC: "a topic of the course content, under a heading like the objectives' own",
-                  SHORT: "a list that stops before the outline's next section, so a part of it is missing"}
+                  SHORT: "a list that stops before the outline's next section, so a part of it is missing",
+                  TWICE: "the course's objectives, filed as SLOs from an outline that prints no SLO"}
 # The keys a settled row keeps its record under; a row parsed again drops them first.
 RECORD_KEYS = ("heading_rule", "page_words", "ends_joined", "labels_off", "other_course_labels", "letters_mended", "line_breaks")
 # The label before an outcome: the course's code or a cross-listed pair of codes, when printed, the name, and the number.
@@ -737,6 +744,17 @@ def _topics_out(row: dict) -> dict:
     return topic_out(row) if own and printed and printed != own and row.get("objectives") else row
 
 
+def _objectives_once(row: dict) -> dict:
+    """The row without an SLO list that is its objective list under a lead-in, and the row itself for every other list.
+    Where a page prints no SLO heading, the base parse reads a lead-in as one unless an objectives heading stands right
+    above it, and on Palomar's outlines a column head ("Objective") stands between the two."""
+    heading, slos = (row.get("heading") or "").strip(), _said(row.get("outcomes") or [])
+    if not slos or NAMES_OUTCOMES.search(heading) or not lead_in(heading) or slos != _said(row.get("objectives") or []):
+        return row
+    once = _words_out(row, lambda said, url, kind: dict.fromkeys(range(len(said)), TWICE) if kind == "slo" else {})
+    return {**once, "heading": None, "lead": None}
+
+
 def _ended(row: dict) -> dict:
     """The row whose objective list ends where its report's next section begins (OBJECTIVES_END_HEADING): that heading
     and the lines after it leave. A list that never reaches the heading was not read whole and leaves whole. The row
@@ -827,11 +845,12 @@ def _breaks_read(row: dict) -> dict:
 
 def settle_lists(row: dict, slos_read: bool = True) -> dict:
     """The read row as its lists are filed, and the row itself when every line stays. A line break that the page prints as
-    letters is read first (_breaks_read), so each rule after it sees whole lines. A topic of the course content that
-    was read as the objectives leaves whole (_topics_out), and a list ends at its report's next section (_ended). The
-    lines from outside each list leave next (foreign_lines), then every heading (settle_headings, which looks for the
-    button), then the button; the ends of broken sentences are joined when nothing stands between a line and its end, the
-    labels leave, and the letters a page broke are made whole last."""
+    letters is read first (_breaks_read), so each rule after it sees whole lines. An SLO list that is the objective list
+    again leaves whole (_objectives_once), a topic of the course content that was read as the objectives leaves whole too
+    (_topics_out), and a list ends at its report's next section (_ended). The lines from outside each list leave next
+    (foreign_lines), then every heading (settle_headings, which looks for the button), then the button; the ends of broken
+    sentences are joined when nothing stands between a line and its end, the labels leave, and the letters a page broke
+    are made whole last."""
     row = _breaks_read(row)
     return _letters_mended(_labels_off(_ends_joined(_form_out(
-        _words_out(settle_headings(_words_out(_ended(_topics_out(row)), foreign_lines), slos_read), buttons)))))
+        _words_out(settle_headings(_words_out(_ended(_topics_out(_objectives_once(row))), foreign_lines), slos_read), buttons)))))

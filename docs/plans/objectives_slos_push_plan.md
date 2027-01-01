@@ -312,6 +312,23 @@ carry a period apart from their outlines, so the true gap is no larger.
 One correction follows it. 19 lines of the outline form leave 13 lists of objectives, BRDCSTG 003 at Valley takes its newer
 outline, and ART 101 at West takes the survey's first half (`kb/migrations/2027-01-01_s881_los_angeles_outline_lists.sql`).
 
+**Palomar's missing outlines were on its public list** (January 1, 2027). The index passed over 334 of the list's 1,710 current
+rows, and no run said so. 196 of them are the only current outline of a course the college offers today: 129 stand under a
+distance education proposal, whose report prints the whole outline, 59 are carpentry classes whose subject ends in one letter
+(AP C 701), and 8 are nursing courses whose code was cut short (NURS 118-OB). The index now counts each row it passes over and
+names these courses. One read took them and 33 more (read 53140514091): 229 outlines, 160 SLO lists and 229 objective lists. The
+other 69 outlines print objectives and no SLO. At 3:00 AM PT, 175 of the college's courses on Active programs held no SLOs and 177
+no objectives. After the load about 70 should still hold no SLOs, because their outlines print none, and 2 no objectives: DA 91
+and N ESL 912 have no outline on the list.
+
+**105 more of its outlines print objectives alone,** and each list had been filed under both kinds. The reader now files it once. A
+migration takes the SLO copies out, 194 live rows, and then 97 courses COBI counts show what their outlines print.
+
+**The same two rules reach other colleges** when their indexes run again. Rows their newest index did not keep: Riverside's
+district up to 2,188, San Bernardino's 114, San Joaquin Delta 70, Rio Hondo 49, Saddleback and Irvine Valley 45, Peralta 40,
+Chaffey 22, Imperial Valley 14 and seven more colleges 26. And a read may now ask for a course on an approved program or one in
+teach-out, as COBI's count does: 114 such courses with no SLOs have a public outline in an index on file, 24 at Evergreen Valley.
+
 **The queue asks for more** (1,073 outlines at 34 colleges). It counts every course in the program records, and outlines that
 an older reader opened. Of Moreno Valley's 46, one belongs to a course on an Active program. It should rank by those.
 

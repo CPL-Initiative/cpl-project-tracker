@@ -2785,6 +2785,132 @@ def _():
             raise AssertionError("the plan went on: " + why)
 
 
+# Palomar College's Course Outline (report 99), as trial 53135181408 printed two of them on January 1, 2027.
+PALOMAR = "https://palomar.curriqunet.com/DynamicReports/AllFieldsReportByEntity/%d?entityType=Course&reportId=99"
+AP_C_701 = """Course Outline
+AP C 701 - Orientation
+Catalog Description
+This course provides the participants with an overview of the carpentry profession.
+Specific Course Objectives
+Objective
+Upon successful completion of the course, the student will be able to:
+Explain the trade history rules and apprenticeship regulations.
+Match safety hazards and precautions including the safe use of hand and power tools.
+Calculate linear measurements and convert units of measure.
+Complete OSHA safety training.
+Methods of Instruction
+Methods of Instruction may include, but are not limited to, the following:
+Demonstration"""
+AB_50 = """Course Outline
+AB 50 - Auto Body Repair I
+Catalog Description
+Automotive body work with emphasis on repair.
+Student Learning Outcomes
+Outcome
+Apply heat to the correct area to enable shrinking of stretch metal
+Student will be able to hammer and dolly affected area with positive results.
+Student will write a basic repair estimate within a 75% of the repair cost.
+Specific Course Objectives
+Objective
+Upon successful completion of the course, the student will be able to:
+Comply with environmental, health, and safety regulations or guidelines;
+Restore body contour to original condition.
+Methods of Instruction
+Methods of Instruction may include, but are not limited to, the following:
+Lab"""
+
+
+@check("an outline that prints objectives and no SLO files its objectives once: Palomar's AP C 701, whose lead-in the base parse reads as an SLO heading")
+def _():
+    def read(course_id, text):
+        report = PALOMAR % course_id
+        rows = [{"report": report, "status": 200, **reader.parse_page("", text, "curriqunet", report)}]
+        reader.settle_row(rows, {**rows[0], "_text": text})
+        return rows[0]
+    carpentry, body = read(13065, AP_C_701), read(11201, AB_50)
+    assert carpentry["outcomes"] == [] and (carpentry["shape"], carpentry["heading"], carpentry["lead"], carpentry["fingerprint"]) == (
+        "none", None, None, None), carpentry
+    assert len(carpentry["objectives"]) == 4 and carpentry["objectives_heading"] == "Specific Course Objectives", carpentry
+    assert carpentry["page_words"] == {"slo": {"objectives_list": carpentry["objectives"]}}, carpentry["page_words"]
+    assert (len(body["outcomes"]), body["heading"], len(body["objectives"])) == (3, "Student Learning Outcomes", 2) and "page_words" not in body, body
+    # The same statements under the page's own two headings are the college's, and both lists stay (Porterville, 151 courses).
+    twice = {**carpentry, "outcomes": carpentry["objectives"], "shape": "list", "heading": "Student Learning Outcomes",
+             "fingerprint": carpentry["objectives_fingerprint"]}
+    twice.pop("page_words")
+    assert reader.settle_lists(twice) is twice
+    # An SLO list under a lead-in that says something else than the objectives stays (San Diego's HSDP 409).
+    own = {**twice, "heading": "Upon successful completion of the course, students will", "outcomes": ["Weld a joint.", "Cut a plate."]}
+    assert reader.settle_lists(own)["outcomes"] == own["outcomes"]
+    # The filed reads: the rule takes Palomar's 105 lists, each under the lead-in, and no list under an SLO heading. The load
+    # settles every filed read, so none of them comes back.
+    out, n = [], 0
+    for path in sorted(glob.glob(os.path.join(ROOT, "kb", "course_outcomes", "palomar", "read_44695267546_*.json"))
+                       + [os.path.join(ROOT, "kb", "course_outcomes", "palomar", "read_50750366432_p1of1.json")]):
+        for r in json.load(open(path))["rows"]:
+            n += 1
+            if r.get("outcomes") and not reader.settle_lists(r)["outcomes"]:
+                out.append(r)
+    assert n > 1100 and len({r["code"] for r in out}) == 105, (n, len(out))
+    assert all(r["heading"].startswith("Upon successful completion") and r["outcomes"] == r["objectives"] for r in out)
+
+
+@check("a read asks for a course whose only current outline is a row the index passes over, once and under its own code")
+def _():
+    row = lambda i, title: [{"course_id": i, "title": title, "reports": [PALOMAR % i]}]
+    left = lambda code, i, names=("palomar",), **more: {"code": code, "title": "T", "course_id": i, "report": PALOMAR % i,
+                                                        "named_by": list(names), **more}
+    state_only = {"college_from_file": True, "college": "Palomar College", "college_slug": "palomar"}
+    index = {"url": "https://palomar.curriqunet.com/", "decimal_codes": True,
+             "index": {"NURS 117": row(1, "Introduction to Nursing Concepts"), "ACCT 201": row(2, "Financial Accounting")}}
+    assert [c["code"] for c in reader.wanted_courses(index, ["palomar"])] == ["ACCT 201", "NURS 117"]
+    index["passed_over"] = {"courses": [left("NURS 117-MS", 1), left("AB 50", 3), left("ACCT 201", 4), left("AP C 730", 5, (), **state_only),
+                                        left("ENGL 1A", 6, ("mira_costa",))]}
+    got = reader.wanted_courses(index, ["palomar"])
+    assert [(c["code"], c["course_id"], c["named_by"]) for c in got] == [
+        ("ACCT 201", 2, ["palomar"]), ("NURS 117-MS", 1, ["palomar"]), ("AB 50", 3, ["palomar"]), ("AP C 730", 5, [])], got
+    assert reader.asked_for(got[3]) == ["palomar"] and got[3]["college"] == "Palomar College"
+
+
+@check("a full read goes through an index that names the rows it passes over, and files each course those rows are the only outline of")
+def _():
+    # Mt. San Antonio's index keeps a list under left_out. Palomar's passed-over rows stood under that name too, and the whole
+    # read of January 1, 2027 (run 53139351735) stopped there before it asked for a page.
+    import contextlib
+    import io
+    import tempfile
+    from types import ModuleType, SimpleNamespace
+    texts = {PALOMAR % 13065: AP_C_701, PALOMAR % 11201: AB_50}
+    page = SimpleNamespace(content=lambda: "", close=lambda: None, evaluate=lambda js: texts[asked[-1]] if js == reader.FULL_BODY_JS else "HeadlessChrome")
+    browser = SimpleNamespace(new_page=lambda: page, close=lambda: None,
+                              new_context=lambda **_: SimpleNamespace(new_page=lambda: page, request=None))
+    stand_in = ModuleType("playwright.sync_api")
+    stand_in.sync_playwright = lambda: contextlib.nullcontext(SimpleNamespace(chromium=SimpleNamespace(launch=lambda: browser)))
+    report = {"Id": 99, "Title": "Course Outline", "IsPublicReport": True}
+    row = lambda i, subject, number, title, kind: {"CourseId": i, "SubjectCode": subject, "CourseNumber": number, "Title": title,
+                                                   "StatusTitle": "Active", "ProposalTypeTitle": kind, "MetaReports": [report]}
+    found = {"rows": [row(13065, "AP C", "701", "Orientation", "Course"), row(11201, "AB", "50", "Auto Body Repair I", "Distance Education Modify")],
+             "outline_links": [PALOMAR % 11201]}
+    asked, held = [], {k: sys.modules.get(k) for k in ("playwright", "playwright.sync_api")}
+    kept = reader.OUT_DIR, reader.census.Reader, reader.cor.load_full, reader.index_mod.OUT_DIR
+    with tempfile.TemporaryDirectory() as d:
+        sys.modules.update({"playwright": ModuleType("playwright"), "playwright.sync_api": stand_in})
+        reader.OUT_DIR, reader.census.Reader, reader.index_mod.OUT_DIR = d, lambda page, request, delay: SimpleNamespace(page=page), d
+        reader.cor.load_full = lambda _reader, url: asked.append(url) or {"status": 200, "final_url": url, "body": texts[url]}
+        try:
+            with contextlib.redirect_stdout(io.StringIO()):
+                reader.index_mod.write_index("https://palomar.curriqunet.com/", found, reader.index_mod.record_codes(["palomar"]), 1, "outline")
+                (index,) = glob.glob(os.path.join(d, "index_*.json"))
+                assert reader.main(["--index", index, "--slugs", "palomar", "--part", "1", "--of", "1"]) == 0
+        finally:
+            reader.OUT_DIR, reader.census.Reader, reader.cor.load_full, reader.index_mod.OUT_DIR = kept
+            for k, v in held.items():
+                sys.modules.pop(k) if v is None else sys.modules.update({k: v})
+        (path,) = glob.glob(os.path.join(d, "palomar", "read_*.json"))
+        doc = json.load(open(path))
+    assert doc["complete"] and sorted(asked) == sorted(texts) and not [x for x in doc["not_read"] if not x.get("why")], asked
+    assert sorted((r["code"], len(r["outcomes"]), len(r["objectives"])) for r in doc["rows"]) == [("AB 50", 3, 2), ("AP C 701", 0, 4)], doc["rows"]
+
+
 def main():
     failed = 0
     for i, (name, fn) in enumerate(checks, 1):
