@@ -4457,6 +4457,23 @@ def compute_pathways_with_cpl():
     return _PATHWAYS_RESULT
 
 
+def _scrape_time(live_data):
+    """When the figures were scraped, in Pacific Time (naive, like _now_pt), or None when no time can be read.
+    A time with no zone is UTC, which is what the scrape writes."""
+    try:
+        at = datetime.fromisoformat(str((live_data or {}).get("scraped_at")).replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    return (at if at.tzinfo else at.replace(tzinfo=timezone.utc)).astimezone(_PT).replace(tzinfo=None)
+
+
+def _scrape_day(live_data):
+    """The Pacific day of the scrape, the "as of" a page prints. The nightly build scrapes about 10:15 PM PT, when the
+    UTC date is already tomorrow's."""
+    at = _scrape_time(live_data)
+    return at.strftime("%Y-%m-%d") if at else ""
+
+
 def _snapshot_day(live_data, now=None):
     """The Pacific day a daily entry belongs to: the day its figures were scraped.
 
@@ -4465,12 +4482,8 @@ def _snapshot_day(live_data, now=None):
     failed scrape kept, so the entry takes today's date, as it always did.
     """
     now = now or _now_pt()
-    try:
-        scraped = datetime.fromisoformat(str((live_data or {}).get("scraped_at")).replace("Z", "+00:00"))
-        scraped = scraped.astimezone(_PT).replace(tzinfo=None)
-    except ValueError:
-        return now.strftime("%Y-%m-%d")
-    fresh = timedelta(0) <= now - scraped <= timedelta(hours=6)
+    scraped = _scrape_time(live_data)
+    fresh = scraped is not None and timedelta(0) <= now - scraped <= timedelta(hours=6)
     return (scraped if fresh else now).strftime("%Y-%m-%d")
 
 
@@ -5331,7 +5344,7 @@ def render_college_activity_card(live_data, last_activity=None, military_student
     if not template:
         return ""  # Missing template file — fail closed rather than emit the wrong layout
 
-    scraped_at        = live_data.get("scraped_at", "")[:10]
+    scraped_at        = _scrape_day(live_data)
     district_lookup   = _load_college_district_lookup()
     la                = last_activity or {}
     ms                = military_students or {}
@@ -13472,9 +13485,7 @@ def apply_live_workplan_current(annual_goals, kpis, live_data=None, history=None
     {label: value} and current[label]."""
     if not annual_goals:
         return
-    as_of = ""
-    if live_data and live_data.get("scraped_at"):
-        as_of = str(live_data["scraped_at"])[:10]
+    as_of = _scrape_day(live_data)
     fy = fy or current_workplan_year()
     n_live = 0
     for row in annual_goals:
@@ -13593,9 +13604,7 @@ def apply_live_activity_current(activity_kpis, annual_goals, kpis, live_data=Non
     if not activity_kpis:
         return
     ag_by_id = {r.get("id"): r for r in (annual_goals or [])}
-    as_of = ""
-    if live_data and live_data.get("scraped_at"):
-        as_of = str(live_data["scraped_at"])[:10]
+    as_of = _scrape_day(live_data)
     n_live = n_manual = 0
     for group in activity_kpis:
         for kpi in group.get("kpis", []):
