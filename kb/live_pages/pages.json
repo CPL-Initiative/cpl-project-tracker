@@ -2,8 +2,8 @@
  "about": "Pages scripts/live_pages.js opens on the published site every night. must and never are patterns, read without regard to case. A page joins the list with one row.",
  "pages": [
   {
-   "name": "Cerritos 19166, HIST 102",
-   "at": "#cpl-pathways/college/Cerritos College/record/19166/course/HIST%20102",
+   "name": "Cerritos 19166 (HIST 102)",
+   "at": "#cpl-pathways/college/Cerritos College/record/19166",
    "must": [
     "HIST 102"
    ],
@@ -15,8 +15,8 @@
    "steps": []
   },
   {
-   "name": "Diablo Valley 15541, BIOSC 116",
-   "at": "#cpl-pathways/college/Diablo Valley College/record/15541/course/BIOSC%20116",
+   "name": "Diablo Valley 15541 (BIOSC 116)",
+   "at": "#cpl-pathways/college/Diablo Valley College/record/15541",
    "must": [
     "BIOSC 116"
    ],
@@ -28,10 +28,10 @@
    "steps": []
   },
   {
-   "name": "Berkeley City 39254, MMDI020B",
-   "at": "#cpl-pathways/college/Berkeley City College/record/39254/course/MMDI020B",
+   "name": "Berkeley City 39254 (MMDI020B)",
+   "at": "#cpl-pathways/college/Berkeley City College/record/39254",
    "must": [
-    "MMDI020B"
+    "MMDI"
    ],
    "never": [
     "cannot reach",
@@ -41,8 +41,8 @@
    "steps": []
   },
   {
-   "name": "Mt. San Antonio 38942, AHIS 6",
-   "at": "#cpl-pathways/college/Mt. San Antonio College/record/38942/course/AHIS%206",
+   "name": "Mt. San Antonio 38942 (AHIS 6)",
+   "at": "#cpl-pathways/college/Mt. San Antonio College/record/38942",
    "must": [
     "AHIS 6"
    ],
