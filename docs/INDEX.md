@@ -1,7 +1,7 @@
 ---
 title: cpl-project-tracker docs — Index
 created: 2026-05-27
-updated: 2026-12-31
+updated: 2027-01-01
 tags: [meta, index, obsidian-target]
 kb-status: internal
 obsidian-folder: cpl-project-tracker
@@ -133,6 +133,7 @@ Authoritative external sources we've cached:
 - [`reference/`](reference/) — ASCCC / COCI / CCN-CID source documents
 
 ## Update history
+- **2027-01-01 (Sky 881, a thirteenth checkpoint, that saves):** COBI's blue masthead on the funding page, so every public page has it; the College Courses list rebuilds itself every night; outlines for renamed courses, two rounds of rereads and the Los Angeles library, with 183,081 rows of outcomes on file; a build that needs `main` to itself. The handoff is [`session_882_handoff.md`](session_882_handoff.md).
 - **2026-12-31 (Sky 881, a twelfth checkpoint, that saves):** 622 renamed courses take the outline on file under their newer code, and 87 outlines stand at their own course; 593 more rows of SLOs and objectives at eleven colleges; the Commons card counts a college's full read; 377 catalog credentials name their issuer. The handoff is [`session_882_handoff.md`](session_882_handoff.md).
 - **2026-12-31 (Sky 881, a ninth checkpoint, that saves):** course objectives and SLOs of eleven colleges live; Sam's ten local subject codes and four subject decisions; complete pathways on CPL Pathways' front page; COBI's blue masthead on the Library's pieces, the Fact Sheet and the Adult Ed page; 103 program outcome lists on `main`, next to go live. The handoff is [`session_882_handoff.md`](session_882_handoff.md).
 - **2026-12-31 UTC (Sky 881, a fifth checkpoint, light, that saves):** CPL Pathways under its own header, with a path back to COBI; the Credential Catalog's open figures that filter; the 58 re-reads done and shown; 507 added courses on the College Courses list; course objectives and SLOs named the next Collect push. The handoff is [`session_882_handoff.md`](session_882_handoff.md).
@@ -140,4 +141,3 @@ Authoritative external sources we've cached:
 - **2026-12-30 UTC (Sky 881, a first checkpoint, full, that saves):** CPL Pathways as one pathway for every view, with a page for each credential and its evidence; 165 programs that show the state's course list where the catalog record held none; the Adult Ed page that follows MAP each night; each unique learning outcome once, on its way. The handoff is [`session_882_handoff.md`](session_882_handoff.md).
 - **2026-12-30 UTC (Sky 880, a twenty-first checkpoint, full, that closes):** a printed common course number finds its card at every college, Sierra names the credit already on record, 44 more catalog records, the missing courses plan past its second step, and Sam's words on the SLO and PLO lists. The handoff is [`session_881_handoff.md`](session_881_handoff.md).
 - **2026-12-30 UTC (Sky 880, a twentieth checkpoint, full, that saves):** 61 catalog records at 14 colleges, Sierra's count of colleges worked out in code, and 1,540 courses that programs name and our course list lacks. The handoff is [`session_881_handoff.md`](session_881_handoff.md).
-- **2026-12-30 UTC (Sky 880, a nineteenth checkpoint, full, that saves):** 57 catalog records at eight colleges, 81 records checked against their pages, no program above its own total, Sierra's program search in 16 ms, a recount at a third of its cost. The handoff is [`session_881_handoff.md`](session_881_handoff.md).

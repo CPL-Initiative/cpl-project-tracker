@@ -1,8 +1,8 @@
 ---
 title: CI and merge machinery — Decisions & Lessons
 date: 2026-12-01
-updated: 2026-12-16
-prs: [4011, 4027, 4028, 4032, 4042, 4043, 4045, 4046, 4047, 4048, 4052, 4053, 4054, 4056, 4058, 4061, 4138, 4139, 4144, 4148, 4149, 4151, 4154, 4183, 4184, 4185, 4186, 4187, 4188, 4189, 4190, 4591, 4595, 4596, 4599, 4600]
+updated: 2027-01-01
+prs: [4011, 4027, 4028, 4032, 4042, 4043, 4045, 4046, 4047, 4048, 4052, 4053, 4054, 4056, 4058, 4061, 4138, 4139, 4144, 4148, 4149, 4151, 4154, 4183, 4184, 4185, 4186, 4187, 4188, 4189, 4190, 4591, 4595, 4596, 4599, 4600, 6119]
 tags: [lessons, ci, merge, branch-policy, cobix, testing, migrations]
 artifacts:
   - .github/workflows/js-tests.yml
@@ -424,3 +424,16 @@ job writes: give it its own fixture, and print the ledger's `N/N checks passed` 
 - **A failed checkout is not a red test.** GitHub answered HTTP 408 to one part's fetch. Read the job's log to the first error,
   wait until the whole run has finished, and run the failed jobs again once.
 - The how and why, for any repository: [`methodology-a-fast-test-set-cannot-see-a-new-path`](kb-notes/methodology-a-fast-test-set-cannot-see-a-new-path.md).
+
+## S881 (January 1, 2027): one build turned `main` red in four places ([#6119](https://github.com/CPL-Initiative/cpl-project-tracker/pull/6119))
+
+- **A list joined the nightly build, and the tests met its first night.** The daily build of 12:24 AM PT rebuilt the College
+  Courses list for the first time. One red check was a fault: the Adult Ed page named five issuers by the raw catalog. Two
+  pinned data that now moves ([note](kb-notes/methodology-a-test-that-pins-a-generated-figure-fails-on-a-data-refresh.md)).
+  Before a list joins a nightly build, run that build in a scratch copy, and the whole test set on what it wrote.
+- **The fourth fault hid behind the first three.** A lints job stops at its first failure, and GitHub's list of a job's skipped
+  steps is not whole. The 57 steps on that list ran by hand and passed, and the one that reads `kpi_history.json` for gaps was
+  not on it. Take the steps behind a failure from `js-tests.yml` itself (175 more that night).
+- **The night's own build had already failed** at its second conflict, because loads and merges landed while it ran (run
+  53099161515). The next one went through once nothing else landed (53109590548). The rule stands in
+  [`pipeline_reference`](reference/pipeline_reference.md), section 6.

@@ -295,7 +295,7 @@ Distilled, durable, reusable knowledge — the Obsidian-target lane. Contract: [
 | [A test must not take its own rule as the truth](../kb-notes/methodology-a-test-must-not-take-its-rule-as-the-truth.md) | methodology | published | 2026-11-14 | 2026-11-24 |
 | [A test must report a missing thing, not dereference it](../kb-notes/methodology-a-test-must-report-a-missing-thing-not-dereference-it.md) | methodology | published | 2026-08-25 | 2026-08-25 |
 | [A test that only fails under load is racing a timer the product owns](../kb-notes/methodology-a-test-that-only-fails-under-load-is-racing-a-timer.md) | methodology | published | 2026-09-06 | 2026-12-31 |
-| [A test that pins a figure from a regenerated artifact fails on a data refresh, not on a defect](../kb-notes/methodology-a-test-that-pins-a-generated-figure-fails-on-a-data-refresh.md) | methodology | published | 2026-09-17 | 2026-12-28 |
+| [A test that pins a figure from a regenerated artifact fails on a data refresh, not on a defect](../kb-notes/methodology-a-test-that-pins-a-generated-figure-fails-on-a-data-refresh.md) | methodology | published | 2026-09-17 | 2027-01-01 |
 | [A test that writes to the queue it monitors — CI noise is indistinguishable from user signal](../kb-notes/methodology-a-test-that-writes-to-the-queue-it-monitors.md) | methodology | published | 2026-08-07 | 2026-08-07 |
 | [A text measure must agree with what sits beside it](../kb-notes/methodology-a-text-measure-must-agree-with-what-sits-beside-it.md) | methodology | published | 2026-08-22 | 2026-08-22 |
 | [A threshold belongs to the question that measured it](../kb-notes/methodology-a-threshold-belongs-to-the-question-that-measured-it.md) | methodology | published | 2026-09-21 |  |
@@ -577,7 +577,7 @@ Distilled, durable, reusable knowledge — the Obsidian-target lane. Contract: [
 | [Digest an anonymous write-only table into a private vault (service-role read in CI, output never touches the public repo)](../kb-notes/playbook-write-only-table-private-vault-digest.md) | playbook | published | 2026-06-18 | 2026-06-18 |
 | [Embed a self-contained auth-gated bundle as a dashboard tab (iframe)](../kb-notes/playbook-embed-auth-gated-bundle-as-dashboard-tab.md) | playbook | published | 2026-06-19 | 2026-06-19 |
 | [Export a standalone page to Word (.doc) from the live DOM, no library](../kb-notes/playbook-standalone-dom-to-word-export.md) | playbook | published | 2026-06-28 | 2026-06-28 |
-| [GitHub scheduled-workflow reliability — diagnosing a missed cron + the backstop-cron fix](../kb-notes/playbook-github-scheduled-workflow-reliability.md) | playbook | published | 2026-06-01 | 2026-06-22 |
+| [GitHub scheduled-workflow reliability — diagnosing a missed cron + the backstop-cron fix](../kb-notes/playbook-github-scheduled-workflow-reliability.md) | playbook | published | 2026-06-01 | 2027-01-01 |
 | [Keep build artifacts out of the Obsidian vault (sparse-checkout the vault clone)](../kb-notes/playbook-keep-build-artifacts-out-of-the-vault.md) | playbook | published | 2026-08-09 | 2026-08-09 |
 | [Lean custom GitHub Pages deploy for a large static repo (with a cron-safe trigger)](../kb-notes/playbook-lean-custom-github-pages-deploy.md) | playbook | published | 2026-06-29 | 2026-06-29 |
 | [Manually re-deploy GitHub Pages — dispatch a fresh run, never rerun_failed_jobs](../kb-notes/playbook-github-pages-manual-redeploy.md) | playbook | published | 2026-07-20 | 2026-07-20 |

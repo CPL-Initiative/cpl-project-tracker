@@ -1,7 +1,7 @@
 ---
 title: "Program requirements harvest lessons — archive 10 (S747 onward)"
 created: 2026-11-29
-updated: 2026-12-31
+updated: 2027-01-01
 tags: [lessons, archive, program-requirements, catalog-harvest]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/lessons
@@ -465,6 +465,24 @@ Paragraphs as they stood in [`program-requirements-harvest`](reference/lanes/pro
 - **The queue offers rereads** (#5996, #6028) at Fresno City, Chaffey, Evergreen Valley, Madera and Imperial Valley: one sampled page no longer closes a college's site.
 
 **Beside it, the missing pieces run** ([plan](plans/missing_pieces_run_plan.md); Sam, 2026-12-26) **is a reading list, COBIx's since December 31 (#3358): 222 active programs with no catalog record and no verdict** (December 30). 95 have courses on the state's list, which CPL Pathways shows meanwhile (#5937); 127 have none and need their page most. It counts again first, since rounds 23 and 24 filed about 16 of the 95, reads one page at a time on a host, and stays off the outline sites this run reads.
+
+## Moved from the lane (S881, thirteenth checkpoint)
+
+Paragraphs as they stood in [`program-requirements-harvest`](reference/lanes/program-requirements-harvest.md) until January 1, 2027, 1:50 AM PT, word for word, with their links pointed from here.
+
+- **Courses, one SELECT at 9:46 PM PT, December 31:** of 88,650 in Active programs, 62,712 hold SLOs and objectives, 15,288 lack SLOs, 23,170 lack objectives and 12,520 lack both. Most with neither: Fullerton 1,382, Santa Monica 1,331, Pasadena 1,307, Cypress 1,043, Ohlone 726.
+
+- **How outlines are matched:** a course outside every active program matches by its own state course number (#5590), and a rule per college says how its outlines name their headings (`TEMPLATE_BY_HOST`, #5591). The Ventura rows carry `source_vcccd_course_search` at confidence 85; whoever changes `kb/course_outcomes/vcccd_course_search.run` next replaces its two `--full` lines, or it reads Moorpark and Oxnard again. **Owed:** eLumen colleges loaded before December 27 may hold rows at 30 that this rule lifts to 90, a guarded update with its own receipt.
+
+- **THE COLLEGE COURSES LIST holds 142,194 courses** (#5962; `python3 kb/_build_coci_lookup.py`, run by hand so far). **NEXT:** `claude/courses-list-nightly-s881` (high-risk, ready to open) mends four faults, and the nightly build then rebuilds the list: 142,084 courses after its first run, without Citrus's 110 copies of College of the Desert's.
+
+**NEXT, first: course objectives and SLOs are the next Collect push** (Sam, December 31, 7:36 AM PT; `r-objectives-and-slos-next-collect-push-sam-2026-12-31`): the 18 colleges that have SLOs and no objectives of their own (14,817 courses), then Fresno City, Chaffey and Evergreen Valley. [The plan](plans/objectives_slos_push_plan.md); ten of the 21 wait on the college.
+
+- **LIVE, the evening of December 31:** 622 renamed courses at 59 colleges take the outline on file under their newer code (HIS 2, HIST 2; 1,139 rows, flag `renamed_outline`, #6102), and 22 more at Diablo Valley and Los Medanos take SLOs (run 53096566537). Rereads of outlines no read had opened add 336 rows at Santa Ana, Riverside City, Moreno Valley, Rio Hondo, Feather River and Alameda (#6106). San Diego's three colleges share one list of objectives: 235 rows (flag `listed_by_sister_college`, #6104).
+
+- **NEXT, in this order:** (1) #6107 merges by itself (the reader stops at a refusal on five more hosts). (2) The second round of rereads, ready on `claude/slo-rereads-second-s881`: 148 courses at 22 colleges with neither list and an outline no read has opened (counted December 31), San Francisco 27, Imperial Valley 27 and Madera 16 first, one host at a time. (3) The Santa Ana form's headings (*Diversity:*, *Communication Skills:*) leave 12 lists of nine courses at Santa Ana and Santiago Canyon, and HSENG 065 loads. (4) The Los Angeles district's library is being read again (395 pages, run 53097304408; #6101): seven courses back, and every outline approved since November 29; then its load. (5) `claude/renamed-proofs-s881` (high-risk): three more proofs for a renamed course, then that load again, about 409 rows. (6) 4,099 courses at 89 colleges have no reread left and need the count Cerritos got (the plan).
+
+- **A short read adds to a college's full read and never stands for it** (the Commons card, #6105; the loader's rule for two in a row comes with (5)). A reread asks too for courses only the State's list names (#6104). An outline stands under its own number (#6079); *[none]* is an empty field (#6081).
 
 ## Moved from the lessons document at S881's ninth checkpoint (December 31, 2026)
 
