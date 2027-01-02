@@ -276,11 +276,11 @@ connected). Stages are the register's: Found, Assessed, Asked, Connected, Schedu
 - **Purpose:** Regional occupational demand aligned to each college's programs, to show which CPL opportunities serve local jobs.
 - **Owner / steward:** The Centers of Excellence for Labor Market Research (COE, coeccc.net), funded by the CCCCO; the underlying data comes from Lightcast, BLS and EDD, and CO MIS supply.
 - **Grain:** Region and occupation (9 regions, 4,869 rows); a cross per college and occupation.
-- **Refresh:** COE publishes annually (its lookup now shows 2025-2030 *(COBIx, 2026-11-13; not verified in the repo)*); our file is 2024-2029, supplied September 16, 2026; the cross was built September 30, 2026.
-- **How we procure or connect today:** The COE "Lookup: Occupational Demand" export, supplied by the team, in `kb/reference/coe_occupation_demand_2024_2029.json`; `kb/_build_regional_cpl_opportunity.py` writes a dated crosswalk for each region. The dated crosswalks, those of September 30, 2026 among them, moved to the private bucket `cpl-receipts` on December 24, 2026.
+- **Refresh:** COE publishes annually (its lookup now shows 2025-2030 *(COBIx, 2026-11-13; not verified in the repo)*); our file is 2024-2029, supplied September 16, 2026; the cross was built September 30, 2026, and again January 2, 2027.
+- **How we procure or connect today:** The COE "Lookup: Occupational Demand" export, supplied by the team, in `kb/reference/coe_occupation_demand_2024_2029.json`; `kb/_build_regional_cpl_opportunity.py` writes a dated crosswalk for each region. The dated crosswalks, those of September 30, 2026 among them, moved to the private bucket `cpl-receipts` on December 24, 2026; the crosswalks of January 2, 2027 are not stored, because a run makes them again from committed files.
 - **Access and terms:** Public COE data tools; reuse terms *to confirm* (Lightcast-licensed fields may restrict redistribution).
-- **Planned improvements:** Refresh to 2025-2030; add COE supply by TOP; use COE's TOP-CIP-SOC crosswalk; per-college matches reviewed by a person.
-- **Confidence method:** Limited: matcher candidates, not confirmed.
+- **Planned improvements:** Refresh to 2025-2030; add COE supply by TOP; use COE's TOP-CIP-SOC crosswalk, or the federal CIP to SOC one; per-college matches reviewed by a person.
+- **Confidence method:** Limited: matcher candidates, not confirmed. 317 pairs read by hand on January 2, 2027: precision 0.966, recall 0.850.
 - **Evidence in the repo:** `kb/reference/coe_occupation_demand_2024_2029.json`, `kb/_build_regional_cpl_opportunity.py`, `kb/reference/swp_region_roster.json`.
 
 | Field | Type | Definition | Key / join |

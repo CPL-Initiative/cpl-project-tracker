@@ -49,7 +49,7 @@ absence.
 
 ## Why the distinction survives the drop
 
-The reason is recall. This register's matcher finds roughly half of what a human
+The reason is recall. This register's matcher finds about 40% of what a human
 reviewer finds, so an absence is unconfirmed rather than established. Every
 dropped row is a claim the room can correct, and a person can only correct a
 claim they can see. **Counts cannot be corrected; names can.** Someone reads
@@ -58,8 +58,8 @@ and says so out loud, which is the whole point of showing a college its own data
 
 **The name must not say more than the match knows (2027-01-02).** On the college's page in CPL Pathways the three kinds
 first read *Not yours today*, *Name the program* and *Out of scope*, and a college with an active Dental Hygiene degree read
-*Dental Hygienists: Not yours today*. All three now read *Not matched*, and the page's lead says in plain sight that the
-match finds roughly half and that the college may still have a program. The distinction stays on the row, as what MAP holds:
+*Dental Hygienists: Not yours today*. All three now read *Not matched*, and the page's lead says in plain sight how much
+the match finds and that the college may still have a program. The distinction stays on the row, as what MAP holds:
 *Exhibit in MAP*, *Already on its exhibit*, *No exhibit matched*.
 
 ## The test
