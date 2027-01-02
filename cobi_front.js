@@ -1304,7 +1304,7 @@
   var turns = [], APART = 2000;
   function turner(block, pace, next) {
     var t = { block: block, pace: pace, due: 0, last: 0, near: false, away: false }, timer = 0, paused = false, pause = $("[data-cfr-turn=pause]", block);
-    function waits() { return paused || t.near || t.away || !!openKey || document.hidden || !home() || calm() || !!$(":focus-visible", block); }
+    function waits() { return !block.isConnected || paused || t.near || t.away || !!openKey || document.hidden || !home() || calm() || !!$(":focus-visible", block); }
     function first() { return turns[0] && turns[0] !== t ? turns[0] : null; }
     /* its pace, or the nearest time to it that leaves the week its two seconds on either side */
     function time() {
@@ -1316,7 +1316,7 @@
     function turn(asked) { t.last = Date.now(); next(asked); }
     t.wind = function () {
       clearTimeout(timer); t.due = 0;
-      if (!block.isConnected || waits()) return;
+      if (waits()) return;
       var ms = time(); t.due = Date.now() + ms;
       timer = setTimeout(function () { if (!waits() && !close() && !root.classList.contains("sbar-open")) turn(); t.wind(); }, ms);
     };
@@ -1373,13 +1373,15 @@
     }).join("");
     if (now === hung) return;
     hang.innerHTML = hung = now;
+    if (turns[1]) { turns[1].wind(); delete turns[1]; }   /* the card that stood here is off the page, and stops */
     if ((shows = $(".cfr-shows", hang))) turns[1] = showcase(shows.parentNode);
   }
 
   /* ---------- CPL Pathways' card: one featured program at a time ---------- */
-  /* Under the picture: the program it shows, a link to that program's own page, and the way to every pathway, which the card's name opens too. */
+  /* Under the picture: the program it shows, a link to that program's own page as a student has it, and the way to every pathway,
+     which the card's name opens too. */
   function examples(v) {
-    return '<div class="cfr-feat"><div class="cfr-eg">Featured example: <span class="cfr-egs" aria-live="off">' + FEATURED.map(function (f) { return '<a class="cfr-w" href="' + esc("#cpl-pathways/college/" + encodeURIComponent(f[2]) + "/record/" + f[0]) + '">' + esc(f[1] + ", " + f[2]) + "</a>"; }).join("") + "</span></div>" +
+    return '<div class="cfr-feat"><div class="cfr-eg">Featured example: <span class="cfr-egs" aria-live="off">' + FEATURED.map(function (f) { return '<a class="cfr-w" href="' + esc("#cpl-pathways/college/" + encodeURIComponent(f[2]) + "/record/" + f[0] + "/public") + '">' + esc(f[1] + ", " + f[2]) + "</a>"; }).join("") + "</span></div>" +
       '<div class="cfr-turns"><button type="button" class="cfr-w" data-cfr-turn="next">Next</button><button type="button" class="cfr-w" data-cfr-turn="pause" data-word="Pause">Pause</button>' + link(v, "", "All pathways") + "</div></div>";
   }
   function picture(name) { return "cobi_front/wall_" + name + ".webp"; }
@@ -1404,7 +1406,7 @@
       box.appendChild(x);
     }
     pics[0].classList.add("cfr-now"); says[0].classList.add("cfr-now");
-    t = turner(card, 8000, function (byHand) { var n = after(at); if (here[n]) show(n, byHand); else { bring(n); asked = !!byHand; } });
+    t = turner(card, 8000, function (byHand) { var n = after(at); if (here[n]) show(n, byHand); else { bring(n); asked = asked || !!byHand; } });
     /* out of sight it stands still, and asks for no picture */
     if (window.IntersectionObserver) { t.away = true; new IntersectionObserver(function (list) { t.away = !list[list.length - 1].isIntersecting; if (!t.away) bring(after(at)); t.wind(); }, { threshold: 0.25 }).observe(box); } else bring(after(at));
     return t;

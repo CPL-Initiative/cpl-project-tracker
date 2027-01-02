@@ -34,8 +34,14 @@
 //      browser (tests/cobi_front_still.js).
 //   I. On view: the places the wall shows by default, CPL Pathways in the large window, with SkyView in the menu and the
 //      search box and not here; full rows for any number of places; the picture of every view that has one on file; a line
-//      for every view, a noun phrase; and nothing a site or a person cannot open. A choice saved on the Admin tab takes
-//      the default's place, the wall waits for it unseen, and what that tab's card shows is what is sent and what hangs.
+//      for every view, a noun phrase, and each name and line above its picture; and nothing a site or a person cannot open.
+//      A choice saved on the Admin tab takes the default's place, the wall waits for it unseen, and what that tab's card
+//      shows is what is sent and what hangs.
+//   I. CPL Pathways' card: one featured program at a time, eight seconds each, its picture and its words together. It waits
+//      for all that this week in the colleges waits for, and while it is out of sight; the two never turn within a second of
+//      each other. A picture is asked for when it is the next one, and never shown before it is in. The program's words open
+//      its own page, as a student has it, which is followed here in CPL Pathways itself; the card's name opens the front
+//      page of every pathway. Where the names stand on each window is measured in a browser (the cobi-front targets).
 //   I. How the range is shown: every college's name once, on its rock and clear of its neighbor, ten pixels and eleven on a
 //      phone; bars by district and college in one row, the three of a college nested on one zero line, both kinds of units
 //      on one scale, at least a pixel for anything above zero, every edge on a whole dot, each 3 to 1 on the sky; the
@@ -172,24 +178,58 @@ function sidePanels() {
   });
   return found;
 }
+/* the programs CPL Pathways' card turns through, [control number, title, college], and each one's own address in CPL Pathways, as a student has it */
+const FEATURED = JSON.parse(/var FEATURED = (\[\[[\s\S]*?\]\]);/.exec(SOURCE)[1]), addressOf = ([control, , college]) => "#cpl-pathways/college/" + encodeURIComponent(college) + "/record/" + control + "/public";
+/* a place on the wall: its name, a link, then its line, and only then a picture or a plate */
+function namedFirst(f) { const c = f.firstElementChild, pic = f.querySelector(".cfr-pic"); return c.tagName === "FIGCAPTION" && c.children.length === 2 && c.children[0].matches("a.cfr-w[href]") && !!words(c.children[0]) && !!words(c.children[1]) && !c.contains(pic) && !!(c.compareDocumentPosition(pic) & 4); }
 const press = (p, key, on) => (on || p.d.activeElement).dispatchEvent(new p.w.KeyboardEvent("keydown", { key, bubbles: true, cancelable: true }));
+
+// ── what turns by itself: this week in the header, and CPL Pathways' card ──
+/* Their seconds run on a clock of this test's own (pass), and every other timer on the real one. Less motion, a browser tab out of
+   sight and the keyboard are switches too (jsdom never counts a link as reached by the keyboard). asked: the pictures the page has asked for since it opened, each of which comes in 300 ms later by that clock,
+   or not at all with w.slow. ran: told the time after each timer. */
+function clock(w) {
+  const set = w.setTimeout.bind(w), clear = w.clearTimeout.bind(w), held = new Map(), plain = w.matchMedia, told = [], began = Date.now();
+  let now = 0, id = 1e6;
+  w.setTimeout = (f, ms, ...a) => ms > 5000 && ms < 10000 ? (held.set(++id, { f, at: now + ms }), id) : set(f, ms, ...a);
+  w.clearTimeout = (t) => { if (!held.delete(t)) clear(t); };
+  w.Date.now = () => began + now;
+  w.pass = (ms) => { const end = now + ms; for (let next; (next = [...held].filter((h) => h[1].at <= end).sort((a, b) => a[1].at - b[1].at)[0]);) { now = next[1].at; held.delete(next[0]); next[1].f(); if (w.ran) w.ran(now); } now = end; };
+  w.armed = () => [...held.values()].filter((h) => !h.picture).length;
+  w.matchMedia = (q) => Object.assign(plain(q), /reduce/.test(q) ? { matches: !!w.calm, addEventListener(n, f) { told.push(f); } } : {});
+  w.less = (on) => { w.calm = on; told.forEach((f) => f()); };
+  Object.defineProperty(w.document, "hidden", { configurable: true, get: () => !!w.away });
+  w.leave = (away) => { w.away = away; w.document.dispatchEvent(new w.Event("visibilitychange")); };
+  const find = w.Element.prototype.querySelector;
+  w.Element.prototype.querySelector = function (q) { const n = w.document.activeElement; return q !== ":focus-visible" ? find.call(this, q) : w.keyed && n !== this && this.contains(n) ? n : null; };
+  w.asked = [];
+  Object.defineProperty(w.HTMLImageElement.prototype, "src", { configurable: true, get() { return this.getAttribute("src") || ""; }, set(v) { this.setAttribute("src", v); w.asked.push(v); if (!w.slow) held.set(++id, { picture: true, at: now + 300, f: () => this.dispatchEvent(new w.Event("load")) }); } });
+}
+/* Both wait for each of these: the turning stops at once, Next works all the same, and the whole time begins again when the wait is over.
+   block is what turns, now() the place of what it shows among its many, pace its seconds, says the words of the check. */
+async function waits(p, block, now, many, pace, says, more) {
+  const turn = (k) => p.$('[data-cfr-turn="' + k + '"]', block), fire = (e) => block.dispatchEvent(new p.w.Event(e)), go = async (hash) => { p.w.location.hash = hash; await wait(90); };
+  const tab = (n) => { p.w.keyed = true; n.focus(); }, off = () => { p.w.keyed = false; p.d.activeElement.blur(); }, shut = () => { press(p, "Escape", p.d.body); off(); };
+  const WAITS = Object.assign({
+    "the pointer is in it": [() => fire("pointerenter"), () => fire("pointerleave")],
+    "the keyboard is in it": [() => tab(turn("next")), off, () => { press(p, "Enter"); turn("next").click(); turn("next").dispatchEvent(new p.w.KeyboardEvent("keyup", { key: "Enter", bubbles: true })); }],
+    "Pause is on": [() => turn("pause").click(), () => turn("pause").click()],
+    "the browser tab is out of sight": [() => p.w.leave(true), () => p.w.leave(false)],
+    "a menu is open": [() => p.$('.cfr-menu [data-cfr-open="links"]').click(), shut],
+    "less motion is asked for": [() => p.w.less(true), () => p.w.less(false)],
+    "another view is open": [() => go("#library"), () => go("#dashboard")]
+  }, more && more(tab, off, shut));
+  for (const [what, [begin, end, next]] of Object.entries(WAITS)) {
+    p.w.pass(3000); await begin();
+    /* 25 seconds are three turns, and neither has three or six to a round, so a turn that should not have come never ends where it began */
+    const from = now(); p.w.pass(25000); const held = now(); (next || (() => turn("next").click()))(); const pressed = now(); p.w.pass(25000); const after = now(); await end();
+    p.w.pass(pace * 1000 - 1); const not = now(); p.w.pass(1);
+    check(says(what), held === from && pressed === (from + 1) % many && after === pressed && not === pressed && now() === (pressed + 1) % many, [from, held, pressed, after, not, now()].join(" "));
+  }
+}
 
 // ── E. this week in the header ──
 async function headline() {
-  /* the seven seconds run on a clock of this test's own (pass), and every other timer on the real one; less motion and a browser
-     tab out of sight are switches too */
-  const clock = (w) => {
-    const set = w.setTimeout.bind(w), clear = w.clearTimeout.bind(w), held = new Map(), plain = w.matchMedia, told = [];
-    let now = 0, id = 1e6;
-    w.setTimeout = (f, ms, ...a) => ms > 5000 && ms < 10000 ? (held.set(++id, { f, at: now + ms }), id) : set(f, ms, ...a);
-    w.clearTimeout = (t) => { if (!held.delete(t)) clear(t); };
-    w.pass = (ms) => { const end = now + ms; for (let next; (next = [...held].filter((h) => h[1].at <= end).sort((a, b) => a[1].at - b[1].at)[0]);) { now = next[1].at; held.delete(next[0]); next[1].f(); } now = end; };
-    w.armed = () => held.size;
-    w.matchMedia = (q) => Object.assign(plain(q), /reduce/.test(q) ? { matches: !!w.calm, addEventListener(n, f) { told.push(f); } } : {});
-    w.less = (on) => { w.calm = on; told.forEach((f) => f()); };
-    Object.defineProperty(w.document, "hidden", { configurable: true, get: () => !!w.away });
-    w.leave = (away) => { w.away = away; w.document.dispatchEvent(new w.Event("visibilitychange")); };
-  };
   const week = (more) => ({ "kb/status/front_week.json": Object.assign({ as_of: "2026-12-28", since: "2026-12-20", moved: 0, students: [], applied: [], transcribed: [], reached: [] }, more) });
   const says = (p) => p.$$(".cfr-week .cfr-now").map(words).join(" + "), turn = (p, k) => p.$('.cfr-week [data-cfr-turn="' + k + '"]');
   const place = (name) => (1440 * 0.012 + 1440 * 0.976 / 115 * (COLLEGES.indexOf(name) + 0.5)).toFixed(1) + "px";
@@ -198,7 +238,7 @@ async function headline() {
   const twice = (a) => a.filter((n, i) => a.indexOf(n) !== i);
 
   /* a week without news, and no week file at all: nothing of this is in the header */
-  const none = await open({ before: clock, files: { "kb/status/front_week.json": null } }), quiet = await open({ before: clock, files: week() });
+  const alone = [row("tab", "front-page", { orgs: ["sierra"] })], none = await open({ before: clock, nav: alone, files: { "kb/status/front_week.json": null } }), quiet = await open({ before: clock, nav: alone, files: week() });
   const bare = (p) => p.$(".header").outerHTML;
   check("E ⭐ without news the header is as it was: no block, no light, no room kept for them", bare(none) === bare(quiet) && !/cfr-week|cfr-light|cfr-glow|This week/.test(bare(quiet)) && quiet.$(".cfr-lead").nextElementSibling === quiet.$(".cfr-how") && !quiet.d.documentElement.hasAttribute("data-cfr-week") && !quiet.w.armed(), firstDifference(bare(none), bare(quiet)));
   /* whose names the range shows by itself: one of them will be in the news, and so will the neighbor of another */
@@ -207,7 +247,7 @@ async function headline() {
   none.close(); quiet.close();
 
   const p = await open({ before: clock, files: week({ moved: 4, students: [[HERE, 118], [NEAR, 27]], applied: [[HERE, 1294]], reached: [[FAR, 12]] }) }), block = p.$(".cfr-week"), all = p.$$(".cfr-lines p").map(words), now = () => all.indexOf(says(p));
-  check("E ⭐ it stands between the figures and the words by the range, one sentence showing, with three words under it", p.$(".cfr-lead").nextElementSibling === block && block.nextElementSibling === p.$(".cfr-how") && all.length === 4 && now() === 0 && same(p.$$(".cfr-turns button").map(words), ["Next", "Pause", "See all"]) && block.getAttribute("aria-labelledby") === "cfr-week" && words(p.$("#cfr-week")) === "This week in the colleges", all.join(" | "));
+  check("E ⭐ it stands between the figures and the words by the range, one sentence showing, with three words under it", p.$(".cfr-lead").nextElementSibling === block && block.nextElementSibling === p.$(".cfr-how") && all.length === 4 && now() === 0 && same(p.$$(".cfr-week .cfr-turns button").map(words), ["Next", "Pause", "See all"]) && block.getAttribute("aria-labelledby") === "cfr-week" && words(p.$("#cfr-week")) === "This week in the colleges", all.join(" | "));
 
   // the colleges it names, lit
   const first = lights(p), stays = p.$(".cfr-lights>.cfr-glow"), tag = (n) => p.$$(".cfr-tags>.cfr-tag").find((t) => short[words(t)] === n);
@@ -225,25 +265,8 @@ async function headline() {
   p.w.pass(6999); const early = now(); p.w.pass(1); const onTime = now(); p.w.pass(6999); const still = now(); p.w.pass(1);
   check("E ⭐ a sentence stands seven seconds and not less, and after the last the first comes again", early === 3 && onTime === 0 && still === 0 && now() === 1, [early, onTime, still, now()].join(" "));
 
-  // what it waits for: the turning stops at once, Next works all the same, and the seven seconds begin again when the wait is over
-  const fire = (n, e) => n.dispatchEvent(new p.w.Event(e)), resources = p.$('.cfr-menu [data-cfr-open="links"]'), up = (n) => n.dispatchEvent(new p.w.KeyboardEvent("keyup", { key: "Enter", bubbles: true })), go = async (hash) => { p.w.location.hash = hash; await wait(90); };
-  const WAITS = {
-    "the pointer is in it": [() => fire(block, "pointerenter"), () => fire(block, "pointerleave")],
-    "the keyboard is in it": [() => { press(p, "Tab", p.d.body); turn(p, "next").focus(); }, () => turn(p, "next").blur(), () => { press(p, "Enter"); turn(p, "next").click(); up(turn(p, "next")); }],
-    "Pause is on": [() => turn(p, "pause").click(), () => turn(p, "pause").click()],
-    "the browser tab is out of sight": [() => p.w.leave(true), () => p.w.leave(false)],
-    "a menu is open": [() => resources.click(), () => { press(p, "Escape", p.d.body); p.d.activeElement.blur(); }],
-    "See all is open": [() => p.$('.cfr-week [data-cfr-open="week"]').click(), () => { press(p, "Escape", p.d.body); p.d.activeElement.blur(); }],
-    "less motion is asked for": [() => p.w.less(true), () => p.w.less(false)],
-    "another view is open": [() => go("#library"), () => go("#dashboard")]
-  };
-  for (const [what, [begin, end, next]] of Object.entries(WAITS)) {
-    p.w.pass(3000); await begin();
-    /* 25 seconds are three turns of these four sentences, so a turn that should not have come never ends where it began */
-    const from = now(); p.w.pass(25000); const held = now(); (next || (() => turn(p, "next").click()))(); const pressed = now(); p.w.pass(25000); const after = now(); await end();
-    p.w.pass(6999); const not = now(); p.w.pass(1);
-    check("E ⭐ while " + what + " it waits, Next works, and seven seconds later it goes on", held === from && pressed === (from + 1) % 4 && after === pressed && not === pressed && now() === (pressed + 1) % 4, [from, held, pressed, after, not, now()].join(" "));
-  }
+  // what it waits for
+  await waits(p, block, now, 4, 7, (what) => "E ⭐ while " + what + " it waits, Next works, and seven seconds later it goes on", (tab, off, shut) => ({ "See all is open": [() => p.$('.cfr-week [data-cfr-open="week"]').click(), shut] }));
   turn(p, "next").focus(); const from = now(); p.w.pass(7000); turn(p, "next").blur();
   check("E a word pressed with the mouse keeps the keyboard, and holds nothing once the pointer has left", now() === (from + 1) % 4, from + " " + now());
   turn(p, "pause").click(); const play = words(turn(p, "pause")); turn(p, "pause").click();
@@ -278,7 +301,7 @@ async function headline() {
   check("E ⭐ on the mountains and on the bars, names shown or not, each sentence lights its own colleges and writes none twice", !bad.length && looked.join("").split("").sort().join("") === "00000111111111122222".slice(0, looked.length), bad.join(" | ") + " " + looked.join(""));
   check("E nothing broke", !p.errors.length && !p.F.failed, p.errors.join(" | ")); p.close();
 
-  const one = await open({ before: clock, files: week({ moved: 1 }) });
+  const one = await open({ before: clock, nav: alone, files: week({ moved: 1 }) });
   check("E ⭐ a week with one line has no Next, no Pause and no See all, and nothing turns", words(one.$(".cfr-week")) === "This week in the colleges1 college moved forward since December 20." && !one.$(".cfr-week button,.cfr-turns,#cfr-panel-week") && !one.w.armed() && one.d.documentElement.getAttribute("data-cfr-week") === "1", words(one.$(".cfr-week")));
   one.close();
 
@@ -287,9 +310,9 @@ async function headline() {
   const mid = COLLEGES.indexOf(own.find((n) => COLLEGES.indexOf(n) > 20 && COLLEGES.indexOf(n) < 90)), three = [mid, mid - 1, mid + 1].map((i) => COLLEGES[i]);
   const near = await open({ before: clock, files: week({ students: three.map((n, i) => [n, 90 - i]), moved: 3 }) }), over = {};
   near.$$(".cfr-lights>.cfr-tag").forEach((n) => { over[short[words(n)]] = (parseFloat(n.style.left) + parseFloat(n.style.getPropertyValue("--cfr-aside"))).toFixed(1) + "px"; });
-  const alone = three.filter((n) => !over[n]), put = near.$$(".cfr-tags>.cfr-tag:not(.cfr-yields),.cfr-lights>.cfr-tag").map((n) => ({ says: words(n), x: parseFloat(n.style.left), y: parseFloat(n.style.top), w: words(n).length * 4 }));
+  const unhung = three.filter((n) => !over[n]), put = near.$$(".cfr-tags>.cfr-tag:not(.cfr-yields),.cfr-lights>.cfr-tag").map((n) => ({ says: words(n), x: parseFloat(n.style.left), y: parseFloat(n.style.top), w: words(n).length * 4 }));
   const on = put.flatMap((a, i) => put.slice(i + 1).filter((b) => Math.abs(a.x - b.x) < a.w + b.w && Math.abs(a.y - b.y) < 24).map((b) => a.says + " on " + b.says));
-  check("E ⭐ neighbors named together each have a name, once, on a thread over their own mountain, and none runs into another", lights(near).length === 3 && three.every((n) => named(near).filter((s) => short[s] === n).length === 1) && Object.keys(over).every((n) => over[n] === place(n)) && alone.length < 2 && alone.every((n) => n === three[0]) && !on.length, JSON.stringify([three, over, alone, on]));
+  check("E ⭐ neighbors named together each have a name, once, on a thread over their own mountain, and none runs into another", lights(near).length === 3 && three.every((n) => named(near).filter((s) => short[s] === n).length === 1) && Object.keys(over).every((n) => over[n] === place(n)) && unhung.length < 2 && unhung.every((n) => n === three[0]) && !on.length, JSON.stringify([three, over, unhung, on]));
   near.close();
 
   /* on a narrow window the band is taller for it: the room is there before the file is, and goes only when there is no news. The range is
@@ -304,6 +327,91 @@ async function headline() {
   const inside = await open({ at: "#library", files: { "kb/status/front_week.json": NEWS } });
   check("E a visit that opens on a view does not ask for the week until Today does", attr(inside) === null && !inside.$(".cfr-week") && !!inside.$(".cfr-ridge"), attr(inside));
   inside.close();
+}
+
+// ── I. CPL Pathways' card: one featured program at a time ──
+async function card() {
+  const NO_WEEK = { "kb/status/front_week.json": null }, CONTROLS = FEATURED.map((f) => f[0]), file = (n) => (/^cobi_front\/wall_cpl-pathways_(\w+)\.webp$/.exec(typeof n === "string" ? n : n.getAttribute("src")) || [])[1];
+  const cardOf = (p) => {
+    const box = p.$(".cfr-hang .cfr-large"), pics = () => p.$$(".cfr-pic img", box);
+    return { box, pics, turn: (k) => p.$('[data-cfr-turn="' + k + '"]', box), live: () => p.$(".cfr-egs", box).getAttribute("aria-live"), asked: () => p.w.asked.map(file),
+      /* the place of the program shown: one picture and one link, both of the same program. Anything else reads as what is wrong */
+      now() { const a = pics().filter((n) => n.matches(".cfr-now")).map(file), b = p.$$(".cfr-egs .cfr-now", box), i = CONTROLS.indexOf(a[0]); return a.length === 1 && b.length === 1 && i >= 0 && b[0].getAttribute("href") === addressOf(FEATURED[i]) && words(b[0]) === FEATURED[i][1] + ", " + FEATURED[i][2] ? i : JSON.stringify([a, b.map(words)]); } };
+  };
+
+  // what it shows, and where its words lead
+  const p = await open({ before: clock, files: NO_WEEK }), c = cardOf(p), name = p.$("figcaption a", c.box), links = p.$$(".cfr-egs a", c.box), under = p.$(".cfr-feat", c.box);
+  check("I ⭐ CPL Pathways' card opens on Fire Technology and says it is a featured example; Next, Pause and All pathways stand with it under the picture", c.now() === 0 && FEATURED[0][1] === "Fire Technology" && words(p.$(".cfr-eg", under)).startsWith("Featured example: Fire Technology, San Diego Miramar College") && same(p.$$(".cfr-turns>*", under).map(words), ["Next", "Pause", "All pathways"]) && !!(p.$(".cfr-pic", c.box).compareDocumentPosition(under) & 4), c.now() + " " + words(under));
+  const leads = async (n) => { n.click(); await wait(90); const at = p.w.location.hash + " " + p.w.CPL_TABS.current(); p.w.location.hash = "#dashboard"; await wait(90); return at; }, front = [await leads(name), await leads(p.$(".cfr-turns a", under))];
+  check("I ⭐ its name, which the picture is part of, and All pathways open the front page of CPL Pathways", words(name) === "CPL Pathways" && same(front, ["#cpl-pathways cpl-pathways", "#cpl-pathways cpl-pathways"]) && /\.cfr-hang figcaption \.cfr-w::after\{content:'';position:absolute;inset:0;/.test(p.$("#cobi-front-css").textContent), front.join(" | "));
+  const own = await leads(links[0]);
+  check("I ⭐ the words under the picture open the program it shows, at that program's own address", same(links.map((n) => n.getAttribute("href")), FEATURED.map(addressOf)) && own === addressOf(FEATURED[0]) + " cpl-pathways", own);
+
+  // its pace, and one picture ahead
+  const first = c.asked(), order = [], ahead = []; p.w.pass(7999); const early = c.now(); p.w.pass(1);
+  for (let i = 0; i < 7; i++) { order.push(c.now()); ahead.push(p.w.asked.length); p.w.pass(8000); }
+  check("I ⭐ each program stands eight seconds and not less, its picture and its words together, and after the last the first comes again", early === 0 && same(order, [1, 2, 3, 4, 5, 0, 1]), early + " | " + order.join(" "));
+  check("I ⭐ the page brings the first picture alone; each of the others is asked for while the one before it stands, and once", same(first, [CONTROLS[1]]) && same(ahead, [2, 3, 4, 5, 5, 5, 5]) && same(c.asked(), CONTROLS.slice(1)) && c.pics().length === FEATURED.length && c.pics().every((n) => n.getAttribute("alt") === ""), first + " | " + ahead + " | " + c.asked());
+
+  // what it waits for: all that the week does, and the keyboard on any word of it
+  await waits(p, c.box, c.now, FEATURED.length, 8, (what) => "I ⭐ CPL Pathways' card: while " + what + " it waits, Next works, and eight seconds later it goes on", (tab, off) => ({
+    "the keyboard is on the program it names": [() => tab(p.$(".cfr-egs .cfr-now", c.box)), off],
+    "the keyboard is on All pathways": [() => tab(p.$(".cfr-turns a", under)), off],
+    "the keyboard is on its name": [() => tab(name), off]
+  }));
+  c.turn("pause").click(); const play = words(c.turn("pause")); c.turn("pause").click();
+  check("I its Pause reads Play while it is on", play === "Play" && words(c.turn("pause")) === "Pause" && c.turn("pause").dataset.word === "Pause", play);
+  p.w.pass(8000); const quietly = c.live(); c.turn("next").click(); const aloud = c.live(); p.w.pass(8000);
+  check("I ⭐ a program that comes by itself interrupts nobody; the one after Next is announced, politely", quietly === "off" && aloud === "polite" && c.live() === "off", [quietly, aloud, c.live()].join(" "));
+  check("I the card turns with no error", !p.errors.length && !p.F.failed, p.errors.join(" | ")); p.close();
+
+  const calm = await open({ before(w) { clock(w); w.calm = true; }, files: NO_WEEK }), s = cardOf(calm); calm.w.pass(60000); const stood = s.now(), timed = calm.w.armed(); s.turn("next").click();
+  check("I ⭐ for a reader who asked for less motion it rests from the start, without Pause, and Next turns it", stood === 0 && !timed && s.turn("pause").hidden && s.now() === 1, [stood, timed, s.now()].join(" ")); calm.close();
+
+  // a picture that is late, and one that never comes
+  const slow = await open({ before(w) { clock(w); w.slow = true; }, files: NO_WEEK }), l = cardOf(slow), land = (n, how) => l.pics().filter((x) => file(x) === CONTROLS[n]).forEach((x) => x.dispatchEvent(new slow.w.Event(how || "load")));
+  slow.w.pass(20000); const late = [l.now()]; l.turn("next").click(); late.push(l.now()); slow.w.pass(20000); late.push(l.now()); land(1); late.push(l.now(), l.live());
+  check("I ⭐ a picture that is not in yet is never shown: the program before it stays, and after Next the new one comes the moment it lands", same(late, [0, 0, 0, 1, "polite"]), late.join(" "));
+  land(2, "error"); const instead = l.asked().slice(-1)[0], round = []; land(3);
+  for (const n of [4, 5, 0, 0, 0, 0]) { slow.w.pass(8000); round.push(l.now()); if (n) land(n); }
+  check("I ⭐ a program whose picture cannot be had is passed over, and the one after it is asked for", instead === CONTROLS[3] && same(round, [3, 4, 5, 0, 1, 3]) && same(l.asked(), CONTROLS.slice(1)) && !slow.errors.length, instead + " | " + round.join(" ")); slow.close();
+
+  // out of sight: a browser says when a quarter of the picture is in the window
+  const far = await open({ before(w) { clock(w); w.IntersectionObserver = function (f) { this.observe = (n) => { if (n.closest(".cfr-hang")) w.sight = (on) => f([{ isIntersecting: on }]); }; this.unobserve = this.disconnect = () => {}; }; }, files: NO_WEEK }), v = cardOf(far), state = () => [v.now(), far.w.asked.length, far.w.armed()], seen = [];
+  far.w.pass(30000); seen.push(state()); far.w.sight(true); seen.push(state()); far.w.pass(8000); seen.push(state()); far.w.sight(false); far.w.pass(30000); seen.push(state()); far.w.sight(true); far.w.pass(8000); seen.push(state());
+  check("I ⭐ out of sight it stands still and asks for no picture; in sight it asks for the next one and goes on", same(seen, [[0, 0, 0], [0, 1, 1], [1, 2, 1], [1, 2, 0], [2, 3, 1]]), JSON.stringify(seen)); far.close();
+
+  // beside this week in the colleges
+  const both = await open({ before: clock }), b = cardOf(both), block = both.$(".cfr-week"), says = () => both.$$(".cfr-week .cfr-now").map(words).join(), time = () => both.w.Date.now(), turned = { week: [], card: [] }; let was = [says(), b.now()];
+  const look = () => { const is = [says(), b.now()]; if (is[0] !== was[0]) turned.week.push(time()); if (is[1] !== was[1]) turned.card.push(time()); was = is; }, apart = (a, c) => Math.min(...a.flatMap((x) => c.map((y) => Math.abs(x - y)))), gaps = (a) => a.slice(1).map((x, i) => x - a[i]);
+  both.w.ran = look; both.w.pass(600000); const calmly = { near: apart(turned.week, turned.card.slice(1)), first: apart(turned.week, turned.card), week: gaps(turned.week), card: gaps(turned.card) };
+  check("I ⭐ beside this week in the colleges, in ten minutes: the week keeps its seven seconds to the dot, the card six to ten, and the two turn two seconds apart or more, the card's first turn one", calmly.near >= 2000 && calmly.first >= 1000 && calmly.week.length > 80 && calmly.week.every((x) => x === 7000) && calmly.card.length > 65 && calmly.card.every((x) => x >= 6000 && x <= 10000), JSON.stringify(calmly).slice(0, 600));
+  /* the week is turned by hand, and rested on, at sixty odd moments */
+  const pressed = [], over = (e) => block.dispatchEvent(new both.w.Event(e)), began = time(); turned.week = []; turned.card = [];
+  for (let i = 0; i < 60; i++) { both.w.pass(900 + i * 1370 % 7100); if (i % 3) { both.$('[data-cfr-turn="next"]', block).click(); pressed.push(time()); was = [says(), b.now()]; } else { over("pointerenter"); both.w.pass(600 + i * 530 % 4100); over("pointerleave"); } }
+  const after = Math.min(...turned.card.flatMap((x) => pressed.filter((y) => y <= x).map((y) => x - y))), upset = { near: apart(turned.week, turned.card), after, turns: turned.card.length, seconds: Math.round((time() - began) / 1000) };
+  check("I ⭐ nor within a second when the week is turned by hand or waits, and the card still goes on", upset.near >= 1000 && upset.after >= 1000 && turned.week.length > 5 && upset.turns > upset.seconds / 16, JSON.stringify(upset));
+  const count = (ms) => { turned.week = []; turned.card = []; both.w.pass(ms); return [turned.week.length > 5, turned.card.length > 5]; }; b.turn("pause").click(); const cardHeld = count(60000); b.turn("pause").click(); both.$('[data-cfr-turn="pause"]', block).click(); const weekHeld = count(60000);
+  check("I ⭐ Pause on the card stops the card alone, and Pause on the week the week alone", same(cardHeld, [true, false]) && same(weekHeld, [false, true]), cardHeld + " | " + weekHeld);
+  check("I the two turn with no error", !both.errors.length && !both.F.failed, both.errors.join(" | ")); both.close();
+
+  let answer = null;
+  const left = await open({ before(w) { clock(w); const real = w.fetch; w.fetch = (u) => /\/cobi_nav\?/.test(String(u)) ? new Promise((ok) => { answer = (list) => ok({ ok: true, status: 200, json: () => Promise.resolve(list) }); }) : real(u); }, files: NO_WEEK }), timedAt = [!!left.$(".cfr-feat"), left.w.armed()];
+  answer([row("tab", "front-page", { orgs: ["sierra"] })]); await wait(30); timedAt.push(!!left.$(".cfr-feat"), left.w.armed());
+  check("I ⭐ a card that a saved choice takes off the wall stops at once", same(timedAt, [true, 1, false, 0]), timedAt.join(" ")); left.close();
+
+  // each address in CPL Pathways itself, with a small record where the live table would answer, and where its own featured cards lead. These
+  // pages stay open until the run ends: one that is closed while it still reads stops the run
+  const V = require("./cpl_pathways_views_page.js"), DRIVE = require("./cpl_pathways_drive.js"), families = JSON.parse(read("kb/reference/cpl_pathways_families.json"));
+  const list = (x) => { FEATURED.forEach(([control, title, college]) => { if (!x.colleges.includes(college)) x.colleges.push(college); const at = x.colleges.indexOf(college); x.rows = x.rows.filter((r) => r[0] !== at || r[1] !== control).concat([[at, control, title, 1, 0, 1, 0, 0, 1]]); }); x.n = x.rows.length; delete x.bars; return x; };
+  const records = Object.fromEntries(FEATURED.map(([control, title, college]) => [college + "|" + control, V.record(college, control, title, "A.S. Degree", [V.all("Required", [V.course("AAA 1", 3)])], { "AAA 1": { title: "A course", here: V.earns("A credential", "X 1") } })]));
+  const visit = async (opts, act) => { const q = await V.open(Object.assign({ list, records }, opts)), root = q.w.document.getElementById("cpl-pathways-root"), soon = async (f) => { for (let i = 0; i < 80 && !f(); i++) await V.tick(25); return f(); }; if (act) await act(root, soon); const title = await soon(() => root.querySelector(".cplpy-main") && DRIVE.pageParts(root).title), side = root.querySelector('.cplpf-as button[aria-pressed="true"]'); return [title, side && side.textContent, q.w.location.hash].join(" | "); };
+  const shows = (f) => [f[1], "Student", addressOf(f)].join(" | "), there = [], theirs = [];
+  for (const f of FEATURED) there.push(await visit({ hash: addressOf(f) }));
+  check("I ⭐ in CPL Pathways each example's address opens that program, on the student's side", same(there, FEATURED.map(shows)), there.join("; "));
+  const mine = families.families.filter((m) => CONTROLS.includes(m.open.control));
+  for (const m of mine) theirs.push(await visit({ families }, async (root, soon) => { const at = () => Array.from(root.querySelectorAll(".cplpf-ways>li")).find((n) => n.textContent.includes(m.title) && n.textContent.includes(m.college)); (await soon(at)).querySelector("button").click(); }));
+  check("I ⭐ and it is the address that CPL Pathways' own featured card for that program leads to", mine.length > 2 && same(theirs, mine.map((m) => shows(FEATURED[CONTROLS.indexOf(m.open.control)]))), theirs.join("; "));
 }
 
 // ── I. how the range is shown: every name, and bars by district ──
@@ -726,8 +834,9 @@ async function looks() {
   };
   const short = [1, 2, 3, 4, 5, 6, 7, 8].filter((n) => !full(n));
   check("I ⭐ from one to eight places, the first is the large one and every row is full", !short.length, short.map((n) => n + ": " + hung(n)).join("; "));
-  const pictured = Object.keys(JSON.parse(SOURCE.split("var PICTURES = ")[1].split(";")[0])).sort(), onFile = fs.readdirSync("cobi_front").filter((f) => f.startsWith("wall_")).map((f) => f.slice(5, -5)).sort();
-  check("I the picture of every view that has one is on file, and no picture is left over", same(pictured, onFile) && p.$$(".cfr-hang img").length === 6 && p.$$(".cfr-hang img").every((n) => fs.existsSync(n.getAttribute("src"))), pictured + " / " + onFile);
+  const pictured = Object.keys(JSON.parse(SOURCE.split("var PICTURES = ")[1].split(";")[0])).flatMap((k) => k === "cpl-pathways" ? FEATURED.map((f) => k + "_" + f[0]) : k).sort(), onFile = fs.readdirSync("cobi_front").filter((f) => f.startsWith("wall_")).map((f) => f.slice(5, -5)).sort();
+  check("I the picture of every view that has one is on file, CPL Pathways' one for each program it features, and no picture is left over", same(pictured, onFile) && p.$$(".cfr-hang figure").every((n) => p.$("img", n)) && p.$$(".cfr-hang img").every((n) => fs.existsSync(n.getAttribute("src"))), pictured + " / " + onFile);
+  check("I ⭐ every place's name and its line stand above its picture, and are read before it", p.$$(".cfr-hang figure").length === 6 && p.$$(".cfr-hang figure").every(namedFirst));
   const table = (name) => new Function("return " + SOURCE.split("var " + name + " = ")[1].split("\n  };")[0] + "}")(), said = Object.assign(table("LINES"), table("CAPTIONS"));
   const silent = items(p).filter((v) => !said[v.key] && v.key !== "made-up-view").map((v) => v.key), asked = Object.keys(said).filter((k) => /^(who|what|which|how|when|where|why|look|take|see|find)\b|[.?!]$/i.test(said[k]));
   check("I every view has its line, a noun phrase, and the wall shows it", items(p).length > 40 && !silent.length && !asked.length && same(p.$$(".cfr-hang figcaption > span").map(words), wall(p).map((k) => said[k])), silent + " / " + asked);
@@ -742,7 +851,7 @@ async function looks() {
   const pick = (views) => row("tab", "front-page", { orgs: views });
   const c = await open({ nav: [pick(["fact-sheet", "skyview", "gone-from-the-menu", "military-partnerships", "fact-sheet", "cpl-pathways"])] });
   check("I ⭐ a saved choice is the wall: its order, what it leaves out and what it brings", same(wall(c), ["fact-sheet", "skyview", "military-partnerships", "cpl-pathways"]) && same(hangs(c), ["wide", "third", "third", "third"]) && c.$('.cfr-hang img[src="cobi_front/wall_skyview.webp"]'), wall(c) + " " + hangs(c));
-  check("I a view with no picture hangs as a plate with its name", words(c.$(".cfr-hang .cfr-plate b")) === "Military Partnerships" && c.$$(".cfr-hang .cfr-plate").length === 1 && !c.$(".cfr-hang .cfr-plate > img"));
+  check("I a view with no picture hangs as a plate with its name, and has its name and line above it too", words(c.$(".cfr-hang .cfr-plate b")) === "Military Partnerships" && c.$$(".cfr-hang .cfr-plate").length === 1 && !c.$(".cfr-hang .cfr-plate > img") && c.$$(".cfr-hang figure").every(namedFirst));
   check("I the choice is no item of the menu", !items(c).some((v) => /front/i.test(v.key + v.name)) && !agree(c).length, agree(c).join("; "));
   c.close();
 
@@ -835,7 +944,7 @@ async function looks() {
   const tokens = [...new Set([...SOURCE.matchAll(/var\((--[a-z0-9-]+)/g), ...SOURCE.matchAll(/"(--front-[a-z0-9-]+)"/g)].map((m) => m[1]))].filter((t) => !/^--cfr-|^--sierra-bar-w$|^--link-text$|-$/.test(t)), undefinedTokens = tokens.filter((t) => !new RegExp("^\\s*(?:[^/]*;\\s*)?" + t + "\\s*:", "m").test(PAGE));
   check("G ⭐ every color is a token the page defines, and no raw color is written here", blocks.every((b) => b > 0) && tokens.length > 20 && !undefinedTokens.length && !/#[0-9a-f]{3,8}\b/i.test(css) && !/\brgba?\((?!0 0 0\/)/.test(css), undefinedTokens.join(", "));
   const blue = css.replace(/var\(--link-text,var\(--cobalt\)\)/g, "LINK"), alone = blue.match(/[\w-]+:[^;{}]*var\(--cobalt\)/g) || [];
-  check("G ⭐ no word is given var(--cobalt) alone: a word is --link-text, white in the dark and that same blue in the light; a line keeps --cobalt", same(alone, ["stroke:var(--cobalt)"]) && /\.cfr-w\{[^}]*;color:LINK;/.test(blue) && blue.split("color:LINK").length === 7, alone.join(" | ") + " " + blue.split("color:LINK").length);
+  check("G ⭐ no word is given var(--cobalt) alone: a word is --link-text, white in the dark and that same blue in the light; a line keeps --cobalt", same(alone, ["stroke:var(--cobalt)", "outline:3px solid var(--cobalt)"]) && /\.cfr-w\{[^}]*;color:LINK;/.test(blue) && blue.split("color:LINK").length === 7, alone.join(" | ") + " " + blue.split("color:LINK").length);
   check("G no word is set in capitals, and none is underlined at rest", !/text-transform/.test(css) && /\.cfr-w\{[^}]*text-decoration:none/.test(css));
   check("G it stands still for a reader who asked for less motion", /@media\(prefers-reduced-motion:reduce\)\{[^}]*transition:none!important/.test(css));
 
@@ -914,6 +1023,7 @@ async function looks() {
 
   await headline();
   await looks();
+  await card();
 
   let failedCount = 0;
   results.forEach(([name, ok, why]) => { if (!ok) failedCount++; console.log((ok ? "ok   " : "FAIL ") + name + (ok || !why ? "" : "\n       " + String(why).slice(0, 900))); });
