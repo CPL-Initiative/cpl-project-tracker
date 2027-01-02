@@ -1,0 +1,162 @@
+{
+ "_what": "Receipt for kb/migrations/2027-01-02_s881_subject_titles_cut_off.sql: five saved local subject titles get back the words they lost, by a guarded UPDATE of kb_curation. Only local_title and the source line change; each row keeps its common subject, its reviewer and its date.",
+ "migration": "kb/migrations/2027-01-02_s881_subject_titles_cut_off.sql",
+ "rollback": "kb/migrations/2027-01-02_s881_subject_titles_cut_off_rollback.sql",
+ "table": "public.kb_curation",
+ "field": "subject_decision",
+ "cohort_reviewer_email": [
+  "subjects-lr-job8-b10-20270101@bot",
+  "subjects-lr-job8-b15-20270101@bot",
+  "subjects-lr-job8-rest-20270101@bot"
+ ],
+ "status": "not applied yet",
+ "ruling": "__SAMS_YES__",
+ "waits_for": {
+  "file": "kb/migrations/2027-01-02_s881_move_551_courses.sql",
+  "guard": "refuses while no row of course-subject-moves@bot stands",
+  "then": "supabase-rekey.yml in the same window; the guard cannot see it, so the applier keeps the order"
+ },
+ "declared_rows": "-- declared-rows: public.kb_curation 5 (updates)",
+ "before": {
+  "from": "kb/migrations/2027-01-02_s881_subject_codes_job8_b5_rest.sql, applied 2027-01-02T04:45Z (run 53249941574); its 391 rows were read live at 2027-01-02T04:47:28Z, md5 c968a820df12cff73c21cd776bbfd20b",
+  "live_read": "none was made for this file. Run the sql below first; the guard compares every row again at the apply.",
+  "expect": {
+   "standing": 5,
+   "md5": "2fd891bfca4f66dd0b92aae659c18c28",
+   "moves_landed": true
+  },
+  "sql": "select json_build_object('standing', count(*), 'md5', md5(string_agg(course_id || E'\\t' || value, E'\\n' order by course_id collate \"C\")), 'moves_landed', exists (select 1 from public.kb_curation where reviewer_email = 'course-subject-moves@bot')) from public.kb_curation where field = 'subject_decision' and course_id in ('SUBJ:college_of_the_desert|DSPS|credit', 'SUBJ:los_angeles_trade_technical|ELECL|credit', 'SUBJ:los_angeles_trade_technical|SWM|credit', 'SUBJ:los_angeles_valley|ASIAN|credit', 'SUBJ:los_angeles_valley|ENVSTDS|credit')",
+  "rows": [
+   {
+    "course_id": "SUBJ:college_of_the_desert|DSPS|credit",
+    "field": "subject_decision",
+    "value": "{\"common_code\":\"DSPS\",\"decided_at\":\"2027-01-01\",\"decided_by\":\"Sam\",\"local_title\":\"Disabled Students\",\"source\":\"Subjects lightning round job 8 (codes), remaining listings; owner ruling: Sam, January 1, 2027, 8:14 PM PT, in session, to \\\"Should I file all 391 subject listings as recommended?\\\": \\\"Yes all\\\"\",\"was\":{\"common_code\":\"DSPS\",\"common_source\":\"subject_map\"}}",
+    "reviewer_email": "subjects-lr-job8-rest-20270101@bot"
+   },
+   {
+    "course_id": "SUBJ:los_angeles_trade_technical|ELECL|credit",
+    "field": "subject_decision",
+    "value": "{\"common_code\":\"ELEC\",\"decided_at\":\"2027-01-01\",\"decided_by\":\"Sam\",\"local_title\":\"Power Line Mech Trne\",\"source\":\"Subjects lightning round job 8 (codes), batch 15; owner ruling: Sam, January 1, 2027, 8:14 PM PT, in session, to \\\"Should I file all 391 subject listings as recommended?\\\": \\\"Yes all\\\"\",\"was\":{\"common_code\":\"ELEC\",\"common_source\":\"cobi\"}}",
+    "reviewer_email": "subjects-lr-job8-b15-20270101@bot"
+   },
+   {
+    "course_id": "SUBJ:los_angeles_trade_technical|SWM|credit",
+    "field": "subject_decision",
+    "value": "{\"common_code\":\"ENVS\",\"decided_at\":\"2027-01-01\",\"decided_by\":\"Sam\",\"local_title\":\"Solid Waste Management\",\"source\":\"Subjects lightning round job 8 (codes), batch 10; owner ruling: Sam, January 1, 2027, 8:14 PM PT, in session, to \\\"Should I file all 391 subject listings as recommended?\\\": \\\"Yes all\\\"\",\"was\":{\"common_code\":\"ENVS\",\"common_source\":\"cobi\"}}",
+    "reviewer_email": "subjects-lr-job8-b10-20270101@bot"
+   },
+   {
+    "course_id": "SUBJ:los_angeles_valley|ASIAN|credit",
+    "field": "subject_decision",
+    "value": "{\"common_code\":\"ASAM\",\"decided_at\":\"2027-01-01\",\"decided_by\":\"Sam\",\"local_title\":\"Studies\",\"source\":\"Subjects lightning round job 8 (codes), remaining listings; owner ruling: Sam, January 1, 2027, 8:14 PM PT, in session, to \\\"Should I file all 391 subject listings as recommended?\\\": \\\"Yes all\\\"\",\"was\":{\"common_code\":\"HIST\",\"common_source\":\"cobi\"}}",
+    "reviewer_email": "subjects-lr-job8-rest-20270101@bot"
+   },
+   {
+    "course_id": "SUBJ:los_angeles_valley|ENVSTDS|credit",
+    "field": "subject_decision",
+    "value": "{\"common_code\":\"BIOL\",\"decided_at\":\"2027-01-01\",\"decided_by\":\"Sam\",\"local_title\":\"Studies\",\"source\":\"Subjects lightning round job 8 (codes), remaining listings; owner ruling: Sam, January 1, 2027, 8:14 PM PT, in session, to \\\"Should I file all 391 subject listings as recommended?\\\": \\\"Yes all\\\"\",\"was\":{\"common_code\":\"ENVS\",\"common_source\":\"cobi\"}}",
+    "reviewer_email": "subjects-lr-job8-rest-20270101@bot"
+   }
+  ]
+ },
+ "rows": [
+  {
+   "course_id": "SUBJ:college_of_the_desert|DSPS|credit",
+   "common_code": "DSPS",
+   "local_title_before": "Disabled Students",
+   "local_title": "Disabled Students Programs & Services",
+   "credit_courses": 9,
+   "printed": [
+    "Disabled Students Programs & Services (DSPS)"
+   ],
+   "where": "catalog 2026-2027, the A to Z list of subjects",
+   "address": "https://catalog.collegeofthedesert.edu/courses/",
+   "run": "45626788039",
+   "cause": "the page's side links print a short form and its list the whole title; the short one was read"
+  },
+  {
+   "course_id": "SUBJ:los_angeles_trade_technical|ELECL|credit",
+   "common_code": "ELEC",
+   "local_title_before": "Power Line Mech Trne",
+   "local_title": "Powerline Mechanic Trainee",
+   "credit_courses": 6,
+   "printed": [
+    "POWERLINE MECHANIC TRAINEE"
+   ],
+   "where": "catalog 2026-2027, PDF page 327, above ELECL 102",
+   "address": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf",
+   "run": "44948526227",
+   "coci": "ELECL 601 Power Line Mechanic - Trainee (600 Hours)",
+   "cause": "the class schedule's short form was filed while the catalog's heading stood in the same record"
+  },
+  {
+   "course_id": "SUBJ:los_angeles_trade_technical|SWM|credit",
+   "common_code": "ENVS",
+   "local_title_before": "Solid Waste Management",
+   "local_title": "Solid Waste Management Technology",
+   "credit_courses": 7,
+   "printed": [
+    "SOLID WASTE MANAGEMENT",
+    "TECHNOLOGY"
+   ],
+   "where": "catalog 2026-2027, PDF page 336, above SWM TEK 101",
+   "address": "https://www.lattc.edu/sites/lattc.edu/files/2026-08/2026-2027%20LATTC%20Catalog.pdf",
+   "run": "44948526227",
+   "coci": "SWM TEK911, TEK921 and TEK931 COOPERATIVE EDUCATION - SOLID WASTE MANAGEMENT TECHNOLOGY",
+   "cause": "the title was suggested from the COCI course titles, a word short of them"
+  },
+  {
+   "course_id": "SUBJ:los_angeles_valley|ASIAN|credit",
+   "common_code": "ASAM",
+   "local_title_before": "Studies",
+   "local_title": "Asian American Studies",
+   "credit_courses": 1,
+   "printed": [
+    "ASIAN AMERICAN",
+    "STUDIES (ASIAN)"
+   ],
+   "where": "catalog 2026-2027, PDF page 175",
+   "address": "https://www.lavc.edu/sites/lavc.edu/files/2026-08/LAVC%20Catalog%202026-2027.pdf",
+   "run": "44759950664",
+   "cause": "the catalog prints the heading over two lines and the first parse kept the last one"
+  },
+  {
+   "course_id": "SUBJ:los_angeles_valley|ENVSTDS|credit",
+   "common_code": "BIOL",
+   "local_title_before": "Studies",
+   "local_title": "Environmental Studies",
+   "credit_courses": 1,
+   "printed": [
+    "ENVIRONMENTAL",
+    "STUDIES (ENVSTDS)"
+   ],
+   "where": "catalog 2026-2027, PDF page 206",
+   "address": "https://www.lavc.edu/sites/lavc.edu/files/2026-08/LAVC%20Catalog%202026-2027.pdf",
+   "run": "44759950664",
+   "coci": "ENVSTDS 101 INTRODUCTION TO ENVIRONMENTAL STUDIES",
+   "cause": "the catalog prints the heading over two lines and the first parse kept the last one"
+  }
+ ],
+ "left_alone": [
+  "COLLEGE at East Los Angeles College (catalog 2026-2027, PDF page 182, \"College (COLLEGE)\") and at Los Angeles Southwest College (PDF page 183, \"COLLEGE (COLLEGE)\"): the catalog's own title. Only the class schedule prints \"College Studies\".",
+  "the noncredit rows under codes whose printed title was mended hold no title of their own"
+ ],
+ "compared": "the 760 saved subject decisions that hold a title (kb/status/subject_decisions.json) with the headings filed for their college (course files and headings files), by words and by abbreviation: 604 have a heading to compare with; these five are short of it, and no other one is",
+ "done_when": {
+  "expect": {
+   "mended": 5,
+   "yes_not_filled_in": 0,
+   "titles": {
+    "SUBJ:college_of_the_desert|DSPS|credit": "DSPS, Disabled Students Programs & Services",
+    "SUBJ:los_angeles_trade_technical|ELECL|credit": "ELEC, Powerline Mechanic Trainee",
+    "SUBJ:los_angeles_trade_technical|SWM|credit": "ENVS, Solid Waste Management Technology",
+    "SUBJ:los_angeles_valley|ASIAN|credit": "ASAM, Asian American Studies",
+    "SUBJ:los_angeles_valley|ENVSTDS|credit": "BIOL, Environmental Studies"
+   }
+  },
+  "sql": "select json_build_object('mended', count(*) filter (where value::json->>'source' like '%title mended January 2, 2027%'), 'yes_not_filled_in', count(*) filter (where value like '%SAMS_YES%'), 'titles', json_object_agg(course_id, (value::json->>'common_code') || ', ' || (value::json->>'local_title') order by course_id)) from public.kb_curation where field = 'subject_decision' and course_id in ('SUBJ:college_of_the_desert|DSPS|credit', 'SUBJ:los_angeles_trade_technical|ELECL|credit', 'SUBJ:los_angeles_trade_technical|SWM|credit', 'SUBJ:los_angeles_valley|ASIAN|credit', 'SUBJ:los_angeles_valley|ENVSTDS|credit')",
+  "then": "the next daily build carries the five titles to kb/status/subject_decisions.json and kb/status/local_subject_titles.json"
+ },
+ "undo": "Apply kb/migrations/2027-01-02_s881_subject_titles_cut_off_rollback.sql through kb/migrations/.apply: the five titles and source lines return as filed on January 1. It comes before any rollback of the file of January 1, whose exact count of 391 rows as filed stops it while these five read otherwise. The runner's backup table holds the same five rows.",
+ "tested": "on a throwaway Postgres 16 inside the runner's own nets (scripts/supabase_migrate.py wrap()), on top of the 391 rows of January 1: refused with nothing written while the yes is not filled in, and while no row of the 551 course moves stands; with a sample yes, five rows change and no other byte of the table, each keeping its common subject, its older code, its reviewer and its date; the words of the yes read back as typed; done_when and the file's own read-back as expected; the runner's backup holds the five old rows; a second run is refused; the rollback gives every byte back and a second one is refused; the rollback of January 1 is stopped while the five stand mended, and runs after this one; a person's later save refuses the whole file and is named, and with that row taken out the other four change and the save stays; a changed common subject and a yes with bare quotation marks are refused"
+}
