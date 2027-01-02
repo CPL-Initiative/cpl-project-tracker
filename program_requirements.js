@@ -1228,7 +1228,7 @@
       ".prh-todo { margin:0; display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 12px; }",
       ".prh-todo-go { font:inherit; font-size:1rem; font-weight:700; color:var(--crimson); background:none; border:0; padding:2px 0; min-height:24px; cursor:pointer; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; }",
       ".prh-todo-go:hover { text-decoration-thickness:2px; }",
-      ".prh-todo-go.prh-todo-clear { color:var(--cobalt); }",
+      ".prh-todo-go.prh-todo-clear { color:var(--link-text); }",
       ".prh-todo-what { font-size:.875rem; color:var(--text-muted); }",
       /* the done mark: a check drawn in CSS, ghosted, always beside the word that says it */
       ".prh-done-mark { display:inline-block; width:5px; height:10px; margin:0 8px 2px 2px; border-right:2px solid var(--seal-blue-text); border-bottom:2px solid var(--seal-blue-text); transform:rotate(45deg); vertical-align:middle; }",
@@ -1240,7 +1240,7 @@
       ".prh-meta { margin:0; font-size:.875rem; color:var(--text-muted); max-width:var(--cpl-measure,none); }",
       /* controls are underlined words (Sam, 2026-10-09); the view in use reads heavier and darker */
       ".prh-switch { display:flex; flex-wrap:wrap; gap:6px 18px; padding-block:14px; }",
-      ".prh-switch button { font:inherit; font-weight:600; color:var(--cobalt); background:none; border:0; padding:2px 0; min-height:24px; cursor:pointer; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; }",
+      ".prh-switch button { font:inherit; font-weight:600; color:var(--link-text); background:none; border:0; padding:2px 0; min-height:24px; cursor:pointer; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; }",
       ".prh-switch button:hover { text-decoration-thickness:2px; }",
       ".prh-switch button[aria-selected=\"true\"] { color:var(--text-strong); font-weight:700; text-decoration-thickness:2px; }",
       ".prh-switch .prh-n { font-weight:400; margin-left:6px; font-variant-numeric:tabular-nums; }",
@@ -1283,7 +1283,7 @@
       ".prh-rec.prh-open .prh-rhead { border-bottom:1px solid var(--border); }",
       ".prh-rtitle { min-width:0; display:grid; gap:2px; justify-items:start; }",
       ".prh-rtitle strong { color:var(--text-strong); }",
-      ".prh-toggle { font:inherit; font-size:.875rem; font-weight:600; color:var(--cobalt); background:none; border:0; padding:2px 0; min-height:24px; cursor:pointer; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; margin-top:4px; }",
+      ".prh-toggle { font:inherit; font-size:.875rem; font-weight:600; color:var(--link-text); background:none; border:0; padding:2px 0; min-height:24px; cursor:pointer; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; margin-top:4px; }",
       ".prh-toggle:hover { text-decoration-thickness:2px; }",
       /* Four columns at most, fewer where one would be narrower than its longest label, CONFIDENCE: side by side's
          record pane is under 200px wide on a 1024px screen. */
@@ -1302,7 +1302,7 @@
       ".prh-body[hidden] { display:none; }",
       ".prh-rctl { display:flex; flex-wrap:wrap; align-items:center; gap:4px 14px; }",
       ".prh-rule { font-size:.8125rem; font-weight:600; color:var(--seal-blue-text); background:var(--surface-muted); border-radius:10px; padding:2px 8px; }",
-      ".prh-notes summary { cursor:pointer; font-weight:600; color:var(--cobalt); min-height:32px; }",
+      ".prh-notes summary { cursor:pointer; font-weight:600; color:var(--link-text); min-height:32px; }",
       ".prh-notes ul, .prh-card ul { margin:6px 0 0; padding-left:20px; }",
       ".prh-drafts { border:1px solid var(--border); border-radius:8px; background:var(--surface-subtle); padding:8px 14px; margin-bottom:10px; display:grid; gap:8px; }",
       ".prh-drafts[open] { padding-bottom:14px; }",
@@ -1343,7 +1343,7 @@
       ".prh-coci.prh-differ { color:var(--red-alert); border-color:var(--red-alert); }",
       ".prh-differ-line { color:var(--red-alert); font-weight:600; }",
       /* the verdict's actions are underlined words; the lead comes first, never filled (Sam, 2026-10-09) */
-      ".prh-btn { font:inherit; font-size:.9rem; font-weight:600; color:var(--cobalt); background:none; border:0; padding:2px 0; min-height:24px; cursor:pointer; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; }",
+      ".prh-btn { font:inherit; font-size:.9rem; font-weight:600; color:var(--link-text); background:none; border:0; padding:2px 0; min-height:24px; cursor:pointer; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; }",
       ".prh-btn:hover { text-decoration-thickness:2px; }",
       ".prh-btn[disabled] { cursor:wait; }",
       /* the Records view's college picker (2026-10-13): a district's colleges under it, each a
@@ -1376,14 +1376,14 @@
       /* sections: a <details> per section, its summary the heading plus a line that reads shut;
          the marker is drawn in CSS (a word-free disclosure, no glyph) */
       ".prh-allctl { display:flex; flex-wrap:wrap; gap:6px 18px; }",
-      ".prh-all { font:inherit; font-size:.875rem; font-weight:600; color:var(--cobalt); background:none; border:0; padding:2px 0; min-height:24px; cursor:pointer; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; }",
+      ".prh-all { font:inherit; font-size:.875rem; font-weight:600; color:var(--link-text); background:none; border:0; padding:2px 0; min-height:24px; cursor:pointer; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; }",
       ".prh-all:hover { text-decoration-thickness:2px; }",
       ".prh-sec { border:1px solid var(--border); border-radius:10px; background:var(--surface-opaque); margin-bottom:12px; min-width:0; }",
       ".prh-sec-sum { list-style:none; cursor:pointer; position:relative; display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 12px; padding:11px 14px 11px 36px; min-height:44px; box-sizing:border-box; border-radius:10px; }",
       ".prh-sec-sum::-webkit-details-marker { display:none; }",
       ".prh-sec-sum::before { content:\"\"; position:absolute; left:15px; top:19px; width:7px; height:7px; border-right:2px solid var(--text-muted); border-bottom:2px solid var(--text-muted); transform:rotate(-45deg); transition:transform .12s ease; }",
       ".prh-sec[open] > .prh-sec-sum::before { transform:rotate(45deg); top:16px; }",
-      ".prh-sec-sum:hover .prh-sec-t { color:var(--cobalt); }",
+      ".prh-sec-sum:hover .prh-sec-t { color:var(--link-text); }",
       ".prh-sec-sum:focus-visible { outline:2px solid var(--focus-ring, var(--cobalt)); outline-offset:-2px; }",
       ".prh-sec-t { margin:0; font-size:1.05rem; color:var(--text-strong); }",
       ".prh-sec-meta { font-size:.875rem; color:var(--text-muted); font-variant-numeric:tabular-nums; }",
@@ -1393,7 +1393,7 @@
       ".prh-sec-b > .prh-facts { margin-block:4px 0; }",
       ".prh-sec-b > .prh-card { border:0; padding:4px 0 0; margin:0; background:none; }",
       /* the Progress view's own CSS (prh-pg-*) is injected by commons_progress.js, the Commons' shared module (S419) */
-      ".prh-word { font:inherit; font-size:.9rem; font-weight:600; color:var(--cobalt); background:none; border:0; padding:2px 0; min-height:24px; cursor:pointer; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; }",
+      ".prh-word { font:inherit; font-size:.9rem; font-weight:600; color:var(--link-text); background:none; border:0; padding:2px 0; min-height:24px; cursor:pointer; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; }",
       ".prh-word:hover { text-decoration-thickness:2px; }",
       ".prh-word:focus-visible { outline:2px solid var(--cobalt); outline-offset:2px; }",
       ".prh-callrecs { margin:.6rem 0 0; display:grid; gap:0; }",
@@ -1421,7 +1421,7 @@
       ".prh-id:hover, .prh-id:focus-visible { color:var(--seal-blue-text); }",
       ".prh-tip { position:fixed; z-index:10002; max-width:280px; box-sizing:border-box; padding:6px 10px; border-radius:6px; background:var(--text-strong); color:var(--paper); font-size:.8125rem; line-height:1.35; pointer-events:none; }",
       ".prh-tip[hidden] { display:none; }",
-      ".prh-cplbtn { font:inherit; font-weight:700; color:var(--cobalt); background:none; border:0; padding:2px 4px; min-height:24px; min-width:24px; cursor:pointer; text-decoration:underline; text-underline-offset:3px; }",
+      ".prh-cplbtn { font:inherit; font-weight:700; color:var(--link-text); background:none; border:0; padding:2px 4px; min-height:24px; min-width:24px; cursor:pointer; text-decoration:underline; text-underline-offset:3px; }",
       ".prh-cplbtn.prh-cplbtn-zero { font-weight:400; color:var(--text-muted); }",
       ".prh-cplbtn:hover { text-decoration-thickness:2px; }",
       ".prh-exback { position:fixed; inset:0; z-index:10001; background:color-mix(in srgb, var(--text-strong) 40%, transparent); display:grid; place-items:center; padding:16px; }",

@@ -24,6 +24,7 @@
     --op-line:var(--border); --op-line-2:var(--border-strong);
     --op-amber:var(--mustard-text); --op-amber-2:var(--mustard-fill); --op-teal:var(--seal-blue);
     --op-indigo:var(--cobalt); --op-coral:var(--crimson);
+    --op-teal-word:var(--seal-blue);   /* the teal's and the indigo's words (--link-text): white in the dark */
     --op-contour:rgba(28,28,26,0.055); --op-glow:rgba(139,104,0,0.14);
     --op-serif:'Playfair Display',Georgia,serif;
     --op-sans:'Source Sans 3',system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
@@ -39,7 +40,7 @@
   .opv h1, .opv h2, .opv h3 { font-family:var(--op-serif); font-weight:600; text-wrap:balance; line-height:1.14; margin:0; color:var(--op-ink); }
   .opv p { margin:0 0 1em; max-width:var(--cpl-measure,none); color:var(--op-ink-soft); }
   .opv strong { color:var(--op-ink); font-weight:600; }
-  .opv a { color:var(--op-teal); }
+  .opv a { color:var(--op-teal-word); }
 
   .op-eyebrow { font-family:var(--op-mono); font-size:11.5px; letter-spacing:.2em; text-transform:uppercase; color:var(--op-amber); margin:0 0 14px; display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
   .op-eyebrow::before { content:""; width:24px; height:1px; background:var(--op-amber); opacity:.8; }
@@ -117,7 +118,7 @@
   .op-lane .op-flag { font-family:var(--op-mono); font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; margin-left:auto; padding:3px 8px; border-radius:5px; }
   .op-lane.op-auto { border-color:color-mix(in srgb, var(--op-teal) 45%, var(--op-line)); }
   .op-lane.op-auto .op-dot { background:var(--op-teal); }
-  .op-lane.op-auto .op-flag { color:var(--op-teal); background:color-mix(in srgb, var(--op-teal) 10%, transparent); }
+  .op-lane.op-auto .op-flag { color:var(--op-teal-word); background:color-mix(in srgb, var(--op-teal) 10%, transparent); }
   .op-lane.op-human { border-color:color-mix(in srgb, var(--op-coral) 45%, var(--op-line)); }
   .op-lane.op-human .op-dot { background:var(--op-coral); }
   .op-lane.op-human .op-flag { color:var(--op-coral); background:color-mix(in srgb, var(--op-coral) 10%, transparent); }
@@ -130,7 +131,7 @@
   .op-note { font-size:14.5px; margin:20px 0 0; color:var(--op-ink-soft); }
   /* Setup cards carry no state, so they take the neutral blue, never the gate's teal or coral. */
   .op-lane.op-plain .op-dot { background:var(--op-indigo); }
-  .op-lane.op-plain .op-flag { color:var(--op-indigo); background:color-mix(in srgb, var(--op-indigo) 12%, transparent); text-transform:none; letter-spacing:.02em; font-size:11.5px; }
+  .op-lane.op-plain .op-flag { color:var(--link-text); background:color-mix(in srgb, var(--op-indigo) 12%, transparent); text-transform:none; letter-spacing:.02em; font-size:11.5px; }
   .op-wide { margin:20px 0; border:1px solid var(--op-line); border-radius:15px; padding:22px 24px 12px; background:var(--op-panel); }
   .op-wide h3 { font-size:19px; margin:0 0 6px; }
   .op-wide .op-steps li { padding:10px 4px 10px 44px; }
@@ -161,22 +162,22 @@
   .op-mock .op-sel b { color:var(--op-amber); }
   .op-mslot { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:8px; padding:8px 0; border-top:1px dashed var(--op-line); font-size:11px; }
   .op-mslot .op-cid { color:var(--op-ink); }
-  .op-mslot .op-cid .op-code { color:var(--op-indigo); }
-  .op-mslot .op-match { color:var(--op-teal); text-align:center; }
+  .op-mslot .op-cid .op-code { color:var(--link-text); }
+  .op-mslot .op-match { color:var(--op-teal-word); text-align:center; }
   .op-mslot .op-course { color:var(--op-ink-soft); text-align:right; }
-  .op-mslot .op-course.op-autohit { color:var(--op-teal); }
+  .op-mslot .op-course.op-autohit { color:var(--op-teal-word); }
   .op-mslot.op-gap .op-match { color:var(--op-coral); }
   .op-mslot.op-gap .op-course { color:var(--op-coral); }
   .op-mock .op-foot { display:flex; justify-content:space-between; align-items:center; margin-top:13px; padding-top:12px; border-top:1px solid var(--op-line); font-size:11px; gap:10px; }
   .op-mock .op-foot .op-units { color:var(--op-ink); }
-  .op-mock .op-foot .op-units b { color:var(--op-teal); }
+  .op-mock .op-foot .op-units b { color:var(--op-teal-word); }
   .op-mock .op-foot .op-pill { color:var(--op-bg); background:var(--op-amber); padding:6px 11px; border-radius:6px; letter-spacing:.05em; white-space:nowrap; }
   .op-mockcap { font-family:var(--op-mono); font-size:10.5px; color:var(--op-ink-faint); letter-spacing:.03em; margin-top:11px; text-align:center; }
 
   .op-livecta { margin-top:40px; text-align:center; }
   /* A control is an underlined word (ruling, 2026-10-09): the filled amber button read its
      link color at 2.51:1 on the fill, and the pulsing dot was a glyph with its word beside it. */
-  .op-livebtn { display:inline-flex; align-items:center; min-height:24px; font-family:var(--op-mono); font-size:13px; letter-spacing:.08em; text-transform:uppercase; font-weight:600; color:var(--op-teal); text-decoration:underline; text-underline-offset:3px; cursor:pointer; }
+  .op-livebtn { display:inline-flex; align-items:center; min-height:24px; font-family:var(--op-mono); font-size:13px; letter-spacing:.08em; text-transform:uppercase; font-weight:600; color:var(--op-teal-word); text-decoration:underline; text-underline-offset:3px; cursor:pointer; }
   .op-livebtn:hover { color:var(--op-ink); }
   .op-livenote { font-family:var(--op-mono); font-size:11px; color:var(--op-ink-faint); letter-spacing:.03em; margin-top:12px; }
 
@@ -207,7 +208,7 @@
       --op-bg:var(--paper); --op-panel:var(--surface-subtle); --op-panel-2:var(--surface-muted);
       --op-ink:var(--text-strong); --op-ink-soft:var(--text-body); --op-ink-faint:var(--text-muted);
       --op-line:var(--border); --op-line-2:var(--border-strong);
-      --op-amber:var(--mustard-text); --op-amber-2:var(--mustard-fill); --op-teal:var(--cobalt);
+      --op-amber:var(--mustard-text); --op-amber-2:var(--mustard-fill); --op-teal:var(--cobalt); --op-teal-word:var(--link-text);
       --op-indigo:var(--cobalt); --op-coral:var(--crimson);
       --op-contour:rgba(236,233,226,0.06); --op-glow:rgba(227,179,65,0.16);
   `;

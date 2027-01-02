@@ -77,7 +77,7 @@ check("(b) ink on the --seal-blue ground is --white, never --on-accent",
 const btn = (css.match(/\.mapu-rosterbtn \{[^}]*\}/) || [""])[0];
 check("(c) a control is an underlined word: no border, no fill, cobalt, 24px tall",
   /border:0/.test(btn) && /background:none/.test(btn) && /text-decoration:underline/.test(btn)
-    && /var\(--cobalt\)/.test(btn) && /min-height:24px/.test(btn));
+    && /var\(--link-text\)/.test(btn) && /min-height:24px/.test(btn));
 check("(c) the lead action is no longer a filled button",
   !/\.mapu-pick-go \{[^}]*background/.test(css));
 check("(e) the regions scroll below 560px", /@media \(max-width: 560px\) \{ \.mapu-scroll \{ overflow-x:auto; \} \}/.test(css));

@@ -294,7 +294,7 @@
     var css =
       ".as-fresh { font-size:0.74rem; color:var(--text-muted); margin:-0.6rem 0 0.6rem 0; }"
       + ".as-bar { display:flex; flex-wrap:wrap; align-items:center; gap:0.6rem 1rem; margin:0 0 1rem 0; }"
-      + ".as-btn { border:0; background:none; color:var(--cobalt); font:inherit; font-size:0.85rem; font-weight:600;"
+      + ".as-btn { border:0; background:none; color:var(--link-text); font:inherit; font-size:0.85rem; font-weight:600;"
       + " padding:2px 0; min-height:24px; cursor:pointer; text-decoration:underline; text-decoration-thickness:1px;"
       + " text-underline-offset:3px; border-radius:2px; }"
       + ".as-btn:focus-visible, .as-text:focus-visible { outline:2px solid var(--focus-ring); outline-offset:2px; }"

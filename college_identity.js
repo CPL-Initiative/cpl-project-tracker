@@ -189,7 +189,7 @@
       ".cid-find .nm { font-family:ui-monospace, SFMono-Regular, Menlo, monospace; font-size:.84rem; word-break:break-all; }",
       ".cid-tag { display:inline-block; font-size:.7rem; font-weight:700; letter-spacing:.03em; text-transform:uppercase; border:1px solid var(--border-strong, #cdd6e3); border-radius:999px; padding:1px 8px; margin-right:6px; color:var(--text-muted, #5a6478); }",
       ".cid-tag.whitespace, .cid-tag.unknown { border-color:var(--crimson, #920000); color:var(--crimson, #920000); }",
-      ".cid-tag.awaiting_map_id, .cid-tag.non_ccc { border-color:var(--cobalt, #0047AB); color:var(--cobalt, #0047AB); }",
+      ".cid-tag.awaiting_map_id, .cid-tag.non_ccc { border-color:var(--cobalt, #0047AB); color:var(--link-text, #0047AB); }",
       /* Suppressed rows. --mustard-text is the palette's documented "caution
        * TEXT grade on light surfaces" — an EXISTING token, not an invented one
        * (the first draft reached for `--amber`, which does not exist; inventing
@@ -209,7 +209,7 @@
       ".cid-t td.n { font-variant-numeric:tabular-nums; }",
       ".cid-var { font-size:.76rem; color:var(--text-muted, #5a6478); }",
       /* The short-name editor (S545): controls are underlined words (Sam, 2026-10-09), tokens only. */
-      ".cid-w { background:none; border:0; padding:0 2px; font:inherit; font-size:.8rem; color:var(--accent-link); text-decoration:underline; text-underline-offset:2px; min-height:24px; cursor:pointer; }",
+      ".cid-w { background:none; border:0; padding:0 2px; font:inherit; font-size:.8rem; color:var(--link-text); text-decoration:underline; text-underline-offset:2px; min-height:24px; cursor:pointer; }",
       ".cid-w:focus-visible, .cid-sin:focus-visible { outline:2px solid var(--accent-link); outline-offset:2px; }",
       ".cid-w[aria-disabled=true] { cursor:default; color:var(--text-muted); }",
       ".cid-sin { width:100%; box-sizing:border-box; padding:3px 6px; font:inherit; font-size:.82rem; border:1px solid var(--border-strong); border-radius:6px; background:var(--surface-opaque); color:var(--text-body); }",

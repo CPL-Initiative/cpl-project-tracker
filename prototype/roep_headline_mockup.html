@@ -13,11 +13,11 @@
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
   --paper: #151514; --text-strong: #ECE9E2; --text-body: #D6D6D0; --text-muted: #ABABA3;
   --surface-opaque: #1E1E1C; --surface-subtle: #262624; --surface-muted: #30302E;
-  --border: rgba(255,255,255,.14); --border-strong: rgba(255,255,255,.32); --cobalt: #7DA1D4; color-scheme: dark } }
+  --border: rgba(255,255,255,.14); --border-strong: rgba(255,255,255,.32); --cobalt: #7DA1D4; --link-text: #FFFFFF; color-scheme: dark } }
 :root[data-theme="dark"] {
   --paper: #151514; --text-strong: #ECE9E2; --text-body: #D6D6D0; --text-muted: #ABABA3;
   --surface-opaque: #1E1E1C; --surface-subtle: #262624; --surface-muted: #30302E;
-  --border: rgba(255,255,255,.14); --border-strong: rgba(255,255,255,.32); --cobalt: #7DA1D4; color-scheme: dark }
+  --border: rgba(255,255,255,.14); --border-strong: rgba(255,255,255,.32); --cobalt: #7DA1D4; --link-text: #FFFFFF; color-scheme: dark }
 
 body { background: var(--paper); color: var(--text-body); font-family: var(--text); font-size: 15px; line-height: 1.5; }
 .page { max-width: 1180px; margin: 0 auto; padding-inline: 16px; padding-block: 24px 48px; display: grid; gap: 18px; }
@@ -34,7 +34,7 @@ p { margin: 0; }
 .pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px 28px; align-items: end; }
 .big { display: grid; gap: 4px; min-width: 0; }
 .big b { font-family: var(--display); font-size: clamp(2.4rem, 6vw, 3.6rem); line-height: 1; color: var(--text-strong); font-variant-numeric: tabular-nums; }
-.big.mine b { color: var(--cobalt); }
+.big.mine b { color: var(--link-text, var(--cobalt)); }
 .big span { font-size: 1rem; color: var(--text-body); }
 .big small { font-size: .875rem; color: var(--text-muted); }
 .bar { height: 10px; border-radius: 5px; background: var(--surface-muted); overflow: hidden; }
@@ -52,7 +52,7 @@ p { margin: 0; }
 .steps .s { font-size: .8125rem; color: var(--text-muted); }
 .steps .f { font-size: .9375rem; font-variant-numeric: tabular-nums; }
 .steps li.here { border-color: var(--cobalt); }
-.steps li.here .s { color: var(--cobalt); font-weight: 700; }
+.steps li.here .s { color: var(--link-text, var(--cobalt)); font-weight: 700; }
 .steps li.changed .f { font-weight: 700; color: var(--text-strong); }
 .foot { font-size: .8125rem; color: var(--text-muted); }
 

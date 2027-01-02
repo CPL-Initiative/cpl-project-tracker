@@ -569,7 +569,7 @@
     IN + " .cplpw-rtile.yours { background:color-mix(in srgb, var(--cobalt-on-dark) 18%, var(--surface-opaque)); border-color:var(--cobalt); }",
     IN + " .cplpw-rtop { display:flex; gap:10px; align-items:baseline; min-width:0; }",
     IN + " .cplpw-rcode { flex:0 1 auto; min-width:24px; min-height:24px; margin:0; padding:0; border:0; background:none; font:inherit; font-size:1rem; font-weight:700; text-align:left; text-decoration:none; overflow-wrap:anywhere; }",
-    IN + " button.cplpw-rcode { color:var(--cobalt); cursor:pointer; }",
+    IN + " button.cplpw-rcode { color:var(--link-text); cursor:pointer; }",
     IN + " button.cplpw-rcode:hover, " + IN + " button.cplpw-rcode:focus-visible { text-decoration:underline; text-underline-offset:3px; }",
     IN + " b.cplpw-rcode { color:var(--text-strong); }",
     IN + " .cplpw-rtop .u { flex:0 0 auto; margin-left:auto; font-size:.9rem; font-weight:400; color:var(--text-muted); white-space:nowrap; }",
@@ -595,7 +595,7 @@
     /* The folds under the courses. */
     IN + " .cplpy-fold, " + IN + " .cplpw-routcomes { margin:10px 0 0; border:0; padding:0; background:none; }",
     IN + " .cplpy-source + .cplpy-fold, " + IN + " .cplpy-source + .cplpw-routcomes { margin-top:16px; }",
-    IN + " .cplpy-fold > summary, " + IN + " .cplpw-routcomes > summary { display:inline-block; min-height:24px; list-style:none; font-size:1rem; font-weight:400; color:var(--cobalt); cursor:pointer; }",
+    IN + " .cplpy-fold > summary, " + IN + " .cplpw-routcomes > summary { display:inline-block; min-height:24px; list-style:none; font-size:1rem; font-weight:400; color:var(--link-text); cursor:pointer; }",
     IN + " .cplpy-fold > summary::-webkit-details-marker, " + IN + " .cplpw-routcomes > summary::-webkit-details-marker { display:none; }",
     IN + " .cplpy-fold > summary:hover, " + IN + " .cplpy-fold > summary:focus-visible, " + IN + " .cplpw-routcomes > summary:hover, " + IN + " .cplpw-routcomes > summary:focus-visible { text-decoration:underline; text-underline-offset:3px; }",
     IN + " .cplpy-fold[open] > summary, " + IN + " .cplpw-routcomes[open] > summary { font-weight:700; color:var(--text-strong); }",

@@ -165,7 +165,7 @@ let base;
   const cleared = way(); await settle();
   check("(B) ⭐ a tab a Commons link opened keeps Back to CPL Commons when it redraws its own pane", arrived === "Back to CPL Commons" && cleared === "" && way() === "Back to CPL Commons", [arrived, cleared, way()].join(" | "));
   check("(B) nothing is stored for the way back", !/localStorage|sessionStorage|document\.cookie/.test(BACK));
-  check("(B) the way back's CSS uses tokens only", /var\(--cobalt\)/.test(BACK) && !/#[0-9a-fA-F]{3,8}\b/.test(BACK.slice(BACK.indexOf("var BACK_CSS"), BACK.indexOf("function ensureBackCss"))));
+  check("(B) the way back's CSS uses tokens only", /var\(--link-text\)/.test(BACK) && !/#[0-9a-fA-F]{3,8}\b/.test(BACK.slice(BACK.indexOf("var BACK_CSS"), BACK.indexOf("function ensureBackCss"))));
 
   // ── (C) the held exhibit titles ──
   /* The queue as a build leaves it, with n titles held. Fixed here, so the nightly fold never moves these checks. */

@@ -3152,7 +3152,7 @@ function drawFrame(){
     ctx.textAlign="left"; ctx.lineWidth=3.5; ctx.strokeStyle=pal.halo;
     var lbl=drag.code+(drag.over?" \u2192 "+trunc(drag.over.t||drag.over.i,42):"");
     ctx.strokeText(lbl,drag.px+12,drag.py+4);
-    ctx.fillStyle=pal.drag; ctx.fillText(lbl,drag.px+12,drag.py+4);
+    ctx.fillStyle=pal.inkForce; ctx.fillText(lbl,drag.px+12,drag.py+4);
   }
   paintZoomRead();
 }

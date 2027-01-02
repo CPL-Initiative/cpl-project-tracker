@@ -42,19 +42,21 @@ window.addEventListener("storage",function(e){if(e&&e.key==="cpl_theme")a(e.newV
     --cpl-measure: none;
     /* The Ask Sierra chip and side bar (../../sierra/sidebar.js) take this page's look, as on the CPL Library. */
     --sierra-bar-bg: var(--surface); --sierra-bar-ink: var(--ink); --sierra-bar-heading: var(--heading); --sierra-bar-link: var(--link);
-    --sierra-bar-line: var(--line); --sierra-bar-focus: var(--accent); --sierra-bar-chip-bg: var(--link); --sierra-bar-chip-ink: var(--surface);
+    --sierra-bar-line: var(--line); --sierra-bar-focus: var(--accent); --sierra-bar-chip-bg: var(--link-mark, var(--link)); --sierra-bar-chip-ink: var(--surface);
     --sierra-bar-shadow: var(--shadow); --sierra-bar-head-font: var(--serif);
     color-scheme: light;
   }
   :root[data-theme="dark"] {
     --page: #0B1628; --page-end: #0E1D33; --surface: #12233D; --hero-end: #10284A;
     --ink: #E3EAF4; --muted: #A9B7CA; --heading: #D5E3F7; --title: #E8F0FB;
-    --link: #8DBDF5; --accent: #8DBDF5; --gold: #F2B527;
+    --link: #FFFFFF; --link-mark: #8DBDF5; --accent: #8DBDF5; --gold: #F2B527;
     --line: #2A3E5C; --line-strong: #4B6B95; --header-line: #22344F; --shadow: rgba(0, 0, 0, .35);
     --pill-bg: #1B3356; --sel-bg: #1B3356; --zebra: #142A47;
     --bar-hi: #8DBDF5; --bar-me: #4B6B95; --bar-lo: #2A3E5C;
     color-scheme: dark;
   }
+  /* A word is white in the dark; a line, a fill or a box of the link's blue is --link-mark (Sam, January 1, 2027). On paper a word keeps the blue. */
+  @media print { :root[data-theme="dark"] { --link: var(--link-mark); } }
   * { box-sizing: border-box; }
   body { margin: 0; color: var(--ink); background: var(--page); background-image: linear-gradient(180deg, var(--surface) 0, var(--page) 38rem, var(--page-end) 100%);
     font-family: var(--sans); font-size: clamp(1rem, .97rem + .15vw, 1.06rem); line-height: 1.55; }
@@ -192,8 +194,9 @@ window.addEventListener("storage",function(e){if(e&&e.key==="cpl_theme")a(e.newV
    Its own tokens, so it reads the same on any host page; First Light values. The gray
    (--cplh-muted) is First Light's muted text: 6.74:1 on the light ground, 7.52:1 on the dark. */
 :root{--cplh-bg:#FFFFFF;--cplh-line:#D9D5CB;--cplh-fg:#3A3A36;--cplh-muted:#5C5C55;--cplh-link:#0047AB;--cplh-strong:#1C1C1A;--cplh-shadow:rgba(28,28,26,.14)}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--cplh-bg:#1E2127;--cplh-line:#3A3F49;--cplh-fg:#D8D5CD;--cplh-muted:#B4B1A8;--cplh-link:#7DA1D4;--cplh-strong:#F2F0EA;--cplh-shadow:rgba(0,0,0,.45)}}
-:root[data-theme="dark"]{--cplh-bg:#1E2127;--cplh-line:#3A3F49;--cplh-fg:#D8D5CD;--cplh-muted:#B4B1A8;--cplh-link:#7DA1D4;--cplh-strong:#F2F0EA;--cplh-shadow:rgba(0,0,0,.45)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--cplh-bg:#1E2127;--cplh-line:#3A3F49;--cplh-fg:#D8D5CD;--cplh-muted:#B4B1A8;--cplh-link:#FFFFFF;--cplh-mark:#7DA1D4;--cplh-strong:#F2F0EA;--cplh-shadow:rgba(0,0,0,.45)}}
+:root[data-theme="dark"]{--cplh-bg:#1E2127;--cplh-line:#3A3F49;--cplh-fg:#D8D5CD;--cplh-muted:#B4B1A8;--cplh-link:#FFFFFF;--cplh-mark:#7DA1D4;--cplh-strong:#F2F0EA;--cplh-shadow:rgba(0,0,0,.45)}
+@media print{:root[data-theme="dark"]{--cplh-link:var(--cplh-mark)}}
 .cplh{position:relative;z-index:50;background:var(--cplh-bg);border-bottom:1px solid var(--cplh-line);color:var(--cplh-fg);font-family:'Source Sans 3',Arial,sans-serif;font-size:.95rem;line-height:1.4}
 .cplh-in{position:relative;max-width:1080px;margin:0 auto;padding-block:.6rem;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.4rem}
 .cplh-logo{display:inline-flex;min-height:25px}
@@ -219,7 +222,7 @@ window.addEventListener("storage",function(e){if(e&&e.key==="cpl_theme")a(e.newV
 .cplh-theme{display:flex;gap:.9rem;align-items:center}
 .cplh-theme span{color:var(--cplh-fg)}
 .cplh-theme button[aria-pressed="true"]{color:var(--cplh-strong);text-decoration:underline 2px}
-.cplh a:focus-visible,.cplh button:focus-visible{outline:2px solid var(--cplh-link);outline-offset:2px}
+.cplh a:focus-visible,.cplh button:focus-visible{outline:2px solid var(--cplh-mark,var(--cplh-link));outline-offset:2px}
 @media (max-width:560px){.cplh-logo img{height:32px}.cplh-end{margin-left:0}.cplh-nav li{grid-template-columns:minmax(0,1fr)}}
 </style>
 <header class="cplh" role="banner">
@@ -481,7 +484,7 @@ window.addEventListener("storage",function(e){if(e&&e.key==="cpl_theme")a(e.newV
 <!-- Ask Sierra (Sam, 2026-10-26: "on all visuals"): a chip in the bottom-right corner opens Sierra in a side bar, as on the CPL Library. -->
 <script src="../../sierra/sidebar.js" defer></script>
 <!-- cpl-library-check: one line from this piece's own accessibility check record (scripts/library_check.py) -->
-<div class="cpl-check-line"><style>.cpl-check-line{max-width:var(--cpl-measure,none);margin:24px auto 0;padding:0 16px 24px;font-size:.875rem;line-height:1.5;text-align:center;color:var(--cplh-muted,inherit)}.cpl-check-line a{color:var(--cplh-link,var(--link,inherit));font-weight:600;text-decoration:none;text-underline-offset:3px}.cpl-check-line a:is(:hover,:focus-visible){text-decoration:underline}</style><p>Passed an automated check against WCAG 2.1 AA and Section 508 (axe-core, Dec 31, 2026). A person has not yet reviewed it. <a href="https://cpl-initiative.github.io/cpl-project-tracker/library/cpl-opportunity/accessibility/20270101-015626Z.txt">Check record</a></p></div>
+<div class="cpl-check-line"><style>.cpl-check-line{max-width:var(--cpl-measure,none);margin:24px auto 0;padding:0 16px 24px;font-size:.875rem;line-height:1.5;text-align:center;color:var(--cplh-muted,inherit)}.cpl-check-line a{color:var(--cplh-link,var(--link,inherit));font-weight:600;text-decoration:none;text-underline-offset:3px}.cpl-check-line a:is(:hover,:focus-visible){text-decoration:underline}</style><p>Passed an automated check against WCAG 2.1 AA and Section 508 (axe-core, Jan 1, 2027). A person has not yet reviewed it. <a href="https://cpl-initiative.github.io/cpl-project-tracker/library/cpl-opportunity/accessibility/20270102-004123Z.txt">Check record</a></p></div>
 <!-- /cpl-library-check -->
 </body>
 </html>

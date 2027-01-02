@@ -124,7 +124,7 @@ function load(opts) {
   lb[1].click(); await settle();
   const credBtns = [...root.querySelectorAll("#cplpw-list button.cplpwc-open")];
   check("the Credentials list's titles are buttons the CSS colors like the Programs list", credBtns.length >= 2
-    && /\.cplpw-list \.cplpwc-open \{ color: var\(--cobalt\)/.test(SRC), String(credBtns.length));
+    && /\.cplpw-list \.cplpwc-open \{ color: var\(--link-text\)/.test(SRC), String(credBtns.length));
   const here = credBtns.find((b) => /Awarded Here/.test(txt(b)));
   here.click(); await settle();
   let gbar = root.querySelector(".cplpw-gbar");

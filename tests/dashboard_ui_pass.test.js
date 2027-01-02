@@ -87,7 +87,7 @@ check("excel_to_dashboard.py: the exhibit table head is --seal-blue-text on the 
   check("excel_to_dashboard.py: the card, its title, head, total row and Excel link carry no gold",
     cards.length > 500 && !/gold|mustard|227,\s*179,\s*65/.test(cards), (cards.match(/[^\n]*(gold|mustard|227,\s*179,\s*65)[^\n]*/) || [""])[0].trim());
   check("excel_to_dashboard.py: the Excel link is an underlined word, 24px tall, with no arrow",
-    /\.analytics-export-btn \{[^}]*min-height: 24px;[^}]*background: none;\s*border: 0;\s*color: var\(--cobalt\);[^}]*text-decoration: underline;/.test(cards) &&
+    /\.analytics-export-btn \{[^}]*min-height: 24px;[^}]*background: none;\s*border: 0;\s*color: var\(--link-text\);[^}]*text-decoration: underline;/.test(cards) &&
     />Download Excel<\/a>/.test(GEN) && !/analytics-export-btn[\s\S]{0,200}&#11015;/.test(GEN));
   check("excel_to_dashboard.py: the calculation panel inside a card reads blue",
     /\.exhibit-card \.algo-details summary::before,\s*\.exhibit-card \.algo-details\[open\] summary,\s*\.exhibit-card \.algo-details \.algo-label \{ color: var\(--seal-blue-text\); \}/.test(GEN));

@@ -856,7 +856,7 @@
     // Footer
     html += '<div style="padding:1rem 1.5rem;border-top:1px solid #e8e8e8;display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;">';
     html += '<div id="masterReportStatus" style="font-size:0.8rem;color:var(--text-muted);">';
-    html += '<a href="reports/CPL_Master_Report.docx" download style="color:var(--accent-link);text-decoration:underline;">Download today\'s pre-built full copy</a>';
+    html += '<a href="reports/CPL_Master_Report.docx" download style="color:var(--link-text);text-decoration:underline;">Download today\'s pre-built full copy</a>';
     html += '</div>';
     html += '<div style="display:flex;gap:0.5rem;">';
     html += '<button id="masterReportGenBtn" style="padding:8px 20px;background:var(--cobalt);color:var(--on-accent);border:none;border-radius:4px;font-weight:600;font-size:0.85rem;cursor:pointer;font-family:inherit;">Generate Master Report</button>';

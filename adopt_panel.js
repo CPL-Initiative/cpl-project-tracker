@@ -161,7 +161,7 @@
   /* Tokens: COBI's First Light names first, the public library page's names after, never a raw color. */
   var CSS = [
     ".cpladp-chip { display:inline-block; background:none; border:0; padding:0 2px; min-height:24px; font:inherit; font-size:.86rem; font-weight:600; text-align:left; cursor:pointer;",
-    "  color: var(--accent-link, var(--link)); text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; }",
+    "  color: var(--link-text, var(--accent-link, var(--link))); text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; }",
     ".cpladp-chip:hover { text-decoration-thickness:2px; }",
     ".cpladp-chip:focus-visible, .cpladp-panel :is(button, a):focus-visible, .cpladp-list :focus-visible, .cpladp-form :focus-visible { outline:2px solid var(--focus-ring, var(--accent)); outline-offset:2px; }",
     ".cpladp-panel { position:fixed; z-index:9002; top:0; right:0; bottom:0; width:min(520px, 100vw); display:flex; flex-direction:column;",
@@ -171,7 +171,7 @@
     ".cpladp-head h2 { margin:0; font-size:1.15rem; line-height:1.3; color: var(--text-strong, var(--heading)); }",
     ".cpladp-head h2:focus { outline:none; }",
     ".cpladp-head p { margin:2px 0 0; color: var(--text-body, var(--ink)); overflow-wrap:anywhere; }",
-    ".cpladp-word { flex:0 0 auto; background:none; border:0; padding:0 2px; min-height:24px; font:inherit; text-align:left; color: var(--accent-link, var(--link)); text-decoration:none; text-underline-offset:3px; cursor:pointer; }",
+    ".cpladp-word { flex:0 0 auto; background:none; border:0; padding:0 2px; min-height:24px; font:inherit; text-align:left; color: var(--link-text, var(--accent-link, var(--link))); text-decoration:none; text-underline-offset:3px; cursor:pointer; }",
     ".cpladp-word:hover, .cpladp-word:focus-visible { text-decoration:underline; }",
     ".cpladp-details { padding:0; }",
     ".cpladp-body { flex:1 1 auto; overflow:auto; padding:8px 18px 28px; line-height:1.5; }",
@@ -181,7 +181,7 @@
     ".cpladp-list .cpladp-sr { position:absolute; width:1px; height:1px; margin:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }",
     ".cpladp-row { display:grid; grid-template-columns:20px minmax(0, 1fr); gap:4px 10px; padding:10px 0; }",
     ".cpladp-row + .cpladp-row { border-top:1px solid var(--border, var(--line)); }",
-    ".cpladp-row input { width:20px; height:20px; margin:2px 0 0; accent-color: var(--accent-link, var(--link)); }",
+    ".cpladp-row input { width:20px; height:20px; margin:2px 0 0; accent-color: var(--accent-link, var(--link-mark, var(--link))); }",
     ".cpladp-row label { min-height:24px; font-weight:400; color: var(--text-strong, var(--heading)); overflow-wrap:anywhere; text-wrap:pretty; cursor:pointer; }",
     ".cpladp-row p, .cpladp-facts { grid-column:2; margin:0; font-size:.94rem; color: var(--text-muted, var(--muted)); overflow-wrap:anywhere; }",
     ".cpladp-facts { display:grid; gap:2px; color: var(--text-body, var(--ink)); }",
@@ -194,8 +194,8 @@
     ".cpladp-form textarea { min-height:74px; resize:vertical; }",
     /* The next step: the one filled button. */
     ".cpladp-send { box-sizing:border-box; width:100%; min-height:46px; padding:12px 14px; border:0; border-radius:8px; font:inherit; font-weight:700; line-height:1.35; text-align:center; cursor:pointer;",
-    "  color: var(--on-seal-blue, var(--surface)); background: var(--seal-blue, var(--link)); }",
-    ".cpladp-send:hover { background: var(--lib-primary-hover, var(--seal-blue, var(--link))); }",
+    "  color: var(--on-seal-blue, var(--surface)); background: var(--seal-blue, var(--link-mark, var(--link))); }",
+    ".cpladp-send:hover { background: var(--lib-primary-hover, var(--seal-blue, var(--link-mark, var(--link)))); }",
     ".cpladp-send[aria-disabled=true] { cursor:wait; opacity:.75; }",
     ".cpladp-err { color: var(--red-alert, var(--heading)); font-weight:600; }",
     ".cpladp-err:empty { margin-top:-12px; }",   // no line, no gap

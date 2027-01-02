@@ -146,7 +146,7 @@
   }
   function css() {
     if (document.getElementById("cpllk-css")) return;
-    var s = document.createElement("style"), bg = "var(--surface-opaque, var(--card, var(--surface, Canvas)))", ink = "var(--text-body, var(--ink, CanvasText))", strong = "var(--text-strong, var(--heading, var(--ink, CanvasText)))", link = "var(--cobalt, var(--link, LinkText))", edge = "var(--border, var(--line, GrayText))";
+    var s = document.createElement("style"), bg = "var(--surface-opaque, var(--card, var(--surface, Canvas)))", ink = "var(--text-body, var(--ink, CanvasText))", strong = "var(--text-strong, var(--heading, var(--ink, CanvasText)))", link = "var(--link-text, var(--cobalt, var(--link, LinkText)))", ring = "var(--link-mark, var(--cobalt, var(--link, LinkText)))", edge = "var(--border, var(--line, GrayText))";
     s.id = "cpllk-css";
     s.textContent = [
       ".cpllk-vh { position:absolute; width:1px; height:1px; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }",
@@ -157,7 +157,7 @@
       ":is(.cpllk-top, .cplh-nav) :is(button[data-cpllk], button[data-cpllk-close]), .cpllk-top a { min-height:25px; margin:0; padding:0; border:0; background:none; color:" + link + "; font:inherit; font-weight:600; text-align:left; text-decoration:none; cursor:pointer; }",
       ".cplh-nav button[data-cpllk] { color:var(--cplh-link, " + link + "); }",   // as the links beside it
       ":is(.cpllk-top, .cplh-nav) button:is(:hover, :focus-visible), .cpllk-top a:is(:hover, :focus-visible) { text-decoration:underline; text-underline-offset:3px; }",
-      ".cpllk :is(button, a, .cpllk-body):focus-visible { outline:2px solid " + link + "; outline-offset:2px; } .cpllk .cpllk-body:focus-visible { outline-offset:-2px; }",
+      ".cpllk :is(button, a, .cpllk-body):focus-visible { outline:2px solid " + ring + "; outline-offset:2px; } .cpllk .cpllk-body:focus-visible { outline-offset:-2px; }",
       ".cpllk-body { flex:1 1 auto; overflow:auto; overscroll-behavior:contain; padding:0 24px 24px; } .cpllk iframe { display:block; width:100%; height:60vh; border:0; }",
       ".cpllk h3 { margin:14px 0 8px; color:" + strong + "; font-size:1.25rem; } .cpllk dl { margin:0; } .cpllk dl > div { display:grid; grid-template-columns:minmax(120px, 200px) minmax(0, 1fr); gap:0 20px; padding:8px 0; border-top:1px solid " + edge + "; } .cpllk dt { color:" + strong + "; font-weight:600; } .cpllk dd { margin:0; }",
       "@media (max-width:560px) { .cpllk { width:100vw; height:100vh; height:100dvh; border:0; border-radius:0; } .cpllk-top { padding:12px 16px 10px; } .cpllk-top h2 { flex-basis:100%; } .cpllk-body { padding:0 16px 20px; } .cpllk dl > div { grid-template-columns:minmax(0, 1fr); } }"

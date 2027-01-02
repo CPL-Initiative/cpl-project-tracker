@@ -169,11 +169,11 @@ const used = [...new Set([...hcss.matchAll(/var\((--[\w-]+)/g)].map((m) => m[1])
 const rootBlock = (css.match(/:root\s*\{([\s\S]*?)\n\}/) || [, ""])[1];
 const missing = used.filter((t) => !new RegExp(t + "\\s*:").test(rootBlock));
 check("every token the header reads is defined on the Fact Sheet's :root", used.length >= 8 && !missing.length, missing.join(" "));
-const ALIAS = { "--cplh-bg": "--surface", "--cplh-line": "--border", "--cplh-fg": "--body", "--cplh-muted": "--muted", "--cplh-link": "--cobalt", "--cplh-strong": "--ink" };
+const ALIAS = { "--cplh-bg": "--surface", "--cplh-line": "--border", "--cplh-fg": "--body", "--cplh-muted": "--muted", "--cplh-link": "--link-text", "--cplh-strong": "--ink" };
 const wrong = Object.entries(ALIAS).filter(([k, v]) => !new RegExp(k + "\\s*:\\s*var\\(" + v + "\\)").test(rootBlock));
 check("the header's roles map onto the page's First Light tokens", !wrong.length, wrong.map((w) => w[0]).join(" "));
 const darkBlock = (css.match(/:root\[data-theme="dark"\]\s*\{([\s\S]*?)\}/) || [, ""])[1];
-check("the header's ground, ink, link and line follow the page's dark", ["--surface", "--ink", "--body", "--muted", "--cobalt", "--border"]
+check("the header's ground, ink, link and line follow the page's dark", ["--surface", "--ink", "--body", "--muted", "--link-text", "--border"]
   .every((t) => new RegExp(t + "\\s*:").test(darkBlock)), "dark block");
 const mins = [...hcss.matchAll(/min-(?:height|width):\s*([\d.]+)px/g)].map((m) => +m[1]);
 check("the header's controls keep the 25px public floor", mins.length >= 3 && mins.every((n) => n >= 25), mins.join(","));

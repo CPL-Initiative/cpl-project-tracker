@@ -1406,12 +1406,12 @@
   // and in the dark theme every role mapped onto a First Light dark token, so dark invents no color (commons.js's
   // TOKENS pattern). The wash itself is the Library's three :root tokens, which carry their own dark values.
   var DARK = "--cst-ink:var(--text-body); --cst-strong:var(--text-strong); --cst-muted:var(--text-muted); --cst-title:var(--text-strong); " +
-    "--cst-heading:var(--text-strong); --cst-link:var(--cobalt); --cst-link-on:var(--text-strong); --cst-accent:var(--cobalt); " +
+    "--cst-heading:var(--text-strong); --cst-link:var(--cobalt); --cst-word:var(--link-text); --cst-link-on:var(--text-strong); --cst-accent:var(--cobalt); " +
     "--cst-line:var(--border); --cst-field:var(--border-strong); --cst-surface:var(--surface-opaque); --cst-head-bg:var(--surface-subtle); " +
     "--cst-sel:var(--surface-2); --cst-pill-bg:var(--surface-2); --cst-pill-fg:var(--text-body); --cst-ph-bg:var(--surface-2); --cst-ph-fg:var(--text-strong);";
   var TOKENS = [
     "#tab-cpl-stories { --cst-ink:#17243B; --cst-strong:#17243B; --cst-muted:#58677D; --cst-title:#072C66; --cst-heading:#082B61; " +
-      "--cst-link:#0D5BC6; --cst-link-on:#082B61; --cst-accent:#1671D9; --cst-line:#D9E4EF; --cst-field:#A9C8E5; --cst-surface:#FFFFFF; " +
+      "--cst-link:#0D5BC6; --cst-word:#0D5BC6; --cst-link-on:#082B61; --cst-accent:#1671D9; --cst-line:#D9E4EF; --cst-field:#A9C8E5; --cst-surface:#FFFFFF; " +
       "--cst-head-bg:#F5FAFF; --cst-sel:#EAF4FE; --cst-pill-bg:#EAF4FE; --cst-pill-fg:#355A80; --cst-ph-bg:#EAF4FE; --cst-ph-fg:#355A80; " +
       "--cst-sans:Inter,ui-sans-serif,system-ui,sans-serif; }",
     ":root[data-theme=\"dark\"] #tab-cpl-stories { " + DARK + " }",
@@ -1450,7 +1450,7 @@
       ".cst-add{font:inherit;font-size:1.05rem;font-weight:700;color:var(--cst-surface);background:var(--cst-link);border:1px solid var(--cst-link);border-radius:8px;padding:0 22px;min-height:48px;cursor:pointer;align-self:center;}",
       ".cst-add:hover{background:var(--cst-link-on);border-color:var(--cst-link-on);}",
       // The open figures every COBI view shares (cpl-figs, commons_look.js), in this view's own colors.
-      ".cst-cards.cpl-figs{--fig-act:var(--cst-link);--fig-ink:var(--cst-heading);--fig-soft:var(--cst-muted);margin:0;}",
+      ".cst-cards.cpl-figs{--fig-act:var(--cst-word);--fig-mark:var(--cst-link);--fig-ink:var(--cst-heading);--fig-soft:var(--cst-muted);margin:0;}",
       "@media (max-width:560px){.cst-headr,.cst-cards{width:100%;}.cst-add{width:100%;}}",
       ".cst-bar{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;padding:10px 0;}",
       ".cst-find{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:flex-end;padding:12px 0 6px;}",
@@ -1467,7 +1467,7 @@
       ".cst-auds{border:0;padding:0;margin:10px 0 0;}",
       ".cst-auds legend{font-size:.8rem;font-weight:600;color:var(--cst-muted);padding:0;}",
       ".cst-audgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr));gap:0 16px;}",
-      ".cst-w{font:inherit;font-size:.92rem;color:var(--cst-link);background:none;border:0;padding:0 2px;min-height:24px;line-height:24px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;text-align:left;}",
+      ".cst-w{font:inherit;font-size:.92rem;color:var(--cst-word);background:none;border:0;padding:0 2px;min-height:24px;line-height:24px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;text-align:left;}",
       ".cst-w:hover{color:var(--cst-link-on);}",
       ".cst-w[aria-pressed='true']{color:var(--cst-link-on);font-weight:700;text-decoration-thickness:2px;}",
       ".cst-w:disabled{color:var(--cst-muted);cursor:not-allowed;}",
@@ -1571,7 +1571,7 @@
       ".cst-ch-e{left:100%;top:50%;cursor:ew-resize;}.cst-ch-se{left:100%;top:100%;cursor:nwse-resize;}.cst-ch-s{left:50%;top:100%;cursor:ns-resize;}",
       ".cst-ch-sw{left:0;top:100%;cursor:nesw-resize;}.cst-ch-w{left:0;top:50%;cursor:ew-resize;}",
       ".cst-cropping .cst-lens{z-index:2;}",
-      ".cst-live{margin:2px 0 8px;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;font-size:.9rem;}.cst-live a{color:var(--cst-link);text-underline-offset:3px;}",
+      ".cst-live{margin:2px 0 8px;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;font-size:.9rem;}.cst-live a{color:var(--cst-word);text-underline-offset:3px;}",
       ".cst-mapcard{width:315px;height:208px;max-width:100%;box-sizing:border-box;overflow:hidden;border:1px solid var(--cst-line);border-radius:8px;background:var(--cst-surface);display:flex;flex-direction:column;margin:6px 0;}",
       ".cst-mapph{position:relative;flex:none;height:104px;overflow:hidden;background:var(--cst-ph-bg);}",
       ".cst-mapph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}",
@@ -2023,7 +2023,7 @@
   // opens the full story and the words settle at the foot, against the curve.
   var HERO_TOKENS = "--surface:var(--lib-wash-top);--page:var(--lib-page);--hero-end:var(--lib-hero-end);--glow:var(--lib-glow);--glow-0:var(--lib-glow-0);" +
     "--title:var(--lib-hero-title);--heading:var(--lib-sig-head);--ink:var(--lib-sig-head);--logo-plate:var(--lib-logo-plate);--logo-pad:var(--lib-logo-pad);" +
-    "--ring:var(--lib-wash-top);--wash:rgba(255,255,255,.42);--wash-0:rgba(255,255,255,0);--link:var(--cobalt);--accent:var(--cobalt);";
+    "--ring:var(--lib-wash-top);--wash:rgba(255,255,255,.42);--wash-0:rgba(255,255,255,0);--link:var(--link-text);--accent:var(--cobalt);";
   function heroDoc(p) {
     var SH = window.CPL_STORY_HERO;
     if (!SH || !SH.header) return frameDoc("", '<p style="font-family:sans-serif;padding:16px">Loading the Hero header…</p>');

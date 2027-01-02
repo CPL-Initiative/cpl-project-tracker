@@ -42,7 +42,7 @@
     ".cplnews-toolbar input.q:focus-visible { outline:2px solid var(--cobalt); outline-offset:2px; border-color: var(--navy-secondary); }",
     ".cplnews button:focus-visible, .cplnews select:focus-visible, .cplnews-suggest input:focus-visible, .cplnews a:focus-visible { outline:2px solid var(--cobalt); outline-offset:2px; border-radius:2px; }",
     ".cplnews-seg { display:inline-flex; flex-wrap:wrap; align-items:center; gap:0 18px; }",
-    ".cplnews-word, .cplnews-seg button, .cplnews-rev button, .cplnews-suggest button, .cplnews-signin button { border:0; background:none; color:var(--cobalt); font-weight:600; padding:2px 0; min-height:24px; min-width:24px; font-size:.88rem; cursor:pointer; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; }",
+    ".cplnews-word, .cplnews-seg button, .cplnews-rev button, .cplnews-suggest button, .cplnews-signin button { border:0; background:none; color:var(--link-text); font-weight:600; padding:2px 0; min-height:24px; min-width:24px; font-size:.88rem; cursor:pointer; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; }",
     ".cplnews-word:hover, .cplnews-seg button:hover, .cplnews-rev button:hover, .cplnews-suggest button:hover, .cplnews-signin button:hover { text-decoration-thickness:2px; }",
     ".cplnews-seg button { font-weight:400; }",
     ".cplnews-seg button[aria-pressed='true'] { color: var(--text-strong); font-weight:700; text-decoration-thickness:2px; }",

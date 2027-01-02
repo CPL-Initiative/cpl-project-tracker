@@ -12,18 +12,18 @@
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
   --paper: #151514; --ink: #ECE9E2; --body: #D6D6D0; --muted: #ABABA3; --faint: #7A7A74;
   --card: #1E1E1C; --card-subtle: #262624; --rule: rgba(255,255,255,.14); --rule-strong: rgba(255,255,255,.32);
-  --here: #7DA1D4; --here-soft: rgba(125,161,212,.14); --call: #CF8F8F; --call-soft: rgba(207,143,143,.10); color-scheme: dark } }
+  --here: #7DA1D4; --link-text: #FFFFFF; --here-soft: rgba(125,161,212,.14); --call: #CF8F8F; --call-soft: rgba(207,143,143,.10); color-scheme: dark } }
 :root[data-theme="dark"] {
   --paper: #151514; --ink: #ECE9E2; --body: #D6D6D0; --muted: #ABABA3; --faint: #7A7A74;
   --card: #1E1E1C; --card-subtle: #262624; --rule: rgba(255,255,255,.14); --rule-strong: rgba(255,255,255,.32);
-  --here: #7DA1D4; --here-soft: rgba(125,161,212,.14); --call: #CF8F8F; --call-soft: rgba(207,143,143,.10); color-scheme: dark }
+  --here: #7DA1D4; --link-text: #FFFFFF; --here-soft: rgba(125,161,212,.14); --call: #CF8F8F; --call-soft: rgba(207,143,143,.10); color-scheme: dark }
 
 body { background: var(--paper); color: var(--body); font-family: var(--text); font-size: 15px; line-height: 1.5; }
 .page { max-width: 1180px; margin: 0 auto; padding-inline: 16px; padding-block: 28px 48px; display: grid; gap: 28px; }
 h1, h2, h3 { font-family: var(--display); color: var(--ink); margin: 0; text-wrap: balance; }
 .num { font-variant-numeric: tabular-nums; }
 .label { font-size: .74rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0; }
-a { color: var(--here); }
+a { color: var(--link-text, var(--here)); }
 a:focus-visible, button:focus-visible { outline: 2px solid var(--here); outline-offset: 2px; }
 
 /* header */
@@ -48,9 +48,9 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--here); outline-
 .here .node { border-color: var(--here); box-shadow: 0 0 0 6px var(--here-soft); background: radial-gradient(circle, var(--here) 0 5px, var(--card) 6px); }
 .step h3 { font-size: 1.05rem; }
 .step .state { font-size: .88rem; color: var(--muted); }
-.here .state { color: var(--here); font-weight: 600; }
+.here .state { color: var(--link-text, var(--here)); font-weight: 600; }
 .step .fact { font-size: .86rem; color: var(--body); }
-.youare { position: absolute; top: -24px; font-size: .74rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--here); }
+.youare { position: absolute; top: -24px; font-size: .74rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--link-text, var(--here)); }
 .left { margin: 18px 0 0; padding-top: 14px; border-top: 1px solid var(--rule); display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
 .left .big { font-family: var(--display); font-size: 1.7rem; color: var(--ink); line-height: 1; }
 .chip { font-size: .86rem; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--rule-strong); color: var(--body); background: var(--card-subtle); }
@@ -64,7 +64,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--here); outline-
 .part h3 { font-family: var(--text); font-size: 1rem; font-weight: 700; }
 .status { justify-self: start; font-size: .78rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
 .part.going { border-color: var(--here); }
-.part.going .status { color: var(--here); }
+.part.going .status { color: var(--link-text, var(--here)); }
 .part.call { border-color: var(--call); background: var(--call-soft); }
 .part.call .status { color: var(--call); }
 .part .what { font-size: .9rem; color: var(--body); margin: 0; }

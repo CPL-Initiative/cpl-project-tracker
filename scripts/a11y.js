@@ -57,6 +57,8 @@
      · text/background contrast of every painted pair, composited through
        ancestors and scored at a gradient's worst stop. Pairs it CANNOT compute
        (an image) are reported as unmeasurable, never counted as passes.
+     · a blue word on a dark ground, where the config asks (`noBlueWordsInDark`) and
+       the page itself is dark: a house rule, read from the same painted pairs
      · heading order, and skipped levels
      · a focus indicator on every focusable element
    and once per target:
@@ -190,9 +192,19 @@ async function readDrawnGrounds(page, words) {
           if (!worst || ratio < worst.ratio) worst = { ratio, bg: `rgb(${d[i]}, ${d[i + 1]}, ${d[i + 2]})` };
         }
       });
-      return worst && { el: w.el, fg: w.color, bg: worst.bg, over: "a drawn ground, read from its pixels", size: w.size, text: w.text, need: w.need, ratio: Math.round(worst.ratio * 100) / 100, pass: worst.ratio >= w.need };
+      return worst && { el: w.el, fg: w.color, ink: w.ink, bg: worst.bg, over: "a drawn ground, read from its pixels", size: w.size, text: w.text, need: w.need, ratio: Math.round(worst.ratio * 100) / 100, pass: worst.ratio >= w.need };
     });
   }, { shot, words });
+}
+
+/* A word's own color and the ground under it: is it a blue, and lighter than that ground? A blue is a hue of 195 to 250 with more than a fifth of saturation
+   (HSB), so a near-white tint is none, and a navy word on a light patch is darker than its ground. Colors are "#RRGGBB" or "rgb(r, g, b)". */
+function blueWord(ink, ground) {
+  const of = (c) => (/^#/.test(c) ? [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)) : (String(c).match(/[\d.]+/g) || [0, 0, 0]).slice(0, 3).map(Number));
+  const light = ([r, g, b]) => 0.2126 * r ** 2.2 + 0.7152 * g ** 2.2 + 0.0722 * b ** 2.2;
+  const [r, g, b] = of(ink), hi = Math.max(r, g, b), d = hi - Math.min(r, g, b);
+  const hue = !d ? 0 : 60 * (hi === r ? ((g - b) / d + 6) % 6 : hi === g ? (b - r) / d + 2 : (r - g) / d + 4);
+  return d / (hi || 1) > 0.2 && hue >= 195 && hue <= 250 && light([r, g, b]) > light(of(ground));
 }
 
 /* page.evaluate() serializes its argument, and a config carries a `seed`
@@ -575,7 +587,7 @@ function CONTRAST() {
       if (ink.share < 0.5) seen.delete(label + "|" + cs.color);   // little or none of it shows, so the next word of its kind is measured too
       if (ink.covered) covered.push({ el: label, text });          // named on every run (coveredLine)
       if (ink.covered || ink.spoken) { notPainted.push(label); return; }
-      unmeasurable.push({ el: label, color: cs.color, why: image ? "image background" : "no opaque background found", fg, need, size, text, boxes: ink.boxes });
+      unmeasurable.push({ el: label, color: cs.color, ink: hex(fg), why: image ? "image background" : "no opaque background found", fg, need, size, text, boxes: ink.boxes });
       return;
     }
 
@@ -592,14 +604,14 @@ function CONTRAST() {
     });
     const found = { el: label, ratio: Math.round(worst * 100) / 100, need, pass: worst >= need - 0.005,
                     size: Math.round(size * 10) / 10, text,
-                    fg: worstFg ? hex(worstFg) : null, bg: worstBg ? hex(worstBg) : null,
+                    ink: hex(fg), fg: worstFg ? hex(worstFg) : null, bg: worstBg ? hex(worstBg) : null,
                     over: stops ? `gradient (worst of ${candidates.length} stops)` : "solid" };
     if (stops && asksPixels(found, stops, ground)) {
       const ink = inkBoxes(el, cs);
       if (ink.share < 0.5) seen.delete(label + "|" + cs.color);
       if (ink.covered) covered.push({ el: label, text });
       if (ink.covered || ink.spoken) { notPainted.push(label); return; }
-      unmeasurable.push({ el: label, color: cs.color, why: "a gradient", fg, need, size, text, boxes: ink.boxes, stop: found });
+      unmeasurable.push({ el: label, color: cs.color, ink: hex(fg), why: "a gradient", fg, need, size, text, boxes: ink.boxes, stop: found });
       return;
     }
     results.push(found);
@@ -925,6 +937,8 @@ function MOTION(known) {
           c.results.push(...drawn.filter(Boolean), ...unseen.filter((u) => u.stop).map((u) => u.stop));
           const fails = c.results.filter((x) => !x.pass);
           fails.forEach((f) => note(route.name, `contrast  ${f.ratio}:1 (needs ${f.need}) ${f.fg || "?"} on ${f.bg || "?"} ${f.el} ${f.size}px [${f.over}] "${f.text}"`));
+          if (CFG.noBlueWordsInDark && await page.evaluate(() => { const t = document.documentElement.getAttribute("data-theme"); return t === "dark" || (t !== "light" && matchMedia("(prefers-color-scheme: dark)").matches); }))
+            c.results.filter((x) => x.bg && blueWord(x.ink, x.bg)).forEach((x) => note(route.name, `words     blue on the dark page: ${x.ink} on ${x.bg} ${x.el} "${x.text}"`));
           c.unmeasurable.forEach((u) => note(route.name, `contrast  unmeasurable: ${u.el} ${u.color} — ${u.why}`));
           c.unread.forEach((u) => note(route.name, `contrast  color not read: ${u}`));
           if (c.covered.length) console.log(coveredLine(route.name, c.covered));

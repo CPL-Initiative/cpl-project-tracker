@@ -72,9 +72,9 @@
       s + "rowtop { display:flex; justify-content:space-between; gap:12px; font-size:.92rem; }",
       s + "rowtop span:last-child { font-weight:700; color:var(--text-strong); white-space:nowrap; font-variant-numeric:tabular-nums; }",
       s + "warn { color:var(--mustard-text); font-weight:600; }",
-      s + "page a { color:var(--cobalt); text-underline-offset:3px; }",
+      s + "page a { color:var(--link-text); text-underline-offset:3px; }",
       // Controls are underlined words (Sam, 2026-10-09): no border, no fill, 24px tall.
-      "button." + p + "w { all:unset; cursor:pointer; min-height:24px; color:var(--cobalt); text-decoration:underline; text-underline-offset:3px; overflow-wrap:anywhere; }",
+      "button." + p + "w { all:unset; cursor:pointer; min-height:24px; color:var(--link-text); text-decoration:underline; text-underline-offset:3px; overflow-wrap:anywhere; }",
       "button." + p + "w:hover { text-decoration-thickness:2px; }",
       "button." + p + "w:focus-visible, " + s + "page a:focus-visible { outline:2px solid var(--seal-blue); outline-offset:2px; border-radius:2px; }"
     ].join("\n");

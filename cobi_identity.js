@@ -218,7 +218,7 @@
       "padding:.25rem .3rem!important;min-height:24px;box-sizing:border-box;",
       "display:inline-flex!important;align-items:center;gap:.3rem;",
       "white-space:nowrap;transition:color .15s;color:var(--text-muted,#5C5C55)!important;}",
-      ".cobi-ident-btn:hover{color:var(--cobalt,#0047AB)!important;}",
+      ".cobi-ident-btn:hover{color:var(--link-text,#0047AB)!important;}",
       ".cobi-ident-btn:focus-visible{outline:2px solid var(--cobalt,#0047AB);outline-offset:2px;}",
       // State is carried by the WORD in the label; the tint only reinforces it.
       ".cobi-ident-btn.is-on{color:var(--hunter,#2C601A)!important;}",
@@ -237,7 +237,7 @@
       ".cobi-ident-lbl{font-family:'Source Sans 3',sans-serif;font-size:.68rem;letter-spacing:.06em;",
       "text-transform:uppercase;color:var(--text-muted,#5C5C55);margin:0 0 .2rem;font-weight:700;}",
       ".cobi-ident-act{font-family:'Source Sans 3',sans-serif;font-size:.78rem;font-weight:600;",
-      "color:var(--cobalt,#0047AB);background:none;border:none;text-align:left;cursor:pointer;padding:.25rem 0;}",
+      "color:var(--link-text,#0047AB);background:none;border:none;text-align:left;cursor:pointer;padding:.25rem 0;}",
       ".cobi-ident-act:hover{text-decoration:underline;}",
       ".cobi-ident-act:focus-visible{outline:2px solid var(--cobalt,#0047AB);outline-offset:2px;}",
       // The note is what stops the pane over-claiming what a credential opens —

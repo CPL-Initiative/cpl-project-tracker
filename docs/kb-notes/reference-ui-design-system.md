@@ -1,7 +1,7 @@
 ---
 title: Reference — Dashboard UI design system (tokens + canonical components)
 created: 2026-06-04
-updated: 2026-12-29
+updated: 2027-01-01
 tags: [reference, ui, design-system, css, dashboard, aesthetics]
 kb-status: published
 obsidian-folder: cpl-project-tracker/kb-notes
@@ -61,7 +61,7 @@ inlining a hex.
 **The five accents — one job each, always glyph-paired (▲▼ ✓ ⚠ ⚙ ✨):**
 | Token | Hex | Job |
 |---|---|---|
-| `--cobalt` (+`--accent-link`, `--focus-ring`) | `#0047AB` | interactive · links · focus · selection |
+| `--cobalt` (+`--accent-link`, `--focus-ring`) | `#0047AB` | interactive · focus · selection; a clickable word takes `--link-text`, this blue in light and white in dark |
 | `--crimson` (+`--red-alert`) | `#920000` | negative · alerts · audit flags · LIVE dot |
 | `--hunter` (+`--green-progress`) | `#2C601A` | positive · savings · human-verified |
 | `--violet` | `#6D28D9` | machine-generated · inferred · suggested |
@@ -188,13 +188,16 @@ for every view.
 **The rule: a control is a blue word, with no border, no fill and no underline at
 rest.** The underline returns on hover and on keyboard focus. Inside a sentence, or
 on the blue header, the word is also weight 600. One action is the exception: the
-next step on a screen is a filled button (Sam, 2026-12-13).
+next step on a screen is a filled button (Sam, 2026-12-13). In dark mode the word is
+white (Sam, 2027-01-01: *"the blue font doesn't look good to me, better to have it
+white..."*), through the role `--link-text`; its ring, its edge and a check box keep
+the blue.
 
 | Requirement | Why it keeps AA |
 |---|---|
 | Weight 600 inside a sentence or on the blue header | The cue that is not color (1.4.1). Cobalt beside the body text measures 1.35 to 1, where color alone would need 3 to 1, and on the blue header every word is white. A control that stands apart is told by its place. |
 | The underline on `:hover` and `:focus-visible` | The pointer and the keyboard each see that the word acts. |
-| `var(--cobalt)` text | Clears 4.5:1 on white and on the page ground in both themes (the Fact Sheet's dark `--cobalt` is `#7DA1D4`). |
+| `var(--link-text)` | The cobalt in light and white in dark, so it clears 4.5:1 on the page ground and on a card in both. A page with a link role of its own (`--link`) turns that role white in dark, and a script that such a page runs too writes `var(--link-text, var(--cobalt))`. |
 | `min-height: 24px`, words at least 18px apart | WCAG 2.2 target size, 2.5.8 (AA). The old boxed buttons met the 44px AAA size; AA does not require it. |
 | A visible `:focus-visible` ring | Keyboard focus, 2.4.7. The underline joins the ring and never replaces it. Never `outline:none` inline. |
 | `<button>` where it acts, `<a>` where it goes | A screen reader names the role from the element, so the look can change without the meaning changing. |
@@ -207,7 +210,7 @@ color alone.
 **The CSS,** the shape a view takes as it converts:
 
 ```css
-.word { border:0; background:none; color:var(--cobalt); padding:2px 0;
+.word { border:0; background:none; color:var(--link-text); padding:2px 0;
   min-height:24px; text-decoration:none; }
 p .word, .cpl-band .word { font-weight:600; }
 .word:hover, .word:focus-visible { text-decoration:underline;

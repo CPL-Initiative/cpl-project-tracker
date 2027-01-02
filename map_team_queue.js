@@ -466,7 +466,7 @@
       ".mtq-why { font-size:.72rem; color: var(--text-muted); margin:6px 0 0; font-style:italic; }",
       ".mtq-names { font-size:.75rem; color: var(--text-muted); margin:5px 0 0; }",
       ".mtq-go { font-size:.8rem; }",
-      ".mtq-go a { color: var(--cobalt); font-weight:600; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; display:inline-flex; align-items:center; min-height:24px; }",
+      ".mtq-go a { color: var(--link-text); font-weight:600; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; display:inline-flex; align-items:center; min-height:24px; }",
       ".mtq-go a:hover { text-decoration-thickness:2px; }",
       ".mtq-go a:focus-visible { outline:2px solid var(--seal-blue); outline-offset:2px; }",
       ".mtq-badge { font-size:.66rem; text-transform:uppercase; letter-spacing:.04em; border-radius:3px;"

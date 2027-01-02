@@ -56,7 +56,7 @@ function makeDom(proxy) {
   const css = (doc.getElementById("car-css") || {}).textContent || "";
   const btnRule = (css.match(/\.car-btn\{[^}]*\}/) || [""])[0];
   check("(a) the control rule: no border, no fill, CO blue, underlined, 24px",
-    /border:0/.test(btnRule) && /background:none/.test(btnRule) && /color:var\(--cobalt\)/.test(btnRule)
+    /border:0/.test(btnRule) && /background:none/.test(btnRule) && /color:var\(--link-text\)/.test(btnRule)
       && /text-decoration:underline/.test(btnRule) && /min-height:24px/.test(btnRule));
   check("(a) no filled primary button remains", !/car-btn-go/.test(SRC));
   check("(a) a keyboard focus ring on the controls and the preview",

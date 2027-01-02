@@ -333,7 +333,7 @@
       ".ncc a{color:var(--cipx-link);}",
       ".ncc-form{margin-top:8px;padding-top:8px;border-top:1px solid var(--cipx-border);}",
       ".ncc-field{margin-top:8px;}.ncc-field label{display:block;font-size:.8rem;color:var(--cipx-text-soft);margin-bottom:3px;}",
-      ".ncc-field select,.ncc-field input{font:inherit;font-size:.9rem;width:100%;max-width:560px;min-height:34px;box-sizing:border-box;padding:5px 8px;border:1px solid var(--cipx-muted);border-radius:6px;background:var(--cipx-surface);color:var(--cipx-text);}",
+      ".ncc-field select,.ncc-field input{font:inherit;font-size:.9rem;width:100%;max-width:560px;min-height:34px;box-sizing:border-box;padding:5px 8px;border:1px solid var(--cipx-edge,var(--cipx-muted));border-radius:6px;background:var(--cipx-surface);color:var(--cipx-text);}",
       ".ncc-link:focus-visible,.ncc-go:focus-visible,.ncc-field select:focus-visible,.ncc-field input:focus-visible{outline:2px solid var(--cipx-focus);outline-offset:2px;}",
       ".ncc-msg{margin:4px 0 0;font-size:.84rem;color:var(--cipx-text-soft);}.ncc-msg:empty{display:none;}",
       ".ncc-intro{margin:0 0 12px;}"

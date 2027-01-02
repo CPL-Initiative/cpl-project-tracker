@@ -69,7 +69,7 @@
     BAND + " .cplpf-list { position:absolute; top:calc(100% + 8px); right:var(--cplpf-side); box-sizing:border-box; width:min(36rem, calc(100% - 2 * var(--cplpf-side))); max-height:70vh; overflow:auto; margin:0; padding:6px 20px; list-style:none; border:1px solid var(--border-strong); border-radius:12px; background:var(--surface-opaque); color:var(--text-body); }",
     BAND + " .cplpf-list li { padding:9px 0; }", BAND + " .cplpf-list li + li { border-top:1px solid var(--border-subtle); }",
     BAND + " .cplpf-list li > span { display:block; color:var(--text-muted); font-size:.96rem; line-height:1.4; }",
-    BAND + " .cplpf-item { display:inline-block; min-height:24px; padding:0; border:0; background:none; font:600 1rem/1.5 " + SANS + "; color:var(--cobalt); text-align:left; text-decoration:none; cursor:pointer; }",
+    BAND + " .cplpf-item { display:inline-block; min-height:24px; padding:0; border:0; background:none; font:600 1rem/1.5 " + SANS + "; color:var(--link-text); text-align:left; text-decoration:none; cursor:pointer; }",
     BAND + " .cplpf-item:is(:hover, :focus-visible) { text-decoration:underline; text-underline-offset:3px; }",
     BAND + " .cplpf-item:focus-visible { outline:3px solid var(--focus-ring); outline-offset:3px; border-radius:3px; }",
     BAND + " .cplpf-word, " + BAND + " .cplpf-word[aria-pressed=true] { color:inherit; font-weight:600; }",
@@ -117,13 +117,13 @@
     "@container cplpfb (max-width:340px) { " + BAND + " .shh-mark { width:84px; } }",   // the smallest phone: clear of the college's logo
     "@media (prefers-reduced-motion:reduce) { " + BAND + " .shh-slide { transition:none; } }",
     /* The full story opens over the page, outside the tab, in the page's own roles (Light and Dark). */
-    ".shm { --surface:var(--surface-opaque); --ink:var(--text-body); --title:var(--text-strong); --heading:var(--text-strong); --link:var(--cobalt); --accent:var(--focus-ring); --line:var(--border); --sans:" + SANS + "; }",
+    ".shm { --surface:var(--surface-opaque); --ink:var(--text-body); --title:var(--text-strong); --heading:var(--text-strong); --link:var(--link-text); --accent:var(--focus-ring); --line:var(--border); --sans:" + SANS + "; }",
     /* On paper the header is its words. */
     "@media print { " + BAND + " { margin:0; color:var(--text-strong); background:none; } " + BAND + " .cplpf-who, " + BAND + " .shh-photo, " + BAND + " .shh-sig, " + BAND + " .cplpf-pause { display:none !important; } " + BAND + " .cplpf-head, " + BAND + " .shh { min-height:0 !important; } }",
 
     /* The page's own parts. */
     IN + " { container:cplpf / inline-size; color:var(--text-body); font:16px/1.5 " + SANS + "; }",
-    TAB + " .cplpf-word { display:inline-block; min-width:24px; min-height:24px; margin:0; padding:0; border:0; background:none; font:inherit; color:var(--cobalt); text-align:left; text-decoration:none; text-underline-offset:3px; cursor:pointer; }",
+    TAB + " .cplpf-word { display:inline-block; min-width:24px; min-height:24px; margin:0; padding:0; border:0; background:none; font:inherit; color:var(--link-text); text-align:left; text-decoration:none; text-underline-offset:3px; cursor:pointer; }",
     TAB + " .cplpf-word:hover, " + TAB + " .cplpf-word:focus-visible { text-decoration:underline; }",
     TAB + " p .cplpf-word { font-weight:600; }",
     TAB + " .cplpf-word[aria-pressed=true] { color:var(--text-strong); font-weight:700; text-decoration:none; }",
@@ -132,7 +132,7 @@
     TAB + " .cplpf-go { display:inline-block; min-height:46px; padding:12px 22px; border:0; border-radius:8px; background:var(--seal-blue); color:var(--on-seal-blue, var(--white)); font:700 1rem/1.35 " + SANS + "; text-align:center; cursor:pointer; }",
     TAB + " .cplpf-go:hover { background:var(--lib-primary-hover, var(--seal-blue)); }",
     /* A button beside the page's one filled button: the same size, outlined (Sam, 2026-12-28, See all N programs). */
-    TAB + " .cplpf-go.second { padding:10px 20px; border:2px solid currentColor; background:var(--surface-opaque); color:var(--link-text, var(--cobalt)); }",
+    TAB + " .cplpf-go.second { padding:10px 20px; border:2px solid var(--cobalt); background:var(--surface-opaque); color:var(--link-text, var(--cobalt)); }",
     TAB + " .cplpf-go.second:hover { background:var(--surface-subtle); }",
     IN + " .cplpf-box { margin:20px 0 0; padding:22px clamp(16px, 2.4vw, 30px) 26px; background:var(--surface-opaque); border:1px solid var(--border); border-radius:14px; }",
     IN + " .cplpf-h2 { margin:0 0 4px; font:700 1.5rem/1.2 " + SANS + "; color:var(--text-strong); }",

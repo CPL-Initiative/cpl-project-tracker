@@ -40,7 +40,7 @@ check("(b) no raw hex outside a var() fallback: " + (hex.join(" ") || "none"), !
 // (c)
 const word = (code.match(/\.wpg-btn, \.wpg-modal-card \.wpg-modal-actions button[^{]*\{[^}]*\}/) || [""])[0];
 check("(c) the controls are underlined cobalt words, 24px tall, no border, no fill",
-  /border:0 !important/.test(word) && /background:none/.test(word) && /color:var\(--cobalt\)/.test(word)
+  /border:0 !important/.test(word) && /background:none/.test(word) && /color:var\(--link-text\)/.test(word)
     && /min-height:24px/.test(word) && /text-decoration:underline/.test(word));
 check("(c) no button carries an inline style",
   !/"class": "wpg-btn[^"]*",\s*"style"/.test(code));

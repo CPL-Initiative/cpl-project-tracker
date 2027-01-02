@@ -172,8 +172,8 @@
       "width:0;height:0;border-left:3.5px solid transparent;border-right:3.5px solid transparent;",
       "border-top:4px solid currentColor;color:var(--text-muted,#5C5C55);",
       "transform:translateY(-2px);pointer-events:none;}",
-      ".cobi-theme:hover::after{color:var(--cobalt,#0047AB);}",
-      ".cobi-theme select:hover{color:var(--cobalt,#0047AB);border-color:var(--border,rgba(28,28,26,.14));}",
+      ".cobi-theme:hover::after{color:var(--link-text,#0047AB);}",
+      ".cobi-theme select:hover{color:var(--link-text,#0047AB);border-color:var(--border,rgba(28,28,26,.14));}",
       // The options themselves are painted by the UA from color-scheme; giving
       // them an explicit pair keeps Firefox's popup readable in dark too.
       ".cobi-theme option{background:var(--surface-opaque,#fff);color:var(--text-body,#3A3A36);}",

@@ -342,6 +342,7 @@
     "csr_explainer_link.test.js": 7,
     "csr_person_count_agrees.test.js": 7,
     "cvma_three_rows_s649.test.js": 15,
+    "dark_words_white.test.js": 45,
     "dash_path_to_2030.test.js": 49,
     "dashboard_ui_pass.test.js": 49,
     "decision_sheet_high_water.test.js": 13,

@@ -2621,6 +2621,7 @@ def _dual_progress_html(prog):
     def _bar(label, pct, fill_color, text_color=None):
         # The words take the text grade (--mustard-text for the gold Stretch
         # bar): --gold-accent is a fill, 1.95:1 as ink on white (S354 UI pass).
+        # A blue bar's words take --link-text, white in the dark (Sam, 2027-01-01).
         if pct is None:
             return ""
         met = pct >= 100
@@ -2640,7 +2641,7 @@ def _dual_progress_html(prog):
         f'                <div class="akpi-progress" style="margin-top:0.5rem;">\n'
         f'                    <div style="font-size:0.6rem;color:var(--text-muted);margin-bottom:0.25rem;" '
         f'title="Cumulative actual ÷ the {prog["fy_label"]} cumulative target">Progress vs {prog["fy_label"]} target</div>\n'
-        + _bar("Goal", prog.get("goal_pct"), "var(--cobalt)")
+        + _bar("Goal", prog.get("goal_pct"), "var(--cobalt)", "var(--link-text)")
         + _bar("Stretch", prog.get("stretch_pct"), "var(--gold-accent)", "var(--mustard-text)")
         + f'                </div>\n'
     )
@@ -2695,7 +2696,7 @@ def render_activity_kpis_html(activity_kpis, annual_goals=None, update_log=None,
         elif avg_pct >= 50:
             bar_color, label_color = "var(--gold-accent)", "var(--mustard-text)"  # gold bar, readable label
         elif avg_pct >= 25:
-            bar_color = label_color = "var(--cobalt)"  # blue
+            bar_color, label_color = "var(--cobalt)", "var(--link-text)"  # blue bar; its words are white in the dark
         else:
             bar_color, label_color = "#888", "var(--text-muted)"  # gray bar, readable label (#888 ink is 3.54:1)
 
@@ -2736,14 +2737,14 @@ def render_activity_kpis_html(activity_kpis, annual_goals=None, update_log=None,
                  f'                <span style="display:inline-flex;flex-wrap:wrap;gap:0.3rem 0.8rem;align-items:center;">\n'
                  f'                <a href="#raci" class="act-raci-link" data-raci-key="activity:{act_num}" title="Who\'s Responsible / Accountable / Consulted / Informed for this Activity — hover for the roster, click to open Team &amp; RACI" '
                  f'onclick="try{{sessionStorage.setItem(\'cpl_raci_focus\',\'activity:{act_num}\')}}catch(e){{}}" '
-                 f'style="display:inline-flex;align-items:center;min-height:24px;font-size:0.72rem;font-weight:600;color:var(--accent-link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;white-space:nowrap;">RACI</a>\n'
+                 f'style="display:inline-flex;align-items:center;min-height:24px;font-size:0.72rem;font-weight:600;color:var(--link-text);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;white-space:nowrap;">RACI</a>\n'
                  # No Update link here (S377): an Activity's summary is drafted by
                  # Refresh summaries (activity_summaries.js) and posted by a reviewer.
                  f'                <a href="#raci" class="act-nudge-link" title="Nudge this Activity\'s Responsible / Accountable people for a status update (opens your mail app — nothing is auto-sent)" '
                  f'onclick="try{{sessionStorage.setItem(\'cpl_nudge_focus\',\'activity:{act_num}\')}}catch(e){{}}" '
-                 f'style="display:inline-flex;align-items:center;min-height:24px;font-size:0.72rem;font-weight:600;color:var(--accent-link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;white-space:nowrap;">Nudge</a>\n'
+                 f'style="display:inline-flex;align-items:center;min-height:24px;font-size:0.72rem;font-weight:600;color:var(--link-text);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;white-space:nowrap;">Nudge</a>\n'
                  f'                <a href="#workplan-goals" class="act-targets-link" title="Annual + 2030 targets live on the Annual Workplan Goals tab" '
-                 f'style="display:inline-flex;align-items:center;min-height:24px;font-size:0.72rem;font-weight:600;color:var(--accent-link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;white-space:nowrap;">Targets &#8599; Annual Workplan Goals</a>\n'
+                 f'style="display:inline-flex;align-items:center;min-height:24px;font-size:0.72rem;font-weight:600;color:var(--link-text);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;white-space:nowrap;">Targets &#8599; Annual Workplan Goals</a>\n'
                  f'                </span>\n'
                  f'            </div>\n')
         # Activity Lead — driven LIVE from the RACI Responsible by card_raci.js
@@ -2931,7 +2932,7 @@ def render_activity_kpis_html(activity_kpis, annual_goals=None, update_log=None,
                 elif pct >= 50:
                     pbar_color, plabel_color = "var(--gold-accent)", "var(--mustard-text)"
                 elif pct >= 25:
-                    pbar_color = plabel_color = "var(--cobalt)"
+                    pbar_color, plabel_color = "var(--cobalt)", "var(--link-text)"  # blue bar; its words are white in the dark
                 else:
                     pbar_color, plabel_color = "#888", "var(--text-muted)"  # gray bar, readable label
                 if continue_manual_bar:
@@ -12769,7 +12770,7 @@ EXHIBIT_ANALYSIS_CSS = """
 .budget-auth-widget input[type=email] { padding:0.4rem 0.6rem; border:1px solid var(--border-strong);
     border-radius:5px; font-size:0.85rem; min-width:200px; }
 /* Controls are underlined words (First Light, Sam 2026-10-09; S363 UI pass). */
-.budget-btn { border:0; background:none; color:var(--cobalt); font-weight:600; padding:2px 0;
+.budget-btn { border:0; background:none; color:var(--link-text); font-weight:600; padding:2px 0;
     min-height:24px; font-size:0.85rem; cursor:pointer; text-decoration:underline;
     text-decoration-thickness:1px; text-underline-offset:3px; }
 .budget-btn:hover { text-decoration-thickness:2px; }
@@ -12930,7 +12931,7 @@ body::before {
     padding: 2px 0;
     background: none;
     border: 0;
-    color: var(--cobalt);
+    color: var(--link-text);
     font-size: 0.75rem;
     font-weight: 600;
     text-decoration: underline;
@@ -13074,7 +13075,7 @@ body::before {
 }
 .sw-also-entered > summary {
     font-size: 0.7rem;
-    color: var(--cobalt);
+    color: var(--link-text);
     cursor: pointer;
     list-style: none;
     user-select: none;
@@ -13173,7 +13174,7 @@ body::before {
 /* Badges */
 .sw-badge { display:inline-block; font-size:0.58rem; font-weight:700; padding:1px 5px; border-radius:3px; text-transform:uppercase; letter-spacing:0.03em; }
 .sw-badge-ccc { background:rgba(44,96,26,0.16); color:var(--hunter); border:1px solid rgba(44,96,26,0.35); }
-.sw-badge-local { background:rgba(0,71,171,0.10); color:var(--cobalt); border:1px solid rgba(0,71,171,0.25); }
+.sw-badge-local { background:rgba(0,71,171,0.10); color:var(--link-text); border:1px solid rgba(0,71,171,0.25); }
 /* Credit recs toggle */
 .sw-recs-toggle { cursor:pointer; color:var(--seal-blue-text); font-weight:600; }
 .sw-recs-toggle:hover { text-decoration:underline; }
@@ -13227,7 +13228,7 @@ body::before {
 .wpg-assoc-edit-hint { color:var(--text-faint); font-size:0.72rem; opacity:0; transition:opacity 0.15s; }
 .wpg-assoc-cell.wpg-assoc-on { cursor:pointer; border-radius:4px; transition:background 0.15s; }
 .wpg-assoc-cell.wpg-assoc-on:hover { background:rgba(0,71,171,0.06); }
-.wpg-assoc-cell.wpg-assoc-on:hover .wpg-assoc-edit-hint { opacity:1; color:var(--cobalt); }
+.wpg-assoc-cell.wpg-assoc-on:hover .wpg-assoc-edit-hint { opacity:1; color:var(--link-text); }
 .wpg-assoc-cell.wpg-assoc-saving { background:#FFF8E1 !important; }
 .wpg-assoc-cell.wpg-assoc-saved { background:#E8F5E9 !important; transition:background 0.4s; }
 .wpg-assoc-cell.wpg-assoc-error { background:#FFEBEE !important; transition:background 0.4s; }
@@ -15208,7 +15209,7 @@ def main():
             proj_info_parts.append(
                 f'<details class="project-description" style="max-width:800px;margin:0.4rem auto 0;'
                 f'cursor:pointer;">'
-                f'<summary style="font-size:0.82rem;color:var(--light-blue);font-weight:600;'
+                f'<summary style="font-size:0.82rem;color:var(--light-blue-text);font-weight:600;'
                 f'list-style:none;display:inline-flex;align-items:center;gap:0.3rem;">'
                 f'<span class="desc-arrow" style="width:0;height:0;border-top:3.5px solid transparent;border-bottom:3.5px solid transparent;border-left:4px solid currentColor;transition:transform 0.2s;flex:none;"></span>'
                 f' Project Description</summary>'

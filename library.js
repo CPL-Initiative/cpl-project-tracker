@@ -586,7 +586,7 @@
         "text-decoration:underline;text-underline-offset:3px;cursor:pointer;background:transparent;border:0;border-bottom:3px solid transparent;border-radius:0;}",
       R + " .lib-views button[aria-pressed='true']{color:var(--seal-blue-text);font-weight:700;text-decoration:none;border-bottom-color:var(--cobalt);}",
       R + " .lib-views button:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px;}",
-      R + " .lib-memlink{align-self:center;display:inline-flex;align-items:center;min-height:24px;margin:0 0 4px 12px;color:var(--accent-link);text-decoration:none;}",
+      R + " .lib-memlink{align-self:center;display:inline-flex;align-items:center;min-height:24px;margin:0 0 4px 12px;color:var(--link-text);text-decoration:none;}",
       R + " .lib-memlink:hover," + R + " .lib-memlink:focus-visible{text-decoration:underline;}",
       R + " h2.lib-h.lib-top{font-size:32px;line-height:1.2;margin:0 0 12px;}",
       R + " h2.lib-h{font-family:'Playfair Display',Georgia,serif;font-weight:700;color:var(--text-strong);font-size:1.25rem;line-height:1.25;margin:0;text-wrap:balance;}",
@@ -615,7 +615,7 @@
       R + " .lib-seg button{font:inherit;font-size:.92rem;background:var(--surface-opaque);color:var(--text-body);border:0;border-right:1px solid var(--border);padding:6px 12px;min-height:36px;cursor:pointer;}",
       R + " .lib-seg button:last-child{border-right:0;}",
       R + " .lib-seg button[aria-pressed=\"true\"]{background:var(--cobalt);color:var(--on-accent);font-weight:600;}",
-      R + " .lib-btn{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:6px 14px;border-radius:6px;border:1px solid var(--border-strong);background:var(--surface-opaque);color:var(--cobalt);font:inherit;font-weight:600;font-size:.92rem;text-decoration:none;cursor:pointer;white-space:nowrap;}",
+      R + " .lib-btn{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:6px 14px;border-radius:6px;border:1px solid var(--border-strong);background:var(--surface-opaque);color:var(--link-text);font:inherit;font-weight:600;font-size:.92rem;text-decoration:none;cursor:pointer;white-space:nowrap;}",
       R + " .lib-btn:hover{background:var(--surface-subtle);}",
       R + " .lib-resume:focus-within{outline:2px solid var(--cobalt);outline-offset:2px;}",
       R + " .lib-btn.primary{background:var(--cobalt);border-color:var(--cobalt);color:var(--on-accent);}",
@@ -649,13 +649,13 @@
       R + " .lib-item.has-thumb{grid-template-columns:176px minmax(0,1fr) auto;}",
       R + " .lib-size{font-family:inherit;font-size:.92rem;font-weight:400;color:var(--text-muted);white-space:nowrap;margin-left:8px;}",
       R + " .lib-kwline{display:flex;align-items:center;gap:10px;}" + R + " .lib-kwline input{flex:1 1 auto;min-width:0;}",
-      R + " .lib-word{display:inline-flex;align-items:center;min-height:24px;padding:0 2px;background:none;border:0;font:inherit;font-weight:600;font-size:.95rem;color:var(--cobalt);text-decoration:underline;text-underline-offset:3px;cursor:pointer;text-align:left;white-space:nowrap;}",
+      R + " .lib-word{display:inline-flex;align-items:center;min-height:24px;padding:0 2px;background:none;border:0;font:inherit;font-weight:600;font-size:.95rem;color:var(--link-text);text-decoration:underline;text-underline-offset:3px;cursor:pointer;text-align:left;white-space:nowrap;}",
       R + " .lib-word:hover{text-decoration-thickness:2px;}",
       R + " .lib-word:focus-visible{outline:2px solid var(--cobalt);outline-offset:2px;}",
       R + " .lib-word.lead{font-weight:700;font-size:1.05rem;}",
       R + " .lib-word[disabled]{color:var(--text-muted);cursor:default;}",
       // The List's title opens the piece itself (Sam, issue 4456): an underlined word in the title's weight.
-      R + " .lib-tbtn{display:inline-block;min-height:24px;padding:0;background:none;border:0;font:inherit;font-weight:700;color:var(--accent-link);text-decoration:underline;text-underline-offset:3px;cursor:pointer;text-align:left;}",
+      R + " .lib-tbtn{display:inline-block;min-height:24px;padding:0;background:none;border:0;font:inherit;font-weight:700;color:var(--link-text);text-decoration:underline;text-underline-offset:3px;cursor:pointer;text-align:left;}",
       R + " .lib-tbtn:hover{text-decoration-thickness:2px;}",
       R + " .lib-tbtn:focus-visible{outline:2px solid var(--cobalt);outline-offset:2px;}",
       R + " .lib-other{display:grid;gap:6px;}",
@@ -698,7 +698,7 @@
       R + " .lib-boxfold[open]>summary{margin-bottom:12px;}",
       // More about it: the new piece's optional fields, folded in the panel (2026-11-06).
       R + " .lib-more{margin:10px 0 4px;}",
-      R + " .lib-more>summary{cursor:pointer;font-weight:600;color:var(--cobalt);text-decoration:underline;text-underline-offset:3px;min-height:24px;}",
+      R + " .lib-more>summary{cursor:pointer;font-weight:600;color:var(--link-text);text-decoration:underline;text-underline-offset:3px;min-height:24px;}",
       R + " .lib-more>summary:focus-visible{outline:2px solid var(--cobalt);outline-offset:2px;}",
       R + " .lib-acts .lib-word{justify-content:flex-start;}",
       R + " .lib-item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 18px;padding:14px;background:var(--surface-opaque);border:1px solid var(--border);border-radius:8px;}",
@@ -732,13 +732,13 @@
       R + " .lib-details dt{font-size:.78rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--text-muted);padding-top:2px;}",
       R + " .lib-details dd{margin:0;min-width:0;overflow-wrap:anywhere;}",
       R + " .lib-details code{font-size:.86em;background:var(--surface-subtle);padding:1px 4px;border-radius:4px;}",
-      R + " .lib-details a{color:var(--cobalt);}",
+      R + " .lib-details a{color:var(--link-text);}",
       R + " .lib-vwrap{overflow-x:auto;}",
       R + " table.lib-versions{width:100%;border-collapse:collapse;table-layout:fixed;font-size:.92rem;}",
       R + " table.lib-versions th," + R + " table.lib-versions td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--border);vertical-align:top;overflow-wrap:anywhere;}",
       R + " table.lib-versions thead th{font-size:.74rem;letter-spacing:.05em;text-transform:uppercase;color:var(--text-muted);background:var(--surface-subtle);}",
       R + " .lib-empty{padding:28px 16px;text-align:center;color:var(--text-muted);border:1px dashed var(--border-strong);border-radius:8px;margin-top:20px;}",
-      R + " .lib-form a{color:var(--cobalt);}",
+      R + " .lib-form a{color:var(--link-text);}",
       R + " .lib-dev{margin:18px 0 6px;display:grid;gap:10px;}",
       R + " .lib-devitem{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 18px;padding:14px;background:var(--surface-opaque);border:1px solid var(--border-strong);border-radius:8px;}",
       R + " .lib-devitem p{margin:2px 0 0;}",
@@ -746,7 +746,7 @@
       R + " ol.lib-steps li{counter-increment:lib-step;font-size:.8rem;font-weight:600;padding:2px 10px;border-radius:10px;border:1px solid var(--border);color:var(--text-muted);}",
       R + " ol.lib-steps li::before{content:counter(lib-step) \". \";}",
       R + " ol.lib-steps li.done{color:var(--text-body);}",
-      R + " ol.lib-steps li.now{border-color:var(--cobalt);color:var(--cobalt);background:var(--surface-subtle);}",
+      R + " ol.lib-steps li.now{border-color:var(--cobalt);color:var(--link-text);background:var(--surface-subtle);}",
       R + " .lib-progress{margin:10px 0 0;}",
       R + " .lib-progress .lib-bar{display:block;width:100%;max-width:var(--cpl-measure,none);height:6px;margin:8px 0 0;accent-color:var(--cobalt);}",
       "@media (prefers-reduced-motion:reduce){" + R + " .lib-progress .lib-bar{animation:none;}}",
@@ -776,7 +776,7 @@
       R + " .lib-state label.lib-word{cursor:pointer;}",
       R + " .lib-state label.lib-word:has(+ input:focus-visible){outline:2px solid var(--cobalt);outline-offset:2px;}",
       R + " .lib-dropline{margin:0;font-weight:600;color:var(--text-strong);}",
-      R + " .lib-pick{justify-self:start;font-weight:600;color:var(--cobalt);text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:24px;}",
+      R + " .lib-pick{justify-self:start;font-weight:600;color:var(--link-text);text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:24px;}",
       R + " #lc-file:focus-visible + *, .lib-pick:focus-within{outline:2px solid var(--cobalt);outline-offset:2px;}",
       R + " .lib-drop textarea,.lib-drop input[type=url],.lib-drop input[list]{width:100%;box-sizing:border-box;}",
       R + " .lib-piecepick{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 16px;padding-bottom:10px;border-bottom:1px solid var(--border);}",
@@ -834,7 +834,7 @@
       R + " .lib-remprog .bar.first{border-radius:4px 0 0 4px;}",
       R + " .lib-remprog .bar.last{border-radius:0 4px 4px 0;}",
       R + " .lib-remprog .n{grid-row:2;justify-self:start;text-align:left;}",
-      R + " .lib-remprog button.n{background:none;border:0;padding:0;min-height:24px;font:inherit;font-size:.8rem;line-height:1.2;color:var(--cobalt);text-decoration:underline;text-underline-offset:2px;cursor:pointer;}",
+      R + " .lib-remprog button.n{background:none;border:0;padding:0;min-height:24px;font:inherit;font-size:.8rem;line-height:1.2;color:var(--link-text);text-decoration:underline;text-underline-offset:2px;cursor:pointer;}",
       R + " .lib-remprog .bar[data-remgoto]{cursor:pointer;}",
       "@media (max-width:560px){" + R + " .lib-remprog .n{grid-row:auto;grid-column:1/-1;}}",
       // Solid: fixed for you; striped: done by you; gray: left for you. The words say it too.
@@ -842,7 +842,7 @@
       R + " .lib-remprog .bar > .you{display:block;height:100%;background:repeating-linear-gradient(135deg,var(--green-progress) 0 3px,var(--surface-opaque) 3px 5px);}",
       R + " .lib-remprog .n{font-size:.8rem;line-height:1.2;color:var(--text-muted);font-variant-numeric:tabular-nums;}",
       R + " .lib-remstd{text-transform:none;letter-spacing:0;font-weight:400;}",
-      R + " .lib-remzoom{background:none;border:0;padding:0 2px;min-height:24px;font:inherit;font-size:.9rem;font-weight:600;color:var(--cobalt);text-decoration:underline;text-underline-offset:3px;cursor:pointer;}",
+      R + " .lib-remzoom{background:none;border:0;padding:0 2px;min-height:24px;font:inherit;font-size:.9rem;font-weight:600;color:var(--link-text);text-decoration:underline;text-underline-offset:3px;cursor:pointer;}",
       R + " .lib-remneed p{margin:0;}",
       R + " .lib-remthumb{flex:0 0 140px;width:140px;height:96px;object-fit:contain;border-radius:4px;border:1px solid var(--border);background:var(--surface-muted);}",
       R + " span.lib-remthumb{display:flex;align-items:center;justify-content:center;font-size:.8rem;color:var(--text-muted);}",
@@ -867,10 +867,10 @@
       R + "{font-size:var(--lib-fs);--lib-fs:14px;--lib-row-font:14px;--lib-row-lh:1.45;}",
       R + " :not(.lib-top):not([style*=cqw]){font-size:var(--lib-fs) !important;}",
       // Everything clickable is normal-weight cobalt; underlined only where it opens a bar.
-      R + " .lib-word{font-weight:400;color:var(--accent-link);}",
-      R + " .lib-copy{display:inline-flex;align-items:center;min-height:24px;padding:0 2px;background:none;border:0;font:inherit;font-weight:400;color:var(--accent-link);text-decoration:none;cursor:pointer;}",
+      R + " .lib-word{font-weight:400;color:var(--link-text);}",
+      R + " .lib-copy{display:inline-flex;align-items:center;min-height:24px;padding:0 2px;background:none;border:0;font:inherit;font-weight:400;color:var(--link-text);text-decoration:none;cursor:pointer;}",
       // Replace with a new version (S782): its confirm and Restore act in place, so they are blue words with no underline.
-      R + " .lib-act{display:inline-flex;align-items:center;min-height:24px;padding:0 2px;background:none;border:0;font:inherit;font-weight:400;color:var(--accent-link);text-decoration:none;cursor:pointer;text-align:left;}",
+      R + " .lib-act{display:inline-flex;align-items:center;min-height:24px;padding:0 2px;background:none;border:0;font:inherit;font-weight:400;color:var(--link-text);text-decoration:none;cursor:pointer;text-align:left;}",
       R + " .lib-act:hover," + R + " .lib-act:focus-visible{text-decoration:underline;}",
       R + " .lib-act[disabled]{color:var(--text-muted);cursor:default;text-decoration:none;}",
       R + " .lib-rprev{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}",
@@ -894,7 +894,7 @@
       R + " .lib-onefilter{display:grid;gap:4px;flex:1 1 160px;min-width:0;}",
       R + " .lib-onefilter label{color:var(--text-muted);}",
       R + " .lib-morefilters{margin:4px 0 8px;}",
-      R + " .lib-morefilters>summary{cursor:pointer;color:var(--accent-link);min-height:24px;}",
+      R + " .lib-morefilters>summary{cursor:pointer;color:var(--link-text);min-height:24px;}",
       // The List: full width, titles wrap, a pale cobalt header strip, the first column left and the rest centered.
       R + " .libl-bar{flex-wrap:wrap;align-items:flex-end;}",
       R + " .libl-fselwrap{display:grid;gap:4px;flex:1 1 160px;min-width:0;}",
@@ -902,7 +902,7 @@
       R + " .libl-table thead th{background:var(--lib-head-bg);color:var(--text-strong);border-bottom:1px solid var(--border);}",
       R + " .libl-table th," + R + " .libl-table td{text-align:center;}",
       R + " .libl-table th:first-child," + R + " .libl-table td:first-child{text-align:left;}",
-      R + " .libl-sort{color:var(--accent-link);text-decoration:none;font-weight:400;}",
+      R + " .libl-sort{color:var(--link-text);text-decoration:none;font-weight:400;}",
       R + " .libl-tplain{font-weight:700;color:var(--text-strong);}",
       R + " .lib-rowacts{display:flex;flex-wrap:wrap;gap:2px 12px;margin:4px 0 0;}",
       R + " .lib-grouped{margin:0;color:var(--text-muted);}",
@@ -950,7 +950,7 @@
       R + " .lib-panel .lib-drop{background:var(--surface-opaque);}",
       // One filled seal-blue button finishes each step of Add, at least 40px tall; every other control there is an
       // underlined word (the house rule, Sam, 2026-10-09).
-      R + " .lib-panel .lib-btn{min-height:24px;padding:0 2px;border:0;border-radius:0;background:none;color:var(--accent-link);font-weight:400;" +
+      R + " .lib-panel .lib-btn{min-height:24px;padding:0 2px;border:0;border-radius:0;background:none;color:var(--link-text);font-weight:400;" +
         "text-decoration:underline;text-underline-offset:3px;}",
       R + " .lib-panel .lib-btn:hover{background:none;text-decoration-thickness:2px;}",
       R + " .lib-panel .lib-btn[disabled]{color:var(--text-muted);text-decoration:none;}",
@@ -1002,7 +1002,7 @@
       R + " .lib-detrow dt{font-size:.76rem;padding-top:0;}",
       R + " .lib-detrow.lib-detfor," + R + " .lib-detrow.lib-detfor > dd{display:contents;}",
       R + " .lib-dettpl dd{gap:10px;}" + R + " .lib-dettpl .lib-tpluse{max-width:32rem;}",
-      R + " .lib-kwmore summary{cursor:pointer;color:var(--accent-link);text-decoration:underline;text-underline-offset:3px;min-height:24px;margin-top:4px;}",
+      R + " .lib-kwmore summary{cursor:pointer;color:var(--link-text);text-decoration:underline;text-underline-offset:3px;min-height:24px;margin-top:4px;}",
       R + " .lib-dethead{margin:18px 0 6px;padding-top:12px;border-top:1px solid var(--border);font-size:1rem;}",
       R + " .lib-detrow.wide{grid-column:1/-1;}",
       R + " .lib-detrow dt{color:var(--text-muted);}",
@@ -1010,7 +1010,7 @@
       R + " .lib-dirty{display:grid;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid var(--border);max-width:40rem;}",
       R + " .lib-dirty[hidden]{display:none;}",
       R + " .lib-detacts{margin-top:14px;}",
-      R + " .lib-bpanel .lib-btn{min-height:24px;padding:0 2px;border:0;border-radius:0;background:none;color:var(--accent-link);font-weight:400;text-decoration:underline;text-underline-offset:3px;}",
+      R + " .lib-bpanel .lib-btn{min-height:24px;padding:0 2px;border:0;border-radius:0;background:none;color:var(--link-text);font-weight:400;text-decoration:underline;text-underline-offset:3px;}",
       R + " .lib-bbar .lib-btn.primary{min-height:40px;padding:8px 18px;border:1px solid var(--lib-primary-edge);border-radius:6px;background:var(--lib-primary);color:var(--lib-on-primary);font-weight:600;text-decoration:none;}",
       R + " .lib-bbar .lib-btn.primary:hover{background:var(--lib-primary-hover);}",
       R + " .lib-clearf{align-self:flex-end;min-height:40px;}",
@@ -1149,7 +1149,7 @@
       R + " .lib-kwchips.edit li," + R + " .lib-kwpick .lib-word{border-radius:6px;}",
       R + " .lib-rec{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:6px 12px;margin:0 0 8px;}",
       R + " .lib-rec dd{margin:0;}",
-      R + " .lib-moredet summary{cursor:pointer;color:var(--accent-link);text-decoration:underline;text-underline-offset:3px;min-height:24px;}",
+      R + " .lib-moredet summary{cursor:pointer;color:var(--link-text);text-decoration:underline;text-underline-offset:3px;min-height:24px;}",
       // Below 900px the sidebar covers the list; below 560px it fills the screen and the grip goes.
       "@media (max-width:899px){" + R + " .lib-bbar.lib-side{position:fixed;top:0;right:0;bottom:0;z-index:900;height:auto;max-height:none;margin:0;" +
         "width:min(var(--lib-side-w,440px),calc(100vw - 12px));max-width:calc(100vw - 12px);box-shadow:-12px 0 32px color-mix(in srgb,var(--text-strong) 16%,transparent);}}",
@@ -1189,7 +1189,7 @@
       R + " .lib-guidebody{display:grid;gap:10px;align-content:start;}",
       R + " .lib-guidebody p{margin:0;}",
       R + " .lib-guidebody h4{margin:8px 0 0;font-weight:700;color:var(--text-strong);}",
-      R + " .lib-guidebody a{color:var(--accent-link);}",
+      R + " .lib-guidebody a{color:var(--link-text);}",
       R + " ol.lib-gsteps{margin:0;padding-left:1.4em;display:grid;gap:6px;}",
       // A phone: the open piece fills the screen in place of the hero and the list, and the chooser goes with them.
       "@media (max-width:560px){#tab-library.lib-secopen #lib-orgpick{display:none;}" + R + " .lib-actrow{grid-template-columns:minmax(0,1fr);}" + R + " .lib-stchip{min-height:44px;}" + R + " .lib-guidebtn{min-height:44px;}}",
@@ -8206,7 +8206,7 @@
       var st = document.createElement("style");
       st.id = "lib-sbar-css";
       st.textContent = ".sbar,.sbar-chip{--sierra-bar-bg:var(--surface-opaque);--sierra-bar-ink:var(--text-body);" +
-        "--sierra-bar-heading:var(--text-strong);--sierra-bar-link:var(--accent-link);--sierra-bar-line:var(--border);" +
+        "--sierra-bar-heading:var(--text-strong);--sierra-bar-link:var(--link-text);--sierra-bar-line:var(--border);" +
         "--sierra-bar-focus:var(--focus-ring);--sierra-bar-chip-bg:var(--seal-blue);--sierra-bar-chip-ink:var(--on-seal-blue);" +
         "--sierra-bar-shadow:color-mix(in srgb,var(--text-strong) 16%,transparent);" +
         "--sierra-bar-head-font:'Playfair Display',Georgia,serif;}";

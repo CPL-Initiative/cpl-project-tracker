@@ -65,7 +65,7 @@ function rule(sel) {
   T.activate();
   const css = Array.from(w.document.querySelectorAll("style")).map((x) => x.textContent).join("\n").split("\n");
   const said = (cls) => css.filter((x) => x.includes("." + cls)), F = "cplpf-word";
-  const quiet = (cls) => said(cls).some((x) => /border:\s*0/.test(x) && /background:\s*none/.test(x) && /text-decoration:\s*none/.test(x) && /min-height:\s*24px/.test(x) && /var\(--cobalt\)/.test(x))
+  const quiet = (cls) => said(cls).some((x) => /border:\s*0/.test(x) && /background:\s*none/.test(x) && /text-decoration:\s*none/.test(x) && /min-height:\s*24px/.test(x) && /var\(--link-text\)/.test(x))
     && said(cls).some((x) => /:hover/.test(x) && /text-decoration:\s*underline/.test(x)) && said(cls).some((x) => /:focus-visible/.test(x) && /text-decoration:\s*underline/.test(x));
   check("(b) a word on a program's page is blue, with an underline on hover and on keyboard focus alone", quiet(F), said(F));
   check("(b) so are the words the course cards and sidebars carry", ["cplpw-rcadopt", "cplpw-cvc", "cplpw-rgo", "cplpw-cside-close", "cplpw-gbar-close", "cplpw-rcerts-open", "cplpw-rassist"].every(quiet),
@@ -110,7 +110,7 @@ function rule(sel) {
   check("(c) a click moves it", bs[0].getAttribute("aria-pressed") === "false" && bs[1].getAttribute("aria-pressed") === "true"
     && box.classList.contains("view-college"));
   const vt = rule(".cplccr .ccr-vt");
-  check("(c) its buttons are blue words, no fill, with no underline at rest", !!vt && /background:\s*none/.test(vt) && /color:\s*var\(--cobalt\)/.test(vt) && !/text-decoration/.test(vt) && /min-height:\s*24px/.test(vt), vt);
+  check("(c) its buttons are blue words, no fill, with no underline at rest", !!vt && /background:\s*none/.test(vt) && /color:\s*var\(--link-text\)/.test(vt) && !/text-decoration/.test(vt) && /min-height:\s*24px/.test(vt), vt);
   const vton = rule(".cplccr .ccr-vt.on");
   check("(c) the view in use is marked in weight, never a fill", !!vton && /font-weight:\s*700/.test(vton) && !/background/.test(vton), vton);
   const EMOJI = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{1F000}-\u{1F2FF}]/u;

@@ -94,7 +94,7 @@ const click = (w, n) => n.dispatchEvent(new w.Event("click", { bubbles: true }))
     b && b.textContent === "Industry certs (3)", b && b.textContent);
   const words = [...w.document.querySelectorAll("style")].map((x) => x.textContent).join("\n").split("\n").filter((x) => /\.cplpw-rcerts-open/.test(x));
   check("(b) it is a blue word: no border, no fill, and an underline only on hover and on keyboard focus",
-    words.some((x) => /border:0; background:none;[^}]*color: var\(--cobalt\);[^}]*text-decoration:none/.test(x))
+    words.some((x) => /border:0; background:none;[^}]*color: var\(--link-text\);[^}]*text-decoration:none/.test(x))
       && words.some((x) => /\.cplpw-rcerts-open:hover/.test(x) && /\.cplpw-rcerts-open:focus-visible/.test(x) && /\{ text-decoration:underline; \}/.test(x)), words.map((x) => x.slice(-160)));
   check("(b) it says the sidebar is shut and names what it controls",
     b && b.getAttribute("aria-expanded") === "false" && b.getAttribute("aria-controls") === "cplpw-cside");

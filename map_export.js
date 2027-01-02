@@ -47,7 +47,7 @@
     ".cplmx-toolbar input.q:focus { border-color: var(--seal-blue); }",
     ".cplmx :focus-visible { outline:3px solid var(--focus-ring); outline-offset:2px; border-radius:6px; }",
     // Controls are underlined words (Sam, 2026-10-09): no border, no fill, 24px tall.
-    ".cplmx-btn { font:inherit; font-size:.86rem; font-weight:600; cursor:pointer; min-height:24px; padding:2px 0; border:0; background:none; color: var(--accent-link); text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; white-space:nowrap; }",
+    ".cplmx-btn { font:inherit; font-size:.86rem; font-weight:600; cursor:pointer; min-height:24px; padding:2px 0; border:0; background:none; color: var(--link-text); text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; white-space:nowrap; }",
     ".cplmx-btn:hover { text-decoration-thickness:2px; }",
     ".cplmx-count { font-size:.78rem; color: var(--text-muted); margin-left:auto; }",
     ".cplmx-main { display:flex; gap:12px; align-items:stretch; }",

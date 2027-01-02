@@ -57,7 +57,7 @@ async function open(html, team, place) {
     /\.cplh-back:focus-visible\{outline:2px solid var\(--cplh-link\)/.test(css), css.slice(0, 400));
   check("⭐ the header row takes the page's gutter, so its words sit on the content's outer edge",
     d.querySelector(".cplh-in").classList.contains("cplh-flush") && /\.cplh-in\.cplh-flush\{max-width:none;padding-left:var\(--gutter-l\);padding-right:var\(--gutter-r\)\}/.test(css));
-  check("the new CSS uses tokens, no raw hex", !/#[0-9a-fA-F]{3,6}\b/.test(css));
+  check("the new CSS uses tokens, no raw hex but a role's own value", !/#[0-9a-fA-F]{3,6}\b/.test(css.replace(/--[\w-]+:#[0-9a-fA-F]{6}(?=[;}])/g, "")));
   w.eval(SRC); await settle();
   check("a second load adds nothing", d.querySelectorAll(".cplh-back").length === 1 && d.querySelectorAll("style[data-piece-header]").length === 1);
 }

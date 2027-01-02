@@ -306,7 +306,7 @@
       ".ctr-btnrow{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;}",
       // Controls are underlined words (Sam, 2026-10-09; S364 UI pass): no border, no fill, 24px tall. The lead
       // action leads by its place in the row, never by a fill.
-      ".ctr-btn,.ctr-btn-p{font:inherit;font-size:.86rem;font-weight:600;padding:2px 0;min-height:24px;border:0;border-radius:2px;background:none;color:var(--cobalt);cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;}",
+      ".ctr-btn,.ctr-btn-p{font:inherit;font-size:.86rem;font-weight:600;padding:2px 0;min-height:24px;border:0;border-radius:2px;background:none;color:var(--link-text);cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;}",
       ".ctr-btn:hover,.ctr-btn-p:hover{text-decoration-thickness:2px;}",
       ".ctr-btn:focus-visible,.ctr-btn-p:focus-visible{outline:2px solid var(--gold-accent);outline-offset:2px;}",
       ".ctr-btn[disabled]{color:var(--text-muted);text-decoration:none;cursor:not-allowed;}",

@@ -21,6 +21,7 @@
      rather than switched off. */
   --scrim:rgba(28,28,26,.38);
   --cobalt:#0047AB; --crimson:#920000; --hunter:#2C601A; --violet:#6D28D9;
+  --link-text:#0047AB;   /* a clickable word: the cobalt, white on the dark canvas (Sam, 2027-01-01); the cobalt stays on edges, rings and fills */
   --mustard-fill:#E3B341; --mustard-text:#8B6800;
   --seal-blue:#002F6D;
   --focus-ring:#0047AB;
@@ -39,12 +40,12 @@ p{margin:0 0 .8em;max-width:var(--cpl-measure,none)}
 /* A clickable word is blue, with no line at rest; the line returns under the pointer and at keyboard focus (Sam, 2026-12-27: "take off the underlines
    on the links and just rely on the blue to indicate clickable"). Inside a sentence it is a little bolder than the words around it, drawn a hair closer
    so it takes the room it took. */
-a{color:var(--cobalt);text-decoration:none;text-underline-offset:3px}
+a{color:var(--link-text);text-decoration:none;text-underline-offset:3px}
 :is(a,.linkish,.crumbs button,.mlist .cd,.orbits .cd):is(:hover,:focus-visible){text-decoration:underline}
 :is(.u-ro-line,.u-hint) .linkish,p > :is(a,.linkish){font-weight:600;letter-spacing:-.01em}
 :focus-visible{outline:3px solid var(--focus-ring);outline-offset:2px;border-radius:3px}
 .skip{position:absolute;left:-9999px;top:0;background:var(--surface-opaque);
-      color:var(--cobalt);padding:10px 16px;z-index:100;border:2px solid var(--cobalt);border-radius:0 0 6px 0}
+      color:var(--link-text);padding:10px 16px;z-index:100;border:2px solid var(--cobalt);border-radius:0 0 6px 0}
 .skip:focus{left:0}
 .wrap{max-width:1180px;margin:0 auto;padding:clamp(16px,3vw,32px)}
 
@@ -71,7 +72,7 @@ a{color:var(--cobalt);text-decoration:none;text-underline-offset:3px}
   background:var(--surface-opaque,#fff);border-radius:9px;
   border:1px solid var(--border-strong,rgba(28,28,26,.30));box-shadow:0 12px 30px rgba(20,20,30,.17);
   max-height:min(50vh,420px);overflow-y:auto;overscroll-behavior:contain}
-.askbox .askhd{font-weight:600;color:var(--cobalt,#0047AB)}
+.askbox .askhd{font-weight:600;color:var(--link-text,#0047AB)}
 /* ⚠️ --crimson, NOT --red-alert. --red-alert is a COBI token this stylesheet
    never redefines for the night palette, so it stays #B3261E on every ground:
    measured 2.55:1 on --surface-opaque in dark, against 4.5 for the heading and
@@ -83,7 +84,7 @@ a{color:var(--cobalt);text-decoration:none;text-underline-offset:3px}
    heading color, and says "could not" in its own words above. */
 .askbox.err{border-left:3px solid var(--crimson,#920000)}
 .askbox .askdismiss{margin-top:.5em;font:inherit;font-size:.78rem;font-weight:600;cursor:pointer;
-  color:var(--cobalt,#0047AB);background:var(--surface-opaque,#fff);
+  color:var(--link-text,#0047AB);background:var(--surface-opaque,#fff);
   border:1px solid var(--border-strong,rgba(28,28,26,.30));border-radius:5px;
   padding:.28em .7em;min-height:24px}
 .askbox .askdismiss:hover{background:var(--surface-muted,#ECE9E2)}
@@ -105,7 +106,7 @@ a{color:var(--cobalt);text-decoration:none;text-underline-offset:3px}
   padding:.42em .8em;font-size:.78rem;color:var(--text-muted,#5C5C55);
   background:var(--surface-subtle,#F7F5F1);border-top:1px solid var(--border,rgba(28,28,26,.16))}
 .sug .sug-sort,.sug .sug-go{flex:none;font:inherit;font-size:.78rem;font-weight:600;cursor:pointer;
-  color:var(--cobalt,#0047AB);background:var(--surface-opaque,#fff);
+  color:var(--link-text,#0047AB);background:var(--surface-opaque,#fff);
   border:1px solid var(--border-strong,rgba(28,28,26,.30));border-radius:5px;
   padding:.28em .7em;min-height:24px}
 .sug .sug-sort:hover,.sug .sug-go:hover{background:var(--surface-muted,#ECE9E2)}
@@ -162,7 +163,7 @@ a{color:var(--cobalt);text-decoration:none;text-underline-offset:3px}
 .crumbs li.crumb-back::after{content:"";margin-left:0}
 .crumbs li.crumb-back{margin-right:4px;padding-right:10px;border-right:1px solid var(--border)}
 .crumbs li.crumb-back button{font-weight:600}
-.crumbs button{background:none;border:0;color:var(--cobalt);cursor:pointer;
+.crumbs button{background:none;border:0;color:var(--link-text);cursor:pointer;
                font:inherit;padding:2px 3px;text-underline-offset:3px}
 
 /* ── stat strip ── */
@@ -245,7 +246,7 @@ a{color:var(--cobalt);text-decoration:none;text-underline-offset:3px}
 .chip.gen{background:var(--chip-gen);color:var(--violet);border-color:var(--chip-gen-edge)}
 .chip.ok{background:var(--chip-ok);color:var(--hunter);border-color:var(--chip-ok-edge)}
 .chip.mut{background:var(--surface-muted);color:var(--text-muted);border-color:var(--border)}
-.chip.cid{background:var(--chip-cid);color:var(--cobalt);border-color:var(--chip-cid-edge)}
+.chip.cid{background:var(--chip-cid);color:var(--link-text);border-color:var(--chip-cid-edge)}
 
 /* ── graph ── */
 .stage{display:grid;gap:14px;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);align-items:start}
@@ -299,7 +300,7 @@ a{color:var(--cobalt);text-decoration:none;text-underline-offset:3px}
            overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mlist .mv{margin-left:auto;font:inherit;font-size:.72rem;font-weight:600;
            background:none;border:1px solid var(--border-strong);border-radius:5px;
-           padding:1px 6px;cursor:pointer;color:var(--cobalt);white-space:nowrap}
+           padding:1px 6px;cursor:pointer;color:var(--link-text);white-space:nowrap}
 .mlist .mv:hover{background:var(--cobalt);color:var(--on-accent);border-color:var(--cobalt)}
 .mlist li.moved{border-color:var(--hunter);background:var(--row-moved)}
 /* A move SAVED to kb_curation that the map has not rebuilt yet (S766): its own
@@ -317,7 +318,7 @@ a{color:var(--cobalt);text-decoration:none;text-underline-offset:3px}
 .mlist li.away .cd{color:var(--sky-gone);font-weight:600;background:none;border:0;padding:0;font:inherit;font-size:.82rem}
 .chip.staged{background:none;color:var(--text-muted);border:1px dashed var(--sky-gone)}
 .mlist .putback{margin-left:auto;font:inherit;font-size:.72rem;font-weight:600;background:none;
-           border:1px solid var(--border-strong);border-radius:5px;padding:1px 6px;cursor:pointer;color:var(--cobalt);white-space:nowrap}
+           border:1px solid var(--border-strong);border-radius:5px;padding:1px 6px;cursor:pointer;color:var(--link-text);white-space:nowrap}
 .mlist .putback:hover{background:var(--cobalt);color:var(--on-accent);border-color:var(--cobalt)}
 /* A card being dragged onto. Outline + tint, never tint alone: the cards
    already carry state colors and one more wash of color reads as noise. */
@@ -711,14 +712,14 @@ details.u-views:not([open]) .u-views-menu{display:none}   /* the flat list in th
 /* The dark canvas (Sam, 2026-09-05: "Dark mode selector"). Opt-in and remembered
    per browser; First Light stays a light identity, and this is the one
    workspace that earns a dark ground — a map you stare at for an hour. Every
-   text pair on #1E1E1C is measured: ink 13.9:1, body 11.0, muted 6.9, the
-   on-dark cobalt 6.5, the on-dark mustard 7.7 (prototype/check_contrast.py). */
+   text pair on #1E1E1C is measured: ink 13.9:1, body 11.0, muted 6.9, a
+   clickable word 16.7, the on-dark cobalt 6.5, the on-dark mustard 7.7 (prototype/check_contrast.py). */
 body.u-dark{
   --paper:#151514; --surface-opaque:#1E1E1C; --surface-subtle:#262624; --surface-muted:#30302E;
   --surface:rgba(30,30,28,.86); --text-strong:#ECE9E2; --text-body:#D6D6D0; --text-muted:#ABABA3; --text-faint:#7A7A74;
   --border:rgba(255,255,255,.14); --border-strong:rgba(255,255,255,.32);
   --scrim:rgba(0,0,0,.58);
-  --cobalt:#7DA1D4; --seal-blue:#7DA1D4; --focus-ring:#7DA1D4; --violet:#B28DEB; --hunter:#89A67F;
+  --cobalt:#7DA1D4; --link-text:#FFFFFF; --seal-blue:#7DA1D4; --focus-ring:#7DA1D4; --violet:#B28DEB; --hunter:#89A67F;
   --crimson:#CF8F8F; --mustard-text:#E3B341; --on-accent:#141413; --tip-sub:#5C5C55;
   /* Sam, 2026-09-05: "make the background darker and a bit grayer--a bit calmer
      on the eyes". Down from #1E1E1C and off the warm axis: a neutral slate the
@@ -726,7 +727,7 @@ body.u-dark{
   --sky-ground:#15171A; --sky-island:#21242A; --sky-island-hover:#282C33; --sky-island-sel:#2E2A44;
   --sky-island-stroke:rgba(255,255,255,.14); --sky-tether:rgba(178,141,235,.42); --sky-hollow:#15171A;
   --sky-halo:rgba(21,23,26,.94); --sky-halo-fill:rgba(21,23,26,.8);
-  --sky-ink:#ECE9E2; --sky-ink-body:#D6D6D0; --sky-ink-muted:#ABABA3; --sky-ink-force:#7DA1D4; --sky-ink-alert:#CF8F8F;
+  --sky-ink:#ECE9E2; --sky-ink-body:#D6D6D0; --sky-ink-muted:#ABABA3; --sky-ink-force:#FFFFFF; --sky-ink-alert:#CF8F8F;
   --sky-ring-search:#CF8F8F; --sky-ring-sel:#7DA1D4; --sky-ring-token:#7DA1D4;
   --sky-leader:rgba(236,233,226,.55); --sky-leader-dot:rgba(236,233,226,.62);
   --sky-leader-force:rgba(207,143,143,.8); --sky-leader-dot-force:rgba(207,143,143,.9);
@@ -753,6 +754,7 @@ body.u-dark{
   --btn-primary-hover:#A8C2E4;
   color-scheme:dark;
 }
+@media print{body.u-dark.u-dark{--link-text:var(--cobalt)}}   /* white words would vanish on paper */
 /* ── THE DAY SKY (Sam's ruling 3, 2026-09-07) ─────────────────────────────
    The light state of the Sky and the Globe: a tint of the CO blue with faint
    clouds, as the prototype drew it. Measured against this ground the silver
@@ -867,7 +869,7 @@ body.u-dark :is(.crumbrow .u-views-menu,.mast .sug){box-shadow:0 12px 30px rgba(
    reachable without changing the chip's height. */
 /* Off-screen until focused — the standard skip-link shape (item 7). */
 .u-skip{position:absolute;left:-9999px;top:0;z-index:20;background:var(--surface-opaque);
-  color:var(--cobalt);padding:8px 14px;border:1px solid var(--border-strong);border-radius:6px}
+  color:var(--link-text);padding:8px 14px;border:1px solid var(--border-strong);border-radius:6px}
 .u-skip:focus{left:8px;top:8px}
 .u-tok-go{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;
   display:inline-flex;align-items:center;gap:5px;min-width:0;overflow:hidden;min-height:24px}
@@ -994,7 +996,7 @@ body.u-dark :is(.crumbrow .u-views-menu,.mast .sug){box-shadow:0 12px 30px rgba(
   border-radius:6px;background:none;font:inherit;font-size:.86rem;color:var(--text-body);cursor:pointer;text-align:left;width:100%}
 .u-more-t:hover{background:var(--surface-subtle)}
 .u-more-t .u-state{font-size:.7rem;letter-spacing:.05em;text-transform:uppercase;color:var(--text-muted)}
-.u-more-t[aria-pressed=true] .u-state{color:var(--cobalt);font-weight:700}
+.u-more-t[aria-pressed=true] .u-state{color:var(--link-text);font-weight:700}
 /* one field, no button: Enter searches (item 7, 2026-09-05) */
 .u-search-slot .msearch{gap:0}
 .u-search-slot .msearch input{border-radius:var(--u-chip-r)}
@@ -1068,8 +1070,8 @@ body.u-sheet-open{overflow:hidden}
 .u-inspector.closed .u-insp-body{display:none}
 .u-inspector.closed .u-insp-bar{border-bottom:0}
 .btn.small{font-size:.76rem;padding:4px 9px}
-.linkish{background:none;border:0;padding:0;font:inherit;color:var(--cobalt);cursor:pointer;text-align:left;text-underline-offset:3px}
-.idlist .ttl.linkish{font-weight:600;color:var(--cobalt);font-size:.9rem}
+.linkish{background:none;border:0;padding:0;font:inherit;color:var(--link-text);cursor:pointer;text-align:left;text-underline-offset:3px}
+.idlist .ttl.linkish{font-weight:600;color:var(--link-text);font-size:.9rem}
 .u-below{padding-top:22px}
 .orbit{background:var(--surface-subtle);border:1px solid var(--border);border-left:4px solid var(--violet);
        border-radius:8px;padding:9px 11px;margin:.5em 0;font-size:.86rem}
@@ -1083,7 +1085,7 @@ body.u-sheet-open{overflow:hidden}
 .orbits .why{flex:1 1 100%;font-size:.74rem;color:var(--text-muted)}
 .orbits .accept{margin-left:auto}
 .mlist .cd,.orbits .cd{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:600;
-  color:var(--cobalt);background:none;border:0;padding:0;cursor:pointer;text-underline-offset:3px;
+  color:var(--link-text);background:none;border:0;padding:0;cursor:pointer;text-underline-offset:3px;
   white-space:nowrap;font-size:.8rem}
 .mlist .mt,.orbits .mt{color:var(--text-strong);font-size:.8rem;min-width:0;flex:1 1 40%}
 .mlist .un,.orbits .un{font-size:.74rem;color:var(--text-muted);white-space:nowrap}

@@ -65,9 +65,9 @@
     "  color: var(--text-strong, var(--ink)); background: var(--surface-opaque, var(--surface)); border:1px solid var(--text-muted, var(--muted)); border-radius:8px; }",
     ".cpllt-acts { display:flex; flex-wrap:wrap; align-items:center; gap:10px 22px; margin:0; }",
     ".cpllt-copy { min-height:46px; padding:12px 22px; border:0; border-radius:8px; font:inherit; font-weight:700; line-height:1.35; cursor:pointer;",
-    "  color: var(--on-seal-blue, var(--surface)); background: var(--seal-blue, var(--link)); }",
-    ".cpllt-copy:hover { background: var(--lib-primary-hover, var(--seal-blue, var(--link))); }",
-    ".cpllt a.cpllt-word { display:inline-block; min-height:24px; font-weight:600; color: var(--accent-link, var(--link)); text-decoration:none; text-underline-offset:3px; }",
+    "  color: var(--on-seal-blue, var(--surface)); background: var(--seal-blue, var(--link-mark, var(--link))); }",
+    ".cpllt-copy:hover { background: var(--lib-primary-hover, var(--seal-blue, var(--link-mark, var(--link)))); }",
+    ".cpllt a.cpllt-word { display:inline-block; min-height:24px; font-weight:600; color: var(--link-text, var(--accent-link, var(--link))); text-decoration:none; text-underline-offset:3px; }",
     ".cpllt a.cpllt-word:hover, .cpllt a.cpllt-word:focus-visible { text-decoration:underline; }",
     ".cpllt :is(a, button, textarea):focus-visible { outline:2px solid var(--focus-ring, var(--accent)); outline-offset:2px; }"
   ].join("\n");

@@ -286,10 +286,10 @@
       ".cb-fund .cb-prios > .cb-plab{flex:0 0 100%;}",
       // The boxes' tags read as plain words (Sam, 2026-10-15, call 7), each link 24px tall (WCAG 2.2 SC 2.5.8).
       ".cb-tagword{font-size:.82rem;font-weight:400;color:var(--text-muted);}",
-      ".cb-tagword a{display:inline-block;min-height:24px;padding:4px 0;box-sizing:border-box;color:var(--accent-link,var(--cobalt));text-decoration:underline;text-underline-offset:2px;}",
+      ".cb-tagword a{display:inline-block;min-height:24px;padding:4px 0;box-sizing:border-box;color:var(--link-text,var(--accent-link,var(--cobalt)));text-decoration:underline;text-underline-offset:2px;}",
       ".cb-fbig-k{font-size:.92rem;font-weight:600;color:var(--text-muted);margin-left:.25em;letter-spacing:.01em;}",
       // How to meet it: underlined words, 24px tall (Sam, 2026-10-09: controls are underlined words).
-      ".cb-howto{font:inherit;font-size:.95em;font-weight:600;color:var(--accent-link,var(--cobalt));background:none;border:0;padding:0 2px;margin-left:.3em;min-height:24px;box-sizing:border-box;text-decoration:underline;text-underline-offset:3px;cursor:pointer;}",
+      ".cb-howto{font:inherit;font-size:.95em;font-weight:600;color:var(--link-text,var(--accent-link,var(--cobalt)));background:none;border:0;padding:0 2px;margin-left:.3em;min-height:24px;box-sizing:border-box;text-decoration:underline;text-underline-offset:3px;cursor:pointer;}",
       ".cb-howto:focus-visible{outline:3px solid var(--gold-accent,var(--cobalt));outline-offset:2px;border-radius:2px;}",
       ".cb-ncline{margin:10px 0 12px;}",
       ".cb-fbox{border:1px solid var(--border);border-radius:9px;padding:14px 15px;background:var(--surface);}",
@@ -308,7 +308,7 @@
       ".cb-ess-list{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:9px;}",
       ".cb-ess-list li{display:flex;gap:9px;align-items:flex-start;border-top:1px solid var(--border);padding-top:9px;font-size:.83rem;}",
       ".cb-ess-list li:first-child{border-top:0;padding-top:0;}",
-      ".cb-ess-list .cb-num{font-size:.83rem;font-weight:600;color:var(--brand,var(--cobalt));margin-top:2px;}",
+      ".cb-ess-list .cb-num{font-size:.83rem;font-weight:600;color:var(--link-text,var(--brand,var(--cobalt)));margin-top:2px;}",
       ".cb-ess-list .cb-d{font-size:.77rem;color:var(--text-muted);margin-top:2px;line-height:1.45;}",
       // Words, not glyphs (see essMark), left-aligned so "Not yet" and "Partial" sit on one line at every size.
       ".cb-ess{flex:0 0 auto;min-width:4.6em;text-align:left;font-weight:700;font-size:.74rem;text-transform:uppercase;letter-spacing:.03em;margin-top:2px;}",
@@ -329,7 +329,7 @@
       ".cb-rep .cb-rep-tot th,.cb-rep .cb-rep-tot td{font-weight:700;color:var(--text-strong);border-bottom:1px solid var(--border-strong);}",
       // The steps, nested inside the funding priority they belong to.
       ".cb-strat{margin-top:9px;border-top:1px solid var(--border);padding-top:8px;}",
-      ".cb-strat>summary{list-style:none;cursor:pointer;font-size:.79rem;color:var(--accent-link,var(--brand,var(--cobalt)));display:inline-flex;align-items:baseline;gap:6px;}",
+      ".cb-strat>summary{list-style:none;cursor:pointer;font-size:.79rem;color:var(--link-text,var(--accent-link,var(--brand,var(--cobalt))));display:inline-flex;align-items:baseline;gap:6px;}",
       ".cb-strat>summary::-webkit-details-marker{display:none;}",
       ".cb-strat>summary::before{content:'▸';font-size:.85em;display:inline-block;transition:transform .12s ease;}",
       ".cb-strat[open]>summary::before{transform:rotate(90deg);}",

@@ -62,10 +62,10 @@
     ".cg-howto b { color: var(--text-strong); }",
     ".cg-seg { display:flex; flex-wrap:wrap; gap:4px 14px; align-items:center; font-size:.85rem; }",
     ".cg-seg .lbl { font-weight:700; color: var(--text-strong); }",
-    ".cg-segb { font:inherit; background:none; border:0; border-bottom:3px solid transparent; padding:2px 0; color: var(--cobalt); cursor:pointer; min-height:24px; }",
+    ".cg-segb { font:inherit; background:none; border:0; border-bottom:3px solid transparent; padding:2px 0; color: var(--link-text); cursor:pointer; min-height:24px; }",
     ".cg-segb[aria-checked=true] { color: var(--text-strong); font-weight:700; border-bottom-color: var(--cobalt); }",
     // Controls are underlined words (Sam, 2026-10-09): no border, no fill, 24px tall.
-    ".cg-w { font:inherit; font-size:.85rem; background:none; border:0; padding:0; color: var(--cobalt); text-decoration:underline; text-underline-offset:3px; min-height:24px; cursor:pointer; text-align:left; }",
+    ".cg-w { font:inherit; font-size:.85rem; background:none; border:0; padding:0; color: var(--link-text); text-decoration:underline; text-underline-offset:3px; min-height:24px; cursor:pointer; text-align:left; }",
     ".cg-w:disabled { color: var(--text-muted); cursor:default; }",
     ".cg-w.strong { font-weight:700; }",
     ".cg :focus-visible { outline:2px solid var(--cobalt); outline-offset:2px; }",

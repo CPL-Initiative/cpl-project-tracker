@@ -84,7 +84,7 @@
     ".cplpw-panel-body a, .cplpw-outsrc a { font-weight:600; }",   // a link inside a sentence
     /* The word that prints the map, above it. */
     ".cplpw-toolbar { display:flex; justify-content:flex-end; margin: 12px 0 4px; }",
-    ".cplpw-pdfbtn { box-sizing:border-box; min-height:24px; padding:2px 0; border:0; border-radius:2px; background:none; font:inherit; font-size:.94rem; color: var(--cobalt); cursor:pointer; }",
+    ".cplpw-pdfbtn { box-sizing:border-box; min-height:24px; padding:2px 0; border:0; border-radius:2px; background:none; font:inherit; font-size:.94rem; color: var(--link-text); cursor:pointer; }",
     ".cplpw-pdfbtn:focus-visible, .cplpw-qa .go:focus-visible { outline:3px solid var(--focus-ring, var(--cobalt)); outline-offset:2px; }",
     /* The BIG status banner */
     ".cplpw-stagebanner { display:flex; align-items:center; gap:14px; border-radius:10px; padding:12px 18px; margin: 8px 0 12px; }",
@@ -116,7 +116,7 @@
     ".cplpw-tile .n .u { font-size:.9rem; font-weight:600; color: var(--text-muted); margin-left:3px; }",
     ".cplpw-tile .l { font-size:.76rem; color: var(--text-muted); margin-top:3px; line-height:1.3; }",
     ".cplpw-tile.cpl .n { color: var(--hunter, var(--green-progress)); }",
-    ".cplpw-tile.clep .n { color: var(--cobalt, var(--accent-link)); }",
+    ".cplpw-tile.clep .n { color: var(--link-text); }",
     /* Unit meter */
     ".cplpw-meter { margin: 6px 0 4px; }",
     ".cplpw-meter .bar { display:flex; gap:2px; height:26px; border-radius:6px; overflow:hidden; background: var(--surface-muted); }",
@@ -128,7 +128,7 @@
     ".cplpw-legend .k { display:inline-flex; align-items:center; gap:5px; }",
     ".cplpw-glyph { font-weight:800; }",
     ".cplpw-glyph.cpl { color: var(--hunter, var(--green-progress)); }",
-    ".cplpw-glyph.clep { color: var(--cobalt, var(--accent-link)); }",
+    ".cplpw-glyph.clep { color: var(--link-text); }",
     ".cplpw-glyph.rest { color: var(--text-muted); }",
     ".cplpw-glyph.adopt { color: var(--violet); }",
     /* Section cards */
@@ -151,7 +151,7 @@
     ".cplpw-course .u { flex:0 0 auto; font-size:.76rem; color: var(--text-muted); }",
     ".cplpw-course .how { flex:0 0 auto; font-size:.68rem; font-weight:600; border-radius:8px; padding:1px 7px; }",
     ".cplpw-course .how.cpl { color: var(--hunter, var(--green-progress)); border:1px solid var(--hunter, var(--green-progress)); }",
-    ".cplpw-course .how.clep { box-sizing:border-box; min-height:24px; color: var(--cobalt, var(--accent-link)); border:1px solid var(--cobalt, var(--accent-link)); cursor:pointer; background:none; font-family:inherit; }",
+    ".cplpw-course .how.clep { box-sizing:border-box; min-height:24px; color: var(--link-text); border:1px solid var(--cobalt, var(--accent-link)); cursor:pointer; background:none; font-family:inherit; }",
     ".cplpw-clepopts { padding:4px 14px 8px 40px; font-size:.76rem; color: var(--text-body); border-bottom:1px solid var(--border); }",
     ".cplpw-clepopts ul { margin:4px 0 2px; padding-left:16px; }",
     ".cplpw-clepopts li { margin:1px 0; }",
@@ -163,7 +163,7 @@
     ".cplpw-adoptopts li { margin:1px 0; }",
     /* ⚡ Quick Adopt intake */
     ".cplpw-qa { margin-top:8px; }",
-    ".cplpw-qa .go { font-size:.85rem; border:0; border-radius:2px; background:none; color: var(--cobalt); font-weight:600; padding:2px 0; min-height:24px; cursor:pointer; font-family:inherit; }",
+    ".cplpw-qa .go { font-size:.85rem; border:0; border-radius:2px; background:none; color: var(--link-text); font-weight:600; padding:2px 0; min-height:24px; cursor:pointer; font-family:inherit; }",
     ".cplpw-qa-form { margin-top:8px; display:grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap:6px; max-width:640px; }",
     ".cplpw-qa-form input, .cplpw-qa-form textarea { padding:6px 9px; border:1px solid var(--border-strong); border-radius:6px; font-size:.78rem; font-family:inherit; background: var(--surface-opaque); color: var(--text-body); }",
     ".cplpw-qa-form textarea { grid-column: 1 / -1; min-height:44px; }",
@@ -179,7 +179,7 @@
     ".cplpw-callout .s { font-size:.85rem; opacity:.85; }",
     /* Footnotes */
     ".cplpw-foot { font-size:.74rem; color: var(--text-muted); margin: 12px 0 20px; line-height:1.55; }",
-    ".cplpw-foot a { color: var(--accent-link); }",
+    ".cplpw-foot a { color: var(--link-text); }",
     ".cplpw-note { font-size:.78rem; color: var(--mustard-text, var(--yellow-warning)); margin: 6px 0; }",
     /* The pilot file's note stands on the blue band in one view and on white in another, so it brings its own ground. */
     ".cplpw-rnote { color: var(--text-body); background: var(--surface-2); padding: 4px 10px; border-radius: 6px; }",
@@ -193,12 +193,12 @@
     ".cplpw-oppacts { display:inline-flex; flex-wrap:wrap; gap:12px; align-items:center; }",
     ".cplpw-oppacts[hidden] { display:none; }",
     ".cplpw-nopath { margin:18px 0; color: var(--text-muted); }",
-    ".cplpw-oppact { font:inherit; font-size:.85rem; font-weight:600; color: var(--cobalt); background:none; border:0; padding:0; min-height:24px; cursor:pointer; }",
+    ".cplpw-oppact { font:inherit; font-size:.85rem; font-weight:600; color: var(--link-text); background:none; border:0; padding:0; min-height:24px; cursor:pointer; }",
     ".cplpw-select, .cplpw-colsel { min-height:40px; }",
     /* The chosen college's program data, one quiet line under the selectors (Sam, 2026-10-21). */
     ".cplpw-colstat { flex:1 0 100%; margin:0; font-size:.82rem; line-height:1.6; color: var(--text-muted); min-width:0; }",
     ".cplpw-colstat[hidden] { display:none; }",
-    ".cplpw-colstat .go { font:inherit; font-weight:600; color: var(--cobalt); background:none; border:0; padding:0; min-height:24px; text-underline-offset:3px; cursor:pointer; }",
+    ".cplpw-colstat .go { font:inherit; font-weight:600; color: var(--link-text); background:none; border:0; padding:0; min-height:24px; text-underline-offset:3px; cursor:pointer; }",
     ".cplpw-colstat .go:focus-visible { outline:3px solid var(--focus-ring, var(--cobalt)); outline-offset:2px; }",
     /* a link in the Sources line is a target of its own, not a word in a sentence (WCAG 2.2 SC 2.5.8) */
     ".cplpw-dsrc a { display:inline-block; padding-block:6px; }",
@@ -232,7 +232,7 @@
     ".cplpw-hero-v::before { content:''; position:absolute; inset:0; background: var(--border); clip-path: ellipse(calc(67% + 6px) calc(60% + 6px) at 75% 50%); }",
     ".cplpw-hero-v img { position:absolute; inset:0; width:100%; height:100%; max-width:none; object-fit:cover; clip-path: ellipse(67% 60% at 75% 50%); opacity:0; transition: opacity 1.2s ease; }",
     ".cplpw-hero-v img.is-on { opacity:1; }",
-    ".cplpw-hero-pause { position:absolute; z-index:1; right:12px; bottom:12px; min-height:24px; padding:2px 10px; border:0; border-radius:999px; background: var(--surface-opaque); font:inherit; font-size:.86rem; color: var(--cobalt); text-underline-offset:4px; cursor:pointer; }",
+    ".cplpw-hero-pause { position:absolute; z-index:1; right:12px; bottom:12px; min-height:24px; padding:2px 10px; border:0; border-radius:999px; background: var(--surface-opaque); font:inherit; font-size:.86rem; color: var(--link-text); text-underline-offset:4px; cursor:pointer; }",
     ".cplpw-hero-pause:focus-visible { outline:3px solid var(--focus-ring, var(--cobalt)); outline-offset:2px; }",
     "@media (prefers-reduced-motion: reduce) { .cplpw-hero-v img { transition:none; } }",
     "@media (max-width: 900px) { .cplpw-head.has-hero { grid-template-columns:1fr; gap:12px; } .cplpw-hero-v { min-height:180px; } }",
@@ -243,20 +243,20 @@
     ".cplpw-card { display:block; text-align:left; font:inherit; min-width:0; cursor:pointer; background: var(--surface); color: var(--text-body); border:1px solid var(--border); border-radius:11px; padding:16px 17px; }",
     ".cplpw-card[aria-pressed='true'] { border:2px solid var(--focus-ring, var(--cobalt)); padding:15px 16px; }",
     ".cplpw-card:focus-visible { outline:3px solid var(--focus-ring, var(--cobalt)); outline-offset:2px; }",
-    ".cplpw-card-n { display:block; font-family: var(--cmn-serif, Georgia, serif); font-size:1.85rem; line-height:1.1; color: var(--cobalt); text-decoration-thickness:1px; text-underline-offset:5px; font-variant-numeric:tabular-nums; }",
+    ".cplpw-card-n { display:block; font-family: var(--cmn-serif, Georgia, serif); font-size:1.85rem; line-height:1.1; color: var(--link-text); text-decoration-thickness:1px; text-underline-offset:5px; font-variant-numeric:tabular-nums; }",
     ".cplpw-card-l { display:block; margin-top:6px; font-weight:700; color: var(--text-strong); }",
     ".cplpw-card-s { display:block; margin-top:4px; font-size:.85rem; line-height:1.45; color: var(--text-muted); }",
     ".cplpw-card-x { display:block; margin-top:6px; font-size:.85rem; line-height:1.45; color: var(--text-muted); }",
     ".cplpw-list { margin:10px 0 16px; min-width:0; }",
     // A program's title opens its pathway, so it reads as a link (the controls-are-underlined-words rule).
-    ".cplpw-list .cplpwl-open { color: var(--cobalt); font-weight:600; text-underline-offset:3px; text-align:left; }",
+    ".cplpw-list .cplpwl-open { color: var(--link-text); font-weight:600; text-underline-offset:3px; text-align:left; }",
     /* The Credentials list's titles in the Programs list's blue (Sam, 2026-11-27: "the credential names and links should
        be the same blue as the programs listview"). */
-    ".cplpw-list .cplpwc-open { color: var(--cobalt); font-weight:600; text-underline-offset:3px; text-align:left; }",
-    ".cplpw-list .cplpwk-open { color: var(--cobalt); font-weight:600; text-underline-offset:3px; text-align:left; }",
+    ".cplpw-list .cplpwc-open { color: var(--link-text); font-weight:600; text-underline-offset:3px; text-align:left; }",
+    ".cplpw-list .cplpwk-open { color: var(--link-text); font-weight:600; text-underline-offset:3px; text-align:left; }",
     ".cplpw-list .cplpwo-open { color: var(--link-text, var(--cobalt)); font-weight:600; text-underline-offset:3px; text-align:left; }",
     // A word in a credential's row, or beside its programs, that opens something: Adopt, Request, what else teaches it.
-    ".cplpw-list .cplpwc-act { display:inline-block; min-height:24px; margin:0; padding:0; border:0; background:none; font:inherit; font-weight:600; color: var(--cobalt); text-underline-offset:3px; text-align:left; white-space:normal; cursor:pointer; }",
+    ".cplpw-list .cplpwc-act { display:inline-block; min-height:24px; margin:0; padding:0; border:0; background:none; font:inherit; font-weight:600; color: var(--link-text); text-underline-offset:3px; text-align:left; white-space:normal; cursor:pointer; }",
     ".cplpw-list .cplpwc-act:focus-visible { outline:2px solid var(--cobalt); outline-offset:2px; }",
     ".cplpw-list .cplpwc-right { display:block; }",
     ".cplpw-list :is(.cplpwc-nowrap, .cplpwo-nowrap) td { vertical-align:middle; }",   // one line a row: its words to press stand level with the rest
@@ -264,7 +264,7 @@
     /* Programs or Credentials, and the recommended credentials a college could adopt (Sam, 2026-11-06, the mock). */
     ".cplpw-lens { display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 24px; margin:6px 0 4px; padding-bottom:8px; border-bottom:1px solid var(--border); }",
     ".cplpw-lens-l { font-size:.85rem; font-weight:700; color: var(--text-muted); }",
-    ".cplpw-lens button { min-height:24px; padding:0; border:0; background:none; font:inherit; font-size:1.05rem; font-weight:700; color: var(--cobalt); text-decoration-thickness:1px; text-underline-offset:6px; cursor:pointer; }",
+    ".cplpw-lens button { min-height:24px; padding:0; border:0; background:none; font:inherit; font-size:1.05rem; font-weight:700; color: var(--link-text); text-decoration-thickness:1px; text-underline-offset:6px; cursor:pointer; }",
     ".cplpw-lens button[aria-pressed='true'] { color: var(--text-strong); text-decoration:underline; text-decoration-thickness:3px; }",
     ".cplpw-recs { margin:6px 0 14px; padding:16px 18px; background: var(--surface); border:1px solid var(--border-strong); border-radius:11px; }",
     ".cplpw-recs-top { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:6px 20px; }",
@@ -278,7 +278,7 @@
     ".cplpw-badge { display:inline-block; padding:1px 8px; font-size:.75rem; font-weight:600; border-radius:999px; border:1px solid var(--border-strong); color: var(--text-strong); background: var(--surface-subtle, var(--surface)); }",
     ".cplpw-badge.ai { border-style:dashed; background: var(--surface); }",
     ".cplpw-rec p { margin:0; font-size:.9rem; }",
-    ".cplpw-more { min-height:24px; padding:0; border:0; background:none; font:inherit; font-weight:700; color: var(--cobalt); text-underline-offset:4px; cursor:pointer; }",
+    ".cplpw-more { min-height:24px; padding:0; border:0; background:none; font:inherit; font-weight:700; color: var(--link-text); text-underline-offset:4px; cursor:pointer; }",
     LIST_WORDS.join(", ") + " { text-decoration:none; }",
     LIST_WORDS.map(function (w) { return w + ":hover, " + w + ":focus-visible"; }).join(", ") + ", button:hover > .cplpw-card-n, button:focus-visible > .cplpw-card-n { text-decoration:underline; }",
     ".cplpw-list .cplpwl-low { display:block; color: var(--text-muted); white-space:normal; }",
@@ -305,7 +305,7 @@
   // can't resolve there — this literal-hex block is the sanctioned exception
   // (same rule as canvas fillStyle / SVG presentation attrs: where var() can't
   // reach, use the resolved First Light literals).
-  var PRINT_TOKENS = ":root { --paper:#F4F2ED; --text-strong:#1C1C1A; --text-body:#3A3A36; --text-muted:#5C5C55; --text-faint:#87877F; --surface-opaque:#FFFFFF; --surface-subtle:#F7F5F1; --surface-muted:#ECE9E2; --border:rgba(28,28,26,.14); --border-strong:rgba(28,28,26,.30); --cobalt:#0047AB; --accent-link:#0047AB; --crimson:#920000; --hunter:#2C601A; --green-progress:#2C601A; --violet:#6D28D9; --mustard-fill:#E3B341; --mustard-text:#8B6800; --yellow-warning:#8B6800; --mustard-on-dark:#E3B341; --gold-accent:#E3B341; --navy-primary:#1C1C1A; --seal-blue:#002F6D; --white:#FFFFFF; }";
+  var PRINT_TOKENS = ":root { --paper:#F4F2ED; --text-strong:#1C1C1A; --text-body:#3A3A36; --text-muted:#5C5C55; --text-faint:#87877F; --surface-opaque:#FFFFFF; --surface-subtle:#F7F5F1; --surface-muted:#ECE9E2; --border:rgba(28,28,26,.14); --border-strong:rgba(28,28,26,.30); --cobalt:#0047AB; --accent-link:#0047AB; --link-text:#0047AB; --crimson:#920000; --hunter:#2C601A; --green-progress:#2C601A; --violet:#6D28D9; --mustard-fill:#E3B341; --mustard-text:#8B6800; --yellow-warning:#8B6800; --mustard-on-dark:#E3B341; --gold-accent:#E3B341; --navy-primary:#1C1C1A; --seal-blue:#002F6D; --white:#FFFFFF; }";
   var PRINT_CSS = [
     "@page { margin: 12mm; }",
     "body { margin: 0; padding: 10px 14px; background: var(--surface-opaque); color: var(--text-body); font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }",
@@ -966,7 +966,7 @@
   var ROEP_WORDS = [".cplpw-rcadopt", ".cplpw-cvc", ".cplpw-rgo", ".cplpw-cside-close", ".cplpw-gbar-close", ".cplpw-outchip", ".cplpw-rcerts-open", ".cplpw-rassist", ".cplpw-assist-pop a", ".cplpw-certs a", ".cplpw-rhere .cpl-mapchip", ".cplpw-rhere .cpl-mapnear", ".cplpw-rstack a.st", ".cplpw-rstack button"];
   function roepWords(tail) { return ROEP_WORDS.map(function (w) { return w + (tail || ""); }).join(", "); }
   var ROEP_CSS = [
-    roepWords() + " { box-sizing:border-box; min-width:24px; min-height:24px; margin:0; padding:0; border:0; background:none; font:inherit; font-weight:600; color: var(--cobalt); text-align:left; text-decoration:none; text-underline-offset:3px; cursor:pointer; }",
+    roepWords() + " { box-sizing:border-box; min-width:24px; min-height:24px; margin:0; padding:0; border:0; background:none; font:inherit; font-weight:600; color: var(--link-text); text-align:left; text-decoration:none; text-underline-offset:3px; cursor:pointer; }",
     roepWords(":hover") + ", " + roepWords(":focus-visible") + " { text-decoration:underline; }",
     roepWords(":focus-visible") + ", .cplpw-rcpl:focus-visible, .cplpw-cside-grip:focus-visible, .cplpw-rgaps a:focus-visible { outline:3px solid var(--focus-ring, var(--cobalt)); outline-offset:2px; border-radius:4px; }",
     /* what the catalog prints for the program's outcomes, and the catalog check a college sees */
@@ -977,11 +977,11 @@
     ".cplpw-rmeasures thead th { border-top:0; color: var(--text-muted); font-weight:600; }",
     ".cplpw-rmeasures tbody th { color: var(--text-strong); font-weight:700; }",
     ".cplpw-rmeasures tr > :first-child { width:26%; } .cplpw-rmeasures tr > :last-child { width:64px; padding-right:0; text-align:right; font-variant-numeric:tabular-nums; }",
-    ".cplpw-rmeasures a { display:inline-block; min-height:24px; font-weight:600; color: var(--cobalt); text-decoration:none; } .cplpw-rmeasures a:hover, .cplpw-rmeasures a:focus-visible { text-decoration:underline; }",
+    ".cplpw-rmeasures a { display:inline-block; min-height:24px; font-weight:600; color: var(--link-text); text-decoration:none; } .cplpw-rmeasures a:hover, .cplpw-rmeasures a:focus-visible { text-decoration:underline; }",
     ".cplpw-rgaps ul { list-style:none; margin:10px 0 0; padding:0; display:grid; gap:10px; }",
     ".cplpw-rgap { border-top:1px solid var(--border); padding-top:10px; display:grid; gap:2px; }",
     ".cplpw-rgap p { margin:0; color: var(--text-body); overflow-wrap:anywhere; }",
-    ".cplpw-rgap summary { min-height:24px; font-weight:600; color: var(--cobalt); cursor:pointer; }",
+    ".cplpw-rgap summary { min-height:24px; font-weight:600; color: var(--link-text); cursor:pointer; }",
     ".cplpw-rfoot { margin:14px 0 0; font-size:.94rem; color: var(--text-muted); }",
     /* The CPL chip (Sam, 2026-11-27): the word CPL and the MAP pointer on one white tile, no underline. The pointer
        sits on the baseline of CPL, rises a little above it and nearly touches the L. The button has no border, no
@@ -1510,7 +1510,7 @@
     ".cplpw-rstack li { border:1px solid var(--border); border-radius:12px; padding:10px 14px 12px; display:grid; gap:2px; align-content:start; justify-items:start; min-width:0; }",
     ".cplpw-rstack li[hidden] { display:none; }",   // display:grid above would show a card past the fourth
     ".cplpw-rstack .st { font-weight:700; color: var(--text-strong); overflow-wrap:anywhere; }",
-    ".cplpw-rstack a.st { color: var(--cobalt); font-weight:700; }",
+    ".cplpw-rstack a.st { color: var(--link-text); font-weight:700; }",
     ".cplpw-rstack .sa { font-size:.92rem; color: var(--text-muted); }",
     ".cplpw-rstack .sk { font-size:.92rem; font-weight:600; color: var(--seal-blue-text); }",
     ".cplpw-rstack .sw { margin:0; font-size:.94rem; color: var(--text-body); }"
@@ -2813,7 +2813,7 @@
     showSierraChip();
   }
   var SBAR_TOKENS = ".sbar,.sbar-chip{--sierra-bar-bg:var(--surface-opaque);--sierra-bar-ink:var(--text-body);" +
-    "--sierra-bar-heading:var(--text-strong);--sierra-bar-link:var(--accent-link);--sierra-bar-line:var(--border);" +
+    "--sierra-bar-heading:var(--text-strong);--sierra-bar-link:var(--link-text);--sierra-bar-line:var(--border);" +
     "--sierra-bar-focus:var(--focus-ring);--sierra-bar-chip-bg:var(--seal-blue);--sierra-bar-chip-ink:var(--on-seal-blue);" +
     "--sierra-bar-shadow:color-mix(in srgb,var(--text-strong) 16%,transparent);" +
     "--sierra-bar-head-font:'Playfair Display',Georgia,serif;}";
@@ -2854,17 +2854,17 @@
     ".cplpw-panel-head h2:focus { outline:none; }",
     ".cplpw-panel-head h2:focus-visible { outline:2px solid var(--focus-ring, var(--cobalt)); outline-offset:2px; }",
     ".cplpw-panel-head p { margin:2px 0 0; font-size:.88rem; color: var(--text-muted); }",
-    ".cplpw-panel-close { flex:0 0 auto; background:none; border:0; padding:0 2px; min-height:24px; min-width:24px; font:inherit; color: var(--accent-link); cursor:pointer; }",
+    ".cplpw-panel-close { flex:0 0 auto; background:none; border:0; padding:0 2px; min-height:24px; min-width:24px; font:inherit; color: var(--link-text); cursor:pointer; }",
     ".cplpw-panel-close:focus-visible, .cplpw-panel a:focus-visible { outline:2px solid var(--focus-ring, var(--cobalt)); outline-offset:2px; }",
     ".cplpw-panel-body { flex:1 1 auto; overflow:auto; padding:6px 18px 28px; line-height:1.5; }",
     ".cplpw-panel-body:focus-visible { outline:3px solid var(--focus-ring, var(--cobalt)); outline-offset:-3px; }",
     ".cplpw-panel-body h3 { margin:16px 0 6px; font-size:1rem; color: var(--text-strong); }",
     ".cplpw-panel-body ol { margin:0 0 6px; padding-left:1.4em; }",
     ".cplpw-panel-body li { margin:4px 0; }",
-    ".cplpw-panel-body a { color: var(--accent-link); }",
+    ".cplpw-panel-body a { color: var(--link-text); }",
     ".cplpw-outsrc { margin:4px 0 0; font-size:.82rem; color: var(--text-muted); }",
     ".cplpw-outslot:empty { display:none; }",
-    ".cplpw-outword { justify-self:start; background:none; border:0; padding:0; min-height:24px; font:inherit; font-size:.82rem; font-weight:600; color: var(--accent-link); cursor:pointer; text-align:left; }",
+    ".cplpw-outword { justify-self:start; background:none; border:0; padding:0; min-height:24px; font:inherit; font-size:.82rem; font-weight:600; color: var(--link-text); cursor:pointer; text-align:left; }",
     ".cplpw-outword:focus-visible { outline:2px solid var(--focus-ring, var(--cobalt)); outline-offset:2px; }",
     /* Beside the view, never over it (Sam, 2026-11-23: "this is a rule for all sidebars"): from 900px the page gives
        up the panel's width while it is open and takes it back on Close; below 900px the panel covers the view. */
@@ -4013,7 +4013,7 @@
     s.id = "cplccr-css";
     s.textContent =
       ".cplccr .ccr-toggle{display:inline-flex;flex-wrap:wrap;column-gap:18px;margin:2px 0 12px}" +
-      ".cplccr .ccr-vt{font:inherit;font-size:.85rem;font-weight:600;padding:2px 0;min-height:24px;border:0;border-radius:2px;background:none;color:var(--cobalt);cursor:pointer}" +
+      ".cplccr .ccr-vt{font:inherit;font-size:.85rem;font-weight:600;padding:2px 0;min-height:24px;border:0;border-radius:2px;background:none;color:var(--link-text);cursor:pointer}" +
       ".cplccr .ccr-vt.on{color:var(--text-strong);font-weight:700;cursor:default}" +
       ".cplccr .ccr-vt:focus-visible{outline:3px solid var(--focus-ring, var(--cobalt));outline-offset:2px}" +
       ".cplccr.view-student .col-only{display:none}" +

@@ -39,7 +39,7 @@ check("(d) the TMC and course names take the strong text token",
 const btn = rule(".tmc-btn");
 check("(e) .tmc-btn is an underlined word, no border or fill, 24px",
   /border:0/.test(btn) && /background:none/.test(btn) && /text-decoration:underline/.test(btn)
-    && /min-height:24px/.test(btn) && /var\(--cobalt\)/.test(btn), btn);
+    && /min-height:24px/.test(btn) && /var\(--link-text\)/.test(btn), btn);
 check("(e) no filled primary and no fill on hover",
   !/\.tmc-btn\.primary\{[^}]*background/.test(CODE) && !/\.tmc-btn:hover\{[^}]*background/.test(CODE));
 check("(e) a button shows keyboard focus", /\.tmc-btn:focus-visible\{/.test(CODE));

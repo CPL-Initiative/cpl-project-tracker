@@ -41,7 +41,7 @@ for (const f of ["index.html", "CPL_Dashboard.html"]) {
   const h = fs.readFileSync(f, "utf8");
   const a = h.slice(h.indexOf('id="tab-military-partnerships"'), h.indexOf("<!-- /tab-military-partnerships -->"))
     .match(/<a href="veteran-sprint-map\/ca_cpl_map_selfcontained\.html"[^>]*>([^<]*)<\/a>/);
-  check(f + ": (b) the paragraph's link paints --accent-link", !!a && /color:\s*var\(--accent-link\)/.test(a[0]));
+  check(f + ": (b) the paragraph's link paints --link-text", !!a && /color:\s*var\(--link-text\)/.test(a[0]));
   check(f + ": (b) the link is the words alone, no arrow glyph", !!a && a[1] === "new tab");
 }
 

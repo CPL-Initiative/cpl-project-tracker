@@ -99,7 +99,7 @@
 
   var BACK_CSS = [
     ".cpl-back-needs { max-width:1400px; margin:0 auto; padding:12px 2rem 0; box-sizing:border-box; font-size:.95rem; }",
-    ".cpl-back-needs a { display:inline-block; min-height:24px; line-height:24px; color:var(--cobalt); text-decoration:underline; text-underline-offset:3px; font-weight:600; }",
+    ".cpl-back-needs a { display:inline-block; min-height:24px; line-height:24px; color:var(--link-text); text-decoration:underline; text-underline-offset:3px; font-weight:600; }",
     ".cpl-back-needs a:hover { text-decoration-thickness:2px; }",
     ".cpl-back-needs a:focus-visible { outline:2px solid var(--seal-blue); outline-offset:2px; border-radius:2px; }",
     "#tab-commons .cpl-back-needs a { color:var(--cmn-link); }",

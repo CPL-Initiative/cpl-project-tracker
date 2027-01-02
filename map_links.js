@@ -56,12 +56,12 @@
       ".cpl-maplinks:empty{display:none;}" +
       ".cpl-maplinks{display:block;font-size:0.8rem;color:var(--text-body);margin:0.35rem 0;line-height:1.7;}" +
       ".cpl-mapchip{position:relative;display:inline-flex;align-items:center;min-height:24px;padding:0 0.5rem;" +
-        "margin:0 0.3rem 0.15rem 0;border-radius:10px;font-size:0.78rem;font-weight:600;color:var(--cobalt);" +
+        "margin:0 0.3rem 0.15rem 0;border-radius:10px;font-size:0.78rem;font-weight:600;color:var(--link-text, var(--cobalt));" +
         "background:var(--surface-subtle);border:1px solid var(--border);text-decoration:underline;}" +
       ".cpl-mapchip:focus-visible{outline:2px solid var(--cobalt);outline-offset:2px;}" +
       ".cpl-mapmore{color:var(--text-muted);}" +
       ".cpl-mapnear{position:relative;display:inline-flex;align-items:center;min-height:24px;font-weight:600;" +
-        "color:var(--cobalt);text-decoration:underline;text-underline-offset:3px;}" +
+        "color:var(--link-text, var(--cobalt));text-decoration:underline;text-underline-offset:3px;}" +
       ".cpl-mapnear:focus-visible{outline:2px solid var(--cobalt);outline-offset:2px;}" +
       ".cpl-ml-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;" +
         "clip:rect(0 0 0 0);white-space:nowrap;border:0;}";
