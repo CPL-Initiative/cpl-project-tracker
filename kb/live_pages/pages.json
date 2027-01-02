@@ -1,6 +1,5 @@
-{"about": "My College's new top cards, live", "pages": [
- {"name": "Butte, staff cards", "at": "#cpl-pathways/college/Butte%20College", "root": "main, body", "must": ["Next steps", "Records to review", "Progress"], "never": ["undefined", "NaN", "\\bstars?\\b"], "steps": ["College"]},
- {"name": "Grossmont, staff cards", "at": "#cpl-pathways/college/Grossmont%20College", "root": "main, body", "must": ["Next steps", "Records to review", "Progress"], "never": ["undefined", "NaN", "\\bstars?\\b"], "steps": ["College"]},
- {"name": "Butte on a phone", "at": "#cpl-pathways/college/Butte%20College", "root": "main, body", "must": ["Next steps"], "never": ["undefined", "NaN"], "steps": ["College"], "width": 390},
- {"name": "Butte as a student", "at": "#cpl-pathways/college/Butte%20College", "root": "main, body", "must": ["Butte"], "never": ["Records to review", "undefined"], "steps": ["Student"]}
+{"about": "a college's program list: both ways into the whole list stand beside the heading", "pages": [
+ {"name": "Chaffey as a student", "at": "#cpl-pathways/college/Chaffey%20College", "root": "body", "steps": ["Student"], "must": ["Programs where CPL counts\\s*See all \\d+ with CPL\\s*See all \\d+ programs"], "never": ["Could not load"]},
+ {"name": "Chaffey as the college", "at": "#cpl-pathways/college/Chaffey%20College", "root": "body", "steps": ["College"], "must": ["Programs with CPL to adopt\\s*See all \\d+\\s*See all \\d+ programs"], "never": ["Could not load"]},
+ {"name": "Chaffey on a phone", "at": "#cpl-pathways/college/Chaffey%20College", "root": "body", "width": 390, "steps": ["Student"], "must": ["See all \\d+ programs"], "never": ["Could not load"]}
 ]}
