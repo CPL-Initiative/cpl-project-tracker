@@ -424,7 +424,7 @@
       "colleges_offering_count": 1,
       "_identities_rekeyed_from": "ANSC M10BQ"
     },
-    "AGAS M10VK": {
+    "VETT M10VK": {
       "identity_system": "M-ID",
       "title": "Veterinary Laboratory Procedures",
       "discipline": "Agriculture",
@@ -480,7 +480,7 @@
       "colleges_offering_count": 6,
       "_identities_rekeyed_from": "VT M1003"
     },
-    "AGAS M1129": {
+    "VETT M1129": {
       "identity_system": "M-ID",
       "title": "Veterinary Medical Office Procedures",
       "discipline": "Agriculture",
@@ -16279,7 +16279,7 @@
       "colleges_offering_count": 1,
       "_identities_rekeyed_from": "ELC M1024"
     },
-    "WELD M1181": {
+    "CNST M1199": {
       "identity_system": "M-ID",
       "title": "Structural 1",
       "discipline": "Welding",
@@ -16404,7 +16404,7 @@
       "_identities_rekeyed_from": "AED M9025",
       "_identities_rebuilt_at": "2026-12-18T19:19:08Z"
     },
-    "WELD M9046": {
+    "CNST M9046": {
       "identity_system": "M-ID",
       "title": "FIW - Orientation",
       "discipline": "Welding",
@@ -18713,7 +18713,7 @@
       "_identities_rekeyed_from": "WATR M1006",
       "_identities_rebuilt_at": "2026-11-14T12:23:27Z"
     },
-    "ENVS M10HH": {
+    "FIRE M11PS": {
       "identity_system": "M-ID",
       "title": "HazMat Emergency Response:First Responder Operations-Decontamination",
       "discipline": "Environmental Technologies",
@@ -22446,7 +22446,7 @@
       "_identities_rekeyed_from": "EMT M1015",
       "_identities_rebuilt_at": "2026-11-14T12:23:27Z"
     },
-    "HLTH M1033": {
+    "HTEC M1115": {
       "identity_system": "M-ID",
       "title": "Nurse Assistant",
       "discipline": "Health",
@@ -23173,7 +23173,7 @@
       "colleges_offering_count": 1,
       "_identities_rekeyed_from": "MDAS M10AA"
     },
-    "HUMA M1057": {
+    "COUN M1210": {
       "identity_system": "M-ID",
       "title": "Conflict Resolution and Mediation",
       "discipline": "Humanities",
@@ -23658,7 +23658,7 @@
       "_identities_rekeyed_from": "CRP M1057",
       "_identities_rebuilt_at": "2026-11-14T12:23:27Z"
     },
-    "INDT M1032": {
+    "CNST M1191": {
       "identity_system": "M-ID",
       "title": "Mixed Base",
       "discipline": "Industrial Technology",
@@ -23717,7 +23717,7 @@
       "_identities_rekeyed_from": "CRP M1016",
       "_identities_rebuilt_at": "2026-11-14T12:23:27Z"
     },
-    "INDT M1040": {
+    "CNST M1192": {
       "identity_system": "M-ID",
       "title": "Precast Concrete and Metal Buildings",
       "discipline": "Industrial Technology",
@@ -23972,7 +23972,7 @@
       "_identities_rekeyed_from": "IETE M1001",
       "_identities_rebuilt_at": "2026-11-14T12:23:27Z"
     },
-    "INDT M1094": {
+    "CNST M1193": {
       "identity_system": "M-ID",
       "title": "Structural 2",
       "discipline": "Industrial Technology",
@@ -24063,7 +24063,7 @@
       "_identities_rekeyed_from": "APMT M10AC",
       "_identities_rebuilt_at": "2026-11-14T12:23:27Z"
     },
-    "INDT M10CB": {
+    "CNST M10ST": {
       "identity_system": "M-ID",
       "title": "OSHA 30 for Ironworkers",
       "discipline": "Industrial Technology",
@@ -24369,7 +24369,7 @@
       "_identities_rekeyed_from": "SMTE M10AA",
       "_identities_rebuilt_at": "2026-11-14T12:23:27Z"
     },
-    "INDT M10HD": {
+    "CNST M10SU": {
       "identity_system": "M-ID",
       "title": "Architectural/Ornamental 1",
       "discipline": "Industrial Technology",
@@ -24387,7 +24387,7 @@
       "_identities_rekeyed_from": "IW M10AB",
       "_identities_rebuilt_at": "2026-11-14T12:23:27Z"
     },
-    "INDT M10HE": {
+    "CNST M10SV": {
       "identity_system": "M-ID",
       "title": "Architectural/Ornamental 2",
       "discipline": "Industrial Technology",
@@ -24585,7 +24585,7 @@
       "_identities_rekeyed_from": "DRLT M10AK",
       "_identities_rebuilt_at": "2026-11-14T12:23:27Z"
     },
-    "INDT M10OD": {
+    "CNST M10SW": {
       "identity_system": "M-ID",
       "title": "IW - Cranes",
       "discipline": "Industrial Technology",
@@ -24603,7 +24603,7 @@
       "_identities_rekeyed_from": "IWAP M10AC",
       "_identities_rebuilt_at": "2026-11-14T12:23:27Z"
     },
-    "INDT M10OW": {
+    "CNST M10SX": {
       "identity_system": "M-ID",
       "title": "IW - Detailing/Reinforcing Iron",
       "discipline": "Industrial Technology",
@@ -24729,7 +24729,7 @@
       "_identities_rekeyed_from": "DRLT M10AJ",
       "_identities_rebuilt_at": "2026-11-14T12:23:27Z"
     },
-    "INDT M10TW": {
+    "CNST M10TW": {
       "identity_system": "M-ID",
       "title": "IWS - Reinforcing Foreman Training",
       "discipline": "Industrial Technology",
@@ -24819,7 +24819,7 @@
       "_identities_rekeyed_from": "IW M10AI",
       "_identities_rebuilt_at": "2026-11-14T12:23:27Z"
     },
-    "INDT M10UX": {
+    "CNST M10UX": {
       "identity_system": "M-ID",
       "title": "Orientation and History of the Trade",
       "discipline": "Industrial Technology",
@@ -30038,7 +30038,7 @@
       "colleges_offering_count": 1,
       "_identities_rekeyed_from": "MNFG M10AF"
     },
-    "MACH M10ET": {
+    "AUTO M11PZ": {
       "identity_system": "M-ID",
       "title": "Engine Repair and Machining-Short Block",
       "discipline": "Machine Tool Technology",
@@ -30227,7 +30227,7 @@
       "colleges_offering_count": 1,
       "_identities_rekeyed_from": "MFET M10AE"
     },
-    "MANU M10HZ": {
+    "CNST M10TD": {
       "identity_system": "M-ID",
       "title": "IW - GEN Rigging",
       "discipline": "Manufacturing Technology",
@@ -30261,7 +30261,7 @@
       "colleges_offering_count": 1,
       "_identities_rekeyed_from": "IWAP M10AJ"
     },
-    "MANU M10IH": {
+    "CNST M10TF": {
       "identity_system": "M-ID",
       "title": "IW - Trade Science/Ironworker History",
       "discipline": "Manufacturing Technology",
@@ -34408,7 +34408,7 @@
       "_identities_rekeyed_from": "FN M10AH",
       "_identities_rebuilt_at": "2026-12-09T14:08:43Z"
     },
-    "FDNT M10DG": {
+    "CULN M10ZZ": {
       "identity_system": "M-ID",
       "title": "Sustainable Meals",
       "discipline": "Nutritional Science/Dietetics",
@@ -38601,7 +38601,7 @@
       "_identities_rekeyed_from": "SHME M10AA",
       "_identities_rebuilt_at": "2026-11-14T12:23:27Z"
     },
-    "WELD M10UI": {
+    "CNST M10UI": {
       "identity_system": "M-ID",
       "title": "Reinforcing 1",
       "discipline": "Welding",
@@ -38818,7 +38818,7 @@
       "colleges_offering_count": 1,
       "_identities_rebuilt_at": "2026-11-14T12:23:27Z"
     },
-    "ARCH M1009": {
+    "DRAF M1095": {
       "identity_system": "M-ID",
       "title": "Advanced AutoCAD",
       "discipline": "Architecture",
@@ -52254,6 +52254,22 @@
       ],
       "colleges_offering_count": 2,
       "_identities_rebuilt_at": "2026-12-18T19:19:08Z"
+    },
+    "CNST M10TH": {
+      "identity_system": "M-ID",
+      "title": "Iw-Mixed Base-Reinforcing",
+      "discipline": "Construction Technology",
+      "confidence": 0.9,
+      "subject_spread": 1,
+      "is_singleton": false,
+      "credit_status": "Credit",
+      "credit_status_mixed": false,
+      "top_code_mixed": false,
+      "noncredit_category_mixed": false,
+      "colleges_offering": [
+        "Cerritos College"
+      ],
+      "colleges_offering_count": 1
     }
   },
   "articulations": [
@@ -57479,7 +57495,7 @@
       "adoption_leverage_count": 5
     },
     {
-      "course_id": "WELD M9046",
+      "course_id": "CNST M9046",
       "identity_system": "M-ID",
       "identity_confidence": 0.68,
       "exhibit_id": "MAPCXA-FO-1-001",
@@ -57508,7 +57524,7 @@
       "_remint_from": "M-ID AED 118"
     },
     {
-      "course_id": "WELD M9012",
+      "course_id": "CNST M10TH",
       "identity_system": "M-ID",
       "identity_confidence": 0.68,
       "exhibit_id": "MAPCXA-IMB-1-001",
@@ -57534,7 +57550,8 @@
       ],
       "adoption_leverage": [],
       "adoption_leverage_count": 0,
-      "_remint_from": "M-ID AED 156"
+      "_remint_from": "M-ID AED 156",
+      "_course_subject_move_credit_from": "WELD M9012"
     },
     {
       "course_id": "AVIA M1036",
@@ -74974,7 +74991,7 @@
       "_remint_from": "M-ID ANIM 128"
     },
     {
-      "course_id": "AGAS M1129",
+      "course_id": "VETT M1129",
       "identity_system": "M-ID",
       "identity_confidence": 0.68,
       "exhibit_id": "MAPCXS-A2MO-1-001",
@@ -75295,7 +75312,7 @@
       "_remint_from": "M-ID ANSC 202"
     },
     {
-      "course_id": "AGAS M10VK",
+      "course_id": "VETT M10VK",
       "identity_system": "M-ID",
       "identity_confidence": null,
       "exhibit_id": "MAPCXS-A2LP-1-001",
@@ -77227,7 +77244,7 @@
       "_remint_from": "M-ID ARC 164"
     },
     {
-      "course_id": "ARCH M1009",
+      "course_id": "DRAF M1095",
       "identity_system": "M-ID",
       "identity_confidence": 0.72,
       "exhibit_id": "MAPICA-AA-1-001",
@@ -77261,7 +77278,7 @@
       "_remint_from": "M-ID ARCHT 100"
     },
     {
-      "course_id": "ARCH M1009",
+      "course_id": "DRAF M1095",
       "identity_system": "M-ID",
       "identity_confidence": 0.72,
       "exhibit_id": "MAPPRA-AA1-1-001",
@@ -82849,7 +82866,7 @@
       "_remint_from": "M-ID AT 328"
     },
     {
-      "course_id": "MACH M10ET",
+      "course_id": "AUTO M11PZ",
       "identity_system": "M-ID",
       "identity_confidence": null,
       "exhibit_id": "CPLICI-ASE1-1-001",
@@ -123218,7 +123235,7 @@
       "_remint_from": "M-ID ComputerInformationSystems(CIS) 138"
     },
     {
-      "course_id": "HUMA M1057",
+      "course_id": "COUN M1210",
       "identity_system": "M-ID",
       "identity_confidence": 0.68,
       "exhibit_id": "MAPCBES-CBEA2-1-001",
@@ -168861,7 +168878,7 @@
       "_remint_from": "M-ID FN 384"
     },
     {
-      "course_id": "FDNT M10DG",
+      "course_id": "CULN M10ZZ",
       "identity_system": "M-ID",
       "identity_confidence": null,
       "exhibit_id": "MAPCBES-CBEA2-1-001",
@@ -171207,7 +171224,7 @@
       "_remint_from": "M-ID FST 152"
     },
     {
-      "course_id": "ENVS M10HH",
+      "course_id": "FIRE M11PS",
       "identity_system": "M-ID",
       "identity_confidence": null,
       "exhibit_id": "MAPICI-CFHM-1-001",
@@ -183005,7 +183022,7 @@
       "_remint_from": "M-ID HS 124"
     },
     {
-      "course_id": "HLTH M1033",
+      "course_id": "HTEC M1115",
       "identity_system": "M-ID",
       "identity_confidence": 0.72,
       "exhibit_id": "MAPCXH-HAWH1-1-001",
@@ -183053,7 +183070,7 @@
       "_remint_from": "M-ID HS 130"
     },
     {
-      "course_id": "HLTH M1033",
+      "course_id": "HTEC M1115",
       "identity_system": "M-ID",
       "identity_confidence": 0.72,
       "exhibit_id": "MAPCXH-LFAC-1-001",
@@ -186688,7 +186705,7 @@
       "adoption_leverage_count": 0
     },
     {
-      "course_id": "INDT M1032",
+      "course_id": "CNST M1191",
       "identity_system": "M-ID",
       "identity_confidence": 0.68,
       "exhibit_id": "MAPICA-IWTC2-1-001",
@@ -186719,7 +186736,7 @@
       "_remint_from": "M-ID IronworkerApprenticeship(IRON) 100"
     },
     {
-      "course_id": "INDT M1040",
+      "course_id": "CNST M1192",
       "identity_system": "M-ID",
       "identity_confidence": 0.68,
       "exhibit_id": "MAPICA-IWTC6-1-001",
@@ -186750,7 +186767,7 @@
       "_remint_from": "M-ID IronworkerApprenticeship(IRON) 102"
     },
     {
-      "course_id": "WELD M1181",
+      "course_id": "CNST M1199",
       "identity_system": "M-ID",
       "identity_confidence": 0.85,
       "exhibit_id": "MAPICA-IWTC10-1-001",
@@ -186782,7 +186799,7 @@
       "_remint_from": "M-ID AED 178"
     },
     {
-      "course_id": "INDT M1094",
+      "course_id": "CNST M1193",
       "identity_system": "M-ID",
       "identity_confidence": 0.68,
       "exhibit_id": "MAPICA-IWTC10-1-001",
@@ -186844,7 +186861,7 @@
       "_remint_from": "M-ID IronworkerApprenticeship(IRON) 106"
     },
     {
-      "course_id": "INDT M10HD",
+      "course_id": "CNST M10SU",
       "identity_system": "M-ID",
       "identity_confidence": null,
       "exhibit_id": "MAPICA-IWTC10-1-001",
@@ -186873,7 +186890,7 @@
       "_remint_from": "M-ID IW 102"
     },
     {
-      "course_id": "INDT M10HE",
+      "course_id": "CNST M10SV",
       "identity_system": "M-ID",
       "identity_confidence": null,
       "exhibit_id": "MAPICA-IWTC10-1-001",
@@ -186931,7 +186948,7 @@
       "_remint_from": "M-ID IW 106"
     },
     {
-      "course_id": "INDT M10UX",
+      "course_id": "CNST M10UX",
       "identity_system": "M-ID",
       "identity_confidence": null,
       "exhibit_id": "MAPICA-IWTC-1-001",
@@ -186960,7 +186977,7 @@
       "_remint_from": "M-ID IW 108"
     },
     {
-      "course_id": "INDT M10CB",
+      "course_id": "CNST M10ST",
       "identity_system": "M-ID",
       "identity_confidence": null,
       "exhibit_id": "MAPICA-IWTC1-1-001",
@@ -186989,7 +187006,7 @@
       "_remint_from": "M-ID IW 110"
     },
     {
-      "course_id": "WELD M10UI",
+      "course_id": "CNST M10UI",
       "identity_system": "M-ID",
       "identity_confidence": null,
       "exhibit_id": "MAPICA-IWTC4-1-001",
@@ -187076,7 +187093,7 @@
       "_remint_from": "M-ID IW 116"
     },
     {
-      "course_id": "INDT M10OD",
+      "course_id": "CNST M10SW",
       "identity_system": "M-ID",
       "identity_confidence": null,
       "exhibit_id": "MAPCXA-I1-1-001",
@@ -187105,7 +187122,7 @@
       "_remint_from": "M-ID IWAP 106"
     },
     {
-      "course_id": "INDT M10OW",
+      "course_id": "CNST M10SX",
       "identity_system": "M-ID",
       "identity_confidence": null,
       "exhibit_id": "MAPCXA-ID-1-001",
@@ -187134,7 +187151,7 @@
       "_remint_from": "M-ID IWAP 108"
     },
     {
-      "course_id": "MANU M10HZ",
+      "course_id": "CNST M10TD",
       "identity_system": "M-ID",
       "identity_confidence": null,
       "exhibit_id": "MAPCXA-IGR-1-001",
@@ -187308,7 +187325,7 @@
       "_remint_from": "M-ID IWAP 120"
     },
     {
-      "course_id": "MANU M10IH",
+      "course_id": "CNST M10TF",
       "identity_system": "M-ID",
       "identity_confidence": null,
       "exhibit_id": "MAPCXA-IH-1-001",
@@ -187337,7 +187354,7 @@
       "_remint_from": "M-ID IWAP 126"
     },
     {
-      "course_id": "INDT M10TW",
+      "course_id": "CNST M10TW",
       "identity_system": "M-ID",
       "identity_confidence": null,
       "exhibit_id": "MAPCXA-FT-1-001",

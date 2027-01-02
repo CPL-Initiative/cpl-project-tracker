@@ -1,6 +1,6 @@
 {
  "_generated_by": "kb/_desc_consolidation_dryrun.py",
- "_generated_at": "2026-12-22",
+ "_generated_at": "2027-01-02",
  "_status": "DRY-RUN — measurement receipt; nothing applied",
  "_params": {
   "cosine_min": 0.6,
@@ -9,18 +9,18 @@
   "group_cap": 8
  },
  "population": {
-  "dark_mids_with_desc": 6862,
-  "candidate_pairs": 29244,
-  "passing_pairs": 443,
+  "dark_mids_with_desc": 6875,
+  "candidate_pairs": 29350,
+  "passing_pairs": 447,
   "gate_rejections": {
-   "below_cosine": 8649,
-   "credit_mismatch": 6703,
-   "level_risk": 2243,
-   "variant_risk": 399,
-   "units_mismatch": 10240,
+   "below_cosine": 8664,
+   "credit_mismatch": 6779,
+   "level_risk": 2246,
+   "variant_risk": 410,
+   "units_mismatch": 10233,
    "sport_risk": 522,
    "gender_risk": 39,
-   "already_title_lane": 4,
+   "already_title_lane": 8,
    "year_risk": 2
   }
  },
@@ -92,8 +92,8 @@
     "youth",
     "observational",
     "practitioners",
-    "adherence",
     "anxiety",
+    "adherence",
     "counseling"
    ]
   },
@@ -145,8 +145,8 @@
     "recognized",
     "driver",
     "positioning",
-    "apparatus",
     "inspections",
+    "apparatus",
     "simulated"
    ]
   },
@@ -218,7 +218,7 @@
     "eight",
     "variations",
     "societal",
-    "birth"
+    "ages"
    ]
   },
   {
@@ -338,15 +338,15 @@
     }
    ],
    "n": 4,
-   "cos_min": 0.645,
+   "cos_min": 0.644,
    "cos_max": 0.971,
    "cross_college": true,
    "shared_terms": [
     "undergone",
     "chicanos",
     "ethn",
-    "played",
     "hist",
+    "played",
     "traces"
    ]
   },
@@ -373,14 +373,14 @@
     }
    ],
    "n": 2,
-   "cos_min": 0.969,
-   "cos_max": 0.969,
+   "cos_min": 0.968,
+   "cos_max": 0.968,
    "cross_college": true,
    "shared_terms": [
     "pathologist",
     "pathology",
-    "guidance",
     "licensed",
+    "guidance",
     "place",
     "speech"
    ]
@@ -490,8 +490,8 @@
     }
    ],
    "n": 2,
-   "cos_min": 0.878,
-   "cos_max": 0.878,
+   "cos_min": 0.879,
+   "cos_max": 0.879,
    "cross_college": true,
    "shared_terms": [
     "alphanumeric",
@@ -532,8 +532,8 @@
    "cos_max": 0.859,
    "cross_college": true,
    "shared_terms": [
-    "operative",
     "radiological",
+    "operative",
     "principals",
     "pathological",
     "terms",
@@ -750,12 +750,12 @@
     }
    ],
    "n": 3,
-   "cos_min": 0.645,
+   "cos_min": 0.646,
    "cos_max": 0.851,
    "cross_college": true,
    "shared_terms": [
-    "operate",
     "organize",
+    "operate",
     "philosophies",
     "administrative",
     "childhood",
@@ -795,7 +795,7 @@
     "formwork",
     "elevation",
     "concrete",
-    "foundations"
+    "construct"
    ]
   },
   {
@@ -868,7 +868,7 @@
     }
    ],
    "n": 3,
-   "cos_min": 0.683,
+   "cos_min": 0.684,
    "cos_max": 0.807,
    "cross_college": true,
    "shared_terms": [
@@ -909,9 +909,9 @@
    "shared_terms": [
     "rmc",
     "metallic",
-    "tubing",
-    "rigid",
     "bending",
+    "rigid",
+    "tubing",
     "conduit"
    ]
   },
@@ -946,7 +946,7 @@
     "modernization",
     "governments",
     "military",
-    "independence",
+    "developments",
     "economic"
    ]
   },
@@ -1004,40 +1004,6 @@
   {
    "members": [
     {
-     "id": "ETHS M1207",
-     "title": "Ethnic Studies, Place, and Social Justice",
-     "units": 3.0,
-     "disc": "Ethnic Studies",
-     "colleges": [
-      "Cerritos College"
-     ]
-    },
-    {
-     "id": "ETHS M1208",
-     "title": "Ethnic Studies, Space, and Social Justice",
-     "units": 3.0,
-     "disc": "Ethnic Studies",
-     "colleges": [
-      "Saddleback College"
-     ]
-    }
-   ],
-   "n": 2,
-   "cos_min": 0.745,
-   "cos_max": 0.745,
-   "cross_college": true,
-   "shared_terms": [
-    "responded",
-    "geog",
-    "segregation",
-    "exclusion",
-    "intersections",
-    "groups"
-   ]
-  },
-  {
-   "members": [
-    {
      "id": "HLTH M1118",
      "title": "Nutrition and Life Fitness",
      "units": 3.0,
@@ -1066,8 +1032,8 @@
     }
    ],
    "n": 2,
-   "cos_min": 0.742,
-   "cos_max": 0.742,
+   "cos_min": 0.744,
+   "cos_max": 0.744,
    "cross_college": true,
    "shared_terms": [
     "prescription",
@@ -1075,6 +1041,40 @@
     "regarding",
     "weight",
     "exercise"
+   ]
+  },
+  {
+   "members": [
+    {
+     "id": "ETHS M1207",
+     "title": "Ethnic Studies, Place, and Social Justice",
+     "units": 3.0,
+     "disc": "Ethnic Studies",
+     "colleges": [
+      "Cerritos College"
+     ]
+    },
+    {
+     "id": "ETHS M1208",
+     "title": "Ethnic Studies, Space, and Social Justice",
+     "units": 3.0,
+     "disc": "Ethnic Studies",
+     "colleges": [
+      "Saddleback College"
+     ]
+    }
+   ],
+   "n": 2,
+   "cos_min": 0.744,
+   "cos_max": 0.744,
+   "cross_college": true,
+   "shared_terms": [
+    "responded",
+    "geog",
+    "segregation",
+    "exclusion",
+    "intersections",
+    "groups"
    ]
   },
   {
@@ -1205,8 +1205,8 @@
     }
    ],
    "n": 2,
-   "cos_min": 0.719,
-   "cos_max": 0.719,
+   "cos_min": 0.721,
+   "cos_max": 0.721,
    "cross_college": true,
    "shared_terms": [
     "advancing",
@@ -1247,7 +1247,7 @@
     "complexities",
     "anti",
     "artists",
-    "art"
+    "american"
    ]
   },
   {
@@ -1276,8 +1276,8 @@
     }
    ],
    "n": 2,
-   "cos_min": 0.693,
-   "cos_max": 0.693,
+   "cos_min": 0.692,
+   "cos_max": 0.692,
    "cross_college": true,
    "shared_terms": [
     "holders",
@@ -1313,8 +1313,8 @@
     }
    ],
    "n": 2,
-   "cos_min": 0.667,
-   "cos_max": 0.667,
+   "cos_min": 0.67,
+   "cos_max": 0.67,
    "cross_college": true,
    "shared_terms": [
     "coastlines",
@@ -1437,15 +1437,16 @@
     }
    ],
    "n": 2,
-   "cos_min": 0.645,
-   "cos_max": 0.645,
+   "cos_min": 0.644,
+   "cos_max": 0.644,
    "cross_college": true,
    "shared_terms": [
     "regimes",
     "recognize",
     "communicate",
     "effects",
-    "fire"
+    "fire",
+    "relationships"
    ]
   },
   {
@@ -1506,13 +1507,13 @@
     }
    ],
    "n": 2,
-   "cos_min": 0.627,
-   "cos_max": 0.627,
+   "cos_min": 0.626,
+   "cos_max": 0.626,
    "cross_college": true,
    "shared_terms": [
     "simulated",
-    "driving",
-    "defensive"
+    "defensive",
+    "driving"
    ]
   },
   {
@@ -1544,8 +1545,8 @@
    "shared_terms": [
     "actionable",
     "mining",
-    "resulting",
     "generating",
+    "resulting",
     "data"
    ]
   },
@@ -1572,8 +1573,8 @@
     }
    ],
    "n": 2,
-   "cos_min": 0.608,
-   "cos_max": 0.608,
+   "cos_min": 0.606,
+   "cos_max": 0.606,
    "cross_college": true,
    "shared_terms": [
     "stream",
@@ -1697,9 +1698,9 @@
     "formula",
     "therefore",
     "detail",
-    "interview",
     "particular",
-    "disciplines"
+    "disciplines",
+    "interview"
    ]
   },
   {
@@ -1742,52 +1743,16 @@
     }
    ],
    "n": 4,
-   "cos_min": 0.858,
+   "cos_min": 0.857,
    "cos_max": 1.0,
    "cross_college": false,
    "shared_terms": [
     "formula",
     "therefore",
     "detail",
-    "interview",
     "particular",
-    "disciplines"
-   ]
-  },
-  {
-   "members": [
-    {
-     "id": "COMP M9014",
-     "title": "Digital Photo Albums for Beg",
-     "units": 0.0,
-     "disc": "Computer Science",
-     "colleges": [
-      "North Orange Continuing Education",
-      "North Orange Continuing Education Credit"
-     ]
-    },
-    {
-     "id": "MULT M9007",
-     "title": "Digital Photo Albums for Beginners",
-     "units": 0.0,
-     "disc": "Multimedia",
-     "colleges": [
-      "North Orange Continuing Education",
-      "North Orange Continuing Education Credit"
-     ]
-    }
-   ],
-   "n": 2,
-   "cos_min": 1.0,
-   "cos_max": 1.0,
-   "cross_college": false,
-   "shared_terms": [
-    "albums",
-    "shows",
-    "calendars",
-    "cds",
-    "book",
-    "cards"
+    "disciplines",
+    "interview"
    ]
   },
   {
@@ -1841,10 +1806,10 @@
    "cos_max": 1.0,
    "cross_college": false,
    "shared_terms": [
-    "discontinue",
-    "noted",
-    "actually",
     "criterion",
+    "discontinue",
+    "actually",
+    "noted",
     "submitted",
     "committee"
    ]
@@ -1883,8 +1848,8 @@
     "could",
     "intend",
     "colleges",
-    "conference",
-    "coast"
+    "coast",
+    "conference"
    ]
   },
   {
@@ -1917,11 +1882,11 @@
    "cos_max": 1.0,
    "cross_college": false,
    "shared_terms": [
-    "skim",
-    "bazooka",
     "spotters",
-    "coat",
+    "bazooka",
+    "skim",
     "butt",
+    "coat",
     "boxes"
    ]
   },
@@ -1993,8 +1958,8 @@
    "shared_terms": [
     "ample",
     "analyses",
-    "concurrent",
     "behavioral",
+    "concurrent",
     "statistics",
     "corequisite"
    ]
@@ -2026,8 +1991,8 @@
    "cross_college": false,
    "shared_terms": [
     "inpsec",
-    "prescriptive",
     "packages",
+    "prescriptive",
     "efficiency",
     "green",
     "buildings"
@@ -2062,8 +2027,8 @@
    "cos_max": 0.969,
    "cross_college": false,
    "shared_terms": [
-    "shin",
     "guards",
+    "shin",
     "cleats",
     "attire",
     "soccer",
@@ -2146,7 +2111,7 @@
     "memorizing",
     "choreographer",
     "performer",
-    "costume",
+    "designer",
     "concert"
    ]
   },
@@ -2174,8 +2139,8 @@
     }
    ],
    "n": 2,
-   "cos_min": 0.954,
-   "cos_max": 0.954,
+   "cos_min": 0.955,
+   "cos_max": 0.955,
    "cross_college": false,
    "shared_terms": [
     "experiment",
@@ -2221,8 +2186,8 @@
    "cos_max": 0.953,
    "cross_college": false,
    "shared_terms": [
-    "expertise",
     "book",
+    "expertise",
     "editorial",
     "descriptive",
     "historic",
@@ -2404,8 +2369,8 @@
    "cos_max": 0.945,
    "cross_college": false,
    "shared_terms": [
-    "due",
     "changed",
+    "due",
     "condition",
     "lifting",
     "adaptations",
@@ -2666,7 +2631,7 @@
     }
    ],
    "n": 4,
-   "cos_min": 0.901,
+   "cos_min": 0.902,
    "cos_max": 0.936,
    "cross_college": false,
    "shared_terms": [
@@ -2788,14 +2753,14 @@
     }
    ],
    "n": 2,
-   "cos_min": 0.933,
-   "cos_max": 0.933,
+   "cos_min": 0.932,
+   "cos_max": 0.932,
    "cross_college": false,
    "shared_terms": [
     "volleyball",
     "person",
-    "contact",
     "exposure",
+    "contact",
     "competition",
     "increase"
    ]
@@ -2827,8 +2792,8 @@
    "cross_college": false,
    "shared_terms": [
     "club",
-    "consent",
     "relative",
+    "consent",
     "soccer",
     "competitive",
     "hrs"
@@ -2858,8 +2823,8 @@
     }
    ],
    "n": 2,
-   "cos_min": 0.929,
-   "cos_max": 0.929,
+   "cos_min": 0.93,
+   "cos_max": 0.93,
    "cross_college": false,
    "shared_terms": [
     "plus",
@@ -2937,7 +2902,7 @@
    ],
    "n": 3,
    "cos_min": 0.634,
-   "cos_max": 0.926,
+   "cos_max": 0.927,
    "cross_college": false,
    "shared_terms": [
     "extended",
@@ -2946,6 +2911,53 @@
     "pursue",
     "regular",
     "available"
+   ]
+  },
+  {
+   "members": [
+    {
+     "id": "MUSI M1327",
+     "title": "Percussion Ensembles",
+     "units": 1.0,
+     "disc": "Music",
+     "colleges": [
+      "Compton College",
+      "El Camino College"
+     ]
+    },
+    {
+     "id": "MUSI M1328",
+     "title": "String Ensembles",
+     "units": 1.0,
+     "disc": "Music",
+     "colleges": [
+      "Compton College",
+      "El Camino College"
+     ]
+    },
+    {
+     "id": "MUSI M1329",
+     "title": "Woodwind Ensembles",
+     "units": 1.0,
+     "disc": "Music",
+     "colleges": [
+      "Compton College",
+      "El Camino College",
+      "Pasadena City College"
+     ]
+    }
+   ],
+   "n": 3,
+   "cos_min": 0.636,
+   "cos_max": 0.909,
+   "cross_college": false,
+   "shared_terms": [
+    "quintets",
+    "trios",
+    "quartets",
+    "held",
+    "ensembles",
+    "larger"
    ]
   },
   {
@@ -3087,53 +3099,6 @@
   {
    "members": [
     {
-     "id": "MUSI M1327",
-     "title": "Percussion Ensembles",
-     "units": 1.0,
-     "disc": "Music",
-     "colleges": [
-      "Compton College",
-      "El Camino College"
-     ]
-    },
-    {
-     "id": "MUSI M1328",
-     "title": "String Ensembles",
-     "units": 1.0,
-     "disc": "Music",
-     "colleges": [
-      "Compton College",
-      "El Camino College"
-     ]
-    },
-    {
-     "id": "MUSI M1329",
-     "title": "Woodwind Ensembles",
-     "units": 1.0,
-     "disc": "Music",
-     "colleges": [
-      "Compton College",
-      "El Camino College",
-      "Pasadena City College"
-     ]
-    }
-   ],
-   "n": 3,
-   "cos_min": 0.635,
-   "cos_max": 0.908,
-   "cross_college": false,
-   "shared_terms": [
-    "quintets",
-    "trios",
-    "quartets",
-    "held",
-    "ensembles",
-    "larger"
-   ]
-  },
-  {
-   "members": [
-    {
      "id": "HTEC M1039",
      "title": "Skill Building in Medical Transcription and Editing 1",
      "units": 1.0,
@@ -3153,14 +3118,14 @@
     }
    ],
    "n": 2,
-   "cos_min": 0.907,
-   "cos_max": 0.907,
+   "cos_min": 0.908,
+   "cos_max": 0.908,
    "cross_college": false,
    "shared_terms": [
     "dermatology",
     "dictation",
-    "htec",
     "transcription",
+    "htec",
     "speech",
     "recognition"
    ]
@@ -3286,7 +3251,7 @@
     }
    ],
    "n": 5,
-   "cos_min": 0.693,
+   "cos_min": 0.694,
    "cos_max": 0.9,
    "cross_college": false,
    "shared_terms": [
@@ -3320,8 +3285,8 @@
     }
    ],
    "n": 2,
-   "cos_min": 0.9,
-   "cos_max": 0.9,
+   "cos_min": 0.899,
+   "cos_max": 0.899,
    "cross_college": false,
    "shared_terms": [
     "remediate",
@@ -3513,9 +3478,45 @@
     "stay",
     "overnight",
     "observed",
-    "landscapes",
     "geographical",
+    "landscapes",
     "possible"
+   ]
+  },
+  {
+   "members": [
+    {
+     "id": "CDEV M9027",
+     "title": "Personal Develop/Growth Wrkshp",
+     "units": 0.0,
+     "disc": "Child Development/Early Childhood Education",
+     "colleges": [
+      "San Diego College of Continuing Education",
+      "San Diego College of Continuing Education Credit"
+     ]
+    },
+    {
+     "id": "CDEV M9028",
+     "title": "Personal Development/Growth",
+     "units": 0.0,
+     "disc": "Child Development/Early Childhood Education",
+     "colleges": [
+      "San Diego College of Continuing Education",
+      "San Diego College of Continuing Education Credit"
+     ]
+    }
+   ],
+   "n": 2,
+   "cos_min": 0.888,
+   "cos_max": 0.888,
+   "cross_college": false,
+   "shared_terms": [
+    "attributes",
+    "pertinent",
+    "personality",
+    "lifestyle",
+    "improving",
+    "image"
    ]
   },
   {
@@ -3563,8 +3564,8 @@
     }
    ],
    "n": 3,
-   "cos_min": 0.871,
-   "cos_max": 0.886,
+   "cos_min": 0.87,
+   "cos_max": 0.885,
    "cross_college": false,
    "shared_terms": [
     "pronunciation",
@@ -3612,42 +3613,6 @@
   {
    "members": [
     {
-     "id": "FCSH M9057",
-     "title": "Early Learner Outdoor Enrich",
-     "units": 0.0,
-     "disc": "Family and Consumer Studies/ Home Economics",
-     "colleges": [
-      "San Diego College of Continuing Education",
-      "San Diego College of Continuing Education Credit"
-     ]
-    },
-    {
-     "id": "FCSH M9058",
-     "title": "Infant/Tod Outdoor Enrichment",
-     "units": 0.0,
-     "disc": "Family and Consumer Studies/ Home Economics",
-     "colleges": [
-      "San Diego College of Continuing Education",
-      "San Diego College of Continuing Education Credit"
-     ]
-    }
-   ],
-   "n": 2,
-   "cos_min": 0.88,
-   "cos_max": 0.88,
-   "cross_college": false,
-   "shared_terms": [
-    "stimulating",
-    "caring",
-    "spaces",
-    "outdoor",
-    "pathways",
-    "ecological"
-   ]
-  },
-  {
-   "members": [
-    {
      "id": "ENGT M1010",
      "title": "AutoCAD for Basic CADD Applications",
      "units": 4.0,
@@ -3677,6 +3642,42 @@
     "orthographic",
     "latest",
     "illustration"
+   ]
+  },
+  {
+   "members": [
+    {
+     "id": "FCSH M9057",
+     "title": "Early Learner Outdoor Enrich",
+     "units": 0.0,
+     "disc": "Family and Consumer Studies/ Home Economics",
+     "colleges": [
+      "San Diego College of Continuing Education",
+      "San Diego College of Continuing Education Credit"
+     ]
+    },
+    {
+     "id": "FCSH M9058",
+     "title": "Infant/Tod Outdoor Enrichment",
+     "units": 0.0,
+     "disc": "Family and Consumer Studies/ Home Economics",
+     "colleges": [
+      "San Diego College of Continuing Education",
+      "San Diego College of Continuing Education Credit"
+     ]
+    }
+   ],
+   "n": 2,
+   "cos_min": 0.879,
+   "cos_max": 0.879,
+   "cross_college": false,
+   "shared_terms": [
+    "stimulating",
+    "caring",
+    "spaces",
+    "outdoor",
+    "pathways",
+    "ecological"
    ]
   },
   {
@@ -3797,8 +3798,8 @@
     }
    ],
    "n": 4,
-   "cos_min": 0.613,
-   "cos_max": 0.874,
+   "cos_min": 0.611,
+   "cos_max": 0.873,
    "cross_college": false,
    "shared_terms": [
     "issue",
@@ -3831,8 +3832,8 @@
     }
    ],
    "n": 2,
-   "cos_min": 0.87,
-   "cos_max": 0.87,
+   "cos_min": 0.871,
+   "cos_max": 0.871,
    "cross_college": false,
    "shared_terms": [
     "parent",
@@ -3910,9 +3911,9 @@
    "cos_max": 0.864,
    "cross_college": false,
    "shared_terms": [
-    "perceived",
     "relied",
     "consequential",
+    "perceived",
     "interacted",
     "impacted",
     "technological"
@@ -3942,12 +3943,12 @@
     }
    ],
    "n": 2,
-   "cos_min": 0.864,
-   "cos_max": 0.864,
+   "cos_min": 0.863,
+   "cos_max": 0.863,
    "cross_college": false,
    "shared_terms": [
-    "provision",
     "brn",
+    "provision",
     "put",
     "attributes",
     "inform",
@@ -3991,6 +3992,42 @@
     "concert",
     "master",
     "department"
+   ]
+  },
+  {
+   "members": [
+    {
+     "id": "IDST M9094",
+     "title": "Basic Education, Language Arts, Beginning Level",
+     "units": 0.0,
+     "disc": "Interdisciplinary Studies",
+     "colleges": [
+      "San Diego College of Continuing Education",
+      "San Diego College of Continuing Education Credit"
+     ]
+    },
+    {
+     "id": "IDST M9112",
+     "title": "Basic Education, Math, Beginning Level",
+     "units": 0.0,
+     "disc": "Interdisciplinary Studies",
+     "colleges": [
+      "San Diego College of Continuing Education",
+      "San Diego College of Continuing Education Credit"
+     ]
+    }
+   ],
+   "n": 2,
+   "cos_min": 0.853,
+   "cos_max": 0.853,
+   "cross_college": false,
+   "shared_terms": [
+    "competence",
+    "demonstration",
+    "reviews",
+    "continue",
+    "vocational",
+    "enroll"
    ]
   },
   {
@@ -4086,42 +4123,6 @@
   {
    "members": [
     {
-     "id": "IDST M9094",
-     "title": "Basic Education, Language Arts, Beginning Level",
-     "units": 0.0,
-     "disc": "Interdisciplinary Studies",
-     "colleges": [
-      "San Diego College of Continuing Education",
-      "San Diego College of Continuing Education Credit"
-     ]
-    },
-    {
-     "id": "IDST M9112",
-     "title": "Basic Education, Math, Beginning Level",
-     "units": 0.0,
-     "disc": "Interdisciplinary Studies",
-     "colleges": [
-      "San Diego College of Continuing Education",
-      "San Diego College of Continuing Education Credit"
-     ]
-    }
-   ],
-   "n": 2,
-   "cos_min": 0.852,
-   "cos_max": 0.852,
-   "cross_college": false,
-   "shared_terms": [
-    "competence",
-    "demonstration",
-    "reviews",
-    "continue",
-    "vocational",
-    "enroll"
-   ]
-  },
-  {
-   "members": [
-    {
      "id": "DANC M1370",
      "title": "Jazz 3",
      "units": 1.5,
@@ -4155,7 +4156,7 @@
     }
    ],
    "n": 3,
-   "cos_min": 0.651,
+   "cos_min": 0.65,
    "cos_max": 0.852,
    "cross_college": false,
    "shared_terms": [
@@ -4204,56 +4205,6 @@
   {
    "members": [
     {
-     "id": "DANC M1382",
-     "title": "Jazz 4",
-     "units": 2.0,
-     "disc": "Dance",
-     "colleges": [
-      "Grossmont College",
-      "Orange Coast College",
-      "Ventura College"
-     ]
-    },
-    {
-     "id": "DANC M1383",
-     "title": "Modern 4",
-     "units": 2.0,
-     "disc": "Dance",
-     "colleges": [
-      "Grossmont College",
-      "Orange Coast College",
-      "Ventura College"
-     ]
-    },
-    {
-     "id": "DANC M1386",
-     "title": "Tap 4",
-     "units": 1.5,
-     "disc": "Dance",
-     "colleges": [
-      "Grossmont College",
-      "Orange Coast College",
-      "Palomar College",
-      "Ventura College"
-     ]
-    }
-   ],
-   "n": 3,
-   "cos_min": 0.629,
-   "cos_max": 0.845,
-   "cross_college": false,
-   "shared_terms": [
-    "sponsored",
-    "attend",
-    "produced",
-    "concert",
-    "department",
-    "theories"
-   ]
-  },
-  {
-   "members": [
-    {
      "id": "ARTS M1249",
      "title": "Creative Coding",
      "units": 3.0,
@@ -4282,7 +4233,7 @@
     }
    ],
    "n": 3,
-   "cos_min": 0.643,
+   "cos_min": 0.644,
    "cos_max": 0.845,
    "cross_college": false,
    "shared_terms": [
@@ -4348,6 +4299,56 @@
     "guest",
     "attendance",
     "speakers"
+   ]
+  },
+  {
+   "members": [
+    {
+     "id": "DANC M1382",
+     "title": "Jazz 4",
+     "units": 2.0,
+     "disc": "Dance",
+     "colleges": [
+      "Grossmont College",
+      "Orange Coast College",
+      "Ventura College"
+     ]
+    },
+    {
+     "id": "DANC M1383",
+     "title": "Modern 4",
+     "units": 2.0,
+     "disc": "Dance",
+     "colleges": [
+      "Grossmont College",
+      "Orange Coast College",
+      "Ventura College"
+     ]
+    },
+    {
+     "id": "DANC M1386",
+     "title": "Tap 4",
+     "units": 1.5,
+     "disc": "Dance",
+     "colleges": [
+      "Grossmont College",
+      "Orange Coast College",
+      "Palomar College",
+      "Ventura College"
+     ]
+    }
+   ],
+   "n": 3,
+   "cos_min": 0.629,
+   "cos_max": 0.844,
+   "cross_college": false,
+   "shared_terms": [
+    "sponsored",
+    "attend",
+    "produced",
+    "concert",
+    "department",
+    "theories"
    ]
   },
   {
@@ -4509,8 +4510,8 @@
     }
    ],
    "n": 2,
-   "cos_min": 0.83,
-   "cos_max": 0.83,
+   "cos_min": 0.831,
+   "cos_max": 0.831,
    "cross_college": false,
    "shared_terms": [
     "intonation",
@@ -4560,6 +4561,42 @@
   {
    "members": [
     {
+     "id": "BUSI M9125",
+     "title": "Emerging Topics-Office Systems",
+     "units": 0.0,
+     "disc": "Business",
+     "colleges": [
+      "San Diego College of Continuing Education",
+      "San Diego College of Continuing Education Credit"
+     ]
+    },
+    {
+     "id": "COMP M9039",
+     "title": "Emerging Topics-Computers",
+     "units": 0.0,
+     "disc": "Computer Science",
+     "colleges": [
+      "San Diego College of Continuing Education",
+      "San Diego College of Continuing Education Credit"
+     ]
+    }
+   ],
+   "n": 2,
+   "cos_min": 0.828,
+   "cos_max": 0.828,
+   "cross_college": false,
+   "shared_terms": [
+    "semesters",
+    "emerging",
+    "technologies",
+    "two",
+    "only",
+    "examines"
+   ]
+  },
+  {
+   "members": [
+    {
      "id": "BIOL M1148",
      "title": "Pepperwood Natural History- Biotic Environment",
      "units": 2.0,
@@ -4583,12 +4620,12 @@
    "cos_max": 0.827,
    "cross_college": false,
    "shared_terms": [
-    "pepperwood",
-    "uneven",
     "steward",
+    "uneven",
+    "pepperwood",
     "erths",
-    "hiking",
-    "preserve"
+    "preserve",
+    "hiking"
    ]
   },
   {
@@ -4667,44 +4704,6 @@
   {
    "members": [
     {
-     "id": "BUSI M9011",
-     "title": "Accounting-Beginning",
-     "units": 0.0,
-     "disc": "Business",
-     "colleges": [
-      "North Orange Continuing Education",
-      "North Orange Continuing Education Credit",
-      "San Diego College of Continuing Education",
-      "San Diego College of Continuing Education Credit"
-     ]
-    },
-    {
-     "id": "BUSI M9019",
-     "title": "Accounting Technician",
-     "units": 0.0,
-     "disc": "Business",
-     "colleges": [
-      "San Diego College of Continuing Education",
-      "San Diego College of Continuing Education Credit"
-     ]
-    }
-   ],
-   "n": 2,
-   "cos_min": 0.82,
-   "cos_max": 0.82,
-   "cross_college": false,
-   "shared_terms": [
-    "journals",
-    "bookkeeping",
-    "automated",
-    "transactions",
-    "cycle",
-    "accounting"
-   ]
-  },
-  {
-   "members": [
-    {
      "id": "DANC M9006",
      "title": "Early Learner Brain Dance",
      "units": 0.0,
@@ -4768,8 +4767,8 @@
    "cos_max": 0.819,
    "cross_college": false,
    "shared_terms": [
-    "shin",
     "guards",
+    "shin",
     "cleats",
     "attire",
     "soccer",
@@ -4822,7 +4821,7 @@
     }
    ],
    "n": 4,
-   "cos_min": 0.606,
+   "cos_min": 0.605,
    "cos_max": 0.816,
    "cross_college": false,
    "shared_terms": [
@@ -4951,8 +4950,8 @@
     }
    ],
    "n": 2,
-   "cos_min": 0.813,
-   "cos_max": 0.813,
+   "cos_min": 0.812,
+   "cos_max": 0.812,
    "cross_college": false,
    "shared_terms": [
     "dramatize",
@@ -4994,8 +4993,8 @@
     "maneuvers",
     "aeronautical",
     "contained",
-    "faa",
     "pilot",
+    "faa",
     "attain"
    ]
   },
@@ -5112,13 +5111,13 @@
     }
    ],
    "n": 2,
-   "cos_min": 0.798,
-   "cos_max": 0.798,
+   "cos_min": 0.799,
+   "cos_max": 0.799,
    "cross_college": false,
    "shared_terms": [
+    "kennedy",
     "kcactf",
     "ranked",
-    "kennedy",
     "festival",
     "theater",
     "theatrical"
@@ -5155,8 +5154,8 @@
    "shared_terms": [
     "maturing",
     "thesis",
-    "reconstruction",
     "think",
+    "reconstruction",
     "nation",
     "peoples"
    ]
@@ -5192,7 +5191,7 @@
     }
    ],
    "n": 3,
-   "cos_min": 0.695,
+   "cos_min": 0.694,
    "cos_max": 0.794,
    "cross_college": false,
    "shared_terms": [
@@ -5263,8 +5262,8 @@
     }
    ],
    "n": 2,
-   "cos_min": 0.784,
-   "cos_max": 0.784,
+   "cos_min": 0.783,
+   "cos_max": 0.783,
    "cross_college": false,
    "shared_terms": [
     "cuyamaca",
@@ -5312,8 +5311,8 @@
    "shared_terms": [
     "servicing",
     "technicians",
-    "diagnosis",
     "inspection",
+    "diagnosis",
     "diversity",
     "automotive"
    ]
@@ -5349,8 +5348,8 @@
     }
    ],
    "n": 3,
-   "cos_min": 0.674,
-   "cos_max": 0.781,
+   "cos_min": 0.673,
+   "cos_max": 0.78,
    "cross_college": false,
    "shared_terms": [
     "interpreters",
@@ -5460,52 +5459,6 @@
   {
    "members": [
     {
-     "id": "BUSI M9014",
-     "title": "Emerging Topics - Business and Accounting",
-     "units": 0.0,
-     "disc": "Business",
-     "colleges": [
-      "San Diego College of Continuing Education",
-      "San Diego College of Continuing Education Credit"
-     ]
-    },
-    {
-     "id": "FCSH M9044",
-     "title": "Emerging Topics - Clothing and Textiles",
-     "units": 0.0,
-     "disc": "Family and Consumer Studies/ Home Economics",
-     "colleges": [
-      "San Diego College of Continuing Education",
-      "San Diego College of Continuing Education Credit"
-     ]
-    },
-    {
-     "id": "HLTH M9037",
-     "title": "Emerging Topics - Healthcare Careers",
-     "units": 0.0,
-     "disc": "Health",
-     "colleges": [
-      "San Diego College of Continuing Education",
-      "San Diego College of Continuing Education Credit"
-     ]
-    }
-   ],
-   "n": 3,
-   "cos_min": 0.697,
-   "cos_max": 0.779,
-   "cross_college": false,
-   "shared_terms": [
-    "semesters",
-    "emerging",
-    "technologies",
-    "two",
-    "only",
-    "examines"
-   ]
-  },
-  {
-   "members": [
-    {
      "id": "IDST M9043",
      "title": "High School Reading Strategies 2",
      "units": 0.0,
@@ -5591,8 +5544,8 @@
     }
    ],
    "n": 2,
-   "cos_min": 0.777,
-   "cos_max": 0.777,
+   "cos_min": 0.776,
+   "cos_max": 0.776,
    "cross_college": false,
    "shared_terms": [
     "listing",
@@ -5628,8 +5581,8 @@
     }
    ],
    "n": 2,
-   "cos_min": 0.768,
-   "cos_max": 0.768,
+   "cos_min": 0.771,
+   "cos_max": 0.771,
    "cross_college": false,
    "shared_terms": [
     "trims",
@@ -5638,6 +5591,72 @@
     "finish",
     "practiced",
     "open"
+   ]
+  },
+  {
+   "members": [
+    {
+     "id": "BUSI M9014",
+     "title": "Emerging Topics - Business and Accounting",
+     "units": 0.0,
+     "disc": "Business",
+     "colleges": [
+      "San Diego College of Continuing Education",
+      "San Diego College of Continuing Education Credit"
+     ]
+    },
+    {
+     "id": "COMM M9003",
+     "title": "Emerging Topics-Communications",
+     "units": 0.0,
+     "disc": "Communication Studies",
+     "colleges": [
+      "San Diego College of Continuing Education",
+      "San Diego College of Continuing Education Credit"
+     ]
+    },
+    {
+     "id": "FCSH M9044",
+     "title": "Emerging Topics - Clothing and Textiles",
+     "units": 0.0,
+     "disc": "Family and Consumer Studies/ Home Economics",
+     "colleges": [
+      "San Diego College of Continuing Education",
+      "San Diego College of Continuing Education Credit"
+     ]
+    },
+    {
+     "id": "HLTH M9037",
+     "title": "Emerging Topics - Healthcare Careers",
+     "units": 0.0,
+     "disc": "Health",
+     "colleges": [
+      "San Diego College of Continuing Education",
+      "San Diego College of Continuing Education Credit"
+     ]
+    },
+    {
+     "id": "INDT M9010",
+     "title": "Emerging Topics-Engineering",
+     "units": 0.0,
+     "disc": "Industrial Technology",
+     "colleges": [
+      "San Diego College of Continuing Education",
+      "San Diego College of Continuing Education Credit"
+     ]
+    }
+   ],
+   "n": 5,
+   "cos_min": 0.606,
+   "cos_max": 0.77,
+   "cross_college": false,
+   "shared_terms": [
+    "semesters",
+    "emerging",
+    "technologies",
+    "two",
+    "only",
+    "examines"
    ]
   },
   {
@@ -5685,7 +5704,7 @@
    ],
    "n": 4,
    "cos_min": 0.669,
-   "cos_max": 0.762,
+   "cos_max": 0.761,
    "cross_college": false,
    "shared_terms": [
     "fixed",
@@ -5733,40 +5752,6 @@
   {
    "members": [
     {
-     "id": "CDEV M1100",
-     "title": "Child Growth and Development During the School Years",
-     "units": 3.0,
-     "disc": "Child Development/Early Childhood Education",
-     "colleges": [
-      "Gavilan College",
-      "Mt. San Jacinto College"
-     ]
-    },
-    {
-     "id": "CDEV M1101",
-     "title": "Early Child Development",
-     "units": 3.0,
-     "disc": "Child Development/Early Childhood Education",
-     "colleges": [
-      "Gavilan College"
-     ]
-    }
-   ],
-   "n": 2,
-   "cos_min": 0.759,
-   "cos_max": 0.759,
-   "cross_college": false,
-   "shared_terms": [
-    "cdev",
-    "atypical",
-    "psychosocial",
-    "domains",
-    "psyc"
-   ]
-  },
-  {
-   "members": [
-    {
      "id": "IDST M9098",
      "title": "GED Preparation - Language Arts/Social Studies",
      "units": 0.0,
@@ -5803,6 +5788,40 @@
   {
    "members": [
     {
+     "id": "CDEV M1100",
+     "title": "Child Growth and Development During the School Years",
+     "units": 3.0,
+     "disc": "Child Development/Early Childhood Education",
+     "colleges": [
+      "Gavilan College",
+      "Mt. San Jacinto College"
+     ]
+    },
+    {
+     "id": "CDEV M1101",
+     "title": "Early Child Development",
+     "units": 3.0,
+     "disc": "Child Development/Early Childhood Education",
+     "colleges": [
+      "Gavilan College"
+     ]
+    }
+   ],
+   "n": 2,
+   "cos_min": 0.757,
+   "cos_max": 0.757,
+   "cross_college": false,
+   "shared_terms": [
+    "cdev",
+    "atypical",
+    "psychosocial",
+    "domains",
+    "psyc"
+   ]
+  },
+  {
+   "members": [
+    {
      "id": "BSOT M1016",
      "title": "Essential Access",
      "units": 1.0,
@@ -5834,8 +5853,8 @@
     }
    ],
    "n": 3,
-   "cos_min": 0.687,
-   "cos_max": 0.757,
+   "cos_min": 0.685,
+   "cos_max": 0.755,
    "cross_college": false,
    "shared_terms": [
     "revise",
@@ -5843,6 +5862,42 @@
     "desiring",
     "proficient",
     "consider"
+   ]
+  },
+  {
+   "members": [
+    {
+     "id": "HIST M1088",
+     "title": "Women in Early American History",
+     "units": 3.0,
+     "disc": "History",
+     "colleges": [
+      "Cuyamaca College",
+      "Grossmont College"
+     ]
+    },
+    {
+     "id": "HIST M1097",
+     "title": "Women in Modern American History",
+     "units": 3.0,
+     "disc": "History",
+     "colleges": [
+      "Cuyamaca College",
+      "Grossmont College"
+     ]
+    }
+   ],
+   "n": 2,
+   "cos_min": 0.753,
+   "cos_max": 0.753,
+   "cross_college": false,
+   "shared_terms": [
+    "now",
+    "entire",
+    "intellectual",
+    "institutions",
+    "america",
+    "women"
    ]
   },
   {
@@ -5877,49 +5932,13 @@
    ],
    "n": 3,
    "cos_min": 0.697,
-   "cos_max": 0.754,
+   "cos_max": 0.753,
    "cross_college": false,
    "shared_terms": [
     "uniquely",
     "families",
     "overall",
     "family"
-   ]
-  },
-  {
-   "members": [
-    {
-     "id": "HIST M1088",
-     "title": "Women in Early American History",
-     "units": 3.0,
-     "disc": "History",
-     "colleges": [
-      "Cuyamaca College",
-      "Grossmont College"
-     ]
-    },
-    {
-     "id": "HIST M1097",
-     "title": "Women in Modern American History",
-     "units": 3.0,
-     "disc": "History",
-     "colleges": [
-      "Cuyamaca College",
-      "Grossmont College"
-     ]
-    }
-   ],
-   "n": 2,
-   "cos_min": 0.752,
-   "cos_max": 0.752,
-   "cross_college": false,
-   "shared_terms": [
-    "now",
-    "entire",
-    "intellectual",
-    "institutions",
-    "america",
-    "women"
    ]
   },
   {
@@ -5950,8 +5969,8 @@
     }
    ],
    "n": 2,
-   "cos_min": 0.742,
-   "cos_max": 0.742,
+   "cos_min": 0.741,
+   "cos_max": 0.741,
    "cross_college": false,
    "shared_terms": [
     "skidpan",
@@ -6043,8 +6062,8 @@
    "cos_max": 0.737,
    "cross_college": false,
    "shared_terms": [
-    "frequent",
     "indicate",
+    "frequent",
     "reinforces",
     "feedback",
     "additional",
@@ -6113,8 +6132,8 @@
    "cos_max": 0.732,
    "cross_college": false,
    "shared_terms": [
-    "revival",
     "roughly",
+    "revival",
     "decorative",
     "classical",
     "relates",
@@ -6188,8 +6207,8 @@
     }
    ],
    "n": 2,
-   "cos_min": 0.725,
-   "cos_max": 0.725,
+   "cos_min": 0.724,
+   "cos_max": 0.724,
    "cross_college": false,
    "shared_terms": [
     "shown",
@@ -6276,8 +6295,8 @@
     }
    ],
    "n": 4,
-   "cos_min": 0.685,
-   "cos_max": 0.719,
+   "cos_min": 0.686,
+   "cos_max": 0.72,
    "cross_college": false,
    "shared_terms": [
     "pevm",
@@ -6350,10 +6369,47 @@
    "cos_max": 0.713,
    "cross_college": false,
    "shared_terms": [
-    "adapter",
     "chargers",
+    "adapter",
     "hybrid",
     "vehicle"
+   ]
+  },
+  {
+   "members": [
+    {
+     "id": "CSIS M1490",
+     "title": "Introduction to Artificial Intelligence and Data Science",
+     "units": 3.0,
+     "disc": "Artificial Intelligence",
+     "colleges": [
+      "Folsom Lake College",
+      "Mt. San Jacinto College"
+     ]
+    },
+    {
+     "id": "CSIS M1493",
+     "title": "Introduction to Artificial Intelligence and Machine Learning",
+     "units": 3.0,
+     "disc": "Artificial Intelligence",
+     "colleges": [
+      "Folsom Lake College",
+      "Grossmont College",
+      "Laney College",
+      "Pasadena City College"
+     ]
+    }
+   ],
+   "n": 2,
+   "cos_min": 0.713,
+   "cos_max": 0.713,
+   "cross_college": false,
+   "shared_terms": [
+    "bias",
+    "exposed",
+    "deep",
+    "cases",
+    "surrounding"
    ]
   },
   {
@@ -6401,43 +6457,6 @@
   {
    "members": [
     {
-     "id": "CSIS M1490",
-     "title": "Introduction to Artificial Intelligence and Data Science",
-     "units": 3.0,
-     "disc": "Artificial Intelligence",
-     "colleges": [
-      "Folsom Lake College",
-      "Mt. San Jacinto College"
-     ]
-    },
-    {
-     "id": "CSIS M1493",
-     "title": "Introduction to Artificial Intelligence and Machine Learning",
-     "units": 3.0,
-     "disc": "Artificial Intelligence",
-     "colleges": [
-      "Folsom Lake College",
-      "Grossmont College",
-      "Laney College",
-      "Pasadena City College"
-     ]
-    }
-   ],
-   "n": 2,
-   "cos_min": 0.712,
-   "cos_max": 0.712,
-   "cross_college": false,
-   "shared_terms": [
-    "exposed",
-    "bias",
-    "deep",
-    "cases",
-    "surrounding"
-   ]
-  },
-  {
-   "members": [
-    {
      "id": "ITAL M1014",
      "title": "Intermediate Conversational Italian",
      "units": 3.0,
@@ -6469,8 +6488,8 @@
     }
    ],
    "n": 2,
-   "cos_min": 0.711,
-   "cos_max": 0.711,
+   "cos_min": 0.71,
+   "cos_max": 0.71,
    "cross_college": false,
    "shared_terms": [
     "pronunciation",
@@ -6503,13 +6522,13 @@
     }
    ],
    "n": 2,
-   "cos_min": 0.709,
-   "cos_max": 0.709,
+   "cos_min": 0.708,
+   "cos_max": 0.708,
    "cross_college": false,
    "shared_terms": [
     "truck",
-    "duty",
     "heavy",
+    "duty",
     "excellence",
     "ase",
     "engines"
@@ -6571,14 +6590,14 @@
     }
    ],
    "n": 2,
-   "cos_min": 0.701,
-   "cos_max": 0.701,
+   "cos_min": 0.702,
+   "cos_max": 0.702,
    "cross_college": false,
    "shared_terms": [
     "comprehension",
     "increase",
-    "disabilities",
     "adult",
+    "disabilities",
     "series",
     "three"
    ]
@@ -6608,15 +6627,15 @@
     }
    ],
    "n": 2,
-   "cos_min": 0.697,
-   "cos_max": 0.697,
+   "cos_min": 0.698,
+   "cos_max": 0.698,
    "cross_college": false,
    "shared_terms": [
     "normalizing",
     "relational",
     "inventory",
     "source",
-    "typical",
+    "databases",
     "database"
    ]
   },
@@ -6690,8 +6709,8 @@
     }
    ],
    "n": 2,
-   "cos_min": 0.69,
-   "cos_max": 0.69,
+   "cos_min": 0.691,
+   "cos_max": 0.691,
    "cross_college": false,
    "shared_terms": [
     "competence",
@@ -6726,8 +6745,8 @@
     }
    ],
    "n": 2,
-   "cos_min": 0.689,
-   "cos_max": 0.689,
+   "cos_min": 0.69,
+   "cos_max": 0.69,
    "cross_college": false,
    "shared_terms": [
     "discussing",
@@ -6735,49 +6754,6 @@
     "accessing",
     "designated",
     "adaptive"
-   ]
-  },
-  {
-   "members": [
-    {
-     "id": "LIBR M1004",
-     "title": "Introduction to Acquisitions",
-     "units": 3.0,
-     "disc": "Library Science",
-     "colleges": [
-      "Long Beach City College"
-     ]
-    },
-    {
-     "id": "LIBR M1007",
-     "title": "Introduction to Cataloging",
-     "units": 3.0,
-     "disc": "Library Science",
-     "colleges": [
-      "Long Beach City College"
-     ]
-    },
-    {
-     "id": "LIBR M1032",
-     "title": "Technology and Teamwork",
-     "units": 3.0,
-     "disc": "Library Science",
-     "colleges": [
-      "Long Beach City College"
-     ]
-    }
-   ],
-   "n": 3,
-   "cos_min": 0.605,
-   "cos_max": 0.685,
-   "cross_college": false,
-   "shared_terms": [
-    "lib",
-    "library",
-    "meeting",
-    "staff",
-    "association",
-    "certified"
    ]
   },
   {
@@ -6813,8 +6789,8 @@
     "suspended",
     "drywall",
     "ceilings",
-    "square",
     "ceiling",
+    "square",
     "suspension"
    ]
   },
@@ -6840,8 +6816,8 @@
     }
    ],
    "n": 2,
-   "cos_min": 0.683,
-   "cos_max": 0.683,
+   "cos_min": 0.682,
+   "cos_max": 0.682,
    "cross_college": false,
    "shared_terms": [
     "interactively",
@@ -6849,6 +6825,81 @@
     "guided",
     "developing",
     "hands"
+   ]
+  },
+  {
+   "members": [
+    {
+     "id": "LIBR M1004",
+     "title": "Introduction to Acquisitions",
+     "units": 3.0,
+     "disc": "Library Science",
+     "colleges": [
+      "Long Beach City College"
+     ]
+    },
+    {
+     "id": "LIBR M1007",
+     "title": "Introduction to Cataloging",
+     "units": 3.0,
+     "disc": "Library Science",
+     "colleges": [
+      "Long Beach City College"
+     ]
+    },
+    {
+     "id": "LIBR M1032",
+     "title": "Technology and Teamwork",
+     "units": 3.0,
+     "disc": "Library Science",
+     "colleges": [
+      "Long Beach City College"
+     ]
+    }
+   ],
+   "n": 3,
+   "cos_min": 0.606,
+   "cos_max": 0.682,
+   "cross_college": false,
+   "shared_terms": [
+    "lib",
+    "library",
+    "meeting",
+    "staff",
+    "association",
+    "certified"
+   ]
+  },
+  {
+   "members": [
+    {
+     "id": "MACH M1007",
+     "title": "Advanced Individual Projects",
+     "units": 2.0,
+     "disc": "Machine Tool Technology",
+     "colleges": [
+      "Chabot College"
+     ]
+    },
+    {
+     "id": "MACH M1034",
+     "title": "Geometric Dimension and Tolerancing",
+     "units": 2.0,
+     "disc": "Machine Tool Technology",
+     "colleges": [
+      "Chabot College"
+     ]
+    }
+   ],
+   "n": 2,
+   "cos_min": 0.671,
+   "cos_max": 0.671,
+   "cross_college": false,
+   "shared_terms": [
+    "appm",
+    "mtt",
+    "apprenticeship",
+    "completed"
    ]
   },
   {
@@ -6895,38 +6946,6 @@
   {
    "members": [
     {
-     "id": "MACH M1007",
-     "title": "Advanced Individual Projects",
-     "units": 2.0,
-     "disc": "Machine Tool Technology",
-     "colleges": [
-      "Chabot College"
-     ]
-    },
-    {
-     "id": "MACH M1034",
-     "title": "Geometric Dimension and Tolerancing",
-     "units": 2.0,
-     "disc": "Machine Tool Technology",
-     "colleges": [
-      "Chabot College"
-     ]
-    }
-   ],
-   "n": 2,
-   "cos_min": 0.67,
-   "cos_max": 0.67,
-   "cross_college": false,
-   "shared_terms": [
-    "appm",
-    "mtt",
-    "apprenticeship",
-    "completed"
-   ]
-  },
-  {
-   "members": [
-    {
      "id": "ARCH M1080",
      "title": "Green Building Codes",
      "units": 1.5,
@@ -6957,46 +6976,6 @@
     "international",
     "code",
     "construction"
-   ]
-  },
-  {
-   "members": [
-    {
-     "id": "IDST M9099",
-     "title": "Language Arts",
-     "units": 0.0,
-     "disc": "Interdisciplinary Studies",
-     "colleges": [
-      "College of the Siskiyous",
-      "El Camino College",
-      "Pasadena City College"
-     ]
-    },
-    {
-     "id": "IDST M9301",
-     "title": "Mathematics",
-     "units": 0.0,
-     "disc": "Interdisciplinary Studies",
-     "colleges": [
-      "Chabot College",
-      "El Camino College",
-      "Merritt College",
-      "Pasadena City College",
-      "San Diego College of Continuing Education",
-      "San Diego College of Continuing Education Credit"
-     ]
-    }
-   ],
-   "n": 2,
-   "cos_min": 0.665,
-   "cos_max": 0.665,
-   "cross_college": false,
-   "shared_terms": [
-    "ahsd",
-    "advancement",
-    "ged",
-    "diploma",
-    "educational"
    ]
   },
   {
@@ -7047,15 +7026,55 @@
     }
    ],
    "n": 2,
+   "cos_min": 0.666,
+   "cos_max": 0.666,
+   "cross_college": false,
+   "shared_terms": [
+    "except",
+    "colloquial",
+    "professor",
+    "difficulty",
+    "cases"
+   ]
+  },
+  {
+   "members": [
+    {
+     "id": "IDST M9099",
+     "title": "Language Arts",
+     "units": 0.0,
+     "disc": "Interdisciplinary Studies",
+     "colleges": [
+      "College of the Siskiyous",
+      "El Camino College",
+      "Pasadena City College"
+     ]
+    },
+    {
+     "id": "IDST M9301",
+     "title": "Mathematics",
+     "units": 0.0,
+     "disc": "Interdisciplinary Studies",
+     "colleges": [
+      "Chabot College",
+      "El Camino College",
+      "Merritt College",
+      "Pasadena City College",
+      "San Diego College of Continuing Education",
+      "San Diego College of Continuing Education Credit"
+     ]
+    }
+   ],
+   "n": 2,
    "cos_min": 0.665,
    "cos_max": 0.665,
    "cross_college": false,
    "shared_terms": [
-    "except",
-    "professor",
-    "colloquial",
-    "difficulty",
-    "cases"
+    "ahsd",
+    "advancement",
+    "ged",
+    "diploma",
+    "educational"
    ]
   },
   {
@@ -7254,8 +7273,8 @@
     }
    ],
    "n": 2,
-   "cos_min": 0.65,
-   "cos_max": 0.65,
+   "cos_min": 0.649,
+   "cos_max": 0.649,
    "cross_college": false,
    "shared_terms": [
     "ets",
@@ -7288,8 +7307,8 @@
     }
    ],
    "n": 2,
-   "cos_min": 0.646,
-   "cos_max": 0.646,
+   "cos_min": 0.647,
+   "cos_max": 0.647,
    "cross_college": false,
    "shared_terms": [
     "senate",
@@ -7334,6 +7353,40 @@
     "philosophical",
     "nature",
     "human"
+   ]
+  },
+  {
+   "members": [
+    {
+     "id": "STMF M1009",
+     "title": "Use and Care of Tools",
+     "units": 2.0,
+     "disc": "Steamfitting",
+     "colleges": [
+      "American River College",
+      "Diablo Valley College"
+     ]
+    },
+    {
+     "id": "STMF M1015",
+     "title": "Industrial Rigging",
+     "units": 2.0,
+     "disc": "Steamfitting",
+     "colleges": [
+      "American River College",
+      "Diablo Valley College"
+     ]
+    }
+   ],
+   "n": 2,
+   "cos_min": 0.642,
+   "cos_max": 0.642,
+   "cross_college": false,
+   "shared_terms": [
+    "welders",
+    "fitters",
+    "plumbers",
+    "union"
    ]
   },
   {
@@ -7412,40 +7465,6 @@
     "athlete",
     "agility",
     "intercollegiate"
-   ]
-  },
-  {
-   "members": [
-    {
-     "id": "STMF M1009",
-     "title": "Use and Care of Tools",
-     "units": 2.0,
-     "disc": "Steamfitting",
-     "colleges": [
-      "American River College",
-      "Diablo Valley College"
-     ]
-    },
-    {
-     "id": "STMF M1015",
-     "title": "Industrial Rigging",
-     "units": 2.0,
-     "disc": "Steamfitting",
-     "colleges": [
-      "American River College",
-      "Diablo Valley College"
-     ]
-    }
-   ],
-   "n": 2,
-   "cos_min": 0.64,
-   "cos_max": 0.64,
-   "cross_college": false,
-   "shared_terms": [
-    "welders",
-    "fitters",
-    "plumbers",
-    "union"
    ]
   },
   {
@@ -7625,8 +7644,8 @@
     }
    ],
    "n": 2,
-   "cos_min": 0.632,
-   "cos_max": 0.632,
+   "cos_min": 0.631,
+   "cos_max": 0.631,
    "cross_college": false,
    "shared_terms": [
     "installers",
@@ -7693,8 +7712,8 @@
     }
    ],
    "n": 2,
-   "cos_min": 0.626,
-   "cos_max": 0.626,
+   "cos_min": 0.627,
+   "cos_max": 0.627,
    "cross_college": false,
    "shared_terms": [
     "mtt",
@@ -7738,47 +7757,6 @@
   {
    "members": [
     {
-     "id": "FREN M1041",
-     "title": "French 2",
-     "units": 5.0,
-     "disc": "Foreign Languages",
-     "colleges": [
-      "Citrus College",
-      "Cuesta College",
-      "Grossmont College",
-      "Palomar College",
-      "Rio Hondo College"
-     ]
-    },
-    {
-     "id": "JAPN M1024",
-     "title": "Japanese 2",
-     "units": 5.0,
-     "disc": "Foreign Languages",
-     "colleges": [
-      "Bakersfield College",
-      "Citrus College",
-      "Grossmont College",
-      "Palomar College",
-      "Rio Hondo College",
-      "Riverside City College",
-      "Shasta College"
-     ]
-    }
-   ],
-   "n": 2,
-   "cos_min": 0.625,
-   "cos_max": 0.625,
-   "cross_college": false,
-   "shared_terms": [
-    "speak",
-    "cds",
-    "via"
-   ]
-  },
-  {
-   "members": [
-    {
      "id": "IDST M1121",
      "title": "UC STEM Transfer Experience",
      "units": 0.5,
@@ -7815,6 +7793,47 @@
   {
    "members": [
     {
+     "id": "FREN M1041",
+     "title": "French 2",
+     "units": 5.0,
+     "disc": "Foreign Languages",
+     "colleges": [
+      "Citrus College",
+      "Cuesta College",
+      "Grossmont College",
+      "Palomar College",
+      "Rio Hondo College"
+     ]
+    },
+    {
+     "id": "JAPN M1024",
+     "title": "Japanese 2",
+     "units": 5.0,
+     "disc": "Foreign Languages",
+     "colleges": [
+      "Bakersfield College",
+      "Citrus College",
+      "Grossmont College",
+      "Palomar College",
+      "Rio Hondo College",
+      "Riverside City College",
+      "Shasta College"
+     ]
+    }
+   ],
+   "n": 2,
+   "cos_min": 0.624,
+   "cos_max": 0.624,
+   "cross_college": false,
+   "shared_terms": [
+    "speak",
+    "cds",
+    "via"
+   ]
+  },
+  {
+   "members": [
+    {
      "id": "BARB M1005",
      "title": "Barbershop and Licensure Prep",
      "units": 4.5,
@@ -7835,8 +7854,8 @@
     }
    ],
    "n": 2,
-   "cos_min": 0.622,
-   "cos_max": 0.622,
+   "cos_min": 0.623,
+   "cos_max": 0.623,
    "cross_college": false,
    "shared_terms": [
     "barbering",
@@ -7859,10 +7878,10 @@
      ]
     },
     {
-     "id": "SOCS M9001",
+     "id": "HIST M9006",
      "title": "The Roman Empire (14 - 600 CE)",
      "units": 0.0,
-     "disc": "Social Science",
+     "disc": "History",
      "colleges": [
       "Monterey Peninsula College"
      ]
@@ -7873,8 +7892,8 @@
    "cos_max": 0.622,
    "cross_college": false,
    "shared_terms": [
-    "roman",
     "constructions",
+    "roman",
     "empire",
     "older",
     "adults"
@@ -7944,8 +7963,8 @@
     }
    ],
    "n": 2,
-   "cos_min": 0.616,
-   "cos_max": 0.616,
+   "cos_min": 0.617,
+   "cos_max": 0.617,
    "cross_college": false,
    "shared_terms": [
     "theatrical",
@@ -7999,50 +8018,6 @@
     "signing",
     "deaf",
     "community"
-   ]
-  },
-  {
-   "members": [
-    {
-     "id": "COMM M9014",
-     "title": "Visual Design",
-     "units": 0.0,
-     "disc": "Communication Studies",
-     "colleges": [
-      "San Diego College of Continuing Education",
-      "San Diego College of Continuing Education Credit"
-     ]
-    },
-    {
-     "id": "GFCD M9010",
-     "title": "Page Layout Design",
-     "units": 0.0,
-     "disc": "Graphic Arts",
-     "colleges": [
-      "San Diego College of Continuing Education",
-      "San Diego College of Continuing Education Credit"
-     ]
-    },
-    {
-     "id": "GFCD M9013",
-     "title": "Vector Design",
-     "units": 0.0,
-     "disc": "Graphic Arts",
-     "colleges": [
-      "San Diego College of Continuing Education",
-      "San Diego College of Continuing Education Credit"
-     ]
-    }
-   ],
-   "n": 3,
-   "cos_min": 0.603,
-   "cos_max": 0.614,
-   "cross_college": false,
-   "shared_terms": [
-    "acquired",
-    "serve",
-    "pages",
-    "design"
    ]
   },
   {
@@ -8122,6 +8097,50 @@
   {
    "members": [
     {
+     "id": "COMM M9014",
+     "title": "Visual Design",
+     "units": 0.0,
+     "disc": "Communication Studies",
+     "colleges": [
+      "San Diego College of Continuing Education",
+      "San Diego College of Continuing Education Credit"
+     ]
+    },
+    {
+     "id": "GFCD M9010",
+     "title": "Page Layout Design",
+     "units": 0.0,
+     "disc": "Graphic Arts",
+     "colleges": [
+      "San Diego College of Continuing Education",
+      "San Diego College of Continuing Education Credit"
+     ]
+    },
+    {
+     "id": "GFCD M9013",
+     "title": "Vector Design",
+     "units": 0.0,
+     "disc": "Graphic Arts",
+     "colleges": [
+      "San Diego College of Continuing Education",
+      "San Diego College of Continuing Education Credit"
+     ]
+    }
+   ],
+   "n": 3,
+   "cos_min": 0.603,
+   "cos_max": 0.613,
+   "cross_college": false,
+   "shared_terms": [
+    "serve",
+    "pages",
+    "acquired",
+    "design"
+   ]
+  },
+  {
+   "members": [
+    {
      "id": "IDST M1006",
      "title": "Low Intermediate Academic Reading and Composition",
      "units": 7.0,
@@ -8177,8 +8196,8 @@
     }
    ],
    "n": 2,
-   "cos_min": 0.608,
-   "cos_max": 0.608,
+   "cos_min": 0.609,
+   "cos_max": 0.609,
    "cross_college": false,
    "shared_terms": [
     "met",
@@ -8187,36 +8206,6 @@
     "instrument",
     "ensemble",
     "increased"
-   ]
-  },
-  {
-   "members": [
-    {
-     "id": "COUN M9010",
-     "title": "Latine First Year Experience – Career and Life Planning",
-     "units": 0.0,
-     "disc": "Counseling",
-     "colleges": [
-      "San Joaquin Delta College"
-     ]
-    },
-    {
-     "id": "COUN M9013",
-     "title": "Latine First Year Experience – College Success",
-     "units": 0.0,
-     "disc": "Counseling",
-     "colleges": [
-      "San Joaquin Delta College"
-     ]
-    }
-   ],
-   "n": 2,
-   "cos_min": 0.608,
-   "cos_max": 0.608,
-   "cross_college": false,
-   "shared_terms": [
-    "latine",
-    "noncredit"
    ]
   },
   {
@@ -8245,16 +8234,46 @@
     }
    ],
    "n": 2,
+   "cos_min": 0.608,
+   "cos_max": 0.608,
+   "cross_college": false,
+   "shared_terms": [
+    "icc",
+    "council",
+    "admissions",
+    "published",
+    "repeat",
+    "international"
+   ]
+  },
+  {
+   "members": [
+    {
+     "id": "COUN M9010",
+     "title": "Latine First Year Experience – Career and Life Planning",
+     "units": 0.0,
+     "disc": "Counseling",
+     "colleges": [
+      "San Joaquin Delta College"
+     ]
+    },
+    {
+     "id": "COUN M9013",
+     "title": "Latine First Year Experience – College Success",
+     "units": 0.0,
+     "disc": "Counseling",
+     "colleges": [
+      "San Joaquin Delta College"
+     ]
+    }
+   ],
+   "n": 2,
    "cos_min": 0.607,
    "cos_max": 0.607,
    "cross_college": false,
    "shared_terms": [
-    "icc",
-    "admissions",
-    "council",
-    "published",
-    "repeat",
-    "international"
+    "latine",
+    "noncredit"
    ]
   },
   {
@@ -8328,8 +8347,8 @@
     "five",
     "inequalities",
     "diploma",
-    "credits",
-    "mode"
+    "mode",
+    "credits"
    ]
   },
   {
@@ -8366,41 +8385,6 @@
     "marketing",
     "enhance",
     "digital"
-   ]
-  },
-  {
-   "members": [
-    {
-     "id": "IDST M9002",
-     "title": "American Literature 1&2 Sem 2",
-     "units": 0.0,
-     "disc": "Interdisciplinary Studies",
-     "colleges": [
-      "San Diego College of Continuing Education",
-      "San Diego College of Continuing Education Credit"
-     ]
-    },
-    {
-     "id": "IDST M9003",
-     "title": "American Literature 1&2",
-     "units": 0.0,
-     "disc": "Interdisciplinary Studies",
-     "colleges": [
-      "San Diego College of Continuing Education",
-      "San Diego College of Continuing Education Credit"
-     ]
-    }
-   ],
-   "n": 2,
-   "cos_min": 0.601,
-   "cos_max": 0.601,
-   "cross_college": false,
-   "shared_terms": [
-    "interrelates",
-    "late",
-    "literature",
-    "american",
-    "reading"
    ]
   }
  ]

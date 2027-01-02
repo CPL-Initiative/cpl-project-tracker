@@ -3,7 +3,7 @@
   "_generated_by": "kb/_remint_apply.py (CourseControlNumber re-mint, step 1a)",
   "_generated_at": "2026-05-22",
   "_memberships_file": "coci_minted_memberships.json",
-  "count": 19607,
+  "count": 19642,
   "courses": {
     "INDT M1113": {
       "course_id": "INDT M1113",
@@ -3005,8 +3005,8 @@
       "_subj4_fold_from": "AGHE M1001",
       "_authority_recode_from": "AGRI M1059"
     },
-    "SOCS M1008": {
-      "course_id": "SOCS M1008",
+    "GERO M1008": {
+      "course_id": "GERO M1008",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -3015,8 +3015,8 @@
       "description": "A multidisciplinary overview of the biological, psychological, and sociological aspects of the aging process. This course is identical to SOC C120.",
       "description_source": "local catalog (representative/modal)",
       "subject": "AGNG",
-      "subject_4letter": "SOCS",
-      "discipline": "Social Science",
+      "subject_4letter": "GERO",
+      "discipline": "Gerontology",
       "discipline_provisional": "AGNG",
       "typical_units": 3.0,
       "confidence": 0.85,
@@ -3045,7 +3045,8 @@
       "discipline_inferred_at": "2026-06-09",
       "_remint_from": "M-ID AGNG 104",
       "cte": null,
-      "_subj4_fold_from": "AGNG M1003"
+      "_subj4_fold_from": "AGNG M1003",
+      "_course_subject_move_from": "SOCS M1008"
     },
     "AGEH M1121": {
       "course_id": "AGEH M1121",
@@ -5916,8 +5917,8 @@
       "cte": true,
       "_subj4_fold_from": "AT M1007"
     },
-    "INDT M1018": {
-      "course_id": "INDT M1018",
+    "AUTO M1323": {
+      "course_id": "AUTO M1323",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -5926,8 +5927,8 @@
       "description": "Focuses on Power Electronics and Battery Systems. Distinguishes differences and similarities of the technology incorporated in Hybrid, Electric, and Alternative Fueled vehicles. [ND; CSU]",
       "description_source": "local catalog (representative/modal)",
       "subject": "AT",
-      "subject_4letter": "INDT",
-      "discipline": "Industrial Technology",
+      "subject_4letter": "AUTO",
+      "discipline": "Automotive Technology",
       "discipline_provisional": "AT",
       "typical_units": 2.0,
       "confidence": 0.68,
@@ -5955,7 +5956,8 @@
       "discipline_inferred_at": "2026-06-09",
       "_remint_from": "M-ID AT 128",
       "cte": null,
-      "_subj4_fold_from": "AT M1014"
+      "_subj4_fold_from": "AT M1014",
+      "_course_subject_move_from": "INDT M1018"
     },
     "HLTH M1026": {
       "course_id": "HLTH M1026",
@@ -6205,8 +6207,8 @@
       "_remint_from": "M-ID ATC 100",
       "cte": null
     },
-    "BUSI M1327": {
-      "course_id": "BUSI M1327",
+    "HOSP M1327": {
+      "course_id": "HOSP M1327",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -6215,8 +6217,8 @@
       "description": "This course provides an introduction to many facets of the hospitality industry including lodging, food service, travel and tourism. The history, growth and development, current trends and organizational structure of the industry are explored with a focus on employment opportunities.",
       "description_source": "local catalog (representative/modal)",
       "subject": "BA",
-      "subject_4letter": "BUSI",
-      "discipline": "Business",
+      "subject_4letter": "HOSP",
+      "discipline": "Hotel and Motel Services",
       "discipline_provisional": "HRM",
       "typical_units": 3.0,
       "confidence": 0.72,
@@ -6247,7 +6249,8 @@
       "discipline_inferred_at": "2026-06-11",
       "_remint_from": "M-ID HRM 100",
       "cte": true,
-      "_subj4_fold_from": "BA M1012"
+      "_subj4_fold_from": "BA M1012",
+      "_course_subject_move_from": "BUSI M1327"
     },
     "BARB M1005": {
       "course_id": "BARB M1005",
@@ -7567,8 +7570,8 @@
       "cte": true,
       "_subj4_fold_from": "BUAC M1001"
     },
-    "FCSH M1038": {
-      "course_id": "FCSH M1038",
+    "RMGT M1038": {
+      "course_id": "RMGT M1038",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -7577,8 +7580,8 @@
       "description": "The Hospitality Supervision course teaches the skills that can help a student develop effective supervision and management skills that are essential to success in the industry. Topics include how to recruit, select, and train; increase productivity; control labor costs; communicate effectively; manage conflict and change; and use time management techniques. Resources on creating a professional development plan for your hospitality career can help you set the direction for future educational and professional endeavors.",
       "description_source": "local catalog (representative/modal)",
       "subject": "BUHM",
-      "subject_4letter": "FCSH",
-      "discipline": "Family and Consumer Studies/ Home Economics",
+      "subject_4letter": "RMGT",
+      "discipline": "Restaurant Management",
       "discipline_provisional": "BUHM",
       "typical_units": 3.0,
       "confidence": 0.72,
@@ -7606,7 +7609,8 @@
       "discipline_inferred_at": "2026-06-09",
       "_remint_from": "M-ID BUHM 102",
       "cte": true,
-      "_subj4_fold_from": "BUHM M1001"
+      "_subj4_fold_from": "BUHM M1001",
+      "_course_subject_move_from": "FCSH M1038"
     },
     "BUSI M1300": {
       "course_id": "BUSI M1300",
@@ -8239,8 +8243,8 @@
       "cte": true,
       "_subj4_fold_from": "CDV M1001"
     },
-    "INDT M1060": {
-      "course_id": "INDT M1060",
+    "ELEC M1133": {
+      "course_id": "ELEC M1133",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -8249,8 +8253,8 @@
       "description": "A study of electronics, signal communication and power technology that support efficient manufacturing processes for various industries. Topics include motors, their drives and controls, power electronics, PLCs, and communications networks used to monitor industrial processes. This course is not open to students who are enrolled in or have received credit for EL 139 or ET 139.",
       "description_source": "local catalog (representative/modal)",
       "subject": "CEL",
-      "subject_4letter": "INDT",
-      "discipline": "Industrial Technology",
+      "subject_4letter": "ELEC",
+      "discipline": "Electricity",
       "discipline_provisional": "CEL",
       "typical_units": 3.0,
       "confidence": 0.68,
@@ -8275,7 +8279,8 @@
       "discipline_inferred_at": "2026-06-09",
       "_remint_from": "M-ID CEL 100",
       "cte": true,
-      "_subj4_fold_from": "CEL M1001"
+      "_subj4_fold_from": "CEL M1001",
+      "_course_subject_move_from": "INDT M1060"
     },
     "INDT M1059": {
       "course_id": "INDT M1059",
@@ -8318,8 +8323,8 @@
       "cte": true,
       "_subj4_fold_from": "CEL M1002"
     },
-    "INDT M1073": {
-      "course_id": "INDT M1073",
+    "CARP M1074": {
+      "course_id": "CARP M1074",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -8328,8 +8333,8 @@
       "description": "A study of the principles behind energy generation and conversion that can be applied to modern electrical,_x000D_ mechanical, and chemical devices that use or produce power. Special emphasis will be given to the study of_x000D_ electricity as a renewable energy source. This course is not open to students who are enrolled in or have_x000D_ received credit for EL 128 or ET 128.",
       "description_source": "local catalog (representative/modal)",
       "subject": "CEL",
-      "subject_4letter": "INDT",
-      "discipline": "Industrial Technology",
+      "subject_4letter": "CARP",
+      "discipline": "Carpentry",
       "discipline_provisional": "CEL",
       "typical_units": 3.0,
       "confidence": 0.85,
@@ -8354,10 +8359,11 @@
       "discipline_inferred_at": "2026-06-09",
       "_remint_from": "M-ID CEL 104",
       "cte": true,
-      "_subj4_fold_from": "CEL M1003"
+      "_subj4_fold_from": "CEL M1003",
+      "_course_subject_move_from": "INDT M1073"
     },
-    "INDT M1001": {
-      "course_id": "INDT M1001",
+    "ELMT M1001": {
+      "course_id": "ELMT M1001",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -8366,8 +8372,8 @@
       "description": "This is a hands-on mechatronic systems course that focuses on the electromechanical concepts (mechanics, electronic, and programming) of automated systems. Emphasis is placed on how industrial grade sensors and transducers function and upon how they are interfaced into control systems. Study topics include: transducers and sensors for light, heat, motion, pressure, and position control; switching devices; input and output signal conditioning; continuous, closed-loop, and proportional integral derivative process control; and safety. This course is not open to students who have received credit for, or are enrolled in ET 133 or EL 133.",
       "description_source": "local catalog (representative/modal)",
       "subject": "CEL",
-      "subject_4letter": "INDT",
-      "discipline": "Industrial Technology",
+      "subject_4letter": "ELMT",
+      "discipline": "Electromechanical Technology",
       "discipline_provisional": "CEL",
       "typical_units": 3.0,
       "confidence": 0.85,
@@ -8395,7 +8401,8 @@
       "discipline_inferred_at": "2026-06-09",
       "_remint_from": "M-ID CEL 106",
       "cte": true,
-      "_subj4_fold_from": "CEL M1004"
+      "_subj4_fold_from": "CEL M1004",
+      "_course_subject_move_from": "INDT M1001"
     },
     "INDT M1058": {
       "course_id": "INDT M1058",
@@ -11584,8 +11591,8 @@
       "cte": false,
       "_subj4_fold_from": "COMS M1003"
     },
-    "HUMA M1057": {
-      "course_id": "HUMA M1057",
+    "COUN M1210": {
+      "course_id": "COUN M1210",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -11594,8 +11601,8 @@
       "description": "This course is intended to help students understand the role of conflict in everyday life. Instruction is provided in identifying sources of conflict in private, public, and group environments. Students will practice resolving these conflicts and working toward the establishment of low-stress environments. The course emphasis is conflict management, mediation, and resolution skill development.",
       "description_source": "local catalog (representative/modal)",
       "subject": "COMS",
-      "subject_4letter": "HUMA",
-      "discipline": "Humanities",
+      "subject_4letter": "COUN",
+      "discipline": "Counseling",
       "discipline_provisional": "COMS",
       "typical_units": 3.0,
       "confidence": 0.68,
@@ -11623,7 +11630,8 @@
       "discipline_inferred_at": "2026-06-09",
       "_remint_from": "M-ID COMS 102",
       "cte": false,
-      "_subj4_fold_from": "COMS M1005"
+      "_subj4_fold_from": "COMS M1005",
+      "_course_subject_move_from": "HUMA M1057"
     },
     "HUMA M1054": {
       "course_id": "HUMA M1054",
@@ -14458,8 +14466,8 @@
       "_subj4_fold_from": "CULA M9001",
       "_misfile_remint_from": "FCSH M9036"
     },
-    "FCSH M1040": {
-      "course_id": "FCSH M1040",
+    "RMGT M1040": {
+      "course_id": "RMGT M1040",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -14468,8 +14476,8 @@
       "description": "This course provide extensive coverage of restaurant management and systems. Students will develop knowledge in the management of customers, operations, and employees. Student will identify the crucial elements in the successful operation of a restaurant and show their interrelationships.",
       "description_source": "local catalog (representative/modal)",
       "subject": "CULIN",
-      "subject_4letter": "FCSH",
-      "discipline": "Family and Consumer Studies/ Home Economics",
+      "subject_4letter": "RMGT",
+      "discipline": "Restaurant Management",
       "discipline_provisional": "CLN ART",
       "typical_units": 3.0,
       "confidence": 0.85,
@@ -14498,7 +14506,8 @@
       "discipline_inferred_at": "2026-06-09",
       "_remint_from": "M-ID CLNART 106",
       "cte": true,
-      "_subj4_fold_from": "CULI M1009"
+      "_subj4_fold_from": "CULI M1009",
+      "_course_subject_move_from": "FCSH M1040"
     },
     "CVTE M1054": {
       "course_id": "CVTE M1054",
@@ -23040,8 +23049,8 @@
       "cte": null,
       "_subj4_fold_from": "ESTU M1001"
     },
-    "INDT M1051": {
-      "course_id": "INDT M1051",
+    "ELET M1096": {
+      "course_id": "ELET M1096",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -23054,8 +23063,8 @@
       "description_public": true,
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "ET",
-      "subject_4letter": "INDT",
-      "discipline": "Industrial Technology",
+      "subject_4letter": "ELET",
+      "discipline": "Electronics",
       "discipline_provisional": "ET",
       "typical_units": 3.0,
       "confidence": 0.68,
@@ -23080,10 +23089,11 @@
       "discipline_inferred_at": "2026-06-09",
       "_remint_from": "M-ID ET 178",
       "cte": true,
-      "_subj4_fold_from": "ET M1003"
+      "_subj4_fold_from": "ET M1003",
+      "_course_subject_move_from": "INDT M1051"
     },
-    "INDT M1053": {
-      "course_id": "INDT M1053",
+    "ELET M1097": {
+      "course_id": "ELET M1097",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -23096,8 +23106,8 @@
       "description_public": true,
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "ET",
-      "subject_4letter": "INDT",
-      "discipline": "Industrial Technology",
+      "subject_4letter": "ELET",
+      "discipline": "Electronics",
       "discipline_provisional": "ET",
       "typical_units": 4.0,
       "confidence": 0.68,
@@ -23122,7 +23132,8 @@
       "discipline_inferred_at": "2026-06-09",
       "_remint_from": "M-ID ET 242",
       "cte": true,
-      "_subj4_fold_from": "ET M1014"
+      "_subj4_fold_from": "ET M1014",
+      "_course_subject_move_from": "INDT M1053"
     },
     "INDT M1065": {
       "course_id": "INDT M1065",
@@ -25480,8 +25491,8 @@
       "cte": false,
       "_subj4_fold_from": "FNR M1003"
     },
-    "AGRI M1127": {
-      "course_id": "AGRI M1127",
+    "ENVR M1127": {
+      "course_id": "ENVR M1127",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -25490,8 +25501,8 @@
       "description": "The practice of wildlife management. Foundations of wildlife production. The identification, life histories and ecology of selected important wildlife species - mammals, water fowl and fish.",
       "description_source": "local catalog (representative/modal)",
       "subject": "FORE",
-      "subject_4letter": "AGRI",
-      "discipline": "Agriculture",
+      "subject_4letter": "ENVR",
+      "discipline": "Forestry/Natural Resources",
       "discipline_provisional": "FORE",
       "typical_units": 3.0,
       "confidence": 0.68,
@@ -25516,7 +25527,8 @@
       "discipline_inferred_at": "2026-06-09",
       "_remint_from": "M-ID FORE 100",
       "cte": true,
-      "_subj4_fold_from": "FORE M1003"
+      "_subj4_fold_from": "FORE M1003",
+      "_course_subject_move_from": "AGRI M1127"
     },
     "FCSH M1025": {
       "course_id": "FCSH M1025",
@@ -27580,8 +27592,8 @@
       "cte": true,
       "_subj4_fold_from": "HCRS M1009"
     },
-    "HLTH M1004": {
-      "course_id": "HLTH M1004",
+    "HTEC M1111": {
+      "course_id": "HTEC M1111",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -27590,8 +27602,8 @@
       "description": "This course provides foundational education and training in medication-related concepts and administration techniques for individuals preparing to work as Clinical Medical Assistants in a medical back office environment. Topics include basic medical mathematics, pharmacological terminology, interpretation of medication orders, and routes of administration, including oral and intravenous methods. Emphasis is placed on accurate documentation, patient education, and the role of the clinical medical assistant in safe medication practices.",
       "description_source": "local catalog (representative/modal)",
       "subject": "HCRS",
-      "subject_4letter": "HLTH",
-      "discipline": "Health",
+      "subject_4letter": "HTEC",
+      "discipline": "Health Care Ancillaries",
       "discipline_provisional": "HCRS",
       "typical_units": 2.0,
       "confidence": 0.85,
@@ -27619,7 +27631,8 @@
       "discipline_inferred_at": "2026-06-09",
       "_remint_from": "M-ID HCRS 108",
       "cte": true,
-      "_subj4_fold_from": "HCRS M1010"
+      "_subj4_fold_from": "HCRS M1010",
+      "_course_subject_move_from": "HLTH M1004"
     },
     "HLTH M1145": {
       "course_id": "HLTH M1145",
@@ -29457,8 +29470,8 @@
       "cte": true,
       "_subj4_fold_from": "HRM M1002"
     },
-    "SOCS M1020": {
-      "course_id": "SOCS M1020",
+    "COUN M1211": {
+      "course_id": "COUN M1211",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -29467,8 +29480,8 @@
       "description": "Becoming more effective and creative in expressing oneself in a courteous and dignified manner. Discovering the communication options available in various life situations.",
       "description_source": "local catalog (representative/modal)",
       "subject": "HS",
-      "subject_4letter": "SOCS",
-      "discipline": "Social Science",
+      "subject_4letter": "COUN",
+      "discipline": "Counseling",
       "discipline_provisional": "HS",
       "typical_units": 2.0,
       "confidence": 0.85,
@@ -29496,7 +29509,8 @@
       "discipline_inferred_at": "2026-06-09",
       "_remint_from": "M-ID HS 100",
       "cte": false,
-      "_subj4_fold_from": "HS M1002"
+      "_subj4_fold_from": "HS M1002",
+      "_course_subject_move_from": "SOCS M1020"
     },
     "HLTH M1084": {
       "course_id": "HLTH M1084",
@@ -29580,8 +29594,8 @@
       "cte": true,
       "_subj4_fold_from": "HS M1007"
     },
-    "HLTH M1022": {
-      "course_id": "HLTH M1022",
+    "HTEC M1114": {
+      "course_id": "HTEC M1114",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -29590,8 +29604,8 @@
       "description": "This course is designed for students who are Certified Nurse Assistants that wish to learn how to provide personal care in the home care setting for those who are unable to do it for themselves and/or promote the recovery, safety and comfort of the patient. Additional emphasis on rehabilitative nursing care, familyrelationships and the impact of long-term illness on the family as well as the client will be included. The Home Health Aide training course consists of 27 hours classroom instruction. This course meets title 22 regulations for Home Health Aides training programs. The California Department of Health requires that students must be concurrently enrolled in both HS 052 and HS 052L, and pass both courses together. They cannot be taken individually for credit.",
       "description_source": "local catalog (representative/modal)",
       "subject": "HS",
-      "subject_4letter": "HLTH",
-      "discipline": "Health",
+      "subject_4letter": "HTEC",
+      "discipline": "Health Care Ancillaries",
       "discipline_provisional": "HS",
       "typical_units": 1.5,
       "confidence": 0.68,
@@ -29619,10 +29633,11 @@
       "discipline_inferred_at": "2026-06-09",
       "_remint_from": "M-ID HS 120",
       "cte": true,
-      "_subj4_fold_from": "HS M1011"
+      "_subj4_fold_from": "HS M1011",
+      "_course_subject_move_from": "HLTH M1022"
     },
-    "HLTH M1021": {
-      "course_id": "HLTH M1021",
+    "HTEC M1113": {
+      "course_id": "HTEC M1113",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -29631,8 +29646,8 @@
       "description": "This course is designed for students who are Certified Nurse Assistants that wish to learn how to provide personal care in the home care setting for those who are unable to do it for themselves and/or promote the recovery, safety and comfort of the patient. Additional emphasis on rehabilitative nursing care, family relationships and the impact of long-term illness on the family as well as the client will be included. The Home Health Aide training course consists of 54 hours supervised clinical practice in either the Acute care or Skilled Nursing Facility. This course meets title 22 regulations for Home Health Aides training programs. The California Department of Health requires that students must be concurrently enrolled in both HS 052 and HS 052L, and pass both courses together. They cannot be taken individually for credit.",
       "description_source": "local catalog (representative/modal)",
       "subject": "HS",
-      "subject_4letter": "HLTH",
-      "discipline": "Health",
+      "subject_4letter": "HTEC",
+      "discipline": "Health Care Ancillaries",
       "discipline_provisional": "HS",
       "typical_units": 1.0,
       "confidence": 0.68,
@@ -29657,7 +29672,8 @@
       "discipline_inferred_at": "2026-06-09",
       "_remint_from": "M-ID HS 122",
       "cte": true,
-      "_subj4_fold_from": "HS M1012"
+      "_subj4_fold_from": "HS M1012",
+      "_course_subject_move_from": "HLTH M1021"
     },
     "HLTH M1081": {
       "course_id": "HLTH M1081",
@@ -29703,8 +29719,8 @@
       "cte": true,
       "_subj4_fold_from": "HS M1013"
     },
-    "HLTH M1005": {
-      "course_id": "HLTH M1005",
+    "HTEC M1112": {
+      "course_id": "HTEC M1112",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -29713,8 +29729,8 @@
       "description": "HO 71 Medical Assisting: Administrative This course is designed to provide entry level information and skill training required for the profession of Administrative Medical Assisting. This course covers components required to become eligible for examination by the California Certifying Board of Medical Assistants for California Certified Medical Assistant Basic and Administrative Specialty. Course content will include course work in medical office reception, records, finance, insurance billing, and office management. Students must complete all course hours and must achieve a 75% on their final class grade and must achieve a final exam grade of 75% or better to be eligible to advance to the next course in the series. . This course requires a 40 hour externship at a clinical facility, all clinical compliance requirements in HO 70 must be met prior to enrolment. This course has been approved for hybrid and online delivery.",
       "description_source": "local catalog (representative/modal)",
       "subject": "HS",
-      "subject_4letter": "HLTH",
-      "discipline": "Health",
+      "subject_4letter": "HTEC",
+      "discipline": "Health Care Ancillaries",
       "discipline_provisional": "HS",
       "typical_units": 8.0,
       "confidence": 0.85,
@@ -29742,7 +29758,8 @@
       "discipline_inferred_at": "2026-06-09",
       "_remint_from": "M-ID HS 128",
       "cte": true,
-      "_subj4_fold_from": "HS M1015"
+      "_subj4_fold_from": "HS M1015",
+      "_course_subject_move_from": "HLTH M1005"
     },
     "HLTH M1038": {
       "course_id": "HLTH M1038",
@@ -35872,8 +35889,8 @@
       "cte": true,
       "_subj4_fold_from": "ITEC M1003"
     },
-    "INDT M1032": {
-      "course_id": "INDT M1032",
+    "CNST M1191": {
+      "course_id": "CNST M1191",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -35882,8 +35899,8 @@
       "description": "Ironworker Apprentices receive an overview of the type of construction blue prints commonly used with emphasis on function and interpretation. Apprentices will review and apply basic math skills and solve typical problems relevant to the construction trades.",
       "description_source": "local catalog (representative/modal)",
       "subject": "IW",
-      "subject_4letter": "INDT",
-      "discipline": "Industrial Technology",
+      "subject_4letter": "CNST",
+      "discipline": "Construction Technology",
       "discipline_provisional": "Ironworker Apprenticeship (IRON)",
       "typical_units": 1.5,
       "confidence": 0.68,
@@ -35908,10 +35925,11 @@
       "discipline_inferred_at": "2026-06-09",
       "_remint_from": "M-ID IronworkerApprenticeship(IRON) 100",
       "cte": true,
-      "_subj4_fold_from": "IW M1001"
+      "_subj4_fold_from": "IW M1001",
+      "_course_subject_move_from": "INDT M1032"
     },
-    "INDT M1040": {
-      "course_id": "INDT M1040",
+    "CNST M1192": {
+      "course_id": "CNST M1192",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -35920,8 +35938,8 @@
       "description": "Ironworker Apprentices are introduced to the erection of precast concrete and metal buildings. Topics include rigging, handling, and installing these in a safe and economical manner. Reading and interpreting charts, tables, and blueprints will also be covered.",
       "description_source": "local catalog (representative/modal)",
       "subject": "IW",
-      "subject_4letter": "INDT",
-      "discipline": "Industrial Technology",
+      "subject_4letter": "CNST",
+      "discipline": "Construction Technology",
       "discipline_provisional": "Ironworker Apprenticeship (IRON)",
       "typical_units": 1.5,
       "confidence": 0.68,
@@ -35946,10 +35964,11 @@
       "discipline_inferred_at": "2026-06-09",
       "_remint_from": "M-ID IronworkerApprenticeship(IRON) 102",
       "cte": true,
-      "_subj4_fold_from": "IW M1002"
+      "_subj4_fold_from": "IW M1002",
+      "_course_subject_move_from": "INDT M1040"
     },
-    "INDT M1094": {
-      "course_id": "INDT M1094",
+    "CNST M1193": {
+      "course_id": "CNST M1193",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -35958,8 +35977,8 @@
       "description": "Ironworker Apprentices study the theory and practice of advanced blueprint reading related to complex structure construction. Structural erection procedures including the operation of mobile and tower cranes and proper construction of various steel structures are also covered.",
       "description_source": "local catalog (representative/modal)",
       "subject": "IW",
-      "subject_4letter": "INDT",
-      "discipline": "Industrial Technology",
+      "subject_4letter": "CNST",
+      "discipline": "Construction Technology",
       "discipline_provisional": "Ironworker Apprenticeship (IRON)",
       "typical_units": 1.5,
       "confidence": 0.68,
@@ -35984,10 +36003,11 @@
       "discipline_inferred_at": "2026-06-09",
       "_remint_from": "M-ID IronworkerApprenticeship(IRON) 104",
       "cte": true,
-      "_subj4_fold_from": "IW M1004"
+      "_subj4_fold_from": "IW M1004",
+      "_course_subject_move_from": "INDT M1094"
     },
-    "INDT M1026": {
-      "course_id": "INDT M1026",
+    "CNST M1190": {
+      "course_id": "CNST M1190",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -35996,8 +36016,8 @@
       "description": "This course is designed primarily for ironworker apprentices and will provide a detailed understanding of procedures and practices employed by the ironworker in architectural and ornamental ironworking.Â Special emphasis is placed on the tools, anchors, and fasteners in constructing curtain walls and window walls.",
       "description_source": "local catalog (representative/modal)",
       "subject": "IWAP",
-      "subject_4letter": "INDT",
-      "discipline": "Industrial Technology",
+      "subject_4letter": "CNST",
+      "discipline": "Construction Technology",
       "discipline_provisional": "IWAP",
       "typical_units": 2.5,
       "confidence": 0.68,
@@ -36022,7 +36042,8 @@
       "discipline_inferred_at": "2026-06-09",
       "_remint_from": "M-ID IWAP 100",
       "cte": true,
-      "_subj4_fold_from": "IWAP M1001"
+      "_subj4_fold_from": "IWAP M1001",
+      "_course_subject_move_from": "INDT M1026"
     },
     "JAPN M1007": {
       "course_id": "JAPN M1007",
@@ -41611,8 +41632,8 @@
       "_remint_from": "M-ID NC.THTR 100",
       "cte": true
     },
-    "HLTH M1044": {
-      "course_id": "HLTH M1044",
+    "SONO M1044": {
+      "course_id": "SONO M1044",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -41621,8 +41642,8 @@
       "description": "Fundamentals of EEG, including application of electrodes, basic wave forms, artifacts, and introduction to the EEG machine. All enrollees must be accepted into the Neurodiagnostic Technology program.",
       "description_source": "local catalog (representative/modal)",
       "subject": "NDT",
-      "subject_4letter": "HLTH",
-      "discipline": "Health",
+      "subject_4letter": "SONO",
+      "discipline": "Diagnostic Medical Technology",
       "discipline_provisional": "NDT",
       "typical_units": 5.0,
       "confidence": 0.68,
@@ -41647,10 +41668,11 @@
       "discipline_inferred_at": "2026-06-09",
       "_remint_from": "M-ID NDT 100",
       "cte": true,
-      "_subj4_fold_from": "NDT M1001"
+      "_subj4_fold_from": "NDT M1001",
+      "_course_subject_move_from": "HLTH M1044"
     },
-    "HLTH M1111": {
-      "course_id": "HLTH M1111",
+    "SONO M1111": {
+      "course_id": "SONO M1111",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -41659,8 +41681,8 @@
       "description": "This course includes terminology, concepts and techniques of evoked potential (EP) recording with_x000D_ testing modalities of visual, auditory and somatosensory systems are presented. An overview of EP_x000D_ instrumentation and technical concepts is included. Analysis of the clinical correlations of evoked_x000D_ potential testing and waveform analysis correlating to common neurological diseases is emphasized._x000D_ This course is designed for students enrolled in the Neurodiagnostic Technology Program.",
       "description_source": "local catalog (representative/modal)",
       "subject": "NDT",
-      "subject_4letter": "HLTH",
-      "discipline": "Health",
+      "subject_4letter": "SONO",
+      "discipline": "Diagnostic Medical Technology",
       "discipline_provisional": "NDT",
       "typical_units": 4.0,
       "confidence": 0.68,
@@ -41685,10 +41707,11 @@
       "discipline_inferred_at": "2026-06-09",
       "_remint_from": "M-ID NDT 102",
       "cte": true,
-      "_subj4_fold_from": "NDT M1002"
+      "_subj4_fold_from": "NDT M1002",
+      "_course_subject_move_from": "HLTH M1111"
     },
-    "HLTH M1156": {
-      "course_id": "HLTH M1156",
+    "SONO M1156": {
+      "course_id": "SONO M1156",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -41697,8 +41720,8 @@
       "description": "An introduction to Intraoperative neurophysiologic monitoring recording strategies. Analysis of signal changes during an operation will be correlated with anesthetic agents, metabolic effects, and/or the effects of surgical trauma. Intraoperative monitoring scenarios will be demonstrated and practiced in the classroom laboratory.",
       "description_source": "local catalog (representative/modal)",
       "subject": "NDT",
-      "subject_4letter": "HLTH",
-      "discipline": "Health",
+      "subject_4letter": "SONO",
+      "discipline": "Diagnostic Medical Technology",
       "discipline_provisional": "NDT",
       "typical_units": 1.5,
       "confidence": 0.68,
@@ -41723,10 +41746,11 @@
       "discipline_inferred_at": "2026-06-09",
       "_remint_from": "M-ID NDT 104",
       "cte": true,
-      "_subj4_fold_from": "NDT M1003"
+      "_subj4_fold_from": "NDT M1003",
+      "_course_subject_move_from": "HLTH M1156"
     },
-    "HLTH M1031": {
-      "course_id": "HLTH M1031",
+    "SONO M1031": {
+      "course_id": "SONO M1031",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -41735,8 +41759,8 @@
       "description": "Computer applications in Neurodiagnostic Technology including testing modalities of Electroencephalography, epilepsy monitoring, and automated diagnostic techniques for long term epilepsy monitoring. This course covers epilepsy treatments as well as surgical intervention and the digital applications used in the field.",
       "description_source": "local catalog (representative/modal)",
       "subject": "NDT",
-      "subject_4letter": "HLTH",
-      "discipline": "Health",
+      "subject_4letter": "SONO",
+      "discipline": "Diagnostic Medical Technology",
       "discipline_provisional": "NDT",
       "typical_units": 1.5,
       "confidence": 0.68,
@@ -41761,10 +41785,11 @@
       "discipline_inferred_at": "2026-06-09",
       "_remint_from": "M-ID NDT 106",
       "cte": true,
-      "_subj4_fold_from": "NDT M1004"
+      "_subj4_fold_from": "NDT M1004",
+      "_course_subject_move_from": "HLTH M1031"
     },
-    "HLTH M1098": {
-      "course_id": "HLTH M1098",
+    "SONO M1098": {
+      "course_id": "SONO M1098",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -41773,8 +41798,8 @@
       "description": "Clinical and electroneurodiagnostic correlations to various physical conditions and disease states which_x000D_ are commonly dealt with in neurodiagnostic technology are covered in this course. The relationship of_x000D_ technologists to various medical specialties (including neurology, neurosurgery, pathology, radiology,_x000D_ internal medicine, and psychiatry) is emphasized. This course is designed for students enrolled in the_x000D_ Neurodiagnostic Technology Program.",
       "description_source": "local catalog (representative/modal)",
       "subject": "NDT",
-      "subject_4letter": "HLTH",
-      "discipline": "Health",
+      "subject_4letter": "SONO",
+      "discipline": "Diagnostic Medical Technology",
       "discipline_provisional": "NDT",
       "typical_units": 3.0,
       "confidence": 0.68,
@@ -41799,7 +41824,8 @@
       "discipline_inferred_at": "2026-06-09",
       "_remint_from": "M-ID NDT 108",
       "cte": true,
-      "_subj4_fold_from": "NDT M1005"
+      "_subj4_fold_from": "NDT M1005",
+      "_course_subject_move_from": "HLTH M1098"
     },
     "FCSH M1021": {
       "course_id": "FCSH M1021",
@@ -41919,8 +41945,8 @@
       "cte": true,
       "_subj4_fold_from": "NR M1003"
     },
-    "HLTH M1037": {
-      "course_id": "HLTH M1037",
+    "HTEC M1118": {
+      "course_id": "HTEC M1118",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -41929,8 +41955,8 @@
       "description": "This course focuses on reinforcing and integrating the Certified Nurse Assistant duties and skills required to assist patients in long term care facilities with Activities of Daily Living.",
       "description_source": "local catalog (representative/modal)",
       "subject": "NRS HCA",
-      "subject_4letter": "HLTH",
-      "discipline": "Health",
+      "subject_4letter": "HTEC",
+      "discipline": "Health Care Ancillaries",
       "discipline_provisional": "NRS HCA",
       "typical_units": 1.0,
       "confidence": 0.85,
@@ -41959,7 +41985,8 @@
       "discipline_inferred_at": "2026-06-09",
       "_remint_from": "M-ID NRSHCA 102",
       "cte": true,
-      "_subj4_fold_from": "NRSH M1001"
+      "_subj4_fold_from": "NRSH M1001",
+      "_course_subject_move_from": "HLTH M1037"
     },
     "HLTH M1023": {
       "course_id": "HLTH M1023",
@@ -42165,8 +42192,8 @@
       "cte": true,
       "_subj4_fold_from": "NURS M1058"
     },
-    "HLTH M1033": {
-      "course_id": "HLTH M1033",
+    "HTEC M1115": {
+      "course_id": "HTEC M1115",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -42175,8 +42202,8 @@
       "description": "The course provides clinical instruction and practice of basic nursing skills required of nursing assistants employed in skilled nursing facilities and extended care facilities. The course emphasizes care of the older adult client, assistance with the activities of daily living, bathing, dressing, exercise movement, eating, eliminating safety measures, cardiopulmonary resuscitation and rehabilitation techniques. Meets State Department of Health Services requirements for eligibility to take the Nursing Assistant Certification examination.",
       "description_source": "local catalog (representative/modal)",
       "subject": "NURSE",
-      "subject_4letter": "HLTH",
-      "discipline": "Health",
+      "subject_4letter": "HTEC",
+      "discipline": "Health Care Ancillaries",
       "discipline_provisional": "NURSE",
       "typical_units": 6.0,
       "confidence": 0.72,
@@ -42208,7 +42235,8 @@
       "discipline_inferred_at": "2026-06-09",
       "_remint_from": "M-ID NURSE 104",
       "cte": true,
-      "_subj4_fold_from": "NURS M1071"
+      "_subj4_fold_from": "NURS M1071",
+      "_course_subject_move_from": "HLTH M1033"
     },
     "FCSH M1022": {
       "course_id": "FCSH M1022",
@@ -46660,8 +46688,8 @@
       "_prefix_fold_from": "BUSI M1288",
       "_content_remint_b1_from_discipline": "Business"
     },
-    "HLTH M1160": {
-      "course_id": "HLTH M1160",
+    "NRSR M1300": {
+      "course_id": "NRSR M1300",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -46670,8 +46698,8 @@
       "description": "Focuses on preparing the Licensed Vocational Nurse (LVN) for re-entry into the student role and the transition into the new role as a Registered Nurse (RN). Assists the students to reflect on this changing role and to practice skills needed to become a successful student. Stresses the difference between the LVN and RN as care provider, leader, teacher and patient advocate. Emphasizes the development of critical thinking skills utilized in the nursing process. Applies to Associate Degree.",
       "description_source": "local catalog (representative/modal)",
       "subject": "RNRS",
-      "subject_4letter": "HLTH",
-      "discipline": "Health",
+      "subject_4letter": "NRSR",
+      "discipline": "Nursing",
       "discipline_provisional": "NS",
       "typical_units": 3.0,
       "confidence": 0.68,
@@ -46699,7 +46727,8 @@
       "discipline_inferred_at": "2026-06-09",
       "_remint_from": "M-ID NS 110",
       "cte": true,
-      "_subj4_fold_from": "RNRS M1003"
+      "_subj4_fold_from": "RNRS M1003",
+      "_course_subject_move_from": "HLTH M1160"
     },
     "HLTH M9060": {
       "course_id": "HLTH M9060",
@@ -50435,8 +50464,8 @@
       "cte": true,
       "_subj4_fold_from": "WORK M9012"
     },
-    "SOCS M9001": {
-      "course_id": "SOCS M9001",
+    "HIST M9006": {
+      "course_id": "HIST M9006",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -50445,8 +50474,8 @@
       "description": "This course is designed for Older Adults to examine the Roman Empire from the time of Emperor Tiberius to its decline in the West and its legacy in the East as the Byzantine Empire. Political administration, visual culture, philosophy, religion, and literature are studied in order to develop universal observations that will enable Older Adults to understand constructions of family, community, and historical global issues as they relate to their lives. Portions of instruction may be offered online; may also be offered fully online.",
       "description_source": "local catalog (representative/modal)",
       "subject": "WRLD",
-      "subject_4letter": "SOCS",
-      "discipline": "Social Science",
+      "subject_4letter": "HIST",
+      "discipline": "History",
       "discipline_provisional": "WRLD",
       "typical_units": 0.0,
       "confidence": 0.68,
@@ -50471,7 +50500,8 @@
       "discipline_inferred_at": "2026-06-09",
       "_remint_from": "M-ID WRLD 100",
       "cte": false,
-      "_subj4_fold_from": "WRLD M9001"
+      "_subj4_fold_from": "WRLD M9001",
+      "_course_subject_move_from": "SOCS M9001"
     },
     "POLS M1007": {
       "course_id": "POLS M1007",
@@ -57110,8 +57140,8 @@
       "cte": true,
       "_subj4_fold_from": "BUSI M1006"
     },
-    "BUSI M1084": {
-      "course_id": "BUSI M1084",
+    "ACCT M1118": {
+      "course_id": "ACCT M1118",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -57120,8 +57150,8 @@
       "description": "This basic course will teach students to journalize and post transactions common to a service type business and teach them the end of the fiscal period functions on the accrual basis.",
       "description_source": "local catalog (representative/modal)",
       "subject": "ACCT",
-      "subject_4letter": "BUSI",
-      "discipline": "Business",
+      "subject_4letter": "ACCT",
+      "discipline": "Accounting",
       "discipline_provisional": "ACCT",
       "typical_units": 3.0,
       "confidence": 0.85,
@@ -57147,7 +57177,8 @@
       "_remint_from": "M-ID ACCT 272",
       "_subj4_remint_from": "ACCT M1091",
       "cte": true,
-      "_subj4_fold_from": "BUSI M1090"
+      "_subj4_fold_from": "BUSI M1090",
+      "_course_subject_move_from": "BUSI M1084"
     },
     "BUSI M1080": {
       "course_id": "BUSI M1080",
@@ -69983,8 +70014,8 @@
       "cte": false,
       "_misfile_split_from": "ELEC M9008"
     },
-    "WELD M9046": {
-      "course_id": "WELD M9046",
+    "CNST M9046": {
+      "course_id": "CNST M9046",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -69993,8 +70024,8 @@
       "description": "This course provides an overview of the skill and knowledge needed to become a safe and productive working apprentice. It will provide a hands-on approach to general information, rigging, structural steel, welding and burning, (OSHA) Occupational Safety and Health Administration safety training, and reinforcing iron.",
       "description_source": "local catalog (representative/modal)",
       "subject": "AED",
-      "subject_4letter": "WELD",
-      "discipline": "Welding",
+      "subject_4letter": "CNST",
+      "discipline": "Construction Technology",
       "discipline_provisional": "AED",
       "typical_units": 0.0,
       "confidence": 0.68,
@@ -70024,7 +70055,8 @@
       "_subj4_remint_from": "AED M9009",
       "cte": true,
       "_subj4_fold_from": "ELEC M9065",
-      "_content_remint_b1_from": "ELEC M9046"
+      "_content_remint_b1_from": "ELEC M9046",
+      "_course_subject_move_from": "WELD M9046"
     },
     "BSKL M9054": {
       "course_id": "BSKL M9054",
@@ -73945,8 +73977,8 @@
       "cte": null,
       "_subj4_fold_from": "AGRI M1015"
     },
-    "AGMA M1023": {
-      "course_id": "AGMA M1023",
+    "AGEN M1023": {
+      "course_id": "AGEN M1023",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -73955,8 +73987,8 @@
       "description": "Basic mechanical skills in woodworking, cold metal, electricity, plumbing, concrete, and project construction skills as related to farm maintenance and repair. Development of hand and power tool skills as well as emphasis on safety practices for all mechanical areas. Shop safety.",
       "description_source": "local catalog (representative/modal)",
       "subject": "AG",
-      "subject_4letter": "AGMA",
-      "discipline": "Agriculture",
+      "subject_4letter": "AGEN",
+      "discipline": "Agricultural Engineering",
       "discipline_provisional": "AG",
       "typical_units": 3.0,
       "confidence": 0.72,
@@ -74006,7 +74038,8 @@
           "Agriculture": 2,
           "Agricultural Production": 1
         }
-      }
+      },
+      "_course_subject_move_from": "AGMA M1023"
     },
     "AGRI M1024": {
       "course_id": "AGRI M1024",
@@ -83992,8 +84025,8 @@
       "cte": false,
       "_subj4_fold_from": "BIOL M1029"
     },
-    "AGAS M1033": {
-      "course_id": "AGAS M1033",
+    "ANTM M1033": {
+      "course_id": "ANTM M1033",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -84002,8 +84035,8 @@
       "description": "Provides students with opportunities to develop skills in behavior modification and observational research. Requires students to demonstrate such skills through training a rat and conducting observational research on animals under professional care. (Same as ANSC M09L.) (Formerly ANSC M04L, EATM M09L.) Student must be able to house and care for one or more domestic rats. Applies to Associate Degree. Transfer credit: CSU",
       "description_source": "local catalog (representative/modal)",
       "subject": "ANCT",
-      "subject_4letter": "AGAS",
-      "discipline": "Agriculture",
+      "subject_4letter": "ANTM",
+      "discipline": "Animal Training and Management",
       "discipline_provisional": "ANCT",
       "typical_units": 0.5,
       "confidence": 0.68,
@@ -84030,10 +84063,11 @@
       "_subj4_remint_from": "ANCT M1001",
       "cte": true,
       "_subj4_fold_from": "AGRI M1031",
-      "_authority_recode_from": "AGRI M1033"
+      "_authority_recode_from": "AGRI M1033",
+      "_course_subject_move_from": "AGAS M1033"
     },
-    "AGAS M1037": {
-      "course_id": "AGAS M1037",
+    "BIOL M1324": {
+      "course_id": "BIOL M1324",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -84042,8 +84076,8 @@
       "description": "Surveys invertebrate and vertebrate animals, both terrestrial and marine. Focuses on classification, general characteristics, adaptations, animal recognition, evolutionary history, and basic concepts of ecology. (Same as ANSC M17.) (Formerly ANSC M07 and ANSC M07L, EATM M17.) Applies to Associate Degree. Transfer credit: CSU.",
       "description_source": "local catalog (representative/modal)",
       "subject": "ANCT",
-      "subject_4letter": "AGAS",
-      "discipline": "Agriculture",
+      "subject_4letter": "BIOL",
+      "discipline": "Biological Sciences",
       "discipline_provisional": "ANCT",
       "typical_units": 3.5,
       "confidence": 0.85,
@@ -84073,7 +84107,8 @@
       "_subj4_remint_from": "ANCT M1002",
       "cte": true,
       "_subj4_fold_from": "AGRI M1035",
-      "_authority_recode_from": "AGRI M1037"
+      "_authority_recode_from": "AGRI M1037",
+      "_course_subject_move_from": "AGAS M1037"
     },
     "AGAS M1047": {
       "course_id": "AGAS M1047",
@@ -84115,8 +84150,8 @@
       "_subj4_fold_from": "AGRI M1044",
       "_authority_recode_from": "AGRI M1047"
     },
-    "AGAS M1038": {
-      "course_id": "AGAS M1038",
+    "ANTM M1038": {
+      "course_id": "ANTM M1038",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -84125,8 +84160,8 @@
       "description": "Provides job interviewing information and practice for animal-related careers. Includes current interviewing styles, sample questions, legal parameters, and appropriate dress, demeanor, and responses. (Formerly EATM M36.) Applies to Associate Degree.",
       "description_source": "local catalog (representative/modal)",
       "subject": "ANCT",
-      "subject_4letter": "AGAS",
-      "discipline": "Agriculture",
+      "subject_4letter": "ANTM",
+      "discipline": "Animal Training and Management",
       "discipline_provisional": "ANCT",
       "typical_units": 0.5,
       "confidence": 0.68,
@@ -84153,10 +84188,11 @@
       "_subj4_remint_from": "ANCT M1004",
       "cte": true,
       "_subj4_fold_from": "AGRI M1036",
-      "_authority_recode_from": "AGRI M1038"
+      "_authority_recode_from": "AGRI M1038",
+      "_course_subject_move_from": "AGAS M1038"
     },
-    "AGAS M1043": {
-      "course_id": "AGAS M1043",
+    "ANTM M1043": {
+      "course_id": "ANTM M1043",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -84165,8 +84201,8 @@
       "description": "Provides rÃƒÂ©sumÃƒÂ© and cover letter writing information and practice for specific animal-related careers. Focuses on the various styles as well as rÃƒÂ©sumÃƒÂ©s in electronic format. Develops written personal rÃƒÂ©sumÃƒÂ©s and cover letters using different formats. (Formerly EATM M34.) Applied to Associate Degree.",
       "description_source": "local catalog (representative/modal)",
       "subject": "ANCT",
-      "subject_4letter": "AGAS",
-      "discipline": "Agriculture",
+      "subject_4letter": "ANTM",
+      "discipline": "Animal Training and Management",
       "discipline_provisional": "ANCT",
       "typical_units": 0.5,
       "confidence": 0.68,
@@ -84193,7 +84229,8 @@
       "_subj4_remint_from": "ANCT M1005",
       "cte": true,
       "_subj4_fold_from": "AGRI M1040",
-      "_authority_recode_from": "AGRI M1043"
+      "_authority_recode_from": "AGRI M1043",
+      "_course_subject_move_from": "AGAS M1043"
     },
     "MULT M1007": {
       "course_id": "MULT M1007",
@@ -85757,8 +85794,8 @@
       "_subj4_fold_from": "AGRI M1119",
       "_authority_recode_from": "AGRI M1139"
     },
-    "AGAS M1129": {
-      "course_id": "AGAS M1129",
+    "VETT M1129": {
+      "course_id": "VETT M1129",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -85767,8 +85804,8 @@
       "description": "This course covers customer service, medical communication skills, office organization, scheduling,_x000D_ emergency recognition and management, stress management, preventative health programs, and_x000D_ medical record-keeping.",
       "description_source": "local catalog (representative/modal)",
       "subject": "ANSC",
-      "subject_4letter": "AGAS",
-      "discipline": "Agriculture",
+      "subject_4letter": "VETT",
+      "discipline": "Registered Veterinary Technician",
       "discipline_provisional": "ANSC",
       "typical_units": 2.0,
       "confidence": 0.68,
@@ -85795,7 +85832,8 @@
       "_subj4_remint_from": "ANSC M1010",
       "cte": true,
       "_subj4_fold_from": "AGRI M1109",
-      "_authority_recode_from": "AGRI M1129"
+      "_authority_recode_from": "AGRI M1129",
+      "_course_subject_move_from": "AGAS M1129"
     },
     "ANTH M1004": {
       "course_id": "ANTH M1004",
@@ -95292,8 +95330,8 @@
       "_subj4_remint_from": "ARC M1018",
       "cte": true
     },
-    "ARCH M1009": {
-      "course_id": "ARCH M1009",
+    "DRAF M1095": {
+      "course_id": "DRAF M1095",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -95302,8 +95340,8 @@
       "description": "This course introduces advanced techniques and teaches students to be proficient in the use of AutoCAD. Students learn how to recognize the best tool for the task, the best way to use that tool, and how to create new tools to accomplish tasks more efficiently. Students construct a variety of 2D and 3D drawings and 3D models and learn how to incorporate their models into a variety of printable layouts.",
       "description_source": "local catalog (representative/modal)",
       "subject": "ARCHT",
-      "subject_4letter": "ARCH",
-      "discipline": "Architecture",
+      "subject_4letter": "DRAF",
+      "discipline": "Drafting/CADD",
       "discipline_provisional": "ARCHT",
       "typical_units": 3.0,
       "confidence": 0.72,
@@ -95336,7 +95374,8 @@
       "discipline_inferred_at": null,
       "_remint_from": "M-ID ARCHT 100",
       "_subj4_remint_from": "ARCH M1001",
-      "cte": true
+      "cte": true,
+      "_course_subject_move_from": "ARCH M1009"
     },
     "ARCH M1011": {
       "course_id": "ARCH M1011",
@@ -97527,8 +97566,8 @@
       "cte": true,
       "_subj4_fold_from": "ARCH M1098"
     },
-    "ARCH M1112": {
-      "course_id": "ARCH M1112",
+    "INTD M1112": {
+      "course_id": "INTD M1112",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -97537,8 +97576,8 @@
       "description": "Includes the design process, methods, and presentations of interior commercial spaces. Schematic planning, code application, and human dimensions as related to anthropometrics and proxemics and the use of space for special populations will be applied in student projects. Same as ID-190.",
       "description_source": "local catalog (representative/modal)",
       "subject": "ARCHT",
-      "subject_4letter": "ARCH",
-      "discipline": "Architecture",
+      "subject_4letter": "INTD",
+      "discipline": "Interior Design",
       "discipline_provisional": "ARCHT",
       "typical_units": 3.0,
       "confidence": 0.68,
@@ -97563,7 +97602,8 @@
       "discipline_inferred_at": null,
       "_remint_from": "M-ID ARCHT 116",
       "_subj4_remint_from": "ARCH M1058",
-      "cte": true
+      "cte": true,
+      "_course_subject_move_from": "ARCH M1112"
     },
     "ARCH M1117": {
       "course_id": "ARCH M1117",
@@ -109774,8 +109814,8 @@
       "_subj4_fold_from": "ARTS M1133",
       "_prefix_fold_from": "ARTS M1114"
     },
-    "ARTS M1164": {
-      "course_id": "ARTS M1164",
+    "INTD M1164": {
+      "course_id": "INTD M1164",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -109789,8 +109829,8 @@
       "description_note": "No public catalog description found (legacy course)",
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "ART",
-      "subject_4letter": "ARTS",
-      "discipline": "Art",
+      "subject_4letter": "INTD",
+      "discipline": "Interior Design",
       "discipline_provisional": "ART",
       "typical_units": 0.0,
       "confidence": 0.68,
@@ -109823,7 +109863,8 @@
       "_remint_from": "M-ID ART 662",
       "_subj4_remint_from": "ART M1256",
       "cte": false,
-      "_subj4_fold_from": "ARTS M1186"
+      "_subj4_fold_from": "ARTS M1186",
+      "_course_subject_move_from": "ARTS M1164"
     },
     "ARTS M1128": {
       "course_id": "ARTS M1128",
@@ -127795,8 +127836,8 @@
       "cte": false,
       "_subj4_fold_from": "SLNA M1049"
     },
-    "MANU M1016": {
-      "course_id": "MANU M1016",
+    "HVAC M1127": {
+      "course_id": "HVAC M1127",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -127805,8 +127846,8 @@
       "description": "This course is designed to introduce the theory, application, and troubleshooting techniques for basic air conditioning systems.",
       "description_source": "local catalog (representative/modal)",
       "subject": "A S T",
-      "subject_4letter": "MANU",
-      "discipline": "Manufacturing Technology",
+      "subject_4letter": "HVAC",
+      "discipline": "Air Conditioning, Refrigeration, Heating",
       "discipline_provisional": "A IND",
       "typical_units": 2.0,
       "confidence": 0.85,
@@ -127834,7 +127875,8 @@
       "_remint_from": "M-ID AIND 100",
       "_subj4_remint_from": "AST M1001",
       "cte": true,
-      "_misfile_split_part_from_kept": "MANU M1016"
+      "_misfile_split_part_from_kept": "MANU M1016",
+      "_course_subject_move_from": "MANU M1016"
     },
     "ASTR M1003": {
       "course_id": "ASTR M1003",
@@ -145406,8 +145448,8 @@
       "cte": true,
       "_subj4_fold_from": "BUSI M1128"
     },
-    "BUSI M1246": {
-      "course_id": "BUSI M1246",
+    "ITIS M1635": {
+      "course_id": "ITIS M1635",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -145416,8 +145458,8 @@
       "description": "Learn current computer technology, understand hardware components, and software applications using current_x000D_ industry standards. Topics also include Internet, virus protection, networking, cloud computing, and WiFi._x000D_ Helpful tips to make using the computer easier, faster and more efficient. Course is designed for beginner and_x000D_ experienced users needing to update business technology knowledge and skills.",
       "description_source": "local catalog (representative/modal)",
       "subject": "BA",
-      "subject_4letter": "BUSI",
-      "discipline": "Business",
+      "subject_4letter": "ITIS",
+      "discipline": "Computer Information Systems",
       "discipline_provisional": "BA",
       "typical_units": 1.5,
       "confidence": 0.68,
@@ -145447,7 +145489,8 @@
       "_remint_from": "M-ID BA 120",
       "_subj4_remint_from": "BA M1006",
       "cte": true,
-      "_subj4_fold_from": "BUSI M1252"
+      "_subj4_fold_from": "BUSI M1252",
+      "_course_subject_move_from": "BUSI M1246"
     },
     "BUSI M1285": {
       "course_id": "BUSI M1285",
@@ -145530,8 +145573,8 @@
       "cte": true,
       "_subj4_fold_from": "BUSI M1179"
     },
-    "BUSI M1176": {
-      "course_id": "BUSI M1176",
+    "MATH M1365": {
+      "course_id": "MATH M1365",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -145540,8 +145583,8 @@
       "description": "In this course students will learn the following mathematical concepts: applications of linear; exponential and logarithmic functions; solving systems of linear equations using matrix operations and inverses; solving linear programming techniques using graphing methods and simplex methods; applying interest theory concepts to solve mathematical finance problems; calculating probability; determining the number of values within sets using Venn Diagrams and counting principles; using graphs and properties to determine limits, rates of change, and derivatives of a function._x000D_ _x000D_ PREREQUISITES: Intermediate algebra or equivalent. _x000D_ _x000D_ (A, CSU, UC, CalGETC)",
       "description_source": "local catalog (representative/modal)",
       "subject": "BA",
-      "subject_4letter": "BUSI",
-      "discipline": "Business",
+      "subject_4letter": "MATH",
+      "discipline": "Mathematics",
       "discipline_provisional": "BA",
       "typical_units": 3.0,
       "confidence": 0.68,
@@ -145567,7 +145610,8 @@
       "_remint_from": "M-ID BA 132",
       "_subj4_remint_from": "BA M1009",
       "cte": true,
-      "_subj4_fold_from": "BUSI M1181"
+      "_subj4_fold_from": "BUSI M1181",
+      "_course_subject_move_from": "BUSI M1176"
     },
     "BUSI M1316": {
       "course_id": "BUSI M1316",
@@ -146121,8 +146165,8 @@
       "cte": true,
       "_subj4_fold_from": "BUSI M1380"
     },
-    "BUSI M1444": {
-      "course_id": "BUSI M1444",
+    "ITIS M1636": {
+      "course_id": "ITIS M1636",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -146131,8 +146175,8 @@
       "description": "Learn how to design and manage websites and blogs using WordPress, a popular platform for business and personal web publishing. Create responsive websites with themes, plugins, and widgets while applying current Search Engine Optimization (SEO) techniques to improve visibility. Learn the differences between WordPress.com and WordPress.org, manage site content, and integrate with digital marketing tools. Use AI features such as ChatGPT and Canva AI to generate content, suggest layouts, and streamline website design.",
       "description_source": "local catalog (representative/modal)",
       "subject": "BA",
-      "subject_4letter": "BUSI",
-      "discipline": "Business",
+      "subject_4letter": "ITIS",
+      "discipline": "Computer Information Systems",
       "discipline_provisional": "BA",
       "typical_units": 2.0,
       "confidence": 0.68,
@@ -146165,7 +146209,8 @@
       "_remint_from": "M-ID BA 174",
       "_subj4_remint_from": "BA M1025",
       "cte": null,
-      "_subj4_fold_from": "BUSI M1431"
+      "_subj4_fold_from": "BUSI M1431",
+      "_course_subject_move_from": "BUSI M1444"
     },
     "WEXP M1091": {
       "course_id": "WEXP M1091",
@@ -159826,8 +159871,8 @@
       "_subj4_fold_from": "OTEC M1090",
       "_authority_recode_from": "OTEC M1091"
     },
-    "BSOT M1108": {
-      "course_id": "BSOT M1108",
+    "BUSI M1524": {
+      "course_id": "BUSI M1524",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -159836,8 +159881,8 @@
       "description": "This course provides instruction in professional workplace communication, including written, oral, and presentation fundamentals, with emphasis on organization, correctness, completeness, conciseness, and tone. (A, CSU)",
       "description_source": "local catalog (representative/modal)",
       "subject": "BIP",
-      "subject_4letter": "BSOT",
-      "discipline": "Office Technologies",
+      "subject_4letter": "BUSI",
+      "discipline": "Business",
       "discipline_provisional": "BA",
       "typical_units": 3.0,
       "confidence": 0.72,
@@ -159870,7 +159915,8 @@
       "_subj4_remint_from": "BIP M1016",
       "cte": true,
       "_subj4_fold_from": "BUSI M1249",
-      "_authority_recode_from": "OTEC M1108"
+      "_authority_recode_from": "OTEC M1108",
+      "_course_subject_move_from": "BSOT M1108"
     },
     "BUSI M1210": {
       "course_id": "BUSI M1210",
@@ -177685,8 +177731,8 @@
       "cte": true,
       "_subj4_fold_from": "BUSI M1349"
     },
-    "BUSI M1217": {
-      "course_id": "BUSI M1217",
+    "BSOT M1264": {
+      "course_id": "BSOT M1264",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -177695,8 +177741,8 @@
       "description": "Instruction in the 10-key touch system for the calculator and basic business math skills. Students develop skills and concepts for the workplace, gain familiarity with business concepts, and develop speed and accuracy solving typical business math problems.",
       "description_source": "local catalog (representative/modal)",
       "subject": "BUSAD",
-      "subject_4letter": "BUSI",
-      "discipline": "Business",
+      "subject_4letter": "BSOT",
+      "discipline": "Office Technologies",
       "discipline_provisional": "BA",
       "typical_units": 2.0,
       "confidence": 0.68,
@@ -177727,7 +177773,8 @@
       "discipline_source": "top_code",
       "discipline_confidence": 0.5,
       "discipline_inferred_at": "2026-06-11",
-      "_subj4_fold_from": "BUSI M1223"
+      "_subj4_fold_from": "BUSI M1223",
+      "_course_subject_move_from": "BUSI M1217"
     },
     "BUSI M1352": {
       "course_id": "BUSI M1352",
@@ -204978,8 +205025,8 @@
       "_subj4_fold_from": "CISC M1047",
       "_authority_recode_from": "CSIS M1036"
     },
-    "ITIS M1060": {
-      "course_id": "ITIS M1060",
+    "MULT M1187": {
+      "course_id": "MULT M1187",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -204988,8 +205035,8 @@
       "description": "Develop interactive animations using Adobe Animate for websites, digital marketing, and professional presentations. Apply drawing, text, and graphics animation techniques to produce infographics, animated ads, eLearning modules, and interactive media design projects. Use AI tools such as Adobe Firefly to generate artwork, assist with character design, and speed up animation workflows. Emphasis is placed on creating animations for multiple platforms, including HTML5 Canvas and mobile applications. Includes preparation for the Adobe Certified Professional (ACP) Animate exam, earning a certification that validates technical skills for the workplace.",
       "description_source": "local catalog (representative/modal)",
       "subject": "CIS",
-      "subject_4letter": "ITIS",
-      "discipline": "Computer Information Systems",
+      "subject_4letter": "MULT",
+      "discipline": "Multimedia",
       "discipline_provisional": "CIS",
       "typical_units": 3.0,
       "confidence": 0.72,
@@ -205022,7 +205069,8 @@
       "_subj4_remint_from": "CIS M1004",
       "cte": true,
       "_subj4_fold_from": "CISC M1072",
-      "_authority_recode_from": "CSIS M1060"
+      "_authority_recode_from": "CSIS M1060",
+      "_course_subject_move_from": "ITIS M1060"
     },
     "ITIS M1059": {
       "course_id": "ITIS M1059",
@@ -210283,8 +210331,8 @@
       "_subj4_fold_from": "CISC M1131",
       "_authority_recode_from": "CSIS M1110"
     },
-    "ITIS M1131": {
-      "course_id": "ITIS M1131",
+    "CSIS M1497": {
+      "course_id": "CSIS M1497",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -210293,8 +210341,8 @@
       "description": "This course provides a foundational overview of artificial intelligence (AI) by exploring core concepts such as search algorithms and knowledge representation that are used by modern intelligent systems. Through hands-on projects such as fraud detection and machine translation, students gain experience in predictive analytics, uncertainty management, optimization, and other AI practices.",
       "description_source": "local catalog (representative/modal)",
       "subject": "CIS",
-      "subject_4letter": "ITIS",
-      "discipline": "Computer Information Systems",
+      "subject_4letter": "CSIS",
+      "discipline": "Artificial Intelligence",
       "discipline_provisional": "CIS",
       "typical_units": 3.0,
       "confidence": 0.72,
@@ -210343,7 +210391,8 @@
       "_subj4_remint_from": "CIS M1114",
       "cte": true,
       "_subj4_fold_from": "CISC M1158",
-      "_authority_recode_from": "CSIS M1131"
+      "_authority_recode_from": "CSIS M1131",
+      "_course_subject_move_from": "ITIS M1131"
     },
     "ITIS M1102": {
       "course_id": "ITIS M1102",
@@ -224777,8 +224826,8 @@
       "_subj4_remint_from": "CMT M1001",
       "cte": true
     },
-    "CRIM M1126": {
-      "course_id": "CRIM M1126",
+    "PCST M1126": {
+      "course_id": "PCST M1126",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -224787,8 +224836,8 @@
       "description": "Recommended Prep: CJ M01 or CJ M01H_x000D_ Introduces practical approaches to resolving common human conflicts arising in_x000D_ interactions related to community, labor, law, business and criminal justice._x000D_ Examines practical theory and methodology focusing on constructive_x000D_ communication, ethics, cultural awareness and sensitivity with the goal of resolving_x000D_ conflicts in ways that are beneficial to all parties in conflict. Applies to Associate Degree. Transfer credit: CSU.",
       "description_source": "local catalog (representative/modal)",
       "subject": "CMUN",
-      "subject_4letter": "CRIM",
-      "discipline": "Administration of Justice",
+      "subject_4letter": "PCST",
+      "discipline": "Peace Studies",
       "discipline_provisional": "CJ",
       "typical_units": 3.0,
       "confidence": 0.72,
@@ -224820,7 +224869,8 @@
       "_remint_from": "M-ID CJ 102",
       "_subj4_remint_from": "CMUN M1001",
       "cte": false,
-      "_subj4_fold_from": "CRIM M1130"
+      "_subj4_fold_from": "CRIM M1130",
+      "_course_subject_move_from": "CRIM M1126"
     },
     "MUSC M1004": {
       "course_id": "MUSC M1004",
@@ -225019,8 +225069,8 @@
       "cte": true,
       "_subj4_fold_from": "MUSC M1024"
     },
-    "NRSR M1011": {
-      "course_id": "NRSR M1011",
+    "HTEC M1119": {
+      "course_id": "HTEC M1119",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -225029,8 +225079,8 @@
       "description": "Prepares the long-term care nursing assistant to function in the acute care setting. Follows the California state approved Acute Care Nurse Assistant model curriculum. Includes disease processes of various body systems, surgical procedures, related treatments, and responsibilities of the acute care CNA. [ND]",
       "description_source": "local catalog (representative/modal)",
       "subject": "CNA",
-      "subject_4letter": "NRSR",
-      "discipline": "Nursing",
+      "subject_4letter": "HTEC",
+      "discipline": "Health Care Ancillaries",
       "discipline_provisional": "CNA",
       "typical_units": 3.0,
       "confidence": 0.85,
@@ -225056,10 +225106,11 @@
       "_remint_from": "M-ID CNA 100",
       "_subj4_remint_from": "CNA M1001",
       "cte": true,
-      "_subj4_fold_from": "NRSR M1012"
+      "_subj4_fold_from": "NRSR M1012",
+      "_course_subject_move_from": "NRSR M1011"
     },
-    "NRSR M1032": {
-      "course_id": "NRSR M1032",
+    "HTEC M1122": {
+      "course_id": "HTEC M1122",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -225068,8 +225119,8 @@
       "description": "Provides theory and practical application of skills needed to function as a certified nursing assistant in a long-term care facility. Focuses on entry-level skills for high quality bedside patient care and enhances awareness of career opportunities in health care. [ND]",
       "description_source": "local catalog (representative/modal)",
       "subject": "CNA",
-      "subject_4letter": "NRSR",
-      "discipline": "Nursing",
+      "subject_4letter": "HTEC",
+      "discipline": "Health Care Ancillaries",
       "discipline_provisional": "CNA",
       "typical_units": 5.5,
       "confidence": 0.68,
@@ -225095,10 +225146,11 @@
       "_remint_from": "M-ID CNA 106",
       "_subj4_remint_from": "CNA M1002",
       "cte": true,
-      "_subj4_fold_from": "NRSR M1033"
+      "_subj4_fold_from": "NRSR M1033",
+      "_course_subject_move_from": "NRSR M1032"
     },
-    "NRSR M1033": {
-      "course_id": "NRSR M1033",
+    "HTEC M1123": {
+      "course_id": "HTEC M1123",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -225107,8 +225159,8 @@
       "description": "Functions as the companion laboratory class for NC 441. Emphasizes long-term care nursing experiences in clinical settings.",
       "description_source": "local catalog (representative/modal)",
       "subject": "CNA",
-      "subject_4letter": "NRSR",
-      "discipline": "Nursing",
+      "subject_4letter": "HTEC",
+      "discipline": "Health Care Ancillaries",
       "discipline_provisional": "CNA",
       "typical_units": 2.0,
       "confidence": 0.68,
@@ -225134,7 +225186,8 @@
       "_remint_from": "M-ID CNA 108",
       "_subj4_remint_from": "CNA M1003",
       "cte": true,
-      "_subj4_fold_from": "NRSR M1034"
+      "_subj4_fold_from": "NRSR M1034",
+      "_course_subject_move_from": "NRSR M1033"
     },
     "NRSR M9002": {
       "course_id": "NRSR M9002",
@@ -225174,8 +225227,8 @@
       "_subj4_remint_from": "CNAN M9001",
       "cte": true
     },
-    "NRSR M9003": {
-      "course_id": "NRSR M9003",
+    "HTEC M9028": {
+      "course_id": "HTEC M9028",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -225184,8 +225237,8 @@
       "description": "Course focuses on the practice of skills prior to a clinical rotation in an acute care environment. Focuses on professional behavior, dress, and communication.",
       "description_source": "local catalog (representative/modal)",
       "subject": "CNA/N",
-      "subject_4letter": "NRSR",
-      "discipline": "Nursing",
+      "subject_4letter": "HTEC",
+      "discipline": "Health Care Ancillaries",
       "discipline_provisional": "CNA",
       "typical_units": 0.0,
       "confidence": 0.85,
@@ -225210,10 +225263,11 @@
       "discipline_inferred_at": "2026-06-11",
       "_remint_from": "M-ID CNA 102",
       "_subj4_remint_from": "CNAN M9002",
-      "cte": true
+      "cte": true,
+      "_course_subject_move_from": "NRSR M9003"
     },
-    "NRSR M9004": {
-      "course_id": "NRSR M9004",
+    "HTEC M9029": {
+      "course_id": "HTEC M9029",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -225222,8 +225276,8 @@
       "description": "Course focuses on the principles of nursing care necessary to meet the hygiene, comfort, and safety needs of patients in an acute care environment. Current CNA state certification is required for a recent graduate of the Saddleback College CNA program pending certification. Application and related forms are provided at the information session.",
       "description_source": "local catalog (representative/modal)",
       "subject": "CNA/N",
-      "subject_4letter": "NRSR",
-      "discipline": "Nursing",
+      "subject_4letter": "HTEC",
+      "discipline": "Health Care Ancillaries",
       "discipline_provisional": "CNA",
       "typical_units": 0.0,
       "confidence": 0.85,
@@ -225248,10 +225302,11 @@
       "discipline_inferred_at": "2026-06-11",
       "_remint_from": "M-ID CNA 104",
       "_subj4_remint_from": "CNAN M9003",
-      "cte": true
+      "cte": true,
+      "_course_subject_move_from": "NRSR M9004"
     },
-    "NRSR M9007": {
-      "course_id": "NRSR M9007",
+    "HTEC M9031": {
+      "course_id": "HTEC M9031",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -225260,8 +225315,8 @@
       "description": "This noncredit course focuses on the application of fundamental principles of basic nursing care necessary to meet the hygiene, comfort, and safety needs of residents in the long-term care environment. The identification and reporting of resident abuse along with development of skills in communication and interpersonal relations will be practiced. The role of the CNA as part of the health care team and practice of skills to pass the state certification exam are highlighted. The course follows the guidelines established by the California Department of Public Health (CDPH). Successful completion of the course does not ensure certification, which is obtained through the CDPH. Application and related forms are provided at the information session.",
       "description_source": "local catalog (representative/modal)",
       "subject": "CNA/N",
-      "subject_4letter": "NRSR",
-      "discipline": "Nursing",
+      "subject_4letter": "HTEC",
+      "discipline": "Health Care Ancillaries",
       "discipline_provisional": "CNA/N",
       "typical_units": 0.0,
       "confidence": 0.68,
@@ -225286,7 +225341,8 @@
       "discipline_inferred_at": "2026-06-11",
       "_remint_from": "M-ID CNA/N 104",
       "_subj4_remint_from": "CNAN M9005",
-      "cte": true
+      "cte": true,
+      "_course_subject_move_from": "NRSR M9007"
     },
     "CNST M9006": {
       "course_id": "CNST M9006",
@@ -238669,8 +238725,8 @@
       "_subj4_fold_from": "OTEC M1040",
       "_authority_recode_from": "OTEC M1041"
     },
-    "BSOT M1043": {
-      "course_id": "BSOT M1043",
+    "ITIS M1634": {
+      "course_id": "ITIS M1634",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -238679,8 +238735,8 @@
       "description": "This course provides a comprehensive understanding of Tableau, a leading data visualization tool. This course is suitable for beginners with little to no experience in data visualization or Tableau, as well as intermediate users looking to deepen their knowledge. Students will master the art of creating captivating visualizations, interactive dashboards, and informative reports, all while uncovering valuable insights from data.",
       "description_source": "local catalog (representative/modal)",
       "subject": "COSA",
-      "subject_4letter": "BSOT",
-      "discipline": "Office Technologies",
+      "subject_4letter": "ITIS",
+      "discipline": "Computer Information Systems",
       "discipline_provisional": "COSA",
       "typical_units": 3.0,
       "confidence": 0.85,
@@ -238710,7 +238766,8 @@
       "_subj4_remint_from": "COSA M1005",
       "cte": true,
       "_subj4_fold_from": "OTEC M1042",
-      "_authority_recode_from": "OTEC M1043"
+      "_authority_recode_from": "OTEC M1043",
+      "_course_subject_move_from": "BSOT M1043"
     },
     "BSOT M1040": {
       "course_id": "BSOT M1040",
@@ -253393,8 +253450,8 @@
         }
       }
     },
-    "COMP M1070": {
-      "course_id": "COMP M1070",
+    "MULT M1186": {
+      "course_id": "MULT M1186",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -253403,8 +253460,8 @@
       "description": "An introduction to video game design, including the study of various genres of games, and the preparation of a game design document. Intended for those considering a career in the video game industry, or those with a strong interest in video games and how they are made.",
       "description_source": "local catalog (representative/modal)",
       "subject": "CSCI",
-      "subject_4letter": "COMP",
-      "discipline": "Computer Science",
+      "subject_4letter": "MULT",
+      "discipline": "Multimedia",
       "discipline_provisional": "CSCI",
       "typical_units": 3.0,
       "confidence": 0.85,
@@ -253434,7 +253491,8 @@
       "_subj4_remint_from": "CSCI M1018",
       "cte": true,
       "_subj4_fold_from": "CISC M1370",
-      "_authority_recode_from": "CISC M1070"
+      "_authority_recode_from": "CISC M1070",
+      "_course_subject_move_from": "COMP M1070"
     },
     "ITIS M1325": {
       "course_id": "ITIS M1325",
@@ -257825,8 +257883,8 @@
       "cte": true,
       "_subj4_fold_from": "CULN M1112"
     },
-    "CULN M1141": {
-      "course_id": "CULN M1141",
+    "AGPR M1141": {
+      "course_id": "AGPR M1141",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -257835,8 +257893,8 @@
       "description": "This course surveys the world of viticulture and the wine industry, including the history of viticulture, grapevine anatomy, worldwide grapes, wine production, the making of wine, and sensory evaluations. (UC, CSU)",
       "description_source": "local catalog (representative/modal)",
       "subject": "CUL ART",
-      "subject_4letter": "CULN",
-      "discipline": "Culinary Arts/Food Technology",
+      "subject_4letter": "AGPR",
+      "discipline": "Agricultural Production",
       "discipline_provisional": "CUL ART",
       "typical_units": 3.0,
       "confidence": 0.85,
@@ -257865,7 +257923,8 @@
       "_remint_from": "M-ID CULART 106",
       "_subj4_remint_from": "CULA M1006",
       "cte": null,
-      "_subj4_fold_from": "CULN M1145"
+      "_subj4_fold_from": "CULN M1145",
+      "_course_subject_move_from": "CULN M1141"
     },
     "CULN M1143": {
       "course_id": "CULN M1143",
@@ -258034,8 +258093,8 @@
       "cte": true,
       "_subj4_fold_from": "CULN M1069"
     },
-    "CULN M1157": {
-      "course_id": "CULN M1157",
+    "AGPR M1157": {
+      "course_id": "AGPR M1157",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -258044,8 +258103,8 @@
       "description": "This course is an exploration of the wine industryâ€™s business of sales and distribution at regional and national levels while examining the three-tiered system in this country. The course provides a look into retail and wholesale pricing and the effect on the wineryâ€™s sales goals. Students will also examine the role of brokers and distributors, reviewing the costs involved including margins, mark-ups, freight, taxes as well as importing and exporting wine. (CSU)",
       "description_source": "local catalog (representative/modal)",
       "subject": "CUL ART",
-      "subject_4letter": "CULN",
-      "discipline": "Culinary Arts/Food Technology",
+      "subject_4letter": "AGPR",
+      "discipline": "Agricultural Production",
       "discipline_provisional": "CUL ART",
       "typical_units": 1.5,
       "confidence": 0.68,
@@ -258074,7 +258133,8 @@
       "_remint_from": "M-ID CULART 116",
       "_subj4_remint_from": "CULA M1011",
       "cte": true,
-      "_subj4_fold_from": "CULN M1162"
+      "_subj4_fold_from": "CULN M1162",
+      "_course_subject_move_from": "CULN M1157"
     },
     "AGPR M1006": {
       "course_id": "AGPR M1006",
@@ -302059,8 +302119,8 @@
       "cte": false,
       "_subj4_fold_from": "ELEC M1105"
     },
-    "ELCT M1018": {
-      "course_id": "ELCT M1018",
+    "ITIS M1638": {
+      "course_id": "ITIS M1638",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -302069,8 +302129,8 @@
       "description": "Students will learn how to install, upgrade, and troubleshoot PC Opera ng Systems. The hands-on approach will enable students to install and conÃ¯Â¬Âgure diÃ¯Â¬â‚¬erent opera ng system such as Windows, Linux, and MAC OS. Students will learn how to use built-in tools to diagnose and troubleshoot problems with the opera ng system. Firewall conÃ¯Â¬Âguration on, user setup, roaming proÃ¯Â¬Âles, security, drive imaging, data backup, data recovery, printer sharing, and network troubleshooting. Students will learn how to use diÃ¯Â¬â‚¬erent tools to scan, diagnose and attempt to remove computer viruses, malware, ransomware, and other malicious soÃ´â‚¬â‚¬Âware. SatisÃ¯Â¬Âes Cisco CertiÃ¯Â¬Âed Network Associates (CCNA) certiÃ¯Â¬Âcation exam requirements.",
       "description_source": "local catalog (representative/modal)",
       "subject": "ELCT",
-      "subject_4letter": "ELCT",
-      "discipline": "Electronic Technology",
+      "subject_4letter": "ITIS",
+      "discipline": "Computer Information Systems",
       "discipline_provisional": "ELCT",
       "typical_units": 4.0,
       "confidence": 0.68,
@@ -302100,7 +302160,8 @@
       "_remint_from": "M-ID ELCT 100",
       "_subj4_remint_from": "ELCT M1001",
       "cte": true,
-      "_subj4_fold_from": "ELCT M1023"
+      "_subj4_fold_from": "ELCT M1023",
+      "_course_subject_move_from": "ELCT M1018"
     },
     "ELCT M1008": {
       "course_id": "ELCT M1008",
@@ -304510,8 +304571,8 @@
       "cte": true,
       "_subj4_fold_from": "ELEC M1110"
     },
-    "INDT M1022": {
-      "course_id": "INDT M1022",
+    "ELET M1095": {
+      "course_id": "ELET M1095",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -304520,8 +304581,8 @@
       "description": "This course is an introduction to Operational Amplifiers, a theoretical and practical hands-on approach to Op-Amps and Linear Integrated Circuit design and analysis. Topics include Differential Amplifiers, Operational Amplifiers, Op-Amp with Negative Feedback, Frequency Response of an OP-Amp, Active Filters and Oscillators, Comparators, General Linear Applications, and Specialized Applications. Laboratory component is an integral part of this course emphasizing a hands-on approach for students to use different test instruments and software tools to design, build, test, and analyze various Op-Amps and Linear Integrated circuits. CSU",
       "description_source": "local catalog (representative/modal)",
       "subject": "ELECTR",
-      "subject_4letter": "INDT",
-      "discipline": "Industrial Technology",
+      "subject_4letter": "ELET",
+      "discipline": "Electronics",
       "discipline_provisional": "ELCT",
       "typical_units": 4.0,
       "confidence": 0.68,
@@ -304550,7 +304611,8 @@
       "discipline_source": "top_division",
       "discipline_confidence": 0.4,
       "discipline_inferred_at": "2026-06-11",
-      "_subj4_fold_from": "ELCT M1005"
+      "_subj4_fold_from": "ELCT M1005",
+      "_course_subject_move_from": "INDT M1022"
     },
     "ELET M1048": {
       "course_id": "ELET M1048",
@@ -332627,8 +332689,8 @@
       "_subj4_remint_from": "ENP M9005",
       "cte": null
     },
-    "HVAC M1031": {
-      "course_id": "HVAC M1031",
+    "ENVS M1120": {
+      "course_id": "ENVS M1120",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -332637,8 +332699,8 @@
       "description": "Introduction to the science underpinning clean, renewable, and low-carbon energy resources and their implementation in various contexts. The course covers fundamental energy science and math; climate change; national and global energy trends; solar, wind, and hydro resources; photoelectric effect; photosynthesis; geothermal; and nuclear. Explore decarbonization of the energy system and integration of distributed energy resources.",
       "description_source": "local catalog (representative/modal)",
       "subject": "ENRG",
-      "subject_4letter": "HVAC",
-      "discipline": "Air Conditioning, Refrigeration, Heating",
+      "subject_4letter": "ENVS",
+      "discipline": "Environmental Technologies",
       "discipline_provisional": "ENRG",
       "typical_units": 3.0,
       "confidence": 0.68,
@@ -332663,7 +332725,8 @@
       "discipline_inferred_at": "2026-05-22",
       "_remint_from": "M-ID ENRG 100",
       "_subj4_remint_from": "ENRG M1001",
-      "cte": true
+      "cte": true,
+      "_course_subject_move_from": "HVAC M1031"
     },
     "ENTR M1003": {
       "course_id": "ENTR M1003",
@@ -361487,8 +361550,8 @@
       "cte": true,
       "_subj4_fold_from": "ELCT M1018"
     },
-    "INDT M1100": {
-      "course_id": "INDT M1100",
+    "ELMT M1100": {
+      "course_id": "ELMT M1100",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -361497,8 +361560,8 @@
       "description": "Provides an understanding of how mechatronic technology in our lives works using only basic science and math concepts. This course explores basic mechatronic systems commonly found in industry and focuses on their principles of operation, histories, and relationships to one another. Topics will include an exploration of and science behind basic mechanics, fluid power, electrical power, and control systems. Students will learn about these mechatronic technologies through lecture, classroom discussion, and laboratory experiments and projects.",
       "description_source": "local catalog (representative/modal)",
       "subject": "ET",
-      "subject_4letter": "INDT",
-      "discipline": "Industrial Technology",
+      "subject_4letter": "ELMT",
+      "discipline": "Electromechanical Technology",
       "discipline_provisional": "ADVM",
       "typical_units": 4.0,
       "confidence": 0.72,
@@ -361530,10 +361593,11 @@
       "discipline_source": "top_division",
       "discipline_confidence": 0.4,
       "discipline_inferred_at": "2026-06-11",
-      "_subj4_fold_from": "MANU M1059"
+      "_subj4_fold_from": "MANU M1059",
+      "_course_subject_move_from": "INDT M1100"
     },
-    "ELET M1068": {
-      "course_id": "ELET M1068",
+    "ELMT M1068": {
+      "course_id": "ELMT M1068",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -361542,8 +361606,8 @@
       "description": "Analysis and control of systems that combine mechanical elements with electronic components as well as computers and/or microcontrollers. Topics include sensors, actuators, servo and stepper motors and motor controllers.",
       "description_source": "local catalog (representative/modal)",
       "subject": "ET",
-      "subject_4letter": "ELET",
-      "discipline": "Electronics",
+      "subject_4letter": "ELMT",
+      "discipline": "Electromechanical Technology",
       "discipline_provisional": "ELEC",
       "typical_units": 4.0,
       "confidence": 0.68,
@@ -361572,7 +361636,8 @@
       "_remint_from": "M-ID ELEC 140",
       "_subj4_remint_from": "ET M1016",
       "cte": true,
-      "_subj4_fold_from": "ELEC M1108"
+      "_subj4_fold_from": "ELEC M1108",
+      "_course_subject_move_from": "ELET M1068"
     },
     "ENVS M1052": {
       "course_id": "ENVS M1052",
@@ -386232,8 +386297,8 @@
         }
       }
     },
-    "PUBS M1002": {
-      "course_id": "PUBS M1002",
+    "FIRE M1485": {
+      "course_id": "FIRE M1485",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -386242,8 +386307,8 @@
       "description": "This course provides awareness-level information on behavioral health and cancer for front-line responders. Topics include the impacts of stress; factors and practices for resilience; types, prevalence, and causes of cancer; carcinogenic chemicals; and cancerous contaminants. This course is a requirement for Firefighter I Certification.",
       "description_source": "local catalog (representative/modal)",
       "subject": "FIRE",
-      "subject_4letter": "PUBS",
-      "discipline": "Public Safety",
+      "subject_4letter": "FIRE",
+      "discipline": "Fire Technology",
       "discipline_provisional": "FIPT",
       "typical_units": 0.5,
       "confidence": 0.85,
@@ -386272,7 +386337,8 @@
       "discipline_source": "top_division",
       "discipline_confidence": 0.4,
       "discipline_inferred_at": "2026-06-11",
-      "_subj4_fold_from": "FIRE M1028"
+      "_subj4_fold_from": "FIRE M1028",
+      "_course_subject_move_from": "PUBS M1002"
     },
     "FIRE M1274": {
       "course_id": "FIRE M1274",
@@ -392597,8 +392663,8 @@
       "cte": true,
       "_subj4_fold_from": "FIRE M1398"
     },
-    "AGMA M1114": {
-      "course_id": "AGMA M1114",
+    "AGEN M1114": {
+      "course_id": "AGEN M1114",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -392607,8 +392673,8 @@
       "description": "This course is designed for the student to apply schematic interpretation, troubleshooting, and problem solving techniques through the use of a hydraulics simulator.",
       "description_source": "local catalog (representative/modal)",
       "subject": "FIRE",
-      "subject_4letter": "AGMA",
-      "discipline": "Agriculture",
+      "subject_4letter": "AGEN",
+      "discipline": "Agricultural Engineering",
       "discipline_provisional": "A IND",
       "typical_units": 3.0,
       "confidence": 0.72,
@@ -392641,7 +392707,8 @@
       "_subj4_remint_from": "FIRE M1137",
       "cte": true,
       "_subj4_fold_from": "AGRI M1098",
-      "_authority_recode_from": "AGRI M1114"
+      "_authority_recode_from": "AGRI M1114",
+      "_course_subject_move_from": "AGMA M1114"
     },
     "FIRE M1066": {
       "course_id": "FIRE M1066",
@@ -404116,8 +404183,8 @@
       "discipline_inferred_at": "2026-06-11",
       "_subj4_fold_from": "FIRE M1246"
     },
-    "BRDC M1016": {
-      "course_id": "BRDC M1016",
+    "FTVE M1168": {
+      "course_id": "FTVE M1168",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -404126,8 +404193,8 @@
       "description": "Study of the structure, development, pacing and revising of a completed screenplay. In addition to analyzing feature film and television screenplays, the student completes a screenplay, learns how to research a story, how to pitch a story, and how to market a script.",
       "description_source": "local catalog (representative/modal)",
       "subject": "FS",
-      "subject_4letter": "BRDC",
-      "discipline": "Broadcasting Technology",
+      "subject_4letter": "FTVE",
+      "discipline": "Film and Media Studies",
       "discipline_provisional": "FS",
       "typical_units": 3.0,
       "confidence": 0.85,
@@ -404157,7 +404224,8 @@
       "discipline_confidence": 0.5,
       "discipline_inferred_at": "2026-06-11",
       "_subj4_fold_from": "FIRE M1403",
-      "_subjects_list_recode_from": "BCST M1016"
+      "_subjects_list_recode_from": "BCST M1016",
+      "_course_subject_move_from": "BRDC M1016"
     },
     "FIRE M1353": {
       "course_id": "FIRE M1353",
@@ -419918,8 +419986,8 @@
       "_subj4_fold_from": "GRAF M1028",
       "_subjects_list_recode_from": "GRAF M1026"
     },
-    "GFCD M9002": {
-      "course_id": "GFCD M9002",
+    "MULT M9037": {
+      "course_id": "MULT M9037",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -419928,8 +419996,8 @@
       "description": "Create eye-catching motion graphics and visual effects using Adobe After Effects for business, digital marketing, and professional video projects. Apply techniques in animation, text effects, compositing, and special effects to produce professional-quality media that captures attention. Use AI tools such as Adobe Firefly to generate visuals, automate effects, and accelerate motion design workflows. Emphasis is placed on timing, visual storytelling, and integrating projects with Adobe Premiere Pro for polished video production. Includes preparation for the Adobe Certified Professional (ACP) After Effects exam, earning a certification that strengthens career opportunities.",
       "description_source": "local catalog (representative/modal)",
       "subject": "GRC",
-      "subject_4letter": "GFCD",
-      "discipline": "Graphic Arts",
+      "subject_4letter": "MULT",
+      "discipline": "Multimedia",
       "discipline_provisional": "GRC",
       "typical_units": 0.0,
       "confidence": 0.85,
@@ -419959,7 +420027,8 @@
       "_remint_from": "M-ID GRC 100",
       "_subj4_remint_from": "GRC M9001",
       "cte": true,
-      "_subjects_list_recode_from": "GRAF M9002"
+      "_subjects_list_recode_from": "GRAF M9002",
+      "_course_subject_move_from": "GFCD M9002"
     },
     "GFCD M9001": {
       "course_id": "GFCD M9001",
@@ -433586,8 +433655,8 @@
       "cte": true,
       "_subj4_fold_from": "HLTH M1163"
     },
-    "HLTH M1036": {
-      "course_id": "HLTH M1036",
+    "HTEC M1117": {
+      "course_id": "HTEC M1117",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -433596,8 +433665,8 @@
       "description": "This course will prepare the student for the California Nurse Assistant certification exam and for employment as an entry-level health care worker in a skilled nursing facility or other healthcare organization or agency. The student will gain knowledge of basic nursing theory and practice nurse assistant procedures. This course is approved by the California Department of Public Health. Successful completion of this course enables student to take CaliforniaÃ¢â‚¬Ëœs Nurse Assistant Competency Exam to become a Certified Nurse Assistant in California. (FT)",
       "description_source": "local catalog (representative/modal)",
       "subject": "HLTH",
-      "subject_4letter": "HLTH",
-      "discipline": "Health",
+      "subject_4letter": "HTEC",
+      "discipline": "Health Care Ancillaries",
       "discipline_provisional": "HLTH",
       "typical_units": 0.0,
       "confidence": 0.85,
@@ -433623,7 +433692,8 @@
       "_remint_from": "M-ID HLTH 144",
       "_subj4_remint_from": "HLTH M1032",
       "cte": true,
-      "_subj4_fold_from": "HLTH M1035"
+      "_subj4_fold_from": "HLTH M1035",
+      "_course_subject_move_from": "HLTH M1036"
     },
     "HLTH M1118": {
       "course_id": "HLTH M1118",
@@ -433926,8 +433996,8 @@
       "cte": false,
       "_subj4_fold_from": "HLTH M1143"
     },
-    "HLTH M9006": {
-      "course_id": "HLTH M9006",
+    "HTEC M9026": {
+      "course_id": "HTEC M9026",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -433936,8 +434006,8 @@
       "description": "This non-credit certificate is intended for students who are Certified Nurse Assistants seeking employment in the Acute Care Setting. The Acute Care Nursing Assistant (ACNA) course provides comprehensive training tailored to the unique demands of working in acute care settings. This course builds upon the foundational principles covered in the Nurse Assistant Pre-Certification Foundational Training and Health (CNA) program, focusing on addressing the unique challenges and responsibilities encountered in acute care settings. Areas covered are medical and surgical patient care, oncology, orthopedics, obstetrics, and maternal-child care in diverse patient populations. Students will gain skills Through classroom instruction, lectures, hands-on practical exercises, and clinical experiences. abilities and knowledge in patient care areas with a significant focus on diverse patient care, vital signs monitoring, infection control protocols, emergency response procedures, and patient communication techniques.",
       "description_source": "local catalog (representative/modal)",
       "subject": "HLTH",
-      "subject_4letter": "HLTH",
-      "discipline": "Health",
+      "subject_4letter": "HTEC",
+      "discipline": "Health Care Ancillaries",
       "discipline_provisional": "HEALTH",
       "typical_units": 0.0,
       "confidence": 0.85,
@@ -433963,7 +434033,8 @@
       "_remint_from": "M-ID HEALTH 100",
       "_subj4_remint_from": "HLTH M9001",
       "cte": true,
-      "_subj4_fold_from": "HLTH M9002"
+      "_subj4_fold_from": "HLTH M9002",
+      "_course_subject_move_from": "HLTH M9006"
     },
     "HLTH M9012": {
       "course_id": "HLTH M9012",
@@ -434781,8 +434852,8 @@
       "cte": false,
       "_subj4_fold_from": "HLTH M9046"
     },
-    "HLTH M9023": {
-      "course_id": "HLTH M9023",
+    "HTEC M9027": {
+      "course_id": "HTEC M9027",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -434795,8 +434866,8 @@
       "description_public": true,
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "HLTH",
-      "subject_4letter": "HLTH",
-      "discipline": "Health",
+      "subject_4letter": "HTEC",
+      "discipline": "Health Care Ancillaries",
       "discipline_provisional": "HLTH",
       "typical_units": 0.0,
       "confidence": 0.68,
@@ -434822,7 +434893,8 @@
       "_remint_from": "M-ID HLTH 416",
       "_subj4_remint_from": "HLTH M9022",
       "cte": true,
-      "_subj4_fold_from": "HLTH M9031"
+      "_subj4_fold_from": "HLTH M9031",
+      "_course_subject_move_from": "HLTH M9023"
     },
     "HLTH M9020": {
       "course_id": "HLTH M9020",
@@ -451187,8 +451259,8 @@
       "cte": true,
       "_subj4_fold_from": "MANU M1063"
     },
-    "FASH M1020": {
-      "course_id": "FASH M1020",
+    "INTD M1051": {
+      "course_id": "INTD M1051",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -451197,8 +451269,8 @@
       "description": "Introduction to color and design theory and application, including line, shape, value and color. Utilization of tools, materials, and equipment to develop a visual vocabulary and technical skills applicable to interior, architectural, and fashion related fields of design. Same as Interior Design A175. Students completing Fashion A175 may not receive credit for Interior Design A175. Transfer Credit: CSU.",
       "description_source": "local catalog (representative/modal)",
       "subject": "IDES",
-      "subject_4letter": "FASH",
-      "discipline": "Fashion and Related Technologies",
+      "subject_4letter": "INTD",
+      "discipline": "Interior Design",
       "discipline_provisional": "FASH",
       "typical_units": 3.0,
       "confidence": 0.85,
@@ -451227,7 +451299,8 @@
       "_remint_from": "M-ID FASH 118",
       "_subj4_remint_from": "IDES M1001",
       "cte": true,
-      "_subj4_fold_from": "FASH M1021"
+      "_subj4_fold_from": "FASH M1021",
+      "_course_subject_move_from": "FASH M1020"
     },
     "INTD M1012": {
       "course_id": "INTD M1012",
@@ -456831,8 +456904,8 @@
       "_subj4_fold_from": "CISC M1111",
       "_prefix_fold_from": "CISC M1020"
     },
-    "WELD M1181": {
-      "course_id": "WELD M1181",
+    "CNST M1199": {
+      "course_id": "CNST M1199",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -456841,8 +456914,8 @@
       "description": "This course promotes understanding of both theory and practice built around the study of_x000D_ blueprint reading, structural erection procedures, and proper construction of various steel_x000D_ structures.",
       "description_source": "local catalog (representative/modal)",
       "subject": "IW",
-      "subject_4letter": "WELD",
-      "discipline": "Welding",
+      "subject_4letter": "CNST",
+      "discipline": "Construction Technology",
       "discipline_provisional": "AED",
       "typical_units": 1.5,
       "confidence": 0.85,
@@ -456872,7 +456945,8 @@
       "_subj4_remint_from": "IW M1003",
       "cte": true,
       "_subj4_fold_from": "ELEC M1109",
-      "_content_remint_b1_from": "ELEC M1045"
+      "_content_remint_b1_from": "ELEC M1045",
+      "_course_subject_move_from": "WELD M1181"
     },
     "WELD M1097": {
       "course_id": "WELD M1097",
@@ -500611,8 +500685,8 @@
       "cte": true,
       "_subjects_list_recode_from": "GRAF M1009"
     },
-    "EDTC M1002": {
-      "course_id": "EDTC M1002",
+    "GFCD M1067": {
+      "course_id": "GFCD M1067",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -500621,8 +500695,8 @@
       "description": "Adobe Illustrator creates drawings, illustrations, and images for print or web. Use vector graphics; draw objects, stroke outlines and_x000D_ pattern fills; work with brushes, gradients, color blends; design type; and develop graphs. Learn basic procedures of vector drawing to create moderately complex illustrations that can be transferred to collateral design._x000D_ _x000D_ Advisory: Basic computer skills and knowledge of Macintosh or Windows operating systems; familiarity using web browsers, email,_x000D_ bookmarking, searching and downloading; students may enroll in LINC 73H or 73J, but not both, for credit; not open to students with credit in LINC 233.",
       "description_source": "local catalog (representative/modal)",
       "subject": "LINC",
-      "subject_4letter": "EDTC",
-      "discipline": "Instructional Design/Technology",
+      "subject_4letter": "GFCD",
+      "discipline": "Graphic Arts",
       "discipline_provisional": "LINC",
       "typical_units": 1.0,
       "confidence": 0.68,
@@ -500651,7 +500725,8 @@
       "_remint_from": "M-ID LINC 100",
       "_subj4_remint_from": "LINC M1002",
       "cte": true,
-      "_subj4_fold_from": "INDT M1002"
+      "_subj4_fold_from": "INDT M1002",
+      "_course_subject_move_from": "EDTC M1002"
     },
     "COMP M1053": {
       "course_id": "COMP M1053",
@@ -502473,8 +502548,8 @@
       "cte": true,
       "_subj4_fold_from": "HLTH M1086"
     },
-    "NRSR M1052": {
-      "course_id": "NRSR M1052",
+    "HTEC M1127": {
+      "course_id": "HTEC M1127",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -502483,8 +502558,8 @@
       "description": "NON-DEGREE CREDIT_x000D_ This course is designed for the non-native speaker to help foster open written and oral communication within the inter-professional team and enhance safe quality patient centered care. Individualized instruction that correlates with the co-enrolled healthcare course of study will be taught. This course is open to students enrolled in any Health Science course or waiting to be re-admitted to a Health Science program. May be taken for credit 4 times. Pass/No Pass",
       "description_source": "local catalog (representative/modal)",
       "subject": "MA",
-      "subject_4letter": "NRSR",
-      "discipline": "Nursing",
+      "subject_4letter": "HTEC",
+      "discipline": "Health Care Ancillaries",
       "discipline_provisional": "HS",
       "typical_units": 2.0,
       "confidence": 0.68,
@@ -502513,7 +502588,8 @@
       "_remint_from": "M-ID HS 118",
       "_subj4_remint_from": "MA M1006",
       "cte": true,
-      "_subj4_fold_from": "NRSR M1054"
+      "_subj4_fold_from": "NRSR M1054",
+      "_course_subject_move_from": "NRSR M1052"
     },
     "HTEC M1015": {
       "course_id": "HTEC M1015",
@@ -520711,8 +520787,8 @@
       "cte": true,
       "_subjects_list_recode_from": "AUTD M1025"
     },
-    "AGMA M1073": {
-      "course_id": "AGMA M1073",
+    "SMEN M1073": {
+      "course_id": "SMEN M1073",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -520721,8 +520797,8 @@
       "description": "Introduces the operation, construction, maintenance, repair, and adjustments of two-cycle and four-cycle engines. Designed for persons without prior experience in small engines. Theory and practical work, including safety, customer service, and the care and use of specialized tools used in small engine repair and maintenance will be covered. Examples of the types of engines to be used will include lawn mower, power saw, pump, conveyor, self-propelled small carts, and any other small engines. Laboratory required.",
       "description_source": "local catalog (representative/modal)",
       "subject": "MCAG",
-      "subject_4letter": "AGMA",
-      "discipline": "Agriculture",
+      "subject_4letter": "SMEN",
+      "discipline": "Small Engine Mechanics",
       "discipline_provisional": "AGM",
       "typical_units": 3.0,
       "confidence": 0.68,
@@ -520749,7 +520825,8 @@
       "_subj4_remint_from": "MCAG M1005",
       "cte": true,
       "_subj4_fold_from": "AGRI M1066",
-      "_authority_recode_from": "AGRI M1073"
+      "_authority_recode_from": "AGRI M1073",
+      "_course_subject_move_from": "AGMA M1073"
     },
     "DIES M9005": {
       "course_id": "DIES M9005",
@@ -566714,8 +566791,8 @@
       "cte": true,
       "_subj4_fold_from": "NRSR M1116"
     },
-    "NRSR M1037": {
-      "course_id": "NRSR M1037",
+    "HTEC M1126": {
+      "course_id": "HTEC M1126",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -566724,8 +566801,8 @@
       "description": "This noncredit course focuses on the fundamental principles of basic nursing care necessary to meet the hygiene, comfort, and safety needs of residents. The identification and reporting of resident abuse along with development of skills in communication and interpersonal relations will be discussed. The role of the CNA as part of the health care team and practice of skills to pass the state certification exam are highlighted. The course follows the guidelines established by the California Department of Public Health (CDPH). Successful completion of the course does not ensure certification, which is obtained through the CDPH. Application and related forms are provided at the information session.",
       "description_source": "local catalog (representative/modal)",
       "subject": "NUAS",
-      "subject_4letter": "NRSR",
-      "discipline": "Nursing",
+      "subject_4letter": "HTEC",
+      "discipline": "Health Care Ancillaries",
       "discipline_provisional": "CNA/N",
       "typical_units": 5.0,
       "confidence": 0.85,
@@ -566751,10 +566828,11 @@
       "_remint_from": "M-ID CNA/N 106",
       "_subj4_remint_from": "NUAS M1001",
       "cte": true,
-      "_subj4_fold_from": "NRSR M1038"
+      "_subj4_fold_from": "NRSR M1038",
+      "_course_subject_move_from": "NRSR M1037"
     },
-    "NRSR M9006": {
-      "course_id": "NRSR M9006",
+    "HTEC M9030": {
+      "course_id": "HTEC M9030",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -566763,8 +566841,8 @@
       "description": "This course focuses on the application of material learned in the nurse assistant program long-term resident environment. Fundamental principles of basic nursing care necessary to meet the hygiene, comfort, and safety needs of clients, including the prevention, identification, and reporting of suspected patient abuse. Focus on developing communicative skills and effective interpersonal relations with clients, families, and fellow health care team members. This course also focuses on workplace competencies required for work such as professional behavior, time management, dress, and communication. Course follows the guidelines established by the California Department of Public Health.",
       "description_source": "local catalog (representative/modal)",
       "subject": "NUAS",
-      "subject_4letter": "NRSR",
-      "discipline": "Nursing",
+      "subject_4letter": "HTEC",
+      "discipline": "Health Care Ancillaries",
       "discipline_provisional": "NUAS",
       "typical_units": 0.0,
       "confidence": 0.68,
@@ -566789,10 +566867,11 @@
       "discipline_inferred_at": "2026-06-11",
       "_remint_from": "M-ID NUAS 100",
       "_subj4_remint_from": "NUAS M9001",
-      "cte": true
+      "cte": true,
+      "_course_subject_move_from": "NRSR M9006"
     },
-    "NRSR M9008": {
-      "course_id": "NRSR M9008",
+    "HTEC M9032": {
+      "course_id": "HTEC M9032",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -566801,8 +566880,8 @@
       "description": "This noncredit course focuses on the fundamental principles of basic nursing care necessary to meet the hygiene, comfort, and safety needs of residents. The identification and reporting of resident abuse along with development of skills in communication and interpersonal relations will be discussed. The role of the CNA as part of the health care team and practice of skills to pass the state certification exam are highlighted. The course follows the guidelines established by the California Department of Public Health (CDPH). Successful completion of the course does not ensure certification, which is obtained through the CDPH. Application and related forms are provided at the information session.",
       "description_source": "local catalog (representative/modal)",
       "subject": "NUAS",
-      "subject_4letter": "NRSR",
-      "discipline": "Nursing",
+      "subject_4letter": "HTEC",
+      "discipline": "Health Care Ancillaries",
       "discipline_provisional": "NUAS",
       "typical_units": 0.0,
       "confidence": 0.85,
@@ -566827,7 +566906,8 @@
       "discipline_inferred_at": "2026-06-11",
       "_remint_from": "M-ID NUAS 102",
       "_subj4_remint_from": "NUAS M9002",
-      "cte": true
+      "cte": true,
+      "_course_subject_move_from": "NRSR M9008"
     },
     "DENT M1051": {
       "course_id": "DENT M1051",
@@ -567669,8 +567749,8 @@
       "cte": true,
       "_subj4_fold_from": "NRSR M1043"
     },
-    "NRSR M1034": {
-      "course_id": "NRSR M1034",
+    "HTEC M1124": {
+      "course_id": "HTEC M1124",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -567679,8 +567759,8 @@
       "description": "This combined lecture/lab course teaches the student the theory and clinical skills needed to work with residents/patients in the long-term care facility. Emphasis is given to safety principles, infection control, methods for providing physical care, emotional and social support. After the successful completion of this course, the student will be eligible to apply for certification and to take the State of California Certified Nurse Assistant examination.",
       "description_source": "local catalog (representative/modal)",
       "subject": "NURS",
-      "subject_4letter": "NRSR",
-      "discipline": "Nursing",
+      "subject_4letter": "HTEC",
+      "discipline": "Health Care Ancillaries",
       "discipline_provisional": "NURS",
       "typical_units": 6.0,
       "confidence": 0.72,
@@ -567706,10 +567786,11 @@
       "_remint_from": "M-ID NURS 140",
       "_subj4_remint_from": "NURS M1015",
       "cte": true,
-      "_subj4_fold_from": "NRSR M1035"
+      "_subj4_fold_from": "NRSR M1035",
+      "_course_subject_move_from": "NRSR M1034"
     },
-    "NRSR M1027": {
-      "course_id": "NRSR M1027",
+    "HTEC M1120": {
+      "course_id": "HTEC M1120",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -567718,8 +567799,8 @@
       "description": "This course will provide students with an introduction to the health care field, working with residents/patients in the long term care facility and the acute care setting. Emphasis will be given to safety principles, infection control, methods for providing physical care, and emotional and social support. Upon successful completion of this course,_x000D_ students will be eligible to take the American Red Cross Nurse Assistant Certification Exam.",
       "description_source": "local catalog (representative/modal)",
       "subject": "NURSING",
-      "subject_4letter": "NRSR",
-      "discipline": "Nursing",
+      "subject_4letter": "HTEC",
+      "discipline": "Health Care Ancillaries",
       "discipline_provisional": "NRS HCA",
       "typical_units": 7.0,
       "confidence": 0.68,
@@ -567748,7 +567829,8 @@
       "_remint_from": "M-ID NRSHCA 100",
       "_subj4_remint_from": "NURS M1016",
       "cte": true,
-      "_subj4_fold_from": "NRSR M1028"
+      "_subj4_fold_from": "NRSR M1028",
+      "_course_subject_move_from": "NRSR M1027"
     },
     "NRSR M1035": {
       "course_id": "NRSR M1035",
@@ -568457,8 +568539,8 @@
       "cte": true,
       "_subj4_fold_from": "NRSR M1031"
     },
-    "NRSR M1028": {
-      "course_id": "NRSR M1028",
+    "HTEC M1121": {
+      "course_id": "HTEC M1121",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -568467,8 +568549,8 @@
       "description": "This course will prepare the student for certification by the State of California as a home health aide. The curriculum is structured to provide the theory and practice skills needed to care for individuals in the home environment.",
       "description_source": "local catalog (representative/modal)",
       "subject": "NURS",
-      "subject_4letter": "NRSR",
-      "discipline": "Nursing",
+      "subject_4letter": "HTEC",
+      "discipline": "Health Care Ancillaries",
       "discipline_provisional": "NURS",
       "typical_units": 2.0,
       "confidence": 0.72,
@@ -568502,7 +568584,8 @@
       "_remint_from": "M-ID NURS 164",
       "_subj4_remint_from": "NURS M1034",
       "cte": true,
-      "_subj4_fold_from": "NRSR M1029"
+      "_subj4_fold_from": "NRSR M1029",
+      "_course_subject_move_from": "NRSR M1028"
     },
     "NRSR M1086": {
       "course_id": "NRSR M1086",
@@ -569860,8 +569943,8 @@
       "cte": true,
       "_subj4_fold_from": "NRSR M1114"
     },
-    "NRSR M1036": {
-      "course_id": "NRSR M1036",
+    "HTEC M1125": {
+      "course_id": "HTEC M1125",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -569870,8 +569953,8 @@
       "description": "This course includes basic nursing principles used in the care of clients in long-term care facilities. The content addresses the basic needs of clients; concepts of ethics and confidentiality; techniques of communication; reporting and recording of observations and basic assessments; performance of special treatments, procedures and skills required for client care. Successful completion of the course results in eligibility to take the state-approved test that leads to certification as a nursing assistant.",
       "description_source": "local catalog (representative/modal)",
       "subject": "NURS",
-      "subject_4letter": "NRSR",
-      "discipline": "Nursing",
+      "subject_4letter": "HTEC",
+      "discipline": "Health Care Ancillaries",
       "discipline_provisional": "NURS",
       "typical_units": 0.0,
       "confidence": 0.72,
@@ -569904,7 +569987,8 @@
       "_remint_from": "M-ID NURS 220",
       "_subj4_remint_from": "NURS M1072",
       "cte": true,
-      "_subj4_fold_from": "NRSR M1037"
+      "_subj4_fold_from": "NRSR M1037",
+      "_course_subject_move_from": "NRSR M1036"
     },
     "NRSR M1050": {
       "course_id": "NRSR M1050",
@@ -619093,8 +619177,8 @@
       "cte": false,
       "_subj4_fold_from": "PSYC M1089"
     },
-    "CDEV M1183": {
-      "course_id": "CDEV M1183",
+    "PSYC M1183": {
+      "course_id": "PSYC M1183",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -619103,8 +619187,8 @@
       "description": "This course is an integration of the physiological, cognitive, sociological, and psychological aspects of human development throughout the lifespan. The course is a study of the developmental tasks facing individuals at various points in the life cycle and the ways social interaction and cultural institutions shape the development of the individual. The course is designed as a foundation course for careers in educational, social service, psychological, and health fields. (UC, CSU)",
       "description_source": "local catalog (representative/modal)",
       "subject": "PSYC",
-      "subject_4letter": "CDEV",
-      "discipline": "Child Development/Early Childhood Education",
+      "subject_4letter": "PSYC",
+      "discipline": "Psychology",
       "discipline_provisional": "ECE",
       "typical_units": 3.0,
       "confidence": 0.72,
@@ -619140,7 +619224,8 @@
       "_subj4_remint_from": "PSYC M1028",
       "cte": true,
       "_subj4_fold_from": "ECED M1203",
-      "_authority_recode_from": "ECED M1183"
+      "_authority_recode_from": "ECED M1183",
+      "_course_subject_move_from": "CDEV M1183"
     },
     "PSYC M1030": {
       "course_id": "PSYC M1030",
@@ -676020,8 +676105,8 @@
       "cte": false,
       "_subj4_fold_from": "HUMA M1052"
     },
-    "CNST M1012": {
-      "course_id": "CNST M1012",
+    "WWKC M1012": {
+      "course_id": "WWKC M1012",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -676030,8 +676115,8 @@
       "description": "This class utilizes the practices of traditional woodworking and modern technology to produce architectural millwork such as crown molding, baseboard, stair details, turned elements, Victorian decorative trim and cabinetry. Topics covered included the safe use of woodworking equipment and hand tools, Computer Numerical Control (CNC) techniques, spindle turning, molding machines, production of complex wood elements and replication existing historical millwork.",
       "description_source": "local catalog (representative/modal)",
       "subject": "WMT",
-      "subject_4letter": "CNST",
-      "discipline": "Construction Technology",
+      "subject_4letter": "WWKC",
+      "discipline": "Cabinet Making",
       "discipline_provisional": "CT",
       "typical_units": 4.0,
       "confidence": 0.68,
@@ -676060,7 +676145,8 @@
       "_remint_from": "M-ID CT 100",
       "_subj4_remint_from": "WMT M1001",
       "cte": true,
-      "_subj4_fold_from": "CNST M1036"
+      "_subj4_fold_from": "CNST M1036",
+      "_course_subject_move_from": "CNST M1012"
     },
     "ARTS M1296": {
       "course_id": "ARTS M1296",
@@ -679136,8 +679222,8 @@
         "AGEQ M10AZ"
       ]
     },
-    "AGAS M1018": {
-      "course_id": "AGAS M1018",
+    "ANTM M1018": {
+      "course_id": "ANTM M1018",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -679150,8 +679236,8 @@
       "description_public": true,
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "ANCT",
-      "subject_4letter": "AGAS",
-      "discipline": "Agriculture",
+      "subject_4letter": "ANTM",
+      "discipline": "Animal Training and Management",
       "discipline_provisional": null,
       "typical_units": 1.0,
       "confidence": null,
@@ -679179,7 +679265,8 @@
       "_machine_cluster_members": [
         "AGAS M10RQ",
         "AGAS M10SH"
-      ]
+      ],
+      "_course_subject_move_from": "AGAS M1018"
     },
     "AGAS M1019": {
       "course_id": "AGAS M1019",
@@ -679271,8 +679358,8 @@
         "AGAS M10UV"
       ]
     },
-    "AGAS M1021": {
-      "course_id": "AGAS M1021",
+    "ANTM M1021": {
+      "course_id": "ANTM M1021",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -679285,8 +679372,8 @@
       "description_public": true,
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "ANCT",
-      "subject_4letter": "AGAS",
-      "discipline": "Agriculture",
+      "subject_4letter": "ANTM",
+      "discipline": "Animal Training and Management",
       "discipline_provisional": null,
       "typical_units": 3.0,
       "confidence": null,
@@ -679315,7 +679402,8 @@
         "AGAS M10RT",
         "AGAS M10WY",
         "AGAS M10WZ"
-      ]
+      ],
+      "_course_subject_move_from": "AGAS M1021"
     },
     "AGEH M1001": {
       "course_id": "AGEH M1001",
@@ -688397,8 +688485,8 @@
         "ARTS M10GC"
       ]
     },
-    "ARTS M1557": {
-      "course_id": "ARTS M1557",
+    "GFCD M1557": {
+      "course_id": "GFCD M1557",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -688411,8 +688499,8 @@
       "description_public": true,
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "ART",
-      "subject_4letter": "ARTS",
-      "discipline": "Art",
+      "subject_4letter": "GFCD",
+      "discipline": "Graphic Arts",
       "discipline_provisional": null,
       "typical_units": 3.0,
       "confidence": null,
@@ -688442,7 +688530,8 @@
         "ARTS M11PN",
         "BUSI M10IF",
         "COMP M10AR"
-      ]
+      ],
+      "_course_subject_move_from": "ARTS M1557"
     },
     "ARTS M1558": {
       "course_id": "ARTS M1558",
@@ -708370,8 +708459,8 @@
       ],
       "_subjects_list_recode_from": "BCST M1035"
     },
-    "BRDC M1036": {
-      "course_id": "BRDC M1036",
+    "FTVE M1169": {
+      "course_id": "FTVE M1169",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -708384,8 +708473,8 @@
       "description_public": true,
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "R TV",
-      "subject_4letter": "BRDC",
-      "discipline": "Broadcasting Technology",
+      "subject_4letter": "FTVE",
+      "discipline": "Film and Media Studies",
       "discipline_provisional": null,
       "typical_units": 3.0,
       "confidence": null,
@@ -708417,7 +708506,8 @@
         "FTVE M10DU",
         "HIST M10ML"
       ],
-      "_subjects_list_recode_from": "BCST M1036"
+      "_subjects_list_recode_from": "BCST M1036",
+      "_course_subject_move_from": "BRDC M1036"
     },
     "BRDC M1037": {
       "course_id": "BRDC M1037",
@@ -715805,8 +715895,8 @@
         "ENTR M10AI"
       ]
     },
-    "BSOT M1477": {
-      "course_id": "BSOT M1477",
+    "BUSI M1525": {
+      "course_id": "BUSI M1525",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -715819,8 +715909,8 @@
       "description_public": true,
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "BOT",
-      "subject_4letter": "BSOT",
-      "discipline": "Office Technologies",
+      "subject_4letter": "BUSI",
+      "discipline": "Business",
       "discipline_provisional": null,
       "typical_units": 3.0,
       "confidence": null,
@@ -715849,7 +715939,8 @@
         "BSOT M10HO",
         "BUSI M10QM"
       ],
-      "_prefix_fold_from": "BUSI M1477"
+      "_prefix_fold_from": "BUSI M1477",
+      "_course_subject_move_from": "BSOT M1477"
     },
     "BUSI M1478": {
       "course_id": "BUSI M1478",
@@ -738117,8 +738208,8 @@
       ],
       "_subjects_list_recode_from": "CSAI M1008"
     },
-    "CSIS M1496": {
-      "course_id": "CSIS M1496",
+    "EDTC M1496": {
+      "course_id": "EDTC M1496",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -738131,8 +738222,8 @@
       "description_public": true,
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "LINC",
-      "subject_4letter": "CSIS",
-      "discipline": "Artificial Intelligence",
+      "subject_4letter": "EDTC",
+      "discipline": "Instructional Design/Technology",
       "discipline_provisional": null,
       "typical_units": 3.0,
       "confidence": null,
@@ -738161,7 +738252,8 @@
         "CSAI M10AU",
         "EDTC M10DI"
       ],
-      "_subjects_list_recode_from": "CSAI M1009"
+      "_subjects_list_recode_from": "CSAI M1009",
+      "_course_subject_move_from": "CSIS M1496"
     },
     "WWKF M1004": {
       "course_id": "WWKF M1004",
@@ -738536,8 +738628,8 @@
       ],
       "_subjects_list_recode_from": "CSTF M1011"
     },
-    "WWKF M1012": {
-      "course_id": "WWKF M1012",
+    "WWKC M1007": {
+      "course_id": "WWKC M1007",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -738550,8 +738642,8 @@
       "description_public": true,
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "CFT",
-      "subject_4letter": "WWKF",
-      "discipline": "Furniture Making",
+      "subject_4letter": "WWKC",
+      "discipline": "Cabinet Making",
       "discipline_provisional": null,
       "typical_units": 2.0,
       "confidence": null,
@@ -738580,10 +738672,11 @@
         "CSTF M10BL",
         "CSTF M10BN"
       ],
-      "_subjects_list_recode_from": "CSTF M1012"
+      "_subjects_list_recode_from": "CSTF M1012",
+      "_course_subject_move_from": "WWKF M1012"
     },
-    "WWKF M1013": {
-      "course_id": "WWKF M1013",
+    "WWKC M1013": {
+      "course_id": "WWKC M1013",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -738596,8 +738689,8 @@
       "description_public": true,
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "CFT",
-      "subject_4letter": "WWKF",
-      "discipline": "Furniture Making",
+      "subject_4letter": "WWKC",
+      "discipline": "Cabinet Making",
       "discipline_provisional": null,
       "typical_units": 2.0,
       "confidence": null,
@@ -738626,7 +738719,8 @@
         "CSTF M10BM",
         "CSTF M10BO"
       ],
-      "_subjects_list_recode_from": "CSTF M1013"
+      "_subjects_list_recode_from": "CSTF M1013",
+      "_course_subject_move_from": "WWKF M1013"
     },
     "WWKF M1014": {
       "course_id": "WWKF M1014",
@@ -753586,8 +753680,8 @@
         "ENGT M10DK"
       ]
     },
-    "ELCT M1021": {
-      "course_id": "ELCT M1021",
+    "ELEC M1129": {
+      "course_id": "ELEC M1129",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -753600,8 +753694,8 @@
       "description_public": true,
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "ELCT",
-      "subject_4letter": "ELCT",
-      "discipline": "Electronic Technology",
+      "subject_4letter": "ELEC",
+      "discipline": "Electricity",
       "discipline_provisional": null,
       "typical_units": 3.0,
       "confidence": null,
@@ -753633,10 +753727,11 @@
         "ELCT M10BQ",
         "ELMT M10AN",
         "IMNT M10BA"
-      ]
+      ],
+      "_course_subject_move_from": "ELCT M1021"
     },
-    "ELCT M1022": {
-      "course_id": "ELCT M1022",
+    "ELEC M1130": {
+      "course_id": "ELEC M1130",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -753649,8 +753744,8 @@
       "description_public": true,
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "ELCT",
-      "subject_4letter": "ELCT",
-      "discipline": "Electronic Technology",
+      "subject_4letter": "ELEC",
+      "discipline": "Electricity",
       "discipline_provisional": null,
       "typical_units": 3.0,
       "confidence": null,
@@ -753679,7 +753774,8 @@
       "_machine_cluster_members": [
         "ELCT M10BW",
         "KINE M12CK"
-      ]
+      ],
+      "_course_subject_move_from": "ELCT M1022"
     },
     "ELCT M1023": {
       "course_id": "ELCT M1023",
@@ -754189,8 +754285,8 @@
         "ELEC M10DZ"
       ]
     },
-    "ELCT M1055": {
-      "course_id": "ELCT M1055",
+    "ELEC M1131": {
+      "course_id": "ELEC M1131",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -754203,8 +754299,8 @@
       "description_public": true,
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "ELCT",
-      "subject_4letter": "ELCT",
-      "discipline": "Electronic Technology",
+      "subject_4letter": "ELEC",
+      "discipline": "Electricity",
       "discipline_provisional": null,
       "typical_units": 1.0,
       "confidence": null,
@@ -754234,7 +754330,8 @@
         "ELCT M10BU",
         "ELEC M10EM"
       ],
-      "_prefix_fold_from": "ELEC M1055"
+      "_prefix_fold_from": "ELEC M1055",
+      "_course_subject_move_from": "ELCT M1055"
     },
     "ELEC M1056": {
       "course_id": "ELEC M1056",
@@ -754932,8 +755029,8 @@
         "ELET M10MT"
       ]
     },
-    "ELET M1076": {
-      "course_id": "ELET M1076",
+    "ROBO M1076": {
+      "course_id": "ROBO M1076",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -754946,8 +755043,8 @@
       "description_public": true,
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "ELEC",
-      "subject_4letter": "ELET",
-      "discipline": "Electronics",
+      "subject_4letter": "ROBO",
+      "discipline": "Robotics",
       "discipline_provisional": null,
       "typical_units": 3.0,
       "confidence": null,
@@ -754975,7 +755072,8 @@
       "_machine_cluster_members": [
         "ELET M10AT",
         "ROBO M10BO"
-      ]
+      ],
+      "_course_subject_move_from": "ELET M1076"
     },
     "ELET M1077": {
       "course_id": "ELET M1077",
@@ -785547,8 +785645,8 @@
         "HLTH M10HR"
       ]
     },
-    "HLTH M1035": {
-      "course_id": "HLTH M1035",
+    "HTEC M1116": {
+      "course_id": "HTEC M1116",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -785561,8 +785659,8 @@
       "description_public": true,
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "MAP",
-      "subject_4letter": "HLTH",
-      "discipline": "Health",
+      "subject_4letter": "HTEC",
+      "discipline": "Health Care Ancillaries",
       "discipline_provisional": null,
       "typical_units": 3.0,
       "confidence": null,
@@ -785593,7 +785691,8 @@
         "HLTH M10IT",
         "HLTH M10JE",
         "HTEC M10CK"
-      ]
+      ],
+      "_course_subject_move_from": "HLTH M1035"
     },
     "VSCT M1165": {
       "course_id": "VSCT M1165",
@@ -786146,8 +786245,8 @@
       ],
       "_misfile_ready_from": "HLTH M1176"
     },
-    "HLTH M1177": {
-      "course_id": "HLTH M1177",
+    "SONO M1177": {
+      "course_id": "SONO M1177",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -786160,8 +786259,8 @@
       "description_public": true,
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "NDT",
-      "subject_4letter": "HLTH",
-      "discipline": "Health",
+      "subject_4letter": "SONO",
+      "discipline": "Diagnostic Medical Technology",
       "discipline_provisional": null,
       "typical_units": 1.0,
       "confidence": null,
@@ -786189,10 +786288,11 @@
       "_machine_cluster_members": [
         "HLTH M10BX",
         "HLTH M10VV"
-      ]
+      ],
+      "_course_subject_move_from": "HLTH M1177"
     },
-    "HLTH M1178": {
-      "course_id": "HLTH M1178",
+    "HTEC M1178": {
+      "course_id": "HTEC M1178",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -786205,8 +786305,8 @@
       "description_public": true,
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "ALDH",
-      "subject_4letter": "HLTH",
-      "discipline": "Health",
+      "subject_4letter": "HTEC",
+      "discipline": "Health Care Ancillaries",
       "discipline_provisional": null,
       "typical_units": 4.5,
       "confidence": null,
@@ -786234,7 +786334,8 @@
       "_machine_cluster_members": [
         "HLTH M10CL",
         "HLTH M10CM"
-      ]
+      ],
+      "_course_subject_move_from": "HLTH M1178"
     },
     "DENT M1179": {
       "course_id": "DENT M1179",
@@ -787640,8 +787741,8 @@
       ],
       "_misfile_ready_from": "HLTH M1208"
     },
-    "HLTH M1209": {
-      "course_id": "HLTH M1209",
+    "SONO M1209": {
+      "course_id": "SONO M1209",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -787654,8 +787755,8 @@
       "description_public": true,
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "NDTE",
-      "subject_4letter": "HLTH",
-      "discipline": "Health",
+      "subject_4letter": "SONO",
+      "discipline": "Diagnostic Medical Technology",
       "discipline_provisional": null,
       "typical_units": 1.0,
       "confidence": null,
@@ -787683,7 +787784,8 @@
       "_machine_cluster_members": [
         "HLTH M10UY",
         "HLTH M10UZ"
-      ]
+      ],
+      "_course_subject_move_from": "HLTH M1209"
     },
     "HLTH M1210": {
       "course_id": "HLTH M1210",
@@ -788423,8 +788525,8 @@
       ],
       "_misfile_ready_from": "HLTH M1225"
     },
-    "HLTH M1226": {
-      "course_id": "HLTH M1226",
+    "RADT M1226": {
+      "course_id": "RADT M1226",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -788437,8 +788539,8 @@
       "description_public": true,
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "NURSNG",
-      "subject_4letter": "HLTH",
-      "discipline": "Health",
+      "subject_4letter": "RADT",
+      "discipline": "Radiological Technology",
       "discipline_provisional": null,
       "typical_units": 1.0,
       "confidence": null,
@@ -788467,7 +788569,8 @@
       "_machine_cluster_members": [
         "HLTH M11FQ",
         "RADT M10PD"
-      ]
+      ],
+      "_course_subject_move_from": "HLTH M1226"
     },
     "HLTH M9066": {
       "course_id": "HLTH M9066",
@@ -793219,8 +793322,8 @@
         "HVAC M10CW"
       ]
     },
-    "ELCT M1083": {
-      "course_id": "ELCT M1083",
+    "ELEC M1132": {
+      "course_id": "ELEC M1132",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -793233,8 +793336,8 @@
       "description_public": true,
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "ELCT",
-      "subject_4letter": "ELCT",
-      "discipline": "Electronic Technology",
+      "subject_4letter": "ELEC",
+      "discipline": "Electricity",
       "discipline_provisional": null,
       "typical_units": 4.0,
       "confidence": null,
@@ -793267,7 +793370,8 @@
         "HVAC M10DG",
         "INDT M10QU"
       ],
-      "_prefix_fold_from": "HVAC M1083"
+      "_prefix_fold_from": "HVAC M1083",
+      "_course_subject_move_from": "ELCT M1083"
     },
     "HVAC M1084": {
       "course_id": "HVAC M1084",
@@ -799350,8 +799454,8 @@
         "INDT M10TG"
       ]
     },
-    "INDT M1117": {
-      "course_id": "INDT M1117",
+    "ENGT M1117": {
+      "course_id": "ENGT M1117",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -799364,8 +799468,8 @@
       "description_public": true,
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "EGTECH",
-      "subject_4letter": "INDT",
-      "discipline": "Industrial Technology",
+      "subject_4letter": "ENGT",
+      "discipline": "Engineering Technology",
       "discipline_provisional": null,
       "typical_units": 4.0,
       "confidence": null,
@@ -799394,7 +799498,8 @@
       "_machine_cluster_members": [
         "INDT M10CC",
         "MANU M10AX"
-      ]
+      ],
+      "_course_subject_move_from": "INDT M1117"
     },
     "INDT M1118": {
       "course_id": "INDT M1118",
@@ -799442,8 +799547,8 @@
         "INDT M10RZ"
       ]
     },
-    "INDT M1119": {
-      "course_id": "INDT M1119",
+    "ELEC M1134": {
+      "course_id": "ELEC M1134",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -799456,8 +799561,8 @@
       "description_public": true,
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "ELCT",
-      "subject_4letter": "INDT",
-      "discipline": "Industrial Technology",
+      "subject_4letter": "ELEC",
+      "discipline": "Electricity",
       "discipline_provisional": null,
       "typical_units": 4.0,
       "confidence": null,
@@ -799487,7 +799592,8 @@
         "ELCT M10AO",
         "INDT M10QR",
         "INDT M10QV"
-      ]
+      ],
+      "_course_subject_move_from": "INDT M1119"
     },
     "ITIS M1123": {
       "course_id": "ITIS M1123",
@@ -799535,8 +799641,8 @@
       ],
       "_misfile_ready_from": "INDT M1120"
     },
-    "INDT M1121": {
-      "course_id": "INDT M1121",
+    "PLMB M1121": {
+      "course_id": "PLMB M1121",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -799549,8 +799655,8 @@
       "description_public": true,
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "A CON",
-      "subject_4letter": "INDT",
-      "discipline": "Industrial Technology",
+      "subject_4letter": "PLMB",
+      "discipline": "Plumbing",
       "discipline_provisional": null,
       "typical_units": 4.0,
       "confidence": null,
@@ -799579,7 +799685,8 @@
       "_machine_cluster_members": [
         "INDT M10DQ",
         "PLMB M10AN"
-      ]
+      ],
+      "_course_subject_move_from": "INDT M1121"
     },
     "ELMC M1122": {
       "course_id": "ELMC M1122",
@@ -800861,8 +800968,8 @@
         "INDT M10TO"
       ]
     },
-    "INDT M1149": {
-      "course_id": "INDT M1149",
+    "CNST M1194": {
+      "course_id": "CNST M1194",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -800875,8 +800982,8 @@
       "description_public": true,
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "IRONWORKER APPRENTICESHIP (IRON)",
-      "subject_4letter": "INDT",
-      "discipline": "Industrial Technology",
+      "subject_4letter": "CNST",
+      "discipline": "Construction Technology",
       "discipline_provisional": null,
       "typical_units": 2.0,
       "confidence": null,
@@ -800906,10 +801013,11 @@
         "INDT M10FD",
         "INDT M10UT",
         "MANU M10IE"
-      ]
+      ],
+      "_course_subject_move_from": "INDT M1149"
     },
-    "INDT M1150": {
-      "course_id": "INDT M1150",
+    "CNST M1195": {
+      "course_id": "CNST M1195",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -800922,8 +801030,8 @@
       "description_public": true,
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "IWAP",
-      "subject_4letter": "INDT",
-      "discipline": "Industrial Technology",
+      "subject_4letter": "CNST",
+      "discipline": "Construction Technology",
       "discipline_provisional": null,
       "typical_units": 2.5,
       "confidence": null,
@@ -800952,7 +801060,8 @@
       "_machine_cluster_members": [
         "INDT M10XN",
         "WELD M10UP"
-      ]
+      ],
+      "_course_subject_move_from": "INDT M1150"
     },
     "INDT M1151": {
       "course_id": "INDT M1151",
@@ -800999,8 +801108,8 @@
         "INDT M10WE"
       ]
     },
-    "INDT M1152": {
-      "course_id": "INDT M1152",
+    "CNST M1196": {
+      "course_id": "CNST M1196",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -801013,8 +801122,8 @@
       "description_public": true,
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "IWAP",
-      "subject_4letter": "INDT",
-      "discipline": "Industrial Technology",
+      "subject_4letter": "CNST",
+      "discipline": "Construction Technology",
       "discipline_provisional": null,
       "typical_units": 2.5,
       "confidence": null,
@@ -801044,10 +801153,11 @@
         "INDT M10WP",
         "INDT M10WQ",
         "WELD M10WT"
-      ]
+      ],
+      "_course_subject_move_from": "INDT M1152"
     },
-    "INDT M1153": {
-      "course_id": "INDT M1153",
+    "CNST M1197": {
+      "course_id": "CNST M1197",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -801060,8 +801170,8 @@
       "description_public": true,
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "IWAP",
-      "subject_4letter": "INDT",
-      "discipline": "Industrial Technology",
+      "subject_4letter": "CNST",
+      "discipline": "Construction Technology",
       "discipline_provisional": null,
       "typical_units": 2.5,
       "confidence": null,
@@ -801091,7 +801201,8 @@
         "INDT M10WO",
         "INDT M10WR",
         "WELD M10WH"
-      ]
+      ],
+      "_course_subject_move_from": "INDT M1153"
     },
     "INDT M1154": {
       "course_id": "INDT M1154",
@@ -802383,8 +802494,8 @@
         "ITIS M10JP"
       ]
     },
-    "COMP M1490": {
-      "course_id": "COMP M1490",
+    "ITIS M1637": {
+      "course_id": "ITIS M1637",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -802397,8 +802508,8 @@
       "description_public": true,
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "CSCI",
-      "subject_4letter": "COMP",
-      "discipline": "Computer Science",
+      "subject_4letter": "ITIS",
+      "discipline": "Computer Information Systems",
       "discipline_provisional": null,
       "typical_units": 3.0,
       "confidence": null,
@@ -802428,7 +802539,8 @@
         "COMP M10AQ",
         "ITIS M10IQ"
       ],
-      "_prefix_fold_from": "ITIS M1490"
+      "_prefix_fold_from": "ITIS M1490",
+      "_course_subject_move_from": "COMP M1490"
     },
     "COMP M1491": {
       "course_id": "COMP M1491",
@@ -835651,8 +835763,8 @@
         "NRSR M11JO"
       ]
     },
-    "NRSR M1210": {
-      "course_id": "NRSR M1210",
+    "VNRS M1210": {
+      "course_id": "VNRS M1210",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -835666,8 +835778,8 @@
       "description_note": "No public catalog description found (legacy course)",
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "NS",
-      "subject_4letter": "NRSR",
-      "discipline": "Nursing",
+      "subject_4letter": "VNRS",
+      "discipline": "Licensed Vocational Nursing",
       "discipline_provisional": null,
       "typical_units": 1.5,
       "confidence": null,
@@ -835695,7 +835807,8 @@
       "_machine_cluster_members": [
         "NRSR M11JP",
         "NRSR M11JU"
-      ]
+      ],
+      "_course_subject_move_from": "NRSR M1210"
     },
     "NRSR M1211": {
       "course_id": "NRSR M1211",
@@ -836949,8 +837062,8 @@
         "NRSR M10NU"
       ]
     },
-    "NRSR M1238": {
-      "course_id": "NRSR M1238",
+    "HTEC M1238": {
+      "course_id": "HTEC M1238",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -836963,8 +837076,8 @@
       "description_public": true,
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "NSG",
-      "subject_4letter": "NRSR",
-      "discipline": "Nursing",
+      "subject_4letter": "HTEC",
+      "discipline": "Health Care Ancillaries",
       "discipline_provisional": null,
       "typical_units": 3.0,
       "confidence": null,
@@ -836992,7 +837105,8 @@
       "_machine_cluster_members": [
         "NRSR M10OI",
         "NRSR M10OJ"
-      ]
+      ],
+      "_course_subject_move_from": "NRSR M1238"
     },
     "NRSR M1239": {
       "course_id": "NRSR M1239",
@@ -842693,8 +842807,8 @@
         "OSHA M10BO"
       ]
     },
-    "OSHA M1014": {
-      "course_id": "OSHA M1014",
+    "CNST M1198": {
+      "course_id": "CNST M1198",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -842707,8 +842821,8 @@
       "description_public": true,
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "IW",
-      "subject_4letter": "OSHA",
-      "discipline": "Industrial Technology",
+      "subject_4letter": "CNST",
+      "discipline": "Construction Technology",
       "discipline_provisional": null,
       "typical_units": 3.0,
       "confidence": null,
@@ -842737,7 +842851,8 @@
       "_machine_cluster_members": [
         "INDT M10UW",
         "OSHA M10BQ"
-      ]
+      ],
+      "_course_subject_move_from": "OSHA M1014"
     },
     "PEDS M1037": {
       "course_id": "PEDS M1037",
@@ -864404,8 +864519,8 @@
         "WELD M10PZ"
       ]
     },
-    "WELD M1166": {
-      "course_id": "WELD M1166",
+    "MDTC M1166": {
+      "course_id": "MDTC M1166",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -864418,8 +864533,8 @@
       "description_public": true,
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "MDT",
-      "subject_4letter": "WELD",
-      "discipline": "Welding",
+      "subject_4letter": "MDTC",
+      "discipline": "Marine Diving Technology",
       "discipline_provisional": null,
       "typical_units": 1.5,
       "confidence": null,
@@ -864447,7 +864562,8 @@
       "_machine_cluster_members": [
         "WELD M10EF",
         "WELD M10QA"
-      ]
+      ],
+      "_course_subject_move_from": "WELD M1166"
     },
     "WELD M1167": {
       "course_id": "WELD M1167",
@@ -866871,8 +866987,8 @@
       "_notes": "split from DENT M1004 by discipline (COBIx, 2026-12-18 (cleared; not routed to the split review queue))",
       "_content_remint_b1_split_from": "DENT M1004"
     },
-    "HLTH M1227": {
-      "course_id": "HLTH M1227",
+    "SONO M1227": {
+      "course_id": "SONO M1227",
       "id_system": "M-ID",
       "ccn_id": null,
       "c_id": null,
@@ -866885,8 +867001,8 @@
       "description_public": true,
       "description_filled_by": "kb/_card_descriptions.py (S811)",
       "subject": "NDT",
-      "subject_4letter": "HLTH",
-      "discipline": "Health",
+      "subject_4letter": "SONO",
+      "discipline": "Diagnostic Medical Technology",
       "discipline_provisional": "NDT",
       "typical_units": 3.5,
       "confidence": 0.72,
@@ -866912,7 +867028,8 @@
       "discipline_inferred_at": null,
       "cte": true,
       "_notes": "split from DENT M1004 by discipline (COBIx, 2026-12-18 (cleared; not routed to the split review queue))",
-      "_content_remint_b1_split_from": "DENT M1004"
+      "_content_remint_b1_split_from": "DENT M1004",
+      "_course_subject_move_from": "HLTH M1227"
     },
     "RADT M1087": {
       "course_id": "RADT M1087",
@@ -867743,6 +867860,776 @@
       "cte": true,
       "_notes": "split from MANU M1016 by discipline (S850, the split list)",
       "_misfile_split_part_from": "MANU M1016"
+    },
+    "FIRE M11PZ": {
+      "course_id": "FIRE M11PZ",
+      "id_system": "M-ID",
+      "ccn_id": null,
+      "c_id": null,
+      "common_title": "Hydraulics",
+      "subject_4letter": "FIRE",
+      "discipline": "Fire Technology",
+      "credit_status": "Credit",
+      "typical_units": 3.0,
+      "origin": "curator mint",
+      "corroboration_members": 1,
+      "subject_spread": 1,
+      "source_college_count": 1,
+      "confidence": 0.9,
+      "description": "This course provides the student with the information and skills training for operating fire service pumps. Topics include types of pumps, engine and pump gauges, maintenance, unsafe pumping conditions, pressure relief devices, cooling systems, water supplies, drafting, and field hydraulics. Each student also has the opportunity to increase their pumping skills during simulated pumping conditions.",
+      "description_source": "COCI member description (representative)",
+      "description_confidence": 95,
+      "description_flag": "coci_member_description",
+      "description_public": true,
+      "description_filled_by": "kb/_card_descriptions.py (S811)"
+    },
+    "GFCD M1068": {
+      "course_id": "GFCD M1068",
+      "id_system": "M-ID",
+      "ccn_id": null,
+      "c_id": null,
+      "common_title": "Visual Communication",
+      "subject_4letter": "GFCD",
+      "discipline": "Graphic Arts",
+      "credit_status": "Credit",
+      "typical_units": 3.0,
+      "origin": "curator mint",
+      "corroboration_members": 2,
+      "subject_spread": 1,
+      "source_college_count": 2,
+      "confidence": 0.9,
+      "description": "This course studies the history, theory, and application of visual communication in design. Students use design thinking to frame problems, explore visual strategies, and evaluate solutions, while connecting todayÃ¢â‚¬â„¢s practices to their historical and cultural roots.",
+      "description_source": "COCI member description (representative)",
+      "description_confidence": 95,
+      "description_flag": "coci_member_description",
+      "description_public": true,
+      "description_filled_by": "kb/_card_descriptions.py (S811)"
+    },
+    "MULT M1188": {
+      "course_id": "MULT M1188",
+      "id_system": "M-ID",
+      "ccn_id": null,
+      "c_id": null,
+      "common_title": "VISUAL COMMUNICATION",
+      "subject_4letter": "MULT",
+      "discipline": "Multimedia",
+      "credit_status": "Credit",
+      "typical_units": 3.0,
+      "origin": "curator mint",
+      "corroboration_members": 2,
+      "subject_spread": 1,
+      "source_college_count": 2,
+      "confidence": 0.9,
+      "description": "A fundamental course on the nature of visual communication. Emphasis is placed on historical, philosophical, theoretical, cultural and practical aspects of art, design and media arts. Students integrate theory and applied technology to a variety of multimedia projects._x000D_",
+      "description_source": "COCI member description (representative)",
+      "description_confidence": 95,
+      "description_flag": "coci_member_description",
+      "description_public": true,
+      "description_filled_by": "kb/_card_descriptions.py (S811)"
+    },
+    "ARCH M1176": {
+      "course_id": "ARCH M1176",
+      "id_system": "M-ID",
+      "ccn_id": null,
+      "c_id": null,
+      "common_title": "PORTFOLIO DEVELOPMENT",
+      "subject_4letter": "ARCH",
+      "discipline": "Architecture",
+      "credit_status": "Credit",
+      "typical_units": 3.0,
+      "origin": "curator mint",
+      "corroboration_members": 2,
+      "subject_spread": 1,
+      "source_college_count": 2,
+      "confidence": 0.9,
+      "description": "In this course, students create a portfolio from their previously completed creative, design, technical and graphic communication projects. Principles of graphic design are studied and applied. Topics include critical selection of contents, storyboard development, developing a project description, graphic layout, typography, and photography techniques of a studentÃ¢â‚¬â„¢s work. The fundamentals of a variety of digital applications are reviewed and applied to edit images, layout and visual presentation. Students must have completed at least three design or technical drawing courses in Architecture, Art or related disciplines and have at least five completed projects along with related drawings, artwork, and/or physical or digital models. Architecture students are recommended to take this course at the same time as ARC 201 or after completion of ARC 201.",
+      "description_source": "COCI member description (representative)",
+      "description_confidence": 95,
+      "description_flag": "coci_member_description",
+      "description_public": true,
+      "description_filled_by": "kb/_card_descriptions.py (S811)"
+    },
+    "BRDC M1064": {
+      "course_id": "BRDC M1064",
+      "id_system": "M-ID",
+      "ccn_id": null,
+      "c_id": null,
+      "common_title": "Portfolio Development",
+      "subject_4letter": "BRDC",
+      "discipline": "Broadcasting Technology",
+      "credit_status": "Credit",
+      "typical_units": 3.0,
+      "origin": "curator mint",
+      "corroboration_members": 2,
+      "subject_spread": 1,
+      "source_college_count": 2,
+      "confidence": 0.9,
+      "description": "Prepares students to enter the professional workforce. Aids in developing promotional material such as business card, letterhead, resume, website, showreel and other promotional material. Develop proper job search and interview methodology. Transfer Credit: CSU.",
+      "description_source": "COCI member description (representative)",
+      "description_confidence": 95,
+      "description_flag": "coci_member_description",
+      "description_public": true,
+      "description_filled_by": "kb/_card_descriptions.py (S811)"
+    },
+    "COUN M1212": {
+      "course_id": "COUN M1212",
+      "id_system": "M-ID",
+      "ccn_id": null,
+      "c_id": null,
+      "common_title": "Portfolio Development",
+      "subject_4letter": "COUN",
+      "discipline": "Counseling",
+      "credit_status": "Credit",
+      "typical_units": 3.0,
+      "origin": "curator mint",
+      "corroboration_members": 3,
+      "subject_spread": 1,
+      "source_college_count": 3,
+      "confidence": 0.9,
+      "description": "IS 051 prepares students for the opportunity to earn college credit for prior learning acquired through on the job training, independent study, or volunteer and personal experiences. Students reflect on their learning experiences and develop a portfolio to showcase their learning and mastery of the material. Students will submit their final portfolios to the QuickpathPLA.com site for credit approval.",
+      "description_source": "COCI member description (representative)",
+      "description_confidence": 95,
+      "description_flag": "coci_member_description",
+      "description_public": true,
+      "description_filled_by": "kb/_card_descriptions.py (S811)"
+    },
+    "FASH M1139": {
+      "course_id": "FASH M1139",
+      "id_system": "M-ID",
+      "ccn_id": null,
+      "c_id": null,
+      "common_title": "Portfolio Development",
+      "subject_4letter": "FASH",
+      "discipline": "Fashion and Related Technologies",
+      "credit_status": "Credit",
+      "typical_units": 3.0,
+      "origin": "curator mint",
+      "corroboration_members": 2,
+      "subject_spread": 1,
+      "source_college_count": 2,
+      "confidence": 0.9,
+      "description": "Portfolio Development_x000D_ Overview of portfolio assembly methods for Fashion Design, with emphasis on professional display techniques of student's original designs. Course covers presentation techniques, materials, content considerations, organization, and layout choices.",
+      "description_source": "COCI member description (representative)",
+      "description_confidence": 95,
+      "description_flag": "coci_member_description",
+      "description_public": true,
+      "description_filled_by": "kb/_card_descriptions.py (S811)"
+    },
+    "GFCD M1069": {
+      "course_id": "GFCD M1069",
+      "id_system": "M-ID",
+      "ccn_id": null,
+      "c_id": null,
+      "common_title": "Portfolio Development",
+      "subject_4letter": "GFCD",
+      "discipline": "Graphic Arts",
+      "credit_status": "Credit",
+      "typical_units": 3.0,
+      "origin": "curator mint",
+      "corroboration_members": 2,
+      "subject_spread": 1,
+      "source_college_count": 2,
+      "confidence": 0.9,
+      "description": "This course is designed for students committed to developing a portfolio for work, transfer, and other purposes. Students are given the opportunity to identify professional goals, analyze different types of portfolios, recognize legal and ethical issues pertinent to the field, and develop a professional skills based resume. Instructor evaluates portfolio presentations at the end of the semester.",
+      "description_source": "COCI member description (representative)",
+      "description_confidence": 95,
+      "description_flag": "coci_member_description",
+      "description_public": true,
+      "description_filled_by": "kb/_card_descriptions.py (S811)"
+    },
+    "INTD M1052": {
+      "course_id": "INTD M1052",
+      "id_system": "M-ID",
+      "ccn_id": null,
+      "c_id": null,
+      "common_title": "Portfolio Development",
+      "subject_4letter": "INTD",
+      "discipline": "Interior Design",
+      "credit_status": "Credit",
+      "typical_units": 3.0,
+      "origin": "curator mint",
+      "corroboration_members": 3,
+      "subject_spread": 1,
+      "source_college_count": 3,
+      "confidence": 0.9,
+      "description": "PORTFOLIO DEVELOPMENT_x000D_ Portfolio Development is the culminating course for students earning certificates of achievement and associate of arts degrees in Interior Design. Emphasis is placed on selecting several pieces of original work to build a professionally presented digital portfolio. This includes floor plans and elevations, computer-aided design (CAD) drawings, 3D computer designs, lighting plans, perspective sketches, and hand renderings.",
+      "description_source": "COCI member description (representative)",
+      "description_confidence": 95,
+      "description_flag": "coci_member_description",
+      "description_public": true,
+      "description_filled_by": "kb/_card_descriptions.py (S811)"
+    },
+    "MULT M1189": {
+      "course_id": "MULT M1189",
+      "id_system": "M-ID",
+      "ccn_id": null,
+      "c_id": null,
+      "common_title": "Portfolio Development",
+      "subject_4letter": "MULT",
+      "discipline": "Multimedia",
+      "credit_status": "Credit",
+      "typical_units": 3.0,
+      "origin": "curator mint",
+      "corroboration_members": 3,
+      "subject_spread": 1,
+      "source_college_count": 3,
+      "confidence": 0.9,
+      "description": "Students develop a professional portfolio that strategically showcases their design, media, and/or artistic skills and best work. Students focus on developing a personal brand to guide professional decisions and position themselves effectively as a freelancer, prospective employee, or transfer student. Topics include the design of integrated brand identity and marketing materials, such as a logo and stationery package, website, resume, business card, cover letter, case studies, and presentation slide deck. Students are required to formally present their portfolio for review by faculty and advisors.",
+      "description_source": "COCI member description (representative)",
+      "description_confidence": 95,
+      "description_flag": "coci_member_description",
+      "description_public": true,
+      "description_filled_by": "kb/_card_descriptions.py (S811)"
+    },
+    "PHOT M1145": {
+      "course_id": "PHOT M1145",
+      "id_system": "M-ID",
+      "ccn_id": null,
+      "c_id": null,
+      "common_title": "Portfolio Development",
+      "subject_4letter": "PHOT",
+      "discipline": "Photography",
+      "credit_status": "Credit",
+      "typical_units": 3.0,
+      "origin": "curator mint",
+      "corroboration_members": 3,
+      "subject_spread": 1,
+      "source_college_count": 3,
+      "confidence": 0.9,
+      "description": "This course addresses the process of building a photographic portfolio that meets the current professional industry standards for presenting work to potential employers and clients. Emphasis is placed on developing a personal style that displays a comprehensive understanding of photographic methods, genres, and presentation. Studio facilities and privileges are available to the student in support of this portfolio work. Assignments are designed by the student with instructor approval. Admission by interview only.",
+      "description_source": "COCI member description (representative)",
+      "description_confidence": 95,
+      "description_flag": "coci_member_description",
+      "description_public": true,
+      "description_filled_by": "kb/_card_descriptions.py (S811)"
+    },
+    "CULN M11AB": {
+      "course_id": "CULN M11AB",
+      "id_system": "M-ID",
+      "ccn_id": null,
+      "c_id": null,
+      "common_title": "Production Management",
+      "subject_4letter": "CULN",
+      "discipline": "Culinary Arts/Food Technology",
+      "credit_status": "Credit",
+      "typical_units": 3.0,
+      "origin": "curator mint",
+      "corroboration_members": 1,
+      "subject_spread": 1,
+      "source_college_count": 1,
+      "confidence": 0.9,
+      "description": "This course is the practical application of skills used to develop a food business. Focusing on product development, marketing and packaging, in this course students will produce a variety of products for sale in a variety of outlets.",
+      "description_source": "COCI member description (representative)",
+      "description_confidence": 95,
+      "description_flag": "coci_member_description",
+      "description_public": true,
+      "description_filled_by": "kb/_card_descriptions.py (S811)"
+    },
+    "DANC M11WC": {
+      "course_id": "DANC M11WC",
+      "id_system": "M-ID",
+      "ccn_id": null,
+      "c_id": null,
+      "common_title": "PRODUCTION MANAGEMENT",
+      "subject_4letter": "DANC",
+      "discipline": "Dance",
+      "credit_status": "Credit",
+      "typical_units": 3.0,
+      "origin": "curator mint",
+      "corroboration_members": 1,
+      "subject_spread": 1,
+      "source_college_count": 1,
+      "confidence": 0.9,
+      "description": "Principles and methods of organization, operation, promotion, programming, publicity, ticket sales, box office, public relations, costumes, props, and graphics. Practical experience in college and community dance productions.",
+      "description_source": "COCI member description (representative)",
+      "description_confidence": 95,
+      "description_flag": "coci_member_description",
+      "description_public": true,
+      "description_filled_by": "kb/_card_descriptions.py (S811)"
+    },
+    "FTVE M1170": {
+      "course_id": "FTVE M1170",
+      "id_system": "M-ID",
+      "ccn_id": null,
+      "c_id": null,
+      "common_title": "Production Management",
+      "subject_4letter": "FTVE",
+      "discipline": "Film and Media Studies",
+      "credit_status": "Credit",
+      "typical_units": 3.0,
+      "origin": "curator mint",
+      "corroboration_members": 2,
+      "subject_spread": 1,
+      "source_college_count": 2,
+      "confidence": 0.9,
+      "description": "This course will provide a comprehensive step-by-step overview of production management from_x000D_ pre-production through post-production in film, television and new media projects. This course will also_x000D_ cover production planning, budgeting, scheduling, as well as other essential skills and logistics of_x000D_ filmmaking.",
+      "description_source": "COCI member description (representative)",
+      "description_confidence": 95,
+      "description_flag": "coci_member_description",
+      "description_public": true,
+      "description_filled_by": "kb/_card_descriptions.py (S811)"
+    },
+    "ELEC M1135": {
+      "course_id": "ELEC M1135",
+      "id_system": "M-ID",
+      "ccn_id": null,
+      "c_id": null,
+      "common_title": "Electrical Systems",
+      "subject_4letter": "ELEC",
+      "discipline": "Electricity",
+      "credit_status": "Credit",
+      "typical_units": 3.0,
+      "origin": "curator mint",
+      "corroboration_members": 3,
+      "subject_spread": 1,
+      "source_college_count": 3,
+      "confidence": 0.9,
+      "description": "NC 170 is self-paced introduction to electricity and electronics including basic components, use of hand tools, and electrical specialty tools. The safety concerns and practices of working in an electric environment with mechanical and electrical systems. The student will learn how to inspect, install, test, calibrate, and repair electrical components. Additionally electrical theory, concepts, and codes will be introduced showing how complex systems are brought together in the industrial plant, within electronic circuitry, electrical measurements, relay systems, ladder diagrams, and electronic schematic diagrams.",
+      "description_source": "COCI member description (representative)",
+      "description_confidence": 95,
+      "description_flag": "coci_member_description",
+      "description_public": true,
+      "description_filled_by": "kb/_card_descriptions.py (S811)"
+    },
+    "ANTM M10AA": {
+      "course_id": "ANTM M10AA",
+      "id_system": "M-ID",
+      "ccn_id": null,
+      "c_id": null,
+      "common_title": "Animal Behavior",
+      "subject_4letter": "ANTM",
+      "discipline": "Animal Training and Management",
+      "credit_status": "Credit",
+      "typical_units": 3.0,
+      "origin": "curator mint",
+      "corroboration_members": 2,
+      "subject_spread": 1,
+      "source_college_count": 1,
+      "confidence": 0.9,
+      "description": "Introduces the study of animal behavior with an emphasis on learning theory, especially classical and operant conditioning. Provides understanding on how to apply the concepts of ethology and behavior modification to the maintenance and training of animals under professional care. (Same as ANCT M09.) (Formerly ANSC M04, EATM M09.) Applies to Associate Degree. Transfer credit: CSU.",
+      "description_source": "COCI member description (representative)",
+      "description_confidence": 95,
+      "description_flag": "coci_member_description",
+      "description_public": true,
+      "description_filled_by": "kb/_card_descriptions.py (S811)"
+    },
+    "MDTC M10AA": {
+      "course_id": "MDTC M10AA",
+      "id_system": "M-ID",
+      "ccn_id": null,
+      "c_id": null,
+      "common_title": "Rigging",
+      "subject_4letter": "MDTC",
+      "discipline": "Marine Diving Technology",
+      "credit_status": "Credit",
+      "typical_units": 1.5,
+      "origin": "curator mint",
+      "corroboration_members": 1,
+      "subject_spread": 1,
+      "source_college_count": 1,
+      "confidence": 0.9,
+      "description": "Rigging: Introduction to and practical application of basic rigging techniques, including knots, splices, block and tackle, and marlin spike seapersonship.",
+      "description_source": "COCI member description (representative)",
+      "description_confidence": 95,
+      "description_flag": "coci_member_description",
+      "description_public": true,
+      "description_filled_by": "kb/_card_descriptions.py (S811)"
+    },
+    "ITIS M12OA": {
+      "course_id": "ITIS M12OA",
+      "id_system": "M-ID",
+      "ccn_id": null,
+      "c_id": null,
+      "common_title": "INTRODUCTION TO COMPUTER OPERATING SYSTEMS",
+      "subject_4letter": "ITIS",
+      "discipline": "Computer Information Systems",
+      "credit_status": "Credit",
+      "typical_units": 4.0,
+      "origin": "curator mint",
+      "corroboration_members": 1,
+      "subject_spread": 1,
+      "source_college_count": 1,
+      "confidence": 0.9,
+      "description": "Introductory course, covering computer operating systems, such as Microsoft Windows 7, Windows 8, Windows 10, and Linux. Students learn to install, configure, and administer a desktop operating system; automate operating system installation; set up and manage user accounts; and configure local file systems. Configure and troubleshoot both local and network printers, manage and troubleshoot access to shared folders, and recover from system failures._x000D_ _x000D_ Advisory: Basic computer skills and knowledge of Macintosh or Windows operating systems, and basic skills and knowledge of internet technologies, such as using web browsers, email, bookmarking, searching, and downloading.",
+      "description_source": "COCI member description (representative)",
+      "description_confidence": 95,
+      "description_flag": "coci_member_description",
+      "description_public": true,
+      "description_filled_by": "kb/_card_descriptions.py (S811)"
+    },
+    "FIRE M11QA": {
+      "course_id": "FIRE M11QA",
+      "id_system": "M-ID",
+      "ccn_id": null,
+      "c_id": null,
+      "common_title": "Explorer Academy",
+      "subject_4letter": "FIRE",
+      "discipline": "Fire Technology",
+      "credit_status": "Credit",
+      "typical_units": 1.5,
+      "origin": "curator mint",
+      "corroboration_members": 1,
+      "subject_spread": 1,
+      "source_college_count": 1,
+      "confidence": 0.9,
+      "description": "This course is designed to provide the Fire Science Scout with an overview of basic fire science technology. The course will focus on fire department organization, rules and regulations, emergency medical services, hose evolutions, ladder evolutions, breathing apparatus, auto extrication, and truck company operations and tools. Students must have parental/guardian consent per sponsoring agency policy. This course may be offered Pass/No Pass.",
+      "description_source": "COCI member description (representative)",
+      "description_confidence": 95,
+      "description_flag": "coci_member_description",
+      "description_public": true,
+      "description_filled_by": "kb/_card_descriptions.py (S811)"
+    },
+    "IDST M1206": {
+      "course_id": "IDST M1206",
+      "id_system": "M-ID",
+      "ccn_id": null,
+      "c_id": null,
+      "common_title": "Leadership Development",
+      "subject_4letter": "IDST",
+      "discipline": "Interdisciplinary Studies",
+      "credit_status": "Credit",
+      "typical_units": 3.0,
+      "origin": "curator mint",
+      "corroboration_members": 4,
+      "subject_spread": 1,
+      "source_college_count": 4,
+      "confidence": 0.9,
+      "description": "This course is designed to provide students with a foundational understanding of the knowledge and skills to be an effective leader. It explores leadership theory with applications for leading organizations and creative positive social change. An emphasis is on personal and organizational goal setting, leadership development, decision-making strategies, team building, the acquisition of organizational ethics, conflict management, and supporting the mission and vision of an organization.",
+      "description_source": "COCI member description (representative)",
+      "description_confidence": 95,
+      "description_flag": "coci_member_description",
+      "description_public": true,
+      "description_filled_by": "kb/_card_descriptions.py (S811)"
+    },
+    "EMST M10OZ": {
+      "course_id": "EMST M10OZ",
+      "id_system": "M-ID",
+      "ccn_id": null,
+      "c_id": null,
+      "common_title": "Emergency Vehicle Operations",
+      "subject_4letter": "EMST",
+      "discipline": "Emergency Medical Technologies",
+      "credit_status": "Credit",
+      "typical_units": 0.5,
+      "origin": "curator mint",
+      "corroboration_members": 1,
+      "subject_spread": 1,
+      "source_college_count": 1,
+      "confidence": 0.9,
+      "description": "This course is designed for EMT students and other interested students to gain certification to obtain an Ambulance Driver Certificate in California. An Ambulance Driver Certificate can be obtained prior to completion of this course. Pre-Trip inspection, driving skills and a driving test is part of this course. Students will complete their certification through the California DMV. A physical may be required to meet California DMV requirements in regards to licensing.",
+      "description_source": "COCI member description (representative)",
+      "description_confidence": 95,
+      "description_flag": "coci_member_description",
+      "description_public": true,
+      "description_filled_by": "kb/_card_descriptions.py (S811)"
+    },
+    "FIRE M1486": {
+      "course_id": "FIRE M1486",
+      "id_system": "M-ID",
+      "ccn_id": null,
+      "c_id": null,
+      "common_title": "Emergency Vehicle Operations",
+      "subject_4letter": "FIRE",
+      "discipline": "Fire Technology",
+      "credit_status": "Credit",
+      "typical_units": 0.5,
+      "origin": "curator mint",
+      "corroboration_members": 2,
+      "subject_spread": 1,
+      "source_college_count": 2,
+      "confidence": 0.9,
+      "description": "This course is designed to simulate situations where individuals will be_x000D_ maneuvering apparatus while driving in emergency situations. The course will_x000D_ simulate emergency vehicle operations with becoming familiar with route_x000D_ selection, lights and sirens, negotiating intersections, following and passing_x000D_ vehicles, high-speed driving, dealing with adverse conditions and contingencies._x000D_ Course is repeatable as necessary to maintain certification.",
+      "description_source": "COCI member description (representative)",
+      "description_confidence": 95,
+      "description_flag": "coci_member_description",
+      "description_public": true,
+      "description_filled_by": "kb/_card_descriptions.py (S811)"
+    },
+    "HLTH M1229": {
+      "course_id": "HLTH M1229",
+      "id_system": "M-ID",
+      "ccn_id": null,
+      "c_id": null,
+      "common_title": "Basic Pharmacology",
+      "subject_4letter": "HLTH",
+      "discipline": "Health",
+      "credit_status": "Credit",
+      "typical_units": 3.0,
+      "origin": "curator mint",
+      "corroboration_members": 2,
+      "subject_spread": 1,
+      "source_college_count": 2,
+      "confidence": 0.9,
+      "description": "This course provides an introduction to basic pharmacology. Content covers calculating dosages, using conversion tables, administering medication, and using drug reference materials. The actions, untoward actions, desired and undesired effects of commonly used drugs in the major classifications are presented. Â Advisory: BI 004",
+      "description_source": "COCI member description (representative)",
+      "description_confidence": 95,
+      "description_flag": "coci_member_description",
+      "description_public": true,
+      "description_filled_by": "kb/_card_descriptions.py (S811)"
+    },
+    "VNRS M10ER": {
+      "course_id": "VNRS M10ER",
+      "id_system": "M-ID",
+      "ccn_id": null,
+      "c_id": null,
+      "common_title": "Basic Pharmacology",
+      "subject_4letter": "VNRS",
+      "discipline": "Licensed Vocational Nursing",
+      "credit_status": "Credit",
+      "typical_units": 3.0,
+      "origin": "curator mint",
+      "corroboration_members": 1,
+      "subject_spread": 1,
+      "source_college_count": 1,
+      "confidence": 0.9,
+      "description": "This is an introductory course of basic techniques and computations used in the administration of medications. Completion of the course prepares the student to safely administer medications to patients under the supervision of the nursing instructor. This course is open to students enrolled in the Vocational Nursing Program and is required for the Vocational Nursing Licensure.",
+      "description_source": "COCI member description (representative)",
+      "description_confidence": 95,
+      "description_flag": "coci_member_description",
+      "description_public": true,
+      "description_filled_by": "kb/_card_descriptions.py (S811)"
+    },
+    "VNRS M10ES": {
+      "course_id": "VNRS M10ES",
+      "id_system": "M-ID",
+      "ccn_id": null,
+      "c_id": null,
+      "common_title": "Medication Calculations",
+      "subject_4letter": "VNRS",
+      "discipline": "Licensed Vocational Nursing",
+      "credit_status": "Credit",
+      "typical_units": 1.0,
+      "origin": "curator mint",
+      "corroboration_members": 1,
+      "subject_spread": 1,
+      "source_college_count": 1,
+      "confidence": 0.9,
+      "description": "This course covers the theory, principles and practice of fundamental calculations of medication dosages, including review of mathematical concepts.",
+      "description_source": "COCI member description (representative)",
+      "description_confidence": 95,
+      "description_flag": "coci_member_description",
+      "description_public": true,
+      "description_filled_by": "kb/_card_descriptions.py (S811)"
+    },
+    "RSPT M10NN": {
+      "course_id": "RSPT M10NN",
+      "id_system": "M-ID",
+      "ccn_id": null,
+      "c_id": null,
+      "common_title": "Basic Patient Care",
+      "subject_4letter": "RSPT",
+      "discipline": "Respiratory Technologies",
+      "credit_status": "Credit",
+      "typical_units": 0.0,
+      "origin": "curator mint",
+      "corroboration_members": 2,
+      "subject_spread": 1,
+      "source_college_count": 1,
+      "confidence": 0.9,
+      "description": "This course provides patient care theory and simulated practice of patient care skills in a simulated environment. Students need to purchase a student subscription to DataARC Clinical Tracking Software; RT Laboratory Equipment Kit; a watch with second hand, goggles, and stethoscope. (Formerly RT-103)",
+      "description_source": "COCI member description (representative)",
+      "description_confidence": 95,
+      "description_flag": "coci_member_description",
+      "description_public": true,
+      "description_filled_by": "kb/_card_descriptions.py (S811)"
+    },
+    "ELEC M10XZ": {
+      "course_id": "ELEC M10XZ",
+      "id_system": "M-ID",
+      "ccn_id": null,
+      "c_id": null,
+      "common_title": "Electrical Theory I",
+      "subject_4letter": "ELEC",
+      "discipline": "Electricity",
+      "credit_status": "Credit",
+      "typical_units": 2.0,
+      "origin": "curator mint",
+      "corroboration_members": 1,
+      "subject_spread": 1,
+      "source_college_count": 1,
+      "confidence": 0.9,
+      "description": "This course is a study of the fundamentals of electrical theory including basic safety practices and a_x000D_ history of industrial electricity and electronics. Course topics include the theory and application of_x000D_ fundamental units of measurement, wire splicing, permanent magnets, electromagnets, and_x000D_ electrical/electronic symbols. This course includes a study of the theory of electricity sources including_x000D_ batteries, mechanical generators, photocells, and thermocouples. In addition, Basic Ohm's Law theory_x000D_ including calculations of Direct Current or DC voltage, DC current, resistance, DC power, inductance_x000D_ and capacitance in DC circuits is discussed. This course is designed as preparation for the major in_x000D_ electricity.",
+      "description_source": "COCI member description (representative)",
+      "description_confidence": 95,
+      "description_flag": "coci_member_description",
+      "description_public": true,
+      "description_filled_by": "kb/_card_descriptions.py (S811)"
+    },
+    "MUSC M10JP": {
+      "course_id": "MUSC M10JP",
+      "id_system": "M-ID",
+      "ccn_id": null,
+      "c_id": null,
+      "common_title": "Introduction to Film Music",
+      "subject_4letter": "MUSC",
+      "discipline": "Commercial Music",
+      "credit_status": "Credit",
+      "typical_units": 3.0,
+      "origin": "curator mint",
+      "corroboration_members": 1,
+      "subject_spread": 1,
+      "source_college_count": 1,
+      "confidence": 0.9,
+      "description": "This course is an introduction to the different aspects of writing and producing music for film and television. Students will explore the mechanics of putting music to film and video, compositional techniques, and the history of musical styles in film. Students will learn about finding work in this field and gain hands-on experience by completing a creative project.",
+      "description_source": "COCI member description (representative)",
+      "description_confidence": 95,
+      "description_flag": "coci_member_description",
+      "description_public": true,
+      "description_filled_by": "kb/_card_descriptions.py (S811)"
+    },
+    "HTEC M10JZ": {
+      "course_id": "HTEC M10JZ",
+      "id_system": "M-ID",
+      "ccn_id": null,
+      "c_id": null,
+      "common_title": "Nursing Learning Laboratory",
+      "subject_4letter": "HTEC",
+      "discipline": "Health Care Ancillaries",
+      "credit_status": "Credit",
+      "typical_units": 2.0,
+      "origin": "curator mint",
+      "corroboration_members": 2,
+      "subject_spread": 1,
+      "source_college_count": 1,
+      "confidence": 0.9,
+      "description": "NNA-80B : Nursing Learning Laboratory _x000D_ College: RIV_x000D_ Lab Hours: 54.000_x000D_ TBA Option: Yes_x000D_ Outside-of-Class Hours: 0.000_x000D_ Total Student Learning Hours: 54.000_x000D_ Units: 1.00_x000D_ Grading Methods: Pass/No Pass_x000D_ Course Description_x000D_ Prerequisite: None_x000D_ Limitation on Enrollment (e.g. Performance tryout or audition): NNA-80 or NNA-81 or NNA-86_x000D_ Course Credit Recommendation: Non-Degree Credit_x000D_ _x000D_ An on-campus laboratory designed for structured practice and mastery of nursing skills necessary for providing safe patient-centered care. Provides instructional guidance to assist students to refine newly acquired skills and develop the competency level expected of entry-level nursing assistants. Provides additional lab hours for students requiring remediation or additional practice to master nursing skills. 54 hours laboratory. (TBA option) (Non-degree credit course). Pass/No Pass only.",
+      "description_source": "COCI member description (representative)",
+      "description_confidence": 95,
+      "description_flag": "coci_member_description",
+      "description_public": true,
+      "description_filled_by": "kb/_card_descriptions.py (S811)"
+    },
+    "HTEC M10KA": {
+      "course_id": "HTEC M10KA",
+      "id_system": "M-ID",
+      "ccn_id": null,
+      "c_id": null,
+      "common_title": "Nursing Skills Laboratory",
+      "subject_4letter": "HTEC",
+      "discipline": "Health Care Ancillaries",
+      "credit_status": "Credit",
+      "typical_units": 0.0,
+      "origin": "curator mint",
+      "corroboration_members": 1,
+      "subject_spread": 1,
+      "source_college_count": 1,
+      "confidence": 0.9,
+      "description": "Demonstration and student practice of the core skills requiring mastery, in preparation for the state competency evaluation for the California Department of Public Health (CDPH) Certified Nurse Assistant(CNA) exam.",
+      "description_source": "COCI member description (representative)",
+      "description_confidence": 95,
+      "description_flag": "coci_member_description",
+      "description_public": true,
+      "description_filled_by": "kb/_card_descriptions.py (S811)"
+    },
+    "SONO M10ED": {
+      "course_id": "SONO M10ED",
+      "id_system": "M-ID",
+      "ccn_id": null,
+      "c_id": null,
+      "common_title": "Clinical Experience 1",
+      "subject_4letter": "SONO",
+      "discipline": "Diagnostic Medical Technology",
+      "credit_status": "Credit",
+      "typical_units": 4.0,
+      "origin": "curator mint",
+      "corroboration_members": 1,
+      "subject_spread": 1,
+      "source_college_count": 1,
+      "confidence": 0.9,
+      "description": "Beginning clinical practice of electroencephalographic testing on patients at various affiliated neurodiagnostic labs. This will include observation, application of electrodes, performance of EEG testing on clinical patients, medical recordkeeping, and clinical history reporting. Students must purchase a uniform for this course. Offered on a pass-no pass basis only. PREREQUISITE: Neurodiagnostic Technology A110, Allied Health A115. Transfer Credit: CSU.",
+      "description_source": "COCI member description (representative)",
+      "description_confidence": 95,
+      "description_flag": "coci_member_description",
+      "description_public": true,
+      "description_filled_by": "kb/_card_descriptions.py (S811)"
+    },
+    "SONO M10EE": {
+      "course_id": "SONO M10EE",
+      "id_system": "M-ID",
+      "ccn_id": null,
+      "c_id": null,
+      "common_title": "Clinical Experience 2",
+      "subject_4letter": "SONO",
+      "discipline": "Diagnostic Medical Technology",
+      "credit_status": "Credit",
+      "typical_units": 4.0,
+      "origin": "curator mint",
+      "corroboration_members": 1,
+      "subject_spread": 1,
+      "source_college_count": 1,
+      "confidence": 0.9,
+      "description": "Continued clinical experience in Electroencephalography at a selected Neurodiagnostic Lab in an affiliated health care facility, under the direct supervision of a physician and/or EEG technologist. This clinical will build on skills attained in NDT A116, and will include performance of EEG testing on clinical patients, medical record keeping, and clinical history taking. Offered on a pass-no pass basis only. PREREQUISITE: Neurodiagnostic Technology A115 and A116. Transfer Credit: CSU.",
+      "description_source": "COCI member description (representative)",
+      "description_confidence": 95,
+      "description_flag": "coci_member_description",
+      "description_public": true,
+      "description_filled_by": "kb/_card_descriptions.py (S811)"
+    },
+    "DENT M10SG": {
+      "course_id": "DENT M10SG",
+      "id_system": "M-ID",
+      "ccn_id": null,
+      "c_id": null,
+      "common_title": "Clinical Experience 3",
+      "subject_4letter": "DENT",
+      "discipline": "Dental Technology",
+      "credit_status": "Credit",
+      "typical_units": 4.0,
+      "origin": "curator mint",
+      "corroboration_members": 1,
+      "subject_spread": 1,
+      "source_college_count": 1,
+      "confidence": 0.9,
+      "description": "The third in a series of opportunities for clinical practice of concepts in dental assisting. Each student will be assigned to a dental office for either general dentistry or a specialty practice. Students are required to follow the dress code standards set up by the program according to ADA guidelines-and OSHA mandates.",
+      "description_source": "COCI member description (representative)",
+      "description_confidence": 95,
+      "description_flag": "coci_member_description",
+      "description_public": true,
+      "description_filled_by": "kb/_card_descriptions.py (S811)"
+    },
+    "SONO M10EF": {
+      "course_id": "SONO M10EF",
+      "id_system": "M-ID",
+      "ccn_id": null,
+      "c_id": null,
+      "common_title": "Clinical Experience 3",
+      "subject_4letter": "SONO",
+      "discipline": "Diagnostic Medical Technology",
+      "credit_status": "Credit",
+      "typical_units": 4.0,
+      "origin": "curator mint",
+      "corroboration_members": 1,
+      "subject_spread": 1,
+      "source_college_count": 1,
+      "confidence": 0.9,
+      "description": "Continued clinical experience in EEG at an affiliated health care facility under the direct supervision of an EEG technologist or physician. This clinical will build on skills attained in NDT A117. There will also be opportunities to observe and possibly perform evoked potential studies. Offered on a pass-no pass basis only. PREREQUISITE: NDT A117. Transfer Credit: CSU.",
+      "description_source": "COCI member description (representative)",
+      "description_confidence": 95,
+      "description_flag": "coci_member_description",
+      "description_public": true,
+      "description_filled_by": "kb/_card_descriptions.py (S811)"
+    },
+    "CNST M10TH": {
+      "course_id": "CNST M10TH",
+      "id_system": "M-ID",
+      "ccn_id": null,
+      "c_id": null,
+      "common_title": "Iw-Mixed Base-Reinforcing",
+      "subject_4letter": "CNST",
+      "discipline": "Construction Technology",
+      "credit_status": "Credit",
+      "typical_units": 0.0,
+      "origin": "curator mint",
+      "corroboration_members": 4,
+      "subject_spread": 1,
+      "source_college_count": 1,
+      "confidence": 0.9,
+      "description": "This course will acquaint the apprentice with_x000D_ specifications that constitute a safe and healthful working environment under_x000D_ OSHA. It provides an introduction to the rights and obligations that this act_x000D_ imposes.Ã‚Â The apprentice will have an_x000D_ overview of construction blueprints commonly used with emphasis on its function_x000D_ and interpretation.Ã‚Â This course offers a_x000D_ brief review of the basic math skill and the opportunity to apply these skills_x000D_ in solving typical problems that are apt to arise in the construction trades.Ã‚Â",
+      "description_source": "COCI member description (representative)",
+      "description_confidence": 95,
+      "description_flag": "coci_member_description",
+      "description_public": true,
+      "description_filled_by": "kb/_card_descriptions.py (S811)"
     }
   },
   "_subj4_remint_applied_at": "2026-05-23T19:22:06Z",
