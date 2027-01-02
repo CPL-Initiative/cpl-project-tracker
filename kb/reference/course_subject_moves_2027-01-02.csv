@@ -26,6 +26,18 @@ CCC000608071,Los Angeles Pierce College,CIS 130,Web Development Using Adobe Anim
 CCC000643759,Santa Ana College,BA 173,Adobe Animate,ITIS M1060,Adobe Animate,ITIS,MULT,whole,"Animation, games and virtual reality",72,Computer Information Systems
 CCC000554035,Santiago Canyon College,VBUS 120,Adobe Animate,ITIS M1060,Adobe Animate,ITIS,MULT,whole,"Animation, games and virtual reality",72,Computer Information Systems
 CCC000588094,Santa Rosa Junior College,APTE 168,3D Animation: Introduction to Virtual Reality,JOUR M1095,3D Animation: Introduction to Virtual Reality,JOUR,MULT,some,"Animation, games and virtual reality",90,
+CCC000651553,American River College,STMFT 114,Advanced AutoCAD for Steamfitters,ARCH M1009,Advanced AutoCAD,ARCH,DRAF,whole,Answered in December,95,Architecture
+CCC000361317,Cabrillo College,ETECH 41,Advanced AutoCAD,ARCH M1009,Advanced AutoCAD,ARCH,DRAF,whole,Answered in December,95,Architecture
+CCC000566451,City College of San Francisco,CAD 99B,Advanced AutoCAD Techniques,ARCH M1009,Advanced AutoCAD,ARCH,DRAF,whole,Answered in December,95,Architecture
+CCC000513997,Diablo Valley College,STMFT 126,Advanced AutoCAD,ARCH M1009,Advanced AutoCAD,ARCH,DRAF,whole,Answered in December,95,Architecture
+CCC000629479,Long Beach City College,ARCHT 37,Advanced AutoCAD,ARCH M1009,Advanced AutoCAD,ARCH,DRAF,whole,Answered in December,95,Architecture
+CCC000636092,Long Beach City College,ARCHT 637,Advanced AutoCAD,ARCH M1009,Advanced AutoCAD,ARCH,DRAF,whole,Answered in December,95,Architecture
+CCC000611005,Ohlone College,ENGI 915,Advanced AutoCAD,ARCH M1009,Advanced AutoCAD,ARCH,DRAF,whole,Answered in December,95,Architecture
+CCC000045000,Santa Rosa Junior College,APTE 57,Advanced AutoCAD,ARCH M1009,Advanced AutoCAD,ARCH,DRAF,whole,Answered in December,95,Architecture
+CCC000224176,Ventura College,ARCH V24,Advanced Operations of AutoCAD,ARCH M1009,Advanced AutoCAD,ARCH,DRAF,whole,Answered in December,95,Architecture
+CCC000235100,Ventura College,DRFT V05B,Advanced Operations of AutoCAD,ARCH M1009,Advanced AutoCAD,ARCH,DRAF,whole,Answered in December,95,Architecture
+CCC000441103,Rio Hondo College,VN 73,Basic Pharmacology,HEIT M1014,Basic Pharmacology A,HEIT,VNRS,some,Answered in December,95,
+CCC000615501,Madera College,LVN 200,Medication Calculations,HLTH M1053,Introduction to Pharmacology and Medication Administration,HLTH,VNRS,some,Answered in December,95,
 CCC000642997,Bakersfield College,ACTC B68NC,Introduction to Artificial Intelligence,ITIS M1131,Introduction to Artificial Intelligence (AI),ITIS,CSIS,whole,Artificial intelligence itself,78,Computer Information Systems
 CCC000656136,Cerro Coso Community College,IT C105X,Introduction to Artificial Intelligence,ITIS M1131,Introduction to Artificial Intelligence (AI),ITIS,CSIS,whole,Artificial intelligence itself,78,Computer Information Systems
 CCC000645416,College of San Mateo,CIS 402,Introduction to Artificial Intelligence,ITIS M1131,Introduction to Artificial Intelligence (AI),ITIS,CSIS,whole,Artificial intelligence itself,78,Computer Information Systems
@@ -639,19 +651,6 @@ CCC000588206,San Joaquin Delta College,H S 19,Human Development,CDEV M1183,Human
 CCC000380650,Shasta College,ECE 1,Human Development,CDEV M1183,Human Development,CDEV,PSYC,whole,One of a kind,82,
 CCC000651206,Yuba College,PSYCT 51,Human Development,CDEV M1183,Human Development,CDEV,PSYC,whole,One of a kind,82,
 CCC000564696,Santa Rosa Junior College,APTE 191,Problem Solving in Civil Engineering Technology,CNSM M10CO,Problem Solving in Civil Engineering Technology,CNSM,ENGT,whole,One of a kind,85,
-CCC000430372,Solano Community College,DRFT 79,Blueprint Reading,CNST M1181,Blueprint Reading (Metal Trades),CNST,DRAF,some,One of a kind,80,
-CCC000657039,Santiago Canyon College,ELCT 90,Blueprint Reading,CNST M1181,Blueprint Reading (Metal Trades),CNST,ELEC,some,One of a kind,80,
-CCC000591010,Irvine Valley College,ELEC 234,BLUEPRINT READING,CNST M1181,Blueprint Reading (Metal Trades),CNST,HVAC,some,One of a kind,80,
-CCC000351081,College of Marin,MACH 165,Blueprint Reading,CNST M1181,Blueprint Reading (Metal Trades),CNST,MACH,some,One of a kind,80,
-CCC000615403,Madera College,MFGT 21,Blueprint Reading,CNST M1181,Blueprint Reading (Metal Trades),CNST,MACH,some,One of a kind,80,
-CCC000610540,Pasadena City College,MACH 110,Blueprint Reading,CNST M1181,Blueprint Reading (Metal Trades),CNST,MACH,some,One of a kind,80,
-CCC000321177,Reedley College,MFGT 21,Blueprint Reading,CNST M1181,Blueprint Reading (Metal Trades),CNST,MACH,some,One of a kind,80,
-CCC000424726,Barstow Community College,WELD 56,Blueprint Reading (Metal Trades),CNST M1181,Blueprint Reading (Metal Trades),CNST,WELD,some,One of a kind,80,
-CCC000570684,Compton College,WELD 129,Blueprint Reading,CNST M1181,Blueprint Reading (Metal Trades),CNST,WELD,some,One of a kind,80,
-CCC000570688,El Camino College,WELD 29,Blueprint Reading,CNST M1181,Blueprint Reading (Metal Trades),CNST,WELD,some,One of a kind,80,
-CCC000597323,Orange Coast College,WELD A180,Blueprint Reading,CNST M1181,Blueprint Reading (Metal Trades),CNST,WELD,some,One of a kind,80,
-CCC000645789,Porterville College,WELD P114,Blueprint Reading,CNST M1181,Blueprint Reading (Metal Trades),CNST,WELD,some,One of a kind,80,
-CCC000516537,Taft College,WELD 1560,Blueprint Reading,CNST M1181,Blueprint Reading (Metal Trades),CNST,WELD,some,One of a kind,80,
 CCC000508291,Cabrillo College,HS 24,Environmental Health,COUN M10SD,Environmental Health,COUN,HLTH,whole,One of a kind,95,
 CCC000055005,American River College,SGVT 310,Leadership Development,CRIM M1202,Leadership Development,CRIM,IDST,some,One of a kind,72,
 CCC000659447,College of the Redwoods,GUID 47,Leadership Development,CRIM M1202,Leadership Development,CRIM,IDST,some,One of a kind,72,
@@ -686,7 +685,6 @@ CCC000228880,College of the Desert,HS 65,Basic Pharmacology,HEIT M1014,Basic Pha
 CCC000639363,Copper Mountain College,HS 65,Basic Pharmacology,HEIT M1014,Basic Pharmacology A,HEIT,HLTH,some,One of a kind,68,
 CCC000614836,Chaffey College,NURADN 428,Basic Pharmacology,HEIT M1014,Basic Pharmacology A,HEIT,NRSR,some,One of a kind,68,
 CCC000527980,Hartnell College,NVN 130A,Basic Pharmacology A,HEIT M1014,Basic Pharmacology A,HEIT,NRSR,some,One of a kind,68,
-CCC000441103,Rio Hondo College,VN 73,Basic Pharmacology,HEIT M1014,Basic Pharmacology A,HEIT,NRSR,some,One of a kind,68,
 CCC000532292,Cerro Coso Community College,HCRS C138,Medication Administration for Medical Assisting,HLTH M1053,Introduction to Pharmacology and Medication Administration,HLTH,HTEC,some,One of a kind,78,
 CCC000421768,Saddleback College,MA 214B,MEDICATION ADMINISTRATION PROCEDURES,HLTH M1053,Introduction to Pharmacology and Medication Administration,HLTH,HTEC,some,One of a kind,78,
 CCC000648613,Saddleback College,MA 414NC,MEDICATION ADMINISTRATION PROCEDURES,HLTH M1053,Introduction to Pharmacology and Medication Administration,HLTH,HTEC,some,One of a kind,78,

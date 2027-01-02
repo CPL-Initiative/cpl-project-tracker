@@ -2,7 +2,9 @@
 """The course moves ruled on January 1, 2027: whole common courses, or some of their classes, take another common subject.
 
 Sam typed in session on January 1, 2027, 4:32 PM Pacific, with the list by kind of class before him: "y to all 551 as recommended!"
-(r-move-551-as-recommended-by-kind-sam-2027-01-01). The ruled list holds one row for each class that goes. This file moves nothing:
+(r-move-551-as-recommended-by-kind-sam-2027-01-01). At 6:20 PM he put three of his December answers ahead of three of its rows: "Yes
+follow my Dec answers". At 3:30 PM: "put all nurse aide courses under health care ancillaries"; that is the second list. A ruled list
+holds one row for each class that goes. This file moves nothing:
 it retires no id, writes no identity file, no alias map and no SQL (kb/_course_subject_moves_apply.py does).
 
   python3 kb/_course_subject_moves.py --plan                   route every class on today's ids; write the plan and its page
@@ -55,13 +57,16 @@ from discipline_list import split_disciplines  # noqa: E402
 
 DAY = "2027-01-02"
 LISTS = {"551": "kb/reference/course_subject_moves_2027-01-02.csv", "nurse_aides": "kb/reference/course_subject_moves_2027-01-02_nurse_aides.csv"}
-RULING = {"551": ("r-move-551-as-recommended-by-kind-sam-2027-01-01", '4:32 PM Pacific: "y to all 551 as recommended!"'),
-          "nurse_aides": ("r-nurse-aide-courses-health-care-ancillaries-sam-2027-01-01", '3:30 PM Pacific: "put all nurse aide courses under health care ancillaries"')}
-BLOCKS = tuple(os.environ.get("COURSE_MOVE_BLOCKS", "551").split(","))    # what lands together: "551", "nurse_aides", or "551,nurse_aides"
-ALSO = "".join("_" + b for b in BLOCKS if b != "551")
-STEM = LISTS["551"][:-4] + ALSO
+RULING = (('4:32 PM Pacific: "y to all 551 as recommended!"', "r-move-551-as-recommended-by-kind-sam-2027-01-01"),
+          ('6:20 PM Pacific: "Yes follow my Dec answers"', None),                  # the blueprint, AutoCAD and vocational nursing rows
+          ('3:30 PM Pacific: "put all nurse aide courses under health care ancillaries"', "r-nurse-aide-courses-health-care-ancillaries-sam-2027-01-01"))
+STEM = LISTS["551"][:-4]
+STAYS_WHOLE = {"CNST M1181": "Blueprint Reading (Metal Trades) stays in Construction Technology, with the trades listed second (Sam, December 17, 2026)"}
+HELD = (("HLTH M90AS", "Santa Barbara City College CNAV NC205, Abuse Reporting", "its text teaches any mandated reporter"),
+        ("HLTH M90FP", "Santa Barbara City College CNAV NC206, Risk Management", "its text teaches safety at work and disaster readiness, for any health worker"),
+        ("HLTH M90FO", "Santa Barbara City College CNAV NC207, Infection Prevention", "its text teaches precautions, protective equipment and handwashing, for any health worker"))
 PLAN = STEM + "_plan.json"
-PAGE = "docs/plans/move_551_courses_plan.md" if "551" in BLOCKS else "docs/plans/move_nurse_aide_courses_plan.md"
+PAGE = "docs/plans/move_551_courses_plan.md"
 IDS_THROUGH = "kb/misfile_remint_out/2026-12-22/apply/alias_map.json"    # the newest re-mint when the list was ruled
 ROUTES = ("recode", "join", "mint", "stays")
 SAME_TITLE, NEAR_TITLE, NEAR_TEXT, MARGIN = 0.2, 0.5, 0.9, 0.2
@@ -70,10 +75,10 @@ COHORT = "course-subject-moves@bot"
 CREDIT_STAMP = "_course_subject_move_credit_from"
 
 
-def listed(blocks=None):
-    """The ruled classes of the blocks that land, one row each, in the words the plan uses."""
+def listed(blocks=tuple(LISTS)):
+    """The ruled classes of the lists that land together, one row each, in the words the plan uses."""
     out, seen = [], set()
-    for b in blocks or BLOCKS:
+    for b in blocks:
         for r in csv.DictReader(io.StringIO(two.read(LISTS[b]))):
             if b == "551" or r["control_number"] not in seen:             # the 551 name a few of the nurse aide classes themselves
                 out.append({"control_number": r["control_number"], "college": r["college"], "course": r["code"], "title": r["title"],
@@ -552,6 +557,7 @@ def plan_problems(rows, p):
     if [(c["line"], c["control_number"], c["to"], c["how"]) for c in cs if c["line"]] != [
             (i + 2, r["control_number"], r["subject_to"], r["how"]) for i, r in enumerate(rows)]:
         bad.append("the plan does not hold the list's classes, one for one")
+    bad += ["%s is on %s: %s" % (r["control_number"], r["common_course"], STAYS_WHOLE[r["common_course"]]) for r in rows if r["common_course"] in STAYS_WHOLE]
     bad += ["%s carries %s, and the plan moves it by itself" % (c["control_number"], c["official"]) for c in cs
             if c["official"] and c["route"] in ("join", "mint")]
     bad += ["%s stays with no reason" % c["control_number"] for c in cs if c["route"] == "stays" and not c["reason"]]
@@ -745,7 +751,7 @@ def page(p, kept):
          '  - "[[coursecontrolnumber_remint]]"', '  - "[[mid_lifecycle]]"', "---", "", "# The ruled courses move at the next renumbering", "",
          "Sam typed in session on January 1, 2027, %s. "
          "Nothing has moved. Every new number below is a would-be number that nothing reserves: the apply plans again on its own day. "
-         "`kb/_course_subject_moves.py` writes this page from `%s`; the ruled list is %s." % ("; and ".join(RULING[b][1] for b in BLOCKS), PLAN, " and ".join("`%s`" % LISTS[b] for b in BLOCKS)),
+         "`kb/_course_subject_moves.py` writes this page from `%s`; the ruled lists are %s." % ("; ".join("*%s*" % w for w, _slug in RULING), PLAN, " and ".join("`%s`" % f for f in LISTS.values())),
          "", "## Where the classes go", "",
          "%d classes go, from %d common courses: %d common courses move whole, and %d give some of their classes." % (
              len(going), n["common_courses_that_give"], n["move_whole"], n["give_some"]), "",
@@ -794,6 +800,9 @@ def page(p, kept):
           % (len(p["to_read"]), "; ".join("%s %s beside %s %s" % (x["common_course"], x["title"], x["maybe"], x["maybe_title"]) for x in p["to_read"]))]
     stay = [c for c in cs if c["route"] == "stays"]
     L += ["", "## Classes of the list that stay", "", "; ".join("%s (%s)" % (one(c), c["reason"]) for c in stay) + "." if stay else "None."]
+    L += ["", "## Common courses that stay by name", ""] + ["- %s. %s." % (k, v) for k, v in STAYS_WHOLE.items()]
+    L += ["", "## Held for a person", "", "Three classes of one nurse aide series stay until a person confirms them. Only the college's own course code says nurse aide.", ""]
+    L += ["- %s (%s): %s." % (one_, k, why) for k, one_, why in HELD]
     if dry:
         L += ["", "## The dry run", "",
               "The course pages were built before and after on a copy. %(shown_on_the_pages)d of the %(courses_that_move)d classes are on the pages and "
@@ -807,7 +816,7 @@ def page(p, kept):
           "1. **Read the live saves** (`kb/_course_subject_moves_apply.py --select`), file the standing rulings (the playbook's *File the live rulings "
           "first*), then run `--plan --live` and `--dry-run` again. Undo: none needed, nothing live changes.",
           "2. **Plan the apply** with `kb/_course_subject_moves_apply.py --fresh-read`: it writes the map, the live SQL with its undo, and the "
-          "order of the land in `kb/course_subject_moves_out/%s/report.md`. Undo: delete the branch." % (DAY + ALSO),
+          "order of the land in `kb/course_subject_moves_out/%s/report.md`. Undo: delete the branch." % DAY,
           "3. **Re-key the five identity files in one commit** with the map registered in `kb/alias_chain.py`, then "
           "`kb/_post_apply_chain.py`, the flag builders and the SkyView rebuild (`--apply`). Undo: `--undo`, from `rollback.json` alone.",
           "4. **Write the live rows**, then re-key them: the migration first, since it names the numbers of before the re-key, then "

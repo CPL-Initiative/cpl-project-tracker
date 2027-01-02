@@ -6,61 +6,62 @@
  "filer": "kb/_course_subject_moves_apply.py",
  "plan": "kb/reference/course_subject_moves_2027-01-02_plan.json",
  "list": [
-  "kb/reference/course_subject_moves_2027-01-02.csv"
+  "kb/reference/course_subject_moves_2027-01-02.csv",
+  "kb/reference/course_subject_moves_2027-01-02_nurse_aides.csv"
  ],
  "table": "public.kb_curation",
  "cohort_reviewer_email": [
   "course-subject-moves@bot"
  ],
- "ruling": "Sam, typed in session on January 1, 2027, 4:32 PM Pacific: \"y to all 551 as recommended!\" (r-move-551-as-recommended-by-kind-sam-2027-01-01)",
+ "ruling": "Sam, typed in session on January 1, 2027, 4:32 PM Pacific: \"y to all 551 as recommended!\" (r-move-551-as-recommended-by-kind-sam-2027-01-01); 6:20 PM Pacific: \"Yes follow my Dec answers\"; 3:30 PM Pacific: \"put all nurse aide courses under health care ancillaries\" (r-nurse-aide-courses-health-care-ancillaries-sam-2027-01-01)",
  "live_read_at": "2027-01-01T08:12:29Z",
  "live_read_is_a_stand_in": true,
  "counts": {
-  "courses": 767,
-  "recode": 598,
+  "courses": 898,
+  "recode": 734,
   "join": 15,
-  "mint": 154,
+  "mint": 149,
   "stays": 0,
-  "common_courses_that_give": 368,
-  "move_whole": 319,
-  "give_some": 49,
+  "common_courses_that_give": 438,
+  "move_whole": 386,
+  "give_some": 52,
   "joined_since_the_ruling": 0,
-  "re_coded_common_courses": 321,
-  "re_coded_keep_their_number": 150,
+  "re_coded_common_courses": 389,
+  "re_coded_keep_their_number": 181,
   "whole_common_courses_that_join": 3,
   "groups_that_join": 2,
-  "groups_with_an_own_earlier_card": 34,
+  "groups_with_an_own_earlier_card": 35,
   "groups_with_a_new_number": 35,
-  "merge_rows": 149,
+  "merge_rows": 144,
   "merge_rows_by_kind": {
-   "repoint": 31,
-   "release": 34,
+   "repoint": 32,
+   "release": 35,
    "fold": 3,
-   "course": 81
+   "course": 74
   },
-  "homes_with_a_second_subject": 143,
-  "ids_that_change": 333,
+  "homes_with_a_second_subject": 144,
+  "ids_that_change": 403,
   "credit_records_that_travel": 46,
   "credit_records_that_move_with_a_course": 1,
   "credit_records_that_stay": 1,
   "offers_before": 33222,
-  "offers_after": 33101,
+  "offers_after": 33176,
   "a_person_reads": 16
  },
  "row_count": 331,
  "rows_by_kind": {
-  "repoint": 31,
-  "release": 34,
+  "repoint": 32,
+  "release": 35,
   "fold": 3,
-  "course": 81,
-  "bulk approval": 39,
-  "also listed": 143
+  "course": 74,
+  "bulk approval": 43,
+  "also listed": 144
  },
  "builders": [],
  "done_when": {
-  "sql": "select jsonb_build_object('ours', (select count(*) from public.kb_curation where reviewer_email = 'course-subject-moves@bot'), 'left_on_an_old_number', (select count(*) from public.kb_curation where course_id in ('AGAS M1018', 'AGAS M1021', 'AGAS M1033', 'AGAS M1037', 'AGAS M1038', 'AGAS M1043', 'AGAS M10GG', 'AGAS M10GH', 'AGAS M10GI', 'AGAS M10GJ', 'AGAS M10GK', 'AGAS M10GY', 'AGAS M10HH', 'AGAS M10HJ', 'AGAS M10HK', 'AGAS M10HL', 'AGAS M10HM', 'AGAS M10HN', 'AGAS M10IG', 'AGAS M10IH', 'AGAS M10JF', 'AGAS M10NO', 'AGAS M10NP', 'AGAS M10UE', 'AGAS M10UJ', 'AGAS M10VK', 'AGAS M1129', 'AGMA M1023', 'AGMA M1073', 'AGMA M10BE', 'AGMA M10PJ', 'AGMA M10QV', 'AGMA M10QW', 'AGMA M1114', 'AGRI M10IO', 'AGRI M1127', 'ARCH M1112', 'ARTS M1164', 'ARTS M1557', 'BRDC M1016', 'BRDC M1036', 'BRDC M10JN', 'BRDC M10JQ', 'BSOT M1043', 'BSOT M1108', 'BSOT M1477', 'BUSI M1084', 'BUSI M10AJ', 'BUSI M10DE', 'BUSI M10ID', 'BUSI M10JZ', 'BUSI M10KV', 'BUSI M10MC', 'BUSI M10OU', 'BUSI M10XD', 'BUSI M10YH', 'BUSI M10YX', 'BUSI M1176', 'BUSI M11EB', 'BUSI M11EC', 'BUSI M11LG', 'BUSI M11NG', 'BUSI M11NX', 'BUSI M11SB', 'BUSI M11SC', 'BUSI M11SL', 'BUSI M11TQ', 'BUSI M1217', 'BUSI M1246', 'BUSI M1327', 'BUSI M1444', 'CDEV M1183', 'CNSM M10CO', 'CNST M1012', 'COMP M1070', 'COMP M1490', 'COUN M10AF', 'COUN M10AK', 'COUN M10BA', 'COUN M10SD', 'CRIM M1126', 'CSIS M12NN', 'CSIS M12NT', 'CSIS M12NW', 'CSIS M1496', 'CULN M1141', 'CULN M1157', 'DRAF M10CC', 'DRAF M10JK', 'EDTC M1002', 'ELCT M1018', 'ELCT M1021', 'ELCT M1022', 'ELCT M1055', 'ELCT M1083', 'ELCT M10AB', 'ELCT M10AC', 'ELCT M10AE', 'ELCT M10AF', 'ELCT M10AG', 'ELCT M10AH', 'ELCT M10AI', 'ELCT M10AK', 'ELCT M10AL', 'ELCT M10AM', 'ELCT M10AP', 'ELCT M10AS', 'ELCT M10AT', 'ELCT M10AU', 'ELCT M10AV', 'ELCT M10AW', 'ELCT M10AX', 'ELCT M10AY', 'ELCT M10BB', 'ELCT M10BC', 'ELCT M10BP', 'ELCT M10BR', 'ELCT M10BS', 'ELCT M10BV', 'ELCT M10BX', 'ELCT M10BY', 'ELCT M10CF', 'ELCT M10CL', 'ELCT M10CO', 'ELCT M10CQ', 'ELCT M10CS', 'ELCT M10CX', 'ELCT M10CY', 'ELCT M10DE', 'ELCT M10DI', 'ELCT M10DJ', 'ELCT M10DK', 'ELCT M10DL', 'ELCT M10DM', 'ELCT M10DN', 'ELCT M10DO', 'ELCT M10DP', 'ELCT M10DQ', 'ELCT M10DS', 'ELCT M10EB', 'ELCT M10EC', 'ELCT M10ED', 'ELCT M10EF', 'ELCT M10EG', 'ELEC M10GU', 'ELET M1068', 'ELET M1076', 'ELET M10CX', 'ELET M10MM', 'ENVR M10CX', 'ENVR M10CY', 'ENVS M10CX', 'ENVS M10DJ', 'ENVS M10FS', 'ENVS M10HH', 'ENVS M10HI', 'ENVS M10IO', 'ENVS M10JJ', 'ENVS M10MM', 'ENVS M10MR', 'ENVS M10MT', 'ENVS M10ND', 'ENVS M10SC', 'ENVS M10SG', 'FASH M1020', 'FCSH M1038', 'FCSH M1040', 'FCSH M10GG', 'FCSH M10IT', 'FDNT M10DG', 'FDNT M10DS', 'FIRE M11HD', 'FIRE M11HX', 'FREN M11IB', 'GFCD M9002', 'HLTH M1004', 'HLTH M1005', 'HLTH M1021', 'HLTH M1022', 'HLTH M1031', 'HLTH M1033', 'HLTH M1035', 'HLTH M1044', 'HLTH M1098', 'HLTH M10CA', 'HLTH M10CI', 'HLTH M10CJ', 'HLTH M10EP', 'HLTH M10IW', 'HLTH M10IX', 'HLTH M10KX', 'HLTH M10OI', 'HLTH M10OJ', 'HLTH M10SV', 'HLTH M10UT', 'HLTH M10VU', 'HLTH M10WD', 'HLTH M1111', 'HLTH M1156', 'HLTH M1160', 'HLTH M1177', 'HLTH M11BM', 'HLTH M11DD', 'HLTH M11DS', 'HLTH M11FQ', 'HLTH M1209', 'HLTH M1226', 'HLTH M1227', 'HUMA M1057', 'HVAC M1031', 'HVAC M10IN', 'HVAC M10QI', 'INDT M1001', 'INDT M1018', 'INDT M1022', 'INDT M1026', 'INDT M1032', 'INDT M1040', 'INDT M1051', 'INDT M1053', 'INDT M1060', 'INDT M1073', 'INDT M1094', 'INDT M10CB', 'INDT M10DW', 'INDT M10ED', 'INDT M10ET', 'INDT M10FC', 'INDT M10FK', 'INDT M10HD', 'INDT M10HE', 'INDT M10IR', 'INDT M10IU', 'INDT M10KR', 'INDT M10LF', 'INDT M10LL', 'INDT M10MF', 'INDT M10MG', 'INDT M10MW', 'INDT M10NG', 'INDT M10OD', 'INDT M10OW', 'INDT M10PN', 'INDT M10PO', 'INDT M10PP', 'INDT M10PQ', 'INDT M10PT', 'INDT M10PV', 'INDT M10QH', 'INDT M10SS', 'INDT M10TW', 'INDT M10UX', 'INDT M10VA', 'INDT M10WT', 'INDT M10YP', 'INDT M10YT', 'INDT M1100', 'INDT M1117', 'INDT M1119', 'INDT M1121', 'INDT M1149', 'INDT M1150', 'INDT M1152', 'INDT M1153', 'ITIS M1060', 'ITIS M1131', 'ITIS M11BU', 'ITIS M11QA', 'ITIS M12JW', 'MACH M10DX', 'MACH M10ET', 'MACH M10HX', 'MANU M1016', 'MANU M10DH', 'MANU M10DO', 'MANU M10DW', 'MANU M10ED', 'MANU M10FQ', 'MANU M10FS', 'MANU M10FT', 'MANU M10FX', 'MANU M10GG', 'MANU M10HU', 'MANU M10HZ', 'MANU M10IB', 'MANU M10IC', 'MANU M10IH', 'MANU M10KE', 'MULT M10KB', 'MULT M10VM', 'MULT M10ZD', 'NRSR M1028', 'NRSR M1034', 'NRSR M1052', 'NRSR M11EF', 'NRSR M11HJ', 'NRSR M11HW', 'NRSR M11IS', 'NRSR M11JF', 'NRSR M11JY', 'NRSR M11KH', 'NRSR M11OV', 'NRSR M1210', 'OSHA M1014', 'PHSC M10AQ', 'PUBS M1002', 'RADT M10CI', 'RSPT M10ML', 'SOCS M1008', 'SOCS M1020', 'SOCS M10AB', 'SOCS M9001', 'SONO M10CV', 'VNRS M10BG', 'WELD M10MM', 'WELD M10UI', 'WELD M10VE', 'WELD M1166', 'WELD M1181', 'WELD M9046', 'WWKF M1012', 'WWKF M1013', 'WWKF M10AA', 'WWKF M10AB', 'WWKF M10AV', 'WWKF M10BA', 'WWKF M10BF', 'WWKF M10CR', 'WWKF M10DL', 'WWKF M10DM', 'WWKF M10DQ', 'WWKF M10DU', 'WWKF M10DY') or (field in ('merge_into', 'honors_of') and value in ('AGAS M1018', 'AGAS M1021', 'AGAS M1033', 'AGAS M1037', 'AGAS M1038', 'AGAS M1043', 'AGAS M10GG', 'AGAS M10GH', 'AGAS M10GI', 'AGAS M10GJ', 'AGAS M10GK', 'AGAS M10GY', 'AGAS M10HH', 'AGAS M10HJ', 'AGAS M10HK', 'AGAS M10HL', 'AGAS M10HM', 'AGAS M10HN', 'AGAS M10IG', 'AGAS M10IH', 'AGAS M10JF', 'AGAS M10NO', 'AGAS M10NP', 'AGAS M10UE', 'AGAS M10UJ', 'AGAS M10VK', 'AGAS M1129', 'AGMA M1023', 'AGMA M1073', 'AGMA M10BE', 'AGMA M10PJ', 'AGMA M10QV', 'AGMA M10QW', 'AGMA M1114', 'AGRI M10IO', 'AGRI M1127', 'ARCH M1112', 'ARTS M1164', 'ARTS M1557', 'BRDC M1016', 'BRDC M1036', 'BRDC M10JN', 'BRDC M10JQ', 'BSOT M1043', 'BSOT M1108', 'BSOT M1477', 'BUSI M1084', 'BUSI M10AJ', 'BUSI M10DE', 'BUSI M10ID', 'BUSI M10JZ', 'BUSI M10KV', 'BUSI M10MC', 'BUSI M10OU', 'BUSI M10XD', 'BUSI M10YH', 'BUSI M10YX', 'BUSI M1176', 'BUSI M11EB', 'BUSI M11EC', 'BUSI M11LG', 'BUSI M11NG', 'BUSI M11NX', 'BUSI M11SB', 'BUSI M11SC', 'BUSI M11SL', 'BUSI M11TQ', 'BUSI M1217', 'BUSI M1246', 'BUSI M1327', 'BUSI M1444', 'CDEV M1183', 'CNSM M10CO', 'CNST M1012', 'COMP M1070', 'COMP M1490', 'COUN M10AF', 'COUN M10AK', 'COUN M10BA', 'COUN M10SD', 'CRIM M1126', 'CSIS M12NN', 'CSIS M12NT', 'CSIS M12NW', 'CSIS M1496', 'CULN M1141', 'CULN M1157', 'DRAF M10CC', 'DRAF M10JK', 'EDTC M1002', 'ELCT M1018', 'ELCT M1021', 'ELCT M1022', 'ELCT M1055', 'ELCT M1083', 'ELCT M10AB', 'ELCT M10AC', 'ELCT M10AE', 'ELCT M10AF', 'ELCT M10AG', 'ELCT M10AH', 'ELCT M10AI', 'ELCT M10AK', 'ELCT M10AL', 'ELCT M10AM', 'ELCT M10AP', 'ELCT M10AS', 'ELCT M10AT', 'ELCT M10AU', 'ELCT M10AV', 'ELCT M10AW', 'ELCT M10AX', 'ELCT M10AY', 'ELCT M10BB', 'ELCT M10BC', 'ELCT M10BP', 'ELCT M10BR', 'ELCT M10BS', 'ELCT M10BV', 'ELCT M10BX', 'ELCT M10BY', 'ELCT M10CF', 'ELCT M10CL', 'ELCT M10CO', 'ELCT M10CQ', 'ELCT M10CS', 'ELCT M10CX', 'ELCT M10CY', 'ELCT M10DE', 'ELCT M10DI', 'ELCT M10DJ', 'ELCT M10DK', 'ELCT M10DL', 'ELCT M10DM', 'ELCT M10DN', 'ELCT M10DO', 'ELCT M10DP', 'ELCT M10DQ', 'ELCT M10DS', 'ELCT M10EB', 'ELCT M10EC', 'ELCT M10ED', 'ELCT M10EF', 'ELCT M10EG', 'ELEC M10GU', 'ELET M1068', 'ELET M1076', 'ELET M10CX', 'ELET M10MM', 'ENVR M10CX', 'ENVR M10CY', 'ENVS M10CX', 'ENVS M10DJ', 'ENVS M10FS', 'ENVS M10HH', 'ENVS M10HI', 'ENVS M10IO', 'ENVS M10JJ', 'ENVS M10MM', 'ENVS M10MR', 'ENVS M10MT', 'ENVS M10ND', 'ENVS M10SC', 'ENVS M10SG', 'FASH M1020', 'FCSH M1038', 'FCSH M1040', 'FCSH M10GG', 'FCSH M10IT', 'FDNT M10DG', 'FDNT M10DS', 'FIRE M11HD', 'FIRE M11HX', 'FREN M11IB', 'GFCD M9002', 'HLTH M1004', 'HLTH M1005', 'HLTH M1021', 'HLTH M1022', 'HLTH M1031', 'HLTH M1033', 'HLTH M1035', 'HLTH M1044', 'HLTH M1098', 'HLTH M10CA', 'HLTH M10CI', 'HLTH M10CJ', 'HLTH M10EP', 'HLTH M10IW', 'HLTH M10IX', 'HLTH M10KX', 'HLTH M10OI', 'HLTH M10OJ', 'HLTH M10SV', 'HLTH M10UT', 'HLTH M10VU', 'HLTH M10WD', 'HLTH M1111', 'HLTH M1156', 'HLTH M1160', 'HLTH M1177', 'HLTH M11BM', 'HLTH M11DD', 'HLTH M11DS', 'HLTH M11FQ', 'HLTH M1209', 'HLTH M1226', 'HLTH M1227', 'HUMA M1057', 'HVAC M1031', 'HVAC M10IN', 'HVAC M10QI', 'INDT M1001', 'INDT M1018', 'INDT M1022', 'INDT M1026', 'INDT M1032', 'INDT M1040', 'INDT M1051', 'INDT M1053', 'INDT M1060', 'INDT M1073', 'INDT M1094', 'INDT M10CB', 'INDT M10DW', 'INDT M10ED', 'INDT M10ET', 'INDT M10FC', 'INDT M10FK', 'INDT M10HD', 'INDT M10HE', 'INDT M10IR', 'INDT M10IU', 'INDT M10KR', 'INDT M10LF', 'INDT M10LL', 'INDT M10MF', 'INDT M10MG', 'INDT M10MW', 'INDT M10NG', 'INDT M10OD', 'INDT M10OW', 'INDT M10PN', 'INDT M10PO', 'INDT M10PP', 'INDT M10PQ', 'INDT M10PT', 'INDT M10PV', 'INDT M10QH', 'INDT M10SS', 'INDT M10TW', 'INDT M10UX', 'INDT M10VA', 'INDT M10WT', 'INDT M10YP', 'INDT M10YT', 'INDT M1100', 'INDT M1117', 'INDT M1119', 'INDT M1121', 'INDT M1149', 'INDT M1150', 'INDT M1152', 'INDT M1153', 'ITIS M1060', 'ITIS M1131', 'ITIS M11BU', 'ITIS M11QA', 'ITIS M12JW', 'MACH M10DX', 'MACH M10ET', 'MACH M10HX', 'MANU M1016', 'MANU M10DH', 'MANU M10DO', 'MANU M10DW', 'MANU M10ED', 'MANU M10FQ', 'MANU M10FS', 'MANU M10FT', 'MANU M10FX', 'MANU M10GG', 'MANU M10HU', 'MANU M10HZ', 'MANU M10IB', 'MANU M10IC', 'MANU M10IH', 'MANU M10KE', 'MULT M10KB', 'MULT M10VM', 'MULT M10ZD', 'NRSR M1028', 'NRSR M1034', 'NRSR M1052', 'NRSR M11EF', 'NRSR M11HJ', 'NRSR M11HW', 'NRSR M11IS', 'NRSR M11JF', 'NRSR M11JY', 'NRSR M11KH', 'NRSR M11OV', 'NRSR M1210', 'OSHA M1014', 'PHSC M10AQ', 'PUBS M1002', 'RADT M10CI', 'RSPT M10ML', 'SOCS M1008', 'SOCS M1020', 'SOCS M10AB', 'SOCS M9001', 'SONO M10CV', 'VNRS M10BG', 'WELD M10MM', 'WELD M10UI', 'WELD M10VE', 'WELD M1166', 'WELD M1181', 'WELD M9046', 'WWKF M1012', 'WWKF M1013', 'WWKF M10AA', 'WWKF M10AB', 'WWKF M10AV', 'WWKF M10BA', 'WWKF M10BF', 'WWKF M10CR', 'WWKF M10DL', 'WWKF M10DM', 'WWKF M10DQ', 'WWKF M10DU', 'WWKF M10DY'))), 'still_folded_away', (select count(*) from public.kb_curation where field = 'merge_into' and course_id in ('ANTM M10GJ', 'AUTO M1012', 'AUTO M10GR', 'AUTO M10NL', 'BRDC M10IX', 'PCST M1126', 'CULN M10BT', 'HTEC M1111', 'NRSR M11ST', 'ENVS M1120', 'HVAC M10HG', 'CNST M10SX', 'CNST M10WT', 'MULT M10CV', 'NRSR M10FY', 'VNRS M11HW', 'VNRS M11JF', 'VNRS M11KH', 'NRSR M11QB', 'PUBS M10QO', 'RADT M1041', 'RADT M10CJ', 'RSPT M10AU', 'RSPT M10EY', 'RSPT M10HU', 'RSPT M10IX', 'RSPT M10JL', 'MDIR M10ML', 'NRSR M11SU', 'WELD M10NO', 'WELD M10RZ', 'WELD M10WH', 'WELD M10WT', 'WWKF M10EI')))",
+  "sql": "select jsonb_build_object('ours', (select count(*) from public.kb_curation where reviewer_email = 'course-subject-moves@bot'), 'left_on_an_old_number', (select count(*) from public.kb_curation where course_id in ('AGAS M1018', 'AGAS M1021', 'AGAS M1033', 'AGAS M1037', 'AGAS M1038', 'AGAS M1043', 'AGAS M10GG', 'AGAS M10GH', 'AGAS M10GI', 'AGAS M10GJ', 'AGAS M10GK', 'AGAS M10GY', 'AGAS M10HH', 'AGAS M10HJ', 'AGAS M10HK', 'AGAS M10HL', 'AGAS M10HM', 'AGAS M10HN', 'AGAS M10IG', 'AGAS M10IH', 'AGAS M10JF', 'AGAS M10NO', 'AGAS M10NP', 'AGAS M10UE', 'AGAS M10UJ', 'AGAS M10VK', 'AGAS M1129', 'AGMA M1023', 'AGMA M1073', 'AGMA M10BE', 'AGMA M10PJ', 'AGMA M10QV', 'AGMA M10QW', 'AGMA M1114', 'AGRI M10IO', 'AGRI M1127', 'ARCH M1009', 'ARCH M1112', 'ARTS M1164', 'ARTS M1557', 'BRDC M1016', 'BRDC M1036', 'BRDC M10JN', 'BRDC M10JQ', 'BSOT M1043', 'BSOT M1108', 'BSOT M1477', 'BUSI M1084', 'BUSI M10AJ', 'BUSI M10DE', 'BUSI M10ID', 'BUSI M10JZ', 'BUSI M10KV', 'BUSI M10MC', 'BUSI M10OU', 'BUSI M10XD', 'BUSI M10YH', 'BUSI M10YX', 'BUSI M1176', 'BUSI M11EB', 'BUSI M11EC', 'BUSI M11LG', 'BUSI M11NG', 'BUSI M11NX', 'BUSI M11SB', 'BUSI M11SC', 'BUSI M11SL', 'BUSI M11TQ', 'BUSI M1217', 'BUSI M1246', 'BUSI M1327', 'BUSI M1444', 'CDEV M1183', 'CNSM M10CO', 'CNST M1012', 'COMP M1070', 'COMP M1490', 'COUN M10AF', 'COUN M10AK', 'COUN M10BA', 'COUN M10SD', 'CRIM M1126', 'CSIS M12NN', 'CSIS M12NT', 'CSIS M12NW', 'CSIS M1496', 'CULN M1141', 'CULN M1157', 'DRAF M10CC', 'DRAF M10JK', 'EDTC M1002', 'ELCT M1018', 'ELCT M1021', 'ELCT M1022', 'ELCT M1055', 'ELCT M1083', 'ELCT M10AB', 'ELCT M10AC', 'ELCT M10AE', 'ELCT M10AF', 'ELCT M10AG', 'ELCT M10AH', 'ELCT M10AI', 'ELCT M10AK', 'ELCT M10AL', 'ELCT M10AM', 'ELCT M10AP', 'ELCT M10AS', 'ELCT M10AT', 'ELCT M10AU', 'ELCT M10AV', 'ELCT M10AW', 'ELCT M10AX', 'ELCT M10AY', 'ELCT M10BB', 'ELCT M10BC', 'ELCT M10BP', 'ELCT M10BR', 'ELCT M10BS', 'ELCT M10BV', 'ELCT M10BX', 'ELCT M10BY', 'ELCT M10CF', 'ELCT M10CL', 'ELCT M10CO', 'ELCT M10CQ', 'ELCT M10CS', 'ELCT M10CX', 'ELCT M10CY', 'ELCT M10DE', 'ELCT M10DI', 'ELCT M10DJ', 'ELCT M10DK', 'ELCT M10DL', 'ELCT M10DM', 'ELCT M10DN', 'ELCT M10DO', 'ELCT M10DP', 'ELCT M10DQ', 'ELCT M10DS', 'ELCT M10EB', 'ELCT M10EC', 'ELCT M10ED', 'ELCT M10EF', 'ELCT M10EG', 'ELEC M10GU', 'ELET M1068', 'ELET M1076', 'ELET M10CX', 'ELET M10MM', 'EMST M90BF', 'ENVR M10CX', 'ENVR M10CY', 'ENVS M10CX', 'ENVS M10DJ', 'ENVS M10FS', 'ENVS M10HH', 'ENVS M10HI', 'ENVS M10IO', 'ENVS M10JJ', 'ENVS M10MM', 'ENVS M10MR', 'ENVS M10MT', 'ENVS M10ND', 'ENVS M10SC', 'ENVS M10SG', 'FASH M1020', 'FCSH M1038', 'FCSH M1040', 'FCSH M10GG', 'FCSH M10IT', 'FDNT M10DG', 'FDNT M10DS', 'FDNT M90AE', 'FIRE M11HD', 'FIRE M11HX', 'FREN M11IB', 'GFCD M9002', 'HLTH M1004', 'HLTH M1005', 'HLTH M1021', 'HLTH M1022', 'HLTH M1031', 'HLTH M1033', 'HLTH M1035', 'HLTH M1036', 'HLTH M1037', 'HLTH M1044', 'HLTH M1098', 'HLTH M10CA', 'HLTH M10CI', 'HLTH M10CJ', 'HLTH M10CQ', 'HLTH M10EP', 'HLTH M10IV', 'HLTH M10IW', 'HLTH M10IX', 'HLTH M10JA', 'HLTH M10KX', 'HLTH M10OI', 'HLTH M10OJ', 'HLTH M10SV', 'HLTH M10TL', 'HLTH M10UT', 'HLTH M10VU', 'HLTH M10WD', 'HLTH M1111', 'HLTH M1156', 'HLTH M1160', 'HLTH M1177', 'HLTH M1178', 'HLTH M11BM', 'HLTH M11DD', 'HLTH M11DS', 'HLTH M11FQ', 'HLTH M1209', 'HLTH M1226', 'HLTH M1227', 'HLTH M9006', 'HLTH M9023', 'HLTH M90AZ', 'HLTH M90BA', 'HLTH M90BB', 'HLTH M90BC', 'HLTH M90BD', 'HLTH M90DO', 'HLTH M90DP', 'HLTH M90DQ', 'HLTH M90DR', 'HLTH M90DS', 'HLTH M90DU', 'HLTH M90DV', 'HLTH M90EM', 'HLTH M90FB', 'HLTH M90FC', 'HLTH M90FN', 'HLTH M90FQ', 'HLTH M90FR', 'HLTH M90GG', 'HUMA M1057', 'HVAC M1031', 'HVAC M10IN', 'HVAC M10QI', 'INDT M1001', 'INDT M1018', 'INDT M1022', 'INDT M1026', 'INDT M1032', 'INDT M1040', 'INDT M1051', 'INDT M1053', 'INDT M1060', 'INDT M1073', 'INDT M1094', 'INDT M10CB', 'INDT M10DW', 'INDT M10ED', 'INDT M10ET', 'INDT M10FC', 'INDT M10FK', 'INDT M10HD', 'INDT M10HE', 'INDT M10IR', 'INDT M10IU', 'INDT M10KR', 'INDT M10LF', 'INDT M10LL', 'INDT M10MF', 'INDT M10MG', 'INDT M10MW', 'INDT M10NG', 'INDT M10OD', 'INDT M10OW', 'INDT M10PN', 'INDT M10PO', 'INDT M10PP', 'INDT M10PQ', 'INDT M10PT', 'INDT M10PV', 'INDT M10QH', 'INDT M10SS', 'INDT M10TW', 'INDT M10UX', 'INDT M10VA', 'INDT M10WT', 'INDT M10YP', 'INDT M10YT', 'INDT M1100', 'INDT M1117', 'INDT M1119', 'INDT M1121', 'INDT M1149', 'INDT M1150', 'INDT M1152', 'INDT M1153', 'ITIS M1060', 'ITIS M1131', 'ITIS M11BU', 'ITIS M11QA', 'ITIS M12JW', 'MACH M10DX', 'MACH M10ET', 'MACH M10HX', 'MANU M1016', 'MANU M10DH', 'MANU M10DO', 'MANU M10DW', 'MANU M10ED', 'MANU M10FQ', 'MANU M10FS', 'MANU M10FT', 'MANU M10FX', 'MANU M10GG', 'MANU M10HU', 'MANU M10HZ', 'MANU M10IB', 'MANU M10IC', 'MANU M10IH', 'MANU M10KE', 'MULT M10KB', 'MULT M10VM', 'MULT M10ZD', 'NRSR M1011', 'NRSR M1027', 'NRSR M1028', 'NRSR M1032', 'NRSR M1033', 'NRSR M1034', 'NRSR M1036', 'NRSR M1037', 'NRSR M1052', 'NRSR M10AA', 'NRSR M10KU', 'NRSR M10KX', 'NRSR M10KY', 'NRSR M10NF', 'NRSR M10NG', 'NRSR M10NH', 'NRSR M10NI', 'NRSR M10NJ', 'NRSR M10NK', 'NRSR M10NL', 'NRSR M10NM', 'NRSR M10NN', 'NRSR M10NO', 'NRSR M10NV', 'NRSR M11EF', 'NRSR M11HJ', 'NRSR M11HW', 'NRSR M11IS', 'NRSR M11JF', 'NRSR M11JY', 'NRSR M11KH', 'NRSR M11OV', 'NRSR M11PA', 'NRSR M1210', 'NRSR M1238', 'NRSR M9003', 'NRSR M9004', 'NRSR M9006', 'NRSR M9007', 'NRSR M9008', 'NRSR M90AV', 'NRSR M90AW', 'NRSR M90AX', 'NRSR M90BA', 'NRSR M90BB', 'NRSR M90BC', 'NRSR M90BD', 'NRSR M90BE', 'NRSR M90BF', 'NRSR M90BG', 'OSHA M1014', 'PHSC M10AQ', 'PUBS M1002', 'RADT M10CI', 'RSPT M10ML', 'SOCS M1008', 'SOCS M1020', 'SOCS M10AB', 'SOCS M9001', 'SONO M10CV', 'VNRS M10BG', 'VNRS M10CM', 'WELD M10MM', 'WELD M10UI', 'WELD M10VE', 'WELD M1166', 'WELD M1181', 'WELD M9046', 'WWKF M1012', 'WWKF M1013', 'WWKF M10AA', 'WWKF M10AB', 'WWKF M10AV', 'WWKF M10BA', 'WWKF M10BF', 'WWKF M10CR', 'WWKF M10DL', 'WWKF M10DM', 'WWKF M10DQ', 'WWKF M10DU', 'WWKF M10DY') or (field in ('merge_into', 'honors_of') and value in ('AGAS M1018', 'AGAS M1021', 'AGAS M1033', 'AGAS M1037', 'AGAS M1038', 'AGAS M1043', 'AGAS M10GG', 'AGAS M10GH', 'AGAS M10GI', 'AGAS M10GJ', 'AGAS M10GK', 'AGAS M10GY', 'AGAS M10HH', 'AGAS M10HJ', 'AGAS M10HK', 'AGAS M10HL', 'AGAS M10HM', 'AGAS M10HN', 'AGAS M10IG', 'AGAS M10IH', 'AGAS M10JF', 'AGAS M10NO', 'AGAS M10NP', 'AGAS M10UE', 'AGAS M10UJ', 'AGAS M10VK', 'AGAS M1129', 'AGMA M1023', 'AGMA M1073', 'AGMA M10BE', 'AGMA M10PJ', 'AGMA M10QV', 'AGMA M10QW', 'AGMA M1114', 'AGRI M10IO', 'AGRI M1127', 'ARCH M1009', 'ARCH M1112', 'ARTS M1164', 'ARTS M1557', 'BRDC M1016', 'BRDC M1036', 'BRDC M10JN', 'BRDC M10JQ', 'BSOT M1043', 'BSOT M1108', 'BSOT M1477', 'BUSI M1084', 'BUSI M10AJ', 'BUSI M10DE', 'BUSI M10ID', 'BUSI M10JZ', 'BUSI M10KV', 'BUSI M10MC', 'BUSI M10OU', 'BUSI M10XD', 'BUSI M10YH', 'BUSI M10YX', 'BUSI M1176', 'BUSI M11EB', 'BUSI M11EC', 'BUSI M11LG', 'BUSI M11NG', 'BUSI M11NX', 'BUSI M11SB', 'BUSI M11SC', 'BUSI M11SL', 'BUSI M11TQ', 'BUSI M1217', 'BUSI M1246', 'BUSI M1327', 'BUSI M1444', 'CDEV M1183', 'CNSM M10CO', 'CNST M1012', 'COMP M1070', 'COMP M1490', 'COUN M10AF', 'COUN M10AK', 'COUN M10BA', 'COUN M10SD', 'CRIM M1126', 'CSIS M12NN', 'CSIS M12NT', 'CSIS M12NW', 'CSIS M1496', 'CULN M1141', 'CULN M1157', 'DRAF M10CC', 'DRAF M10JK', 'EDTC M1002', 'ELCT M1018', 'ELCT M1021', 'ELCT M1022', 'ELCT M1055', 'ELCT M1083', 'ELCT M10AB', 'ELCT M10AC', 'ELCT M10AE', 'ELCT M10AF', 'ELCT M10AG', 'ELCT M10AH', 'ELCT M10AI', 'ELCT M10AK', 'ELCT M10AL', 'ELCT M10AM', 'ELCT M10AP', 'ELCT M10AS', 'ELCT M10AT', 'ELCT M10AU', 'ELCT M10AV', 'ELCT M10AW', 'ELCT M10AX', 'ELCT M10AY', 'ELCT M10BB', 'ELCT M10BC', 'ELCT M10BP', 'ELCT M10BR', 'ELCT M10BS', 'ELCT M10BV', 'ELCT M10BX', 'ELCT M10BY', 'ELCT M10CF', 'ELCT M10CL', 'ELCT M10CO', 'ELCT M10CQ', 'ELCT M10CS', 'ELCT M10CX', 'ELCT M10CY', 'ELCT M10DE', 'ELCT M10DI', 'ELCT M10DJ', 'ELCT M10DK', 'ELCT M10DL', 'ELCT M10DM', 'ELCT M10DN', 'ELCT M10DO', 'ELCT M10DP', 'ELCT M10DQ', 'ELCT M10DS', 'ELCT M10EB', 'ELCT M10EC', 'ELCT M10ED', 'ELCT M10EF', 'ELCT M10EG', 'ELEC M10GU', 'ELET M1068', 'ELET M1076', 'ELET M10CX', 'ELET M10MM', 'EMST M90BF', 'ENVR M10CX', 'ENVR M10CY', 'ENVS M10CX', 'ENVS M10DJ', 'ENVS M10FS', 'ENVS M10HH', 'ENVS M10HI', 'ENVS M10IO', 'ENVS M10JJ', 'ENVS M10MM', 'ENVS M10MR', 'ENVS M10MT', 'ENVS M10ND', 'ENVS M10SC', 'ENVS M10SG', 'FASH M1020', 'FCSH M1038', 'FCSH M1040', 'FCSH M10GG', 'FCSH M10IT', 'FDNT M10DG', 'FDNT M10DS', 'FDNT M90AE', 'FIRE M11HD', 'FIRE M11HX', 'FREN M11IB', 'GFCD M9002', 'HLTH M1004', 'HLTH M1005', 'HLTH M1021', 'HLTH M1022', 'HLTH M1031', 'HLTH M1033', 'HLTH M1035', 'HLTH M1036', 'HLTH M1037', 'HLTH M1044', 'HLTH M1098', 'HLTH M10CA', 'HLTH M10CI', 'HLTH M10CJ', 'HLTH M10CQ', 'HLTH M10EP', 'HLTH M10IV', 'HLTH M10IW', 'HLTH M10IX', 'HLTH M10JA', 'HLTH M10KX', 'HLTH M10OI', 'HLTH M10OJ', 'HLTH M10SV', 'HLTH M10TL', 'HLTH M10UT', 'HLTH M10VU', 'HLTH M10WD', 'HLTH M1111', 'HLTH M1156', 'HLTH M1160', 'HLTH M1177', 'HLTH M1178', 'HLTH M11BM', 'HLTH M11DD', 'HLTH M11DS', 'HLTH M11FQ', 'HLTH M1209', 'HLTH M1226', 'HLTH M1227', 'HLTH M9006', 'HLTH M9023', 'HLTH M90AZ', 'HLTH M90BA', 'HLTH M90BB', 'HLTH M90BC', 'HLTH M90BD', 'HLTH M90DO', 'HLTH M90DP', 'HLTH M90DQ', 'HLTH M90DR', 'HLTH M90DS', 'HLTH M90DU', 'HLTH M90DV', 'HLTH M90EM', 'HLTH M90FB', 'HLTH M90FC', 'HLTH M90FN', 'HLTH M90FQ', 'HLTH M90FR', 'HLTH M90GG', 'HUMA M1057', 'HVAC M1031', 'HVAC M10IN', 'HVAC M10QI', 'INDT M1001', 'INDT M1018', 'INDT M1022', 'INDT M1026', 'INDT M1032', 'INDT M1040', 'INDT M1051', 'INDT M1053', 'INDT M1060', 'INDT M1073', 'INDT M1094', 'INDT M10CB', 'INDT M10DW', 'INDT M10ED', 'INDT M10ET', 'INDT M10FC', 'INDT M10FK', 'INDT M10HD', 'INDT M10HE', 'INDT M10IR', 'INDT M10IU', 'INDT M10KR', 'INDT M10LF', 'INDT M10LL', 'INDT M10MF', 'INDT M10MG', 'INDT M10MW', 'INDT M10NG', 'INDT M10OD', 'INDT M10OW', 'INDT M10PN', 'INDT M10PO', 'INDT M10PP', 'INDT M10PQ', 'INDT M10PT', 'INDT M10PV', 'INDT M10QH', 'INDT M10SS', 'INDT M10TW', 'INDT M10UX', 'INDT M10VA', 'INDT M10WT', 'INDT M10YP', 'INDT M10YT', 'INDT M1100', 'INDT M1117', 'INDT M1119', 'INDT M1121', 'INDT M1149', 'INDT M1150', 'INDT M1152', 'INDT M1153', 'ITIS M1060', 'ITIS M1131', 'ITIS M11BU', 'ITIS M11QA', 'ITIS M12JW', 'MACH M10DX', 'MACH M10ET', 'MACH M10HX', 'MANU M1016', 'MANU M10DH', 'MANU M10DO', 'MANU M10DW', 'MANU M10ED', 'MANU M10FQ', 'MANU M10FS', 'MANU M10FT', 'MANU M10FX', 'MANU M10GG', 'MANU M10HU', 'MANU M10HZ', 'MANU M10IB', 'MANU M10IC', 'MANU M10IH', 'MANU M10KE', 'MULT M10KB', 'MULT M10VM', 'MULT M10ZD', 'NRSR M1011', 'NRSR M1027', 'NRSR M1028', 'NRSR M1032', 'NRSR M1033', 'NRSR M1034', 'NRSR M1036', 'NRSR M1037', 'NRSR M1052', 'NRSR M10AA', 'NRSR M10KU', 'NRSR M10KX', 'NRSR M10KY', 'NRSR M10NF', 'NRSR M10NG', 'NRSR M10NH', 'NRSR M10NI', 'NRSR M10NJ', 'NRSR M10NK', 'NRSR M10NL', 'NRSR M10NM', 'NRSR M10NN', 'NRSR M10NO', 'NRSR M10NV', 'NRSR M11EF', 'NRSR M11HJ', 'NRSR M11HW', 'NRSR M11IS', 'NRSR M11JF', 'NRSR M11JY', 'NRSR M11KH', 'NRSR M11OV', 'NRSR M11PA', 'NRSR M1210', 'NRSR M1238', 'NRSR M9003', 'NRSR M9004', 'NRSR M9006', 'NRSR M9007', 'NRSR M9008', 'NRSR M90AV', 'NRSR M90AW', 'NRSR M90AX', 'NRSR M90BA', 'NRSR M90BB', 'NRSR M90BC', 'NRSR M90BD', 'NRSR M90BE', 'NRSR M90BF', 'NRSR M90BG', 'OSHA M1014', 'PHSC M10AQ', 'PUBS M1002', 'RADT M10CI', 'RSPT M10ML', 'SOCS M1008', 'SOCS M1020', 'SOCS M10AB', 'SOCS M9001', 'SONO M10CV', 'VNRS M10BG', 'VNRS M10CM', 'WELD M10MM', 'WELD M10UI', 'WELD M10VE', 'WELD M1166', 'WELD M1181', 'WELD M9046', 'WWKF M1012', 'WWKF M1013', 'WWKF M10AA', 'WWKF M10AB', 'WWKF M10AV', 'WWKF M10BA', 'WWKF M10BF', 'WWKF M10CR', 'WWKF M10DL', 'WWKF M10DM', 'WWKF M10DQ', 'WWKF M10DU', 'WWKF M10DY'))), 'still_folded_away', (select count(*) from public.kb_curation where field = 'merge_into' and course_id in ('ANTM M10GJ', 'AUTO M1012', 'AUTO M10GR', 'AUTO M10NL', 'BRDC M10IX', 'PCST M1126', 'CULN M10BT', 'HTEC M1111', 'PTAS M10DL', 'NRSR M11ST', 'ENVS M1120', 'HVAC M10HG', 'CNST M10SX', 'CNST M10WT', 'MULT M10CV', 'NRSR M10FY', 'VNRS M11HW', 'VNRS M11JF', 'VNRS M11KH', 'NRSR M11QB', 'PUBS M10QO', 'RADT M1041', 'RADT M10CJ', 'RSPT M10AU', 'RSPT M10EY', 'RSPT M10HU', 'RSPT M10IX', 'RSPT M10JL', 'MDIR M10ML', 'NRSR M11SU', 'HTEC M10JY', 'WELD M10RZ', 'WELD M10WH', 'WELD M10WT', 'WWKF M10EI')))",
   "expect": {
-   "ours": 258,
+   "ours": 253,
    "left_on_an_old_number": 0,
    "still_folded_away": 0
   }
@@ -479,6 +480,21 @@
   },
   {
    "kind": "repoint",
+   "course_id": "PTAS M10AC",
+   "field": "merge_into",
+   "before": {
+    "value": "NRSR M1011",
+    "saved_by": "automerge-titlelane-v1@bot",
+    "saved_at": "2026-06-13T17:47:56.243497+00:00"
+   },
+   "after": "HLTH M10CQ",
+   "numbers": [
+    0
+   ],
+   "courses": 1
+  },
+  {
+   "kind": "repoint",
    "course_id": "RADT M10CK",
    "field": "merge_into",
    "before": {
@@ -686,6 +702,21 @@
     0
    ],
    "courses": 3
+  },
+  {
+   "kind": "release",
+   "course_id": "HLTH M10CQ",
+   "field": "merge_into",
+   "before": {
+    "value": "NRSR M1011",
+    "saved_by": "automerge-titlelane-v1@bot",
+    "saved_at": "2026-06-13T17:47:56.243497+00:00"
+   },
+   "after": null,
+   "numbers": [
+    0
+   ],
+   "courses": 1
   },
   {
    "kind": "release",
@@ -1004,12 +1035,12 @@
   },
   {
    "kind": "release",
-   "course_id": "WELD M10NO",
+   "course_id": "VNRS M10CM",
    "field": "merge_into",
    "before": {
-    "value": "CNST M1181",
-    "saved_by": "cobix@bot",
-    "saved_at": "2026-12-17T19:11:12.996026+00:00"
+    "value": "NRSR M1101",
+    "saved_by": "automerge-v1@bot",
+    "saved_at": "2026-06-12T22:47:01.69179+00:00"
    },
    "after": null,
    "numbers": [
@@ -1192,7 +1223,7 @@
    "course_id": "CN:CCC000188914",
    "field": "merge_into",
    "before": null,
-   "after": "ELEC M10YA",
+   "after": "ELEC M10XZ",
    "numbers": [
     0
    ],
@@ -1237,28 +1268,6 @@
    "field": "merge_into",
    "before": null,
    "after": "RSPT M10NN",
-   "numbers": [
-    0
-   ],
-   "courses": 1
-  },
-  {
-   "kind": "course",
-   "course_id": "CN:CCC000321177",
-   "field": "merge_into",
-   "before": null,
-   "after": "MACH M1082",
-   "numbers": [
-    0
-   ],
-   "courses": 1
-  },
-  {
-   "kind": "course",
-   "course_id": "CN:CCC000351081",
-   "field": "merge_into",
-   "before": null,
-   "after": "MACH M1082",
    "numbers": [
     0
    ],
@@ -1365,17 +1374,6 @@
   },
   {
    "kind": "course",
-   "course_id": "CN:CCC000430372",
-   "field": "merge_into",
-   "before": null,
-   "after": "DRAF M10LW",
-   "numbers": [
-    0
-   ],
-   "courses": 1
-  },
-  {
-   "kind": "course",
    "course_id": "CN:CCC000431042",
    "field": "merge_into",
    "before": null,
@@ -1423,7 +1421,7 @@
    "course_id": "CN:CCC000441103",
    "field": "merge_into",
    "before": null,
-   "after": "VNRS M10BG",
+   "after": "VNRS M10ER",
    "numbers": [
     0
    ],
@@ -1453,10 +1451,10 @@
   },
   {
    "kind": "course",
-   "course_id": "CN:CCC000516537",
+   "course_id": "CN:CCC000523152",
    "field": "merge_into",
    "before": null,
-   "after": "WELD M10NO",
+   "after": "VNRS M10CM",
    "numbers": [
     0
    ],
@@ -1541,28 +1539,6 @@
   },
   {
    "kind": "course",
-   "course_id": "CN:CCC000570684",
-   "field": "merge_into",
-   "before": null,
-   "after": "WELD M10NO",
-   "numbers": [
-    0
-   ],
-   "courses": 1
-  },
-  {
-   "kind": "course",
-   "course_id": "CN:CCC000570688",
-   "field": "merge_into",
-   "before": null,
-   "after": "WELD M10NO",
-   "numbers": [
-    0
-   ],
-   "courses": 1
-  },
-  {
-   "kind": "course",
    "course_id": "CN:CCC000573481",
    "field": "merge_into",
    "before": null,
@@ -1596,17 +1572,6 @@
   },
   {
    "kind": "course",
-   "course_id": "CN:CCC000591010",
-   "field": "merge_into",
-   "before": null,
-   "after": "HVAC M10VM",
-   "numbers": [
-    0
-   ],
-   "courses": 1
-  },
-  {
-   "kind": "course",
    "course_id": "CN:CCC000593785",
    "field": "merge_into",
    "before": null,
@@ -1622,17 +1587,6 @@
    "field": "merge_into",
    "before": null,
    "after": "COUN M1212",
-   "numbers": [
-    0
-   ],
-   "courses": 1
-  },
-  {
-   "kind": "course",
-   "course_id": "CN:CCC000597323",
-   "field": "merge_into",
-   "before": null,
-   "after": "WELD M10NO",
    "numbers": [
     0
    ],
@@ -1717,17 +1671,6 @@
   },
   {
    "kind": "course",
-   "course_id": "CN:CCC000610540",
-   "field": "merge_into",
-   "before": null,
-   "after": "MACH M1082",
-   "numbers": [
-    0
-   ],
-   "courses": 1
-  },
-  {
-   "kind": "course",
    "course_id": "CN:CCC000614767",
    "field": "merge_into",
    "before": null,
@@ -1750,10 +1693,10 @@
   },
   {
    "kind": "course",
-   "course_id": "CN:CCC000615403",
+   "course_id": "CN:CCC000615484",
    "field": "merge_into",
    "before": null,
-   "after": "MACH M1082",
+   "after": "ELEC M1135",
    "numbers": [
     0
    ],
@@ -1761,10 +1704,10 @@
   },
   {
    "kind": "course",
-   "course_id": "CN:CCC000615484",
+   "course_id": "CN:CCC000615501",
    "field": "merge_into",
    "before": null,
-   "after": "ELEC M1135",
+   "after": "VNRS M10ES",
    "numbers": [
     0
    ],
@@ -1787,6 +1730,28 @@
    "field": "merge_into",
    "before": null,
    "after": "RSPT M10JL",
+   "numbers": [
+    0
+   ],
+   "courses": 1
+  },
+  {
+   "kind": "course",
+   "course_id": "CN:CCC000629200",
+   "field": "merge_into",
+   "before": null,
+   "after": "HTEC M10JZ",
+   "numbers": [
+    0
+   ],
+   "courses": 1
+  },
+  {
+   "kind": "course",
+   "course_id": "CN:CCC000629201",
+   "field": "merge_into",
+   "before": null,
+   "after": "HTEC M10JZ",
    "numbers": [
     0
    ],
@@ -1871,17 +1836,6 @@
   },
   {
    "kind": "course",
-   "course_id": "CN:CCC000645789",
-   "field": "merge_into",
-   "before": null,
-   "after": "WELD M10NO",
-   "numbers": [
-    0
-   ],
-   "courses": 1
-  },
-  {
-   "kind": "course",
    "course_id": "CN:CCC000646767",
    "field": "merge_into",
    "before": null,
@@ -1908,6 +1862,17 @@
    "field": "merge_into",
    "before": null,
    "after": "SONO M10ED",
+   "numbers": [
+    0
+   ],
+   "courses": 1
+  },
+  {
+   "kind": "course",
+   "course_id": "CN:CCC000650870",
+   "field": "merge_into",
+   "before": null,
+   "after": "HTEC M10KA",
    "numbers": [
     0
    ],
@@ -1952,17 +1917,6 @@
    "field": "merge_into",
    "before": null,
    "after": "GFCD M1069",
-   "numbers": [
-    0
-   ],
-   "courses": 1
-  },
-  {
-   "kind": "course",
-   "course_id": "CN:CCC000657039",
-   "field": "merge_into",
-   "before": null,
-   "after": "ELEC M10XZ",
    "numbers": [
     0
    ],
@@ -2288,7 +2242,37 @@
   },
   {
    "kind": "bulk approval",
+   "course_id": "HLTH M1036",
+   "field": "discipline_bulk_confirm",
+   "before": {
+    "value": "Health",
+    "saved_by": "cc-subjects-s879@bot",
+    "saved_at": "2026-12-27T17:49:24.542955+00:00"
+   },
+   "after": null,
+   "numbers": [
+    0
+   ],
+   "courses": 0
+  },
+  {
+   "kind": "bulk approval",
    "course_id": "HLTH M1177",
+   "field": "discipline_bulk_confirm",
+   "before": {
+    "value": "Health",
+    "saved_by": "cc-subjects-s879@bot",
+    "saved_at": "2026-12-27T17:49:24.542955+00:00"
+   },
+   "after": null,
+   "numbers": [
+    0
+   ],
+   "courses": 0
+  },
+  {
+   "kind": "bulk approval",
+   "course_id": "HLTH M1178",
    "field": "discipline_bulk_confirm",
    "before": {
     "value": "Health",
@@ -2334,6 +2318,21 @@
   {
    "kind": "bulk approval",
    "course_id": "HLTH M1227",
+   "field": "discipline_bulk_confirm",
+   "before": {
+    "value": "Health",
+    "saved_by": "cc-subjects-s879@bot",
+    "saved_at": "2026-12-27T17:49:24.542955+00:00"
+   },
+   "after": null,
+   "numbers": [
+    0
+   ],
+   "courses": 0
+  },
+  {
+   "kind": "bulk approval",
+   "course_id": "HLTH M9006",
    "field": "discipline_bulk_confirm",
    "before": {
     "value": "Health",
@@ -2504,6 +2503,21 @@
     "value": "Nursing",
     "saved_by": "cc-subjects-s880@bot",
     "saved_at": "2026-12-27T19:33:58.694425+00:00"
+   },
+   "after": null,
+   "numbers": [
+    0
+   ],
+   "courses": 0
+  },
+  {
+   "kind": "bulk approval",
+   "course_id": "NRSR M1036",
+   "field": "discipline_bulk_confirm",
+   "before": {
+    "value": "Nursing",
+    "saved_by": "cc-subjects-s880c@bot",
+    "saved_at": "2026-12-30T16:11:00.59736+00:00"
    },
    "after": null,
    "numbers": [
@@ -2702,6 +2716,17 @@
    "field": "cross_listed_disciplines",
    "before": null,
    "after": "Biological Sciences",
+   "numbers": [
+    0
+   ],
+   "courses": 0
+  },
+  {
+   "kind": "also listed",
+   "course_id": "ARCH M1009",
+   "field": "cross_listed_disciplines",
+   "before": null,
+   "after": "Architecture",
    "numbers": [
     0
    ],

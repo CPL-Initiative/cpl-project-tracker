@@ -12,18 +12,18 @@ related:
 
 # The ruled courses move at the next renumbering
 
-Sam typed in session on January 1, 2027, 4:32 PM Pacific: "y to all 551 as recommended!". Nothing has moved. Every new number below is a would-be number that nothing reserves: the apply plans again on its own day. `kb/_course_subject_moves.py` writes this page from `kb/reference/course_subject_moves_2027-01-02_plan.json`; the ruled list is `kb/reference/course_subject_moves_2027-01-02.csv`.
+Sam typed in session on January 1, 2027, *4:32 PM Pacific: "y to all 551 as recommended!"*; *6:20 PM Pacific: "Yes follow my Dec answers"*; *3:30 PM Pacific: "put all nurse aide courses under health care ancillaries"*. Nothing has moved. Every new number below is a would-be number that nothing reserves: the apply plans again on its own day. `kb/_course_subject_moves.py` writes this page from `kb/reference/course_subject_moves_2027-01-02_plan.json`; the ruled lists are `kb/reference/course_subject_moves_2027-01-02.csv` and `kb/reference/course_subject_moves_2027-01-02_nurse_aides.csv`.
 
 ## Where the classes go
 
-767 classes go, from 368 common courses: 319 common courses move whole, and 49 give some of their classes.
+898 classes go, from 438 common courses: 386 common courses move whole, and 52 give some of their classes.
 
 | Kind of class | Classes | Common courses | To | One real class |
 |---|---|---|---|---|
-| One of a kind | 180 | 59 | Electromechanical Technology, Environmental Technologies, Counseling, and 44 more | Moorpark College ANCT M17, Animal Diversity |
+| Nurse aides | 170 | 76 | Health Care Ancillaries | American River College NURSE 100, Nurse Assistant |
+| One of a kind | 166 | 58 | Electromechanical Technology, Environmental Technologies, Counseling, and 42 more | Moorpark College ANCT M17, Animal Diversity |
 | Electrician's work | 65 | 44 | Electricity | Hartnell College CMA 64, Electrical Systems |
 | Ironworkers, cranes and road building | 51 | 31 | Construction Technology, Welding, Marine Diving Technology | Santa Barbara City College MDT 108, Rigging |
-| Nurse aides | 39 | 6 | Health Care Ancillaries | American River College NURSE 100, Nurse Assistant |
 | Zoo and exotic animals | 32 | 25 | Animal Training and Management | Moorpark College ANCT M01B, Animal Care & Handling II |
 | Home health aides and caregivers | 30 | 3 | Health Care Ancillaries | Rio Hondo College HS 052L, Home Health Aide Training Course Lab |
 | Hospital practice and other classes that stand with the wrong health field | 25 | 12 | Radiological Technology, Respiratory Technologies, Dental Technology, and 2 more | Foothill College RSPT 070C, CLINICAL ROTATION III |
@@ -38,6 +38,7 @@ Sam typed in session on January 1, 2027, 4:32 PM Pacific: "y to all 551 as recom
 | Commercial diving | 16 | 15 | Marine Diving Technology | Santa Barbara City College MDT 105, Advanced Scuba Techniques |
 | Firefighters and dangerous materials emergencies | 15 | 11 | Fire Technology, Emergency Medical Technologies | Palo Verde College FST 86, Explorer Academy |
 | Medical assistants | 15 | 5 | Health Care Ancillaries | Coalinga College HS 82, Medical Assisting Administrative |
+| Answered in December | 12 | 3 | Drafting/CADD, Licensed Vocational Nursing | American River College STMFT 114, Advanced AutoCAD for Steamfitters |
 | Websites, data displays and basic computer use | 12 | 5 | Computer Information Systems | College of Alameda CIS 70, Introduction to Tableau Analytics |
 | Electronic circuits, radio and small computer chips | 11 | 7 | Electronics | Irvine Valley College ET 120, INTRODUCTION TO MIRCROPROCESSORS AND MICROCONTROLLERS |
 | Film history and writing for the screen | 11 | 6 | Film and Media Studies | De Anza College F/TV 060B, Screenwriting Fundamentals for Film/Video II |
@@ -57,15 +58,16 @@ Sam typed in session on January 1, 2027, 4:32 PM Pacific: "y to all 551 as recom
 | Medical coding, billing and quality | 4 | 4 | Health Information Technology | Glendale Community College MOA 194, International Classification of Diseases (ICD) Clinical Modifications (CM) Version 10 |
 | Podcasts and radio | 4 | 2 | Broadcasting Technology | College of the Desert RTV 007B, Advanced Podcasting/Radio Production |
 | Addiction counseling | 3 | 3 | Addiction Paraprofessional Training | Saddleback College HS 177, FAMILY DYNAMICS OF ADDICTION AND ABUSE |
+| Physical therapist assistants | 2 | 1 | Physical Therapy Assisting | Chaffey College PTA 23, Acute Care |
 | Robots | 2 | 1 | Robotics | American River College ET 193, Introduction to Robotics and Sensors |
 
 ## What keeps a common course together
 
 - A common course that moves whole takes every class it holds on the day, one that joined since the ruling included (0 so far), and they all end on one common course. `splits()` in the plan's code stops the plan otherwise.
 - The classes of one common course that go to one subject stay together.
-- 321 common courses take the new code; 150 keep their number and the rest take the next free one.
-- 69 groups of classes leave for a home of their own: 34 earlier common courses stand again, and 35 take a new number.
-- 143 homes are listed under a second subject too.
+- 389 common courses take the new code; 181 keep their number and the rest take the next free one.
+- 70 groups of classes leave for a home of their own: 35 earlier common courses stand again, and 35 take a new number.
+- 144 homes are listed under a second subject too.
 
 ## The joins, each read by hand
 
@@ -84,12 +86,13 @@ Sam typed in session on January 1, 2027, 4:32 PM Pacific: "y to all 551 as recom
 - INDT M1073 Carpentry and Construction for Renewable Energy Installers: 12 to ENVS, 1 to CARP. Its number goes with CARP.
 - INDT M1152 IW - Structural Steel Ll: 3 to CNST, 1 to WELD. Its number goes with CNST.
 - INDT M1153 IW - Post - Tension Lll: 3 to CNST, 1 to WELD. Its number goes with CNST.
+- NRSR M1011 Acute Care Nursing Assistant: Vocational Nursing Foundations: 7 to HTEC, 2 to PTAS. Its number goes with HTEC.
 
 ## The credit on file
 
 46 records travel with their common course. 1 more follow a class that leaves by itself, and 1 stay.
 
-A record is offered to the colleges whose classes stand on its common course. Counted that way, offers go from 33,222 to 33,101: 25 records lose some, each because its common course was ruled to give up classes.
+A record is offered to the colleges whose classes stand on its common course. Counted that way, offers go from 33,222 to 33,176: 22 records lose some, each because its common course was ruled to give up classes.
 
 | Credit record | Offers before | After | Why |
 |---|---|---|---|
@@ -107,31 +110,40 @@ A record is offered to the colleges whose classes stand on its common course. Co
 | MAPICA-CTCC9-1-001, Rigging | 7 | 6 | 1 class leaves its common course |
 | MAPICA-IWTC3-1-001, Iron Workers Apprenticeship: H15 | 7 | 6 | 1 class leaves its common course |
 | MAPPRA-R-1-001, Rigging | 7 | 6 | 1 class leaves its common course |
-| MAPCBEN-BR-1-001, Blueprint Reading 1 | 19 | 7 | 13 classes leave its common course |
-| MAPCXS-CT1B-1-001, Construction Trades | 19 | 7 | 13 classes leave its common course |
-| MAPICP-GEC-1-001, General Electrician Certification | 19 | 7 | 13 classes leave its common course |
 | MAPCXI-ATTM-1-001, ASE Certificate Bundles: T7 + T8 with MACS/609 | 6 | 2 | 5 classes leave its common course |
 | MAPICI-ATTM-1-001, ASE Certificate Bundles: T7 + T8 with MACS/609 | 6 | 2 | 5 classes leave its common course |
 | MAPCXS-F1CB-1-001, Introduction to Facilities Maintenance | 4 | 3 | 1 class leaves its common course |
 | MAPPRA-CMSA-1-001, CNC Machine Set-Up and Operation | 3 | 2 | 1 class leaves its common course |
+| MAPCXS-ACNA-1-001, Acute Care Nursing Assistant | 6 | 5 | 2 classes leave its common course |
+| MAPICI-NF-L-1-001, Licensed Vocational Nurse (LVN) License | 28 | 27 | 2 classes leave its common course |
+| MAPCXS-FON-1-001, Nursing Fundamentals | 28 | 27 | 2 classes leave its common course |
 | MAPICI-WC-1-001, Welding Certification | 9 | 8 | 1 class leaves its common course |
-| MAPICI-NWL2-1-001, NCCER Welding Level 2 | 19 | 5 | It follows its earlier card, which stands again |
-| MAPICI-NWL3-1-001, NCCER Welding Level 3 | 19 | 5 | It follows its earlier card, which stands again |
-| MAPICI-NWL4-1-001, NCCER Welding Level 4 | 19 | 5 | It follows its earlier card, which stands again |
 
 ## How sure a join is
 
-The matcher reads titles and catalog descriptions, never units or TOP codes. On 8079 courses already settled, with their own college taken off the card, it was right 4005 times, wrong 31 (0.77 percent of its answers) and gave no answer 4043 times. With the right card taken away altogether it still answered 134 times (1.66 percent); some of those are the same course on two cards.
+The matcher reads titles and catalog descriptions, never units or TOP codes. On 8063 courses already settled, with their own college taken off the card, it was right 4042 times, wrong 31 (0.76 percent of its answers) and gave no answer 3990 times. With the right card taken away altogether it still answered 129 times (1.6 percent); some of those are the same course on two cards.
 
-16 groups have a near common course in their new subject and did not join it. `to_read` in the plan file holds both descriptions side by side: ELCT M10ED Fundamentals of Network Security beside ITIS M1368 Network Security Fundamentals; HLTH M1227 Clinical Experience 4 beside SONO M1003 Clinical Experience 4; ITIS M12JW Menu Management beside CULN M1145 Management by Menu; MANU M1016 Air Conditioning beside HVAC M1126 Air Conditioning; ARTS M1338 Portfolio Development beside PHOT M10JX Photo Portfolio Development; CNST M1181 Blueprint Reading beside WELD M10NP Blueprint Reading/Metallurgy; CRIM M1214 Emergency Vehicle Operations beside FIRE M1261 Basic Emergency Vehicle Operations; DIES M1027 Manual and Automatic Transmissions, Transaxles and Drive Trains beside AUTO M1213 Automotive Automatic Transmissions and Transaxles; DIES M1042 Automotive Heating, Ventilation, and Air Conditioning (HVAC) Systems beside AUTO M1031 Automotive Heating, Ventilation and Air Conditioning; DIES M1042 Ventilation and Air Conditioning Systems beside HVAC M1011 Air Conditioning and Refrigeration Systems; FMED M1115 Introduction to Podcasting/Radio Production beside BRDC M1040 Beginning Podcasting and Radio Production; HVAC M1110 Automotive Heating, Cooling, and Air Conditioning beside AUTO M1029 Automotive Heating and Air Conditioning; INDT M1152 Welding ll- Reinforcing beside WELD M1187 Welding 1; RADT M1087 Clinical Experience 1 beside SONO M1042 Clinical Experience 1; RADT M1088 Clinical Experience 2 beside SONO M1043 Clinical Experience 2; RADT M1089 Clinical Experience 3 beside SONO M1019 Clinical Experience 3.
+16 groups have a near common course in their new subject and did not join it. `to_read` in the plan file holds both descriptions side by side: ELCT M10ED Fundamentals of Network Security beside ITIS M1368 Network Security Fundamentals; HLTH M1227 Clinical Experience 4 beside SONO M1003 Clinical Experience 4; ITIS M12JW Menu Management beside CULN M1145 Management by Menu; MANU M1016 Air Conditioning beside HVAC M1126 Air Conditioning; ARTS M1338 Portfolio Development beside PHOT M10JX Photo Portfolio Development; CRIM M1214 Emergency Vehicle Operations beside FIRE M1261 Basic Emergency Vehicle Operations; DIES M1027 Manual and Automatic Transmissions, Transaxles and Drive Trains beside AUTO M1213 Automotive Automatic Transmissions and Transaxles; DIES M1042 Automotive Heating, Ventilation, and Air Conditioning (HVAC) Systems beside AUTO M1031 Automotive Heating, Ventilation and Air Conditioning; DIES M1042 Ventilation and Air Conditioning Systems beside HVAC M1011 Air Conditioning and Refrigeration Systems; FMED M1115 Introduction to Podcasting/Radio Production beside BRDC M1040 Beginning Podcasting and Radio Production; HEIT M1014 Basic Pharmacology beside VNRS M10BC Basic Pharmacology B; HVAC M1110 Automotive Heating, Cooling, and Air Conditioning beside AUTO M1029 Automotive Heating and Air Conditioning; INDT M1152 Welding ll- Reinforcing beside WELD M1187 Welding 1; RADT M1087 Clinical Experience 1 beside SONO M1042 Clinical Experience 1; RADT M1088 Clinical Experience 2 beside SONO M1043 Clinical Experience 2; RADT M1089 Clinical Experience 3 beside SONO M1019 Clinical Experience 3.
 
 ## Classes of the list that stay
 
 None.
 
+## Common courses that stay by name
+
+- CNST M1181. Blueprint Reading (Metal Trades) stays in Construction Technology, with the trades listed second (Sam, December 17, 2026).
+
+## Held for a person
+
+Three classes of one nurse aide series stay until a person confirms them. Only the college's own course code says nurse aide.
+
+- Santa Barbara City College CNAV NC205, Abuse Reporting (HLTH M90AS): its text teaches any mandated reporter.
+- Santa Barbara City College CNAV NC206, Risk Management (HLTH M90FP): its text teaches safety at work and disaster readiness, for any health worker.
+- Santa Barbara City College CNAV NC207, Infection Prevention (HLTH M90FO): its text teaches precautions, protective equipment and handwashing, for any health worker.
+
 ## The dry run
 
-The course pages were built before and after on a copy. 767 of the 767 classes are on the pages and 746 reach their planned home. 21 more carry a C-ID or a common course number: their common course moves, and the page shows them on that number before and after. 0 other classes changed common course. 0 second listings of a class follow it. No common course is left without a class or listed twice.
+The course pages were built before and after on a copy. 898 of the 898 classes are on the pages and 877 reach their planned home. 21 more carry a C-ID or a common course number: their common course moves, and the page shows them on that number before and after. 0 other classes changed common course. 0 second listings of a class follow it. No common course is left without a class or listed twice.
 
 ## Steps, each with its undo
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The course moves ruled on January 1, 2027 (kb/_course_subject_moves.py): the list is the ruled one, and no common course is parted.
 
-  1. The committed list gives the counts of the page Sam answered: 587 classes in the kinds and 180 of a kind of their own.
+  1. The committed list gives the counts of the page Sam answered, with his three December answers ahead of it; CNST M1181 never moves.
   2. The committed plan holds the list one for one, and a class with a C-ID never leaves its common course by itself.
   3. THE GUARD. A whole common course goes with every class it holds, one that joined since included; splits() goes red when a class
      stays, when its classes end on two common courses, and when an unnamed class leaves one ruled "some".
@@ -35,7 +35,7 @@ def check(name, ok, detail=""):
 # The page's own count of each kind (January 1, 2027). The three kinds it holds back are not on the list.
 KINDS = {
     "Accounting and bookkeeping": 4, "Addiction counseling": 3, "Animation, games and virtual reality": 20,
-    "Artificial intelligence itself": 17, "Business English and business writing": 8, "Cabinets and millwork": 10,
+    "Answered in December": 12, "Artificial intelligence itself": 17, "Business English and business writing": 8, "Cabinets and millwork": 10,
     "Cars and car engines": 21, "Commercial diving": 16, "Computer networks and operating systems": 19, "Cooking and menus": 5,
     "Electrician's work": 65, "Electronic circuits, radio and small computer chips": 11, "Farm machines and farm shop": 19,
     "Film history and writing for the screen": 11, "Firefighters and dangerous materials emergencies": 15,
@@ -43,7 +43,7 @@ KINDS = {
     "Hospital practice and other classes that stand with the wrong health field": 25, "Illustrator, Photoshop and page layout": 6,
     "Interior design": 7, "Ironworkers, cranes and road building": 51, "Making and repairing guitars and ukuleles": 9,
     "Medical assistants": 15, "Medical coding, billing and quality": 4, "Nurse aides": 39, "Office programs and office skills": 25,
-    "One of a kind": 180, "Podcasts and radio": 4, "Recording and mixing music": 6, "Robots": 2, "Running a restaurant": 8,
+    "One of a kind": 166, "Podcasts and radio": 4, "Recording and mixing music": 6, "Robots": 2, "Running a restaurant": 8,
     "Tests of the brain, nerves and sleep": 22, "Upkeep of power plants and factories": 5, "Veterinary technicians": 5,
     "Vocational nursing": 11, "Websites, data displays and basic computer use": 12, "Wildlife, watersheds and trails": 19,
     "Zoo and exotic animals": 32}
@@ -57,9 +57,9 @@ def count_problems(rows):
     for r in rows:
         cards[r["how"]].add(r["common_course"])
     how = Counter((r["how"], r["kind"] == SINGLE) for r in rows)
-    if how != {("whole", False): 503, ("some", False): 84, ("whole", True): 90, ("some", True): 90}:
+    if how != {("whole", False): 513, ("some", False): 86, ("whole", True): 90, ("some", True): 76}:
         bad.append("whole and some: %s" % dict(how))
-    if (len(cards["whole"]), len(cards["some"]), len(cards["whole"] & cards["some"])) != (319, 49, 0):
+    if (len(cards["whole"]), len(cards["some"]), len(cards["whole"] & cards["some"])) != (320, 48, 0):
         bad.append("common courses: %d whole, %d some" % (len(cards["whole"]), len(cards["some"])))
     bad += ["%s is named twice" % cn for cn, n in Counter(r["control_number"] for r in rows).items() if n > 1]
     bad += ["%s goes whole to two subjects" % k for k in cards["whole"] if len({r["subject_to"] for r in rows if r["common_course"] == k}) > 1]
@@ -69,7 +69,20 @@ def count_problems(rows):
 
 rows, plan = M.listed(("551",)), json.loads(two.read(M.PLAN))
 check("the list gives the page's counts", not count_problems(rows), count_problems(rows))
-check("587 classes are in the kinds", sum(v for k, v in KINDS.items() if k != SINGLE) == 587 and len(rows) == 767)
+check("587 classes are in the page's kinds", sum(v for k, v in KINDS.items() if k not in (SINGLE, "Answered in December")) == 587 and len(rows) == 765)
+to = {(r["common_course"], r["college"], r["course"]): (r["subject_to"], r["how"], r["second"]) for r in rows}
+check("Advanced AutoCAD goes whole to Drafting/CADD, with Architecture second", [v for k, v in to.items() if k[0] == "ARCH M1009"] == [("DRAF", "whole", "Architecture")] * 10)
+check("Rio Hondo VN 73 and Madera LVN 200 go to vocational nursing", to.get(("HEIT M1014", "Rio Hondo College", "VN 73"), " ")[0]
+      == to.get(("HLTH M1053", "Madera College", "LVN 200"), " ")[0] == "VNRS")
+aides = M.listed(("nurse_aides",))
+check("the nurse aide list: 131 classes to Health Care Ancillaries, and two to Physical Therapy Assisting",
+      Counter(r["subject_to"] for r in aides) == {"HTEC": 131, "PTAS": 2} and len({r["common_course"] for r in aides}) == 70, Counter(r["subject_to"] for r in aides))
+check("a nurse aide class that waits for a person is not on it", not {k for k, _one, _why in M.HELD} & {r["common_course"] for r in M.listed()})
+receipt = json.loads(two.read("kb/course_subject_moves_out/%s/receipt.json" % M.DAY))
+blue = "CNST M1181"
+check("the blueprint reading common course never moves", blue not in {r["common_course"] for r in M.listed()} and blue not in {c["card"] for c in plan["courses"]}
+      and blue not in plan["alias"] and not [r for r in receipt["rows"] if blue in (r["course_id"], r["after"]) or (r["before"] or {}).get("value") == blue])
+check("a list that names one of its classes goes red", any(blue in b for b in M.plan_problems(M.listed() + [dict(rows[0], common_course=blue)], plan)))
 check("a lost line goes red", count_problems(rows[:-1]))
 check("a whole common course turned into some goes red", count_problems([dict(rows[0], how="some")] + rows[1:]))
 check("the three kinds held back name no class", not [r for r in rows if r["kind"] in HELD_BACK])

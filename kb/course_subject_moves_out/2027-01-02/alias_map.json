@@ -1,8 +1,8 @@
 {
  "_status": "The ruled courses, old number -> new number - DRY RUN, not applied",
  "_at": "2027-01-02",
- "_go": "Sam, typed in session on January 1, 2027, 4:32 PM Pacific: \"y to all 551 as recommended!\" (r-move-551-as-recommended-by-kind-sam-2027-01-01)",
- "_count": 333,
+ "_go": "Sam, typed in session on January 1, 2027, 4:32 PM Pacific: \"y to all 551 as recommended!\" (r-move-551-as-recommended-by-kind-sam-2027-01-01); 6:20 PM Pacific: \"Yes follow my Dec answers\"; 3:30 PM Pacific: \"put all nurse aide courses under health care ancillaries\" (r-nurse-aide-courses-health-care-ancillaries-sam-2027-01-01)",
+ "_count": 403,
  "aliases": {
   "AGAS M1018": {
    "new_id": "ANTM M1018",
@@ -218,6 +218,12 @@
    "new_id": "ENVR M1127",
    "route": "ENVR",
    "discipline": "Forestry/Natural Resources",
+   "why": "the whole common course moves"
+  },
+  "ARCH M1009": {
+   "new_id": "DRAF M1095",
+   "route": "DRAF",
+   "discipline": "Drafting/CADD",
    "why": "the whole common course moves"
   },
   "ARCH M1112": {
@@ -898,6 +904,12 @@
    "discipline": "Industrial Safety",
    "why": "the whole common course moves"
   },
+  "EMST M90BF": {
+   "new_id": "HTEC M90BX",
+   "route": "HTEC",
+   "discipline": "Health Care Ancillaries",
+   "why": "the whole common course moves"
+  },
   "ENVR M10CX": {
    "new_id": "ENVS M10TR",
    "route": "ENVS",
@@ -1030,6 +1042,12 @@
    "discipline": "Culinary Arts/Food Technology",
    "why": "the whole common course moves"
   },
+  "FDNT M90AE": {
+   "new_id": "HTEC M90BY",
+   "route": "HTEC",
+   "discipline": "Health Care Ancillaries",
+   "why": "the whole common course moves"
+  },
   "FIRE M11HD": {
    "new_id": "FTVE M11HD",
    "route": "FTVE",
@@ -1096,6 +1114,18 @@
    "discipline": "Health Care Ancillaries",
    "why": "the whole common course moves"
   },
+  "HLTH M1036": {
+   "new_id": "HTEC M1117",
+   "route": "HTEC",
+   "discipline": "Health Care Ancillaries",
+   "why": "the whole common course moves"
+  },
+  "HLTH M1037": {
+   "new_id": "HTEC M1118",
+   "route": "HTEC",
+   "discipline": "Health Care Ancillaries",
+   "why": "the whole common course moves"
+  },
   "HLTH M1044": {
    "new_id": "SONO M1044",
    "route": "SONO",
@@ -1126,20 +1156,38 @@
    "discipline": "Health Care Ancillaries",
    "why": "the whole common course moves"
   },
+  "HLTH M10CQ": {
+   "new_id": "PTAS M10DL",
+   "route": "PTAS",
+   "discipline": "Physical Therapy Assisting",
+   "why": "an earlier card of the courses that leave, standing again"
+  },
   "HLTH M10EP": {
    "new_id": "SONO M10EP",
    "route": "SONO",
    "discipline": "Diagnostic Medical Technology",
    "why": "the whole common course moves"
   },
-  "HLTH M10IW": {
+  "HLTH M10IV": {
    "new_id": "HTEC M10JS",
    "route": "HTEC",
    "discipline": "Health Care Ancillaries",
    "why": "the whole common course moves"
   },
-  "HLTH M10IX": {
+  "HLTH M10IW": {
    "new_id": "HTEC M10JT",
+   "route": "HTEC",
+   "discipline": "Health Care Ancillaries",
+   "why": "the whole common course moves"
+  },
+  "HLTH M10IX": {
+   "new_id": "HTEC M10JU",
+   "route": "HTEC",
+   "discipline": "Health Care Ancillaries",
+   "why": "the whole common course moves"
+  },
+  "HLTH M10JA": {
+   "new_id": "HTEC M10JV",
    "route": "HTEC",
    "discipline": "Health Care Ancillaries",
    "why": "the whole common course moves"
@@ -1166,6 +1214,12 @@
    "new_id": "SONO M10SV",
    "route": "SONO",
    "discipline": "Diagnostic Medical Technology",
+   "why": "the whole common course moves"
+  },
+  "HLTH M10TL": {
+   "new_id": "HTEC M10TL",
+   "route": "HTEC",
+   "discipline": "Health Care Ancillaries",
    "why": "the whole common course moves"
   },
   "HLTH M10UT": {
@@ -1210,6 +1264,12 @@
    "discipline": "Diagnostic Medical Technology",
    "why": "the whole common course moves"
   },
+  "HLTH M1178": {
+   "new_id": "HTEC M1178",
+   "route": "HTEC",
+   "discipline": "Health Care Ancillaries",
+   "why": "the whole common course moves"
+  },
   "HLTH M11BM": {
    "new_id": "HEIT M11BM",
    "route": "HEIT",
@@ -1250,6 +1310,132 @@
    "new_id": "SONO M1227",
    "route": "SONO",
    "discipline": "Diagnostic Medical Technology",
+   "why": "the whole common course moves"
+  },
+  "HLTH M9006": {
+   "new_id": "HTEC M9026",
+   "route": "HTEC",
+   "discipline": "Health Care Ancillaries",
+   "why": "the whole common course moves"
+  },
+  "HLTH M9023": {
+   "new_id": "HTEC M9027",
+   "route": "HTEC",
+   "discipline": "Health Care Ancillaries",
+   "why": "the whole common course moves"
+  },
+  "HLTH M90AZ": {
+   "new_id": "HTEC M90BZ",
+   "route": "HTEC",
+   "discipline": "Health Care Ancillaries",
+   "why": "the whole common course moves"
+  },
+  "HLTH M90BA": {
+   "new_id": "HTEC M90CA",
+   "route": "HTEC",
+   "discipline": "Health Care Ancillaries",
+   "why": "the whole common course moves"
+  },
+  "HLTH M90BB": {
+   "new_id": "HTEC M90CB",
+   "route": "HTEC",
+   "discipline": "Health Care Ancillaries",
+   "why": "the whole common course moves"
+  },
+  "HLTH M90BC": {
+   "new_id": "HTEC M90CC",
+   "route": "HTEC",
+   "discipline": "Health Care Ancillaries",
+   "why": "the whole common course moves"
+  },
+  "HLTH M90BD": {
+   "new_id": "HTEC M90CD",
+   "route": "HTEC",
+   "discipline": "Health Care Ancillaries",
+   "why": "the whole common course moves"
+  },
+  "HLTH M90DO": {
+   "new_id": "HTEC M90DO",
+   "route": "HTEC",
+   "discipline": "Health Care Ancillaries",
+   "why": "the whole common course moves"
+  },
+  "HLTH M90DP": {
+   "new_id": "HTEC M90DP",
+   "route": "HTEC",
+   "discipline": "Health Care Ancillaries",
+   "why": "the whole common course moves"
+  },
+  "HLTH M90DQ": {
+   "new_id": "HTEC M90DQ",
+   "route": "HTEC",
+   "discipline": "Health Care Ancillaries",
+   "why": "the whole common course moves"
+  },
+  "HLTH M90DR": {
+   "new_id": "HTEC M90DR",
+   "route": "HTEC",
+   "discipline": "Health Care Ancillaries",
+   "why": "the whole common course moves"
+  },
+  "HLTH M90DS": {
+   "new_id": "HTEC M90DS",
+   "route": "HTEC",
+   "discipline": "Health Care Ancillaries",
+   "why": "the whole common course moves"
+  },
+  "HLTH M90DU": {
+   "new_id": "HTEC M90DU",
+   "route": "HTEC",
+   "discipline": "Health Care Ancillaries",
+   "why": "the whole common course moves"
+  },
+  "HLTH M90DV": {
+   "new_id": "HTEC M90DV",
+   "route": "HTEC",
+   "discipline": "Health Care Ancillaries",
+   "why": "the whole common course moves"
+  },
+  "HLTH M90EM": {
+   "new_id": "HTEC M90EM",
+   "route": "HTEC",
+   "discipline": "Health Care Ancillaries",
+   "why": "the whole common course moves"
+  },
+  "HLTH M90FB": {
+   "new_id": "HTEC M90FB",
+   "route": "HTEC",
+   "discipline": "Health Care Ancillaries",
+   "why": "the whole common course moves"
+  },
+  "HLTH M90FC": {
+   "new_id": "HTEC M90FC",
+   "route": "HTEC",
+   "discipline": "Health Care Ancillaries",
+   "why": "the whole common course moves"
+  },
+  "HLTH M90FN": {
+   "new_id": "HTEC M90FN",
+   "route": "HTEC",
+   "discipline": "Health Care Ancillaries",
+   "why": "the whole common course moves"
+  },
+  "HLTH M90FQ": {
+   "new_id": "HTEC M90FQ",
+   "route": "HTEC",
+   "discipline": "Health Care Ancillaries",
+   "why": "the whole common course moves"
+  },
+  "HLTH M90FR": {
+   "new_id": "HTEC M90FR",
+   "route": "HTEC",
+   "discipline": "Health Care Ancillaries",
+   "why": "the whole common course moves"
+  },
+  "HLTH M90GG": {
+   "new_id": "HTEC M90GG",
+   "route": "HTEC",
+   "discipline": "Health Care Ancillaries",
    "why": "the whole common course moves"
   },
   "HUMA M1057": {
@@ -1750,20 +1936,146 @@
    "discipline": "Commercial Music",
    "why": "the whole common course moves"
   },
+  "NRSR M1011": {
+   "new_id": "HTEC M1119",
+   "route": "HTEC",
+   "discipline": "Health Care Ancillaries",
+   "why": "every class leaves, for 2 subjects: the number stays with the part its title fits"
+  },
+  "NRSR M1027": {
+   "new_id": "HTEC M1120",
+   "route": "HTEC",
+   "discipline": "Health Care Ancillaries",
+   "why": "the whole common course moves"
+  },
   "NRSR M1028": {
-   "new_id": "HTEC M1117",
+   "new_id": "HTEC M1121",
+   "route": "HTEC",
+   "discipline": "Health Care Ancillaries",
+   "why": "the whole common course moves"
+  },
+  "NRSR M1032": {
+   "new_id": "HTEC M1122",
+   "route": "HTEC",
+   "discipline": "Health Care Ancillaries",
+   "why": "the whole common course moves"
+  },
+  "NRSR M1033": {
+   "new_id": "HTEC M1123",
    "route": "HTEC",
    "discipline": "Health Care Ancillaries",
    "why": "the whole common course moves"
   },
   "NRSR M1034": {
-   "new_id": "HTEC M1118",
+   "new_id": "HTEC M1124",
+   "route": "HTEC",
+   "discipline": "Health Care Ancillaries",
+   "why": "the whole common course moves"
+  },
+  "NRSR M1036": {
+   "new_id": "HTEC M1125",
+   "route": "HTEC",
+   "discipline": "Health Care Ancillaries",
+   "why": "the whole common course moves"
+  },
+  "NRSR M1037": {
+   "new_id": "HTEC M1126",
    "route": "HTEC",
    "discipline": "Health Care Ancillaries",
    "why": "the whole common course moves"
   },
   "NRSR M1052": {
-   "new_id": "HTEC M1119",
+   "new_id": "HTEC M1127",
+   "route": "HTEC",
+   "discipline": "Health Care Ancillaries",
+   "why": "the whole common course moves"
+  },
+  "NRSR M10AA": {
+   "new_id": "HTEC M10JW",
+   "route": "HTEC",
+   "discipline": "Health Care Ancillaries",
+   "why": "the whole common course moves"
+  },
+  "NRSR M10KU": {
+   "new_id": "HTEC M10KU",
+   "route": "HTEC",
+   "discipline": "Health Care Ancillaries",
+   "why": "the whole common course moves"
+  },
+  "NRSR M10KX": {
+   "new_id": "HTEC M10JX",
+   "route": "HTEC",
+   "discipline": "Health Care Ancillaries",
+   "why": "the whole common course moves"
+  },
+  "NRSR M10KY": {
+   "new_id": "HTEC M10KY",
+   "route": "HTEC",
+   "discipline": "Health Care Ancillaries",
+   "why": "the whole common course moves"
+  },
+  "NRSR M10NF": {
+   "new_id": "HTEC M10NF",
+   "route": "HTEC",
+   "discipline": "Health Care Ancillaries",
+   "why": "the whole common course moves"
+  },
+  "NRSR M10NG": {
+   "new_id": "HTEC M10NG",
+   "route": "HTEC",
+   "discipline": "Health Care Ancillaries",
+   "why": "the whole common course moves"
+  },
+  "NRSR M10NH": {
+   "new_id": "HTEC M10NH",
+   "route": "HTEC",
+   "discipline": "Health Care Ancillaries",
+   "why": "the whole common course moves"
+  },
+  "NRSR M10NI": {
+   "new_id": "HTEC M10NI",
+   "route": "HTEC",
+   "discipline": "Health Care Ancillaries",
+   "why": "the whole common course moves"
+  },
+  "NRSR M10NJ": {
+   "new_id": "HTEC M10NJ",
+   "route": "HTEC",
+   "discipline": "Health Care Ancillaries",
+   "why": "the whole common course moves"
+  },
+  "NRSR M10NK": {
+   "new_id": "HTEC M10NK",
+   "route": "HTEC",
+   "discipline": "Health Care Ancillaries",
+   "why": "the whole common course moves"
+  },
+  "NRSR M10NL": {
+   "new_id": "HTEC M10NL",
+   "route": "HTEC",
+   "discipline": "Health Care Ancillaries",
+   "why": "the whole common course moves"
+  },
+  "NRSR M10NM": {
+   "new_id": "HTEC M10NM",
+   "route": "HTEC",
+   "discipline": "Health Care Ancillaries",
+   "why": "the whole common course moves"
+  },
+  "NRSR M10NN": {
+   "new_id": "HTEC M10NN",
+   "route": "HTEC",
+   "discipline": "Health Care Ancillaries",
+   "why": "the whole common course moves"
+  },
+  "NRSR M10NO": {
+   "new_id": "HTEC M10NO",
+   "route": "HTEC",
+   "discipline": "Health Care Ancillaries",
+   "why": "the whole common course moves"
+  },
+  "NRSR M10NV": {
+   "new_id": "HTEC M10NV",
    "route": "HTEC",
    "discipline": "Health Care Ancillaries",
    "why": "the whole common course moves"
@@ -1816,10 +2128,112 @@
    "discipline": "Licensed Vocational Nursing",
    "why": "the whole common course moves"
   },
+  "NRSR M11PA": {
+   "new_id": "HTEC M11PA",
+   "route": "HTEC",
+   "discipline": "Health Care Ancillaries",
+   "why": "the whole common course moves"
+  },
   "NRSR M1210": {
    "new_id": "VNRS M1210",
    "route": "VNRS",
    "discipline": "Licensed Vocational Nursing",
+   "why": "the whole common course moves"
+  },
+  "NRSR M1238": {
+   "new_id": "HTEC M1238",
+   "route": "HTEC",
+   "discipline": "Health Care Ancillaries",
+   "why": "the whole common course moves"
+  },
+  "NRSR M9003": {
+   "new_id": "HTEC M9028",
+   "route": "HTEC",
+   "discipline": "Health Care Ancillaries",
+   "why": "the whole common course moves"
+  },
+  "NRSR M9004": {
+   "new_id": "HTEC M9029",
+   "route": "HTEC",
+   "discipline": "Health Care Ancillaries",
+   "why": "the whole common course moves"
+  },
+  "NRSR M9006": {
+   "new_id": "HTEC M9030",
+   "route": "HTEC",
+   "discipline": "Health Care Ancillaries",
+   "why": "the whole common course moves"
+  },
+  "NRSR M9007": {
+   "new_id": "HTEC M9031",
+   "route": "HTEC",
+   "discipline": "Health Care Ancillaries",
+   "why": "the whole common course moves"
+  },
+  "NRSR M9008": {
+   "new_id": "HTEC M9032",
+   "route": "HTEC",
+   "discipline": "Health Care Ancillaries",
+   "why": "the whole common course moves"
+  },
+  "NRSR M90AV": {
+   "new_id": "HTEC M90CE",
+   "route": "HTEC",
+   "discipline": "Health Care Ancillaries",
+   "why": "the whole common course moves"
+  },
+  "NRSR M90AW": {
+   "new_id": "HTEC M90CF",
+   "route": "HTEC",
+   "discipline": "Health Care Ancillaries",
+   "why": "the whole common course moves"
+  },
+  "NRSR M90AX": {
+   "new_id": "HTEC M90CG",
+   "route": "HTEC",
+   "discipline": "Health Care Ancillaries",
+   "why": "the whole common course moves"
+  },
+  "NRSR M90BA": {
+   "new_id": "HTEC M90CH",
+   "route": "HTEC",
+   "discipline": "Health Care Ancillaries",
+   "why": "the whole common course moves"
+  },
+  "NRSR M90BB": {
+   "new_id": "HTEC M90CI",
+   "route": "HTEC",
+   "discipline": "Health Care Ancillaries",
+   "why": "the whole common course moves"
+  },
+  "NRSR M90BC": {
+   "new_id": "HTEC M90CJ",
+   "route": "HTEC",
+   "discipline": "Health Care Ancillaries",
+   "why": "the whole common course moves"
+  },
+  "NRSR M90BD": {
+   "new_id": "HTEC M90CK",
+   "route": "HTEC",
+   "discipline": "Health Care Ancillaries",
+   "why": "the whole common course moves"
+  },
+  "NRSR M90BE": {
+   "new_id": "HTEC M90CL",
+   "route": "HTEC",
+   "discipline": "Health Care Ancillaries",
+   "why": "the whole common course moves"
+  },
+  "NRSR M90BF": {
+   "new_id": "HTEC M90CM",
+   "route": "HTEC",
+   "discipline": "Health Care Ancillaries",
+   "why": "the whole common course moves"
+  },
+  "NRSR M90BG": {
+   "new_id": "HTEC M90CN",
+   "route": "HTEC",
+   "discipline": "Health Care Ancillaries",
    "why": "the whole common course moves"
   },
   "OSHA M1014": {
@@ -1886,6 +2300,12 @@
    "new_id": "NRSR M11SU",
    "route": "NRSR",
    "discipline": "Nursing",
+   "why": "an earlier card of the courses that leave, standing again"
+  },
+  "VNRS M10CM": {
+   "new_id": "HTEC M10JY",
+   "route": "HTEC",
+   "discipline": "Health Care Ancillaries",
    "why": "an earlier card of the courses that leave, standing again"
   },
   "WELD M10MM": {
