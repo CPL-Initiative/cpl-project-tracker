@@ -7505,8 +7505,8 @@
    "kind": "outline_no_objectives",
    "college": "College of the Siskiyous",
    "rewords": "outline_reread|College of the Siskiyous",
-   "source": "Its catalog's course pages (kb/course_outcomes/siskiyous) and the trial of December 31, 2026 through eLumen's public view (run 53056598512)",
-   "reason": "178 of its 282 courses on Active programs hold no objectives, and 2 of the 282 hold no outcomes either. Its catalog prints objectives for some courses and none for these. On December 31 COBI opened the outlines of 5 of them, and none lists an objective.",
+   "source": "Its catalog's course pages (kb/course_outcomes/siskiyous) and all 829 outlines of its eLumen catalog, read January 1, 2027 (run 53171442589, kb/course_outcomes/elumen_siskiyous)",
+   "reason": "176 of its 282 courses on Active programs hold no objectives. On January 1, 2027 COBI read all 829 outlines in the college's eLumen catalog: 152 list objectives, and none of these 176 does.",
    "examples": [
     "ART1002 2-D Foundations: 9 outcomes on file, no objectives printed, https://siskiyous.elumenapp.com/public/",
     "ASL1020 Beginning American Sign Language: 4 outcomes on file, no objectives printed, https://siskiyous.elumenapp.com/public/",
@@ -7519,7 +7519,7 @@
     "objectives"
    ],
    "frees": {
-    "n": 178,
+    "n": 176,
     "what": "courses with no objectives"
    },
    "actions": [
@@ -10005,6 +10005,22 @@
     "owner": "Sky (Courses)"
    },
    "area": "courses"
+  },
+  {
+   "id": "hunt-courses-siskiyous-objectives-wait-on-college-s881",
+   "kind": "correct",
+   "fields": [
+    "frees"
+   ],
+   "reason": "The full reading of January 1, 2027 (run 53171442589) prints objectives for SPAN 1010 alone of the 177 courses without any; 176 wait on the college",
+   "on": "2027-01-02",
+   "by": "Sky 881",
+   "before": {
+    "frees": {
+     "n": 178,
+     "what": "courses with no objectives"
+    }
+   }
   }
  ]
 }
