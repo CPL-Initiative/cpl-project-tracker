@@ -48,6 +48,10 @@
     IN + " .cplps-rows .cplps-names { grid-column:1 / -1; display:flex; flex-wrap:wrap; gap:2px 18px; margin-top:6px; }",
     IN + " .cplps-rows .cplps-names[hidden] { display:none; }",
     IN + " .cplps-more { margin:20px 0 0; display:flex; flex-wrap:wrap; gap:2px 22px; }",
+    // a card's heading with its buttons at the other end; on a narrow screen they stand under it
+    IN + " .cplps-top { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px 28px; margin:0 0 8px; }",
+    IN + " .cplps-top > :first-child { margin:0; }",
+    IN + " .cplps-top .cplps-more { margin:0; gap:10px 12px; }",
     IN + " .cplps-foot { margin:12px 0 0; }",
     IN + " .cplps-again { display:grid; grid-template-columns:minmax(0, 1fr) auto; gap:12px; align-items:end; max-width:640px; margin-top:16px; }",
     IN + " .cplps-gone { margin:20px 0 0; }",
