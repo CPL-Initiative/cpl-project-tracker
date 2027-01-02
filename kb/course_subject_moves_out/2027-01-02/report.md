@@ -1,0 +1,39 @@
+# The ruled courses: the apply, dry run
+
+Sam, typed in session on January 1, 2027, 4:32 PM Pacific: "y to all 551 as recommended!" (r-move-551-as-recommended-by-kind-sam-2027-01-01).
+
+| Route | Plan | Now |
+|---|---|---|
+| recode | 598 | 598 |
+| join | 15 | 15 |
+| mint | 154 | 154 |
+| stays | 0 | 0 |
+
+- 333 common courses take another number (321 re-coded whole, 12 earlier cards that stand again). 35 new homes take a number of their own.
+- 331 live rows: 31 repoint, 34 release, 3 fold, 81 course, 39 bulk approval, 143 also listed.
+- Courses a person has placed by hand since: none.
+- Classes that joined since the ruling and move with their whole common course: none.
+- Credit records that follow a course that leaves by itself: 1 of 2. The other 1 name another course and stay.
+- Common courses that keep an entry and no credit record: WELD M9012. `kb/_identities_rebuild.py --drop-orphans` drops an entry, with a ruling.
+
+## Against the committed plan
+
+No difference.
+
+## The land, in this order
+
+1. After the night's build is done (its last start is 12:17 UTC): file the live rulings (the playbook's first step). Run `--select` on the live table and save its value as READ.json. `python3 kb/_course_subject_moves.py --plan --live READ.json`, then its `--dry-run --tmp DIR`; then this file with `--fresh-read READ.json`; commit. Then `--apply --fresh-read READ.json`, and commit every file it changed in one commit.
+2. Add this map to the count in `tests/honors_of_test.py`, run `scripts/check_generated.sh` and refresh what it names.
+3. COBIx reviews that pull request. Read the live rows again; when the read differs, start at 1.
+4. The merge. Its `kb/migrations/.apply` names `kb/migrations/2027-01-02_s881_move_551_courses.sql`, which must read applied before the next step.
+5. `supabase-rekey.yml` with `alias_map_path=kb/course_subject_moves_out/2027-01-02/alias_map.json`.
+6. `daily-dashboard.yml`, then `credential-catalog-sync.yml` (the live copy of the credit records), then `python3 kb/_build_cid_pattern_folds.py --refresh`, then `done_when` of `kb/course_subject_moves_out/2027-01-02/receipt.json` on the live table.
+
+Steps 4 to 6 end before 06:17 UTC, the next build's first start.
+
+## The undo, in this order
+
+1. `supabase-rekey.yml` with `alias_map_path=kb/course_subject_moves_out/2027-01-02/undo_rekey_map.json`.
+2. `kb/migrations/2027-01-02_s881_move_551_courses_rollback.sql`, through `kb/migrations/.apply`.
+3. `python3 kb/_course_subject_moves_apply.py --undo`, one commit. When a build has run since, the undo names the files that moved and writes nothing: revert the land's commit instead.
+4. `daily-dashboard.yml`, then `credential-catalog-sync.yml`.

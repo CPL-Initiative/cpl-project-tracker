@@ -70,7 +70,7 @@ def root(cid):
 moving = [g for g in sl["groups"] if g["kind"] in ("held_mixed", "held_no_code")]
 wrong = []
 # A course the later ruled list names (kb/_course_subject_moves.py, January 1, 2027) goes where that list sends it.
-later = {(nsp(r["college"]), nsp(r["local_code"].replace("-", " ") + " " + r["course_number"])): r["subject_to"] for r in csm.listed()}
+later = {(nsp(r["college"]), nsp(r["course"].replace("-", " "))): r["subject_to"] for r in csm.listed()}
 for g in moving:
     hub_now = receipt["aliases"][g["id"]]["new_id"]
     for m in g["members"]:
