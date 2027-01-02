@@ -55,6 +55,8 @@ from discipline_list import split_disciplines  # noqa: E402
 
 DAY = "2027-01-02"
 LISTS = {"551": "kb/reference/course_subject_moves_2027-01-02.csv", "nurse_aides": "kb/reference/course_subject_moves_2027-01-02_nurse_aides.csv"}
+RULING = {"551": ("r-move-551-as-recommended-by-kind-sam-2027-01-01", '4:32 PM Pacific: "y to all 551 as recommended!"'),
+          "nurse_aides": ("r-nurse-aide-courses-health-care-ancillaries-sam-2027-01-01", '3:30 PM Pacific: "put all nurse aide courses under health care ancillaries"')}
 BLOCKS = tuple(os.environ.get("COURSE_MOVE_BLOCKS", "551").split(","))    # what lands together: "551", "nurse_aides", or "551,nurse_aides"
 ALSO = "".join("_" + b for b in BLOCKS if b != "551")
 STEM = LISTS["551"][:-4] + ALSO
@@ -741,9 +743,9 @@ def page(p, kept):
     L = ["---", 'title: "The ruled courses move to another common subject at the next renumbering"', "created: 2027-01-01", "updated: " + DAY,
          "tags: [plan, m-id, remint, subjects]", "kb-status: internal", "obsidian-folder: cpl-project-tracker/plans", "related:",
          '  - "[[coursecontrolnumber_remint]]"', '  - "[[mid_lifecycle]]"', "---", "", "# The ruled courses move at the next renumbering", "",
-         "Sam typed in session on January 1, 2027, 4:32 PM Pacific, with the list by kind of class before him: *\"y to all 551 as recommended!\"* "
+         "Sam typed in session on January 1, 2027, %s. "
          "Nothing has moved. Every new number below is a would-be number that nothing reserves: the apply plans again on its own day. "
-         "`kb/_course_subject_moves.py` writes this page from `%s`; the ruled list is %s." % (PLAN, " and ".join("`%s`" % LISTS[b] for b in BLOCKS)),
+         "`kb/_course_subject_moves.py` writes this page from `%s`; the ruled list is %s." % ("; and ".join(RULING[b][1] for b in BLOCKS), PLAN, " and ".join("`%s`" % LISTS[b] for b in BLOCKS)),
          "", "## Where the classes go", "",
          "%d classes go, from %d common courses: %d common courses move whole, and %d give some of their classes." % (
              len(going), n["common_courses_that_give"], n["move_whole"], n["give_some"]), "",
@@ -778,7 +780,7 @@ def page(p, kept):
     L += ["", "## The credit on file", "",
           "%d records travel with their common course. %d more follow a class that leaves by itself, and %d stay." % (
               n["credit_records_that_travel"], n["credit_records_that_move_with_a_course"], n["credit_records_that_stay"]), "",
-          "A record is offered to the colleges that teach its common course. Offers go from %s to %s: %d records lose some, each because its common "
+          "A record is offered to the colleges whose classes stand on its common course. Counted that way, offers go from %s to %s: %d records lose some, each because its common "
           "course was ruled to give up classes." % (format(o["before"], ","), format(o["after"], ","), sum(x["after"] < x["before"] for x in o["records"])), "",
           "| Credit record | Offers before | After | Why |", "|---|---|---|---|"]
     L += ["| %s, %s | %d | %d | %s |" % (x["exhibit"], x["credential"], x["before"], x["after"], x["why"][0].upper() + x["why"][1:])

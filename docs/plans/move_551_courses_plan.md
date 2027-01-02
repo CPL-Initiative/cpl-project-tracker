@@ -12,7 +12,7 @@ related:
 
 # The ruled courses move at the next renumbering
 
-Sam typed in session on January 1, 2027, 4:32 PM Pacific, with the list by kind of class before him: *"y to all 551 as recommended!"* Nothing has moved. Every new number below is a would-be number that nothing reserves: the apply plans again on its own day. `kb/_course_subject_moves.py` writes this page from `kb/reference/course_subject_moves_2027-01-02_plan.json`; the ruled list is `kb/reference/course_subject_moves_2027-01-02.csv`.
+Sam typed in session on January 1, 2027, 4:32 PM Pacific: "y to all 551 as recommended!". Nothing has moved. Every new number below is a would-be number that nothing reserves: the apply plans again on its own day. `kb/_course_subject_moves.py` writes this page from `kb/reference/course_subject_moves_2027-01-02_plan.json`; the ruled list is `kb/reference/course_subject_moves_2027-01-02.csv`.
 
 ## Where the classes go
 
@@ -89,7 +89,7 @@ Sam typed in session on January 1, 2027, 4:32 PM Pacific, with the list by kind 
 
 46 records travel with their common course. 1 more follow a class that leaves by itself, and 1 stay.
 
-A record is offered to the colleges that teach its common course. Offers go from 33,222 to 33,101: 25 records lose some, each because its common course was ruled to give up classes.
+A record is offered to the colleges whose classes stand on its common course. Counted that way, offers go from 33,222 to 33,101: 25 records lose some, each because its common course was ruled to give up classes.
 
 | Credit record | Offers before | After | Why |
 |---|---|---|---|

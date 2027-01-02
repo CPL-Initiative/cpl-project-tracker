@@ -58,9 +58,7 @@ SQL, SQL_BACK = STEM + ".sql", STEM + "_rollback.sql"
 CHAIN = "kb/alias_chain.py"
 STAMP = "_course_subject_move_from"
 BULK = sync.BULK_CONFIRM_FIELD
-RULING = {"551": ("r-move-551-as-recommended-by-kind-sam-2027-01-01", '4:32 PM Pacific: "y to all 551 as recommended!"'),
-          "nurse_aides": ("r-nurse-aide-courses-health-care-ancillaries-sam-2027-01-01", '3:30 PM Pacific: "put all nurse aide courses under health care ancillaries"')}
-GO = "Sam, typed in session on January 1, 2027, " + "; and ".join("%s (%s)" % (RULING[b][1], RULING[b][0]) for b in M.BLOCKS)
+GO = "Sam, typed in session on January 1, 2027, " + "; and ".join("%s (%s)" % (M.RULING[b][1], M.RULING[b][0]) for b in M.BLOCKS)
 PY = sys.executable
 # Each inner list runs side by side; a list starts when the one before it is done.
 STEPS = (
@@ -462,7 +460,7 @@ def registered(text, day, n):
         raise SystemExit("%s is in ALIAS_MAPS already" % MAP)
     at = text.index("\n]\n", text.index("ALIAS_MAPS = ["))
     line = ('\n    "%s",  # %s (the ruled courses, S881 — stamps: %s; %d common courses take another number; the courses that leave one '
-            "travel by merge rows; %s)" % (MAP, day, STAMP, n, ", ".join(RULING[b][0] for b in M.BLOCKS)))
+            "travel by merge rows; %s)" % (MAP, day, STAMP, n, ", ".join(M.RULING[b][0] for b in M.BLOCKS)))
     return text[:at] + line + text[at:]
 
 
