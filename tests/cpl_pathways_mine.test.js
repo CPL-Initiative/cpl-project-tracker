@@ -8,7 +8,8 @@
 //   (c) "nothing left" said of a source that did not answer, or a read on its way shown as a zero;
 //   (d) a figure of fewer than 10 students printed, or read as 0;
 //   (e) a dead link: every link and every control of every card and panel is followed;
-//   (f) a second ask box, or what only the draft star system prints: a star, a target, "one of N colleges";
+//   (f) a second ask box, a question that reaches Sierra without the college the page shows, or what only the draft star
+//       system prints: a star, a target, "one of N colleges";
 //   (g) the cards on a student's or a partner's page, or their tables read for one;
 //   (h) a name, an email or a gated table on a public page, and a role only signed-in staff see given to them as open;
 //   (i) a panel left standing beside another college, another side or another reader; the keyboard's place lost as a figure lands;
@@ -242,6 +243,23 @@ const number = (s) => Number(String(s).replace(/[^\d.]/g, ""));
   check("⭐ (f) the header's bar is the one place to ask: no card and no panel has a box of its own", p.barAlone() && p.cards().concat(p.panel()).every((c) => !c.querySelector("input, textarea, iframe")) && !/Sierra/.test(words), words.slice(0, 200));
   check("⭐ (f) no star, no target, no bar of the draft's, and no rank among the colleges", words.length > 900 && !/\bstars?\b|★|\btarget|one of \d+ colleges|\b(75|25)%|\brank/i.test(words) && !/\bstar\b|vstar/i.test(code), words.match(/.{30}(\bstars?\b|★|\btarget|one of \d+ colleges|\b(75|25)%|\brank).{30}/i));
   check("(f) nor the words our own team uses", !/\bSky\b|COBIx|\bSam\b/.test(words + code));
+  p.w.close();
+  /* The bar hands her the question and a few words on what is open. The staff's page names its college to her nowhere else,
+     so without it "Who checks our transcripts?" is a question about no college. And she answers as the public page does:
+     the page claims no surface of its own. */
+  p = await open(SANTA, { jobs: { at: { [SANTA]: ["oc", 2], [NORCO]: ["ied", 1] }, files: {} } });
+  const sent = [], send = async (more) => {
+    if (more !== undefined) { p.w.location.hash = at(more[0], more[1]); await V.tick(20); await p.settle(); }
+    p.bar().querySelector("input").value = "Who checks our transcripts for credit?";
+    p.bar().dispatchEvent(new p.w.Event("submit", { bubbles: true, cancelable: true }));
+    for (let i = 0; i < 4; i++) await p.settle();
+  };
+  p.w.CPL_SIERRA_BAR = { setChip() {}, ask() { sent.push([].slice.call(arguments)); }, isOpen: () => false, close() {} };
+  await send(); await send([SANTA, "/occupations"]); await send([SANTA, "/credentials"]);
+  await p.choose(p.root.querySelector("#cplpw-college-select"), NORCO); await send(); await send([NORCO, "/occupations"]);
+  check("⭐ (f) what is on the page goes to her with the question, its college named every time", JSON.stringify(sent.map((a) => a[2])) === JSON.stringify(["the CPL work of the college staff at " + SANTA,
+    "the occupations at " + SANTA, "the pathways at " + SANTA, "the CPL work of the college staff at " + NORCO, "the occupations at " + NORCO]) && sent.every((a) => a[0] === "Who checks our transcripts for credit?"), sent.map((a) => [a[0], a[2]]));
+  check("⭐ (f) and nothing more: she takes it as the public page does", sent.length === 5 && sent.every((a) => a.length === 3 && !(a[1] && a[1].surface)) && !("CPL_SIERRA_SURFACE" in p.w) && !/CPL_SIERRA_SURFACE/.test(code + fs.readFileSync("cpl_pathways.js", "utf8")), sent.map((a) => a.length));
   p.w.close();
 
   // ── (g) a student and a partner ──
