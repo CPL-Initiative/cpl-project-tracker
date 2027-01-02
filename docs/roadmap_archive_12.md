@@ -843,3 +843,12 @@ Four lines of the lane, as they stood on December 30, 2026:
 ## Moved from INDEX.md, *Update history* (S881, eighteenth checkpoint)
 
 - **2026-12-31 UTC (Sky 881, a fifth checkpoint, light, that saves):** CPL Pathways under its own header, with a path back to COBI; the Credential Catalog's open figures that filter; the 58 re-reads done and shown; 507 added courses on the College Courses list; course objectives and SLOs named the next Collect push. The handoff is [`session_882_handoff.md`](session_882_handoff.md).
+
+## Moved from INDEX.md, *Update history* (S881, nineteenth checkpoint)
+
+- **2026-12-31 (Sky 881, a ninth checkpoint, that saves):** course objectives and SLOs of eleven colleges live; Sam's ten local subject codes and four subject decisions; complete pathways on CPL Pathways' front page; COBI's blue masthead on the Library's pieces, the Fact Sheet and the Adult Ed page; 103 program outcome lists on `main`, next to go live. The handoff is [`session_882_handoff.md`](session_882_handoff.md).
+
+## Moved from the handoff (S881, nineteenth checkpoint)
+
+- **In no lane yet.** A page names the code an outline carries where it is another (#6095), and the program page, syllabus or SLO list where a course's outcomes were printed (#6041, #6082). Program pages drop a note that the full outcome list has answered (#6078). The Priority List counts what each college holds and what COBI holds in one job, with a *Waits on* filter (#6085). From COBIx: each stage of a complete pathway with a source for each gap (#5977), and the C-ID fold list refreshed every night (#5976). The chat's own course table (`chatbox_college_courses`) keeps College of the Desert's 110 rows under Citrus until its next refresh.
+- **Decided:** the eight subject rows of December 16 are not filed. Sam's *"d1 yes"* names none of their four codes, and each code already shows the agreed subject.

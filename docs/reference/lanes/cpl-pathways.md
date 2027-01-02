@@ -154,10 +154,9 @@ adopted or requested."* `r-cpl-pathways-are-all-ccc-pathways-approved-adoptable-
    `r-college-branded-and-statewide-cpl-sites-sam-2027-01-01`): one site with two kinds of front door, with this page's programs, search,
    request and Sierra behind both, in place of the colleges' landing pages and the student portal's own front. The plan and the mock
    (version 4) are in the vault, and a draft for the team is in the Library. Eight possible pilot colleges, named in the vault; none has
-   been told. **Nothing is built.** **The tour** of the three together has his go for a public page
-   (`r-tour-goes-live-once-built-sam-2027-01-01`): [#6194](https://github.com/CPL-Initiative/cpl-project-tracker/pull/6194), open. It
-   ends on a request to join the pilot and adds *Tour* to this page's header.
-2. **A college's page becomes its staff's homepage:** the [My College lane](my-college-action-page.md), *Approved, in hand*.
+   been told. **No site is built. The tour** of the three together is [live](https://cpl-initiative.github.io/cpl-project-tracker/library/cpl-pathways-tour/)
+   (#6194; `r-tour-goes-live-once-built-sam-2027-01-01`): *Tour* stands in this page's header, and it ends on a request to join the pilot.
+2. **A college's page becomes its staff's homepage:** part 1 is live (#6200), part 2 in hand: the [My College lane](my-college-action-page.md). Its two *See all* buttons stand beside the heading (#6209).
 3. **The pointer's next places,** one at a time: a college still to choose, *Request* once all else is ready, a required box left empty.
 4. **More complete pathways to feature** (Sam, December 31): West Los Angeles (Avionics), De Anza, Rio Hondo and Fullerton each lack only
    a high school class on file, and the Priority List counts the 397 left from the same file. No workflow rebuilds the two lists: run the
