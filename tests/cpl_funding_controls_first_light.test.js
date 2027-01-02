@@ -56,7 +56,7 @@ const wordAt = rules.findIndex(function (r) {
 });
 const word = wordAt >= 0 ? rules[wordAt] : "";
 check("(a) one rule makes every control an underlined cobalt word, 24px tall",
-  /border: 0;/.test(word) && /background: none;/.test(word) && /color: var\(--cobalt\);/.test(word)
+  /border: 0;/.test(word) && /background: none;/.test(word) && /color: var\(--link-text, var\(--cobalt\)\);/.test(word)
     && /text-decoration: underline;/.test(word) && /min-height: 24px;/.test(word));
 WORDS.forEach(function (sel) {
   const head = word.split("{")[0].split(",").map(function (x) { return x.trim(); });

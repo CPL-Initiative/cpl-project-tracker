@@ -139,7 +139,7 @@
     // Screen-reader-only utility (a11y, 2026-07-28).
     ".cplfund-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }",
     ".cplfund-src { font-size: .8rem; color: var(--text-muted); margin: -6px 0 14px; }",
-    ".cplfund-src a { color: var(--accent-link); }",
+    ".cplfund-src a { color: var(--link-text, var(--accent-link)); }",
     // Page actions row (Sam, 2026-08-31): expand/collapse-all, Draft memo,
     // Save as PDF, and the reviewer view preview. Words, not glyphs.
     ".cplfund-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: -6px 0 14px; }",
@@ -163,7 +163,7 @@
     ".cplfund-card .l { font-size: .8rem; color: var(--text-muted); margin-top: 2px; line-height: 1.35; }",
     ".cplfund-card.hero { background: var(--seal-blue); border-color: var(--seal-blue); }",
     ".cplfund-card.hero .v { color: var(--gold-accent); }",
-    ".cplfund-card.hero .l { color: var(--light-blue); }",
+    ".cplfund-card.hero .l { color: var(--light-blue-text, var(--light-blue)); }",
     ".cplfund-card.feeder { border-left: 4px solid var(--green-progress); }",
     ".cplfund-card.floor { border-left: 4px solid var(--navy-secondary); }",
     ".cplfund-card.floor .v { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 4px 8px; }",
@@ -262,13 +262,13 @@
     "tr.cplfund-open .cf-chev::before { transform: rotate(45deg); }",
     ".cf-chev.cf-chev-empty::before { content: none; }",
     ".cplfund-table .cf-maxbtn, .cplfund-table .cf-howbtn { margin-left: 12px; padding: 0 2px; min-height: 24px; border: 0; background: none; font: inherit; " +
-      "font-size: .92em; white-space: nowrap; color: var(--cobalt, #0D5BC6); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }",
+      "font-size: .92em; white-space: nowrap; color: var(--link-text, var(--cobalt, #0D5BC6)); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }",
     ".cplfund-table .cf-maxbtn:hover, .cplfund-table .cf-howbtn:hover { text-decoration-thickness: 2px; }",
     ".cplfund-table .cf-maxbtn:focus-visible, .cplfund-table .cf-howbtn:focus-visible { outline: 2px solid var(--gold-accent); outline-offset: 1px; border-radius: 3px; }",
     "@media print { .cplfund-table .cf-maxbtn, .cplfund-table .cf-howbtn { display: none; } }",
     "button.cf-chev { border: 0; background: none; padding: 0; margin: 0; cursor: pointer; min-width: 24px; min-height: 28px; }",
     "button.cf-chev:focus-visible { outline: 2px solid var(--gold-accent); outline-offset: 1px; border-radius: 3px; }",
-    ".cplfund-table .cf-lpname { text-decoration: underline; text-decoration-style: solid; text-underline-offset: 3px; color: var(--cobalt, #0D5BC6); }",
+    ".cplfund-table .cf-lpname { text-decoration: underline; text-decoration-style: solid; text-underline-offset: 3px; color: var(--link-text, var(--cobalt, #0D5BC6)); }",
     ".cplfund-table .cf-lpname:hover { text-decoration-thickness: 2px; }",
     "@media (prefers-reduced-motion: reduce) { .cf-chev::before { transition: none; } }",
     "@media print { .cf-chev { display: none; } }",
@@ -380,7 +380,7 @@
     // The people and the page behind the met first condition, in small type.
     ".cf-cond-txt { display: inline-flex; flex-direction: column; line-height: 1.25; }",
     ".cf-cond-who { font-size: .72rem; color: var(--text-muted, #5C5C55); }",
-    ".cf-cond-who a { color: var(--accent-link, var(--cobalt, #0047AB)); text-underline-offset: 2px; }",
+    ".cf-cond-who a { color: var(--link-text, var(--accent-link, var(--cobalt, #0047AB))); text-underline-offset: 2px; }",
     ".cplfund-ftesfactors { display: grid; gap: 2px; font-size: .8rem; }",
     ".cplfund-ftesrow { display: grid; grid-template-columns: minmax(180px,auto) minmax(90px,auto) 1fr;" +
       " gap: 10px; align-items: baseline; padding: 3px 0; border-bottom: 1px dotted var(--border); }",
@@ -510,7 +510,7 @@
     ".cplfund-goaltable .cplfund-goal-ax ul { margin: 0; padding-left: 18px; }",
     // ── the evidence strip inside a band ──
     ".cplfund-evwhy { display: inline; }",
-    ".cplfund-evwhy > summary { display: inline; cursor: pointer; font-size: .78rem; color: var(--link,var(--accent-link)); margin-left: 4px; }",
+    ".cplfund-evwhy > summary { display: inline; cursor: pointer; font-size: .78rem; color: var(--link-text, var(--link,var(--accent-link))); margin-left: 4px; }",
     ".cplfund-evwhy > summary::-webkit-details-marker { display: none; }",
     ".cplfund-evwhy > summary::before { content: \"Show \"; }",
     ".cplfund-evwhy[open] > summary::before { content: \"Hide \"; }",
@@ -520,7 +520,7 @@
     // 24px target (WCAG 2.2 SC 2.5.8): the raised letter measured 4x12. The padding
     // is the hit area and the negative margins give its width back, so the
     // letter keeps its place in the line.
-    ".cplfund-goalsup { font-size: .8em; vertical-align: super; line-height: 0; color: var(--link,var(--accent-link)); text-decoration: underline; text-decoration-style: dotted; padding: 7px 11px; margin: 0 -11px 0 -10px; }",
+    ".cplfund-goalsup { font-size: .8em; vertical-align: super; line-height: 0; color: var(--link-text, var(--link,var(--accent-link))); text-decoration: underline; text-decoration-style: dotted; padding: 7px 11px; margin: 0 -11px 0 -10px; }",
     ".cplfund-goalsup:focus-visible { outline: 2px solid var(--navy-secondary); outline-offset: 2px; border-radius: 2px; }",
     "@media (max-width: 560px) { .cplfund-goals { grid-template-columns: 1fr; } }",
     ".cplfund-prio .p { background: var(--surface-subtle); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; }",
@@ -812,10 +812,10 @@
     // Unit sources (2026-09-30): a word under the Curr figure, and the panel
     // it opens under the priority row. 24px tall: the WCAG 2.2 target floor.
     ".cplfund-srclink { display: inline-block; min-height: 24px; line-height: 24px; padding: 0 2px; margin-top: 2px; background: none; border: 0; " +
-      "color: var(--accent-link); text-decoration: underline; font: inherit; font-size: .85em; cursor: pointer; }",
+      "color: var(--link-text, var(--accent-link)); text-decoration: underline; font: inherit; font-size: .85em; cursor: pointer; }",
     ".cplfund-srclink[aria-expanded=\"true\"] { font-weight: 600; }",
     // The search box's Clear: an underlined word, 24px tall (the house control).
-    ".cplfund-searchclear { min-height: 24px; line-height: 24px; padding: 0 4px; background: none; border: 0; color: var(--accent-link); " +
+    ".cplfund-searchclear { min-height: 24px; line-height: 24px; padding: 0 4px; background: none; border: 0; color: var(--link-text, var(--accent-link)); " +
       "text-decoration: underline; font: inherit; font-size: .9rem; cursor: pointer; }",
     ".cplfund-searchclear[hidden] { display: none; }",
     // The minimum-conditions filter beside the search (Sam, 2026-11-02).
@@ -862,7 +862,7 @@
     // The sort mark is the one glyph that earns its place (no word fits a column
     // header, and aria-sort carries the state for a reader who cannot see it) —
     // so it is ghosted CO blue on white, the quietest thing in the header row.
-    ".cplfund-table th .arr { font-size: .7rem; color: var(--cobalt-on-dark); margin-left: 2px; }",
+    ".cplfund-table th .arr { font-size: .7rem; color: var(--light-blue-text, var(--cobalt-on-dark)); margin-left: 2px; }",
     // The approved table header (Sam, 2026-12-16, S823: "maybe no bold on headers"), on the institution table's own
     // header row only (nested tables in a detail row keep theirs): centered, the light blue band, plain dark blue
     // words at normal weight, gentle gray lines, no gold. The arrow takes the words' color.
@@ -891,7 +891,7 @@
     // The project-pool card's folded project list (Sam's item 5): word-toggle
     // summary, left-aligned inside the centered card, quiet type.
     ".cplfund-pool-projects { margin-top: 8px; text-align: left; font-size: .85rem; }",
-    ".cplfund-pool-projects summary { cursor: pointer; font-weight: 600; color: var(--accent-link); }",
+    ".cplfund-pool-projects summary { cursor: pointer; font-weight: 600; color: var(--link-text, var(--accent-link)); }",
     ".cplfund-pool-projects ul { margin: 6px 0; padding-left: 1.1em; }",
     ".cplfund-pool-projects li { margin: 2px 0; font-variant-numeric: tabular-nums; }",
     ".cplfund-pool-projects-drift { color: var(--red-alert); font-weight: 600; }",
@@ -947,7 +947,7 @@
     // A link in a section title or the sources line takes the page's link
     // ink, never the browser default blue (Sam, 2026-09-22). The fallback is
     // for the public explainer, which defines --cobalt but not --accent-link.
-    ".cplfund-sec > summary a, .cplfund-foot a { color: var(--accent-link, var(--cobalt)); text-underline-offset: 2px; }",
+    ".cplfund-sec > summary a, .cplfund-foot a { color: var(--link-text, var(--accent-link, var(--cobalt))); text-underline-offset: 2px; }",
     // 24px target (WCAG 2.2 SC 2.5.8): the heading link measured 20px tall.
     ".cplfund-sec > summary a { padding-block: 2px; }",
     ".cplfund-empty { border: 1px dashed var(--border-strong); border-radius: 8px; background: var(--surface-subtle); color: var(--text-muted); padding: 28px; text-align: center; }",
@@ -965,7 +965,7 @@
     // ── calculation sanity-check link (private tab only) ──
     // A plain link, not a boxed strip: the explainer is a reference, not a control.
     // 24px target (WCAG 2.2 SC 2.5.8): the explainer link measured 22.5px tall.
-    ".cplfund-sanity { display: inline-block; background: none; border: 0; padding: 2px 0; font-size: .88rem; font-weight: 600; color: var(--accent-link); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }",
+    ".cplfund-sanity { display: inline-block; background: none; border: 0; padding: 2px 0; font-size: .88rem; font-weight: 600; color: var(--link-text, var(--accent-link)); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }",
     "#cplFundTitleLink:empty { display: none; }",
     // ── top control strip: project + area + scenario (Sam, 2026-07-23) ──
     // ONE ROW (Sam, 2026-10-19: "Move the Scenario selector and text up to the
@@ -1016,7 +1016,7 @@
     ".cplfund-memo ul, .cplfund-memo ol { margin: 8px 0; padding-left: 22px; }",
     ".cplfund-memo blockquote { margin: 8px 0 8px 14px; padding-left: 10px; border-left: 2px solid var(--border-strong); }",
     ".cplfund-memo .memo-sub { text-align: center; color: var(--text-muted); }",
-    ".cplfund-memo a { color: var(--cobalt); }",
+    ".cplfund-memo a { color: var(--link-text, var(--cobalt)); }",
     ".cplfund-memo li { margin: 5px 0; }",
     ".cplfund-memo table { border-collapse: collapse; width: 100%; font-size: .8rem; margin: 8px 0; }",
     ".cplfund-memo th { background: var(--seal-blue); color: var(--white); padding: 4px 6px; text-align: right; }",
@@ -1218,7 +1218,7 @@
     ".cplfund-rep[hidden] { display: none; }",
     ".cplfund-repline { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; margin-top: 6px; }",
     // A control is an underlined word (Sam, 2026-10-09), a <button> where it acts.
-    ".cplfund-repword { font: inherit; font-weight: 600; color: var(--cobalt, #0047AB); background: none; border: 0; padding: 0 2px; min-height: 24px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }",
+    ".cplfund-repword { font: inherit; font-weight: 600; color: var(--link-text, var(--cobalt, #0047AB)); background: none; border: 0; padding: 0 2px; min-height: 24px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }",
     ".cplfund-repword:hover, .cplfund-repword[aria-expanded=\"true\"] { text-decoration-thickness: 2px; }",
     ".cplfund-repword:focus-visible { outline: 2px solid var(--gold-accent); outline-offset: 2px; }",
     ".cplfund-rep-sum { display: flex; flex-wrap: wrap; gap: 2px 18px; align-items: baseline; font-variant-numeric: tabular-nums; }",
@@ -1278,7 +1278,7 @@
     ".cplfund-optin-email .cplfund-optbtn, .cplfund-optin-ack .cplfund-optbtn { margin-left: 0; }",
     ".cplfund-optin-ack { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 18px; margin: 0 0 10px; padding: 8px 10px; border-left: 3px solid var(--seal-blue); background: var(--surface-subtle); color: var(--text-body); font-size: .84rem; line-height: 1.45; }",
     ".cplfund-optin-ack p { margin: 0; flex: 1 1 320px; min-width: 0; overflow-wrap: anywhere; }",
-    ".cplfund-support a { color: var(--cobalt); text-underline-offset: 2px; }",
+    ".cplfund-support a { color: var(--link-text, var(--cobalt)); text-underline-offset: 2px; }",
     // The noncredit attestation's form: three short groups, one column on a phone.
     // On a phone the drill-in is as wide as the table, which scrolls inside its
     // wrapper; the form takes the wrapper's visible width (a size container,
@@ -1440,7 +1440,7 @@
     ".cplfund-pvchip { background: var(--surface-opaque); color: var(--navy-primary); border: 1px solid var(--border-strong); border-radius: 999px; padding: 3px 12px; min-height: 24px; cursor: pointer; font-size: .75rem; font-family: inherit; }",
     ".cplfund-pvchip:focus-visible { outline: 2px solid var(--gold-accent); outline-offset: 1px; }",
     ".cplfund-sec-ref { margin: 0 0 10px; }",
-    ".cplfund-sec-ref a { color: var(--accent-link, var(--cobalt)); }",
+    ".cplfund-sec-ref a { color: var(--link-text, var(--accent-link, var(--cobalt))); }",
     ".cplfund-sec-stub { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; margin: 0 0 10px; padding: 10px 14px; border: 1px dashed var(--border-strong); border-radius: 10px; background: var(--surface-subtle); }",
     ".cplfund-sec-stub .cplfund-sec-sum { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; flex: 1 1 240px; }",
     ".cplfund-sec-stub h3 { margin: 0; font-size: 1rem; color: var(--text-muted); }",
@@ -1511,7 +1511,7 @@
     // overrides, so it carries the same specificity and wins by coming later. The toggles in a set (.cplfund-seg,
     // .cplfund-subtabs, .cplfund-pvchip) keep their frames: they mark the selected one with weight and aria-pressed.
     ".cplfund-optbtn, .cplfund-textbtn, .cplfund-textbtn.primary, .cplfund-reqdel, .cplfund-optin-jump, .cplfund-card-eye, .cplfund-card-x, .cplfund-kindtoggle, " +
-      ".cplfund-authbar button.rst, .cplfund-authbar button.rst.primary, .cplfund-strip button.rst, .cplfund-addproj button.rst { border: 0; border-radius: 2px; background: none; color: var(--cobalt); font-weight: 600; padding: 2px 0; min-height: 24px; min-width: 24px; white-space: nowrap; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }",
+      ".cplfund-authbar button.rst, .cplfund-authbar button.rst.primary, .cplfund-strip button.rst, .cplfund-addproj button.rst { border: 0; border-radius: 2px; background: none; color: var(--link-text, var(--cobalt)); font-weight: 600; padding: 2px 0; min-height: 24px; min-width: 24px; white-space: nowrap; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }",
     ".cplfund-optbtn:hover, .cplfund-textbtn:hover, .cplfund-textbtn.primary:hover, .cplfund-reqdel:hover, .cplfund-optin-jump:hover, .cplfund-card-eye:hover, .cplfund-card-x:hover, .cplfund-kindtoggle:hover, " +
       ".cplfund-authbar button.rst:hover, .cplfund-strip button.rst:hover, .cplfund-addproj button.rst:hover { background: none; color: var(--seal-blue-text, var(--cobalt)); text-decoration-thickness: 2px; }",
     // Words sit 18px apart: the old frames separated them, and a row of bare words needs the space instead.
@@ -4325,7 +4325,7 @@
     s.id = AUD_CSS_ID;
     s.textContent = [
       ".cplfund-aud { color: var(--text-muted); font-size: .78rem; font-weight: 600; }",
-      ".cplfund-aud-link { color: var(--cobalt); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; " +
+      ".cplfund-aud-link { color: var(--link-text, var(--cobalt)); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; " +
         "display: inline-flex; align-items: center; min-height: 24px; }",
       ".cplfund-aud-link:hover { color: var(--seal-blue-text, var(--cobalt)); text-decoration-thickness: 2px; }",
       ".cplfund-aud-link:focus-visible { outline: 2px solid var(--gold-accent); outline-offset: 2px; }",

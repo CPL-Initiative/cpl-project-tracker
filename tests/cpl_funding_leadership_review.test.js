@@ -80,7 +80,7 @@ function registerStub() {
   check("4a: the table's notes are ONE sources line",
     !!foot && foot.children.length === 1 && /^Sources: /.test(foot.textContent.trim()));
   check("4b: ...its links take the page's link ink",
-    /"\.cplfund-sec > summary a, \.cplfund-foot a \{ color: var\(--accent-link, var\(--cobalt\)\);/.test(SRC));
+    /"\.cplfund-sec > summary a, \.cplfund-foot a \{ color: var\(--link-text, var\(--accent-link, var\(--cobalt\)\)\);/.test(SRC));
 }
 
 // ── 5. the explainer's fold headers ───────────────────────────────────────

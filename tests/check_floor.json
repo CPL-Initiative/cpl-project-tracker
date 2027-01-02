@@ -725,6 +725,7 @@
     "cc_find_and_replace.test.js": 29,
     "check_counts_in_logs.test.js": 8,
     "commons_list_engine.test.js": 35,
+    "dark_words_white_2.test.js": 17,
     "sierra_partly_approved.test.js": 51,
     "old_exhibits_list_gone.test.js": 54
   }
