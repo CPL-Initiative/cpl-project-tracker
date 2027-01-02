@@ -2,15 +2,15 @@
   "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (ruling, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
   "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
   "totals": {
-    "rows": 330,
-    "frees": 20844,
+    "rows": 332,
+    "frees": 20975,
     "frees_by_unit": {
       "CR rows": 31055,
       "addenda": 71,
       "colleges": 20,
-      "courses": 20844,
+      "courses": 20975,
       "credentials": 852,
-      "other": 4724,
+      "other": 4727,
       "programs": 2767
     },
     "kinds": {
@@ -87,8 +87,8 @@
         "frees": 189
       },
       "outline_read_remainder": {
-        "rows": 1,
-        "frees": 184
+        "rows": 2,
+        "frees": 315
       },
       "queue_backlog": {
         "rows": 1,
@@ -311,6 +311,10 @@
         "frees": 3
       },
       "programs_rule_a_recall": {
+        "rows": 1,
+        "frees": 3
+      },
+      "person_confirms": {
         "rows": 1,
         "frees": 3
       },
@@ -1898,6 +1902,33 @@
       "pillar": "Collect",
       "from": "COBIx's credential audit, 2026-12-02 (re-derived on main 24fa1204 and live Supabase); added in S766",
       "recheck_note": "Rechecked 2026-12-16 (S823, on Sam's ruling of that day), a week past its date. Not re-measured: the audit's list of 135 bundled identities is in no script or file on main. credential_reference_data.js (generated 2026-12-16) carries a family on 25 titles. No ruling is recorded. Outcome not recorded."
+    },
+    {
+      "area": "courses",
+      "id": "hunt-courses-one-course-two-codes-in-outline-reads-s881",
+      "key": "hunt-courses-one-course-two-codes-in-outline-reads-s881",
+      "kind": "outline_read_remainder",
+      "college": "College of the Siskiyous first; 131 courses in the outline reads on file",
+      "pillar": "Collect",
+      "source": "The outline reads under kb/course_outcomes/ as of January 1, 2027, read by kb/_course_outcomes_load.py; COBI's comments on pull requests 6216 and 6218",
+      "reason": "Some outline reads hold one course under two codes that fold to the same key, such as EDUC 670 and EDUC 0670 at College of the Siskiyous. 182 lists of 131 courses stand that way. The second copy of Critical Skills Lab leaves with kb/migrations/2027-01-02_s881_outcomes_nan_rows.sql, and an ordinary reload of the same read would file it again. No rule is built: on some of these pairs the two codes may be two outlines of different years, so a rule that keeps the first one could drop the newer list.",
+      "examples": [
+        "College of the Siskiyous EDUC 670 and EDUC 0670, Critical Skills Lab: the same learning outcome, filed once by each code on January 1, 2027"
+      ],
+      "found_on": "2027-01-01",
+      "recheck_on": "2027-01-15",
+      "owner": "COBI (Courses)",
+      "frees": {
+        "n": 131,
+        "what": "courses held once each, by the newer of two outlines"
+      },
+      "actions": [
+        "COBI reads the two outlines' dates for a sample of the 131 pairs",
+        "COBI builds a rule that keeps the newer outline and names the other on the receipt"
+      ],
+      "from": "S881, the Siskiyous reading and its correction",
+      "leaves_when": "The loader keeps one list a course when two codes fold to one key, and its receipt names the one it left out",
+      "examples_note": "one item"
     },
     {
       "area": "courses",
@@ -7183,6 +7214,34 @@
       "pillar": "Build",
       "from": "COBIx, 2026-12-02, 6:35 AM PT (the S763n night run); added by Sky",
       "recheck_note": "Rechecked 2026-12-24 (S872n, the 14:12Z firing), live read of program_requirement_records at 14:15Z: Hartnell 08871, 31592 and 31593 each hold a live record, none checked by a person. Not tested tonight: whether rule A still refuses a heading that prints Info for Information. The row stays until a test pins that heading form."
+    },
+    {
+      "area": "subjects",
+      "id": "hunt-subjects-santa-barbara-ce-three-health-classes-s881",
+      "key": "hunt-subjects-santa-barbara-ce-three-health-classes-s881",
+      "kind": "person_confirms",
+      "college": "Santa Barbara City College",
+      "pillar": "Curate",
+      "source": "The college's continuing education catalog text for NC205, NC206 and NC207, read January 1, 2027; kb/reference/course_subject_moves_2027-01-02_nurse_aides.csv and docs/plans/move_551_courses_plan.md",
+      "reason": "Every nurse aide course goes to Health Care Ancillaries (the CPL curator, January 1, 2027). Three continuing education classes at Santa Barbara City College say nurse aide only in the college's own course code: Abuse Reporting, Risk Management and Infection Prevention. Their catalog text reads the same for any health worker, and no Active program in COCI lists them. They stay in Health until someone who knows the program says whether they belong to it.",
+      "examples": [
+        "Abuse Reporting, HLTH M90AS",
+        "Risk Management, HLTH M90FP",
+        "Infection Prevention, HLTH M90FO"
+      ],
+      "found_on": "2027-01-01",
+      "recheck_on": "2027-01-21",
+      "owner": "COBI (Subjects)",
+      "frees": {
+        "n": 3,
+        "what": "classes with a settled common subject"
+      },
+      "actions": [
+        "COBI looks for the college's nurse aide program page and its class list",
+        "The college's continuing education office confirms"
+      ],
+      "from": "S881, the nurse aide courses",
+      "leaves_when": "The three classes are confirmed as nurse aide classes and move, or are confirmed as general health classes and stay"
     },
     {
       "area": "exhibits",
