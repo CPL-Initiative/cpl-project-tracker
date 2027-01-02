@@ -36,6 +36,7 @@
      word that acts. */
   var CSS = [
     IN + " .cplpw-colstat { margin:16px 0 0; }",
+    IN + ".cplpc-own .cplps-top .cplpf-go { width:auto; }",   // the staff's cards keep their ways in side by side on a narrow screen too
     IN + " .cplpw-colstat .go { text-decoration:none; }",
     IN + " .cplpw-colstat .go:hover, " + IN + " .cplpw-colstat .go:focus-visible { text-decoration:underline; text-underline-offset:3px; }"
   ].join("\n");
@@ -208,6 +209,7 @@
     function here(r) { return r.college === at; }
     if (!V) make();
     seat(M);
+    V.page.classList.toggle("cplpc-own", staff);
     now = ctx;
     rows = ctx.rows.filter(here); patterns = ctx.patterns.filter(here); absent = ctx.absent.filter(here); f = figures(rows);
     if (ways[at] === undefined && V.asked !== at) {

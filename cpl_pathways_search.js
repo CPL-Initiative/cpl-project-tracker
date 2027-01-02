@@ -51,8 +51,8 @@
     // a card's heading with its buttons at the other end; on a narrow screen they stand under it
     IN + " .cplps-top { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px 28px; margin:0 0 8px; }",
     IN + " .cplps-top > :first-child { margin:0; }",
-    IN + " .cplps-top .cplps-more { align-items:center; margin:0; gap:10px 16px; }",
-    IN + " .cplps-top .cplpf-go { width:auto; }",   // side by side on a narrow screen too, where a button on its own takes the line
+    IN + " .cplps-top .cplps-more { align-items:center; margin:0; gap:10px 12px; }",
+    IN + " .cplps-top .cplpf-word + .cplpf-word { margin-left:4px; }",   // two blue words need more than two buttons do
     IN + " .cplps-foot { margin:12px 0 0; }",
     IN + " .cplps-again { display:grid; grid-template-columns:minmax(0, 1fr) auto; gap:12px; align-items:end; max-width:640px; margin-top:16px; }",
     IN + " .cplps-gone { margin:20px 0 0; }",
