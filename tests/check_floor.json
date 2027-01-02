@@ -311,6 +311,7 @@
     "cpl_pathways_membership_render.test.js": 19,
     "cpl_pathways_mine.test.js": 70,
     "cpl_pathways_occupations.test.js": 42,
+    "cpl_pathways_pointer.test.js": 34,
     "cpl_pathways_program_certs.test.js": 24,
     "cpl_pathways_program_ladders.test.js": 30,
     "cpl_pathways_statewide_credentials.test.js": 29,

@@ -225,7 +225,8 @@
 
   // chosen: a side was pressed, or an address named one; until then the front page asks. A partner reads the college's
   // pages with a front page of its own, so say.view stays one of two and say.partner tells them apart (Sam, 2026-12-31).
-  var say = { view: "student", guided: true, chosen: false, partner: false };
+  // picked: a college's own reader has picked one in this visit, on any page (pick), so the pointer does not ask again.
+  var say = { view: "student", guided: true, chosen: false, partner: false, picked: false };
   var F = { say: say, change: null };
   function changed(what) { if (typeof F.change === "function") F.change(what); }
 
@@ -274,6 +275,7 @@
     else if (T.loadScript && !P.list.asked) { P.list.asked = true; T.loadScript("resource_links.js", "CPL_LINKS", function () { links(!P.list.hidden); }); }
     else P.list.textContent = "The list did not load. Reload to try again.";
   }
+  function pick() { if (say.view === "college" && !say.partner) say.picked = true; }
   function guided(on) { say.guided = on; paint(); changed("guide"); }
   function view(v) {
     var partner = v === "partner", side = partner ? "college" : v;
@@ -508,8 +510,15 @@
      hop (his words on the first version: "it hops pretty quickly...maybe smooth it out a bit"): under five seconds of
      motion, and none for a reader who asked for less. A choice under the mouse or the keyboard draws it near, and it leaves
      once the step is taken.
-     point(host, seat, choices): host holds it, seat is the words it rests by. point() sends it away. */
+     point(host, seat, choices): host holds it, seat is the words it rests by. point() sends it away. A list for a seat says
+     its words inside itself, so it rests there, after the line the list shows. */
   var PT = null;
+  function reach(list, wide) {   // where that line ends; the list's own arrow keeps the last of its width
+    var c = window.getComputedStyle(list), pen = window.CanvasRenderingContext2D ? document.createElement("canvas").getContext("2d") : null, line = list.options[list.selectedIndex];
+    if (!pen || !line) return wide / 2;
+    pen.font = [c.fontStyle, c.fontWeight, c.fontSize, c.fontFamily].join(" ");
+    return Math.min((parseFloat(c.paddingLeft) || 0) + 5 + pen.measureText(line.text).width, wide - 82);
+  }
   function point(host, seat, choices) {
     var was = PT && PT.node.isConnected ? PT.node.getBoundingClientRect() : null;
     if (PT) { PT.off(); PT = null; }
@@ -522,7 +531,7 @@
     function pose(x, y, turn) { return "translate(" + x.toFixed(1) + "px, " + y.toFixed(1) + "px) rotate(" + (turn || 180).toFixed(1) + "deg)"; }
     function spot(t) {   // over the top edge of a choice, or at the end of the words
       var h = host.getBoundingClientRect(), r = t.getBoundingClientRect(), x = r.left - h.left, y = r.top - h.top;
-      return t === seat ? [x + r.width + 12, y + r.height / 2 - 15] : [x + Math.min(r.width / 2, 130) - 18, y - 24];
+      return t === seat ? [x + (t.options ? reach(t, r.width) : r.width) + 12, y + r.height / 2 - 15] : [x + Math.min(r.width / 2, 130) - 18, y - 24];
     }
     function rest(t) { var s = spot(on = t); node.style.transform = pose(s[0], s[1]); }
     function go(t) {   // the style's own transition carries it, from wherever it is
@@ -557,7 +566,7 @@
   F.point = point;
   F.bar = bar;
   F.set = set; F.seat = seat; F.arriveAt = arriveAt; F.strip = strip; F.parts = parts; F.ensureCss = ensureCss;
-  F.view = view; F.el = el; F.clear = clear; F.slashed = slashed; F.word = word; F.next = next; F.box = box; F.card = card; F.peak = peak; F.face = face;
+  F.view = view; F.pick = pick; F.el = el; F.clear = clear; F.slashed = slashed; F.word = word; F.next = next; F.box = box; F.card = card; F.peak = peak; F.face = face;
   F.onScreen = function (page) { return !!(P && P.band.isConnected && page && page.parentNode === P.band.parentNode); };
   F.CSS = CSS;
   window.CPL_PATHWAYS_FRAME = F;

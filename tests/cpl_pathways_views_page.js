@@ -97,7 +97,8 @@ const STORIES = read("library/my-cpl-story/index.html");
 const tick = (ms) => new Promise((r) => setTimeout(r, ms || 0));
 const txt = (n) => (n && n.textContent || "").replace(/\s+/g, " ").trim();
 
-/* opts: families, the complete families in place of those above, or "down", and slowFamilies, they wait for landFamilies();
+/* opts: before, a function given the window before any of the page's own code, for a test that needs a layout;
+   families, the complete families in place of those above, or "down", and slowFamilies, they wait for landFamilies();
    hash; hold, the list of programs waits for land(); down, no read of it comes (with hold, not until land()); table, no published list, so the
    table is read and its counts wait for land() ("uncounted": they never come); stories false, the story file does not
    come; rows, more programs for the list; list, what the published list holds, as a change to the one above; still, a reader who asks for less motion;
@@ -128,6 +129,7 @@ async function open(opts) {
   Object.defineProperty(w, "sessionStorage", { value: bag(per), configurable: true });
   w.addEventListener("error", (e) => errors.push(e.message));
   w.scrollTo = () => {}; w.Element.prototype.scrollIntoView = () => {};
+  if (opts.before) opts.before(w);
   w.matchMedia = (q) => ({ matches: !!opts.still && /reduce/.test(q), media: q, addListener() {}, removeListener() {}, addEventListener() {}, removeEventListener() {} });
   w.setInterval = (fn, ms) => { timers.push({ fn, ms, on: true }); return timers.length; };
   w.clearInterval = (id) => { if (timers[id - 1]) timers[id - 1].on = false; };

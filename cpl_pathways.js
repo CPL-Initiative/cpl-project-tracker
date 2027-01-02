@@ -5296,6 +5296,7 @@
     pickedCollege = to.college || "";
     wayAt = to.at || ""; part = noPart();
     wantPath = to.id ? { id: to.id, step: true } : to.control ? { control: String(to.control) } : null;
+    if (F && to.college && !wantPath) F.pick();   // a program's page names its own college, which is no pick
     shownIdent = null; shownItem = null;
     // A pathway opened from a search or a List inside its college leaves that as it was, for the trail's way back.
     if (!wantPath || listMem.college !== pickedCollege) openList(pickedCollege, to, to.keep);

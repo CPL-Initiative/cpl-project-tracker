@@ -1223,6 +1223,29 @@ async function seedPathways(page, theme, what, view) {
   await page.waitForTimeout(400);
 }
 
+/* The MAP pointer at the college's list, for a college's own reader (point, in cpl_pathways_frame.js): after the list's words
+   and clear of its arrow, at each width. Only a browser knows where a list's words end. */
+async function collegePointerChecks(page) {
+  const out = [];
+  for (const width of [1440, 768, 320]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.waitForTimeout(200);
+    await page.waitForFunction(() => { const n = document.querySelector("#cpl-pathways-root .cplpf-point"); return n && !n.getAnimations().length; }, null, { timeout: 10000 });
+    out.push(await page.evaluate((width) => {
+      const list = document.querySelector("#cpl-pathways-root .cplpf-row select"), all = document.querySelectorAll("#cpl-pathways-root .cplpf-point"), cs = getComputedStyle(list), s = document.createElement("span");
+      s.textContent = list.options[list.selectedIndex].text;
+      s.style.cssText = "position:absolute; visibility:hidden; white-space:nowrap; font:" + cs.font;
+      document.body.appendChild(s);
+      const l = list.getBoundingClientRect(), p = all[0].getBoundingClientRect(), end = l.left + parseFloat(cs.paddingLeft) + s.getBoundingClientRect().width;
+      s.remove();
+      return { name: "the pointer stands between the college list's words and its arrow at " + width + "px",
+        ok: all.length === 1 && p.left > end && p.right < l.right - 30 && p.top >= l.top && p.bottom <= l.bottom,
+        detail: "the words end at " + Math.round(end) + ", the pointer spans " + Math.round(p.left) + " to " + Math.round(p.right) + ", the list ends at " + Math.round(l.right) };
+    }, width));
+  }
+  return out;
+}
+
 // Seeds the Program Requirements tab's Progress view with the shape of
 // 2026-10-18 (S415; first seeded S343). The sweep aborts every request off the
 // origin, so the tab's Supabase reads fail; the status file (kb/status/program-requirements.json)
@@ -6050,6 +6073,15 @@ module.exports = {
     routes: [{ hash: "cpl-pathways", name: "front-partner" }],
     widths: [320, 390, 768, 1440],
     seed: (page) => seedPathways(page, "light", "front", "Partner"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "cpl-pathways-front-college": {
+    file: "index.html",
+    title: "CPL Pathways: the front page, viewed as a college, with the pointer at the college's list",
+    routes: [{ hash: "cpl-pathways", name: "front-college" }],
+    widths: [320, 390, 768, 1024, 1440],
+    seed: (page) => seedPathways(page, "light", "front", "College"),
+    keyboard: collegePointerChecks,
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
   },
   "cpl-pathways-front-dark": {

@@ -203,7 +203,7 @@
     V.form.setAttribute("role", "search"); V.form.setAttribute("aria-label", "Search or ask Sierra");
     V.form.addEventListener("submit", function (e) { e.preventDefault(); find(); });
     V.words.addEventListener("input", function () { if (V.words.value) pointNext(); });
-    V.college.addEventListener("change", function () { said(""); });
+    V.college.addEventListener("change", function () { said(""); if (V.college.value) F.pick(); pointNext(); });
     V.links = F.el("p", "cplpf-doorlinks");
     V.door = F.el("div", "cplpf-door", [V.pickSays, V.pick, V.asks = F.el("div", null, [V.label, V.form, V.askSay, V.links])]);
     V.waysList = F.el("ul", "cplpf-three cplpf-ways");
@@ -248,7 +248,6 @@
   function paintAsk(side) {
     var F = window.CPL_PATHWAYS_FRAME, all = now && now.colleges || [], day = all[Math.floor(Date.now() / 864e5) % all.length], every = V.college.options[0];
     V.pick.hidden = V.pickSays.hidden = !!F.say.chosen; V.asks.hidden = !F.say.chosen;
-    pointNext();
     V.words.placeholder = side === "college" ? "Credentials our college could adopt in welding" : side === "partner" ? "Colleges that give CPL for our apprentices\u2019 training" : "I have a POST certificate and want to go to " + (day || "college");
     if (every) every.textContent = side === "college" ? "Choose your college" : "Every college";
     if (side !== "college") said("");
@@ -259,13 +258,15 @@
     if (team) set.push(["Requests", function () { now.go({ college: "", asked: true }); }]);   // the CPL team's own way in
     set.forEach(function (x) { V.links.appendChild(F.word(x[0], x[1])); });
   }
-  /* The pointer's turn at each step: the choice of a view, then the one box, until something is typed there. */
+  /* The pointer's turn at each step: the choice of a view; then, for a college's own reader, the college, since a search
+     waits for it (find); for everyone else the one box, until something is typed there. The college once picked, here or
+     on another page, it is gone for the visit. */
   var step = "";
   function pointNext() {
-    var F = window.CPL_PATHWAYS_FRAME, next = !F.say.chosen ? "view" : V.words.value || step !== "view" && step !== "box" ? "" : "box";
+    var F = window.CPL_PATHWAYS_FRAME, S = F.say, next = !S.chosen ? "view" : S.view === "college" && !S.partner ? (S.picked || V.college.value ? "" : "college") : V.words.value || !step ? "" : "box";
     if (next === step || !V.door.isConnected && next) return;
     step = next;
-    if (next === "view") F.point(V.door, V.pickSays.firstChild, [].slice.call(V.pick.children)); else if (next) F.point(V.door, V.label.lastChild); else F.point();
+    if (next === "view") F.point(V.door, V.pickSays.firstChild, [].slice.call(V.pick.children)); else if (next) F.point(V.door, next === "college" ? V.college : V.label.lastChild); else F.point();
   }
   // The same choice under the names just read: a catalog can spell a college its own way.
   function paintColleges(ctx) {
@@ -352,6 +353,7 @@
     paintChecks(ctx, f);
     function header() { F.set({ shape: "tall", trail: [[TITLE]], title: TITLE, lead: LEAD, views: true, ask: false, hero: hero, door: V.door }); }
     header();
+    pointNext();   // once the header holds the door, and the list says its words
     stories(function () { if (F.onScreen(V.page)) header(); });
     return V.page;
   }
