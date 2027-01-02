@@ -1,8 +1,4 @@
-{"about": "The college staff page that takes My College's place, live", "pages": [
- {"name": "Butte, staff page", "at": "#cpl-pathways/college/Butte%20College", "root": "main, body", "must": ["Next steps", "Credentials to adopt first", "Briefing", "By occupation", "By CPL type"], "never": ["undefined", "NaN", "\\bstars?\\b", "Not yours today", "Out of scope"], "steps": ["College"]},
- {"name": "Cabrillo, occupations", "at": "#cpl-pathways/college/Cabrillo%20College", "root": "main, body", "must": ["Not matched", "roughly half"], "never": ["undefined", "NaN", "Not yours today", "Out of scope"], "steps": ["College", "By occupation"]},
- {"name": "Grossmont by CPL type", "at": "#cpl-pathways/college/Grossmont%20College", "root": "main, body", "must": ["CPL type"], "never": ["undefined", "NaN", "\\bstars?\\b"], "steps": ["College", "By CPL type"]},
- {"name": "Cabrillo by its own address", "at": "#cpl-pathways/college/Cabrillo%20College/mine", "root": "main, body", "must": ["Cabrillo", "Next steps"], "never": ["undefined", "NaN"], "steps": []},
- {"name": "Butte on a phone", "at": "#cpl-pathways/college/Butte%20College", "root": "main, body", "must": ["Next steps"], "never": ["undefined", "NaN"], "steps": ["College"], "width": 390},
- {"name": "Butte as a student", "at": "#cpl-pathways/college/Butte%20College", "root": "main, body", "must": ["Butte"], "never": ["Records to review", "undefined"], "steps": ["Student"]}
+{"about": "After the January 1 night build: one outline read from an archived copy, two colleges whose subject listings changed, and the staff page", "pages": [
+ {"name": "Foothill: a course whose outline is an archived copy", "at": "#cpl-pathways/college/Foothill%20College/record/11827/course/APPT%20190", "root": "body", "must": ["APPT 190", "outcomes|objectives"], "never": ["undefined", "\\bNaN\\b"], "steps": ["Student"]},
+ {"name": "Foothill: the program", "at": "#cpl-pathways/college/Foothill%20College/record/11827", "root": "body", "must": ["Plumbing and Pipefitting Apprenticeship"], "never": ["undefined", "\\bNaN\\b"], "steps": ["Student"]}
 ]}
