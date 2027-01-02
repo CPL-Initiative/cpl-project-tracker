@@ -1,5 +1,5 @@
--- declared-rows: public.kb_curation 385 max
--- 385 rows for 290 local subject codes at 104 colleges, 2385 credit courses, each code filed under its common subject (S881).
+-- declared-rows: public.kb_curation 391 max
+-- 391 rows for 293 local subject codes at 105 colleges, 2399 credit courses, each code filed under its common subject (S881).
 -- Sam's yes: __SAMS_YES__
 -- The file refuses, with nothing written, if a row still holds the unfilled token: the last statement but one reads it back inside the transaction.
 --   Batch 5, 10 rows, 108 credit courses:
@@ -79,10 +79,11 @@
 --     TCED    Technical Education under OSHA, 5 credit courses: rio_hondo
 --     IMT     Industrial Mechanics Tech under IMNT, 4 credit courses: coalinga
 --     INFO    Information Studies under LIBR, 4 credit courses: santa_ana
---   Batch 12, 9 rows, 28 credit courses:
+--   Batch 12, 10 rows, 31 credit courses:
 --     NAT     Nursing Assistant Training under HTEC, 4 credit courses: reedley
 --     CHEMT   Analytical Chemistry Technician under CHEM, 3 credit courses: modesto_junior
 --     CRES    Conflict Resolution under PCST, 3 credit courses: san_diego_city
+--     HEP     Honors Enrichment Program with no common subject, 3 credit courses: mt_san_jacinto
 --     PSYTCH  Psychiatric Technology under NURP, 3 credit courses: san_bernardino_valley
 --     RED     Real Estate Development under REAL, 3 credit courses: college_of_the_desert
 --     REHT    Rehabilitation Aide under RHAB, 3 credit courses: clovis_community
@@ -399,14 +400,17 @@
 --     READ    Reading under READ, 1 credit course: college_of_the_redwoods
 --     READ    Reading under READ, 1 credit course: cypress
 --     READ    Reading under READ, 1 credit course: yuba
---   Nurse aide codes, 5 rows, 22 credit courses:
+--   Nurse aide codes, 10 rows, 33 credit courses:
 --     NUAS    Nursing Assistant under HTEC, 3 credit courses: barstow_community
 --     NAST    Nursing Assistant under HTEC, 3 credit courses: cuesta
 --     NNA     Nursing Assistant under HTEC, 6 credit courses: riverside_city
 --     CNA     Certified Nursing Assistant under HTEC, 3 credit courses: santa_barbara_city
 --     CNA     Certified Nursing Assistant under HTEC, 7 credit courses: southwestern
--- LEFT OUT. 1 row, where the recommended answer is no common subject. The code keeps the subject it reads today until a row says it has none:
---   mt_san_jacinto HEP (batch 12, 3 credit courses, staged IDST, reads HUMA today): the answer of November 28, 2026 reads Honors as no common subject (kb/subject_title_hunt/20261128_retired_or_fix.csv).
+--     NRS HCA Nursing Health Care Ancillaries under HTEC, 1 credit course: los_angeles_city
+--     NRS HCA Nursing-Health Care Ancillaries under HTEC, 2 credit courses: los_angeles_harbor
+--     NRS HCA Nursing-Health Care Ancillaries under HTEC, 3 credit courses: los_angeles_mission
+--     NRS HCA Nursing-Health Care Ancillaries under HTEC, 3 credit courses: los_angeles_southwest
+--     NURSE   Nursing under HTEC, 2 credit courses: columbia
 -- The rows are COBIx's staged files (#3358), batches 5 to 20 and the remaining listings; the sha256 of each refile.sql:
 --   batch 5             830c0ac71104b22e4b4f82d922a35c5ba0942023567dd716ae296c00e195c834
 --   batch 6             37d58688cff75067ca5f8cee2f28e860649ae38c22450f26f825aceb3a17a0e7
@@ -426,14 +430,16 @@
 --   batch 20            12bdd5efabf721a09df490488dc437bef3426e5cec35d2ec225ed2b30b10c72c
 --   remaining listings  edbf59fe4255aace1e56f8d74f12c2de999475727b06106b469a55a0d5646b1f
 -- Two fields of the value differ from them: source and decided_at carry Sam's typed yes and its day.
--- 351 rows follow the code COBIx staged. 34 follow an answer to a question put to Sam with this file: 29 in place of the staged code and 5 that no package held.
+-- 351 rows follow the code COBIx staged. 40 follow an answer to a question put to Sam with this file: 30 in place of the staged code and 10 that no package held.
 -- By question, the filed code and the staged one:
---   1: barstow_community NUAS HTEC, copper_mountain NA HTEC for NRSR, cuesta NAST HTEC, riverside_city NNA HTEC, santa_barbara_city CNA HTEC,
---      santa_rosa_junior NRA HTEC for NRSR, sierra NRSA HTEC for NRSR, southwestern CNA HTEC. Ruling r-nurse-aide-courses-health-care-ancillaries-sam-2027-01-01:
+--   1: barstow_community NUAS HTEC, columbia NURSE HTEC, copper_mountain NA HTEC for NRSR, cuesta NAST HTEC, los_angeles_city NRS HCA HTEC,
+--      los_angeles_harbor NRS HCA HTEC, los_angeles_mission NRS HCA HTEC, los_angeles_southwest NRS HCA HTEC, riverside_city NNA HTEC,
+--      santa_barbara_city CNA HTEC, santa_rosa_junior NRA HTEC for NRSR, sierra NRSA HTEC for NRSR, southwestern CNA HTEC. Ruling r-nurse-aide-courses-health-care-ancillaries-sam-2027-01-01:
 --      "put all nurse aide courses under health care ancillaries".
 --   3: ohlone LSP LSKL for LIBR.
 --   4: long_beach_city HS COUN for HLMS.
 --   5: columbia SKLDV DSPS for LSKL, crafton_hills EA DSPS for LSKL, santa_rosa_junior DRD DSPS for COUN.
+--   6: mt_san_jacinto HEP no subject for IDST.
 --   7: bakersfield ACDV LSKL for COUN.
 --   8: santiago_canyon TELV FTVE for FMED.
 --   9: butte LM FCSH for COUN.
@@ -452,44 +458,48 @@
 --   23: miracosta MAP HTEC for HEIT.
 -- 3 rows replace the filing of December 16, 2026 by letters (kb/reference/subjects_d1_peer_votes_2026-12-16.csv), on the same yes:
 --   mt_san_jacinto IPP SLNG for SLNA (line 33), skyline ESTM HVAC for CNST (line 19), citrus STEM IDST for WEXP (line 50).
--- No package of #3358 held the 5 nurse aide codes. Their credit listings alone are filed, and each course keeps its own common course:
+-- No package of #3358 held the 10 nurse aide codes. Their credit listings alone are filed, and each course keeps its own common course:
 --   barstow_community NUAS keeps its noncredit decision, VOCE, of 2026-12-01
 --   riverside_city NNA 79, Medical Terminology for Healthcare Professionals, stays on HEIT M1039, Health Information Technology
--- On the Subjects page 272 codes show this common subject already and 94 show another one and 19 show none:
+--   los_angeles_harbor NRS HCA 399B, HOME HEALTH AIDE TRAINING PROGRAM, stays on HLTH M1023, Health
+--   los_angeles_mission NRS HCA 399B, Home Health Aide Training Program, stays on HLTH M1023, Health
+-- On the Subjects page 272 codes show this common subject already and 100 show another one and 19 show none:
 --   contra_costa LARAZ HIST to ETHN, sacramento_city SURVY ENGT to ENSP, miracosta MAP HLTH to HTEC, lake_tahoe_community MOA HTEC to HEIT,
 --   chabot ESYS ELCT to ELET, bakersfield MEDS RSPT to HTEC, los_medanos MANGT BUSI to MGMT, oxnard MST INDT to BIOL, merced DRON ITIS to UASY,
 --   orange_coast MARA INDT to TRNS, palomar CMPST MACH to PLST, santa_rosa_junior ESHP ENTR to BUSI, foothill AHS ARTS to HLTH, yuba MCOMM FTVE to BRDC,
 --   coastline_community BC HTEC to BSOT, skyline ESTM ENVS to HVAC, laney M/SVN BUSI to MGMT, chaffey CISGAME ITIS to COMP, chaffey IETMECH ROBO to ELMT,
 --   palomar ZEVTEC AUTO to DIES, fullerton WELL HLTH to HTEC, lake_tahoe_community COM COMM to BRDC, rio_hondo TCED WELD to OSHA, reedley NAT NRSR to HTEC,
---   cuesta PDS BUSI to MGMT, santa_rosa_junior HLC HTEC to HLTH, santa_monica PV ENVS to HVAC, los_angeles_trade_technical OPMAINT CNSM to IMNT,
---   coalinga AET ENVS to AGEN, diablo_valley BUSEN ENTR to BUSI, irvine_valley SRM ENVR to ENVS, allan_hancock MB HTEC to HEIT, norco SCA SCLT to MANU,
---   shasta AGSA AGRI to AGPR, college_of_the_canyons BEERST AGPR to HOSP, oxnard BRS ANTH to ETHN, city_of_san_francisco BSEN BSOT to BUSI,
---   los_angeles_pierce BSICSKL BSKL to COUN, city_of_san_francisco BSMA BSOT to MATH, modesto_junior COLSK LSKL to COUN, cuesta DIST LIBT to COUN,
---   cerro_coso_community INDE ENGR to MATH, college_of_the_desert LIS BSKL to LIBR, foothill ALTW VOCE to DSPS, grossmont FACS CDEV to FCSH,
---   rio_hondo OENG DIES to CNST, santa_rosa_junior DRD ELEC to DSPS, madera MM MANU to IMNT, citrus STEM WEXP to IDST, santa_rosa_junior CSKL LSKL to COUN,
---   evergreen_valley DLIT EDTC to ITIS, mt_san_antonio ACCS IDST to DSPS, grossmont PDSS IDST to DSPS, los_angeles_city CO TECH ITIS to ELET,
---   moreno_valley IAT ELMT to MANU, allan_hancock SPECI IDST to DSPS, orange_coast HTEL CULN to HOSP, ohlone LSP LIBR to LSKL, crafton_hills EA LSKL to DSPS,
---   orange_coast CFT WWKF to PLST, mission INS EDUC to LSKL, folsom_lake CISA LIBR to ITIS, west_valley ELED CDEV to EDUC, yuba LEARN BSKL to LSKL,
---   folsom_lake LTAT BSKL to LSKL, santiago_canyon TELV JOUR to FTVE, los_angeles_valley ASIAN HIST to ASAM, los_angeles_southwest CO TECH ITIS to ELET,
---   glendale_community ENRTE ENTR to BUSI, los_angeles_valley ENVSTDS ENVS to BIOL, allan_hancock HLCR NRSR to HLTH, evergreen_valley II IDST to LSKL,
---   butte LM COUN to FCSH, copper_mountain NA NRSR to HTEC, santa_rosa_junior NRA NRSR to HTEC, sierra NRSA NRSR to HTEC, columbia SKLDV LSKL to DSPS,
+--   mt_san_jacinto HEP HUMA to no subject, cuesta PDS BUSI to MGMT, santa_rosa_junior HLC HTEC to HLTH, santa_monica PV ENVS to HVAC,
+--   los_angeles_trade_technical OPMAINT CNSM to IMNT, coalinga AET ENVS to AGEN, diablo_valley BUSEN ENTR to BUSI, irvine_valley SRM ENVR to ENVS,
+--   allan_hancock MB HTEC to HEIT, norco SCA SCLT to MANU, shasta AGSA AGRI to AGPR, college_of_the_canyons BEERST AGPR to HOSP, oxnard BRS ANTH to ETHN,
+--   city_of_san_francisco BSEN BSOT to BUSI, los_angeles_pierce BSICSKL BSKL to COUN, city_of_san_francisco BSMA BSOT to MATH,
+--   modesto_junior COLSK LSKL to COUN, cuesta DIST LIBT to COUN, cerro_coso_community INDE ENGR to MATH, college_of_the_desert LIS BSKL to LIBR,
+--   foothill ALTW VOCE to DSPS, grossmont FACS CDEV to FCSH, rio_hondo OENG DIES to CNST, santa_rosa_junior DRD ELEC to DSPS, madera MM MANU to IMNT,
+--   citrus STEM WEXP to IDST, santa_rosa_junior CSKL LSKL to COUN, evergreen_valley DLIT EDTC to ITIS, mt_san_antonio ACCS IDST to DSPS,
+--   grossmont PDSS IDST to DSPS, los_angeles_city CO TECH ITIS to ELET, moreno_valley IAT ELMT to MANU, allan_hancock SPECI IDST to DSPS,
+--   orange_coast HTEL CULN to HOSP, ohlone LSP LIBR to LSKL, crafton_hills EA LSKL to DSPS, orange_coast CFT WWKF to PLST, mission INS EDUC to LSKL,
+--   folsom_lake CISA LIBR to ITIS, west_valley ELED CDEV to EDUC, yuba LEARN BSKL to LSKL, folsom_lake LTAT BSKL to LSKL, santiago_canyon TELV JOUR to FTVE,
+--   los_angeles_valley ASIAN HIST to ASAM, los_angeles_southwest CO TECH ITIS to ELET, glendale_community ENRTE ENTR to BUSI,
+--   los_angeles_valley ENVSTDS ENVS to BIOL, allan_hancock HLCR NRSR to HLTH, evergreen_valley II IDST to LSKL, butte LM COUN to FCSH,
+--   copper_mountain NA NRSR to HTEC, santa_rosa_junior NRA NRSR to HTEC, sierra NRSA NRSR to HTEC, columbia SKLDV LSKL to DSPS,
 --   san_diego_city SOLR MACH to HVAC, reedley WGSS ETHS to WMST, ventura DM MULT to DIES, college_of_the_desert AIS ETHA to BSOT, laney E/ET ELCT to ELEC,
 --   santa_barbara_city COMP COMP to BSOT, riverside_city ENP ENTR to BUSI, moreno_valley ENP ENTR to BUSI, norco ENP ENTR to BUSI,
 --   victor_valley CART CULN to ARTD, american_river CALJA EMST to FIRE, long_beach_city CART CULN to ARTS, barstow_community NUAS NRSR to HTEC,
 --   cuesta NAST NRSR to HTEC, riverside_city NNA NRSR to HTEC, santa_barbara_city CNA NRSR to HTEC, southwestern CNA NRSR to HTEC,
---   antelope_valley CA none to ITIS, coastline_community FN none to FDNT, grossmont OT none to HTEC, glendale_community AT none to AVIA,
---   rio_hondo HOSP none to HOSP, grossmont FS none to FCSH, cuesta HOSP none to HOSP, bakersfield HOSP none to HOSP, clovis_community FN none to FDNT,
---   clovis_community HOSP none to HOSP, copper_mountain HOSP none to HOSP, clovis_community OT none to BSOT, american_river GLST none to SOCS,
---   orange_coast NS none to ENGR, de_anza LS none to COUN, santa_monica OT none to OCTA, reedley FAME none to MANU, college_of_the_sequoias ET none to ELEC,
---   long_beach_city HS none to COUN.
--- 287 of the older codes are COBI's own picks of November 28, 2026 (kb/subject_title_hunt/20261128_common_picks_tail.csv for 237, 
+--   los_angeles_city NRS HCA NRSR to HTEC, los_angeles_harbor NRS HCA NRSR to HTEC, los_angeles_mission NRS HCA NRSR to HTEC,
+--   los_angeles_southwest NRS HCA NRSR to HTEC, columbia NURSE NRSR to HTEC, antelope_valley CA none to ITIS, coastline_community FN none to FDNT,
+--   grossmont OT none to HTEC, glendale_community AT none to AVIA, rio_hondo HOSP none to HOSP, grossmont FS none to FCSH, cuesta HOSP none to HOSP,
+--   bakersfield HOSP none to HOSP, clovis_community FN none to FDNT, clovis_community HOSP none to HOSP, copper_mountain HOSP none to HOSP,
+--   clovis_community OT none to BSOT, american_river GLST none to SOCS, orange_coast NS none to ENGR, de_anza LS none to COUN, santa_monica OT none to OCTA,
+--   reedley FAME none to MANU, college_of_the_sequoias ET none to ELEC, long_beach_city HS none to COUN.
+-- 288 of the older codes are COBI's own picks of November 28, 2026 (kb/subject_title_hunt/20261128_common_picks_tail.csv for 238, 
 -- _slate2.csv for 48 and _slate1.csv for 2); 76 read from the subject map (kb/reference/subject_discipline_map.json), which reads a code by its letters.
--- 3 read from a reviewer's statewide filing of 2026-11-24: riverside_city NNA, santa_barbara_city CNA, southwestern CNA.
+-- 8 read from a reviewer's statewide filing of 2026-11-24: riverside_city NNA, santa_barbara_city CNA, southwestern CNA, los_angeles_city NRS HCA, los_angeles_harbor NRS HCA, los_angeles_mission NRS HCA, los_angeles_southwest NRS HCA, columbia NURSE.
 -- A saved decision is read first (kb/subject_decisions.py, resolve), so the insert alone wins over the pick, the statewide filing and the subject map. was keeps the older code.
 -- Each row names one college's listing: the same letters at another college keep what they have.
--- The 453 noncredit courses under these codes keep what they have. No course card changes here.
--- Counted on main b80dbf141a: 2385 credit courses, 1092 of them on active programs, no count moved since the rows were staged. No earlier file on main
--- holds any of the 385 keys; the live read of the keys is in the receipt (live_read_before).
+-- The 454 noncredit courses under these codes keep what they have. No course card changes here.
+-- Counted on main b80dbf141a: 2399 credit courses, 1098 of them on active programs, no count moved since the rows were staged. No earlier file on main
+-- holds any of the 391 keys; the live read of the keys is in the receipt (live_read_before).
 -- INSERT only, ON CONFLICT DO NOTHING: a key a person saves before the apply keeps that person's save. One cohort for each batch, one for the
 -- remaining listings and one for the nurse aide codes.
 -- Privacy (Rule 10 a3): a subject code, a title and the cohort id per row; no student or staff detail. kb/governance_surface_map.json maps
@@ -592,6 +602,7 @@ insert into public.kb_curation (course_id, field, value, reviewer_email) values
   ('SUBJ:reedley|NAT|credit', 'subject_decision', '{"common_code":"HTEC","decided_at":"__SAMS_YES_DAY__","decided_by":"Sam","local_title":"Nursing Assistant Training","source":"Subjects lightning round job 8 (codes), batch 12; owner ruling: __SAMS_YES__","was":{"common_code":"NRSR","common_source":"cobi"}}', 'subjects-lr-job8-b12-20270101@bot'),
   ('SUBJ:modesto_junior|CHEMT|credit', 'subject_decision', '{"common_code":"CHEM","decided_at":"__SAMS_YES_DAY__","decided_by":"Sam","local_title":"Analytical Chemistry Technician","source":"Subjects lightning round job 8 (codes), batch 12; owner ruling: __SAMS_YES__","was":{"common_code":"CHEM","common_source":"cobi"}}', 'subjects-lr-job8-b12-20270101@bot'),
   ('SUBJ:san_diego_city|CRES|credit', 'subject_decision', '{"common_code":"PCST","decided_at":"__SAMS_YES_DAY__","decided_by":"Sam","local_title":"Conflict Resolution","source":"Subjects lightning round job 8 (codes), batch 12; owner ruling: __SAMS_YES__","was":{"common_code":"PCST","common_source":"cobi"}}', 'subjects-lr-job8-b12-20270101@bot'),
+  ('SUBJ:mt_san_jacinto|HEP|credit', 'subject_decision', '{"decided_at":"__SAMS_YES_DAY__","decided_by":"Sam","not_a_subject":true,"source":"Subjects lightning round job 8 (codes), batch 12; owner ruling: __SAMS_YES__","was":{"common_code":"HUMA","common_source":"cobi"}}', 'subjects-lr-job8-b12-20270101@bot'),
   ('SUBJ:san_bernardino_valley|PSYTCH|credit', 'subject_decision', '{"common_code":"NURP","decided_at":"__SAMS_YES_DAY__","decided_by":"Sam","local_title":"Psychiatric Technology","source":"Subjects lightning round job 8 (codes), batch 12; owner ruling: __SAMS_YES__","was":{"common_code":"NURP","common_source":"cobi"}}', 'subjects-lr-job8-b12-20270101@bot'),
   ('SUBJ:college_of_the_desert|RED|credit', 'subject_decision', '{"common_code":"REAL","decided_at":"__SAMS_YES_DAY__","decided_by":"Sam","local_title":"Real Estate Development","source":"Subjects lightning round job 8 (codes), batch 12; owner ruling: __SAMS_YES__","was":{"common_code":"REAL","common_source":"cobi"}}', 'subjects-lr-job8-b12-20270101@bot'),
   ('SUBJ:clovis_community|REHT|credit', 'subject_decision', '{"common_code":"RHAB","decided_at":"__SAMS_YES_DAY__","decided_by":"Sam","local_title":"Rehabilitation Aide","source":"Subjects lightning round job 8 (codes), batch 12; owner ruling: __SAMS_YES__","was":{"common_code":"RHAB","common_source":"cobi"}}', 'subjects-lr-job8-b12-20270101@bot'),
@@ -933,7 +944,12 @@ insert into public.kb_curation (course_id, field, value, reviewer_email) values
   ('SUBJ:cuesta|NAST|credit', 'subject_decision', '{"common_code":"HTEC","decided_at":"__SAMS_YES_DAY__","decided_by":"Sam","local_title":"Nursing Assistant","source":"Subjects lightning round job 8 (codes), nurse aide codes; ruling r-nurse-aide-courses-health-care-ancillaries-sam-2027-01-01: \"put all nurse aide courses under health care ancillaries\"; owner ruling: __SAMS_YES__","was":{"common_code":"NRSR","common_source":"cobi"}}', 'subjects-lr-job8-aides-20270101@bot'),
   ('SUBJ:riverside_city|NNA|credit', 'subject_decision', '{"common_code":"HTEC","decided_at":"__SAMS_YES_DAY__","decided_by":"Sam","local_title":"Nursing Assistant","source":"Subjects lightning round job 8 (codes), nurse aide codes; ruling r-nurse-aide-courses-health-care-ancillaries-sam-2027-01-01: \"put all nurse aide courses under health care ancillaries\"; owner ruling: __SAMS_YES__","was":{"common_code":"NRSR","common_source":"statewide_filing"}}', 'subjects-lr-job8-aides-20270101@bot'),
   ('SUBJ:santa_barbara_city|CNA|credit', 'subject_decision', '{"common_code":"HTEC","decided_at":"__SAMS_YES_DAY__","decided_by":"Sam","local_title":"Certified Nursing Assistant","source":"Subjects lightning round job 8 (codes), nurse aide codes; ruling r-nurse-aide-courses-health-care-ancillaries-sam-2027-01-01: \"put all nurse aide courses under health care ancillaries\"; owner ruling: __SAMS_YES__","was":{"common_code":"NRSR","common_source":"statewide_filing"}}', 'subjects-lr-job8-aides-20270101@bot'),
-  ('SUBJ:southwestern|CNA|credit', 'subject_decision', '{"common_code":"HTEC","decided_at":"__SAMS_YES_DAY__","decided_by":"Sam","local_title":"Certified Nursing Assistant","source":"Subjects lightning round job 8 (codes), nurse aide codes; ruling r-nurse-aide-courses-health-care-ancillaries-sam-2027-01-01: \"put all nurse aide courses under health care ancillaries\"; owner ruling: __SAMS_YES__","was":{"common_code":"NRSR","common_source":"statewide_filing"}}', 'subjects-lr-job8-aides-20270101@bot')
+  ('SUBJ:southwestern|CNA|credit', 'subject_decision', '{"common_code":"HTEC","decided_at":"__SAMS_YES_DAY__","decided_by":"Sam","local_title":"Certified Nursing Assistant","source":"Subjects lightning round job 8 (codes), nurse aide codes; ruling r-nurse-aide-courses-health-care-ancillaries-sam-2027-01-01: \"put all nurse aide courses under health care ancillaries\"; owner ruling: __SAMS_YES__","was":{"common_code":"NRSR","common_source":"statewide_filing"}}', 'subjects-lr-job8-aides-20270101@bot'),
+  ('SUBJ:los_angeles_city|NRS HCA|credit', 'subject_decision', '{"common_code":"HTEC","decided_at":"__SAMS_YES_DAY__","decided_by":"Sam","local_title":"Nursing Health Care Ancillaries","source":"Subjects lightning round job 8 (codes), nurse aide codes; ruling r-nurse-aide-courses-health-care-ancillaries-sam-2027-01-01: \"put all nurse aide courses under health care ancillaries\"; owner ruling: __SAMS_YES__","was":{"common_code":"NRSR","common_source":"statewide_filing"}}', 'subjects-lr-job8-aides-20270101@bot'),
+  ('SUBJ:los_angeles_harbor|NRS HCA|credit', 'subject_decision', '{"common_code":"HTEC","decided_at":"__SAMS_YES_DAY__","decided_by":"Sam","local_title":"Nursing-Health Care Ancillaries","source":"Subjects lightning round job 8 (codes), nurse aide codes; ruling r-nurse-aide-courses-health-care-ancillaries-sam-2027-01-01: \"put all nurse aide courses under health care ancillaries\"; owner ruling: __SAMS_YES__","was":{"common_code":"NRSR","common_source":"statewide_filing"}}', 'subjects-lr-job8-aides-20270101@bot'),
+  ('SUBJ:los_angeles_mission|NRS HCA|credit', 'subject_decision', '{"common_code":"HTEC","decided_at":"__SAMS_YES_DAY__","decided_by":"Sam","local_title":"Nursing-Health Care Ancillaries","source":"Subjects lightning round job 8 (codes), nurse aide codes; ruling r-nurse-aide-courses-health-care-ancillaries-sam-2027-01-01: \"put all nurse aide courses under health care ancillaries\"; owner ruling: __SAMS_YES__","was":{"common_code":"NRSR","common_source":"statewide_filing"}}', 'subjects-lr-job8-aides-20270101@bot'),
+  ('SUBJ:los_angeles_southwest|NRS HCA|credit', 'subject_decision', '{"common_code":"HTEC","decided_at":"__SAMS_YES_DAY__","decided_by":"Sam","local_title":"Nursing-Health Care Ancillaries","source":"Subjects lightning round job 8 (codes), nurse aide codes; ruling r-nurse-aide-courses-health-care-ancillaries-sam-2027-01-01: \"put all nurse aide courses under health care ancillaries\"; owner ruling: __SAMS_YES__","was":{"common_code":"NRSR","common_source":"statewide_filing"}}', 'subjects-lr-job8-aides-20270101@bot'),
+  ('SUBJ:columbia|NURSE|credit', 'subject_decision', '{"common_code":"HTEC","decided_at":"__SAMS_YES_DAY__","decided_by":"Sam","local_title":"Nursing","source":"Subjects lightning round job 8 (codes), nurse aide codes; ruling r-nurse-aide-courses-health-care-ancillaries-sam-2027-01-01: \"put all nurse aide courses under health care ancillaries\"; owner ruling: __SAMS_YES__","was":{"common_code":"NRSR","common_source":"statewide_filing"}}', 'subjects-lr-job8-aides-20270101@bot')
 on conflict (course_id, field) do nothing;
 
 -- Refuse while the yes is not filled in: the cast fails when any row just filed still holds the token, and the whole file rolls back.
@@ -942,7 +958,7 @@ select cast('refused, nothing written: the yes is not filled in, rows ' || count
  where reviewer_email in ('subjects-lr-job8-b5-20270101@bot', 'subjects-lr-job8-b6-20270101@bot', 'subjects-lr-job8-b7-20270101@bot', 'subjects-lr-job8-b8-20270101@bot', 'subjects-lr-job8-b9-20270101@bot', 'subjects-lr-job8-b10-20270101@bot', 'subjects-lr-job8-b11-20270101@bot', 'subjects-lr-job8-b12-20270101@bot', 'subjects-lr-job8-b13-20270101@bot', 'subjects-lr-job8-b14-20270101@bot', 'subjects-lr-job8-b15-20270101@bot', 'subjects-lr-job8-b16-20270101@bot', 'subjects-lr-job8-b17-20270101@bot', 'subjects-lr-job8-b18-20270101@bot', 'subjects-lr-job8-b19-20270101@bot', 'subjects-lr-job8-b20-20270101@bot', 'subjects-lr-job8-rest-20270101@bot', 'subjects-lr-job8-aides-20270101@bot') and value like '%SAMS_YES%'
 having count(*) > 0;
 
--- Read back (expect filed 385, not_filed 0, yes_not_filled_in 0; the receipt's done_when holds the count of each batch). A key with no row
+-- Read back (expect filed 391, not_filed 0, yes_not_filled_in 0; the receipt's done_when holds the count of each batch). A key with no row
 -- reads missing, and a key a person saved first reads another save stands.
 with asked(key, batch, code) as (values
   ('SUBJ:allan_hancock|COMPC|credit', 'rest', 'BSOT'),
@@ -1037,6 +1053,7 @@ with asked(key, batch, code) as (values
   ('SUBJ:college_of_the_sequoias|SMED|credit', 'b5', 'ATTR'),
   ('SUBJ:college_of_the_siskiyous|PEFI|credit', 'b20', 'KINE'),
   ('SUBJ:columbia|COMP|credit', 'rest', 'COMP'),
+  ('SUBJ:columbia|NURSE|credit', 'aides', 'HTEC'),
   ('SUBJ:columbia|SKLDV|credit', 'rest', 'DSPS'),
   ('SUBJ:contra_costa|COMP|credit', 'rest', 'COMP'),
   ('SUBJ:contra_costa|LARAZ|credit', 'b5', 'ETHN'),
@@ -1134,10 +1151,14 @@ with asked(key, batch, code) as (values
   ('SUBJ:long_beach_city|READ|credit', 'rest', 'READ'),
   ('SUBJ:los_angeles_city|CO TECH|credit', 'rest', 'ELET'),
   ('SUBJ:los_angeles_city|GAD|credit', 'b5', 'MULT'),
+  ('SUBJ:los_angeles_city|NRS HCA|credit', 'aides', 'HTEC'),
   ('SUBJ:los_angeles_harbor|ENV|credit', 'b18', 'ARCH'),
+  ('SUBJ:los_angeles_harbor|NRS HCA|credit', 'aides', 'HTEC'),
+  ('SUBJ:los_angeles_mission|NRS HCA|credit', 'aides', 'HTEC'),
   ('SUBJ:los_angeles_pierce|BSICSKL|credit', 'b17', 'COUN'),
   ('SUBJ:los_angeles_southwest|CO TECH|credit', 'rest', 'ELET'),
   ('SUBJ:los_angeles_southwest|COLLEGE|credit', 'rest', 'COUN'),
+  ('SUBJ:los_angeles_southwest|NRS HCA|credit', 'aides', 'HTEC'),
   ('SUBJ:los_angeles_southwest|Q CNTRL|credit', 'rest', 'MANU'),
   ('SUBJ:los_angeles_trade_technical|ELECL|credit', 'b15', 'ELEC'),
   ('SUBJ:los_angeles_trade_technical|ENV|credit', 'b18', 'ARCH'),
@@ -1195,6 +1216,7 @@ with asked(key, batch, code) as (values
   ('SUBJ:mt_san_antonio|READ|credit', 'rest', 'READ'),
   ('SUBJ:mt_san_jacinto|AUD|credit', 'b6', 'MUSC'),
   ('SUBJ:mt_san_jacinto|ED|credit', 'b9', 'EDUC'),
+  ('SUBJ:mt_san_jacinto|HEP|credit', 'b12', null),
   ('SUBJ:mt_san_jacinto|IPP|credit', 'b5', 'SLNG'),
   ('SUBJ:mt_san_jacinto|ORA|credit', 'rest', 'ITIS'),
   ('SUBJ:mt_san_jacinto|OTEC|credit', 'b20', 'BSOT'),
