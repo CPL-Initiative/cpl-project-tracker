@@ -408,12 +408,12 @@ jobs:
       - name: Two-course card moves (what never moves, and one plan in every file)
         if: matrix.shard == 3
         run: python3 tests/two_course_moves_test.py
-      # The 551 courses that move at the next renumbering (S881; kb/_course_subject_moves.py): the ruled list cannot lose or gain a
-      # line, the 187 kept apart never join it, and a course with a C-ID stays.
+      # The course moves ruled January 1, 2027 (S881; kb/_course_subject_moves.py): the list gives the counts of the page that was
+      # answered, and no common course is parted: one that moves whole takes every class it holds.
       - name: Course subject moves (the ruled list and its plan)
         if: matrix.shard == 3
         run: python3 tests/course_subject_moves_test.py
-      # Their apply: a row outside the 551, a person's own placement, an id the chain did not resolve and a rollback file that misses a
+      # Their apply: a class outside the list, a person's own placement, an id the chain did not resolve and a rollback file that misses a
       # row each stop it, and the undo brings every byte back.
       - name: Course subject moves, the apply and its undo
         if: matrix.shard == 3

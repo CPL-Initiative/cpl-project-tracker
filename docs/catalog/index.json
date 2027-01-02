@@ -1585,7 +1585,7 @@
      "created": "2026-09-17",
      "governs": [
       "kb/_emit_regional_opps_data.py",
-      "college_briefing.js"
+      "cpl_pathways_occupations.js"
      ],
      "path": "docs/kb-notes/methodology-a-dropped-row-still-needs-its-own-name.md",
      "status": "published",
@@ -1598,7 +1598,7 @@
      ],
      "title": "A dropped row still needs its own name",
      "type": "methodology",
-     "updated": "2026-09-17"
+     "updated": "2027-01-02"
     },
     {
      "created": "2026-08-07",
@@ -17882,7 +17882,7 @@
      ],
      "title": "My College (college action page) / MAP-team queue \u2014 lane state",
      "type": null,
-     "updated": "2027-01-01"
+     "updated": "2027-01-02"
     },
     {
      "created": "2026-12-12",

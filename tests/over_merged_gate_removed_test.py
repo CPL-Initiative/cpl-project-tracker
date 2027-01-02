@@ -13,7 +13,7 @@ builders:
   2. _statewide_could_adopt_by_sector() counts that college too.
   3. The committed articulations file carries no over_merged key, and every
      M-ID record's adoption_leverage is its identity's colleges_offering minus
-     earned_by_colleges (KINE M1013 and HLTH M1033 by name, then all of them),
+     earned_by_colleges (KINE M1013 and the card of Lemoore's Nurse Assistant Training by name, then all of them),
      the refresh kb/_identities_rebuild.py now runs on every rebuild.
   4. No code in excel_to_dashboard.py or kb/*.py reads the flag: a source grep
      for the flag's name outside comments and strings fails.
@@ -80,7 +80,8 @@ def stale(r):
     return r.get("adoption_leverage") != want or r.get("adoption_leverage_count") != len(want)
 
 
-for cid in ("KINE M1013", "HLTH M1033"):
+# The second is the card that holds Lemoore's Nurse Assistant Training, by its exhibit: the record follows its course to another card.
+for cid in ("KINE M1013", next(r["course_id"] for r in recs if r.get("exhibit_id") == "MAPCXH-HAWH1-1-001")):
     mine = [r for r in recs if r.get("course_id") == cid]
     check(f"{cid}: every record's could-adopt is offering minus earned",
           mine and not any(stale(r) for r in mine), [len(r.get("adoption_leverage") or []) for r in mine])

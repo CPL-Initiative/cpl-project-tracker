@@ -581,7 +581,7 @@ async function cobiFrontChecks(page) {
   await page.keyboard.press("Escape");
   s = Object.assign(await at('.cfr-dock [data-cfr-open="all"]'), { fits: s.fits, sideways: s.sideways });
   say("on a phone the bar at the foot opens every view, and Escape comes back to it", s.on && s.fits && s.sideways <= 0, s);
-  return out.concat(await cobiFrontNames(page), await cobiFrontWeek(page), await require("./tests/cobi_front_still.js")(page), await require("./tests/cobi_front_contrast.js")(page));
+  return out.concat(await cobiFrontNames(page), await cobiFrontWeek(page), await cobiFrontCards(page), await require("./tests/cobi_front_still.js")(page), await require("./tests/cobi_front_contrast.js")(page));
 }
 /* College Collections under COBI's one row, as a browser draws it, with counts as long as the cards are sized for. At three widths the
    rest of COBI's header is gone, the band runs from the top of the window with the row on it, and each card's count and title are one
@@ -722,6 +722,47 @@ async function cobiFrontWeek(page) {
     out.push({ name: `this week in the colleges stands clear and lights the colleges it names, on the ${look} at ${width} by ${height}`, ok: s.lit === "3 of 3, 3 of 3, 3 of 3, 1 of 1, 0 of 0" && (width < 1440 || s.names === "3,3,3,1,0") && s.press >= 24 && s.sideways <= 0 && !s.bad.length, detail: JSON.stringify(s) });
   }
   await frontLook(page, "mountains");
+  await page.emulateMedia({ reducedMotion: null });
+  return out;
+}
+/* On view, on each window: every place's name and line stand over its picture, from its left edge; the pictures of a row start at one
+   height, whatever the length of a line; and a press on any picture is a press on the name. CPL Pathways' card then goes once round its
+   featured programs: the picture and the words are the same program's, the words under it are tall enough to press, inside the card and
+   clear of one another, and nothing else on the page moves. The page is never wider than the window. */
+async function cobiFrontCards(page) {
+  const out = [];
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  for (const width of [1920, 1440, 1024, 901, 900, 768, 701, 390, 320]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.waitForTimeout(300);
+    const s = await page.evaluate(async () => {
+      const $ = (q, n) => Array.from((n || document).querySelectorAll(q)), box = (n) => n.getBoundingClientRect(), bad = new Set(), figures = $(".cfr-hang figure"), rows = {};
+      for (const f of figures) {
+        const name = f.querySelector("figcaption a"), line = f.querySelector("figcaption>span"), pic = f.querySelector(".cfr-pic"), says = name.textContent;
+        pic.scrollIntoView({ block: "center" });
+        const [a, b, c] = [name, line, pic].map(box), at = document.elementFromPoint(c.left + c.width / 2, c.top + c.height / 2), top = Math.round(c.top + scrollY);
+        if (!(a.bottom <= b.top + 1 && b.bottom <= c.top && c.top - b.bottom < 90)) bad.add(says + ": its name and line are not just over its picture");
+        if (Math.abs(a.left - c.left) > 1 || a.height < 24) bad.add(says + ": its name is off the picture's edge, or under 24px");
+        if (!at || at.closest("a") !== name) bad.add(says + ": its picture does not open it");
+        const row = Math.round(box(f).top + scrollY); (rows[row] = rows[row] || new Set()).add(top);
+      }
+      Object.values(rows).forEach((r) => { if (Math.max(...r) - Math.min(...r) > 1) bad.add("the pictures of a row start at " + [...r].join(", ")); });
+      const card = document.querySelector(".cfr-feat").closest("figure"), feat = card.querySelector(".cfr-feat"), next = feat.querySelector('[data-cfr-turn="next"]'), egs = $(".cfr-egs a", feat), met = [];
+      const places = () => $(".cfr-hang figure,.cfr-hang figcaption,.cfr-pic,.cfr-feat,.cfr-feat .cfr-turns>*,.cfr-foot").map((n) => { const r = box(n); return [r.left, r.top + scrollY, r.width, r.height].map((x) => x.toFixed(1)).join(); }).join(" ") + " " + document.documentElement.scrollHeight, first = places();
+      for (let i = 0; i < egs.length; i++) {
+        const words = $(".cfr-now", feat), shown = $(".cfr-pic .cfr-now", card), is = words.length === 1 && shown.length === 1 && shown[0].naturalWidth > 0 && shown[0].src.includes("_" + /record\/(\w+)/.exec(words[0].hash)[1] + ".");
+        met.push(words.map((n) => n.textContent.split(",")[0]).join("+")); if (!is) bad.add(met[i] + ": its picture and its words are not one program's");
+        const press = words.concat($(".cfr-turns>*", feat)).filter((n) => n.offsetParent), c = box(card);
+        press.forEach((n, k) => { const r = box(n); if (r.height < 24 || r.left < c.left - 1 || r.right > c.right + 1 || r.top < box(card.querySelector(".cfr-pic")).bottom) bad.add(n.textContent + ": under 24px, out of the card or on its picture"); press.slice(k + 1).forEach((o) => { const q = box(o); if (r.left < q.right && q.left < r.right && r.top < q.bottom - 1 && q.top < r.bottom - 1) bad.add(n.textContent + " lies on " + o.textContent); }); });
+        if (places() !== first) bad.add(met[i] + ": something moved");
+        const now = words[0]; next.click();
+        for (let w = 0; w < 60 && now.classList.contains("cfr-now"); w++) await new Promise((ok) => setTimeout(ok, 50));
+      }
+      return { places: figures.length, rows: Object.values(rows).length, met: new Set(met).size, back: feat.querySelector(".cfr-now").textContent.split(",")[0] === met[0], sideways: document.documentElement.scrollWidth - innerWidth, bad: [...bad].slice(0, 6) };
+    });
+    out.push({ name: `on view at ${width}px every name stands over its picture, and CPL Pathways' card goes round its featured programs with nothing moving`, ok: s.places === 6 && s.met === 6 && s.back && s.sideways <= 0 && !s.bad.length, detail: JSON.stringify(s) });
+  }
+  await page.evaluate(() => window.scrollTo(0, 0));
   await page.emulateMedia({ reducedMotion: null });
   return out;
 }

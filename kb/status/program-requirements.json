@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "project": "program-requirements",
-  "written_at": "2027-01-01T21:24:10Z",
+  "written_at": "2027-01-02T01:00:16Z",
   "session": 881,
   "moniker": "Sky 881",
   "run": "a session",
@@ -348,6 +348,14 @@
     "addenda": "The eight addenda amending loaded colleges' catalogs were read on Oct 14 and filed on Oct 14 as read, each with the programs and courses it changes. The other 71 listed addenda wait for the reader to reach their colleges."
   },
   "changes": [
+    {
+      "at": "2027-01-02T00:50:00Z",
+      "text": "All of College of the Siskiyous' outlines are read and loaded (PR 6207): two courses on active programs gained the lists they lacked, and 310 courses on no program gained theirs. 176 of its 282 courses on active programs wait on the college, since their outlines print no objectives."
+    },
+    {
+      "at": "2027-01-01T22:43:00Z",
+      "text": "The request to Cañada College for its course outlines is open again, and 549 more courses with no learning outcomes on file are marked as waiting on their college (PR 6199)."
+    },
     {
       "at": "2027-01-01T20:12:00Z",
       "text": "530 courses at Compton College show the college's own outlines: 490 lists of learning outcomes and 526 of objectives (PR 6183)."

@@ -155,10 +155,12 @@ APPROVAL_AREA = re.compile(r"Area (?:[A-Z]\d?|\d[A-Za-z]?)[.:] \S.*")
 EDITOR_NOTE_BY_HOST = {"catalog.vcccd.edu": re.compile(r"DELETE")}
 # The mark of an empty field, the whole line. Each word opens with a capital, for a small "none" can end a wrapped
 # sentence; in brackets it is the mark in any case (College of the Redwoods' MA 152). "NA" is no mark (Narcotics
-# Anonymous). Two more are marks only where nothing else stays: "NULL", which a database course names, and a pointer to
-# an appendix the outline does not carry (Cerro Coso's ADMJ C145).
+# Anonymous). "NaN" is the word a computer writes for a number it lacks, and eLumen gives it in place of an outcome
+# (College of the Siskiyous' EMS 2949 and WELD2949); only those capitals are the mark. Two more are marks only where
+# nothing else stays: "NULL", which a database course names, and a pointer to an appendix the outline does not carry
+# (Cerro Coso's ADMJ C145).
 EMPTY_FIELD = re.compile(r"[Nn]/[Aa]|N(?i:ot applicable|one|o (?:SLO|objective)s? available)|T(?i:o be determined)"
-                         r"|\[(?i:none)\]")
+                         r"|\[(?i:none)\]|NaN")
 EMPTY_LIST = re.compile(r"NULL|\"NULL\"|(?i:see appendix(?: [a-z0-9]{1,4})?\.?)")
 ITEM_NUMBER = re.compile(r"\(?(\d{1,2})(?:[.):]\s*|\s+(?=[A-Z]))(?=\S)")
 CLOSED = re.compile(r"[.;:?!][\"'\u201d\u2019)\]]?$")

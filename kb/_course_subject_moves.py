@@ -1,34 +1,37 @@
 #!/usr/bin/env python3
-"""The 551 credit courses that move to another common subject at the next renumbering: the ruled list, a route for each, a dry run.
+"""The course moves ruled on January 1, 2027: whole common courses, or some of their classes, take another common subject.
 
-Sam typed in session on January 1, 2027, 8:13 AM Pacific: "Move all 551" (r-move-551-courses-at-next-renumbering-sam-2027-01-01).
-Each is a course whose common course (M-ID) sits under one subject while two separate reads of the course agree on another. This
-file moves nothing: it mints and retires no id, writes no identity file, no alias map and no SQL.
+Sam typed in session on January 1, 2027, 4:32 PM Pacific, with the list by kind of class before him: "y to all 551 as recommended!"
+(r-move-551-as-recommended-by-kind-sam-2027-01-01). At 6:20 PM he put three of his December answers ahead of three of its rows: "Yes
+follow my Dec answers". At 3:30 PM: "put all nurse aide courses under health care ancillaries"; that is the second list. A ruled list
+holds one row for each class that goes. This file moves nothing:
+it retires no id, writes no identity file, no alias map and no SQL (kb/_course_subject_moves_apply.py does).
 
-  python3 kb/_course_subject_moves.py --list --read READ.csv   write the list, and the 187 courses it must never name
-  python3 kb/_course_subject_moves.py --plan                   route every course on today's ids; write the plan and its page
+  python3 kb/_course_subject_moves.py --plan                   route every class on today's ids; write the plan and its page
   python3 kb/_course_subject_moves.py --dry-run --tmp DIR      build the course pages before and after on a copy, and compare
   python3 kb/_course_subject_moves.py --select                 the one read of the live rows a person saved (its answer is --live's)
   python3 kb/_course_subject_moves.py --plan --live READ.json  the same plan, with those saves
-  python3 kb/_course_subject_moves.py --check [--read READ.csv]  fail when the committed list and plan disagree
+  python3 kb/_course_subject_moves.py --check                  fail when the committed list and plan disagree
+
+THE GUARD (splits). A common course that moves whole takes every class it holds at the read with it, one that joined since the ruling
+included, and all of them end on one common course. Only a common course ruled "some" gives up classes and keeps the rest. The first plan
+(January 1, in the morning) would have parted 147 classes from the same class at another college.
 
 THE ROUTES
-  recode  every course on the common course goes to the same new subject, so the common course takes the new code. It keeps its
-          number where that number is free. The same for a common course that a standing ruling already moves whole
-          (kb/reference/misfile_rulings.json).
-  join    part of the common course leaves, and one in the new subject already teaches the same course: a merge_into row.
-  mint    part leaves and the new subject has no home for it. Where the course's own earlier card was folded away, that card stands
-          again under the new code (`own earlier card`); else it takes a new number. Courses that teach the same course share one.
-  stays   with its reason: a C-ID or a common course number, a person's save, a control number that is missing or names two courses.
+  recode  the common course takes the new subject's code, and its number where that one is free.
+  join    the new subject already holds the same common course: the classes go there by merge rows, and no number is used.
+  mint    some classes leave for a home of their own: their own earlier card stands again under the new code, else a new number. The
+          classes of one common course that go to one subject stay together.
+  stays   a class the list names and the plan leaves, with its reason.
 
 THE MATCHER behind join reads the title and the catalog description, never units or TOP codes. It answers only when a course of
 ANOTHER college on the card has the same title words and a description at SAME_TITLE or closer, or half the title words and a
 description at NEAR_TEXT or closer, and no second card comes within MARGIN. recall() measures it on courses already settled: every
-course of the same college is taken off the course's card first. Rule 7: docs/coursecontrolnumber_remint.md governs the apply.
+course of the same college is taken off the course's card first. A whole common course joins when at least half its classes give the
+same answer and none gives another; the page lists each join. Rule 7: docs/coursecontrolnumber_remint.md governs the apply.
 """
 import argparse
 import csv
-import hashlib
 import io
 import json
 import os
@@ -44,74 +47,51 @@ sys.path.insert(0, HERE)
 import _authority_recode_dryrun as rec  # noqa: E402  (Allocator, parse_id, kept_number, load_id_reservations)
 import _closest_mid as closest  # noqa: E402  (tokens)
 import _eths_remint as er  # noqa: E402  (load_docs, apply_plan, ever_minted_ids, skyview_ids)
+import _identities_rebuild as identities  # noqa: E402  (derive_entry, refresh_leverage: a card's colleges, and who could adopt)
 import _mid_outcomes_compare as outcomes  # noqa: E402  (Space, stems_of, levels_differ)
 import _two_course_moves as two  # noqa: E402  (sources, Cards, stays, rows_for, pages)
 import alias_chain  # noqa: E402
 import common_title  # noqa: E402
+import course_list  # noqa: E402  (additions: the courses kept beside the state list)
+from discipline_list import split_disciplines  # noqa: E402
 
-DAY = "2027-01-01"
-STEM = "kb/reference/course_subject_moves_" + DAY
-LIST, APART, PLAN = STEM + ".csv", STEM + "_not_covered.csv", STEM + "_plan.json"
+DAY = "2027-01-02"
+LISTS = {"551": "kb/reference/course_subject_moves_2027-01-02.csv", "nurse_aides": "kb/reference/course_subject_moves_2027-01-02_nurse_aides.csv"}
+DECEMBER = "r-three-551-courses-follow-december-answers-sam-2027-01-01"    # CNST M1181, ARCH M1009, Rio Hondo VN 73 and Madera LVN 200
+RULING = (('4:32 PM Pacific: "y to all 551 as recommended!"', "r-move-551-as-recommended-by-kind-sam-2027-01-01"),
+          ('6:20 PM Pacific: "Yes follow my Dec answers"', DECEMBER),
+          ('3:30 PM Pacific: "put all nurse aide courses under health care ancillaries"', "r-nurse-aide-courses-health-care-ancillaries-sam-2027-01-01"))
+STEM = LISTS["551"][:-4]
+STAYS_WHOLE = {"CNST M1181": "Blueprint Reading (Metal Trades) stays in Construction Technology, with the trades listed second "
+                             "(Sam, December 17, 2026; `%s`)" % DECEMBER}
+HELD = (("HLTH M90AS", "Santa Barbara City College CNAV NC205, Abuse Reporting", "its text teaches any mandated reporter"),
+        ("HLTH M90FP", "Santa Barbara City College CNAV NC206, Risk Management", "its text teaches safety at work and disaster readiness, for any health worker"),
+        ("HLTH M90FO", "Santa Barbara City College CNAV NC207, Infection Prevention", "its text teaches precautions, protective equipment and handwashing, for any health worker"))
+PLAN = STEM + "_plan.json"
 PAGE = "docs/plans/move_551_courses_plan.md"
-READ_SHA = "77be871c63636fa1adc9cd7171ddb3aa2166a7903400f2a27e8f45a310e21d81"
-LIST_SHA = "5f6634177114f098527d1bc0e71fe80be6db395f8016f6ce32822b432a9bc510"
-IDS_THROUGH = "kb/misfile_remint_out/2026-12-22/apply/alias_map.json"    # the newest re-mint when the list was read
+IDS_THROUGH = "kb/misfile_remint_out/2026-12-22/apply/alias_map.json"    # the newest re-mint when the list was ruled
 ROUTES = ("recode", "join", "mint", "stays")
-COLUMNS = ("college", "local_code", "course_number", "title", "control_number", "common_course", "subject_from", "subject_to", "batch",
-           "active_in_state_list")
 SAME_TITLE, NEAR_TITLE, NEAR_TEXT, MARGIN = 0.2, 0.5, 0.9, 0.2
 SAMPLE = 150                                                             # courses of each subject in the recall test
 COHORT = "course-subject-moves@bot"
-OPEN = {"medical terminology": r"medical term", "artificial intelligence": r"artificial intell|\bAI\b",
-        "CNC": r"\bCNC\b", "heart rhythm": r"rhythm|dysrhythm|arrhythm|\bE[CK]G\b|electrocardio"}
+CREDIT_STAMP = "_course_subject_move_credit_from"
 
 
-def key(r):
-    return "|".join(r[k] for k in COLUMNS)
+def listed(blocks=tuple(LISTS)):
+    """The ruled classes of the lists that land together, one row each, in the words the plan uses."""
+    out, seen = [], set()
+    for b in blocks:
+        for r in csv.DictReader(io.StringIO(two.read(LISTS[b]))):
+            if b == "551" or r["control_number"] not in seen:             # the 551 name a few of the nurse aide classes themselves
+                out.append({"control_number": r["control_number"], "college": r["college"], "course": r["code"], "title": r["title"],
+                            "common_course": r["common_course"], "subject_from": r["from"], "subject_to": r["to"], "how": r["whole_or_some"],
+                            "kind": r["kind"], "confidence": int(r["confidence"]), "second": r["second_listing"]})
+            seen.add(r["control_number"])
+    return out
 
 
-def table(rows, columns):
-    out = io.StringIO()
-    w = csv.DictWriter(out, columns, lineterminator="\n", extrasaction="ignore")
-    w.writeheader()
-    w.writerows(rows)
-    return out.getvalue()
-
-
-def listed(rel=LIST):
+def filed(rel):
     return list(csv.DictReader(io.StringIO(two.read(rel))))
-
-
-# ---- the list --------------------------------------------------------------------------------------------------------
-def from_read(path):
-    """(the list, the courses kept apart) from the read. Another file than the one that was ruled on stops the run."""
-    raw = open(path, "rb").read()
-    if hashlib.sha256(raw).hexdigest() != READ_SHA:
-        raise SystemExit("%s is not the read the ruling names" % path)
-    rows = {"agree": [], "disagree": []}
-    for r in csv.DictReader(io.StringIO(raw.decode("utf-8-sig"))):
-        if r["agrees_with_sky"] == "no" and r["sky_read"] in rows:
-            rows[r["sky_read"]].append({
-                "college": r["college"], "local_code": r["local_code"], "course_number": r["course_number"], "title": r["course_title"],
-                "control_number": two.number(r["control_number"]), "common_course": r["current_mid"],
-                "subject_from": r["current_mid_discipline"], "subject_to": r["sky_pick"], "batch": r["batch"],
-                "active_in_state_list": {"y": "yes", "n": "no"}[r["active_coci"]]})
-    return rows["agree"], rows["disagree"]
-
-
-def list_problems(rows, apart):
-    """What is wrong with the committed list. It reads the two committed files alone."""
-    bad = []
-    if len(rows) != 551:
-        bad.append("the list holds %d courses, and 551 were ruled on" % len(rows))
-    said = hashlib.sha256("\n".join(map(key, rows)).encode("utf-8")).hexdigest()
-    if said != LIST_SHA:
-        bad.append("the list is not the one the read gives (%s)" % said)
-    both = {r["control_number"] for r in rows} & {r["control_number"] for r in apart}
-    bad += ["%s is on the list, and the two reads differ on it" % cn for cn in sorted(both)]
-    if len(apart) != 187:
-        bad.append("the courses kept apart number %d, not 187" % len(apart))
-    return bad
 
 
 # ---- the matcher -----------------------------------------------------------------------------------------------------
@@ -209,8 +189,8 @@ def bulk_approved():
     """The common courses whose subject was approved in bulk on December 26 and 27, 2026."""
     out = set()
     for f in ("2026-12-26_subjects", "2026-12-27_subjects"):
-        out |= {r["course_id"] for r in listed("kb/reference/courses_rulings_%s.csv" % f) if r["kind"] == "bulk"}
-    return out | {r["course_id"] for r in listed("kb/reference/courses_rulings_saved_live_2026-12-27.csv")
+        out |= {r["course_id"] for r in filed("kb/reference/courses_rulings_%s.csv" % f) if r["kind"] == "bulk"}
+    return out | {r["course_id"] for r in filed("kb/reference/courses_rulings_saved_live_2026-12-27.csv")
                   if r["field"] == "discipline_bulk_confirm"}
 
 
@@ -242,7 +222,7 @@ def put_elsewhere(r, placed):
     def college(name):
         return set(re.findall(r"[a-z]+", name.lower().replace("ñ", "n"))) - {"college", "community", "of", "the"}
     for where, code, num, to in placed:
-        if (code, num) == (r["local_code"], r["course_number"]) and to != r["subject_to"] and college(where) == college(r["college"]):
+        if "%s %s" % (code, num) == r["course"] and to != r["subject_to"] and college(where) == college(r["college"]):
             return "a person placed this course under %s" % to
     return None
 
@@ -257,116 +237,154 @@ def shown_on_an_official():
     return out
 
 
-def route(rows, src, said, texts, live=None, shown=()):
+def route(rows, src, said, texts, live=None, shown={}):
     """-> the plan. Nothing is written here. `said` is {control number: (title, college)}; `shown`, shown_on_an_official()."""
     cards, maps = src["cards"], alias_chain.load_maps(alias_chain.pending_maps(None, baseline_through=IDS_THROUGH)[0])
-    courses, seen = [], Counter(r["control_number"] for r in rows)
-    person, placed = saved_by_person(live, maps)
+    by_person, placed = saved_by_person(live, maps)
+    on, by_list = held_on(cards), {two.number(a["CourseControlNumber"]): a["card"] for a in course_list.additions() if a["card"]}
+    courses, whole = [], {}
+
+    def entry(line, cn, card, to, how, title, college, course, **more):
+        return dict({"line": line, "control_number": cn, "college": college, "course": course, "title": title, "card": card, "to": to,
+                     "how": how, "official": src["official"].get(cn) or shown.get(cn)}, **more)
     for i, r in enumerate(rows):
         cn, card = r["control_number"], alias_chain.resolve_id(r["common_course"], maps)
-        c = {"line": i + 2, "control_number": cn, "college": r["college"], "course": "%s %s" % (r["local_code"], r["course_number"]),
-             "title": r["title"], "card": card, "to": r["subject_to"], "official": src["official"].get(cn)}
+        c = entry(i + 2, cn, card, r["subject_to"], r["how"], r["title"], r["college"], r["course"], kind=r["kind"], confidence=r["confidence"],
+                  second=r["second"])
         why, record = two.stays(c, {"card": card, "home": {}}, src)
-        if not why and cn in shown:
-            why = "the course pages already show it on %s, and a course with a C-ID never moves" % shown[cn]
-        why = why or person.get("CN:" + cn) or person.get(card) or put_elsewhere(r, placed)
-        if not why and seen[cn] > 1 and any(x["control_number"] == cn and x["route"] != "stays" for x in courses):
-            why = "the list names it twice, and it moves once"
+        here = [rec for rec in cards.records.get(cn, ()) if cards.way(cn, rec)[-1] == card]
+        if why and cn in src["shared"] and len(src["names"].get(cn, ())) == 1 and len(here) == len(cards.records[cn]) == 1 and not c["official"]:
+            why, record = two.clash(cards, cn, cards.way(cn, here[0])), here[0]        # one class under two codes: it goes as one
+        if r["how"] == "whole":
+            whole[card] = r["subject_to"]
+            why = None if cn in on[card] else "it is not on %s today" % card
+            c["by_list"] = by_list.get(cn) == card and not cards.records.get(cn)    # its one record is the added list's, which names the common course
+        else:
+            why = why or ("the course pages show it on %s" % shown[cn] if cn in shown else None) or by_person.get("CN:" + cn) or put_elsewhere(r, placed)
         courses.append(dict(c, record=record, route="stays" if why else None, reason=why))
-    going = {c["control_number"]: c for c in courses if c["route"] is None}
-    on, gone_from = defaultdict(set), defaultdict(list)
-    for (cn, _rec), card in cards.everywhere().items():
-        on[card].add(cn)
-    for c in going.values():
+    named = {(c["control_number"], c["card"]) for c in courses}
+    for card, to in sorted(whole.items()):                       # a class that joined since the ruling goes with its common course
+        for cn in sorted(on[card]):
+            if (cn, card) not in named:
+                title, college = said.get(cn, ("", ""))
+                courses.append(entry(None, cn, card, to, "whole", title, college, src["course"].get(cn, ""), kind="joined since the ruling",
+                                     confidence=None, second="", record=two.stays({"control_number": cn}, {"card": card, "home": {}}, src)[1],
+                                     route=None, reason=None))
+    going = [c for c in courses if c["route"] is None]
+    gone_from = defaultdict(list)
+    for c in going:
         gone_from[c["card"]].append(c)
     nameless = {card for card, cns in cards.own.items() if "" in cns or None in cns}
-    whole, _split = rulings_on(gone_from)
 
-    # 1. the whole cards
+    # 1. the common courses that take the new code
     recode = {}
     for card, cs in gone_from.items():
         parts = Counter(c["to"] for c in cs)
-        stay = on[card] - {c["control_number"] for c in cs}
-        code, why = None, None
-        if card in whole and whole[card]["codes"][0] in parts:
-            code, why = whole[card]["codes"][0], "the ruling of %s moves the whole common course" % whole[card]["date"]
-        elif not stay and card not in nameless:
-            if len(parts) == 1:
-                code, why = next(iter(parts)), "every course on it goes to this subject"
-            else:
-                own = {two.number(x) for x in cards.own.get(card, ())}
-                code = max(parts, key=lambda t: (sum(c["to"] == t and c["control_number"] in own for c in cs), parts[t], t))
-                why = "every course leaves, for two subjects: the number stays with the part that holds its first course"
-        if code:
-            recode[card] = {"card": card, "title": cards.title(card), "to": code, "why": why, "courses": sum(c["to"] == code for c in cs),
-                            "others_on_it": len(stay)}
-            for c in cs:
-                if c["to"] == code:
-                    c["route"], c["home"] = "recode", card
-    honors = {h: b for h, b in two.honors_of.honors_map(cards.saved, live=set(cards.titles)).items() if b in recode}
+        if card in whole:
+            code, why = whole[card], "the whole common course moves"
+        elif on[card] == {c["control_number"] for c in cs} and card not in nameless:
+            own, title = {two.number(x) for x in cards.own.get(card, ())}, closest.tokens(cards.title(card))
+            code = max(parts, key=lambda t: (sum(c["to"] == t and closest.tokens(c["title"]) == title for c in cs), parts[t],
+                                             sum(c["to"] == t and c["control_number"] in own for c in cs), t))
+            why = "every class leaves, for %d subjects: the number stays with the part its title fits" % len(parts)
+        else:
+            continue
+        recode[card] = {"card": card, "title": cards.title(card), "to": code, "why": why, "courses": sum(c["to"] == code for c in cs)}
+        for c in cs:
+            if c["to"] == code:
+                c["route"], c["home"] = "recode", card
 
-    # 2. the parts that leave: courses of one card that teach the same course stay together
-    left = [c for c in going.values() if not c["route"]]
-    moving = {c["control_number"] for c in going.values()}
+    # 2. the homes: what stands in each new subject after the moves
+    moving = {(c["control_number"], c["card"]) for c in going}
     need = {c["to"] for c in courses}
     held, by_subject = {}, {code: [] for code in need}
     for card, cns in on.items():
         code = recode[card]["to"] if card in recode else card.split(" ")[0]
-        stay = sorted(cns if card in recode else cns - moving)
+        stay = sorted({c["control_number"] for c in gone_from[card] if c["route"] == "recode"} if card in recode else
+                      {cn for cn in cns if (cn, card) not in moving})
         if code in need and is_home(card) and stay:
             held[card] = stay
             by_subject[code].append(card)
-    m = Matcher(held, {cn: said[cn] for cn in {x for v in held.values() for x in v} | {c["control_number"] for c in going.values()}
-                       if cn in said}, texts)
+    m = Matcher(held, {cn: said[cn] for cn in {x for v in held.values() for x in v} | {c["control_number"] for c in going} if cn in said}, texts)
+    settled = {code: [k for k in v if k not in recode] for code, v in by_subject.items()}
 
-    def together(a, b):
-        p = m.pair(a["control_number"], b["control_number"])
-        if not p or a["to"] != b["to"]:
-            return False
-        return (p[0] >= NEAR_TITLE or p[1] >= NEAR_TEXT) if a["card"] == b["card"] else same_course(*p)
-    groups = []
-    for c in sorted(left, key=lambda c: c["line"]):
-        mine = [g for g in groups if any(together(c, x) for x in g)]
-        groups = [g for g in groups if g not in mine] + [[x for g in mine for x in g] + [c]]
-    groups.sort(key=lambda g: min(c["line"] for c in g))
+    # 3. a whole common course joins the one its new subject already holds
+    planned, to_read, joined = [], [], {}
 
-    # 3. a home for each group
-    planned, to_read = [], []
-    for g in groups:
-        code = g[0]["to"]
-        found = [(near(m, c["control_number"], by_subject[code]), c) for c in g]
-        homes = {answer(f) for f, _c in found} - {None}
-        # sections of one college's course: the other half may sit on a card that is re-coded in this same plan
-        twins = {card for card in by_subject[code] if card in recode for o in held[card] for c in g
-                 if m.said[o][1] == c["college"] for p in [m.pair(c["control_number"], o)] if p and p[0] >= 0.999 and p[1] >= NEAR_TEXT}
-        pick = homes or twins
-        entry = {"to": code, "courses": [c["control_number"] for c in g], "from": sorted({c["card"] for c in g})}
-        if len(pick) == 1:
-            home = next(iter(pick))
-            best = next((f[0] for f, _c in found if answer(f) == home), None)
-            entry.update(route="join", home=home, home_title=cards.title(home), re_coded_first=home in recode,
-                         read={"title": round(best[1], 2), "description": round(best[2], 2), "beside": best[3]} if best else
-                         {"sections_of_one_college": True})
+    def side(c, best):
+        return {"control_number": c["control_number"], "college": c["college"], "course": c["course"], "title": c["title"],
+                "description": (texts.get(c["control_number"]) or "")[:500], "maybe": best[0], "maybe_title": cards.title(best[0]),
+                "beside": "%s (%s)" % m.said[best[3]], "beside_description": (texts.get(best[3]) or "")[:500], "titles": round(best[1], 2),
+                "descriptions": round(best[2], 2)}
+
+    def measured(best):
+        return {"title": round(best[1], 2), "description": round(best[2], 2), "beside": best[3]}
+    for card in sorted(recode):
+        cs = [c for c in gone_from[card] if c["route"] == "recode"]
+        found = [(near(m, c["control_number"], settled[recode[card]["to"]]), c) for c in cs if c["control_number"] in m.said]
+        answers = Counter(a for a in (answer(f) for f, _c in found) if a)
+        row = cards.saved.get(card) or {}
+        by_hand = row.get("validated_by") or (row.get("reviewed_by") and not two.is_bot(row["reviewed_by"]))
+        fits = len(answers) == 1 and 2 * sum(answers.values()) >= len(cs) and card in whole
+        free = not by_hand and card not in nameless and all(c["record"] and not c["official"] for c in cs)
+        close = max(((f[0], c) for f, c in found if f), default=None, key=lambda x: (x[0][1] + x[0][2], x[0][0]))
+        if fits and free:
+            home = next(iter(answers))
+            best = max((f[0] for f, _c in found if answer(f) == home), key=lambda x: (x[1] + x[2], x[3]))
+            del recode[card]
+            joined[card] = home
+            by_subject[home.split(" ")[0]].remove(card)                   # its classes are the home's now
+            planned.append({"to": home.split(" ")[0], "courses": [c["control_number"] for c in cs], "from": [card], "whole": True, "route": "join",
+                            "home": home, "home_title": cards.title(home), "re_coded_first": False, "said_so": "%d of %d" % (sum(answers.values()), len(cs)),
+                            "read": measured(best)})
+            for c in cs:
+                c["route"] = "join"
+        elif answers or (close and close[0][1] >= 0.999):
+            f, c = close
+            to_read.append(dict(side(c, f), common_course=card, said_so="%d of %d" % (sum(answers.values()), len(cs)),
+                                why="; ".join(sorted("%s %s" % (k, cards.title(k)) for k in answers)) if answers else "the same title alone"))
+    alike = set()                                                # two common courses of the list that read alike after the move: listed, never joined
+    for card in sorted(recode):
+        near_it = [k for k in by_subject[recode[card]["to"]] if k in recode and k != card]
+        found = [(near(m, c["control_number"], near_it), c) for c in gone_from[card] if c["route"] == "recode" and c["control_number"] in m.said]
+        for home, n in sorted(Counter(a for a in (answer(f) for f, _c in found) if a).items()):
+            if (home, card) not in alike:
+                alike.add((card, home))
+                f, c = max(((f[0], c) for f, c in found if answer(f) == home), key=lambda x: (x[0][1] + x[0][2], x[0][0]))
+                to_read.append(dict(side(c, f), common_course=card, said_so="%d of %d" % (n, len(found)), why="both move here, and they read alike"))
+
+    # 4. a home for the classes that leave: those of one common course that go to one subject stay together
+    groups = defaultdict(list)
+    for c in going:
+        if not c["route"]:
+            groups[(c["card"], c["to"])].append(c)
+    for (card, code), g in sorted(groups.items()):
+        found = [(near(m, c["control_number"], by_subject[code]), c) for c in g if c["control_number"] in m.said]
+        homes = {joined.get(a, a) for a in (answer(f) for f, _c in found) if a}
+        e = {"to": code, "courses": [c["control_number"] for c in g], "from": [card]}
+        if len(homes) == 1:
+            home = next(iter(homes))
+            best = max((f[0] for f, _c in found if joined.get(answer(f), answer(f)) == home), key=lambda x: (x[1] + x[2], x[3]))
+            e.update(route="join", home=home, home_title=cards.title(home), re_coded_first=home in recode,
+                     said_so="%d of %d" % (sum(answer(f) is not None for f, _c in found), len(g)), read=measured(best))
         else:
-            own = [r for r in {c["record"] for c in g} if is_home(r) and r not in recode and r != next(c["card"] for c in g if c["record"] == r)
+            own = [r for r in {c["record"] for c in g} if is_home(r) and r not in recode and r != card
                    and set(cards.carried(r)) <= {c["control_number"] for c in g} and cards.carried(r)]
             own.sort(key=lambda r: (-len(cards.carried(r)), r))
-            entry.update(route="mint", home=own[0] if own else None, how="own earlier card" if own else "new number",
-                         title=Counter(c["title"] for c in g).most_common(1)[0][0])
-            close = max((f[0] for f, _c in found if f), default=None, key=lambda r: (r[1] + r[2], r[0]))
-            if len(pick) > 1 or (close and (close[1] >= 0.999 or close[1] + close[2] >= 1.1)):
-                c = next(c for f, c in found if f and f[0] == close)
-                to_read.append({"control_number": c["control_number"], "college": c["college"], "course": c["course"], "title": c["title"],
-                                "description": (texts.get(c["control_number"]) or "")[:500], "maybe": close[0],
-                                "maybe_title": cards.title(close[0]), "beside": "%s (%s)" % m.said[close[3]], "beside_description":
-                                (texts.get(close[3]) or "")[:500], "titles": round(close[1], 2), "descriptions": round(close[2], 2)})
+            e.update(route="mint", home=own[0] if own else None, how="own earlier card" if own else "new number",
+                     title=Counter(c["title"] for c in g).most_common(1)[0][0])
+            close = max(((f[0], c) for f, c in found if f), default=None, key=lambda x: (x[0][1] + x[0][2], x[0][0]))
+            if len(homes) > 1 or (close and (close[0][1] >= 0.999 or close[0][1] + close[0][2] >= 1.1)):
+                to_read.append(dict(side(close[1], close[0]), common_course=card, said_so="0 of %d" % len(g),
+                                    why="two homes read alike" if len(homes) > 1 else "near, and not near enough"))
         for c in g:
-            c["route"] = entry["route"]
-        planned.append(entry)
-    return number(courses, recode, honors, planned, to_read, cards, m, by_subject, src)
+            c["route"] = e["route"]
+        planned.append(e)
+    honors = {h: b for h, b in two.honors_of.honors_map(cards.saved, live=set(cards.titles)).items() if b in recode}
+    return number(courses, recode, honors, planned, to_read, cards, src)
 
 
-def number(courses, recode, honors, planned, to_read, cards, m, by_subject, src):
+def number(courses, recode, honors, planned, to_read, cards, src):
     """The would-be numbers, in memory: the re-coded cards first, then the cards that stand again, then the new ones."""
     used = {k for k in cards.titles if common_title.is_m_id(k)} | {k for k in cards.saved if common_title.is_m_id(k)}
     stands = {e["home"]: e["to"] for e in planned if e["route"] == "mint" and e["home"]}
@@ -379,78 +397,158 @@ def number(courses, recode, honors, planned, to_read, cards, m, by_subject, src)
             new[card] = (want, "kept number")
             alloc.taken.add(want)
     for card in sorted(set(moves) - set(new)):
-        new[card] = alloc.place(card, moves[card], prefer_keep=False, reason="course subject moves")
-        new[card] = (new[card][0], "next free number")
+        new[card] = (alloc.place(card, moves[card], prefer_keep=False, reason="course subject moves")[0], "next free number")
     for h, base in honors.items():
         new[h] = (new[base][0] + "H", "moves with its base")
     for card, r in recode.items():
         r["new_id"], r["how"] = new[card]
-    by_cn = {c["control_number"]: c for c in courses if c["route"] != "stays"}
+    at = {(c["control_number"], c["card"]): c for c in courses if c["route"] != "stays"}
     for e in planned:
-        if e["route"] == "mint":
-            if e["home"]:
-                e["new_id"] = new[e["home"]][0]
-            else:
-                colleges = {by_cn[cn]["college"] for cn in e["courses"]}
-                e["new_id"] = alloc.place("MISC M1001" if len(colleges) > 1 else "MISC M10AA", e["to"], prefer_keep=False)[0]
+        cs = [at[(cn, e["from"][0])] for cn in e["courses"]]
+        if e["route"] == "mint" and not e["home"]:
+            e["new_id"] = alloc.place("MISC M1001" if len({c["college"] for c in cs}) > 1 else "MISC M10AA", e["to"], prefer_keep=False)[0]
         else:
             e["new_id"] = new[e["home"]][0] if e["home"] in new else e["home"]
-        for cn in e["courses"]:
-            by_cn[cn]["home"] = e["home"] or e["new_id"]
+        for c in cs:
+            c["home"], c["new_id"] = e["home"] or e["new_id"], e["new_id"]
     for c in courses:
         if c["route"] == "recode":
             c["new_id"] = new[c["card"]][0]
-        elif c["route"] != "stays":
-            c["new_id"] = new[c["home"]][0] if c["home"] in new else c["home"]
-    for card, r in recode.items():                                       # a card in the new subject that may teach the same course
-        twins = {answer([x for x in near(m, c["control_number"], by_subject[r["to"]]) if x[0] != card]) for c in courses
-                 if c["route"] == "recode" and c["card"] == card} - {None}
-        r["same_course_as"] = sorted({new[t][0] if t in new else t for t in twins})
     return finish(courses, recode, planned, to_read, {k: v[0] for k, v in new.items() if v[0] != k}, cards, src)
+
+
+def splits(p, on):
+    """The guard: what this plan would part. `on` is {common course: every class on it at the read}.
+
+    A common course ruled whole ends on one common course with every class it holds. One ruled "some" gives up the classes the list names
+    and no other, and those that go to one subject end on one common course."""
+    bad, goes, how = [], defaultdict(dict), {}
+    for c in p["courses"]:
+        how[c["card"]] = c["how"]
+        if c["route"] != "stays":
+            goes[c["card"]][c["control_number"]] = c
+    for card, cs in sorted(goes.items()):
+        stay = sorted(on[card] - set(cs))
+        ends = {c["new_id"] for c in cs.values()}
+        if how[card] != "some" and (stay or len(ends) > 1):
+            bad.append("%s moves whole, and the plan parts it: %d go to %s, %d stay (%s)" % (
+                card, len(cs), ", ".join(sorted(ends)), len(stay), ", ".join(stay[:4])))
+        for to in {c["to"] for c in cs.values()} if how[card] == "some" else ():
+            ends = {c["new_id"] for c in cs.values() if c["to"] == to}
+            if len(ends) > 1:
+                bad.append("%s: its classes that go to %s end on %s" % (card, to, ", ".join(sorted(ends))))
+        bad += ["%s: %s goes, and the list does not name it" % (card, cn) for cn, c in cs.items() if how[card] == "some" and c["line"] is None]
+    return bad
+
+
+def held_on(cards):
+    """{common course: every class on it}, those kept beside the state list (kb/reference/course_list_additions.csv) included."""
+    on = defaultdict(set)
+    for (cn, _rec), card in cards.everywhere().items():
+        on[card].add(cn)
+    for a in course_list.additions():
+        cn = two.number(a["CourseControlNumber"])
+        if a["card"] and not cards.records.get(cn):
+            on[a["card"]].add(cn)
+    return on
+
+
+def own_record(record, c):
+    """A credit record is this course's own when it names one college and one local course, and they are this course's. A record that
+    names another course beside it, or instead of it, stays where it is."""
+    code = lambda *parts: re.sub(r"[\s-]+", "", "".join(str(x or "") for x in parts)).upper()
+    college = two.cid_pattern_folds.norm_college
+    return ({college(x) for x in record["earned_by_colleges"]} == {college(c["college"])}
+            and {code(x["subject"], x["number"]) for x in record["local_courses"]} == {code(c["course"])})
+
+
+def credit_of(going, credit):
+    """Every credit record on a common course that a listed course leaves by itself, earned at that course's college: it moves with the
+    course when it is the course's own, and stays when it is not. `goes_to` is where the course goes, `moves` whether the record does."""
+    out, college = [], two.cid_pattern_folds.norm_college
+    for c in going:
+        for g in credit.get(c["record"], ()):
+            if college(c["college"]) in {college(x) for x in g["earned_by_colleges"]}:
+                names = ", ".join("%s %s, %s" % (x["subject"], x["number"], x["title"]) for x in g["local_courses"]) or "no course"
+                own = own_record(g, c)
+                out.append({"card": c["record"], "exhibit": g["exhibit_id"], "credential": g.get("unified_title"),
+                            "college": c["college"], "course": c["course"], "course_title": c["title"], "goes_to": c["new_id"], "names": names,
+                            "moves": own, "why": "it names this course of this college" if own else "it names %s" % names})
+    return out
+
+
+def offers_of(courses, rows, credit, cards, src):
+    """Every credit record whose offers change: the colleges that teach its common course and have not awarded it, before and after."""
+    after, college = cards.with_rows(rows), two.cid_pattern_folds.norm_college
+    moved = {(r["card"], r["exhibit"]): r for r in credit if r["moves"]}
+    ends = {c["new_id"]: c["home"] for c in courses if c["route"] != "stays"}
+
+    def at(cards_):
+        on = defaultdict(set)
+        for (cn, _record), card in cards_.everywhere().items():
+            on[card].add(college(src["college"].get(cn, "")))
+        return on
+    was, now = at(cards), at(after)
+    out, total = [], [0, 0]
+    gives = Counter(c["card"] for c in courses if c["route"] in ("join", "mint"))
+    for record, filed in sorted(src["credit"].items()):
+        for g in filed:
+            earned, own = {college(x) for x in g["earned_by_colleges"]}, moved.get((record, g["exhibit_id"]))
+            a = cards.path(record)[-1]
+            b = ends[own["goes_to"]] if own else after.path(record)[-1]
+            x, y = len(was[a] - earned - {""}), len(now[b] - earned - {""})
+            total[0] += x
+            total[1] += y
+            if x != y or a != b:
+                out.append({"exhibit": g["exhibit_id"], "credential": g.get("unified_title"), "was_on": a, "on": b, "before": x, "after": y,
+                            "why": "it follows its own class" if own else "it follows its earlier card, which stands again" if a != b
+                            else "%d class%s its common course" % (gives[a], " leaves" if gives[a] == 1 else "es leave") if gives[a] else "classes join its common course"})
+    return {"before": total[0], "after": total[1], "records": out}
+
+
+def second_subjects(courses):
+    """The second subjects the ruling lists on each home, by the id the home has before the re-key."""
+    name, asked, homes = disciplines(), defaultdict(list), {}
+    for c in courses:
+        for s in split_disciplines(c["second"], set(name.values())) if c["route"] != "stays" else ():
+            if s != name[c["to"]] and s not in asked[c["home"]]:
+                asked[c["home"]].append(s)
+                homes[c["home"]] = c["new_id"]
+    return [{"home": h, "new_id": homes[h], "under": asked[h]} for h in sorted(homes)]
 
 
 def finish(courses, recode, planned, to_read, alias, cards, src):
     going = {c["control_number"]: dict(c, number=0) for c in courses if c["route"] in ("join", "mint")}
     rows = two.rows_for(going, [], cards)
-    on, off, bulk = Counter(cards.everywhere().values()), Counter(c["card"] for c in going.values()), bulk_approved()
-    travels = {card: sum(len(src["credit"].get(r, ())) for r in {rec_ for (_cn, rec_), at in cards.everywhere().items() if at == card}
-                         | {card}) for card in recode}
+    at, bulk, credit_on = defaultdict(set), bulk_approved(), src["credit"]
+    for (_cn, record), card in cards.everywhere().items():
+        at[card].add(record)
     for card, r in recode.items():
-        r.update(exhibits=travels[card], approved_in_bulk=card in bulk)
+        r.update(exhibits=sum(len(credit_on.get(x, ())) for x in at[card] | {card}), approved_in_bulk=card in bulk)
     carried = {r["course_id"] for r in rows if not r["course_id"].startswith("CN:")}
-    credit, goes = [], sorted({(rec_, c["college"], c["new_id"]) for c in going.values() for rec_ in [c["record"]] if rec_ in carried
-                               and src["credit"].get(rec_)})
-    for c in going.values():
-        if c.get("row", "").startswith("CN:"):
-            for g in src["credit"].get(c["record"], ()):
-                if two.cid_pattern_folds.norm_college(c["college"]) in {two.cid_pattern_folds.norm_college(x) for x in g["earned_by_colleges"]}:
-                    credit.append({"card": c["record"], "exhibit": g["exhibit_id"], "credential": g.get("unified_title"),
-                                   "college": c["college"], "course": c["course"], "goes_to": c["new_id"]})
-    for c in courses:
-        c["approved_in_bulk"] = c["card"] in bulk
-        c["topic_open"] = next((t for t, pat in OPEN.items() if c["route"] != "stays" and re.search(pat, c["title"], re.I)), None)
+    goes = sorted({(c["record"], c["card"], c["new_id"]) for c in going.values() if c["record"] in carried and credit_on.get(c["record"])})
+    credit = credit_of([c for c in going.values() if c.get("row", "").startswith("CN:")], credit_on)
+    second, offers = second_subjects(courses), offers_of(courses, rows, credit, cards, src)
     n = Counter(c["route"] for c in courses)
+    how = {c["card"]: c["how"] for c in courses if c["route"] != "stays"}
     plan = {
         "counts": {
-            "courses": len(courses), **{r: n[r] for r in ROUTES}, "common_courses_that_give": len({c["card"] for c in courses if c["route"] != "stays"}),
+            "courses": len(courses), **{r: n[r] for r in ROUTES}, "common_courses_that_give": len(how),
+            "move_whole": sum(v == "whole" for v in how.values()), "give_some": sum(v == "some" for v in how.values()),
+            "joined_since_the_ruling": sum(c["line"] is None for c in courses),
             "re_coded_common_courses": len(recode), "re_coded_keep_their_number": sum(r["how"] == "kept number" for r in recode.values()),
-            "join_homes": len({e["home"] for e in planned if e["route"] == "join"}),
-            "mint_homes": sum(e["route"] == "mint" for e in planned),
-            "mint_homes_from_an_own_earlier_card": sum(e.get("how") == "own earlier card" for e in planned),
-            "mint_homes_with_a_new_number": sum(e.get("how") == "new number" for e in planned),
+            "whole_common_courses_that_join": sum(bool(e.get("whole")) for e in planned),
+            "groups_that_join": sum(e["route"] == "join" and not e.get("whole") for e in planned),
+            "groups_with_an_own_earlier_card": sum(e.get("how") == "own earlier card" for e in planned),
+            "groups_with_a_new_number": sum(e.get("how") == "new number" for e in planned),
             "merge_rows": len(rows), "merge_rows_by_kind": dict(Counter(r["kind"] for r in rows)),
-            "on_common_courses_approved_in_bulk": sum(c["approved_in_bulk"] for c in courses),
-            "common_courses_approved_in_bulk": len({c["card"] for c in courses if c["approved_in_bulk"]}),
-            "credit_records_that_travel": sum(travels.values()) + sum(len(src["credit"][r]) for r in {g[0] for g in goes}),
-            "credit_records_a_person_moves": len(credit), "a_person_reads": len(to_read), "ids_changed_now": 0},
-        "stays": dict(Counter(re.sub(r"^(it carries|the course pages already show it on) .*", "it carries a C-ID or a common course number, or the course pages show it on one", re.sub(r"CCC\d+|[A-Z]{4} M\w{4}", "...", c["reason"]))
-                              for c in courses if c["route"] == "stays")),
-        "common_courses_left_empty": sorted(c for c in off if on[c] == off[c] and c not in recode),
-        "common_courses_left_with_one": sorted(c for c in off if on[c] - off[c] == 1),
-        "mostly_leave": [{"card": c, "title": cards.title(c), "leave": off[c], "on_it": on[c]} for c in sorted(off)
-                         if on[c] > off[c] and off[c] * 2 > on[c]],
-        "topics_open": dict(Counter(c["topic_open"] for c in courses if c["topic_open"])),
-        "credit_a_person_moves": credit}
+            "homes_with_a_second_subject": len(second), "ids_that_change": len(alias),
+            "credit_records_that_travel": sum(r["exhibits"] for r in recode.values()) + sum(len(credit_on[g[0]]) for g in goes),
+            "credit_records_that_move_with_a_course": sum(r["moves"] for r in credit),
+            "credit_records_that_stay": sum(not r["moves"] for r in credit), "offers_before": offers["before"], "offers_after": offers["after"],
+            "a_person_reads": len(to_read)},
+        "stays": dict(Counter(re.sub(r"CCC\d+|[A-Z]{2,5} M?[\dA-Z]+( X)?", "…", c["reason"]) for c in courses if c["route"] == "stays")),
+        "second": second, "offers": offers, "credit_on_a_folded_card": [list(g) for g in goes], "credit": credit}
     return dict(plan, alias=dict(sorted(alias.items())), recode=[recode[k] for k in sorted(recode)], groups=planned, to_read=to_read,
                 rows=rows, courses=courses)
 
@@ -458,9 +556,12 @@ def finish(courses, recode, planned, to_read, alias, cards, src):
 def plan_problems(rows, p):
     """What is wrong between the committed list and the committed plan."""
     bad, cs = [], p["courses"]
-    if [(c["line"], c["control_number"], c["to"]) for c in cs] != [(i + 2, r["control_number"], r["subject_to"]) for i, r in enumerate(rows)]:
-        bad.append("the plan does not hold the list's courses, one for one")
-    bad += ["%s carries %s, and the plan moves it" % (c["control_number"], c["official"]) for c in cs if c["official"] and c["route"] != "stays"]
+    if [(c["line"], c["control_number"], c["to"], c["how"]) for c in cs if c["line"]] != [
+            (i + 2, r["control_number"], r["subject_to"], r["how"]) for i, r in enumerate(rows)]:
+        bad.append("the plan does not hold the list's classes, one for one")
+    bad += ["%s is on %s: %s" % (r["control_number"], r["common_course"], STAYS_WHOLE[r["common_course"]]) for r in rows if r["common_course"] in STAYS_WHOLE]
+    bad += ["%s carries %s, and the plan moves it by itself" % (c["control_number"], c["official"]) for c in cs
+            if c["official"] and c["route"] in ("join", "mint")]
     bad += ["%s stays with no reason" % c["control_number"] for c in cs if c["route"] == "stays" and not c["reason"]]
     bad += ["%s goes to %s, which is not in %s" % (c["control_number"], c.get("new_id"), c["to"]) for c in cs
             if c["route"] != "stays" and str(c.get("new_id")).split(" ")[0] != c["to"]]
@@ -525,11 +626,31 @@ def copied(p, docs):
                                     "typical_units": old.get("typical_units"), "origin": "curator mint",
                                     "corroboration_members": len(e["courses"]), "subject_spread": 1,
                                     "source_college_count": len({by_cn[cn]["college"] for cn in e["courses"]}), "confidence": 0.9}
+    filed = docs["articulations"]
+    to = {(r["card"], r["exhibit"]): r["goes_to"] for r in p["credit"] if r["moves"]}
+    for g in filed["articulations"]:
+        new = to.get((g.get("course_id"), g.get("exhibit_id")))
+        if new:
+            g.update({"course_id": new, CREDIT_STAMP: g["course_id"]})
     target = {k: v.split(" ")[0] for k, v in p["alias"].items()}
     for k, code in target.items():
         if (saved.get(k) or {}).get("discipline"):
             saved[k]["discipline"] = name[code]
     docs, _counts = er.apply_plan(docs, {"alias": p["alias"], "moves": {k: {"discipline": name[c]} for k, c in target.items()}})
+    colleges = defaultdict(list)
+    for c in p["courses"]:
+        if c["route"] != "stays":
+            colleges[c["new_id"]].append({"college": c["college"]})
+    known = docs["articulations"]["identities"]
+    for new in sorted(set(to.values()) - set(known)):       # the entry the export reads a card's colleges from
+        known[new] = identities.derive_entry(new, docs["courses"]["courses"], docs["singletons"]["courses"], colleges)
+    if to:
+        touched = [g for g in docs["articulations"]["articulations"] if g["course_id"] in set(to.values())]
+        identities.refresh_leverage({"identities": known, "articulations": touched}, maps=[])
+        every = docs["articulations"]["articulations"]
+        docs["articulations"].update({"identities_with_articulations": len({g["course_id"] for g in every}),
+                                      "records_with_nonempty_leverage": sum(1 for g in every if g.get("adoption_leverage_count")),
+                                      "total_adoption_leverage": sum(g.get("adoption_leverage_count") or 0 for g in every)})
     return docs
 
 
@@ -579,20 +700,24 @@ def compared(before, after, p):
     was, now = where(held_b, p["alias"]), where(held_a, {})
     first = where(held_b, {})
     want = {c["control_number"]: c for c in p["courses"] if c["route"] != "stays"}
-    shown = {k[1] for k in was if k[1] in want}
-    off = sorted({k[1] for k in now if k[1] in want and now[k] != {want[k[1]]["new_id"]}} | {k[1] for k in was if k[1] in want and k not in now})
+    ours = {k for k in first if k[1] in want and want[k[1]]["card"] in first[k]}
+    on_its_c_id = {k for k in first if k[1] in want and k not in ours and want[k[1]]["official"]                # its page is the C-ID's, before and after
+                   and not any(common_title.is_m_id(x) for x in first[k]) and now.get(k) == first[k]}
+    ours |= {k for k in first if k[1] in want and not any(j[1] == k[1] for j in ours | on_its_c_id)}
+    shown = {k[1] for k in ours | on_its_c_id}
+    off = sorted({k[1] for k in ours if now.get(k) != {want[k[1]]["new_id"]}})
     went = {(k[0], c.get("t")): c_home for card, cs in held_b.items() for c in cs for k in [(c.get("c"), c.get("cn"))] if k[1] in want
             for c_home in [want[k[1]]["new_id"]]}
     title = {(c.get("c"), c.get("cn"), c.get("n")): c.get("t") for cs in held_b.values() for c in cs}
-    second = sorted([k[1] or "", k[2] or "", sorted(now[k])] for k in was if k[1] not in want and now.get(k) not in (None, was[k])
+    second = sorted([k[1] or "", k[2] or "", sorted(now[k])] for k in was if k not in ours and now.get(k) not in (None, was[k])
                     and now[k] == {went.get((k[0], title[k]))})
     other = sorted([k[1] or "", k[2] or "", sorted(was.get(k, ())), sorted(now.get(k, ()))] for k in set(was) | set(now)
-                   if k[1] not in want and was.get(k) != now.get(k) and [k[1] or "", k[2] or "", sorted(now.get(k, ()))] not in second)
+                   if k not in ours and was.get(k) != now.get(k) and [k[1] or "", k[2] or "", sorted(now.get(k, ()))] not in second)
     ids_b, ids_a = {r["id"] for r in rows_b}, {r["id"] for r in rows_a}
     bare = [{r["id"] for r in rows if not held.get(r["id"])} for rows, held in ((rows_b, held_b), (rows_a, held_a))]
     return {"_what": "The course pages built before and after the plan, on a copy. A re-coded common course counts as the same card.",
             "as_planned": not off and not other, "courses_that_move": len(want), "shown_on_the_pages": len(shown),
-            "on_their_new_home": len(shown) - len(off), "not_on_their_new_home": off,
+            "on_their_new_home": len(shown) - len(off) - len({k[1] for k in on_its_c_id}), "shown_on_their_c_id": sorted({k[1] for k in on_its_c_id}), "not_on_their_new_home": off,
             "other_courses_that_changed_common_course": other,
             "second_listings_that_follow_their_course": second,
             "other_courses_whose_common_course_is_re_coded": len({k for k in first if k[1] not in want and first[k] != was[k]}),
@@ -603,9 +728,9 @@ def compared(before, after, p):
 
 
 # ---- the files -------------------------------------------------------------------------------------------------------
-WHAT = ("Where each of the 551 courses goes at the next renumbering (kb/_course_subject_moves.py). Nothing here is applied, and each new "
-        "number is a would-be number that nothing reserves: the apply plans again on its own day. `alias` names the common courses that "
-        "take another number, `groups` the courses that leave one, `rows` the merge rows that carry them.")
+WHAT = ("Where each class of the ruled list goes at the next renumbering (kb/_course_subject_moves.py). Nothing here is applied, and each "
+        "new number is a would-be number that nothing reserves: the apply plans again on its own day. `alias` names the common courses that "
+        "take another number, `groups` the classes that go to another common course, `rows` the merge rows that carry them.")
 
 
 def plan_text(p, kept):
@@ -620,99 +745,110 @@ def one(c):
 
 def page(p, kept):
     """The one-page plan. Every figure comes from the plan file."""
-    n, cs, dry, r = p["counts"], p["courses"], kept.get("dry_run") or {}, kept["recall"]
+    n, cs, dry, r, name = p["counts"], p["courses"], kept.get("dry_run") or {}, kept["recall"], disciplines()
     going = [c for c in cs if c["route"] != "stays"]
-    first = {k: next(c for c in cs if c["route"] == k) for k in ROUTES}
-    pairs = Counter((c["card"].split(" ")[0], c["to"]) for c in going)
-    name = disciplines()
-    L = ["---", 'title: "551 courses move to another common subject at the next renumbering"', "created: " + DAY, "updated: " + DAY,
+    line = {c["control_number"]: c for c in cs}
+    L = ["---", 'title: "The ruled courses move to another common subject at the next renumbering"', "created: 2027-01-01", "updated: " + DAY,
          "tags: [plan, m-id, remint, subjects]", "kb-status: internal", "obsidian-folder: cpl-project-tracker/plans", "related:",
-         '  - "[[coursecontrolnumber_remint]]"', '  - "[[mid_lifecycle]]"', "---", "", "# 551 courses move at the next renumbering", "",
-         "Sam typed in session on January 1, 2027, 8:13 AM Pacific: *\"Move all 551\"*. Nothing has moved. Every new number below is a would-be "
-         "number that nothing reserves: the apply plans again on its own day. `kb/_course_subject_moves.py` writes this page from the plan "
-         "file `%s`; the list is `%s`." % (PLAN, LIST), "", "## Where the courses go", "", "| Route | Courses | What happens | One real course |",
-         "|---|---|---|---|"]
-    said = {"recode": "The common course takes the new subject's code: %d common courses, %d keep their number and the rest take the next "
-                      "free one." % (n["re_coded_common_courses"], n["re_coded_keep_their_number"]),
-            "join": "The course joins one that already teaches it: %d homes, no new number." % n["join_homes"],
-            "mint": "The course leaves for a home of its own in the new subject: %d homes, %d of them an earlier card that stands again under "
-                    "the new code and %d a new number." % (n["mint_homes"], n["mint_homes_from_an_own_earlier_card"], n["mint_homes_with_a_new_number"]),
-            "stays": "; ".join("%s (%d)" % (k, v) for k, v in p["stays"].items()) + "."}
-    for k in ROUTES:
-        c = first[k]
-        L.append("| %s | %d | %s | %s: %s%s |" % (k, n[k], said[k][0].upper() + said[k][1:], one(c), c["card"],
-                                                 "" if k == "stays" else " to " + c["new_id"]))
-    L += ["", "## Largest groups", "", "| From | To | Courses | One real course |", "|---|---|---|---|"]
-    for (a, b), k in pairs.most_common(12):
-        c = next(c for c in going if (c["card"].split(" ")[0], c["to"]) == (a, b))
-        L.append("| %s | %s (%s) | %d | %s |" % (a, name[b], b, k, one(c)))
-    L += ["", "## What the common courses look like afterward", "",
-          "- **Left empty:** %s. %d keep one course, for example %s." % (
-              ", ".join(p["common_courses_left_empty"]) or "none", len(p["common_courses_left_with_one"]), p["common_courses_left_with_one"][0]),
-          "- **Mostly leaving:** " + "; ".join("%s %s, %d of %d" % (m["card"], m["title"], m["leave"], m["on_it"]) for m in p["mostly_leave"])
-          + ". The courses left behind were not on the list.",
-          "- **Approved in bulk on December 26 and 27:** %d courses of the list, on %d common courses. %d of those common courses take a new "
-          "code whole: %s. Their bulk approval names the old subject, so the apply retires that row with its copy kept." % (
-              n["on_common_courses_approved_in_bulk"], n["common_courses_approved_in_bulk"], sum(x["approved_in_bulk"] for x in p["recode"]),
-              ", ".join("%s %s" % (x["card"], x["title"]) for x in p["recode"] if x["approved_in_bulk"])),
-          "- **Already ruled to move whole:** " + "; ".join("%s %s, with %d other courses (%s)" % (x["card"], x["title"], x["others_on_it"], x["why"])
-                                                          for x in p["recode"] if x["others_on_it"]) + ".",
-          "- **Credit on file:** %d records travel with their common course (for example %s). %d records name a course that leaves alone, so "
-          "a person moves each one: %s." % (
-              n["credit_records_that_travel"], next(x["title"] for x in p["recode"] if x["exhibits"]), n["credit_records_a_person_moves"],
-              "; ".join(sorted({"%s, %s %s" % (x["credential"], x["college"], x["course"]) for x in p["credit_a_person_moves"]})))]
+         '  - "[[coursecontrolnumber_remint]]"', '  - "[[mid_lifecycle]]"', "---", "", "# The ruled courses move at the next renumbering", "",
+         "Sam typed in session on January 1, 2027, %s. "
+         "Nothing has moved. Every new number below is a would-be number that nothing reserves: the apply plans again on its own day. "
+         "`kb/_course_subject_moves.py` writes this page from `%s`; the ruled lists are %s." % ("; ".join("*%s*" % w for w, _slug in RULING), PLAN, " and ".join("`%s`" % f for f in LISTS.values())),
+         "", "## Where the classes go", "",
+         "%d classes go, from %d common courses: %d common courses move whole, and %d give some of their classes." % (
+             len(going), n["common_courses_that_give"], n["move_whole"], n["give_some"]), "",
+         "| Kind of class | Classes | Common courses | To | One real class |", "|---|---|---|---|---|"]
+    kinds = defaultdict(list)
+    for c in going:
+        kinds[c["kind"]].append(c)
+    for k, v in sorted(kinds.items(), key=lambda x: (-len(x[1]), x[0])):
+        to = [name[t] for t, _n in Counter(c["to"] for c in v).most_common()]
+        L.append("| %s | %d | %d | %s | %s |" % (k, len(v), len({c["card"] for c in v}), ", ".join(to[:3]) + (", and %d more" % (len(to) - 3) if len(to) > 3 else ""), one(v[0])))
+    L += ["", "## What keeps a common course together", "",
+          "- A common course that moves whole takes every class it holds on the day, one that joined since the ruling included (%d so far), and they "
+          "all end on one common course. `splits()` in the plan's code stops the plan otherwise." % n["joined_since_the_ruling"],
+          "- The classes of one common course that go to one subject stay together.",
+          "- %d common courses take the new code; %d keep their number and the rest take the next free one." % (
+              n["re_coded_common_courses"], n["re_coded_keep_their_number"]),
+          "- %d groups of classes leave for a home of their own: %d earlier common courses stand again, and %d take a new number." % (
+              n["groups_with_an_own_earlier_card"] + n["groups_with_a_new_number"], n["groups_with_an_own_earlier_card"], n["groups_with_a_new_number"]),
+          "- %d homes are listed under a second subject too." % n["homes_with_a_second_subject"],
+          "", "## The joins, each read by hand", "", "| Classes | Join | Alike |", "|---|---|---|"]
+    for e in p["groups"]:
+        if e["route"] == "join":
+            L.append("| %s: %s%s | %s %s | %s of the classes say so; titles %.2f, descriptions %.2f |" % (
+                e["from"][0], one(line[e["courses"][0]]), " and %d more" % (len(e["courses"]) - 1) if len(e["courses"]) > 1 else "", e["home"], e["home_title"],
+                e["said_so"], e["read"]["title"], e["read"]["description"]))
+    L += ["", "## Every class leaves, for two subjects", ""]
+    for x in p["recode"]:
+        if x["why"].startswith("every class"):
+            parts = Counter((c["to"], c["new_id"]) for c in cs if c["card"] == x["card"])
+            L.append("- %s %s: %s. Its number goes with %s." % (x["card"], x["title"], ", ".join("%d to %s" % (v, k[0]) for k, v in parts.most_common()), x["to"]))
+    o = p["offers"]
+    L += ["", "## The credit on file", "",
+          "%d records travel with their common course. %d more follow a class that leaves by itself, and %d stay." % (
+              n["credit_records_that_travel"], n["credit_records_that_move_with_a_course"], n["credit_records_that_stay"]), "",
+          "A record is offered to the colleges whose classes stand on its common course. Counted that way, offers go from %s to %s: %d records lose some, each because its common "
+          "course was ruled to give up classes." % (format(o["before"], ","), format(o["after"], ","), sum(x["after"] < x["before"] for x in o["records"])), "",
+          "| Credit record | Offers before | After | Why |", "|---|---|---|---|"]
+    L += ["| %s, %s | %d | %d | %s |" % (x["exhibit"], x["credential"], x["before"], x["after"], x["why"][0].upper() + x["why"][1:])
+          for x in o["records"] if x["before"] != x["after"]]
     L += ["", "## How sure a join is", "",
           "The matcher reads titles and catalog descriptions, never units or TOP codes. On %(asked)s courses already settled, with their own "
           "college taken off the card, it was right %(right)s times, wrong %(wrong)s (%(wrong_percent_of_answers)s percent of its answers) "
           "and gave no answer %(no_answer)s times. With the right card taken away altogether it still answered %(card_away_answered)s times "
-          "(%(card_away_percent)s percent); some of those are the same course on two cards. Most settled cards were joined by title in the "
-          "first place, so the test favors titles." % r,
-          "", "%d courses go to a home of their own although a near course exists. `to_read` in the plan file holds both descriptions side by "
-          "side. Example: %s, beside %s." % (len(p["to_read"]), "%(college)s %(course)s, %(title)s" % p["to_read"][0], p["to_read"][0]["beside"])]
+          "(%(card_away_percent)s percent); some of those are the same course on two cards." % r,
+          "", "%d groups have a near common course in their new subject and did not join it. `to_read` in the plan file holds both descriptions side by side: %s."
+          % (len(p["to_read"]), "; ".join("%s %s beside %s %s" % (x["common_course"], x["title"], x["maybe"], x["maybe_title"]) for x in p["to_read"]))]
+    stay = [c for c in cs if c["route"] == "stays"]
+    L += ["", "## Classes of the list that stay", "", "; ".join("%s (%s)" % (one(c), c["reason"]) for c in stay) + "." if stay else "None."]
+    L += ["", "## Common courses that stay by name", ""] + ["- %s. %s." % (k, v) for k, v in STAYS_WHOLE.items()]
+    L += ["", "## Three courses that follow the December answers", "", "`%s` governs these rows, and the common course above that stays by name." % DECEMBER, ""]
+    for k, v in sorted(Counter((c["card"], name[c["to"]], "the whole common course" if c["how"] == "whole" else one(c)) for c in going if c["kind"] == "Answered in December").items()):
+        L.append("- %s: %s, to %s (%d class%s)." % (k[0], k[2], k[1], v, "" if v == 1 else "es"))
+    L += ["", "## Held for a person", "", "Three classes of one nurse aide series stay until a person confirms them. Only the college's own course code says nurse aide.", ""]
+    L += ["- %s (%s): %s." % (one_, k, why) for k, one_, why in HELD]
     if dry:
         L += ["", "## The dry run", "",
-              "The course pages were built before and after on a copy. All %(courses_that_move)d courses are on the pages and "
+              "The course pages were built before and after on a copy. %(shown_on_the_pages)d of the %(courses_that_move)d classes are on the pages and "
               "%(on_their_new_home)d reach their planned home. " % dry
-              + "%d other courses changed common course; %d ride along on a common course already ruled to move whole. " % (
-                  len(dry["other_courses_that_changed_common_course"]), dry["other_courses_whose_common_course_is_re_coded"])
-              + "%d second listing of a listed course follows it: %s. " % (len(dry["second_listings_that_follow_their_course"]), "; ".join(
-                  "%s to %s" % (x[1], x[2][0]) for x in dry["second_listings_that_follow_their_course"]))
-              + "No common course is left without a course or listed twice. The copy did not rebuild SkyView, the flags or the side by side."]
+              + "%d more carry a C-ID or a common course number: their common course moves, and the page shows them on that number before and after. " % len(
+                  dry["shown_on_their_c_id"])
+              + "%d other classes changed common course. " % len(dry["other_courses_that_changed_common_course"])
+              + "%d second listings of a class follow it. " % len(dry["second_listings_that_follow_their_course"])
+              + "No common course is left without a class or listed twice." * (not dry["left_with_no_course"] and not dry["listed_twice"])]
     L += ["", "## Steps, each with its undo", "",
-          "1. **Read the live saves** (`--select`), file the standing rulings (the playbook's *File the live rulings first*), then run `--plan "
-          "--live` and `--dry-run` again. Undo: none needed, nothing live changes.",
+          "1. **Read the live saves** (`kb/_course_subject_moves_apply.py --select`), file the standing rulings (the playbook's *File the live rulings "
+          "first*), then run `--plan --live` and `--dry-run` again. Undo: none needed, nothing live changes.",
           "2. **Plan the apply** with `kb/_course_subject_moves_apply.py --fresh-read`: it writes the map, the live SQL with its undo, and the "
-          "order of the land in `kb/course_subject_moves_out/2027-01-01/report.md`. Undo: delete the branch.",
+          "order of the land in `kb/course_subject_moves_out/%s/report.md`. Undo: delete the branch." % DAY,
           "3. **Re-key the five identity files in one commit** with the map registered in `kb/alias_chain.py`, then "
           "`kb/_post_apply_chain.py`, the flag builders and the SkyView rebuild (`--apply`). Undo: `--undo`, from `rollback.json` alone.",
           "4. **Write the live rows**, then re-key them: the migration first, since it names the numbers of before the re-key, then "
           "`supabase-rekey.yml`. Undo: the undo map first, then the migration's rollback.",
           "5. **Run the daily build, then** the C-ID pattern folds refresh, and one live SELECT on the receipt. Undo: the next daily build "
-          "after steps 3 and 4 are undone.",
-          "", "## Travel Services (TRVL to TOUR) in the same run", "",
-          "It fits. A keep-number re-code is the same step, and no course on this list goes to or from Travel Services. Two things come "
-          "first: the subject table's code changes from TRVL to TOUR in the same commit, and the 12 common courses take back the TOUR "
-          "numbers they held until November 28, 2026, which the allocator otherwise reads as used. A 13th, TRVL M9115, came later and is "
-          "outside the approved 12. Nothing was changed for it here.",
-          "", "## What a person settles", "",
-          "- The %d near courses in `to_read`." % len(p["to_read"]),
-          "- The %d credit records above." % n["credit_records_a_person_moves"],
-          "- Topics with no single home yet, on this list: %s. They move as listed." % (
-              ", ".join("%s (%d, for example %s)" % (k, v, one(next(c for c in cs if c["topic_open"] == k))) for k, v in p["topics_open"].items()) or "none"),
-          "- The courses with no record of their own, for example %s." % one(next(c for c in cs if str(c["reason"]).startswith("no record"))), ""]
+          "after steps 3 and 4 are undone.", ""]
     return "\n".join(L)
 
 
 def build(live=None):
     rows, texts = listed(), __import__("_card_descriptions").coci_descriptions()
     src = two.sources()
+    src["names"] = {two.number(d["control_number"]): {x["title"].strip().lower() for x in d["courses"]}
+                    for d in json.loads(two.read("kb/coci_duplicate_control_numbers.json"))["duplicates"]}
     body = two.read("coci_lookup_data.js")
     states = json.loads(body[body.index("=", body.index("window.")) + 1:].strip().rstrip(";"))
-    said = {}
+    said, src["course"] = {}, {}
     for r in states["rows"]:
         said.setdefault(two.number(r[1]), (r[4], states["colleges"][r[0]]))
+        src["course"].setdefault(two.number(r[1]), "%s %s" % (r[2], r[3]))
     for r in rows:
         said.setdefault(r["control_number"], (r["title"], r["college"]))
+    for a in course_list.additions():
+        cn = two.number(a["CourseControlNumber"])
+        said.setdefault(cn, (a["CourseTitle"], a["College"]))
+        src["course"].setdefault(cn, "%s %s" % (a["Subject"], a["Course_Number"]))
+    src["college"] = {cn: v[1] for cn, v in said.items()}
     p = route(rows, src, said, texts, live, shown_on_an_official())
     held, by = defaultdict(list), defaultdict(list)
     need = {r["subject_to"] for r in rows}
@@ -727,32 +863,24 @@ def build(live=None):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    for flag in ("--list", "--plan", "--dry-run", "--select", "--check"):
+    for flag in ("--plan", "--dry-run", "--select", "--check"):
         ap.add_argument(flag, action="store_true")
-    for name in ("--read", "--live", "--tmp"):
+    for name in ("--live", "--tmp"):
         ap.add_argument(name)
     a = ap.parse_args(argv)
-    if a.list:
-        rows, apart = from_read(a.read)
-        two.write(LIST, table(rows, COLUMNS))
-        two.write(APART, table(apart, COLUMNS))
-        print("%d courses listed, %d kept apart" % (len(rows), len(apart)))
-        return 0
     if a.check:
-        rows, apart, p = listed(), listed(APART), json.loads(two.read(PLAN))
-        bad = list_problems(rows, apart) + plan_problems(rows, p)
+        p = json.loads(two.read(PLAN))
+        bad = plan_problems(listed(), p) + splits(p, held_on(two.sources()["cards"]))
         if two.read(PAGE) != page(p, p):
             bad.append("%s is not the page the plan writes" % PAGE)
-        if a.read and (rows, apart) != from_read(a.read):
-            bad.append("the committed files are not the ones the read gives")
-        print("\n".join(bad) or "the list and the plan agree: 551 courses")
+        print("\n".join(bad) or "the list and the plan agree: %d classes" % len(p["courses"]))
         return 1 if bad else 0
     if a.select:
         print(select(json.loads(two.read(PLAN))))
         return 0
     if a.plan:
         p, kept = build(saved_rows(json.load(open(a.live, encoding="utf-8"))) if a.live else None)
-        bad = plan_problems(listed(), p)
+        bad = plan_problems(listed(), p) + splits(p, held_on(two.sources()["cards"]))
         if bad:
             raise SystemExit("not written, the plan is wrong:\n" + "\n".join(bad[:20]))
         two.write(PLAN, plan_text(p, kept))
@@ -768,7 +896,7 @@ def main(argv=None):
         two.write(PAGE, page(p, kept))
         print(json.dumps({k: v if not isinstance(v, list) else (len(v), v[:6]) for k, v in kept["dry_run"].items()}, indent=1))
         return 0 if kept["dry_run"]["as_planned"] else 1
-    ap.error("say --list, --plan, --dry-run --tmp DIR, --select or --check")
+    ap.error("say --plan, --dry-run --tmp DIR, --select or --check")
 
 
 if __name__ == "__main__":

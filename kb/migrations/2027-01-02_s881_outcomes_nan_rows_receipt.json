@@ -1,0 +1,172 @@
+{
+ "_what": "Receipt for kb/migrations/2027-01-02_s881_outcomes_nan_rows.sql: at College of the Siskiyous two SLO lists that hold only NaN, and one course filed twice, leave (S881)",
+ "migration": "kb/migrations/2027-01-02_s881_outcomes_nan_rows.sql",
+ "rollback": "kb/migrations/2027-01-02_s881_outcomes_nan_rows_rollback.sql",
+ "table": "public.course_outcomes",
+ "decided_at": "2027-01-02",
+ "rule": "kb/_course_outcomes_headings.py EMPTY_FIELD",
+ "rows": {
+  "removed": 3,
+  "only_nan": 2,
+  "filed_twice": 1
+ },
+ "live_read": {
+  "by": "Sky 881, before the migration was written",
+  "at": "2027-01-02T01:58Z",
+  "table_rows": 189203,
+  "rows_that_hold_nan": 2
+ },
+ "load": {
+  "run": "53225022732",
+  "read": "53171442589",
+  "posted": 358
+ },
+ "done_when": {
+  "sql": "select (select count(*) from public.course_outcomes where id in (243304, 243313, 243516)) as left_over, (select count(*) from public.course_outcomes where outcomes @> '[\"NaN\"]'::jsonb) as nan_rows, (select count(*) from public.course_outcomes where id = 243296 and course_code = 'EDUC 0670') as stays",
+  "expect": {
+   "left_over": 0,
+   "nan_rows": 0,
+   "stays": 1
+  },
+  "before": {
+   "left_over": 3,
+   "nan_rows": 2,
+   "stays": 1
+  }
+ },
+ "undo": "file=kb/migrations/2027-01-02_s881_outcomes_nan_rows_rollback.sql in kb/migrations/.apply puts the 3 rows back as they were, with their ids. The runner's own copy of them is the table course_outcomes_backup_m<version> that its receipt names",
+ "applied": null,
+ "how_to_read": "removed: one entry for each row that leaves. row: every column as it stood. stays: the row that holds the same line and stays.",
+ "removed": [
+  {
+   "row": {
+    "id": 243304,
+    "college": "College of the Siskiyous",
+    "course_code": "EDUC 670",
+    "course_title": "CRITICAL SKILLS LAB",
+    "heading": "Student Learning Outcomes",
+    "lead": null,
+    "outcomes": [
+     "Apply reading, writing, editing, math, computer, research, or study strategies to specific course assignments."
+    ],
+    "maps_to": null,
+    "shape": "paragraph",
+    "fingerprint": "20f8e83ba13e18fbc06207b885bcec26",
+    "source_url": "https://api-prod.elumenapp.com/curriculum/api/courses/v2/4af61049-d0c7-11e9-a64b-a502d9eaab37?tenant=siskiyous.elumenapp.com",
+    "source_kind": "course_outline",
+    "source_system": "elumen_public_view",
+    "read_run": 53171442589,
+    "loaded_at": "2027-01-02T00:50:45.495236+00:00",
+    "kind": "slo",
+    "confidence": 30,
+    "flags": [
+     "missing_objectives",
+     "control_number_unknown",
+     "no_code_match"
+    ]
+   },
+   "why": "The course a second time: EDUC 0670 (243296) holds the same line under the code whose control number the state's file knows.",
+   "stays": {
+    "id": 243296,
+    "college": "College of the Siskiyous",
+    "course_code": "EDUC 0670",
+    "course_title": "Critical Skills Lab",
+    "heading": "Student Learning Outcomes",
+    "lead": null,
+    "outcomes": [
+     "Apply reading, writing, editing, math, computer, research, or study strategies to specific course assignments."
+    ],
+    "maps_to": null,
+    "shape": "paragraph",
+    "fingerprint": "20f8e83ba13e18fbc06207b885bcec26",
+    "source_url": "https://api-prod.elumenapp.com/curriculum/api/courses/v2/3fdaed91-fa60-11ed-8866-8f9a38d35ffb?tenant=siskiyous.elumenapp.com",
+    "source_kind": "course_outline",
+    "source_system": "elumen_public_view",
+    "read_run": 53171442589,
+    "loaded_at": "2027-01-02T00:50:45.495236+00:00",
+    "kind": "slo",
+    "confidence": 90,
+    "flags": [
+     "missing_objectives",
+     "outside_active_programs"
+    ]
+   }
+  },
+  {
+   "row": {
+    "id": 243313,
+    "college": "College of the Siskiyous",
+    "course_code": "EMS 2949",
+    "course_title": "Work Experience",
+    "heading": "Student Learning Outcomes",
+    "lead": null,
+    "outcomes": [
+     "NaN"
+    ],
+    "maps_to": null,
+    "shape": "paragraph",
+    "fingerprint": "cdcf461b10bd13a88aeb7f03739144aa",
+    "source_url": "https://api-prod.elumenapp.com/curriculum/api/courses/v2/1008fc59-0d27-11e8-a4ff-8b29a4e471eb?tenant=siskiyous.elumenapp.com",
+    "source_kind": "course_outline",
+    "source_system": "elumen_public_view",
+    "read_run": 53171442589,
+    "loaded_at": "2027-01-02T00:50:45.495236+00:00",
+    "kind": "slo",
+    "confidence": 90,
+    "flags": [
+     "missing_objectives",
+     "outside_active_programs"
+    ]
+   },
+   "why": "The list holds only NaN."
+  },
+  {
+   "row": {
+    "id": 243516,
+    "college": "College of the Siskiyous",
+    "course_code": "WELD2949",
+    "course_title": "Work Experience",
+    "heading": "Student Learning Outcomes",
+    "lead": null,
+    "outcomes": [
+     "NaN"
+    ],
+    "maps_to": null,
+    "shape": "paragraph",
+    "fingerprint": "cdcf461b10bd13a88aeb7f03739144aa",
+    "source_url": "https://api-prod.elumenapp.com/curriculum/api/courses/v2/01df5425-0910-11e8-ba06-2bc44015464e?tenant=siskiyous.elumenapp.com",
+    "source_kind": "course_outline",
+    "source_system": "elumen_public_view",
+    "read_run": 53171442589,
+    "loaded_at": "2027-01-02T00:50:45.807351+00:00",
+    "kind": "slo",
+    "confidence": 30,
+    "flags": [
+     "missing_objectives",
+     "control_number_unknown",
+     "no_code_match"
+    ]
+   },
+   "why": "The list holds only NaN."
+  }
+ ],
+ "proof": [
+  "the runner's own checks pass on both files",
+  "the receipt's question reads before as the receipt says",
+  "refused, and nothing changes, where the line of one row changed",
+  "refused, and nothing changes, where a second line was added",
+  "refused, and nothing changes, where a course code changed",
+  "refused, and nothing changes, where a college changed",
+  "refused, and nothing changes, where a kind changed",
+  "refused, and nothing changes, where one of the rows is gone",
+  "refused, and nothing changes, where the copy that stays is gone",
+  "refused, and nothing changes, where the copy that stays holds another line",
+  "the migration applies through the runner's nets, and 3 rows leave",
+  "only the 3 rows leave",
+  "the receipt's question answers what the receipt expects",
+  "the runner's copy holds the 3 rows",
+  "a second run is refused and changes nothing",
+  "the undo brings every row back, each column, id and load time",
+  "a second undo is refused"
+ ]
+}

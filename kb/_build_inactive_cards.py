@@ -45,6 +45,10 @@ RULE = ("A card that is not merged is inactive when no college's course sits on 
         "(merged cards' courses folded into their target) and no exhibit link in either store points to it.")
 
 
+# The stamp kb/_course_subject_moves.py (CREDIT_STAMP) leaves on a credit record that followed its course: the card it was on.
+MOVED_CREDIT = "_course_subject_move_credit_from"
+
+
 def linked_ids(articulations, credential_reference):
     """Every card id an exhibit points to, as each store writes it (both stores are current-era)."""
     out = set()
@@ -79,6 +83,25 @@ def assert_links_agree(articulations, credential_reference):
         raise SystemExit("ABORT: the credential reference names %d card ids that kb/coci_articulations.json does not "
                          "(%s); it predates the links file's re-key. Rebuild it with the daily dashboard build before "
                          "building." % (len(extra), ", ".join(extra[:5])))
+
+
+def follow_moved_credit(articulations, credential_reference, hops=()):
+    """Between an apply and the next daily build the reference still files a credit record on the card it left. The links file says where
+    each record that followed its course went (MOVED_CREDIT); a card that holds no record any longer hands its links on. A card that
+    still holds one keeps its name, and once the reference is rebuilt nothing is left to follow."""
+    rows = (articulations or {}).get("articulations") or []
+    have, went = {(a or {}).get("course_id") for a in rows}, {}
+    for a in rows:
+        was = (a or {}).get(MOVED_CREDIT)
+        for hop in hops:
+            was = hop.get(was, was)
+        if was and was not in have:
+            went[was] = a["course_id"]
+    for t in (credential_reference or {}).get("unified_titles") or []:
+        for a in (t or {}).get("articulations") or []:
+            if (a or {}).get("cid") in went:
+                a["cid"] = went[a["cid"]]
+    return went
 
 
 def build(courses, memberships, curation, list_members, articulations, credential_reference, singletons=None):
@@ -127,12 +150,14 @@ def main(argv):
     list_members = F.loadjs(p("list_members"))
     # One daily build writes both files, so after a re-mint both hold the old ids until the next one: the Courses List
     # says which re-mints they lack, and the same steps bring the credential reference to today's ids (S862).
-    for hop in alias_chain.lagging(list_members.get("members") or {}):
+    hops = alias_chain.lagging(list_members.get("members") or {})
+    for hop in hops:
         list_members["members"] = {hop.get(k, k): v for k, v in list_members["members"].items()}
         for t in credref.get("unified_titles") or []:
             for a in (t or {}).get("articulations") or []:
                 if (a or {}).get("cid"):
                     a["cid"] = hop.get(a["cid"], a["cid"])
+    follow_moved_credit(arts, credref, hops)
     assert_links_agree(arts, credref)
     cards = build(courses, memberships, curation, list_members, arts,
                   credref, load("one_course_cards").get("courses") or {})

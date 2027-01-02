@@ -229,15 +229,24 @@
     F + ".cfr-fold{padding:18px 0 0}html.cfr-on .cfr-fold[hidden]{display:none}html.cfr-on .cfr-fold>h2,html.cfr-on .cfr-two{color:var(--text-strong);font:600 clamp(1.75rem,2.8vw,2.5rem)/1.15 var(--cfr-show)}html.cfr-on .cfr-fold .cpl-path{margin:0}",
     F + ".cfr-scroll{overflow-x:auto;margin-top:12px}html.cfr-on .cfr-table{width:100%;table-layout:fixed;border-collapse:collapse}html.cfr-on .cfr-table :is(th,td){padding:10px 12px 10px 0;border-bottom:1px solid var(--front-line);text-align:right;font-weight:400;font-variant-numeric:tabular-nums}html.cfr-on .cfr-table thead th{color:var(--text-strong);font-weight:600}html.cfr-on .cfr-table :is(th,td):first-child{width:36%;text-align:left}html.cfr-on .cfr-table td:nth-child(2){color:var(--text-strong);font-weight:600}html.cfr-on .cfr-table .cfr-w{font-weight:600}",
     F + ".cfr-fold .cfr-note{padding:12px 0 6px}",
-    /* on view: the first picture is large with two beside it, and the rest hang in rows of two or three (hangs, below) */
-    F + ".cfr-wall{padding:52px 0 60px}" + F + ".cfr-hang{display:grid;grid-template-columns:repeat(12,1fr);gap:34px clamp(22px,3vw,44px);margin-top:14px}" + F + ".cfr-unseen{visibility:hidden}",
-    F + ".cfr-hang figure{grid-column:span 4}" + F + ".cfr-hang .cfr-half{grid-column:span 6}" + F + ".cfr-hang .cfr-side{grid-column:span 5}" + F + ".cfr-hang .cfr-large{grid-column:span 7;display:flex;flex-direction:column}" + F + ".cfr-hang .cfr-large:nth-last-child(n+3){grid-row:span 2}" + F + ".cfr-hang .cfr-wide{grid-column:1/-1}",
-    F + ".cfr-pic{display:block;position:relative;aspect-ratio:16/9.4;overflow:hidden;box-shadow:0 2px 3px " + mix("--front-halo", 18) + ",0 16px 32px " + mix("--front-halo", 16) + "}" + F + ".cfr-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:0 0;transition:transform .5s}" + F + ".cfr-pic:hover img{transform:scale(1.015)}",
+    /* on view: the first picture is large with two beside it, and the rest hang in rows of two or three (hangs, below). A name and its
+       line stand over their picture, on a row they share with the names beside them, so the pictures of a row start at one height */
+    F + ".cfr-wall{padding:52px 0 26px}" + F + ".cfr-hang{display:grid;grid-template-columns:repeat(12,1fr);gap:0 clamp(22px,3vw,44px);margin-top:14px}" + F + ".cfr-unseen{visibility:hidden}",
+    F + ".cfr-hang figure{position:relative;grid-column:span 4;grid-row:span 2;display:grid;grid-template-rows:subgrid;padding-bottom:34px}" + F + ".cfr-hang .cfr-half{grid-column:span 6}" + F + ".cfr-hang .cfr-side{grid-column:span 5}" + F + ".cfr-hang .cfr-large{grid-column:span 7}" + F + ".cfr-hang .cfr-large:nth-last-child(n+3){grid-row:span 4}" + F + ".cfr-hang .cfr-wide{grid-column:1/-1}",
+    F + ".cfr-pic{display:block;position:relative;isolation:isolate;aspect-ratio:16/9.4;overflow:hidden;box-shadow:0 2px 3px " + mix("--front-halo", 18) + ",0 16px 32px " + mix("--front-halo", 16) + "}" + F + ".cfr-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:0 0;transition:transform .5s}" + F + ".cfr-hang figcaption:hover~* img{transform:scale(1.015)}",
     /* the large picture is as tall as the two beside it, whatever their captions run to; these shapes cut no line of words in two */
     F + ".cfr-half .cfr-pic{aspect-ratio:2.16}" + F + ":is(.cfr-side,.cfr-wide) .cfr-pic{aspect-ratio:2.3}" + F + ".cfr-side:nth-child(2):last-child .cfr-pic{aspect-ratio:1.6}" + F + ".cfr-large .cfr-pic{flex:1 1 0;aspect-ratio:auto}",
     /* a view with no picture hangs as a plate: the sky, deep enough for white words, with the view's name on it */
     F + ".cfr-plate{container-type:inline-size;z-index:0}" + F + ".cfr-plate .cfr-veil{background:" + sky([["0", 0], ["100%", 1]]) + "}" + F + ".cfr-plate :is(.cfr-beam,.cfr-warm){opacity:.7}" + F + ".cfr-plate .cfr-sky>img{inset:auto;left:-24cqw;top:-26cqw;width:84cqw;height:84cqw}" + F + ".cfr-plate b{position:absolute;left:5.5cqw;right:5.5cqw;bottom:4.5cqw;color:var(--on-seal-blue);font:600 clamp(1.5rem,7cqw,3.25rem)/1.15 var(--cfr-show)}",
-    F + ".cfr-hang figcaption{padding:12px 0 0;max-width:60ch;color:var(--text-muted);font-size:1rem}html.cfr-on .cfr-hang figcaption .cfr-w{display:block;font:600 1.375rem/1.2 var(--cfr-show)}",
+    F + ".cfr-hang figure>:last-child{grid-row:2/-1}" + F + ".cfr-hang figcaption{padding:0 0 12px;color:var(--text-muted);font-size:1rem}html.cfr-on .cfr-hang figcaption .cfr-w{display:block;width:fit-content;font:600 1.375rem/1.2 var(--cfr-show)}",
+    /* the picture is part of the name's link, which lies over it; what stands under a picture stays outside */
+    F + ".cfr-hang figcaption .cfr-w::after{content:'';position:absolute;inset:0;z-index:1}" + F + ".cfr-hang figcaption:has(.cfr-w:focus-visible)+.cfr-pic," + F + ".cfr-hang figcaption:has(.cfr-w:focus-visible)+.cfr-shows .cfr-pic{outline:3px solid var(--cobalt);outline-offset:3px}",
+    /* a card that turns: the next picture comes up over the last one, and the words under it change as the week's do. Each picture is a
+       page that runs on, so its foot fades into the page's white, and no line of words is cut in two at any width */
+    F + ".cfr-shows{display:flex;flex-direction:column;min-height:0}" + F + ".cfr-shows .cfr-pic img{opacity:0;transition:opacity 0s 1.4s,transform .5s}" + F + ".cfr-shows .cfr-pic .cfr-now{z-index:1;opacity:1;transition:opacity 1.4s,transform .5s}" +
+      F + ".cfr-shows .cfr-pic::after{content:'';position:absolute;inset:auto 0 0;z-index:2;height:15%;background:linear-gradient(to top,var(--on-seal-blue) 22%," + mix("--on-seal-blue", 0) + ")}",
+    F + ".cfr-feat{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:0 20px;padding-top:10px;font:400 1rem/1.6 var(--cfr-text)}" + F + ".cfr-eg{display:flex;flex-wrap:wrap;flex:999 1 auto;gap:0 7px}" + F + ".cfr-egs{display:grid;font-weight:600}" +
+      F + ".cfr-egs .cfr-w{grid-area:1/1;justify-self:start;opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}" + F + ".cfr-egs .cfr-now{opacity:1;visibility:visible;transition:opacity .45s .35s}" + F + ".cfr-feat .cfr-turns{flex:1 0 auto;margin:0;font-size:1rem}" + F + ".cfr-feat .cfr-turns :last-child{margin-left:auto}",
     /* CPL Analytics keeps its own look, on the same edges as the parts above it */
     F + "#cplAnalyticsWrapper :is(.kpi-section-header,.cpl-analytics-body){padding-left:var(--cfr-edge);padding-right:var(--cfr-edge)}",
     /* the changes in CPL Analytics are written at six tenths of their ink, which is too faint on plain paper */
@@ -259,7 +268,7 @@
       F + ".cfr-fig{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:14px}" + F + ".cfr-big{font-size:2.625rem}" + F + ".cfr-say{margin:0;font-size:1.03125rem}" + F + ":is(.cfr-way,.cfr-to,.cfr-under){grid-column:1/-1}" + F + ".cfr-way{margin:9px 0 7px!important}" + F + ":is(.cfr-to,.cfr-per){font-size:.9375rem}" + F + ".cfr-under{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 14px}" + F + ".cfr-per{position:static}" + F + ".cfr-yr{margin-top:0!important}",
       F + ".cfr-panel{position:fixed;top:0;bottom:0;z-index:20;max-height:none;padding:22px var(--cfr-edge) 90px}" + F + ".cfr-panel .cfr-close{display:block;float:right;margin-left:20px;font-weight:600}" + F + ".cfr-panel :is(.cfr-site,.cfr-more){display:block;margin:0 0 18px;font-weight:600}",
       F + ".cfr-figs{grid-template-columns:1fr 1fr}" + F + ".cfr-also{flex-direction:column}",
-      F + ".cfr-hang .cfr-side{grid-column:span 6}" + F + ".cfr-hang :is(.cfr-large,.cfr-side:nth-child(2):last-child){grid-column:1/-1;grid-row:auto}" + F + ".cfr-hang figure:nth-child(n) .cfr-pic{flex:none;aspect-ratio:16/9.4}",
+      F + ".cfr-hang .cfr-side{grid-column:span 6}" + F + ".cfr-hang :is(.cfr-large,.cfr-side:nth-child(2):last-child){grid-column:1/-1}" + F + ".cfr-hang .cfr-large:nth-child(n){grid-row:span 2}" + F + ".cfr-hang figure:nth-child(n) .cfr-pic{flex:none;aspect-ratio:16/9.4}",
       F + ".cfr-dock{position:fixed;left:0;right:0;bottom:0;z-index:151;display:flex;justify-content:space-around;padding:6px 0 calc(6px + env(safe-area-inset-bottom));border-top:1px solid var(--front-line);background:var(--surface-opaque)}" + F + ".cfr-dock .cfr-w{padding:11px 14px;font:600 1.0625rem/1.5 var(--cfr-text)}",
       F + ".cfr-foot{padding-bottom:92px}html.cfr-on.cfr-up .cfr-dock{z-index:9501}",
       /* what the views themselves keep at the foot of the window stands on the four words, never under them */
@@ -270,7 +279,7 @@
     "@media(max-width:700px){" + F + ".cfr-hang figure:nth-child(n){grid-column:1/-1}}",
     "@media(max-width:560px){html.cfr-on[data-cfr-week]{--cfr-room:12rem}html.cfr-on[data-cfr-week='1']{--cfr-room:9.875rem}" + F + ".cfr-table :is(th,td){padding-right:6px;font-size:.9375rem;overflow-wrap:anywhere}" + F + ".cfr-table :is(th,td):first-child{width:32%}}",
     "@media(max-width:400px){" + F + ".cfr-figs{column-gap:18px}" + F + ".cfr-dock .cfr-w{padding:11px 6px}}",
-    "@media(prefers-reduced-motion:reduce){" + F + ":is(.cfr-ridge,.cfr-rise,.cfr-tag,.cfr-lines p,.cfr-pic img){transition:none!important}}",
+    "@media(prefers-reduced-motion:reduce){" + F + ":is(.cfr-ridge,.cfr-rise,.cfr-tag,.cfr-lines p,.cfr-egs .cfr-w,.cfr-pic img){transition:none!important}}",
     /* a view with a header of its own (BARE). A phone's words still open COBI's panels over it; the search box is off the page, so its word is too */
     F + ".cfr-over,html.cfr-on[data-cfr-bare] :is(.header>:not(.cobi-brand,.cfr-over,.cfr-nav),.cfr-menu,.cfr-dock [data-cfr-search]){display:none}html.cfr-on.cfr-up[data-cfr-bare] .header{display:block;height:0;min-height:0;padding:0}",
     /* the one row over a view's own band. The header is an ordinary blue block here, so the band, which comes after it, slides up over its
@@ -622,7 +631,7 @@
     mark(); drawWords(); drawWay(); rowHigh();
     if (now) { fillHome(); unfold((location.hash || "").replace(/^#/, "").split("/")[1]); }
     if (was !== now) { at = -1; drawRange(); }
-    if (!now) near = false;
+    if (!now) turns.forEach(function (t) { t.near = false; });
     wind();
   }
   function toMain() { main.focus({ preventScroll: true }); }
@@ -1251,10 +1260,9 @@
     return lines;
   }
   /* In the band's right third, one sentence at a time. Each stands seven seconds, the pace of the CPL stories (MS in
-     library/story_hero.js). The turning waits while the pointer or the keyboard is in the block, while a panel is open, while the
-     browser tab is hidden and after Pause; where less motion is asked for, it is turned by hand. Nobody listening to the page is
-     interrupted: a sentence is announced after Next, and never when it comes by itself. */
-  var PACE = 7000, week = null, told = 0, paused = false, near = false, turnTimer = 0;
+     library/story_hero.js). Nobody listening to the page is interrupted: a sentence is announced after Next, and never when it comes
+     by itself. */
+  var week = null, told = 0;
   function drawWeek(lines) {
     if (week || FRONT.failed) return;
     if (!lines.length) return drawRange();   /* the room kept for it has gone */
@@ -1265,13 +1273,7 @@
     if (many) {
       $(".cfr-nav", band).appendChild(panel("week", "All of this week"));
       $(".cfr-in", panels.week).innerHTML = '<h2 tabindex="-1">This week in the colleges</h2><ul class="cfr-told">' + lines.map(function (l) { return "<li>" + l + "</li>"; }).join("") + "</ul>";
-      week.addEventListener("pointerenter", function () { near = true; wind(); });
-      week.addEventListener("pointerleave", function () { near = false; wind(); });
-      ["focusin", "focusout"].forEach(function (n) { week.addEventListener(n, wind); });
-      document.addEventListener("visibilitychange", wind);
-      var less = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)");
-      if (less && less.addEventListener) less.addEventListener("change", rest);
-      rest();
+      turns[0] = turner(week, 7000, function (asked) { tell(told + 1, asked); });
     }
     tell(0);
     drawRange();
@@ -1292,18 +1294,43 @@
     all.forEach(function (p, i) { p.classList.toggle("cfr-now", i === told); });
     light(true);
   }
-  function waits() { return paused || near || !!openKey || document.hidden || !home() || calm() || !!$(":focus-visible", week); }
-  /* a sentence has its whole time again after any wait; beside Sierra's open panel it stays, and looks again when that time is over */
-  function wind() {
-    clearTimeout(turnTimer);
-    if (!week || !$(".cfr-turns", week) || waits()) return;
-    turnTimer = setTimeout(function () { if (!waits() && !root.classList.contains("sbar-open")) tell(told + 1); wind(); }, PACE);
+
+  /* ---------- what turns by itself: the week's sentences, and the programs on CPL Pathways' card ---------- */
+  /* Each one shown has its whole time (pace), and has it again after any wait. A block waits while the pointer or the keyboard is in
+     it, while it is out of sight (away), while a panel is open, while the browser tab is hidden and after Pause; where less motion is
+     asked for, it is turned by hand. Beside Sierra's open panel it stays, and looks again when its time is over.
+     The week comes first. The card turns two seconds or more from it, so the two never move together. */
+  var turns = [], APART = 2000;
+  function turner(block, pace, next) {
+    var t = { block: block, pace: pace, due: 0, last: 0, near: false, away: false }, timer = 0, paused = false, pause = $("[data-cfr-turn=pause]", block);
+    function waits() { return !block.isConnected || paused || t.near || t.away || !!openKey || document.hidden || !home() || calm() || !!$(":focus-visible", block); }
+    function first() { return turns[0] && turns[0] !== t ? turns[0] : null; }
+    /* its pace, or the nearest time to it that leaves the week its two seconds on either side */
+    function time() {
+      var w = first(), since = w && w.due ? (pace + Date.now() - w.due + 2 * w.pace) % w.pace : APART, until = w ? w.pace - since : APART;
+      return since < APART ? pace + APART - since : until < APART ? pace - APART + until : pace;
+    }
+    /* the week waited or was turned by hand since, and is too close now */
+    function close() { var w = first(), now = Date.now(); return !!w && (now - w.last < APART / 2 || !!w.due && w.due - now < APART / 2); }
+    function turn(asked) { t.last = Date.now(); next(asked); }
+    t.wind = function () {
+      clearTimeout(timer); t.due = 0;
+      if (waits()) return;
+      var ms = time(); t.due = Date.now() + ms;
+      timer = setTimeout(function () { if (!waits() && !close() && !root.classList.contains("sbar-open")) turn(); t.wind(); }, ms);
+    };
+    t.rest = function () { pause.hidden = calm(); t.wind(); };
+    t.press = function (k) {
+      if (k === "next") turn(true); else { paused = !paused; pause.textContent = paused ? "Play" : "Pause"; }
+      t.wind();
+    };
+    block.addEventListener("pointerenter", function () { t.near = true; t.wind(); });
+    block.addEventListener("pointerleave", function () { t.near = false; t.wind(); });
+    ["focusin", "focusout"].forEach(function (n) { block.addEventListener(n, t.wind); });
+    t.rest();
+    return t;
   }
-  function rest() { $("[data-cfr-turn=pause]", week).hidden = calm(); wind(); }
-  function turnBy(k) {
-    if (k === "next") tell(told + 1, true); else { paused = !paused; $("[data-cfr-turn=pause]", week).textContent = paused ? "Play" : "Pause"; }
-    wind();
-  }
+  function wind() { turns.forEach(function (t) { t.wind(); }); }
 
   /* ---------- on view: the places worth a visit ---------- */
   /* What hangs when nobody has chosen, in order. The first is the large one. */
@@ -1311,6 +1338,11 @@
   /* The views with a picture, cobi_front/wall_<view>.webp (prototype/cobi_front/wall_pictures.js takes them), and the part that
      stays where the window is narrower than the picture: from its left edge, or its middle. Any other view hangs as a plate. */
   var PICTURES = { "cpl-pathways": "0", "commons": "0", "credential-catalog": "0", "fact-sheet": "0", "public-library": "0", "sierra": "50%", "skyview": "50%" };
+  /* The programs CPL Pathways' card turns through, in order: control number, title, college. Each stands in CPL Pathways' own lists
+     and has a picture of its page, cobi_front/wall_cpl-pathways_<control number>.webp. */
+  var FEATURED = [["05100", "Fire Technology", "San Diego Miramar College"], ["04209", "Automotive Technology", "Santa Ana College"],
+    ["40061", "Cyber Defense", "Riverside City College"], ["42158", "Field Ironworkers", "Cerritos College"],
+    ["40653", "Hospitality Management", "Santa Ana College"], ["41544", "Emergency Management", "Moreno Valley College"]];
   /* A caption is the view's own line (LINES). These were written for the wall. */
   var CAPTIONS = {
     "skyview": "Every course in the state, by subject",
@@ -1331,14 +1363,52 @@
   function chosen() { var N = window.CPL_NAV_OVERLAY; return N && N.front && N.front() || WALL; }
   function drawWall() {
     /* a view this reader's menu does not hold never hangs, and the next one takes its place */
-    var hang = $(".cfr-hang", pane), shown = chosen().filter(function (k, i, all) { return all.indexOf(k) === i; }).map(viewOf).filter(Boolean).slice(0, MOST).map(function (x) { return x.view; });
+    var hang = $(".cfr-hang", pane), shows, shown = chosen().filter(function (k, i, all) { return all.indexOf(k) === i; }).map(viewOf).filter(Boolean).slice(0, MOST).map(function (x) { return x.view; });
     hang.parentNode.hidden = !shown.length;
     hang.classList.toggle("cfr-unseen", waiting);
     var now = shown.map(function (v, i) {
-      var at = PICTURES[v.key], pic = at ? '<img src="cobi_front/wall_' + v.key + '.webp" alt="" loading="lazy"' + (at === "0" ? "" : ' style="object-position:' + at + ' 0"') + ">" : SKY + "<b>" + esc(v.name) + "</b>";
-      return '<figure class="' + hangs(i, shown.length) + '">' + link(v, "cfr-pic" + (at ? "" : " cfr-plate"), pic).replace("<a ", '<a tabindex="-1" aria-hidden="true" ') + "<figcaption>" + link(v) + "<span>" + esc(CAPTIONS[v.key] || v.line) + "</span></figcaption></figure>";
+      var at = PICTURES[v.key], many = v.key === "cpl-pathways", file = v.key + (many ? "_" + FEATURED[0][0] : ""), pic = at ? '<span class="cfr-pic"><img src="' + picture(file) + '" alt="" loading="lazy"' + (at === "0" ? "" : ' style="object-position:' + at + ' 0"') + "></span>" : '<span class="cfr-pic cfr-plate" aria-hidden="true">' + SKY + "<b>" + esc(v.name) + "</b></span>";
+      return '<figure class="' + hangs(i, shown.length) + '"><figcaption>' + link(v) + "<span>" + esc(CAPTIONS[v.key] || v.line) + "</span></figcaption>" + (many ? '<div class="cfr-shows">' + pic + examples(v) + "</div>" : pic) + "</figure>";
     }).join("");
-    if (now !== hung) hang.innerHTML = hung = now;
+    if (now === hung) return;
+    hang.innerHTML = hung = now;
+    if (turns[1]) { turns[1].wind(); delete turns[1]; }   /* the card that stood here is off the page, and stops */
+    if ((shows = $(".cfr-shows", hang))) turns[1] = showcase(shows.parentNode);
+  }
+
+  /* ---------- CPL Pathways' card: one featured program at a time ---------- */
+  /* Under the picture: the program it shows, a link to that program's own page as a student has it, and the way to every pathway,
+     which the card's name opens too. */
+  function examples(v) {
+    return '<div class="cfr-feat"><div class="cfr-eg">Featured example: <span class="cfr-egs" aria-live="off">' + FEATURED.map(function (f) { return '<a class="cfr-w" href="' + esc("#cpl-pathways/college/" + encodeURIComponent(f[2]) + "/record/" + f[0] + "/public") + '">' + esc(f[1] + ", " + f[2]) + "</a>"; }).join("") + "</span></div>" +
+      '<div class="cfr-turns"><button type="button" class="cfr-w" data-cfr-turn="next">Next</button><button type="button" class="cfr-w" data-cfr-turn="pause" data-word="Pause">Pause</button>' + link(v, "", "All pathways") + "</div></div>";
+  }
+  function picture(name) { return "cobi_front/wall_" + name + ".webp"; }
+  /* The first picture comes with the page, and each of the others while the one before it stands. One that has not arrived is never
+     shown: the card keeps the one it has, and a program whose picture cannot be had is passed over. */
+  function showcase(card) {
+    var box = $(".cfr-pic", card), egs = $(".cfr-egs", card), says = $$(".cfr-w", egs), pics = [$("img", box)], here = [true], at = 0, asked = false, t;
+    function after(n) { do n = (n + 1) % FEATURED.length; while (here[n] === null); return n; }
+    function show(n, aloud) {
+      at = n;
+      egs.setAttribute("aria-live", aloud ? "polite" : "off");
+      pics.concat(says).forEach(function (x) { if (x) x.classList.toggle("cfr-now", x === pics[n] || x === says[n]); });
+      bring(after(n));
+    }
+    function bring(n) {
+      if (pics[n]) return;
+      var x = pics[n] = new Image();
+      x.alt = ""; here[n] = false;
+      x.onload = function () { here[n] = true; if (asked) { asked = false; show(n, true); } };
+      x.onerror = function () { here[n] = null; x.remove(); bring(after(at)); };
+      x.src = picture("cpl-pathways_" + FEATURED[n][0]);
+      box.appendChild(x);
+    }
+    pics[0].classList.add("cfr-now"); says[0].classList.add("cfr-now");
+    t = turner(card, 8000, function (byHand) { var n = after(at); if (here[n]) show(n, byHand); else { bring(n); asked = asked || !!byHand; } });
+    /* out of sight it stands still, and asks for no picture */
+    if (window.IntersectionObserver) { t.away = true; new IntersectionObserver(function (list) { t.away = !list[list.length - 1].isIntersecting; if (!t.away) bring(after(at)); t.wind(); }, { threshold: 0.25 }).observe(box); } else bring(after(at));
+    return t;
   }
 
   var filled = false;
@@ -1398,7 +1468,7 @@
       if (a("search") != null) { shut(false); window.scrollTo(0, 0); var box = $("#qs-input"); if (box) box.focus(); return; }
       if (a("ridge")) return ridge(ridgeOn === a("ridge") ? null : a("ridge"));
       if (a("ahead") != null) return drawLead(!!a("ahead"));
-      if (a("turn")) return turnBy(a("turn"));
+      if (a("turn")) return turns.forEach(function (t) { if (t.block.contains(b)) t.press(a("turn")); });
       if (a("how")) return a("how") === "names" ? show(look.bars, !look.names) : show(a("how") === "bars", look.names);
       if (a("college")) return goCollege(a("college"));
       if (a("fold")) return fold(a("fold"), b.getAttribute("aria-expanded") !== "true");
@@ -1406,6 +1476,9 @@
     }));
     document.addEventListener("keydown", live(function (e) { if (e.key === "Escape") { if (openKey) shut(true); else if (at >= 0) drop(); } }));
     window.addEventListener("cpl-tab-activated", live(sync));
+    document.addEventListener("visibilitychange", live(wind));
+    var less = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (less && less.addEventListener) less.addEventListener("change", live(function () { turns.forEach(function (t) { t.rest(); }); }));
     /* before the router hears of it, so the way back already names the place left */
     window.addEventListener("hashchange", live(function (e) { leave("#" + (String(e.oldURL || "").split("#")[1] || "")); }), true);
     ["cpl-session-changed", "cpl-auth-change", "cpl-team-pass-unlocked", "focus", "storage"].forEach(function (n) { window.addEventListener(n, live(drawWords)); });
@@ -1454,7 +1527,7 @@
     if (to) to.scrollIntoView();
   }
   FRONT.menu = function () { return menu; };
-  FRONT.wall = { views: WALL, most: MOST, pictures: PICTURES };   /* the Admin tab's Front page card starts from this */
+  FRONT.wall = { views: WALL, most: MOST, pictures: PICTURES, featured: FEATURED };   /* the Admin tab's Front page card starts from this */
   FRONT._growthStart = growthStart; FRONT._monthName = monthName; FRONT._daysBack = daysBack; FRONT._weekLines = weekLines; FRONT._hangs = hangs; FRONT._colleges = function () { return colleges; };
   /* Every other script sets itself up on DOMContentLoaded. This one waits for all of them, then draws. */
   function ready() { giveAddresses(); setTimeout(start, 0); }
