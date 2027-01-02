@@ -1,0 +1,10 @@
+{
+  "check_id": "5568feb2-6354-47ae-a6f8-8fafbd6625bd",
+  "library_id": "77bd195c-4a75-4e1e-a25d-c2776e283aa1",
+  "version_key": "page",
+  "url": "https://cpl-initiative.github.io/cpl-project-tracker/library/cpl-pathways-partners-ppm-cvc-assist/",
+  "result": "fail",
+  "sha256": "38eba132f61de1f4700c76a02df8510b6c37c0755debf121aa1e44678ea82ca7",
+  "report": "https://cpl-initiative.github.io/cpl-project-tracker/library/cpl-pathways-partners-ppm-cvc-assist/accessibility/20270102-001219Z.txt",
+  "_about": "The page this check saw: sha256 of library/cpl-pathways-partners-ppm-cvc-assist/index.html with the accessibility line taken out (scripts/library_check.py content_hash). The line prints this check's pass only while the page still has this hash."
+}

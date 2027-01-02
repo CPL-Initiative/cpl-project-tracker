@@ -1,0 +1,29 @@
+{
+  "_about": "Library check receipt (scripts/library_check.py): the cpl_library_checks rows this run inserted and each listing's before-values, written before the listing's update. Roll back a listing by writing its before-values with the service key; roll back the rows with: delete from public.cpl_library_checks where created_by = '<created_by>' (the table's owner; no role may delete a check).",
+  "at": "2027-01-02T00:12:19.268683+00:00",
+  "created_by": "library-publish.yml run 53221050204 attempt 1",
+  "checks": [
+    {
+      "id": "5568feb2-6354-47ae-a6f8-8fafbd6625bd",
+      "library_id": "77bd195c-4a75-4e1e-a25d-c2776e283aa1",
+      "version_key": "page",
+      "url": "https://cpl-initiative.github.io/cpl-project-tracker/library/cpl-pathways-partners-ppm-cvc-assist/",
+      "result": "fail",
+      "findings": 2,
+      "checked_at": "2027-01-02T00:12:39.518838+00:00",
+      "report_url": "https://cpl-initiative.github.io/cpl-project-tracker/library/cpl-pathways-partners-ppm-cvc-assist/accessibility/20270102-001219Z.txt"
+    },
+    {
+      "id": "21eac796-139b-47bc-9ad3-68b281c0469e",
+      "library_id": "79d0ab0f-a9ba-40c0-9a4d-351e9530db26",
+      "version_key": "page",
+      "url": "https://cpl-initiative.github.io/cpl-project-tracker/library/cpl-pathways-tour/",
+      "result": "fail",
+      "findings": 8,
+      "checked_at": "2027-01-02T00:12:39.518838+00:00",
+      "report_url": "https://cpl-initiative.github.io/cpl-project-tracker/library/cpl-pathways-tour/accessibility/20270102-001219Z.txt"
+    }
+  ],
+  "listed": [],
+  "unlisted": []
+}

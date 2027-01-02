@@ -1,0 +1,17 @@
+Accessibility check of a CPL Library page
+
+Piece: CPL Pathways with Program Maps, CVC and Transfer
+Page: https://cpl-initiative.github.io/cpl-project-tracker/library/cpl-pathways-partners-ppm-cvc-assist/
+Version: page
+Standard: WCAG 2.1 AA and Section 508
+Reviewer or tool: axe-core automated check
+Engine: scripts/a11y.js, the same check npm run a11y runs: contrast of every painted pair, target size, headings, focus, reduced motion and sideways scroll at 320, 360, 390, 430, 560, 561, 768, 1024, 1440 px in Light and at 390 and 1280 px in Dark; and axe-core 4.10.2 with the rules tagged wcag2a, wcag2aa, wcag21a, wcag21aa, wcag22aa.
+Checked: 2027-01-02 00:12 UTC
+Result: Did not pass
+Findings: 2
+Run: https://github.com/CPL-Initiative/cpl-project-tracker/actions/runs/53221050204/attempts/1
+
+What the check found:
+  Light: 320px  page scrolls sideways by 14px
+  Light: 320px  9 element(s) escape the viewport: p.sketch right=334 | p.sketch right=334 | header right=334 | h1 right=334 | p.lede right=334 | section.card right=334
+Page content sha256 (the accessibility line taken out): 38eba132f61de1f4700c76a02df8510b6c37c0755debf121aa1e44678ea82ca7
