@@ -44,6 +44,10 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if os.path.join(ROOT, "kb") not in sys.path:
+    sys.path.insert(0, os.path.join(ROOT, "kb"))
+from _build_cobi_admin_surface import nav_tabs  # noqa: E402
+
 REGISTER = os.path.join(ROOT, "kb", "governance_register.json")
 SURFACE_MAP = os.path.join(ROOT, "kb", "governance_surface_map.json")
 OUT = os.path.join(ROOT, "kb", "governance_candidates.json")
@@ -199,8 +203,20 @@ def scan_tables():
     } for t, info in sorted(tables.items())]
 
 
+def live_tabs():
+    """The tabs the navigation holds now. The dependency map is rebuilt on a timer, so between two rebuilds it still
+    names a tab a merge has just retired (My College, #6220, 2027-01-02: the map of 01:43 UTC was read by the daily build
+    at 06:35, and the retired tab came out as a surface nobody had ruled on)."""
+    with open(DASHBOARD, encoding="utf-8") as fh:
+        tabs = set(nav_tabs(fh.read()))
+    if len(tabs) < 25:      # the map builder's own floor: fewer means the markup changed, and every tab would drop out
+        sys.stderr.write("ERROR: only %d navigation tabs matched in %s\n" % (len(tabs), DASHBOARD))
+        raise SystemExit(2)
+    return tabs
+
+
 def scan_tabs():
-    """Dashboard tabs through which a human CHANGES shared state.
+    """Dashboard tabs through which a human CHANGES shared state, of those the navigation holds now (live_tabs).
 
     A read-only chart is not a governance surface no matter how prominent, so
     the write requirement does the heavy lifting (most tabs are views). Tab
@@ -216,9 +232,10 @@ def scan_tabs():
     for what a table row cannot represent: writes through RPCs.
     """
     _, tabs = _human_write_surfaces()
+    live = live_tabs()
     out = []
     for tb, info in sorted(tabs.items()):
-        if not info["rpcs"]:
+        if not info["rpcs"] or tb not in live:
             continue
         state = sorted(info["rpcs"]) + sorted(info["tables"])
         out.append({

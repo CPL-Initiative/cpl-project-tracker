@@ -537,6 +537,24 @@ function signInRefreshTest() {
   check("⚠ the candidate list stays readable (< 25)", (d.candidates || []).length < 25);
 })();
 
+// A tab a merge has just retired is no surface. The dependency map is rebuilt on a timer and still names it for some
+// hours: on 2027-01-02 My College (#6220) came out of the daily build as the 25th candidate, a tab nobody could rule on.
+(function () {
+  const PY = [
+    "import json, sys",
+    "sys.path.insert(0, 'kb')",
+    "import _build_governance_candidates as G",
+    "say = lambda w: {'tables': set(), 'rpcs': {'x_upsert'}, 'where': w}",
+    "still = sorted(G.live_tabs())[0]",
+    "G._human_write_surfaces = lambda: ({}, {'a-retired-tab': say('a.js'), still: say('b.js')})",
+    "print(json.dumps([['tab:' + still], [c['key'] for c in G.scan_tabs()]]))",
+  ].join("\n");
+  let got = null;
+  try { got = JSON.parse(require("child_process").execFileSync("python3", ["-c", PY], { encoding: "utf8" })); } catch (e) { got = [String(e), null]; }
+  check("⚠ a tab that has left the navigation is no candidate, and one still in it is",
+    JSON.stringify(got[1]) === JSON.stringify(got[0]));
+})();
+
 // ── report ──
 // finish() rather than a bare tail: the owners-read and sign-in checks above are
 // ASYNC (they exercise real promise paths in loadOwners/activate). A synchronous

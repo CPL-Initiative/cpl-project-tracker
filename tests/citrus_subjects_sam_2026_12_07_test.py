@@ -5,10 +5,13 @@ WHAT THIS GUARDS, on the committed files (kb/subject_title_hunt/20261207_*_citru
 kb/hand_filed_catalogs/subjects/citrus.json and built into kb/status/local_subject_titles.json):
   (1) each of the nine codes resolves to Sam's common code, source cobi (his pick file), confidence 100;
   (2) MUSE and MUSP stay MUSI: only MUSC, printed "Music-Commercial", moved;
-  (3) STEM stays WEXP and NC stays unmapped;
+  (3) NC stays unmapped, and STEM, which this batch kept on WEXP, reads IDST since January 1, 2027;
   (4) GAME is titled Game and ART reads as printed in the catalog (side both), ART's common stays ARTS;
   (5) no local subject code changed: every one of the codes is still a Citrus row;
   (6) a person's college save would still win over the batch (Person-settled wins).
+Each value is the batch's unless a person has filed a newer answer on the same code; then it is that answer
+(tests/newest_subject_answer.py). STEM's came on January 1, 2027, 8:14 PM PT: Sam, "Yes all", to the 391 listings as
+recommended (kb/migrations/2027-01-02_s881_subject_codes_job8_b5_rest.sql, Citrus STEM to IDST).
 Run from repo root: python3 tests/citrus_subjects_sam_2026_12_07_test.py
 """
 import json
@@ -17,6 +20,8 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
+sys.path.insert(0, HERE)
+import newest_subject_answer as NEWEST  # noqa: E402
 sys.path.insert(0, os.path.join(ROOT, "kb"))
 import subject_decisions as SD  # noqa: E402
 
@@ -35,24 +40,31 @@ ix = {k: i for i, k in enumerate(B["columns"])}
 citrus = next(c for c in B["colleges"] if c["slug"] == "citrus")
 rows = {r[ix["code"]]: r for r in citrus["rows"]}
 
-for code, want in sorted(BATCH.items()):
+for code, ruled in sorted(BATCH.items()):
     r = rows.get(code)
+    want, source, confidence = NEWEST.common_row("citrus", code, (ruled, "cobi", 100))
     check("(1) Citrus %s resolves %s" % (code, want), r and r[ix["common"]] == want, r and r[ix["common"]])
-    check("(1) Citrus %s's source is Sam's pick at 100" % code,
-          r and r[ix["common_source"]] == "cobi" and r[ix["common_confidence"]] == 100,
+    check("(1) Citrus %s's source is %s" % (code, "Sam's pick at 100" if source == "cobi" else "the newer save on it"),
+          r and r[ix["common_source"]] == source and r[ix["common_confidence"]] == confidence,
           r and (r[ix["common_source"]], r[ix["common_confidence"]]))
 for code in ("MUSE", "MUSP"):
-    check("(2) Citrus %s stays MUSI" % code, rows.get(code) and rows[code][ix["common"]] == "MUSI",
+    want = NEWEST.common("citrus", code, "MUSI")
+    check("(2) Citrus %s reads %s" % (code, want), rows.get(code) and rows[code][ix["common"]] == want,
           rows.get(code) and rows[code][ix["common"]])
-check("(2) Citrus MUSC is the code printed Music-Commercial", rows["MUSC"][ix["printed_name"]] == "Music-Commercial",
-      rows["MUSC"][ix["printed_name"]])
-check("(3) Citrus STEM stays WEXP", rows["STEM"][ix["common"]] == "WEXP", rows["STEM"][ix["common"]])
-check("(3) Citrus NC stays unmapped", rows["NC"][ix["common"]] is None, rows["NC"][ix["common"]])
-check("(4) Citrus GAME is titled Game", rows["GAME"][ix["printed_name"]] == "Game", rows["GAME"][ix["printed_name"]])
+want = NEWEST.title_row("citrus", "MUSC", ("Music-Commercial", None))[0]
+check("(2) Citrus MUSC is the code printed %s" % want, rows["MUSC"][ix["printed_name"]] == want, rows["MUSC"][ix["printed_name"]])
+# The batch kept STEM on WEXP (December 7). The newest answer is IDST (Sam, January 1, 2027, "Yes all").
+want = NEWEST.common("citrus", "STEM", "WEXP")
+check("(3) Citrus STEM reads %s, its newest answer" % want, rows["STEM"][ix["common"]] == want, rows["STEM"][ix["common"]])
+want = NEWEST.common("citrus", "NC", None)
+check("(3) Citrus NC reads %s" % (want or "no common subject"), rows["NC"][ix["common"]] == want, rows["NC"][ix["common"]])
+want = NEWEST.title_row("citrus", "GAME", ("Game", None))[0]
+check("(4) Citrus GAME is titled %s" % want, rows["GAME"][ix["printed_name"]] == want, rows["GAME"][ix["printed_name"]])
 for code in ("GAME", "ART"):
     check("(4) Citrus %s is printed by the catalog and COCI (side both)" % code, rows[code][ix["side"]] == "both",
           rows[code][ix["side"]])
-check("(4) Citrus ART is titled Art, common ARTS", rows["ART"][ix["printed_name"]] == "Art" and rows["ART"][ix["common"]] == "ARTS",
+want = (NEWEST.title_row("citrus", "ART", ("Art", None))[0], NEWEST.common("citrus", "ART", "ARTS"))
+check("(4) Citrus ART is titled %s, common %s" % want, (rows["ART"][ix["printed_name"]], rows["ART"][ix["common"]]) == want,
       (rows["ART"][ix["printed_name"]], rows["ART"][ix["common"]]))
 check("(5) every batch code is still a Citrus local code", all(c in rows for c in list(BATCH) + ["GAME", "ART"]),
       sorted(set(BATCH) - set(rows)))

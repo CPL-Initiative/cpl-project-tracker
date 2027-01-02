@@ -169,7 +169,8 @@ PICKED_BY_A_FILING = ("ADDS", "SHPB", "UASY", "HLMS")
 MAPPED_SINCE = ("EOPS",)
 HIDE = [c for c in HIDE_64 if c not in PICKED_BY_A_FILING and c not in MAPPED_SINCE]
 
-# HIDE is narrowed again below hide(): MAPPED_SINCE_WEXP (S777, APPL) is taken out after the function.
+# HIDE is narrowed again below hide(): MAPPED_SINCE_WEXP (S777, APPL) and MAPPED_SINCE_JAN1 (S881, PLST) are taken out
+# after the function.
 
 
 def hide(argv):
@@ -204,6 +205,10 @@ def hide(argv):
 # above so it lands beside the Citrus batch's EOPS (#4296) without a conflict; hide() reads HIDE when it runs.
 MAPPED_SINCE_WEXP = ("APPL",)
 HIDE = [c for c in HIDE if c not in MAPPED_SINCE_WEXP]
+# And PLST, Plastics: two listings of 2027-01-01 (Sam, 8:14 PM PT, in session, "Yes all" to the 391 listings as
+# recommended) file Palomar CMPST Composites and Orange Coast CFT Composite and Fabrication Technology under it.
+MAPPED_SINCE_JAN1 = ("PLST",)
+HIDE = [c for c in HIDE if c not in MAPPED_SINCE_JAN1]
 
 
 def main(argv):
