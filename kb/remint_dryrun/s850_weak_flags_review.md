@@ -2,7 +2,7 @@
 
 The 2026-12-19 sweep read every corroborated common course against the subject it is filed under and flagged 538. The re-mint took the 172 at 85 or higher. These 366 sit below 85: each is a question for a person, and none moves a course.
 
-Open: 129. Settled, the card already reads the subject the sweep named: 236. Gone, the card no longer exists: 1. Each M-ID is shown as it stands today.
+Open: 130. Settled, the card already reads the subject the sweep named: 235. Gone, the card no longer exists: 1. Each M-ID is shown as it stands today.
 
 ## The most common pairs (open flags)
 
@@ -34,7 +34,7 @@ Open: 129. Settled, the card already reads the subject the sweep named: 236. Gon
 | Public Safety | Native American/American Indian Studies | 1 |
 | Sign Language, American | Media Production | 1 |
 
-## Open (129)
+## Open (130)
 
 | M-ID today | Course | Filed under | The sweep reads | Confidence | College code | Why |
 |---|---|---|---|---|---|---|
@@ -128,7 +128,7 @@ Open: 129. Settled, the card already reads the subject the sweep named: 236. Gon
 | SOCI M9001 | Statistics EDGE | Sociology | Mathematics | 65 | SOC | Statistics readiness course |
 | INDT M1056 | Introduction to Programming Concepts and Methodologies for Engineers | Industrial Technology | Computer Science | 62 | ENE | Programming concepts course |
 | THES M1009 | Television Drama Production | Stagecraft | Broadcasting Technology | 62 | TVR | Three-camera TV production, prerequisite in TV/radio |
-| DRAF M1095 | Advanced AutoCAD | Drafting/CADD | Steamfitting | 60 | ARCHT | AutoCAD course built for steamfitters |
+| ARCH M1009 | Advanced AutoCAD | Architecture | Steamfitting | 60 | ARCHT | AutoCAD course built for steamfitters |
 | AUTB M1068 | Introduction to Automotive Claims Handling | Auto Body Technology | Insurance | 60 | AB | Insurance claims handling |
 | AUTO M1206 | Occupational Safety and Health | Automotive Technology | Industrial Safety | 60 | AT | General occupational safety and health law |
 | AUTO M1291 | Basic Motorcycle Maintenance and Small Engine Repair | Automotive Technology | Small Engine Mechanics | 60 | AUTO | Motorcycle and small engine repair |
@@ -149,6 +149,7 @@ Open: 129. Settled, the card already reads the subject the sweep named: 236. Gon
 | EDUC M9049 | Annual Ocean Lifeguard Recertification/Inservice - Professional | Education | Public Safety | 60 | NC.LFGD | Lifeguard recertification is public safety |
 | ELEC M9018 | Bloodborne Pathogens | Electricity | Health and Safety: Noncredit | 60 | JRYM | Bloodborne pathogen safety is health training |
 | ENGR M1065 | Intermediate Robotic Programming | Engineering | Welding | 60 | ENGR | Robotic welding operation |
+| EDTC M1002 | Adobe Illustrator Overview | Instructional Design/Technology | Graphic Arts | 60 | LINC | Adobe Illustrator software |
 | MGMT M1003 | Fuel Your Body for Success: The Link Between Food, Quality Sleep, and Success | Management | Health | 60 | MGMT | Nutrition and sleep wellness course |
 | PHSC M1003 | Astronomy the Solar System | Physical Sciences | Physics/Astronomy | 60 | AST | Solar system astronomy course |
 | PLMB M1034 | Welding Industry Project Planning and Estimation | Plumbing | Welding | 60 | PLMB | Welding industry project planning |
@@ -168,7 +169,7 @@ Open: 129. Settled, the card already reads the subject the sweep named: 236. Gon
 | MANU M1048 | Hydraulic and Pneumatic Systems | Manufacturing Technology | Transportation | 50 | MAN | Rail vehicle systems course |
 | BUSI M9036 | Antique Furniture 1 | Business | Furniture Making | 45 | BUSN | Antique furniture, no description |
 
-## Settled (236)
+## Settled (235)
 
 | M-ID today | Course | Filed under | The sweep reads | Confidence | College code | Why |
 |---|---|---|---|---|---|---|
@@ -390,7 +391,6 @@ Open: 129. Settled, the card already reads the subject the sweep named: 236. Gon
 | MULT M1184 | 3D Layout and Lighting (RVPA) | Multimedia | Multimedia | 60 | APTE | 3D layout and lighting for animation |
 | WELD M1184 | Advanced Robotic Welding | Welding | Welding | 60 | ENGR | Robotic welding operation |
 | WELD M1185 | Beginning Robotic Welding | Welding | Welding | 60 | ENGR | Robotic welding operation |
-| GFCD M1067 | Adobe Illustrator Overview | Graphic Arts | Graphic Arts | 60 | LINC | Adobe Illustrator software |
 | PTAS M1143 | Introduction to Physical Therapy Aide | Physical Therapy Assisting | Physical Therapy Assisting | 60 | KIN MAJ | Introduces physical therapy aide work |
 | ADCT M1249 | Assistive Technology Instruction | Adapted Computer Technology: Disabled Students Programs and Services | Adapted Computer Technology: Disabled Students Programs and Services | 60 | CABT | Computer skills for students with disabilities |
 | GEOL M1089 | Introductory Field Geology | Earth Science | Earth Science | 60 | ERTH | Field geology is an earth science course |

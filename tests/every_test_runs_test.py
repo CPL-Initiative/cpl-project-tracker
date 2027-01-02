@@ -45,6 +45,11 @@ TESTS = os.path.join(REPO, "tests")
 UNRUN = {
     "hunt_recheck.py":
         "a helper, not a test: the recheck-date rule four tests import (tests/item1_round_test.py runs it)",
+    "newest_subject_answer.py":
+        "a helper, not a test: the newest saved answer for a college and code, which four subject tests import (tests/citrus_subjects_sam_2026_12_07_test.py runs it)",
+    "newest_subject_answer.py":
+        "a helper, not a test: a college code's newest saved answer, which five subject tests import "
+        "(tests/citrus_subjects_sam_2026_12_07_test.py runs it)",
     "misfile_remint_dryrun_test.py":
         "run by tests/pile_mint_dryrun_test.py",
     "misfile_remint_apply_test.py":

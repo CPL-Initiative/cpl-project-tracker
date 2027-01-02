@@ -42,11 +42,12 @@ resolved back to its roster name through the matcher's own resolver, and the
 run fails when one does not resolve.
 
 ⚠️ THE REGISTER IS MATCHER OUTPUT, NOT CURATED RULINGS, AND THE TWO LOOK
-IDENTICAL ON SCREEN. `kb/_score_occupation_matcher.py` puts the decision level
-at precision 0.907 / recall 0.51 against the 139 occupations a human ruled at
-San Joaquin Delta College. The measured numbers travel with the data, in `meta`,
-so the view cannot render a caveat that has drifted from the score — re-score and
-re-emit together. A caveat quoting a stale score is worse than none.
+IDENTICAL ON SCREEN. `kb/_score_occupation_matcher.py` scores the match against the
+139 occupations a human ruled at San Joaquin Delta College, and the builder's
+`MATCH_ACCURACY` says it in words (2027-01-02: precision 0.976, recall 0.427). Those
+words travel with the data, in `meta`, so the view cannot render a caveat that has
+drifted from the score — re-score and re-emit together. A caveat quoting a stale score
+is worse than none.
 
 ⚠️ A ROW WITH NO ALIGNED COURSE OR PROGRAM IS NOT LISTED (Sam, 2026-09-17):
 "No need to list items where the college has no aligned course or program."
@@ -66,9 +67,9 @@ DIFFERENT THINGS AND ONE LABEL WOULD LIE ABOUT TWO OF THEM:
                        college adopting work it does not teach. It is the one
                        bucket a curator should read.
 
-Names travel, never just counts: recall is about half, so an absence here is
-unconfirmed rather than a finding, and the person in the room is the one who can
-correct it. Folding these into `unmatched` would report "nothing here" about
+Names travel, never just counts: the match finds about 40% of what a reviewer finds, so
+an absence here is unconfirmed rather than a finding, and the person in the room is the
+one who can correct it. Folding these into `unmatched` would report "nothing here" about
 occupations that have a statewide credit recommendation sitting ready.
 """
 import argparse
@@ -78,6 +79,8 @@ import os
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "kb"))
+import _build_regional_cpl_opportunity as gen   # noqa: E402 — path set above
 
 # Rows we emit in full. Everything a college has no aligned course or program
 # for is named instead of listed — see the module docstring.
@@ -85,9 +88,9 @@ ROW_PRIORITIES = ("P0", "P1", "P2", "P3", "P4")
 
 # Kept per row. Everything else in the receipt is either derivable (`n_programs`,
 # `n_courses`, `n_exhibits` are lengths) or an internal id the view never paints
-# (`exhibit_ids`). `program_evidence` STAYS: it is the token the match turned on,
-# and with precision at ~0.9 the reader needs to see why a row is here to judge
-# it. Dropping it would leave a claim with no way to check it.
+# (`exhibit_ids`). `program_evidence` STAYS: it is the words the match turned on, as
+# the program's title writes them, and a reader needs to see why a row is here to
+# judge it. Dropping it would leave a claim with no way to check it.
 ROW_FIELDS = ("occupation", "soc", "education", "fit", "priority",
               "exhibit_status", "programs", "courses", "exhibits",
               "exhibits_adopted", "program_evidence", "cpl_types",
@@ -186,8 +189,6 @@ def roster_regions():
 def matcher_resolver():
     """The matcher's own name resolver, so the emitter maps names exactly the way
     the run that wrote the receipt did."""
-    sys.path.insert(0, os.path.join(ROOT, "kb"))
-    import _build_regional_cpl_opportunity as gen   # noqa: E402 — path set above
     R, _ = gen.make_resolver()
     return R
 
@@ -257,6 +258,13 @@ def build(receipt, names=None):
     return colleges, labels, cip_sector_labels(used_cip)
 
 
+def newest_source(receipt):
+    """The newest day among the receipt's sources. A receipt from before 2027-01-02
+    names none, and carries the time of its run."""
+    days = [d for d in (receipt.get("_sources") or {}).values() if d]
+    return max(days) if days else receipt.get("_generated_at")
+
+
 def emit_one(receipt_path, out_dir, regions, R):
     with open(receipt_path, encoding="utf-8") as fh:
         receipt = json.load(fh)
@@ -280,7 +288,9 @@ def emit_one(receipt_path, out_dir, regions, R):
             "generated_at": datetime.datetime.now().isoformat(timespec="seconds"),
             "generated_by": "kb/_emit_regional_opps_data.py",
             "source_receipt": os.path.relpath(os.path.abspath(receipt_path), ROOT),
-            "source_generated_at": receipt.get("_generated_at"),
+            # The page says "as of" this day: the newest source's own, never the run's.
+            "source_generated_at": newest_source(receipt),
+            "sources": receipt.get("_sources"),
             "region": receipt.get("region"),
             "region_code": code,
             "n_occupations": receipt.get("n_occupations"),
@@ -290,13 +300,7 @@ def emit_one(receipt_path, out_dir, regions, R):
             # Sector" is Sam's word for the 2-digit level (cip_crosswalk.js).
             "cip_sector_labels": cip_labels,
             # Travels with the data so the view cannot outlive the score.
-            "accuracy": {
-                "rulings": 139,
-                "scored_on": "2026-09-16",
-                "scored_at": "San Joaquin Delta College",
-                "precision": "about nine in ten",
-                "recall": "roughly half",
-            },
+            "accuracy": gen.MATCH_ACCURACY,
         },
         "colleges": colleges,
     }

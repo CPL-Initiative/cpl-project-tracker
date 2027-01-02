@@ -1,6 +1,6 @@
 {
   "_about": "Every C-ID / CCN subject code in kb/reference, the disciplines its rows sit under in kb/promotions.json (evidence), and where it is attributed (basis: ruled | canonical | majority | name); dismissed pairs are item 17 of the 2026-09-03 rulings. Built by kb/_seed_authority_codes.py.",
-  "_built_at": "2027-01-02",
+  "_built_at": "2026-12-22",
   "_rules": {
     "majority_floor": 4,
     "dismissed_pairs": [
@@ -135,7 +135,7 @@
       "system": "c-id",
       "code": "AG-AB",
       "evidence": {
-        "Agriculture": 7,
+        "Agriculture": 8,
         "Business": 1,
         "Economics": 1
       },
@@ -143,7 +143,7 @@
         {
           "discipline": "Agriculture",
           "basis": "ruled",
-          "rows": 7,
+          "rows": 8,
           "chip": true,
           "chip_primary": true
         },
@@ -354,7 +354,7 @@
       "system": "c-id",
       "code": "ARTH",
       "evidence": {
-        "Art": 23,
+        "Art": 25,
         "Art History": 14,
         "(blank)": 1
       },
@@ -374,11 +374,11 @@
       "system": "c-id",
       "code": "ARTS",
       "evidence": {
-        "Art": 68,
-        "Graphic Arts": 3,
+        "Art": 76,
+        "Graphic Arts": 4,
         "Photography": 3,
+        "Architecture": 2,
         "Multimedia": 2,
-        "Architecture": 1,
         "Commercial Art": 1,
         "Interior Design": 1
       },
@@ -386,7 +386,7 @@
         {
           "discipline": "Art",
           "basis": "canonical",
-          "rows": 68,
+          "rows": 76,
           "chip": false,
           "chip_primary": true
         }
@@ -444,19 +444,25 @@
       "system": "c-id",
       "code": "BIOL",
       "evidence": {
-        "Biological Sciences": 60,
-        "Dental Technology": 1
+        "Biological Sciences": 62,
+        "Dental Technology": 1,
+        "Interdisciplinary Studies": 1
       },
       "attributed": [
         {
           "discipline": "Biological Sciences",
           "basis": "canonical",
-          "rows": 60,
+          "rows": 62,
           "chip": false,
           "chip_primary": true
         }
       ],
-      "dismissed": [],
+      "dismissed": [
+        {
+          "discipline": "Interdisciplinary Studies",
+          "rows": 1
+        }
+      ],
       "name_home_reason": null
     },
     "c-id BIOT": {
@@ -481,22 +487,22 @@
       "system": "c-id",
       "code": "BSOT",
       "evidence": {
-        "Office Technologies": 16,
+        "Office Technologies": 15,
         "Computer Information Systems": 8,
-        "Business": 3
+        "Business": 4
       },
       "attributed": [
         {
           "discipline": "Business",
           "basis": "ruled",
-          "rows": 3,
+          "rows": 4,
           "chip": true,
           "chip_primary": false
         },
         {
           "discipline": "Office Technologies",
           "basis": "ruled",
-          "rows": 16,
+          "rows": 15,
           "chip": false,
           "chip_primary": true
         }
@@ -509,10 +515,11 @@
       "code": "BUS",
       "evidence": {
         "Business": 19,
-        "Computer Information Systems": 8,
+        "Computer Information Systems": 9,
         "Office Technologies": 1,
         "Computer Science": 1,
         "English": 1,
+        "Interdisciplinary Studies": 1,
         "Management": 1
       },
       "attributed": [
@@ -552,7 +559,7 @@
       "system": "c-id",
       "code": "CHEM",
       "evidence": {
-        "Chemistry": 59,
+        "Chemistry": 60,
         "Physical Sciences": 9,
         "Dental Technology": 1
       },
@@ -560,7 +567,7 @@
         {
           "discipline": "Chemistry",
           "basis": "canonical",
-          "rows": 59,
+          "rows": 60,
           "chip": false,
           "chip_primary": true
         }
@@ -597,14 +604,14 @@
       "system": "c-id",
       "code": "CMUS",
       "evidence": {
-        "Music": 17,
+        "Music": 21,
         "Commercial Music": 4
       },
       "attributed": [
         {
           "discipline": "Music",
           "basis": "ruled",
-          "rows": 17,
+          "rows": 21,
           "chip": true,
           "chip_primary": false
         },
@@ -623,8 +630,10 @@
       "system": "c-id",
       "code": "COMM",
       "evidence": {
-        "Communication Studies": 33,
+        "Communication Studies": 35,
         "Humanities": 4,
+        "English as a Second Language": 1,
+        "(blank)": 1,
         "Music": 1,
         "Philosophy": 1
       },
@@ -632,7 +641,7 @@
         {
           "discipline": "Communication Studies",
           "basis": "canonical",
-          "rows": 33,
+          "rows": 35,
           "chip": false,
           "chip_primary": true
         }
@@ -649,7 +658,7 @@
       "system": "c-id",
       "code": "COMP",
       "evidence": {
-        "Computer Science": 35,
+        "Computer Science": 37,
         "Computer Information Systems": 35,
         "Mathematics": 2,
         "Office Technologies": 1,
@@ -659,7 +668,7 @@
         {
           "discipline": "Computer Science",
           "basis": "ruled",
-          "rows": 35,
+          "rows": 37,
           "chip": false,
           "chip_primary": true
         }
@@ -746,14 +755,14 @@
       "system": "c-id",
       "code": "EDUC",
       "evidence": {
-        "Education": 8,
+        "Education": 9,
         "Child Development/Early Childhood Education": 1
       },
       "attributed": [
         {
           "discipline": "Education",
           "basis": "canonical",
-          "rows": 8,
+          "rows": 9,
           "chip": false,
           "chip_primary": true
         }
@@ -803,7 +812,7 @@
       "system": "c-id",
       "code": "ENGL",
       "evidence": {
-        "English": 82,
+        "English": 86,
         "English as a Second Language": 5,
         "Humanities": 4,
         "Philosophy": 3,
@@ -814,7 +823,7 @@
         {
           "discipline": "English",
           "basis": "canonical",
-          "rows": 82,
+          "rows": 86,
           "chip": false,
           "chip_primary": true
         }
@@ -826,7 +835,7 @@
       "system": "c-id",
       "code": "ENGR",
       "evidence": {
-        "Engineering": 38,
+        "Engineering": 39,
         "Industrial Technology": 11,
         "Drafting/CADD": 2,
         "Construction Technology": 1,
@@ -836,7 +845,7 @@
         {
           "discipline": "Engineering",
           "basis": "canonical",
-          "rows": 38,
+          "rows": 39,
           "chip": false,
           "chip_primary": true
         }
@@ -887,12 +896,12 @@
       "system": "c-id",
       "code": "FTVE",
       "evidence": {
-        "Film and Media Studies": 13,
+        "Film and Media Studies": 16,
         "Broadcasting Technology": 5,
         "Media Production": 3,
+        "(blank)": 3,
         "Music": 3,
         "Art": 2,
-        "(blank)": 2,
         "English": 1,
         "Journalism": 1,
         "Photography": 1,
@@ -902,7 +911,7 @@
         {
           "discipline": "Film and Media Studies",
           "basis": "ruled",
-          "rows": 13,
+          "rows": 16,
           "chip": false,
           "chip_primary": true
         },
@@ -921,15 +930,17 @@
       "system": "c-id",
       "code": "GEOG",
       "evidence": {
-        "Geography": 48,
+        "Geography": 50,
+        "Aviation": 1,
         "Earth Science": 1,
-        "Physical Sciences": 1
+        "Physical Sciences": 1,
+        "Social Science": 1
       },
       "attributed": [
         {
           "discipline": "Geography",
           "basis": "canonical",
-          "rows": 48,
+          "rows": 50,
           "chip": false,
           "chip_primary": true
         }
@@ -962,14 +973,15 @@
       "system": "c-id",
       "code": "GLST",
       "evidence": {
-        "Social Science": 4,
-        "Political Science": 2
+        "Social Science": 5,
+        "Political Science": 2,
+        "Geography": 1
       },
       "attributed": [],
       "dismissed": [
         {
           "discipline": "Social Science",
-          "rows": 4
+          "rows": 5
         }
       ],
       "name_home_reason": null
@@ -978,7 +990,7 @@
       "system": "c-id",
       "code": "HIST",
       "evidence": {
-        "History": 53,
+        "History": 56,
         "Health": 1,
         "Social Science": 1
       },
@@ -986,7 +998,7 @@
         {
           "discipline": "History",
           "basis": "canonical",
-          "rows": 53,
+          "rows": 56,
           "chip": false,
           "chip_primary": true
         }
@@ -1021,15 +1033,16 @@
       "code": "HOSP",
       "evidence": {
         "Culinary Arts/Food Technology": 20,
-        "Hotel and Motel Services": 4,
-        "Family and Consumer Studies/ Home Economics": 4,
-        "Restaurant Management": 4
+        "Family and Consumer Studies/ Home Economics": 5,
+        "Hotel and Motel Services": 3,
+        "Restaurant Management": 3,
+        "Business": 1
       },
       "attributed": [
         {
           "discipline": "Hotel and Motel Services",
           "basis": "canonical",
-          "rows": 4,
+          "rows": 3,
           "chip": false,
           "chip_primary": true
         }
@@ -1045,7 +1058,8 @@
         "Computer Science": 5,
         "Office Technologies": 1,
         "Business": 1,
-        "Administration of Justice": 1
+        "Administration of Justice": 1,
+        "Electronic Technology": 1
       },
       "attributed": [
         {
@@ -1063,9 +1077,9 @@
       "system": "c-id",
       "code": "JOUR",
       "evidence": {
-        "Journalism": 39,
-        "Communication Studies": 3,
-        "(blank)": 3,
+        "Journalism": 40,
+        "Communication Studies": 4,
+        "(blank)": 4,
         "Multimedia": 2,
         "Architecture": 1,
         "Photography": 1,
@@ -1076,7 +1090,7 @@
         {
           "discipline": "Journalism",
           "basis": "canonical",
-          "rows": 39,
+          "rows": 40,
           "chip": false,
           "chip_primary": true
         }
@@ -1088,14 +1102,15 @@
       "system": "c-id",
       "code": "KIN",
       "evidence": {
-        "Health": 5,
-        "Kinesiology": 3
+        "Health": 4,
+        "Kinesiology": 3,
+        "Administration of Justice": 1
       },
       "attributed": [],
       "dismissed": [
         {
           "discipline": "Health",
-          "rows": 5
+          "rows": 4
         }
       ],
       "name_home_reason": null
@@ -1108,6 +1123,7 @@
         "Law": 2,
         "Political Science": 2,
         "Business": 1,
+        "Legal Assisting": 1,
         "Philosophy": 1
       },
       "attributed": [
@@ -1128,10 +1144,11 @@
       "evidence": {
         "Mathematics": 114,
         "Psychology": 4,
-        "Business": 2,
+        "Business": 3,
         "Computer Science": 2,
         "Sociology": 2,
         "Biological Sciences": 1,
+        "Chemistry": 1,
         "Economics": 1
       },
       "attributed": [
@@ -1158,13 +1175,13 @@
       "system": "c-id",
       "code": "MUS",
       "evidence": {
-        "Music": 245
+        "Music": 257
       },
       "attributed": [
         {
           "discipline": "Music",
           "basis": "ruled",
-          "rows": 245,
+          "rows": 257,
           "chip": true,
           "chip_primary": true
         }
@@ -1199,6 +1216,7 @@
       "code": "PH",
       "evidence": {
         "Health": 31,
+        "Addiction Paraprofessional Training": 1,
         "Kinesiology": 1,
         "Psychology": 1,
         "Respiratory Technologies": 1
@@ -1224,13 +1242,14 @@
       "system": "c-id",
       "code": "PHIL",
       "evidence": {
-        "Philosophy": 33
+        "Philosophy": 36,
+        "Humanities": 1
       },
       "attributed": [
         {
           "discipline": "Philosophy",
           "basis": "canonical",
-          "rows": 33,
+          "rows": 36,
           "chip": false,
           "chip_primary": true
         }
@@ -1261,7 +1280,7 @@
       "system": "c-id",
       "code": "PHYS",
       "evidence": {
-        "Physics/Astronomy": 75,
+        "Physics/Astronomy": 76,
         "Physical Sciences": 17,
         "Chemistry": 1
       },
@@ -1269,7 +1288,7 @@
         {
           "discipline": "Physics/Astronomy",
           "basis": "canonical",
-          "rows": 75,
+          "rows": 76,
           "chip": false,
           "chip_primary": true
         }
@@ -1287,7 +1306,7 @@
       "code": "POLS",
       "evidence": {
         "Political Science": 25,
-        "Philosophy": 3,
+        "Philosophy": 4,
         "Ethnic Studies": 1,
         "Interdisciplinary Studies": 1,
         "Sociology": 1
@@ -1313,8 +1332,9 @@
       "system": "c-id",
       "code": "PSY",
       "evidence": {
-        "Psychology": 55,
+        "Psychology": 54,
         "Sociology": 2,
+        "Child Development/Early Childhood Education": 1,
         "Counseling": 1,
         "Education": 1
       },
@@ -1322,7 +1342,7 @@
         {
           "discipline": "Psychology",
           "basis": "ruled",
-          "rows": 55,
+          "rows": 54,
           "chip": true,
           "chip_primary": true
         }
@@ -1337,6 +1357,7 @@
         "Social Science": 6,
         "Ethnic Studies": 5,
         "Sociology": 5,
+        "Chicano Studies": 1,
         "Humanities": 1,
         "Women’s Studies": 1
       },
@@ -1353,7 +1374,7 @@
       "system": "c-id",
       "code": "SOCI",
       "evidence": {
-        "Sociology": 45,
+        "Sociology": 46,
         "Psychology": 6,
         "Ethnic Studies": 5,
         "Administration of Justice": 4,
@@ -1367,7 +1388,7 @@
         {
           "discipline": "Sociology",
           "basis": "canonical",
-          "rows": 45,
+          "rows": 46,
           "chip": false,
           "chip_primary": true
         }
@@ -1413,9 +1434,11 @@
       "system": "c-id",
       "code": "THTR",
       "evidence": {
-        "Drama/Theater Arts": 124,
+        "Drama/Theater Arts": 125,
         "Stagecraft": 6,
         "Music": 3,
+        "Dance": 1,
+        "English": 1,
         "Media Production": 1,
         "History": 1,
         "Multimedia": 1,
@@ -1425,7 +1448,7 @@
         {
           "discipline": "Drama/Theater Arts",
           "basis": "ruled",
-          "rows": 124,
+          "rows": 125,
           "chip": false,
           "chip_primary": true
         }

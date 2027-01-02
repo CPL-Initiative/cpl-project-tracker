@@ -1,4 +1,4 @@
-# The ruled courses: the apply, applied
+# The ruled courses: the apply, dry run
 
 Sam, typed in session on January 1, 2027, 4:32 PM Pacific: "y to all 551 as recommended!" (r-move-551-as-recommended-by-kind-sam-2027-01-01); 6:20 PM Pacific: "Yes follow my Dec answers" (r-three-551-courses-follow-december-answers-sam-2027-01-01); 3:30 PM Pacific: "put all nurse aide courses under health care ancillaries" (r-nurse-aide-courses-health-care-ancillaries-sam-2027-01-01).
 
@@ -26,7 +26,7 @@ No difference.
 1. After the night's build is done (its last start is 12:17 UTC): file the live rulings (the playbook's first step). Run `--select` on the live table and save its value as READ.json. `python3 kb/_course_subject_moves.py --plan --live READ.json`, then its `--dry-run --tmp DIR`; then this file with `--fresh-read READ.json`; commit. Then `--apply --fresh-read READ.json`, and commit every file it changed in one commit.
 2. Add this map to the count in `tests/honors_of_test.py`, run `scripts/check_generated.sh` and refresh what it names.
 3. COBIx reviews that pull request. Just before the merge run `before_the_merge` of `kb/course_subject_moves_out/2027-01-02/receipt.json`; when its answer is not the one written there, start at 1.
-4. The merge. Then a second pull request writes `kb/migrations/2027-01-02_s881_move_551_courses.sql` in `kb/migrations/.apply`; its receipt must read applied before the next step.
+4. The merge. Its `kb/migrations/.apply` names `kb/migrations/2027-01-02_s881_move_551_courses.sql`, which must read applied before the next step.
 5. `supabase-rekey.yml` with `alias_map_path=kb/course_subject_moves_out/2027-01-02/alias_map.json`.
 6. `daily-dashboard.yml`, then `credential-catalog-sync.yml` (the live copy of the credit records), then `python3 kb/_build_cid_pattern_folds.py --refresh`, then `done_when` of `kb/course_subject_moves_out/2027-01-02/receipt.json` on the live table.
 

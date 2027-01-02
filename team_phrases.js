@@ -264,7 +264,7 @@
       "font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--surface-opaque);color:var(--text-body);}",
       // Controls are underlined words (Sam, 2026-10-09; S366's pass): no border, no fill, 24px.
       ".tphx-btn{font:inherit;font-size:.8rem;font-weight:600;padding:2px 0;min-height:24px;min-width:24px;cursor:pointer;",
-      "white-space:nowrap;border:0;background:none;color:var(--cobalt);text-decoration:underline;",
+      "white-space:nowrap;border:0;background:none;color:var(--link-text, var(--cobalt));text-decoration:underline;",
       "text-decoration-thickness:1px;text-underline-offset:3px;}",
       ".tphx-btn:hover{text-decoration-thickness:2px;}",
       ".tphx-btn:focus-visible{outline:2px solid var(--seal-blue);outline-offset:2px;}",

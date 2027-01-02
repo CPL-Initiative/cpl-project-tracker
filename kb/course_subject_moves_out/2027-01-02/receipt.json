@@ -1,6 +1,6 @@
 {
  "_what": "Receipt for kb/migrations/2027-01-02_s881_move_551_courses.sql and for the re-key of kb/course_subject_moves_out/2027-01-02/alias_map.json.",
- "state": "applied",
+ "state": "dry run",
  "migration": "kb/migrations/2027-01-02_s881_move_551_courses.sql",
  "rollback": "kb/migrations/2027-01-02_s881_move_551_courses_rollback.sql",
  "filer": "kb/_course_subject_moves_apply.py",
@@ -57,72 +57,7 @@
   "bulk approval": 43,
   "also listed": 144
  },
- "builders": [
-  [
-   "kb/_post_apply_chain.py",
-   22
-  ],
-  [
-   "kb/_build_retired_cards.py",
-   3
-  ],
-  [
-   "kb/_build_inactive_cards.py",
-   2
-  ],
-  [
-   "kb/_build_not_applicable.py",
-   3
-  ],
-  [
-   "kb/_build_noncredit_mirror_pairs.py",
-   23
-  ],
-  [
-   "kb/_build_misfile_held.py",
-   0
-  ],
-  [
-   "kb/_misfile_weak_review.py",
-   1
-  ],
-  [
-   "kb/_statewide_subject_codes.py",
-   9
-  ],
-  [
-   "kb/_build_ccr_cpl.py --quiet",
-   0
-  ],
-  [
-   "kb/_mq_view.py",
-   0
-  ],
-  [
-   "kb/_outline_hunt.py",
-   2
-  ],
-  [
-   "kb/_stray_code_rescore.py",
-   0
-  ],
-  [
-   "kb/_build_remint_blast_radius.py",
-   0
-  ],
-  [
-   "kb/_build_ccr_sky.py --quiet",
-   0
-  ],
-  [
-   "kb/_build_side_by_side.py",
-   4
-  ],
-  [
-   "kb/_build_local_subject_recommendations.py",
-   14
-  ]
- ],
+ "builders": [],
  "before_the_merge": {
   "sql": "select jsonb_build_object('rows', count(*), 'md5', md5(string_agg(course_id || '|' || field || '|' || coalesce(value, '') || '|' || case when reviewer_email like '%@bot' then reviewer_email else 'person' end, chr(10) order by course_id collate \"C\", field collate \"C\")), 'saved_since', coalesce(jsonb_agg(jsonb_build_array(course_id, field, value, case when reviewer_email like '%@bot' then reviewer_email else 'person' end, reviewed_at)) filter (where reviewed_at > '2027-01-02T06:40:16.594912+00:00'), '[]'::jsonb)) from public.kb_curation where field in ('cross_listed_disciplines', 'description', 'discipline', 'discipline_bulk_confirm', 'honors_of', 'merge_dismissed', 'merge_into', 'merge_note', 'mid_member_confirm', 'unified_title') or (field = 'course_subject_decision' and reviewer_email not like '%@bot')",
   "expect": {

@@ -112,7 +112,7 @@
         if (!b) return;
         b.classList.add('analytics-export-btn');
         b.style.cssText = 'min-height:24px;padding:2px 0;font-size:0.75rem;font-weight:600;background:none;border:0;border-radius:0;'
-          + 'color:var(--cobalt);text-decoration:underline;text-underline-offset:3px;cursor:pointer;';
+          + 'color:var(--link-text, var(--cobalt));text-decoration:underline;text-underline-offset:3px;cursor:pointer;';
       };
       ctlWord(exportExcelBtn);
       const customReportBtn = document.getElementById('caCustomReportBtn');
@@ -667,7 +667,7 @@
         filteredData.forEach(row => {
           const tr = document.createElement('tr');
           tr.style.borderBottom = '1px solid var(--border)';
-          const tc = tierColor(row.tier);
+          const tc = tierColor(row.tier), word = tc === BLUE ? 'var(--link-text, ' + BLUE + ')' : tc;   // the word; its edge keeps the blue
           const nc = row.tier === 'Leading' ? 'var(--text-strong)' : 'var(--text-body)';
           const brc = bc(row.trans_rate);
           const ev = getExhibitVals(row);
@@ -692,7 +692,7 @@
 
           tr.innerHTML = `
             <td style="padding:0.2rem 0.3rem;text-align:center;font-size:0.6rem;">
-              <span style="color:${tc};font-weight:700;border:1px solid ${tc};border-radius:2px;padding:0.02rem 0.2rem;font-size:0.55rem;text-transform:uppercase;letter-spacing:0.3px;">${row.tier}</span>
+              <span style="color:${word};font-weight:700;border:1px solid ${tc};border-radius:2px;padding:0.02rem 0.2rem;font-size:0.55rem;text-transform:uppercase;letter-spacing:0.3px;">${row.tier}</span>
             </td>
             ${hasJst ? goalStarsCell(row) : `<td style="padding:0.2rem 0.2rem;text-align:center;font-size:0.7rem;">${star}</td>`}
             <td style="padding:0.2rem 0.3rem;font-size:0.68rem;color:${nc};white-space:nowrap;">${row.college}</td>

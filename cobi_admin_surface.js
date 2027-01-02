@@ -213,7 +213,6 @@ window.COBI_ADMIN_SURFACE = {
         "commons_data.js",
         "commons_list.js",
         "cpl_baccalaureates_data.js",
-        "cpl_funding.js",
         "cpl_letter.js",
         "cpl_pathways.js",
         "cpl_pathways_ccr_data.js",
@@ -240,14 +239,9 @@ window.COBI_ADMIN_SURFACE = {
         "sierra/sidebar.js"
       ],
       "reads": [
-        "budget_funding",
-        "chatbox_credentials",
         "coci_college_programs",
         "coci_program_courses",
         "course_outcomes",
-        "cpl_funding_nc_attestation_pub",
-        "csm_templates",
-        "map_ace_exhibit_titles",
         "map_college_contacts",
         "map_college_contacts_pub",
         "map_college_cr_unit",
@@ -257,33 +251,15 @@ window.COBI_ADMIN_SURFACE = {
         "map_college_goal2",
         "map_college_goal2_pub",
         "map_colleges",
-        "map_credential_student_rollup",
         "program_record_college_items",
         "program_requirement_records",
         "program_source_registry",
         "queue_todo_done"
       ],
-      "writes": [
-        "cpl_funding_config",
-        "cpl_funding_nc_attestation",
-        "cpl_funding_nc_transition",
-        "cpl_funding_nc_transition_pub",
-        "cpl_funding_notes",
-        "cpl_funding_participation",
-        "cpl_funding_reports",
-        "csm_log"
-      ],
+      "writes": [],
       "rpcs": [
-        "cpl_funding_email_domains",
         "cpl_funding_my_reports",
-        "cpl_funding_nc_attestation_review",
-        "cpl_funding_nc_transition_review",
-        "cpl_funding_optin_review",
-        "cpl_funding_requester_context",
-        "cpl_funding_sender_titles",
         "is_allowed_reviewer",
-        "is_funding_reviewer",
-        "map_coordinator_summary",
         "team_pass_ok"
       ],
       "measured": true

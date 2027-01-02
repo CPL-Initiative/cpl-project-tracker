@@ -107,22 +107,32 @@ check("the TRVL hold has one Subjects hunt row with a recheck date, the re-mint 
 
 # item 3: hidden from the exhibit pick list
 hid = sorted(c for c in codes if D[by_code[c]].get("exhibit_pick_hidden"))
-# A code a local mapping takes after the audit comes back: Citrus EOPS (#4296, MAPPED_SINCE) and Southwestern AMR's
-# APPL (S777, Sam's WEXP cleanup of 2026-12-07, MAPPED_SINCE_WEXP). A filing's pick comes back too: ADDS, SHPB and
-# UASY (the Dec 6 corrections) and HLMS (the Dec 7 emergency-preparedness corrections). Counted from the module.
-back = set(getattr(A, "MAPPED_SINCE", ())) | set(A.MAPPED_SINCE_WEXP)
+# A code a local mapping takes after the audit comes back: Citrus EOPS (#4296, MAPPED_SINCE), Southwestern AMR's
+# APPL (S777, Sam's WEXP cleanup of 2026-12-07, MAPPED_SINCE_WEXP), and Palomar CMPST's and Orange Coast CFT's PLST (Sam,
+# 2027-01-01, 8:14 PM PT, "Yes all" to the 391 listings, MAPPED_SINCE_JAN1). A filing's pick comes back too: ADDS, SHPB
+# and UASY (the Dec 6 corrections) and HLMS (the Dec 7 emergency-preparedness corrections). Counted from the module.
+back = set(getattr(A, "MAPPED_SINCE", ())) | set(A.MAPPED_SINCE_WEXP) | set(A.MAPPED_SINCE_JAN1)
 picked = set(A.PICKED_BY_A_FILING)
 check("the hidden codes are the 64 less the codes a filing picks (%s) and the codes a local mapping takes since (%s)"
       % (", ".join(sorted(picked)), ", ".join(sorted(back))),
-      len(A.HIDE_64) == 64 and hid == sorted(A.HIDE) and len(hid) == 64 - len(picked) - len(back) == 58
-      and {"APPL", "EOPS"} <= back and {"ADDS", "SHPB", "UASY", "HLMS"} <= picked
+      len(A.HIDE_64) == 64 and hid == sorted(A.HIDE) and len(hid) == 64 - len(picked) - len(back) == 57
+      and {"APPL", "EOPS", "PLST"} <= back and {"ADDS", "SHPB", "UASY", "HLMS"} <= picked
       and not ((picked | back) & set(hid)), (len(hid), len(A.HIDE_64)))
 check("the list names MDTC, not MDIV", "MDTC" in A.HIDE_64 and "MDIV" not in A.HIDE_64)
 check("every hidden code is still in the table, as an assigned code", all(D[by_code[c]]["source"] == "assigned" for c in hid))
 loc = json.load(open(os.path.join(ROOT, "kb", "status", "local_subject_titles.json"), encoding="utf-8"))
-ci = loc["columns"].index("common")
-mapped = {r[ci] for c in loc["colleges"] for r in c["rows"] if r[ci]}
-check("no hidden code is a local mapping's common code", not (set(hid) & mapped), set(hid) & mapped)
+ci, cs = loc["columns"].index("common"), loc["columns"].index("common_source")
+mapped = {(r[ci], r[cs] in ("person", "statewide_filing")) for c in loc["colleges"] for r in c["rows"] if r[ci]}
+# A pick, a rule or the subject map reaches the page by pull request, which brings the code back with it. What a person
+# files arrives with the daily build on any day (PLST, January 2, 2027), so until the code is brought back its refusal
+# must say how.
+ours, filed_by_a_person = {c for c, p in mapped if not p} & set(hid), {c for c, p in mapped if p} & set(hid)
+check("no hidden code is the common code of a pick, a rule or the subject map", not ours, ours)
+check("a hidden code a person files a college's code under (%s) is refused with the way to bring it back"
+      % (", ".join(sorted(filed_by_a_person)) or "none today"),
+      all("set exhibit_pick_hidden to null" in L.pick_refusal(c) for c in filed_by_a_person),
+      {c: L.pick_refusal(c) for c in filed_by_a_person})
+check("PLST, which two colleges' listings take, is on a new filing's Pick List", "PLST" in L.pick_list())
 filed = set(ex)
 for path in glob.glob(os.path.join(ROOT, "kb", "reference", "exhibits_production_*", "subject_corrections.csv")):
     filed |= {(r.get("new_code") or "").strip().upper() for r in csv.DictReader(open(path, encoding="utf-8-sig"))}

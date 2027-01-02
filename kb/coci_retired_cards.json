@@ -1,6 +1,6 @@
 {
 "_about":"Retired shared courses (the version 5 rule), kept for the record and out of every count, waiting pile, to-do and fetch plan (Sam, 2026-11-17). Built by kb/_build_retired_cards.py; read through kb/_flags.py. not_seen_this_term lists cards that stay counted and carry the Fall 2025 note.",
-"_ids_current_through":"kb/course_subject_moves_out/2027-01-02/alias_map.json",
+"_ids_current_through":"kb/misfile_remint_out/2026-12-22/apply/alias_map.json",
 "_inputs":{
 "coci_courses":{
 "path":"coci_lookup_data.js",
@@ -8,7 +8,7 @@
 },
 "curation":{
 "path":"kb/coci_curation.json",
-"sha256":"82edeffcef49890e73a1d384d8ca3af7d6c33a457844a6be57c297160b0b5438"
+"sha256":"de69088242b7e21423bb411d1d96852812461b700717b6d41a3cc7d31b9bac89"
 },
 "fall_2025":{
 "path":"kb/reference/cb_course_basic_fall2025.csv",
@@ -16,7 +16,7 @@
 },
 "memberships":{
 "path":"kb/coci_minted_memberships.json",
-"sha256":"e4b20464b3bd0f69f6ff0f066f2b7971dc3719ae7eb657205415360c22c116bf"
+"sha256":"e5d55234a64f7a87d317c95f0472a0d3c7e180410e77cb14e576c4a24ecdfde1"
 },
 "status":{
 "path":"kb/reference/coci_program_course_file.csv.gz",
@@ -197,6 +197,7 @@
 "ARTS M1129",
 "ARTS M1132",
 "ARTS M1140",
+"ARTS M1164",
 "ARTS M1167",
 "ARTS M1173",
 "ARTS M1205",
@@ -429,7 +430,6 @@
 "BSOT M1216",
 "BSOT M1224",
 "BSOT M1238",
-"BSOT M1264",
 "BSOT M1378",
 "BSOT M9001",
 "BSOT M9002",
@@ -471,6 +471,7 @@
 "BUSI M1165",
 "BUSI M1168",
 "BUSI M1192",
+"BUSI M1217",
 "BUSI M1229",
 "BUSI M1239",
 "BUSI M1258",
@@ -843,6 +844,7 @@
 "ECON M1033",
 "ECON M1035",
 "ECON M9005",
+"EDTC M1002",
 "EDTC M1003",
 "EDTC M1005",
 "EDTC M1007",
@@ -1238,7 +1240,6 @@
 "GERO M9004",
 "GFCD M1021",
 "GFCD M1027",
-"GFCD M1067",
 "GSMI M1001",
 "GSMI M1002",
 "GSMI M1021",
@@ -1321,7 +1322,6 @@
 "HTEC M1049",
 "HTEC M1066",
 "HTEC M1074",
-"HTEC M1120",
 "HTEC M9003",
 "HUMA M1001",
 "HUMA M1007",
@@ -1461,7 +1461,6 @@
 "INTD M1027",
 "INTD M1038",
 "INTD M1090",
-"INTD M1164",
 "INTD M1275",
 "INTD M1279",
 "ITAL M1002",
@@ -1774,6 +1773,7 @@
 "MUSI M9047",
 "MUSI M9048",
 "NRSR M1018",
+"NRSR M1027",
 "NRSR M1029",
 "NRSR M1038",
 "NRSR M1072",

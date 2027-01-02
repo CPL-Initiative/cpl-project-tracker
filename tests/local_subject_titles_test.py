@@ -8,7 +8,9 @@ WHAT THIS GUARDS:
   (3) codes compare exactly after trimming and upper-casing, and nothing looser ("ENGL " is ENGL; "ENG" is not ENGL);
   (4) a college whose names differ only by punctuation is the same college (Trade-Technical, Trade Technical);
   (5) the common subject code comes from the subject map and the canonical SUBJ, blank where either has nothing;
-  (6) two runs on the same inputs write the same bytes, and --check passes on what it wrote.
+  (6) two runs on the same inputs write the same bytes, and --check passes on what it wrote;
+  (9) Clovis's catalog index and code history, read from the committed build: a code a person has titled since shows that
+      title, its one value here (tests/newest_subject_answer.py), and the row still names what the files gave it.
 
 Run from repo root: python3 tests/local_subject_titles_test.py
 """
@@ -21,6 +23,8 @@ import sys
 import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import newest_subject_answer as NEWEST  # noqa: E402
 spec = importlib.util.spec_from_file_location("lst", os.path.join(HERE, "..", "kb", "_build_local_subject_titles.py"))
 lst = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(lst)
@@ -212,19 +216,30 @@ check("(9) the index holds the subjects it prints, and no former code",
 _T = json.load(open(os.path.join(_R, "kb", "status", "local_subject_titles.json")))
 _C = [c for c in _T["colleges"] if c["slug"] == "clovis_community"][0]
 _CR = {r[0]: dict(zip(_T["columns"], r)) for r in _C["rows"]}
+
+
+def _shows(code, title, source, band="credit"):
+    """The row shows its newest save's title (CLAUDE.md, person-settled wins), else the files' one; and what the files
+    gave, which a save leaves in decision.was, is `title` from `source` either way."""
+    r = _CR[code]
+    gave = (r["decision"] or {}).get("was") or r
+    return ((r["printed_name"], r["title_source"]) == NEWEST.title_row("clovis_community", code, (title, source), band)
+            and (gave["printed_name"], gave["title_source"]) == (title, source))
+
+
+# A reviewer saved ANTHRO's title in the Commons on 2026-11-23, and the daily run of 2026-11-24 synced it.
 check("(9) ⭐ a renamed code takes its subject's title from the code history and names the code it became",
-      _CR["ANTHRO"]["printed_name"] == "Anthropology"
-      # A person's save wins over the code history (CLAUDE.md, person-settled wins): a reviewer saved ANTHRO's title in
-      # the Commons on 2026-11-23, and the daily run of 2026-11-24 synced it, so either source passes.
-      and _CR["ANTHRO"]["title_source"] in (lst.CODE_HISTORY, "a person's save")
+      _shows("ANTHRO", "Anthropology", lst.CODE_HISTORY)
       and _CR["ANTHRO"]["renamed_to"] == "ANTH" and _CR["ANTHRO"]["side"] == "state")
 check("(9) ⭐ both codes of a rename list the change with its source", [h["from_code"] for h in _CR["ANTH"]["history"]] == ["ANTHRO"]
       and _CR["COTR"]["history"][0]["from_title"] == "Cooperative Work Experience" and "page=3" in _CR["COTR"]["history"][0]["source"])
 check("(9) a title change alone is listed on its code", [(h["from_title"], h["to_title"]) for h in _CR["ECE"]["history"]] == [("Child Development", "Early Childhood Education")]
       and _CR["ECE"]["renamed_to"] is None)
-check("(9) ⭐ a listed code COCI holds is titled from the index", _CR["ESC"]["printed_name"] == "Educational Strategies Courses" and _CR["ESC"]["title_source"] == "index")
-# S749: the contents still does not name REHT; its title now comes from COBI's COCI read, and says so.
+check("(9) ⭐ a listed code COCI holds is titled from the index",
+      _shows("ESC", "Educational Strategies Courses", "index", "nc:elementary-and-secondary-basic-skills"))
+# S749: the contents still does not name REHT; COBI's COCI read gives its title, and says so. Since January 1, 2027 the
+# row shows the saved one, the same words (Sam, 8:14 PM PT, in session, "Yes all" to the 391 listings as recommended).
 check("(9) a code the contents does not name keeps its reason",
-      not any(r["code"] == "REHT" for r in _CL_IX) and _CR["REHT"]["title_source"] == "COBI, from the COCI course list")
+      not any(r["code"] == "REHT" for r in _CL_IX) and _shows("REHT", "Rehabilitation Aide", "COBI, from the COCI course list"))
 print(("FAILED " + str(len(FAILS))) if FAILS else "all passed")
 sys.exit(1 if FAILS else 0)

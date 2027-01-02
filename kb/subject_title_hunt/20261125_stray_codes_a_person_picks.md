@@ -7,8 +7,10 @@ The 46 local subjects behind the stray M-ID codes whose common subject scores un
 | 76 | Mt. San Antonio College | AIRT | Air Traffic Control | 1 | Enroute Radar Laboratory | AVIA Aviation |
 | 72 | Santa Monica College | IXD | Interaction Design | 1 | Product Design | ARTS Art |
 | 71 | Cosumnes River College | ENGWR | English - Writing | 1 | Introduction to Technical and Professional Writing | ENGL English |
+| 63 | Palomar College | GCIP | Graphic Communications - Imaging and Publishing | 1 | PAGE LAYOUT AND DESIGN I | ARTS Art |
 | 62 | Santa Ana College | INFO | Information Studies | 4 | AI Literacy; Library Research Fundamentals; Researching in the Digital Age | LIBR Library Science |
 | 62 | Santiago Canyon College | INFO | Information Studies | 5 | AI Literacy; Library Research Fundamentals; Researching in the Digital Age | LIBR Library Science |
+| 60 | Palomar College | GCMW | Graphic Communications - Multimedia and Web | 3 | MULTIMEDIA FOR SOCIAL NETWORKING; SEARCH ENGINE OPTIMIZATION (SEO) FOR WEB DESIGN; WEB PAG | ARTS Art |
 | 59 | San Joaquin Delta College | DMEDIA | Digital Media | 1 | Fundamentals of Audio Production | FTVE Film and Media Studies |
 | 57 | Sierra College | SKDV | Skill Development | 1 | Information Literacy and Research Skills | LSKL Learning Assistance or Learning Skills |
 | 54 | Contra Costa College | LIBST | Library Studies | 1 | Finding Information on Line and in Print | LIBR Library Science |
@@ -20,12 +22,10 @@ The 46 local subjects behind the stray M-ID codes whose common subject scores un
 | 50 | Santiago Canyon College | VBUS | (none) | 1 | Introduction to Mobile and Social Media Tools | VOCE Vocational |
 | 50 | Santiago Canyon College | VCST | (none) | 1 | Custodial Technician | VOCE Vocational |
 | 50 | West Valley College | NCID | (none) | 2 | Intro to Design for Advanced Manufacturing I; Introduction to Design for Advanced Manufact | VOCE Vocational |
-| 48 | Palomar College | GCIP | Graphic Communications - Imaging and Publishing | 1 | PAGE LAYOUT AND DESIGN I | GFCD Graphic Arts |
 | 47 | Rio Hondo College | RDIO | Radio | 1 | Introduction to Radio News Writing | BRDC Broadcasting Technology |
 | 46 | Los Angeles Valley College | LIB SCI | (none) | 1 | MEDIA AND INFORMATION LITERACY: RESEARCH STRATEGIES AND BEYOND | LIBR Library Science |
 | 45 | Coastline Community College | SPED | Special Education | 4 | Exhibition; Guest Services Basics; Maintenance Basics | DSPN Disabled Student Programs and Services: Noncredit |
 | 42 | Chabot College | LIBS | Library Studies | 1 | Library Research and Information Literacy Skills via Popular Culture | LIBR Library Science |
-| 42 | Palomar College | GCMW | Graphic Communications - Multimedia and Web | 3 | MULTIMEDIA FOR SOCIAL NETWORKING; SEARCH ENGINE OPTIMIZATION (SEO) FOR WEB DESIGN; WEB PAG | ARTS Art |
 | 37 | Monterey Peninsula College | ARTV | Art - Video | 1 | Introduction to Film/Video | FTVE Film and Media Studies |
 | 31 | Las Positas College | NAVI | Noncredit Aviation | 2 | FAA Remote Pilot Certificate Exam Preparation; Orientation to Drones and Unoccupied Aerial | AVIA Aviation |
 | 30 | Orange Coast College | ARLN | Airline and Travel Careers | 2 | Airline Service Excellence; Operations, Terminology & Safety | CULN Culinary Arts/Food Technology |

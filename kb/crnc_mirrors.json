@@ -895,7 +895,7 @@
     ]
    ]
   },
-  "CNST M9046": {
+  "WELD M9046": {
    "class": "mirror",
    "nc_total": 1,
    "nc_mirrored": 1,
@@ -1844,7 +1844,7 @@
     ]
    ]
   },
-  "DRAF M1095": {
+  "ARCH M1009": {
    "class": "partial_mirror",
    "nc_total": 2,
    "nc_mirrored": 1,
@@ -2942,7 +2942,7 @@
     ]
    ]
   },
-  "AUTO M1323": {
+  "INDT M1018": {
    "class": "band_mix",
    "nc_total": 1,
    "nc_mirrored": 0,
@@ -3975,7 +3975,7 @@
     ]
    ]
   },
-  "HOSP M1327": {
+  "BUSI M1327": {
    "class": "band_mix",
    "nc_total": 2,
    "nc_mirrored": 0,
@@ -4438,7 +4438,7 @@
    "nc_mirrored": 0,
    "pairs": []
   },
-  "BUSI M1524": {
+  "BSOT M1108": {
    "class": "band_mix",
    "nc_total": 1,
    "nc_mirrored": 0,
@@ -6018,7 +6018,7 @@
    "nc_mirrored": 0,
    "pairs": []
   },
-  "MULT M1187": {
+  "ITIS M1060": {
    "class": "partial_mirror",
    "nc_total": 2,
    "nc_mirrored": 1,
@@ -6240,7 +6240,7 @@
     ]
    ]
   },
-  "CSIS M1497": {
+  "ITIS M1131": {
    "class": "band_mix",
    "nc_total": 4,
    "nc_mirrored": 0,
@@ -6860,13 +6860,13 @@
    "nc_mirrored": 0,
    "pairs": []
   },
-  "HTEC M1122": {
+  "NRSR M1032": {
    "class": "band_mix",
    "nc_total": 1,
    "nc_mirrored": 0,
    "pairs": []
   },
-  "HTEC M1123": {
+  "NRSR M1033": {
    "class": "band_mix",
    "nc_total": 1,
    "nc_mirrored": 0,
@@ -6878,7 +6878,7 @@
    "nc_mirrored": 0,
    "pairs": []
   },
-  "HTEC M9031": {
+  "NRSR M9007": {
    "class": "band_mix",
    "nc_total": 1,
    "nc_mirrored": 0,
@@ -7298,7 +7298,7 @@
    "nc_mirrored": 0,
    "pairs": []
   },
-  "ITIS M1634": {
+  "BSOT M1043": {
    "class": "band_mix",
    "nc_total": 1,
    "nc_mirrored": 0,
@@ -14044,7 +14044,7 @@
     ]
    ]
   },
-  "ELMT M1100": {
+  "INDT M1100": {
    "class": "band_mix",
    "nc_total": 1,
    "nc_mirrored": 0,
@@ -16456,7 +16456,7 @@
     ]
    ]
   },
-  "MULT M9037": {
+  "GFCD M9002": {
    "class": "partial_mirror",
    "nc_total": 3,
    "nc_mirrored": 1,
@@ -16708,7 +16708,7 @@
    "nc_mirrored": 0,
    "pairs": []
   },
-  "HTEC M1117": {
+  "HLTH M1036": {
    "class": "band_mix",
    "nc_total": 2,
    "nc_mirrored": 0,
@@ -16726,7 +16726,7 @@
     ]
    ]
   },
-  "HTEC M9026": {
+  "HLTH M9006": {
    "class": "band_mix",
    "nc_total": 3,
    "nc_mirrored": 0,
@@ -17272,7 +17272,7 @@
    "nc_mirrored": 0,
    "pairs": []
   },
-  "HTEC M1114": {
+  "HLTH M1022": {
    "class": "mirror",
    "nc_total": 1,
    "nc_mirrored": 1,
@@ -17284,7 +17284,7 @@
     ]
    ]
   },
-  "HTEC M1113": {
+  "HLTH M1021": {
    "class": "mirror",
    "nc_total": 1,
    "nc_mirrored": 1,
@@ -18058,7 +18058,7 @@
    "nc_mirrored": 0,
    "pairs": []
   },
-  "CNST M1199": {
+  "WELD M1181": {
    "class": "band_mix",
    "nc_total": 1,
    "nc_mirrored": 0,
@@ -18496,7 +18496,7 @@
    "nc_mirrored": 0,
    "pairs": []
   },
-  "GFCD M1067": {
+  "EDTC M1002": {
    "class": "band_mix",
    "nc_total": 1,
    "nc_mirrored": 0,
@@ -20749,7 +20749,7 @@
    "nc_mirrored": 0,
    "pairs": []
   },
-  "HTEC M1118": {
+  "HLTH M1037": {
    "class": "band_mix",
    "nc_total": 1,
    "nc_mirrored": 0,
@@ -20761,19 +20761,19 @@
    "nc_mirrored": 0,
    "pairs": []
   },
-  "HTEC M1126": {
+  "NRSR M1037": {
    "class": "band_mix",
    "nc_total": 1,
    "nc_mirrored": 0,
    "pairs": []
   },
-  "HTEC M9030": {
+  "NRSR M9006": {
    "class": "band_mix",
    "nc_total": 1,
    "nc_mirrored": 0,
    "pairs": []
   },
-  "HTEC M9032": {
+  "NRSR M9008": {
    "class": "band_mix",
    "nc_total": 3,
    "nc_mirrored": 0,
@@ -20797,7 +20797,7 @@
     ]
    ]
   },
-  "HTEC M1124": {
+  "NRSR M1034": {
    "class": "band_mix",
    "nc_total": 2,
    "nc_mirrored": 0,
@@ -20815,7 +20815,7 @@
     ]
    ]
   },
-  "HTEC M1121": {
+  "NRSR M1028": {
    "class": "partial_mirror",
    "nc_total": 8,
    "nc_mirrored": 2,
@@ -20860,7 +20860,7 @@
     ]
    ]
   },
-  "HTEC M1115": {
+  "HLTH M1033": {
    "class": "partial_mirror",
    "nc_total": 6,
    "nc_mirrored": 3,
@@ -20882,7 +20882,7 @@
     ]
    ]
   },
-  "HTEC M1125": {
+  "NRSR M1036": {
    "class": "band_mix",
    "nc_total": 3,
    "nc_mirrored": 0,
@@ -24187,7 +24187,7 @@
     ]
    ]
   },
-  "HIST M9006": {
+  "SOCS M9001": {
    "class": "band_mix",
    "nc_total": 1,
    "nc_mirrored": 0,
@@ -24426,9 +24426,8 @@
   "kb/content_remint_out/2026-12-18/apply/alias_map.json",
   "kb/misfile_remint_out/2026-12-19/apply/alias_map.json",
   "kb/misfile_remint_out/2026-12-21/apply/alias_map.json",
-  "kb/misfile_remint_out/2026-12-22/apply/alias_map.json",
-  "kb/course_subject_moves_out/2027-01-02/alias_map.json"
+  "kb/misfile_remint_out/2026-12-22/apply/alias_map.json"
  ],
- "_rekeyed_at": "2027-01-02",
+ "_rekeyed_at": "2026-12-22",
  "_rekeyed_by": "kb/_rekey_crnc_mirrors.py"
 }

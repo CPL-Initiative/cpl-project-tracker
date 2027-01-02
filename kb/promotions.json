@@ -4998,6 +4998,17 @@
     }
    }
   },
+  "BUSI M1176": {
+   "minted_remnant_members": 2,
+   "official_targets": {
+    "C-ID:MATH 130": {
+     "members": 1,
+     "colleges": [
+      "Clovis Community College"
+     ]
+    }
+   }
+  },
   "BUSI M1177": {
    "minted_remnant_members": 2,
    "official_targets": {
@@ -5254,6 +5265,23 @@
       "Los Angeles City College",
       "Modesto Junior College",
       "Porterville College"
+     ]
+    }
+   }
+  },
+  "BUSI M1327": {
+   "minted_remnant_members": 7,
+   "official_targets": {
+    "C-ID:HOSP 100": {
+     "members": 7,
+     "colleges": [
+      "Cuesta College",
+      "Diablo Valley College",
+      "Laney College",
+      "Madera College",
+      "Moorpark College",
+      "Santa Rosa Junior College",
+      "Sierra College"
      ]
     }
    }
@@ -5845,6 +5873,24 @@
       "Solano Community College",
       "West Valley College",
       "Woodland Community College"
+     ]
+    }
+   }
+  },
+  "CDEV M1183": {
+   "minted_remnant_members": 6,
+   "official_targets": {
+    "C-ID:PSY 180": {
+     "members": 9,
+     "colleges": [
+      "College of the Siskiyous",
+      "Long Beach City College",
+      "Merced College",
+      "MiraCosta College",
+      "Mt. San Jacinto College",
+      "Napa Valley College",
+      "Santa Barbara City College",
+      "Ventura College"
      ]
     }
    }
@@ -10139,6 +10185,17 @@
     }
    }
   },
+  "ELCT M10ED": {
+   "minted_remnant_members": 1,
+   "official_targets": {
+    "C-ID:ITIS 160": {
+     "members": 1,
+     "colleges": [
+      "Cuyamaca College"
+     ]
+    }
+   }
+  },
   "ELET M10LD": {
    "minted_remnant_members": 1,
    "official_targets": {
@@ -12640,6 +12697,17 @@
      "members": 1,
      "colleges": [
       "Skyline College"
+     ]
+    }
+   }
+  },
+  "FCSH M1040": {
+   "minted_remnant_members": 3,
+   "official_targets": {
+    "C-ID:HOSP 130": {
+     "members": 1,
+     "colleges": [
+      "Cypress College"
      ]
     }
    }
@@ -16348,23 +16416,6 @@
     }
    }
   },
-  "HOSP M1327": {
-   "minted_remnant_members": 7,
-   "official_targets": {
-    "C-ID:HOSP 100": {
-     "members": 7,
-     "colleges": [
-      "Cuesta College",
-      "Diablo Valley College",
-      "Laney College",
-      "Madera College",
-      "Moorpark College",
-      "Santa Rosa Junior College",
-      "Sierra College"
-     ]
-    }
-   }
-  },
   "HTEC M1034": {
    "minted_remnant_members": 3,
    "official_targets": {
@@ -17490,17 +17541,6 @@
      "members": 1,
      "colleges": [
       "Rio Hondo College"
-     ]
-    }
-   }
-  },
-  "ITIS M12NW": {
-   "minted_remnant_members": 1,
-   "official_targets": {
-    "C-ID:ITIS 160": {
-     "members": 1,
-     "colleges": [
-      "Cuyamaca College"
      ]
     }
    }
@@ -20346,17 +20386,6 @@
       "Reedley College",
       "Solano Community College",
       "West Valley College"
-     ]
-    }
-   }
-  },
-  "MATH M1365": {
-   "minted_remnant_members": 2,
-   "official_targets": {
-    "C-ID:MATH 130": {
-     "members": 1,
-     "colleges": [
-      "Clovis Community College"
      ]
     }
    }
@@ -27895,24 +27924,6 @@
     }
    }
   },
-  "PSYC M1183": {
-   "minted_remnant_members": 6,
-   "official_targets": {
-    "C-ID:PSY 180": {
-     "members": 9,
-     "colleges": [
-      "College of the Siskiyous",
-      "Long Beach City College",
-      "Merced College",
-      "MiraCosta College",
-      "Mt. San Jacinto College",
-      "Napa Valley College",
-      "Santa Barbara City College",
-      "Ventura College"
-     ]
-    }
-   }
-  },
   "PSYC M90AK": {
    "minted_remnant_members": 1,
    "official_targets": {
@@ -27931,17 +27942,6 @@
      "members": 1,
      "colleges": [
       "Saddleback College"
-     ]
-    }
-   }
-  },
-  "RMGT M1040": {
-   "minted_remnant_members": 3,
-   "official_targets": {
-    "C-ID:HOSP 130": {
-     "members": 1,
-     "colleges": [
-      "Cypress College"
      ]
     }
    }
@@ -31572,7 +31572,7 @@
    }
   }
  },
- "_rekeyed_at": "2027-01-02",
+ "_rekeyed_at": "2026-12-22",
  "_rekeyed_through": [
   "kb/subj4_apply/alias_map.json",
   "kb/crossdisc_out/alias_map.json",
@@ -31610,8 +31610,7 @@
   "kb/content_remint_out/2026-12-18/apply/alias_map.json",
   "kb/misfile_remint_out/2026-12-19/apply/alias_map.json",
   "kb/misfile_remint_out/2026-12-21/apply/alias_map.json",
-  "kb/misfile_remint_out/2026-12-22/apply/alias_map.json",
-  "kb/course_subject_moves_out/2027-01-02/alias_map.json"
+  "kb/misfile_remint_out/2026-12-22/apply/alias_map.json"
  ],
  "_rekey_note": "keys re-keyed to current ids through the applied alias chain (chronological single-step per map — an alias map is a simultaneous permutation, never iterated; see the module docstring of kb/_rekey_promotions.py); folded keys sum witnesses; _unresolved entries kept for investigation; receipt: kb/promotions_rekey_out/"
 }
