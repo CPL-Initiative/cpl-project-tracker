@@ -835,7 +835,8 @@ check("to confirm: batch 1 is read from the remint's own file when it is in the 
 _seen = [r for r in _audit["rows"] if not r.get("nc")]
 _minted = json.load(open(os.path.join(ROOT, DC.COURSES), encoding="utf-8"))["courses"]
 _live_ruled = set(DC.rulings(ROOT, _minted))
-_b1 = set(DC.current_map(json.load(open(os.path.join(ROOT, _tc.get("batch_source") or DC.BATCH), encoding="utf-8"))["mids"], _minted).values())
+_ev = json.load(open(os.path.join(ROOT, _tc.get("batch_source") or DC.BATCH), encoding="utf-8"))
+_b1 = DC._batch_now(_ev["mids"], _ev.get("date"), _minted)
 _b1_left = {r["id"] for r in _seen if r["id"] in _b1 and DC.TAG in (r.get("tags") or [])} - _live_ruled
 check("to confirm ⭐: batch 1 is found in the audit, those left are its cards still tagged, 0 once each is confirmed, and its overlap fits the Dec 16 list only when that list is the source",
       0 < (_tc.get("batch1_of") or 0) == len(_b1 & {r["id"] for r in _seen}) and set(_tc.get("batch1_ids") or []) == _b1_left and _tc.get("batch1") == len(_b1_left)
