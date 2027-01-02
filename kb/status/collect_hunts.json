@@ -2,13 +2,13 @@
   "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (ruling, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
   "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
   "totals": {
-    "rows": 329,
-    "frees": 20762,
+    "rows": 330,
+    "frees": 20844,
     "frees_by_unit": {
       "CR rows": 31055,
       "addenda": 71,
       "colleges": 20,
-      "courses": 20762,
+      "courses": 20844,
       "credentials": 852,
       "other": 4724,
       "programs": 2767
@@ -129,6 +129,10 @@
       "outline_reread_404": {
         "rows": 2,
         "frees": 113
+      },
+      "local_code_misread": {
+        "rows": 1,
+        "frees": 82
       },
       "programs_addenda_unread": {
         "rows": 1,
@@ -2260,6 +2264,34 @@
         "objectives": 69
       },
       "reworded_by": "hunt-courses-cerritos-no-public-outcomes-191-s880"
+    },
+    {
+      "area": "subjects",
+      "id": "hunt-subjects-local-codes-read-as-another-subject-s881",
+      "key": "hunt-subjects-local-codes-read-as-another-subject-s881",
+      "kind": "local_code_misread",
+      "college": "Statewide (Cerritos 74 courses, Ventura 5, Glendale 3; in the subject list alone: Riverside City, Moreno Valley, Norco, Coalinga, and the diesel codes of seven colleges)",
+      "pillar": "Curate",
+      "source": "kb/status/subject_courses/ (one file for each college named) and kb/status/local_subject_titles.json, read January 1, 2027. The readings come from kb/reference/subject_discipline_map.json (DM), from the statewide filing of November 24, 2026 in kb/status/subject_decisions.json (_SUBJ_DISC::MAG, _SUBJ_DISC::DT and the diesel codes), and from cards made before those codes had a name (AED, AT)",
+      "reason": "The same letters name different subjects at different colleges, and COBI read these codes by their letters. On the courses, 82 stand under the wrong common subject. Cerritos' AED is Adult Education: 98 of its 145 classes stand under Electricity, and by title 74 of those teach something else, among them GED, English as a second language, quilting, painting and ironwork. Ventura's DM is Diesel Mechanics: 5 of its 11 courses stand under Multimedia, because the map reads DM as Digital Media at every college. Glendale's AT is Aviation and Transportation: 3 flight courses stand under Automotive Technology. In the subject list alone, three readings of November 24 are wrong: MAG, which is Management at Riverside City, Moreno Valley and Norco (24 courses), and the diesel codes of seven colleges (167 courses, 114 of them already under Diesel Mechanics) are listed as Automotive Technology, and DT, Diesel Technology at Coalinga (11 courses), as Drafting. Mend each reading at its source, never course by course.",
+      "examples": [
+        "Cerritos College AED 42.11 Spanish GED Test Preparation - B: ELEC M90BJ, Electricity",
+        "Ventura College DM V11 Introduction to Heavy-Duty Diesel Repair: MULT M10SG, Multimedia",
+        "Glendale Community College AT 132 Flight Attendant II: AUTO M10LF, Automotive Technology"
+      ],
+      "found_on": "2027-01-01",
+      "recheck_on": "2027-01-15",
+      "owner": "COBI (Subjects)",
+      "frees": {
+        "n": 82,
+        "what": "courses"
+      },
+      "actions": [
+        "File one decision for each code: Ventura DM, Coalinga DT, MAG at the three Riverside district colleges, and the seven colleges' diesel codes. A reviewer's filing of November 24 set all but Ventura's, so a person confirms those",
+        "Read Cerritos' 98 classes and Glendale's 3 by title and content, then move their common courses at a renumbering"
+      ],
+      "from": "S881, while the 551 course moves were read again (January 1, 2027)",
+      "leaves_when": "Each of these codes reads the subject its college prints, and the 82 courses stand under their own common subjects after a renumbering"
     },
     {
       "kind": "outline_reread",
