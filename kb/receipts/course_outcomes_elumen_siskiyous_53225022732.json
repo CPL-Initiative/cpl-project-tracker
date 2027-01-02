@@ -1,0 +1,4179 @@
+{
+ "what": "course_outcomes_load: course SLOs as printed, by college and course (Sheet 70 card 3)",
+ "host": "elumen_siskiyous",
+ "load_run": "53225022732",
+ "reads": [
+  "kb/course_outcomes/elumen_siskiyous/read_53171442589_p1of1.json"
+ ],
+ "kind": "missing",
+ "held_back": 406,
+ "held_back_never_posted": 0,
+ "held_back_never_posted_rows": [],
+ "left_rows": [
+  {
+   "college": "College of the Siskiyous",
+   "kind": "objective",
+   "why": "the college's own objectives are on file and stay the current ones",
+   "courses": [
+    "ADHS1001",
+    "ADJ 1001",
+    "ADJ 1503",
+    "ADJ 1505",
+    "ADJ 2002",
+    "ADJ 2524",
+    "ADJ 2526",
+    "ADJ 2528",
+    "ADJ1301",
+    "ADJ2522",
+    "ART1010",
+    "ART1070",
+    "ARTHC1100",
+    "ARTHC1200",
+    "ASL1521",
+    "BA 0501",
+    "BA 0502",
+    "BA 1004",
+    "BA0920",
+    "BA1001",
+    "BA1006",
+    "BA1018",
+    "BA1501",
+    "BIO 2100",
+    "BIO 2200",
+    "BIO1500",
+    "BIO1700",
+    "BIO2700",
+    "BIO2800",
+    "CHEM 2000",
+    "CHEM 2100",
+    "COLL 0601",
+    "COMM C1000",
+    "COMS 1038",
+    "COMS 1500",
+    "COMS 1700",
+    "ECE 1999",
+    "ECE1001",
+    "ECE1002",
+    "ECE1003",
+    "ECE1500",
+    "ECE1502",
+    "ECE2000",
+    "ECE2002",
+    "ECE2502",
+    "ECON C2001",
+    "ECON C2002",
+    "ENGL 1019",
+    "ENGL 1021",
+    "ENGL 1038",
+    "ENGL 2036",
+    "ENGL 2043",
+    "ENGL 2044",
+    "ENGL 2046",
+    "ENGL 2543",
+    "ENGL 2544",
+    "ENGL 2546",
+    "ENGL C1000",
+    "ENGL C1001",
+    "ENGL C1002",
+    "ENGL1020",
+    "ENGL1022",
+    "ESCI 1210",
+    "ESCI1220",
+    "ETHN 1001",
+    "ETHN1004",
+    "FIRE1005",
+    "HIST C1001",
+    "HIST C1002",
+    "KINE1011",
+    "MATH 1010",
+    "MATH 1100",
+    "MATH 1200",
+    "MATH 1400",
+    "MATH 1500",
+    "MATH 2400",
+    "MATH 2500",
+    "MATH 2600",
+    "MUS 1041",
+    "MUS 1507",
+    "MUS1131",
+    "PEMA1107",
+    "PHIL1001",
+    "PHIL1003",
+    "PHYS 1105",
+    "PHYS 1110",
+    "PHYS 2105",
+    "PHYS 2110",
+    "PHYS1001",
+    "PHYS1010",
+    "PHYS2115",
+    "POLS C1000",
+    "PSY 1003",
+    "PSY 1004",
+    "PSY 1502",
+    "PSY 1601",
+    "PSY 2001",
+    "PSYC C1000",
+    "SOC 1002",
+    "SOC1003",
+    "SPAN1520",
+    "STAT C1000",
+    "THEA1600",
+    "THEA2600",
+    "WORK0503"
+   ]
+  },
+  {
+   "college": "College of the Siskiyous",
+   "kind": "slo",
+   "why": "the college's own SLOs are on file and stay the current ones",
+   "courses": [
+    "ADHS1001",
+    "ADHS1010",
+    "ADHS1011",
+    "ADHS1013",
+    "ADHS1025",
+    "ADHS1515",
+    "ADHS1517",
+    "ADHS1521",
+    "ADHS1525",
+    "ADHS1526",
+    "ADHS2018",
+    "ADHS2020",
+    "ADHS2526",
+    "ADHS2540",
+    "ADJ 1001",
+    "ADJ 1503",
+    "ADJ 1505",
+    "ADJ 1517",
+    "ADJ 2002",
+    "ADJ 2050",
+    "ADJ 2524",
+    "ADJ 2526",
+    "ADJ 2528",
+    "ADJ1301",
+    "ADJ2014",
+    "ADJ2512",
+    "ADJ2516",
+    "ADJ2517",
+    "ADJ2522",
+    "ART1002",
+    "ART1003",
+    "ART1004",
+    "ART1006",
+    "ART1009",
+    "ART1010",
+    "ART1011",
+    "ART1013",
+    "ART1031",
+    "ART1032",
+    "ART1070",
+    "ART1509",
+    "ARTHC1100",
+    "ARTHC1200",
+    "ASL1020",
+    "ASL1521",
+    "ASTR1110",
+    "BA 0501",
+    "BA 0502",
+    "BA 1004",
+    "BA 1011",
+    "BA0503",
+    "BA0504",
+    "BA0505",
+    "BA0507",
+    "BA0509",
+    "BA0920",
+    "BA1001",
+    "BA1006",
+    "BA1018",
+    "BA1024",
+    "BA1501",
+    "BA1524",
+    "BIO 1000",
+    "BIO 1400",
+    "BIO 2100",
+    "BIO 2200",
+    "BIO1300",
+    "BIO1500",
+    "BIO1700",
+    "BIO2600",
+    "BIO2700",
+    "BIO2800",
+    "CHEM 1000",
+    "CHEM 2000",
+    "CHEM 2100",
+    "CHEM1050",
+    "COLL 0600",
+    "COLL 0601",
+    "COLL 0602",
+    "COLL 0603",
+    "COMM C1000",
+    "COMM C1004",
+    "COMS 1038",
+    "COMS 1200",
+    "COMS 1500",
+    "COMS 1600",
+    "COMS 1700",
+    "COMS 2100",
+    "COMS 2200",
+    "CSCI 1001",
+    "CSCI 1007",
+    "CSCI0501",
+    "CSCI1004",
+    "CSCI1032",
+    "CSCI1033",
+    "CSCI1034",
+    "CSCI1037",
+    "CSCI1038",
+    "CSCI1039",
+    "CSCI1507",
+    "CSCI2006",
+    "CSCI2010",
+    "ECE 1999",
+    "ECE1001",
+    "ECE1002",
+    "ECE1003",
+    "ECE1500",
+    "ECE1501",
+    "ECE1502",
+    "ECE2000",
+    "ECE2002",
+    "ECE2003",
+    "ECE2500",
+    "ECE2501",
+    "ECE2502",
+    "ECE2504",
+    "ECE2505",
+    "ECE2510",
+    "ECE2525",
+    "ECE2527",
+    "ECON C2001",
+    "ECON C2002",
+    "EMS 1954",
+    "EMS 1954A",
+    "EMS 1954B",
+    "EMS 1955",
+    "EMS 2956",
+    "EMS 2957",
+    "ENGL 1019",
+    "ENGL 1021",
+    "ENGL 1038",
+    "ENGL 2036",
+    "ENGL 2043",
+    "ENGL 2044",
+    "ENGL 2046",
+    "ENGL 2543",
+    "ENGL 2544",
+    "ENGL 2546",
+    "ENGL C1000",
+    "ENGL C1001",
+    "ENGL C1002",
+    "ENGL1020",
+    "ENGL1022",
+    "ENVS 1002",
+    "ESCI 1140",
+    "ESCI 1210",
+    "ESCI1220",
+    "ESL0561",
+    "ESL0562",
+    "ESL0563",
+    "ETHN 1001",
+    "ETHN1004",
+    "FIRE0950",
+    "FIRE1001",
+    "FIRE1002",
+    "FIRE1003",
+    "FIRE1004",
+    "FIRE1005",
+    "FIRE1006",
+    "GEOG 1110",
+    "HEA1009",
+    "HEA1010",
+    "HIST 1004",
+    "HIST 1005",
+    "HIST 1006",
+    "HIST 1007",
+    "HIST 1008",
+    "HIST 1009",
+    "HIST 1010",
+    "HIST 1022",
+    "HIST 1044",
+    "HIST 1047",
+    "HIST C1001",
+    "HIST C1002",
+    "HIST1023",
+    "HOSP0501",
+    "HUM 1001",
+    "HUM1005",
+    "KINE1000",
+    "KINE1003",
+    "KINE1004",
+    "KINE1005",
+    "KINE1011",
+    "KINE1030",
+    "KINE1035",
+    "KINE1036",
+    "KINE1136",
+    "MATH 1010",
+    "MATH 1100",
+    "MATH 1200",
+    "MATH 1400",
+    "MATH 1500",
+    "MATH 2400",
+    "MATH 2500",
+    "MATH 2600",
+    "MUS 1014",
+    "MUS 1025",
+    "MUS 1035",
+    "MUS 1041",
+    "MUS 1101",
+    "MUS 1105",
+    "MUS 1111",
+    "MUS 1507",
+    "MUS 1508",
+    "MUS 1512",
+    "MUS 1516",
+    "MUS 1525",
+    "MUS 1528",
+    "MUS 1535",
+    "MUS 1601",
+    "MUS 2101",
+    "MUS 2601",
+    "MUS1004",
+    "MUS1131",
+    "MUS1234",
+    "MUS1633",
+    "NURS0851",
+    "NURS0852",
+    "NURS0853",
+    "NURS0951",
+    "NURS0952",
+    "NURS0953",
+    "NURS0966",
+    "NURS1021",
+    "NURS1031",
+    "NURS1032",
+    "NURS1045",
+    "NURS1541",
+    "NURS1542",
+    "NURS2929",
+    "OLAD0517",
+    "PEFI1035",
+    "PEMA1006",
+    "PEMA1007",
+    "PEMA1008",
+    "PEMA1014",
+    "PEMA1015",
+    "PEMA1016",
+    "PEMA1017",
+    "PEMA1018",
+    "PEMA1019",
+    "PEMA1106",
+    "PEMA1107",
+    "PEMA1108",
+    "PEMA1114",
+    "PEMA1115",
+    "PEMA1116",
+    "PEMA1117",
+    "PEMA1118",
+    "PEMA2137",
+    "PHIL1001",
+    "PHIL1003",
+    "PHYS 1105",
+    "PHYS 1110",
+    "PHYS 2105",
+    "PHYS 2110",
+    "PHYS1001",
+    "PHYS1010",
+    "PHYS2115",
+    "POLS C1000",
+    "PSY 1003",
+    "PSY 1004",
+    "PSY 1502",
+    "PSY 1601",
+    "PSY 2001",
+    "PSYC C1000",
+    "SOC 1001",
+    "SOC 1002",
+    "SOC1003",
+    "SPAN1520",
+    "STAT C1000",
+    "THEA1001",
+    "THEA1100",
+    "THEA1150",
+    "THEA1200",
+    "THEA1301",
+    "THEA1305",
+    "THEA1315",
+    "THEA1501",
+    "THEA1600",
+    "THEA2000",
+    "THEA2400",
+    "THEA2600",
+    "WELD0957",
+    "WELD1101",
+    "WELD1102",
+    "WELD1103",
+    "WELD1104",
+    "WELD1105",
+    "WELD2101",
+    "WELD2102",
+    "WORK0503",
+    "WORK0507",
+    "WORK0510",
+    "WORK0511",
+    "WORK0512",
+    "WORK0513",
+    "WORK0516",
+    "WORK0532",
+    "WORK0533",
+    "WORK0536"
+   ]
+  }
+ ],
+ "statewide_gives_way": 0,
+ "statewide_gives_way_rows": [],
+ "family_outlines": {
+  "posted": 0,
+  "held": [],
+  "other_title": []
+ },
+ "renamed_outlines": {
+  "posted": 0,
+  "left_out": [
+   {
+    "college": "College of the Siskiyous",
+    "course_code": "WORK 513",
+    "kind": "objective",
+    "outline": "BA 1016",
+    "why": "the outline's code is another course's, by its control number"
+   },
+   {
+    "college": "College of the Siskiyous",
+    "course_code": "WORK 533",
+    "kind": "objective",
+    "outline": "FIRE 9011",
+    "why": "the outline's code is another course's, by its control number"
+   }
+  ]
+ },
+ "reparsed_held": 0,
+ "reparsed_held_rows": [],
+ "older_read_held": 0,
+ "older_read_held_rows": [],
+ "beside_other_read": 0,
+ "beside_other_read_rows": [],
+ "posted": 358,
+ "inserted": 358,
+ "kept": 0,
+ "skipped": 214,
+ "skipped_rows": [
+  {
+   "course_code": "AG 1019",
+   "status": 200,
+   "shape": "none",
+   "course_id": "740032f2-36c4-11e8-a6d0-67093ba86750",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "ART 0311",
+   "status": 200,
+   "shape": "none",
+   "course_id": "8548248c-afad-11e7-8a1c-cfb952360ffe",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "ART 0331",
+   "status": 200,
+   "shape": "none",
+   "course_id": "895b6329-afad-11e7-8a1c-1f0ae50215f3",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "ART 0332",
+   "status": 200,
+   "shape": "none",
+   "course_id": "89944d7d-afad-11e7-8a1c-0dd37b9a687e",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "ART 0333",
+   "status": 200,
+   "shape": "none",
+   "course_id": "89b1997f-afad-11e7-8a1c-a3d8d9e7efad",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "ART 0335",
+   "status": 200,
+   "shape": "none",
+   "course_id": "89de27c2-afad-11e7-8a1c-ddb80f1b1941",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "ART 0339",
+   "status": 200,
+   "shape": "none",
+   "course_id": "8a280207-afad-11e7-8a1c-69a621ec962c",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "ART 0341",
+   "status": 200,
+   "shape": "none",
+   "course_id": "8a63d28b-afad-11e7-8a1c-a910f15958eb",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "ART 0350",
+   "status": 200,
+   "shape": "none",
+   "course_id": "8ad61b62-afad-11e7-8a1c-57cc60718953",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "ART 0360",
+   "status": 200,
+   "shape": "none",
+   "course_id": "8b81ebcd-afad-11e7-8a1c-bfcec00fc1bb",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "ART 0390",
+   "status": 200,
+   "shape": "none",
+   "course_id": "8d70275c-afad-11e7-8a1c-afa25c15b23f",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "BA 0319",
+   "status": 200,
+   "shape": "none",
+   "course_id": "87511414-afad-11e7-8a1c-73f1e18e15cc",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "BA 0329",
+   "status": 200,
+   "shape": "none",
+   "course_id": "89041b63-afad-11e7-8a1c-a5e27e5b3b1a",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "BA 0354",
+   "status": 200,
+   "shape": "none",
+   "course_id": "8b217c47-afad-11e7-8a1c-052a7e4cfa15",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "BA 0364",
+   "status": 200,
+   "shape": "none",
+   "course_id": "8bc117b1-afad-11e7-8a1c-29fd1f4ff767",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "BA 0385",
+   "status": 200,
+   "shape": "none",
+   "course_id": "8d0d6de6-afad-11e7-8a1c-13da263fc92b",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "BA 0389",
+   "status": 200,
+   "shape": "none",
+   "course_id": "8d5ee94b-afad-11e7-8a1c-cfb328283bd5",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "BA 0390",
+   "status": 200,
+   "shape": "none",
+   "course_id": "8d807b0d-afad-11e7-8a1c-db4c640a3c05",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "BA 0391",
+   "status": 200,
+   "shape": "none",
+   "course_id": "8dc154a1-afad-11e7-8a1c-49562ba9c29e",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "BA 0395",
+   "status": 200,
+   "shape": "none",
+   "course_id": "8e027c55-afad-11e7-8a1c-b598cea0d041",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "CRA 0321",
+   "status": 200,
+   "shape": "none",
+   "course_id": "87cea88d-afad-11e7-8a1c-a347b5a6cd71",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "CRA 0367",
+   "status": 200,
+   "shape": "none",
+   "course_id": "8bdfea53-afad-11e7-8a1c-e321981c40ed",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "CRA 0368",
+   "status": 200,
+   "shape": "none",
+   "course_id": "8bef53a4-afad-11e7-8a1c-2d62568cb698",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "CRA 0369",
+   "status": 200,
+   "shape": "none",
+   "course_id": "8bfee405-afad-11e7-8a1c-9fd7cd93ae8a",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "CSCI 0370",
+   "status": 200,
+   "shape": "none",
+   "course_id": "8c0e7466-afad-11e7-8a1c-2db07c74f2c1",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "CSCI 0390",
+   "status": 200,
+   "shape": "none",
+   "course_id": "8d9143ee-afad-11e7-8a1c-c1125dfc3c07",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "EDUC 0301",
+   "status": 200,
+   "shape": "none",
+   "course_id": "81b9f471-afad-11e7-8a1c-214bfc8ad538",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "ENGL 0399",
+   "status": 200,
+   "shape": "none",
+   "course_id": "8e131e26-afad-11e7-8a1c-a9178328bb53",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "ENGR 0301",
+   "status": 200,
+   "shape": "none",
+   "course_id": "81c454b2-afad-11e7-8a1c-553f78861481",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "FCS 0301",
+   "status": 200,
+   "shape": "none",
+   "course_id": "81ea2c33-afad-11e7-8a1c-d900c5a2d2b3",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "FCS 0319",
+   "status": 200,
+   "shape": "none",
+   "course_id": "875e8195-afad-11e7-8a1c-5372e184f1c6",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "FCS 0340",
+   "status": 200,
+   "shape": "none",
+   "course_id": "8a36f628-afad-11e7-8a1c-4d64185918b4",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "FCS 0353",
+   "status": 200,
+   "shape": "none",
+   "course_id": "8b123a06-afad-11e7-8a1c-5ffe4e755288",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "FCS 0358",
+   "status": 200,
+   "shape": "none",
+   "course_id": "8b53afda-afad-11e7-8a1c-27faf88d96fb",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "FCS 0359",
+   "status": 200,
+   "shape": "none",
+   "course_id": "8b72a98c-afad-11e7-8a1c-2d484620acec",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "FCS 0360",
+   "status": 200,
+   "shape": "none",
+   "course_id": "8b91551e-afad-11e7-8a1c-6bd75467b753",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "FCS 0362",
+   "status": 200,
+   "shape": "none",
+   "course_id": "8bb0c400-afad-11e7-8a1c-1595dc9fb931",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "FCS 0388",
+   "status": 200,
+   "shape": "none",
+   "course_id": "8d4e477a-afad-11e7-8a1c-25e1bb2751ee",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "FCS 0393",
+   "status": 200,
+   "shape": "none",
+   "course_id": "8de1ade3-afad-11e7-8a1c-9731d679f630",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "FCS 0394",
+   "status": 200,
+   "shape": "none",
+   "course_id": "827db47a-11e1-11e8-9657-55b63151a750",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "FIRE 0381",
+   "status": 200,
+   "shape": "none",
+   "course_id": "8cbcdce1-afad-11e7-8a1c-cf017d484c63",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "FIRE 0385",
+   "status": 200,
+   "shape": "none",
+   "course_id": "8d1d7377-afad-11e7-8a1c-3f65b1b54840",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "FIRE 0386",
+   "status": 200,
+   "shape": "none",
+   "course_id": "8d2dee38-afad-11e7-8a1c-9fa994ed1c4c",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "FIRE 358B",
+   "status": 200,
+   "shape": "none",
+   "course_id": "8e677fbb-afad-11e7-8a1c-7fb87e2c726e",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "GUID 0305",
+   "status": 200,
+   "shape": "none",
+   "course_id": "837475d6-afad-11e7-8a1c-b5b87a4cf357",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "GUID 0370",
+   "status": 200,
+   "shape": "none",
+   "course_id": "8c1dddb7-afad-11e7-8a1c-2f2b4f099b52",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "HEA 0315",
+   "status": 200,
+   "shape": "none",
+   "course_id": "dce9fb22-11e3-11e8-9657-d3bc2c389dff",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "HEA 0343",
+   "status": 200,
+   "shape": "none",
+   "course_id": "eaa35134-11e3-11e8-9657-3decf4c78ff4",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "HEA 0344",
+   "status": 200,
+   "shape": "none",
+   "course_id": "85abc55e-11e5-11e8-9657-074371daee36",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "HEA 0390",
+   "status": 200,
+   "shape": "none",
+   "course_id": "8da1497f-afad-11e7-8a1c-2d8142aa80e2",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "HIST 0340",
+   "status": 200,
+   "shape": "none",
+   "course_id": "8a457519-afad-11e7-8a1c-23a5b03e9a49",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "HIST 0342",
+   "status": 200,
+   "shape": "none",
+   "course_id": "8a72c6ac-afad-11e7-8a1c-17de52032a87",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "HIST 0343",
+   "status": 200,
+   "shape": "none",
+   "course_id": "8aa4ac1f-afad-11e7-8a1c-a5baabc6b244",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "HIST 0344",
+   "status": 200,
+   "shape": "none",
+   "course_id": "8ac72741-afad-11e7-8a1c-2b82863a1237",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "HUM 0350",
+   "status": 200,
+   "shape": "none",
+   "course_id": "fe38418c-11e6-11e8-9657-6da1b154f76b",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "MATH 0370",
+   "status": 200,
+   "shape": "none",
+   "course_id": "8c2d6e18-afad-11e7-8a1c-43f82eae1ae8",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "MUS 0311",
+   "status": 200,
+   "shape": "none",
+   "course_id": "8554598d-afad-11e7-8a1c-9d7205cfc6df",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "MUS 0383",
+   "status": 200,
+   "shape": "none",
+   "course_id": "8ced62c4-afad-11e7-8a1c-f126612c6564",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "MUSI 1011",
+   "status": 200,
+   "shape": "none",
+   "course_id": "970a7fd4-afad-11e7-8a1c-a9be70da856c",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "NR 1002",
+   "status": 200,
+   "shape": "none",
+   "course_id": "62453115-36a7-11e8-a628-e3b185f56f60",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "PEAC 0316",
+   "status": 200,
+   "shape": "none",
+   "course_id": "86967696-afad-11e7-8a1c-2ba355ab65a2",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "PEAC 0325",
+   "status": 200,
+   "shape": "none",
+   "course_id": "8875be09-afad-11e7-8a1c-33da81dbd537",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "PEAC 0326",
+   "status": 200,
+   "shape": "none",
+   "course_id": "889fdb4c-afad-11e7-8a1c-8f3ff6967fb7",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "SPAN 0342",
+   "status": 200,
+   "shape": "none",
+   "course_id": "8a82f34d-afad-11e7-8a1c-03193ca7e5f9",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "THEA 0331",
+   "status": 200,
+   "shape": "none",
+   "course_id": "896993fa-afad-11e7-8a1c-87a1e9afe9f2",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "WELD 0303",
+   "status": 200,
+   "shape": "none",
+   "course_id": "82bd33b6-afad-11e7-8a1c-8bf7ea66d4b2",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "WELD 0306",
+   "status": 200,
+   "shape": "none",
+   "course_id": "83d1ff2e-afad-11e7-8a1c-47c05662f0c7",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XAC 0301",
+   "status": 200,
+   "shape": "none",
+   "course_id": "c0f43458-11e6-11e8-9657-e52ac19af9a9",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XAC 0302",
+   "status": 200,
+   "shape": "none",
+   "course_id": "82565b8d-afad-11e7-8a1c-254a7e47170f",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XAC 0303",
+   "status": 200,
+   "shape": "none",
+   "course_id": "0dec40d0-11e5-11e8-9657-03ab9578af3b",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XAC 0304",
+   "status": 200,
+   "shape": "none",
+   "course_id": "dc443294-11e5-11e8-9657-0159eec51b50",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XAC 0305",
+   "status": 200,
+   "shape": "none",
+   "course_id": "c535bdd0-11e0-11e8-9657-bd6fde42e8d0",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XAC 0306",
+   "status": 200,
+   "shape": "none",
+   "course_id": "6cf151b8-11e4-11e8-9657-0fd9186b9116",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XAC 0307",
+   "status": 200,
+   "shape": "none",
+   "course_id": "a9c3d872-11e4-11e8-9657-f94507217c1c",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XAC 0308",
+   "status": 200,
+   "shape": "none",
+   "course_id": "2113b4ee-11e6-11e8-9657-2344006bc750",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XAC 0309",
+   "status": 200,
+   "shape": "none",
+   "course_id": "b32482c4-11e4-11e8-9657-f329b4aebf4c",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XAC 0310",
+   "status": 200,
+   "shape": "none",
+   "course_id": "76b24106-11e0-11e8-9657-153ecf1a581b",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XAC 0311",
+   "status": 200,
+   "shape": "none",
+   "course_id": "57d8a23a-11e8-11e8-9657-1bf062b13b55",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XAC 0312",
+   "status": 200,
+   "shape": "none",
+   "course_id": "c3349cb0-11e8-11e8-9657-652fe50e893f",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XAC 0313",
+   "status": 200,
+   "shape": "none",
+   "course_id": "e8e6c176-11e5-11e8-9657-816ae20b7ec7",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XAC 0314",
+   "status": 200,
+   "shape": "none",
+   "course_id": "eec75fa8-11e0-11e8-9657-abad76ee698b",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XAC 0315",
+   "status": 200,
+   "shape": "none",
+   "course_id": "9dda9bd2-11e6-11e8-9657-7bac899ec135",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XAC 0316",
+   "status": 200,
+   "shape": "none",
+   "course_id": "2e286690-11e6-11e8-9657-db84bb373f55",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XAC 0317",
+   "status": 200,
+   "shape": "none",
+   "course_id": "24af64ec-11e4-11e8-9657-f3370173d6d4",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XAC 0318",
+   "status": 200,
+   "shape": "none",
+   "course_id": "6f306eee-11e8-11e8-9657-271bc343e1c1",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XAC 0319",
+   "status": 200,
+   "shape": "none",
+   "course_id": "9f05c100-11e4-11e8-9657-c18ca0c54a33",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XAC 0320",
+   "status": 200,
+   "shape": "none",
+   "course_id": "9a3d871a-11e0-11e8-9657-5d3215a9866a",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XAC 0321",
+   "status": 200,
+   "shape": "none",
+   "course_id": "7c6b30dc-11e6-11e8-9657-972b54ac30db",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XAC 0322",
+   "status": 200,
+   "shape": "none",
+   "course_id": "d2772ad2-11e8-11e8-9657-1f702f9bfa19",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XAC 0323",
+   "status": 200,
+   "shape": "none",
+   "course_id": "136abd3e-11e7-11e8-9657-35b537b15270",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XAC 0324",
+   "status": 200,
+   "shape": "none",
+   "course_id": "21c92cf0-11e7-11e8-9657-c9b34888e7e9",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XAC 0325",
+   "status": 200,
+   "shape": "none",
+   "course_id": "8883a0ba-afad-11e7-8a1c-6f3033d73a22",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XAC 0326",
+   "status": 200,
+   "shape": "none",
+   "course_id": "88ae0c1d-afad-11e7-8a1c-d5db2d4f174a",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XAC 0327",
+   "status": 200,
+   "shape": "none",
+   "course_id": "88cb09ff-afad-11e7-8a1c-6fbffe41013f",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XAC 0328",
+   "status": 200,
+   "shape": "none",
+   "course_id": "88e71d81-afad-11e7-8a1c-45ac7ec554c6",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XAC 0334",
+   "status": 200,
+   "shape": "none",
+   "course_id": "845ff4da-4b0d-4036-87ef-4028dd4f21f4",
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 3 objective(s) load as their own row"
+  },
+  {
+   "course_code": "XAC 0335",
+   "status": 200,
+   "shape": "none",
+   "course_id": "ef07368f-6361-47ab-ae46-96ded1c10a88",
+   "why": "the outline answered 200 and the reader parsed no SLO (shape none); its 4 objective(s) load as their own row"
+  },
+  {
+   "course_code": "XBC 0308",
+   "status": 200,
+   "shape": "none",
+   "course_id": "8467af8a-afad-11e7-8a1c-13b1e1b7cb28",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XBC 0311",
+   "status": 200,
+   "shape": "none",
+   "course_id": "856cea9f-afad-11e7-8a1c-795865d4ed64",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XBC 0370",
+   "status": 200,
+   "shape": "none",
+   "course_id": "8c3cd769-afad-11e7-8a1c-93833f9d4db5",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XCS 0301",
+   "status": 200,
+   "shape": "none",
+   "course_id": "50c056a6-11e7-11e8-9657-ad695f10c4e4",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XCS 0302",
+   "status": 200,
+   "shape": "none",
+   "course_id": "1223657c-11e6-11e8-9657-d7a09ac3dd49",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XCS 0303",
+   "status": 200,
+   "shape": "none",
+   "course_id": "82d3f008-afad-11e7-8a1c-0944d6d9aaa3",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XCS 0384",
+   "status": 200,
+   "shape": "none",
+   "course_id": "0e21310c-11e1-11e8-9657-65a29949f379",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XCS 0387",
+   "status": 200,
+   "shape": "none",
+   "course_id": "518a522e-2244-11e8-a16f-e90be07c22e8",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XFW 0301",
+   "status": 200,
+   "shape": "none",
+   "course_id": "ae036534-11de-11e8-9657-7df029377038",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XFW 0302",
+   "status": 200,
+   "shape": "none",
+   "course_id": "52588ad4-11e4-11e8-9657-13fefa3105ea",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XFW 0303",
+   "status": 200,
+   "shape": "none",
+   "course_id": "9a7a364a-11ea-11e8-9657-a5f05d9be428",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XFW 0304",
+   "status": 200,
+   "shape": "none",
+   "course_id": "1954621c-11ea-11e8-9657-916be7db0c62",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XFW 0305",
+   "status": 200,
+   "shape": "none",
+   "course_id": "452a1954-11e5-11e8-9657-07255b89d2cb",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XFW 0306",
+   "status": 200,
+   "shape": "none",
+   "course_id": "c319f364-11e9-11e8-9657-5d053933321b",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XFW 0307",
+   "status": 200,
+   "shape": "none",
+   "course_id": "5c1d09b8-11e5-11e8-9657-4f3e07bbd587",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XFW 0308",
+   "status": 200,
+   "shape": "none",
+   "course_id": "603abda8-11e7-11e8-9657-bd6c31538bd7",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XFW 0309",
+   "status": 200,
+   "shape": "none",
+   "course_id": "6f9a58e8-11e1-11e8-9657-ab86af6286c6",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XFW 0310",
+   "status": 200,
+   "shape": "none",
+   "course_id": "86c13b38-11ea-11e8-9657-035de304b80a",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XFW 0311",
+   "status": 200,
+   "shape": "none",
+   "course_id": "e404db66-11e0-11e8-9657-e5ad9d7e5dc8",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XFW 0312",
+   "status": 200,
+   "shape": "none",
+   "course_id": "b551b056-11e6-11e8-9657-0b48c6954288",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XFW 0313",
+   "status": 200,
+   "shape": "none",
+   "course_id": "85f79e7a-afad-11e7-8a1c-e1ba0af2f96d",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XFW 0315",
+   "status": 200,
+   "shape": "none",
+   "course_id": "2ea93a02-11e7-11e8-9657-f5fcff0b923a",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XFW 0316",
+   "status": 200,
+   "shape": "none",
+   "course_id": "77d119fc-11e7-11e8-9657-a5e4e20fff94",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XFW 0317",
+   "status": 200,
+   "shape": "none",
+   "course_id": "86ffe6ce-afad-11e7-8a1c-f1542b1b0c13",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XFW 0318",
+   "status": 200,
+   "shape": "none",
+   "course_id": "8735c3e2-afad-11e7-8a1c-8124bbfe687e",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XFW 0319",
+   "status": 200,
+   "shape": "none",
+   "course_id": "877a46f7-afad-11e7-8a1c-0f0d7ef3dcf6",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XFW 0320",
+   "status": 200,
+   "shape": "none",
+   "course_id": "e4dbddea-11e4-11e8-9657-134db93069c3",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XFW 0321",
+   "status": 200,
+   "shape": "none",
+   "course_id": "33d5c5c8-11e9-11e8-9657-5b897bfdcde3",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XFW 0322",
+   "status": 200,
+   "shape": "none",
+   "course_id": "26cef0d0-11e1-11e8-9657-83140f110240",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XFW 0323",
+   "status": 200,
+   "shape": "none",
+   "course_id": "e4efe858-11e9-11e8-9657-f95356ea3d7f",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XFW 0324",
+   "status": 200,
+   "shape": "none",
+   "course_id": "01037eba-11e1-11e8-9657-cff430caa38a",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XFW 0325",
+   "status": 200,
+   "shape": "none",
+   "course_id": "a0d018c2-11e7-11e8-9657-eb70c2ac031c",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XFW 0326",
+   "status": 200,
+   "shape": "none",
+   "course_id": "eeb8960c-11e4-11e8-9657-3be85e6d511f",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XFW 0327",
+   "status": 200,
+   "shape": "none",
+   "course_id": "88d93ad0-afad-11e7-8a1c-d329be38ec23",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XFW 0328",
+   "status": 200,
+   "shape": "none",
+   "course_id": "88f59c72-afad-11e7-8a1c-557dcee48be2",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XFW 0329",
+   "status": 200,
+   "shape": "none",
+   "course_id": "892055f5-afad-11e7-8a1c-b5009ebb4f7d",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XFW 0330",
+   "status": 200,
+   "shape": "none",
+   "course_id": "a51c7db2-11e9-11e8-9657-1361d9696c51",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XFW 0331",
+   "status": 200,
+   "shape": "none",
+   "course_id": "6c8345aa-11e7-11e8-9657-55745f5b6d13",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XFW 0332",
+   "status": 200,
+   "shape": "none",
+   "course_id": "89a2f37e-afad-11e7-8a1c-f9162972c844",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XFW 0333",
+   "status": 200,
+   "shape": "none",
+   "course_id": "89c01870-afad-11e7-8a1c-776e37e67ecf",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XFW 0334",
+   "status": 200,
+   "shape": "none",
+   "course_id": "89cf0c91-afad-11e7-8a1c-ad00205097a6",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XFW 0335",
+   "status": 200,
+   "shape": "none",
+   "course_id": "89ecf4d3-afad-11e7-8a1c-bd76ceda97c0",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XFW 0336",
+   "status": 200,
+   "shape": "none",
+   "course_id": "89fafe94-afad-11e7-8a1c-eba95ecd9a53",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XFW 0337",
+   "status": 200,
+   "shape": "none",
+   "course_id": "8a09cba5-afad-11e7-8a1c-7d1470b94e48",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XFW 0338",
+   "status": 200,
+   "shape": "none",
+   "course_id": "8a18bfc6-afad-11e7-8a1c-f1f9479f6fcc",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XLC 0302",
+   "status": 200,
+   "shape": "none",
+   "course_id": "827702f0-afad-11e7-8a1c-39f69f6a3111",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XLC 0303",
+   "status": 200,
+   "shape": "none",
+   "course_id": "c8231d36-11e4-11e8-9657-39bcad5b7d74",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XLC 0304",
+   "status": 200,
+   "shape": "none",
+   "course_id": "377be462-11e1-11e8-9657-2b6eb0b3f631",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XLC 0305",
+   "status": 200,
+   "shape": "none",
+   "course_id": "72ea229c-11e5-11e8-9657-574163b16fd8",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XLC 0306",
+   "status": 200,
+   "shape": "none",
+   "course_id": "52c4f596-11e6-11e8-9657-13100fe2c381",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XLC 0307",
+   "status": 200,
+   "shape": "none",
+   "course_id": "f6c356f8-11e5-11e8-9657-175b617a2a60",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XLC 0308",
+   "status": 200,
+   "shape": "none",
+   "course_id": "842a24bc-11e4-11e8-9657-ef8ac629ded3",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XLC 0309",
+   "status": 200,
+   "shape": "none",
+   "course_id": "6320d13c-11e8-11e8-9657-39290c28a2f1",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XLC 0310",
+   "status": 200,
+   "shape": "none",
+   "course_id": "ce427bc2-11e0-11e8-9657-b9676b04955a",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XLC 0311",
+   "status": 200,
+   "shape": "none",
+   "course_id": "3a9db690-11e4-11e8-9657-cbcc9117596c",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XLC 0312",
+   "status": 200,
+   "shape": "none",
+   "course_id": "923b7330-11e6-11e8-9657-ad2e4e597095",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XLC 0313",
+   "status": 200,
+   "shape": "none",
+   "course_id": "f3866716-11e3-11e8-9657-5b77307fa79e",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XLC 0314",
+   "status": 200,
+   "shape": "none",
+   "course_id": "bdcafd32-11e5-11e8-9657-67c38b1e8ef3",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XLC 0315",
+   "status": 200,
+   "shape": "none",
+   "course_id": "dfdeadf0-11dc-11e8-9657-9d21043d42d5",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XLC 0316",
+   "status": 200,
+   "shape": "none",
+   "course_id": "4e2e9774-11e1-11e8-9657-2921798c2821",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XLC 0317",
+   "status": 200,
+   "shape": "none",
+   "course_id": "47a45e72-11e4-11e8-9657-cdf7fd64932d",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XLC 0318",
+   "status": 200,
+   "shape": "none",
+   "course_id": "3f367b36-11e8-11e8-9657-f7fd3a9eedf6",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XLC 0319",
+   "status": 200,
+   "shape": "none",
+   "course_id": "b9316abe-11e0-11e8-9657-afde44defe49",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XLC 0320",
+   "status": 200,
+   "shape": "none",
+   "course_id": "87b1aaab-afad-11e7-8a1c-e35aba22dfc9",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XLC 0321",
+   "status": 200,
+   "shape": "none",
+   "course_id": "6750783a-11e5-11e8-9657-6f4171b79cf5",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XLC 0322",
+   "status": 200,
+   "shape": "none",
+   "course_id": "fd3ece58-11e3-11e8-9657-4d0bddbbeb98",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XLC 0323",
+   "status": 200,
+   "shape": "none",
+   "course_id": "a98fe484-11e6-11e8-9657-a19712082abb",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XMT 0301",
+   "status": 200,
+   "shape": "none",
+   "course_id": "cf0bb7f0-11e3-11e8-9657-27bca7ccdf25",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XMT 0302",
+   "status": 200,
+   "shape": "none",
+   "course_id": "783d785a-11e4-11e8-9657-3f22f6db310f",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XMT 0303",
+   "status": 200,
+   "shape": "none",
+   "course_id": "571eb654-11ea-11e8-9657-7f047e71da35",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XMT 0304",
+   "status": 200,
+   "shape": "none",
+   "course_id": "4c0a4182-11ea-11e8-9657-65963ef71f9b",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XMT 0305",
+   "status": 200,
+   "shape": "none",
+   "course_id": "d316d0d6-11e9-11e8-9657-45d8dc29ce01",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XMT 0306",
+   "status": 200,
+   "shape": "none",
+   "course_id": "a82d2f6c-11e0-11e8-9657-4759e035404b",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XMT 0307",
+   "status": 200,
+   "shape": "none",
+   "course_id": "0693580a-11e6-11e8-9657-fd4b4bf2e1cc",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XMT 0308",
+   "status": 200,
+   "shape": "none",
+   "course_id": "4f44a15a-11e9-11e8-9657-bdc255214346",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XMT 0309",
+   "status": 200,
+   "shape": "none",
+   "course_id": "619b6ae2-11dd-11e8-9657-9363635f52a2",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XMT 0310",
+   "status": 200,
+   "shape": "none",
+   "course_id": "00b9dc3a-11ea-11e8-9657-053e73ab60eb",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XMT 0311",
+   "status": 200,
+   "shape": "none",
+   "course_id": "6e4a184a-11e6-11e8-9657-95a01bf0fa7d",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XMT 0312",
+   "status": 200,
+   "shape": "none",
+   "course_id": "844dd15e-11e7-11e8-9657-bde6d3a2b798",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XMT 0313",
+   "status": 200,
+   "shape": "none",
+   "course_id": "d7661d14-11e0-11e8-9657-d305dfc75fb0",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XMT 0314",
+   "status": 200,
+   "shape": "none",
+   "course_id": "28469814-11e8-11e8-9657-0b6a9fd80ee2",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XMT 0315",
+   "status": 200,
+   "shape": "none",
+   "course_id": "4b507928-11e8-11e8-9657-0f842a3570c6",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XMT 0316",
+   "status": 200,
+   "shape": "none",
+   "course_id": "93bded60-11e9-11e8-9657-6d5d05a5b68f",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XNG 0301",
+   "status": 200,
+   "shape": "none",
+   "course_id": "fb7eb27e-11e4-11e8-9657-e990113435a4",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XNG 0302",
+   "status": 200,
+   "shape": "none",
+   "course_id": "828e5b82-afad-11e7-8a1c-d7adfb4ca7ec",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XNG 0303",
+   "status": 200,
+   "shape": "none",
+   "course_id": "8300f37c-afad-11e7-8a1c-fd1aaa16c642",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XNG 0354",
+   "status": 200,
+   "shape": "none",
+   "course_id": "8b321e18-afad-11e7-8a1c-c7b902f51cc2",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XNG 0355",
+   "status": 200,
+   "shape": "none",
+   "course_id": "8b4494a9-afad-11e7-8a1c-957c2ea55ee1",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XNG 0366",
+   "status": 200,
+   "shape": "none",
+   "course_id": "8bd0a812-afad-11e7-8a1c-9b9967c6cf2f",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XNG 0381",
+   "status": 200,
+   "shape": "none",
+   "course_id": "8ccd0982-afad-11e7-8a1c-b76a14000cd0",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XNG 0382",
+   "status": 200,
+   "shape": "none",
+   "course_id": "8cdc99e3-afad-11e7-8a1c-57a8fdae99c6",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XNG 0392",
+   "status": 200,
+   "shape": "none",
+   "course_id": "8dd18142-afad-11e7-8a1c-0793423c296f",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XNH 0300",
+   "status": 200,
+   "shape": "none",
+   "course_id": "81a497af-afad-11e7-8a1c-31f6907550e1",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XNH 0320",
+   "status": 200,
+   "shape": "none",
+   "course_id": "87c113fc-afad-11e7-8a1c-59f92487f633",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XNH 0330",
+   "status": 200,
+   "shape": "none",
+   "course_id": "894c20e8-afad-11e7-8a1c-c7eb99fb3552",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XNH 0340",
+   "status": 200,
+   "shape": "none",
+   "course_id": "8a54693a-afad-11e7-8a1c-6fbf9e0a6a19",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XNH 0350",
+   "status": 200,
+   "shape": "none",
+   "course_id": "8b031ed5-afad-11e7-8a1c-8187e7df880c",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XNH 0360",
+   "status": 200,
+   "shape": "none",
+   "course_id": "8ba15aaf-afad-11e7-8a1c-358c84ce4325",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XOA 0302",
+   "status": 200,
+   "shape": "none",
+   "course_id": "829adea3-afad-11e7-8a1c-ed8e6c9ddfd0",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XOA 0304",
+   "status": 200,
+   "shape": "none",
+   "course_id": "835de094-afad-11e7-8a1c-c92cdb5ca9f3",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XOA 0305",
+   "status": 200,
+   "shape": "none",
+   "course_id": "83ba316c-afad-11e7-8a1c-eb3504dbb151",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XOA 0308",
+   "status": 200,
+   "shape": "none",
+   "course_id": "849c05fe-afad-11e7-8a1c-4d6dcaac9fbc",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XOA 0309",
+   "status": 200,
+   "shape": "none",
+   "course_id": "84e4a7c4-afad-11e7-8a1c-8f80de8cd4fb",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XOA 0310",
+   "status": 200,
+   "shape": "none",
+   "course_id": "853ba16b-afad-11e7-8a1c-4d0124265e03",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XOA 0316",
+   "status": 200,
+   "shape": "none",
+   "course_id": "86d888ab-afad-11e7-8a1c-5de75f805b8a",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XPG 0301",
+   "status": 200,
+   "shape": "none",
+   "course_id": "824125db-afad-11e7-8a1c-2f2abffffc68",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XPG 0302",
+   "status": 200,
+   "shape": "none",
+   "course_id": "91b9abae-11e4-11e8-9657-7f4fb8f82cc4",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XPG 0303",
+   "status": 200,
+   "shape": "none",
+   "course_id": "91639268-11d8-11e8-9657-b3992eca9b06",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XPG 0304",
+   "status": 200,
+   "shape": "none",
+   "course_id": "9539b460-11e5-11e8-9657-f75e76c91d78",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XPG 0305",
+   "status": 200,
+   "shape": "none",
+   "course_id": "50e49226-11e5-11e8-9657-5d5adedc9aca",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XPG 0306",
+   "status": 200,
+   "shape": "none",
+   "course_id": "30608eee-11e4-11e8-9657-4d2c5f3a3de7",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XPG 0307",
+   "status": 200,
+   "shape": "none",
+   "course_id": "844f6c98-afad-11e7-8a1c-c564d364c599",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XPG 0308",
+   "status": 200,
+   "shape": "none",
+   "course_id": "84a8620f-afad-11e7-8a1c-997fd5f8a2ae",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XPG 0309",
+   "status": 200,
+   "shape": "none",
+   "course_id": "84f0b5b5-afad-11e7-8a1c-151d97cfbdac",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XSU 0301",
+   "status": 200,
+   "shape": "none",
+   "course_id": "3db32142-11e6-11e8-9657-7b851929beb9",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XSU 0302",
+   "status": 200,
+   "shape": "none",
+   "course_id": "1aca76ae-11e1-11e8-9657-75dfec51a088",
+   "why": "the outline prints no SLOs and no objectives"
+  },
+  {
+   "course_code": "XSU 0303",
+   "status": 200,
+   "shape": "none",
+   "course_id": "8317fdee-afad-11e7-8a1c-29ca072f17a2",
+   "why": "the outline prints no SLOs and no objectives"
+  }
+ ],
+ "error": null,
+ "inserted_keys": [
+  {
+   "id": 243221,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "ADHS 2949"
+  },
+  {
+   "id": 243222,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "ADJ 2949"
+  },
+  {
+   "id": 243223,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "ADJ 9079"
+  },
+  {
+   "id": 243224,
+   "kind": "objective",
+   "college": "College of the Siskiyous",
+   "course_code": "ADJ 9080"
+  },
+  {
+   "id": 243225,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "ADJ 9080"
+  },
+  {
+   "id": 243226,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "ADS 0501"
+  },
+  {
+   "id": 243227,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "ADS 0502"
+  },
+  {
+   "id": 243228,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "AG 1010"
+  },
+  {
+   "id": 243229,
+   "kind": "objective",
+   "college": "College of the Siskiyous",
+   "course_code": "AG 1011"
+  },
+  {
+   "id": 243230,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "AG 1011"
+  },
+  {
+   "id": 243231,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "AG 1012"
+  },
+  {
+   "id": 243232,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "AG 1013"
+  },
+  {
+   "id": 243233,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "AG 1014"
+  },
+  {
+   "id": 243234,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "AG 1015"
+  },
+  {
+   "id": 243235,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "AG 1016"
+  },
+  {
+   "id": 243236,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "AG 1017"
+  },
+  {
+   "id": 243237,
+   "kind": "objective",
+   "college": "College of the Siskiyous",
+   "course_code": "AG 1018"
+  },
+  {
+   "id": 243238,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "AG 1018"
+  },
+  {
+   "id": 243239,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "AG 1020"
+  },
+  {
+   "id": 243240,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "AG 9061"
+  },
+  {
+   "id": 243241,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "AG 9081"
+  },
+  {
+   "id": 243242,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "ART 1016"
+  },
+  {
+   "id": 243243,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "ART 1026"
+  },
+  {
+   "id": 243244,
+   "kind": "objective",
+   "college": "College of the Siskiyous",
+   "course_code": "ART 1041"
+  },
+  {
+   "id": 243245,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "ART 1041"
+  },
+  {
+   "id": 243246,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "ART 1504"
+  },
+  {
+   "id": 243247,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "ART 1506"
+  },
+  {
+   "id": 243248,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "ART 1510"
+  },
+  {
+   "id": 243249,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "ART 1511"
+  },
+  {
+   "id": 243250,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "ART 1513"
+  },
+  {
+   "id": 243251,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "ART 2929"
+  },
+  {
+   "id": 243252,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "AV 0950"
+  },
+  {
+   "id": 243253,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "BA 0508"
+  },
+  {
+   "id": 243254,
+   "kind": "objective",
+   "college": "College of the Siskiyous",
+   "course_code": "BA 0510"
+  },
+  {
+   "id": 243255,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "BA 0510"
+  },
+  {
+   "id": 243256,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "BA 0985"
+  },
+  {
+   "id": 243257,
+   "kind": "objective",
+   "college": "College of the Siskiyous",
+   "course_code": "BA 1014"
+  },
+  {
+   "id": 243258,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "BA 1014"
+  },
+  {
+   "id": 243259,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "BA 1015"
+  },
+  {
+   "id": 243260,
+   "kind": "objective",
+   "college": "College of the Siskiyous",
+   "course_code": "BA 1016"
+  },
+  {
+   "id": 243261,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "BA 1016"
+  },
+  {
+   "id": 243262,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "BA 1025"
+  },
+  {
+   "id": 243263,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "BA 1034"
+  },
+  {
+   "id": 243264,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "BA 2929"
+  },
+  {
+   "id": 243265,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "BA 2949"
+  },
+  {
+   "id": 243266,
+   "kind": "objective",
+   "college": "College of the Siskiyous",
+   "course_code": "BIO 0891"
+  },
+  {
+   "id": 243267,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "BIO 0891"
+  },
+  {
+   "id": 243268,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "BIO 1028"
+  },
+  {
+   "id": 243269,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "BIO 1030"
+  },
+  {
+   "id": 243270,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "BIO 1600"
+  },
+  {
+   "id": 243271,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "BIO 2710"
+  },
+  {
+   "id": 243272,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "BIO 2929"
+  },
+  {
+   "id": 243273,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "BIO 2949"
+  },
+  {
+   "id": 243274,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "CCT 0350"
+  },
+  {
+   "id": 243275,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "CCT 9050"
+  },
+  {
+   "id": 243276,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "CHEM 1100"
+  },
+  {
+   "id": 243277,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "CHEM 2929"
+  },
+  {
+   "id": 243278,
+   "kind": "objective",
+   "college": "College of the Siskiyous",
+   "course_code": "COLL 0900"
+  },
+  {
+   "id": 243279,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "COLL 0900"
+  },
+  {
+   "id": 243280,
+   "kind": "objective",
+   "college": "College of the Siskiyous",
+   "course_code": "COMS 1004"
+  },
+  {
+   "id": 243281,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "COMS 1004"
+  },
+  {
+   "id": 243282,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "COMS 1101"
+  },
+  {
+   "id": 243283,
+   "kind": "objective",
+   "college": "College of the Siskiyous",
+   "course_code": "COMS 2929"
+  },
+  {
+   "id": 243284,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "COMS 2929"
+  },
+  {
+   "id": 243285,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "CSCI 0959"
+  },
+  {
+   "id": 243286,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "CSCI 1028"
+  },
+  {
+   "id": 243287,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "CSCI 2929"
+  },
+  {
+   "id": 243288,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "CSCI 2949"
+  },
+  {
+   "id": 243289,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "DSPS 0501"
+  },
+  {
+   "id": 243290,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "DSPS 0502"
+  },
+  {
+   "id": 243291,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "DSPS 0503"
+  },
+  {
+   "id": 243292,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "ECE 0958"
+  },
+  {
+   "id": 243293,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "ECE 2929"
+  },
+  {
+   "id": 243294,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "ECE 2949"
+  },
+  {
+   "id": 243295,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "ECE 9081"
+  },
+  {
+   "id": 243296,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "EDUC 0670"
+  },
+  {
+   "id": 243297,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "EDUC 0870"
+  },
+  {
+   "id": 243298,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "EDUC 0890"
+  },
+  {
+   "id": 243299,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "EDUC 0894"
+  },
+  {
+   "id": 243300,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "EDUC 0896"
+  },
+  {
+   "id": 243301,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "EDUC 1003"
+  },
+  {
+   "id": 243302,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "EDUC 1004"
+  },
+  {
+   "id": 243303,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "EDUC 1005"
+  },
+  {
+   "id": 243304,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "EDUC 670"
+  },
+  {
+   "id": 243305,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "EMS 0950"
+  },
+  {
+   "id": 243306,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "EMS 0951"
+  },
+  {
+   "id": 243307,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "EMS 0958"
+  },
+  {
+   "id": 243308,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "EMS 0959"
+  },
+  {
+   "id": 243309,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "EMS 0982"
+  },
+  {
+   "id": 243310,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "EMS 1001"
+  },
+  {
+   "id": 243311,
+   "kind": "objective",
+   "college": "College of the Siskiyous",
+   "course_code": "EMS 1952"
+  },
+  {
+   "id": 243312,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "EMS 1952"
+  },
+  {
+   "id": 243313,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "EMS 2949"
+  },
+  {
+   "id": 243314,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "EMS 3410"
+  },
+  {
+   "id": 243315,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "EMS 3420"
+  },
+  {
+   "id": 243316,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "EMS 9060"
+  },
+  {
+   "id": 243317,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "EMS 9065"
+  },
+  {
+   "id": 243318,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "EMS 9066"
+  },
+  {
+   "id": 243319,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "EMS 9080"
+  },
+  {
+   "id": 243320,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "EMS 9081"
+  },
+  {
+   "id": 243321,
+   "kind": "objective",
+   "college": "College of the Siskiyous",
+   "course_code": "ENGL 0519"
+  },
+  {
+   "id": 243322,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "ENGL 0519"
+  },
+  {
+   "id": 243323,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "ENGL 0599"
+  },
+  {
+   "id": 243324,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "ENGL 0600"
+  },
+  {
+   "id": 243325,
+   "kind": "objective",
+   "college": "College of the Siskiyous",
+   "course_code": "ENGL 0999"
+  },
+  {
+   "id": 243326,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "ENGL 0999"
+  },
+  {
+   "id": 243327,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "ENGL 2949"
+  },
+  {
+   "id": 243328,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "ENVR 0851"
+  },
+  {
+   "id": 243329,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "ESCI 0800"
+  },
+  {
+   "id": 243330,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "ESCI 0810"
+  },
+  {
+   "id": 243331,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "ESCI 0820"
+  },
+  {
+   "id": 243332,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "ESCI 0830"
+  },
+  {
+   "id": 243333,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "ESCI 0840"
+  },
+  {
+   "id": 243334,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "ESCI 0850"
+  },
+  {
+   "id": 243335,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "ESCI 0860"
+  },
+  {
+   "id": 243336,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "FCS 0610"
+  },
+  {
+   "id": 243337,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "FCS 2929"
+  },
+  {
+   "id": 243338,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "FIRE 0379"
+  },
+  {
+   "id": 243339,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "FIRE 0901"
+  },
+  {
+   "id": 243340,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "FIRE 0902"
+  },
+  {
+   "id": 243341,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "FIRE 0903"
+  },
+  {
+   "id": 243342,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "FIRE 0904"
+  },
+  {
+   "id": 243343,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "FIRE 0905"
+  },
+  {
+   "id": 243344,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "FIRE 0951"
+  },
+  {
+   "id": 243345,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "FIRE 0951A"
+  },
+  {
+   "id": 243346,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "FIRE 0952"
+  },
+  {
+   "id": 243347,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "FIRE 0966"
+  },
+  {
+   "id": 243348,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "FIRE 0967"
+  },
+  {
+   "id": 243349,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "FIRE 2949"
+  },
+  {
+   "id": 243350,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "FIRE 9001"
+  },
+  {
+   "id": 243351,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "FIRE 9002"
+  },
+  {
+   "id": 243352,
+   "kind": "objective",
+   "college": "College of the Siskiyous",
+   "course_code": "FIRE 9003"
+  },
+  {
+   "id": 243353,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "FIRE 9003"
+  },
+  {
+   "id": 243354,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "FIRE 9007"
+  },
+  {
+   "id": 243355,
+   "kind": "objective",
+   "college": "College of the Siskiyous",
+   "course_code": "FIRE 9011"
+  },
+  {
+   "id": 243356,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "FIRE 9011"
+  },
+  {
+   "id": 243357,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "FIRE 9012"
+  },
+  {
+   "id": 243358,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "FIRE 9013"
+  },
+  {
+   "id": 243359,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "FIRE 9016"
+  },
+  {
+   "id": 243360,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "FIRE 9020"
+  },
+  {
+   "id": 243361,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "FIRE 9022"
+  },
+  {
+   "id": 243362,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "FIRE 9088"
+  },
+  {
+   "id": 243363,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "FIRE 9122"
+  },
+  {
+   "id": 243364,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "FIRE 9123"
+  },
+  {
+   "id": 243365,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "FIRE 9124"
+  },
+  {
+   "id": 243366,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "FIRE 9125"
+  },
+  {
+   "id": 243367,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "FIRE 9127"
+  },
+  {
+   "id": 243368,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "FIRE 9128"
+  },
+  {
+   "id": 243369,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "FIRE 9130"
+  },
+  {
+   "id": 243370,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "FIRE 9166"
+  },
+  {
+   "id": 243371,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "FIRE 9167"
+  },
+  {
+   "id": 243372,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "FIRE 9169"
+  },
+  {
+   "id": 243373,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "FIRE 9179"
+  },
+  {
+   "id": 243374,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "FIRE 9181"
+  },
+  {
+   "id": 243375,
+   "kind": "objective",
+   "college": "College of the Siskiyous",
+   "course_code": "FIRE 9182"
+  },
+  {
+   "id": 243376,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "FIRE 9182"
+  },
+  {
+   "id": 243377,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "FIRE 9183"
+  },
+  {
+   "id": 243378,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "FIRE 9189"
+  },
+  {
+   "id": 243379,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "FIRE 9190"
+  },
+  {
+   "id": 243380,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "FIRE 9200"
+  },
+  {
+   "id": 243381,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "FIRE 9211"
+  },
+  {
+   "id": 243382,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "FIRE 9212"
+  },
+  {
+   "id": 243383,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "FIRE 9215"
+  },
+  {
+   "id": 243384,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "FIRE 9290"
+  },
+  {
+   "id": 243385,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "FIRE 9390"
+  },
+  {
+   "id": 243386,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "FIRE 9500"
+  },
+  {
+   "id": 243387,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "FIRE 9501"
+  },
+  {
+   "id": 243388,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "FIRE 9502"
+  },
+  {
+   "id": 243389,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "FIRE 9514"
+  },
+  {
+   "id": 243390,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "FIRE 9515"
+  },
+  {
+   "id": 243391,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "FIRE 9666"
+  },
+  {
+   "id": 243392,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "FIRE 9667"
+  },
+  {
+   "id": 243393,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "FIRE 9676"
+  },
+  {
+   "id": 243394,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "FIRE 9677"
+  },
+  {
+   "id": 243395,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "FOR 0380"
+  },
+  {
+   "id": 243396,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "Fire 9681"
+  },
+  {
+   "id": 243397,
+   "kind": "objective",
+   "college": "College of the Siskiyous",
+   "course_code": "GEOG 1112"
+  },
+  {
+   "id": 243398,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "GEOG 1112"
+  },
+  {
+   "id": 243399,
+   "kind": "objective",
+   "college": "College of the Siskiyous",
+   "course_code": "GUID 1002"
+  },
+  {
+   "id": 243400,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "GUID 1002"
+  },
+  {
+   "id": 243401,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "GUID 1005"
+  },
+  {
+   "id": 243402,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "GUID 1006"
+  },
+  {
+   "id": 243403,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "HEA 0519"
+  },
+  {
+   "id": 243404,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "HEA 0520"
+  },
+  {
+   "id": 243405,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "HEA 0521"
+  },
+  {
+   "id": 243406,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "HEA 0522"
+  },
+  {
+   "id": 243407,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "HEA 0525"
+  },
+  {
+   "id": 243408,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "HIST 2929"
+  },
+  {
+   "id": 243409,
+   "kind": "objective",
+   "college": "College of the Siskiyous",
+   "course_code": "HOSP 0502"
+  },
+  {
+   "id": 243410,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "HOSP 0502"
+  },
+  {
+   "id": 243411,
+   "kind": "objective",
+   "college": "College of the Siskiyous",
+   "course_code": "LIBR 1001"
+  },
+  {
+   "id": 243412,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "LIBR 1001"
+  },
+  {
+   "id": 243413,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "MATH 0500"
+  },
+  {
+   "id": 243414,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "MATH 0501"
+  },
+  {
+   "id": 243415,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "MATH 0502"
+  },
+  {
+   "id": 243416,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "MATH 0980"
+  },
+  {
+   "id": 243417,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "MCOM 0521"
+  },
+  {
+   "id": 243418,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "MCOM 0522"
+  },
+  {
+   "id": 243419,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "MFG 1010"
+  },
+  {
+   "id": 243420,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "MFG 1020"
+  },
+  {
+   "id": 243421,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "MFG 1112"
+  },
+  {
+   "id": 243422,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "MFG 1130"
+  },
+  {
+   "id": 243423,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "MFG 1232"
+  },
+  {
+   "id": 243424,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "MFG 1240"
+  },
+  {
+   "id": 243425,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "MFG 1340"
+  },
+  {
+   "id": 243426,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "MUS 0317"
+  },
+  {
+   "id": 243427,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "MUS 0506"
+  },
+  {
+   "id": 243428,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "MUS 0507"
+  },
+  {
+   "id": 243429,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "MUS 0508"
+  },
+  {
+   "id": 243430,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "MUS 0511"
+  },
+  {
+   "id": 243431,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "MUS 0516"
+  },
+  {
+   "id": 243432,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "MUS 0583"
+  },
+  {
+   "id": 243433,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "MUS 0588"
+  },
+  {
+   "id": 243434,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "MUS 0853"
+  },
+  {
+   "id": 243435,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "MUS 1226"
+  },
+  {
+   "id": 243436,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "MUS 1521"
+  },
+  {
+   "id": 243437,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "MUS 2035"
+  },
+  {
+   "id": 243438,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "MUS 2523"
+  },
+  {
+   "id": 243439,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "MUS 2929"
+  },
+  {
+   "id": 243440,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "MUS 2937"
+  },
+  {
+   "id": 243441,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "MUSI 1010"
+  },
+  {
+   "id": 243442,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "MUSI 1510"
+  },
+  {
+   "id": 243443,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "MUSI 1511"
+  },
+  {
+   "id": 243444,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "MUSI 2010"
+  },
+  {
+   "id": 243445,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "MUSI 2431"
+  },
+  {
+   "id": 243446,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "MUSI 2941"
+  },
+  {
+   "id": 243447,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "NR 9063"
+  },
+  {
+   "id": 243448,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "NR 9064"
+  },
+  {
+   "id": 243449,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "NURS 0962"
+  },
+  {
+   "id": 243450,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "NURS 0963"
+  },
+  {
+   "id": 243451,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "NURS 1047"
+  },
+  {
+   "id": 243452,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "NURS 1048"
+  },
+  {
+   "id": 243453,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "NURS 1131"
+  },
+  {
+   "id": 243454,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "NURS 2949"
+  },
+  {
+   "id": 243455,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "NURS 9067"
+  },
+  {
+   "id": 243456,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "OLAD 0501"
+  },
+  {
+   "id": 243457,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "OLAD 0502"
+  },
+  {
+   "id": 243458,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "OLAD 0503"
+  },
+  {
+   "id": 243459,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "OLAD 0504"
+  },
+  {
+   "id": 243460,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "OLAD 0505"
+  },
+  {
+   "id": 243461,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "OLAD 0506"
+  },
+  {
+   "id": 243462,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "OLAD 0508"
+  },
+  {
+   "id": 243463,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "OLAD 0509"
+  },
+  {
+   "id": 243464,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "OLAD 0511"
+  },
+  {
+   "id": 243465,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "OLAD 0512"
+  },
+  {
+   "id": 243466,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "OLAD 0513"
+  },
+  {
+   "id": 243467,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "OLAD 0514"
+  },
+  {
+   "id": 243468,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "OLAD 0515"
+  },
+  {
+   "id": 243469,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "OLAD 0516"
+  },
+  {
+   "id": 243470,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "OLAD 0518"
+  },
+  {
+   "id": 243471,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "OLAD 0519"
+  },
+  {
+   "id": 243472,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "OLAD 0531"
+  },
+  {
+   "id": 243473,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "OLAD 0533"
+  },
+  {
+   "id": 243474,
+   "kind": "objective",
+   "college": "College of the Siskiyous",
+   "course_code": "OLAD 0534"
+  },
+  {
+   "id": 243475,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "OLAD 0534"
+  },
+  {
+   "id": 243476,
+   "kind": "objective",
+   "college": "College of the Siskiyous",
+   "course_code": "OLAD 0535"
+  },
+  {
+   "id": 243477,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "OLAD 0535"
+  },
+  {
+   "id": 243478,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "OLAD 0536"
+  },
+  {
+   "id": 243479,
+   "kind": "objective",
+   "college": "College of the Siskiyous",
+   "course_code": "OLAD 0537"
+  },
+  {
+   "id": 243480,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "OLAD 0537"
+  },
+  {
+   "id": 243481,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "OLAD 0539"
+  },
+  {
+   "id": 243482,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "OLAD 0540"
+  },
+  {
+   "id": 243483,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "OLAD0510"
+  },
+  {
+   "id": 243484,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "PEFI 0519"
+  },
+  {
+   "id": 243485,
+   "kind": "objective",
+   "college": "College of the Siskiyous",
+   "course_code": "PEFI 0525"
+  },
+  {
+   "id": 243486,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "PEFI 0525"
+  },
+  {
+   "id": 243487,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "PEFI 0530"
+  },
+  {
+   "id": 243488,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "PEMA 1030"
+  },
+  {
+   "id": 243489,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "PEMA 1035"
+  },
+  {
+   "id": 243490,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "PEMA 1036"
+  },
+  {
+   "id": 243491,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "PEMA 1136"
+  },
+  {
+   "id": 243492,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "PHIL1021"
+  },
+  {
+   "id": 243493,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "PHYS 2929"
+  },
+  {
+   "id": 243494,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "POLS 1007"
+  },
+  {
+   "id": 243495,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "PSY 0503"
+  },
+  {
+   "id": 243496,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "PSY 0504"
+  },
+  {
+   "id": 243497,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "PSY 0505"
+  },
+  {
+   "id": 243498,
+   "kind": "objective",
+   "college": "College of the Siskiyous",
+   "course_code": "RBT 0501"
+  },
+  {
+   "id": 243499,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "RBT 0501"
+  },
+  {
+   "id": 243500,
+   "kind": "objective",
+   "college": "College of the Siskiyous",
+   "course_code": "SPAN 1010"
+  },
+  {
+   "id": 243501,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "SPAN 1010"
+  },
+  {
+   "id": 243502,
+   "kind": "objective",
+   "college": "College of the Siskiyous",
+   "course_code": "SPAN 2010"
+  },
+  {
+   "id": 243503,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "SPAN 2010"
+  },
+  {
+   "id": 243504,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "THEA 0531"
+  },
+  {
+   "id": 243505,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "THEA 0540"
+  },
+  {
+   "id": 243506,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "THEA 0550"
+  },
+  {
+   "id": 243507,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "THEA 0580"
+  },
+  {
+   "id": 243508,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "THEA 1310"
+  },
+  {
+   "id": 243509,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "WEE 0900"
+  },
+  {
+   "id": 243510,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "WEE 2010"
+  },
+  {
+   "id": 243511,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "WEE 2020"
+  },
+  {
+   "id": 243512,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "WELD 0958"
+  },
+  {
+   "id": 243513,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "WELD 1111"
+  },
+  {
+   "id": 243514,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "WELD 1114"
+  },
+  {
+   "id": 243515,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "WELD 2111"
+  },
+  {
+   "id": 243516,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "WELD2949"
+  },
+  {
+   "id": 243517,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "WORK 0502"
+  },
+  {
+   "id": 243518,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "WORK 0505"
+  },
+  {
+   "id": 243519,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "WORK 0506"
+  },
+  {
+   "id": 243520,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "WORK 0508"
+  },
+  {
+   "id": 243521,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "WORK 0515"
+  },
+  {
+   "id": 243522,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "WORK 0517"
+  },
+  {
+   "id": 243523,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "WORK 0518"
+  },
+  {
+   "id": 243524,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "WORK 0519"
+  },
+  {
+   "id": 243525,
+   "kind": "objective",
+   "college": "College of the Siskiyous",
+   "course_code": "WORK 0520"
+  },
+  {
+   "id": 243526,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "WORK 0520"
+  },
+  {
+   "id": 243527,
+   "kind": "objective",
+   "college": "College of the Siskiyous",
+   "course_code": "WORK 0521"
+  },
+  {
+   "id": 243528,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "WORK 0521"
+  },
+  {
+   "id": 243529,
+   "kind": "objective",
+   "college": "College of the Siskiyous",
+   "course_code": "WORK 0524"
+  },
+  {
+   "id": 243530,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "WORK 0524"
+  },
+  {
+   "id": 243531,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "WORK 0526"
+  },
+  {
+   "id": 243532,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "WORK 0528"
+  },
+  {
+   "id": 243533,
+   "kind": "objective",
+   "college": "College of the Siskiyous",
+   "course_code": "WORK 0529"
+  },
+  {
+   "id": 243534,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "WORK 0529"
+  },
+  {
+   "id": 243535,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "WORK 0530"
+  },
+  {
+   "id": 243536,
+   "kind": "objective",
+   "college": "College of the Siskiyous",
+   "course_code": "WORK 0537"
+  },
+  {
+   "id": 243537,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "WORK 0537"
+  },
+  {
+   "id": 243538,
+   "kind": "objective",
+   "college": "College of the Siskiyous",
+   "course_code": "WORK 0538"
+  },
+  {
+   "id": 243539,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "WORK 0538"
+  },
+  {
+   "id": 243540,
+   "kind": "objective",
+   "college": "College of the Siskiyous",
+   "course_code": "WORK 0539"
+  },
+  {
+   "id": 243541,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "WORK 0539"
+  },
+  {
+   "id": 243542,
+   "kind": "objective",
+   "college": "College of the Siskiyous",
+   "course_code": "WORK 0540"
+  },
+  {
+   "id": 243543,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "WORK 0540"
+  },
+  {
+   "id": 243544,
+   "kind": "objective",
+   "college": "College of the Siskiyous",
+   "course_code": "WORK 0541"
+  },
+  {
+   "id": 243545,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "WORK 0541"
+  },
+  {
+   "id": 243546,
+   "kind": "objective",
+   "college": "College of the Siskiyous",
+   "course_code": "WORK 0542"
+  },
+  {
+   "id": 243547,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "WORK 0542"
+  },
+  {
+   "id": 243548,
+   "kind": "objective",
+   "college": "College of the Siskiyous",
+   "course_code": "WORK 0543"
+  },
+  {
+   "id": 243549,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "WORK 0543"
+  },
+  {
+   "id": 243550,
+   "kind": "objective",
+   "college": "College of the Siskiyous",
+   "course_code": "WORK 0544"
+  },
+  {
+   "id": 243551,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "WORK 0544"
+  },
+  {
+   "id": 243552,
+   "kind": "objective",
+   "college": "College of the Siskiyous",
+   "course_code": "WORK 0545"
+  },
+  {
+   "id": 243553,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "WORK 0545"
+  },
+  {
+   "id": 243554,
+   "kind": "objective",
+   "college": "College of the Siskiyous",
+   "course_code": "WORK 0546"
+  },
+  {
+   "id": 243555,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "WORK 0546"
+  },
+  {
+   "id": 243556,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "XAC 0329"
+  },
+  {
+   "id": 243557,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "XAC 0330"
+  },
+  {
+   "id": 243558,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "XAC 0331"
+  },
+  {
+   "id": 243559,
+   "kind": "objective",
+   "college": "College of the Siskiyous",
+   "course_code": "XAC 0333"
+  },
+  {
+   "id": 243560,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "XAC 0333"
+  },
+  {
+   "id": 243561,
+   "kind": "objective",
+   "college": "College of the Siskiyous",
+   "course_code": "XAC 0334"
+  },
+  {
+   "id": 243562,
+   "kind": "objective",
+   "college": "College of the Siskiyous",
+   "course_code": "XAC 0335"
+  },
+  {
+   "id": 243563,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "XAC 0336"
+  },
+  {
+   "id": 243564,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "XCS 0304"
+  },
+  {
+   "id": 243565,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "XCS 0305"
+  },
+  {
+   "id": 243566,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "XCS 0386"
+  },
+  {
+   "id": 243567,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "XFW 0340"
+  },
+  {
+   "id": 243568,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "XFW 0341"
+  },
+  {
+   "id": 243569,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "XMT 0317"
+  },
+  {
+   "id": 243570,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "XMT 0358"
+  },
+  {
+   "id": 243571,
+   "kind": "objective",
+   "college": "College of the Siskiyous",
+   "course_code": "XNG 0111"
+  },
+  {
+   "id": 243572,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "XNG 0111"
+  },
+  {
+   "id": 243573,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "XNH 0310"
+  },
+  {
+   "id": 243574,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "XNH 0380"
+  },
+  {
+   "id": 243575,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "XNH 0390"
+  },
+  {
+   "id": 243576,
+   "kind": "objective",
+   "college": "College of the Siskiyous",
+   "course_code": "XOA 0301"
+  },
+  {
+   "id": 243577,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "XOA 0301"
+  },
+  {
+   "id": 243578,
+   "kind": "slo",
+   "college": "College of the Siskiyous",
+   "course_code": "XTR 0375"
+  }
+ ],
+ "rollback": "delete from public.course_outcomes where id in (243221, 243222, 243223, 243224, 243225, 243226, 243227, 243228, 243229, 243230, 243231, 243232, 243233, 243234, 243235, 243236, 243237, 243238, 243239, 243240, 243241, 243242, 243243, 243244, 243245, 243246, 243247, 243248, 243249, 243250, 243251, 243252, 243253, 243254, 243255, 243256, 243257, 243258, 243259, 243260, 243261, 243262, 243263, 243264, 243265, 243266, 243267, 243268, 243269, 243270, 243271, 243272, 243273, 243274, 243275, 243276, 243277, 243278, 243279, 243280, 243281, 243282, 243283, 243284, 243285, 243286, 243287, 243288, 243289, 243290, 243291, 243292, 243293, 243294, 243295, 243296, 243297, 243298, 243299, 243300, 243301, 243302, 243303, 243304, 243305, 243306, 243307, 243308, 243309, 243310, 243311, 243312, 243313, 243314, 243315, 243316, 243317, 243318, 243319, 243320, 243321, 243322, 243323, 243324, 243325, 243326, 243327, 243328, 243329, 243330, 243331, 243332, 243333, 243334, 243335, 243336, 243337, 243338, 243339, 243340, 243341, 243342, 243343, 243344, 243345, 243346, 243347, 243348, 243349, 243350, 243351, 243352, 243353, 243354, 243355, 243356, 243357, 243358, 243359, 243360, 243361, 243362, 243363, 243364, 243365, 243366, 243367, 243368, 243369, 243370, 243371, 243372, 243373, 243374, 243375, 243376, 243377, 243378, 243379, 243380, 243381, 243382, 243383, 243384, 243385, 243386, 243387, 243388, 243389, 243390, 243391, 243392, 243393, 243394, 243395, 243396, 243397, 243398, 243399, 243400, 243401, 243402, 243403, 243404, 243405, 243406, 243407, 243408, 243409, 243410, 243411, 243412, 243413, 243414, 243415, 243416, 243417, 243418, 243419, 243420, 243421, 243422, 243423, 243424, 243425, 243426, 243427, 243428, 243429, 243430, 243431, 243432, 243433, 243434, 243435, 243436, 243437, 243438, 243439, 243440, 243441, 243442, 243443, 243444, 243445, 243446, 243447, 243448, 243449, 243450, 243451, 243452, 243453, 243454, 243455, 243456, 243457, 243458, 243459, 243460, 243461, 243462, 243463, 243464, 243465, 243466, 243467, 243468, 243469, 243470, 243471, 243472, 243473, 243474, 243475, 243476, 243477, 243478, 243479, 243480, 243481, 243482, 243483, 243484, 243485, 243486, 243487, 243488, 243489, 243490, 243491, 243492, 243493, 243494, 243495, 243496, 243497, 243498, 243499, 243500, 243501, 243502, 243503, 243504, 243505, 243506, 243507, 243508, 243509, 243510, 243511, 243512, 243513, 243514, 243515, 243516, 243517, 243518, 243519, 243520, 243521, 243522, 243523, 243524, 243525, 243526, 243527, 243528, 243529, 243530, 243531, 243532, 243533, 243534, 243535, 243536, 243537, 243538, 243539, 243540, 243541, 243542, 243543, 243544, 243545, 243546, 243547, 243548, 243549, 243550, 243551, 243552, 243553, 243554, 243555, 243556, 243557, 243558, 243559, 243560, 243561, 243562, 243563, 243564, 243565, 243566, 243567, 243568, 243569, 243570, 243571, 243572, 243573, 243574, 243575, 243576, 243577, 243578);",
+ "rollback_by_key_if_error": null,
+ "rollback_note": "rollback deletes the ids the responses named. rollback_by_key_if_error is filed only when error is set: a batch may have committed without its response. It takes every row of the sent kinds and (college, read_run) pairs, including any an earlier load of the same read inserted.",
+ "live_check": {
+  "by": "Sky 881, one SELECT after the loads",
+  "at": "2027-01-02T01:56:57.351906+00:00",
+  "expected": {
+   "by_kind": {
+    "objective": {
+     "rows": 47,
+     "courses": 47,
+     "lines": 247
+    },
+    "slo": {
+     "rows": 311,
+     "courses": 311,
+     "lines": 1331
+    }
+   },
+   "md5": {
+    "objective": "e2ed977a20f0fcca25fae851de2d389c",
+    "slo": "69f0c4c8c49e5ee9afaa6e2241c6d02e"
+   }
+  },
+  "result": {
+   "by_kind": {
+    "objective": {
+     "rows": 47,
+     "courses": 47,
+     "lines": 247
+    },
+    "slo": {
+     "rows": 311,
+     "courses": 311,
+     "lines": 1331
+    }
+   },
+   "md5": {
+    "objective": "e2ed977a20f0fcca25fae851de2d389c",
+    "slo": "69f0c4c8c49e5ee9afaa6e2241c6d02e"
+   }
+  },
+  "md5_of": "college|course_code|kind|fingerprint, one line each, in byte order",
+  "ids": [
+   243221,
+   243578
+  ],
+  "table_rows": 189203,
+  "active": {
+   "College of the Siskiyous": {
+    "courses": 282,
+    "no_slos": 0,
+    "no_objectives": 176,
+    "neither": 0
+   }
+  },
+  "active_counted_with": "COURSE_KEY_SQL and FOLD_SQL of kb/course_key.py"
+ }
+}
