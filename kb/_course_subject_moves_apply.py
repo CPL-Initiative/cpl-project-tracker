@@ -58,6 +58,7 @@ SQL, SQL_BACK = STEM + ".sql", STEM + "_rollback.sql"
 CHAIN = "kb/alias_chain.py"
 STAMP = "_course_subject_move_from"
 BULK = sync.BULK_CONFIRM_FIELD
+READ_FIELDS = sync.FIELDS | {BULK, "mid_member_confirm"}
 GO = "Sam, typed in session on January 1, 2027, " + "; ".join(w + (" (%s)" % slug if slug else "") for w, slug in M.RULING)
 PY = sys.executable
 # Each inner list runs side by side; a list starts when the one before it is done.
@@ -192,7 +193,7 @@ def ids_of(p):
 def select(p):
     """One SELECT, one JSON value: every saved row this apply touches or must not override. A person's address reads 'person'."""
     moving, other = ids_of(p)
-    fields = sorted(sync.FIELDS | {BULK, "mid_member_confirm"})
+    fields = sorted(READ_FIELDS)
     return ("with asked as (select string_to_array(%s, ',') as moving, string_to_array(%s, ',') as other)\n"
             "select jsonb_build_object('read_at', now(), 'asked', (select md5(array_to_string(moving || other, ',')) from asked), 'rows',\n"
             " coalesce(jsonb_agg(jsonb_build_array(course_id, field, value, case when reviewer_email like '%%@bot' then reviewer_email else 'person' end,\n"
@@ -569,6 +570,8 @@ def report(p, diffs, riding, src, state):
     go = [r for r in p["credit"] if r["moves"]]
     L += ["- Credit records that follow a course that leaves by itself: %d of %d. The other %d name another course and stay." % (
               len(go), len(p["credit"]), len(p["credit"]) - len(go)),
+          "- Common courses that take the title of the larger group that joins them: %s."
+          % ("; ".join("%s, %s, from %s" % (p["alias"].get(e["home"], e["home"]), e["home_takes_the_title"], e["home_title"]) for e in p["groups"] if e.get("home_takes_the_title")) or "none"),
           "- Common courses that keep an entry and no credit record: %s. `kb/_identities_rebuild.py --drop-orphans` drops an entry, with a ruling."
           % (", ".join(p["_no_credit_left"]) or "none")]
     L += ["", "## Against the committed plan", ""]
@@ -578,7 +581,7 @@ def report(p, diffs, riding, src, state):
           "table and save its value as READ.json. `python3 kb/_course_subject_moves.py --plan --live READ.json`, then its `--dry-run --tmp DIR`; then "
           "this file with `--fresh-read READ.json`; commit. Then `--apply --fresh-read READ.json`, and commit every file it changed in one commit.",
           "2. Add this map to the count in `tests/honors_of_test.py`, run `scripts/check_generated.sh` and refresh what it names.",
-          "3. COBIx reviews that pull request. Read the live rows again; when the read differs, start at 1.",
+          "3. COBIx reviews that pull request. Just before the merge run `before_the_merge` of `%s`; when its answer is not the one written there, start at 1." % RECEIPT,
           "4. The merge. Its `kb/migrations/.apply` names `%s`, which must read applied before the next step." % SQL,
           "5. `supabase-rekey.yml` with `alias_map_path=%s`." % MAP,
           "6. `daily-dashboard.yml`, then `credential-catalog-sync.yml` (the live copy of the credit records), then `python3 kb/_build_cid_pattern_folds.py --refresh`, then `done_when` of `%s` on the live table." % RECEIPT,
@@ -590,19 +593,52 @@ def report(p, diffs, riding, src, state):
     return "\n".join(L)
 
 
+def short_list(ids):
+    """A SELECT of these M-IDs with each subject written once, so the statement stays short enough to paste."""
+    by = defaultdict(list)
+    for x in sorted(ids):
+        by[x.split(" ")[0]].append(x.split(" M")[1])
+    return ("select s || ' M' || n from (values %s) v(s, l), unnest(string_to_array(l, ' ')) n"
+            % ", ".join("(%s, %s)" % (two.lit(k), two.lit(" ".join(v))) for k, v in sorted(by.items())))
+
+
+def done_when(p):
+    """One short SELECT for after the land, and what it must read: the rows of this pass as the re-key leaves them, counted and as one md5."""
+    gone = [p["alias"].get(r["course_id"], r["course_id"]) for r in p["rows"] if r["after"] is None and r["field"] == "merge_into" and not r["course_id"].startswith("CN:")]
+    ours = sorted((p["alias"].get(r["course_id"], r["course_id"]), r["field"], p["alias"].get(r["after"], r["after"]) if r["field"] in curation_pointers.POINTER_FIELDS
+                   else r["after"]) for r in p["rows"] if r["after"] is not None)
+    return {"sql": "with old as (%s), stand as (%s), ours as (select course_id, field, value from public.kb_curation where reviewer_email = %s) "
+                   "select jsonb_build_object('ours', (select count(*) from ours), 'ours_md5', (select md5(string_agg(course_id || '|' || field || '|' || value, chr(10) "
+                   "order by course_id collate \"C\", field collate \"C\")) from ours), 'left_on_an_old_number', (select count(*) from public.kb_curation where course_id in "
+                   "(select * from old) or (field in ('merge_into', 'honors_of') and value in (select * from old))), 'still_folded_away', (select count(*) from "
+                   "public.kb_curation where field = 'merge_into' and course_id in (select * from stand)))"
+                   % (short_list(p["alias"]), short_list(gone), two.lit(M.COHORT)),
+            "expect": {"ours": len(ours), "ours_md5": hashlib.md5("\n".join("|".join(x) for x in ours).encode("utf-8")).hexdigest(),
+                       "left_on_an_old_number": 0, "still_folded_away": 0}}
+
+
+def last_read(whole):
+    """The short SELECT for just before the merge: every saved row of the read's fields as one count and one md5, and any row saved since.
+    `whole` is the whole read: {read_at, rows: [id, field, value, who, when, validated]}. The same answer means the plan still stands."""
+    rows = sorted((r[0], r[1], r[2] or "", r[3]) for r in whole["rows"])
+    who = "case when reviewer_email like '%@bot' then reviewer_email else 'person' end"
+    return {"sql": "select jsonb_build_object('rows', count(*), 'md5', md5(string_agg(course_id || '|' || field || '|' || coalesce(value, '') || '|' || %s, chr(10) "
+                   "order by course_id collate \"C\", field collate \"C\")), 'saved_since', coalesce(jsonb_agg(jsonb_build_array(course_id, field, value, %s, reviewed_at)) "
+                   "filter (where reviewed_at > %s), '[]'::jsonb)) from public.kb_curation where field in (%s) "
+                   "or (field = 'course_subject_decision' and reviewer_email not like '%%@bot')"
+                   % (who, who, two.lit(whole["read_at"]), ", ".join(map(two.lit, sorted(READ_FIELDS)))),
+            "expect": {"rows": len(rows), "md5": hashlib.md5("\n".join("|".join(r) for r in rows).encode("utf-8")).hexdigest(), "saved_since": []}}
+
+
 def receipt(p, read, state, steps=None):
-    gone = [r["course_id"] for r in p["rows"] if r["after"] is None and r["field"] == "merge_into"]
-    old = ", ".join(map(two.lit, sorted(p["alias"])))
     return {"_what": "Receipt for %s and for the re-key of %s." % (SQL, MAP), "state": state, "migration": SQL, "rollback": SQL_BACK,
             "filer": "kb/_course_subject_moves_apply.py", "plan": M.PLAN, "list": list(M.LISTS.values()), "table": "public.kb_curation", "cohort_reviewer_email": [M.COHORT],
             "ruling": GO, "live_read_at": read.get("read_at"), "live_read_is_a_stand_in": bool(read.get("stand_in")), "counts": p["counts"],
             "row_count": len(p["rows"]), "rows_by_kind": dict(Counter(r["kind"] for r in p["rows"])), "builders": steps or [],
-            "done_when": {"sql": "select jsonb_build_object('ours', (select count(*) from public.kb_curation where reviewer_email = %s), 'left_on_an_old_number', "
-                                 "(select count(*) from public.kb_curation where course_id in (%s) or (field in ('merge_into', 'honors_of') and value in (%s))), "
-                                 "'still_folded_away', (select count(*) from public.kb_curation where field = 'merge_into' and course_id in (%s)))"
-                                 % (two.lit(M.COHORT), old, old, ", ".join(two.lit(p["alias"].get(g, g)) for g in gone) or "null"),
-                          "expect": {"ours": sum(r["after"] is not None for r in p["rows"]), "left_on_an_old_number": 0, "still_folded_away": 0}},
-            "applied": None,
+            "before_the_merge": read.get("last_read"), "done_when": done_when(p), "applied": None,
+            "titles": [{"course": e["home"], "after": e["home_takes_the_title"], "before": e["home_title"], "field": "common_title",
+                        "file": "kb/coci_minted_singletons.json" if '"%s": {' % e["home"] in two.read("kb/coci_minted_singletons.json") else "kb/coci_minted_courses.json"}
+                       for e in p["groups"] if e.get("home_takes_the_title")],
             "credit": [dict(r, file="kb/coci_articulations.json", before=r["card"], after=r["goes_to"] if r["moves"] else r["card"]) for r in p["credit"]],
             "common_courses_left_with_no_credit_record": p["_no_credit_left"], "rows": p["rows"]}
 

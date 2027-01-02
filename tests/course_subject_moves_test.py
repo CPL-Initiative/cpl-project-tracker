@@ -92,6 +92,31 @@ check("a whole common course turned into some goes red", count_problems([dict(ro
 check("the three kinds held back name no class", not [r for r in rows if r["kind"] in HELD_BACK])
 check("the committed plan holds the list", not M.plan_problems(M.listed(), plan), M.plan_problems(M.listed(), plan)[:5])
 check("the page is the one the plan writes", two.read(M.PAGE) == M.page(plan, plan))
+takes = {e["home"]: e.get("home_takes_the_title") for e in plan["groups"] if e["route"] == "join"}
+check("where more classes join than a common course holds, it takes the larger group's title", {k: v for k, v in takes.items() if v}
+      == {"BSOT M10QB": "Word Processing", "HTEC M10DS": "Medical Assisting: Clinical"} and len(takes) == 5, takes)
+
+
+class Named:
+    """One common course of one class, one that two classes join, and the title saved on the first, or none."""
+    saved, records = {}, {}
+
+    def title(self, card):
+        return {"ABCD M1001": "Big", "WXYZ M1001": "Small"}[card]
+
+    def everywhere(self):
+        return {("CCC000000001", "x"): "WXYZ M1001"}
+
+
+def taken(saved=None, live=(), n=2):
+    c, e = Named(), {"route": "join", "home": "WXYZ M1001", "home_title": "Small", "from": ["ABCD M1001"], "courses": ["CCC00000000%d" % i for i in range(2, 2 + n)]}
+    c.saved = saved or {}
+    M.titles_of_joins([e], c, set(live))
+    return e.get("home_takes_the_title")
+
+
+check("one class that joins one changes no title", taken() == "Big" and taken(n=1) is None)
+check("a title saved on the smaller one stands, on file or live", taken({"WXYZ M1001": {"unified_title": "Small"}}) is None and taken(live=["WXYZ M1001"]) is None)
 held = [c for c in plan["courses"] if c["official"]]
 check("a class with a C-ID goes only with its whole common course", len(held) == 21 and {c["route"] for c in held} == {"recode"}, Counter(c["route"] for c in held))
 broken = copy.deepcopy(plan)

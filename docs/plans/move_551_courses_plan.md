@@ -73,8 +73,8 @@ Sam typed in session on January 1, 2027, *4:32 PM Pacific: "y to all 551 as reco
 
 | Classes | Join | Alike |
 |---|---|---|
-| HLTH M1038: Coalinga College HS 84, Medical Assisting Clinical and 1 more | HTEC M10DS Clinical Medical Assisting | 1 of 2 of the classes say so; titles 1.00, descriptions 0.27 |
-| ITIS M1475: Clovis Community College IS 16, Word Processing and 9 more | BSOT M10QB Word Processing - Word | 9 of 10 of the classes say so; titles 1.00, descriptions 0.69 |
+| HLTH M1038: Coalinga College HS 84, Medical Assisting Clinical and 1 more | HTEC M10DS Clinical Medical Assisting, which takes the title Medical Assisting: Clinical | 1 of 2 of the classes say so; titles 1.00, descriptions 0.27 |
+| ITIS M1475: Clovis Community College IS 16, Word Processing and 9 more | BSOT M10QB Word Processing - Word, which takes the title Word Processing | 9 of 10 of the classes say so; titles 1.00, descriptions 0.69 |
 | MUSI M1091: Sacramento City College MUSM 358, Pro Tools for Game Audio | MUSC M1091 Pro tools for Game Audio | 1 of 1 of the classes say so; titles 1.00, descriptions 0.77 |
 | RADT M1087: Orange Coast College DA A160, Clinical Experience 1 | DENT M1042 Clinical Experience 1 | 1 of 1 of the classes say so; titles 1.00, descriptions 0.30 |
 | RADT M1088: Orange Coast College DA A163, Clinical Experience 2 | DENT M1043 Clinical Experience 2 | 1 of 1 of the classes say so; titles 1.00, descriptions 0.36 |

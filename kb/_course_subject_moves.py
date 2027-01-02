@@ -75,6 +75,7 @@ SAME_TITLE, NEAR_TITLE, NEAR_TEXT, MARGIN = 0.2, 0.5, 0.9, 0.2
 SAMPLE = 150                                                             # courses of each subject in the recall test
 COHORT = "course-subject-moves@bot"
 CREDIT_STAMP = "_course_subject_move_credit_from"
+TITLE_STAMP = "_course_subject_move_title_from"
 
 
 def listed(blocks=tuple(LISTS)):
@@ -380,8 +381,22 @@ def route(rows, src, said, texts, live=None, shown={}):
         for c in g:
             c["route"] = e["route"]
         planned.append(e)
+    titles_of_joins(planned, cards, {alias_chain.resolve_id(r[0], maps) for r in (live or {}).get("rows") or () if r[1] == "unified_title"})
     honors = {h: b for h, b in two.honors_of.honors_map(cards.saved, live=set(cards.titles)).items() if b in recode}
     return number(courses, recode, honors, planned, to_read, cards, src)
+
+
+def titles_of_joins(planned, cards, named):
+    """Where more classes join a common course than it holds, it takes the title of the larger group. A title saved on it stands."""
+    held, came = held_on(cards), defaultdict(list)
+    for e in planned:
+        if e["route"] == "join":
+            came[e["home"]].append(e)
+    for home, es in came.items():
+        e = max(es, key=lambda x: (len(x["courses"]), x["from"]))
+        title = cards.title(e["from"][0])
+        if len(e["courses"]) > len(held.get(home, ())) and home not in named and not (cards.saved.get(home) or {}).get("unified_title") and title != e["home_title"]:
+            e["home_takes_the_title"] = title
 
 
 def number(courses, recode, honors, planned, to_read, cards, src):
@@ -626,6 +641,9 @@ def copied(p, docs):
                                     "typical_units": old.get("typical_units"), "origin": "curator mint",
                                     "corroboration_members": len(e["courses"]), "subject_spread": 1,
                                     "source_college_count": len({by_cn[cn]["college"] for cn in e["courses"]}), "confidence": 0.9}
+        if e.get("home_takes_the_title"):
+            record = courses.get(e["home"]) or docs["singletons"]["courses"][e["home"]]
+            record.update({TITLE_STAMP: record.get("common_title"), "common_title": e["home_takes_the_title"]})
     filed = docs["articulations"]
     to = {(r["card"], r["exhibit"]): r["goes_to"] for r in p["credit"] if r["moves"]}
     for g in filed["articulations"]:
@@ -777,7 +795,8 @@ def page(p, kept):
     for e in p["groups"]:
         if e["route"] == "join":
             L.append("| %s: %s%s | %s %s | %s of the classes say so; titles %.2f, descriptions %.2f |" % (
-                e["from"][0], one(line[e["courses"][0]]), " and %d more" % (len(e["courses"]) - 1) if len(e["courses"]) > 1 else "", e["home"], e["home_title"],
+                e["from"][0], one(line[e["courses"][0]]), " and %d more" % (len(e["courses"]) - 1) if len(e["courses"]) > 1 else "", e["home"],
+                e["home_title"] + (", which takes the title %s" % e["home_takes_the_title"] if e.get("home_takes_the_title") else ""),
                 e["said_so"], e["read"]["title"], e["read"]["description"]))
     L += ["", "## Every class leaves, for two subjects", ""]
     for x in p["recode"]:

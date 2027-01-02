@@ -14,6 +14,7 @@ Sam, typed in session on January 1, 2027, 4:32 PM Pacific: "y to all 551 as reco
 - Courses a person has placed by hand since: none.
 - Classes that joined since the ruling and move with their whole common course: none.
 - Credit records that follow a course that leaves by itself: 1 of 2. The other 1 name another course and stay.
+- Common courses that take the title of the larger group that joins them: HTEC M10DS, Medical Assisting: Clinical, from Clinical Medical Assisting; BSOT M10QB, Word Processing, from Word Processing - Word.
 - Common courses that keep an entry and no credit record: WELD M9012. `kb/_identities_rebuild.py --drop-orphans` drops an entry, with a ruling.
 
 ## Against the committed plan
@@ -24,7 +25,7 @@ No difference.
 
 1. After the night's build is done (its last start is 12:17 UTC): file the live rulings (the playbook's first step). Run `--select` on the live table and save its value as READ.json. `python3 kb/_course_subject_moves.py --plan --live READ.json`, then its `--dry-run --tmp DIR`; then this file with `--fresh-read READ.json`; commit. Then `--apply --fresh-read READ.json`, and commit every file it changed in one commit.
 2. Add this map to the count in `tests/honors_of_test.py`, run `scripts/check_generated.sh` and refresh what it names.
-3. COBIx reviews that pull request. Read the live rows again; when the read differs, start at 1.
+3. COBIx reviews that pull request. Just before the merge run `before_the_merge` of `kb/course_subject_moves_out/2027-01-02/receipt.json`; when its answer is not the one written there, start at 1.
 4. The merge. Its `kb/migrations/.apply` names `kb/migrations/2027-01-02_s881_move_551_courses.sql`, which must read applied before the next step.
 5. `supabase-rekey.yml` with `alias_map_path=kb/course_subject_moves_out/2027-01-02/alias_map.json`.
 6. `daily-dashboard.yml`, then `credential-catalog-sync.yml` (the live copy of the credit records), then `python3 kb/_build_cid_pattern_folds.py --refresh`, then `done_when` of `kb/course_subject_moves_out/2027-01-02/receipt.json` on the live table.
