@@ -235,6 +235,7 @@ withhold kb/reference/coci_program_*.csv
 withhold kb/reference/course_subject_moves_2027-01-01.csv
 withhold kb/reference/course_subject_moves_2027-01-01_not_covered.csv
 withhold kb/reference/course_subject_moves_2027-01-02.csv
+withhold kb/reference/course_subject_moves_2027-01-02_nurse_aides.csv
 withhold kb/reference/course_subject_moves_2027-01-02_plan.json
 withhold kb/reference/subject_code_decisions_cerritos_2026-11-21.json
 withhold kb/reference/subject_web_searches.json
