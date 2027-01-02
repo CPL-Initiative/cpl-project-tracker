@@ -1,0 +1,5674 @@
+{
+ "_what": "Receipt for kb/migrations/2027-01-02_s881_subject_codes_job8_b5_rest.sql: 391 rows for 293 local subject codes at 105 colleges, 2399 credit courses, each code under its common subject. kb_curation INSERTs under 18 cohorts: 16 batches, the remaining listings and the 10 nurse aide codes.",
+ "migration": "kb/migrations/2027-01-02_s881_subject_codes_job8_b5_rest.sql",
+ "rollback": "kb/migrations/2027-01-02_s881_subject_codes_job8_b5_rest_rollback.sql",
+ "table": "public.kb_curation",
+ "field": "subject_decision",
+ "cohort_reviewer_email": [
+  "subjects-lr-job8-b5-20270101@bot",
+  "subjects-lr-job8-b6-20270101@bot",
+  "subjects-lr-job8-b7-20270101@bot",
+  "subjects-lr-job8-b8-20270101@bot",
+  "subjects-lr-job8-b9-20270101@bot",
+  "subjects-lr-job8-b10-20270101@bot",
+  "subjects-lr-job8-b11-20270101@bot",
+  "subjects-lr-job8-b12-20270101@bot",
+  "subjects-lr-job8-b13-20270101@bot",
+  "subjects-lr-job8-b14-20270101@bot",
+  "subjects-lr-job8-b15-20270101@bot",
+  "subjects-lr-job8-b16-20270101@bot",
+  "subjects-lr-job8-b17-20270101@bot",
+  "subjects-lr-job8-b18-20270101@bot",
+  "subjects-lr-job8-b19-20270101@bot",
+  "subjects-lr-job8-b20-20270101@bot",
+  "subjects-lr-job8-rest-20270101@bot",
+  "subjects-lr-job8-aides-20270101@bot"
+ ],
+ "status": "not applied yet",
+ "ruling": "Sam, January 1, 2027, 8:14 PM PT, in session, to \"Should I file all 391 subject listings as recommended?\": \"Yes all\"",
+ "staged_by": {
+  "who": "COBIx, #3358",
+  "refile_sql_sha256": {
+   "batch_5": "830c0ac71104b22e4b4f82d922a35c5ba0942023567dd716ae296c00e195c834",
+   "batch_6": "37d58688cff75067ca5f8cee2f28e860649ae38c22450f26f825aceb3a17a0e7",
+   "batch_7": "4883b698f99986996c1f0899c0681f2c5aa09b7256476d1f4a195a1076e98bbe",
+   "batch_8": "2f30c73059302ab5a5f6fff7b833f00da07b7377254b9e7b22e84af75b586d69",
+   "batch_9": "3b417f06192808850c77bef8964d6019e359287e943244e16b47a792643fb32e",
+   "batch_10": "0b9688b31157333cdc5db720c928e384a7de30480c4bf6e3cd7010cee66cc6c4",
+   "batch_11": "6f28a025b88d5f6e7ae5523ae2d7faba484bfd9826dec108e9cd44d2a6e74d8d",
+   "batch_12": "8bec7b20d713bf556b2d8a32f39c6f96a01faf5a19352ea90249e602c795c382",
+   "batch_13": "5e86738d73ad49a6360deeec6c290a05eb4dbe03eb4bea5a1666701360a0be0a",
+   "batch_14": "6c4aac476e2e7baadf4ab2e9039358444afb5077f1dc7c46c11fdf161aa5e6d7",
+   "batch_15": "86a94597a6fda753f53df5851628b620fecffe14f39082e8fc48ec5f57ba3342",
+   "batch_16": "c4dc571876e3e110fbc63c6dd50fd9f1ac5a59798b60bac75f39f2cffa302321",
+   "batch_17": "c71e17aacd0f50039b0df651b70efa28d928deb16182866dfe1027dc1a1135e4",
+   "batch_18": "725b82c40268f129a8f7574cf4c75052d4778d9fd52f7bb2d677f6a1757ee9ae",
+   "batch_19": "84845898324eae55cf2ffa47e3c881683a61656bd10add0bd835f152ca784819",
+   "batch_20": "12bdd5efabf721a09df490488dc437bef3426e5cec35d2ec225ed2b30b10c72c",
+   "remaining_listings": "edbf59fe4255aace1e56f8d74f12c2de999475727b06106b469a55a0d5646b1f"
+  },
+  "differs_from_staged": [
+   "source: the words of Sam's typed yes, in place of the relayed answer",
+   "decided_at: the day of that yes",
+   "a refusal while the yes is not filled in",
+   "a read-back that counts each batch and names a key not filed",
+   "30 rows filed under another subject than the staged one, under by_answer",
+   "10 rows that no package held, under by_answer"
+  ]
+ },
+ "by_answer": {
+  "rows_that_follow_the_staged_code": 351,
+  "rows_that_follow_an_answer": 40,
+  "in_place_of_the_staged_code": 30,
+  "held_by_no_package": 10,
+  "rows": [
+   {
+    "question": 1,
+    "course_id": "SUBJ:barstow_community|NUAS|credit",
+    "staged_common_code": null,
+    "common_code": "HTEC",
+    "why": "the answer of January 1, 2027 puts every nurse aide course under HTEC, Health Care Ancillaries"
+   },
+   {
+    "question": 1,
+    "course_id": "SUBJ:columbia|NURSE|credit",
+    "staged_common_code": null,
+    "common_code": "HTEC",
+    "why": "the answer of January 1, 2027 puts every nurse aide course under HTEC, Health Care Ancillaries"
+   },
+   {
+    "question": 1,
+    "course_id": "SUBJ:copper_mountain|NA|credit",
+    "staged_common_code": "NRSR",
+    "common_code": "HTEC",
+    "why": "the answer of January 1, 2027 puts every nurse aide course under HTEC, Health Care Ancillaries"
+   },
+   {
+    "question": 1,
+    "course_id": "SUBJ:cuesta|NAST|credit",
+    "staged_common_code": null,
+    "common_code": "HTEC",
+    "why": "the answer of January 1, 2027 puts every nurse aide course under HTEC, Health Care Ancillaries"
+   },
+   {
+    "question": 1,
+    "course_id": "SUBJ:los_angeles_city|NRS HCA|credit",
+    "staged_common_code": null,
+    "common_code": "HTEC",
+    "why": "the answer of January 1, 2027 puts every nurse aide course under HTEC, Health Care Ancillaries"
+   },
+   {
+    "question": 1,
+    "course_id": "SUBJ:los_angeles_harbor|NRS HCA|credit",
+    "staged_common_code": null,
+    "common_code": "HTEC",
+    "why": "the answer of January 1, 2027 puts every nurse aide course under HTEC, Health Care Ancillaries"
+   },
+   {
+    "question": 1,
+    "course_id": "SUBJ:los_angeles_mission|NRS HCA|credit",
+    "staged_common_code": null,
+    "common_code": "HTEC",
+    "why": "the answer of January 1, 2027 puts every nurse aide course under HTEC, Health Care Ancillaries"
+   },
+   {
+    "question": 1,
+    "course_id": "SUBJ:los_angeles_southwest|NRS HCA|credit",
+    "staged_common_code": null,
+    "common_code": "HTEC",
+    "why": "the answer of January 1, 2027 puts every nurse aide course under HTEC, Health Care Ancillaries"
+   },
+   {
+    "question": 1,
+    "course_id": "SUBJ:riverside_city|NNA|credit",
+    "staged_common_code": null,
+    "common_code": "HTEC",
+    "why": "the answer of January 1, 2027 puts every nurse aide course under HTEC, Health Care Ancillaries"
+   },
+   {
+    "question": 1,
+    "course_id": "SUBJ:santa_barbara_city|CNA|credit",
+    "staged_common_code": null,
+    "common_code": "HTEC",
+    "why": "the answer of January 1, 2027 puts every nurse aide course under HTEC, Health Care Ancillaries"
+   },
+   {
+    "question": 1,
+    "course_id": "SUBJ:santa_rosa_junior|NRA|credit",
+    "staged_common_code": "NRSR",
+    "common_code": "HTEC",
+    "why": "the answer of January 1, 2027 puts every nurse aide course under HTEC, Health Care Ancillaries"
+   },
+   {
+    "question": 1,
+    "course_id": "SUBJ:sierra|NRSA|credit",
+    "staged_common_code": "NRSR",
+    "common_code": "HTEC",
+    "why": "the answer of January 1, 2027 puts every nurse aide course under HTEC, Health Care Ancillaries"
+   },
+   {
+    "question": 1,
+    "course_id": "SUBJ:southwestern|CNA|credit",
+    "staged_common_code": null,
+    "common_code": "HTEC",
+    "why": "the answer of January 1, 2027 puts every nurse aide course under HTEC, Health Care Ancillaries"
+   },
+   {
+    "question": 3,
+    "course_id": "SUBJ:ohlone|LSP|credit",
+    "staged_common_code": "LIBR",
+    "common_code": "LSKL",
+    "why": "no course teaches library work; both readers say LSKL, Learning Assistance or Learning Skills"
+   },
+   {
+    "question": 4,
+    "course_id": "SUBJ:long_beach_city|HS|credit",
+    "staged_common_code": "HLMS",
+    "common_code": "COUN",
+    "why": "its one course is work experience in human services, and the HS codes named Human Services were filed under COUN on December 31, 2026"
+   },
+   {
+    "question": 5,
+    "course_id": "SUBJ:columbia|SKLDV|credit",
+    "staged_common_code": "LSKL",
+    "common_code": "DSPS",
+    "why": "its one credit course serves students with verified disabilities; a second reading says DSPS"
+   },
+   {
+    "question": 5,
+    "course_id": "SUBJ:crafton_hills|EA|credit",
+    "staged_common_code": "LSKL",
+    "common_code": "DSPS",
+    "why": "every course serves students with disabilities; a second reading says DSPS"
+   },
+   {
+    "question": 5,
+    "course_id": "SUBJ:santa_rosa_junior|DRD|credit",
+    "staged_common_code": "COUN",
+    "common_code": "DSPS",
+    "why": "every course serves students with disabilities; both readers say DSPS"
+   },
+   {
+    "question": 6,
+    "course_id": "SUBJ:mt_san_jacinto|HEP|credit",
+    "staged_common_code": "IDST",
+    "common_code": null,
+    "not_a_subject": true,
+    "why": "the answer of November 28, 2026 reads Honors as no common subject (kb/subject_title_hunt/20261128_retired_or_fix.csv)"
+   },
+   {
+    "question": 7,
+    "course_id": "SUBJ:bakersfield|ACDV|credit",
+    "staged_common_code": "COUN",
+    "common_code": "LSKL",
+    "why": "the answers of November 28, 2026 put study skills and learning skills under LSKL, where all its courses stand"
+   },
+   {
+    "question": 8,
+    "course_id": "SUBJ:santiago_canyon|TELV|credit",
+    "staged_common_code": "FMED",
+    "common_code": "FTVE",
+    "why": "both courses study film and media, and neither teaches production; both readers say FTVE"
+   },
+   {
+    "question": 9,
+    "course_id": "SUBJ:butte|LM|credit",
+    "staged_common_code": "COUN",
+    "common_code": "FCSH",
+    "why": "its one course stands on FCSH M1039 with the Life Management courses of nine other colleges; a second reading says FCSH"
+   },
+   {
+    "question": 11,
+    "course_id": "SUBJ:orange_coast|NS|credit",
+    "staged_common_code": "ASTR",
+    "common_code": "ENGR",
+    "why": "the catalog describes all three credit courses as engineering design projects; a second reading says ENGR, Engineering"
+   },
+   {
+    "question": 12,
+    "course_id": "SUBJ:los_angeles_city|CO TECH|credit",
+    "staged_common_code": "ELCT",
+    "common_code": "ELET",
+    "why": "the filing of December 16, 2026 reads this code at both colleges as ELET, Electronics (kb/reference/subjects_d1_peer_votes_2026-12-16.csv, line 15)"
+   },
+   {
+    "question": 12,
+    "course_id": "SUBJ:los_angeles_southwest|CO TECH|credit",
+    "staged_common_code": "ITIS",
+    "common_code": "ELET",
+    "why": "the filing of December 16, 2026 reads this code at both colleges as ELET, Electronics (kb/reference/subjects_d1_peer_votes_2026-12-16.csv, line 15)"
+   },
+   {
+    "question": 14,
+    "course_id": "SUBJ:santa_barbara_city|TIS|credit",
+    "staged_common_code": "FLNG",
+    "common_code": "CINT",
+    "why": "the answer of December 25, 2026 puts two of its courses, 105 and 106, under CINT, Court Interpreting"
+   },
+   {
+    "question": 15,
+    "course_id": "SUBJ:orange_coast|CFT|credit",
+    "staged_common_code": "MANU",
+    "common_code": "PLST",
+    "why": "two of its three courses are composites, and palomar CMPST, Composites, goes to PLST; both readers say PLST"
+   },
+   {
+    "question": 16,
+    "course_id": "SUBJ:merritt|ENVST|credit",
+    "staged_common_code": "ECOL",
+    "common_code": "ENVS",
+    "why": "the same printed name at the same college, merritt ENVMT, was filed under ENVS, Environmental Technologies, on January 1, 2027"
+   },
+   {
+    "question": 17,
+    "course_id": "SUBJ:santa_rosa_junior|CSKL|credit",
+    "staged_common_code": "IDST",
+    "common_code": "COUN",
+    "why": "two codes with the names Basic Skills and College Skills go to COUN on the answers of January 1, 2027; both readers say COUN"
+   },
+   {
+    "question": 18,
+    "course_id": "SUBJ:diablo_valley|BUSEN|credit",
+    "staged_common_code": "ENTR",
+    "common_code": "BUSI",
+    "why": "the answer of January 1, 2027 keeps small business in Business, and its course 192 stands on BUSI M1283, kept in Business on December 27, 2026"
+   },
+   {
+    "question": 18,
+    "course_id": "SUBJ:glendale_community|ENRTE|credit",
+    "staged_common_code": "ENTR",
+    "common_code": "BUSI",
+    "why": "the answer of January 1, 2027 keeps small business in Business, and glendale_community ENTRE, the same printed name, reads BUSI"
+   },
+   {
+    "question": 18,
+    "course_id": "SUBJ:moreno_valley|ENP|credit",
+    "staged_common_code": "ENTR",
+    "common_code": "BUSI",
+    "why": "the answer of January 1, 2027 keeps small business in Business, and its course 50 stands on BUSI M1286, kept in Business on December 18, 2026"
+   },
+   {
+    "question": 18,
+    "course_id": "SUBJ:norco|ENP|credit",
+    "staged_common_code": "ENTR",
+    "common_code": "BUSI",
+    "why": "the answer of January 1, 2027 keeps small business in Business, and its course 50 stands on BUSI M1286, kept in Business on December 18, 2026"
+   },
+   {
+    "question": 18,
+    "course_id": "SUBJ:riverside_city|ENP|credit",
+    "staged_common_code": "ENTR",
+    "common_code": "BUSI",
+    "why": "the answer of January 1, 2027 keeps small business in Business, and its course 50 stands on BUSI M1286, kept in Business on December 18, 2026"
+   },
+   {
+    "question": 18,
+    "course_id": "SUBJ:santa_rosa_junior|ESHP|credit",
+    "staged_common_code": "ENTR",
+    "common_code": "BUSI",
+    "why": "the answer of January 1, 2027 keeps small business in Business, and the Entrepreneurship codes of thirteen other colleges read BUSI"
+   },
+   {
+    "question": 19,
+    "course_id": "SUBJ:cerro_coso_community|INDE|credit",
+    "staged_common_code": "ENGR",
+    "common_code": "MATH",
+    "why": "its one credit course is mathematics for the trades, and two codes of technical mathematics go to MATH in this file"
+   },
+   {
+    "question": 20,
+    "course_id": "SUBJ:irvine_valley|SRM|credit",
+    "staged_common_code": "ENVR",
+    "common_code": "ENVS",
+    "why": "three of its four subject courses stand under ENVS, and none teaches forestry"
+   },
+   {
+    "question": 21,
+    "course_id": "SUBJ:chabot|ESYS|credit",
+    "staged_common_code": "ELCT",
+    "common_code": "ELET",
+    "why": "six of its eight credit courses stand under ELET, where the Electronics Technology codes of three colleges were filed on December 31, 2026"
+   },
+   {
+    "question": 22,
+    "course_id": "SUBJ:coastline_community|BC|credit",
+    "staged_common_code": "HEIT",
+    "common_code": "BSOT",
+    "why": "three of its seven credit courses are office courses and three are medical coding and terminology"
+   },
+   {
+    "question": 23,
+    "course_id": "SUBJ:miracosta|MAP|credit",
+    "staged_common_code": "HEIT",
+    "common_code": "HTEC",
+    "why": "three of its thirteen courses teach clinical medical assisting, which the answer of January 1, 2027 puts under HTEC; three teach records, coding and billing"
+   }
+  ]
+ },
+ "ruling_for_the_nurse_aide_codes": {
+  "slug": "r-nurse-aide-courses-health-care-ancillaries-sam-2027-01-01",
+  "words": "put all nurse aide courses under health care ancillaries",
+  "at": "2027-01-01, 3:30 PM Pacific"
+ },
+ "replaces_an_earlier_filing": [
+  {
+   "course_id": "SUBJ:mt_san_jacinto|IPP|credit",
+   "common_code": "SLNG",
+   "filed_before": "SLNA",
+   "where": "kb/reference/subjects_d1_peer_votes_2026-12-16.csv, line 33"
+  },
+  {
+   "course_id": "SUBJ:skyline|ESTM|credit",
+   "common_code": "HVAC",
+   "filed_before": "CNST",
+   "where": "kb/reference/subjects_d1_peer_votes_2026-12-16.csv, line 19"
+  },
+  {
+   "course_id": "SUBJ:citrus|STEM|credit",
+   "common_code": "IDST",
+   "filed_before": "WEXP",
+   "where": "kb/reference/subjects_d1_peer_votes_2026-12-16.csv, line 50"
+  }
+ ],
+ "live_read_before": {
+  "at": "2027-01-02T04:14:53Z",
+  "query": "the 391 keys of the 16 batches, the remaining listings and the 10 nurse aide codes, any field",
+  "result": "none of the 391 keys"
+ },
+ "declared_rows": "-- declared-rows: public.kb_curation 391 max (add-only)",
+ "counted": {
+  "main": "b80dbf141a",
+  "credit_courses": 2399,
+  "by_batch": {
+   "batch_5": {
+    "rows": 10,
+    "credit_courses": 108
+   },
+   "batch_6": {
+    "rows": 10,
+    "credit_courses": 98
+   },
+   "batch_7": {
+    "rows": 10,
+    "credit_courses": 78
+   },
+   "batch_8": {
+    "rows": 10,
+    "credit_courses": 94
+   },
+   "batch_9": {
+    "rows": 10,
+    "credit_courses": 69
+   },
+   "batch_10": {
+    "rows": 10,
+    "credit_courses": 57
+   },
+   "batch_11": {
+    "rows": 10,
+    "credit_courses": 53
+   },
+   "batch_12": {
+    "rows": 10,
+    "credit_courses": 31
+   },
+   "batch_13": {
+    "rows": 10,
+    "credit_courses": 76
+   },
+   "batch_14": {
+    "rows": 10,
+    "credit_courses": 21
+   },
+   "batch_15": {
+    "rows": 10,
+    "credit_courses": 46
+   },
+   "batch_16": {
+    "rows": 10,
+    "credit_courses": 21
+   },
+   "batch_17": {
+    "rows": 10,
+    "credit_courses": 10
+   },
+   "batch_18": {
+    "rows": 10,
+    "credit_courses": 10
+   },
+   "batch_19": {
+    "rows": 10,
+    "credit_courses": 10
+   },
+   "batch_20": {
+    "rows": 10,
+    "credit_courses": 10
+   },
+   "remaining_listings": {
+    "rows": 221,
+    "credit_courses": 1574
+   },
+   "nurse_aide_codes": {
+    "rows": 10,
+    "credit_courses": 33
+   }
+  },
+  "credit_courses_on_active_programs": 1098,
+  "noncredit_courses_left_alone": 454,
+  "moved_since_staged": 0,
+  "codes_with_no_common_subject": 19,
+  "codes_with_this_common_subject_already": 272,
+  "codes_with_another_common_subject": 100
+ },
+ "held": [],
+ "rows": [
+  {
+   "course_id": "SUBJ:allan_hancock|COMPC|credit",
+   "common_code": "BSOT",
+   "local_title": "Computer Applications",
+   "was": {
+    "common_code": "BSOT",
+    "common_source": "cobi"
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:allan_hancock|EDTC|credit",
+   "common_code": "EDTC",
+   "local_title": "Educational Technologies",
+   "was": {
+    "common_code": "EDTC",
+    "common_source": "cobi"
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:allan_hancock|HLCR|credit",
+   "common_code": "HLTH",
+   "local_title": "Health Careers",
+   "was": {
+    "common_code": "NRSR",
+    "common_source": "cobi"
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:allan_hancock|LBRY|credit",
+   "common_code": "LIBR",
+   "local_title": "Library Skills",
+   "was": {
+    "common_code": "LIBR",
+    "common_source": "cobi"
+   },
+   "credit_courses": 5,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:allan_hancock|MB|credit",
+   "common_code": "HEIT",
+   "local_title": "Medical Billing",
+   "was": {
+    "common_code": "HTEC",
+    "common_source": "cobi"
+   },
+   "credit_courses": 4,
+   "noncredit_courses": 0,
+   "active_credit_courses": 1,
+   "batch": "batch_15"
+  },
+  {
+   "course_id": "SUBJ:allan_hancock|READ|credit",
+   "common_code": "READ",
+   "local_title": "Reading",
+   "was": {
+    "common_code": "READ",
+    "common_source": "subject_map"
+   },
+   "credit_courses": 4,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:allan_hancock|REC|credit",
+   "common_code": "RECR",
+   "local_title": "Recreation",
+   "was": {
+    "common_code": "RECR",
+    "common_source": "cobi"
+   },
+   "credit_courses": 6,
+   "noncredit_courses": 0,
+   "active_credit_courses": 5,
+   "batch": "batch_9"
+  },
+  {
+   "course_id": "SUBJ:allan_hancock|SPCOM|credit",
+   "common_code": "COMM",
+   "local_title": "Speech Communication",
+   "was": {
+    "common_code": "COMM",
+    "common_source": "cobi"
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:allan_hancock|SPECI|credit",
+   "common_code": "DSPS",
+   "local_title": "Special Instruction",
+   "was": {
+    "common_code": "IDST",
+    "common_source": "cobi"
+   },
+   "credit_courses": 6,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:allan_hancock|WFTL|credit",
+   "common_code": "FIRE",
+   "local_title": "Wildland Fire Logistics",
+   "was": {
+    "common_code": "FIRE",
+    "common_source": "cobi"
+   },
+   "credit_courses": 32,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:american_river|CALJA|credit",
+   "common_code": "FIRE",
+   "local_title": "Cal-JACs Firefighter Apprenticeship",
+   "was": {
+    "common_code": "EMST",
+    "common_source": "subject_map"
+   },
+   "credit_courses": 78,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:american_river|ELTRN|credit",
+   "common_code": "ELEC",
+   "local_title": "Electrician Trainee",
+   "was": {
+    "common_code": "ELEC",
+    "common_source": "cobi"
+   },
+   "credit_courses": 9,
+   "noncredit_courses": 0,
+   "active_credit_courses": 7,
+   "batch": "batch_6"
+  },
+  {
+   "course_id": "SUBJ:american_river|GLST|credit",
+   "common_code": "SOCS",
+   "local_title": null,
+   "was": {
+    "common_code": null,
+    "common_source": null
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 0,
+   "active_credit_courses": 1,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:american_river|PLUMB|credit",
+   "common_code": "PLMB",
+   "local_title": "Apprenticeship – Plumbing",
+   "was": {
+    "common_code": "PLMB",
+    "common_source": "subject_map"
+   },
+   "credit_courses": 37,
+   "noncredit_courses": 0,
+   "active_credit_courses": 37,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:antelope_valley|CA|credit",
+   "common_code": "ITIS",
+   "local_title": "Computer Applications",
+   "was": {
+    "common_code": null,
+    "common_source": null
+   },
+   "credit_courses": 22,
+   "noncredit_courses": 1,
+   "active_credit_courses": 20,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:antelope_valley|REC|credit",
+   "common_code": "RECR",
+   "local_title": "Recreational Leadership",
+   "was": {
+    "common_code": "RECR",
+    "common_source": "cobi"
+   },
+   "credit_courses": 2,
+   "noncredit_courses": 0,
+   "active_credit_courses": 2,
+   "batch": "batch_15"
+  },
+  {
+   "course_id": "SUBJ:bakersfield|ACDV|credit",
+   "common_code": "LSKL",
+   "local_title": "Academic Development",
+   "was": {
+    "common_code": "LSKL",
+    "common_source": "cobi"
+   },
+   "credit_courses": 11,
+   "noncredit_courses": 13,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:bakersfield|COMP|credit",
+   "common_code": "COMP",
+   "local_title": "Computer Science",
+   "was": {
+    "common_code": "COMP",
+    "common_source": "subject_map"
+   },
+   "credit_courses": 24,
+   "noncredit_courses": 0,
+   "active_credit_courses": 17,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:bakersfield|EMLS|credit",
+   "common_code": "ESOL",
+   "local_title": "English for Multilingual Students",
+   "was": {
+    "common_code": "ESOL",
+    "common_source": "subject_map"
+   },
+   "credit_courses": 11,
+   "noncredit_courses": 13,
+   "active_credit_courses": 2,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:bakersfield|HOSP|credit",
+   "common_code": "HOSP",
+   "local_title": "Hospitality",
+   "was": {
+    "common_code": null,
+    "common_source": null
+   },
+   "credit_courses": 4,
+   "noncredit_courses": 0,
+   "active_credit_courses": 4,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:bakersfield|MEDS|credit",
+   "common_code": "HTEC",
+   "local_title": "Medical Science",
+   "was": {
+    "common_code": "RSPT",
+    "common_source": "cobi"
+   },
+   "credit_courses": 11,
+   "noncredit_courses": 4,
+   "active_credit_courses": 6,
+   "batch": "batch_7"
+  },
+  {
+   "course_id": "SUBJ:bakersfield|TECM|credit",
+   "common_code": "MATH",
+   "local_title": "Technical Mathematics",
+   "was": {
+    "common_code": "MATH",
+    "common_source": "cobi"
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 0,
+   "active_credit_courses": 1,
+   "batch": "batch_20"
+  },
+  {
+   "course_id": "SUBJ:bakersfield|WOOD|credit",
+   "common_code": "WWKC",
+   "local_title": "Woodworking",
+   "was": {
+    "common_code": "WWKC",
+    "common_source": "cobi"
+   },
+   "credit_courses": 3,
+   "noncredit_courses": 0,
+   "active_credit_courses": 2,
+   "batch": "batch_14"
+  },
+  {
+   "course_id": "SUBJ:barstow_community|BARB|credit",
+   "common_code": "BARB",
+   "local_title": "Barbering",
+   "was": {
+    "common_code": "BARB",
+    "common_source": "subject_map"
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:barstow_community|BCTT|credit",
+   "common_code": "CNST",
+   "local_title": "Building Construction Trade Technology",
+   "was": {
+    "common_code": "CNST",
+    "common_source": "cobi"
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 0,
+   "active_credit_courses": 1,
+   "batch": "batch_17"
+  },
+  {
+   "course_id": "SUBJ:barstow_community|NUAS|credit",
+   "common_code": "HTEC",
+   "local_title": "Nursing Assistant",
+   "was": {
+    "common_code": "NRSR",
+    "common_source": "cobi"
+   },
+   "credit_courses": 3,
+   "noncredit_courses": 3,
+   "active_credit_courses": 0,
+   "batch": "nurse_aide_codes"
+  },
+  {
+   "course_id": "SUBJ:berkeley_city|LIS|credit",
+   "common_code": "LIBR",
+   "local_title": "Library Information Studies",
+   "was": {
+    "common_code": "LIBR",
+    "common_source": "cobi"
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 3,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:butte|AGS|credit",
+   "common_code": "AGRI",
+   "local_title": "Agriculture Science",
+   "was": {
+    "common_code": "AGRI",
+    "common_source": "cobi"
+   },
+   "credit_courses": 10,
+   "noncredit_courses": 0,
+   "active_credit_courses": 9,
+   "batch": "batch_5"
+  },
+  {
+   "course_id": "SUBJ:butte|DSPS|credit",
+   "common_code": "DSPS",
+   "local_title": "Disabled Students Programs and Services",
+   "was": {
+    "common_code": "DSPS",
+    "common_source": "subject_map"
+   },
+   "credit_courses": 5,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:butte|HIM|credit",
+   "common_code": "HEIT",
+   "local_title": "Health Information Management",
+   "was": {
+    "common_code": "HEIT",
+    "common_source": "cobi"
+   },
+   "credit_courses": 6,
+   "noncredit_courses": 0,
+   "active_credit_courses": 6,
+   "batch": "batch_8"
+  },
+  {
+   "course_id": "SUBJ:butte|LIS|credit",
+   "common_code": "LIBR",
+   "local_title": "Library and Information Science",
+   "was": {
+    "common_code": "LIBR",
+    "common_source": "cobi"
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:butte|LM|credit",
+   "common_code": "FCSH",
+   "local_title": "Life Management",
+   "was": {
+    "common_code": "COUN",
+    "common_source": "cobi"
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:cabrillo|READ|credit",
+   "common_code": "READ",
+   "local_title": "Reading",
+   "was": {
+    "common_code": "READ",
+    "common_source": "subject_map"
+   },
+   "credit_courses": 20,
+   "noncredit_courses": 1,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:cerritos|EMLS|credit",
+   "common_code": "ESOL",
+   "local_title": "English for Multilingual Students",
+   "was": {
+    "common_code": "ESOL",
+    "common_source": "subject_map"
+   },
+   "credit_courses": 2,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:cerritos|ENGT|credit",
+   "common_code": "ENGT",
+   "local_title": "Engineering Design Technology",
+   "was": {
+    "common_code": "ENGT",
+    "common_source": "subject_map"
+   },
+   "credit_courses": 29,
+   "noncredit_courses": 0,
+   "active_credit_courses": 29,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:cerritos|NPD|credit",
+   "common_code": "MANU",
+   "local_title": "New Product Development",
+   "was": {
+    "common_code": "MANU",
+    "common_source": "cobi"
+   },
+   "credit_courses": 7,
+   "noncredit_courses": 0,
+   "active_credit_courses": 5,
+   "batch": "batch_8"
+  },
+  {
+   "course_id": "SUBJ:cerritos|READ|credit",
+   "common_code": "READ",
+   "local_title": "Reading",
+   "was": {
+    "common_code": "READ",
+    "common_source": "subject_map"
+   },
+   "credit_courses": 6,
+   "noncredit_courses": 0,
+   "active_credit_courses": 2,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:cerro_coso_community|ICC|credit",
+   "common_code": "LIBR",
+   "local_title": "Information Competency",
+   "was": {
+    "common_code": "LIBR",
+    "common_source": "cobi"
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:cerro_coso_community|INDE|credit",
+   "common_code": "MATH",
+   "local_title": "Industrial Engineering",
+   "was": {
+    "common_code": "ENGR",
+    "common_source": "cobi"
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 0,
+   "active_credit_courses": 1,
+   "batch": "batch_19"
+  },
+  {
+   "course_id": "SUBJ:cerro_coso_community|MIDW|credit",
+   "common_code": "HLTH",
+   "local_title": "Midwifery",
+   "was": {
+    "common_code": "HLTH",
+    "common_source": "cobi"
+   },
+   "credit_courses": 19,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:cerro_coso_community|SORL|credit",
+   "common_code": "RECR",
+   "local_title": "Sustainable Outdoor Recreation Leadership",
+   "was": {
+    "common_code": "RECR",
+    "common_source": "cobi"
+   },
+   "credit_courses": 6,
+   "noncredit_courses": 0,
+   "active_credit_courses": 6,
+   "batch": "batch_8"
+  },
+  {
+   "course_id": "SUBJ:chabot|ESYS|credit",
+   "common_code": "ELET",
+   "local_title": "Electronic Systems Technology",
+   "was": {
+    "common_code": "ELCT",
+    "common_source": "cobi"
+   },
+   "credit_courses": 8,
+   "noncredit_courses": 10,
+   "active_credit_courses": 7,
+   "batch": "batch_6"
+  },
+  {
+   "course_id": "SUBJ:chabot|GEOS|credit",
+   "common_code": "GEOL",
+   "local_title": "Geological Sciences",
+   "was": {
+    "common_code": "GEOL",
+    "common_source": "cobi"
+   },
+   "credit_courses": 8,
+   "noncredit_courses": 0,
+   "active_credit_courses": 8,
+   "batch": "batch_6"
+  },
+  {
+   "course_id": "SUBJ:chabot|LIBS|credit",
+   "common_code": "LIBR",
+   "local_title": "Library Studies",
+   "was": {
+    "common_code": "LIBR",
+    "common_source": "cobi"
+   },
+   "credit_courses": 2,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:chabot|PHEACJUD|credit",
+   "common_code": "KINE",
+   "local_title": "Physical Education",
+   "was": {
+    "common_code": "KINE",
+    "common_source": "cobi"
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:chaffey|CISGAME|credit",
+   "common_code": "COMP",
+   "local_title": "Computer Information Systems: Game Development",
+   "was": {
+    "common_code": "ITIS",
+    "common_source": "cobi"
+   },
+   "credit_courses": 4,
+   "noncredit_courses": 0,
+   "active_credit_courses": 4,
+   "batch": "batch_10"
+  },
+  {
+   "course_id": "SUBJ:chaffey|CISHDSP|credit",
+   "common_code": "ITIS",
+   "local_title": "Computer Information Systems Hardware",
+   "was": {
+    "common_code": "ITIS",
+    "common_source": "cobi"
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 0,
+   "active_credit_courses": 1,
+   "batch": "batch_18"
+  },
+  {
+   "course_id": "SUBJ:chaffey|IETMECH|credit",
+   "common_code": "ELMT",
+   "local_title": "Industrial Electrical Technology: Mechatronics",
+   "was": {
+    "common_code": "ROBO",
+    "common_source": "cobi"
+   },
+   "credit_courses": 4,
+   "noncredit_courses": 0,
+   "active_credit_courses": 4,
+   "batch": "batch_10"
+  },
+  {
+   "course_id": "SUBJ:citrus|SPWG|credit",
+   "common_code": "DIES",
+   "local_title": "Stationary Power Generation",
+   "was": {
+    "common_code": "DIES",
+    "common_source": "cobi"
+   },
+   "credit_courses": 3,
+   "noncredit_courses": 0,
+   "active_credit_courses": 3,
+   "batch": "batch_12"
+  },
+  {
+   "course_id": "SUBJ:citrus|STEM|credit",
+   "common_code": "IDST",
+   "local_title": "Science, Technology, Engineering & Math",
+   "was": {
+    "common_code": "WEXP",
+    "common_source": "cobi"
+   },
+   "credit_courses": 11,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:city_of_san_francisco|BSEN|credit",
+   "common_code": "BUSI",
+   "local_title": "Business English",
+   "was": {
+    "common_code": "BSOT",
+    "common_source": "cobi"
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 0,
+   "active_credit_courses": 1,
+   "batch": "batch_17"
+  },
+  {
+   "course_id": "SUBJ:city_of_san_francisco|BSMA|credit",
+   "common_code": "MATH",
+   "local_title": "Business Mathematics",
+   "was": {
+    "common_code": "BSOT",
+    "common_source": "cobi"
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 0,
+   "active_credit_courses": 1,
+   "batch": "batch_17"
+  },
+  {
+   "course_id": "SUBJ:city_of_san_francisco|CLAS|credit",
+   "common_code": "CLAS",
+   "local_title": "Classics",
+   "was": {
+    "common_code": "CLAS",
+    "common_source": "cobi"
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 0,
+   "active_credit_courses": 1,
+   "batch": "batch_18"
+  },
+  {
+   "course_id": "SUBJ:city_of_san_francisco|DSPS|credit",
+   "common_code": "DSPS",
+   "local_title": "Disability Services & Programs for Students",
+   "was": {
+    "common_code": "DSPS",
+    "common_source": "subject_map"
+   },
+   "credit_courses": 7,
+   "noncredit_courses": 20,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:city_of_san_francisco|HCT|credit",
+   "common_code": "HTEC",
+   "local_title": "Health Care Technology",
+   "was": {
+    "common_code": "HTEC",
+    "common_source": "cobi"
+   },
+   "credit_courses": 10,
+   "noncredit_courses": 0,
+   "active_credit_courses": 7,
+   "batch": "batch_6"
+  },
+  {
+   "course_id": "SUBJ:city_of_san_francisco|LI S|credit",
+   "common_code": "LIBR",
+   "local_title": "Library Information Skills",
+   "was": {
+    "common_code": "LIBR",
+    "common_source": "cobi"
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 0,
+   "active_credit_courses": 1,
+   "batch": "batch_19"
+  },
+  {
+   "course_id": "SUBJ:city_of_san_francisco|PHST|credit",
+   "common_code": "ETHS",
+   "local_title": "Philippine Studies",
+   "was": {
+    "common_code": "ETHS",
+    "common_source": "cobi"
+   },
+   "credit_courses": 8,
+   "noncredit_courses": 0,
+   "active_credit_courses": 7,
+   "batch": "batch_6"
+  },
+  {
+   "course_id": "SUBJ:clovis_community|FN|credit",
+   "common_code": "FDNT",
+   "local_title": "Foods and Nutrition",
+   "was": {
+    "common_code": null,
+    "common_source": null
+   },
+   "credit_courses": 2,
+   "noncredit_courses": 0,
+   "active_credit_courses": 2,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:clovis_community|HOSP|credit",
+   "common_code": "HOSP",
+   "local_title": "Hospitality Management",
+   "was": {
+    "common_code": null,
+    "common_source": null
+   },
+   "credit_courses": 2,
+   "noncredit_courses": 0,
+   "active_credit_courses": 2,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:clovis_community|OT|credit",
+   "common_code": "BSOT",
+   "local_title": "Office Technology",
+   "was": {
+    "common_code": null,
+    "common_source": null
+   },
+   "credit_courses": 2,
+   "noncredit_courses": 0,
+   "active_credit_courses": 2,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:clovis_community|REHT|credit",
+   "common_code": "RHAB",
+   "local_title": "Rehabilitation Aide",
+   "was": {
+    "common_code": "RHAB",
+    "common_source": "cobi"
+   },
+   "credit_courses": 3,
+   "noncredit_courses": 0,
+   "active_credit_courses": 3,
+   "batch": "batch_12"
+  },
+  {
+   "course_id": "SUBJ:coalinga|AET|credit",
+   "common_code": "AGEN",
+   "local_title": "Agriculture Engineering Tech",
+   "was": {
+    "common_code": "ENVS",
+    "common_source": "cobi"
+   },
+   "credit_courses": 2,
+   "noncredit_courses": 0,
+   "active_credit_courses": 2,
+   "batch": "batch_14"
+  },
+  {
+   "course_id": "SUBJ:coalinga|COM|credit",
+   "common_code": "COMM",
+   "local_title": "Communication",
+   "was": {
+    "common_code": "COMM",
+    "common_source": "cobi"
+   },
+   "credit_courses": 5,
+   "noncredit_courses": 0,
+   "active_credit_courses": 5,
+   "batch": "batch_9"
+  },
+  {
+   "course_id": "SUBJ:coalinga|IMT|credit",
+   "common_code": "IMNT",
+   "local_title": "Industrial Mechanics Tech",
+   "was": {
+    "common_code": "IMNT",
+    "common_source": "cobi"
+   },
+   "credit_courses": 4,
+   "noncredit_courses": 0,
+   "active_credit_courses": 3,
+   "batch": "batch_11"
+  },
+  {
+   "course_id": "SUBJ:coalinga|VNPT|credit",
+   "common_code": "NURP",
+   "local_title": "Vocational Nursing and Psych T",
+   "was": {
+    "common_code": "NURP",
+    "common_source": "cobi"
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:coastline_community|BC|credit",
+   "common_code": "BSOT",
+   "local_title": "Business Computing",
+   "was": {
+    "common_code": "HTEC",
+    "common_source": "cobi"
+   },
+   "credit_courses": 7,
+   "noncredit_courses": 4,
+   "active_credit_courses": 4,
+   "batch": "batch_10"
+  },
+  {
+   "course_id": "SUBJ:coastline_community|FN|credit",
+   "common_code": "FDNT",
+   "local_title": "Foods & Nutrition",
+   "was": {
+    "common_code": null,
+    "common_source": null
+   },
+   "credit_courses": 9,
+   "noncredit_courses": 1,
+   "active_credit_courses": 9,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:coastline_community|MCOM|credit",
+   "common_code": "FTVE",
+   "local_title": "Radio, TV, Film",
+   "was": {
+    "common_code": "FTVE",
+    "common_source": "cobi"
+   },
+   "credit_courses": 2,
+   "noncredit_courses": 0,
+   "active_credit_courses": 1,
+   "batch": "batch_16"
+  },
+  {
+   "course_id": "SUBJ:college_of_alameda|APPR|credit",
+   "common_code": "AUTB",
+   "local_title": "Apprenticeship",
+   "was": {
+    "common_code": "AUTB",
+    "common_source": "subject_map"
+   },
+   "credit_courses": 22,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:college_of_alameda|LIS|credit",
+   "common_code": "LIBR",
+   "local_title": "Library Information Studies",
+   "was": {
+    "common_code": "LIBR",
+    "common_source": "cobi"
+   },
+   "credit_courses": 3,
+   "noncredit_courses": 1,
+   "active_credit_courses": 2,
+   "batch": "batch_13"
+  },
+  {
+   "course_id": "SUBJ:college_of_marin|COMP|credit",
+   "common_code": "COMP",
+   "local_title": "Computer Science",
+   "was": {
+    "common_code": "COMP",
+    "common_source": "subject_map"
+   },
+   "credit_courses": 12,
+   "noncredit_courses": 0,
+   "active_credit_courses": 9,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:college_of_the_canyons|BEERST|credit",
+   "common_code": "HOSP",
+   "local_title": "Beer Studies",
+   "was": {
+    "common_code": "AGPR",
+    "common_source": "cobi"
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 0,
+   "active_credit_courses": 1,
+   "batch": "batch_17"
+  },
+  {
+   "course_id": "SUBJ:college_of_the_canyons|CCE|credit",
+   "common_code": "IDST",
+   "local_title": "Civic Engagement and Community-Based Learning",
+   "was": {
+    "common_code": "IDST",
+    "common_source": "cobi"
+   },
+   "credit_courses": 2,
+   "noncredit_courses": 0,
+   "active_credit_courses": 1,
+   "batch": "batch_16"
+  },
+  {
+   "course_id": "SUBJ:college_of_the_desert|AIS|credit",
+   "common_code": "BSOT",
+   "local_title": "Applications & Information Systems",
+   "was": {
+    "common_code": "ETHA",
+    "common_source": "subject_map"
+   },
+   "credit_courses": 22,
+   "noncredit_courses": 0,
+   "active_credit_courses": 13,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:college_of_the_desert|CART|credit",
+   "common_code": "CULN",
+   "local_title": "Culinary Arts",
+   "was": {
+    "common_code": "CULN",
+    "common_source": "subject_map"
+   },
+   "credit_courses": 24,
+   "noncredit_courses": 31,
+   "active_credit_courses": 17,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:college_of_the_desert|DSPS|credit",
+   "common_code": "DSPS",
+   "local_title": "Disabled Students",
+   "was": {
+    "common_code": "DSPS",
+    "common_source": "subject_map"
+   },
+   "credit_courses": 9,
+   "noncredit_courses": 16,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:college_of_the_desert|ENGT|credit",
+   "common_code": "ENGT",
+   "local_title": "Engineering Technology",
+   "was": {
+    "common_code": "ENGT",
+    "common_source": "subject_map"
+   },
+   "credit_courses": 13,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:college_of_the_desert|G|credit",
+   "common_code": "GEOL",
+   "local_title": "Geology",
+   "was": {
+    "common_code": "GEOL",
+    "common_source": "cobi"
+   },
+   "credit_courses": 5,
+   "noncredit_courses": 0,
+   "active_credit_courses": 5,
+   "batch": "batch_9"
+  },
+  {
+   "course_id": "SUBJ:college_of_the_desert|HEALTH SCIENCES|credit",
+   "common_code": "HLTH",
+   "local_title": "Health Sciences",
+   "was": {
+    "common_code": "HLTH",
+    "common_source": "cobi"
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:college_of_the_desert|LIS|credit",
+   "common_code": "LIBR",
+   "local_title": "Library & Information Studies",
+   "was": {
+    "common_code": "BSKL",
+    "common_source": "cobi"
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 4,
+   "active_credit_courses": 1,
+   "batch": "batch_19"
+  },
+  {
+   "course_id": "SUBJ:college_of_the_desert|MESA|credit",
+   "common_code": "COUN",
+   "local_title": "Mathematics, Engineering & Science Achievement",
+   "was": {
+    "common_code": "COUN",
+    "common_source": "cobi"
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:college_of_the_desert|RDG|credit",
+   "common_code": "READ",
+   "local_title": "Reading",
+   "was": {
+    "common_code": "READ",
+    "common_source": "cobi"
+   },
+   "credit_courses": 2,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:college_of_the_desert|RED|credit",
+   "common_code": "REAL",
+   "local_title": "Real Estate Development",
+   "was": {
+    "common_code": "REAL",
+    "common_source": "cobi"
+   },
+   "credit_courses": 3,
+   "noncredit_courses": 0,
+   "active_credit_courses": 3,
+   "batch": "batch_12"
+  },
+  {
+   "course_id": "SUBJ:college_of_the_redwoods|AQUA|credit",
+   "common_code": "AGPR",
+   "local_title": "Aquaculture",
+   "was": {
+    "common_code": "AGPR",
+    "common_source": "cobi"
+   },
+   "credit_courses": 5,
+   "noncredit_courses": 0,
+   "active_credit_courses": 4,
+   "batch": "batch_10"
+  },
+  {
+   "course_id": "SUBJ:college_of_the_redwoods|CET|credit",
+   "common_code": "ELET",
+   "local_title": "Computers & Electronics Tech",
+   "was": {
+    "common_code": "ELET",
+    "common_source": "cobi"
+   },
+   "credit_courses": 2,
+   "noncredit_courses": 0,
+   "active_credit_courses": 2,
+   "batch": "batch_14"
+  },
+  {
+   "course_id": "SUBJ:college_of_the_redwoods|READ|credit",
+   "common_code": "READ",
+   "local_title": "Reading",
+   "was": {
+    "common_code": "READ",
+    "common_source": "subject_map"
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 1,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:college_of_the_sequoias|CINA|credit",
+   "common_code": "FTVE",
+   "local_title": "Cinema Arts",
+   "was": {
+    "common_code": "FTVE",
+    "common_source": "cobi"
+   },
+   "credit_courses": 2,
+   "noncredit_courses": 0,
+   "active_credit_courses": 2,
+   "batch": "batch_14"
+  },
+  {
+   "course_id": "SUBJ:college_of_the_sequoias|COMP|credit",
+   "common_code": "COMP",
+   "local_title": "Computer",
+   "was": {
+    "common_code": "COMP",
+    "common_source": "subject_map"
+   },
+   "credit_courses": 11,
+   "noncredit_courses": 0,
+   "active_credit_courses": 11,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:college_of_the_sequoias|ET|credit",
+   "common_code": "ELEC",
+   "local_title": "Electrician Training",
+   "was": {
+    "common_code": null,
+    "common_source": null
+   },
+   "credit_courses": 10,
+   "noncredit_courses": 0,
+   "active_credit_courses": 6,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:college_of_the_sequoias|SMED|credit",
+   "common_code": "ATTR",
+   "local_title": "Sports Medicine",
+   "was": {
+    "common_code": "ATTR",
+    "common_source": "cobi"
+   },
+   "credit_courses": 10,
+   "noncredit_courses": 0,
+   "active_credit_courses": 10,
+   "batch": "batch_5"
+  },
+  {
+   "course_id": "SUBJ:college_of_the_siskiyous|PEFI|credit",
+   "common_code": "KINE",
+   "local_title": "Physical Education Fitness",
+   "was": {
+    "common_code": "KINE",
+    "common_source": "cobi"
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 3,
+   "active_credit_courses": 1,
+   "batch": "batch_20"
+  },
+  {
+   "course_id": "SUBJ:columbia|COMP|credit",
+   "common_code": "COMP",
+   "local_title": "Computer Programming and Information Systems",
+   "was": {
+    "common_code": "COMP",
+    "common_source": "subject_map"
+   },
+   "credit_courses": 14,
+   "noncredit_courses": 5,
+   "active_credit_courses": 13,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:columbia|NURSE|credit",
+   "common_code": "HTEC",
+   "local_title": "Nursing",
+   "was": {
+    "common_code": "NRSR",
+    "common_source": "statewide_filing"
+   },
+   "credit_courses": 2,
+   "noncredit_courses": 1,
+   "active_credit_courses": 0,
+   "batch": "nurse_aide_codes"
+  },
+  {
+   "course_id": "SUBJ:columbia|SKLDV|credit",
+   "common_code": "DSPS",
+   "local_title": "Skills Development",
+   "was": {
+    "common_code": "LSKL",
+    "common_source": "cobi"
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 1,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:contra_costa|COMP|credit",
+   "common_code": "COMP",
+   "local_title": "Computer Science",
+   "was": {
+    "common_code": "COMP",
+    "common_source": "subject_map"
+   },
+   "credit_courses": 9,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:contra_costa|LARAZ|credit",
+   "common_code": "ETHN",
+   "local_title": "La Raza Studies",
+   "was": {
+    "common_code": "HIST",
+    "common_source": "cobi"
+   },
+   "credit_courses": 12,
+   "noncredit_courses": 2,
+   "active_credit_courses": 9,
+   "batch": "batch_5"
+  },
+  {
+   "course_id": "SUBJ:contra_costa|LIBST|credit",
+   "common_code": "LIBR",
+   "local_title": "Library Studies",
+   "was": {
+    "common_code": "LIBR",
+    "common_source": "cobi"
+   },
+   "credit_courses": 3,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:contra_costa|PUBSR|credit",
+   "common_code": "KINE",
+   "local_title": "Public Service Education",
+   "was": {
+    "common_code": "KINE",
+    "common_source": "cobi"
+   },
+   "credit_courses": 3,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:copper_mountain|BUAA|credit",
+   "common_code": "BSOT",
+   "local_title": "Business – Administrative",
+   "was": {
+    "common_code": "BSOT",
+    "common_source": "cobi"
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 0,
+   "active_credit_courses": 1,
+   "batch": "batch_17"
+  },
+  {
+   "course_id": "SUBJ:copper_mountain|G|credit",
+   "common_code": "GEOL",
+   "local_title": "Geology",
+   "was": {
+    "common_code": "GEOL",
+    "common_source": "cobi"
+   },
+   "credit_courses": 2,
+   "noncredit_courses": 0,
+   "active_credit_courses": 2,
+   "batch": "batch_14"
+  },
+  {
+   "course_id": "SUBJ:copper_mountain|HHA|credit",
+   "common_code": "HTEC",
+   "local_title": "Home Health Aide",
+   "was": {
+    "common_code": "HTEC",
+    "common_source": "cobi"
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:copper_mountain|HOSP|credit",
+   "common_code": "HOSP",
+   "local_title": "Hospitality",
+   "was": {
+    "common_code": null,
+    "common_source": null
+   },
+   "credit_courses": 2,
+   "noncredit_courses": 0,
+   "active_credit_courses": 2,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:copper_mountain|NA|credit",
+   "common_code": "HTEC",
+   "local_title": "Nurse Assistant",
+   "was": {
+    "common_code": "NRSR",
+    "common_source": "cobi"
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:copper_mountain|SP|credit",
+   "common_code": "COMM",
+   "local_title": "Speech",
+   "was": {
+    "common_code": "COMM",
+    "common_source": "cobi"
+   },
+   "credit_courses": 4,
+   "noncredit_courses": 0,
+   "active_credit_courses": 1,
+   "batch": "batch_16"
+  },
+  {
+   "course_id": "SUBJ:crafton_hills|CHC|credit",
+   "common_code": "COUN",
+   "local_title": "College Life",
+   "was": {
+    "common_code": "COUN",
+    "common_source": "cobi"
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:crafton_hills|EA|credit",
+   "common_code": "DSPS",
+   "local_title": "Educational Assistance",
+   "was": {
+    "common_code": "LSKL",
+    "common_source": "cobi"
+   },
+   "credit_courses": 4,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:crafton_hills|READ|credit",
+   "common_code": "READ",
+   "local_title": "Reading and Study Skills",
+   "was": {
+    "common_code": "READ",
+    "common_source": "subject_map"
+   },
+   "credit_courses": 2,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:crafton_hills|SOWO|credit",
+   "common_code": "COUN",
+   "local_title": "Social Work",
+   "was": {
+    "common_code": "COUN",
+    "common_source": "cobi"
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:cuesta|DIST|credit",
+   "common_code": "COUN",
+   "local_title": "Distance",
+   "was": {
+    "common_code": "LIBT",
+    "common_source": "cobi"
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 0,
+   "active_credit_courses": 1,
+   "batch": "batch_18"
+  },
+  {
+   "course_id": "SUBJ:cuesta|EET|credit",
+   "common_code": "ELCT",
+   "local_title": "Electronics & Electrical Tech",
+   "was": {
+    "common_code": "ELCT",
+    "common_source": "subject_map"
+   },
+   "credit_courses": 11,
+   "noncredit_courses": 0,
+   "active_credit_courses": 11,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:cuesta|HOSP|credit",
+   "common_code": "HOSP",
+   "local_title": "Hospitality",
+   "was": {
+    "common_code": null,
+    "common_source": null
+   },
+   "credit_courses": 6,
+   "noncredit_courses": 4,
+   "active_credit_courses": 4,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:cuesta|NAST|credit",
+   "common_code": "HTEC",
+   "local_title": "Nursing Assistant",
+   "was": {
+    "common_code": "NRSR",
+    "common_source": "cobi"
+   },
+   "credit_courses": 3,
+   "noncredit_courses": 0,
+   "active_credit_courses": 2,
+   "batch": "nurse_aide_codes"
+  },
+  {
+   "course_id": "SUBJ:cuesta|PDS|credit",
+   "common_code": "MGMT",
+   "local_title": "Professional Development Studies",
+   "was": {
+    "common_code": "BUSI",
+    "common_source": "cobi"
+   },
+   "credit_courses": 24,
+   "noncredit_courses": 4,
+   "active_credit_courses": 2,
+   "batch": "batch_13"
+  },
+  {
+   "course_id": "SUBJ:cypress|CTRP|credit",
+   "common_code": "CTRP",
+   "local_title": "Court Reporting",
+   "was": {
+    "common_code": "CTRP",
+    "common_source": "subject_map"
+   },
+   "credit_courses": 44,
+   "noncredit_courses": 13,
+   "active_credit_courses": 37,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:cypress|ENGT|credit",
+   "common_code": "ENGT",
+   "local_title": "Engineering Technology",
+   "was": {
+    "common_code": "ENGT",
+    "common_source": "subject_map"
+   },
+   "credit_courses": 16,
+   "noncredit_courses": 0,
+   "active_credit_courses": 16,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:cypress|READ|credit",
+   "common_code": "READ",
+   "local_title": "Reading",
+   "was": {
+    "common_code": "READ",
+    "common_source": "subject_map"
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:de_anza|LART|credit",
+   "common_code": "ENGL",
+   "local_title": "Language Arts",
+   "was": {
+    "common_code": "ENGL",
+    "common_source": "cobi"
+   },
+   "credit_courses": 3,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:de_anza|LS|credit",
+   "common_code": "COUN",
+   "local_title": "Learning Strategies",
+   "was": {
+    "common_code": null,
+    "common_source": null
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:de_anza|READ|credit",
+   "common_code": "READ",
+   "local_title": "Reading",
+   "was": {
+    "common_code": "READ",
+    "common_source": "subject_map"
+   },
+   "credit_courses": 4,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:diablo_valley|BUSEN|credit",
+   "common_code": "BUSI",
+   "local_title": "Business Entrepreneurship",
+   "was": {
+    "common_code": "ENTR",
+    "common_source": "cobi"
+   },
+   "credit_courses": 2,
+   "noncredit_courses": 2,
+   "active_credit_courses": 2,
+   "batch": "batch_14"
+  },
+  {
+   "course_id": "SUBJ:diablo_valley|EET|credit",
+   "common_code": "ELCT",
+   "local_title": "Electrical/Electronics Technology",
+   "was": {
+    "common_code": "ELCT",
+    "common_source": "subject_map"
+   },
+   "credit_courses": 16,
+   "noncredit_courses": 0,
+   "active_credit_courses": 14,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:diablo_valley|PLUMB|credit",
+   "common_code": "PLMB",
+   "local_title": "Plumbing",
+   "was": {
+    "common_code": "PLMB",
+    "common_source": "subject_map"
+   },
+   "credit_courses": 25,
+   "noncredit_courses": 0,
+   "active_credit_courses": 21,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:east_los_angeles|COLLEGE|credit",
+   "common_code": "COUN",
+   "local_title": "College",
+   "was": {
+    "common_code": "COUN",
+    "common_source": "cobi"
+   },
+   "credit_courses": 2,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:east_los_angeles|EET|credit",
+   "common_code": "ELCT",
+   "local_title": "Electrical Engineering Technology",
+   "was": {
+    "common_code": "ELCT",
+    "common_source": "subject_map"
+   },
+   "credit_courses": 5,
+   "noncredit_courses": 0,
+   "active_credit_courses": 5,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:east_los_angeles|ENG TEK|credit",
+   "common_code": "ENGT",
+   "local_title": "Engineering Technician",
+   "was": {
+    "common_code": "ENGT",
+    "common_source": "cobi"
+   },
+   "credit_courses": 12,
+   "noncredit_courses": 0,
+   "active_credit_courses": 4,
+   "batch": "batch_9"
+  },
+  {
+   "course_id": "SUBJ:east_los_angeles|GAD|credit",
+   "common_code": "MULT",
+   "local_title": "Game Art & Design",
+   "was": {
+    "common_code": "MULT",
+    "common_source": "cobi"
+   },
+   "credit_courses": 2,
+   "noncredit_courses": 0,
+   "active_credit_courses": 2,
+   "batch": "batch_14"
+  },
+  {
+   "course_id": "SUBJ:el_camino|GPM|credit",
+   "common_code": "MULT",
+   "local_title": "Games and Playable Media",
+   "was": {
+    "common_code": "MULT",
+    "common_source": "cobi"
+   },
+   "credit_courses": 12,
+   "noncredit_courses": 0,
+   "active_credit_courses": 2,
+   "batch": "batch_13"
+  },
+  {
+   "course_id": "SUBJ:el_camino|TMAT|credit",
+   "common_code": "MATH",
+   "local_title": "Technical Mathematics",
+   "was": {
+    "common_code": "MATH",
+    "common_source": "cobi"
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:evergreen_valley|ATHM|credit",
+   "common_code": "KINE",
+   "local_title": "Athletics Intercollegiate Men",
+   "was": {
+    "common_code": "KINE",
+    "common_source": "cobi"
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:evergreen_valley|DESGN|credit",
+   "common_code": "DRAF",
+   "local_title": "Design",
+   "was": {
+    "common_code": "DRAF",
+    "common_source": "cobi"
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:evergreen_valley|DISP|credit",
+   "common_code": "PUBS",
+   "local_title": "Public Safety Dispatcher",
+   "was": {
+    "common_code": "PUBS",
+    "common_source": "cobi"
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:evergreen_valley|DLIT|credit",
+   "common_code": "ITIS",
+   "local_title": "Digital Literacy",
+   "was": {
+    "common_code": "EDTC",
+    "common_source": "cobi"
+   },
+   "credit_courses": 10,
+   "noncredit_courses": 9,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:evergreen_valley|EDIT|credit",
+   "common_code": "EDTC",
+   "local_title": "Educational Instructional Technology",
+   "was": {
+    "common_code": "EDTC",
+    "common_source": "cobi"
+   },
+   "credit_courses": 7,
+   "noncredit_courses": 4,
+   "active_credit_courses": 7,
+   "batch": "batch_7"
+  },
+  {
+   "course_id": "SUBJ:evergreen_valley|II|credit",
+   "common_code": "LSKL",
+   "local_title": "Individualized Instruction",
+   "was": {
+    "common_code": "IDST",
+    "common_source": "cobi"
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 1,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:folsom_lake|CISA|credit",
+   "common_code": "ITIS",
+   "local_title": "Computer Information Sciences - Applications",
+   "was": {
+    "common_code": "LIBR",
+    "common_source": "cobi"
+   },
+   "credit_courses": 2,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:folsom_lake|LTAT|credit",
+   "common_code": "LSKL",
+   "local_title": "Learning, Tutoring, and Academic Technology",
+   "was": {
+    "common_code": "BSKL",
+    "common_source": "cobi"
+   },
+   "credit_courses": 2,
+   "noncredit_courses": 1,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:folsom_lake|MEDTEC|credit",
+   "common_code": "HTEC",
+   "local_title": "Medical Technology",
+   "was": {
+    "common_code": "HTEC",
+    "common_source": "cobi"
+   },
+   "credit_courses": 15,
+   "noncredit_courses": 0,
+   "active_credit_courses": 5,
+   "batch": "batch_8"
+  },
+  {
+   "course_id": "SUBJ:foothill|AHS|credit",
+   "common_code": "HLTH",
+   "local_title": "Allied Health Sciences",
+   "was": {
+    "common_code": "ARTS",
+    "common_source": "cobi"
+   },
+   "credit_courses": 8,
+   "noncredit_courses": 0,
+   "active_credit_courses": 4,
+   "batch": "batch_9"
+  },
+  {
+   "course_id": "SUBJ:foothill|ALTW|credit",
+   "common_code": "DSPS",
+   "local_title": "Adaptive Learning: Transition to Work",
+   "was": {
+    "common_code": "VOCE",
+    "common_source": "cobi"
+   },
+   "credit_courses": 28,
+   "noncredit_courses": 6,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:foothill|EDAC|credit",
+   "common_code": "DSPS",
+   "local_title": "Educational Access",
+   "was": {
+    "common_code": "DSPS",
+    "common_source": "cobi"
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:fresno_city|DEVSER|credit",
+   "common_code": "DSPS",
+   "local_title": "Developmental Services",
+   "was": {
+    "common_code": "DSPS",
+    "common_source": "cobi"
+   },
+   "credit_courses": 20,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:fresno_city|EMLS|credit",
+   "common_code": "ESOL",
+   "local_title": "English for Multi-Lingual Students",
+   "was": {
+    "common_code": "ESOL",
+    "common_source": "subject_map"
+   },
+   "credit_courses": 13,
+   "noncredit_courses": 20,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:fullerton|METL|credit",
+   "common_code": "METL",
+   "local_title": "Metallurgy",
+   "was": {
+    "common_code": "METL",
+    "common_source": "cobi"
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 0,
+   "active_credit_courses": 1,
+   "batch": "batch_19"
+  },
+  {
+   "course_id": "SUBJ:fullerton|READ|credit",
+   "common_code": "READ",
+   "local_title": "Reading",
+   "was": {
+    "common_code": "READ",
+    "common_source": "subject_map"
+   },
+   "credit_courses": 8,
+   "noncredit_courses": 0,
+   "active_credit_courses": 2,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:fullerton|WELL|credit",
+   "common_code": "HTEC",
+   "local_title": "Wellness",
+   "was": {
+    "common_code": "HLTH",
+    "common_source": "cobi"
+   },
+   "credit_courses": 10,
+   "noncredit_courses": 0,
+   "active_credit_courses": 3,
+   "batch": "batch_11"
+  },
+  {
+   "course_id": "SUBJ:glendale_community|AT|credit",
+   "common_code": "AVIA",
+   "local_title": "Aviation & Transportation",
+   "was": {
+    "common_code": null,
+    "common_source": null
+   },
+   "credit_courses": 41,
+   "noncredit_courses": 0,
+   "active_credit_courses": 6,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:glendale_community|BUSOT|credit",
+   "common_code": "BSOT",
+   "local_title": "Business Office Technology",
+   "was": {
+    "common_code": "BSOT",
+    "common_source": "cobi"
+   },
+   "credit_courses": 5,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:glendale_community|ENRTE|credit",
+   "common_code": "BUSI",
+   "local_title": "Entrepreneurship",
+   "was": {
+    "common_code": "ENTR",
+    "common_source": "cobi"
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:glendale_community|ENV|credit",
+   "common_code": "ENVS",
+   "local_title": "Environmental Technology",
+   "was": {
+    "common_code": "ENVS",
+    "common_source": "cobi"
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:glendale_community|MTLGY|credit",
+   "common_code": "METL",
+   "local_title": "Metallurgy",
+   "was": {
+    "common_code": "METL",
+    "common_source": "cobi"
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 0,
+   "active_credit_courses": 1,
+   "batch": "batch_20"
+  },
+  {
+   "course_id": "SUBJ:glendale_community|OA|credit",
+   "common_code": "BSOT",
+   "local_title": "Office Administration",
+   "was": {
+    "common_code": "BSOT",
+    "common_source": "cobi"
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:glendale_community|T ED|credit",
+   "common_code": "MATH",
+   "local_title": "Technical Mathematics",
+   "was": {
+    "common_code": "MATH",
+    "common_source": "cobi"
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:grossmont|FACS|credit",
+   "common_code": "FCSH",
+   "local_title": "The Nanny Profession",
+   "was": {
+    "common_code": "CDEV",
+    "common_source": "cobi"
+   },
+   "credit_courses": 19,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:grossmont|FS|credit",
+   "common_code": "FCSH",
+   "local_title": "Family Studies",
+   "was": {
+    "common_code": null,
+    "common_source": null
+   },
+   "credit_courses": 6,
+   "noncredit_courses": 0,
+   "active_credit_courses": 4,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:grossmont|HESC|credit",
+   "common_code": "HLTH",
+   "local_title": "Health Sciences",
+   "was": {
+    "common_code": "HLTH",
+    "common_source": "cobi"
+   },
+   "credit_courses": 3,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:grossmont|OT|credit",
+   "common_code": "HTEC",
+   "local_title": "Orthopedic Technology",
+   "was": {
+    "common_code": null,
+    "common_source": null
+   },
+   "credit_courses": 11,
+   "noncredit_courses": 0,
+   "active_credit_courses": 8,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:grossmont|PDEO|credit",
+   "common_code": "COUN",
+   "local_title": "Personal Development",
+   "was": {
+    "common_code": "COUN",
+    "common_source": "cobi"
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:grossmont|PDSS|credit",
+   "common_code": "DSPS",
+   "local_title": "Personal Dev-Success Services",
+   "was": {
+    "common_code": "IDST",
+    "common_source": "cobi"
+   },
+   "credit_courses": 8,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:imperial_valley|AIS|credit",
+   "common_code": "ETHA",
+   "local_title": "American Indigenous Studies",
+   "was": {
+    "common_code": "ETHA",
+    "common_source": "subject_map"
+   },
+   "credit_courses": 2,
+   "noncredit_courses": 0,
+   "active_credit_courses": 2,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:imperial_valley|READ|credit",
+   "common_code": "READ",
+   "local_title": "Reading",
+   "was": {
+    "common_code": "READ",
+    "common_source": "subject_map"
+   },
+   "credit_courses": 3,
+   "noncredit_courses": 0,
+   "active_credit_courses": 1,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:irvine_valley|MS|credit",
+   "common_code": "GEOL",
+   "local_title": "Marine Science",
+   "was": {
+    "common_code": "GEOL",
+    "common_source": "cobi"
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 0,
+   "active_credit_courses": 1,
+   "batch": "batch_19"
+  },
+  {
+   "course_id": "SUBJ:irvine_valley|RD|credit",
+   "common_code": "READ",
+   "local_title": "Reading",
+   "was": {
+    "common_code": "READ",
+    "common_source": "cobi"
+   },
+   "credit_courses": 2,
+   "noncredit_courses": 0,
+   "active_credit_courses": 1,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:irvine_valley|SRM|credit",
+   "common_code": "ENVS",
+   "local_title": "Sustainable Resource Management",
+   "was": {
+    "common_code": "ENVR",
+    "common_source": "cobi"
+   },
+   "credit_courses": 8,
+   "noncredit_courses": 0,
+   "active_credit_courses": 1,
+   "batch": "batch_15"
+  },
+  {
+   "course_id": "SUBJ:lake_tahoe_community|CAO|credit",
+   "common_code": "BSOT",
+   "local_title": "Computer Applications",
+   "was": {
+    "common_code": "BSOT",
+    "common_source": "cobi"
+   },
+   "credit_courses": 2,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:lake_tahoe_community|COM|credit",
+   "common_code": "BRDC",
+   "local_title": "Communications",
+   "was": {
+    "common_code": "COMM",
+    "common_source": "cobi"
+   },
+   "credit_courses": 5,
+   "noncredit_courses": 0,
+   "active_credit_courses": 3,
+   "batch": "batch_11"
+  },
+  {
+   "course_id": "SUBJ:lake_tahoe_community|MOA|credit",
+   "common_code": "HEIT",
+   "local_title": "Medical Office Assistant",
+   "was": {
+    "common_code": "HTEC",
+    "common_source": "cobi"
+   },
+   "credit_courses": 9,
+   "noncredit_courses": 0,
+   "active_credit_courses": 7,
+   "batch": "batch_6"
+  },
+  {
+   "course_id": "SUBJ:lake_tahoe_community|PEH|credit",
+   "common_code": "HLTH",
+   "local_title": "Physical Education-Health",
+   "was": {
+    "common_code": "HLTH",
+    "common_source": "cobi"
+   },
+   "credit_courses": 5,
+   "noncredit_courses": 0,
+   "active_credit_courses": 3,
+   "batch": "batch_11"
+  },
+  {
+   "course_id": "SUBJ:laney|E/ET|credit",
+   "common_code": "ELEC",
+   "local_title": "Electricity / Electronics Technology",
+   "was": {
+    "common_code": "ELCT",
+    "common_source": "subject_map"
+   },
+   "credit_courses": 18,
+   "noncredit_courses": 0,
+   "active_credit_courses": 13,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:laney|M/SVN|credit",
+   "common_code": "MGMT",
+   "local_title": "Management & Supervision",
+   "was": {
+    "common_code": "BUSI",
+    "common_source": "cobi"
+   },
+   "credit_courses": 5,
+   "noncredit_courses": 0,
+   "active_credit_courses": 4,
+   "batch": "batch_10"
+  },
+  {
+   "course_id": "SUBJ:laney|WDTEC|credit",
+   "common_code": "WWKC",
+   "local_title": "Wood Technology",
+   "was": {
+    "common_code": "WWKC",
+    "common_source": "cobi"
+   },
+   "credit_courses": 18,
+   "noncredit_courses": 0,
+   "active_credit_courses": 9,
+   "batch": "batch_5"
+  },
+  {
+   "course_id": "SUBJ:las_positas|BUSN|credit",
+   "common_code": "BUSI",
+   "local_title": "Business",
+   "was": {
+    "common_code": "BUSI",
+    "common_source": "subject_map"
+   },
+   "credit_courses": 20,
+   "noncredit_courses": 0,
+   "active_credit_courses": 18,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:lassen|CMS|credit",
+   "common_code": "FMED",
+   "local_title": "Electronic Field Production",
+   "was": {
+    "common_code": "FMED",
+    "common_source": "cobi"
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:lassen|DRA|credit",
+   "common_code": "THTR",
+   "local_title": "Acting",
+   "was": {
+    "common_code": "THTR",
+    "common_source": "cobi"
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:lassen|FOLK|credit",
+   "common_code": "DANC",
+   "local_title": "Folk",
+   "was": {
+    "common_code": "DANC",
+    "common_source": "cobi"
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:lassen|PGT|credit",
+   "common_code": "ENGT",
+   "local_title": "Power Generation Technology",
+   "was": {
+    "common_code": "ENGT",
+    "common_source": "cobi"
+   },
+   "credit_courses": 9,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:lassen|READ|credit",
+   "common_code": "READ",
+   "local_title": "Reading",
+   "was": {
+    "common_code": "READ",
+    "common_source": "subject_map"
+   },
+   "credit_courses": 2,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:lemoore|COMP|credit",
+   "common_code": "COMP",
+   "local_title": "Programming Concepts and Methodologies - C#",
+   "was": {
+    "common_code": "COMP",
+    "common_source": "subject_map"
+   },
+   "credit_courses": 6,
+   "noncredit_courses": 0,
+   "active_credit_courses": 6,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:lemoore|COM|credit",
+   "common_code": "COMM",
+   "local_title": "Communication",
+   "was": {
+    "common_code": "COMM",
+    "common_source": "cobi"
+   },
+   "credit_courses": 4,
+   "noncredit_courses": 0,
+   "active_credit_courses": 4,
+   "batch": "batch_10"
+  },
+  {
+   "course_id": "SUBJ:lemoore|DIME|credit",
+   "common_code": "MULT",
+   "local_title": "User Experience Design",
+   "was": {
+    "common_code": "MULT",
+    "common_source": "cobi"
+   },
+   "credit_courses": 2,
+   "noncredit_courses": 0,
+   "active_credit_courses": 2,
+   "batch": "batch_14"
+  },
+  {
+   "course_id": "SUBJ:lemoore|ELET|credit",
+   "common_code": "ELET",
+   "local_title": "Electrical",
+   "was": {
+    "common_code": "ELET",
+    "common_source": "cobi"
+   },
+   "credit_courses": 7,
+   "noncredit_courses": 0,
+   "active_credit_courses": 7,
+   "batch": "batch_7"
+  },
+  {
+   "course_id": "SUBJ:lemoore|MM|credit",
+   "common_code": "IMNT",
+   "local_title": "Maintenance Mechanics",
+   "was": {
+    "common_code": "IMNT",
+    "common_source": "cobi"
+   },
+   "credit_courses": 7,
+   "noncredit_courses": 0,
+   "active_credit_courses": 7,
+   "batch": "batch_7"
+  },
+  {
+   "course_id": "SUBJ:long_beach_city|BARB|credit",
+   "common_code": "BARB",
+   "local_title": "Barbering",
+   "was": {
+    "common_code": "BARB",
+    "common_source": "subject_map"
+   },
+   "credit_courses": 7,
+   "noncredit_courses": 7,
+   "active_credit_courses": 7,
+   "batch": "batch_7"
+  },
+  {
+   "course_id": "SUBJ:long_beach_city|CART|credit",
+   "common_code": "ARTS",
+   "local_title": "Creative Arts",
+   "was": {
+    "common_code": "CULN",
+    "common_source": "subject_map"
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:long_beach_city|COSA|credit",
+   "common_code": "BSOT",
+   "local_title": "Computer & Office Studies, Application Software",
+   "was": {
+    "common_code": "BSOT",
+    "common_source": "subject_map"
+   },
+   "credit_courses": 20,
+   "noncredit_courses": 33,
+   "active_credit_courses": 14,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:long_beach_city|HS|credit",
+   "common_code": "COUN",
+   "local_title": "Homeland Security Admin",
+   "was": {
+    "common_code": null,
+    "common_source": null
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:long_beach_city|LEARN|credit",
+   "common_code": "LSKL",
+   "local_title": "Learning and Academic Resources",
+   "was": {
+    "common_code": "LSKL",
+    "common_source": "cobi"
+   },
+   "credit_courses": 2,
+   "noncredit_courses": 2,
+   "active_credit_courses": 2,
+   "batch": "batch_15"
+  },
+  {
+   "course_id": "SUBJ:long_beach_city|OSHA|credit",
+   "common_code": "OSHA",
+   "local_title": "Occupational Safety Health Administration",
+   "was": {
+    "common_code": "OSHA",
+    "common_source": "cobi"
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 0,
+   "active_credit_courses": 1,
+   "batch": "batch_20"
+  },
+  {
+   "course_id": "SUBJ:long_beach_city|READ|credit",
+   "common_code": "READ",
+   "local_title": "Reading",
+   "was": {
+    "common_code": "READ",
+    "common_source": "subject_map"
+   },
+   "credit_courses": 8,
+   "noncredit_courses": 4,
+   "active_credit_courses": 2,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:los_angeles_city|CO TECH|credit",
+   "common_code": "ELET",
+   "local_title": "Computer Technology",
+   "was": {
+    "common_code": "ITIS",
+    "common_source": "cobi"
+   },
+   "credit_courses": 7,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:los_angeles_city|GAD|credit",
+   "common_code": "MULT",
+   "local_title": "Game Art & Design",
+   "was": {
+    "common_code": "MULT",
+    "common_source": "cobi"
+   },
+   "credit_courses": 9,
+   "noncredit_courses": 0,
+   "active_credit_courses": 9,
+   "batch": "batch_5"
+  },
+  {
+   "course_id": "SUBJ:los_angeles_city|NRS HCA|credit",
+   "common_code": "HTEC",
+   "local_title": "Nursing Health Care Ancillaries",
+   "was": {
+    "common_code": "NRSR",
+    "common_source": "statewide_filing"
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "nurse_aide_codes"
+  },
+  {
+   "course_id": "SUBJ:los_angeles_harbor|ENV|credit",
+   "common_code": "ARCH",
+   "local_title": "Environmental Design",
+   "was": {
+    "common_code": "ARCH",
+    "common_source": "cobi"
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 0,
+   "active_credit_courses": 1,
+   "batch": "batch_18"
+  },
+  {
+   "course_id": "SUBJ:los_angeles_harbor|NRS HCA|credit",
+   "common_code": "HTEC",
+   "local_title": "Nursing-Health Care Ancillaries",
+   "was": {
+    "common_code": "NRSR",
+    "common_source": "statewide_filing"
+   },
+   "credit_courses": 2,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "nurse_aide_codes"
+  },
+  {
+   "course_id": "SUBJ:los_angeles_mission|NRS HCA|credit",
+   "common_code": "HTEC",
+   "local_title": "Nursing-Health Care Ancillaries",
+   "was": {
+    "common_code": "NRSR",
+    "common_source": "statewide_filing"
+   },
+   "credit_courses": 3,
+   "noncredit_courses": 0,
+   "active_credit_courses": 3,
+   "batch": "nurse_aide_codes"
+  },
+  {
+   "course_id": "SUBJ:los_angeles_pierce|BSICSKL|credit",
+   "common_code": "COUN",
+   "local_title": "Basic Skills",
+   "was": {
+    "common_code": "BSKL",
+    "common_source": "cobi"
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 14,
+   "active_credit_courses": 1,
+   "batch": "batch_17"
+  },
+  {
+   "course_id": "SUBJ:los_angeles_southwest|CO TECH|credit",
+   "common_code": "ELET",
+   "local_title": "Computer Technology",
+   "was": {
+    "common_code": "ITIS",
+    "common_source": "cobi"
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:los_angeles_southwest|COLLEGE|credit",
+   "common_code": "COUN",
+   "local_title": "College",
+   "was": {
+    "common_code": "COUN",
+    "common_source": "cobi"
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:los_angeles_southwest|NRS HCA|credit",
+   "common_code": "HTEC",
+   "local_title": "Nursing-Health Care Ancillaries",
+   "was": {
+    "common_code": "NRSR",
+    "common_source": "statewide_filing"
+   },
+   "credit_courses": 3,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "nurse_aide_codes"
+  },
+  {
+   "course_id": "SUBJ:los_angeles_southwest|Q CNTRL|credit",
+   "common_code": "MANU",
+   "local_title": "Quality Control",
+   "was": {
+    "common_code": "MANU",
+    "common_source": "cobi"
+   },
+   "credit_courses": 7,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:los_angeles_trade_technical|ELECL|credit",
+   "common_code": "ELEC",
+   "local_title": "Power Line Mech Trne",
+   "was": {
+    "common_code": "ELEC",
+    "common_source": "cobi"
+   },
+   "credit_courses": 6,
+   "noncredit_courses": 0,
+   "active_credit_courses": 1,
+   "batch": "batch_15"
+  },
+  {
+   "course_id": "SUBJ:los_angeles_trade_technical|ENV|credit",
+   "common_code": "ARCH",
+   "local_title": "Environmental Design",
+   "was": {
+    "common_code": "ARCH",
+    "common_source": "cobi"
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 0,
+   "active_credit_courses": 1,
+   "batch": "batch_18"
+  },
+  {
+   "course_id": "SUBJ:los_angeles_trade_technical|GAD|credit",
+   "common_code": "MULT",
+   "local_title": "Game Art & Design",
+   "was": {
+    "common_code": "MULT",
+    "common_source": "cobi"
+   },
+   "credit_courses": 9,
+   "noncredit_courses": 0,
+   "active_credit_courses": 4,
+   "batch": "batch_9"
+  },
+  {
+   "course_id": "SUBJ:los_angeles_trade_technical|OFF MCH|credit",
+   "common_code": "BSOT",
+   "local_title": "Office Machines",
+   "was": {
+    "common_code": "BSOT",
+    "common_source": "cobi"
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 0,
+   "active_credit_courses": 1,
+   "batch": "batch_20"
+  },
+  {
+   "course_id": "SUBJ:los_angeles_trade_technical|OPMAINT|credit",
+   "common_code": "IMNT",
+   "local_title": "Engineer-Operator/Maintenance",
+   "was": {
+    "common_code": "CNSM",
+    "common_source": "cobi"
+   },
+   "credit_courses": 3,
+   "noncredit_courses": 0,
+   "active_credit_courses": 2,
+   "batch": "batch_13"
+  },
+  {
+   "course_id": "SUBJ:los_angeles_trade_technical|PRPLTEK|credit",
+   "common_code": "IMNT",
+   "local_title": "Process Plant Technology",
+   "was": {
+    "common_code": "IMNT",
+    "common_source": "cobi"
+   },
+   "credit_courses": 10,
+   "noncredit_courses": 0,
+   "active_credit_courses": 7,
+   "batch": "batch_6"
+  },
+  {
+   "course_id": "SUBJ:los_angeles_trade_technical|ST MAIN|credit",
+   "common_code": "CNST",
+   "local_title": "Street Maintenance",
+   "was": {
+    "common_code": "CNST",
+    "common_source": "cobi"
+   },
+   "credit_courses": 8,
+   "noncredit_courses": 0,
+   "active_credit_courses": 2,
+   "batch": "batch_13"
+  },
+  {
+   "course_id": "SUBJ:los_angeles_trade_technical|SWM|credit",
+   "common_code": "ENVS",
+   "local_title": "Solid Waste Management",
+   "was": {
+    "common_code": "ENVS",
+    "common_source": "cobi"
+   },
+   "credit_courses": 7,
+   "noncredit_courses": 0,
+   "active_credit_courses": 4,
+   "batch": "batch_10"
+  },
+  {
+   "course_id": "SUBJ:los_angeles_valley|ASIAN|credit",
+   "common_code": "ASAM",
+   "local_title": "Studies",
+   "was": {
+    "common_code": "HIST",
+    "common_source": "cobi"
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:los_angeles_valley|ENVSTDS|credit",
+   "common_code": "BIOL",
+   "local_title": "Studies",
+   "was": {
+    "common_code": "ENVS",
+    "common_source": "cobi"
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:los_medanos|MANGT|credit",
+   "common_code": "MGMT",
+   "local_title": "Management and Supervision",
+   "was": {
+    "common_code": "BUSI",
+    "common_source": "cobi"
+   },
+   "credit_courses": 8,
+   "noncredit_courses": 0,
+   "active_credit_courses": 6,
+   "batch": "batch_7"
+  },
+  {
+   "course_id": "SUBJ:madera|DEVSER|credit",
+   "common_code": "DSPS",
+   "local_title": "Developmental Services",
+   "was": {
+    "common_code": "DSPS",
+    "common_source": "cobi"
+   },
+   "credit_courses": 17,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:madera|MM|credit",
+   "common_code": "IMNT",
+   "local_title": "Maintenance Mechanic",
+   "was": {
+    "common_code": "MANU",
+    "common_source": "cobi"
+   },
+   "credit_courses": 11,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:madera|VESL|credit",
+   "common_code": "ESOL",
+   "local_title": "Vocational English as a Second Language",
+   "was": {
+    "common_code": "ESOL",
+    "common_source": "cobi"
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 3,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:mendocino|EGR|credit",
+   "common_code": "ENGR",
+   "local_title": "Engineering",
+   "was": {
+    "common_code": "ENGR",
+    "common_source": "cobi"
+   },
+   "credit_courses": 2,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:mendocino|WOD|credit",
+   "common_code": "WWKC",
+   "local_title": "Woodworking",
+   "was": {
+    "common_code": "WWKC",
+    "common_source": "cobi"
+   },
+   "credit_courses": 9,
+   "noncredit_courses": 0,
+   "active_credit_courses": 4,
+   "batch": "batch_9"
+  },
+  {
+   "course_id": "SUBJ:merced|ALLH|credit",
+   "common_code": "HTEC",
+   "local_title": "Allied Health",
+   "was": {
+    "common_code": "HTEC",
+    "common_source": "cobi"
+   },
+   "credit_courses": 3,
+   "noncredit_courses": 0,
+   "active_credit_courses": 1,
+   "batch": "batch_16"
+  },
+  {
+   "course_id": "SUBJ:merced|AOM|credit",
+   "common_code": "BSOT",
+   "local_title": "Administrative Office Management",
+   "was": {
+    "common_code": "BSOT",
+    "common_source": "cobi"
+   },
+   "credit_courses": 8,
+   "noncredit_courses": 0,
+   "active_credit_courses": 6,
+   "batch": "batch_7"
+  },
+  {
+   "course_id": "SUBJ:merced|DRON|credit",
+   "common_code": "UASY",
+   "local_title": "Drone Technology",
+   "was": {
+    "common_code": "ITIS",
+    "common_source": "cobi"
+   },
+   "credit_courses": 6,
+   "noncredit_courses": 0,
+   "active_credit_courses": 6,
+   "batch": "batch_8"
+  },
+  {
+   "course_id": "SUBJ:merced|VIRT|credit",
+   "common_code": "BSOT",
+   "local_title": "Virtual Office",
+   "was": {
+    "common_code": "BSOT",
+    "common_source": "cobi"
+   },
+   "credit_courses": 3,
+   "noncredit_courses": 0,
+   "active_credit_courses": 3,
+   "batch": "batch_13"
+  },
+  {
+   "course_id": "SUBJ:merritt|BLDGM|credit",
+   "common_code": "IMNT",
+   "local_title": "Maintenance Systems",
+   "was": {
+    "common_code": "IMNT",
+    "common_source": "cobi"
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:merritt|ENVST|credit",
+   "common_code": "ENVS",
+   "local_title": "Environmental Management & Technology",
+   "was": {
+    "common_code": "ENVS",
+    "common_source": "cobi"
+   },
+   "credit_courses": 45,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:merritt|HLTOC|credit",
+   "common_code": "HLTH",
+   "local_title": "Health Professions and Occupations",
+   "was": {
+    "common_code": "HLTH",
+    "common_source": "cobi"
+   },
+   "credit_courses": 13,
+   "noncredit_courses": 0,
+   "active_credit_courses": 5,
+   "batch": "batch_8"
+  },
+  {
+   "course_id": "SUBJ:merritt|LIS|credit",
+   "common_code": "LIBR",
+   "local_title": "Library Information Studies",
+   "was": {
+    "common_code": "LIBR",
+    "common_source": "cobi"
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 3,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:merritt|MEDAS|credit",
+   "common_code": "HTEC",
+   "local_title": "Medical Assisting",
+   "was": {
+    "common_code": "HTEC",
+    "common_source": "cobi"
+   },
+   "credit_courses": 12,
+   "noncredit_courses": 6,
+   "active_credit_courses": 8,
+   "batch": "batch_5"
+  },
+  {
+   "course_id": "SUBJ:miracosta|MAP|credit",
+   "common_code": "HTEC",
+   "local_title": "Medical Administrative Professional",
+   "was": {
+    "common_code": "HLTH",
+    "common_source": "cobi"
+   },
+   "credit_courses": 13,
+   "noncredit_courses": 0,
+   "active_credit_courses": 7,
+   "batch": "batch_6"
+  },
+  {
+   "course_id": "SUBJ:miracosta|READ|credit",
+   "common_code": "READ",
+   "local_title": "Reading",
+   "was": {
+    "common_code": "READ",
+    "common_source": "subject_map"
+   },
+   "credit_courses": 2,
+   "noncredit_courses": 0,
+   "active_credit_courses": 1,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:mission|INF|credit",
+   "common_code": "CULN",
+   "local_title": "Food Service Sanitation",
+   "was": {
+    "common_code": "CULN",
+    "common_source": "cobi"
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:mission|INS|credit",
+   "common_code": "LSKL",
+   "local_title": "Instructional Support",
+   "was": {
+    "common_code": "EDUC",
+    "common_source": "cobi"
+   },
+   "credit_courses": 3,
+   "noncredit_courses": 3,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:modesto_junior|CHEMT|credit",
+   "common_code": "CHEM",
+   "local_title": "Analytical Chemistry Technician",
+   "was": {
+    "common_code": "CHEM",
+    "common_source": "cobi"
+   },
+   "credit_courses": 3,
+   "noncredit_courses": 0,
+   "active_credit_courses": 3,
+   "batch": "batch_12"
+  },
+  {
+   "course_id": "SUBJ:modesto_junior|COLSK|credit",
+   "common_code": "COUN",
+   "local_title": "College Skills",
+   "was": {
+    "common_code": "LSKL",
+    "common_source": "cobi"
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 0,
+   "active_credit_courses": 1,
+   "batch": "batch_18"
+  },
+  {
+   "course_id": "SUBJ:modesto_junior|ELIC|credit",
+   "common_code": "ESOL",
+   "local_title": "English Language Instruction for College",
+   "was": {
+    "common_code": "ESOL",
+    "common_source": "cobi"
+   },
+   "credit_courses": 9,
+   "noncredit_courses": 15,
+   "active_credit_courses": 1,
+   "batch": "batch_15"
+  },
+  {
+   "course_id": "SUBJ:modesto_junior|ENSCI|credit",
+   "common_code": "BIOL",
+   "local_title": "Environmental Sciences",
+   "was": {
+    "common_code": "BIOL",
+    "common_source": "cobi"
+   },
+   "credit_courses": 2,
+   "noncredit_courses": 0,
+   "active_credit_courses": 1,
+   "batch": "batch_16"
+  },
+  {
+   "course_id": "SUBJ:modesto_junior|FAMLF|credit",
+   "common_code": "FCSH",
+   "local_title": "Family Life",
+   "was": {
+    "common_code": "FCSH",
+    "common_source": "cobi"
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 0,
+   "active_credit_courses": 1,
+   "batch": "batch_18"
+  },
+  {
+   "course_id": "SUBJ:modesto_junior|HUMSR|credit",
+   "common_code": "COUN",
+   "local_title": "Social Work and Human Services",
+   "was": {
+    "common_code": "COUN",
+    "common_source": "cobi"
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 0,
+   "active_credit_courses": 1,
+   "batch": "batch_19"
+  },
+  {
+   "course_id": "SUBJ:modesto_junior|READ|credit",
+   "common_code": "READ",
+   "local_title": "Reading",
+   "was": {
+    "common_code": "READ",
+    "common_source": "subject_map"
+   },
+   "credit_courses": 3,
+   "noncredit_courses": 0,
+   "active_credit_courses": 1,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:monterey_peninsula|ARTV|credit",
+   "common_code": "FTVE",
+   "local_title": "Art - Video",
+   "was": {
+    "common_code": "FTVE",
+    "common_source": "cobi"
+   },
+   "credit_courses": 2,
+   "noncredit_courses": 0,
+   "active_credit_courses": 1,
+   "batch": "batch_16"
+  },
+  {
+   "course_id": "SUBJ:moorpark|ANPH|credit",
+   "common_code": "BIOL",
+   "local_title": "Anatomy and Physiology",
+   "was": {
+    "common_code": "BIOL",
+    "common_source": "cobi"
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 0,
+   "active_credit_courses": 1,
+   "batch": "batch_17"
+  },
+  {
+   "course_id": "SUBJ:moorpark|COL|credit",
+   "common_code": "COUN",
+   "local_title": "College Strategies",
+   "was": {
+    "common_code": "COUN",
+    "common_source": "cobi"
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 3,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:moorpark|ENGT|credit",
+   "common_code": "ENGT",
+   "local_title": "Engineering Technology",
+   "was": {
+    "common_code": "ENGT",
+    "common_source": "subject_map"
+   },
+   "credit_courses": 12,
+   "noncredit_courses": 0,
+   "active_credit_courses": 10,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:moorpark|GR|credit",
+   "common_code": "ARTS",
+   "local_title": "Graphics",
+   "was": {
+    "common_code": "ARTS",
+    "common_source": "cobi"
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:moreno_valley|ALR|credit",
+   "common_code": "READ",
+   "local_title": "Academic Literacy and Reading",
+   "was": {
+    "common_code": "READ",
+    "common_source": "cobi"
+   },
+   "credit_courses": 2,
+   "noncredit_courses": 1,
+   "active_credit_courses": 1,
+   "batch": "batch_16"
+  },
+  {
+   "course_id": "SUBJ:moreno_valley|ENP|credit",
+   "common_code": "BUSI",
+   "local_title": "Entrepreneurship",
+   "was": {
+    "common_code": "ENTR",
+    "common_source": "subject_map"
+   },
+   "credit_courses": 8,
+   "noncredit_courses": 13,
+   "active_credit_courses": 8,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:moreno_valley|IAT|credit",
+   "common_code": "MANU",
+   "local_title": "Industrial Automation",
+   "was": {
+    "common_code": "ELMT",
+    "common_source": "cobi"
+   },
+   "credit_courses": 6,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:mt_san_antonio|ACCS|credit",
+   "common_code": "DSPS",
+   "local_title": "Access",
+   "was": {
+    "common_code": "IDST",
+    "common_source": "cobi"
+   },
+   "credit_courses": 8,
+   "noncredit_courses": 29,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:mt_san_antonio|AGAG|credit",
+   "common_code": "AGRI",
+   "local_title": "Agriculture: General Subjects",
+   "was": {
+    "common_code": "AGRI",
+    "common_source": "cobi"
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 0,
+   "active_credit_courses": 1,
+   "batch": "batch_16"
+  },
+  {
+   "course_id": "SUBJ:mt_san_antonio|APIS|credit",
+   "common_code": "ETHS",
+   "local_title": "Asian American and Pacific Islander Studies",
+   "was": {
+    "common_code": "ETHS",
+    "common_source": "cobi"
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 0,
+   "active_credit_courses": 1,
+   "batch": "batch_17"
+  },
+  {
+   "course_id": "SUBJ:mt_san_antonio|ARTZ|credit",
+   "common_code": "ARTS",
+   "local_title": "Art: Special Studio Arts",
+   "was": {
+    "common_code": "ARTS",
+    "common_source": "cobi"
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:mt_san_antonio|CISM|credit",
+   "common_code": "ITIS",
+   "local_title": "Computer Information Systems: Management",
+   "was": {
+    "common_code": "ITIS",
+    "common_source": "cobi"
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 0,
+   "active_credit_courses": 1,
+   "batch": "batch_18"
+  },
+  {
+   "course_id": "SUBJ:mt_san_antonio|DSPS|credit",
+   "common_code": "DSPS",
+   "local_title": "Disability Support Programs and Services",
+   "was": {
+    "common_code": "DSPS",
+    "common_source": "subject_map"
+   },
+   "credit_courses": 2,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:mt_san_antonio|ENGT|credit",
+   "common_code": "ENGT",
+   "local_title": "Engineering Technology",
+   "was": {
+    "common_code": "ENGT",
+    "common_source": "subject_map"
+   },
+   "credit_courses": 2,
+   "noncredit_courses": 0,
+   "active_credit_courses": 2,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:mt_san_antonio|HT|credit",
+   "common_code": "HTEC",
+   "local_title": "Histotechnology",
+   "was": {
+    "common_code": "HTEC",
+    "common_source": "cobi"
+   },
+   "credit_courses": 9,
+   "noncredit_courses": 0,
+   "active_credit_courses": 8,
+   "batch": "batch_5"
+  },
+  {
+   "course_id": "SUBJ:mt_san_antonio|PAP|credit",
+   "common_code": "HTEC",
+   "local_title": "Physician Assistant Preparation",
+   "was": {
+    "common_code": "HTEC",
+    "common_source": "cobi"
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:mt_san_antonio|READ|credit",
+   "common_code": "READ",
+   "local_title": "Reading",
+   "was": {
+    "common_code": "READ",
+    "common_source": "subject_map"
+   },
+   "credit_courses": 4,
+   "noncredit_courses": 0,
+   "active_credit_courses": 1,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:mt_san_jacinto|AUD|credit",
+   "common_code": "MUSC",
+   "local_title": "Audio Production",
+   "was": {
+    "common_code": "MUSC",
+    "common_source": "cobi"
+   },
+   "credit_courses": 9,
+   "noncredit_courses": 0,
+   "active_credit_courses": 7,
+   "batch": "batch_6"
+  },
+  {
+   "course_id": "SUBJ:mt_san_jacinto|ED|credit",
+   "common_code": "EDUC",
+   "local_title": "Education/Teacher Preparation",
+   "was": {
+    "common_code": "EDUC",
+    "common_source": "cobi"
+   },
+   "credit_courses": 5,
+   "noncredit_courses": 0,
+   "active_credit_courses": 5,
+   "batch": "batch_9"
+  },
+  {
+   "course_id": "SUBJ:mt_san_jacinto|HEP|credit",
+   "common_code": null,
+   "not_a_subject": true,
+   "local_title": "Honors Enrichment Program",
+   "was": {
+    "common_code": "HUMA",
+    "common_source": "cobi"
+   },
+   "credit_courses": 3,
+   "noncredit_courses": 0,
+   "active_credit_courses": 3,
+   "batch": "batch_12"
+  },
+  {
+   "course_id": "SUBJ:mt_san_jacinto|IPP|credit",
+   "common_code": "SLNG",
+   "local_title": "Interpreter Preparation",
+   "was": {
+    "common_code": "SLNG",
+    "common_source": "cobi"
+   },
+   "credit_courses": 9,
+   "noncredit_courses": 0,
+   "active_credit_courses": 9,
+   "batch": "batch_5"
+  },
+  {
+   "course_id": "SUBJ:mt_san_jacinto|ORA|credit",
+   "common_code": "ITIS",
+   "local_title": "Oracle",
+   "was": {
+    "common_code": "ITIS",
+    "common_source": "cobi"
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:mt_san_jacinto|OTEC|credit",
+   "common_code": "BSOT",
+   "local_title": "Office Technology",
+   "was": {
+    "common_code": "BSOT",
+    "common_source": "cobi"
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 0,
+   "active_credit_courses": 1,
+   "batch": "batch_20"
+  },
+  {
+   "course_id": "SUBJ:norco|ALR|credit",
+   "common_code": "READ",
+   "local_title": "Reading (Academic Literacy and Reading)",
+   "was": {
+    "common_code": "READ",
+    "common_source": "cobi"
+   },
+   "credit_courses": 4,
+   "noncredit_courses": 1,
+   "active_credit_courses": 1,
+   "batch": "batch_15"
+  },
+  {
+   "course_id": "SUBJ:norco|ENP|credit",
+   "common_code": "BUSI",
+   "local_title": "Entrepreneurship",
+   "was": {
+    "common_code": "ENTR",
+    "common_source": "subject_map"
+   },
+   "credit_courses": 8,
+   "noncredit_courses": 13,
+   "active_credit_courses": 8,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:norco|SCA|credit",
+   "common_code": "MANU",
+   "local_title": "Supply Chain Automation",
+   "was": {
+    "common_code": "SCLT",
+    "common_source": "cobi"
+   },
+   "credit_courses": 4,
+   "noncredit_courses": 1,
+   "active_credit_courses": 1,
+   "batch": "batch_15"
+  },
+  {
+   "course_id": "SUBJ:ohlone|AF|credit",
+   "common_code": "MILS",
+   "local_title": "Aerospace Studies",
+   "was": {
+    "common_code": "MILS",
+    "common_source": "cobi"
+   },
+   "credit_courses": 2,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:ohlone|BSM|credit",
+   "common_code": "MGMT",
+   "local_title": "Business Supervision and Management",
+   "was": {
+    "common_code": "MGMT",
+    "common_source": "cobi"
+   },
+   "credit_courses": 14,
+   "noncredit_courses": 13,
+   "active_credit_courses": 7,
+   "batch": "batch_6"
+  },
+  {
+   "course_id": "SUBJ:ohlone|LSP|credit",
+   "common_code": "LSKL",
+   "local_title": "Library Science",
+   "was": {
+    "common_code": "LIBR",
+    "common_source": "cobi"
+   },
+   "credit_courses": 5,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:orange_coast|CFT|credit",
+   "common_code": "PLST",
+   "local_title": "Composite and Fabrication Technology",
+   "was": {
+    "common_code": "WWKF",
+    "common_source": "cobi"
+   },
+   "credit_courses": 3,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:orange_coast|HTEL|credit",
+   "common_code": "HOSP",
+   "local_title": "Hotel Management",
+   "was": {
+    "common_code": "CULN",
+    "common_source": "cobi"
+   },
+   "credit_courses": 5,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:orange_coast|IMVR|credit",
+   "common_code": "MULT",
+   "local_title": "Immersive Media Virtual Reality",
+   "was": {
+    "common_code": "MULT",
+    "common_source": "cobi"
+   },
+   "credit_courses": 5,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:orange_coast|INHL|credit",
+   "common_code": "HLTH",
+   "local_title": "Integrative Health",
+   "was": {
+    "common_code": "HLTH",
+    "common_source": "cobi"
+   },
+   "credit_courses": 8,
+   "noncredit_courses": 0,
+   "active_credit_courses": 5,
+   "batch": "batch_8"
+  },
+  {
+   "course_id": "SUBJ:orange_coast|MARA|credit",
+   "common_code": "TRNS",
+   "local_title": "Marine Activities",
+   "was": {
+    "common_code": "INDT",
+    "common_source": "cobi"
+   },
+   "credit_courses": 20,
+   "noncredit_courses": 0,
+   "active_credit_courses": 5,
+   "batch": "batch_8"
+  },
+  {
+   "course_id": "SUBJ:orange_coast|NS|credit",
+   "common_code": "ENGR",
+   "local_title": "Natural Science",
+   "was": {
+    "common_code": null,
+    "common_source": null
+   },
+   "credit_courses": 3,
+   "noncredit_courses": 2,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:oxnard|BRS|credit",
+   "common_code": "ETHN",
+   "local_title": "Border Studies",
+   "was": {
+    "common_code": "ANTH",
+    "common_source": "cobi"
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 0,
+   "active_credit_courses": 1,
+   "batch": "batch_17"
+  },
+  {
+   "course_id": "SUBJ:oxnard|MST|credit",
+   "common_code": "BIOL",
+   "local_title": "Marine Studies",
+   "was": {
+    "common_code": "INDT",
+    "common_source": "cobi"
+   },
+   "credit_courses": 7,
+   "noncredit_courses": 0,
+   "active_credit_courses": 6,
+   "batch": "batch_7"
+  },
+  {
+   "course_id": "SUBJ:oxnard|PG|credit",
+   "common_code": "COUN",
+   "local_title": "Personal Growth",
+   "was": {
+    "common_code": "COUN",
+    "common_source": "cobi"
+   },
+   "credit_courses": 2,
+   "noncredit_courses": 1,
+   "active_credit_courses": 1,
+   "batch": "batch_16"
+  },
+  {
+   "course_id": "SUBJ:oxnard|READ|credit",
+   "common_code": "READ",
+   "local_title": "Reading",
+   "was": {
+    "common_code": "READ",
+    "common_source": "subject_map"
+   },
+   "credit_courses": 3,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:palo_verde|NSC|credit",
+   "common_code": "HTEC",
+   "local_title": "Nursing Science Clinical",
+   "was": {
+    "common_code": "HTEC",
+    "common_source": "cobi"
+   },
+   "credit_courses": 3,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:palo_verde|SPE|credit",
+   "common_code": "COMM",
+   "local_title": "Speech",
+   "was": {
+    "common_code": "COMM",
+    "common_source": "cobi"
+   },
+   "credit_courses": 3,
+   "noncredit_courses": 0,
+   "active_credit_courses": 3,
+   "batch": "batch_12"
+  },
+  {
+   "course_id": "SUBJ:palomar|AIS|credit",
+   "common_code": "ETHA",
+   "local_title": "American Indian Studies",
+   "was": {
+    "common_code": "ETHA",
+    "common_source": "subject_map"
+   },
+   "credit_courses": 35,
+   "noncredit_courses": 0,
+   "active_credit_courses": 17,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:palomar|CMPST|credit",
+   "common_code": "PLST",
+   "local_title": "Composites",
+   "was": {
+    "common_code": "MACH",
+    "common_source": "cobi"
+   },
+   "credit_courses": 5,
+   "noncredit_courses": 0,
+   "active_credit_courses": 5,
+   "batch": "batch_9"
+  },
+  {
+   "course_id": "SUBJ:palomar|READ|credit",
+   "common_code": "READ",
+   "local_title": "Reading",
+   "was": {
+    "common_code": "READ",
+    "common_source": "subject_map"
+   },
+   "credit_courses": 6,
+   "noncredit_courses": 0,
+   "active_credit_courses": 1,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:palomar|ZEVTEC|credit",
+   "common_code": "DIES",
+   "local_title": "Zero Emissions Vehicle Technology",
+   "was": {
+    "common_code": "AUTO",
+    "common_source": "cobi"
+   },
+   "credit_courses": 4,
+   "noncredit_courses": 0,
+   "active_credit_courses": 4,
+   "batch": "batch_11"
+  },
+  {
+   "course_id": "SUBJ:pasadena_city|FLNG|credit",
+   "common_code": "FLNG",
+   "local_title": "Foreign Language",
+   "was": {
+    "common_code": "FLNG",
+    "common_source": "cobi"
+   },
+   "credit_courses": 2,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:pasadena_city|HLSC|credit",
+   "common_code": "HLTH",
+   "local_title": "Health Science",
+   "was": {
+    "common_code": "HLTH",
+    "common_source": "cobi"
+   },
+   "credit_courses": 7,
+   "noncredit_courses": 0,
+   "active_credit_courses": 4,
+   "batch": "batch_10"
+  },
+  {
+   "course_id": "SUBJ:pasadena_city|PHCA|credit",
+   "common_code": "HTEC",
+   "local_title": "Personal Health Care Assistant",
+   "was": {
+    "common_code": "HTEC",
+    "common_source": "cobi"
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:porterville|OFFT|credit",
+   "common_code": "BSOT",
+   "local_title": "Office Technology",
+   "was": {
+    "common_code": "BSOT",
+    "common_source": "cobi"
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 0,
+   "active_credit_courses": 1,
+   "batch": "batch_20"
+  },
+  {
+   "course_id": "SUBJ:reedley|DEVSER|credit",
+   "common_code": "DSPS",
+   "local_title": "Developmental Services",
+   "was": {
+    "common_code": "DSPS",
+    "common_source": "cobi"
+   },
+   "credit_courses": 13,
+   "noncredit_courses": 2,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:reedley|FAME|credit",
+   "common_code": "MANU",
+   "local_title": "Advanced Manufacturing",
+   "was": {
+    "common_code": null,
+    "common_source": null
+   },
+   "credit_courses": 7,
+   "noncredit_courses": 0,
+   "active_credit_courses": 7,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:reedley|NAT|credit",
+   "common_code": "HTEC",
+   "local_title": "Nursing Assistant Training",
+   "was": {
+    "common_code": "NRSR",
+    "common_source": "cobi"
+   },
+   "credit_courses": 4,
+   "noncredit_courses": 0,
+   "active_credit_courses": 3,
+   "batch": "batch_12"
+  },
+  {
+   "course_id": "SUBJ:reedley|WGSS|credit",
+   "common_code": "WMST",
+   "local_title": "Women's Gender & Sexuality Studies",
+   "was": {
+    "common_code": "ETHS",
+    "common_source": "cobi"
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:rio_hondo|DSCI|credit",
+   "common_code": "MATH",
+   "local_title": "Data Science",
+   "was": {
+    "common_code": "MATH",
+    "common_source": "cobi"
+   },
+   "credit_courses": 2,
+   "noncredit_courses": 0,
+   "active_credit_courses": 2,
+   "batch": "batch_14"
+  },
+  {
+   "course_id": "SUBJ:rio_hondo|ENGT|credit",
+   "common_code": "ENGT",
+   "local_title": "Engineering Technology",
+   "was": {
+    "common_code": "ENGT",
+    "common_source": "subject_map"
+   },
+   "credit_courses": 15,
+   "noncredit_courses": 0,
+   "active_credit_courses": 14,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:rio_hondo|GAD|credit",
+   "common_code": "MULT",
+   "local_title": "Game Design",
+   "was": {
+    "common_code": "MULT",
+    "common_source": "cobi"
+   },
+   "credit_courses": 9,
+   "noncredit_courses": 0,
+   "active_credit_courses": 8,
+   "batch": "batch_5"
+  },
+  {
+   "course_id": "SUBJ:rio_hondo|HOSP|credit",
+   "common_code": "HOSP",
+   "local_title": "Hospitality",
+   "was": {
+    "common_code": null,
+    "common_source": null
+   },
+   "credit_courses": 7,
+   "noncredit_courses": 0,
+   "active_credit_courses": 5,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:rio_hondo|OENG|credit",
+   "common_code": "CNST",
+   "local_title": "Operating Engineers",
+   "was": {
+    "common_code": "DIES",
+    "common_source": "cobi"
+   },
+   "credit_courses": 19,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:rio_hondo|ORTH|credit",
+   "common_code": "HTEC",
+   "local_title": "Orthopedic Technology",
+   "was": {
+    "common_code": "HTEC",
+    "common_source": "cobi"
+   },
+   "credit_courses": 4,
+   "noncredit_courses": 0,
+   "active_credit_courses": 4,
+   "batch": "batch_11"
+  },
+  {
+   "course_id": "SUBJ:rio_hondo|RDIO|credit",
+   "common_code": "BRDC",
+   "local_title": "Radio",
+   "was": {
+    "common_code": "BRDC",
+    "common_source": "cobi"
+   },
+   "credit_courses": 8,
+   "noncredit_courses": 0,
+   "active_credit_courses": 3,
+   "batch": "batch_11"
+  },
+  {
+   "course_id": "SUBJ:rio_hondo|READ|credit",
+   "common_code": "READ",
+   "local_title": "Reading and Study Skills",
+   "was": {
+    "common_code": "READ",
+    "common_source": "subject_map"
+   },
+   "credit_courses": 2,
+   "noncredit_courses": 0,
+   "active_credit_courses": 1,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:rio_hondo|TCED|credit",
+   "common_code": "OSHA",
+   "local_title": "Technical Education",
+   "was": {
+    "common_code": "WELD",
+    "common_source": "cobi"
+   },
+   "credit_courses": 5,
+   "noncredit_courses": 0,
+   "active_credit_courses": 3,
+   "batch": "batch_11"
+  },
+  {
+   "course_id": "SUBJ:rio_hondo|VOCB|credit",
+   "common_code": "ENGL",
+   "local_title": "Vocabulary",
+   "was": {
+    "common_code": "ENGL",
+    "common_source": "cobi"
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:riverside_city|ENP|credit",
+   "common_code": "BUSI",
+   "local_title": "Entrepreneurship",
+   "was": {
+    "common_code": "ENTR",
+    "common_source": "subject_map"
+   },
+   "credit_courses": 10,
+   "noncredit_courses": 13,
+   "active_credit_courses": 8,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:riverside_city|MIL|credit",
+   "common_code": "MILS",
+   "local_title": "Military Science",
+   "was": {
+    "common_code": "MILS",
+    "common_source": "cobi"
+   },
+   "credit_courses": 2,
+   "noncredit_courses": 0,
+   "active_credit_courses": 2,
+   "batch": "batch_15"
+  },
+  {
+   "course_id": "SUBJ:riverside_city|NNA|credit",
+   "common_code": "HTEC",
+   "local_title": "Nursing Assistant",
+   "was": {
+    "common_code": "NRSR",
+    "common_source": "statewide_filing"
+   },
+   "credit_courses": 6,
+   "noncredit_courses": 0,
+   "active_credit_courses": 2,
+   "batch": "nurse_aide_codes"
+  },
+  {
+   "course_id": "SUBJ:sacramento_city|COMDE|credit",
+   "common_code": "COUN",
+   "local_title": "Community Leadership Development",
+   "was": {
+    "common_code": "COUN",
+    "common_source": "cobi"
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:sacramento_city|ENGLB|credit",
+   "common_code": "ENGL",
+   "local_title": "English - Laboratory",
+   "was": {
+    "common_code": "ENGL",
+    "common_source": "cobi"
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:sacramento_city|INDS|credit",
+   "common_code": "IDST",
+   "local_title": "Science Technology Engineering and Math",
+   "was": {
+    "common_code": "IDST",
+    "common_source": "cobi"
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:sacramento_city|RAILR|credit",
+   "common_code": "TRNS",
+   "local_title": "Railroad Operations",
+   "was": {
+    "common_code": "TRNS",
+    "common_source": "cobi"
+   },
+   "credit_courses": 7,
+   "noncredit_courses": 0,
+   "active_credit_courses": 5,
+   "batch": "batch_8"
+  },
+  {
+   "course_id": "SUBJ:sacramento_city|SURVY|credit",
+   "common_code": "ENSP",
+   "local_title": "Surveying",
+   "was": {
+    "common_code": "ENGT",
+    "common_source": "cobi"
+   },
+   "credit_courses": 10,
+   "noncredit_courses": 0,
+   "active_credit_courses": 8,
+   "batch": "batch_5"
+  },
+  {
+   "course_id": "SUBJ:saddleback|FA|credit",
+   "common_code": "ARTS",
+   "local_title": "Fine Arts",
+   "was": {
+    "common_code": "ARTS",
+    "common_source": "cobi"
+   },
+   "credit_courses": 2,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:san_bernardino_valley|LPPS|credit",
+   "common_code": "LEGL",
+   "local_title": "Law, Public Policy, and Society",
+   "was": {
+    "common_code": "LEGL",
+    "common_source": "cobi"
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:san_bernardino_valley|PSYTCH|credit",
+   "common_code": "NURP",
+   "local_title": "Psychiatric Technology",
+   "was": {
+    "common_code": "NURP",
+    "common_source": "cobi"
+   },
+   "credit_courses": 3,
+   "noncredit_courses": 2,
+   "active_credit_courses": 3,
+   "batch": "batch_12"
+  },
+  {
+   "course_id": "SUBJ:san_bernardino_valley|READ|credit",
+   "common_code": "READ",
+   "local_title": "Reading and Literacy",
+   "was": {
+    "common_code": "READ",
+    "common_source": "subject_map"
+   },
+   "credit_courses": 5,
+   "noncredit_courses": 1,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:san_bernardino_valley|TECALC|credit",
+   "common_code": "MATH",
+   "local_title": "Technical Calculations",
+   "was": {
+    "common_code": "MATH",
+    "common_source": "cobi"
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 0,
+   "active_credit_courses": 1,
+   "batch": "batch_20"
+  },
+  {
+   "course_id": "SUBJ:san_diego_city|BCAS|credit",
+   "common_code": "CARP",
+   "local_title": "Black Contractor's Association Studies",
+   "was": {
+    "common_code": "CARP",
+    "common_source": "cobi"
+   },
+   "credit_courses": 18,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:san_diego_city|CRES|credit",
+   "common_code": "PCST",
+   "local_title": "Conflict Resolution",
+   "was": {
+    "common_code": "PCST",
+    "common_source": "cobi"
+   },
+   "credit_courses": 3,
+   "noncredit_courses": 0,
+   "active_credit_courses": 3,
+   "batch": "batch_12"
+  },
+  {
+   "course_id": "SUBJ:san_diego_city|DMPR|credit",
+   "common_code": "MULT",
+   "local_title": "Digital Media Production",
+   "was": {
+    "common_code": "MULT",
+    "common_source": "cobi"
+   },
+   "credit_courses": 3,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:san_diego_city|DSPS|credit",
+   "common_code": "DSPS",
+   "local_title": "Disability Support Programs and Services",
+   "was": {
+    "common_code": "DSPS",
+    "common_source": "subject_map"
+   },
+   "credit_courses": 8,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:san_diego_city|LBAS|credit",
+   "common_code": "IDST",
+   "local_title": "Liberal Arts and Sciences",
+   "was": {
+    "common_code": "IDST",
+    "common_source": "cobi"
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:san_diego_city|SOLR|credit",
+   "common_code": "HVAC",
+   "local_title": "Solar",
+   "was": {
+    "common_code": "MACH",
+    "common_source": "cobi"
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:san_diego_mesa|ALLH|credit",
+   "common_code": "HTEC",
+   "local_title": "Allied Health",
+   "was": {
+    "common_code": "HTEC",
+    "common_source": "cobi"
+   },
+   "credit_courses": 3,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:san_diego_mesa|DSPS|credit",
+   "common_code": "DSPS",
+   "local_title": "Disability Support Programs and Services",
+   "was": {
+    "common_code": "DSPS",
+    "common_source": "subject_map"
+   },
+   "credit_courses": 3,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:san_diego_miramar|AUDI|credit",
+   "common_code": "MUSC",
+   "local_title": "Audio Production & Engineering",
+   "was": {
+    "common_code": "MUSC",
+    "common_source": "cobi"
+   },
+   "credit_courses": 2,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:san_diego_miramar|DSPS|credit",
+   "common_code": "DSPS",
+   "local_title": "Disability Support Programs and Services",
+   "was": {
+    "common_code": "DSPS",
+    "common_source": "subject_map"
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:san_diego_miramar|MLTT|credit",
+   "common_code": "HTEC",
+   "local_title": "Medical Laboratory Technician Training",
+   "was": {
+    "common_code": "HTEC",
+    "common_source": "cobi"
+   },
+   "credit_courses": 9,
+   "noncredit_courses": 0,
+   "active_credit_courses": 6,
+   "batch": "batch_7"
+  },
+  {
+   "course_id": "SUBJ:san_joaquin_delta|CIVIL|credit",
+   "common_code": "HUMA",
+   "local_title": "Civilization",
+   "was": {
+    "common_code": "HUMA",
+    "common_source": "cobi"
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 0,
+   "active_credit_courses": 1,
+   "batch": "batch_18"
+  },
+  {
+   "course_id": "SUBJ:san_jose_city|DISABLED STUDENTS PROGRAMS AND SERVICES (DSPS)|credit",
+   "common_code": "DSPS",
+   "local_title": "Disabled Students Programs and Services",
+   "was": {
+    "common_code": "DSPS",
+    "common_source": "cobi"
+   },
+   "credit_courses": 6,
+   "noncredit_courses": 8,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:san_jose_city|HEALTH SCIENCE (HSCI)|credit",
+   "common_code": "HLTH",
+   "local_title": "Health Science",
+   "was": {
+    "common_code": "HLTH",
+    "common_source": "cobi"
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 0,
+   "active_credit_courses": 1,
+   "batch": "batch_19"
+  },
+  {
+   "course_id": "SUBJ:san_jose_city|HEALTH SCIENCES (HSCI)|credit",
+   "common_code": "HLTH",
+   "local_title": "Health Sciences",
+   "was": {
+    "common_code": "HLTH",
+    "common_source": "cobi"
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 3,
+   "active_credit_courses": 1,
+   "batch": "batch_19"
+  },
+  {
+   "course_id": "SUBJ:san_jose_city|LIBRARY STUDIES (LIB)|credit",
+   "common_code": "LIBR",
+   "local_title": "Library Studies",
+   "was": {
+    "common_code": "LIBR",
+    "common_source": "cobi"
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:santa_ana|EMLS|credit",
+   "common_code": "ESOL",
+   "local_title": "English for Multilingual Students",
+   "was": {
+    "common_code": "ESOL",
+    "common_source": "subject_map"
+   },
+   "credit_courses": 9,
+   "noncredit_courses": 0,
+   "active_credit_courses": 1,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:santa_ana|INFO|credit",
+   "common_code": "LIBR",
+   "local_title": "Information Studies",
+   "was": {
+    "common_code": "LIBR",
+    "common_source": "cobi"
+   },
+   "credit_courses": 4,
+   "noncredit_courses": 0,
+   "active_credit_courses": 3,
+   "batch": "batch_11"
+  },
+  {
+   "course_id": "SUBJ:santa_ana|READ|credit",
+   "common_code": "READ",
+   "local_title": "English - Reading",
+   "was": {
+    "common_code": "READ",
+    "common_source": "subject_map"
+   },
+   "credit_courses": 3,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:santa_barbara_city|CNA|credit",
+   "common_code": "HTEC",
+   "local_title": "Certified Nursing Assistant",
+   "was": {
+    "common_code": "NRSR",
+    "common_source": "statewide_filing"
+   },
+   "credit_courses": 3,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "nurse_aide_codes"
+  },
+  {
+   "course_id": "SUBJ:santa_barbara_city|COMP|credit",
+   "common_code": "BSOT",
+   "local_title": "Computer Applications and Office Management",
+   "was": {
+    "common_code": "COMP",
+    "common_source": "subject_map"
+   },
+   "credit_courses": 16,
+   "noncredit_courses": 2,
+   "active_credit_courses": 12,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:santa_barbara_city|DSPS|credit",
+   "common_code": "DSPS",
+   "local_title": "Disability Services and Programs",
+   "was": {
+    "common_code": "DSPS",
+    "common_source": "subject_map"
+   },
+   "credit_courses": 2,
+   "noncredit_courses": 2,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:santa_barbara_city|TIS|credit",
+   "common_code": "CINT",
+   "local_title": "Translation and Interpretation",
+   "was": {
+    "common_code": "CINT",
+    "common_source": "cobi"
+   },
+   "credit_courses": 12,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:santa_monica|IXD|credit",
+   "common_code": "MULT",
+   "local_title": "Interaction Design",
+   "was": {
+    "common_code": "MULT",
+    "common_source": "cobi"
+   },
+   "credit_courses": 19,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:santa_monica|OT|credit",
+   "common_code": "OCTA",
+   "local_title": "Occupational Therapy",
+   "was": {
+    "common_code": null,
+    "common_source": null
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:santa_monica|PV|credit",
+   "common_code": "HVAC",
+   "local_title": "Photovoltaic Systems",
+   "was": {
+    "common_code": "ENVS",
+    "common_source": "cobi"
+   },
+   "credit_courses": 4,
+   "noncredit_courses": 0,
+   "active_credit_courses": 2,
+   "batch": "batch_13"
+  },
+  {
+   "course_id": "SUBJ:santa_monica|SCI|credit",
+   "common_code": "PHSC",
+   "local_title": "Science – General Studies",
+   "was": {
+    "common_code": "PHSC",
+    "common_source": "cobi"
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:santa_monica|STUGOV|credit",
+   "common_code": "COUN",
+   "local_title": "Student Activities",
+   "was": {
+    "common_code": "COUN",
+    "common_source": "cobi"
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:santa_rosa_junior|CSKL|credit",
+   "common_code": "COUN",
+   "local_title": "College Skills",
+   "was": {
+    "common_code": "LSKL",
+    "common_source": "cobi"
+   },
+   "credit_courses": 10,
+   "noncredit_courses": 12,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:santa_rosa_junior|DRD|credit",
+   "common_code": "DSPS",
+   "local_title": "Disability Resources Departmnt",
+   "was": {
+    "common_code": "ELEC",
+    "common_source": "cobi"
+   },
+   "credit_courses": 14,
+   "noncredit_courses": 3,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:santa_rosa_junior|EMLS|credit",
+   "common_code": "ESOL",
+   "local_title": "English for Multilingual Students",
+   "was": {
+    "common_code": "ESOL",
+    "common_source": "subject_map"
+   },
+   "credit_courses": 24,
+   "noncredit_courses": 32,
+   "active_credit_courses": 16,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:santa_rosa_junior|ENST|credit",
+   "common_code": "ENVS",
+   "local_title": "Environmental Technology",
+   "was": {
+    "common_code": "ENVS",
+    "common_source": "cobi"
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 0,
+   "active_credit_courses": 1,
+   "batch": "batch_18"
+  },
+  {
+   "course_id": "SUBJ:santa_rosa_junior|ESHP|credit",
+   "common_code": "BUSI",
+   "local_title": "Entrepreneurship",
+   "was": {
+    "common_code": "ENTR",
+    "common_source": "cobi"
+   },
+   "credit_courses": 5,
+   "noncredit_courses": 0,
+   "active_credit_courses": 5,
+   "batch": "batch_9"
+  },
+  {
+   "course_id": "SUBJ:santa_rosa_junior|HLC|credit",
+   "common_code": "HLTH",
+   "local_title": "Health Care",
+   "was": {
+    "common_code": "HTEC",
+    "common_source": "cobi"
+   },
+   "credit_courses": 5,
+   "noncredit_courses": 0,
+   "active_credit_courses": 2,
+   "batch": "batch_13"
+  },
+  {
+   "course_id": "SUBJ:santa_rosa_junior|HLE|credit",
+   "common_code": "HLTH",
+   "local_title": "Health Education",
+   "was": {
+    "common_code": "HLTH",
+    "common_source": "cobi"
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 0,
+   "active_credit_courses": 1,
+   "batch": "batch_19"
+  },
+  {
+   "course_id": "SUBJ:santa_rosa_junior|KAQUA|credit",
+   "common_code": "KINE",
+   "local_title": "Kinesiology Aquatics",
+   "was": {
+    "common_code": "KINE",
+    "common_source": "cobi"
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:santa_rosa_junior|LIR|credit",
+   "common_code": "LIBR",
+   "local_title": "Library & Information Resource",
+   "was": {
+    "common_code": "LIBR",
+    "common_source": "cobi"
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 1,
+   "active_credit_courses": 1,
+   "batch": "batch_19"
+  },
+  {
+   "course_id": "SUBJ:santa_rosa_junior|NRA|credit",
+   "common_code": "HTEC",
+   "local_title": "Nursing- Aide",
+   "was": {
+    "common_code": "NRSR",
+    "common_source": "cobi"
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:santiago_canyon|INFO|credit",
+   "common_code": "LIBR",
+   "local_title": "Information Studies",
+   "was": {
+    "common_code": "LIBR",
+    "common_source": "cobi"
+   },
+   "credit_courses": 5,
+   "noncredit_courses": 0,
+   "active_credit_courses": 1,
+   "batch": "batch_15"
+  },
+  {
+   "course_id": "SUBJ:santiago_canyon|READ|credit",
+   "common_code": "READ",
+   "local_title": "Reading",
+   "was": {
+    "common_code": "READ",
+    "common_source": "subject_map"
+   },
+   "credit_courses": 14,
+   "noncredit_courses": 0,
+   "active_credit_courses": 5,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:santiago_canyon|TELV|credit",
+   "common_code": "FTVE",
+   "local_title": "Television/Video Communications",
+   "was": {
+    "common_code": "JOUR",
+    "common_source": "cobi"
+   },
+   "credit_courses": 2,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:shasta|AGSA|credit",
+   "common_code": "AGPR",
+   "local_title": "Ag – Sustainable Agriculture",
+   "was": {
+    "common_code": "AGRI",
+    "common_source": "cobi"
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 0,
+   "active_credit_courses": 1,
+   "batch": "batch_16"
+  },
+  {
+   "course_id": "SUBJ:shasta|AGVIT|credit",
+   "common_code": "AGPR",
+   "local_title": "Ag – Viticulture",
+   "was": {
+    "common_code": "AGPR",
+    "common_source": "cobi"
+   },
+   "credit_courses": 2,
+   "noncredit_courses": 0,
+   "active_credit_courses": 2,
+   "batch": "batch_14"
+  },
+  {
+   "course_id": "SUBJ:sierra|NRSA|credit",
+   "common_code": "HTEC",
+   "local_title": "Nursing Assistant",
+   "was": {
+    "common_code": "NRSR",
+    "common_source": "cobi"
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:sierra|RISE|credit",
+   "common_code": "COUN",
+   "local_title": "Rise",
+   "was": {
+    "common_code": "COUN",
+    "common_source": "cobi"
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 1,
+   "active_credit_courses": 1,
+   "batch": "batch_20"
+  },
+  {
+   "course_id": "SUBJ:sierra|SKDV|credit",
+   "common_code": "LSKL",
+   "local_title": "Skill Development",
+   "was": {
+    "common_code": "LSKL",
+    "common_source": "cobi"
+   },
+   "credit_courses": 4,
+   "noncredit_courses": 1,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:skyline|ADAP|credit",
+   "common_code": "PEDS",
+   "local_title": "Kinesiology – Adaptive Physical Education",
+   "was": {
+    "common_code": "PEDS",
+    "common_source": "cobi"
+   },
+   "credit_courses": 2,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:skyline|BARB|credit",
+   "common_code": "BARB",
+   "local_title": "Barbering",
+   "was": {
+    "common_code": "BARB",
+    "common_source": "subject_map"
+   },
+   "credit_courses": 8,
+   "noncredit_courses": 0,
+   "active_credit_courses": 2,
+   "batch": "batch_13"
+  },
+  {
+   "course_id": "SUBJ:skyline|COMP|credit",
+   "common_code": "COMP",
+   "local_title": "Obj-Oriented Prgrm DE",
+   "was": {
+    "common_code": "COMP",
+    "common_source": "subject_map"
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:skyline|EDAC|credit",
+   "common_code": "DSPS",
+   "local_title": "Educational Access",
+   "was": {
+    "common_code": "DSPS",
+    "common_source": "cobi"
+   },
+   "credit_courses": 7,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:skyline|ESTM|credit",
+   "common_code": "HVAC",
+   "local_title": "Solar Photovoltaics (Pv) Systems and Markets",
+   "was": {
+    "common_code": "ENVS",
+    "common_source": "cobi"
+   },
+   "credit_courses": 6,
+   "noncredit_courses": 0,
+   "active_credit_courses": 4,
+   "batch": "batch_10"
+  },
+  {
+   "course_id": "SUBJ:solano_community|FLNG|credit",
+   "common_code": "FLNG",
+   "local_title": "Foreign Language",
+   "was": {
+    "common_code": "FLNG",
+    "common_source": "cobi"
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:solano_community|OCED|credit",
+   "common_code": "WEXP",
+   "local_title": "Occupational Education",
+   "was": {
+    "common_code": "WEXP",
+    "common_source": "cobi"
+   },
+   "credit_courses": 4,
+   "noncredit_courses": 0,
+   "active_credit_courses": 4,
+   "batch": "batch_11"
+  },
+  {
+   "course_id": "SUBJ:southwestern|CNA|credit",
+   "common_code": "HTEC",
+   "local_title": "Certified Nursing Assistant",
+   "was": {
+    "common_code": "NRSR",
+    "common_source": "statewide_filing"
+   },
+   "credit_courses": 7,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "nurse_aide_codes"
+  },
+  {
+   "course_id": "SUBJ:southwestern|ES/S|credit",
+   "common_code": "PEDS",
+   "local_title": "Exercise Science/Specialized",
+   "was": {
+    "common_code": "PEDS",
+    "common_source": "cobi"
+   },
+   "credit_courses": 6,
+   "noncredit_courses": 0,
+   "active_credit_courses": 2,
+   "batch": "batch_13"
+  },
+  {
+   "course_id": "SUBJ:southwestern|REC|credit",
+   "common_code": "RECR",
+   "local_title": "Recreation and Leisure Studies",
+   "was": {
+    "common_code": "RECR",
+    "common_source": "cobi"
+   },
+   "credit_courses": 7,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:taft|BUSN|credit",
+   "common_code": "BUSI",
+   "local_title": "Business",
+   "was": {
+    "common_code": "BUSI",
+    "common_source": "subject_map"
+   },
+   "credit_courses": 16,
+   "noncredit_courses": 0,
+   "active_credit_courses": 5,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:taft|CTRP|credit",
+   "common_code": "CTRP",
+   "local_title": "Court Reporting",
+   "was": {
+    "common_code": "CTRP",
+    "common_source": "subject_map"
+   },
+   "credit_courses": 25,
+   "noncredit_courses": 0,
+   "active_credit_courses": 24,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:taft|EDTC|credit",
+   "common_code": "EDTC",
+   "local_title": "Educational Technology",
+   "was": {
+    "common_code": "EDTC",
+    "common_source": "cobi"
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:ventura|ANPH|credit",
+   "common_code": "BIOL",
+   "local_title": "Anatomy/Physiology",
+   "was": {
+    "common_code": "BIOL",
+    "common_source": "cobi"
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 0,
+   "active_credit_courses": 1,
+   "batch": "batch_17"
+  },
+  {
+   "course_id": "SUBJ:ventura|DM|credit",
+   "common_code": "DIES",
+   "local_title": "Diesel Mechanics",
+   "was": {
+    "common_code": "MULT",
+    "common_source": "subject_map"
+   },
+   "credit_courses": 11,
+   "noncredit_courses": 0,
+   "active_credit_courses": 9,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:victor_valley|CARDEV|credit",
+   "common_code": "COUN",
+   "local_title": "Career Development",
+   "was": {
+    "common_code": "COUN",
+    "common_source": "cobi"
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:victor_valley|CART|credit",
+   "common_code": "ARTD",
+   "local_title": "Commercial Art",
+   "was": {
+    "common_code": "CULN",
+    "common_source": "subject_map"
+   },
+   "credit_courses": 5,
+   "noncredit_courses": 0,
+   "active_credit_courses": 2,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:victor_valley|CHEMH|credit",
+   "common_code": "CHEM",
+   "local_title": "Chemistry Honors",
+   "was": {
+    "common_code": "CHEM",
+    "common_source": "cobi"
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:victor_valley|CONTCH|credit",
+   "common_code": "CNST",
+   "local_title": "Construction Technology",
+   "was": {
+    "common_code": "CNST",
+    "common_source": "cobi"
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:victor_valley|ELS|credit",
+   "common_code": "ESOL",
+   "local_title": "English Language Skills",
+   "was": {
+    "common_code": "ESOL",
+    "common_source": "cobi"
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:victor_valley|HISTH|credit",
+   "common_code": "HIST",
+   "local_title": "History Honors",
+   "was": {
+    "common_code": "HIST",
+    "common_source": "cobi"
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:victor_valley|MERT|credit",
+   "common_code": "MULT",
+   "local_title": "Media and Entertainment Technology",
+   "was": {
+    "common_code": "MULT",
+    "common_source": "cobi"
+   },
+   "credit_courses": 7,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:victor_valley|RESPIRATORY THERAPY|credit",
+   "common_code": "RSPT",
+   "local_title": "Respiratory Therapy",
+   "was": {
+    "common_code": "RSPT",
+    "common_source": "cobi"
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:west_los_angeles|EET|credit",
+   "common_code": "ELCT",
+   "local_title": "Engineering, Electrical Technology",
+   "was": {
+    "common_code": "ELCT",
+    "common_source": "subject_map"
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 0,
+   "active_credit_courses": 1,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:west_los_angeles|GAD|credit",
+   "common_code": "MULT",
+   "local_title": "Game Art and Design",
+   "was": {
+    "common_code": "MULT",
+    "common_source": "cobi"
+   },
+   "credit_courses": 6,
+   "noncredit_courses": 0,
+   "active_credit_courses": 6,
+   "batch": "batch_8"
+  },
+  {
+   "course_id": "SUBJ:west_valley|BUSN|credit",
+   "common_code": "BUSI",
+   "local_title": "Business Administration",
+   "was": {
+    "common_code": "BUSI",
+    "common_source": "subject_map"
+   },
+   "credit_courses": 28,
+   "noncredit_courses": 0,
+   "active_credit_courses": 20,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:west_valley|ELED|credit",
+   "common_code": "EDUC",
+   "local_title": "Elementary Education",
+   "was": {
+    "common_code": "CDEV",
+    "common_source": "cobi"
+   },
+   "credit_courses": 2,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:west_valley|SJST|credit",
+   "common_code": "ETHS",
+   "local_title": "Social Justice Studies",
+   "was": {
+    "common_code": "ETHS",
+    "common_source": "cobi"
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 0,
+   "active_credit_courses": 1,
+   "batch": "batch_20"
+  },
+  {
+   "course_id": "SUBJ:woodland_community|SPECH|credit",
+   "common_code": "COMM",
+   "local_title": "Communication",
+   "was": {
+    "common_code": "COMM",
+    "common_source": "cobi"
+   },
+   "credit_courses": 3,
+   "noncredit_courses": 0,
+   "active_credit_courses": 3,
+   "batch": "batch_12"
+  },
+  {
+   "course_id": "SUBJ:yuba|LEARN|credit",
+   "common_code": "LSKL",
+   "local_title": "Learning and Development",
+   "was": {
+    "common_code": "BSKL",
+    "common_source": "cobi"
+   },
+   "credit_courses": 2,
+   "noncredit_courses": 2,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:yuba|MCOMM|credit",
+   "common_code": "BRDC",
+   "local_title": "Mass Communications",
+   "was": {
+    "common_code": "FTVE",
+    "common_source": "cobi"
+   },
+   "credit_courses": 8,
+   "noncredit_courses": 0,
+   "active_credit_courses": 4,
+   "batch": "batch_10"
+  },
+  {
+   "course_id": "SUBJ:yuba|READ|credit",
+   "common_code": "READ",
+   "local_title": "Reading",
+   "was": {
+    "common_code": "READ",
+    "common_source": "subject_map"
+   },
+   "credit_courses": 1,
+   "noncredit_courses": 0,
+   "active_credit_courses": 0,
+   "batch": "remaining_listings"
+  },
+  {
+   "course_id": "SUBJ:yuba|SPECH|credit",
+   "common_code": "COMM",
+   "local_title": "Speech",
+   "was": {
+    "common_code": "COMM",
+    "common_source": "cobi"
+   },
+   "credit_courses": 7,
+   "noncredit_courses": 0,
+   "active_credit_courses": 6,
+   "batch": "batch_7"
+  }
+ ],
+ "rows_md5": "c968a820df12cff73c21cd776bbfd20b",
+ "rows_md5_rule": "md5 of each INSERT row's course_id, a tab and its value, joined by newline, in course_id order",
+ "left_alone": [
+  "the 454 noncredit courses under these codes: antelope_valley CA 1, bakersfield ACDV 13, bakersfield EMLS 13, bakersfield MEDS 4, barstow_community NUAS 3, berkeley_city LIS 3, cabrillo READ 1, chabot ESYS 10, city_of_san_francisco DSPS 20, coastline_community BC 4, coastline_community FN 1, college_of_alameda LIS 1, college_of_the_desert CART 31, college_of_the_desert DSPS 16, college_of_the_desert LIS 4, college_of_the_redwoods READ 1, college_of_the_siskiyous PEFI 3, columbia COMP 5, columbia NURSE 1, columbia SKLDV 1, contra_costa LARAZ 2, cuesta HOSP 4, cuesta PDS 4, cypress CTRP 13, diablo_valley BUSEN 2, evergreen_valley DLIT 9, evergreen_valley EDIT 4, evergreen_valley II 1, folsom_lake LTAT 1, foothill ALTW 6, fresno_city EMLS 20, long_beach_city BARB 7, long_beach_city COSA 33, long_beach_city LEARN 2, long_beach_city READ 4, los_angeles_pierce BSICSKL 14, madera VESL 3, merritt LIS 3, merritt MEDAS 6, mission INS 3, modesto_junior ELIC 15, moorpark COL 3, moreno_valley ALR 1, moreno_valley ENP 13, mt_san_antonio ACCS 29, norco ALR 1, norco ENP 13, norco SCA 1, ohlone BSM 13, orange_coast NS 2, oxnard PG 1, reedley DEVSER 2, riverside_city ENP 13, san_bernardino_valley PSYTCH 2, san_bernardino_valley READ 1, san_jose_city DISABLED STUDENTS PROGRAMS AND SERVICES (DSPS) 8, san_jose_city HEALTH SCIENCES (HSCI) 3, santa_barbara_city COMP 2, santa_barbara_city DSPS 2, santa_rosa_junior CSKL 12, santa_rosa_junior DRD 3, santa_rosa_junior EMLS 32, santa_rosa_junior LIR 1, sierra RISE 1, sierra SKDV 1, yuba LEARN 2",
+  "the same letters at other colleges, held since December 16 (kb/reference/subjects_d1_peer_votes_2026-12-16.csv): AQUA (line 66), ca_ada (Aquatics), college_of_san_mateo (Aquatics)",
+  "English as a second subject for city_of_san_francisco BSEN, asked with the pick of Business: the value holds one common subject",
+  "barstow_community NUAS keeps its noncredit decision, VOCE, of 2026-12-01",
+  "riverside_city NNA 79, Medical Terminology for Healthcare Professionals, stays on HEIT M1039, Health Information Technology",
+  "los_angeles_harbor NRS HCA 399B, HOME HEALTH AIDE TRAINING PROGRAM, stays on HLTH M1023, Health",
+  "los_angeles_mission NRS HCA 399B, Home Health Aide Training Program, stays on HLTH M1023, Health"
+ ],
+ "settles_on_main": {
+  "held since December 16 (kb/reference/subjects_d1_peer_votes_2026-12-16.csv)": [
+   "BARB (line 67)",
+   "ELIC (line 78)",
+   "EMLS (line 81), credit courses; the noncredit courses of fresno_city and santa_rosa_junior stay",
+   "ENP (line 83), credit courses; the noncredit courses of riverside_city stay",
+   "MEDAS (line 99), credit courses; the noncredit courses of merritt stay",
+   "OFFT (line 116), credit courses; the noncredit courses of bakersfield stay",
+   "SRM (line 122)",
+   "SWM (line 123)"
+  ],
+  "kb/status/held_subject_codes.json": [
+   "cerro_coso_community MIDW (7 credit courses)",
+   "folsom_lake MEDTEC (4 credit courses)",
+   "grossmont OT (3 credit courses)",
+   "san_diego_miramar MLTT (3 credit courses)",
+   "american_river CALJA (2 credit courses)",
+   "foothill ALTW (2 credit courses)",
+   "grossmont FACS (2 credit courses)",
+   "american_river PLUMB (1 credit course)",
+   "cypress CTRP (1 credit course)",
+   "diablo_valley EET (1 credit course)",
+   "diablo_valley PLUMB (1 credit course)",
+   "grossmont PDSS (1 credit course)",
+   "mt_san_jacinto IPP (1 credit course)",
+   "rio_hondo OENG (1 credit course)",
+   "santiago_canyon READ (1 credit course)",
+   "sierra RISE (1 credit course; 1 noncredit course stays)"
+  ],
+  "kb/subject_title_hunt/20261125_stray_codes_a_person_picks.md": [
+   "Santa Ana INFO",
+   "Santiago Canyon INFO",
+   "Rio Hondo RDIO",
+   "Monterey Peninsula ARTV",
+   "Sequoias CINA",
+   "Sacramento City SURVY",
+   "Santa Monica IXD",
+   "Sierra SKDV",
+   "Contra Costa LIBST",
+   "Chabot LIBS",
+   "Allan Hancock LBRY",
+   "Mt. San Antonio ARTZ",
+   "Ohlone AF"
+  ],
+  "hunt-subjects-local-codes-read-as-another-subject-s881 (kb/reference/area_hunt_seeds.json)": [
+   "Ventura DM, Diesel Mechanics, leaves Multimedia",
+   "Glendale AT, Aviation & Transportation, takes its own subject; its 3 courses move at a renumbering"
+  ]
+ },
+ "m_id_flags": {
+  "courses_with_another_discipline": 1032,
+  "of_credit_courses": 2399,
+  "on_common_courses": 820,
+  "listed_apart_on_a_state_number": 110,
+  "note": "COBIx's lists, compared here course by course with this main, and the same rule for the rows that follow an answer. No M-ID card changes here, and no list of moves is made; those courses are the Courses lane's work under the December 10 rule."
+ },
+ "done_when": {
+  "expect": {
+   "filed": 391,
+   "by_batch": {
+    "b5": 10,
+    "b6": 10,
+    "b7": 10,
+    "b8": 10,
+    "b9": 10,
+    "b10": 10,
+    "b11": 10,
+    "b12": 10,
+    "b13": 10,
+    "b14": 10,
+    "b15": 10,
+    "b16": 10,
+    "b17": 10,
+    "b18": 10,
+    "b19": 10,
+    "b20": 10,
+    "rest": 221,
+    "aides": 10
+   },
+   "yes_not_filled_in": 0,
+   "rows_md5": "c968a820df12cff73c21cd776bbfd20b"
+  },
+  "sql": "with mine as (select course_id, value, split_part(reviewer_email, '-', 4) as batch from public.kb_curation where field = 'subject_decision' and reviewer_email in ('subjects-lr-job8-b5-20270101@bot', 'subjects-lr-job8-b6-20270101@bot', 'subjects-lr-job8-b7-20270101@bot', 'subjects-lr-job8-b8-20270101@bot', 'subjects-lr-job8-b9-20270101@bot', 'subjects-lr-job8-b10-20270101@bot', 'subjects-lr-job8-b11-20270101@bot', 'subjects-lr-job8-b12-20270101@bot', 'subjects-lr-job8-b13-20270101@bot', 'subjects-lr-job8-b14-20270101@bot', 'subjects-lr-job8-b15-20270101@bot', 'subjects-lr-job8-b16-20270101@bot', 'subjects-lr-job8-b17-20270101@bot', 'subjects-lr-job8-b18-20270101@bot', 'subjects-lr-job8-b19-20270101@bot', 'subjects-lr-job8-b20-20270101@bot', 'subjects-lr-job8-rest-20270101@bot', 'subjects-lr-job8-aides-20270101@bot')) select json_build_object('filed', (select count(*) from mine), 'by_batch', (select json_object_agg(batch, n order by batch) from (select batch, count(*) as n from mine group by batch) b), 'yes_not_filled_in', (select count(*) from mine where value like '%SAMS_YES%'), 'rows_md5', (select md5(string_agg(course_id || chr(9) || value, chr(10) order by course_id collate \"C\")) from mine)) as live",
+  "file_read_back": {
+   "filed": 391,
+   "by_batch": {
+    "b5": 10,
+    "b6": 10,
+    "b7": 10,
+    "b8": 10,
+    "b9": 10,
+    "b10": 10,
+    "b11": 10,
+    "b12": 10,
+    "b13": 10,
+    "b14": 10,
+    "b15": 10,
+    "b16": 10,
+    "b17": 10,
+    "b18": 10,
+    "b19": 10,
+    "b20": 10,
+    "rest": 221,
+    "aides": 10
+   },
+   "yes_not_filled_in": 0,
+   "not_filed": 0,
+   "not_filed_first_40": []
+  },
+  "then": "the daily sync carries the 391 keys into kb/status/subject_decisions.json"
+ },
+ "undo": "Apply kb/migrations/2027-01-02_s881_subject_codes_job8_b5_rest_rollback.sql through kb/migrations/.apply: it deletes the cohorts' rows whose value is unchanged; a key a person saved since stays. One batch alone: keep its cohort as the only one in the first condition and set the declared count to its rows.",
+ "tested": "on a throwaway Postgres 16 inside the runner's own nets (scripts/supabase_migrate.py wrap()): refused with nothing written while the yes is not filled in; with a sample yes, 391 rows and nothing beside them, the words read back as typed, the done_when as expected with the count of each batch and the md5 of every row, the file's own read-back the same; a second run changes nothing; one batch undone alone leaves the others, and so do the remaining listings and the nurse aide codes; the count for after the apply compares every key with its code, and shows a wrong code and another writer; the rollback restores the table, and a second one is refused; a person's earlier save stays, and the file's read-back names its key. kb/subject_decisions.py, read with the 391 decisions in place, gives each of the 391 the subject in its row ahead of the older code. kb/_build_local_subject_titles.py, run the same way, changes those 391 rows of 10,442 and no other: each shows that subject as a person's decision, and the printed names and the noncredit decisions stay"
+}
