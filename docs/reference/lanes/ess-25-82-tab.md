@@ -23,7 +23,7 @@ where it should be and how to get there, so colleges award real CPL in MAP.
 
 ## Status
 
-- ✅ **The three outcomes read as progress on My College** (`essProgress` in `college_briefing.js`; the words are Sam's mockup
+- ✅ **The three outcomes read as progress in a college's funding block** (`essProgress` in `college_briefing.js`; the words are Sam's mockup
   round, 2026-10-01). Each has its status in words, a line on why, and the next step; the least finished one feeds *Do this next*.
 - ✅ **The 2025-26 Funding view lists every recipient** with the three marks (`grantsViewHtml` in `cpl_funding.js`). Both places
   read the same three functions, `essOutcome1` to `essOutcome3`.

@@ -189,7 +189,7 @@ const F0 = (p) => p.w.CPL_PATHWAYS_FRONT;
   await p.choose(sel, "Cerritos College");
   check("(e) choosing one takes the note away", txt(note) === "" && !sel.hasAttribute("aria-invalid"));
   await p.press("Search");
-  check("(e) then it opens the college's page", p.at() === "#cpl-pathways/college/Cerritos%20College", p.at());
+  check("(e) then it opens the college's page, on the college's side", p.at() === "#cpl-pathways/college/Cerritos%20College/mine", p.at());
 
   // ── (i) Back, the side menu, another tab ──
   await p.back();
@@ -198,7 +198,7 @@ const F0 = (p) => p.w.CPL_PATHWAYS_FRONT;
   check("⭐ (i) the side menu's press on the open tab opens the front page", p.at() === "#cpl-pathways" && p.title() === "CPL Pathways" && !!p.root.querySelector(".cplpf-front"), [p.at(), p.title()]);
   await p.choose(sel, "Cerritos College"); await p.press("Search");
   p.w.CPL_SESSION.stashReturnTab("cpl-pathways");
-  check("(i) a sign-in link returns to the view on screen", JSON.parse(p.local.cpl_sb_return_tab).tab === "cpl-pathways/college/Cerritos%20College", p.local.cpl_sb_return_tab);
+  check("(i) a sign-in link returns to the view on screen, on its side", JSON.parse(p.local.cpl_sb_return_tab).tab === "cpl-pathways/college/Cerritos%20College/mine", p.local.cpl_sb_return_tab);
   await p.leave("exhibits"); await p.menu();
   check("⭐ (i) a reader back from another tab starts fresh on the front page", p.title() === "CPL Pathways" && !!p.root.querySelector(".cplpf-front") && p.at() === "#cpl-pathways" && sel.value === "", [p.at(), p.title(), sel.value]);
   check("(a) the page threw nothing", !p.errors.length, p.errors);

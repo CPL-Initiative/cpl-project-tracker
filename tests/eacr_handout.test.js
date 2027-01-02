@@ -1,37 +1,29 @@
-// EACR → My College hand-off (2026-09-24 — Sam: "Add Create Handout button and
-// link to the Handout feature on the My College tab").
+// Create Handout (2026-09-24, Sam: "Add Create Handout button and link to the Handout feature on the My College tab").
 //
-// The handout lives on My College (its Report button builds the briefing
-// document; its occupation opportunity register is the port of the per-college
-// handout page). The EACR's button hands the reader over there, carrying the
-// one college in the College filter as My College's REMEMBERED choice — that
-// tab always asks first (Sam, 2026-08-21) and offers "open it again".
+// The handout is the briefing of the college's page in CPL Pathways (Briefing, in that page's header), so the button opens
+// the page, with the one college of the College filter in its address. The address is the only thing handed over.
 //
 // Two things can go quietly wrong, and each gets a check:
-//   1. The storage key is a literal in two files. If college_briefing.js renames
-//      SCOPE_KEY the hand-off silently stops carrying the college — so the two
-//      literals are asserted equal here, from the sources.
-//   2. Carrying a college when TWO are selected would pick one silently. Zero
-//      or several → navigate without writing.
+//   1. Carrying a college when TWO are selected would pick one silently. Zero or several open CPL Pathways on the college's
+//      side, with no college named.
+//   2. An address the page does not read: /college/<name>/mine, under any source's spelling, and /mine alone are opened
+//      in tests/college_spelled_another_way.test.js (c).
 //
 // Run from repo root: `npm test` (or `node tests/eacr_handout.test.js`).
 const fs = require("fs");
 const { JSDOM } = require("jsdom");
 
 const src = fs.readFileSync("statewide_interactive.js", "utf8");
-const briefingSrc = fs.readFileSync("college_briefing.js", "utf8");
 
 const results = [];
 function check(name, cond) { results.push([name, !!cond]); }
 function val(fn) { try { return fn(); } catch (e) { return undefined; } }
 
-// ── 1. My College still reads a stored hand-off only once ──────────────────
-// Since S448 (step 3 of the fold) Create Handout hands over in memory, so no key is shared.
-check("My College reads only a hand-off, once (Sam, 2026-10-21: tabs never remember a choice)",
-  /r\.handoff !== true/.test(briefingSrc) && /localStorage\.removeItem\(SCOPE_KEY\)/.test(briefingSrc));
-check("the handout writes nothing to storage", !/localStorage\.setItem/.test(src.slice(src.indexOf("function openHandout"), src.indexOf("function openHandout") + 800)));
+// ── 1. The address is the page's own, and nothing is kept ────────────────────
+const made = src.slice(src.indexOf("function openHandout"), src.indexOf("// Complete the ARIA tab pattern"));
+check("the handout hands over an address and nothing else: no storage, no shared choice", made.length > 200 && !/Storage|CPL_COLLEGE_CHOICE|window\.CPL_(?!TABS)/.test(made));
 
-// ── 2. Behaviour ────────────────────────────────────────────────────────────
+// ── 2. Behavior ────────────────────────────────────────────────────────────
 const exhibits = [
   { exhibit_id: "x1", exhibit_ids: ["x1"], title: "CompTIA A+", unified_title: "CompTIA A+",
     issuing_agency: "CompTIA", is_classified: true, cpl_type: "Industry Certification",
@@ -75,7 +67,6 @@ function setCollegeFilter(values) {
     .dispatchEvent(new window.Event("change", { bubbles: true }));
   return true;
 }
-function stored() { return window.CPL_COLLEGE_CHOICE || null; }
 
 setTimeout(function () {
   try { run(); } catch (e) { check("the harness ran to completion (it threw: " + e.message + ")", false); }
@@ -90,38 +81,34 @@ function run() {
     val(() => btn().tagName) === "BUTTON" && val(() => btn().getAttribute("type")) === "button"
     && /^Create Handout$/.test(val(() => btn().textContent.trim()) || ""));
   check("...with a sentence beside it saying where it goes and what carries over",
-    /CPL Pathways at My College/.test(val(() => doc.getElementById("sw-handout-hint").textContent) || "")
-    && /one college/i.test(val(() => doc.getElementById("sw-handout-hint").textContent) || ""));
+    /one college\u2019s page in CPL Pathways, where Briefing downloads the handout/.test(val(() => doc.getElementById("sw-handout-hint").textContent) || "")
+    && !/My College/.test(val(() => doc.getElementById("sw-handout-hint").textContent) || "My College"));
   check("...visible on every sub-tab (it lives outside the three panels)",
     !val(() => btn().closest(".sw-view")));
 
-  // Zero colleges selected: navigate, carry nothing.
-  window.CPL_COLLEGE_CHOICE = null;
-  check("with no college filtered, the button still opens CPL Pathways", click(btn()) && navs.length === 1
-    && navs[0][0] === "cpl-pathways");
-  check("...and carries no college", stored() === null);
+  // Zero colleges selected: the college's side of CPL Pathways, no college named.
+  check("with no college filtered, the button opens CPL Pathways on the college's side", click(btn()) && navs.length === 1
+    && navs[0][0] === "cpl-pathways" && navs[0][1] === "mine");
 
-  // Exactly one: carry it, asking for the My College section.
+  // Exactly one: its own page.
   setCollegeFilter(["Norco College"]);
   click(btn());
-  check("with ONE college filtered, it travels as the page's shared choice",
-    val(() => stored().college) === "Norco College" && val(() => stored().open) === "my-college");
-  check("...in memory only (no storage written)", window.localStorage.length === 0);
-  check("...and the tab is opened by the router, not a hash guess",
-    navs.length === 2 && navs[1][0] === "cpl-pathways");
+  check("⭐ with ONE college filtered, its own page opens, as its staff read it",
+    navs.length === 2 && navs[1][0] === "cpl-pathways" && navs[1][1] === "college/Norco%20College/mine");
+  check("...with nothing written to the browser's storage", window.localStorage.length === 0 && window.sessionStorage.length === 0);
 
   // Two: never pick one silently.
-  window.CPL_COLLEGE_CHOICE = null;
   setCollegeFilter(["Norco College", "Chaffey College"]);
   click(btn());
-  check("with TWO colleges filtered, nothing is carried (no silent pick)", stored() === null);
-  check("...but CPL Pathways still opens", navs.length === 3);
+  check("⭐ with TWO colleges filtered, none is named (no silent pick)", navs.length === 3 && navs[2][1] === "mine");
 
   // No router at all: the hash still gets there.
   window.CPL_TABS = null;
   click(btn());
-  check("without tabs.js the button falls back to the tab's hash",
-    window.location.hash === "#cpl-pathways");
+  check("without tabs.js the button falls back to the address itself", window.location.hash === "#cpl-pathways/mine");
+  setCollegeFilter(["Norco College"]);
+  click(btn());
+  check("...with the one college in it", window.location.hash === "#cpl-pathways/college/Norco%20College/mine");
 }
 
 function report() {

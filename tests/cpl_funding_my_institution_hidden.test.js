@@ -14,7 +14,7 @@
 //      showMyFunding does nothing;
 //   4. the readers of the choice (oneChoice, landingPage) see none.
 // window.CPL_FUNDING_ONE_VIEW = true brings Step 1 back, which is what the suites that
-// keep the view's code honest set. My College's link is in college_briefing.test.js.
+// keep the view's code honest set. A college's own link to its row is in cpl_pathways_mine.test.js.
 //
 // Run from repo root: `npm test` (or `node tests/cpl_funding_my_institution_hidden.test.js`).
 const fs = require("fs");

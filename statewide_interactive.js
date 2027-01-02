@@ -16,7 +16,7 @@
  *      and every adopted credential is a row.
  *   6. Matrix rows sit under CIP-sector headers, alphabetical within.
  *   7. Hovering (or focusing) an inked cell lists what that college articulated.
- *  10. A Create Handout button hands the college over to My College.
+ *  10. Create Handout opens the college's page in CPL Pathways.
  */
 (function () {
   "use strict";
@@ -1862,23 +1862,21 @@
   }
 
   // ── Create Handout (Sam, 2026-09-24) ──
-  // Create Handout opens CPL Pathways' My College section (S448, step 3 of folding My College
-  // into CPL Pathways; Sam, 2026-10-22: "go on step 3"). One college picked in the College
-  // filter travels as the page's shared college choice, in memory only (tabs never remember a
-  // choice, Sam 2026-10-21), and asks CPL Pathways to open its My College section, where
-  // Create a briefing builds the handout. Two or none carry nothing: no silent pick.
+  // Create Handout opens the college's page in CPL Pathways as its staff read it, where
+  // Briefing downloads the handout. One college picked in the College filter goes in the
+  // address; two or none open CPL Pathways on the College side, with no silent pick.
   function buildHandoutRow() {
     return '<div class="sw-handout">' +
       '<button class="sw-action-btn primary" id="sw-handout" type="button">Create Handout</button>' +
-      '<span class="sw-handout-hint" id="sw-handout-hint">Opens CPL Pathways at My College, where the handout is built for one college: ' +
-      'its briefing report and its occupation opportunity register. Pick one college in the College filter first and it carries over.</span>' +
+      '<span class="sw-handout-hint" id="sw-handout-hint">Opens one college\u2019s page in CPL Pathways, where Briefing downloads the handout. ' +
+      'Pick the college in the College filter.</span>' +
       '</div>';
   }
   function openHandout() {
     var one = state.filters.college.length === 1 ? state.filters.college[0] : "";
-    if (one) window.CPL_COLLEGE_CHOICE = { college: one, by: "statewide-handout", open: "my-college" };
-    if (window.CPL_TABS && typeof CPL_TABS.navigate === "function") CPL_TABS.navigate("cpl-pathways", "");
-    else location.hash = "#cpl-pathways";
+    var at = (one ? "college/" + encodeURIComponent(one) + "/" : "") + "mine";
+    if (window.CPL_TABS && typeof CPL_TABS.navigate === "function") CPL_TABS.navigate("cpl-pathways", at);
+    else location.hash = "#cpl-pathways/" + at;
   }
 
   // Complete the ARIA tab pattern. A PARTIAL one is worse than none: it
@@ -2362,7 +2360,7 @@
         return;
       }
 
-      // Create Handout → My College, carrying a single filtered college.
+      // Create Handout: the college's page in CPL Pathways, for a single filtered college.
       if (ev.target.closest("#sw-handout")) {
         openHandout();
         return;

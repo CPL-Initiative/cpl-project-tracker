@@ -156,4 +156,4 @@ every public reader was told "No contact listed in MAP ... has nowhere to land",
 beside a contacts table on the same page naming the coordinator. A missing column raised no error:
 `undefined || null` is a valid "none". When a page switches sources by audience, check every measure
 against each source's columns, and guard it on the load for each audience
-(`tests/my_college_public_contact.test.js`). Story: `docs/college_action_page_lessons.md`.
+(`tests/college_briefing.test.js`, part a). Story: `docs/college_action_page_lessons.md`.

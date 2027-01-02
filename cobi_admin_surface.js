@@ -377,58 +377,6 @@ window.COBI_ADMIN_SURFACE = {
       ],
       "measured": true
     },
-    "college-briefing": {
-      "modules": [
-        "college_briefing.js",
-        "college_cpl_workbook.js",
-        "cpl_chat.js",
-        "cpl_funding.js"
-      ],
-      "reads": [
-        "budget_funding",
-        "chatbox_credentials",
-        "cpl_funding_nc_attestation_pub",
-        "csm_templates",
-        "map_ace_exhibit_titles",
-        "map_college_contacts",
-        "map_college_contacts_pub",
-        "map_college_cr_unit",
-        "map_college_cr_waiting_pub",
-        "map_college_credit_summary",
-        "map_college_credit_summary_pub",
-        "map_college_goal2",
-        "map_college_goal2_pub",
-        "map_colleges",
-        "map_credential_student_rollup",
-        "program_record_college_items",
-        "program_requirement_records",
-        "program_source_registry"
-      ],
-      "writes": [
-        "cpl_funding_config",
-        "cpl_funding_nc_attestation",
-        "cpl_funding_nc_transition",
-        "cpl_funding_nc_transition_pub",
-        "cpl_funding_notes",
-        "cpl_funding_participation",
-        "cpl_funding_reports",
-        "csm_log"
-      ],
-      "rpcs": [
-        "cpl_funding_email_domains",
-        "cpl_funding_my_reports",
-        "cpl_funding_nc_attestation_review",
-        "cpl_funding_nc_transition_review",
-        "cpl_funding_optin_review",
-        "cpl_funding_requester_context",
-        "cpl_funding_sender_titles",
-        "is_allowed_reviewer",
-        "is_funding_reviewer",
-        "map_coordinator_summary",
-        "sierra_feedback_upsert"
-      ],
-      "measured": true
-    },
     "college-identity": {
       "modules": [
         "college_identity.js",

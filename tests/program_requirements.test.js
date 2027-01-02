@@ -1057,7 +1057,10 @@ block("(11)", function () {
   check("(11) the line opens to every item, word for word, and says where the college's list is",
     line && line.querySelectorAll("li").length === 2 &&
     line.querySelectorAll("li")[0].textContent === ART.display.gaps[0].text &&
-    /My College and in the MAP team's queue/.test(line.textContent) && /For Irvine Valley/.test(line.textContent));
+    /The college's full list is on its page in CPL Pathways and in the MAP team's queue\.$/.test(line.querySelector("p").textContent) && /For Irvine Valley/.test(line.textContent));
+  const page = line && line.querySelector("p a");
+  check("(11) ⭐ and the words open that page as the college's staff read it, never the tab that left COBI",
+    page && page.textContent === "its page in CPL Pathways" && page.getAttribute("href") === "#cpl-pathways/college/Irvine%20Valley%20College/mine" && !/My College/.test(card.textContent), page && page.outerHTML);
   const body = card.querySelector(".prh-body"), show = card.querySelector(".prh-toggle");
   check("(11) side by side builds the blocks once, and the button names the body it controls",
     !body.hidden && body.querySelectorAll("table").length === ART.record.blocks.length && show.getAttribute("aria-controls") === body.id,

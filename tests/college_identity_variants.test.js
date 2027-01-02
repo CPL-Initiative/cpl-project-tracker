@@ -1,4 +1,4 @@
-// My College — the contact join resolves through map_colleges.variants.
+// A college's MAP contacts, on its page in CPL Pathways: the join resolves through map_colleges.variants.
 //
 // WHY THIS TEST EXISTS
 // --------------------
@@ -6,7 +6,7 @@
 // map_college_contacts are keyed on a name with a TRAILING SPACE —
 // "Cypress College " and "San Jose City College ". Both carry a real
 // primary_contact_email and a named CPL coordinator, and NEITHER exact-matches
-// map_colleges. So contactByName was built under a key nothing ever looked up,
+// map_colleges. So the contacts were indexed under a key nothing ever looked up,
 // and both colleges rendered as having no CPL contact.
 //
 // ⭐ The failure mode is the dangerous one: a missing key is indistinguishable
@@ -55,19 +55,18 @@ const CONTACTS = [
 
 function load(opts) {
   opts = opts || {};
-  const dom = new JSDOM(
-    '<!doctype html><html><body><div id="college-briefing-root"></div></body></html>',
+  const dom = new JSDOM("<!doctype html><html><body></body></html>",
     { url: "https://example.org/", runScripts: "dangerously" });
   const w = dom.window;
   const urls = [];
   w.localStorage.setItem("cpl_sb", JSON.stringify({ access_token: JWT }));
+  w.CPL_FUNDING = { colleges: (opts.colleges || COLLEGES).map((c) => ({ college: c.college_name })) };
   w.fetch = function (url) {
     const u = String(url);
     urls.push(u);
     let body = [];
     if (u.indexOf("/map_colleges") >= 0) body = opts.colleges || COLLEGES;
     else if (u.indexOf("/map_college_contacts") >= 0) body = opts.contacts || CONTACTS;
-    else if (u.indexOf("/cpl_funding_config") >= 0) body = [{ config: {} }];
     return Promise.resolve({ ok: true, json: () => Promise.resolve(body) });
   };
   ["team_phrase.js", "college_briefing.js"].forEach(function (f) {
@@ -76,10 +75,13 @@ function load(opts) {
     w.document.body.appendChild(s);
   });
   const M = w.CPL_COLLEGE_BRIEFING;
-  M.activate(w.document.getElementById("college-briefing-root"));
-  return { w, M, urls };
+  // The address a college's own CPL requests go to, "" where the page would show the role as open, null where MAP holds no row.
+  const primary = (name) => M.facts(name).then((f) => {
+    const c = f.contacts;
+    return !c ? "no read" : c.none ? null : (c.filled.filter((r) => r.label === "Primary contact")[0] || {}).email || "";
+  });
+  return { w, M, urls, primary };
 }
-const settle = () => new Promise((r) => setTimeout(r, 0));
 
 (async () => {
   // ── (1) The column is actually requested ────────────────────────────────
@@ -89,23 +91,14 @@ const settle = () => new Promise((r) => setTimeout(r, 0));
 
   // ── (2) ⭐ The trailing-space rows resolve ──────────────────────────────
   await block("(2)", async function () {
-    const { M } = load();
-    await settle(); await settle(); await settle();
-    const raw = (M._state.data && M._state.data.raw) || {};
-    const byName = raw.contactByName || {};
-    check("(2) precondition: the load completed", !!M._state.data,
-      "no data means every assertion below is vacuous");
-    check("(2) ⭐ Cypress College resolves to its contact despite the trailing space",
-      byName["Cypress College"] === "cypress@x.edu", JSON.stringify(byName));
-    check("(2) ⭐ San Jose City College does too",
-      byName["San Jose City College"] === "sjcc@x.edu", JSON.stringify(byName));
-    check("(2) the clean control is unaffected", byName["Cabrillo College"] === "cab@x.edu");
-    check("(2) the full contact ROW is reachable too, not just the email",
-      ((raw.contactRowByName || {})["Cypress College"] || {}).cpl_coordinator === "Jolena Grande",
-      "the worklist reads the row; fixing only the email index would half-fix it");
-    // The original spelling must ALSO still resolve — something may key on it.
-    check("(2) the raw spelling still resolves as well",
-      byName["Cypress College "] === "cypress@x.edu");
+    const { M, primary } = load(), sj = await primary("San Jose City College"), cy = await primary("Cypress College");
+    check("(2) ⭐ Cypress College resolves to its contact despite the trailing space", cy === "cypress@x.edu", String(cy));
+    check("(2) ⭐ San Jose City College does too", sj === "sjcc@x.edu", String(sj));
+    check("(2) the clean control is unaffected", (await primary("Cabrillo College")) === "cab@x.edu");
+    const roles = (await M.facts("Cypress College")).contacts.filled;
+    check("(2) the whole contact ROW is reachable, not just one address",
+      roles.some((r) => r.label === "CPL coordinator" && r.name === "Jolena Grande"), JSON.stringify(roles));
+    check("(2) a partner the table holds no contact for is said to have none, and is no failed read", (await primary("Futuro Health")) === null);
   });
 
   // ── (3) ⚠ A variant must never shadow a real college's own row ──────────
@@ -119,13 +112,10 @@ const settle = () => new Promise((r) => setTimeout(r, 0));
     const contacts = [
       { college: "Mission College", primary_contact_email: "real-mission@x.edu" },
     ];
-    const { M } = load({ colleges, contacts });
-    await settle(); await settle(); await settle();
-    const byName = ((M._state.data || {}).raw || {}).contactByName || {};
-    check("(3) ⚠ the college that OWNS the name keeps its own contact",
-      byName["Mission College"] === "real-mission@x.edu", JSON.stringify(byName));
+    const { primary } = load({ colleges, contacts }), own = await primary("Mission College"), other = await primary("Los Angeles Mission College");
+    check("(3) ⚠ the college that OWNS the name keeps its own contact", own === "real-mission@x.edu", String(own));
     check("(3) ⚠ …and the contact does not leak onto the college that merely lists it as a variant",
-      byName["Los Angeles Mission College"] === undefined,
+      other === null,
       "a variant claiming another college's canonical name must lose; " +
       "silently attaching one college's coordinator to another is worse than a blank");
   });
@@ -136,14 +126,10 @@ const settle = () => new Promise((r) => setTimeout(r, 0));
       { college_id: 133, college_name: "Futuro Health", variants: [] },
       { college_id: 23, college_name: "Cabrillo College" },   // column absent entirely
     ];
-    const { M } = load({ colleges, contacts: [{ college: "Cabrillo College", primary_contact_email: "c@x.edu" }] });
-    await settle(); await settle(); await settle();
-    const raw = (M._state.data || {}).raw || {};
-    check("(4) an EMPTY variants array does not break the load",
-      !!M._state.data && (raw.contactByName || {})["Cabrillo College"] === "c@x.edu",
+    const { primary } = load({ colleges, contacts: [{ college: "Cabrillo College", primary_contact_email: "c@x.edu" }] });
+    check("(4) neither an EMPTY variants array nor a MISSING field breaks the load",
+      (await primary("Cabrillo College")) === "c@x.edu" && (await primary("Futuro Health")) === null,
       "the two partner rows carry [] by design — empty is not a failed read");
-    check("(4) a MISSING variants field does not throw either",
-      Object.keys(raw.contactByName || {}).length >= 1);
   });
 
   // ── (3b) ⚠ A variant TWO colleges claim must resolve to NEITHER ─────────
@@ -164,17 +150,14 @@ const settle = () => new Promise((r) => setTimeout(r, 0));
       { college: "City College", primary_contact_email: "ambiguous@x.edu" },
       { college: "SAN DIEGO CITY", primary_contact_email: "sd@x.edu" },
     ];
-    const { M } = load({ colleges, contacts });
-    await settle(); await settle(); await settle();
-    const byName = ((M._state.data || {}).raw || {}).contactByName || {};
+    const { primary } = load({ colleges, contacts }), la = await primary("Los Angeles City College"), sd = await primary("San Diego City College");
     check("(3b) ⚠ an ambiguous variant attaches to NEITHER college",
-      byName["Los Angeles City College"] === undefined
-      && byName["San Diego City College"] !== "ambiguous@x.edu",
+      la === null && sd !== "ambiguous@x.edu",
       "first-writer-wins would have given LA City the row that names neither of "
       + "them; a confidently wrong CPL contact is worse than the blank. Got: "
-      + JSON.stringify(byName));
+      + JSON.stringify([la, sd]));
     check("(3b) an UNAMBIGUOUS variant on the same rows still resolves",
-      byName["San Diego City College"] === "sd@x.edu",
+      sd === "sd@x.edu",
       "the guard must refuse only the contested name, not disable variant "
       + "resolution for the whole row");
   });
@@ -198,7 +181,7 @@ const settle = () => new Promise((r) => setTimeout(r, 0));
 
   // ── (5) The data is not silently 'repaired' ─────────────────────────────
   check("(5) ⚠ the fix does not trim the contacts table",
-    !/\.trim\(\)\s*\]\s*=/.test(SRC) && !/contactByName\[[^\]]*trim\(\)/.test(SRC),
+    !/\.trim\(\)\s*\]\s*=/.test(SRC) && !/contactRowByName\[[^\]]*trim\(\)/.test(SRC),
     "map_college_contacts rebuilds from MAP nightly; a trim here is undone tomorrow " +
     "and a load must reproduce its source, not improve it");
 

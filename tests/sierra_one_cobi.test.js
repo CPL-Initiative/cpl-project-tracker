@@ -18,17 +18,18 @@
 //  (3) Sierra Training's default hand-off — "Try it in: Sierra" and "Save & ask
 //      Sierra" — opens her over Training and SENDS, without navigating; focus
 //      comes back even to a button Training repainted while she was open;
-//  (4) "Try it in: My College" is unchanged: two keys, then the tab, and the
-//      question lands in My College's own box when it is built;
+//  (4) "Try it in: My College" opens a college's page in CPL Pathways, the one
+//      last open there or the front page, with the question handed over in memory
+//      and never sent (cpl_pathways_college.test.js holds the other half);
 //  (5) a #chatbot link (tabs.js lands it on the home tab) opens Sierra AI;
-//  (6) ⭐ EACH BOX CARRIES ITS OWN CONTEXT: My College's scope, surface and
-//      starters survive opening and closing Sierra AI, a My College send
-//      afterwards carries My College's scope and surface, and My College
-//      repainting under her never touches her box;
+//  (6) ⭐ EACH BOX CARRIES ITS OWN CONTEXT: a docked box's scope, surface and
+//      starters survive opening and closing Sierra AI, a send from it afterwards
+//      carries its own scope and surface, and the dock repainting under her never
+//      touches her box;
 //  (7) the widget's base .cplchat- CSS comes from ensureChatCss(), with no pane
 //      anywhere, on tokens only;
-//  (8) the other doors: the Where To? router and My College's last resort open
-//      Sierra AI rather than navigating to the retired tab.
+//  (8) the other door: the Where To? router opens Sierra AI rather than
+//      navigating to the retired tab.
 //
 // Run from repo root: `npm test` (or `node tests/sierra_one_cobi.test.js`).
 const fs = require("fs");
@@ -52,7 +53,6 @@ const CHAT = fs.readFileSync("cpl_chat.js", "utf8");
 const TABS = fs.readFileSync("tabs.js", "utf8");
 const TRAIN = fs.readFileSync("sierra_training.js", "utf8");
 const DEFAULTS = fs.readFileSync("sierra_rule_defaults.js", "utf8");
-const BRIEFING = fs.readFileSync("college_briefing.js", "utf8");
 const QUICK = fs.readFileSync("quickstart.js", "utf8");
 const INDEX = fs.readFileSync("index.html", "utf8");
 const DASH = fs.readFileSync("CPL_Dashboard.html", "utf8");
@@ -231,10 +231,9 @@ const cobiWrap = (w) => w.document.querySelector("body > .cplchat.cplchat-full, 
       !!again && again !== save && w.document.activeElement === again);
   });
 
-  // ── (4) "Try it in: My College" is unchanged ──
+  // ── (4) "Try it in: My College" opens a college's page, the question waiting ──
   await block("(4)", async function () {
-    const w = win('<div class="cpl-tab-pane" id="tab-college-briefing"><div class="cplchat-mount"></div></div>'
-      + '<div class="cpl-tab-pane" id="tab-sierra-training"><div id="sierra-training-root">Loading</div></div>',
+    const w = win('<div class="cpl-tab-pane" id="tab-sierra-training"><div id="sierra-training-root">Loading</div></div>',
       { url: "https://example.org/#sierra-training", scripts: [CHAT, DEFAULTS, TRAIN] });
     const api = w.CPL_SIERRA_TRAINING_TAB;
     api._state.feedback = [{ turn_id: "f1", rating: "down", status: "new", question: "what about comptia",
@@ -243,16 +242,17 @@ const cobiWrap = (w) => w.document.querySelector("body > .cplchat.cplchat-full, 
     api._state.open = { f1: true };
     const root = w.document.getElementById("sierra-training-root");
     api.render(root);
-    click(w, root.querySelector('[data-qact="test"][data-host="college-briefing"]'));
-    check("(4) ⭐ My College writes the question and its destination, and goes to My College",
-      w.sessionStorage.getItem(Q_KEY) === "what about comptia" && w.sessionStorage.getItem(DEST_KEY) === "college-briefing"
-      && w.location.hash === "#college-briefing");
-    check("(4) …and opens no Sierra AI and asks nothing", !w.CPL_CHAT._dockExpanded() && w.__asks.length === 0);
-    w.CPL_CHAT.mountInto(w.document.querySelector("#tab-college-briefing .cplchat-mount"), "my-college");
-    const mc = w.document.querySelector("#tab-college-briefing .cplchat-input");
-    check("(4) ⭐ the question lands in My College's own box when it is built, unsent",
-      !!mc && mc.value === "what about comptia" && w.__asks.length === 0
-      && w.sessionStorage.getItem(Q_KEY) === null && w.sessionStorage.getItem(DEST_KEY) === null);
+    const press = () => click(w, root.querySelector('[data-qact="test"][data-host="my-college"]'));
+    press();
+    check("(4) ⭐ with no college open in CPL Pathways it opens the front page, as its staff read it",
+      w.location.hash === "#cpl-pathways/mine" && w.CPL_PATHWAYS_QUESTION === "what about comptia", w.location.hash);
+    w.CPL_PATHWAYS_QUESTION = null;
+    w.CPL_PATHWAYS_TAB = { college: () => "Cabrillo College" };
+    press();
+    check("(4) ⭐ with a college last open there, it opens that college's page",
+      w.location.hash === "#cpl-pathways/college/Cabrillo%20College/mine" && w.CPL_PATHWAYS_QUESTION === "what about comptia", w.location.hash);
+    check("(4) …opens no Sierra AI, asks nothing, and stores nothing between visits",
+      !w.CPL_CHAT._dockExpanded() && w.__asks.length === 0 && w.sessionStorage.getItem(Q_KEY) === null && w.sessionStorage.getItem(DEST_KEY) === null);
   });
 
   // ── (5) a #chatbot link opens Sierra AI over the home tab ──
@@ -281,42 +281,42 @@ const cobiWrap = (w) => w.document.querySelector("body > .cplchat.cplchat-full, 
 
   // ── (6) ⭐ each box carries its own context ──
   await block("(6)", async function () {
-    const w = win('<div class="cpl-tab-pane" id="tab-college-briefing"><div id="mc-host"></div></div>'
+    const w = win('<div class="cpl-tab-pane" id="tab-projects"><div id="dock-host"></div></div>'
       + '<div class="cpl-tab-pane" id="tab-sierra-training"></div>');
     const API = w.CPL_CHAT;
-    const host = w.document.getElementById("mc-host");
+    const host = w.document.getElementById("dock-host");
     API.mountInto(host, "my-college");
     API.setScope("college", "Cabrillo College");
     API.setSuggestions(["How is Cabrillo College doing on CPL, and what quick steps do you recommend?"]);
-    const mcWrap = host.querySelector(".cplchat");
+    const dockWrap = host.querySelector(".cplchat");
     const chips = () => Array.from(host.querySelectorAll(".cplchat-chip")).map((b) => b.textContent);
     const before = { ctx: API._boxContext("dock"), chips: chips() };
-    check("(6) precondition: My College's box holds its scope, surface and starters",
+    check("(6) precondition: the docked box holds its scope, surface and starters",
       before.ctx.scope && before.ctx.scope.label === "Cabrillo College" && before.ctx.surface === "my-college"
       && before.chips.length === 1 && /Cabrillo/.test(before.chips[0]));
 
     API.open();
     const cobi = cobiWrap(w);
-    check("(6) ⭐ she shows the generic starters, never My College's",
+    check("(6) ⭐ she shows the generic starters, never the docked box's",
       /Riverside City College/.test(cobi.textContent) && !/How is Cabrillo College doing/.test(cobi.textContent)
       && chips().length === 1);
     API.open({ question: "What is credit for prior learning?", send: true });
     await tick(10);
     check("(6) ⭐ Sierra AI's question goes out with HER context: no college, her own surface",
       w.__asks.length === 1 && w.__asks[0].scope === null && w.__asks[0].surface === "cobi-assistant");
-    // My College repaints under her (its roster arriving): a new host, the setters again.
+    // The dock repaints under her (a list arriving): a new host, the setters again.
     const host2 = w.document.createElement("div");
     host.parentNode.replaceChild(host2, host);
     API.mountInto(host2, "my-college");
     API.setScope("college", "Cabrillo College");
     API.setSuggestions(["How is Cabrillo College doing on CPL, and what quick steps do you recommend?"]);
-    check("(6) ⭐ a My College repaint under her leaves her open, her box and her context untouched",
+    check("(6) ⭐ a repaint of the dock under her leaves her open, her box and her context untouched",
       API._dockExpanded() && cobiWrap(w) === cobi && cobi.parentNode === w.document.body
       && API._boxContext("cobi").scope === null && API._boxContext("cobi").surface === "cobi-assistant"
       && API._boxContext("cobi").suggestions === null);
     API._collapseDock();
     const after = API._boxContext("dock");
-    check("(6) ⭐ after she closes, My College still has its scope, surface and starters",
+    check("(6) ⭐ after she closes, the docked box still has its scope, surface and starters",
       after.scope && after.scope.label === "Cabrillo College" && after.surface === "my-college"
       && JSON.stringify(after.suggestions) === JSON.stringify(before.ctx.suggestions)
       && Array.from(host2.querySelectorAll(".cplchat-chip")).length === 1);
@@ -327,29 +327,29 @@ const cobiWrap = (w) => w.document.querySelector("body > .cplchat.cplchat-full, 
     host2.querySelector(".cplchat-send").click();
     await tick(10);
     const last = w.__asks[w.__asks.length - 1];
-    check("(6) ⭐ a My College send afterwards carries My College's scope and surface",
+    check("(6) ⭐ a send from it afterwards carries its own scope and surface",
       w.__asks.length === 2 && last.query === "And what should Cabrillo do first?"
       && last.scope && last.scope.kind === "college" && last.scope.label === "Cabrillo College"
       && last.surface === "my-college", JSON.stringify(last));
     check("(6) the thread follows the reader between the boxes while the subject holds",
       Array.isArray(last.history) && last.history.length === 2);
-    // My College's box fills the window as she answers (its own full screen), so
+    // The docked box fills the window as she answers (its own full screen), so
     // the answer is read from that box's wrap, wherever it sits.
-    const mcBox = API._boxContext("dock").wrap;
-    check("(6) and the answer lands in My College's box, not hers",
-      mcBox !== cobi && mcBox.querySelectorAll(".cplchat-msg").length === 2
-      && /An answer from Sierra AI/.test(mcBox.textContent) && cobi.querySelectorAll(".cplchat-msg").length === 2);
+    const dockBox = API._boxContext("dock").wrap;
+    check("(6) and the answer lands in the docked box, not hers",
+      dockBox !== cobi && dockBox.querySelectorAll(".cplchat-msg").length === 2
+      && /An answer from Sierra AI/.test(dockBox.textContent) && cobi.querySelectorAll(".cplchat-msg").length === 2);
     API._collapseDock();
     API.setScope("college", "Santa Monica College");
-    check("(6) a new subject in My College drops the thread there and never touches her box",
+    check("(6) a new subject in the dock drops the thread there and never touches her box",
       API._thread().length === 0 && host2.querySelectorAll(".cplchat-msg").length === 0
       && cobi.querySelectorAll(".cplchat-msg").length === 2 && API._boxContext("cobi").scope === null);
   });
 
   // ── (7) the base CSS is the widget's own ──
   await block("(7)", async function () {
-    const w = win('<div class="cpl-tab-pane" id="tab-college-briefing"><div id="mc-host"></div></div>');
-    w.CPL_CHAT.mountInto(w.document.getElementById("mc-host"), "my-college");
+    const w = win('<div class="cpl-tab-pane" id="tab-projects"><div id="dock-host"></div></div>');
+    w.CPL_CHAT.mountInto(w.document.getElementById("dock-host"), "my-college");
     const st = w.document.getElementById("cplchat-aud-css");
     const css = st ? st.textContent : "";
     check("(7) no pane anywhere, and no .cplchat rule in either HTML",
@@ -372,30 +372,8 @@ const cobiWrap = (w) => w.document.querySelector("body > .cplchat.cplchat-full, 
       /@media \(max-width: 600px\) \{[^\n]*\.cplchat-log \{[^}]*max-height/.test(css));
   });
 
-  // ── (8) the other doors open Sierra AI ──
+  // ── (8) the other door opens Sierra AI ──
   await block("(8)", async function () {
-    // My College's last resort: no box of its own to fill.
-    const w = win('<div id="college-briefing-root"></div>', { scripts: [BRIEFING] });
-    const opened = [];
-    w.CPL_CHAT = { open: function (o) { opened.push(o); return true; } };
-    w.CPL_COLLEGE_BRIEFING._askSierra("How is Cabrillo College doing on CPL?");
-    check("(8) ⭐ My College with no box opens Sierra AI and asks, never the retired tab",
-      opened.length === 1 && opened[0].question === "How is Cabrillo College doing on CPL?" && opened[0].send === true
-      && !/#chatbot/.test(w.location.href));
-
-    // The real module: My College's box was repainted off the page, so ask()
-    // has nowhere a reader can see, and the question goes to Sierra AI instead.
-    const r = win('<div class="cpl-tab-pane" id="tab-college-briefing"><div id="college-briefing-root"></div>'
-      + '<div id="old-host"></div></div>', { scripts: [CHAT, BRIEFING] });
-    const oldHost = r.document.getElementById("old-host");
-    r.CPL_CHAT.mountInto(oldHost, "my-college");
-    oldHost.parentNode.removeChild(oldHost);
-    r.CPL_COLLEGE_BRIEFING._askSierra("What CPL does Cabrillo College offer?");
-    await tick(10);
-    check("(8) a box repainted off the page is never asked: Sierra AI opens and answers instead",
-      r.CPL_CHAT._dockExpanded() && r.__asks.length === 1 && r.__asks[0].surface === "cobi-assistant"
-      && /An answer from Sierra AI/.test(cobiWrap(r).textContent));
-
     // The Where To? router: "chatbot" is Sierra AI, opened with the question.
     const q = win('<div id="cobiQsSlot"></div>', { scripts: [] });
     const asked = [];

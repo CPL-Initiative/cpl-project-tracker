@@ -178,14 +178,6 @@
    "outcome": "S368: seeded the phrase-holder view (map-queue-team, -dark). The shell's dashed loading box stayed on the root and centered the whole queue; off now. Full-red badges and ages muted to red words, cleared items no longer green, links cobalt and underlined, the cleared-items toggle 24px, 63px sideways scroll at 320 fixed (a 320px flex basis, then long tokens), the heading's emoji and the Go to arrows removed, counseling spelled American. Light and dark clean at 320/390/1440. Wiring: the governance count reads the same register and owners table as Governance."
   },
   {
-   "id": "cobi:college-briefing",
-   "name": "My College",
-   "page": "index.html#college-briefing",
-   "audience": "staff",
-   "last": "2026-10-12",
-   "outcome": "First pass on a college's page (new seeded targets my-college-page and -dark; the cobi sweep stops at the scope question): public readers saw No contact listed in MAP beside a contacts table listing the coordinator (the public row has no primary contact; it now measures the coordinator or counselor); 29px sideways at 320px (grid floors clamped); undefined --link and --warn painted raw hex, 2.47:1 in dark; section titles are h3; controls are underlined words. Clean light and dark at 320, 390, 1440."
-  },
-  {
    "id": "cobi:college-identity",
    "name": "College Identity",
    "page": "index.html#college-identity",

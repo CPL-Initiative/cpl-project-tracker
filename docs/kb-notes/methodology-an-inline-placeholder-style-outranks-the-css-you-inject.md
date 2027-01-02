@@ -10,8 +10,8 @@ related:
   - "[[docs/college_action_page_lessons]]"
   - "[[docs/kb-notes/methodology-an-author-display-rule-defeats-the-hidden-attribute]]"
 artifacts:
-  - college_briefing.js
-  - tests/my_college_sierra_box.test.js
+  - sierra_training.js
+  - tests/sierra_training_round1.test.js
 ---
 
 # An inline placeholder style outranks the CSS your module injects

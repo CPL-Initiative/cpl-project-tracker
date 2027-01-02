@@ -353,7 +353,6 @@
     "map-export": "Credentials to download, in MAP’s format",
     "pipeline": "A course’s way to a shared ID",
     "our-process": "The steps behind the reference data",
-    "college-briefing": "One college’s page, ready for a meeting",
     "college-identity": "Names, logos and leaders",
     "map-queue": "Requests waiting for the team",
     "map-users": "People with an account, by college",
@@ -375,7 +374,7 @@
   /* A word or two is enough across the top for the long group names; any other name Admin gives a group shows as it is. */
   var WORDS = { "Strategy & Impact": "Strategy", "Reference & Curation": "Reference", "Sierra & Team Tools": "Team tools", "MAP Team Tools": "Team tools" };
   /* The old menu keeps some views above its groups. Each opens from the group it belongs with; one not named here is under More. */
-  var BELONGS = { "cpl-pathways": "reference", "map-export": "reference", "nc-learning-partners": "strategy", "gr-priorities": "strategy", "college-briefing": "sierra", "college-identity": "sierra", "map-queue": "sierra", "memory": "sierra", "admin": "sierra" };
+  var BELONGS = { "cpl-pathways": "reference", "map-export": "reference", "nc-learning-partners": "strategy", "gr-priorities": "strategy", "college-identity": "sierra", "map-queue": "sierra", "memory": "sierra", "admin": "sierra" };
   var NAMED = { reference: "Reference", strategy: "Strategy", sierra: "Team tools" };
 
   function onMenu(b) { return b.getAttribute("data-nav-hidden") !== "1" && b.getAttribute("data-org-hidden") !== "1" && b.style.display !== "none"; }

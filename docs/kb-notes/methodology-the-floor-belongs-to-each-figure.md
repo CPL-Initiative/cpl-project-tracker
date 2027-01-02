@@ -14,7 +14,7 @@ artifacts:
   - kb/supabase_map_college_credit_summary.sql
   - kb/supabase_map_promote_custom_reports.sql
   - kb/receipts/map_college_credit_summary_per_figure_2026-09-30.sql
-  - tests/college_briefing_withheld_figure.test.js
+  - tests/college_briefing.test.js
 ---
 
 # The floor belongs to each figure

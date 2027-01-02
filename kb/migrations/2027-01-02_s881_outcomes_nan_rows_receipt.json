@@ -35,7 +35,25 @@
   }
  },
  "undo": "file=kb/migrations/2027-01-02_s881_outcomes_nan_rows_rollback.sql in kb/migrations/.apply puts the 3 rows back as they were, with their ids. The runner's own copy of them is the table course_outcomes_backup_m<version> that its receipt names",
- "applied": null,
+ "applied": {
+    "at": "2027-01-02T03:42:24Z",
+    "pull_request": 6218,
+    "run": "53243381592",
+    "receipt": "kb/receipts/migration_s881_outcomes_nan_rows_53243381592.json",
+    "removed": 3,
+    "live_select": {
+      "by": "Sky 881",
+      "at": "2027-01-02T03:42:46Z",
+      "removed_ids_still_there": 0,
+      "kept_row": {
+        "id": 243296,
+        "course_code": "EDUC 0670"
+      },
+      "table_rows": 189200,
+      "rows_of_only_nan": 0,
+      "college_of_the_siskiyous_rows": 785
+    }
+  },
  "how_to_read": "removed: one entry for each row that leaves. row: every column as it stood. stays: the row that holds the same line and stays.",
  "removed": [
   {

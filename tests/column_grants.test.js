@@ -327,7 +327,7 @@ check("(3) ⭐ every request asks for columns its table's list holds", wrong.len
 const readers = (t) => Object.keys(seen[t] || {});
 // Every file that reads one of them today, by table. CI's fast set runs this test when a file named here changes.
 const EXPECT = {
-  chatbox_credentials: ["college_briefing.js", "chatbox/supabase/functions/cpl-chat/index.ts", "kb/_sync_credential_catalog.py"],
+  chatbox_credentials: ["chatbox/supabase/functions/cpl-chat/index.ts", "kb/_sync_credential_catalog.py"],
   cobi_nav: ["nav_overlay.js", "admin.js"],
   factsheet_overrides: ["fact-sheet/factsheet_edit.js"],
   item_raci: ["raci.js", "card_raci.js", "master_report.js", "report_generator.js"],
@@ -339,7 +339,7 @@ const EXPECT = {
     "kb/_course_outline_census.py", "kb/_program_requirements_college.py", "kb/_program_requirements_dated_reads.py", "kb/_program_requirements_pilot.py",
     "scripts/catalog_framing.py"],
   project_lifecycle: ["project_lifecycle.js", "raci.js", "workplan_goals.js", "activity_summaries.js", "kb/_load_projects.py"],
-  cpl_funding_config: ["college_briefing.js", "chatbox/supabase/functions/cpl-chat/index.ts"],   // the funding page is read below
+  cpl_funding_config: ["chatbox/supabase/functions/cpl-chat/index.ts"],   // the funding page is read below
 };
 TABLES.forEach((t) => {
   const lost = (EXPECT[t] || ["(none listed)"]).filter((f) => readers(t).indexOf(f) < 0);

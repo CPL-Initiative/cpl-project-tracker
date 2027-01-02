@@ -28,7 +28,7 @@ const TABS = [
   ["letters", ["comms.js"]], ["implementation-funding", ["cpl_funding.js"]], ["csm-workspace", ["csm_workspace.js"]],
   ["tmc-builder", ["tmc_builder.js"]], ["exhibit-adoption", ["statewide_interactive.js"]], ["cip-crosswalk", ["cip_crosswalk.js"]],
   ["memory", ["cpl_memory.js"]], ["raci", ["raci.js"]], ["map-users", ["map_users.js"]], ["sierra-training", ["sierra_training.js"]],
-  ["college-briefing", ["college_briefing.js"]], ["cpl-pathways", ["cpl_pathways.js", "cpl_pathways_front.js", "cpl_pathways_guide.js", "cpl_pathways_search.js", "cpl_pathways_requests.js", "cpl_pathways_partner.js", "cpl_pathways_college.js", "cpl_pathways_way.js", "cpl_pathways_certs.js", "cpl_pathways_course.js", "cpl_pathways_list.js", "cpl_pathways_sent.js", "cpl_pathways_taught.js", "cpl_pathways_credential.js", "cpl_pathways_school.js"]], ["cpl-news", ["cpl_news.js"]],
+  ["cpl-pathways", ["cpl_pathways.js", "cpl_pathways_front.js", "cpl_pathways_guide.js", "cpl_pathways_search.js", "cpl_pathways_requests.js", "cpl_pathways_partner.js", "cpl_pathways_college.js", "cpl_pathways_way.js", "cpl_pathways_certs.js", "cpl_pathways_course.js", "cpl_pathways_list.js", "cpl_pathways_sent.js", "cpl_pathways_taught.js", "cpl_pathways_credential.js", "cpl_pathways_school.js", "cpl_pathways_mine.js", "cpl_pathways_occupations.js", "cpl_pathways_briefing.js"]], ["cpl-news", ["cpl_news.js"]],
   ["nc-learning-partners", ["nc_learning_partners.js"]], ["gr-priorities", ["gr_priorities.js"]], ["commons", ["commons.js"]],
   ["map-data-quality", ["map_data_quality.js", "map_cleanup_views.js"]], ["admin", ["admin.js"]],
   ["activities-projects", ["dashboard_filters.js"]], ["contracts", ["contracts.js"]], ["map-queue", ["map_team_queue.js"]],
@@ -48,7 +48,7 @@ const READS_OWN_ROUTE = { "exhibits": 1, "program-requirements": 1, "coci-lookup
     return w;
   }
   check("(A) ⭐ the parts after the tab", JSON.stringify(at("#csm-workspace/due").CPL_SESSION.arrival("csm-workspace")) === '["due"]');
-  check("(A) several parts, decoded", JSON.stringify(at("#college-briefing/college/Santa%20Ana%20College").CPL_SESSION.arrival("college-briefing")) === '["college","Santa Ana College"]');
+  check("(A) several parts, decoded", JSON.stringify(at("#cpl-pathways/college/Santa%20Ana%20College").CPL_SESSION.arrival("cpl-pathways")) === '["college","Santa Ana College"]');
   check("(A) a bare tab has no view", at("#csm-workspace").CPL_SESSION.arrival("csm-workspace") === null);
   check("(A) another tab's address is not this tab's", at("#csm-workspace-old/due").CPL_SESSION.arrival("csm-workspace") === null);
   check("(A) a sign-in link is never a view", at("#access_token=x.y.z").CPL_SESSION.arrival("access_token=x.y.z") === null);
@@ -66,12 +66,12 @@ const READS_OWN_ROUTE = { "exhibits": 1, "program-requirements": 1, "coci-lookup
   });
   // (E) CPL Pathways (Sam, 2026-12-27): the bare address is its front page, #cpl-pathways/guide is Sierra's guide, and each
   // list of the whole state has its own. A search is /search/<words> and a college's page /college/<name>, each with its
-  // List at /programs. A credential's page is at /credential/<title>, with its college before it. The schools are at /schools, and one school's classes at /schools/<School>. The team's requests are at /requests, and a partner's own path at /partner/<name>. A program's page is at its control number, and each stop of its pathway without a record of its own
+  // List at /programs; the page as its own staff read it is at /mine, and its occupations at /occupations. A credential's page is at /credential/<title>, with its college before it. The schools are at /schools, and one school's classes at /schools/<School>. The team's requests are at /requests, and a partner's own path at /partner/<name>. A program's page is at its control number, and each stop of its pathway without a record of its own
   // adds its word (/before, /apprenticeship, /bachelor, /career). A course of it is /course/<code>, Get credit /credit after
   // either, the list to take along /list, and, after a course, Request Adopt /adopt and what follows it /sent. The round
   // trips are in tests/cpl_pathways_address.test.js, _front, _guide, _search, _college, _way and _sent; the views write no
   // address themselves, so there is one writer.
-  const PATHS = fs.readFileSync("cpl_pathways.js", "utf8"), PVIEWS = ["frame", "front", "guide", "search", "college", "way", "course", "list", "sent", "credential", "school"].map((f) => fs.readFileSync("cpl_pathways_" + f + ".js", "utf8")).join("\n");
+  const PATHS = fs.readFileSync("cpl_pathways.js", "utf8"), PVIEWS = ["frame", "front", "guide", "search", "college", "way", "course", "list", "sent", "credential", "school", "mine", "occupations", "briefing"].map((f) => fs.readFileSync("cpl_pathways_" + f + ".js", "utf8")).join("\n");
   check("(E) ⭐ cpl-pathways/guide opens from its arrival and reports its address",
     /spot = plan\.words\.guide \? "guide" : any \? "list" : "front";/.test(PATHS) && /if \(\/\^\(front\|guide\)\$\/\.test\(viewUp\(\)\)\) return "cpl-pathways" \+ \(spot === "guide" \? "\/guide" : ""\);/.test(PATHS));
   check("(E) ⭐ a search, a college's page and the List of each open from their addresses and report themselves",
@@ -81,6 +81,9 @@ const READS_OWN_ROUTE = { "exhibits": 1, "program-requirements": 1, "coci-lookup
     /openList\(pickedCollege, \{[^}]*cred: plan\.credential, school: plan\.school,/.test(PATHS)
     && /if \(w === "class" && v && plan\.credential\) \{ plan\.school = v; i\+\+; continue; \}/.test(PATHS)
     && /if \(L\.cred\) return \["credential", L\.cred\]\.concat\(L\.school \? \["class", L\.school\] : \[\]\);/.test(PATHS));
+  check("(E) ⭐ a college's page as its own staff read it, and its occupations, open from their addresses and report themselves",
+    /if \(plan\.words\.staff && !plan\.record && !plan\.pathway\) asStaff\(\);/.test(PATHS) && /if \(viewUp\(\) === "college" && checksShow\(\)\) p\.push\("mine"\);/.test(PATHS)
+    && /if \(L\.lens === "jobs"\) return \["occupations"\]\.concat\(filterOn\(L\) \|\| \[\]\);/.test(PATHS));
   const WAYS = fs.readFileSync("cpl_pathways_way.js", "utf8");
   check("(E) ⭐ a stop of a pathway opens from its address and reports itself",
     /if \(\/\^\(before\|apprenticeship\|bachelor\|career\)\$\/\.test\(w\) && plan\.record\) plan\.at = w;/.test(PATHS) && /if \(wayAt\) p\.push\(wayAt\);/.test(PATHS)

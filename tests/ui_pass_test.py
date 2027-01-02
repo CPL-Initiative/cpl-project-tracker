@@ -32,9 +32,9 @@ Q = M.load()
 bad = M.faults(Q)
 check("the committed ledger lists every view, and only views", not bad, "; ".join(bad))
 tabs = [t for t, _ in M.nav_tabs()]
-check("COBI's nav is read from index.html (40 tabs on 2026-10-08, 39 since the CPL Assistant tab retired "
-      "2026-10-16; the Program Requirements tab among them)",
-      len(tabs) >= 39 and "program-requirements" in tabs and "dashboard" in tabs and "chatbot" not in tabs, len(tabs))
+check("COBI's nav is read from index.html (40 tabs on 2026-10-08, 38 since the CPL Assistant tab retired "
+      "2026-10-16 and My College 2027-01-01; the Program Requirements tab among them)",
+      len(tabs) >= 38 and "program-requirements" in tabs and "dashboard" in tabs and not {"chatbot", "college-briefing"} & set(tabs), len(tabs))
 pages = M.standalone_pages()
 check("the standalone pages come from a11y.config.js",
       "sierra/index.html" in pages and "fact-sheet/index.html" in pages and "index.html" not in pages, pages)
