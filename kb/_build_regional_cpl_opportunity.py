@@ -47,16 +47,22 @@ hit is reported as `partial`, never as `none`.
         --region-label "Bay Region"
 
 Outputs to kb/regional_cpl_out/<date>-<slug>/ : the workbook, the HTML page, and
-crosswalk.json (the run receipt). Per the artifact policy the workbook and page are
-REGENERABLE and are not committed; the receipt is.
+crosswalk.json (the run receipt, up to 16 MB). A run makes all three again from
+committed files, so none is committed: the region files that
+kb/_emit_regional_opps_data.py writes from the receipts are. An older receipt is in
+the private bucket cpl-receipts.
 """
 import argparse, base64, datetime, html, json, math, os, re, sys
 from collections import defaultdict, Counter
+from functools import lru_cache
+from zoneinfo import ZoneInfo
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
+@lru_cache(maxsize=None)
 def load_window_json(rel):
+    """Read once per run: the program and course files are read for every college."""
     with open(os.path.join(ROOT, rel), encoding="utf-8") as fh:
         s = fh.read()
     return json.loads(s[s.index("{"):].rstrip().rstrip(";"))
@@ -67,29 +73,108 @@ def jload(rel):
         return json.load(fh)
 
 
-# ── tokenizing ───────────────────────────────────────────────────────────────
-# SOC titles are long and full of connective tissue ("Except", "All Other").
-# Stopping them is what keeps "Helpers, Except ..." from matching everything.
-STOP = set("""a an and or of the for to in on with without except all other others general
-miscellaneous not elsewhere classified including includes level entry first line workers worker
-occupations occupation specialists specialist technicians technician assistants assistant
-managers manager supervisors supervisor helpers helper operators operator installers installer
-repairers repairer tenders tender setters setter services service related support
-studies study technology technologies science sciences program programs certificate certification
-introduction introductory beginning intermediate advanced fundamentals basic basics principles
-skills training course courses degree associate applied management
-""".split())
+# ── reading a title ──────────────────────────────────────────────────────────
+# THREE KINDS OF WORD, AND ONE OF THEM MAKES A MATCH (2027-01-02). A FIELD word says
+# what the work is about: welding, dental, carpentry. A JOB word says what a person
+# does there: technician, driver, manager. The same job on both sides helps a match
+# and never makes one. A FRAME word says how a title is put together: introduction,
+# certificate, specialist. It counts for nothing.
+#
+# The counts below are of 2027-01-02, over the 541 occupations against every program
+# (P) and course (C) title of the 117 colleges, each title once per college that lists
+# it. A word enters a table on a counted pair, never on suspicion.
+FRAME = frozenset("""a an and or of the for to in on with without except all other others
+general miscellaneous not elsewhere classified including includes level entry first line
+workers worker occupations occupation tender tenders setter setters related
+studies study program programs certificate certification
+introduction introductory beginning intermediate advanced fundamentals basic basics
+principles skills training course courses degree associate applied
+academy apprentice apprentices apprenticeship apprenticeships trainee trainees internship
+foundation foundations essential essentials technique techniques option emphasis
+concentration core concepts topics honors review theory practicum practice practices
+workshop seminar seminars experience career careers readiness pathway pathways
+milestone module modules bundle year years iii license licenses licensed qualification
+exam examination standards journey journeyman journeyperson journeypersons only nccer
+adviser advisers advisor advisors agent agents breeder breeders caretaker caretakers
+helper helpers provider providers representative representatives sales salesperson
+salespersons specialist specialists""".split())
 
+# The jobs by kind. Two titles that name one kind of job name the same work in a field.
+JOBS = dict(
+    assist="assistant assistants assisting aide aides",
+    attend="attendant attendants",
+    clerk="clerical clerk clerks",
+    drive="driver drivers driving",
+    entry="entry",
+    inspect="inspection inspections inspector inspectors",
+    install="installation installations installer installers",
+    labor="laborer laborers trades",
+    maintain="maintenance mechanic mechanics",
+    make="maker makers making",
+    manage="manage management manager managers managing supervision supervisor supervisors",
+    officer="officer officers",
+    operate="operation operations operator operators",
+    repair="repair repairer repairers",
+    science="science sciences",
+    service="service services servicing",
+    support="support",
+    teach="instructor instructors trainer trainers",
+    techn="technician technicians technologist technologists technology technologies")
+KINDS = defaultdict(set)
+for _kind, _words in JOBS.items():
+    for _word in _words.split():
+        KINDS[_word].add(_kind)
+STOP = FRAME | set(KINDS)
 
-EXCEPT = re.compile(r",?\s*\b(except|excluding|other than)\b[^,;]*", re.I)
+# ⚠️ AN EXCEPTION RUNS TO THE END OF THE TITLE. It was cut at the first comma until
+# 2027-01-02, so "Dispatchers, Except Police, Fire, and Ambulance" kept fire and
+# ambulance and matched Fire Technology. 27 of the 541 titles carry one, 5 of them
+# read differently now, and none starts a new subject after it.
+EXCEPT = re.compile(r",?\s*\b(?:except|excluding|other than)\b(.*)$", re.I)
 ALLOTHER = re.compile(r",?\s*\ball other\b.*$", re.I)
+AND_OTHER = re.compile(r"\band other\b", re.I)
+PRE = re.compile(r"\bpre[- ](\w+)", re.I)
+NOISE = re.compile(r"\bentry[- ]level\b|\bnon[- ]\w+"
+                   r"|\bsciences?,? technology,? engineering\b.*?\bmath\w*", re.I)
+# Two words that name one field count as one: a college that teaches public safety need
+# not teach dispatching, child care is childcare, and AI tools cut no metal.
+ONE_WORD = re.compile(r"\b(?:public safety|motion pictures?|child care"
+                      r"|(?:ai|hand|power) tools?)\b", re.I)
+# A short form is its own words: 21 colleges name a program CNC or numerical control, 22
+# HVAC, 6 EMT, and the occupations spell each of them out.
+SHORT = ((re.compile(r"\b(?:computer(?:ized)? )?numerical(?:ly)? control(?:led)?(?: tool)?\b", re.I),
+          "cnc"),
+         (re.compile(r"\bHVAC[/-]?R\b"), "heating air conditioning refrigeration"),
+         (re.compile(r"\bHVAC\b"), "heating air conditioning"),
+         (re.compile(r"\bEMT\b"), "emergency medical technician"),
+         (re.compile(r"\b(?:IT|Information Technology(?: \(IT\))?)"
+                     r"(?= (?:customer |technical )?support\b| help ?desk\b)", re.I), "computer user"))
+# What ends one part of a title and starts the next.
+SPLIT = re.compile(r"\s*(?:[,;:/()&|]|--|\s[-–—]\s"
+                   r"|\b(?:and|or|of|for|in|with|including|to|the)\b)\s*", re.I)
+# After the last plural name of a PERSON a title only qualifies: "Painters, Construction
+# and Maintenance" are painters, and construction is where they paint. These plurals
+# name things.
+THINGS = frozenset("materials products vehicles".split())
 
 
-def clean_title(s):
+def clean_title(s, shown=None):
     """Strip the exclusion clauses SOC titles use. 'Dispatchers, Except Police,
     Fire, and Ambulance' is about dispatchers and is explicitly NOT about police
-    or fire; tokenizing the whole string inverts its meaning."""
-    return ALLOTHER.sub("", EXCEPT.sub("", s or "")).strip(" ,;")
+    or fire; tokenizing the whole string inverts its meaning. Pre-nursing is not
+    nursing, so 'pre-' stays on its word. `shown` collects {word: what the title
+    writes} for each word that is joined or spelled out here."""
+    def put(m, new):
+        if shown is not None:
+            was = m.group() if m.group().isupper() else m.group().split(" (")[0].lower()
+            shown.update((w, was) for w in new.lower().split())
+        return new
+
+    s = NOISE.sub(" ", ALLOTHER.sub("", EXCEPT.sub("", s or "")))
+    for short, words in SHORT:
+        s = short.sub(lambda m: put(m, words), s)
+    s = PRE.sub(lambda m: m.group(1) if m.group(1).lower() in STOP else put(m, "pre" + m.group(1)), s)
+    return ONE_WORD.sub(lambda m: put(m, m.group().replace(" ", "")), s).strip(" ,;")
 
 
 def toks(s):
@@ -106,111 +191,429 @@ def _dedupe(seq):
     return out
 
 
-# ⚠️ -er / -or DERIVE AN AGENT *AND* END ORDINARY WORDS, so stripping them can
-# land on a DIFFERENT word. Measured 2026-09-16 joining the 369 California
-# licenses to the 541 COE occupations: "engineer" reduced to "engine" and put Bus
-# and Truck Mechanics and Diesel Engine Specialists against Engineer In Training
-# (8 pairs), and "actors" reduced to "act" and put Actors against the California
-# Residential Mortgage Lending Act. The coverage rule cannot catch either — by
-# the time coverage runs, the collapsed token is a genuine member of both sets.
+# ── one word, and the person who works at it ─────────────────────────────────
+# ⚠️ -er, -or AND -ing DERIVE A WORD *AND* END ORDINARY WORDS, so cutting one can land
+# on a DIFFERENT word. Measured 2026-09-16 joining the 369 California licenses to the
+# 541 COE occupations: "engineer" reduced to "engine" and put Bus and Truck Mechanics
+# and Diesel Engine Specialists against Engineer In Training (8 pairs), and "actors"
+# reduced to "act" and put Actors against the California Residential Mortgage Lending
+# Act. No coverage rule can catch either: by the time coverage runs, the collapsed
+# token is a genuine member of both sets.
 #
-# ⚠️ "IS THE BARE WORD ALSO IN PLAY" IS THE WRONG TEST, AND IT WAS TRIED FIRST.
-# For a true agent noun the bare word being present is exactly when the merge is
-# RIGHT: Roofers/Roof, Floral Designers/Floral Design, Data Entry Keyers/10-Key.
-# That rule cost Santa Rosa three correct rows before the before/after run caught
-# it. What separates engineer and actor is that they are not agent derivations of
-# the word the strip produces — engineer is not "one who engines", and the "act"
-# an actor performs is not the "Act" a legislature passes.
-#
-# So the guard names the FORBIDDEN LANDING POINTS, not a condition. A strip that
-# lands on one of these falls through to the next suffix, which leaves the plural
-# strip intact: engineers -> engineer, actors -> actor. Two spellings of the same
-# occupation still reach each other, and neither reaches engine or act.
-#
-# Extend it when a join measures a new collision. Each entry earns its place by
-# a counted false pair, never by suspicion.
-AGENT_SUF = ("ers", "ors", "er", "or")
-NOT_AGENT_ROOTS = frozenset({
-    "engine",   # engineer/engineers — 8 false pairs, 2026-09-16
-    "act",      # actor/actors — 1 false pair, 2026-09-16
-})
+# ⚠️ "IS THE BARE WORD ALSO IN PLAY" IS THE WRONG TEST, AND IT WAS TRIED FIRST. For a
+# true agent noun the bare word being present is exactly when the merge is RIGHT:
+# Roofers/Roof, Floral Designers/Floral Design, Data Entry Keyers/10-Key. So the words
+# that keep their ending are NAMED here. Cut, they pair: engineer with engine (P 535,
+# C 2,519), tapers with tap dance (C 215), accounting with account clerks (P 27,
+# C 175), fallers with the fall term (C 134), parking with parks (C 59), lighting with
+# light (P 14, C 53), writing and reading with writers and meter readers (C 94),
+# building with builders (C 39), recording with record clerks (C 26), actor with act
+# (C 19), machining with machine (C 17), conductor, customer, grounding, lathing,
+# plating, posting and processing (C 2 to 9 each).
+WHOLE = frozenset("""engineer actor taper faller customer accounting parking recording
+processing machining lathing building reading writing conductor lighting plating posting
+grounding""".split())
+# Two spellings of one word, where no ending says so: what each joins is right in all
+# but a few of its pairs (officiating C 40, telecommunicators C 33, auto P 32, acting
+# P 30, collision P 28, corrections P 18, preparers P 14, processors P 5, mortuary P 1).
+SAME_WORD = {"acting": "actor", "auto": "automotive", "collision": "body",
+             "corrections": "correctional", "mortuary": "mortician",
+             "officiating": "official", "preparer": "preparation",
+             "preparers": "preparation", "processor": "processing",
+             "processors": "processing", "telecommunicators": "dispatcher"}
+
+
+def _singular(t):
+    if len(t) > 4:
+        if t.endswith("ies"):
+            return t[:-3] + "y"
+        if t.endswith(("sses", "xes", "ches", "shes", "zzes")):
+            return t[:-2]
+        if t.endswith("s") and not t.endswith(("ss", "us", "is")):
+            return t[:-1]
+    return t
 
 
 def stem(t):
-    for suf in ("ing", "ers", "er", "ors", "or", "ies", "es", "s"):
-        if len(t) > 4 and t.endswith(suf):
-            base = t[: -len(suf)]
-            if suf in AGENT_SUF and base in NOT_AGENT_ROOTS:
-                continue          # try the next suffix; the plural strip is safe
-            return base
-    return t
+    t = _singular(SAME_WORD.get(t, t))
+    while t not in WHOLE and len(t) > 4 and t.endswith(("ing", "er", "or")):
+        t = t[:-3] if t.endswith("ing") else t[:-2]
+    return t[:-1] if t not in WHOLE and len(t) > 4 and t.endswith("e") else t
 
 
 def tokset(s):
     return {stem(t) for t in toks(s)}
 
 
+# ⚠️ A PERSON AND A TRADE RARELY SHARE A STEM, and cutting further to make them share one
+# is how engineer became engine. So the two are TIED instead: photographers say
+# (photograph, er) and photography says the same, hygienists say (hygien, ist) and so
+# does hygiene. A tie needs both endings, so it cannot land on a third word. Until
+# 2027-01-02 no such pair met: Photographers reached 2 of the 69 colleges with a
+# photography program, Dental Hygienists 1 of the 15 with dental hygiene, and each of
+# them on another program (Dental Assistant).
+def _person(word):
+    """What a person's name says of the trade: {(root, ending)}."""
+    t, out = _singular(word), set()
+    if len(t) >= 7 and t.endswith(("ist", "ian")):
+        out.add((t[:-3], t[-3:]))
+    if len(word) >= 7 and word.endswith(("ers", "ors")):
+        out.add((word[:-3], word[-3:-1]))
+    if word.startswith("firefight"):
+        out.add(("fire", "fighter"))
+    return out
+
+
+def _trade(word):
+    """What a trade's name says of its people: {(root, ending): sure}. A tie that is
+    not sure (distributors and distribution) holds only where each title is that one
+    word. Left untied as doubtful: electric and electricians, art and artists,
+    janitorial and janitors, and machine save in a shop (MACHINE_SHOP)."""
+    out = {}
+    if word == "machine":
+        return out
+    if word == "fire":
+        out[word, "fighter"] = True                 # Firefighters, Fire Technology
+    if word.endswith("ry"):
+        out[word[:-2], "er"] = True                 # carpenters, carpentry
+    if word.endswith("y"):                          # photographers, cosmetologists, historians
+        out[word[:-1], "er"] = out[word[:-1], "ist"] = out[word[:-1], "ian"] = True
+    if word.endswith("e"):
+        out[word[:-1], "ist"] = True                # hygienists, hygiene
+    if word.endswith("ing"):
+        out[word[:-3], "ist"] = True                # machinists, machining
+    if word.endswith("ion"):
+        out[word, "ist"] = True                     # receptionists, reception
+        out[word[:-3], "or"] = False                # distributors, distribution
+    if word != "electric":
+        out[word, "ian"] = True                     # musicians, music
+    if word.endswith("al"):
+        out[word[:-2], "ian"] = False               # electricians, electrical
+    return out
+
+
+# Machine Learning and machine shorthand train no machinist; these titles do.
+MACHINE_SHOP = re.compile(r"\bmachine (?:tool|shop|technolog|trade|and metal)"
+                          r"|\b(?:cnc|milling|numerical(?:ly)? control\w*)\b.*\bmachine", re.I)
+# Endings of a word that names a trade or its people: welding, welder, cosmetology.
+CRAFT = ("ing", "ogy", "phy", "try", "er", "ers", "or", "ors", "ist", "ists", "ian", "ians")
+PERSONS = ("ers", "ors", "ists", "ians")
+
+
+class Field:
+    """One field word of a title: as it is written there, the people and the trades it
+    can be tied to, whether it names persons, and whether it names a trade."""
+    __slots__ = ("words", "people", "trades", "persons", "craft")
+
+    def __init__(self, *words):
+        self.words, self.people, self.trades = set(words), set(), {}
+        self.persons = self.craft = False
+
+    def add(self, word, shown):
+        self.words.add(shown.get(word, word))
+        self.people |= _person(word)
+        self.trades.update(_trade(_singular(word)))
+        self.persons = self.persons or word.endswith(PERSONS + ("ics",))
+        self.craft = self.craft or word.endswith(CRAFT)
+
+
+class Part:
+    """One part of a title: its field words in order, its kinds of job, whether it only
+    qualifies, whether it ends on a plural name, and the person it ends on."""
+    __slots__ = ("roots", "jobs", "aside", "named", "person")
+
+    def __init__(self, roots, jobs, named, person):
+        self.roots, self.jobs, self.aside = roots, jobs, False
+        self.named, self.person = named, person
+
+
+class Title:
+    """One title, read once. `fields` {stem: Field}; `parts` [Part]; `jobs` every kind
+    of job it names; `left_out` the stems its exception names; `asks` and `offers` the
+    keys on which an occupation and a candidate can meet, so that two titles with
+    nothing in common cost one look."""
+    __slots__ = ("fields", "parts", "jobs", "left_out", "asks", "offers")
+
+
+@lru_cache(maxsize=None)
+def read(title):
+    title = title or ""
+    fields, parts, jobs, every, last, spare, shown = {}, [], set(), set(), -1, {}, {}
+    for text in SPLIT.split(clean_title(title, shown).lower()):
+        words = [t for t in re.split(r"[^a-z0-9]+", text or "") if len(t) > 2]
+        if not words:
+            continue
+        kinds = set().union(*(KINDS.get(t, ()) for t in words))
+        jobs |= kinds
+        roots = []
+        for t in words:
+            if t in ("sales", "maintenance"):
+                spare[t] = len(parts)               # the field, where a title has no other
+            if t not in STOP:
+                roots.append(stem(t))
+                fields.setdefault(roots[-1], Field()).add(t, shown)
+        end = words[-1]
+        named = end.endswith("s") and not end.endswith("ss") and end not in THINGS
+        if not roots and not any(p.roots for p in parts):
+            every |= kinds                          # "First-Line Supervisors of ..." holds for all
+        elif not roots and named:
+            for p in parts:                         # "... Technicians and Mechanics" holds for
+                p.jobs |= kinds                     # the parts before it
+        if named:
+            last = len(parts)
+        person = stem(end) if end not in STOP and end.endswith(PERSONS) and named else None
+        parts.append(Part(roots, kinds, named, person))
+    if parts and AND_OTHER.search(title):           # "Farmers, Ranchers, and Other Agricultural
+        for p in parts[:-1]:                        # Managers" manage farms
+            p.jobs |= parts[-1].jobs
+    if not fields:
+        for t, n in spare.items():
+            fields[stem(t)] = Field(t)
+            parts[n].roots.append(stem(t))
+    if "machin" in fields and MACHINE_SHOP.search(title):
+        fields["machin"].trades["machin", "ist"] = True
+    for n, p in enumerate(parts):
+        if n < last and not p.named:                # "Electrical and Electronics Drafters" are
+            to = next(q for q in parts[n + 1:] if q.named)      # electrical drafters
+            p.jobs |= to.jobs
+            if to.person and p.roots and to.person not in p.roots:
+                p.roots.append(to.person)
+        p.jobs |= every
+        p.aside = 0 <= last < n
+    out = Title()
+    out.fields, out.parts, out.jobs = fields, [p for p in parts if p.roots or p.jobs], jobs
+    gone = EXCEPT.search(title)
+    out.left_out = tokset(ALLOTHER.sub("", gone.group(1))) if gone else set()
+    people = {x for f in fields.values() for x in f.people}
+    trades = {x for f in fields.values() for x in f.trades}
+    out.asks = set(fields) | {("person",) + x for x in people} | \
+        {("trade",) + x for x in trades if x[1] in ("ist", "ian")}
+    out.offers = set(fields) | {("person",) + x for x in trades} | {("trade",) + x for x in people}
+    return out
+
+
+# ── what one shared word is worth ────────────────────────────────────────────
+# ⚠️ ONE EVERYDAY WORD IS NOT A MATCH. "Helpers--Production Workers" met Crop
+# Production, Dance Production and Business Document Production, and "First-Line
+# Supervisors of Personal Service Workers" met Personal Trainer, on one shared word.
+# These words never carry a match by themselves, save beside the jobs named here
+# ("medical" with an assistant on both sides), or, with "alone", where the word is the
+# whole of its part. Each earned its place by the wrong pairs it keeps out of the nine
+# regions, counted in titles at a college: production 3,943, engineer 3,171, health
+# 2,033, machine 1,518, equipment 1,014, paint 932, food 820, teacher 810, medical 495,
+# plant 463, model 340, part 334, security 326, computer 265, personal 220, care 201,
+# preparation 159, information 158, programming 150, healthcare 147, social 127, design
+# 104, interview 95, dispatch 82, physical 78, system 71, engine 66, life 65, vehicle 56,
+# sport 48, planning 41, entertainment and laboratory 40, residential 33, the rest 1 to 28.
+EVERYDAY = {w: frozenset() for w in """abstract aid brak bridg build care chang check clean
+condition contract control design dispatch engin equipment extraction feed fib fil finish
+government handl health healthcar information interview knitt laboratory life machin
+material mix mot news operat ord paint part personal physical plann plant pow practical
+preparation prevention process production programm pump read removal residential runn safe
+search serv sport station storag structur system technical unit user vehicl writ""".split()}
+EVERYDAY.update((w, frozenset(jobs.split())) for w, jobs in dict(
+    building="inspect", comput="support repair", engineer="techn",
+    entertainment="attend manage", flight="attend", food="service manage science",
+    ground="labor maintain", medical="assist", model="make", radio="repair",
+    security="manage", social="assist", teach="assist", tell="alone",
+    truck="drive maintain").items())
+# These two jobs agree whatever word stands between: Computer Network Support.
+CLOSE = frozenset("assist support".split())
+# After these the trade is the word before: Diesel Engine Specialists, Power Plant.
+TAIL = frozenset("engin plant preparation".split())
+# One spelling, two senses: the word on the left is another trade beside any word or job
+# on the right. Counted the same way: construction 632 (clothes, costumes, landscapes,
+# and how a building burns), safety 117 (children's health and nutrition), conditioning
+# 75 and electronics 25 (an automobile's, with the ASE A7 and A6 credentials), surgical
+# 70 (the medical-surgical nurse), nurse 50 (a nursing assistant is no vocational nurse),
+# transportation 41 (its technology mends vehicles, and officers move prisoners),
+# insurance 26 (medical billing), health 20 (dental), drafting 16 (sewing patterns),
+# security 15 (computers, homeland), chemical 14 (a barber's), library 12 (research
+# skills), home, industrial and travel 11 each, and the rest 1 to 9. A farm's machinery
+# management is one of them: 13 colleges were told to adopt it for their mechanics.
+SENSE = {w: frozenset(beside.split()) for w, beside in dict(
+    air="brak", artist="film today", assembly="languag",
+    cardiovascular="diseas respiratory strength weight", care="child respiratory",
+    chemical="barb behavioral cosmetology service",
+    condition="ase automotiv honda truck vehicl",
+    construction="apparel cloth corset costum fashion fire garment landscap sew",
+    draft="pattern", electronic="ase automotiv", equipment="boss",
+    file="comput data window", fire="ceramic", health="dental",
+    home="business energy financ inspect network trauma", human="fact",
+    industrial="maintain", instrument="digital", insuranc="cod medical",
+    library="apa lightroom research", machinery="manage", medical="imag",
+    motorcycl="polic prison sport teach", nurs="assist", plant="aircraft",
+    procurement="culinary food foodservic hospitality", rigg="animation direct",
+    safety="child nutrition", sale="equin hors",
+    security="comput homeland information script", surgical="dental medical veterinary",
+    telephon="data interpret radio", transportation="escap officer prison techn",
+    travel="chines italian languag literatur photo portugues russian spanish wilderness",
+    truck="fire").items()}
+ON_WHEELS = frozenset("automotiv transportation vehicl".split())
+# A course about a field does not train for it: Dance History, Music Appreciation.
+ABOUT = frozenset("appreciation history".split())
+# A shared job counts as a second word where it is a telling one: every trade has
+# technicians and repairers.
+TELLING = frozenset("attend clerk drive inspect labor maintain make manage officer operate "
+                    "service teach".split())
+# In a list of trades, a word that other trades use too: test preparation (P 3, C 118),
+# laser cutting (P 7, C 38), sound sampling (C 4), a computer's assembler (C 1).
+LOOSE = frozenset("assembl cutt sampl test".split())
+
+
+def _main(roots):
+    """The word a part is about: its last, and the one before where the last is a tail. A
+    part that says CNC is about it, whatever follows."""
+    n = len(roots)
+    while n > 1 and roots[n - 1] in TAIL:
+        n -= 1
+    return {roots[-1], roots[n - 1]} | {"cnc"} & set(roots) if roots else set()
+
+
+def _trades_listed(A):
+    """Is this occupation a plain list of trades: Welders, Cutters, Solderers, and
+    Brazers? Each is an occupation of its own, so a title that names one of them (Gas
+    Metal Arc Welding) needs no second word."""
+    own = [p for p in A.parts if p.roots]
+    return (len(own) > 1 and not A.left_out and not any(p.aside for p in own)
+            and all(len(p.roots) == 1 and A.fields[p.roots[0]].persons for p in own))
+
+
+def _shared(A, B):
+    """{stem in A: stem in B}, and the stems tied by an ending that is not sure."""
+    both, unsure = {w: w for w in A.fields if w in B.fields}, set()
+    for w, f in A.fields.items():
+        if w in both:
+            continue
+        for v, g in B.fields.items():
+            ties = [g.trades[x] for x in f.people if x in g.trades] + \
+                   [f.trades[x] for x in g.people if x in f.trades and x[1] in ("ist", "ian")]
+            if ties:
+                both[w] = v
+                if not any(ties):
+                    unsure.add(w)
+                break
+    return both, unsure
+
+
 class Matcher:
-    """Conservative title matcher. A hit needs either two shared significant
-    tokens, or one token rare enough across the corpus to carry alone
-    ('cosmetology' does; 'medical' does not). Rarity is measured, not guessed."""
+    """Conservative title matcher. A hit needs two shared field words (or one and a
+    telling job) over half of the occupation's, or one shared word that is what a title
+    is about and the whole of one side. `corpus` only ranks: a rare word puts a match
+    higher, and never decides one.
+
+    Scored on tests/fixtures/occupation_match_pairs.json and on the 139 rulings of
+    kb/_score_occupation_matcher.py. Where a root is doubtful the pair stays unmatched: a
+    wrong pair sends a college to work on nothing."""
 
     def __init__(self, corpus):
         self.df = Counter()
         self.n = max(1, len(corpus))
         for s in corpus:
-            for t in tokset(clean_title(s)):
-                self.df[t] += 1
+            T = read(s)
+            self.df.update(set(T.fields) | {("job", k) for k in T.jobs})
 
     def idf(self, t):
         return math.log(self.n / (1 + self.df.get(t, 0)))
 
-    def rare(self, t):
-        # present in under ~2% of the corpus -> distinctive enough to stand alone
-        return self.df.get(t, 0) <= max(1, int(0.02 * self.n))
-
     def hit(self, a, b):
-        """`a` is the occupation, `b` the candidate. A shared token is not enough:
-        the shared set must COVER a real share of the occupation's meaning.
-        Measured 2026-09-16 — without coverage, Santa Rosa returned 233 "adopt
-        now" rows against Delta's 42, and the samples were wrong (a solar
-        programme for Security and Fire Alarm Installers, Medical Assisting for
-        Diagnostic Medical Sonographers). Generic words like "medical" and
-        "manufacturing" clear a rarity test on a 150-row corpus while carrying
-        almost no meaning; coverage is what rejects them."""
-        A, B = tokset(clean_title(a)), tokset(clean_title(b))
-        if not A:
+        """`a` is the occupation, `b` the candidate. Returns None, or what made the
+        match: `shared` the stems it met on, `words` the same as the candidate writes
+        them, `cover` their share of the occupation's, `score` and `rest` (the
+        candidate's other words) to order matches by, `kind`."""
+        A, B = read(a), read(b)
+        if A.asks.isdisjoint(B.offers):
             return None
-        shared = A & B
-        if not shared:
+        both, unsure = _shared(A, B)
+        theirs = set(both.values())
+        if not both or A.left_out & set(B.fields):
             return None
-        cover = len(shared) / len(A)
-        # ⚠️ ONE SHARED WORD IS A MATCH ONLY WHEN IT IS THE WHOLE OF ONE SIDE.
-        # Measured 2026-09-16 on Santa Rosa: without this, "Audiovisual Equipment
-        # Installers" matched "Diesel Equipment Technology" on `equipment`, and
-        # "Aircraft Service Attendants" matched "Personal Care Attendant" on
-        # `attendant`. Both titles carry two domain words and agree on the weaker
-        # one. "Paralegals and Legal Assistants" against "Paralegal Studies"
-        # survives because `studies` is generic framing and the programme side
-        # reduces to {paralegal} alone.
-        # ⚠️ RARITY WAS TRIED HERE AND IS THE WRONG SIGNAL (2026-09-16, measured).
-        # Gating this path on `rare(shared)` was meant to stop "Engineering" —
-        # a whole title that reduces to one token — collecting Locomotive, Ship,
-        # Rail Yard and Stationary Engineers, none of whom is an engineer in the
-        # academic sense. It did not even do that (at 220 programs the 2% floor
-        # still called `engineer` rare) and it cost real rows: Welders, Cutters,
-        # Solderers and Brazers stopped reaching Welding, Automotive Body and
-        # Related Repairers stopped reaching Auto Body, Nursing Assistants
-        # stopped reaching Nursing. Delta's decision F1 fell 0.653 -> 0.630.
-        # The reason is that rarity runs BACKWARDS here: a college with several
-        # welding programs serves welders MORE, not less. What is left is a
-        # homograph problem, and it wants a sense distinction, not a frequency.
-        ok = (len(shared) >= 2 and cover >= 0.50) or \
-             (len(shared) == 1 and (len(A) == 1 or len(B) == 1))
-        if not ok:
+        if any(SENSE[v] & (set(B.fields) | B.jobs)
+               and not (SENSE[v] | ON_WHEELS - {v}) & (set(A.fields) | A.jobs)
+               for v in theirs & set(SENSE)):
             return None
-        return dict(shared=sorted(shared), cover=round(cover, 2),
-                    score=round(sum(self.idf(t) for t in shared), 2))
+        jobs = set().union(*(p.jobs for p in A.parts if set(p.roots) & set(both)))
+        # Driving a truck and mending one are two jobs, and a laborer does not manage.
+        if "drive" in jobs and not B.jobs & {"drive", "operate"}:
+            return None
+        if "drive" in B.jobs and "drive" not in jobs and not (jobs or A.jobs) <= {"labor"}:
+            return None
+        if "labor" in jobs and "manage" in B.jobs and "manage" not in jobs:
+            return None
+        same = jobs & B.jobs
+        everyday = all(w in EVERYDAY for w in both) and not {"engin", "truck"} <= set(both)
+        fits = frozenset().union(*(EVERYDAY.get(x, ()) for pair in both.items() for x in pair))
+        kind = self._two(A, B, both, everyday and not fits & same, bool(TELLING & same)) or \
+            self._one(A, B, both, unsure, everyday, fits)
+        if not kind:
+            return None
+        # A list of trades is matched by any one of them, however rare the word.
+        words = 0 if _trades_listed(A) else sum(self.idf(v) for v in theirs)
+        return dict(shared=sorted(theirs), words=sorted({w for v in theirs for w in B.fields[v].words}),
+                    cover=round(len(both) / len(A.fields), 2),
+                    score=round(words + sum(self.idf(("job", k)) for k in same), 2),
+                    rest=len(B.fields) - len(theirs), kind=kind)
+
+    # ⚠️ ONE SHARED WORD IS A MATCH ONLY WHEN IT IS THE WHOLE OF ONE SIDE. Measured
+    # 2026-09-16 on Santa Rosa: without this, "Audiovisual Equipment Installers" matched
+    # "Diesel Equipment Technology" on `equipment`, and "Aircraft Service Attendants"
+    # matched "Personal Care Attendant" on `attendant`. Both titles carry two words and
+    # agree on the weaker one. "Paralegals and Legal Assistants" against "Paralegal
+    # Studies" holds because `studies` is frame and the program reduces to {paralegal}.
+    #
+    # ⚠️ RARITY WAS TRIED HERE AND IS THE WRONG SIGNAL (2026-09-16, measured). It did not
+    # stop "Engineering" from collecting Locomotive, Ship, Rail Yard and Stationary
+    # Engineers (at 220 programs a 2% floor still called `engineer` rare), and it cost
+    # real rows: Welders, Cutters, Solderers, and Brazers stopped reaching Welding,
+    # Automotive Body and Related Repairers stopped reaching Automotive Body Technology,
+    # Nursing Assistants stopped reaching Nursing. Delta's decision F1 fell 0.653 ->
+    # 0.630. Rarity runs BACKWARDS here: a college with several welding programs serves
+    # welders MORE, not less. What is left is words with two senses, and EVERYDAY, SENSE
+    # and the word a title is about answer that.
+    def _two(self, A, B, both, everyday, telling):
+        words = len(both) + telling
+        if words < 2 or words / len(A.fields) < 0.50:
+            return None
+        aside = set().union(*(p.roots for p in A.parts if p.aside)) & set(both)
+        # One word that the occupation is not about, and a job: "Industrial Maintenance" is
+        # a mechanic's trade, "Hotel Front Office Operations" runs no office machine.
+        few = {"maintain"} if len(both) == 1 else set(JOBS)
+        for p in A.parts:
+            mine = set(p.roots) & set(both)
+            if not p.aside and ((mine and len(mine) + len(aside) > 1) or _main(p.roots) & mine
+                                or p.jobs & B.jobs & few - {"labor"}):
+                break
+        else:
+            return None
+        if everyday and not any(len(set(p.roots)) > 1 and set(p.roots) <= set(both) for p in A.parts):
+            return None
+        return "two"
+
+    def _one(self, A, B, both, unsure, everyday, fits):
+        if len(both) != 1 or ABOUT & set(B.fields):
+            return None
+        (w, v), = both.items()
+        alone = len(A.fields) == 1 or len(B.fields) == 1
+        if not alone and not (B.fields[v].craft and w not in LOOSE and _trades_listed(A)):
+            return None
+        if w in unsure and not len(A.fields) == len(B.fields) == 1:
+            return None
+        own = [p for p in A.parts if w in p.roots and not p.aside]
+        if not own:
+            return None
+        same = set().union(*(p.jobs for p in own)) & B.jobs
+        theirs = any(v in _main(p.roots) for p in B.parts)
+        if everyday:
+            whole = any(p.roots == [w] or (p.roots[0] == w and p.roots[1:] and set(p.roots[1:]) <= TAIL)
+                        for p in own)
+            fit = same & fits or ("alone" in fits and any(p.roots == [w] for p in own))
+            return "common" if same & fits & CLOSE or (whole and theirs and fit) else None
+        main = any(w in _main(p.roots) for p in own)
+        if main and theirs:
+            return "main"
+        if same - {"labor", "repair"}:
+            return "job"
+        return "person" if main and len(A.fields) == 1 and A.fields[w].persons else None
 
 
 # ── identity ─────────────────────────────────────────────────────────────────
@@ -329,12 +732,21 @@ def select_colleges(names, districts, region, R, swp_region=None):
 # ⚠️ ONE SOURCE, THREE SURFACES. The workbook, the screen page and the handout all
 # carry this; three copies would drift the first time the score moves. Numbers
 # come from kb/_score_occupation_matcher.py against the 139 occupations a human
-# ruled on at San Joaquin Delta College — re-run it and update BOTH here.
+# ruled on at San Joaquin Delta College — re-run it and update BOTH here. The COBI
+# data files read them from here too (kb/_emit_regional_opps_data.py).
+#
+# 2027-01-02: 41 of 42 occupations shown there hold up (49 of 54 before), and they are
+# 41 of the 96 the reviewer found (49 before, 14 of them on a wrong program). Statewide,
+# from 126 rows read by hand, 7 a region for each rule: 58 of 63 hold up, 5 are
+# doubtful and none is wrong (27, 8 and 28 before), and the match finds 17 of 45
+# occupations whose programs the federal CIP to SOC crosswalk names (9 before). The
+# words say what both measures support.
 MATCH_ACCURACY = dict(
     rulings=139,
     precision="about nine in ten",
-    recall="roughly half",
-    scored_on="2026-09-16",
+    recall="about 40%",
+    scored_on="2027-01-02",
+    scored_at="San Joaquin Delta College",
 )
 ACCURACY_HEAD = "How good are these matches?"
 ACCURACY_BODY = (
@@ -445,6 +857,25 @@ def load_occupations(occ_path, occ_region=None):
     return occs
 
 
+def _day(stamp):
+    """The day in a source's own stamp. One that carries a time is in UTC; the day is
+    California's."""
+    m = re.search(r"\d{4}-\d\d-\d\d(?:T\d\d:\d\d:\d\d)?", stamp or "")
+    if not m or "T" not in m.group(0):
+        return m and m.group(0)
+    t = datetime.datetime.fromisoformat(m.group(0)).replace(tzinfo=datetime.timezone.utc)
+    return t.astimezone(ZoneInfo("America/Los_Angeles")).date().isoformat()
+
+
+def source_days():
+    """The day each source left its own system. The page says "as of" the newest of
+    these, never the day of the run: the same files matched again are not newer data."""
+    return dict(
+        programs=_day(load_window_json("coci_programs_data.js").get("_source")),
+        courses=_day(load_window_json("tmc_college_courses.js")["_meta"].get("_generated_at")),
+        exhibits=_day(load_window_json("statewide_data.js").get("generated_at")))
+
+
 def build(colleges, occ_path, region_label, why=None, occ_region=None):
     """Cross a region's occupation list against EVERY selected college at once.
     The exhibit match is college-independent, so it is computed once and only the
@@ -462,7 +893,8 @@ def build(colleges, occ_path, region_label, why=None, occ_region=None):
     for o in occs:
         t = o.get("title") or o.get("occupation") or ""
         hits = [(x, h) for x in ex_titles if (h := mx.hit(t, x))]
-        hits.sort(key=lambda z: -z[1]["score"])
+        # Four are kept, so equal matches go by how many colleges hold the credential.
+        hits.sort(key=lambda z: (-z[1]["score"], -len(ex[z[0]]["adopt"]), z[1]["rest"], z[0]))
         occ_ex[t] = [x for x, _ in hits[:4]]
 
     per = {}
@@ -486,9 +918,9 @@ def build_one(canon, occs, occ_ex, ex, R):
             continue
 
         pm = [(p, h) for p in progs if (h := mp.hit(title, p["title"]))]
-        pm.sort(key=lambda x: -x[1]["score"])
+        pm.sort(key=lambda x: (-x[1]["score"], x[1]["rest"]))
         cm = [(c, h) for c in cat if (h := mc.hit(title, c["title"]))]
-        cm.sort(key=lambda x: -x[1]["score"])
+        cm.sort(key=lambda x: (-x[1]["score"], x[1]["rest"]))
         fit = "confirmed" if pm else ("partial" if cm else "none")
 
         xt = occ_ex.get(title, [])
@@ -500,7 +932,7 @@ def build_one(canon, occs, occ_ex, ex, R):
             occupation=title, soc=o.get("soc", ""), education=o.get("education", ""),
             fit=fit, exhibit_status=st, priority=pri, priority_label=label,
             programs=[p["title"] for p, _ in pm[:4]],
-            program_evidence="; ".join(sorted({t for _, h in pm[:4] for t in h["shared"]})),
+            program_evidence="; ".join(sorted({w for _, h in pm[:4] for w in h["words"]})),
             courses=_dedupe([f"{c['subj']} {c['num']} — {c['title']}"
                              + (f" ({c['units']} units)" if c.get("units") else "")
                              for c, _ in cm[:8]])[:5],
@@ -845,7 +1277,7 @@ def main():
     os.makedirs(out, exist_ok=True)
     xlsx = os.path.join(out, f"{date.replace('-', '')}_{a.slug}_CPL_Opportunities.xlsx")
     # ⚠️ THE DEPENDENCY-FREE OUTPUTS GO FIRST, AND THE WORKBOOK LAST. The build
-    # above is the expensive part (~6.5 min for 28 colleges); write_workbook is
+    # above is the expensive part (~10 s for 28 colleges); write_workbook is
     # the only step that needs a third-party library, and while it ran first a
     # machine without openpyxl threw the ENTIRE run away — page, handout and the
     # receipt included, none of which need it. Measured 2026-09-17.
@@ -853,7 +1285,8 @@ def main():
     write_page(page, res)
     with open(os.path.join(out, "crosswalk.json"), "w", encoding="utf-8") as fh:
         json.dump(dict(_generated_at=datetime.datetime.now().isoformat(timespec="seconds"),
-                       _generated_by="kb/_build_regional_cpl_opportunity.py", **res),
+                       _generated_by="kb/_build_regional_cpl_opportunity.py",
+                       _sources=source_days(), **res),
                   fh, indent=1, ensure_ascii=False)
     # ⚠️ THE HANDOUT READS THE WORKBOOK, so the workbook goes BEFORE it and AFTER
     # the two that need nothing. Ordering the workbook dead last broke the handout
