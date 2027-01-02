@@ -289,7 +289,7 @@
       function toward(g) { return g.top && g.top.length ? el("span", "cplpm-quiet", "Counts toward " + g.top.map(function (t) { return t.name + " (" + num(t.units) + ")"; }).join(", ")) : null; }
       return { t: "Students and credit", kids: [
         pairs([["CPL students", n(c.students)], ["Units not yet acted on", n(c.possible)], ["Units waiting for a decision", n(c.waiting)], [c.planned ? "Units given" : "Units given or in process", n(c.given)], ["Units marked transcribed in MAP", n(c.transcribed)],
-          share ? ["Credit given for a course, not an area or elective", share.withheld ? "Withheld" : share.pct + "%"] : null]),
+          share ? ["Share of credit given for a named course", share.withheld ? "Withheld" : share.pct + "%"] : null]),
         held ? el("p", "cplpm-quiet", o.facts.withheld) : null
       ].concat(w && w.groups.length ? [el("h3", null, "Waiting for a decision"), pairs(w.groups.map(function (g) { return [[g.label, toward(g)], many(g.units, "unit")]; }).concat(w.withheld ? [["Withheld, fewer than 10 students each", many(w.withheld.units, "unit")]] : []))] : [],
         [el("p", null, [out("cplpf-word", "Open MAP", "Open MAP")])]) };

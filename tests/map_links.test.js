@@ -1,12 +1,12 @@
 // map_links.js — the MAP link beside a credential a college could adopt, on the surfaces that
 // name a credential by its common title and hold no exhibit ID (Sam, Open Asks Sheet 134 card 2,
-// 2026-10-27, "build": CPL Pathways, My College). Guards:
+// 2026-10-27, "build": CPL Pathways and a college's own page there). Guards:
 //   1. a title's line carries one chip per college that built a verified exhibit, each opening
 //      MAP searched for that exhibit's own ID, named for its builder (card 1, "builder")
 //   2. at most six chips, then "and N more colleges"
 //   3. a title MAP lists nothing for, or no index at all, leaves the line empty
-//   4. each surface asks for the line where it says a college could adopt, and My College asks
-//      only for exhibits the college has not adopted
+//   4. each surface asks for the line where it says a college could adopt, and an occupation of
+//      the college's page asks only for exhibits the college has not adopted
 //   5. both COBI pages load the module (Rule 4)
 //
 // Run from repo root: `npm test` (or `node tests/map_links.test.js`).
@@ -96,10 +96,8 @@ setTimeout(() => {
     /function dirAdoptOpener[\s\S]*?kind: "adopt", links: mapLinksNode/.test(cp));
   check("adopt_panel.js hands the line its home college, so it draws the nearest exhibit",
     /it\.links\(it\.title, home\)/.test(fs.readFileSync("adopt_panel.js", "utf8")));
-  const cb = fs.readFileSync("college_briefing.js", "utf8");
-  check("My College: an exhibit the college has not adopted asks for its line; an adopted one does not",
-    /if \(!x\.adopted\) h \+= mapLinks\(x\.cer\);/.test(cb));
-  check("My College: each top candidate by CPL type asks for its line", /\+ mapLinks\(c\.title\) \+ "<\/span>"/.test(cb));
+  check("an occupation's panel: an exhibit the college has not adopted asks for its line; an adopted one does not",
+    /links = x\.on \? null : o\.links\(x\.t\);/.test(fs.readFileSync("cpl_pathways_occupations.js", "utf8")) && /links: function \(t\) \{ return mapLinksNode\(t, college\); \}/.test(cp));
   const d = fs.readFileSync("CPL_Dashboard.html", "utf8"), ix = fs.readFileSync("index.html", "utf8");
   check("both COBI pages load map_links.js", d.indexOf('<script src="map_links.js"></script>') > 0 && ix.indexOf('<script src="map_links.js"></script>') > 0);
 

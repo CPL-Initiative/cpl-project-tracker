@@ -7,7 +7,8 @@
 //   (2) words, never glyphs: who you are, the ratings, Copy;
 //   (3) one white card, the box: the log draws no frame, keeps no empty height and grows to a cap; every control is a word;
 //       only prose takes the measure cap, so a table or a course list has the width;
-//   (4) the sheet is the widget's own: neither HTML carries a rule of it.
+//   (4) the sheet is the widget's own: neither HTML carries a rule of it;
+//   (5) the page follows her answer down as it grows, until the reader scrolls away.
 // Who is asked first, and what is sent: cpl_chat_audience.test.js. Opening, closing and focus: sierra_one_cobi.test.js.
 // Run from repo root: `npm test` (or `node tests/sierra_box_reads.test.js`).
 const fs = require("fs");
@@ -64,7 +65,20 @@ check("⭐ (3) the measure cap is on prose alone, by the shared token, and the b
 // ── (4) one sheet ──
 ["CPL_Dashboard.html", "index.html"].forEach((f) => { const h = fs.readFileSync(f, "utf8"); check("(4) " + f + " carries no rule of hers", !/\.cplchat[\w-]* ?\{/.test(h)); });
 
-let pass = 0;
-results.forEach(([n, ok, why]) => { if (ok) pass++; console.log((ok ? "  ok  " : "FAIL  ") + n + (ok || why === undefined ? "" : "\n        > " + JSON.stringify(why).slice(0, 700))); });
-console.log("\nsierra_box_reads.test.js: " + pass + "/" + results.length + " checks passed");
-process.exit(pass === results.length ? 0 : 1);
+// ── (5) the follow ──
+(async () => {
+  const frame = () => new Promise((r) => setTimeout(r, 5)), C = w.CPL_CHAT;
+  Object.defineProperty(box, "scrollHeight", { value: 2000, configurable: true });
+  Object.defineProperty(box, "clientHeight", { value: 800, configurable: true });
+  C._setStick(true); box.scrollTop = 0; C._scrollDown(); await frame();
+  check("⭐ (5) her answer is followed to its end", box.scrollTop === 2000, box.scrollTop);
+  C._setStick(false); box.scrollTop = 300; C._scrollDown(); await frame();
+  check("⭐ (5) a reader who scrolled up to read again is not pulled back down", box.scrollTop === 300, box.scrollTop);
+  C._setStick(true); C._scrollDown(); await frame();
+  check("(5) asking again follows once more", box.scrollTop === 2000, box.scrollTop);
+
+  let pass = 0;
+  results.forEach(([n, ok, why]) => { if (ok) pass++; console.log((ok ? "  ok  " : "FAIL  ") + n + (ok || why === undefined ? "" : "\n        > " + JSON.stringify(why).slice(0, 700))); });
+  console.log("\nsierra_box_reads.test.js: " + pass + "/" + results.length + " checks passed");
+  process.exit(pass === results.length ? 0 : 1);
+})();

@@ -113,9 +113,8 @@ const txt = (n) => (n && n.textContent || "").replace(/\s+/g, " ").trim();
    of courses a college of the same district can stand in for (kb/sister_outcomes.json); elsewhere, the shared-course files by subject; official,
    { ccn, cid }, the state's descriptions. Each may be "down", and `answer` holds them as the page reads them, to change
    while it is up. sierra, her side bar stands in, and `chips` keeps what the tab asked of its floating button. kept, the
-   browser's own store as an earlier page left it ({ local, per }), for a reload. staff, what My College's own file
-   (college_briefing.js) reads for the cards of a college's staff: { summary, contacts, waiting, items }, the rows of each
-   table, { live }, live_metrics.json, each "down" where its read fails, { activity }, the college analysis table's rows, and
+   browser's own store as an earlier page left it ({ local, per }), for a reload. staff, what college_briefing.js reads for
+   the cards of a college's staff: { summary, contacts, waiting, items, share }, the rows of each table, { live }, live_metrics.json, each "down" where its read fails, { activity }, the college analysis table's rows, and
    { slow }, the credit summary waits for landFacts(). A reviewer's session is then one that file takes for a sign-in.
    jobs, the occupations a college's programs line up with: { at }, which region's file holds each college's and how many
    rows, or "down", and { files }, each region's file by its slug; `brought` keeps what the site's loader was asked for. */
@@ -151,13 +150,14 @@ async function open(opts) {
     return want.map((c) => (opts.records || {})[college + "|" + c]).filter(Boolean).map((r) => (few ? { control_number: r.control_number, figure: r.display.figure, counts: r.display.counts, careers: (r.record.program || {}).careers || [], degree_total: null } : r));
   }
   const say = (body, ok) => Promise.resolve({ ok: ok !== false, status: ok === false ? 500 : 200, json: () => Promise.resolve(JSON.parse(JSON.stringify(body))), text: () => Promise.resolve(String(body)) });
-  // What My College's own file reads, each table by its rows; a public reader's tables end in _pub.
+  // What college_briefing.js reads, each table by its rows; a public reader's tables end in _pub.
   function staffAt(url) {
     const S = opts.staff, q = decodeURIComponent(url), id = Number((/college_id=eq\.(\d+)/.exec(q) || [])[1]), give = (x, none) => (x === "down" ? say(null, false) : say(x || none || []));
     if (/\/map_colleges\?/.test(url)) return give(S.colleges, COLLEGES.map((c, i) => ({ college_id: 901 + i, college_name: c, variants: [] })));
     if (/\/map_college_credit_summary(_pub)?\?/.test(url)) return known.then(() => give(S.summary));
     if (/\/map_college_contacts(_pub)?\?/.test(url)) return give(S.contacts);
     if (/\/map_college_cr_(waiting_pub|unit)\?/.test(url)) return give(S.waiting === "down" ? "down" : (S.waiting || []).filter((r) => r.college_id === id));
+    if (/\/map_college_goal2(_pub)?\?/.test(url)) return give(S.share === "down" ? "down" : (S.share || []).filter((r) => r.college_id === id));
     if (/\/program_source_registry\?college_id=/.test(url)) return give([{ college: COLLEGES[id - 901] }]);
     if (/\/program_record_college_items\?/.test(url)) return give(S.items === "down" ? "down" : (S.items || []).filter((r) => r.college === (/[?&]college=eq\.([^&]+)/.exec(q) || [])[1]));
     return /live_metrics\.json/.test(url) ? give(S.live, {}) : null;

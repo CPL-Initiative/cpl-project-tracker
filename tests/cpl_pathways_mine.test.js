@@ -1,6 +1,6 @@
 // The cards of a college's own staff, on its page in CPL Pathways (Sam, 2027-01-01, on My College: "originally intended to
 // serve as a homepage for college staff to work on cpl"). cpl_pathways_mine.js draws them from the page's own lists and from
-// what My College's file reads (college_briefing.js, facts).
+// what college_briefing.js reads of it (facts).
 //
 // WHAT THIS GUARDS, each a way the page could mislead a college:
 //   (a) a next step shown to a college it does not fit, or left out where it does; more than five; another order than ruled;
@@ -9,10 +9,10 @@
 //   (d) a figure of fewer than 10 students printed, or read as 0;
 //   (e) a dead link: every link and every control of every card and panel is followed;
 //   (f) a second ask box, or what only the draft star system prints: a star, a target, "one of N colleges";
-//   (g) the cards on a student's or a partner's page, or My College's tables read for one;
+//   (g) the cards on a student's or a partner's page, or their tables read for one;
 //   (h) a name, an email or a gated table on a public page, and a role only signed-in staff see given to them as open;
 //   (i) a panel left standing beside another college, another side or another reader; the keyboard's place lost as a figure lands;
-//   (j) the page without this file, or without My College's;
+//   (j) the page without this file, or without the one that holds the college's facts;
 //   (k) the look: plain words, tokens, titles that are nouns, a control's own name.
 // Run from repo root: `npm test` (or `node tests/cpl_pathways_mine.test.js`).
 const fs = require("fs");
@@ -38,6 +38,8 @@ const STAFF = {
   waiting: [{ college_id: 903, course_type: "Area Credit", credit_rec: "Physical education", sum_articulated_credits: 84, distinct_students: 28 },
     { college_id: 903, course_type: "Elective Credit", credit_rec: "Leadership", sum_articulated_credits: 30, distinct_students: 14 },
     { college_id: 903, sum_articulated_credits: 12, withheld_recommendations: 3 }],
+  share: [["COURSE", 210], ["AREA", 450], ["ELECTIVE", 90]].map(([dest, n]) => ({ college_id: 903, dest, rows_n: n, suppressed: false }))
+    .concat([["COURSE", 31], ["AREA", null]].map(([dest, n]) => ({ college_id: 902, dest, rows_n: n, suppressed: n === null }))),
   items: item("Automotive Technology", "04207", 3).concat(item("Automotive Service", "04208", 2)),
   live: { scraped_at: "2026-12-31T17:07:50Z", tiers: { leading: { colleges: [] }, advancing: { colleges: [mark(SANTA, 412, 5600, 13.6, 84, 1.5, 0.2, 2), mark(NORCO, 57, 940, 16.5, 31, 3.3, 0.5, 1)] }, inactive: { colleges: [mark(ELCO, 4, 30, 7.5, 0, 0, 0, 1)] } } },
   activity: [{ college: SANTA, vets: 315, jst: 179, default_credit_units: 0, no_default_credit: true, default_credit_status: "none" },
@@ -132,6 +134,14 @@ const number = (s) => Number(String(s).replace(/[^\d.]/g, ""));
   check("⭐ (b) Records to review and Progress, as Santa Ana's own data gives them", printed[SANTA].join("|") === "2 programs with low confidence|1 not in the current catalog|5 items in 2 programs|412 CPL students|1 credential with CPL|126 units waiting|192 units given|57% veterans with a transcript|Advancing statewide benchmarks", printed[SANTA]);
   check("⭐ (b) another college's figures are its own", printed[NORCO].join("|") === "57 CPL students|3 credentials with CPL|0 units waiting|40 units given|40 Joint Services Transcripts|Advancing statewide benchmarks", printed[NORCO]);
   check("(b) a college with no credential yet reads 0, and its panel says so", printed[FOOT].includes("0 credentials with CPL") && none === "No credentials with CPL yet.", [printed[FOOT], none]);
+  const credit = {};
+  for (const college of [SANTA, NORCO, FOOT]) {
+    const q = await open(college), fig = q.fig("CPL students");
+    if (fig) { fig.click(); await q.settle(); credit[college] = [...q.panel().querySelectorAll("dl > div")].map((d) => txt(d)).filter((t) => /named course|Counts toward/.test(t)); }
+    q.w.close();
+  }
+  check("⭐ (b) the credit panel gives the share that went to a named course, withheld where a part of it is, and what the waiting credit counts toward",
+    (credit[SANTA] || [])[0] === "Share of credit given for a named course28%" && /^Area Credit\s?Counts toward Physical education \(84\)84 units$/.test((credit[SANTA] || [])[1]) && credit[SANTA].length === 3 && (credit[NORCO] || []).join() === "Share of credit given for a named courseWithheld", credit);
   check("(b) signed in, units given are the ones on students' plans", printed[SANTA + ", signed in"].includes("159 units given") && !printed[SANTA].includes("159 units given"), printed[SANTA + ", signed in"]);
   const file = fs.readFileSync("cpl_pathways_mine.js", "utf8"), code = file.replace(/^\s*\/\/.*$|\/\*[^]*?\*\//gm, "").replace(/var CSS = \[[^]*?\]\.join\("\\n"\);/, ""), typed = (code.match(/"(?:[^"\\\n]|\\.)*"/g) || []).filter((s) => /\d/.test(s) && !/^"(<10|h3|Withheld, fewer than 10 students each|https:[^"]*)"$/.test(s));
   check("⭐ (b) no figure is typed in the file: no line of its words holds a digit but the privacy floor", code.length < file.length && !typed.length, typed);
@@ -183,6 +193,7 @@ const number = (s) => Number(String(s).replace(/[^\d.]/g, ""));
   let followed = 0;
   for (const more of [{ adopt: true }, { adopt: true, staff: SIGNED, reviewer: true }]) {
     p = await open(SANTA, more);
+    const home = p.at();   // the staff's own address: a control that leads nowhere leaves the reader on it
     const links = (box) => [...box.querySelectorAll("a")].forEach((a) => {
       const to = a.getAttribute("href") || ""; followed++;
       const ok = to === SIGN_IN || to === "mailto:name@example.org" || /^funding-model\/\?college=[^&]+/.test(to) && fs.existsSync("funding-model/index.html") && decodeURIComponent(to).includes("Santa Ana");
@@ -201,12 +212,12 @@ const number = (s) => Number(String(s).replace(/[^\d.]/g, ""));
     }
     // Each control of a panel: a program, a credential or the list it heads.
     for (const fig of p.figs().map(txt)) {
-      const again = async () => { await p.shut(); if (p.at() !== at(SANTA)) { p.w.location.hash = at(SANTA); await V.tick(20); await p.settle(); } p.figs().find((f) => txt(f) === fig).click(); await p.settle(); return [...p.panel().querySelectorAll(".cplpm button")].filter((x) => !x.hidden); };
+      const again = async () => { await p.shut(); if (p.at() !== home) { p.w.location.hash = home; await V.tick(20); await p.settle(); } p.figs().find((f) => txt(f) === fig).click(); await p.settle(); return [...p.panel().querySelectorAll(".cplpm button")].filter((x) => !x.hidden); };
       const n = (await again()).length;
       for (let i = 0; i < n; i++) {
         const b = (await again())[i], name = txt(b); followed++;
         b.click(); await V.tick(10); await p.settle();
-        if (p.at() === at(SANTA) || !p.title() || /did not load/.test(p.title())) dead.push([fig, name, p.at()]);
+        if (p.at() === home || !p.title() || /did not load/.test(p.title())) dead.push([fig, name, p.at()]);
       }
     }
     if (p.errors.length) dead.push(p.errors);
@@ -235,11 +246,11 @@ const number = (s) => Number(String(s).replace(/[^\d.]/g, ""));
   // ── (g) a student and a partner ──
   p = await open(SANTA, {}, "Student");
   const mine = (q) => q.asked.filter((a) => /credit_summary|map_college_cr_|program_record_college_items|live_metrics/.test(a.url)).length;
-  check("⭐ (g) a student's page draws none of the cards, and nothing of My College's is read for it", p.boxes().join("|") === "Programs where CPL counts" && !p.figs().length && !p.cards().length && !mine(p) && !!p.root.querySelector("details.cplps-gone"), [p.boxes(), mine(p)]);
+  check("⭐ (g) a student's page draws none of the cards, and no table of them is read for it", p.boxes().join("|") === "Programs where CPL counts" && !p.figs().length && !p.cards().length && !mine(p) && !!p.root.querySelector("details.cplps-gone"), [p.boxes(), mine(p)]);
   await p.press("Partner");
-  check("⭐ (g) nor does a partner's, which keeps its three credentials and its fold", p.boxes().join("|") === "Credentials to adopt first|Programs with CPL to adopt|My College: " + SANTA && p.ways(p.part("Credentials to adopt first")).join("|") === "OSHA 30|Trade Card A|Trade Card B" && !p.cards().length && !mine(p), [p.boxes(), p.ways(p.part("Credentials to adopt first")), mine(p)]);
+  check("⭐ (g) nor does a partner's, which keeps its three credentials and its programs", p.boxes().join("|") === "Credentials to adopt first|Programs with CPL to adopt" && p.ways(p.part("Credentials to adopt first")).join("|") === "OSHA 30|Trade Card A|Trade Card B" && !p.cards().length && !mine(p), [p.boxes(), p.ways(p.part("Credentials to adopt first")), mine(p)]);
   await p.press("College"); await V.tick(10); await p.settle();
-  check("⭐ (g) the college's side draws them in the order ruled, with My College last", p.boxes().join("|") === "Next steps|Credentials to adopt first|Programs with CPL to adopt|Records to review|Progress|CPL funding|MAP contacts|My College: " + SANTA, p.boxes());
+  check("⭐ (g) the college's side draws them in the order ruled, and nothing after them", p.boxes().join("|") === "Next steps|Credentials to adopt first|Programs with CPL to adopt|Records to review|Progress|CPL funding|MAP contacts" && !p.root.querySelector(".cplpc > details, #college-briefing-root, .cb-sec"), p.boxes());
   await p.press("Student");
   check("(g) and the student's side is as it was", p.boxes().join("|") === "Programs where CPL counts" && !p.cards().length, p.boxes());
   p.w.close();
@@ -268,6 +279,21 @@ const number = (s) => Number(String(s).replace(/[^\d.]/g, ""));
   check("⭐ (h) its panel names each, what it fails, and the college's program data", p.panel().querySelectorAll(".cplps-rows > li").length === 2 && /A course on the state’s list is missing\./.test(txt(p.panel())) && /The units differ from the printed total\./.test(txt(p.panel())) && /disagrees with the state's course list/.test(txt(p.panel().querySelector(".cplpw-colstat"))), txt(p.panel()));
   p.who.current = null; p.w.dispatchEvent(new p.w.CustomEvent("cpl-session-changed")); await V.tick(10); await p.settle();
   check("⭐ (h) signing out takes the figure and its panel away, and the public figures take their place", !p.fig("programs that fail a check") && !p.panel() && !!p.fig("units given"), p.figs().map(txt));
+  p.w.close();
+  // The team's phrase opens the same tables as a sign-in, and neither giving it nor locking again is a change of session.
+  const both = clone(STAFF);
+  p = await open(SANTA, { staff: both });
+  p.w.eval(fs.readFileSync("team_phrase.js", "utf8"));
+  const turn = async (rows, set, name) => {
+    const from = p.asked.length;
+    Object.assign(both, clone(rows)); set(); p.w.dispatchEvent(new p.w.CustomEvent(name, { detail: { tab: "cpl-pathways" } })); await V.tick(10); await p.settle();
+    const read = p.asked.slice(from).map((a) => (/\/(map_college_(?:credit_summary|contacts)(?:_pub)?)\?/.exec(a.url) || [])[1]).filter(Boolean).sort().join();
+    return [read, /\d of 8 roles filled|listed\./.exec(txt(p.part("MAP contacts")))[0], p.figs().map(txt).filter((t) => /units given/.test(t)).join()];
+  };
+  const unlocked = await turn(SIGNED, () => p.w.localStorage.setItem("cpl_team_pass", "phrase"), "cpl-team-pass-unlocked");
+  const locked = await turn(STAFF, () => p.w.CPL_TEAM_PHRASE.clear(), "cpl-tab-activated");
+  check("⭐ (h) the team's phrase, given while the page is up, reads the cards again from the tables it opens", unlocked.join("|") === "map_college_contacts,map_college_credit_summary|6 of 8 roles filled|159 units given", unlocked);
+  check("⭐ (h) and locked again, the page goes back to the public figures and asks no gated table", locked[1] === "listed." && locked[2] === "192 units given" && !/map_college_(contacts|credit_summary)(,|$)/.test(locked[0]) && !p.errors.length, [locked, p.errors]);
   p.w.close();
   p = await open(SANTA, { reviewer: true, staff: SIGNED, checks: "down" });
   check("(h) checks that did not load say so, and count nothing", !p.fig(/fail a check/) && p.says("Records to review") === FAILED, [p.figs().map(txt), p.says("Records to review")]);
@@ -308,10 +334,10 @@ const number = (s) => Number(String(s).replace(/[^\d.]/g, ""));
   // ── (j) without a file ──
   const arrive = async (without) => { const q = await V.open({ hash: at(SANTA), list: listed, credentials: CREDS, loader: "late", without }); while (q.queue.length) await q.next(); q.w.CPL_PATHWAYS_FRAME.parts().college.click(); await q.settle(); while (q.queue.length) await q.next(); await q.settle(); return q; };
   p = await arrive("cpl_pathways_mine.js");
-  check("⭐ (j) where this file never comes, the page is the two lists, the catalog check and My College, as before", !!p.part("Catalog check") && txt(p.figure("programs with low confidence")) === "2" && p.ways(p.part("Credentials to adopt first")).length === 3 && !!p.root.querySelector("details.cplps-gone") && !p.part("Next steps") && !p.errors.length, [txt(p.root).slice(0, 500), p.errors]);
+  check("⭐ (j) where this file never comes, the page is the two lists and the catalog check", !!p.part("Catalog check") && txt(p.figure("programs with low confidence")) === "2" && p.ways(p.part("Credentials to adopt first")).length === 3 && !!p.root.querySelector("details.cplps-gone") && !p.part("Next steps") && !p.errors.length, [txt(p.root).slice(0, 500), p.errors]);
   p.w.close();
   p = await arrive("college_briefing.js");
-  check("⭐ (j) where My College's never comes, the page's own steps and figures stand, and say that a part is missing", p.part("Next steps") && /^Next stepsAdopt OSHA 30/.test(txt(p.part("Next steps"))) && txt(p.part("Next steps")).includes(FAILED) && !!p.fig("programs with low confidence") && !p.part("CPL funding") && !p.errors.length, [txt(p.part("Next steps")), p.errors]);
+  check("⭐ (j) where the college's facts never come, the page's own steps and figures stand, and say that a part is missing", p.part("Next steps") && /^Next stepsAdopt OSHA 30/.test(txt(p.part("Next steps"))) && txt(p.part("Next steps")).includes(FAILED) && !!p.fig("programs with low confidence") && !p.part("CPL funding") && !p.errors.length, [txt(p.part("Next steps")), p.errors]);
   p.w.close();
 
   // ── (k) the look ──

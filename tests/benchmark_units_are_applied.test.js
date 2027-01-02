@@ -1,13 +1,14 @@
 // The statewide benchmarks count MAP's APPLIED units, and say so (2027-01-01).
 //
 // live_metrics.json takes its units from the Units field of MAP's public dashboard feed. That field is the units applied to
-// students' plans. My College and the college report called it eligible, so 13 colleges whose students are eligible for 403
+// students' plans. A college's own page and the college report called it eligible, so 13 colleges whose students are eligible for 403
 // to 45,402 units, with none applied yet, read "eligible units: 0": a true zero under the wrong name. The word is Sam's of
 // 2026-12-06 (the public term is Applied units, never Eligible units).
 //
 // What fails here:
 //  (a) the feed's units stop being the applied ones, by the repository's own files, so the word is wrong again;
-//  (b) one of the five benchmarks, My College's text on them, or the college report calls them eligible;
+//  (b) one of the five benchmarks, as a college's page is given them, or the college report calls them eligible (the page's
+//      own panel is read in tests/cpl_pathways_mine.test.js);
 //  (c) a figure the file does not hold is read as a zero: such a college has no standing to print.
 // Run: node tests/benchmark_units_are_applied.test.js
 const fs = require("fs");
@@ -37,26 +38,24 @@ check("the two sources hold the same colleges", away || told.length > 80, told.l
 check("⭐ (a) the benchmark's units are MAP's applied units, not its eligible ones", away || near.length >= 0.95 * told.length, near.length + " of " + told.length);
 check("⭐ (a) and a zero among them is true: nothing is applied there", none.filter((r) => r.map_applied_units >= 1).length <= 1, none.map((r) => [r.college, r.map_applied_units]));
 
-// ── the page ──
-const dom = new JSDOM('<!doctype html><html><head></head><body><div id="college-briefing-root"></div></body></html>', { url: "https://example.org/", runScripts: "dangerously" });
+// ── the page's own readers ──
+const dom = new JSDOM("<!doctype html><html><head></head><body></body></html>", { url: "https://example.org/", runScripts: "dangerously" });
 const w = dom.window, d = w.document;
-w.localStorage.setItem("cpl_team_pass", "phrase");
-w.fetch = () => new Promise(() => {});
+w.fetch = (u) => (/live_metrics\.json/.test(String(u)) ? Promise.resolve({ ok: true, json: () => Promise.resolve(LIVE) }) : Promise.resolve({ ok: true, json: () => Promise.resolve([]) }));
 w.COLLEGE_ACTIVITY_DATA = w._caAllData = w._caFilteredData = ROWS;
-["team_phrase.js", "college_briefing.js", "cpl_writer.js", "college_report_generator.js"].forEach((f) => { const s = d.createElement("script"); s.textContent = fs.readFileSync(f, "utf8"); d.body.appendChild(s); });
-const M = w.CPL_COLLEGE_BRIEFING, read = (x) => String(x || "").replace(/\s+/g, " ").trim();
+w.CPL_FUNDING = { colleges: Object.keys(fed).map((college) => ({ college })) };
+["college_short_names.js", "college_briefing.js", "cpl_writer.js", "college_report_generator.js"].forEach((f) => { const s = d.createElement("script"); s.textContent = fs.readFileSync(f, "utf8"); d.body.appendChild(s); });
+const M = w.CPL_COLLEGE_BRIEFING;
 
+(async () => {
 // ── (b) the words ──
 const first = Object.keys(fed)[0], five = M._tierStanding(LIVE, first).criteria, words = five.map((c) => [c.label, c.short, c.noun].join(" | "));
 check("the five benchmarks are there, each with its words", five.length === 5 && five.every((c) => c.label && c.short && c.noun), words);
 check("⭐ (b) no benchmark calls its units eligible", !/eligible/i.test(words.join(" ")), words.filter((x) => /eligible/i.test(x)));
 check("⭐ (b) the three that count the feed's units say applied, in every form of their words", [1, 2, 3].every((i) => (words[i].match(/applied units/gi) || []).length === 3), words);
-const zero = none[0] && none[0].college || first;
-M._state.college = zero; M._state.live = LIVE;
-M._state.data = { colleges: [zero], summaryByName: {}, briefing: M._buildBriefing({ config: { projects: {} }, college: { college: zero } }, { scenario: "Scenario 1", year: "1" }) };
-M.render(d.getElementById("college-briefing-root"));
-const said = Array.from(d.querySelectorAll("#college-briefing-root .cb-tier, #college-briefing-root .cb-tier ~ .cb-note, #college-briefing-root .cb-note")).filter((x) => /five criteria|Leading|Advancing|Inactive/.test(x.textContent)).map((x) => read(x.textContent)).join(" ");
-check("⭐ (b) My College's text on the benchmarks says applied, and never eligible", /applied units/.test(said) && !/eligible/i.test(said), said.slice(0, 700));
+const zero = none[0] && none[0].college || first, given = (await M.facts(zero)).benchmarks || {}, told5 = (given.criteria || []).map((c) => [c.label, c.short, c.noun, c.actual].join(" | ")).join(" · ");
+check("⭐ (b) a college's page is given the benchmarks as applied units, never eligible ones", (given.criteria || []).length === 5 && /applied units/i.test(told5) && !/eligible/i.test(told5), told5);
+check("(b) with the college's own figure, a true zero included", given.criteria && given.criteria[1].actual === Math.round(fed[zero].units).toLocaleString(), [zero, given.criteria && given.criteria[1]]);
 const R = w.CPL_COLLEGE_REPORT, pick = ROWS.filter((r) => r.college === zero)[0];
 const tiers = {}, all = { count: ROWS.length };
 ["Leading", "Advancing", "Inactive"].forEach((t) => { tiers[t] = { count: 1, eligible_units_avg: 777 }; });
@@ -79,3 +78,4 @@ let bad = 0;
 results.forEach(([n, ok, detail]) => { if (!ok) bad++; console.log((ok ? "PASS  " : "FAIL  ") + n + (ok || detail === undefined ? "" : "  — " + JSON.stringify(detail).slice(0, 900))); });
 console.log(`\n${results.length - bad}/${results.length} checks passed: the benchmarks count applied units`);
 process.exit(bad ? 1 : 0);
+})().catch((e) => { console.error(e); process.exit(1); });

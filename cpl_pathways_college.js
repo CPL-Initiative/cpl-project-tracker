@@ -108,20 +108,20 @@
     var all = K.gather(ways[ctx.college], rows, ctx.hand), on = all.filter(function (p) { return K.counts(p, by) > 0; }), first = -1, say = null;
     if (!on.length) on = all;
     on.sort(K.most(by));
+    // For the briefing: every row, in the order below, then the patterns that close the list on the page.
+    V.lists.programs = { all: on, row: function (p) { return K.row(p, { go: ctx.go, key: key, counting: ctx.counting }); },
+      also: function () { var n = gathered(own || []).length; return n ? Array.prototype.slice.call(l.ul.children, -n) : []; } };
     if (college && f.adopt) {
       on.forEach(function (p, i) { if (K.counts(p, "here") && (first < 0 || K.counts(p, "here") > K.counts(on[first], "here"))) first = i; });
       if (first > 0) on.unshift(on.splice(first, 1)[0]);
       say = first > 0 ? "Most CPL first, then most to adopt" : "Most to adopt first";
     }
-    function row(p, i) { return K.row(p, { go: ctx.go, key: key, counting: ctx.counting, first: !i && !own }); }
-    var l = K.listed(on, own ? Math.max(2, FEW.staff - own.length) : college ? FEW.college : FEW.student, row), foot = F.el("p", "cplps-more");
-    function patternRow(p) {
+    var l = K.listed(on, own ? Math.max(2, FEW.staff - own.length) : college ? FEW.college : FEW.student, function (p, i) { return K.row(p, { go: ctx.go, key: key, counting: ctx.counting, first: !i && !own }); }), foot = F.el("p", "cplps-more");
+    gathered(own || []).forEach(function (p) {
       var li = K.row(p, { go: ctx.go, key: "here", counting: ctx.counting, kind: "General education pattern" });
       li.querySelector("p").title = NO_FIGURE;
-      return li;
-    }
-    V.lists.programs = { all: on, row: row, also: function () { return gathered(own || []).map(patternRow); } };
-    V.lists.programs.also().forEach(function (li) { l.ul.appendChild(li); });
+      l.ul.appendChild(li);
+    });
     if (by === "here" && f.here > 1) foot.appendChild(F.word("See all " + num(f.here) + " with CPL", go({ f: "here" })));
     if (college && f.adopt > 1) foot.appendChild(F.word("See all " + num(f.adopt), go({ f: "adopt" }))).setAttribute("aria-label", "See all " + num(f.adopt) + " programs with CPL to adopt");
     var every = F.next(f.all > 1 ? "See all " + num(f.all) + " programs" : "See as a list", go({ list: true }));

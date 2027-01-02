@@ -405,9 +405,10 @@
     // With no chat module to open, the question goes by the retired tab's
     // address: a #chatbot link opens Sierra AI wherever cpl_chat.js is loaded,
     // and fills her box with the question waiting under TEST_Q_KEY.
+    var host = "chatbot";
     try { sessionStorage.setItem(TEST_Q_KEY, String(q || "").slice(0, 1000)); } catch (e) {}
-    if (window.CPL_TABS && typeof window.CPL_TABS.navigate === "function") window.CPL_TABS.navigate("chatbot");
-    else location.hash = "#chatbot";
+    if (window.CPL_TABS && typeof window.CPL_TABS.navigate === "function") window.CPL_TABS.navigate(host);
+    else location.hash = "#" + host;
   }
 
   // Testing an instruction no longer leaves this tab — Sierra AI opens over it,
@@ -1144,12 +1145,12 @@
    * carry it) and names what it is now: Sierra AI opened over a COBI tab, which
    * is nobody's college page. The CPL Assistant tab it once named retired S398.
    *
-   * "my-college" stays for the rules that carry it, and its label says no page
-   * asks from there now: a college's page is in CPL Pathways since S881, and its
+   * "my-college" stays for the rules that carry it, and only they show it: no page
+   * asks from there now. A college's page is in CPL Pathways since S881, and its
    * bar asks as the public page does. */
   var SURFACES = [
     { k: "", label: "Everywhere (default)" },
-    { k: "my-college", label: "Only the My College tab, now retired" },
+    { k: "my-college", label: "Only the My College tab, now retired", retired: true },
     { k: "cobi-assistant", label: "Only Sierra AI over a COBI tab, where no college is picked" },
     { k: "public", label: "Only the public Sierra page" },
     { k: "fact-sheet", label: "Only the Fact Sheet drawer" },
@@ -1168,6 +1169,7 @@
   function surfaceSelect(attr, cur) {
     var h = "<select " + attr + ">";
     for (var i = 0; i < SURFACES.length; i++) {
+      if (SURFACES[i].retired && SURFACES[i].k !== cur) continue;
       h += '<option value="' + esc(SURFACES[i].k) + '"'
         + ((SURFACES[i].k === (cur || "")) ? " selected" : "") + ">"
         + esc(SURFACES[i].label) + "</option>";

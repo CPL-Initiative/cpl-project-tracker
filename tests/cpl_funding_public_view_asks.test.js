@@ -214,10 +214,7 @@ const CFG = { projects: { "cpl-implementation": { label: "CPL", area: "cpl", pub
     ok === true && /<details open="">/.test(html) && !/<button/.test(html) && !/>Row</.test(html) && /Figures/.test(html));
   w.open = function () { return null; };
   check("4d: a blocked print window reports false rather than throwing", B.printPanel(el, "x") === false);
-  const src = read("college_briefing.js");
-  check("4e: My College's own block carries Save as PDF, wired to the printer",
-    /if \(!ctx\.standalone\) \{[\s\S]{0,200}data-cbpdf="1"[\s\S]{0,200}Save as PDF/.test(src) &&
-    /\[data-cbpdf\][\s\S]{0,300}printPanel\(sec, "My CPL Funding: "/.test(src));
+  check("4e: the page's own Save as PDF prints through it", /return B\.printPanel\(el, "My CPL Funding: " \+ oneChoiceName\(state\.oneCollege\)\);/.test(read("cpl_funding.js")));
 }
 
 // ─────────────────────────────────────────────────────────────────────────────

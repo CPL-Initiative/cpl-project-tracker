@@ -142,12 +142,9 @@ const handoffDone = (async function () {
   // No chat module that can open (an older page): the question waits under the
   // shared key and the retired tab's address carries it to Sierra AI.
   w.CPL_CHAT = undefined;
-  w.sessionStorage.setItem("cplSierraTestDest.v1", "college-briefing");   // stale, from a hop that never landed
   api._testInSierra("fallback question");
   check("without open(), testInSierra stores the question under the shared key",
     w.sessionStorage.getItem("cplSierraTestQ.v1") === "fallback question");
-  check("…clears a stale My College destination, so the default stays the default",
-    w.sessionStorage.getItem("cplSierraTestDest.v1") === null);
   check("…and goes by the #chatbot link", w.location.hash === "#chatbot");
 
   // consumer side: the #chatbot link opens Sierra AI and fills (never sends)

@@ -33,7 +33,6 @@ function block(label, fn) {
 const SRC = fs.readFileSync("chatbox/supabase/functions/cpl-chat/index.ts", "utf8");
 const SQL = fs.readFileSync("chatbox/supabase_sierra_guidance.sql", "utf8");
 const CHAT = fs.readFileSync("cpl_chat.js", "utf8");
-const BRIEFING = fs.readFileSync("college_briefing.js", "utf8");
 const SIERRA = fs.readFileSync("sierra/sierra.js", "utf8");
 // The Fact Sheet and the funding page open Sierra in the side bar (Open Asks Sheet 126
 // card 1) and name her surface to the page she runs in; their drawer retired.
@@ -136,13 +135,16 @@ block("(4)", function () {
 block("(5)", function () {
   check("(5) ⭐ ONE FILE, TWO SURFACES — Sierra AI's own box names itself",
     /var COBI_SURFACE = 'cobi-assistant';/.test(CHAT) && /surface: COBI_SURFACE/.test(CHAT),
-    "cpl_chat.js opens over any tab (the CPL Assistant tab's heir, S398) AND docks inside My College");
+    "cpl_chat.js opens over any tab (the CPL Assistant tab's heir, S398) AND docks inside a page that asks for it");
   check("(5) …and the embedding host declares its own at mountInto",
     /function mountInto\(host, surface\)/.test(CHAT) &&
     /surface: surface \|\| null/.test(CHAT),
     "|| null so an older host that passes nothing gets every rule, not a wrong one");
-  check("(5) My College passes it",
-    /C\.mountInto\(host, "my-college"\)/.test(BRIEFING));
+  // My College was the one page that docked her, and it left for CPL Pathways, whose bar asks as the public page does.
+  const roots = fs.readdirSync(".").filter((f) => f.endsWith(".js"));
+  const sends = roots.filter((f) => /mountInto\([^)]*"my-college"|surface: ?["']my-college["']/.test(fs.readFileSync(f, "utf8")));
+  check("(5) no page asks as `my-college` now, and the curator's list says it is retired",
+    !sends.length && /k: "my-college", label: "[^"]*now retired", retired: true/.test(fs.readFileSync("sierra_training.js", "utf8")), sends.join(", "));
   check("(5) the request body carries it",
     /surface: hostSurface,/.test(CHAT));
   check("(5) the public page names itself, unless the page beside her names `fact-sheet`",

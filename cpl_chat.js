@@ -1105,7 +1105,7 @@
    * widget's own chrome and leaves `box.chips` pointing at a detached node —
    * setSuggestions() then paints into nothing and the reader gets an assistant
    * with no starters at all. The first draft did exactly that and
-   * my_college_sierra_box.test.js caught it: EXACTLY ONE cluster -> found 0.
+   * a test caught it: EXACTLY ONE cluster -> found 0.
    * Clear what the turns created — message rows and their feedback bars — and
    * leave the furniture alone. */
   function clearTranscript(b) {
@@ -1969,7 +1969,7 @@
      * "Save & ask Sierra", the Where To? router and a #chatbot link. Returns
      * false only when there is no page to open over. */
     open: open,
-    // The growing-log follow (tests/my_college_refinement.test.js). jsdom has no
+    // The growing-log follow (tests/sierra_box_reads.test.js). jsdom has no
     // layout, so the only way to exercise the below-the-fold branch is to stub
     // the geometry and drive scrollDown() directly; `_setStick` reproduces the
     // reader-scrolled-away state that `nearBottom()` cannot reach with every

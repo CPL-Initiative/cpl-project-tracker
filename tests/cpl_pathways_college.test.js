@@ -8,7 +8,7 @@
 //       45768 is a pattern and moves no count anywhere, its high school diploma, 31602, is a program;
 //   (c) a program dropped, or shown as if it were certain: a low bar is said on its row, a program out of the current
 //       catalog stands apart with its bar, and nothing is called taught out;
-//   (d) the college's side without its work: its CPL plan, its extract and My College in sight, the next steps, the
+//   (d) the college's side without its work: its CPL plan, its extract and its briefing in sight, the next steps, the
 //       credentials to adopt first, and Request Adopt opening the one form there is, with nothing sent. The cards of the
 //       college's staff beside those two lists are held by tests/cpl_pathways_mine.test.js;
 //   (e) an address that worked before this page and does not now;
@@ -51,16 +51,16 @@ const count = (t) => Number((/\d[\d,]*/.exec(t) || ["NaN"])[0].replace(/,/g, "")
   for (const college of [CERR, NORCO, SANTA, SF]) for (const side of ["Student", "College"]) {
     p = await V.open({ hash: at(college), list: withSF, credentials: recs(5), ladders: WAYS });
     await p.press(side);
-    const names = figures(p).map(txt).filter((t) => /\d/.test(t));
+    const here = at(college) + (side === "College" ? "/mine" : ""), names = figures(p).map(txt).filter((t) => /\d/.test(t));
     for (const t of names) {
       const b = figures(p).find((x) => txt(x) === t), n = count(t);
       b.click(); await p.settle();
       const panel = p.w.document.querySelector("#cplpw-panel:not([hidden])");   // a figure of the staff's cards opens there
-      const rows = panel ? [...panel.querySelectorAll(".cplps-rows > li")] : p.at() === at(college) ? p.ways(p.part("Credentials to adopt first")) : p.rows(); tried++;
+      const rows = panel ? [...panel.querySelectorAll(".cplps-rows > li")] : p.at() === here ? p.ways(p.part("Credentials to adopt first")) : p.rows(); tried++;
       if (rows.length !== n) off.push([college, side, t, p.at(), rows.length]);
       if (panel) { [...panel.querySelectorAll("button")].find((x) => txt(x) === "Close").click(); await p.settle(); }
-      if (p.at() !== at(college)) await p.back();
-      if (p.at() !== at(college)) off.push(["Back from " + t, p.at()]);
+      if (p.at() !== here) await p.back();
+      if (p.at() !== here) off.push(["Back from " + t, p.at()]);
     }
     p.w.close();
   }
@@ -120,29 +120,26 @@ const count = (t) => Number((/\d[\d,]*/.exec(t) || ["NaN"])[0].replace(/,/g, "")
   const tools = () => [...p.root.querySelectorAll(".cplpf-tools button, .cplpf-tools a")].filter(p.shown).map(txt);
   check("(d) a student sees the programs where CPL counts, and none of the college's work", boxes().join() === "Programs where CPL counts" && !tools().length && !/Adopt/.test(txt(p.root)), [boxes(), tools()]);
   await p.press("College");
-  check("⭐ (d) a college sees its next steps, the credentials to adopt first, its programs, its own cards, then My College", boxes().join("|") === "Next steps|Credentials to adopt first|Programs with CPL to adopt|Records to review|Progress|My College: " + SANTA, boxes());
-  check("⭐ (d) with its CPL plan, its extract and My College in sight at the top", tools().join("|") === "Create My College CPL Plan|Download CPL Extract|My College", tools());
+  check("⭐ (d) a college sees its next steps, the credentials to adopt first, its programs, then its own cards, and nothing after them", boxes().join("|") === "Next steps|Credentials to adopt first|Programs with CPL to adopt|Records to review|Progress" && !p.root.querySelector(".cplpc > details"), boxes());
+  check("⭐ (d) with its CPL plan, its extract and its briefing in sight at the top", tools().join("|") === "Create My College CPL Plan|Download CPL Extract|Briefing", tools());
   const creds = p.part("Credentials to adopt first"), said = [...creds.querySelectorAll(".cplps-rows > li")].map(txt);
   const step = p.part("Next steps"), top = txt(step.querySelector(".cplps-rows > li"));
   check("⭐ (d) the strongest is the first step, with the college's own course and the colleges that give CPL, and stands nowhere else", /^Adopt OSHA 30/.test(top) && /Santa Ana teaches CNST 1\. 2 colleges give CPL\./.test(top) && !/OSHA 30/.test(txt(creds)), [top, txt(creds)]);
   check("⭐ (d) the list goes on from it, two of them, each with the same", said.length === 2 && said.every((t) => /Santa Ana teaches AUTO 1\d\. 2 colleges give CPL\./.test(t)) && [...creds.querySelectorAll("button")].some((b) => txt(b) === "See all 5"), said);
   await p.press("See all 5");
-  check("⭐ (d) See all opens the rest in place, the keyboard on the first of them", p.ways(creds).length === 5 && creds.querySelectorAll(".cplps-rows > li")[2].contains(p.w.document.activeElement) && p.at() === at(SANTA), [p.ways(creds), p.at()]);
+  check("⭐ (d) See all opens the rest in place, the keyboard on the first of them", p.ways(creds).length === 5 && creds.querySelectorAll(".cplps-rows > li")[2].contains(p.w.document.activeElement) && p.at() === at(SANTA, "/mine"), [p.ways(creds), p.at()]);
   check("(d) a long list of courses is cut in words, and a course is never cut in half", /Santa Ana teaches AUTO 1, AUTO 2 and AUTO 3\./.test(txt(creds)) && p.w.CPL_PATHWAYS_SEARCH.rows.taught("A 1, B 2, C 3, D 4, E 5, F 6") === "A 1, B 2, C 3 and 3 more courses", p.w.CPL_PATHWAYS_SEARCH.rows.taught("A 1, B 2, C 3, D 4, E 5, F 6"));
   const ask = [...step.querySelectorAll("button")].find((b) => b.getAttribute("aria-label") === "Request Adopt: OSHA 30");
   ask.click(); await p.settle();
   const panel = p.w.document.querySelector("#cplpw-panel");
   check("⭐ (d) Request Adopt opens the one form beside the page, on that credential, its course and this college", panel && !panel.hidden && ask.getAttribute("aria-controls") === "cplpw-panel" && ask.getAttribute("aria-expanded") === "true" && /^Request Adopt ?CNST 1/.test(txt(panel)) && /OSHA 30/.test(txt(panel)) && panel.querySelector("input[type=checkbox]").checked && [...panel.querySelectorAll("input")].some((i) => i.value === SANTA), panel && txt(panel).slice(0, 300));
   check("⭐ (d) and nothing is sent, nor stored", p.asked.every((a) => a.method === "GET") && !Object.keys(p.local).length && !Object.keys(p.per).length, [p.asked.filter((a) => a.method !== "GET"), p.local, p.per]);
-  await p.press("My College");
-  const mine = p.root.querySelector("details.cplpw-mycollege");
-  check("⭐ (d) My College opens the college's own sections, at their address", mine && mine.open && p.at() === at(SANTA, "/mine") && p.w.document.activeElement === mine.querySelector("summary"), [p.at(), mine && mine.open]);
+  check("⭐ (d) the college's side has its own address, which a bookmark and a sign-in come back to", p.at() === at(SANTA, "/mine"), p.at());
   await p.press("Student");
-  check("(d) a student's side leaves them out, and its address too", !p.root.querySelector("details.cplpw-mycollege") && p.at() === at(SANTA), p.at());
+  check("(d) a student's side leaves the work out, and its address too", boxes().join() === "Programs where CPL counts" && p.at() === at(SANTA), [boxes(), p.at()]);
   await p.press("College");
-  check("(d) and the college's side finds them as they were left", p.root.querySelector("details.cplpw-mycollege") === mine && mine.open && p.at() === at(SANTA, "/mine"), p.at());
   await p.choose(p.root.querySelector(".cplpf-tools select"), NORCO);
-  check("⭐ (d) another college opens its own page, with its own fold closed", p.at() === at(NORCO) && p.title() === NORCO && txt(p.root.querySelector("details.cplpw-mycollege summary")) === "My College: " + NORCO && !p.root.querySelector("details.cplpw-mycollege").open, [p.at(), p.title()]);
+  check("⭐ (d) another college opens its own page, on the same side", p.at() === at(NORCO, "/mine") && p.title() === NORCO && tools().join("|") === "Create My College CPL Plan|Download CPL Extract|Briefing", [p.at(), p.title(), tools()]);
   check("(d) one with no credential to adopt first says nothing of them", !p.part("Credentials to adopt first") && /^2 of 3 programs|^3 of 3 programs|^All 3/.test(p.lead()), p.lead());
   // jsdom lays nothing out: that no name is cut was measured in a browser over every college's name; this holds the rule it was measured on.
   const menu = p.root.querySelector(".cplpf-tools select");
@@ -161,7 +158,7 @@ const count = (t) => Number((/\d[\d,]*/.exec(t) || ["NaN"])[0].replace(/,/g, "")
     if (p.at() !== at(CERR, o) || "#" + reports !== at(CERR, o) || !page || p.errors.length) lost.push([o, p.at(), reports, !!page, p.errors]);
     p.w.close();
   }
-  check("⭐ (e) what the five old cards, their filters, a search and My College opened keeps its address", !lost.length, lost);
+  check("⭐ (e) what the five old cards, their filters, a search and the college's own staff opened keeps its address", !lost.length, lost);
   p = await V.open({ hash: at(CERR, "/none") });
   check("(e) the old word for no pathway chosen opens the page", !!p.root.querySelector(".cplpc") && p.title() === CERR);
   p.w.close();
@@ -276,6 +273,24 @@ const count = (t) => Number((/\d[\d,]*/.exec(t) || ["NaN"])[0].replace(/,/g, "")
   check("(j) the one bar stands in each side's header, with nothing of hers under it", sides.join() === "true,true", sides);
   check("(j) the site's file list serves it", fs.readFileSync(".github/pages_allowlist.txt", "utf8").includes("publish cpl_pathways_college.js"));
   p.w.close();
+
+  // ── (q) a question another tab hands over (Sierra Training, "Try it in: My College") ──
+  {
+    const Q = "How many of our courses take CPL for welding?";
+    for (const [where, hash, box] of [["a college's page", at(CERR, "/mine"), ".cplpf-find input"], ["the front page", "#cpl-pathways/mine", "#cplpf-words"]]) {
+      const q = await V.open({ hash: "#dashboard", credentials: recs(5), sierra: true }), sent = [];
+      q.w.CPL_SIERRA_BAR.ask = (x) => sent.push(x);
+      q.w.CPL_PATHWAYS_QUESTION = Q; q.w.location.hash = hash; await q.settle();
+      const held = q.w.document.querySelector(box);
+      check("⭐ (q) " + where + " holds the question in its own box, the keyboard with it, and sends nothing", !!held && held.value === Q && q.w.document.activeElement === held && !sent.length && q.at() === hash, [held && held.value, q.w.document.activeElement.className, sent, q.at()]);
+      held.form.dispatchEvent(new q.w.Event("submit", { bubbles: true, cancelable: true })); await q.settle();
+      check("(q) the reader sends it from there: " + where, sent.length === 1, sent.length);
+      await q.leave("dashboard"); await q.leave("cpl-pathways");
+      const boxes = [...q.w.document.querySelectorAll("#cplpf-words, .cplpf-find input")];
+      check("⭐ (q) it is read once: the tab opened again holds no question", q.w.CPL_PATHWAYS_QUESTION === null && boxes.length > 0 && boxes.every((x) => x.value === ""), [q.w.CPL_PATHWAYS_QUESTION, boxes.map((x) => x.value)]);
+      q.w.close();
+    }
+  }
 
   // ── (z) COCI prints some colleges' programs in capitals; the college's own file reads in title case on its page (S880).
   // #5734 and #5737 each mended one reader and left this page in capitals, so this opens the page itself. ──

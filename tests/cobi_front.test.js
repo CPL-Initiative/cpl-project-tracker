@@ -569,7 +569,7 @@ async function looks() {
   const res = p.$('.cfr-menu [data-cfr-open="links"]');
   check("B ⭐ Resource Links stands on the menu, just before All views", res && words(res) === "Resource Links" && res.nextElementSibling && words(res.nextElementSibling) === "All views" && p.$('#cfr-panel-views > [data-cfr-open="links"]'));
   p.w.eval(read("resource_links.js")); res.click();
-  check("B ⭐ it opens the list, What is CPL? first, each item with its line", !p.$("#cfr-panel-links").hidden && words(p.$("#cfr-panel-links li button")) === "What is CPL?" && p.$$("#cfr-panel-links li").length === 10 && p.$$("#cfr-panel-links li").every((li) => words(li.children[1])) && res.getAttribute("aria-expanded") === "true" && res.getAttribute("aria-controls") === "cfr-panel-links");
+  check("B ⭐ it opens the list, What is CPL? first, each item with its line", !p.$("#cfr-panel-links").hidden && words(p.$("#cfr-panel-links li button")) === "What is CPL?" && p.$$("#cfr-panel-links li").length === 12 && p.$$("#cfr-panel-links li").every((li) => words(li.children[1])) && res.getAttribute("aria-expanded") === "true" && res.getAttribute("aria-controls") === "cfr-panel-links");
   res.click();
   check("B and the same word closes it", p.$("#cfr-panel-links").hidden && res.getAttribute("aria-expanded") === "false");
   check("B a view with no written line shows by its name", made && made.line === "" && made.href === "#made-up-view", JSON.stringify(made));
@@ -848,8 +848,8 @@ async function looks() {
     check("B2 opened by its own link, the way there begins with COBI alone", begun(direct) === "COBI #dashboard", begun(direct));
     await go(direct, "#dashboard");
     check("B2 COBI's header is back on its own page", !bare(direct));
-    await go(direct, "#college-briefing/actions"); await go(direct, "#cpl-pathways");
-    check("B2 reached from another view, that view stands after COBI, at the place the reader left", bare(direct) && /^COBI #dashboard \/ \S.* #college-briefing\/actions$/.test(begun(direct)), begun(direct));
+    await go(direct, "#csm-workspace/due"); await go(direct, "#cpl-pathways");
+    check("B2 reached from another view, that view stands after COBI, at the place the reader left", bare(direct) && /^COBI #dashboard \/ \S.* #csm-workspace\/due$/.test(begun(direct)), begun(direct));
     const lib = await open({ at: "#cpl-pathways", before: from("https://example.org/library/adult-ed/") }), own = await open({ at: "#cpl-pathways", before: from("https://example.org/index.html") }), out = await open({ at: "#cpl-pathways", before: from("https://elsewhere.org/library/adopt/") });
     check("B2 a link from the site's library leads back to the library; COBI's own page and another site add nothing", begun(lib) === "COBI #dashboard / CPL Library https://example.org/library/" && begun(own) === "COBI #dashboard" && begun(out) === "COBI #dashboard", [begun(lib), begun(own), begun(out)].join(" · "));
   })();
@@ -885,9 +885,9 @@ async function looks() {
     await go(p, "#dashboard");
     check("B3 and on COBI's own page", full(p));
 
-    await go(p, "#college-briefing"); p.w.history.pushState(null, "", "#college-briefing/actions"); await go(p, "#commons/lists/slos");
+    await go(p, "#csm-workspace"); p.w.history.pushState(null, "", "#csm-workspace/due"); await go(p, "#commons/lists/slos");
     const from = way(p);
-    check("B3 ⭐ the way back names the view the visit began in, at the place the reader left", row(p) && /^COBI #dashboard \/ \S.* #college-briefing\/actions \/ College Collections$/.test(from), from);
+    check("B3 ⭐ the way back names the view the visit began in, at the place the reader left", row(p) && /^COBI #dashboard \/ \S.* #csm-workspace\/due \/ College Collections$/.test(from), from);
     p.w.history.pushState(null, "", "#commons/lists/courses"); p.w.dispatchEvent(new p.w.CustomEvent("cpl-tab-activated", { detail: { tab: "commons" } })); await wait(5);
     check("B3 another list of College Collections leaves the way back as it is", way(p) === from, way(p));
     await go(p, "#cpl-pathways");

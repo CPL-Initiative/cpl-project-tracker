@@ -27,6 +27,16 @@ function strings(x, into) {
   return into;
 }
 const elsewhere = (b) => !!b.closest(".cpladp-form");   // Request Adopt's own form, which other tabs share (adopt_panel.js)
+// A college's own staff: figures on every card, and occupations of each kind its page lists.
+const JOB = (occupation, priority, more) => Object.assign({ occupation, priority, soc: "49-3023", programs: [], courses: [], exhibits: [] }, more);
+const JOBS = { at: { "Cerritos College": ["la", 2] }, files: { la: { meta: { region: "the Los Angeles Region", colleges: ["Cerritos College"], cip_sector_labels: { 47: "Mechanic and Repair Technologies" } }, colleges: { "Cerritos College": {
+  rows: [JOB("Automotive Mechanics", "P1", { programs: ["Field Ironworkers"], courses: ["IWAP 40.63 — Welding (3 units)"], exhibits: ["OSHA 30", "Shop Badge"] }), JOB("Rail Workers", "P4", { courses: ["RAIL 1 — Track Work"] })],
+  not_teaching: ["Dental Hygienists"], adopted_no_program: ["Emergency Medical Technicians"], unmatched: ["Actuaries"] } } } } };
+const STAFF = { summary: [{ college_id: 901, month: "2026-12-01", students: 412, dormant_credits: 5161, articulated_waiting: 126, applied_credits: 318, transcribed_credits: 84 }],
+  contacts: [{ college: "Cerritos College", landing_page_url: "https://example.org/cpl", cpl_coordinator: "Name on file", cpl_coordinator_email: "name@example.org" }],
+  waiting: [{ college_id: 901, course_type: "Area Credit", credit_rec: "Physical education", sum_articulated_credits: 84, distinct_students: 28 }],
+  items: [{ college: "Cerritos College", program_title: "Field Ironworkers", control_number: "42158", award: "A.S. Degree", catalog_year: "2026-2027", n: 1, kind: "Catalog and state file differ", text: "The catalog prints one course more." }],
+  activity: [{ college: "Cerritos College", vets: 315, jst: 179, default_credit_units: 0, no_default_credit: true, default_credit_status: "none" }] };
 const FILES = fs.readdirSync(".").filter((f) => /^cpl_pathways(_[a-z]+)?\.js$/.test(f) && !/_data\.js$/.test(f));
 
 (async () => {
@@ -36,9 +46,10 @@ const FILES = fs.readdirSync(".").filter((f) => /^cpl_pathways(_[a-z]+)?\.js$/.t
   const shows = (b) => { const c = b.cloneNode(true); c.querySelectorAll("[class*=sr], [aria-hidden=true]").forEach((x) => x.remove()); return txt(c); };
   const ours = (words) => { names.forEach((n) => { if (words.includes(n)) words = words.split(n).join(" 0 "); }); return (words.match(/[A-Za-z][A-Za-z’'.-]*/g) || []).length; };
   function gather(p, view) {
-    if (!names) names = [...strings([V.ROWS.map((r) => r[2]), V.COLLEGES, V.BACHELORS, V.CREDENTIALS, V.SEARCH, p.w.CPL_PATHWAYS_ROEP.programs.find((x) => x.key === "cerritos_42158")], new Set())]
+    if (!names) names = [...strings([JOBS, V.ROWS.map((r) => r[2]), V.COLLEGES, V.BACHELORS, V.CREDENTIALS, V.SEARCH, p.w.CPL_PATHWAYS_ROEP.programs.find((x) => x.key === "cerritos_42158")], new Set())]
       .concat(V.COLLEGES.map((c) => c.replace(/ College$/, ""))).filter((x) => x.length > 2).sort((a, b) => b.length - a.length);
-    [...p.root.querySelectorAll("button, summary")].filter(p.shown).forEach((b) => {
+    const beside = p.w.document.querySelector("#cplpw-panel:not([hidden])");   // what a figure opens beside the page
+    [...p.root.querySelectorAll("button, summary")].filter(p.shown).concat(beside && !p.root.contains(beside) ? [...beside.querySelectorAll("button, summary")] : []).forEach((b) => {
       const words = shows(b), label = b.children.length > 1 ? txt(b.children[0]) || txt(b.children[1]) : words, said = b.getAttribute("aria-label");
       if (words && !elsewhere(b)) seen.push({ view, words, n: ours(label) });
       if (words && said && !b.children.length) spoken.push({ view, words, said });
@@ -63,6 +74,20 @@ const FILES = fs.readdirSync(".").filter((f) => /^cpl_pathways(_[a-z]+)?\.js$/.t
     await view("a program, " + as, WAY + (as === "Student" ? "/public" : ""), { adopt: true });
     for (const part of [COURSE, COURSE + "/credit", "/credit", "/list", "/bachelor", "/career"]) await view("a program" + part + ", " + as, WAY + part + (as === "Student" ? "/public" : ""), { adopt: true });
   }
+  // A college's page as its own staff read it, each card's panel, its occupations and what stands behind one.
+  const own = await V.open({ hash: CERR + "/mine", staff: STAFF, jobs: JOBS });
+  await V.tick(20); await own.settle();
+  gather(own, "a college, its staff");
+  for (let i = 0, n = [...own.root.querySelectorAll(".cplpm-fig")].filter(own.shown).length; i < n; i++) { [...own.root.querySelectorAll(".cplpm-fig")].filter(own.shown)[i].click(); await own.settle(); gather(own, "a college, its staff, card " + (i + 1)); }
+  check("(a) a staff's cards open beside the page", seen.filter((x) => /card \d/.test(x.view) && x.words === "Close").length > 4, seen.filter((x) => /card/.test(x.view)).map((x) => x.words).slice(0, 40));
+  own.w.close();
+  for (const f of ["", "/adopt-now", "/no-program"]) await view("a college's occupations" + f, CERR + "/occupations" + f, { staff: STAFF, jobs: JOBS });
+  const job = await V.open({ hash: CERR + "/occupations", staff: STAFF, jobs: JOBS });
+  await V.tick(20); await job.settle();
+  const jobs = () => [...job.root.querySelectorAll("tbody .cplpwo-open")];
+  for (let i = 0; i < jobs().length; i++) { jobs()[i].click(); await job.settle(); gather(job, "an occupation, " + (i + 1)); }
+  check("(a) and so does an occupation", seen.some((x) => /^an occupation/.test(x.view) && /^Request Adopt/.test(x.words)) && jobs().length === 2, jobs().map(txt));
+  job.w.close();
   await view("every program", HOME + "/programs", {});
   await view("every credential", HOME + "/credentials", {});
   await view("a college's programs", CERR + "/programs", {});
@@ -102,7 +127,7 @@ const FILES = fs.readdirSync(".").filter((f) => /^cpl_pathways(_[a-z]+)?\.js$/.t
     "See every credential as a list", "Shall we look at the next one"
   ];
   const back = CUT.filter((s) => code.includes(s));
-  check("⭐ (c) no cut sentence is back", FILES.length === 19 && !back.length, [FILES.length, back]);
+  check("⭐ (c) no cut sentence is back", FILES.length === 21 && !back.length, [FILES.length, back]);
 
   // (d) a short name as the credentials write it
   const POLICE = { colleges: [["Cerritos College", "Cerritos"], ["Norco College", "Norco"]], sectors: { "43": "Protective Services", "46": "Construction Trades" }, credentials: [

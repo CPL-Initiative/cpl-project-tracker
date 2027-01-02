@@ -139,6 +139,8 @@ const html = (h) => { const d = win.document.createElement("div"); d.innerHTML =
   check("(e) a college at the cap is told so, and where the difference goes", /\$400,000 max award/.test(txt(mt)) && /exceeds the \$400,000 cap/.test(txt(mt)) && /redirected to the other colleges/.test(txt(mt)), txt(mt).slice(0, 900));
   check("(e) the three conditions, each with its state", /CPL funding requires the following three minimum conditions:/.test(txt(bak)) && same([...bak.querySelectorAll(".cb-conds .cb-ess")].map(txt), ["Not yet", "Met", "Met"]) && /once the minimum conditions are met/.test(txt(bak)));
   check("(e) the three seed outcomes, each with its state", same([...bak.querySelectorAll(".cb-ess-list:not(.cb-conds) .cb-ess")].map(txt), ["Met", "Not yet", "Pending"]));
+  const marks = ["met", "partial", "not", "na", "pending"].map((state) => txt(html(M._essMark({ state }))));
+  check("⭐ (e) a state is a word of its own, never a mark with nothing beside it", same(marks, ["Met", "Partial", "Not yet", "n/a", "Pending"]), marks);
   check("(e) what is owed comes first in Do this next", same([...bak.querySelectorAll(".cb-next li")].map(txt), ["For the implementation funding: name the college's CPL Coordinator (primary CPL contact) in MAP.", "For the seed funding: adopt or adapt any statewide CPL recommendation in MAP for local course, GE area, or elective credit."]), [...bak.querySelectorAll(".cb-next li")].map(txt));
   check("(e) nothing promises the rural allowance that is gone, or calls the funding $35M", !/rural allowance|\$76,923/.test(txt(bak)) && !/\$35M/.test(CODE));
   check("⭐ (e) with the model absent, no dollar is printed", !/\$/.test(txt(html(M._fundingBlockHtml({ college: "Bakersfield College", f: null, programs: [] })))));
@@ -159,6 +161,9 @@ const html = (h) => { const d = win.document.createElement("div"); d.innerHTML =
   check("⭐ (f) a step a figure would answer says none is held here, and an edited one is plain advice", programs[0].priorities[0].items[0].measured === true && programs[0].priorities[1].items[0].measured === false &&
     /We hold no figure for this college — that is not the same as zero\./.test(M._stratHtml(programs[0].priorities[0].items)) && !/no figure/.test(M._stratHtml(programs[0].priorities[1].items)));
   check("(f) the next step is the first under the largest share, and none is made up", M._topStrategy(programs).text === "Ensure a CPL Coordinator and/or Counselor is listed and responsive" && M._topStrategy(programs.slice(0, 1)).text === "Do the bigger thing." && M._topStrategy([]) === null);
+  const nested = html(M._fundingBlockHtml({ college: "Bakersfield College", f: Object.assign({}, fund("Bakersfield College"), { prios: [1, 0].map((n) => ({ src: n, title: ["Smaller", "Bigger"][n], cap: 1000 * (n + 1), target: 5, unit: "FTES" })) }), programs, implProg: programs[0], stratsInline: true }));
+  check("⭐ (f) each priority's steps are nested under the funding they count toward, by the priority's own key, and arrive open",
+    same([...nested.querySelectorAll(".cb-prios .cb-prow")].map((r) => [txt(r.querySelector("b")), [...r.querySelectorAll("details.cb-strat[open] li")].map((l) => l.firstChild.textContent)]), [["Bigger", ["Do the bigger thing."]], ["Smaller", [JSTS]]]), nested.innerHTML.slice(0, 600));
   check("(f) no configuration is no step", same(M._collectPrograms(null, {}), []) && same(M._collectPrograms({}, {}), []));
 
   // ── (g) typed text ──

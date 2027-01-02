@@ -11,7 +11,7 @@
 //     (card 4: "I believe there are more than 84"), so no line quotes 84 as a
 //     count of recommendations.
 // It also guards the bug the mockup found: Do this next read `pr.strategies`
-// while buildBriefing() carries `pr.items`, so the implementation step never
+// while the config's read carries `pr.items`, so the implementation step never
 // rendered on a real page.
 //
 // Run from repo root: `npm test` (or `node tests/my_cpl_funding_words.test.js`).
@@ -23,7 +23,7 @@ function check(name, cond, why) { results.push([name, !!cond, why]); }
 
 function load() {
   const dom = new JSDOM(
-    '<!doctype html><html><body><div id="college-briefing-root"></div><div id="panel"></div></body></html>',
+    '<!doctype html><html><body></body></html>',
     { url: "https://example.org/", runScripts: "dangerously" }
   );
   const w = dom.window;
@@ -68,18 +68,17 @@ function fundingF(over) {
     nc: 8611, cond: cond()
   }, over || {});
 }
-// A briefing in buildBriefing()'s own shape: strategies arrive as `items`.
-const BRIEF = { programs: [{ id: "cpl-implementation", label: "CPL Implementation", priorities: [
+// The programs in the config read's own shape: strategies arrive as `items`.
+const PROGRAMS = [{ id: "cpl-implementation", label: "CPL Implementation", priorities: [
   { index: 0, share: 0.5, title: "Access", items: [{ text: "Configure your College CPL Landing Page." }, { text: "Second" }] },
   { index: 2, share: 0.5, title: "Completion", items: [{ text: "Review your CPL Administrative Procedure" }] }
-] }] };
+] }];
 
 const w = load();
 const M = w.CPL_COLLEGE_BRIEFING;
 function textOf(html) { return new w.DOMParser().parseFromString("<div>" + html + "</div>", "text/html").body.textContent.replace(/\s+/g, " "); }
-function block(f, ctx) {
-  return M._fundingBlockHtml(Object.assign({ funding: "ready", college: "Coastline", f: f, detail: null,
-    b: BRIEF, implProg: null, stratsInline: false, standalone: true }, ctx || {}));
+function block(f) {
+  return M._fundingBlockHtml({ college: "Coastline", f: f, programs: PROGRAMS, implProg: null, stratsInline: false });
 }
 
 const html = block(fundingF());
@@ -147,38 +146,24 @@ const owedPrimary = textOf(block(fundingF({ cond: cond({ items: [{ kind: "coord"
   { kind: "part", met: true }, { kind: "vetstar", met: false }] }) })));
 check("(3) the step names the part of the first condition that is missing, and the JSTs",
   owedPrimary.includes("name the college's primary CPL contact in MAP, and upload JSTs to MAP for at least 75% of enrolled veterans."));
-const mc = textOf(block(fundingF(), { standalone: false }));
-check("(3) on My College the confirmation points to the Implementation Funding tab",
-  mc.includes("confirm the college's participation by Nov. 1, 2026 on the Implementation Funding tab.") &&
-  mc.includes("CPL funding follows the same procedure for every institution. The Implementation Funding tab shows"));
 // ⭐ The bug the mockup found: with nothing owed, the step comes from the
-// strategies in buildBriefing()'s own shape (`items`), which read empty before.
+// strategies in the config read's own shape (`items`), which read empty before.
 check("(3) ⭐ nothing owed: the first step under the highest-share priority, from `items`",
   mt.includes("For the implementation funding, under Access: Configure your College CPL Landing Page."));
-check("(3) …and topStrategy reads the briefing shape directly",
-  M._topStrategy(BRIEF) && M._topStrategy(BRIEF).text === "Configure your College CPL Landing Page.");
-// The briefing builder's real output, not a fixture, must yield a step too.
-const real = M._buildBriefing({ config: { projects: { "cpl-implementation": { label: "CPL Implementation", published: "S",
+// The config's real read, not a fixture, must yield a step too.
+const real = M._collectPrograms({ projects: { "cpl-implementation": { label: "CPL Implementation", published: "S",
   scenarios: { S: { yearPriorities: { "1": { "0": { title: "Access", share: 1, strategies: ["Do the access thing"] } } } } } } } },
-  college: null }, { scenario: "S", year: "1" });
-check("(3) …on buildBriefing()'s real output as well",
+  { scenario: "S", year: "1" });
+check("(3) …on the config's real read as well",
   !!M._topStrategy(real) && M._topStrategy(real).text === "Do the access thing", JSON.stringify(M._topStrategy(real)));
 
 // ── (4) the standing rules ───────────────────────────────────────────────────
-const all = [t, mt, pend, nc3, mc, owedPrimary].join(" ");
+const all = [t, mt, pend, nc3, owedPrimary].join(" ");
 check("(4) card 14: no rendered 'model' anywhere in the block", !/\bmodel\b/i.test(all),
   (all.match(/.{40}\bmodel\b.{20}/i) || [""])[0]);
 check("(4) card 4: no line quotes 84 as a count of recommendations", !/\b84 statewide (credit )?recommendations\b/i.test(all));
-const frac = M._essProgress(fundingF(), { adopted: [{ statewide: true }, { statewide: false }], potential: [{ statewide: true }] },
-  { n_statewide_credentials: 84 }, "Access");
-w.CPL_FUNDING_ESS = { n_statewide_credentials: 84 };   // the sidecar the block reads the count from
-const fracHtml = block(fundingF(), { detail: { adopted: [{ statewide: true }], potential: [{ statewide: true }, { statewide: true }],
-  rollup: [], goal2: [], waiting: [] } });
-check("(4) …the My College fraction counts credentials and says so",
-  frac[1].frac.of === 84 && textOf(fracHtml).includes("The college has adopted 1 of the 84 credentials with statewide " +
-    "CPL recommendations in MAP, and 2 more are available to adopt."));
 check("(4) 'apportionment' appears once, in the seed grant's sentence only (Sam's own word, card 2)",
-  (all.match(/apportion/gi) || []).length === 6 && (t.match(/apportion/gi) || []).length === 1 &&
+  (all.match(/apportion/gi) || []).length === 5 && (t.match(/apportion/gi) || []).length === 1 &&
   !/apportion/i.test(t.replace(/Based on the guidance[^.]*\./, "")));
 const banned = [/\bpools?\b/i, /\bmoney\b/i, /\bdraws?\b/i, /\bunspent\b/i, /\b(un)?earn(s|ed|ing|ings|able)?\b/i,
   /\badvances?\b/i, /\bno data yet\b/i];

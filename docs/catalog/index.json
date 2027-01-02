@@ -1116,7 +1116,7 @@
      "governs": [
       "cpl_chat.js",
       "college_briefing.js",
-      "tests/my_college_scope_thread.test.js"
+      "tests/sierra_one_cobi.test.js"
      ],
      "path": "docs/kb-notes/methodology-a-conversation-is-scoped-state.md",
      "status": "published",
@@ -4179,8 +4179,8 @@
     {
      "created": "2026-08-17",
      "governs": [
-      "college_briefing.js",
-      "tests/my_college_scope.test.js"
+      "cpl_pathways_briefing.js",
+      "tests/cpl_pathways_briefing.test.js"
      ],
      "path": "docs/kb-notes/methodology-a-report-must-read-the-screen-not-recompute-it.md",
      "status": "published",
@@ -6260,8 +6260,8 @@
     {
      "created": "2026-08-21",
      "governs": [
-      "college_briefing.js",
-      "tests/my_college_sierra_box.test.js"
+      "sierra_training.js",
+      "tests/sierra_training_round1.test.js"
      ],
      "path": "docs/kb-notes/methodology-an-inline-placeholder-style-outranks-the-css-you-inject.md",
      "status": "published",
@@ -9981,7 +9981,7 @@
       "kb/supabase_map_college_credit_summary.sql",
       "kb/supabase_map_promote_custom_reports.sql",
       "kb/receipts/map_college_credit_summary_per_figure_2026-09-30.sql",
-      "tests/college_briefing_withheld_figure.test.js"
+      "tests/college_briefing.test.js"
      ],
      "path": "docs/kb-notes/methodology-the-floor-belongs-to-each-figure.md",
      "status": "published",
@@ -13253,8 +13253,8 @@
       "tests/sierra_feedback_ci_rows.test.js",
       "college_briefing.js",
       "tests/college_briefing_auth.test.js",
-      "tests/my_college_scope.test.js",
-      "tests/my_college_sierra_box.test.js",
+      "tests/cpl_pathways_mine.test.js",
+      "tests/sierra_box_reads.test.js",
       "cpl_chat.js"
      ],
      "path": "docs/college_action_page_lessons.md",

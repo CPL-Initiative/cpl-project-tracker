@@ -1450,11 +1450,13 @@
       .then(cb);
   }
   // Drawn for a signed-in person MAP lists for a college, and hidden for everyone else, so a curator who is no college's
-  // contact sees nothing new.
+  // contact sees nothing new. The tab redraws while the reports load, so they go to the panel asked for last.
+  var reportsAt = null;
   function reportsPanel(el) {
     if (!el) return false;
     var R = window.CPL_FUNDING_TAB && window.CPL_FUNDING_TAB.reports, s = personSession();
-    function again() { if (el.isConnected !== false) reportsPanel(el); }
+    function again() { if (reportsAt.isConnected !== false) reportsPanel(reportsAt); }
+    reportsAt = el;
     el.hidden = true; el.innerHTML = "";
     if (!s) return false;
     if (state.myToken !== s.access_token) { loadMyReports(s, again); return false; }

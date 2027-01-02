@@ -9,7 +9,7 @@
 // Two independent defects, both of which fail SILENTLY — the button appears to
 // do nothing, which is indistinguishable from a dead button:
 //
-//   1. WRONG TARGET. My College mounts the SAME assistant through mountInto(),
+//   1. WRONG TARGET. My College mounted the SAME assistant through mountInto(),
 //      and build() used to re-point a module-level input at THAT box. The
 //      hand-off then typed the question into a hidden box for the rest of the
 //      session.
@@ -24,8 +24,9 @@
 // asks Sierra AI over its own tab through CPL_CHAT.open() (tests/
 // sierra_one_cobi.test.js). A question can still wait under the key — a page
 // without open() falls back to the #chatbot link — and that link delivers it
-// into Sierra AI's OWN box, the COBI-wide one, never My College's, and only
-// removes the key once the value is actually delivered.
+// into Sierra AI's OWN box, the COBI-wide one, never a docked one (My College's
+// was the last; the tab left for CPL Pathways at S881), and only removes the key
+// once the value is actually delivered.
 //
 // Run from repo root: `npm test` (or `node tests/sierra_test_handoff.test.js`).
 const fs = require("fs");
@@ -39,13 +40,13 @@ const TRAIN_SRC = fs.readFileSync("sierra_training.js", "utf8");
 const KEY = "cplSierraTestQ.v1";
 const Q = "I have a journey worker license as Iron and Steel worker. What CPL can I get here?";
 
-// A page carrying My College's box, like the live dashboard; Sierra AI's own
-// box is built by open() in a body-level host.
+// A page with a docked box of its own; Sierra AI's own box is built by open() in a
+// body-level host.
 function boot(url) {
   const dom = new JSDOM(
     '<!doctype html><html><head></head><body>'
     + '<div class="cpl-tab-pane" id="tab-dashboard"></div>'
-    + '<div class="cpl-tab-pane" id="tab-college-briefing"><div class="cplchat-mount"></div></div>'
+    + '<div class="cpl-tab-pane" id="tab-projects"><div class="cplchat-mount"></div></div>'
     + "</body></html>",
     { url: url || "https://example.org/", runScripts: "dangerously" });
   const w = dom.window;
@@ -59,8 +60,8 @@ function boot(url) {
 function cobiInput(w) {
   return w.document.querySelector("#cplchat-cobi .cplchat-input, body > .cplchat.cplchat-full .cplchat-input");
 }
-function myCollegeInput(w) {
-  return w.document.querySelector("#tab-college-briefing #cplchat-input, #tab-college-briefing .cplchat-input");
+function dockedInput(w) {
+  return w.document.querySelector("#tab-projects #cplchat-input, #tab-projects .cplchat-input");
 }
 // What tabs.js does with a #chatbot link: no tab by that name, so it lands on
 // the home tab and announces it.
@@ -85,12 +86,12 @@ const tick = () => new Promise((r) => setTimeout(r, 0));
         !/#chatbot/.test(w.location.href));
 }
 
-// ── 2. THE REPORTED BUG — after My College has mounted the same widget ──────
+// ── 2. THE REPORTED BUG — after a page has docked the same widget ──────
 {
   const w = boot("https://example.org/");
-  // Visit My College: its box is built, and was the last one built.
-  w.CPL_CHAT.mountInto(w.document.querySelector("#tab-college-briefing .cplchat-mount"), "my-college");
-  check("My College hosts its own input after mountInto", !!myCollegeInput(w));
+  // Visit that page: its box is built, and was the last one built.
+  w.CPL_CHAT.mountInto(w.document.querySelector("#tab-projects .cplchat-mount"), "my-college");
+  check("the page hosts its own input after mountInto", !!dockedInput(w));
 
   w.sessionStorage.setItem(KEY, Q);
   w.location.hash = "#chatbot";
@@ -98,10 +99,10 @@ const tick = () => new Promise((r) => setTimeout(r, 0));
   await tick(); await tick();
 
   const cb = cobiInput(w);
-  const mc = myCollegeInput(w);
+  const mc = dockedInput(w);
   check("the question lands in SIERRA AI's input, not the hidden one",
         cb && cb.value === Q);
-  check("the hidden My College input is NOT filled",
+  check("the hidden docked input is NOT filled",
         !mc || mc.value !== Q);
   check("the key is cleared once actually delivered",
         w.sessionStorage.getItem(KEY) === null);
@@ -119,7 +120,7 @@ const tick = () => new Promise((r) => setTimeout(r, 0));
   w.eval(CHAT_SRC);                       // no box built anywhere yet
   w.sessionStorage.setItem(KEY, Q);
   w.CPL_CHAT.consumeTestQuestion();
-  activate(w, "college-briefing");
+  activate(w, "projects");
   check("with no box anywhere, the question is NOT consumed",
         w.sessionStorage.getItem(KEY) === Q);
 
@@ -174,15 +175,15 @@ const tick = () => new Promise((r) => setTimeout(r, 0));
 // Sam, 2026-08-14, planning to hide the CPL Assistant tab: "nothing will be
 // lost." The hand-off then fell back to My College when the tab was hidden.
 // The tab is gone (S398), so the default has one place to go — Sierra AI's own
-// box — and arriving at My College must never take a default hand-off into
-// My College's box, even when that box is the one built last.
+// box — and arriving at a page that docks her must never take a default hand-off
+// into the docked box, even when that box is the one built last.
 {
   const w = boot("https://example.org/");
-  w.CPL_CHAT.mountInto(w.document.querySelector("#tab-college-briefing .cplchat-mount"), "my-college");
+  w.CPL_CHAT.mountInto(w.document.querySelector("#tab-projects .cplchat-mount"), "my-college");
   w.sessionStorage.setItem(KEY, Q);
-  activate(w, "college-briefing");
-  const mc = myCollegeInput(w);
-  check("arriving at My College leaves a default hand-off out of My College's box",
+  activate(w, "projects");
+  const mc = dockedInput(w);
+  check("arriving at that page leaves a default hand-off out of the docked box",
         !!mc && mc.value === "" && w.sessionStorage.getItem(KEY) === Q);
   w.location.hash = "#chatbot";
   activate(w, "dashboard");

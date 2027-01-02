@@ -20,18 +20,14 @@
 //      ⚠ and ▸ as the positive control that a real render was scanned.
 //  (4) THE STATUS IS ONE SEGMENTED CONTROL whose aria-pressed follows the
 //      stored state, named "Mark this", and not disabled when pressed.
-//  (5) "TRY IT IN: MY COLLEGE". The hand-off key stays a plain string; a second
-//      key names the destination. Without it cpl_chat.js picked the pane by
-//      suppression and typed the question into the HIDDEN CPL Assistant input,
-//      burning the key. My College builds its box lazily inside a collapsible
-//      section, so the question must land from mountInto(), open the section,
-//      and survive the re-renders that follow. "Try it in: Sierra" asks Sierra
-//      AI over this tab since S398 (CPL_CHAT.open, sent at once), and a
-//      question waiting under the key without a destination goes to her own box.
+//  (5) "TRY IT IN". "Sierra" asks Sierra AI over this tab since S398
+//      (CPL_CHAT.open, sent at once), and a question waiting under the hand-off
+//      key goes to her own box. "My College" opens a college's page in CPL
+//      Pathways with the question waiting in its bar: it is handed over in
+//      memory and never sent (cpl_pathways_college.test.js holds that half).
 //      (5d) BOTH WORDS, ALWAYS (Sam's ruling, 2026-09-29, sheet 3 card 12, kept
 //      the word Sierra; S398 gave it a place of its own on every site): the
-//      Sierra button opens her over this tab and sends, focus comes back to it,
-//      and My College still delivers into My College's own box, never hers.
+//      Sierra button opens her over this tab and sends, and focus comes back to it.
 //  (6) FIRST LIGHT TOKENS ONLY: every var(--x) the tab's stylesheet uses is
 //      defined in index.html's LIGHT :root or is one of the tab's own
 //      `--sit-*` locals — the undefined --brick/--danger-text/--mustard/
@@ -60,7 +56,6 @@ const tick = (ms) => new Promise((r) => setTimeout(r, ms || 0));
 const SRC = fs.readFileSync("sierra_training.js", "utf8");
 const DEFAULTS = fs.readFileSync("sierra_rule_defaults.js", "utf8");
 const CHAT = fs.readFileSync("cpl_chat.js", "utf8");
-const BRIEFING = fs.readFileSync("college_briefing.js", "utf8");
 const TEAM = fs.readFileSync("team_phrase.js", "utf8");
 const INDEX = fs.readFileSync("index.html", "utf8");
 
@@ -311,7 +306,7 @@ function click(w, el) { el.dispatchEvent(new w.MouseEvent("click", { bubbles: tr
     check("(4) the row's status chip says so in words", !!chip && chip.textContent === "Looking into it");
   });
 
-  // ── (5a) the producer: "Try it in" asks Sierra AI here, or names My College ──
+  // ── (5a) the producer: "Try it in" asks Sierra AI here, or opens a college's page ──
   await block("(5a)", async function () {
     const { w, api, root } = sierraWin();
     api._state.open = { f1: true };
@@ -324,106 +319,38 @@ function click(w, el) { el.dispatchEvent(new w.MouseEvent("click", { bubbles: tr
     check("(5) …on every site: the group keeps its two-column phone layout, and no one-button variant is drawn",
       !!group && !group.classList.contains("sit-try-one") && !/sit-try-one/.test(SRC));
     click(w, buttons[1]);
-    check("(5) ⭐ My College writes the question AND names the destination",
-      w.sessionStorage.getItem(Q_KEY) === "what about comptia" && w.sessionStorage.getItem(DEST_KEY) === "college-briefing");
-    check("(5) …and goes to My College", w.location.hash === "#college-briefing");
+    check("(5) ⭐ My College hands the question over in memory and opens the page in CPL Pathways, as its staff read it",
+      w.CPL_PATHWAYS_QUESTION === "what about comptia" && w.location.hash === "#cpl-pathways/mine"
+      && w.sessionStorage.getItem(Q_KEY) === null && w.sessionStorage.getItem(DEST_KEY) === null,
+      w.location.hash + " " + w.CPL_PATHWAYS_QUESTION);
     // The live page has the chat module: Sierra opens over this tab and asks.
     const opened = [];
     w.CPL_CHAT = { open: function (o) { opened.push(o); return true; } };
-    w.sessionStorage.removeItem(Q_KEY);
-    w.sessionStorage.removeItem(DEST_KEY);
     w.location.hash = "#sierra-training";
     click(w, buttons[0]);
     check("(5) ⭐ Sierra asks Sierra AI over this tab: the question, sent at once",
       opened.length === 1 && opened[0].question === "what about comptia" && opened[0].send === true
       && opened[0].from === buttons[0]);
     check("(5) …and the trainer stays here, with no hand-off key written",
-      w.location.hash === "#sierra-training" && w.sessionStorage.getItem(Q_KEY) === null
-      && w.sessionStorage.getItem(DEST_KEY) === null);
+      w.location.hash === "#sierra-training" && w.sessionStorage.getItem(Q_KEY) === null);
     // Without a chat module that can open, the default waits under the key.
     w.CPL_CHAT = undefined;
-    w.sessionStorage.setItem(DEST_KEY, "college-briefing");   // stale, from a hop that never landed
     api._testInSierra("one argument");
-    check("(5) one-argument _testInSierra keeps the default and clears a stale destination",
-      w.sessionStorage.getItem(Q_KEY) === "one argument" && w.sessionStorage.getItem(DEST_KEY) === null
-      && w.location.hash === "#chatbot");
-    check("(5) the producer and consumer agree on the key", api.TEST_DEST_KEY === DEST_KEY
-      && /var TEST_DEST_KEY = 'cplSierraTestDest\.v1'/.test(CHAT));
+    check("(5) one-argument _testInSierra keeps the default",
+      w.sessionStorage.getItem(Q_KEY) === "one argument" && w.location.hash === "#chatbot");
+    check("(5) the producer and consumer agree on the key, and neither holds a second one", api.TEST_Q_KEY === Q_KEY
+      && CHAT.includes("'" + Q_KEY + "'") && !CHAT.includes(DEST_KEY) && !SRC.includes(DEST_KEY));
     api._state.gOpen = { 1: true };
     api.render(root);
     check("(5) the questions she struggled with offer both too",
       root.querySelectorAll('[data-qsrc="gap:1"][data-qact="test"]').length === 2);
   });
 
-  // ── (5b) the consumer: My College, lazily mounted and collapsed ──
-  // Sierra AI's own box is built first, so there IS another input a My College
-  // hand-off could land in by mistake (the hidden CPL Assistant input, before S398).
-  await block("(5b)", async function () {
-    const PANE = '<div id="college-briefing-root" style="border: 1px dashed var(--border-strong); '
-      + 'border-radius: 8px; background: var(--surface-subtle); color: var(--text-muted); '
-      + 'padding: 28px; text-align: center;">Loading College Briefing&hellip;</div>';
-    const dom = new JSDOM('<!doctype html><html><head></head><body>'
-      + '<div class="cpl-tab-pane" id="tab-college-briefing">' + PANE + "</div>"
-      + "</body></html>", { url: "https://example.org/", runScripts: "dangerously" });
-    const w = dom.window;
-    w.localStorage.setItem("cpl_team_pass", "phrase");
-    w.localStorage.setItem("cplSierraAudience.v1", "student");
-    w.sessionStorage.setItem("cplSierraAudienceOk.v1", "student");
-    w.fetch = function () { return new Promise(function () {}); };
-    w.requestAnimationFrame = function (cb) { return setTimeout(cb, 0); };
-    // Exactly what Sierra Training's My College button leaves behind.
-    w.sessionStorage.setItem(Q_KEY, "What CPL does Cabrillo offer for welders?");
-    w.sessionStorage.setItem(DEST_KEY, "college-briefing");
-    [TEAM, CHAT].forEach(function (src) {
-      const s = w.document.createElement("script"); s.textContent = src; w.document.body.appendChild(s);
-    });
-    w.document.dispatchEvent(new w.Event("DOMContentLoaded"));
-    w.CPL_CHAT.open();
-    w.CPL_CHAT._collapseDock();
-    const cobiInput = () => w.document.querySelector("#cplchat-cobi .cplchat-input");
-    const mcInput = () => w.document.querySelector("#tab-college-briefing .cplchat-input");
-    check("(5) Sierra AI's own box is built (so there IS another input to wrongly fill)", !!cobiInput());
-    check("(5) building it leaves a My College hand-off alone",
-      cobiInput().value === "" && w.sessionStorage.getItem(Q_KEY) !== null);
-    w.dispatchEvent(new w.CustomEvent("cpl-tab-activated", { detail: { tab: "college-briefing" } }));
-    check("(5) ⭐ activating My College before its box exists does NOT type into Sierra AI's box",
-      cobiInput().value === "", "the defect: a box picked by what exists, not by destination");
-    check("(5) ⭐ …and does not burn the key", w.sessionStorage.getItem(Q_KEY) === "What CPL does Cabrillo offer for welders?"
-      && w.sessionStorage.getItem(DEST_KEY) === "college-briefing");
-
-    // My College loads late, as it does on a first visit, with Sierra collapsed.
-    const s = w.document.createElement("script"); s.textContent = BRIEFING; w.document.body.appendChild(s);
-    const M = w.CPL_COLLEGE_BRIEFING;
-    M._state.data = { colleges: ["Cabrillo College"], summaryByName: {}, raw: {},
-      briefing: { unread: [], leads: [], programs: [], strategyTotal: 0, scenario: "Scenario 1", year: "1" } };
-    M._state.scope = "college";
-    M._state.college = "Cabrillo College";
-    M._state.open.sierra = false;
-    const root = w.document.getElementById("college-briefing-root");
-    M.render(root);
-    const sec = () => root.querySelector('details[data-sec="sierra"]');
-    check("(5) ⭐ the question lands in My College's own input once its box is built",
-      !!mcInput() && mcInput().value === "What CPL does Cabrillo offer for welders?",
-      mcInput() ? JSON.stringify(mcInput().value) : "no My College input");
-    check("(5) both keys are cleared once delivered",
-      w.sessionStorage.getItem(Q_KEY) === null && w.sessionStorage.getItem(DEST_KEY) === null);
-    check("(5) ⭐ the collapsed Sierra section is opened around it", !!sec() && sec().open === true);
-    check("(5) …and My College records that, so its next render keeps it open", M._state.open.sierra === true);
-    check("(5) Sierra AI's own box stayed empty throughout", cobiInput().value === "");
-    check("(5) the reader lands in the box, ready to press Enter", w.document.activeElement === mcInput());
-    M.render(root);   // a roster or the funding model arriving, or the router's hashchange
-    check("(5) ⭐ …and a re-render the reader did not ask for leaves them there",
-      w.document.activeElement === mcInput(), "focus went to " + (w.document.activeElement || {}).tagName);
-    check("(5) ⭐ a later re-render keeps the section open AND the question in the box",
-      sec().open === true && mcInput().value === "What CPL does Cabrillo offer for welders?",
-      "re-render rebuilt the box: open=" + sec().open + " value=" + JSON.stringify(mcInput().value));
-  });
-
   // ── (5c) the default hand-off goes to Sierra AI's own box ──
   await block("(5c)", async function () {
     const dom = new JSDOM('<!doctype html><html><head></head><body>'
       + '<div class="cpl-tab-pane" id="tab-dashboard"></div>'
-      + '<div class="cpl-tab-pane" id="tab-college-briefing"><div class="cplchat-mount"></div></div>'
+      + '<div class="cpl-tab-pane" id="tab-projects"><div class="cplchat-mount"></div></div>'
       + "</body></html>", { url: "https://example.org/", runScripts: "dangerously" });
     const w = dom.window;
     w.fetch = function () { return new Promise(function () {}); };
@@ -431,8 +358,8 @@ function click(w, el) { el.dispatchEvent(new w.MouseEvent("click", { bubbles: tr
     w.eval(CHAT);
     w.document.dispatchEvent(new w.Event("DOMContentLoaded"));
     w.sessionStorage.setItem(Q_KEY, "default question");
-    w.CPL_CHAT.mountInto(w.document.querySelector("#tab-college-briefing .cplchat-mount"), "my-college");
-    const mc = w.document.querySelector("#tab-college-briefing .cplchat-input");
+    w.CPL_CHAT.mountInto(w.document.querySelector("#tab-projects .cplchat-mount"), "my-college");
+    const mc = w.document.querySelector("#tab-projects .cplchat-input");
     check("(5) a mount never consumes the DEFAULT hand-off",
       !!mc && mc.value === "" && w.sessionStorage.getItem(Q_KEY) === "default question");
     w.history.replaceState(null, "", "/#chatbot");
@@ -452,7 +379,6 @@ function click(w, el) { el.dispatchEvent(new w.MouseEvent("click", { bubbles: tr
   await block("(5d)", async function () {
     const dom = new JSDOM('<!doctype html><html><head></head><body>'
       + '<nav class="cpl-tabs"><button class="cpl-tab" data-tab="chatbot" data-org-hidden="1" style="display:none"></button></nav>'
-      + '<div class="cpl-tab-pane" id="tab-college-briefing"><div id="college-briefing-root">Loading</div></div>'
       + '<div class="cpl-tab-pane" id="tab-sierra-training"><div class="main-container">'
       + '<div id="sierra-training-root" style="' + PANE_STYLE + '">Loading</div></div></div>'
       + "</body></html>", { url: "https://example.org/#sierra-training", runScripts: "dangerously" });
@@ -485,7 +411,6 @@ function click(w, el) { el.dispatchEvent(new w.MouseEvent("click", { bubbles: tr
     const root = w.document.getElementById("sierra-training-root");
     api.render(root);
     const cobiInput = () => w.document.querySelector("#cplchat-cobi .cplchat-input, .cplchat-full .cplchat-input");
-    const mcInput = () => w.document.querySelector("#tab-college-briefing .cplchat-input");
     const tryIn = () => qs(root, '[data-open="f1"] + .sit-row-body .sit-try[role="group"]');
     const offered = () => (tryIn() ? Array.from(tryIn().querySelectorAll('[data-qact="test"]')) : []);
 
@@ -493,7 +418,7 @@ function click(w, el) { el.dispatchEvent(new w.MouseEvent("click", { bubbles: tr
     const label = group && qs(root, '[id="' + group.getAttribute("aria-labelledby") + '"]');
     check("(5d) ⭐ the group offers BOTH words, Sierra first, even where a leftover menu entry hides the old tab",
       buttons.map((b) => b.textContent).join() === "Sierra,My College"
-      && buttons[0].getAttribute("data-host") === "sierra" && buttons[1].getAttribute("data-host") === "college-briefing",
+      && buttons[0].getAttribute("data-host") === "sierra" && buttons[1].getAttribute("data-host") === "my-college",
       JSON.stringify(buttons.map((b) => b.textContent)));
     check("(5d) the control reads \"Try it in: Sierra My College\": a named group around two real buttons",
       !!label && label.textContent === "Try it in:" && group.getAttribute("role") === "group"
@@ -523,29 +448,26 @@ function click(w, el) { el.dispatchEvent(new w.MouseEvent("click", { bubbles: tr
     check("(5d) ⭐ Back to the tab gives focus back to the Sierra button that opened her",
       !w.CPL_CHAT._dockExpanded() && w.document.activeElement === offered()[0]);
 
-    // My College: the question AND the destination, then the tab.
-    buttons = offered();
-    click(w, buttons[1]);
-    check("(5d) ⭐ My College hands off: the question AND the My College destination, then goes there",
-      w.sessionStorage.getItem(Q_KEY) === "what about comptia" && w.sessionStorage.getItem(DEST_KEY) === "college-briefing"
-      && w.location.hash === "#college-briefing",
-      "q=" + JSON.stringify(w.sessionStorage.getItem(Q_KEY)) + " dest=" + JSON.stringify(w.sessionStorage.getItem(DEST_KEY))
-      + " hash=" + w.location.hash);
-    w.dispatchEvent(new w.CustomEvent("cpl-tab-activated", { detail: { tab: "college-briefing" } }));
-    check("(5d) ⭐ activating My College before its box exists leaves Sierra AI's box alone",
-      cobiInput().value === "" && w.sessionStorage.getItem(Q_KEY) === "what about comptia",
-      "Sierra AI's input=" + JSON.stringify(cobiInput().value));
-    const s = w.document.createElement("script"); s.textContent = BRIEFING; w.document.body.appendChild(s);
-    const M = w.CPL_COLLEGE_BRIEFING;
-    M._state.data = { colleges: ["Cabrillo College"], summaryByName: {}, raw: {},
-      briefing: { unread: [], leads: [], programs: [], strategyTotal: 0, scenario: "Scenario 1", year: "1" } };
-    M._state.scope = "college";
-    M._state.college = "Cabrillo College";
-    M.render(w.document.getElementById("college-briefing-root"));
-    check("(5d) ⭐ …and the question lands in My College's own box once it is built",
-      !!mcInput() && mcInput().value === "what about comptia" && cobiInput().value === ""
-      && w.sessionStorage.getItem(Q_KEY) === null && w.sessionStorage.getItem(DEST_KEY) === null,
-      "My College=" + JSON.stringify(mcInput() && mcInput().value) + " Sierra AI=" + JSON.stringify(cobiInput().value));
+    // My College: the question in memory, then a college's page, and Sierra AI's own box untouched.
+    click(w, offered()[1]);
+    check("(5d) ⭐ My College hands off to CPL Pathways, sends nothing, and leaves Sierra AI's box alone",
+      w.CPL_PATHWAYS_QUESTION === "what about comptia" && w.location.hash === "#cpl-pathways/mine" && posts.length === 1
+      && cobiInput().value === "" && w.sessionStorage.getItem(Q_KEY) === null,
+      w.location.hash + " posts=" + posts.length + " Sierra AI=" + JSON.stringify(cobiInput().value));
+  });
+
+  // ── (5e) a surface no page asks from ──
+  await block("(5e)", async function () {
+    const { api, root } = sierraWin();
+    api._state.guidance = GUIDANCE.concat({ id: "g4", rule: "Keep to the college in view.", kind: "directive", active: true, surface: "my-college", created_by: "(team)", created_at: iso(40) });
+    api.render(root);
+    const offers = (sel) => Array.from(sel.options).map((o) => o.value);
+    const rows = Array.from(root.querySelectorAll("[data-guid-surface-row]")), own = rows.filter((x) => x.getAttribute("data-guid-surface-row") === "g4")[0];
+    check("(5e) ⭐ a new instruction cannot be kept to the retired My College tab, where it would reach nobody",
+      offers(qs(root, "[data-guid-surface]")).indexOf("my-college") < 0 && offers(qs(root, "[data-guid-surface]")).length > 3);
+    check("(5e) …and a rule that already carries it still says so, and nobody else's list offers it",
+      !!own && own.value === "my-college" && /now retired/.test(own.selectedOptions[0].textContent)
+      && rows.filter((x) => x !== own).every((x) => offers(x).indexOf("my-college") < 0), own && own.value);
   });
 
   // ── (6) First Light tokens only ──
