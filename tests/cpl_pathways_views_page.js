@@ -258,7 +258,7 @@ async function open(opts) {
     ways: (box) => [...(box || root).querySelectorAll(".cplps-rows > li .cplps-t")].filter(shown).map(txt),   // the rows of a search or of a college's page
     lead: () => txt(root.querySelector(".cplpf-lead")),
     trail: () => [...root.querySelectorAll(".cplpf-trail li")].map(txt).join(" / "),
-    part: (heading) => { const h = [...root.querySelectorAll(".cplpf-box > h3")].filter(shown).find((x) => txt(x) === heading); return h ? h.parentNode : null; },   // a box of the page, by its heading
+    part: (heading) => { const h = [...root.querySelectorAll(".cplpf-box > h3, .cplpf-box > .cplps-top > h3")].filter(shown).find((x) => txt(x) === heading); return h ? h.closest(".cplpf-box") : null; },   // a box of the page, by its heading
     chip: () => txt(root.querySelector('#cplpw-list [aria-current="true"]')),
     // The front page's own question, Student, College or Partner: a test starts as a student unless it says unasked.
     side: async (name) => { const b = [...root.querySelectorAll(".cplpf-side")].filter(shown).find((x) => txt(x.querySelector("b")) === name); if (!b) throw new Error("no side " + name); b.click(); await settle(); },

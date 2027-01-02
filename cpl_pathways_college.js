@@ -116,20 +116,22 @@
       if (first > 0) on.unshift(on.splice(first, 1)[0]);
       say = first > 0 ? "Most CPL first, then most to adopt" : "Most to adopt first";
     }
-    var l = K.listed(on, own ? Math.max(2, FEW.staff - own.length) : college ? FEW.college : FEW.student, function (p, i) { return K.row(p, { go: ctx.go, key: key, counting: ctx.counting, first: !i && !own }); }), foot = F.el("p", "cplps-more");
+    var l = K.listed(on, own ? Math.max(2, FEW.staff - own.length) : college ? FEW.college : FEW.student, function (p, i) { return K.row(p, { go: ctx.go, key: key, counting: ctx.counting, first: false }); }), foot = F.el("p", "cplps-more");
     gathered(own || []).forEach(function (p) {
       var li = K.row(p, { go: ctx.go, key: "here", counting: ctx.counting, kind: "General education pattern" });
       li.querySelector("p").title = NO_FIGURE;
       l.ul.appendChild(li);
     });
-    if (by === "here" && f.here > 1) foot.appendChild(F.word("See all " + num(f.here) + " with CPL", go({ f: "here" })));
-    if (college && f.adopt > 1) foot.appendChild(F.word("See all " + num(f.adopt), go({ f: "adopt" }))).setAttribute("aria-label", "See all " + num(f.adopt) + " programs with CPL to adopt");
+    // Both ways into the whole list stand beside the heading, as buttons (Sam, 2027-01-01: "higher up and a bit more
+    // conspicuous"). See all programs is the card's filled one; on the staff's own page that is its Next step instead.
+    function second(b) { b.classList.add("second"); return b; }
+    if (by === "here" && f.here > 1) foot.appendChild(second(F.next("See all " + num(f.here) + " with CPL", go({ f: "here" }))));
+    if (college && f.adopt > 1) foot.appendChild(second(F.next("See all " + num(f.adopt), go({ f: "adopt" })))).setAttribute("aria-label", "See all " + num(f.adopt) + " programs with CPL to adopt");
     var every = F.next(f.all > 1 ? "See all " + num(f.all) + " programs" : "See as a list", go({ list: true }));
-    every.classList.add("second");   // a real button (Sam, 2026-12-28), outlined beside the page's one filled button
-    foot.appendChild(every);
+    foot.appendChild(own ? second(every) : every);
     var head = K.heading(college && f.adopt ? "Programs with CPL to adopt" : key === "here" ? "Programs where CPL counts" : "Programs");
     if (own && say) head.title = say;
-    K.fill(V.programs, [head, say && !own && quiet(say), l.ul, foot,
+    K.fill(V.programs, [F.el("div", "cplps-top", [head, foot]), say && !own && quiet(say), l.ul,
       f.uncounted && !ctx.counting ? quiet(words().many(f.uncounted, "program") + (f.uncounted === 1 ? " is" : " are") + " not counted yet.") : null]);
   }
 
