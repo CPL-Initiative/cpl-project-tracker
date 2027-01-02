@@ -100,8 +100,8 @@ const PUBSET = new Set(PUB), DIRS = PUB.filter((p) => !/\.\w+$/.test(p));
 const SERVED = execFileSync("git", ["ls-files", "-z"], { cwd: ROOT, encoding: "utf8", maxBuffer: 1 << 26 }).split("\0").filter((f) => /\.(js|css|html)$/.test(f) && (PUBSET.has(f) || DIRS.some((d) => under(f, d))) && !OFF.some((p) => under(f, p)) && fs.existsSync(path.join(ROOT, f)));
 /* A published Library piece is written by its publisher and answers to (3). */
 const PIECE = /^library\/(?!adopt\/|cpl-opportunity\/)[^/]+\/.*\.html$/, DATA = /(_data|\.min)\.js$|^unified_courses_|\/jszip/;
-/* These five turn white in a change of their own, and are read from the day they name the role. */
-const NEXT = new Set(["cpl_funding.js", "college_activity.js", "college_activity_template.html", "team_phrases.js", "team_phrase_header.js"]);
+/* These four turn white in a change of their own, and are read from the day they name the role. */
+const NEXT = new Set(["cpl_funding.js", "college_activity.js", "team_phrases.js", "team_phrase_header.js"]);
 /* A film's stage is a light picture in both looks, so its blue words stand on white; and the map's legend shows the star itself, a mark. */
 const LEFT = { "var(--stage-blue)": /^prototype\/\w+_video\//, "#0047AB": /^prototype\/(ccr_atlas_graph\.js|skyview\.html)$/ };
 const COBI = Object.assign({}, LIGHT, roles(DARKS[1] ? DARKS[1][1] : "")), faults = [];
@@ -123,6 +123,9 @@ READ.forEach((f) => {
 check("(2) it read COBI's scripts and the pages with a dark look of their own", scripts > 150 && pages > 15, [scripts, pages]);
 check("(2) no served file gives a word a color that is blue in the dark", !faults.length, faults);
 check("(2) no served file turns an edge, a ring, a bar or a fill white with the word beside it", !edges.length, edges);
+/* The daily run writes parts of both dashboard files again, from its own text and from the activity card's template: an old color left there would come back. */
+const DAILY = ["excel_to_dashboard.py", "college_activity_template.html"], back = DAILY.flatMap((f) => blueWords(read(f), COBI).map((w) => f + ":" + w));
+check("(2) the daily run writes no blue word back into the dashboard files", DAILY.every((f) => /var\(--link-text\)/.test(read(f))) && !back.length, back);
 /* A script of COBI's that another page runs too: that page may hold no such role, and a word whose role is missing takes the color of the text around it. So the
    role the word had before stands behind the new one. The funding page brings in a college's outlook this way, while it runs. */
 const BARE = /var\(--(?:link-text|light-blue-text)\s*\)/, near = (f, s) => [s, path.join(path.dirname(f), s)].map(path.normalize).find((p) => fs.existsSync(path.join(ROOT, p)));
