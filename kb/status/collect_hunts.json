@@ -7581,8 +7581,8 @@
     {
       "kind": "outline_reread",
       "college": "College of the Siskiyous",
-      "source": "Its catalog's course pages (kb/course_outcomes/siskiyous) and the trial of December 31, 2026 through eLumen's public view (run 53056598512)",
-      "reason": "178 of its 282 courses on Active programs hold no objectives, and 2 of the 282 hold no outcomes either. Its catalog prints objectives for some courses and none for these. On December 31 COBI opened the outlines of 5 of them, and none lists an objective.",
+      "source": "Its catalog's course pages (kb/course_outcomes/siskiyous) and all 829 outlines of its eLumen catalog, read January 1, 2027 (run 53171442589, kb/course_outcomes/elumen_siskiyous)",
+      "reason": "176 of its 282 courses on Active programs hold no objectives. On January 1, 2027 COBI read all 829 outlines in the college's eLumen catalog: 152 list objectives, and none of these 176 does.",
       "found_on": "2026-12-31",
       "frees": {
         "n": 2,
