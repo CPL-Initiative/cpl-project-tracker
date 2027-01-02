@@ -1,4 +1,40 @@
-{"about": "After the January 1 night build: one outline read from an archived copy, two colleges whose subject listings changed, and the staff page", "pages": [
- {"name": "Foothill: a course whose outline is an archived copy", "at": "#cpl-pathways/college/Foothill%20College/record/11827/course/APPT%20190", "root": "body", "must": ["APPT 190", "outcomes|objectives"], "never": ["undefined", "\\bNaN\\b"], "steps": ["Student"]},
- {"name": "Foothill: the program", "at": "#cpl-pathways/college/Foothill%20College/record/11827", "root": "body", "must": ["Plumbing and Pipefitting Apprenticeship"], "never": ["undefined", "\\bNaN\\b"], "steps": ["Student"]}
-]}
+{
+ "about": "By occupation on a college's own page, after the match was mended",
+ "pages": [
+  {
+   "name": "Cabrillo: by occupation",
+   "at": "#cpl-pathways/college/Cabrillo%20College",
+   "root": "main, body",
+   "must": [
+    "Dental Hygien",
+    "about 40%"
+   ],
+   "never": [
+    "Dispatchers",
+    "undefined",
+    "\\bNaN\\b"
+   ],
+   "steps": [
+    "College",
+    "By occupation"
+   ]
+  },
+  {
+   "name": "Butte: by occupation",
+   "at": "#cpl-pathways/college/Butte%20College",
+   "root": "main, body",
+   "must": [
+    "about 40%"
+   ],
+   "never": [
+    "Dispatchers",
+    "undefined",
+    "\\bNaN\\b"
+   ],
+   "steps": [
+    "College",
+    "By occupation"
+   ]
+  }
+ ]
+}
