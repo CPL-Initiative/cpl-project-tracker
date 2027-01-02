@@ -3,21 +3,21 @@
  "_rule": "M-IDs only, never C-ID or CCN; CTE by the TOP manual's asterisk; credit; at least 5 districts; fewer than two districts print enough outcome text; no shell titles. Ranked by districts reached per outline needed. Each course is a member in a district with no outcome text for its M-ID yet, at a college already read where one is, nearest the M-ID's title.",
  "_sources": {
   "members": "unified_courses_members.js generated 2027-01-01 08:14",
-  "compare": "kb/status/mid_outcomes_compare_2027-01-01.json.gz",
-  "compare_date": "2027-01-01",
+  "compare": "kb/status/mid_outcomes_compare_2027-01-02.json.gz",
+  "compare_date": "2027-01-02",
   "cte": "kb/coci_minted_courses.json"
  },
  "totals": {
-  "listed": 23,
-  "mids": 20,
-  "candidate_mids": 20,
+  "listed": 20,
+  "mids": 18,
+  "candidate_mids": 18,
   "skipped": {
    "not an M-ID": 563,
    "not CTE": 40416,
    "not credit": 1325,
    "shell title": 16,
    "few districts": 5975,
-   "already comparable": 1133
+   "already comparable": 1135
   }
  },
  "courses": [
@@ -151,22 +151,6 @@
   },
   {
    "rank": 9,
-   "college": "Compton College",
-   "college_read": true,
-   "code": "ACR 125",
-   "course_title": "Energy Efficient Residential, Commercial and Industrial Air Conditioning",
-   "units": 4,
-   "mid": "CNST M1132",
-   "mid_title": "Energy Efficient Residential, Commercial and Industrial Air Conditioning",
-   "discipline": "Construction Technology",
-   "districts": 5,
-   "members": 5,
-   "districts_with_text": 1,
-   "class_now": "Not enough text",
-   "why": "one more district's outline makes this M-ID comparable"
-  },
-  {
-   "rank": 10,
    "college": "Lassen College",
    "college_read": true,
    "code": "AJ 65",
@@ -182,7 +166,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 11,
+   "rank": 10,
    "college": "Gavilan College",
    "college_read": true,
    "code": "JLE 159",
@@ -198,7 +182,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 12,
+   "rank": 11,
    "college": "Gavilan College",
    "college_read": true,
    "code": "JLE 155S",
@@ -214,7 +198,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 13,
+   "rank": 12,
    "college": "Chabot College",
    "college_read": true,
    "code": "DHYG 40",
@@ -230,7 +214,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 14,
+   "rank": 13,
    "college": "Crafton Hills College",
    "college_read": true,
    "code": "FIRET 31",
@@ -246,7 +230,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 15,
+   "rank": 14,
    "college": "Allan Hancock College",
    "college_read": true,
    "code": "FT 332",
@@ -262,15 +246,15 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 16,
-   "college": "Compton College",
+   "rank": 15,
+   "college": "American River College",
    "college_read": true,
-   "code": "CIS 140",
-   "course_title": " Introduction to Networks Cisco 1",
-   "units": 3,
-   "mid": "ITIS M1003",
-   "mid_title": "Introduction to Networks Cisco 1",
-   "discipline": "Computer Information Systems",
+   "code": "FIRE 1102",
+   "course_title": "Fire Control 4A (Ignitable Liquids and Gases Awareness/Operations)",
+   "units": 0.3,
+   "mid": "FIRE M1192",
+   "mid_title": "Fire Control 4A (Ignitable Liquids and Gases Awareness/Operations)",
+   "discipline": "Fire Technology",
    "districts": 5,
    "members": 5,
    "districts_with_text": 1,
@@ -278,7 +262,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 17,
+   "rank": 16,
    "college": "Gavilan College",
    "college_read": true,
    "code": "JFT 14",
@@ -294,7 +278,7 @@
    "why": "one more district's outline makes this M-ID comparable"
   },
   {
-   "rank": 18,
+   "rank": 17,
    "college": "Cypress College",
    "college_read": true,
    "code": "AT 130 C",
@@ -310,7 +294,7 @@
    "why": "no district's outline prints outcomes for this M-ID yet; this is one of two"
   },
   {
-   "rank": 19,
+   "rank": 18,
    "college": "College of Alameda",
    "college_read": true,
    "code": "ATECH 40",
@@ -326,7 +310,7 @@
    "why": "no district's outline prints outcomes for this M-ID yet; this is one of two"
   },
   {
-   "rank": 20,
+   "rank": 19,
    "college": "Chabot College",
    "college_read": true,
    "code": "ADMJ 9954",
@@ -342,7 +326,7 @@
    "why": "no district's outline prints outcomes for this M-ID yet; this is one of two"
   },
   {
-   "rank": 21,
+   "rank": 20,
    "college": "Gavilan College",
    "college_read": true,
    "code": "JLE 135",
@@ -353,38 +337,6 @@
    "discipline": "Administration of Justice",
    "districts": 5,
    "members": 6,
-   "districts_with_text": 0,
-   "class_now": "Not enough text",
-   "why": "no district's outline prints outcomes for this M-ID yet; this is one of two"
-  },
-  {
-   "rank": 22,
-   "college": "American River College",
-   "college_read": true,
-   "code": "FIRE 1102",
-   "course_title": "Fire Control 4A (Ignitable Liquids and Gases Awareness/Operations)",
-   "units": 0.3,
-   "mid": "FIRE M1192",
-   "mid_title": "Fire Control 4A (Ignitable Liquids and Gases Awareness/Operations)",
-   "discipline": "Fire Technology",
-   "districts": 5,
-   "members": 5,
-   "districts_with_text": 0,
-   "class_now": "Not enough text",
-   "why": "no district's outline prints outcomes for this M-ID yet; this is one of two"
-  },
-  {
-   "rank": 23,
-   "college": "College of the Siskiyous",
-   "college_read": true,
-   "code": "FIRE 9007",
-   "course_title": "Fire Control 4A - Ignitable Liquids and Gases Awareness/Operations",
-   "units": 0.5,
-   "mid": "FIRE M1192",
-   "mid_title": "Fire Control 4A (Ignitable Liquids and Gases Awareness/Operations)",
-   "discipline": "Fire Technology",
-   "districts": 5,
-   "members": 5,
    "districts_with_text": 0,
    "class_now": "Not enough text",
    "why": "no district's outline prints outcomes for this M-ID yet; this is one of two"
