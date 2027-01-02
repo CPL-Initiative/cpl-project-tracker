@@ -1535,9 +1535,10 @@ SANTA_ANA = os.path.join(ROOT, "kb", "course_outcomes", "trial_41436124244")
 ELUMEN_URL = "https://api-prod.elumenapp.com/catalog/sites/publish/content/24-25,course,weld1?tenant=mission.elumenapp.com"
 OTHER_URL = "https://outlines.example.edu/WELD1"
 # Each mark of an empty field the table held on 2026-12-29, with other capitals of three of them, and two that came with
-# the reads of 2026-12-31 (College of the Redwoods' MA 152 and PE 300, Cerro Coso's ADMJ C145).
+# the reads of 2026-12-31 (College of the Redwoods' MA 152 and PE 300, Cerro Coso's ADMJ C145); the last is a computer's
+# own mark (College of the Siskiyous' EMS 2949, 2027-01-01).
 EMPTY_MARKS = ["N/A", "n/a", "NULL", '"NULL"', "None", "Not applicable", "Not Applicable", "To be determined",
-               "To Be Determined", "No SLO available", "No objective available", "[none]", "[None]", "SEE APPENDIX I"]
+               "To Be Determined", "No SLO available", "No objective available", "[none]", "[None]", "SEE APPENDIX I", "NaN"]
 # Real lines of the same table and its neighbors: skills and topics that open or end with such a word, a button of a
 # drawing or keyboarding course, the tails of sentences cut in two, and labels nothing shows to be empty.
 REAL = ["Print", "Print.", "Print reports", "Save", "Menu", "Back stroke", "back to top", "Back to top-level domains.",
@@ -1546,7 +1547,8 @@ REAL = ["Print", "Print.", "Print reports", "Save", "Menu", "Back stroke", "back
         "Copyright", "Copyright \u00a9 2026", "NA", "Na", "DELETE", "Description", "none", "None of the listed methods",
         "null", "NULL values in a query", "N/A values in a data set", "Not applicable to a fixed asset.", "outcome.",
         "outcomes.", "Careers", "Diversity", "Diversity:", "General Education Status", "To be determined by the lab.",
-        "See appendix I for the list of knots.", "See appendixes before the lab.", "[none of these]"]
+        "See appendix I for the list of knots.", "See appendixes before the lab.", "[none of these]",
+        "nan", "NAN", "Nan", "NaN values in a data set", "Replace each NaN.", "Nanotechnology", "Bake naan."]
 
 
 def lists_after(slos=(), objs=(), url=ELUMEN_URL):
@@ -1715,6 +1717,42 @@ def _():
     settled = [reader.settle_lists(p) for p in pages]
     again, skipped_again = rows_of(settled)
     assert again == got and "\n".join(load.page_word_lines()) == printed and skipped_again == skipped, load.PAGE_WORDS
+
+
+@check("a filed list of only NaN posts nothing and the skip names it; beside real lines it leaves alone, and without the rule it would load")
+def _():
+    import tempfile
+    load = module("load_nan", "kb", "_course_outcomes_load.py")
+    (path,) = glob.glob(os.path.join(ROOT, "kb", "course_outcomes", "elumen_siskiyous", "read_53171442589_p*.json"))
+    doc = json.load(open(path))
+    only = [r for r in doc["rows"] if r.get("outcomes") == ["NaN"]]
+    assert sorted(r["code"] for r in only) == ["EMS 2949", "WELD2949"], [r["code"] for r in only]
+    real = next(r for r in doc["rows"] if len(r.get("outcomes") or []) > 2 and r["shape"] == "list" and not r.get("maps_to"))
+    mixed = real["outcomes"][:1] + ["NaN"] + real["outcomes"][1:]
+    beside = {**real, "outcomes": mixed, "fingerprint": load.fingerprint(mixed)}
+
+    def rows_of(rows):
+        with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
+            json.dump({**doc, "rows": rows}, f)
+        try:
+            return load.rows_from([f.name], "elumen_siskiyous")
+        finally:
+            os.unlink(f.name)
+    got, skipped = rows_of(only + [beside])
+    assert {r["course_code"] for r in got} == {real["code"]}, got
+    assert [r["outcomes"] for r in got if r["kind"] == "slo"] == [real["outcomes"]], got
+    assert sorted(s["course_code"] for s in skipped) == ["EMS 2949", "WELD2949"], skipped
+    assert all("an SLO list that held only the page's own words (NaN), so no SLO" in s["why"] for s in skipped), skipped
+    receipt = load.receipt_of("elumen_siskiyous", "1", [path], got, skipped, [], None)
+    assert receipt["skipped"] == 2 and receipt["skipped_rows"] == skipped, receipt["skipped"]
+    # The guard is the rule's: with NaN out of EMPTY_FIELD the same read files both lists again.
+    rules, kept = sys.modules["_course_outcomes_headings"], sys.modules["_course_outcomes_headings"].EMPTY_FIELD
+    assert kept.pattern.endswith("|NaN"), kept.pattern
+    rules.EMPTY_FIELD = re.compile(kept.pattern[:-len("|NaN")])
+    try:
+        assert sorted(r["course_code"] for r in rows_of(only)[0]) == ["EMS 2949", "WELD2949"], "the rule is not what drops NaN"
+    finally:
+        rules.EMPTY_FIELD = kept
 
 
 # ── Another section, a page's approvals, an editor's note and a broken sentence (S880) ─────────────────────────────
