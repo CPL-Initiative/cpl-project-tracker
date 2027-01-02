@@ -1815,3 +1815,4 @@ The front page's code: `make`, `paintAsk`, `paintFigures`, `paintChecks`, `draw`
 - THE POINTER's second place (a college still to choose): helper ae24cf4915c60f657 works in wt-cc on claude/pointer-college-s881 (brief pointer_college.md): pictures and a clip for Sam first, no pull request.
 - Checkpoint 20's brief is written ($S/briefs/checkpoint20.md, for helper a1b711d2d3035920b, type checkpoint-docs): send it when #6223 is in. Human commits since the handoff: 6 at 10:43 PM PT.
 - A live look at two Foothill pages runs in the background (bxeqrxyd2, $S/look/pages_night2/).
+- 10:55 PM PT: THE OCCUPATION MATCH IS OPEN as #6226 (head 5d6bd0a5ed, low risk, ready; merges on its tests). My own sample: 42 of 44 pairs that show now hold up, 2 doubtful; of 36 that leave, 2 were right (one college). NEXT: once it is merged, `bash $S/aen/live_look.sh $S/aen/pages_occ.json "Occupations after the mended match" 6226` in the background, look, and a word to Sam.
