@@ -48,14 +48,15 @@
   "offers_after": 33176,
   "a_person_reads": 16
  },
- "row_count": 331,
+ "row_count": 345,
  "rows_by_kind": {
   "repoint": 32,
   "release": 35,
   "fold": 3,
   "course": 74,
   "bulk approval": 43,
-  "also listed": 144
+  "also listed": 144,
+  "title": 14
  },
  "builders": [],
  "before_the_merge": {
@@ -69,13 +70,299 @@
  "done_when": {
   "sql": "with old as (select s || ' M' || n from (values ('AGAS', '1018 1021 1033 1037 1038 1043 10GG 10GH 10GI 10GJ 10GK 10GY 10HH 10HJ 10HK 10HL 10HM 10HN 10IG 10IH 10JF 10NO 10NP 10UE 10UJ 10VK 1129'), ('AGMA', '1023 1073 10BE 10PJ 10QV 10QW 1114'), ('AGRI', '10IO 1127'), ('ARCH', '1009 1112'), ('ARTS', '1164 1557'), ('BRDC', '1016 1036 10JN 10JQ'), ('BSOT', '1043 1108 1477'), ('BUSI', '1084 10AJ 10DE 10ID 10JZ 10KV 10MC 10OU 10XD 10YH 10YX 1176 11EB 11EC 11LG 11NG 11NX 11SB 11SC 11SL 11TQ 1217 1246 1327 1444'), ('CDEV', '1183'), ('CNSM', '10CO'), ('CNST', '1012'), ('COMP', '1070 1490'), ('COUN', '10AF 10AK 10BA 10SD'), ('CRIM', '1126'), ('CSIS', '12NN 12NT 12NW 1496'), ('CULN', '1141 1157'), ('DRAF', '10CC 10JK'), ('EDTC', '1002'), ('ELCT', '1018 1021 1022 1055 1083 10AB 10AC 10AE 10AF 10AG 10AH 10AI 10AK 10AL 10AM 10AP 10AS 10AT 10AU 10AV 10AW 10AX 10AY 10BB 10BC 10BP 10BR 10BS 10BV 10BX 10BY 10CF 10CL 10CO 10CQ 10CS 10CX 10CY 10DE 10DI 10DJ 10DK 10DL 10DM 10DN 10DO 10DP 10DQ 10DS 10EB 10EC 10ED 10EF 10EG'), ('ELEC', '10GU'), ('ELET', '1068 1076 10CX 10MM'), ('EMST', '90BF'), ('ENVR', '10CX 10CY'), ('ENVS', '10CX 10DJ 10FS 10HH 10HI 10IO 10JJ 10MM 10MR 10MT 10ND 10SC 10SG'), ('FASH', '1020'), ('FCSH', '1038 1040 10GG 10IT'), ('FDNT', '10DG 10DS 90AE'), ('FIRE', '11HD 11HX'), ('FREN', '11IB'), ('GFCD', '9002'), ('HLTH', '1004 1005 1021 1022 1031 1033 1035 1036 1037 1044 1098 10CA 10CI 10CJ 10CQ 10EP 10IV 10IW 10IX 10JA 10KX 10OI 10OJ 10SV 10TL 10UT 10VU 10WD 1111 1156 1160 1177 1178 11BM 11DD 11DS 11FQ 1209 1226 1227 9006 9023 90AZ 90BA 90BB 90BC 90BD 90DO 90DP 90DQ 90DR 90DS 90DU 90DV 90EM 90FB 90FC 90FN 90FQ 90FR 90GG'), ('HUMA', '1057'), ('HVAC', '1031 10IN 10QI'), ('INDT', '1001 1018 1022 1026 1032 1040 1051 1053 1060 1073 1094 10CB 10DW 10ED 10ET 10FC 10FK 10HD 10HE 10IR 10IU 10KR 10LF 10LL 10MF 10MG 10MW 10NG 10OD 10OW 10PN 10PO 10PP 10PQ 10PT 10PV 10QH 10SS 10TW 10UX 10VA 10WT 10YP 10YT 1100 1117 1119 1121 1149 1150 1152 1153'), ('ITIS', '1060 1131 11BU 11QA 12JW'), ('MACH', '10DX 10ET 10HX'), ('MANU', '1016 10DH 10DO 10DW 10ED 10FQ 10FS 10FT 10FX 10GG 10HU 10HZ 10IB 10IC 10IH 10KE'), ('MULT', '10KB 10VM 10ZD'), ('NRSR', '1011 1027 1028 1032 1033 1034 1036 1037 1052 10AA 10KU 10KX 10KY 10NF 10NG 10NH 10NI 10NJ 10NK 10NL 10NM 10NN 10NO 10NV 11EF 11HJ 11HW 11IS 11JF 11JY 11KH 11OV 11PA 1210 1238 9003 9004 9006 9007 9008 90AV 90AW 90AX 90BA 90BB 90BC 90BD 90BE 90BF 90BG'), ('OSHA', '1014'), ('PHSC', '10AQ'), ('PUBS', '1002'), ('RADT', '10CI'), ('RSPT', '10ML'), ('SOCS', '1008 1020 10AB 9001'), ('SONO', '10CV'), ('VNRS', '10BG 10CM'), ('WELD', '10MM 10UI 10VE 1166 1181 9046'), ('WWKF', '1012 1013 10AA 10AB 10AV 10BA 10BF 10CR 10DL 10DM 10DQ 10DU 10DY')) v(s, l), unnest(string_to_array(l, ' ')) n), stand as (select s || ' M' || n from (values ('ANTM', '10GJ'), ('AUTO', '1012 10GR 10NL'), ('BRDC', '10IX'), ('CNST', '10SX 10WT'), ('CULN', '10BT'), ('ENVS', '1120'), ('HTEC', '10JY 1111'), ('HVAC', '10HG'), ('MDIR', '10ML'), ('MULT', '10CV'), ('NRSR', '10FY 11QB 11ST 11SU'), ('PCST', '1126'), ('PTAS', '10DL'), ('PUBS', '10QO'), ('RADT', '1041 10CJ'), ('RSPT', '10AU 10EY 10HU 10IX 10JL'), ('VNRS', '11HW 11JF 11KH'), ('WELD', '10RZ 10WH 10WT'), ('WWKF', '10EI')) v(s, l), unnest(string_to_array(l, ' ')) n), ours as (select course_id, field, value from public.kb_curation where reviewer_email = 'course-subject-moves@bot') select jsonb_build_object('ours', (select count(*) from ours), 'ours_md5', (select md5(string_agg(course_id || '|' || field || '|' || value, chr(10) order by course_id collate \"C\", field collate \"C\")) from ours), 'left_on_an_old_number', (select count(*) from public.kb_curation where course_id in (select * from old) or (field in ('merge_into', 'honors_of') and value in (select * from old))), 'still_folded_away', (select count(*) from public.kb_curation where field = 'merge_into' and course_id in (select * from stand)))",
   "expect": {
-   "ours": 253,
-   "ours_md5": "4f2d0ebcd28a27c644b99efda90ed90e",
+   "ours": 267,
+   "ours_md5": "67cb448aef8250dc3c7d78c3ef19fd59",
    "left_on_an_old_number": 0,
    "still_folded_away": 0
   }
  },
  "applied": null,
+ "names": [
+  {
+   "card": "ARTS M1338",
+   "now": "ARTS M1338",
+   "courses": 4,
+   "text": {
+    "before": "In this course, students create a portfolio from their previously completed creative, design, technical and graphic communication projects. Principles of graphic design are studied and applied. Topics include critical selection of contents, storyboard development, developing a project description, graphic layout, typography, and photography techniques of a studentÃ¢â‚¬â„¢s work. The fundamentals of a variety of digital applications are reviewed and applied to edit images, layout and visual presentation. Students must have completed at least three design or technical drawing courses in Architecture, Art or related disciplines and have at least five completed projects along with related drawings, artwork, and/or physical or digital models. Architecture students are recommended to take this course at the same time as ARC 201 or after completion of ARC 201.",
+    "from": [
+     "CCC000522430",
+     "CCC000570695",
+     "CCC000598604",
+     "CCC000612495"
+    ],
+    "after": "ThisÃ‚Â courseÃ‚Â coversÃ‚Â theÃ‚Â developmentÃ‚Â andÃ‚Â presentationÃ‚Â ofÃ‚Â aÃ‚Â professionalÃ‚Â fineÃ‚Â artÃ‚Â and_x000D_ graphicÃ‚Â designÃ‚Â portfolio.Ã‚Â EmphasisÃ‚Â isÃ‚Â onÃ‚Â theÃ‚Â selectionÃ‚Â ofÃ‚Â appropriateÃ‚Â work,Ã‚Â conceptual_x000D_ improvement,Ã‚Â andÃ‚Â methodsÃ‚Â ofÃ‚Â presentation,Ã‚Â includingÃ‚Â digitalÃ‚Â andÃ‚Â traditionalÃ‚Â formats._x000D_ StudentsÃ‚Â willÃ‚Â completeÃ‚Â aÃ‚Â professionalÃ‚Â resume,Ã‚Â coverÃ‚Â letter,Ã‚Â andÃ‚Â artist'sÃ‚Â statementÃ‚Â suitable_x000D_ forÃ‚Â transferÃ‚Â orÃ‚Â theÃ‚Â jobÃ‚Â market.Ã‚Â DMAÃ‚Â 91Ã‚Â isÃ‚Â alsoÃ‚Â listedÃ‚Â asÃ‚Â ARTÃ‚Â 91;Ã‚Â creditÃ‚Â willÃ‚Â beÃ‚Â givenÃ‚Â in_x000D_ eitherÃ‚Â area,Ã‚Â notÃ‚Â both.Ã‚Â DMAÃ‚Â 91Ã‚Â wasÃ‚Â formerlyÃ‚Â offeredÃ‚Â asÃ‚Â DMAÃ‚Â 191."
+   }
+  },
+  {
+   "card": "BIOL M1036",
+   "now": "BIOL M1036",
+   "courses": 4,
+   "text": {
+    "before": "Introduces the study of animal behavior with an emphasis on learning theory, especially classical and operant conditioning. Provides understanding on how to apply the concepts of ethology and behavior modification to the maintenance and training of animals under professional care. (Same as ANSC M09.)(Formerly ANSC M04, EATM M09.) Applies to Associate Degree. Transfer credit: CSU.",
+    "from": [
+     "CCC000286309",
+     "CCC000396145",
+     "CCC000396193",
+     "CCC000522406"
+    ],
+    "after": "Have you ever wondered why animals behave the way they do? This course explores the_x000D_ remarkable strategies animals use to survive and reproduce, from the challenges of growing up,_x000D_ finding food, and escaping predators to migrating, navigating, communicating, building shelters,_x000D_ competing for mates, courting, raising offspring, and engaging in complex social interactions._x000D_ Students have an opportunity to examine these behaviors through ecological and evolutionary_x000D_ perspectives to better understand the diversity of life and the adaptive value of behavior."
+   }
+  },
+  {
+   "card": "DIES M1027",
+   "now": "DIES M1027",
+   "courses": 5,
+   "title": {
+    "before": "Manual and Automatic Transmissions, Transaxles and Drive Trains",
+    "after": "Power Trains",
+    "saved": true
+   }
+  },
+  {
+   "card": "DIES M1042",
+   "now": "DIES M1042",
+   "courses": 5,
+   "title": {
+    "before": "Automotive Heating, Ventilation, Air Conditioning, and Advanced Electronics",
+    "after": "Transit Vehicle Heating, Ventilation, Air Conditioning",
+    "saved": true
+   }
+  },
+  {
+   "card": "ETHS M1187",
+   "now": "ETHS M1187",
+   "courses": 2,
+   "title": {
+    "before": "Peace, Nonviolence and Conflict Resolution",
+    "after": "Kumeyaay Conflict Resolution",
+    "saved": true
+   }
+  },
+  {
+   "card": "HEIT M1014",
+   "now": "HEIT M1014",
+   "courses": 3,
+   "title": {
+    "before": "Basic Pharmacology A",
+    "after": "Basic Pharmacology",
+    "saved": true
+   }
+  },
+  {
+   "card": "HLTH M1053",
+   "now": "HLTH M1053",
+   "courses": 2,
+   "title": {
+    "before": "Introduction to Pharmacology and Medication Administration",
+    "after": "Medication Calculations",
+    "saved": true
+   },
+   "text": {
+    "before": "This course covers the theory, principles and practice of fundamental calculations of medication dosages, including review of mathematical concepts.",
+    "from": [
+     "CCC000404414",
+     "CCC000422992"
+    ],
+    "after": "Explores basic concepts for safely administering medications and solutions in clinical settings. Explores the use of dimensional analysis. Develops problem-solving techniques using equivalencies and unit conversions."
+   }
+  },
+  {
+   "card": "HLTH M1226",
+   "now": "RADT M1226",
+   "courses": 1,
+   "text": {
+    "before": "The purpose of this course is to facilitate the transition from student nurse to the role of entry-level staff nurse. Emphasis is on the theoretical concepts of leadership and management. The student will integrate knowledge and skills pertinent to the role of manager of care for a group of patients and members of the health care team. The role of manager incorporates delegation, priority setting, legal-ethical issues, and health care delivery systems. Issues and trends relevant to professional nursing will be explored.",
+    "from": [
+     "CCC000533670"
+    ],
+    "after": "Provides a comprehensive review of patient care, radiographic procedures, radiation protection, image production and evaluation, equipment operation and maintenance and the State of California's Health Code, Title XVII regarding fluoroscopic radiation laws, and application/resume preparation. May be offered in a distance-learning format."
+   }
+  },
+  {
+   "card": "HVAC M1048",
+   "now": "HVAC M1048",
+   "courses": 2,
+   "text": {
+    "before": "This course is a study of the fundamentals of electrical theory including basic safety practices and a_x000D_ history of industrial electricity and electronics. Course topics include the theory and application of_x000D_ fundamental units of measurement, wire splicing, permanent magnets, electromagnets, and_x000D_ electrical/electronic symbols. This course includes a study of the theory of electricity sources including_x000D_ batteries, mechanical generators, photocells, and thermocouples. In addition, Basic Ohm's Law theory_x000D_ including calculations of Direct Current or DC voltage, DC current, resistance, DC power, inductance_x000D_ and capacitance in DC circuits is discussed. This course is designed as preparation for the major in_x000D_ electricity.",
+    "from": [
+     "CCC000561565",
+     "CCC000650710"
+    ],
+    "after": "This course introduces concepts of electrical principles used in air conditioning and refrigeration. Topics include meters, circuits, contactors, relays, thermostats, pressure switches, motors, overloads, circuitry, troubleshooting, Kirchhoffâ€™s Law, and Ohm's Law. Safety topics for the Heating, Ventilation, Air Conditioning and Refrigeration (HVACR) industry will also be covered. It is sponsored by the United Association of Union Plumbers, Fitters, Welders, and Service Technicians and is for apprenticeship only. Course enrollment is limited to those who have been accepted by the union local responsible for the section."
+   }
+  },
+  {
+   "card": "INDT M1073",
+   "now": "CARP M1074",
+   "courses": 1,
+   "text": {
+    "before": "A study of the principles behind energy generation and conversion that can be applied to modern electrical,_x000D_ mechanical, and chemical devices that use or produce power. Special emphasis will be given to the study of_x000D_ electricity as a renewable energy source. This course is not open to students who are enrolled in or have_x000D_ received credit for EL 128 or ET 128.",
+    "from": [
+     "CCC000532542"
+    ],
+    "after": "This course covers the roof structure principles necessary for installation of solar panels. Construction techniques and principles of roof framing and construction will be emphasized. Roof covering and flashing will also be a focus of the course. The installation and mounting of different panel mounting systems will also be demonstrated and covered in class."
+   }
+  },
+  {
+   "card": "JOUR M1095",
+   "now": "JOUR M1095",
+   "courses": 1,
+   "title": {
+    "before": "3D Animation: Introduction to Virtual Reality",
+    "after": "Virtual Reality Storytelling",
+    "saved": true
+   }
+  },
+  {
+   "card": "NRSR M1156",
+   "now": "NRSR M1156",
+   "courses": 20,
+   "text": {
+    "before": "NNA-80A : Nursing Learning Laboratory _x000D_ College: _x000D_ RIV_x000D_ Lab Hours: 27.000_x000D_ Outside-of-Class Hours: 0.000_x000D_ Total Student Learning Hours: 27.000_x000D_ Units: 0.50_x000D_ Grading Methods: Pass/No Pass_x000D_ Course Description_x000D_ Prerequisite: None_x000D_ Limitation on Enrollment (e.g. Performance tryout or audition): NNA-80 or NNA-81 or NNA-86_x000D_ Course Credit Recommendation: Non-Degree Credit_x000D_ _x000D_ An on-campus laboratory designed for structured practice and mastery of nursing skills necessary for providing safe patient-centered care. Provides instructional guidance to assist students to refine newly acquired skills and develop the competency level expected of entry-level nursing assistants. Provides additional lab hours for students requiring remediation or additional practice to master nursing skills. 27 hours laboratory. (TBA option)(Non-degree credit course). Pass/No Pass only.",
+    "from": [
+     "CCC000529033",
+     "CCC000532748",
+     "CCC000532784",
+     "CCC000532785",
+     "CCC000532801",
+     "CCC000532802",
+     "CCC000532804",
+     "CCC000532805",
+     "CCC000532848",
+     "CCC000533116",
+     "CCC000534806",
+     "CCC000534807",
+     "CCC000534808",
+     "CCC000534809",
+     "CCC000534810",
+     "CCC000534811",
+     "CCC000643905",
+     "CCC000643908",
+     "CCC000655926",
+     "CCC000657618"
+    ],
+    "after": "Prerequisite: None_x000D_ Corequisite: NVN-42_x000D_ Limitation on Enrollment (e.g. Performance tryout or audition): Admission to the Vocational Nursing program. and_x000D_ On-campus lab that incorporates the application of quality, safe, patient-centered care, leadership, caring, collaboration/communication, critical thinking, and informatics of the nurse using various learning activities. Lab provides opportunities for deliberate practice of nursing skills to attain mastery and apply clinical knowledge, communication, leadership, critical thinking, and informatics skills through active participation in simulated clinical scenarios focused on the nursing care required for diverse patient populations across the lifespan and alterations in mental health at a beginner novice level. The on-campus required lab course is designed to complement the clinical lab experiences performed off-campus. 27 hours laboratory. (TBA option) (Pass/No Pass only)"
+   }
+  },
+  {
+   "card": "NRSR M1199",
+   "now": "NRSR M1199",
+   "courses": 1,
+   "title": {
+    "before": "Med-Surg Voc Nursing 1",
+    "after": "Med Surg Nursing 1",
+    "saved": true
+   }
+  },
+  {
+   "card": "NRSR M1208",
+   "now": "NRSR M1208",
+   "courses": 1,
+   "title": {
+    "before": "Med-Surg Voc Nursing 2",
+    "after": "Med Surg Nursing 2",
+    "saved": true
+   }
+  },
+  {
+   "card": "NRSR M1215",
+   "now": "NRSR M1215",
+   "courses": 1,
+   "title": {
+    "before": "Med-Surg Voc Nursing 3",
+    "after": "Med Surg Nursing 3",
+    "saved": true
+   }
+  },
+  {
+   "card": "NRSR M9018",
+   "now": "NRSR M9018",
+   "courses": 1,
+   "text": {
+    "before": "Demonstration and student practice of the core skills requiring mastery, in preparation for the state competency evaluation for the California Department of Public Health (CDPH) Certified Nurse Assistant(CNA) exam.",
+    "from": [
+     "CCC000411318"
+    ],
+    "after": "The focus of this clinical course is to provide the opportunity for skill performance and transfer of theory to the clinical setting. The clinical setting will include the Health Sciences Learning Center laboratory and non-acute clinical environments with focus on the older adult."
+   }
+  },
+  {
+   "card": "PTAS M1006",
+   "now": "PTAS M1006",
+   "courses": 3,
+   "text": {
+    "before": "This course examines the principles of computed tomography, including system components, data acquisition, cross-sectional anatomy, image reconstruction, and radiation safety. Advanced imaging modalities are introduced to expand student understanding of specialized diagnostic procedures and emerging technologies in radiologic science. Emphasis is placed on image analysis, patient-centered care, professional standards, and clinical decision-making to prepare students for advanced practice and certification examinations.",
+    "from": [
+     "CCC000284852"
+    ],
+    "after": "This course introduces the theory and application of massage, soft tissue mobilization techniques, and biofeedback by physical therapist assistants. Through laboratory practice and case-based learning activities, students develop skills in utilizing these modalities and procedures in comprehensive implementation of the physical therapy plan of care."
+   }
+  },
+  {
+   "card": "PTAS M1030",
+   "now": "PTAS M1030",
+   "courses": 1,
+   "title": {
+    "before": "Patient Care 2: Respiratory Pathophysiology",
+    "after": "Pathophysiology 2",
+    "saved": true
+   }
+  },
+  {
+   "card": "RSPT M1074",
+   "now": "RSPT M1074",
+   "courses": 1,
+   "title": {
+    "before": "Introduction to Respiratory Therapy Ventilators",
+    "after": "Ventilators and Respiratory Management",
+    "saved": true
+   }
+  },
+  {
+   "card": "VNRS M1027",
+   "now": "VNRS M1027",
+   "courses": 1,
+   "title": {
+    "before": "Basic Principles of Respiratory Pathophysiology",
+    "after": "Principles of Pathophysiology",
+    "saved": true
+   }
+  },
+  {
+   "card": "WELD M1111",
+   "now": "WELD M1111",
+   "courses": 1,
+   "title": {
+    "before": "IW - Detailing/Reinforcing Iron",
+    "after": "Welding 1 - Reinforcing",
+    "saved": true
+   },
+   "text": {
+    "before": "This course will provide insight into the job_x000D_ performed by the detailer of reinforcing iron.Ã‚Â _x000D_ Content includes reading and interpreting the communication instruments_x000D_ that are the products of the detailerÃ¢â‚¬â„¢s skills such as placing drawings, the_x000D_ bar lists, the bar schedules.Ã‚Â These are_x000D_ the instruments that guide the fabrication of reinforcing bars in the shop and_x000D_ their proper placement in the field.Ã‚Â _x000D_ This class shows how these documents are assembled and from what sources_x000D_ information is derived.Ã‚Â Mechanical drawings,_x000D_ math computation skills, and blue prints are covered.",
+    "from": [
+     "CCC000644364"
+    ],
+    "after": "This course introduces basic understanding of the structure of ferrous metals and their reactions to heat. This course also provides knowledge of the equipment and materials employed in the use of shielded metal-arc, gas shielded-arc, and oxy-acetylene welding."
+   }
+  },
+  {
+   "card": "WELD M9012",
+   "now": "WELD M9012",
+   "courses": 1,
+   "title": {
+    "before": "IW Ironworker History Reinforcing",
+    "after": "Welding 2 - Reinforcing",
+    "saved": true
+   },
+   "text": {
+    "before": "This course will acquaint the apprentice with specifications that constitute a safe and healthful_x000D_ working environment under OSHA. It provides an introduction to the rights and obligations that_x000D_ this act imposes. The apprentice will have an overview of construction blueprints commonly used_x000D_ with emphasis on its function and interpretation. This course offers a brief review of the basic_x000D_ math skill and the opportunity to apply these skills in solving typical problems that are apt to arise_x000D_ in the construction trades.",
+    "from": [
+     "CCC000425899"
+    ],
+    "after": "This course will introduce the apprentice to a basic understanding of the structure of ferrous_x000D_ metals and their reactions to heat. It provides knowledge and basic skills in the equipment and_x000D_ materials employed in the use of shielded metal-arc, gas shielded-arc, and oxy-acetylene welding."
+   }
+  }
+ ],
  "titles": [
   {
    "course": "HTEC M10DS",
@@ -100,7 +387,7 @@
    "college": "Cerritos College",
    "course": "AED 40.5",
    "course_title": "Iw-Mixed Base-Reinforcing",
-   "goes_to": "CNST M10TH",
+   "goes_to": "CNST M90DC",
    "names": "IWAP 40.5, IW - Mixed Base - Reinforcing",
    "moves": false,
    "why": "it names IWAP 40.5, IW - Mixed Base - Reinforcing",
@@ -115,13 +402,13 @@
    "college": "Cerritos College",
    "course": "IWAP 40.5",
    "course_title": "IW - Mixed Base - Reinforcing",
-   "goes_to": "CNST M10TH",
+   "goes_to": "CNST M90DC",
    "names": "IWAP 40.5, IW - Mixed Base - Reinforcing",
    "moves": true,
    "why": "it names this course of this college",
    "file": "kb/coci_articulations.json",
    "before": "WELD M9012",
-   "after": "CNST M10TH"
+   "after": "CNST M90DC"
   }
  ],
  "common_courses_left_with_no_credit_record": [
@@ -242,7 +529,7 @@
     "saved_by": "automerge-titlelane-v1@bot",
     "saved_at": "2026-06-13T17:47:56.243497+00:00"
    },
-   "after": "CNST M10TH",
+   "after": "CNST M90DC",
    "numbers": [
     0
    ],
@@ -257,7 +544,7 @@
     "saved_by": "automerge-titlelane-v1@bot",
     "saved_at": "2026-06-13T17:47:56.243497+00:00"
    },
-   "after": "CNST M10TH",
+   "after": "CNST M90DC",
    "numbers": [
     0
    ],
@@ -1391,7 +1678,7 @@
    "course_id": "CN:CCC000420731",
    "field": "merge_into",
    "before": null,
-   "after": "CNST M10TH",
+   "after": "CNST M90DC",
    "numbers": [
     0
    ],
@@ -1589,7 +1876,7 @@
    "course_id": "CN:CCC000584530",
    "field": "merge_into",
    "before": null,
-   "after": "CNST M10TH",
+   "after": "CNST M90DC",
    "numbers": [
     0
    ],
@@ -1897,7 +2184,7 @@
    "course_id": "CN:CCC000650870",
    "field": "merge_into",
    "before": null,
-   "after": "HTEC M10KA",
+   "after": "HTEC M90CO",
    "numbers": [
     0
    ],
@@ -4216,6 +4503,216 @@
    "field": "cross_listed_disciplines",
    "before": null,
    "after": "Furniture Making",
+   "numbers": [
+    0
+   ],
+   "courses": 0
+  },
+  {
+   "kind": "title",
+   "course_id": "DIES M1027",
+   "field": "unified_title",
+   "before": {
+    "value": "Manual and Automatic Transmissions, Transaxles and Drive Trains",
+    "saved_by": "automerge-titlelane-v1@bot",
+    "saved_at": "2026-06-13T17:47:56.243497+00:00"
+   },
+   "after": "Power Trains",
+   "numbers": [
+    0
+   ],
+   "courses": 0
+  },
+  {
+   "kind": "title",
+   "course_id": "DIES M1042",
+   "field": "unified_title",
+   "before": {
+    "value": "Automotive Heating, Ventilation, Air Conditioning, and Advanced Electronics",
+    "saved_by": "automerge-titlelane-v1@bot",
+    "saved_at": "2026-06-13T17:47:56.243497+00:00"
+   },
+   "after": "Transit Vehicle Heating, Ventilation, Air Conditioning",
+   "numbers": [
+    0
+   ],
+   "courses": 0
+  },
+  {
+   "kind": "title",
+   "course_id": "ETHS M1187",
+   "field": "unified_title",
+   "before": {
+    "value": "Peace, Nonviolence and Conflict Resolution",
+    "saved_by": "automerge-titlelane-v1@bot",
+    "saved_at": "2026-06-13T17:47:56.243497+00:00"
+   },
+   "after": "Kumeyaay Conflict Resolution",
+   "numbers": [
+    0
+   ],
+   "courses": 0
+  },
+  {
+   "kind": "title",
+   "course_id": "HEIT M1014",
+   "field": "unified_title",
+   "before": {
+    "value": "Basic Pharmacology A",
+    "saved_by": "automerge-v1@bot",
+    "saved_at": "2026-06-12T22:47:01.69179+00:00"
+   },
+   "after": "Basic Pharmacology",
+   "numbers": [
+    0
+   ],
+   "courses": 0
+  },
+  {
+   "kind": "title",
+   "course_id": "HLTH M1053",
+   "field": "unified_title",
+   "before": {
+    "value": "Introduction to Pharmacology and Medication Administration",
+    "saved_by": "automerge-titlelane-v1@bot",
+    "saved_at": "2026-06-13T17:47:56.243497+00:00"
+   },
+   "after": "Medication Calculations",
+   "numbers": [
+    0
+   ],
+   "courses": 0
+  },
+  {
+   "kind": "title",
+   "course_id": "JOUR M1095",
+   "field": "unified_title",
+   "before": {
+    "value": "3D Animation: Introduction to Virtual Reality",
+    "saved_by": "automerge-titlelane-v1@bot",
+    "saved_at": "2026-06-13T17:47:56.243497+00:00"
+   },
+   "after": "Virtual Reality Storytelling",
+   "numbers": [
+    0
+   ],
+   "courses": 0
+  },
+  {
+   "kind": "title",
+   "course_id": "NRSR M1199",
+   "field": "unified_title",
+   "before": {
+    "value": "Med-Surg Voc Nursing 1",
+    "saved_by": "automerge-titlelane-v1@bot",
+    "saved_at": "2026-06-13T17:47:56.243497+00:00"
+   },
+   "after": "Med Surg Nursing 1",
+   "numbers": [
+    0
+   ],
+   "courses": 0
+  },
+  {
+   "kind": "title",
+   "course_id": "NRSR M1208",
+   "field": "unified_title",
+   "before": {
+    "value": "Med-Surg Voc Nursing 2",
+    "saved_by": "automerge-titlelane-v1@bot",
+    "saved_at": "2026-06-13T17:47:56.243497+00:00"
+   },
+   "after": "Med Surg Nursing 2",
+   "numbers": [
+    0
+   ],
+   "courses": 0
+  },
+  {
+   "kind": "title",
+   "course_id": "NRSR M1215",
+   "field": "unified_title",
+   "before": {
+    "value": "Med-Surg Voc Nursing 3",
+    "saved_by": "automerge-titlelane-v1@bot",
+    "saved_at": "2026-06-13T17:47:56.243497+00:00"
+   },
+   "after": "Med Surg Nursing 3",
+   "numbers": [
+    0
+   ],
+   "courses": 0
+  },
+  {
+   "kind": "title",
+   "course_id": "PTAS M1030",
+   "field": "unified_title",
+   "before": {
+    "value": "Patient Care 2: Respiratory Pathophysiology",
+    "saved_by": "automerge-titlelane-v1@bot",
+    "saved_at": "2026-06-13T17:47:56.243497+00:00"
+   },
+   "after": "Pathophysiology 2",
+   "numbers": [
+    0
+   ],
+   "courses": 0
+  },
+  {
+   "kind": "title",
+   "course_id": "RSPT M1074",
+   "field": "unified_title",
+   "before": {
+    "value": "Introduction to Respiratory Therapy Ventilators",
+    "saved_by": "automerge-titlelane-v1@bot",
+    "saved_at": "2026-06-13T17:47:56.243497+00:00"
+   },
+   "after": "Ventilators and Respiratory Management",
+   "numbers": [
+    0
+   ],
+   "courses": 0
+  },
+  {
+   "kind": "title",
+   "course_id": "VNRS M1027",
+   "field": "unified_title",
+   "before": {
+    "value": "Basic Principles of Respiratory Pathophysiology",
+    "saved_by": "automerge-titlelane-v1@bot",
+    "saved_at": "2026-06-13T17:47:56.243497+00:00"
+   },
+   "after": "Principles of Pathophysiology",
+   "numbers": [
+    0
+   ],
+   "courses": 0
+  },
+  {
+   "kind": "title",
+   "course_id": "WELD M1111",
+   "field": "unified_title",
+   "before": {
+    "value": "IW - Detailing/Reinforcing Iron",
+    "saved_by": "automerge-titlelane-v1@bot",
+    "saved_at": "2026-06-13T17:47:56.243497+00:00"
+   },
+   "after": "Welding 1 - Reinforcing",
+   "numbers": [
+    0
+   ],
+   "courses": 0
+  },
+  {
+   "kind": "title",
+   "course_id": "WELD M9012",
+   "field": "unified_title",
+   "before": {
+    "value": "IW Ironworker History Reinforcing",
+    "saved_by": "automerge-titlelane-v1@bot",
+    "saved_at": "2026-06-13T17:47:56.243497+00:00"
+   },
+   "after": "Welding 2 - Reinforcing",
    "numbers": [
     0
    ],

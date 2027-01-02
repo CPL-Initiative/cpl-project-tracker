@@ -912,7 +912,7 @@ check("to confirm (fixture) ⭐: no course a person ruled on is offered: not one
 _r2 = _ruled([dict(_mv, ruling="keep", to=None, at="2026-12-24T06:00:00-08:00"), _mv])
 check("to confirm (fixture): the newest ruling on a course stands, whatever its place in the file", _r2[:4] == (_all6 - {"ARTS M1"}, 5, 0, 1), _r2)
 _was = DC.current_map
-DC.current_map = lambda ids, live: {i: {"ARTS M0": "ARTS M1"}.get(i, i) for i in ids}   # ARTS M0 became ARTS M1 at a re-mint
+DC.current_map = lambda ids, live, when=None: {i: {"ARTS M0": "ARTS M1"}.get(i, i) for i in ids}   # ARTS M0 became ARTS M1 at a re-mint
 _r3 = _ruled([dict(_mv, mid="ARTS M0"), dict(_mv, ruling="keep", to=None, at="2026-12-24T06:00:00-08:00")])
 check("to confirm (fixture) ⭐: a newer keep under a course's new number stands over an older move under its old one (COBIx on #5538)", _r3[:4] == (_all6 - {"ARTS M1"}, 5, 0, 1), _r3)
 _r4 = _ruled([dict(_mv, mid="ARTS M0", at="2026-12-24T06:00:00-08:00"), dict(_mv, ruling="keep", to=None)])
@@ -951,7 +951,7 @@ check("to confirm (fixture): the remint's own file wins over the committed list,
       _bo["batch_source"] == DC.BATCH and _bo["batch1_ids"] == ["BUSI M1"], (_bo["batch_source"], _bo["batch1_ids"]))
 check("to confirm: a stored batch id that is no longer a card resolves through kb/alias_chain.py, never a copy of the chain",
       "alias_chain.resolve_id" in open(os.path.join(ROOT, "kb", "_disciplines_to_confirm.py"), encoding="utf-8").read()
-      and DC._current({"KINE M1"}, {"KINE M1": {}}) == {"KINE M1"})
+      and DC._batch_now({"KINE M1"}, None, {"KINE M1": {}}) == {"KINE M1"})
 _st = DC.build(_confirm_fixture(filed=[{"code": "KIN", "discipline": "Kinesiology", "at": "2026-12-17T10:00:00"}]))
 check("to confirm (fixture): the statewide filing settles its row, and its cards stop waiting",
       [(r["local_code"], bool(r["settled"])) for r in _st["filings_owed"]] == [("KIN", True), ("ART", False)]

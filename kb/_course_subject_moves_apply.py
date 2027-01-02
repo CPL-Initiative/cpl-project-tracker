@@ -62,6 +62,24 @@ BULK = sync.BULK_CONFIRM_FIELD
 READ_FIELDS = sync.FIELDS | {BULK, "mid_member_confirm"}
 GO = "Sam, typed in session on January 1, 2027, " + "; ".join(w + (" (%s)" % slug if slug else "") for w, slug in M.RULING)
 PY = sys.executable
+LAND_COMMIT = "git log -1 --format=%%H --diff-filter=A -- %s" % (OUT + "/rollback.json")
+# What the land leaves for after its daily build, in order: (what it mends, the command, who runs it, how it is undone).
+AFTER = (
+    ("The live rows are as this pass left them", "`done_when` of `%s` on the live table" % RECEIPT, "the session, one read", "nothing to undo"),
+    ("The live copy of the credit records", "`credential-catalog-sync.yml`", "the session dispatches it", "run it again after the undo's daily build"),
+    ("The C-ID pattern folds: a course on that list that now sits on its C-ID has landed", "`python3 kb/_build_cid_pattern_folds.py --refresh`",
+     "the session, in a small pull request of its own", "`git revert` that commit"),
+    ("SkyView's map: most of the courses that took another number still stand on the old subject's island, and a course that stands again has no "
+     "point. Five subjects have no island yet; each gets one in open space, and no other island moves",
+     "`python3 kb/_skyview_place_new_ids.py --new-islands --write`, then `python3 kb/_build_ccr_universe.py --cid-only`, `python3 kb/_build_ccr_cpl.py "
+     "--quiet`, `python3 kb/_build_ccr_sky.py --quiet` and every `tests/ccr_*` test. It writes `prototype/ccr_universe.json`, "
+     "`ccr_universe_members.json`, `ccr_universe_cid.json`, `ccr_cpl.json` and `ccr_sky.json`",
+     "the session, in a small pull request of its own", "`git revert` that commit"),
+    ("*Matches at other colleges* on the program pages, which name a course by its number", "`nice python3 kb/_build_roep_display.py` and "
+     "`python3 tests/roep_display_test.py`; after that merge, `program-requirements-college.yml` with `step=display`",
+     "the session, in a small pull request of its own, then one dispatch", "`git revert` that commit, then the same dispatch"),
+    ("Drafted descriptions written from classes that left; the page shows a draft first", "`python3 kb/draft_descriptions.py stale`, then its `pages`, "
+     "`check` and `store` with the word stale", "the session", "`git revert` that commit"))
 # Each inner list runs side by side; a list starts when the one before it is done.
 STEPS = (
     (("kb/_post_apply_chain.py",),),
@@ -85,6 +103,11 @@ def pieces(text, by):
 
 def sha(data):
     return hashlib.sha256(data).hexdigest()
+
+
+def cut(text, n=150):
+    text = re.sub(r"\s+", " ", re.sub(r"_x000D_|[^\x00-\x7f]+", " ", text or "")).strip()
+    return text if len(text) <= n else text[:n].rsplit(" ", 1)[0] + "..."
 
 
 def delta(before, after):
@@ -283,6 +306,13 @@ def with_followers(p, overlay, read=None):
                 left.append("%s keeps a person's own second subjects, %s; the ruling adds %s" % (card, ", ".join(held), ", ".join(more) or "nothing"))
             else:
                 row("also listed", card, "cross_listed_disciplines", was, ", ".join(after) or None)
+    for r in p["names"]:
+        if (r.get("title") or {}).get("saved"):
+            card, e = r["card"], saved[r["card"]]
+            live = at.get((card, "unified_title")) or [0, 0, r["title"]["before"], e.get("reviewed_by"), e.get("reviewed_at"), False]
+            if is_person(live[3]) or live[5] or live[2] != r["title"]["before"]:
+                raise SystemExit("%s: its title was saved since the plan; plan again" % card)
+            row("title", card, "unified_title", {"value": live[2], "saved_by": live[3], "saved_at": live[4]}, r["title"]["after"])
     return dict(p, rows=p["rows"] + rows, left_as_saved=left)
 
 
@@ -487,7 +517,8 @@ SAID = {"repoint": "%d change: an earlier card that brings only courses of one n
         "course": "%d are new: a course that leaves by itself names its home",
         "bulk approval": "%d go: a bulk approval that names the subject its common course leaves",
         "subject": "%d change: a pass's subject row takes the new subject",
-        "also listed": "%d name the second subjects a ruling asks for"}
+        "also listed": "%d name the second subjects a ruling asks for",
+        "title": "%d change: a common course titled by a class that leaves takes the most common title of the classes that stay"}
 
 
 def added_to(rows):
@@ -575,6 +606,13 @@ def report(p, diffs, riding, src, state):
           % ("; ".join("%s, %s, from %s" % (p["alias"].get(e["home"], e["home"]), e["home_takes_the_title"], e["home_title"]) for e in p["groups"] if e.get("home_takes_the_title")) or "none"),
           "- Common courses that keep an entry and no credit record: %s. `kb/_identities_rebuild.py --drop-orphans` drops an entry, with a ruling."
           % (", ".join(p["_no_credit_left"]) or "none")]
+    L += ["", "## Names that left with a class", "",
+          "A class leaves, and the common course it leaves still reads its title or its description. Each takes the most common title of the classes that stay, "
+          "and a description from them. A title a person chose stands, and so does a fire title.", "",
+          "| Common course | Title before | Title after |", "|---|---|---|"]
+    L += ["| %s | %s | %s |" % (r["now"], r["title"]["before"], r["title"]["after"]) for r in p["names"] if r.get("title")]
+    L += ["", "| Common course | Description before | Description after |", "|---|---|---|"]
+    L += ["| %s | %s | %s |" % (r["now"], cut(r["text"]["before"]), cut(p["_texts"][r["now"]]) or "none: no class that stays has one") for r in p["names"] if r.get("text")]
     L += ["", "## Against the committed plan", ""]
     L += ["- %s: %s to %s. %s." % (one(d), " ".join(map(str, d["planned"])), " ".join(map(str, d["now"])), d["cause"]) for d in diffs] or ["No difference."]
     L += ["", "## The land, in this order", "",
@@ -585,12 +623,16 @@ def report(p, diffs, riding, src, state):
           "3. COBIx reviews that pull request. Just before the merge run `before_the_merge` of `%s`; when its answer is not the one written there, start at 1." % RECEIPT,
           "4. The merge. Then a second pull request writes `%s` in `kb/migrations/.apply`; its receipt must read applied before the next step." % SQL,
           "5. `supabase-rekey.yml` with `alias_map_path=%s`." % MAP,
-          "6. `daily-dashboard.yml`, then `credential-catalog-sync.yml` (the live copy of the credit records), then `python3 kb/_build_cid_pattern_folds.py --refresh`, then `done_when` of `%s` on the live table." % RECEIPT,
-          "", "Steps 4 to 6 end before 06:17 UTC, the next build's first start.",
-          "", "## The undo, in this order", "",
+          "6. `daily-dashboard.yml`. The session dispatches steps 4 to 6, and they end before 06:17 UTC, the next build's first start. The run also builds "
+          "`kb/row_audit/latest.json`, which this land leaves as `main` has it.",
+          "", "## After that build, in this order", "", "| | What | Command | Who | Undo |", "|---|---|---|---|---|"]
+    L += ["| %d | %s | %s | %s | %s |" % (i, *x) for i, x in enumerate(AFTER, 7)]
+    L += ["", "## The undo, in this order", "",
           "1. `supabase-rekey.yml` with `alias_map_path=%s`." % UNDO_MAP, "2. `%s`, through `kb/migrations/.apply`." % SQL_BACK,
-          "3. `python3 kb/_course_subject_moves_apply.py --undo`, one commit. When a build has run since, the undo names the files that moved and "
-          "writes nothing: revert the land's commit instead.", "4. `daily-dashboard.yml`, then `credential-catalog-sync.yml`.", ""]
+          "3. `python3 kb/_course_subject_moves_apply.py --undo`, one commit. When a file moved since, the undo names it and writes nothing. Then revert the land "
+          "itself: `LAND=$(%s)`, `git revert --no-commit $LAND`. Where it stops on a file the daily build or a job on `main` writes, keep `main`'s copy: "
+          "`git checkout --ours FILE && git add FILE`. Then `git revert --continue`. `kb/coci_curation.json` is such a file: the next build writes it from the "
+          "live rows, which steps 1 and 2 put back. Revert the pull requests of 9 to 12 above first, the newest first." % LAND_COMMIT, "4. `daily-dashboard.yml`, then `credential-catalog-sync.yml`.", ""]
     return "\n".join(L)
 
 
@@ -637,6 +679,7 @@ def receipt(p, read, state, steps=None):
             "ruling": GO, "live_read_at": read.get("read_at"), "live_read_is_a_stand_in": bool(read.get("stand_in")), "counts": p["counts"],
             "row_count": len(p["rows"]), "rows_by_kind": dict(Counter(r["kind"] for r in p["rows"])), "builders": steps or [],
             "before_the_merge": read.get("last_read"), "done_when": done_when(p), "applied": None,
+            "names": [dict(r, text=dict(r["text"], after=p["_texts"][r["now"]])) if r.get("text") else r for r in p["names"]],
             "titles": [{"course": e["home"], "after": e["home_takes_the_title"], "before": e["home_title"], "field": "common_title",
                         "file": "kb/coci_minted_singletons.json" if '"%s": {' % e["home"] in two.read("kb/coci_minted_singletons.json") else "kb/coci_minted_courses.json"}
                        for e in p["groups"] if e.get("home_takes_the_title")],
@@ -683,6 +726,10 @@ def run_steps():
                 if code:
                     raise SystemExit("%s failed:\n%s" % (" ".join(cmd), tail))
                 said.append([" ".join(cmd), secs])
+    for rel in changed_files():                              # the audit is main's own job to build, so the land leaves it as main has it
+        if rel.startswith("kb/row_audit/"):
+            if subprocess.run(["git", "-C", ROOT, "checkout", "-q", "HEAD", "--", rel], capture_output=True).returncode:
+                os.remove(os.path.join(ROOT, rel))
     return said
 
 
@@ -728,6 +775,7 @@ def main(argv=None):
              "the live rows are the overlay's": agrees(p, read, docs["curation"]["curations"], docs["curation"].get("_bulk_confirms") or {})}
     before = {k: json.loads(json.dumps(v)) for k, v in docs.items()}
     after = carried_out(p, docs)
+    p["_texts"] = {r["now"]: ((after["courses"]["courses"].get(r["now"]) or after["singletons"]["courses"].get(r["now"]) or {}).get("description")) for r in p["names"]}
     gates.update({"after it: no " + k[2:] if k.startswith("a ") else "after it: " + k: v for k, v in after_gates(before, after, p, riding).items()})
     for k, bad in gates.items():
         print("%s: %s" % (k, "ok" if not bad else "STOPPED, %d: %s" % (len(bad), "; ".join(map(str, bad[:5])))))

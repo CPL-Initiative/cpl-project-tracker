@@ -17,6 +17,8 @@
  "dry_run": {
   "_what": "The course pages built before and after the plan, on a copy. A re-coded common course counts as the same card.",
   "as_planned": true,
+  "new_homes_that_miscount_their_classes": [],
+  "titles_not_taken": [],
   "courses_that_move": 898,
   "shown_on_the_pages": 898,
   "on_their_new_home": 877,
@@ -1370,7 +1372,7 @@
     "exhibit": "MAPCXA-IMB-1-001",
     "credential": "Ironworker Apprenticeship: Mixed Base",
     "was_on": "WELD M9012",
-    "on": "CNST M10TH",
+    "on": "CNST M90DC",
     "before": 0,
     "after": 0,
     "why": "it follows its own class"
@@ -1417,7 +1419,7 @@
    "college": "Cerritos College",
    "course": "AED 40.5",
    "course_title": "Iw-Mixed Base-Reinforcing",
-   "goes_to": "CNST M10TH",
+   "goes_to": "CNST M90DC",
    "names": "IWAP 40.5, IW - Mixed Base - Reinforcing",
    "moves": false,
    "why": "it names IWAP 40.5, IW - Mixed Base - Reinforcing"
@@ -1429,7 +1431,7 @@
    "college": "Cerritos College",
    "course": "IWAP 40.5",
    "course_title": "IW - Mixed Base - Reinforcing",
-   "goes_to": "CNST M10TH",
+   "goes_to": "CNST M90DC",
    "names": "IWAP 40.5, IW - Mixed Base - Reinforcing",
    "moves": true,
    "why": "it names this course of this college"
@@ -1840,6 +1842,281 @@
   "WWKF M10DU": "MIRE M10DU",
   "WWKF M10DY": "MIRE M10DY"
  },
+ "names": [
+  {
+   "card": "ARTS M1338",
+   "now": "ARTS M1338",
+   "courses": 4,
+   "text": {
+    "before": "In this course, students create a portfolio from their previously completed creative, design, technical and graphic communication projects. Principles of graphic design are studied and applied. Topics include critical selection of contents, storyboard development, developing a project description, graphic layout, typography, and photography techniques of a studentÃ¢â‚¬â„¢s work. The fundamentals of a variety of digital applications are reviewed and applied to edit images, layout and visual presentation. Students must have completed at least three design or technical drawing courses in Architecture, Art or related disciplines and have at least five completed projects along with related drawings, artwork, and/or physical or digital models. Architecture students are recommended to take this course at the same time as ARC 201 or after completion of ARC 201.",
+    "from": [
+     "CCC000522430",
+     "CCC000570695",
+     "CCC000598604",
+     "CCC000612495"
+    ]
+   }
+  },
+  {
+   "card": "BIOL M1036",
+   "now": "BIOL M1036",
+   "courses": 4,
+   "text": {
+    "before": "Introduces the study of animal behavior with an emphasis on learning theory, especially classical and operant conditioning. Provides understanding on how to apply the concepts of ethology and behavior modification to the maintenance and training of animals under professional care. (Same as ANSC M09.)(Formerly ANSC M04, EATM M09.) Applies to Associate Degree. Transfer credit: CSU.",
+    "from": [
+     "CCC000286309",
+     "CCC000396145",
+     "CCC000396193",
+     "CCC000522406"
+    ]
+   }
+  },
+  {
+   "card": "DIES M1027",
+   "now": "DIES M1027",
+   "courses": 5,
+   "title": {
+    "before": "Manual and Automatic Transmissions, Transaxles and Drive Trains",
+    "after": "Power Trains",
+    "saved": true
+   }
+  },
+  {
+   "card": "DIES M1042",
+   "now": "DIES M1042",
+   "courses": 5,
+   "title": {
+    "before": "Automotive Heating, Ventilation, Air Conditioning, and Advanced Electronics",
+    "after": "Transit Vehicle Heating, Ventilation, Air Conditioning",
+    "saved": true
+   }
+  },
+  {
+   "card": "ETHS M1187",
+   "now": "ETHS M1187",
+   "courses": 2,
+   "title": {
+    "before": "Peace, Nonviolence and Conflict Resolution",
+    "after": "Kumeyaay Conflict Resolution",
+    "saved": true
+   }
+  },
+  {
+   "card": "HEIT M1014",
+   "now": "HEIT M1014",
+   "courses": 3,
+   "title": {
+    "before": "Basic Pharmacology A",
+    "after": "Basic Pharmacology",
+    "saved": true
+   }
+  },
+  {
+   "card": "HLTH M1053",
+   "now": "HLTH M1053",
+   "courses": 2,
+   "title": {
+    "before": "Introduction to Pharmacology and Medication Administration",
+    "after": "Medication Calculations",
+    "saved": true
+   },
+   "text": {
+    "before": "This course covers the theory, principles and practice of fundamental calculations of medication dosages, including review of mathematical concepts.",
+    "from": [
+     "CCC000404414",
+     "CCC000422992"
+    ]
+   }
+  },
+  {
+   "card": "HLTH M1226",
+   "now": "RADT M1226",
+   "courses": 1,
+   "text": {
+    "before": "The purpose of this course is to facilitate the transition from student nurse to the role of entry-level staff nurse. Emphasis is on the theoretical concepts of leadership and management. The student will integrate knowledge and skills pertinent to the role of manager of care for a group of patients and members of the health care team. The role of manager incorporates delegation, priority setting, legal-ethical issues, and health care delivery systems. Issues and trends relevant to professional nursing will be explored.",
+    "from": [
+     "CCC000533670"
+    ]
+   }
+  },
+  {
+   "card": "HVAC M1048",
+   "now": "HVAC M1048",
+   "courses": 2,
+   "text": {
+    "before": "This course is a study of the fundamentals of electrical theory including basic safety practices and a_x000D_ history of industrial electricity and electronics. Course topics include the theory and application of_x000D_ fundamental units of measurement, wire splicing, permanent magnets, electromagnets, and_x000D_ electrical/electronic symbols. This course includes a study of the theory of electricity sources including_x000D_ batteries, mechanical generators, photocells, and thermocouples. In addition, Basic Ohm's Law theory_x000D_ including calculations of Direct Current or DC voltage, DC current, resistance, DC power, inductance_x000D_ and capacitance in DC circuits is discussed. This course is designed as preparation for the major in_x000D_ electricity.",
+    "from": [
+     "CCC000561565",
+     "CCC000650710"
+    ]
+   }
+  },
+  {
+   "card": "INDT M1073",
+   "now": "CARP M1074",
+   "courses": 1,
+   "text": {
+    "before": "A study of the principles behind energy generation and conversion that can be applied to modern electrical,_x000D_ mechanical, and chemical devices that use or produce power. Special emphasis will be given to the study of_x000D_ electricity as a renewable energy source. This course is not open to students who are enrolled in or have_x000D_ received credit for EL 128 or ET 128.",
+    "from": [
+     "CCC000532542"
+    ]
+   }
+  },
+  {
+   "card": "JOUR M1095",
+   "now": "JOUR M1095",
+   "courses": 1,
+   "title": {
+    "before": "3D Animation: Introduction to Virtual Reality",
+    "after": "Virtual Reality Storytelling",
+    "saved": true
+   }
+  },
+  {
+   "card": "NRSR M1156",
+   "now": "NRSR M1156",
+   "courses": 20,
+   "text": {
+    "before": "NNA-80A : Nursing Learning Laboratory _x000D_ College: _x000D_ RIV_x000D_ Lab Hours: 27.000_x000D_ Outside-of-Class Hours: 0.000_x000D_ Total Student Learning Hours: 27.000_x000D_ Units: 0.50_x000D_ Grading Methods: Pass/No Pass_x000D_ Course Description_x000D_ Prerequisite: None_x000D_ Limitation on Enrollment (e.g. Performance tryout or audition): NNA-80 or NNA-81 or NNA-86_x000D_ Course Credit Recommendation: Non-Degree Credit_x000D_ _x000D_ An on-campus laboratory designed for structured practice and mastery of nursing skills necessary for providing safe patient-centered care. Provides instructional guidance to assist students to refine newly acquired skills and develop the competency level expected of entry-level nursing assistants. Provides additional lab hours for students requiring remediation or additional practice to master nursing skills. 27 hours laboratory. (TBA option)(Non-degree credit course). Pass/No Pass only.",
+    "from": [
+     "CCC000529033",
+     "CCC000532748",
+     "CCC000532784",
+     "CCC000532785",
+     "CCC000532801",
+     "CCC000532802",
+     "CCC000532804",
+     "CCC000532805",
+     "CCC000532848",
+     "CCC000533116",
+     "CCC000534806",
+     "CCC000534807",
+     "CCC000534808",
+     "CCC000534809",
+     "CCC000534810",
+     "CCC000534811",
+     "CCC000643905",
+     "CCC000643908",
+     "CCC000655926",
+     "CCC000657618"
+    ]
+   }
+  },
+  {
+   "card": "NRSR M1199",
+   "now": "NRSR M1199",
+   "courses": 1,
+   "title": {
+    "before": "Med-Surg Voc Nursing 1",
+    "after": "Med Surg Nursing 1",
+    "saved": true
+   }
+  },
+  {
+   "card": "NRSR M1208",
+   "now": "NRSR M1208",
+   "courses": 1,
+   "title": {
+    "before": "Med-Surg Voc Nursing 2",
+    "after": "Med Surg Nursing 2",
+    "saved": true
+   }
+  },
+  {
+   "card": "NRSR M1215",
+   "now": "NRSR M1215",
+   "courses": 1,
+   "title": {
+    "before": "Med-Surg Voc Nursing 3",
+    "after": "Med Surg Nursing 3",
+    "saved": true
+   }
+  },
+  {
+   "card": "NRSR M9018",
+   "now": "NRSR M9018",
+   "courses": 1,
+   "text": {
+    "before": "Demonstration and student practice of the core skills requiring mastery, in preparation for the state competency evaluation for the California Department of Public Health (CDPH) Certified Nurse Assistant(CNA) exam.",
+    "from": [
+     "CCC000411318"
+    ]
+   }
+  },
+  {
+   "card": "PTAS M1006",
+   "now": "PTAS M1006",
+   "courses": 3,
+   "text": {
+    "before": "This course examines the principles of computed tomography, including system components, data acquisition, cross-sectional anatomy, image reconstruction, and radiation safety. Advanced imaging modalities are introduced to expand student understanding of specialized diagnostic procedures and emerging technologies in radiologic science. Emphasis is placed on image analysis, patient-centered care, professional standards, and clinical decision-making to prepare students for advanced practice and certification examinations.",
+    "from": [
+     "CCC000284852"
+    ]
+   }
+  },
+  {
+   "card": "PTAS M1030",
+   "now": "PTAS M1030",
+   "courses": 1,
+   "title": {
+    "before": "Patient Care 2: Respiratory Pathophysiology",
+    "after": "Pathophysiology 2",
+    "saved": true
+   }
+  },
+  {
+   "card": "RSPT M1074",
+   "now": "RSPT M1074",
+   "courses": 1,
+   "title": {
+    "before": "Introduction to Respiratory Therapy Ventilators",
+    "after": "Ventilators and Respiratory Management",
+    "saved": true
+   }
+  },
+  {
+   "card": "VNRS M1027",
+   "now": "VNRS M1027",
+   "courses": 1,
+   "title": {
+    "before": "Basic Principles of Respiratory Pathophysiology",
+    "after": "Principles of Pathophysiology",
+    "saved": true
+   }
+  },
+  {
+   "card": "WELD M1111",
+   "now": "WELD M1111",
+   "courses": 1,
+   "title": {
+    "before": "IW - Detailing/Reinforcing Iron",
+    "after": "Welding 1 - Reinforcing",
+    "saved": true
+   },
+   "text": {
+    "before": "This course will provide insight into the job_x000D_ performed by the detailer of reinforcing iron.Ã‚Â _x000D_ Content includes reading and interpreting the communication instruments_x000D_ that are the products of the detailerÃ¢â‚¬â„¢s skills such as placing drawings, the_x000D_ bar lists, the bar schedules.Ã‚Â These are_x000D_ the instruments that guide the fabrication of reinforcing bars in the shop and_x000D_ their proper placement in the field.Ã‚Â _x000D_ This class shows how these documents are assembled and from what sources_x000D_ information is derived.Ã‚Â Mechanical drawings,_x000D_ math computation skills, and blue prints are covered.",
+    "from": [
+     "CCC000644364"
+    ]
+   }
+  },
+  {
+   "card": "WELD M9012",
+   "now": "WELD M9012",
+   "courses": 1,
+   "title": {
+    "before": "IW Ironworker History Reinforcing",
+    "after": "Welding 2 - Reinforcing",
+    "saved": true
+   },
+   "text": {
+    "before": "This course will acquaint the apprentice with specifications that constitute a safe and healthful_x000D_ working environment under OSHA. It provides an introduction to the rights and obligations that_x000D_ this act imposes. The apprentice will have an overview of construction blueprints commonly used_x000D_ with emphasis on its function and interpretation. This course offers a brief review of the basic_x000D_ math skill and the opportunity to apply these skills in solving typical problems that are apt to arise_x000D_ in the construction trades.",
+    "from": [
+     "CCC000425899"
+    ]
+   }
+  }
+ ],
  "recode": [
   {"card": "AGAS M1018", "title": "Zoo Work Skills First Year Spring", "to": "ANTM", "why": "the whole common course moves", "courses": 2, "new_id": "ANTM M1018", "how": "kept number", "exhibits": 0, "approved_in_bulk": true},
   {"card": "AGAS M1021", "title": "Zoo Work Skills Second Year-Spring", "to": "ANTM", "why": "the whole common course moves", "courses": 3, "new_id": "ANTM M1021", "how": "kept number", "exhibits": 0, "approved_in_bulk": true},
@@ -2236,28 +2513,28 @@
   {"to": "BSOT", "courses": ["CCC000563233", "CCC000323338", "CCC000630027", "CCC000576833", "CCC000615581", "CCC000605547", "CCC000178009", "CCC000630183", "CCC000624313", "CCC000232097"], "from": ["ITIS M1475"], "whole": true, "route": "join", "home": "BSOT M10QB", "home_title": "Word Processing - Word", "re_coded_first": false, "said_so": "9 of 10", "read": {"title": 1.0, "description": 0.69, "beside": "CCC000626123"}, "home_takes_the_title": "Word Processing", "new_id": "BSOT M10QB"},
   {"to": "MUSC", "courses": ["CCC000553207"], "from": ["MUSI M1091"], "whole": true, "route": "join", "home": "MUSC M1091", "home_title": "Pro tools for Game Audio", "re_coded_first": false, "said_so": "1 of 1", "read": {"title": 1.0, "description": 0.77, "beside": "CCC000637562"}, "new_id": "MUSC M1091"},
   {"to": "ANTM", "courses": ["CCC000426492"], "from": ["AGAS M1008"], "route": "mint", "home": "AGAS M10GJ", "how": "own earlier card", "title": "Animal Care & Handling II", "new_id": "ANTM M10GJ"},
-  {"to": "FIRE", "courses": ["CCC000605140"], "from": ["AGMA M1114"], "route": "mint", "home": null, "how": "new number", "title": "Hydraulics", "new_id": "FIRE M11PZ"},
-  {"to": "GFCD", "courses": ["CCC000656199", "CCC000512394"], "from": ["ARCH M1102"], "route": "mint", "home": null, "how": "new number", "title": "Visual Communication", "new_id": "GFCD M1068"},
-  {"to": "MULT", "courses": ["CCC000405920", "CCC000150473"], "from": ["ARCH M1102"], "route": "mint", "home": null, "how": "new number", "title": "VISUAL COMMUNICATION", "new_id": "MULT M1188"},
-  {"to": "ARCH", "courses": ["CCC000406872", "CCC000549897"], "from": ["ARTS M1338"], "route": "mint", "home": null, "how": "new number", "title": "PORTFOLIO DEVELOPMENT", "new_id": "ARCH M1176"},
-  {"to": "BRDC", "courses": ["CCC000354835", "CCC000632319"], "from": ["ARTS M1338"], "route": "mint", "home": null, "how": "new number", "title": "Portfolio Development", "new_id": "BRDC M1064"},
-  {"to": "COUN", "courses": ["CCC000593785", "CCC000594941", "CCC000614767"], "from": ["ARTS M1338"], "route": "mint", "home": null, "how": "new number", "title": "Portfolio Development", "new_id": "COUN M1212"},
-  {"to": "FASH", "courses": ["CCC000276542", "CCC000657911"], "from": ["ARTS M1338"], "route": "mint", "home": null, "how": "new number", "title": "Portfolio Development", "new_id": "FASH M1139"},
-  {"to": "GFCD", "courses": ["CCC000656278", "CCC000634374"], "from": ["ARTS M1338"], "route": "mint", "home": null, "how": "new number", "title": "Portfolio Development", "new_id": "GFCD M1069"},
-  {"to": "INTD", "courses": ["CCC000636001", "CCC000552451", "CCC000067318"], "from": ["ARTS M1338"], "route": "mint", "home": null, "how": "new number", "title": "Portfolio Development", "new_id": "INTD M1052"},
-  {"to": "MULT", "courses": ["CCC000657896", "CCC000369547", "CCC000390039"], "from": ["ARTS M1338"], "route": "mint", "home": null, "how": "new number", "title": "Portfolio Development", "new_id": "MULT M1189"},
-  {"to": "PHOT", "courses": ["CCC000404603", "CCC000607532", "CCC000383912"], "from": ["ARTS M1338"], "route": "mint", "home": null, "how": "new number", "title": "Portfolio Development", "new_id": "PHOT M1145"},
-  {"to": "CULN", "courses": ["CCC000651193"], "from": ["AUTB M1043"], "route": "mint", "home": null, "how": "new number", "title": "Production Management", "new_id": "CULN M11AB"},
-  {"to": "DANC", "courses": ["CCC000652134"], "from": ["AUTB M1043"], "route": "mint", "home": null, "how": "new number", "title": "PRODUCTION MANAGEMENT", "new_id": "DANC M11WC"},
-  {"to": "FTVE", "courses": ["CCC000597587", "CCC000501682"], "from": ["AUTB M1043"], "route": "mint", "home": null, "how": "new number", "title": "Production Management", "new_id": "FTVE M1170"},
-  {"to": "ELEC", "courses": ["CCC000578910", "CCC000629422", "CCC000615484"], "from": ["AUTO M1185"], "route": "mint", "home": null, "how": "new number", "title": "Electrical Systems", "new_id": "ELEC M1135"},
-  {"to": "ANTM", "courses": ["CCC000431042", "CCC000631553"], "from": ["BIOL M1036"], "route": "mint", "home": null, "how": "new number", "title": "Animal Behavior", "new_id": "ANTM M10AA"},
-  {"to": "MDTC", "courses": ["CCC000573481"], "from": ["CARP M1059"], "route": "mint", "home": null, "how": "new number", "title": "Rigging", "new_id": "MDTC M10AA"},
-  {"to": "ITIS", "courses": ["CCC000546418"], "from": ["COMP M1053"], "route": "mint", "home": null, "how": "new number", "title": "INTRODUCTION TO COMPUTER OPERATING SYSTEMS", "new_id": "ITIS M12OA"},
-  {"to": "FIRE", "courses": ["CCC000559124"], "from": ["CRIM M1036"], "route": "mint", "home": null, "how": "new number", "title": "Explorer Academy", "new_id": "FIRE M11QA"},
-  {"to": "IDST", "courses": ["CCC000055005", "CCC000659447", "CCC000545998", "CCC000609846"], "from": ["CRIM M1202"], "route": "mint", "home": null, "how": "new number", "title": "Leadership Development", "new_id": "IDST M1206"},
-  {"to": "EMST", "courses": ["CCC000398684"], "from": ["CRIM M1214"], "route": "mint", "home": null, "how": "new number", "title": "Emergency Vehicle Operations", "new_id": "EMST M10OZ"},
-  {"to": "FIRE", "courses": ["CCC000150983", "CCC000530644"], "from": ["CRIM M1214"], "route": "mint", "home": null, "how": "new number", "title": "Emergency Vehicle Operations", "new_id": "FIRE M1486"},
+  {"to": "FIRE", "courses": ["CCC000605140"], "from": ["AGMA M1114"], "route": "mint", "home": null, "how": "new number", "title": "Hydraulics", "standing": {"credit_status": "Credit", "credit_status_mixed": false, "typical_units": 2.0}, "new_id": "FIRE M11PZ"},
+  {"to": "GFCD", "courses": ["CCC000656199", "CCC000512394"], "from": ["ARCH M1102"], "route": "mint", "home": null, "how": "new number", "title": "Visual Communication", "standing": {"credit_status": "Credit", "credit_status_mixed": false, "typical_units": 3.0}, "new_id": "GFCD M1068"},
+  {"to": "MULT", "courses": ["CCC000405920", "CCC000150473"], "from": ["ARCH M1102"], "route": "mint", "home": null, "how": "new number", "title": "VISUAL COMMUNICATION", "standing": {"credit_status": "Credit", "credit_status_mixed": false, "typical_units": 3.0}, "new_id": "MULT M1188"},
+  {"to": "ARCH", "courses": ["CCC000406872", "CCC000549897"], "from": ["ARTS M1338"], "route": "mint", "home": null, "how": "new number", "title": "PORTFOLIO DEVELOPMENT", "standing": {"credit_status": "Credit", "credit_status_mixed": false, "typical_units": 1.0}, "new_id": "ARCH M1176"},
+  {"to": "BRDC", "courses": ["CCC000354835", "CCC000632319"], "from": ["ARTS M1338"], "route": "mint", "home": null, "how": "new number", "title": "Portfolio Development", "standing": {"credit_status": "Credit", "credit_status_mixed": false, "typical_units": 1.0}, "new_id": "BRDC M1064"},
+  {"to": "COUN", "courses": ["CCC000593785", "CCC000594941", "CCC000614767"], "from": ["ARTS M1338"], "route": "mint", "home": null, "how": "new number", "title": "Portfolio Development", "standing": {"credit_status": "Credit", "credit_status_mixed": false, "typical_units": 1.0}, "new_id": "COUN M1212"},
+  {"to": "FASH", "courses": ["CCC000276542", "CCC000657911"], "from": ["ARTS M1338"], "route": "mint", "home": null, "how": "new number", "title": "Portfolio Development", "standing": {"credit_status": "Credit", "credit_status_mixed": false, "typical_units": 1.0}, "new_id": "FASH M1139"},
+  {"to": "GFCD", "courses": ["CCC000656278", "CCC000634374"], "from": ["ARTS M1338"], "route": "mint", "home": null, "how": "new number", "title": "Portfolio Development", "standing": {"credit_status": "Credit", "credit_status_mixed": false, "typical_units": 2.0}, "new_id": "GFCD M1069"},
+  {"to": "INTD", "courses": ["CCC000636001", "CCC000552451", "CCC000067318"], "from": ["ARTS M1338"], "route": "mint", "home": null, "how": "new number", "title": "Portfolio Development", "standing": {"credit_status": "Credit", "credit_status_mixed": false, "typical_units": 2.0}, "new_id": "INTD M1052"},
+  {"to": "MULT", "courses": ["CCC000657896", "CCC000369547", "CCC000390039"], "from": ["ARTS M1338"], "route": "mint", "home": null, "how": "new number", "title": "Portfolio Development", "standing": {"credit_status": "Credit", "credit_status_mixed": false, "typical_units": 3.0}, "new_id": "MULT M1189"},
+  {"to": "PHOT", "courses": ["CCC000404603", "CCC000607532", "CCC000383912"], "from": ["ARTS M1338"], "route": "mint", "home": null, "how": "new number", "title": "Portfolio Development", "standing": {"credit_status": "Credit", "credit_status_mixed": false, "typical_units": 3.0}, "new_id": "PHOT M1145"},
+  {"to": "CULN", "courses": ["CCC000651193"], "from": ["AUTB M1043"], "route": "mint", "home": null, "how": "new number", "title": "Production Management", "standing": {"credit_status": "Credit", "credit_status_mixed": false, "typical_units": 3.0}, "new_id": "CULN M11AB"},
+  {"to": "DANC", "courses": ["CCC000652134"], "from": ["AUTB M1043"], "route": "mint", "home": null, "how": "new number", "title": "PRODUCTION MANAGEMENT", "standing": {"credit_status": "Credit", "credit_status_mixed": false, "typical_units": 1.5}, "new_id": "DANC M11WC"},
+  {"to": "FTVE", "courses": ["CCC000597587", "CCC000501682"], "from": ["AUTB M1043"], "route": "mint", "home": null, "how": "new number", "title": "Production Management", "standing": {"credit_status": "Credit", "credit_status_mixed": false, "typical_units": 3.0}, "new_id": "FTVE M1170"},
+  {"to": "ELEC", "courses": ["CCC000578910", "CCC000629422", "CCC000615484"], "from": ["AUTO M1185"], "route": "mint", "home": null, "how": "new number", "title": "Electrical Systems", "standing": {"credit_status": "Credit", "credit_status_mixed": true, "typical_units": 3.0}, "new_id": "ELEC M1135"},
+  {"to": "ANTM", "courses": ["CCC000431042", "CCC000631553"], "from": ["BIOL M1036"], "route": "mint", "home": null, "how": "new number", "title": "Animal Behavior", "standing": {"credit_status": "Credit", "credit_status_mixed": false, "typical_units": 3.0}, "new_id": "ANTM M10AA"},
+  {"to": "MDTC", "courses": ["CCC000573481"], "from": ["CARP M1059"], "route": "mint", "home": null, "how": "new number", "title": "Rigging", "standing": {"credit_status": "Credit", "credit_status_mixed": false, "typical_units": 1.0}, "new_id": "MDTC M10AA"},
+  {"to": "ITIS", "courses": ["CCC000546418"], "from": ["COMP M1053"], "route": "mint", "home": null, "how": "new number", "title": "INTRODUCTION TO COMPUTER OPERATING SYSTEMS", "standing": {"credit_status": "Credit", "credit_status_mixed": false, "typical_units": 4.0}, "new_id": "ITIS M12OA"},
+  {"to": "FIRE", "courses": ["CCC000559124"], "from": ["CRIM M1036"], "route": "mint", "home": null, "how": "new number", "title": "Explorer Academy", "standing": {"credit_status": "Credit", "credit_status_mixed": false, "typical_units": 0.3}, "new_id": "FIRE M11QA"},
+  {"to": "IDST", "courses": ["CCC000055005", "CCC000659447", "CCC000545998", "CCC000609846"], "from": ["CRIM M1202"], "route": "mint", "home": null, "how": "new number", "title": "Leadership Development", "standing": {"credit_status": "Credit", "credit_status_mixed": false, "typical_units": 3.0}, "new_id": "IDST M1206"},
+  {"to": "EMST", "courses": ["CCC000398684"], "from": ["CRIM M1214"], "route": "mint", "home": null, "how": "new number", "title": "Emergency Vehicle Operations", "standing": {"credit_status": "Credit", "credit_status_mixed": false, "typical_units": 4.0}, "new_id": "EMST M10OZ"},
+  {"to": "FIRE", "courses": ["CCC000150983", "CCC000530644"], "from": ["CRIM M1214"], "route": "mint", "home": null, "how": "new number", "title": "Emergency Vehicle Operations", "standing": {"credit_status": "Credit", "credit_status_mixed": false, "typical_units": 0.5}, "new_id": "FIRE M1486"},
   {"to": "RSPT", "courses": ["CCC000561721", "CCC000621798"], "from": ["DENT M1007"], "route": "mint", "home": "RSPT M10JL", "how": "own earlier card", "title": "CLINICAL ROTATION III", "new_id": "RSPT M10JL"},
   {"to": "RADT", "courses": ["CCC000648042", "CCC000622008", "CCC000318004", "CCC000641097", "CCC000357919", "CCC000414228"], "from": ["DENT M1082"], "route": "mint", "home": "RADT M1041", "how": "own earlier card", "title": "Introduction to Radiography", "new_id": "RADT M1041"},
   {"to": "AUTO", "courses": ["CCC000130165", "CCC000528475", "CCC000638496", "CCC000324073"], "from": ["DIES M1027"], "route": "mint", "home": "AUTO M10NL", "how": "own earlier card", "title": "Power Trains", "new_id": "AUTO M10NL"},
@@ -2267,46 +2544,46 @@
   {"to": "PCST", "courses": ["CCC000589453", "CCC000511497", "CCC000344356", "CCC000333149", "CCC000341508", "CCC000437542", "CCC000437543", "CCC000587098", "CCC000388802", "CCC000504361", "CCC000432118"], "from": ["ETHS M1187"], "route": "mint", "home": "CRIM M1126", "how": "own earlier card", "title": "Introduction to Conflict Resolution", "new_id": "PCST M1126"},
   {"to": "PUBS", "courses": ["CCC000645836"], "from": ["FIRE M1132"], "route": "mint", "home": "PUBS M10QO", "how": "own earlier card", "title": "Strategic Planning in Public Safety Management", "new_id": "PUBS M10QO"},
   {"to": "BRDC", "courses": ["CCC000581974", "CCC000559866", "CCC000373597"], "from": ["FMED M1115"], "route": "mint", "home": "BRDC M10IX", "how": "own earlier card", "title": "Advanced Podcasting/Radio Production", "new_id": "BRDC M10IX"},
-  {"to": "HLTH", "courses": ["CCC000228880", "CCC000639363"], "from": ["HEIT M1014"], "route": "mint", "home": null, "how": "new number", "title": "Basic Pharmacology", "new_id": "HLTH M1229"},
+  {"to": "HLTH", "courses": ["CCC000228880", "CCC000639363"], "from": ["HEIT M1014"], "route": "mint", "home": null, "how": "new number", "title": "Basic Pharmacology", "standing": {"credit_status": "Credit", "credit_status_mixed": false, "typical_units": 3.0}, "new_id": "HLTH M1229"},
   {"to": "NRSR", "courses": ["CCC000614836", "CCC000527980"], "from": ["HEIT M1014"], "route": "mint", "home": "VNRS M10BG", "how": "own earlier card", "title": "Basic Pharmacology", "new_id": "NRSR M11SU"},
-  {"to": "VNRS", "courses": ["CCC000441103"], "from": ["HEIT M1014"], "route": "mint", "home": null, "how": "new number", "title": "Basic Pharmacology", "new_id": "VNRS M10ER"},
+  {"to": "VNRS", "courses": ["CCC000441103"], "from": ["HEIT M1014"], "route": "mint", "home": null, "how": "new number", "title": "Basic Pharmacology", "standing": {"credit_status": "Credit", "credit_status_mixed": false, "typical_units": 2.0}, "new_id": "VNRS M10ER"},
   {"to": "HTEC", "courses": ["CCC000532292", "CCC000421768", "CCC000648613", "CCC000533795", "CCC000588183", "CCC000647054", "CCC000204250"], "from": ["HLTH M1053"], "route": "mint", "home": "HLTH M1004", "how": "own earlier card", "title": "Medication Administration for Medical Assisting", "new_id": "HTEC M1111"},
   {"to": "NRSR", "courses": ["CCC000065530", "CCC000306388", "CCC000616351", "CCC000643426"], "from": ["HLTH M1053"], "route": "mint", "home": "NRSR M10FY", "how": "own earlier card", "title": "Medication Administration", "new_id": "NRSR M10FY"},
   {"to": "RSPT", "courses": ["CCC000531915"], "from": ["HLTH M1053"], "route": "mint", "home": "RSPT M10AU", "how": "own earlier card", "title": "Pharmacology & Medication Administration", "new_id": "RSPT M10AU"},
-  {"to": "VNRS", "courses": ["CCC000615501"], "from": ["HLTH M1053"], "route": "mint", "home": null, "how": "new number", "title": "Medication Calculations", "new_id": "VNRS M10ES"},
+  {"to": "VNRS", "courses": ["CCC000615501"], "from": ["HLTH M1053"], "route": "mint", "home": null, "how": "new number", "title": "Medication Calculations", "standing": {"credit_status": "Credit", "credit_status_mixed": false, "typical_units": 1.0}, "new_id": "VNRS M10ES"},
   {"to": "NRSR", "courses": ["CCC000422989"], "from": ["HLTH M1226"], "route": "mint", "home": "HLTH M11FQ", "how": "own earlier card", "title": "Professional Role Transition", "new_id": "NRSR M11ST"},
-  {"to": "RSPT", "courses": ["CCC000300074", "CCC000621785"], "from": ["HTEC M1030"], "route": "mint", "home": null, "how": "new number", "title": "Basic Patient Care", "new_id": "RSPT M10NN"},
+  {"to": "RSPT", "courses": ["CCC000300074", "CCC000621785"], "from": ["HTEC M1030"], "route": "mint", "home": null, "how": "new number", "title": "Basic Patient Care", "standing": {"credit_status": "Credit", "credit_status_mixed": false, "typical_units": 0.0}, "new_id": "RSPT M10NN"},
   {"to": "WELD", "courses": ["CCC000137405"], "from": ["HVAC M1030"], "route": "mint", "home": "WELD M10RZ", "how": "own earlier card", "title": "Facilities Maintenance - Welding", "new_id": "WELD M10RZ"},
-  {"to": "ELEC", "courses": ["CCC000188914"], "from": ["HVAC M1048"], "route": "mint", "home": null, "how": "new number", "title": "Electrical Theory I", "new_id": "ELEC M10XZ"},
+  {"to": "ELEC", "courses": ["CCC000188914"], "from": ["HVAC M1048"], "route": "mint", "home": null, "how": "new number", "title": "Electrical Theory I", "standing": {"credit_status": "Credit", "credit_status_mixed": false, "typical_units": 3.0}, "new_id": "ELEC M10XZ"},
   {"to": "AUTO", "courses": ["CCC000362737", "CCC000092954"], "from": ["HVAC M1110"], "route": "mint", "home": "AUTO M10GR", "how": "own earlier card", "title": "Automotive Air Conditioning, Heating System, Cooling Systems", "new_id": "AUTO M10GR"},
   {"to": "ENVS", "courses": ["CCC000437206", "CCC000437207", "CCC000437208", "CCC000595581", "CCC000505426", "CCC000613321", "CCC000561262", "CCC000530295", "CCC000524947", "CCC000571179", "CCC000609644", "CCC000283924"], "from": ["INDT M1073"], "route": "mint", "home": "HVAC M1031", "how": "own earlier card", "title": "Intro to Renewable Energy", "new_id": "ENVS M1120"},
   {"to": "WELD", "courses": ["CCC000644365"], "from": ["INDT M1152"], "route": "mint", "home": "WELD M10WT", "how": "own earlier card", "title": "Welding ll- Reinforcing", "new_id": "WELD M10WT"},
   {"to": "WELD", "courses": ["CCC000644362"], "from": ["INDT M1153"], "route": "mint", "home": "WELD M10WH", "how": "own earlier card", "title": "IW- Welding lll", "new_id": "WELD M10WH"},
   {"to": "MULT", "courses": ["CCC000588094"], "from": ["JOUR M1095"], "route": "mint", "home": "MULT M10CV", "how": "own earlier card", "title": "3D Animation: Introduction to Virtual Reality", "new_id": "MULT M10CV"},
   {"to": "WWKF", "courses": ["CCC000269368"], "from": ["MANU M1031"], "route": "mint", "home": "WWKF M10EI", "how": "own earlier card", "title": "MACHINE TOOL SET-UP AND MAINTENANCE", "new_id": "WWKF M10EI"},
-  {"to": "MUSC", "courses": ["CCC000052952"], "from": ["MUSI M1336"], "route": "mint", "home": null, "how": "new number", "title": "Introduction to Film Music", "new_id": "MUSC M10JP"},
+  {"to": "MUSC", "courses": ["CCC000052952"], "from": ["MUSI M1336"], "route": "mint", "home": null, "how": "new number", "title": "Introduction to Film Music", "standing": {"credit_status": "Credit", "credit_status_mixed": false, "typical_units": 3.0}, "new_id": "MUSC M10JP"},
   {"to": "PTAS", "courses": ["CCC000636229", "CCC000594153"], "from": ["NRSR M1011"], "route": "mint", "home": "HLTH M10CQ", "how": "own earlier card", "title": "Acute Care", "new_id": "PTAS M10DL"},
   {"to": "HTEC", "courses": ["CCC000523152", "CCC000131282"], "from": ["NRSR M1101"], "route": "mint", "home": "VNRS M10CM", "how": "own earlier card", "title": "Fundamentals of Nursing", "new_id": "HTEC M10JY"},
-  {"to": "HTEC", "courses": ["CCC000629200", "CCC000629201"], "from": ["NRSR M1156"], "route": "mint", "home": null, "how": "new number", "title": "Nursing Learning Laboratory", "new_id": "HTEC M10JZ"},
+  {"to": "HTEC", "courses": ["CCC000629200", "CCC000629201"], "from": ["NRSR M1156"], "route": "mint", "home": null, "how": "new number", "title": "Nursing Learning Laboratory", "standing": {"credit_status": "Credit", "credit_status_mixed": false, "typical_units": 0.5}, "new_id": "HTEC M10JZ"},
   {"to": "VNRS", "courses": ["CCC000304022"], "from": ["NRSR M1199"], "route": "mint", "home": "NRSR M11HW", "how": "own earlier card", "title": "MED-SURG VOC NURSING I", "new_id": "VNRS M11HW"},
   {"to": "VNRS", "courses": ["CCC000340793"], "from": ["NRSR M1208"], "route": "mint", "home": "NRSR M11JF", "how": "own earlier card", "title": "MED-SURG VOC NURSING II", "new_id": "VNRS M11JF"},
   {"to": "VNRS", "courses": ["CCC000248695"], "from": ["NRSR M1215"], "route": "mint", "home": "NRSR M11KH", "how": "own earlier card", "title": "MED-SURG VOC NURSING III", "new_id": "VNRS M11KH"},
-  {"to": "HTEC", "courses": ["CCC000650870"], "from": ["NRSR M9018"], "route": "mint", "home": null, "how": "new number", "title": "Nursing Skills Laboratory", "new_id": "HTEC M10KA"},
+  {"to": "HTEC", "courses": ["CCC000650870"], "from": ["NRSR M9018"], "route": "mint", "home": null, "how": "new number", "title": "Nursing Skills Laboratory", "standing": {"credit_status": "Noncredit Enhanced", "credit_status_mixed": false, "typical_units": 0.0}, "new_id": "HTEC M90CO"},
   {"to": "RADT", "courses": ["CCC000239208", "CCC000169985", "CCC000634289"], "from": ["PTAS M1006"], "route": "mint", "home": "RADT M10CJ", "how": "own earlier card", "title": "Advanced Imaging Modalities & Specialized Procedures", "new_id": "RADT M10CJ"},
   {"to": "RSPT", "courses": ["CCC000621788"], "from": ["PTAS M1030"], "route": "mint", "home": "RSPT M10HU", "how": "own earlier card", "title": "Patient Care II: Respiratory Pathophysiology", "new_id": "RSPT M10HU"},
   {"to": "DENT", "courses": ["CCC000607878"], "from": ["RADT M1087"], "route": "join", "home": "DENT M1042", "home_title": "Clinical Experience 1", "re_coded_first": false, "said_so": "1 of 1", "read": {"title": 1.0, "description": 0.3, "beside": "CCC000548308"}, "new_id": "DENT M1042"},
-  {"to": "SONO", "courses": ["CCC000646790"], "from": ["RADT M1087"], "route": "mint", "home": null, "how": "new number", "title": "Clinical Experience 1", "new_id": "SONO M10ED"},
+  {"to": "SONO", "courses": ["CCC000646790"], "from": ["RADT M1087"], "route": "mint", "home": null, "how": "new number", "title": "Clinical Experience 1", "standing": {"credit_status": "Credit", "credit_status_mixed": false, "typical_units": 5.5}, "new_id": "SONO M10ED"},
   {"to": "DENT", "courses": ["CCC000607879"], "from": ["RADT M1088"], "route": "join", "home": "DENT M1043", "home_title": "Clinical Experience 2", "re_coded_first": false, "said_so": "1 of 1", "read": {"title": 1.0, "description": 0.36, "beside": "CCC000636011"}, "new_id": "DENT M1043"},
-  {"to": "SONO", "courses": ["CCC000646767"], "from": ["RADT M1088"], "route": "mint", "home": null, "how": "new number", "title": "Clinical Experience 2", "new_id": "SONO M10EE"},
-  {"to": "DENT", "courses": ["CCC000607880"], "from": ["RADT M1089"], "route": "mint", "home": null, "how": "new number", "title": "Clinical Experience 3", "new_id": "DENT M10SG"},
-  {"to": "SONO", "courses": ["CCC000646768"], "from": ["RADT M1089"], "route": "mint", "home": null, "how": "new number", "title": "Clinical Experience 3", "new_id": "SONO M10EF"},
+  {"to": "SONO", "courses": ["CCC000646767"], "from": ["RADT M1088"], "route": "mint", "home": null, "how": "new number", "title": "Clinical Experience 2", "standing": {"credit_status": "Credit", "credit_status_mixed": false, "typical_units": 4.5}, "new_id": "SONO M10EE"},
+  {"to": "DENT", "courses": ["CCC000607880"], "from": ["RADT M1089"], "route": "mint", "home": null, "how": "new number", "title": "Clinical Experience 3", "standing": {"credit_status": "Credit", "credit_status_mixed": false, "typical_units": 2.5}, "new_id": "DENT M10SG"},
+  {"to": "SONO", "courses": ["CCC000646768"], "from": ["RADT M1089"], "route": "mint", "home": null, "how": "new number", "title": "Clinical Experience 3", "standing": {"credit_status": "Credit", "credit_status_mixed": false, "typical_units": 4.5}, "new_id": "SONO M10EF"},
   {"to": "CULN", "courses": ["CCC000419107"], "from": ["RMGT M1001"], "route": "mint", "home": "CULN M10BT", "how": "own earlier card", "title": "Advanced Restaurant and Culinary", "new_id": "CULN M10BT"},
   {"to": "MDIR", "courses": ["CCC000518775"], "from": ["RSPT M1074"], "route": "mint", "home": "RSPT M10ML", "how": "own earlier card", "title": "Introduction to Respiratory Therapy Ventilators", "new_id": "MDIR M10ML"},
   {"to": "NRSR", "courses": ["CCC000246046"], "from": ["VNRS M1017"], "route": "mint", "home": "NRSR M11QB", "how": "own earlier card", "title": "NURSING PERSPECTIVES", "new_id": "NRSR M11QB"},
   {"to": "RSPT", "courses": ["CCC000179665"], "from": ["VNRS M1027"], "route": "mint", "home": "RSPT M10EY", "how": "own earlier card", "title": "Basic Principles of Respiratory Pathophysiology", "new_id": "RSPT M10EY"},
   {"to": "CNST", "courses": ["CCC000587327", "CCC000587321"], "from": ["WELD M1111"], "route": "mint", "home": "INDT M10OW", "how": "own earlier card", "title": "IW - Reinforcing Iron l", "new_id": "CNST M10SX"},
   {"to": "CNST", "courses": ["CCC000644366"], "from": ["WELD M1120"], "route": "mint", "home": "INDT M10WT", "how": "own earlier card", "title": "Structural Steel l", "new_id": "CNST M10WT"},
-  {"to": "CNST", "courses": ["CCC000420731", "CCC000415427", "CCC000386227", "CCC000584530"], "from": ["WELD M9012"], "route": "mint", "home": null, "how": "new number", "title": "Iw-Mixed Base-Reinforcing", "new_id": "CNST M10TH"}
+  {"to": "CNST", "courses": ["CCC000420731", "CCC000415427", "CCC000386227", "CCC000584530"], "from": ["WELD M9012"], "route": "mint", "home": null, "how": "new number", "title": "Iw-Mixed Base-Reinforcing", "standing": {"credit_status": "Noncredit", "credit_status_mixed": true, "typical_units": 0.0}, "new_id": "CNST M90DC"}
  ],
  "to_read": [
   {"control_number": "CCC000225247", "college": "Victor Valley College", "course": "ELCT 78I", "title": "Fundamentals of Network Security", "description": "The curriculum introduces the core security concepts and skills needed for the installation, troubleshooting,and monitoring of network security appliances to maintain the integrity, confidentiality, and availability of dataand devices. It provides students with both the technical knowledge and hands-on experience needed for theday-to-day, tactical knowledge and skills that Security Operations Center (SOC) teams need to detect andrespond to cybersecurity threats. Students will gain knowledge and ", "maybe": "ITIS M1368", "maybe_title": "Network Security Fundamentals", "beside": "Network Security Fundamentals (American River College)", "beside_description": "This course is an introduction to the fundamental principles and skills of Information Technology security and risk management at the organizational level. Topics include network security, compliance and operational security, threats and vulnerabilities, application and data security, host security, access control and identity management, and cryptography. The required content of the Computing Technology Industry Association (CompTIA) Security+ certification exam is covered.", "titles": 1.0, "descriptions": 0.24, "common_course": "ELCT M10ED", "said_so": "1 of 1", "why": "ITIS M1368 Network Security Fundamentals"},
@@ -2334,8 +2611,8 @@
   {"kind": "repoint", "course_id": "AUTO M11NC", "field": "merge_into", "before": {"value": "DIES M1027", "saved_by": "automerge-titlelane-v1@bot", "saved_at": "2026-06-13T17:47:56.243497+00:00"}, "after": "AUTO M10NL", "numbers": [0], "courses": 1},
   {"kind": "repoint", "course_id": "BRDC M10LP", "field": "merge_into", "before": {"value": "FMED M1115", "saved_by": "automerge-titlelane-v1@bot", "saved_at": "2026-06-13T17:47:56.243497+00:00"}, "after": "BRDC M10IX", "numbers": [0], "courses": 1},
   {"kind": "repoint", "course_id": "CNST M10OL", "field": "merge_into", "before": {"value": "INDT M1073", "saved_by": "automerge-titlelane-v1@bot", "saved_at": "2026-06-13T17:47:56.243497+00:00"}, "after": "HVAC M1031", "numbers": [0], "courses": 1},
-  {"kind": "repoint", "course_id": "ELEC M90EA", "field": "merge_into", "before": {"value": "WELD M9012", "saved_by": "automerge-titlelane-v1@bot", "saved_at": "2026-06-13T17:47:56.243497+00:00"}, "after": "CNST M10TH", "numbers": [0], "courses": 1},
-  {"kind": "repoint", "course_id": "ELEC M90EE", "field": "merge_into", "before": {"value": "WELD M9012", "saved_by": "automerge-titlelane-v1@bot", "saved_at": "2026-06-13T17:47:56.243497+00:00"}, "after": "CNST M10TH", "numbers": [0], "courses": 1},
+  {"kind": "repoint", "course_id": "ELEC M90EA", "field": "merge_into", "before": {"value": "WELD M9012", "saved_by": "automerge-titlelane-v1@bot", "saved_at": "2026-06-13T17:47:56.243497+00:00"}, "after": "CNST M90DC", "numbers": [0], "courses": 1},
+  {"kind": "repoint", "course_id": "ELEC M90EE", "field": "merge_into", "before": {"value": "WELD M9012", "saved_by": "automerge-titlelane-v1@bot", "saved_at": "2026-06-13T17:47:56.243497+00:00"}, "after": "CNST M90DC", "numbers": [0], "courses": 1},
   {"kind": "repoint", "course_id": "ELET M10MD", "field": "merge_into", "before": {"value": "INDT M1073", "saved_by": "automerge-titlelane-v1@bot", "saved_at": "2026-06-13T17:47:56.243497+00:00"}, "after": "HVAC M1031", "numbers": [0], "courses": 1},
   {"kind": "repoint", "course_id": "ELMT M10BY", "field": "merge_into", "before": {"value": "INDT M1073", "saved_by": "automerge-titlelane-v1@bot", "saved_at": "2026-06-13T17:47:56.243497+00:00"}, "after": "HVAC M1031", "numbers": [0], "courses": 1},
   {"kind": "repoint", "course_id": "ENGR M10FT", "field": "merge_into", "before": {"value": "INDT M1073", "saved_by": "automerge-titlelane-v1@bot", "saved_at": "2026-06-13T17:47:56.243497+00:00"}, "after": "HVAC M1031", "numbers": [0], "courses": 1},
@@ -2417,7 +2694,7 @@
   {"kind": "course", "course_id": "CN:CCC000404603", "field": "merge_into", "before": null, "after": "PHOT M1145", "numbers": [0], "courses": 1},
   {"kind": "course", "course_id": "CN:CCC000405920", "field": "merge_into", "before": null, "after": "MULT M1188", "numbers": [0], "courses": 1},
   {"kind": "course", "course_id": "CN:CCC000406872", "field": "merge_into", "before": null, "after": "ARCH M1176", "numbers": [0], "courses": 1},
-  {"kind": "course", "course_id": "CN:CCC000420731", "field": "merge_into", "before": null, "after": "CNST M10TH", "numbers": [0], "courses": 1},
+  {"kind": "course", "course_id": "CN:CCC000420731", "field": "merge_into", "before": null, "after": "CNST M90DC", "numbers": [0], "courses": 1},
   {"kind": "course", "course_id": "CN:CCC000431042", "field": "merge_into", "before": null, "after": "ANTM M10AA", "numbers": [0], "courses": 1},
   {"kind": "course", "course_id": "CN:CCC000437206", "field": "merge_into", "before": null, "after": "HVAC M1031", "numbers": [0], "courses": 1},
   {"kind": "course", "course_id": "CN:CCC000437207", "field": "merge_into", "before": null, "after": "HVAC M1031", "numbers": [0], "courses": 1},
@@ -2435,7 +2712,7 @@
   {"kind": "course", "course_id": "CN:CCC000559124", "field": "merge_into", "before": null, "after": "FIRE M11QA", "numbers": [0], "courses": 1},
   {"kind": "course", "course_id": "CN:CCC000573481", "field": "merge_into", "before": null, "after": "MDTC M10AA", "numbers": [0], "courses": 1},
   {"kind": "course", "course_id": "CN:CCC000578910", "field": "merge_into", "before": null, "after": "ELEC M1135", "numbers": [0], "courses": 1},
-  {"kind": "course", "course_id": "CN:CCC000584530", "field": "merge_into", "before": null, "after": "CNST M10TH", "numbers": [0], "courses": 1},
+  {"kind": "course", "course_id": "CN:CCC000584530", "field": "merge_into", "before": null, "after": "CNST M90DC", "numbers": [0], "courses": 1},
   {"kind": "course", "course_id": "CN:CCC000593785", "field": "merge_into", "before": null, "after": "COUN M1212", "numbers": [0], "courses": 1},
   {"kind": "course", "course_id": "CN:CCC000594941", "field": "merge_into", "before": null, "after": "COUN M1212", "numbers": [0], "courses": 1},
   {"kind": "course", "course_id": "CN:CCC000597587", "field": "merge_into", "before": null, "after": "FTVE M1170", "numbers": [0], "courses": 1},
@@ -2463,7 +2740,7 @@
   {"kind": "course", "course_id": "CN:CCC000646767", "field": "merge_into", "before": null, "after": "SONO M10EE", "numbers": [0], "courses": 1},
   {"kind": "course", "course_id": "CN:CCC000646768", "field": "merge_into", "before": null, "after": "SONO M10EF", "numbers": [0], "courses": 1},
   {"kind": "course", "course_id": "CN:CCC000646790", "field": "merge_into", "before": null, "after": "SONO M10ED", "numbers": [0], "courses": 1},
-  {"kind": "course", "course_id": "CN:CCC000650870", "field": "merge_into", "before": null, "after": "HTEC M10KA", "numbers": [0], "courses": 1},
+  {"kind": "course", "course_id": "CN:CCC000650870", "field": "merge_into", "before": null, "after": "HTEC M90CO", "numbers": [0], "courses": 1},
   {"kind": "course", "course_id": "CN:CCC000651193", "field": "merge_into", "before": null, "after": "CULN M11AB", "numbers": [0], "courses": 1},
   {"kind": "course", "course_id": "CN:CCC000652134", "field": "merge_into", "before": null, "after": "DANC M11WC", "numbers": [0], "courses": 1},
   {"kind": "course", "course_id": "CN:CCC000656199", "field": "merge_into", "before": null, "after": "GFCD M1068", "numbers": [0], "courses": 1},
@@ -2848,10 +3125,10 @@
   {"line": 374, "control_number": "CCC000292837", "college": "American River College", "course": "IW 170", "title": "Structural I", "card": "WELD M1181", "to": "CNST", "how": "whole", "official": null, "kind": "Ironworkers, cranes and road building", "confidence": 90, "second": "", "by_list": false, "record": "WELD M1181", "route": "recode", "reason": null, "home": "WELD M1181", "new_id": "CNST M1199"},
   {"line": 375, "control_number": "CCC000419227", "college": "Cerritos College", "course": "AED 40.21", "title": "Structural I", "card": "WELD M1181", "to": "CNST", "how": "whole", "official": null, "kind": "Ironworkers, cranes and road building", "confidence": 90, "second": "", "by_list": false, "record": "WELD M1181", "route": "recode", "reason": null, "home": "WELD M1181", "new_id": "CNST M1199"},
   {"line": 376, "control_number": "CCC000561576", "college": "San Jose City College", "course": "Ironworker Apprenticeship (IRON) 170", "title": "Structural I", "card": "WELD M1181", "to": "CNST", "how": "whole", "official": null, "kind": "Ironworkers, cranes and road building", "confidence": 90, "second": "", "by_list": false, "record": "WELD M1181", "route": "recode", "reason": null, "home": "WELD M1181", "new_id": "CNST M1199"},
-  {"line": 377, "control_number": "CCC000420731", "college": "Cerritos College", "course": "AED 40.5", "title": "Iw-Mixed Base-Reinforcing", "card": "WELD M9012", "to": "CNST", "how": "some", "official": null, "kind": "Ironworkers, cranes and road building", "confidence": 85, "second": "", "record": "WELD M9012", "route": "mint", "reason": null, "home": "CNST M10TH", "new_id": "CNST M10TH"},
-  {"line": 378, "control_number": "CCC000415427", "college": "Cerritos College", "course": "AED 40.56", "title": "IW Ironworker History Reinforcing", "card": "WELD M9012", "to": "CNST", "how": "some", "official": null, "kind": "Ironworkers, cranes and road building", "confidence": 85, "second": "", "record": "ELEC M90EA", "route": "mint", "reason": null, "home": "CNST M10TH", "new_id": "CNST M10TH"},
-  {"line": 379, "control_number": "CCC000386227", "college": "Cerritos College", "course": "AED 41.03", "title": "IW - Reinforcing II", "card": "WELD M9012", "to": "CNST", "how": "some", "official": null, "kind": "Ironworkers, cranes and road building", "confidence": 85, "second": "", "record": "ELEC M90EE", "route": "mint", "reason": null, "home": "CNST M10TH", "new_id": "CNST M10TH"},
-  {"line": 380, "control_number": "CCC000584530", "college": "Cerritos College", "course": "IWAP 40.5", "title": "IW - Mixed Base - Reinforcing", "card": "WELD M9012", "to": "CNST", "how": "some", "official": null, "kind": "Ironworkers, cranes and road building", "confidence": 85, "second": "", "record": "WELD M9012", "route": "mint", "reason": null, "home": "CNST M10TH", "new_id": "CNST M10TH"},
+  {"line": 377, "control_number": "CCC000420731", "college": "Cerritos College", "course": "AED 40.5", "title": "Iw-Mixed Base-Reinforcing", "card": "WELD M9012", "to": "CNST", "how": "some", "official": null, "kind": "Ironworkers, cranes and road building", "confidence": 85, "second": "", "record": "WELD M9012", "route": "mint", "reason": null, "home": "CNST M90DC", "new_id": "CNST M90DC"},
+  {"line": 378, "control_number": "CCC000415427", "college": "Cerritos College", "course": "AED 40.56", "title": "IW Ironworker History Reinforcing", "card": "WELD M9012", "to": "CNST", "how": "some", "official": null, "kind": "Ironworkers, cranes and road building", "confidence": 85, "second": "", "record": "ELEC M90EA", "route": "mint", "reason": null, "home": "CNST M90DC", "new_id": "CNST M90DC"},
+  {"line": 379, "control_number": "CCC000386227", "college": "Cerritos College", "course": "AED 41.03", "title": "IW - Reinforcing II", "card": "WELD M9012", "to": "CNST", "how": "some", "official": null, "kind": "Ironworkers, cranes and road building", "confidence": 85, "second": "", "record": "ELEC M90EE", "route": "mint", "reason": null, "home": "CNST M90DC", "new_id": "CNST M90DC"},
+  {"line": 380, "control_number": "CCC000584530", "college": "Cerritos College", "course": "IWAP 40.5", "title": "IW - Mixed Base - Reinforcing", "card": "WELD M9012", "to": "CNST", "how": "some", "official": null, "kind": "Ironworkers, cranes and road building", "confidence": 85, "second": "", "record": "WELD M9012", "route": "mint", "reason": null, "home": "CNST M90DC", "new_id": "CNST M90DC"},
   {"line": 381, "control_number": "CCC000384458", "college": "Cerritos College", "course": "AED 40.07", "title": "FIW - Orientation", "card": "WELD M9046", "to": "CNST", "how": "whole", "official": null, "kind": "Ironworkers, cranes and road building", "confidence": 85, "second": "", "by_list": false, "record": "WELD M9046", "route": "recode", "reason": null, "home": "WELD M9046", "new_id": "CNST M9046"},
   {"line": 382, "control_number": "CCC000644363", "college": "Cerritos College", "course": "IWAP 40.07", "title": "FIW - Orientation", "card": "WELD M9046", "to": "CNST", "how": "whole", "official": null, "kind": "Ironworkers, cranes and road building", "confidence": 85, "second": "", "by_list": false, "record": "WELD M9046", "route": "recode", "reason": null, "home": "WELD M9046", "new_id": "CNST M9046"},
   {"line": 383, "control_number": "CCC000525470", "college": "Palomar College", "course": "CFT 135A", "title": "ACOUSTIC GUITAR MAKING I", "card": "WWKF M10AA", "to": "MIRE", "how": "whole", "official": null, "kind": "Making and repairing guitars and ukuleles", "confidence": 85, "second": "Furniture Making", "by_list": false, "record": "WWKF M10AA", "route": "recode", "reason": null, "home": "WWKF M10AA", "new_id": "MIRE M10AA"},
@@ -3368,7 +3645,7 @@
   {"line": 894, "control_number": "CCC000657063", "college": "Santa Barbara City College", "course": "CNAV NC209", "title": "Nutrition (CEU)", "card": "FDNT M90AE", "to": "HTEC", "how": "whole", "official": null, "kind": "Nurse aides", "confidence": 70, "second": "", "by_list": false, "record": "FDNT M90AE", "route": "recode", "reason": null, "home": "FDNT M90AE", "new_id": "HTEC M90BY"},
   {"line": 895, "control_number": "CCC000523152", "college": "Long Beach City College", "course": "VN 215", "title": "Fundamentals of Nursing", "card": "NRSR M1101", "to": "HTEC", "how": "some", "official": null, "kind": "Nurse aides", "confidence": 95, "second": "", "record": "NRSR M1102", "route": "mint", "reason": null, "home": "VNRS M10CM", "new_id": "HTEC M10JY"},
   {"line": 896, "control_number": "CCC000131282", "college": "Southwestern College", "course": "VN 8", "title": "FUNDAMENTALS OF NURSING (CNA)", "card": "NRSR M1101", "to": "HTEC", "how": "some", "official": null, "kind": "Nurse aides", "confidence": 75, "second": "", "record": "VNRS M10CM", "route": "mint", "reason": null, "home": "VNRS M10CM", "new_id": "HTEC M10JY"},
-  {"line": 897, "control_number": "CCC000650870", "college": "Chaffey College", "course": "NURAST 605L", "title": "Nursing Skills Laboratory", "card": "NRSR M9018", "to": "HTEC", "how": "some", "official": null, "kind": "Nurse aides", "confidence": 98, "second": "", "record": "NRSR M9018", "route": "mint", "reason": null, "home": "HTEC M10KA", "new_id": "HTEC M10KA"},
+  {"line": 897, "control_number": "CCC000650870", "college": "Chaffey College", "course": "NURAST 605L", "title": "Nursing Skills Laboratory", "card": "NRSR M9018", "to": "HTEC", "how": "some", "official": null, "kind": "Nurse aides", "confidence": 98, "second": "", "record": "NRSR M9018", "route": "mint", "reason": null, "home": "HTEC M90CO", "new_id": "HTEC M90CO"},
   {"line": 898, "control_number": "CCC000629200", "college": "Riverside City College", "course": "NNA 80A", "title": "Nursing Learning Laboratory", "card": "NRSR M1156", "to": "HTEC", "how": "some", "official": null, "kind": "Nurse aides", "confidence": 92, "second": "", "record": "NRSR M1156", "route": "mint", "reason": null, "home": "HTEC M10JZ", "new_id": "HTEC M10JZ"},
   {"line": 899, "control_number": "CCC000629201", "college": "Riverside City College", "course": "NNA 80B", "title": "Nursing Learning Laboratory", "card": "NRSR M1156", "to": "HTEC", "how": "some", "official": null, "kind": "Nurse aides", "confidence": 92, "second": "", "record": "NRSR M1156", "route": "mint", "reason": null, "home": "HTEC M10JZ", "new_id": "HTEC M10JZ"}
  ]

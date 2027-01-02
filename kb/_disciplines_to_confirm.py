@@ -101,9 +101,15 @@ def batch_ids(root):
     return None, None
 
 
-def current_map(ids, live):
-    """{stored id: today's id}: an id that is not a live card resolves through kb/alias_chain.py (Rule 7), never a copy."""
-    ids = list(ids)
+def current_map(ids, live, when=None):
+    """{stored id: today's id} through kb/alias_chain.py (Rule 7), never a copy. `when` is {stored id: the day its row was written}: a
+    dated id takes only the re-mints after that day, live or not. An id with no day that is not a live card takes the whole chain."""
+    ids, when = list(ids), when or {}
+    if when:
+        import alias_chain
+        maps = {d: alias_chain.maps_after(d) for d in {str(d)[:10] for d in when.values() if d}}
+        dated = {i: alias_chain.resolve_id(i, maps[str(when[i])[:10]]) for i in ids if when.get(i)}
+        return dict(current_map([i for i in ids if i not in dated], live), **dated)
     if not any(i not in live for i in ids):
         return {i: i for i in ids}
     import alias_chain
@@ -111,16 +117,21 @@ def current_map(ids, live):
     return {i: (i if i in live else alias_chain.resolve_id(i, maps)) for i in ids}
 
 
-def _current(ids, live):
-    return set(current_map(ids, live).values())
+def _batch_now(ids, day, live):
+    """The batch's ids today. Its evidence is a dry run from before that day's re-mint, so that day's map counts too."""
+    if not day:
+        return set(current_map(ids, live).values())
+    import alias_chain
+    maps = alias_chain.maps_after(day, same_day=True)
+    return {alias_chain.resolve_id(i, maps) for i in ids}
 
 
 def rulings(root, courses):
     """{id: the common subject a person's newest misfile ruling leaves the course's number under}, today's subject where the
     ruling keeps it (kept, listed twice, or split with the number staying), for each course ruled on in kb/reference/misfile_rulings.json."""
     rows, to = (_maybe(root, MISFILED) or {}).get("rulings") or [], {}
-    now = current_map({r["mid"] for r in rows}, courses)   # first, so the newest ruling stands whichever number it was made under
-    for r in sorted(rows, key=lambda r: str(r.get("at") or "")):
+    for r in sorted(rows, key=lambda r: str(r.get("at") or "")):      # the newest ruling stands, whichever number it was made under
+        now = current_map([r["mid"]], courses, {r["mid"]: r.get("at") or r.get("date")})
         where = r.get("to") if r.get("ruling") == "move" else next((p.get("subject") for p in r.get("parts") or [] if p.get("keeps_number")), None) if r.get("ruling") == "split" else None
         to[now[r["mid"]]] = where or (courses.get(now[r["mid"]]) or {}).get("discipline") or ""
     return to
@@ -200,7 +211,7 @@ def build(root=ROOT):
     tagged -= away | here
     batch, batch_source = batch_ids(root)
     if batch:
-        batch = _current(batch, courses)
+        batch = _batch_now(batch, (_maybe(root, batch_source) or {}).get("date"), courses)
     owed = filings_owed(root)
     open_codes = {r["local_code"] for r in owed if not r["settled"]}
 

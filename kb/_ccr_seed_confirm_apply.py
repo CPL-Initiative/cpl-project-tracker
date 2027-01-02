@@ -111,9 +111,7 @@ def apply(discipline, expect, ruling, run):
 def ids_now(rec):
     """{the M-ID a receipt names: the M-ID the same card carries today}, through every re-mint after the receipt's day."""
     import alias_chain
-    day = re.compile(r"/(\d{4}-\d\d-\d\d)")
-    later = [m for m in alias_chain.ALIAS_MAPS if rec.get("date") and day.search(m) and day.search(m).group(1) > rec["date"]]
-    maps = alias_chain.load_maps(later)
+    maps = alias_chain.maps_after(rec["date"]) if rec.get("date") else []
     return {cid: alias_chain.resolve_id(cid, maps) for cid in rec["before"]}
 
 

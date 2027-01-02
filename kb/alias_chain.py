@@ -58,6 +58,7 @@ docs/coursecontrolnumber_remint.md · docs/reference/mid_lifecycle.md.
 """
 import json
 import os
+import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -124,6 +125,19 @@ def load_alias(rel):
 def load_maps(paths):
     """The maps for these receipt paths, in the order given."""
     return [load_alias(p) for p in paths]
+
+
+def maps_after(day, same_day=False, chain=None):
+    """The maps of the re-mints dated after `day` (YYYY-MM-DD; a longer stamp is cut), for an id a dated row names: a ruling, a receipt, a
+    saved approval. The whole chain is wrong for one: an early map holds the same number for another course, so Sam's ruling of
+    2026-12-26 on ARCH M1009 would land on ARCH M1029. With `same_day` the maps of that day count too: the row was written before
+    them. A map whose path carries no date is from before every dated row."""
+    day, out = str(day or "")[:10], []
+    for p in (ALIAS_MAPS if chain is None else chain):
+        m = re.search(r"(\d{4}-\d\d-\d\d)", p)
+        if m and (m.group(1) > day or (same_day and m.group(1) == day)):
+            out.append(p)
+    return load_maps(out)
 
 
 def step(v):

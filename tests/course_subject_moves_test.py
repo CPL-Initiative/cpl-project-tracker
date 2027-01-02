@@ -149,7 +149,7 @@ def world(courses=COURSES):
         members[c[0]].append({"control_number": cn, "college": c[1]})
     cards = two.Cards(members, {}, {}, {c[0]: c[2] for c in COURSES.values()})
     return {"cards": cards, "official": {"E1": "WELD 100, in the state course list"}, "credit": defaultdict(list), "shared": set(), "names": {},
-            "course": {}, "college": {cn: c[1] for cn, c in courses.items()}}
+            "course": {}, "college": {cn: c[1] for cn, c in courses.items()}, "listed": {cn: ("Credit Course", 3) for cn in courses}, "minted": {}}
 
 
 asked = [{"control_number": cn, "college": c[1], "course": "X " + cn, "title": c[2], "common_course": c[0], "subject_from": c[0][:4], "subject_to": c[4],
@@ -169,6 +169,38 @@ check("classes of one card that go to one subject stay together, whatever their 
 check("their home is listed under the second subject the ruling names", [(s["home"], s["under"]) for s in p["second"]] == [(by["D1"]["home"], ["Agricultural Production"])], p["second"])
 check("the made-up plan passes its own checks", not M.plan_problems(asked, p) and not M.splits(p, on), M.plan_problems(asked, p) + M.splits(p, on))
 
+
+# A new home takes its credit status, and the band of its number, from its classes; and its record claims none of them as its own.
+def homes(*listed):
+    w = world()
+    w["listed"].update(dict(zip(("D1", "D2"), listed)))
+    e = next(g for g in M.route(asked, w, said, texts, live, {})["groups"] if "D1" in g["courses"])
+    return e["new_id"][:7], e["standing"]
+
+
+enhanced, plain_nc, credit = ("Other Noncredit Enhanced Funding", 0), ("Non-Enhanced Funding", 0), ("Credit Course", 2)
+check("a home whose classes are noncredit takes a noncredit number", homes(enhanced, enhanced) == (
+    "ANTM M9", {"credit_status": "Noncredit Enhanced", "credit_status_mixed": False, "typical_units": 0.0}), homes(enhanced, enhanced))
+check("a mixed home takes the status most of its classes have, and says it is mixed", M.standing_of(["a", "b", "c", "d"], dict(a=plain_nc, b=(None, 0), c=plain_nc, d=(None, 2)))
+      == {"credit_status": "Noncredit", "credit_status_mixed": True, "typical_units": 0.0} and homes(credit, enhanced)[0] == "ANTM M1"
+      and homes(credit, enhanced)[1] == {"credit_status": "Credit", "credit_status_mixed": True, "typical_units": 2.0}, homes(credit, enhanced))
+check("every new home of the plan is under the band of its credit status", all((e["new_id"].split(" ")[1][:2] == "M9") == e["standing"]["credit_status"].startswith("Noncredit")
+      for e in plan["groups"] if e.get("how") == "new number"))
+
+
+# A course that loses a class gives up the name that class gave it.
+def names(title, saved=None, card="ABCD M1001", stay="Heavy Ladders"):
+    w = two.Cards({card: [{"control_number": "P1"}, {"control_number": "P2"}]}, {}, {card: saved} if saved else {}, {card: title})
+    q = {"courses": [{"route": "mint", "card": card, "control_number": "P1", "home": "WXYZ M1001"}], "alias": {}}
+    return M.names_left_behind(q, M.held_on(w), w, {card: {"common_title": title, "description": "ropes"}},
+                               {"P1": ("Ropes", "A"), "P2": (stay, "B")}, {"P1": "ropes", "P2": "ladders"})
+
+
+by_pass, by_hand = {"unified_title": "Ropes", "reviewed_by": "automerge-v1@bot"}, {"unified_title": "Ropes", "reviewed_by": "a person"}
+check("a departed class's title and text give way to those of the class that stays", [(r["title"]["after"], r["title"]["saved"], r["text"]["from"]) for r in names("Ropes", by_pass)]
+      == [("Heavy Ladders", True, ["P2"])], names("Ropes", by_pass))
+check("a title a person saved stands, a fire title stands, and so does one that a class there prints", not any("title" in r for r in names("Ropes", by_hand) + names(
+      "Ropes", by_pass, card="FIRE M1001") + names("Ropes", by_pass, stay="ropes")))
 
 # ---- the guard -------------------------------------------------------------------------------------------------------
 def parted(change):

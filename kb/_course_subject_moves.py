@@ -48,6 +48,7 @@ import _authority_recode_dryrun as rec  # noqa: E402  (Allocator, parse_id, kept
 import _closest_mid as closest  # noqa: E402  (tokens)
 import _eths_remint as er  # noqa: E402  (load_docs, apply_plan, ever_minted_ids, skyview_ids)
 import _card_descriptions as described  # noqa: E402  (carry: a new home takes the description its courses carry)
+import _join_credit_status as credit_type  # noqa: E402  (derive_status, parse_units: a class's credit status, from the state list)
 import _identities_rebuild as identities  # noqa: E402  (derive_entry, refresh_leverage: a card's colleges, and who could adopt)
 import _mid_outcomes_compare as outcomes  # noqa: E402  (Space, stems_of, levels_differ)
 import _two_course_moves as two  # noqa: E402  (sources, Cards, stays, rows_for, pages)
@@ -77,6 +78,8 @@ SAMPLE = 150                                                             # cours
 COHORT = "course-subject-moves@bot"
 CREDIT_STAMP = "_course_subject_move_credit_from"
 TITLE_STAMP = "_course_subject_move_title_from"
+SETTLED = "kb/mid_titles_out/2026-12-28/settled.json"                    # the titles a person, or a ruled batch, chose
+ANSWERED = "kb/mid_titles_out/2026-12-28/answers.json"                   # and those Sam kept as they were
 
 
 def listed(blocks=tuple(LISTS)):
@@ -384,7 +387,55 @@ def route(rows, src, said, texts, live=None, shown={}):
         planned.append(e)
     titles_of_joins(planned, cards, {alias_chain.resolve_id(r[0], maps) for r in (live or {}).get("rows") or () if r[1] == "unified_title"})
     honors = {h: b for h, b in two.honors_of.honors_map(cards.saved, live=set(cards.titles)).items() if b in recode}
-    return number(courses, recode, honors, planned, to_read, cards, src)
+    p = number(courses, recode, honors, planned, to_read, cards, src)
+    p["names"] = names_left_behind(p, on, cards, src["minted"], said, texts)
+    return p
+
+
+def names_left_behind(p, on, cards, minted, said, texts):
+    """The common courses that lose some of their classes and keep a name one of those gave them: [{card, now, title, text}].
+
+    A title that a class which leaves prints, and no class on the common course prints afterward, gives way to the most common title of
+    the classes there then. A description goes the same way. A title a person or a ruled batch chose stands, and so does a fire title,
+    which stays as it is (Sam, 2026-12-28)."""
+    gone, here, out = defaultdict(set), {k: set(v) for k, v in on.items()}, []
+    for c in p["courses"]:
+        if c["route"] in ("join", "mint"):
+            gone[c["card"]].add(c["control_number"])
+            here.setdefault(c["card"], set()).discard(c["control_number"])
+            here.setdefault(c["home"], set()).add(c["control_number"])
+    settled = set(json.loads(two.read(SETTLED))["settled"]) | {r["id"] for r in json.loads(two.read(ANSWERED))["kept_as_they_are"]}
+    key, plain = common_title.title_key, described.clean
+    for card in sorted(gone):
+        left, entry, record = sorted(here[card]), cards.saved.get(card) or {}, minted.get(card) or {}
+        if not left:
+            continue
+        row, title = {"card": card, "now": p["alias"].get(card, card), "courses": len(left)}, entry.get("unified_title") or record.get("common_title") or ""
+        prints = [{key(said[cn][0]) for cn in cns if cn in said} for cns in (gone[card], left)]
+        if key(title) in prints[0] and key(title) not in prints[1] and card not in settled and not card.startswith("FIRE ") and not entry.get("validated_by") and (
+                two.is_bot(entry.get("reviewed_by")) or not entry.get("unified_title")):
+            heads = [re.sub(r"(?<=[a-z] )l(?= |$)", "I", said[cn][0]) for cn in left if cn in said]      # "Welding l" is Welding I, typed with an L
+            row["title"] = {"before": title, "after": common_title.pick(heads).title, "saved": bool(entry.get("unified_title"))}
+        says = [{plain(texts.get(cn) or "") for cn in cns} for cns in (gone[card], left)]
+        text = plain(record.get("description") or "")
+        if text and text in says[0] and text not in says[1]:
+            same = key((row.get("title") or {}).get("after") or title)
+            first = [cn for cn in left if cn in said and key(said[cn][0]) == same]          # the classes that print its title speak first
+            row["text"] = {"before": text, "from": next((cns for cns in (first, left) if any(plain(texts.get(cn) or "") for cn in cns)), [])}
+        if len(row) > 3:
+            out.append(row)
+    return out
+
+
+def standing_of(cns, listed):
+    """What the classes of a new home are on the state list: their most common credit status and units, and whether the statuses differ.
+    On a tie the credit class speaks."""
+    says = [(credit_type.derive_status(*listed[cn]), credit_type.parse_units(listed[cn][1])) for cn in cns if cn in listed]
+    if not says:
+        raise SystemExit("no class of a new home is on the state list: %s" % ", ".join(cns))
+    top, status = lambda n: min(n, key=lambda k: (-n[k], k)), Counter(s for s, _u in says)  # noqa: E731
+    units = Counter(u for s, u in says if u is not None and s == top(status))
+    return {"credit_status": top(status), "credit_status_mixed": len(status) > 1, "typical_units": top(units) if units else None}
 
 
 def titles_of_joins(planned, cards, named):
@@ -422,7 +473,9 @@ def number(courses, recode, honors, planned, to_read, cards, src):
     for e in planned:
         cs = [at[(cn, e["from"][0])] for cn in e["courses"]]
         if e["route"] == "mint" and not e["home"]:
-            e["new_id"] = alloc.place("MISC M1001" if len({c["college"] for c in cs}) > 1 else "MISC M10AA", e["to"], prefer_keep=False)[0]
+            e["standing"] = standing_of(e["courses"], src["listed"])
+            band = "M9" if e["standing"]["credit_status"].startswith("Noncredit") else "M1"
+            e["new_id"] = alloc.place("MISC %s%s" % (band, "001" if len({c["college"] for c in cs}) > 1 else "0AA"), e["to"], prefer_keep=False)[0]
         else:
             e["new_id"] = new[e["home"]][0] if e["home"] in new else e["home"]
         for c in cs:
@@ -634,19 +687,26 @@ def copied(p, docs):
         if not set(entry) - {"reviewed_by", "reviewed_at"}:
             del saved[r["course_id"]]
     by_cn = {c["control_number"]: c for c in p["courses"] if c["route"] != "stays"}
-    texts = [f() for f in (described.coci_descriptions, described.active_controls, described.local_rows)] if any(e.get("how") == "new number" for e in p["groups"]) else []
+    texts = [f() for f in (described.coci_descriptions, described.active_controls, described.local_rows)] if p["names"] or any(e.get("how") == "new number" for e in p["groups"]) else []
     for e in p["groups"]:
         if e.get("how") == "new number":                     # a catalog record; its courses reach it by their merge rows
-            old = courses.get(by_cn[e["courses"][0]]["card"]) or docs["singletons"]["courses"].get(by_cn[e["courses"][0]]["card"]) or {}
             courses[e["new_id"]] = {"course_id": e["new_id"], "id_system": "M-ID", "ccn_id": None, "c_id": None, "common_title": e["title"],
-                                    "subject_4letter": e["to"], "discipline": name[e["to"]], "credit_status": "Credit",
-                                    "typical_units": old.get("typical_units"), "origin": "curator mint",
-                                    "corroboration_members": len(e["courses"]), "subject_spread": 1,
+                                    "subject_4letter": e["to"], "discipline": name[e["to"]], **e["standing"], "origin": "curator mint",
+                                    "corroboration_members": 0, "subject_spread": 1,       # the page adds each class a merge row brings
                                     "source_college_count": len({by_cn[cn]["college"] for cn in e["courses"]}), "confidence": 0.9}
             described.carry(courses[e["new_id"]], [(by_cn[cn]["college"], cn) for cn in e["courses"]], *texts)
         if e.get("home_takes_the_title"):
             record = courses.get(e["home"]) or docs["singletons"]["courses"][e["home"]]
             record.update({TITLE_STAMP: record.get("common_title"), "common_title": e["home_takes_the_title"]})
+    for r in p["names"]:
+        record = courses.get(r["card"]) or docs["singletons"]["courses"][r["card"]]
+        if r.get("title"):
+            record.update({TITLE_STAMP: record.get("common_title"), "common_title": r["title"]["after"]})
+            if r["title"]["saved"]:
+                saved[r["card"]]["unified_title"] = r["title"]["after"]
+        if r.get("text"):
+            described._set(record, dict(described.describe([("", cn) for cn in r["text"]["from"]], *texts) or described.legacy_fields(),
+                                        description_filled_by=described.FILLED_BY))
     filed = docs["articulations"]
     to = {(r["card"], r["exhibit"]): r["goes_to"] for r in p["credit"] if r["moves"]}
     for g in filed["articulations"]:
@@ -736,8 +796,14 @@ def compared(before, after, p):
                    if k not in ours and was.get(k) != now.get(k) and [k[1] or "", k[2] or "", sorted(now.get(k, ()))] not in second)
     ids_b, ids_a = {r["id"] for r in rows_b}, {r["id"] for r in rows_a}
     bare = [{r["id"] for r in rows if not held.get(r["id"])} for rows, held in ((rows_b, held_b), (rows_a, held_a))]
+    on_page = {r["id"]: r for r in rows_a}
+    new = {e["new_id"]: e for e in p["groups"] if e.get("how") == "new number"}
+    misread = sorted("%s reads %s classes and %s, and lists %d" % (k, on_page[k].get("members"), on_page[k].get("credit"), len(held_a.get(k, ()))) for k, e in new.items()
+                     if k in on_page and (on_page[k].get("members") != len(held_a.get(k, ())) or on_page[k].get("credit") != e["standing"]["credit_status"]))
+    names = sorted(r["now"] for r in p["names"] if r.get("title") and r["now"] in on_page and on_page[r["now"]]["title"] != r["title"]["after"])
     return {"_what": "The course pages built before and after the plan, on a copy. A re-coded common course counts as the same card.",
-            "as_planned": not off and not other, "courses_that_move": len(want), "shown_on_the_pages": len(shown),
+            "as_planned": not off and not other and not misread and not names,
+            "new_homes_that_miscount_their_classes": misread, "titles_not_taken": names, "courses_that_move": len(want), "shown_on_the_pages": len(shown),
             "on_their_new_home": len(shown) - len(off) - len({k[1] for k in on_its_c_id}), "shown_on_their_c_id": sorted({k[1] for k in on_its_c_id}), "not_on_their_new_home": off,
             "other_courses_that_changed_common_course": other,
             "second_listings_that_follow_their_course": second,
@@ -871,6 +937,8 @@ def build(live=None):
         said.setdefault(cn, (a["CourseTitle"], a["College"]))
         src["course"].setdefault(cn, "%s %s" % (a["Subject"], a["Course_Number"]))
     src["college"] = {cn: v[1] for cn, v in said.items()}
+    src["listed"] = {two.number(r[1]): (r[6], r[5]) for r, _added in course_list.rows()}
+    src["minted"] = {**json.loads(two.read("kb/coci_minted_singletons.json"))["courses"], **json.loads(two.read("kb/coci_minted_courses.json"))["courses"]}
     p = route(rows, src, said, texts, live, shown_on_an_official())
     held, by = defaultdict(list), defaultdict(list)
     need = {r["subject_to"] for r in rows}

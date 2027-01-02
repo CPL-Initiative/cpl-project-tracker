@@ -559,7 +559,7 @@ def _load_receipts(courses, singletons, curation, memberships, list_doc, bulk_co
     if bulk_confirms:
         try:
             from _disciplines_to_confirm import current_map
-            _now = current_map(bulk_confirms, courses)
+            _now = current_map(bulk_confirms, courses, {k: b.get("at") for k, b in bulk_confirms.items() if isinstance(b, dict)})
         except Exception:  # pragma: no cover
             _now = {}
         for old, b in sorted(bulk_confirms.items()):

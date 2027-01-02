@@ -1,4 +1,4 @@
--- declared-rows: public.kb_curation 331
+-- declared-rows: public.kb_curation 345
 -- 164 ruled courses leave a common course for a home of their own in another subject; the other moves are whole common courses,
 -- re-keyed by supabase-rekey.yml AFTER this file: every row below names a number of before the re-key.
 -- Sam, typed in session on January 1, 2027, 4:32 PM Pacific: "y to all 551 as recommended!" (r-move-551-as-recommended-by-kind-sam-2027-01-01); 6:20 PM Pacific: "Yes follow my Dec answers" (r-three-551-courses-follow-december-answers-sam-2027-01-01); 3:30 PM Pacific: "put all nurse aide courses under health care ancillaries" (r-nurse-aide-courses-health-care-ancillaries-sam-2027-01-01).
@@ -9,6 +9,7 @@
 --   74 are new: a course that leaves by itself names its home.
 --   43 go: a bulk approval that names the subject its common course leaves.
 --   144 name the second subjects a ruling asks for: 141 new, and 3 that change a listing already there.
+--   14 change: a common course titled by a class that leaves takes the most common title of the classes that stay.
 -- The guard refuses the whole file, naming the rows, when one is not as it was read, when a course was placed or a home merged
 -- since, or when a person saved one of the common courses since. The runner backs every changed row up first.
 -- The 1 credit records that follow their course are in kb/coci_articulations.json. Its one live copy, chatbox_peer_articulations,
@@ -28,8 +29,8 @@ insert into moved_course_rows values
   ('AUTO M11NC', 'merge_into', 'DIES M1027', 'automerge-titlelane-v1@bot', '2026-06-13T17:47:56.243497+00:00', 'AUTO M10NL'),
   ('BRDC M10LP', 'merge_into', 'FMED M1115', 'automerge-titlelane-v1@bot', '2026-06-13T17:47:56.243497+00:00', 'BRDC M10IX'),
   ('CNST M10OL', 'merge_into', 'INDT M1073', 'automerge-titlelane-v1@bot', '2026-06-13T17:47:56.243497+00:00', 'HVAC M1031'),
-  ('ELEC M90EA', 'merge_into', 'WELD M9012', 'automerge-titlelane-v1@bot', '2026-06-13T17:47:56.243497+00:00', 'CNST M10TH'),
-  ('ELEC M90EE', 'merge_into', 'WELD M9012', 'automerge-titlelane-v1@bot', '2026-06-13T17:47:56.243497+00:00', 'CNST M10TH'),
+  ('ELEC M90EA', 'merge_into', 'WELD M9012', 'automerge-titlelane-v1@bot', '2026-06-13T17:47:56.243497+00:00', 'CNST M90DC'),
+  ('ELEC M90EE', 'merge_into', 'WELD M9012', 'automerge-titlelane-v1@bot', '2026-06-13T17:47:56.243497+00:00', 'CNST M90DC'),
   ('ELET M10MD', 'merge_into', 'INDT M1073', 'automerge-titlelane-v1@bot', '2026-06-13T17:47:56.243497+00:00', 'HVAC M1031'),
   ('ELMT M10BY', 'merge_into', 'INDT M1073', 'automerge-titlelane-v1@bot', '2026-06-13T17:47:56.243497+00:00', 'HVAC M1031'),
   ('ENGR M10FT', 'merge_into', 'INDT M1073', 'automerge-titlelane-v1@bot', '2026-06-13T17:47:56.243497+00:00', 'HVAC M1031'),
@@ -111,7 +112,7 @@ insert into moved_course_rows values
   ('CN:CCC000404603', 'merge_into', null, null, null, 'PHOT M1145'),
   ('CN:CCC000405920', 'merge_into', null, null, null, 'MULT M1188'),
   ('CN:CCC000406872', 'merge_into', null, null, null, 'ARCH M1176'),
-  ('CN:CCC000420731', 'merge_into', null, null, null, 'CNST M10TH'),
+  ('CN:CCC000420731', 'merge_into', null, null, null, 'CNST M90DC'),
   ('CN:CCC000431042', 'merge_into', null, null, null, 'ANTM M10AA'),
   ('CN:CCC000437206', 'merge_into', null, null, null, 'HVAC M1031'),
   ('CN:CCC000437207', 'merge_into', null, null, null, 'HVAC M1031'),
@@ -129,7 +130,7 @@ insert into moved_course_rows values
   ('CN:CCC000559124', 'merge_into', null, null, null, 'FIRE M11QA'),
   ('CN:CCC000573481', 'merge_into', null, null, null, 'MDTC M10AA'),
   ('CN:CCC000578910', 'merge_into', null, null, null, 'ELEC M1135'),
-  ('CN:CCC000584530', 'merge_into', null, null, null, 'CNST M10TH'),
+  ('CN:CCC000584530', 'merge_into', null, null, null, 'CNST M90DC'),
   ('CN:CCC000593785', 'merge_into', null, null, null, 'COUN M1212'),
   ('CN:CCC000594941', 'merge_into', null, null, null, 'COUN M1212'),
   ('CN:CCC000597587', 'merge_into', null, null, null, 'FTVE M1170'),
@@ -157,7 +158,7 @@ insert into moved_course_rows values
   ('CN:CCC000646767', 'merge_into', null, null, null, 'SONO M10EE'),
   ('CN:CCC000646768', 'merge_into', null, null, null, 'SONO M10EF'),
   ('CN:CCC000646790', 'merge_into', null, null, null, 'SONO M10ED'),
-  ('CN:CCC000650870', 'merge_into', null, null, null, 'HTEC M10KA'),
+  ('CN:CCC000650870', 'merge_into', null, null, null, 'HTEC M90CO'),
   ('CN:CCC000651193', 'merge_into', null, null, null, 'CULN M11AB'),
   ('CN:CCC000652134', 'merge_into', null, null, null, 'DANC M11WC'),
   ('CN:CCC000656199', 'merge_into', null, null, null, 'GFCD M1068'),
@@ -351,7 +352,21 @@ insert into moved_course_rows values
   ('WWKF M10DM', 'cross_listed_disciplines', null, null, null, 'Furniture Making'),
   ('WWKF M10DQ', 'cross_listed_disciplines', null, null, null, 'Furniture Making'),
   ('WWKF M10DU', 'cross_listed_disciplines', null, null, null, 'Furniture Making'),
-  ('WWKF M10DY', 'cross_listed_disciplines', null, null, null, 'Furniture Making');
+  ('WWKF M10DY', 'cross_listed_disciplines', null, null, null, 'Furniture Making'),
+  ('DIES M1027', 'unified_title', 'Manual and Automatic Transmissions, Transaxles and Drive Trains', 'automerge-titlelane-v1@bot', '2026-06-13T17:47:56.243497+00:00', 'Power Trains'),
+  ('DIES M1042', 'unified_title', 'Automotive Heating, Ventilation, Air Conditioning, and Advanced Electronics', 'automerge-titlelane-v1@bot', '2026-06-13T17:47:56.243497+00:00', 'Transit Vehicle Heating, Ventilation, Air Conditioning'),
+  ('ETHS M1187', 'unified_title', 'Peace, Nonviolence and Conflict Resolution', 'automerge-titlelane-v1@bot', '2026-06-13T17:47:56.243497+00:00', 'Kumeyaay Conflict Resolution'),
+  ('HEIT M1014', 'unified_title', 'Basic Pharmacology A', 'automerge-v1@bot', '2026-06-12T22:47:01.69179+00:00', 'Basic Pharmacology'),
+  ('HLTH M1053', 'unified_title', 'Introduction to Pharmacology and Medication Administration', 'automerge-titlelane-v1@bot', '2026-06-13T17:47:56.243497+00:00', 'Medication Calculations'),
+  ('JOUR M1095', 'unified_title', '3D Animation: Introduction to Virtual Reality', 'automerge-titlelane-v1@bot', '2026-06-13T17:47:56.243497+00:00', 'Virtual Reality Storytelling'),
+  ('NRSR M1199', 'unified_title', 'Med-Surg Voc Nursing 1', 'automerge-titlelane-v1@bot', '2026-06-13T17:47:56.243497+00:00', 'Med Surg Nursing 1'),
+  ('NRSR M1208', 'unified_title', 'Med-Surg Voc Nursing 2', 'automerge-titlelane-v1@bot', '2026-06-13T17:47:56.243497+00:00', 'Med Surg Nursing 2'),
+  ('NRSR M1215', 'unified_title', 'Med-Surg Voc Nursing 3', 'automerge-titlelane-v1@bot', '2026-06-13T17:47:56.243497+00:00', 'Med Surg Nursing 3'),
+  ('PTAS M1030', 'unified_title', 'Patient Care 2: Respiratory Pathophysiology', 'automerge-titlelane-v1@bot', '2026-06-13T17:47:56.243497+00:00', 'Pathophysiology 2'),
+  ('RSPT M1074', 'unified_title', 'Introduction to Respiratory Therapy Ventilators', 'automerge-titlelane-v1@bot', '2026-06-13T17:47:56.243497+00:00', 'Ventilators and Respiratory Management'),
+  ('VNRS M1027', 'unified_title', 'Basic Principles of Respiratory Pathophysiology', 'automerge-titlelane-v1@bot', '2026-06-13T17:47:56.243497+00:00', 'Principles of Pathophysiology'),
+  ('WELD M1111', 'unified_title', 'IW - Detailing/Reinforcing Iron', 'automerge-titlelane-v1@bot', '2026-06-13T17:47:56.243497+00:00', 'Welding 1 - Reinforcing'),
+  ('WELD M9012', 'unified_title', 'IW Ironworker History Reinforcing', 'automerge-titlelane-v1@bot', '2026-06-13T17:47:56.243497+00:00', 'Welding 2 - Reinforcing');
 
 create temp table moved_course_homes (course_id text, home text) on commit drop;
 insert into moved_course_homes values
@@ -409,10 +424,10 @@ insert into moved_course_homes values
   ('CN:CCC000587327', 'INDT M10OW'),
   ('CN:CCC000587321', 'INDT M10OW'),
   ('CN:CCC000644366', 'INDT M10WT'),
-  ('CN:CCC000420731', 'CNST M10TH'),
-  ('CN:CCC000415427', 'CNST M10TH'),
-  ('CN:CCC000386227', 'CNST M10TH'),
-  ('CN:CCC000584530', 'CNST M10TH'),
+  ('CN:CCC000420731', 'CNST M90DC'),
+  ('CN:CCC000415427', 'CNST M90DC'),
+  ('CN:CCC000386227', 'CNST M90DC'),
+  ('CN:CCC000584530', 'CNST M90DC'),
   ('CN:CCC000645882', 'HTEC M10DS'),
   ('CN:CCC000639185', 'HTEC M10DS'),
   ('CN:CCC000563233', 'BSOT M10QB'),
@@ -516,7 +531,7 @@ insert into moved_course_homes values
   ('CN:CCC000594153', 'HLTH M10CQ'),
   ('CN:CCC000523152', 'VNRS M10CM'),
   ('CN:CCC000131282', 'VNRS M10CM'),
-  ('CN:CCC000650870', 'HTEC M10KA'),
+  ('CN:CCC000650870', 'HTEC M90CO'),
   ('CN:CCC000629200', 'HTEC M10JZ'),
   ('CN:CCC000629201', 'HTEC M10JZ');
 

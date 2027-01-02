@@ -55,6 +55,30 @@ flat = {k: v["new_id"] for k, v in aliases["aliases"].items()}
 check("the map is the plan's", flat == plan["alias"], len(flat))
 check("the undo map reads it right to left", {v["new_id"]: k for k, v in back["aliases"].items()} == flat)
 check("done_when is the one the plan writes, and short enough to paste", receipt["done_when"] == A.done_when(full) and len(receipt["done_when"]["sql"]) < 5000, len(receipt["done_when"]["sql"]))
+
+
+def dated_ruling():
+    """Two re-mints hold one number: the older gave it to another course. A ruling from between them names the newer course."""
+    import _disciplines_to_confirm as confirm
+    chain = list(alias_chain.ALIAS_MAPS)
+    with tempfile.TemporaryDirectory() as tmp:
+        try:
+            alias_chain.ALIAS_MAPS[:] = []
+            for day, pair in (("2020-01-10", {"ARCH M1009": "ARCH M1029"}), ("2020-03-10", {"ARCH M1009": "DRAF M1095"})):
+                os.makedirs(os.path.join(tmp, day))
+                alias_chain.ALIAS_MAPS.append(os.path.join(tmp, day, "alias_map.json"))
+                json.dump({"aliases": {k: {"new_id": v} for k, v in pair.items()}}, open(alias_chain.ALIAS_MAPS[-1], "w"))
+            os.makedirs(os.path.join(tmp, "kb/reference"))
+            json.dump({"rulings": [{"mid": "ARCH M1009", "ruling": "move", "to": "Drafting/CADD", "at": "2020-02-10T07:32:00-08:00"}]},
+                      open(os.path.join(tmp, "kb/reference/misfile_rulings.json"), "w"))
+            courses = {"ARCH M1029": {"discipline": "Architecture"}, "DRAF M1095": {"discipline": "Drafting/CADD"}}
+            return (confirm.ruled_here(tmp, courses), confirm.ruled_elsewhere(tmp, courses),
+                    confirm.current_map(["ARCH M1009"], courses, {"ARCH M1009": "2020-02-10"}), confirm._batch_now({"ARCH M1009"}, "2020-03-10", courses))
+        finally:
+            alias_chain.ALIAS_MAPS[:] = chain
+
+
+check("a dated ruling follows only the re-mints after it", dated_ruling() == ({"DRAF M1095"}, {}, {"ARCH M1009": "DRAF M1095"}, {"DRAF M1095"}), dated_ruling())
 sky = [{"i": "A", "ar": 1}, {"i": "B"}, {"i": "C", "ar": 2}]
 check("SkyView's credit count leaves with the record, and no other course's moves", A.rings({"credit": [{"moves": True, "card": "A", "goes_to": "B"}]},
       [{"course_id": "B"}], sky) == {"A": [1, 0], "B": [0, 1]} and sky == [{"i": "A"}, {"i": "B", "ar": 1}, {"i": "C", "ar": 2}], sky)
@@ -108,7 +132,7 @@ asked = [{"control_number": cn, "college": c[1], "course": "X " + cn, "title": c
 said, texts = {cn: (c[2], c[1]) for cn, c in COURSES.items()}, {cn: TEXT[c[3]] for cn, c in COURSES.items()}
 docs = documents()
 src = {"cards": A.cards_of(docs), "official": {}, "credit": defaultdict(list), "shared": set(), "names": {}, "course": {},
-       "college": {cn: c[1] for cn, c in COURSES.items()}}
+       "college": {cn: c[1] for cn, c in COURSES.items()}, "listed": {cn: ("Credit Course", 3) for cn in COURSES}, "minted": {}}
 small = M.route(asked, src, said, texts)
 read = {"read_at": "2027-01-01T00:00:00+00:00", "rows": [["INDT M1901", A.BULK, "Industrial Technology", "cc-subjects-s879@bot", "2026-12-27T00:00:00+00:00", False]]}
 small = A.with_followers(small, docs["curation"], read)

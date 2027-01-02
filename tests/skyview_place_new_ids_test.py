@@ -76,6 +76,28 @@ check(c2["counts"].get("member_rows") == 7 and c2["counts"].get("described_cours
       "the counts no point carries follow the fresh build (COBIx on #5103)")
 check(I["Music"]["n"] == 2 and I["Music"]["sa"] == 1 and I["Music"]["al"] == 1, "the island counts agree with its points")
 
+# A subject with no island yet: the script stops and names it, or gives it open space and moves no other island.
+def fresh3():
+    return layout([dict(i, p=[dict(x) for x in i["p"]]) for i in fresh["islands"]]
+                  + [island("Older Adults", 10.0, 0.0, [{"i": "OLDA M1001", "x": 10.0, "y": 0.0}, {"i": "OLDA M1002", "x": 20.0, "y": 0.0}])])
+
+
+base = lambda: layout([dict(i, p=[dict(x) for x in i["p"]]) for i in committed["islands"]])  # noqa: E731
+try:
+    m.place(base(), fresh3())
+    check(False, "an island the map lacks stops the script")
+except SystemExit as e:
+    check("Older Adults" in str(e), "an island the map lacks stops the script, which names it")
+was = {i["d"]: (i["x"], i["y"]) for i in base()["islands"]}
+out3, rep3 = m.place(base(), fresh3(), new_islands=True)
+I3 = {i["d"]: i for i in out3["islands"]}
+new = I3["Older Adults"]
+check(all((I3[d]["x"], I3[d]["y"]) == xy for d, xy in was.items()), "no other island moves for a new one")
+check(all(math.hypot(new["x"] - o["x"], new["y"] - o["y"]) > new["r"] + o["r"] + m.ISLAND_GAP - 0.2 for o in out3["islands"] if o is not new),
+      "the new island clears every other one")
+check([p["i"] for p in new["p"]] == ["OLDA M1001", "OLDA M1002"] and new["n"] == 2 and out3["counts"]["disciplines"] == 3
+      and new["p"][0]["x"] == new["x"] and [i[0] for i in rep3["islands"]] == ["Older Adults"], "the new island holds its courses around its own center")
+
 if fails:
     print("\n%d check(s) FAILED: %s" % (len(fails), fails[0]))
     sys.exit(1)

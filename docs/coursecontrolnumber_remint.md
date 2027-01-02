@@ -423,6 +423,12 @@ PRs:
   (`kb/_build_side_by_side.py`), then runs every `tests/ccr_*` test, JS and Python, before it lands. And CI's
   runner fails a test whose check count falls: never make a check skip when its data moves; give it a synthetic
   case (#4454 runs the shared-key check on a synthetic Citrus and Desert key).
+- **After the build, SkyView's points move to their new subjects and the program pages take the new numbers**
+  (2027-01-02). The apply re-keys a point where it stands, so a course that changed subject keeps its old island until
+  `python3 kb/_skyview_place_new_ids.py --write` runs on the built course pages; a subject with no island yet needs
+  `--new-islands`, which moves no other island. `cpl_pathways_roep_data.js` names courses by number, so
+  `python3 kb/_build_roep_display.py` runs on them too, and then the display job. List both after-steps in the
+  apply's report, with who runs each and its undo.
 - **Cron-window discipline.** The daily cron is itself a write to shared
   state. If your land touches files the cron also touches, do it within one
   cron-cycle window (here: 10:17 UTC fire-to-fire) and verify the intervening

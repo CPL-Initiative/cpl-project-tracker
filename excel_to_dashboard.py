@@ -10406,7 +10406,8 @@ def export_unified_courses():
                      "credit": cur.get("credit_status") or c_credit,
                      "units":  cur.get("typical_units") if cur.get("typical_units") is not None else c_units,
                      "top":    cur.get("top_code")      or c_top,
-                     "subj": subs, "members": len(all_members),
+                     "subj": subs,        # a number minted for its merge rows holds no class of its own, so it does not count itself
+                     "members": len(all_members) - (1 if tgt_v and tgt_v.get("corroboration_members") == 0 else 0),
                      "conf": cur.get("confidence_override") if cur.get("confidence_override") is not None else c_conf,
                      "id_system": t_idsys, "locked": False, "title_variants": variants,
                      "flags": {"subject_spread": None,
