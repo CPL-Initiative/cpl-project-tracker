@@ -6,14 +6,17 @@ WHAT THIS GUARDS, on the committed files (kb/subject_title_hunt/20261207_common_
 kb/status/local_subject_titles.json):
   (1) each of the 20 section B rows leaves WEXP for its proposed common, source cobi (Sam's pick file), confidence 100;
   (2) each of the 9 section C rows applied maps to WEXP the same way;
-  (3) the keeps stay on WEXP (Citrus STEM, Feather River CWEE, Solano OCED), and Redwoods WORK and Siskiyous WORK stay
-      off WEXP;
+  (3) the keeps stay on WEXP (Feather River CWEE, Solano OCED; Citrus STEM, kept that day, reads IDST since January 1,
+      2027), and Redwoods WORK and Siskiyous WORK stay off WEXP;
   (4) Hancock WEEX, noncredit only, takes no credit pick: a noncredit row maps through the noncredit build, never a pick
       (held, reported on the PR);
   (5) no local subject code changed: every code is still its college's row;
   (6) the superseded picks are gone from the older files (one file names each code), and APPL comes back to the
       exhibit pick list now that Southwestern AMR maps to it;
   (7) a person's college save would still win over the batch (Person-settled wins).
+Each code's value is the ruling's unless a person has filed a newer answer on it; then it is that answer
+(tests/newest_subject_answer.py). Citrus STEM's came on January 1, 2027, 8:14 PM PT: Sam, "Yes all", to the 391 listings
+as recommended (kb/migrations/2027-01-02_s881_subject_codes_job8_b5_rest.sql, Citrus STEM to IDST).
 Run from repo root: python3 tests/wexp_subjects_sam_2026_12_07_test.py
 """
 import csv
@@ -23,6 +26,7 @@ import os
 import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from hunt_recheck import recheck_ok  # noqa: E402
+import newest_subject_answer as NEWEST  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -63,15 +67,22 @@ def got(key):
 
 
 check("(1) the list's section B is 20 rows, 178 state courses", len(B_ROWS) == 20 and sum(n for _c, n in B_ROWS.values()) == 178)
-for key, (want, _n) in sorted(B_ROWS.items()):
-    check("(1) %s %s leaves WEXP for %s" % (key + (want,)), got(key) == (want, "cobi", 100), got(key))
+for key, (ruled, _n) in sorted(B_ROWS.items()):
+    want = NEWEST.common_row(*key, (ruled, "cobi", 100))
+    check("(1) %s %s reads %s" % (key + want[:1]), got(key) == want, got(key))
 check("(2) section C applies 9 of 10 rows, 32 of 33 state courses", len(C_ROWS) == 9 and sum(C_ROWS.values()) == 32)
 for key in sorted(C_ROWS):
-    check("(2) %s %s maps to WEXP" % key, got(key) == ("WEXP", "cobi", 100), got(key))
+    want = NEWEST.common_row(*key, ("WEXP", "cobi", 100))
+    check("(2) %s %s maps to %s" % (key + want[:1]), got(key) == want, got(key))
+# The three the cleanup kept on WEXP (December 7). Citrus STEM's newest answer is IDST (Sam, January 1, 2027, "Yes all");
+# Solano OCED's save of the same day names WEXP again.
 for key in (("citrus", "STEM"), ("feather_river", "CWEE"), ("solano_community", "OCED")):
-    check("(3) %s %s stays WEXP" % key, rows.get(key) and rows[key][ix["common"]] == "WEXP", got(key))
+    want = NEWEST.common(*key, "WEXP")
+    check("(3) %s %s reads %s, its newest answer" % (key + (want,)), rows.get(key) and rows[key][ix["common"]] == want, got(key))
 for key in (("college_of_the_redwoods", "WORK"), ("college_of_the_siskiyous", "WORK")):
-    check("(3) %s %s stays off WEXP" % key, rows.get(key) and rows[key][ix["common"]] != "WEXP", got(key))
+    want = NEWEST.common(*key, None)
+    check("(3) %s %s %s" % (key + ("reads %s" % want if want else "stays off WEXP",)), rows.get(key)
+          and (rows[key][ix["common"]] == want if want else rows[key][ix["common"]] != "WEXP"), got(key))
 w = rows.get(("allan_hancock", "WEEX"))
 check("(4) Hancock WEEX is noncredit only and takes no pick",
       w and not w[ix["credit_courses"]] and w[ix["noncredit_courses"]] and w[ix["common_source"]] != "cobi", got(("allan_hancock", "WEEX")))

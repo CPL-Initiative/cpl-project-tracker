@@ -9,9 +9,11 @@ WHAT THIS GUARDS:
       film-studies title, and for a course vote a film-studies title carries to FTVE under a BRDC M-ID;
   (3) the fixtures of section 5.5, read from the committed builds (CI checks they are current): DART MULT, GDES and
       VISCOM GFCD, ARTG ARTS, TAFILM and Cinema Studies FTVE, Mt. SAC R-TV 24 and Canyons CINEMA 120 flagged and not
-      moved, FST left unmapped, CRS:city_of_san_francisco|HLTH|5000 to VOCE with CCSF HLTH not whole-coded, Sequoias
-      HLTH not whole-coded, a clear-cut ESLN fill, a borderline multi-category code left undecided, and Film as
-      Literature not moved;
+      moved, FST placed by no rule and no filing, CRS:city_of_san_francisco|HLTH|5000 to VOCE with CCSF HLTH not
+      whole-coded, Sequoias HLTH not whole-coded, a clear-cut ESLN fill, a borderline multi-category code left
+      undecided, and Film as Literature not moved. A code a person has filed since reads that answer, its one value
+      here (tests/newest_subject_answer.py): FST Film Studies at Moreno Valley and Riverside City is FTVE since
+      January 1, 2027 (Sam, 7:53 AM PT, in session: "yes, file the subject changes");
   (4) the documented misses are not applied: credit CPR, EMC 047A, Sequoias HLTH 405, Film as Literature, FST,
       multi-category noncredit, Graphic Arts without design or communication.
 Run from repo root: python3 tests/subject_rule_families_test.py
@@ -22,6 +24,8 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
+sys.path.insert(0, HERE)
+import newest_subject_answer as NEWEST  # noqa: E402
 sys.path.insert(0, os.path.join(ROOT, "kb"))
 import subject_decisions as SD  # noqa: E402
 import subject_rule_families as SRF  # noqa: E402
@@ -158,23 +162,35 @@ def common(slug, code):
     return (r[col["common"]], r[col["common_source"]], r[col["common_confidence"]]) if r else None
 
 
-check("fixture: El Camino DART Digital Arts is MULT by family_rule at 90", common("el_camino", "DART") == ("MULT", "family_rule", 90), common("el_camino", "DART"))
-check("fixture: College of Marin GDES Graphic Design is GFCD", common("college_of_marin", "GDES") == ("GFCD", "family_rule", 90), common("college_of_marin", "GDES"))
-check("fixture: LATTC VISCOM Visual Communications is GFCD", common("los_angeles_trade_technical", "VISCOM")[0] == "GFCD")
-check("fixture: Mt. SAC ARTG gallery is ARTS", common("mt_san_antonio", "ARTG")[0] == "ARTS")
-check("fixture: American River TAFILM is FTVE", common("american_river", "TAFILM")[0] == "FTVE")
-check("fixture: Santiago Canyon Cinema Studies is FTVE", common("santiago_canyon", "CINE")[0] == "FTVE")
+for slug, code, title, ruled in (("el_camino", "DART", "Digital Arts", "MULT"), ("college_of_marin", "GDES", "Graphic Design", "GFCD")):
+    want = NEWEST.common_row(slug, code, (ruled, "family_rule", 90))
+    check("fixture: %s %s %s is %s (%s)" % (slug, code, title, want[0], want[1]), common(slug, code) == want, common(slug, code))
+for slug, code, title, ruled in (("los_angeles_trade_technical", "VISCOM", "Visual Communications", "GFCD"),
+                                 ("mt_san_antonio", "ARTG", "gallery", "ARTS"), ("american_river", "TAFILM", "film", "FTVE"),
+                                 ("santiago_canyon", "CINE", "Cinema Studies", "FTVE")):
+    want = NEWEST.common(slug, code, ruled)
+    check("fixture: %s %s %s is %s" % (slug, code, title, want), common(slug, code)[0] == want, common(slug, code))
+# November 30, 2026 (Sam, Part A section 3): FST stays unmapped, so neither the FIRE filing nor the film family places it.
+# January 1, 2027 (Sam, 7:53 AM PT): "yes, file the subject changes", FST Film Studies to FTVE at both colleges. The page
+# reads the save, and with the save set aside the rule still places nothing.
+unsaved = SD.load(ROOT)
 for slug in ("moreno_valley", "riverside_city"):
-    check("fixture: %s FST Film Studies stays unmapped (no FIRE, no FTVE)" % slug, common(slug, "FST")[0] is None, common(slug, "FST"))
+    want = NEWEST.common_row(slug, "FST", (None, None, None))
+    check("fixture: %s FST Film Studies reads %s" % (slug, "%s, its newest save" % want[0] if want[0] else "no common subject"),
+          common(slug, "FST") == want, common(slug, "FST"))
+    for band in SD.BANDS:
+        unsaved.college.pop((slug, "FST", band), None)
+    r, by = unsaved.resolve(slug, "FST", "credit", row=row("Film Studies"))
+    check("fixture: with no save, %s FST Film Studies stays unmapped (no FIRE, no FTVE)" % slug, r is None and by is None, (by, r))
 check("fixture: CCSF HLTH is not whole-coded to VOCE", common("city_of_san_francisco", "HLTH")[0] != "VOCE"
       and common("city_of_san_francisco", "HLTH")[1] != "family_rule", common("city_of_san_francisco", "HLTH"))
 check("fixture: Sequoias HLTH is not whole-coded", common("college_of_the_sequoias", "HLTH")[1] != "family_rule", common("college_of_the_sequoias", "HLTH"))
 check("fixture: Victor Valley EMC is not whole-coded", common("victor_valley", "EMC")[1] != "family_rule", common("victor_valley", "EMC"))
 # Since the daily sync of 2026-12-02 (be0fd9d2) Sam's college save (#4057) also files Allan Hancock ELDN as ESLN, and by
-# (1) a college save outranks the family rule; the fill is ESLN either way (S763, fixes main).
-_eldn = common("allan_hancock", "ELDN")
-check("fixture: a clear-cut ESLN fill (Allan Hancock ELDN)",
-      _eldn == ("ESLN", "family_rule", 90) or (_eldn[0] == "ESLN" and _eldn[1] == "person"), _eldn)
+# (1) a college save outranks the family rule (S763, fixes main).
+_eldn, want = common("allan_hancock", "ELDN"), NEWEST.common_row("allan_hancock", "ELDN", ("ESLN", "family_rule", 90),
+                                                                 "nc:" + SLUGS["English as a Second Language (ESL)"])
+check("fixture: a clear-cut ESLN fill (Allan Hancock ELDN) reads %s (%s)" % want[:2], _eldn == want, _eldn)
 check("fixture: Glendale STV, multi-category, is not decided", common("glendale_community", "STV")[1] != "family_rule", common("glendale_community", "STV"))
 check("fixture: Allan Hancock GRPH Graphics takes no family", common("allan_hancock", "GRPH")[1] != "family_rule")
 check("fixture: Laney GRART Graphic Arts takes no family", common("laney", "GRART")[1] != "family_rule")
@@ -208,7 +224,10 @@ check("fixture: no Film as Literature course is flagged or moved", not any("film
       and not any("film as literature" in str(r[mc["title"]]).lower() for r in moves.values()))
 rc = {c: i for i, c in enumerate(recs["rows"]["columns"])}
 fam_rows = {(r[rc["slug"]], r[rc["code"]]): r for r in recs["rows"]["rows"]}
-check("fixture: FST is listed as guarded by unmapped", fam_rows[("moreno_valley", "FST")][rc["guard"]] == "unmapped")
+# The film family's hit on FST is listed with what holds it back: the save where the college has one, else the map.
+want = "subject_decision" if NEWEST.save("moreno_valley", "FST") else "unmapped"
+check("fixture: FST is listed as guarded by %s" % want, fam_rows[("moreno_valley", "FST")][rc["guard"]] == want,
+      fam_rows[("moreno_valley", "FST")])
 check("the source and score are Sam's", recs["source"] == "family_rule" and recs["score"] == 90 and recs["band"] == "90_plus")
 
 failed = [r for r in results if not r[1]]
