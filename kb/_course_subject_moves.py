@@ -57,11 +57,13 @@ from discipline_list import split_disciplines  # noqa: E402
 
 DAY = "2027-01-02"
 LISTS = {"551": "kb/reference/course_subject_moves_2027-01-02.csv", "nurse_aides": "kb/reference/course_subject_moves_2027-01-02_nurse_aides.csv"}
+DECEMBER = "r-three-551-courses-follow-december-answers-sam-2027-01-01"    # CNST M1181, ARCH M1009, Rio Hondo VN 73 and Madera LVN 200
 RULING = (('4:32 PM Pacific: "y to all 551 as recommended!"', "r-move-551-as-recommended-by-kind-sam-2027-01-01"),
-          ('6:20 PM Pacific: "Yes follow my Dec answers"', None),                  # the blueprint, AutoCAD and vocational nursing rows
+          ('6:20 PM Pacific: "Yes follow my Dec answers"', DECEMBER),
           ('3:30 PM Pacific: "put all nurse aide courses under health care ancillaries"', "r-nurse-aide-courses-health-care-ancillaries-sam-2027-01-01"))
 STEM = LISTS["551"][:-4]
-STAYS_WHOLE = {"CNST M1181": "Blueprint Reading (Metal Trades) stays in Construction Technology, with the trades listed second (Sam, December 17, 2026)"}
+STAYS_WHOLE = {"CNST M1181": "Blueprint Reading (Metal Trades) stays in Construction Technology, with the trades listed second "
+                             "(Sam, December 17, 2026; `%s`)" % DECEMBER}
 HELD = (("HLTH M90AS", "Santa Barbara City College CNAV NC205, Abuse Reporting", "its text teaches any mandated reporter"),
         ("HLTH M90FP", "Santa Barbara City College CNAV NC206, Risk Management", "its text teaches safety at work and disaster readiness, for any health worker"),
         ("HLTH M90FO", "Santa Barbara City College CNAV NC207, Infection Prevention", "its text teaches precautions, protective equipment and handwashing, for any health worker"))
@@ -801,6 +803,9 @@ def page(p, kept):
     stay = [c for c in cs if c["route"] == "stays"]
     L += ["", "## Classes of the list that stay", "", "; ".join("%s (%s)" % (one(c), c["reason"]) for c in stay) + "." if stay else "None."]
     L += ["", "## Common courses that stay by name", ""] + ["- %s. %s." % (k, v) for k, v in STAYS_WHOLE.items()]
+    L += ["", "## Three courses that follow the December answers", "", "`%s` governs these rows, and the common course above that stays by name." % DECEMBER, ""]
+    for k, v in sorted(Counter((c["card"], name[c["to"]], "the whole common course" if c["how"] == "whole" else one(c)) for c in going if c["kind"] == "Answered in December").items()):
+        L.append("- %s: %s, to %s (%d class%s)." % (k[0], k[2], k[1], v, "" if v == 1 else "es"))
     L += ["", "## Held for a person", "", "Three classes of one nurse aide series stay until a person confirms them. Only the college's own course code says nurse aide.", ""]
     L += ["- %s (%s): %s." % (one_, k, why) for k, one_, why in HELD]
     if dry:

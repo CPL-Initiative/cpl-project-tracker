@@ -131,7 +131,15 @@ None.
 
 ## Common courses that stay by name
 
-- CNST M1181. Blueprint Reading (Metal Trades) stays in Construction Technology, with the trades listed second (Sam, December 17, 2026).
+- CNST M1181. Blueprint Reading (Metal Trades) stays in Construction Technology, with the trades listed second (Sam, December 17, 2026; `r-three-551-courses-follow-december-answers-sam-2027-01-01`).
+
+## Three courses that follow the December answers
+
+`r-three-551-courses-follow-december-answers-sam-2027-01-01` governs these rows, and the common course above that stays by name.
+
+- ARCH M1009: the whole common course, to Drafting/CADD (10 classes).
+- HEIT M1014: Rio Hondo College VN 73, Basic Pharmacology, to Licensed Vocational Nursing (1 class).
+- HLTH M1053: Madera College LVN 200, Medication Calculations, to Licensed Vocational Nursing (1 class).
 
 ## Held for a person
 

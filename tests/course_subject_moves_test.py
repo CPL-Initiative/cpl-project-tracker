@@ -74,6 +74,10 @@ to = {(r["common_course"], r["college"], r["course"]): (r["subject_to"], r["how"
 check("Advanced AutoCAD goes whole to Drafting/CADD, with Architecture second", [v for k, v in to.items() if k[0] == "ARCH M1009"] == [("DRAF", "whole", "Architecture")] * 10)
 check("Rio Hondo VN 73 and Madera LVN 200 go to vocational nursing", to.get(("HEIT M1014", "Rio Hondo College", "VN 73"), " ")[0]
       == to.get(("HLTH M1053", "Madera College", "LVN 200"), " ")[0] == "VNRS")
+check("the December ruling is named on the rows it governs, and on no other",
+      {(r["common_course"], r["code"]) if r["whole_or_some"] == "some" else r["common_course"] for r in M.filed(M.LISTS["551"]) if r["ruling"] == M.DECEMBER}
+      == {"ARCH M1009", ("HEIT M1014", "VN 73"), ("HLTH M1053", "LVN 200")} and all((r["ruling"] == M.DECEMBER) == (r["kind"] == "Answered in December")
+      for r in M.filed(M.LISTS["551"])) and M.DECEMBER in M.STAYS_WHOLE["CNST M1181"] and M.DECEMBER in [slug for _w, slug in M.RULING])
 aides = M.listed(("nurse_aides",))
 check("the nurse aide list: 131 classes to Health Care Ancillaries, and two to Physical Therapy Assisting",
       Counter(r["subject_to"] for r in aides) == {"HTEC": 131, "PTAS": 2} and len({r["common_course"] for r in aides}) == 70, Counter(r["subject_to"] for r in aides))

@@ -1,6 +1,6 @@
 # The ruled courses: the apply, dry run
 
-Sam, typed in session on January 1, 2027, 4:32 PM Pacific: "y to all 551 as recommended!" (r-move-551-as-recommended-by-kind-sam-2027-01-01); 6:20 PM Pacific: "Yes follow my Dec answers"; 3:30 PM Pacific: "put all nurse aide courses under health care ancillaries" (r-nurse-aide-courses-health-care-ancillaries-sam-2027-01-01).
+Sam, typed in session on January 1, 2027, 4:32 PM Pacific: "y to all 551 as recommended!" (r-move-551-as-recommended-by-kind-sam-2027-01-01); 6:20 PM Pacific: "Yes follow my Dec answers" (r-three-551-courses-follow-december-answers-sam-2027-01-01); 3:30 PM Pacific: "put all nurse aide courses under health care ancillaries" (r-nurse-aide-courses-health-care-ancillaries-sam-2027-01-01).
 
 | Route | Plan | Now |
 |---|---|---|

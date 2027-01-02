@@ -13,7 +13,7 @@
  "cohort_reviewer_email": [
   "course-subject-moves@bot"
  ],
- "ruling": "Sam, typed in session on January 1, 2027, 4:32 PM Pacific: \"y to all 551 as recommended!\" (r-move-551-as-recommended-by-kind-sam-2027-01-01); 6:20 PM Pacific: \"Yes follow my Dec answers\"; 3:30 PM Pacific: \"put all nurse aide courses under health care ancillaries\" (r-nurse-aide-courses-health-care-ancillaries-sam-2027-01-01)",
+ "ruling": "Sam, typed in session on January 1, 2027, 4:32 PM Pacific: \"y to all 551 as recommended!\" (r-move-551-as-recommended-by-kind-sam-2027-01-01); 6:20 PM Pacific: \"Yes follow my Dec answers\" (r-three-551-courses-follow-december-answers-sam-2027-01-01); 3:30 PM Pacific: \"put all nurse aide courses under health care ancillaries\" (r-nurse-aide-courses-health-care-ancillaries-sam-2027-01-01)",
  "live_read_at": "2027-01-01T08:12:29Z",
  "live_read_is_a_stand_in": true,
  "counts": {

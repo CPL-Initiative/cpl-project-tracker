@@ -1,7 +1,7 @@
 -- declared-rows: public.kb_curation 331
 -- 164 ruled courses leave a common course for a home of their own in another subject; the other moves are whole common courses,
 -- re-keyed by supabase-rekey.yml AFTER this file: every row below names a number of before the re-key.
--- Sam, typed in session on January 1, 2027, 4:32 PM Pacific: "y to all 551 as recommended!" (r-move-551-as-recommended-by-kind-sam-2027-01-01); 6:20 PM Pacific: "Yes follow my Dec answers"; 3:30 PM Pacific: "put all nurse aide courses under health care ancillaries" (r-nurse-aide-courses-health-care-ancillaries-sam-2027-01-01).
+-- Sam, typed in session on January 1, 2027, 4:32 PM Pacific: "y to all 551 as recommended!" (r-move-551-as-recommended-by-kind-sam-2027-01-01); 6:20 PM Pacific: "Yes follow my Dec answers" (r-three-551-courses-follow-december-answers-sam-2027-01-01); 3:30 PM Pacific: "put all nurse aide courses under health care ancillaries" (r-nurse-aide-courses-health-care-ancillaries-sam-2027-01-01).
 -- The rows:
 --   32 change: an earlier card that brings only courses of one new home points to it.
 --   35 go: an earlier card, folded away by an automatic pass, stands again with its own courses.
