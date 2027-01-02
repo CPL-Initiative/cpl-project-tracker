@@ -38527,11 +38527,20 @@
    "MAPICI-1RO&-1-001"
   ],
   "2D CAD 1": [
-   "MAPCXS-C12C-1-001"
+   "MAPCXS-C12C-1-001",
+   "MAPCXS-C2AO-1-001"
   ],
   "3D Animation": [
    "MAPICA-3A-1-001",
    "MAPPRA-3A-1-001"
+  ],
+  "3D Animation 1": [
+   "MAPICA-3A-1-001",
+   "MAPPRA-3A-1-001"
+  ],
+  "3D Animation 2": [
+   "MAPICA-I3A-1-001",
+   "MAPPRA-I3A-1-001"
   ],
   "3D Animation Intermediate": [
    "MAPICA-I3A-1-001",
@@ -38617,6 +38626,27 @@
   ],
   "AP 2-D Art and Design (Score of 3, 4 or 5)": [
    "MAPSAS-A2AA4-1-001"
+  ],
+  "AP 2D Art and Design": [
+   "MAPCXO-AS2D-1-001",
+   "MAPSAH-ASA-1-1-001",
+   "MAPSAS-A2AA-1-001",
+   "MAPSAS-A2AA1-1-001",
+   "MAPSAS-A2AA2-1-001",
+   "MAPSAS-A2AA5-1-001",
+   "MAPSAS-A2AA6-1-001",
+   "MAPSAS-A2AA7-1-001",
+   "MAPSAS-AAS2-1-001",
+   "MAPSAS-AAS21-1-001",
+   "MAPSAS-AASA-1-001",
+   "MAPSAS-AESA1-1-001",
+   "MAPSAS-AESA4-1-001",
+   "MAPSAS-ASA--1-001",
+   "MAPSAS-ASA-3-1-001",
+   "MAPSAS-ASA-6-1-001",
+   "MAPSAS-ASA2-1-001",
+   "MAPSAS-ASA21-1-001",
+   "MAPSAS-ASA–-1-001"
   ],
   "AP 3-D Art and Design": [
    "MAPCXO-AS3D-1-001",
@@ -40047,6 +40077,20 @@
    "MAPICI-ASE1-1-001",
    "MAPICI-ASEA4-1-001"
   ],
+  "ASE A1: Engine Repair": [
+   "CPLICI-ASE1-1-001",
+   "MAPCBEH-EARS-1-001",
+   "MAPICI-A6C4-1-001",
+   "MAPICI-AAER-1-001",
+   "MAPICI-AC(A-1-001",
+   "MAPICI-ASE(11-1-001",
+   "MAPICI-ASE(12-1-001",
+   "MAPICI-ASE(16-1-001",
+   "MAPICI-ASE(27-1-001",
+   "MAPICI-ASE(41-1-001",
+   "MAPICI-ASE1-1-001",
+   "MAPICI-ASEA4-1-001"
+  ],
   "ASE A2 + A3 + A6 — Transmission, Drive Train, and Electrical": [
    "MAPICI-ASEA2-1-001"
   ],
@@ -40066,7 +40110,29 @@
    "MAPCXN-V6A&-1-001",
    "MAPICI-ASE(14-1-001"
   ],
+  "ASE A2: Automatic Transmission/Transaxle": [
+   "CPLICI-ASE2-1-001",
+   "MAPICI-A6C5-1-001",
+   "MAPICI-AC(A1-1-001",
+   "MAPICI-ASE(17-1-001",
+   "MAPICI-ASE(28-1-001",
+   "MAPICI-ASE(29-1-001",
+   "MAPICI-ASE(44-1-001",
+   "MAPICI-ASE2-1-001",
+   "MAPICI-ASE21-1-001",
+   "MAPICI-ATAA-1-001"
+  ],
   "ASE A3 — Manual Drive Train and Axles": [
+   "CPLICI-ASE3-1-001",
+   "MAPICI-A6C6-1-001",
+   "MAPICI-AC(A3-1-001",
+   "MAPICI-ASE(18-1-001",
+   "MAPICI-ASE(30-1-001",
+   "MAPICI-ASE3-1-001",
+   "MAPICI-ASE31-1-001",
+   "MAPICI-MDTA-1-001"
+  ],
+  "ASE A3: Manual Drive Train and Axles": [
    "CPLICI-ASE3-1-001",
    "MAPICI-A6C6-1-001",
    "MAPICI-AC(A3-1-001",
@@ -40087,7 +40153,32 @@
    "MAPICI-ASE41-1-001",
    "MAPICI-SSAH-1-001"
   ],
+  "ASE A4: Suspension and Steering": [
+   "CPLICI-ASE4-1-001",
+   "MAPICI-A0-A-1-001",
+   "MAPICI-A0-A1-1-001",
+   "MAPICI-AC(A2-1-001",
+   "MAPICI-ASE(19-1-001",
+   "MAPICI-ASE(31-1-001",
+   "MAPICI-ASE4-1-001",
+   "MAPICI-ASE41-1-001",
+   "MAPICI-SSAH-1-001",
+   "MAPCXS-A6AS-1-001"
+  ],
   "ASE A5 — Brakes": [
+   "CPLICI-ASE5-1-001",
+   "MAPCXS-B3-1-001",
+   "MAPICI-A6C8-1-001",
+   "MAPICI-ABSA-1-001",
+   "MAPICI-AC(A4-1-001",
+   "MAPICI-ASE(20-1-001",
+   "MAPICI-ASE(32-1-001",
+   "MAPICI-ASE(6-1-001",
+   "MAPICI-ASE5-1-001",
+   "MAPICI-ASE51-1-001",
+   "MAPICI-IFAA4-1-001"
+  ],
+  "ASE A5: Brakes": [
    "CPLICI-ASE5-1-001",
    "MAPCXS-B3-1-001",
    "MAPICI-A6C8-1-001",
@@ -40120,7 +40211,39 @@
    "MAPICI-BEAE-1-001",
    "MAPICI-IFAA5-1-001"
   ],
+  "ASE A6: Electrical/Electronic Systems": [
+   "CPLICI-ASE6-1-001",
+   "MAPCXI-ACA+-1-001",
+   "MAPCXS-AEAE-1-001",
+   "MAPCXS-AESI-1-001",
+   "MAPICI-A61-1-001",
+   "MAPICI-AC(A5-1-001",
+   "MAPICI-ACA+-1-001",
+   "MAPICI-ASE(21-1-001",
+   "MAPICI-ASE(33-1-001",
+   "MAPICI-ASE(43-1-001",
+   "MAPICI-ASE6-1-001",
+   "MAPICI-ASE61-1-001",
+   "MAPICI-ASE62-1-001",
+   "MAPICI-ASEA3-1-001",
+   "MAPICI-ATEF-1-001",
+   "MAPICI-ATEF1-1-001",
+   "MAPICI-BEAE-1-001",
+   "MAPICI-IFAA5-1-001"
+  ],
   "ASE A7 — Heating and Air Conditioning": [
+   "CPLICI-ASE7-1-001",
+   "MAPCXS-BAAC-1-001",
+   "MAPICI-AAC-1-001",
+   "MAPICI-AC(A6-1-001",
+   "MAPICI-ASE(34-1-001",
+   "MAPICI-ASE(40-1-001",
+   "MAPICI-ASE7-1-001",
+   "MAPICI-ASE71-1-001",
+   "MAPICI-CCSA-1-001",
+   "MAPICI-IFAA6-1-001"
+  ],
+  "ASE A7: Heating and Air Conditioning": [
    "CPLICI-ASE7-1-001",
    "MAPCXS-BAAC-1-001",
    "MAPICI-AAC-1-001",
@@ -40149,10 +40272,33 @@
    "MAPICI-EPAA-1-001",
    "MAPICI-IFAA7-1-001"
   ],
+  "ASE A8: Engine Performance": [
+   "CPLICI-ASE8-1-001",
+   "MAPCBEN-EP-1-001",
+   "MAPCXS-EPIA-1-001",
+   "MAPCXS-EPIA1-1-001",
+   "MAPICI-AC(A7-1-001",
+   "MAPICI-ASE(22-1-001",
+   "MAPICI-ASE(35-1-001",
+   "MAPICI-ASE(45-1-001",
+   "MAPICI-ASE8-1-001",
+   "MAPICI-ASE82-1-001",
+   "MAPICI-EPAA-1-001",
+   "MAPICI-IFAA7-1-001"
+  ],
   "ASE A9 + L2 — Light Vehicle Diesel and Medium/Heavy Diesel Advanced": [
    "MAPICI-ASE(9-1-001"
   ],
   "ASE A9 — Light Vehicle Diesel Engines": [
+   "MAPICI-A6C11-1-001",
+   "MAPICI-AC(A8-1-001",
+   "MAPICI-ASE(1-1-001",
+   "MAPICI-ASE(26-1-001",
+   "MAPICI-ASE(36-1-001",
+   "MAPICI-ASE(8-1-001",
+   "MAPICI-IFAA8-1-001"
+  ],
+  "ASE A9: Light Vehicle Diesel Engines": [
    "MAPICI-A6C11-1-001",
    "MAPICI-AC(A8-1-001",
    "MAPICI-ASE(1-1-001",
@@ -40233,12 +40379,108 @@
    "MAPCXI-ATTM-1-001",
    "MAPICI-ATTM-1-001"
   ],
+  "ASE Bundle: A6 or T6 + L3": [
+   "MAPCXI-ACAO-1-001",
+   "MAPICI-ACAO-1-001"
+  ],
   "ASE C1 or G1 — Service Consultant or Auto Maintenance and Light Repair": [
+   "CPLICI-ASEC-1-001",
+   "MAPICI-ASE(23-1-001"
+  ],
+  "ASE C1 or G1: Service Consultant or Auto Maintenance and Light Repair": [
    "CPLICI-ASEC-1-001",
    "MAPICI-ASE(23-1-001"
   ],
   "ASE C1 — Service Consultant": [
    "MAPICI-ASE(7-1-001"
+  ],
+  "ASE C1: Service Consultant": [
+   "MAPICI-ASE(7-1-001"
+  ],
+  "ASE Certificate Bundles: A1 + A6 + A8 + L1": [
+   "MAPCXI-ACAA-1-001",
+   "MAPICI-ACAA-1-001"
+  ],
+  "ASE Certificate Bundles: A2 + A3": [
+   "MAPCXN-V6A&-1-001",
+   "MAPICI-ASE(14-1-001"
+  ],
+  "ASE Certificate Bundles: A2 + A3 + A6": [
+   "MAPICI-ASEA2-1-001",
+   "MAPCXI-ACAA1-1-001",
+   "MAPICI-ACAA1-1-001"
+  ],
+  "ASE Certificate Bundles: A4 + A5 + A6": [
+   "MAPCXI-ACAA2-1-001",
+   "MAPICI-ACAA2-1-001"
+  ],
+  "ASE Certificate Bundles: A6 + A8 + L1": [
+   "MAPCXI-ACAA3-1-001",
+   "MAPICI-ACAA3-1-001"
+  ],
+  "ASE Certificate Bundles: A8 + L1": [
+   "MAPICI-ASE(15-1-001"
+  ],
+  "ASE Certificate Bundles: A9 + L2": [
+   "MAPICI-ASE(9-1-001"
+  ],
+  "ASE Certificate Bundles: G1 with ALI Lift It Right": [
+   "MAPICI-AGAA-1-001"
+  ],
+  "ASE Certificate Bundles: L1 + L2": [
+   "MAPICI-ASEL-1-001"
+  ],
+  "ASE Certificate Bundles: L2 + T6 with Cummins ISX + SP/2 HD": [
+   "MAPCXI-ATLC-1-001",
+   "MAPICI-ATLC-1-001"
+  ],
+  "ASE Certificate Bundles: L2 + T8 with SP/2 HD": [
+   "MAPCXI-ALTS-1-001",
+   "MAPICI-ALTS-1-001",
+   "MAPPRI-ALTS-1-001"
+  ],
+  "ASE Certificate Bundles: T2 + T5 + T7 + T8 with MACS/609": [
+   "MAPCXI-ATTT1-1-001",
+   "MAPICI-ATTT1-1-001"
+  ],
+  "ASE Certificate Bundles: T2 + T6 + T8 with Snap-on 604": [
+   "MAPCXI-ATTT2-1-001",
+   "MAPICI-ATTT2-1-001"
+  ],
+  "ASE Certificate Bundles: T2 + T8": [
+   "MAPCXI-ATT+-1-001",
+   "MAPCXI-ATT+1-1-001",
+   "MAPICI-ATT+-1-001",
+   "MAPICI-ATT+1-1-001"
+  ],
+  "ASE Certificate Bundles: T3 + T4 + T5 + T8": [
+   "MAPCXI-ATTT-1-001",
+   "MAPICI-ATTT-1-001"
+  ],
+  "ASE Certificate Bundles: T3 + T8 with SP/2 HD": [
+   "MAPCXI-ATTS-1-001",
+   "MAPICI-ATTS-1-001"
+  ],
+  "ASE Certificate Bundles: T4 + T8 with SP/2 HD": [
+   "MAPCXI-ATTS1-1-001",
+   "MAPICI-ATTS1-1-001"
+  ],
+  "ASE Certificate Bundles: T5 + T8": [
+   "MAPCXI-ATT+2-1-001",
+   "MAPICI-ATT+2-1-001",
+   "MAPMM-ATT+-1-001"
+  ],
+  "ASE Certificate Bundles: T5 + T8 with SP/2 HD": [
+   "MAPCXI-ATTS2-1-001",
+   "MAPICI-ATTS2-1-001"
+  ],
+  "ASE Certificate Bundles: T6 + T8 with Snap-on 604": [
+   "MAPCXI-ATTS3-1-001",
+   "MAPICI-ATTS3-1-001"
+  ],
+  "ASE Certificate Bundles: T7 + T8 with MACS/609": [
+   "MAPCXI-ATTM-1-001",
+   "MAPICI-ATTM-1-001"
   ],
   "ASE Certification (any A1–A8)": [
    "MAPICI-ASEA-1-001"
@@ -40247,10 +40489,23 @@
    "MAPICI-ASE(37-1-001",
    "MAPICI-ASEF-1-001"
   ],
+  "ASE F1: Alternate Fuels (CNG Light Vehicles)": [
+   "MAPICI-ASE(37-1-001",
+   "MAPICI-ASEF-1-001"
+  ],
   "ASE G1 + ALI Lift It Right Bundle": [
    "MAPICI-AGAA-1-001"
   ],
   "ASE G1 — Auto Maintenance and Light Repair": [
+   "CPLICI-ASEG-1-001",
+   "MAPICI-AC(G-1-001",
+   "MAPICI-ASE(-1-001",
+   "MAPICI-ASE(38-1-001",
+   "MAPICI-ASE(39-1-001",
+   "MAPICI-ASE(5-1-001",
+   "MAPICI-ASEG-1-001"
+  ],
+  "ASE G1: Auto Maintenance and Light Repair": [
    "CPLICI-ASEG-1-001",
    "MAPICI-AC(G-1-001",
    "MAPICI-ASE(-1-001",
@@ -40271,7 +40526,26 @@
    "MAPICI-ASEL2-1-001",
    "MAPICI-IFAL-1-001"
   ],
+  "ASE L1: Advanced Engine Performance Specialist": [
+   "CPLICI-ASEL-1-001",
+   "MAPICI-AEPA-1-001",
+   "MAPICI-ASE(2-1-001",
+   "MAPICI-ASE(24-1-001",
+   "MAPICI-ASEL1-1-001",
+   "MAPICI-ASEL2-1-001",
+   "MAPICI-IFAL-1-001"
+  ],
   "ASE L3 — Light Duty Hybrid/Electric Vehicle Specialist": [
+   "MAPCXS-ITHA-1-001",
+   "MAPICI-AL-1-001",
+   "MAPICI-ASE(10-1-001",
+   "MAPICI-ASE(25-1-001",
+   "MAPICI-ASE(3-1-001",
+   "MAPICI-ASEL3-1-001",
+   "MAPICI-IFAL1-1-001",
+   "MAPICI-ITCA-1-001"
+  ],
+  "ASE L3: Light Duty Hybrid/Electric Vehicle Specialist": [
    "MAPCXS-ITHA-1-001",
    "MAPICI-AL-1-001",
    "MAPICI-ASE(10-1-001",
@@ -40284,8 +40558,12 @@
   "ASE L4 — Advanced Driver Assistance Systems (ADAS) Specialist": [
    "MAPICI-ASE(4-1-001"
   ],
+  "ASE L4: Advanced Driver Assistance Systems (ADAS) Specialist": [
+   "MAPICI-ASE(4-1-001"
+  ],
   "ASE Master Automobile Technician": [
-   "MAPICI-ASEM-1-001"
+   "MAPICI-ASEM-1-001",
+   "MAPCXI-ACAT-1-001"
   ],
   "ASE Master Automobile Technician (A1–A8 + L1)": [
    "MAPCXI-ACAT-1-001"
@@ -40297,6 +40575,10 @@
    "MAPICI-AMTT-1-001"
   ],
   "ASE T8 — Preventive Maintenance Inspection": [
+   "MAPICI-ASE81-1-001",
+   "MAPICI-AT+R-1-001"
+  ],
+  "ASE T8: Preventive Maintenance Inspection": [
    "MAPICI-ASE81-1-001",
    "MAPICI-AT+R-1-001"
   ],
@@ -40314,6 +40596,31 @@
   ],
   "ASME BPVC Section IX Pipe Welder Qualification — SMAW": [
    "MAPICI-PAB(-1-001"
+  ],
+  "ASME BPVC Section IX Pipe Welder Qualification: GMAW and FCAW": [
+   "MAPICI-PAB(1-1-001"
+  ],
+  "ASME BPVC Section IX Pipe Welder Qualification: GTAW": [
+   "MAPICI-PAB(2-1-001"
+  ],
+  "ASME BPVC Section IX Pipe Welder Qualification: SMAW": [
+   "MAPICI-PAB(-1-001"
+  ],
+  "ASME BPVC Section IX Welder Qualification: FCAW": [
+   "MAPICI-ABSF-1-001",
+   "MAPICI-ABSI1-1-001"
+  ],
+  "ASME BPVC Section IX Welder Qualification: GMAW": [
+   "MAPICI-ABSG-1-001",
+   "MAPICI-ABSI-1-001"
+  ],
+  "ASME BPVC Section IX Welder Qualification: GTAW": [
+   "MAPICI-ABSG1-1-001",
+   "MAPICI-ABSG2-1-001"
+  ],
+  "ASME BPVC Section IX Welder Qualification: SMAW": [
+   "MAPICI-ABSI2-1-001",
+   "MAPICI-ABSS-1-001"
   ],
   "ASME BPVC Section IX — FCAW Welder Qualification": [
    "MAPICI-ABSF-1-001",
@@ -40358,7 +40665,14 @@
   "AWS Certified Developer — Associate": [
    "MAPICI-ACDA-1-001"
   ],
+  "AWS Certified Developer: Associate": [
+   "MAPICI-ACDA-1-001"
+  ],
   "AWS Certified Solutions Architect — Associate": [
+   "MAPICI-ACSA1-1-001",
+   "MAPICI-ACSA2-1-001"
+  ],
+  "AWS Certified Solutions Architect: Associate": [
    "MAPICI-ACSA1-1-001",
    "MAPICI-ACSA2-1-001"
   ],
@@ -40386,6 +40700,12 @@
   "AWS D1.1 Structural Welding Certification — SMAW (E7018)": [
    "MAPICI-AWSS-1-001"
   ],
+  "AWS D1.1 Structural Welding Certification: FCAW (E71T-8)": [
+   "MAPICI-AWSF-1-001"
+  ],
+  "AWS D1.1 Structural Welding Certification: SMAW (E7018)": [
+   "MAPICI-AWSS-1-001"
+  ],
   "AWS D1.3 GMAW Qualified Welder": [
    "MAPICI-AWSD5-1-001",
    "MAPICI-DGQW-1-001"
@@ -40407,6 +40727,9 @@
    "MAPICI-DGQW2-1-001"
   ],
   "AWS Welder Qualification — D1.1/D1.3/D17.1": [
+   "MAPICI-ADDA-1-001"
+  ],
+  "AWS Welder Qualification: D1.1/D1.3/D17.1": [
    "MAPICI-ADDA-1-001"
   ],
   "Abutments": [
@@ -40454,7 +40777,17 @@
    "MAPICI-ACPV-1-001",
    "MAPICS-P6-1-001"
   ],
+  "Adobe Certified Professional: Acrobat": [
+   "MAPICI-O3(T1-1-001"
+  ],
+  "Adobe Certified Professional: Visual Design (Photoshop)": [
+   "MAPICI-ACPV-1-001",
+   "MAPICS-P6-1-001"
+  ],
   "Adult CPR & Standard First Aid": [
+   "MAPICI-HFA-1-001"
+  ],
+  "Adult CPR and Standard First Aid": [
    "MAPICI-HFA-1-001"
   ],
   "Adult Health Care 1": [
@@ -40505,6 +40838,9 @@
   "Advanced Commercial Framing": [
    "MAPPRA-ACF-1-001"
   ],
+  "Advanced Desserts and Pastry, Chocolate, and Sugar": [
+   "MAPPRA-C0-A-1-001"
+  ],
   "Advanced Desserts and Pastry/Chocolate/Sugar": [
    "MAPPRA-C0-A-1-001"
   ],
@@ -40540,7 +40876,8 @@
    "MAPPRA-C2AE-1-001"
   ],
   "Agricultural Accounting": [
-   "MAPCXS-A0AA-1-001"
+   "MAPCXS-A0AA-1-001",
+   "MAPICI-A-0A-1-001"
   ],
   "Agricultural Computer Applications": [
    "MAPCXS-A2CA-1-001"
@@ -40586,6 +40923,13 @@
   ],
   "Agriculture, Environment and Society": [
    "MAPCXS-A1EA-1-001"
+  ],
+  "Air Conditioning 1": [
+   "MAPCXS-ACF--1-001",
+   "MAPCXS-ACP-1-001"
+  ],
+  "Air Conditioning 2": [
+   "MAPCXS-IAC-1-001"
   ],
   "Air Conditioning Fundamentals": [
    "MAPCXS-ACF--1-001"
@@ -40726,6 +41070,12 @@
   "Arc Welding High School Articulation": [
    "MAPCXH-AW-1-001"
   ],
+  "Arc and Gas Welding": [
+   "MAPCXS-AWBE-1-001",
+   "MAPCXS-W2\t&-1-001",
+   "MAPICI-W2&G-1-001",
+   "MAPPRA-W2\t&-1-001"
+  ],
   "Archaeology: An Introduction to Prehistory": [
    "MAPCXS-AAIT-1-001"
   ],
@@ -40749,6 +41099,15 @@
   "Architectural Drawing 1": [
    "MAPCXS-A1-A-1-001",
    "MAPCXS-A1C1-1-001"
+  ],
+  "Architecture and Green Design: Implementation Using AutoCAD": [
+   "MAPICA-ADIU-1-001"
+  ],
+  "Architecture and Green Design: Planning and Construction": [
+   "MAPICA-ADPA1-1-001"
+  ],
+  "Architecture and Green Design: Principles and Practices": [
+   "MAPICA-ADPA2-1-001"
   ],
   "Architecture/Green Design: Implementation using AutoCAD": [
    "MAPICA-ADIU-1-001"
@@ -40824,6 +41183,12 @@
   ],
   "Autodesk Certified User (ACU) Certification": [
    "MAPICI-ACU(-1-001"
+  ],
+  "Autodesk Certified User and Professional: AutoCAD": [
+   "MAPICI-ACFA-1-001"
+  ],
+  "Autodesk Certified User and Professional: Revit Architecture": [
+   "MAPICI-ACFR-1-001"
   ],
   "Autodesk Certified User/Professional — AutoCAD": [
    "MAPICI-ACFA-1-001"
@@ -40909,6 +41274,11 @@
    "MAPICI-A6C1-1-001"
   ],
   "Automotive Maintenance & Light Repair": [
+   "MAPCXH-AMLR-1-001",
+   "MAPCXH-AMLR1-1-001",
+   "MAPCXH-AMLR3-1-001"
+  ],
+  "Automotive Maintenance and Light Repair": [
    "MAPCXH-AMLR-1-001",
    "MAPCXH-AMLR1-1-001",
    "MAPCXH-AMLR3-1-001"
@@ -41022,7 +41392,8 @@
   "Basic Automotive Systems": [
    "MAPCXS-A3AS1-1-001",
    "MAPCXS-CBEA12-1-001",
-   "MAPICI-A3AS-1-001"
+   "MAPICI-A3AS-1-001",
+   "MAPCBEN-BESF-1-001"
   ],
   "Basic Baking & Past High School Articulation": [
    "MAPCXH-BB&P-1-001"
@@ -41162,6 +41533,9 @@
   "Basic Welding for Allied Fields": [
    "MAPCXS-BWFA-1-001"
   ],
+  "Basic Wildland Firefighter (S-130/S-190 Bundle)": [
+   "MAPICI-BWF-1-001"
+  ],
   "Basic Wildland Firefighter (S-130/S-190)": [
    "MAPICI-BWF-1-001"
   ],
@@ -41186,6 +41560,9 @@
   "Beginning Automotive Painting II - Credit by Exam (ACRP 5B )": [
    "MAPCXS-BAPI1-1-001"
   ],
+  "Behavioral Health and Cancer Awareness 2A First-Level Supervisor": [
+   "MAPICI-BH&C-1-001"
+  ],
   "Behavorial Health & Cancer Awareness 2A First-Level Supervisor": [
    "MAPICI-BH&C-1-001"
   ],
@@ -41208,7 +41585,13 @@
   "Biology and Human Anatomy & Physiology Honors": [
    "MAPCXH-HB&H-1-001"
   ],
+  "Biology and Human Anatomy and Physiology Honors": [
+   "MAPCXH-HB&H-1-001"
+  ],
   "Biology, Human Anatomy & Physiology": [
+   "MAPCXH-BHA&-1-001"
+  ],
+  "Biology, Human Anatomy and Physiology": [
    "MAPCXH-BHA&-1-001"
   ],
   "Bioscience Practicum Research": [
@@ -41227,6 +41610,9 @@
    "MAPCXS-B0-B2-1-001"
   ],
   "Blueprint Reading": [
+   "MAPCBEN-BR-1-001"
+  ],
+  "Blueprint Reading 1": [
    "MAPCBEN-BR-1-001"
   ],
   "Blueprint Reading for Electricians": [
@@ -41369,16 +41755,27 @@
   "CAD, Rendering & Animation Advanced": [
    "MAPCXS-ACDA-1-001"
   ],
+  "CAD, Rendering and Animation Advanced": [
+   "MAPCXS-ACDA-1-001"
+  ],
   "CAD/CAM Engineering HS-LEUSD": [
    "MAPCXH-CEH-1-001"
   ],
   "CAL FIRE Ethical Leadership in the Classroom": [
-   "MAPICI-CFEL-1-001"
+   "MAPICI-CFEL-1-001",
+   "MAPICI-ELIT-1-001"
   ],
   "CAL-OSHA 30-Hour Construction Industry Training for Electrical & Electronics Technology": [
    "MAPICI-E&ET-1-001"
   ],
+  "CAL-OSHA 30-Hour Construction Industry Training for Electrical and Electronics Technology": [
+   "MAPICI-E&ET-1-001"
+  ],
   "CCDET Clean Truck-Check & HD Safety/Pollution Certifications": [
+   "MAPCXI-CCTC-1-001",
+   "MAPICI-CCTC-1-001"
+  ],
+  "CCDET Clean Truck-Check and HD Safety and Pollution Certifications": [
    "MAPCXI-CCTC-1-001",
    "MAPICI-CCTC-1-001"
   ],
@@ -42776,6 +43173,9 @@
   "CLP — C Certified Professional Programmer": [
    "MAPICI-C–CC3-1-001"
   ],
+  "CLP: C Certified Professional Programmer": [
+   "MAPICI-C–CC3-1-001"
+  ],
   "CNC Lathe Programming": [
    "MAPCXS-M2LP-1-001"
   ],
@@ -42794,8 +43194,17 @@
   "CPE — C++ Certified Entry Level Programmer": [
    "MAPICI-C-CC-1-001"
   ],
+  "CPE: C++ Certified Entry Level Programmer": [
+   "MAPICI-C-CC-1-001"
+  ],
   "CPP — C++ Certified Professional Programmer": [
    "MAPICI-C–CC1-1-001"
+  ],
+  "CPP: C++ Certified Professional Programmer": [
+   "MAPICI-C–CC1-1-001"
+  ],
+  "CPR for Healthcare Providers": [
+   "CPLICI-CFHC-1-001"
   ],
   "CPR for Healthcare Providers (BLS)": [
    "CPLICI-CFHC-1-001"
@@ -42836,6 +43245,10 @@
   ],
   "Cal Fire I-300 Intermediate ICS": [
    "MAPICI-CFII1-1-001"
+  ],
+  "Calculations in Water and Wastewater Technology": [
+   "MAPCXS-CBEW1-1-001",
+   "MAPCXS-CIWT-1-001"
   ],
   "Calculations in Water/Wastewater Technology": [
    "MAPCXS-CBEW1-1-001",
@@ -42897,7 +43310,8 @@
    "MAPICI-DRES1-1-001"
   ],
   "California Residential Code": [
-   "MAPICI-I0-C1-1-001"
+   "MAPICI-I0-C1-1-001",
+   "MAPICI-CRCC-1-001"
   ],
   "California Residential Code Certification": [
    "MAPICI-CRCC-1-001"
@@ -42993,6 +43407,39 @@
   "Carpenters Apprenticeship — Shingler": [
    "MAPICA-SA-1-001"
   ],
+  "Carpenters Apprenticeship: Acoustical Installer": [
+   "MAPICA-AIA-1-001"
+  ],
+  "Carpenters Apprenticeship: Cabinetmaker": [
+   "MAPICA-CA1-1-001"
+  ],
+  "Carpenters Apprenticeship: Carpenter": [
+   "MAPICA-CA3-1-001"
+  ],
+  "Carpenters Apprenticeship: Drywall Applicator": [
+   "MAPICA-DAA-1-001"
+  ],
+  "Carpenters Apprenticeship: Hardwood Floor Layer": [
+   "MAPICA-HFLA-1-001"
+  ],
+  "Carpenters Apprenticeship: Insulator": [
+   "MAPICA-IA-1-001"
+  ],
+  "Carpenters Apprenticeship: Millwright": [
+   "MAPICA-MA-1-001"
+  ],
+  "Carpenters Apprenticeship: Modular Installer": [
+   "MAPICA-MIA-1-001"
+  ],
+  "Carpenters Apprenticeship: Pile Driver": [
+   "MAPICA-PDA-1-001"
+  ],
+  "Carpenters Apprenticeship: Scaffold Erector": [
+   "MAPICA-SEA-1-001"
+  ],
+  "Carpenters Apprenticeship: Shingler": [
+   "MAPICA-SA-1-001"
+  ],
   "Carpentry General Carpenter Journeyman Certificate": [
    "MAPICA-JCAC10-1-001",
    "MAPICA-JCAC9-1-001"
@@ -43028,6 +43475,21 @@
    "MAPICI-CFFT4-1-001"
   ],
   "Center for Financial Training (CFT) — Supervision": [
+   "MAPICI-CFFT1-1-001"
+  ],
+  "Center for Financial Training (CFT): Human Relations": [
+   "MAPICI-CFFT2-1-001"
+  ],
+  "Center for Financial Training (CFT): Human Resources Management": [
+   "MAPICI-CFFT3-1-001"
+  ],
+  "Center for Financial Training (CFT): Management": [
+   "MAPICI-CFFT-1-001"
+  ],
+  "Center for Financial Training (CFT): Marketing": [
+   "MAPICI-CFFT4-1-001"
+  ],
+  "Center for Financial Training (CFT): Supervision": [
    "MAPICI-CFFT1-1-001"
   ],
   "Certification for Welders": [
@@ -43070,6 +43532,11 @@
   "Certified Latent Print Examiner (CLPE)": [
    "MAPICI-CLPE-1-001"
   ],
+  "Certified Nurse Assistant (CNA)": [
+   "MAPCXH-LFAC-1-001",
+   "MAPICI-CNA(1-1-001",
+   "MAPICI-CNA(-1-001"
+  ],
   "Certified Nurse Assistant (CNA) Certification": [
    "MAPCXH-LFAC-1-001",
    "MAPICI-CNA(1-1-001"
@@ -43093,6 +43560,9 @@
   "Certified SOLIDWORKS Associate (CSWA)": [
    "MAPICI-SDA(-1-001"
   ],
+  "Certified SolidWorks Associate (CSWA)": [
+   "MAPICI-SDA(-1-001"
+  ],
   "Certified Strength and Conditioning Specialist (CSCS)": [
    "MAPICI-CSAC-1-001"
   ],
@@ -43102,13 +43572,25 @@
   "Chief Fire Officer 3A — Human Resource Management": [
    "MAPICI-CFCF-1-001"
   ],
+  "Chief Fire Officer 3A: Human Resource Management": [
+   "MAPICI-CFCF-1-001"
+  ],
   "Chief Fire Officer 3B — Budget and Fiscal Responsibilities": [
+   "MAPICI-CFCF1-1-001"
+  ],
+  "Chief Fire Officer 3B: Budget and Fiscal Responsibilities": [
    "MAPICI-CFCF1-1-001"
   ],
   "Chief Fire Officer 3C — General Administrative Functions": [
    "MAPICI-CFCF2-1-001"
   ],
+  "Chief Fire Officer 3C: General Administrative Functions": [
+   "MAPICI-CFCF2-1-001"
+  ],
   "Chief Fire Officer 3D — Emergency Service Delivery Responsibilities": [
+   "MAPICI-CFCF3-1-001"
+  ],
+  "Chief Fire Officer 3D: Emergency Service Delivery Responsibilities": [
    "MAPICI-CFCF3-1-001"
   ],
   "Child Development": [
@@ -43136,7 +43618,8 @@
    "MAPICI-CCFA-1-001"
   ],
   "Child Growth and Development": [
-   "MAPICI-CCGA-1-001"
+   "MAPICI-CCGA-1-001",
+   "MAPCXS-GADO-1-001"
   ],
   "Chinese 1": [
    "MAPCXS-C1BC-1-001"
@@ -43187,6 +43670,9 @@
   "Cisco Networking Academy — Networking Essentials": [
    "MAPICI-C2CC-1-001"
   ],
+  "Cisco Networking Academy: Networking Essentials": [
+   "MAPICI-C2CC-1-001"
+  ],
   "City of Santa Cruz IT Specialist I, II, or III": [
    "MAPOA-COSC-1-001"
   ],
@@ -43210,6 +43696,9 @@
    "MAPCXO-CPI1-1-001"
   ],
   "Class Piano — Beginning 2": [
+   "MAPCXS-CP-B-1-001"
+  ],
+  "Class Piano: Beginning 2": [
    "MAPCXS-CP-B-1-001"
   ],
   "Clinical Embalming": [
@@ -43300,6 +43789,10 @@
   ],
   "Commercial Roof Framing": [
    "MAPPRA-CRF-1-001"
+  ],
+  "Commercial and Industrial Wiring": [
+   "MAPCXS-E2&I-1-001",
+   "MAPPRA-E2&I-1-001"
   ],
   "Communication and Ethics In Law Enforcement": [
    "MAPCXS-CCAE-1-001"
@@ -43488,6 +43981,9 @@
   "Computer Aided Manufacturing — Mastercam": [
    "MAPPRA-CAM-1-001"
   ],
+  "Computer Aided Manufacturing: Mastercam": [
+   "MAPPRA-CAM-1-001"
+  ],
   "Computer Architecture and Organization": [
    "MAPCXS-C2LP-1-001"
   ],
@@ -43511,6 +44007,10 @@
   ],
   "Computer Hacking Forensic Investigator (CHFI)": [
    "MAPICI-E(CO1-1-001"
+  ],
+  "Computer Information Systems": [
+   "MAPOA-C1-1-001",
+   "MAPPRS-CIS-1-001"
   ],
   "Computer Information Systems (Generic)": [
    "MAPOA-C1-1-001",
@@ -43544,7 +44044,8 @@
   ],
   "Computer Network Fundamentals": [
    "MAPCXS-C0CN-1-001",
-   "MAPCXS-C2E--1-001"
+   "MAPCXS-C2E--1-001",
+   "MAPCXN-CN-1-001"
   ],
   "Computer Networks": [
    "MAPCXN-CN-1-001"
@@ -43562,6 +44063,9 @@
   "Computerized Accounting": [
    "MAPCXS-B01-1-001",
    "MAPCXS-CBE-1-1-001"
+  ],
+  "Concealed, Glue-Up, and Staple-Up Ceiling Systems": [
+   "MAPPRA-CS-1-001"
   ],
   "Concealed/Glue-Up/Staple-Up Ceiling Systems": [
    "MAPPRA-CS-1-001"
@@ -43587,6 +44091,9 @@
   ],
   "Confined Space Rescue Awareness": [
    "MAPICI-CFCS-1-001"
+  ],
+  "Confined Space Rescue Operations and Technician": [
+   "MAPICI-CFCS1-1-001"
   ],
   "Confined Space Rescue Operations/Technician": [
    "MAPICI-CFCS1-1-001"
@@ -43651,6 +44158,9 @@
   "Continuing Education Units (CEU) — San Marcos": [
    "MAPON-SMC-1-001"
   ],
+  "Continuing Education Units (CEU): San Marcos": [
+   "MAPON-SMC-1-001"
+  ],
   "Cooperative Education: Nursing (ADN)": [
    "MAPCXS-CENA-1-001"
   ],
@@ -43679,6 +44189,10 @@
   ],
   "Creating Accessible Documents": [
    "MAPCBEN-CAD-1-001"
+  ],
+  "Creating Accessible Materials": [
+   "MAPCBEN-CAD-1-001",
+   "MAPCBEN-CAM-1-001"
   ],
   "Creating Accessible Media": [
    "MAPCBEN-CAM-1-001"
@@ -43735,6 +44249,14 @@
    "MAPCXI-CBEI-1-001"
   ],
   "Creo and SolidWorks Intermediate": [
+   "MAPICA-ICAS-1-001",
+   "MAPICA-ICAS1-1-001",
+   "MAPPRA-ICAS-1-001"
+  ],
+  "Creo and SolidWorks Modeling 1": [
+   "MAPICA-ITCA-1-001"
+  ],
+  "Creo and SolidWorks Modeling 2": [
    "MAPICA-ICAS-1-001",
    "MAPICA-ICAS1-1-001",
    "MAPPRA-ICAS-1-001"
@@ -43800,7 +44322,20 @@
    "MAPCXH-CA(-1-001",
    "MAPCXH-CA-G-1-001"
   ],
+  "Culinary Arts 1": [
+   "MAPCXH-CA(-1-001",
+   "MAPCXH-CA-G-1-001",
+   "MAPCXS-CEC0-1-001",
+   "MAPPRS-CFI-1-001"
+  ],
+  "Culinary Arts 2": [
+   "MAPCXH-ICA(-1-001",
+   "MAPCXH-ICA(1-1-001"
+  ],
   "Culinary Arts 201": [
+   "MAPCBES-CA2-1-001"
+  ],
+  "Culinary Arts 3": [
    "MAPCBES-CA2-1-001"
   ],
   "Culinary Arts Intermediate": [
@@ -43808,6 +44343,9 @@
    "MAPCXH-ICA(1-1-001"
   ],
   "Culinary Arts Orientation & Techniques": [
+   "MAPCXS-DE-C5-1-001"
+  ],
+  "Culinary Arts Orientation and Techniques": [
    "MAPCXS-DE-C5-1-001"
   ],
   "Culinary Fundamentals": [
@@ -44052,7 +44590,8 @@
    "MAPCXS-C2MS-1-001"
   ],
   "Database Server Administration": [
-   "MAPCXS-C2SA-1-001"
+   "MAPCXS-C2SA-1-001",
+   "MAPMM-C2DS-1-001"
   ],
   "Database Server Administration (JST Military Credit)": [
    "MAPMM-C2DS-1-001"
@@ -44070,6 +44609,23 @@
    "MAPSAM-RDLP5-1-001"
   ],
   "Defense Language Proficiency Test (DLPT) — Spanish": [
+   "MAPSAM-SDLP-1-001",
+   "MAPSAM-SDLP1-1-001",
+   "MAPSAM-SDLP2-1-001",
+   "MAPSAM-SDLP3-1-001",
+   "MAPSAM-SDLP4-1-001",
+   "MAPSAM-SDLP5-1-001"
+  ],
+  "Defense Language Proficiency Test (DLPT): Chinese": [
+   "MAPSAM-CDLP-1-001"
+  ],
+  "Defense Language Proficiency Test (DLPT): Russian": [
+   "MAPSAM-RDLP-1-001",
+   "MAPSAM-RDLP1-1-001",
+   "MAPSAM-RDLP4-1-001",
+   "MAPSAM-RDLP5-1-001"
+  ],
+  "Defense Language Proficiency Test (DLPT): Spanish": [
    "MAPSAM-SDLP-1-001",
    "MAPSAM-SDLP1-1-001",
    "MAPSAM-SDLP2-1-001",
@@ -44119,10 +44675,19 @@
   "Diagnostic Medical Sonography — Clinical Education 4": [
    "MAPPRS-CEI-1-001"
   ],
+  "Diagnostic Medical Sonography: Clinical Education 4": [
+   "MAPPRS-CEI-1-001"
+  ],
+  "Diesel Electrical and Electronic Systems": [
+   "MAPCXS-CBED4-1-001"
+  ],
   "Diesel Electrical/Electronic Systems": [
    "MAPCXS-CBED4-1-001"
   ],
   "Diesel Engine Fuel Systems & Diagnosis": [
+   "MAPCXS-A2EF-1-001"
+  ],
+  "Diesel Engine Fuel Systems and Diagnosis": [
    "MAPCXS-A2EF-1-001"
   ],
   "Diesel Engine Overhaul": [
@@ -44184,6 +44749,9 @@
   ],
   "Digital Photography": [
    "MAPCXS-DPA0-1-001"
+  ],
+  "Digital Photography 3": [
+   "MAPCBEH-ADP-1-001"
   ],
   "Digital Photography Advanced": [
    "MAPCBEH-ADP-1-001"
@@ -44274,6 +44842,9 @@
   "Door and Door Frames — Layout and Frame": [
    "MAPPRA-DADF-1-001"
   ],
+  "Door and Door Frames: Layout and Frame": [
+   "MAPPRA-DADF-1-001"
+  ],
   "Doors and Door Hardware": [
    "MAPPRA-DADH-1-001"
   ],
@@ -44302,6 +44873,9 @@
    "MAPICI-PDAH-1-001"
   ],
   "Drywall Applications — Production Drywall Hanging": [
+   "MAPPRA-DA-P-1-001"
+  ],
+  "Drywall Applications: Production Drywall Hanging": [
    "MAPPRA-DA-P-1-001"
   ],
   "Drywall Installation and Finish Trims": [
@@ -44390,11 +44964,45 @@
   "ESCO Master Specialist — Principles of Electrical and Refrigeration Theory": [
    "MAPICI-EMSC4-1-001"
   ],
+  "ESCO Master Specialist: Gas Heat": [
+   "MAPICI-EMSC-1-001"
+  ],
+  "ESCO Master Specialist: Heat Pump Installer and Heat Pump Service": [
+   "MAPICI-EMSC1-1-001"
+  ],
+  "ESCO Master Specialist: Light Commercial Air Conditioning": [
+   "MAPICI-EMSC2-1-001"
+  ],
+  "ESCO Master Specialist: Light Commercial Refrigeration": [
+   "MAPICI-EMSC3-1-001"
+  ],
+  "ESCO Master Specialist: Principles of Electrical and Refrigeration Theory": [
+   "MAPICI-EMSC4-1-001"
+  ],
   "ESL 108C": [
    "MAPCXO-CBE(-1-001"
   ],
   "ESL Academic Reading & Writing Advanced": [
    "MAPPRS-AAR&-1-001"
+  ],
+  "ESL Academic Reading and Writing Advanced": [
+   "MAPPRS-AAR&-1-001"
+  ],
+  "ESL Academic Reading and Writing Intermediate": [
+   "MAPPRS-HARW-1-001"
+  ],
+  "ESL Exploring Culture through Academic Discourse 1": [
+   "MAPCXO-CBE(-1-001",
+   "MAPPRS-ECTA-1-001"
+  ],
+  "ESL Exploring Culture through Academic Discourse 2": [
+   "MAPPRS-ARAW-1-001"
+  ],
+  "ESL Intensive Reading, Writing, and Reasoning": [
+   "MAPICI-E1RW-1-001"
+  ],
+  "ESL Writing and Grammar Advanced": [
+   "MAPCXS-CBE-7-1-001"
   ],
   "ESRI Technical Certification - GEOG 025": [
    "MAPICI-ETC--1-001"
@@ -44406,6 +45014,9 @@
    "MAPCBES-ETI-1-001"
   ],
   "Education / Careers in Education Intermediate": [
+   "MAPCXH-IEOC-1-001"
+  ],
+  "Education and Careers in Education Intermediate": [
    "MAPCXH-IEOC-1-001"
   ],
   "Electric Controls": [
@@ -44438,6 +45049,9 @@
    "MAPPRA-E3S--1-001"
   ],
   "Electrician Certificate of Proficiency — Baldwin Park Adult & Community Education": [
+   "MAPICI-BP&C-1-001"
+  ],
+  "Electrician Certificate of Proficiency: Baldwin Park Adult and Community Education": [
    "MAPICI-BP&C-1-001"
   ],
   "Electricity for HVAC": [
@@ -44562,7 +45176,8 @@
    "MAPCXH-FU-F1-1-001",
    "MAPCXH-FU-H-1-001",
    "MAPCXH-L4L--1-001",
-   "MAPCXN-EMR-1-001"
+   "MAPCXN-EMR-1-001",
+   "MAPCXS-EMRE-1-001"
   ],
   "Emergency Medical Responder (EMR) Certification": [
    "MAPCXS-EMRE-1-001"
@@ -44571,24 +45186,82 @@
    "MAPCXS-H1MR-1-001",
    "MAPICI-H1MR-1-001"
   ],
+  "Emergency Medical Response: CPR Pro and Healthcare Provider": [
+   "MAPCXS-H1MR-1-001",
+   "MAPICI-H1MR-1-001"
+  ],
   "Emergency Medical Technician": [
    "MAPICI-CEMT2-1-001",
-   "MAPICI-EMT(3-1-001"
+   "MAPICI-EMT(3-1-001",
+   "CPLPRI-HET+-1-001",
+   "MAPCBEI-EMTC-1-001",
+   "MAPCXH-EMT(1-1-001",
+   "MAPCXH-EMT(2-1-001",
+   "MAPCXN-CECB-1-001",
+   "MAPCXS-E3MT-1-001",
+   "MAPCXS-E3MT1-1-001",
+   "MAPCXS-EMT1-1-001",
+   "MAPCXS-EMTB-1-001",
+   "MAPCXS-EMTB1-1-001",
+   "MAPCXS-EMTP-1-001",
+   "MAPICA-E1MB-1-001",
+   "MAPICA-EMT(-1-001",
+   "MAPICA-EMTR-1-001",
+   "MAPICI-CECO-1-001",
+   "MAPICI-CNRE-1-001",
+   "MAPICI-E1MA-1-001",
+   "MAPICI-E1MA1-1-001",
+   "MAPICI-E3MT-1-001",
+   "MAPICI-E3MT1-1-001",
+   "MAPICI-EMT(1-1-001",
+   "MAPICI-EMT(2-1-001",
+   "MAPICI-EMT1-1-001",
+   "MAPICI-EMT11-1-001",
+   "MAPICI-EMT2-1-001",
+   "MAPICI-EMT3-1-001",
+   "MAPICI-EMT4-1-001",
+   "MAPICI-EMT5-1-001",
+   "MAPICI-EMTH-1-001",
+   "MAPICI-EMTN-1-001",
+   "MAPICI-NREC-1-001",
+   "MAPICN-(9EM-1-001",
+   "MAPMM-E3EM-1-001",
+   "MAPMM-E3EM1-1-001",
+   "MAPICI-F1EM-1-001"
   ],
   "Emergency Medical Technician Basic": [
    "MAPICI-F1EM-1-001"
   ],
+  "Emergency Medical Technician Preparation": [
+   "MAPICI-F1ET-1-001"
+  ],
   "Emergency Medical Technician Preparation (EMT Prep)": [
    "MAPICI-F1ET-1-001"
   ],
+  "Emergency Medical Technician Refresher Course": [
+   "MAPMM-E3E1-1-001"
+  ],
   "Emergency Medical Technician-Paramedic Clinical and Field": [
    "MAPICI-F1EM2-1-001"
+  ],
+  "Emergency Medical Technician-Paramedic-Didactic": [
+   "MAPICI-F1EM1-1-001"
+  ],
+  "Emergency Medical Technician: EMT-2 Certification": [
+   "MAPICI-CEMT1-1-001"
+  ],
+  "Emergency Medical Technician: Inland Counties EMS Agency (ICEMA)": [
+   "MAPICI-ICEM-1-001"
   ],
   "Energy Efficient Residential, Commercial and Industrial Air Conditioning": [
    "MAPCXS-EERC-1-001"
   ],
   "Engine Diagnosis & Repair": [
    "MAPCXS-ED&R-1-001"
+  ],
+  "Engine Diagnosis and Repair": [
+   "MAPCXS-ED&R-1-001",
+   "MAPCXN-V6ER-1-001"
   ],
   "Engine Management Systems and Drivability": [
    "MAPCXS-EMSA-1-001"
@@ -44624,7 +45297,15 @@
   "Engineering Design Graphics": [
    "MAPCXS-EDG-1-001",
    "MAPCXS-ET1--1-001",
-   "MAPPRS-EG-1-001"
+   "MAPPRS-EG-1-001",
+   "MAPCXS-ED1-1-001",
+   "MAPCXS-EDAD-1-001",
+   "MAPPRA-ED-1-001",
+   "MAPCXS-DE-E-1-001"
+  ],
+  "Engineering Design Graphics Advanced": [
+   "MAPCXH-AE&D1-1-001",
+   "MAPCXH-AE&D2-1-001"
   ],
   "Engineering Design and CAD": [
    "MAPCXS-ED1-1-001"
@@ -44662,6 +45343,9 @@
    "MAPICI-EGDP-1-001"
   ],
   "Equipment Diagnosis & Repair": [
+   "MAPCXS-A2D&-1-001"
+  ],
+  "Equipment Diagnosis and Repair": [
    "MAPCXS-A2D&-1-001"
   ],
   "Equipment Operation, Configuration and Troubleshooting": [
@@ -44702,7 +45386,8 @@
    "MAPPRA-H1AN-1-001"
   ],
   "Exercise for Fitness": [
-   "MAPICI-P1FF-1-001"
+   "MAPICI-P1FF-1-001",
+   "MAPMM-P1EF-1-001"
   ],
   "Exercise for Fitness (Military)": [
    "MAPMM-P1EF-1-001"
@@ -44727,6 +45412,9 @@
    "MAPICI-FFIC-1-001"
   ],
   "FAA Certified Flight Instructor — Instrument (CFII)": [
+   "MAPICI-FFI--1-001"
+  ],
+  "FAA Certified Flight Instructor: Instrument (CFII)": [
    "MAPICI-FFI--1-001"
   ],
   "FAA Commercial Pilot Certificate": [
@@ -44759,17 +45447,40 @@
    "MAPICI-FMWP-1-001",
    "MAPICI-FP1S-1-001"
   ],
+  "FAA Mechanic Certificate: Airframe Rating": [
+   "MAPICI-F1SA-1-001",
+   "MAPICI-FAAA-1-001",
+   "MAPICI-FCM--1-001",
+   "MAPICI-FMCW-1-001"
+  ],
+  "FAA Mechanic Certificate: Airframe and Powerplant (A&P)": [
+   "MAPICI-FAAP1-1-001",
+   "MAPICI-FCM-2-1-001"
+  ],
+  "FAA Mechanic Certificate: Airframe or Powerplant Rating": [
+   "MAPICI-MCWA-1-001"
+  ],
+  "FAA Mechanic Certificate: Powerplant Rating": [
+   "MAPICI-FAAP-1-001",
+   "MAPICI-FCM-1-1-001",
+   "MAPICI-FMWP-1-001",
+   "MAPICI-FP1S-1-001"
+  ],
   "FAA Part 107 License AND CA Basic POST Certificate or out of state equivalent": [
    "MAPICI-FP1L-1-001"
   ],
   "FAA Pilot Certificate — Helicopter Rating": [
    "MAPICI-FHPC-1-001"
   ],
+  "FAA Pilot Certificate: Helicopter Rating": [
+   "MAPICI-FHPC-1-001"
+  ],
   "FAA Private Pilot Certificate": [
    "MAPICI-A0-P1-1-001",
    "MAPICI-A0-P2-1-001",
    "MAPICI-FPPC-1-001",
-   "MAPICI-FPPC1-1-001"
+   "MAPICI-FPPC1-1-001",
+   "MAPPRS-PP-1-001"
   ],
   "FAA Private Pilot Ground School": [
    "MAPICI-A0-P-1-001",
@@ -44790,8 +45501,15 @@
   "FEMA IS-200 Basic Incident Command System (ICS)": [
    "MAPICI-UHSI-1-001"
   ],
+  "FEMA IS-200 Basic Incident Command System for Initial Response": [
+   "MAPICI-UHSI-1-001",
+   "MAPICI-I(IC-1-001"
+  ],
   "FEMA IS-200 — Incident Command System for Single Resources and Initial Action Incidents": [
    "MAPICI-I(IC-1-001"
+  ],
+  "FEMA IS-700 Introduction to National Incident Management System (NIMS)": [
+   "MAPICI-ITNI-1-001"
   ],
   "FEMA IS-700 — Introduction to National Incident Management System (NIMS)": [
    "MAPICI-ITNI-1-001"
@@ -44839,6 +45557,9 @@
    "MAPCXS-FGM-1-001"
   ],
   "Field Studies & Seminar 1": [
+   "MAPICI-HS&S-1-001"
+  ],
+  "Field Studies and Seminar 1": [
    "MAPICI-HS&S-1-001"
   ],
   "Fieldwork Experience for the Helping Professions": [
@@ -44907,16 +45628,28 @@
   "Fire Company Officer 2D & 2E": [
    "MAPICI-FFTA-1-001"
   ],
+  "Fire Company Officer 2D and 2E": [
+   "MAPICI-FFTA-1-001"
+  ],
   "Fire Company Officer 3": [
    "MAPICI-FCO3-1-001"
   ],
   "Fire Control 3A — Structural Fire Fighting in Acquired Structures": [
    "MAPICI-FC3S-1-001"
   ],
+  "Fire Control 3A: Structural Fire Fighting in Acquired Structures": [
+   "MAPICI-FC3S-1-001"
+  ],
   "Fire Control 3B — Structural Fire Fighting in Live-fire Simulators": [
    "MAPICI-CFFC-1-001"
   ],
+  "Fire Control 3B: Structural Fire Fighting in Live-fire Simulators": [
+   "MAPICI-CFFC-1-001"
+  ],
   "Fire Control 4A — Ignitable Liquids and Gases Awareness/Operations": [
+   "MAPICI-CFFC1-1-001"
+  ],
+  "Fire Control 4A: Ignitable Liquids and Gases Awareness and Operations": [
    "MAPICI-CFFC1-1-001"
   ],
   "Fire Ctrl 6 Wildland Fire": [
@@ -44932,7 +45665,8 @@
    "MAPICI-F3-F1-1-001"
   ],
   "Fire Hydraulics and Water Supply": [
-   "MAPCXS-FH&W-1-001"
+   "MAPCXS-FH&W-1-001",
+   "MAPICI-F3-F1-1-001"
   ],
   "Fire Inspector": [
    "MAPCXS-FFI-1-001",
@@ -44946,7 +45680,9 @@
    "MAPICI-CFIC2-1-001",
    "MAPICI-NFIC-1-001",
    "MAPICI-SFI1-1-001",
-   "MAPICI-SFI11-1-001"
+   "MAPICI-SFI11-1-001",
+   "MAPICI-FI12-1-001",
+   "MAPICI-FI1C1-1-001"
   ],
   "Fire Inspector 1A": [
    "MAPCXS-FI1D-1-001",
@@ -44965,12 +45701,18 @@
    "MAPCXS-FI1F1-1-001",
    "MAPICI-CSFM2-1-001",
    "MAPICI-FI1C-1-001",
-   "MAPICI-FPEA-1-001"
+   "MAPICI-FPEA-1-001",
+   "MAPICA-SFI11-1-001",
+   "MAPICA-SFI14-1-001"
   ],
   "Fire Inspector 1D": [
    "MAPCXS-FI1F2-1-001",
    "MAPICI-CFI1-1-001",
-   "MAPICI-FI1D-1-001"
+   "MAPICI-FI1D-1-001",
+   "MAPICA-SFI12-1-001"
+  ],
+  "Fire Inspector 2": [
+   "MAPICI-FI2(-1-001"
   ],
   "Fire Inspector 2A": [
    "MAPCXG-FI2F-1-001",
@@ -44999,6 +45741,9 @@
   "Fire Inspector — California Specific": [
    "MAPICI-CSFM3-1-001"
   ],
+  "Fire Inspector: California Specific": [
+   "MAPICI-CSFM3-1-001"
+  ],
   "Fire Instructor 1": [
    "MAPICG-FSI1-1-001",
    "MAPICI-CFFA2-1-001",
@@ -45010,7 +45755,8 @@
   ],
   "Fire Instructor 2": [
    "MAPICI-CFI2-1-001",
-   "MAPICI-FI2(1-1-001"
+   "MAPICI-FI2(1-1-001",
+   "MAPICI-NFI2-1-001"
   ],
   "Fire Instructor 3": [
    "MAPICI-FIII-1-001"
@@ -45042,7 +45788,8 @@
    "MAPICI-CFFM-1-001"
   ],
   "Fire Officer 2": [
-   "MAPICI-NFO2-1-001"
+   "MAPICI-NFO2-1-001",
+   "MAPICI-FOIC-1-001"
   ],
   "Fire Officer 2A: Human Resource Management": [
    "MAPICI-FO2H-1-001"
@@ -45077,6 +45824,37 @@
    "MAPICA-CO2C5-1-001",
    "MAPICI-CO2W1-1-001"
   ],
+  "Fire Officer: Company Officer 2A": [
+   "MAPICI-CFCO-1-001",
+   "MAPICI-CO2H-1-001",
+   "MAPICI-FO2H-1-001",
+   "MAPICA-CO2C-1-001",
+   "MAPICI-SCCO-1-001"
+  ],
+  "Fire Officer: Company Officer 2A–2E (Full Series)": [
+   "MAPICA-CO2C1-1-001"
+  ],
+  "Fire Officer: Company Officer 2B": [
+   "MAPICI-CFCO1-1-001",
+   "MAPICI-CO2G-1-001",
+   "MAPICA-CO2C2-1-001"
+  ],
+  "Fire Officer: Company Officer 2C": [
+   "MAPICI-CO2F-1-001",
+   "MAPICA-CO2C3-1-001",
+   "MAPICI-CO2F1-1-001",
+   "MAPICI-CO2F2-1-001"
+  ],
+  "Fire Officer: Company Officer 2D": [
+   "MAPICI-CFCO2-1-001",
+   "MAPICI-CO2A-1-001",
+   "MAPICA-CO2C4-1-001"
+  ],
+  "Fire Officer: Company Officer 2E": [
+   "MAPICI-CO2W-1-001",
+   "MAPICA-CO2C5-1-001",
+   "MAPICI-CO2W1-1-001"
+  ],
   "Fire Prevention": [
    "MAPCXH-FP-1-001",
    "MAPCXH-FU-F2-1-001",
@@ -45107,7 +45885,8 @@
   ],
   "Fire Protection Equipment and Systems": [
    "MAPCXS-FPEA-1-001",
-   "MAPICI-FPEA1-1-001"
+   "MAPICI-FPEA1-1-001",
+   "MAPCXS-FFPE-1-001"
   ],
   "Fire Protection Org High School Articulation": [
    "MAPCXH-FPO-1-001"
@@ -45131,12 +45910,23 @@
    "MAPCXH-FS0A-1-001",
    "MAPICI-FS3C2-1-001"
   ],
+  "Fire Science Career Development Promotions": [
+   "MAPCXS-F3SC-1-001",
+   "MAPCXS-FSCD-1-001",
+   "MAPICI-F3SC-1-001"
+  ],
   "Fire Science Career Devopment Promotions": [
    "MAPCXS-F3SC-1-001",
    "MAPCXS-FSCD-1-001",
    "MAPICI-F3SC-1-001"
   ],
   "Fire Science Tactics & Strategy": [
+   "MAPCXS-F3ST-1-001",
+   "MAPCXS-FSAT-1-001",
+   "MAPCXS-FST&-1-001",
+   "MAPICI-F3ST-1-001"
+  ],
+  "Fire Science Tactics and Strategy": [
    "MAPCXS-F3ST-1-001",
    "MAPCXS-FSAT-1-001",
    "MAPCXS-FST&-1-001",
@@ -45201,6 +45991,62 @@
    "MAPICI-F3SI7-1-001",
    "MAPPRA-F3SI1-1-001"
   ],
+  "Fire Service In-Service Training: Administration": [
+   "MAPCXS-F3SI11-1-001",
+   "MAPCXS-F3SI12-1-001",
+   "MAPCXS-F3SI13-1-001",
+   "MAPCXS-F3SI14-1-001",
+   "MAPICI-F3-F-1-001",
+   "MAPICI-F3SI11-1-001",
+   "MAPICI-F3SI12-1-001",
+   "MAPICI-F3SI13-1-001",
+   "MAPICI-F3SI14-1-001",
+   "MAPOA-F3SI-1-001",
+   "MAPPRA-F3SI-1-001"
+  ],
+  "Fire Service In-Service Training: Command and Control": [
+   "MAPCXS-F3SI10-1-001",
+   "MAPCXS-F3SI7-1-001",
+   "MAPCXS-F3SI8-1-001",
+   "MAPCXS-F3SI9-1-001",
+   "MAPICI-F3SI10-1-001",
+   "MAPICI-F3SI19-1-001",
+   "MAPICI-F3SI8-1-001",
+   "MAPICI-F3SI9-1-001",
+   "MAPPRA-F3FS-1-001",
+   "MAPPRA-F3FS1-1-001"
+  ],
+  "Fire Service In-Service Training: EMS": [
+   "MAPCXS-F3SI-1-001",
+   "MAPCXS-F3SI1-1-001",
+   "MAPCXS-F3SI2-1-001",
+   "MAPCXS-F3SI20-1-001",
+   "MAPICI-F3SI-1-001",
+   "MAPICI-F3SI1-1-001",
+   "MAPICI-F3SI2-1-001",
+   "MAPICI-F3SI3-1-001"
+  ],
+  "Fire Service In-Service Training: Operations": [
+   "MAPCXS-F3SI15-1-001",
+   "MAPCXS-F3SI16-1-001",
+   "MAPCXS-F3SI17-1-001",
+   "MAPCXS-F3SI18-1-001",
+   "MAPICI-F3SI15-1-001",
+   "MAPICI-F3SI16-1-001",
+   "MAPICI-F3SI17-1-001",
+   "MAPICI-F3SI18-1-001"
+  ],
+  "Fire Service In-Service Training: Special Operations": [
+   "MAPCXS-F3SI3-1-001",
+   "MAPCXS-F3SI4-1-001",
+   "MAPCXS-F3SI5-1-001",
+   "MAPCXS-F3SI6-1-001",
+   "MAPICI-F3SI4-1-001",
+   "MAPICI-F3SI5-1-001",
+   "MAPICI-F3SI6-1-001",
+   "MAPICI-F3SI7-1-001",
+   "MAPPRA-F3SI1-1-001"
+  ],
   "Fire Service Knowledge, Skills and Training": [
    "MAPPRI-FSKS2-1-001"
   ],
@@ -45239,11 +46085,14 @@
    "MAPICI-FF1(-1-001",
    "MAPICI-FF1C-1-001",
    "MAPICI-FFI2-1-001",
-   "MAPICI-FPO1-1-001"
+   "MAPICI-FPO1-1-001",
+   "MAPICI-FI3-1-001",
+   "MAPICI-NF1-1-001"
   ],
   "Firefighter 1 Academy": [
    "MAPCXS-F3\tF-1-001",
-   "MAPICI-F3\tF-1-001"
+   "MAPICI-F3\tF-1-001",
+   "MAPICI-BFIA-1-001"
   ],
   "Firefighter 1 Academy Physical Training": [
    "MAPICI-F31A-1-001"
@@ -45251,7 +46100,13 @@
   "Firefighter 1 Academy — Advanced": [
    "MAPICI-F3F1-1-001"
   ],
+  "Firefighter 1 Academy: Advanced": [
+   "MAPICI-F3F1-1-001"
+  ],
   "Firefighter 1 — Haz Mat + WMD": [
+   "MAPICI-FF1H-1-001"
+  ],
+  "Firefighter 1: Haz Mat and WMD": [
    "MAPICI-FF1H-1-001"
   ],
   "Firefighter 1A": [
@@ -45260,7 +46115,10 @@
   "Firefighter 2": [
    "MAPICI-BFAI-1-001",
    "MAPICI-FF2(-1-001",
-   "MAPICI-FFI1-1-001"
+   "MAPICI-FFI1-1-001",
+   "MAPICI-FI4-1-001",
+   "MAPICI-NF2-1-001",
+   "MAPICI-SF2+-1-001"
   ],
   "Firefighter EMT Certificate": [
    "MAPICA-CFEC-1-001",
@@ -45301,6 +46159,10 @@
   ],
   "First Aid, CPR and AED": [
    "MAPCXS-H1-S-1-001"
+  ],
+  "First Aid, CPR, and AED": [
+   "MAPCXS-H1-S-1-001",
+   "MAPPRS-FACA-1-001"
   ],
   "First Aid, CPR, and AED Certification": [
    "MAPPRS-FACA-1-001"
@@ -45422,6 +46284,9 @@
   "Front of House and Dining Services": [
    "MAPCXS-CFOH-1-001"
   ],
+  "Fuel Systems and Emission Controls": [
+   "MAPCXS-CBEA24-1-001"
+  ],
   "Fuel Systems/Emission Controls": [
    "MAPCXS-CBEA24-1-001"
   ],
@@ -45534,6 +46399,9 @@
   "Garde Manger — Intermediate Professional Culinary Cookery": [
    "MAPICI-GMIP-1-001"
   ],
+  "Garde Manger: Intermediate Professional Culinary Cookery": [
+   "MAPICI-GMIP-1-001"
+  ],
   "Gas Heat Transfer Systems": [
    "MAPOO-GHTS-1-001"
   ],
@@ -45564,6 +46432,9 @@
   "General Electrician Certification — Solar": [
    "MAPPRA-GECS-1-001"
   ],
+  "General Electrician Certification: Solar": [
+   "MAPPRA-GECS-1-001"
+  ],
   "General Logic": [
    "MAPCXS-GLP0-1-001"
   ],
@@ -45587,11 +46458,24 @@
   "Generic Credit by Exam — San Jose City College": [
    "MAPCXS-C1CB-1-001"
   ],
+  "Generic Credit by Exam: San Diego Miramar College": [
+   "MAPCBES-CBEM-1-001"
+  ],
+  "Generic Credit by Exam: San Jose City College": [
+   "MAPCXS-C1CB-1-001"
+  ],
   "Generic Military Service Credit — Madera College": [
    "MAPMM-J-1-001",
    "MAPMM-M1-1-001"
   ],
+  "Generic Military Service Credit: Madera College": [
+   "MAPMM-J-1-001",
+   "MAPMM-M1-1-001"
+  ],
   "Generic Portfolio Review — San Bernardino Valley College (Water Supply Technology)": [
+   "MAPPRI-WSTP-1-001"
+  ],
+  "Generic Portfolio Review: San Bernardino Valley College (Water Supply Technology)": [
    "MAPPRI-WSTP-1-001"
   ],
   "Geometrical Dimensioning and Tolerancing": [
@@ -45610,6 +46494,9 @@
    "MAPSAS-CGL(-1-001"
   ],
   "Global Climate Change — Introduction to Weather and Climate": [
+   "MAPCXS-GCCA-1-001"
+  ],
+  "Global Climate Change: Introduction to Weather and Climate": [
    "MAPCXS-GCCA-1-001"
   ],
   "Global Issues": [
@@ -45642,6 +46529,9 @@
   "Growth and Development — Adult and Geriatric Psychology": [
    "MAPCXS-GPA--1-001"
   ],
+  "Growth and Development: Adult and Geriatric Psychology": [
+   "MAPCXS-GPA--1-001"
+  ],
   "Guitar 1": [
    "MAPCXS-CBEG-1-001",
    "MAPCXS-M11--1-001"
@@ -45671,8 +46561,17 @@
   "HAZWOPER": [
    "MAPICI-H2-1-001"
   ],
+  "HAZWOPER First Responder Awareness and Operations": [
+   "MAPICI-FRA-1-001"
+  ],
   "HAZWOPER First Responder Awareness/Operations": [
    "MAPICI-FRA-1-001"
+  ],
+  "HTML and CSS 1": [
+   "MAPCBEN-HAC--1-001"
+  ],
+  "HTML and CSS 2": [
+   "MAPCBEN-IHAC-1-001"
   ],
   "HTML and CSS Beginning": [
    "MAPCBEN-HAC--1-001"
@@ -45687,6 +46586,12 @@
    "MAPCXS-HHAA-1-001"
   ],
   "HVAC — Sheet Metal": [
+   "MAPCXS-HSM-1-001"
+  ],
+  "HVAC: Hydronics and Air Distribution": [
+   "MAPCXS-HHAA-1-001"
+  ],
+  "HVAC: Sheet Metal": [
    "MAPCXS-HSM-1-001"
   ],
   "HVACR DAS Journeyman": [
@@ -45727,6 +46632,9 @@
   "Hazardous Materials First Responder Operational — Decontamination": [
    "MAPICI-CFHM-1-001"
   ],
+  "Hazardous Materials First Responder Operational: Decontamination": [
+   "MAPICI-CFHM-1-001"
+  ],
   "Hazardous Materials Operations": [
    "MAPCXS-HMOF-1-001"
   ],
@@ -45756,6 +46664,9 @@
   ],
   "Heavy Machinery Electrical Systems": [
    "MAPCXS-A2ME-1-001"
+  ],
+  "Heavy and Medium Duty Truck Technology Apprenticeship": [
+   "MAPOA-HDTT-1-001"
   ],
   "Heavy/Medium Duty Truck Technology Apprenticeship": [
    "MAPOA-HDTT-1-001"
@@ -45827,6 +46738,9 @@
   "Horticultural & Landscape Photography": [
    "MAPPRA-H9-1-001"
   ],
+  "Horticultural and Landscape Photography": [
+   "MAPPRA-H9-1-001"
+  ],
   "Hospitality Cost Control": [
    "MAPCXI-HCC-1-001",
    "MAPCXS-HCCH-1-001",
@@ -45864,6 +46778,10 @@
   ],
   "Hydraulic Fundamentals": [
    "MAPCXS-HF-1-001"
+  ],
+  "Hydraulics and Pneumatics": [
+   "MAPCXS-A2-C-1-001",
+   "MAPICI-A2-I-1-001"
   ],
   "Hydraulics/Pneumatics": [
    "MAPCXS-A2-C-1-001",
@@ -46230,6 +47148,26 @@
    "MAPICA-IBEW4-1-001",
    "MAPPRA-IBEW5-1-001"
   ],
+  "IBEW Electrician Apprenticeship: Year 1": [
+   "MAPICA-IBEW-1-001",
+   "MAPPRA-IBEW1-1-001"
+  ],
+  "IBEW Electrician Apprenticeship: Year 2": [
+   "MAPICA-IBEW1-1-001",
+   "MAPPRA-IBEW2-1-001"
+  ],
+  "IBEW Electrician Apprenticeship: Year 3": [
+   "MAPICA-IBEW2-1-001",
+   "MAPPRA-IBEW3-1-001"
+  ],
+  "IBEW Electrician Apprenticeship: Year 4": [
+   "MAPICA-IBEW3-1-001",
+   "MAPPRA-IBEW4-1-001"
+  ],
+  "IBEW Electrician Apprenticeship: Year 5": [
+   "MAPICA-IBEW4-1-001",
+   "MAPPRA-IBEW5-1-001"
+  ],
   "IBEW Power Lineman Apprenticeship — Journeyperson": [
    "MAPICA-IPLA3-1-001"
   ],
@@ -46242,17 +47180,45 @@
   "IBEW Power Lineman Apprenticeship — Year 3": [
    "MAPICA-IPLA2-1-001"
   ],
+  "IBEW Power Lineman Apprenticeship: Journeyperson": [
+   "MAPICA-IPLA3-1-001"
+  ],
+  "IBEW Power Lineman Apprenticeship: Year 1": [
+   "MAPICA-IPLA-1-001"
+  ],
+  "IBEW Power Lineman Apprenticeship: Year 2": [
+   "MAPICA-IPLA1-1-001"
+  ],
+  "IBEW Power Lineman Apprenticeship: Year 3": [
+   "MAPICA-IPLA2-1-001"
+  ],
+  "IBEW Sound and Communication Systems Installer Apprenticeship": [
+   "MAPICI-SACS-1-001"
+  ],
   "ICS 100 — Introduction to the Incident Command System": [
    "MAPICI-ITTI-1-001"
   ],
+  "ICS 100: Introduction to the Incident Command System": [
+   "MAPICI-ITTI-1-001"
+  ],
   "ICS 300 — Intermediate Incident Command System": [
+   "MAPICG-I3II-1-001"
+  ],
+  "ICS 300: Intermediate Incident Command System": [
    "MAPICG-I3II-1-001"
   ],
   "ICS 400 — Advanced Incident Command System": [
    "MAPICG-I4AI-1-001",
    "MAPICI-AICS-1-001"
   ],
+  "ICS 400: Advanced Incident Command System": [
+   "MAPICG-I4AI-1-001",
+   "MAPICI-AICS-1-001"
+  ],
   "ICS-200": [
+   "MAPICI-SFTI-1-001"
+  ],
+  "ICS-200: Basic Incident Command System for Initial Response": [
    "MAPICI-SFTI-1-001"
   ],
   "ICS-400 Advanced ICS": [
@@ -46384,6 +47350,9 @@
    "MAPICI-CIAT-1-001",
    "MAPPRA-I&TD-1-001"
   ],
+  "Infant and Toddler Practicum": [
+   "MAPICI-CIP-1-001"
+  ],
   "Infant/Toddler Practicum": [
    "MAPICI-CIP-1-001"
   ],
@@ -46395,6 +47364,15 @@
   ],
   "Information Research": [
    "MAPCXS-IRL-1-001"
+  ],
+  "Information and Communication Technology Essentials": [
+   "MAPCXS-C0I&-1-001"
+  ],
+  "Instructor 1 Instructional Methodology": [
+   "MAPICI-IIIM-1-001"
+  ],
+  "Instructor 2 Instructional Development": [
+   "MAPICI-IIID-1-001"
   ],
   "Instructor I Instructional Methodology": [
    "MAPICI-IIIM-1-001"
@@ -46441,10 +47419,17 @@
   "Intermediate Wildland Fire Behavior": [
    "MAPICI-IWFB-1-001"
   ],
+  "Intermediate Wildland Fire Behavior (S-290)": [
+   "MAPICI-IWFB-1-001",
+   "MAPICI-CFSI-1-001"
+  ],
   "International Business": [
    "MAPPRA-PFB2-1-001"
   ],
   "International Master's Thesis — English": [
+   "MAPOO-IMT--1-001"
+  ],
+  "International Master's Thesis: English": [
    "MAPOO-IMT--1-001"
   ],
   "Internetworking and TCP/IP": [
@@ -46455,6 +47440,9 @@
   ],
   "Internship in Computer Network Systems Engineering": [
    "MAPPRA-IICN-1-001"
+  ],
+  "Interpersonal Communication": [
+   "MAPMM-C1IC-1-001"
   ],
   "Interpersonal Communication (JST Military Credit)": [
    "MAPMM-C1IC-1-001"
@@ -46536,7 +47524,8 @@
    "MAPCXS-ITAC-1-001"
   ],
   "Introduction to Automotive Service": [
-   "MAPCXS-ITAS-1-001"
+   "MAPCXS-ITAS-1-001",
+   "MAPICI-ASAI-1-001"
   ],
   "Introduction to Automotive Technology": [
    "MAPCBEN-ITAT-1-001",
@@ -46555,6 +47544,10 @@
    "MAPCBES-CA0-1-001"
   ],
   "Introduction to Baking & Pastry": [
+   "MAPCXN-V2IT-1-001",
+   "MAPICI-ITB&-1-001"
+  ],
+  "Introduction to Baking and Pastry": [
    "MAPCXN-V2IT-1-001",
    "MAPICI-ITB&-1-001"
   ],
@@ -46759,6 +47752,15 @@
   "Introduction to Engineering Design HS-LEUSD": [
    "MAPCXH-ITED-1-001"
   ],
+  "Introduction to Engineering Design and Graphics": [
+   "MAPCXH-BVR-3-1-001",
+   "MAPCXH-BVR-4-1-001",
+   "MAPCXH-EITE-1-001",
+   "MAPCXH-SBHS1-1-001",
+   "MAPCXH-SBHS2-1-001",
+   "MAPCXH-SGHS3-1-001",
+   "MAPCXH-UUSD-1-001"
+  ],
   "Introduction to Engineering Design/Graphics": [
    "MAPCXH-BVR-3-1-001",
    "MAPCXH-BVR-4-1-001",
@@ -46801,6 +47803,9 @@
   "Introduction to Forensic Science": [
    "MAPCXS-AJ1-1-1-001",
    "MAPCXS-DE-A9-1-001"
+  ],
+  "Introduction to Gas Tungsten Arc Welding": [
+   "MAPCXS-IGTA-1-001"
   ],
   "Introduction to Gas Tungsten Arc Welding (GTAW)": [
    "MAPCXS-IGTA-1-001"
@@ -46845,6 +47850,9 @@
   "Introduction to Hotel Management": [
    "MAPCXI-ITHM-1-001",
    "MAPICI-ITHM-1-001"
+  ],
+  "Introduction to Human Communication": [
+   "MAPMM-C1IT1-1-001"
   ],
   "Introduction to Human Communication (JST Military Credit)": [
    "MAPMM-C1IT1-1-001"
@@ -46982,6 +47990,9 @@
   "Introduction to Preventative Maintenance Inspection": [
    "MAPCXN-V6IT-1-001"
   ],
+  "Introduction to Process Technology": [
+   "MAPCXA-CBE--1-001"
+  ],
   "Introduction to Professional Culinary Arts and Kitchen Operations": [
    "MAPICI-ITPC-1-001"
   ],
@@ -46998,7 +48009,9 @@
   ],
   "Introduction to Psychology": [
    "MAPCXS-ITP(-1-001",
-   "MAPCXS-ITPP1-1-001"
+   "MAPCXS-ITPP1-1-001",
+   "MAPCXS-PCIT-1-001",
+   "MAPCXS-PCIT1-1-001"
   ],
   "Introduction to Public Relations": [
    "MAPPRA-J3P-1-001"
@@ -47054,6 +48067,9 @@
   "Introduction to UI/UX Design": [
    "MAPCBEN-ITUD-1-001"
   ],
+  "Introduction to UNIX and Linux": [
+   "MAPCXA-ITU-1-001"
+  ],
   "Introduction to UNIX/Linux": [
    "MAPCXA-ITU-1-001"
   ],
@@ -47087,6 +48103,12 @@
   ],
   "Introduction to Welding": [
    "MAPCXN-V1IT-1-001"
+  ],
+  "Introduction to Wildland Fire Behavior (S-190)": [
+   "MAPICI-NWCG-1-001",
+   "MAPICI-ITWF-1-001",
+   "MAPICI-ITWF1-1-001",
+   "MAPCXS-WFBF-1-001"
   ],
   "Introduction to the Biology of Humans": [
    "MAPCXS-B5IT-1-001"
@@ -47125,6 +48147,11 @@
   "Intuit QuickBooks Online Certified User": [
    "MAPICI-IQOC-1-001",
    "MAPICI-QCUO-1-001"
+  ],
+  "Investigative Report Writing for Public Safety Personnel": [
+   "MAPICI-AOJ6-1-001",
+   "MAPCXS-AJ1C1-1-001",
+   "MAPCXS-A5RW-1-001"
   ],
   "Iot Fundamentals High School Articulation": [
    "MAPCXH-IF1-1-001"
@@ -47213,6 +48240,88 @@
   "Ironworker Apprenticeship — Welding 2": [
    "MAPCXA-WI-1-001"
   ],
+  "Ironworker Apprenticeship: Cranes": [
+   "MAPCXA-I1-1-001"
+  ],
+  "Ironworker Apprenticeship: Detailing": [
+   "MAPCXA-ID-1-001"
+  ],
+  "Ironworker Apprenticeship: General Rigging": [
+   "MAPCXA-IGR-1-001"
+  ],
+  "Ironworker Apprenticeship: Ironworker History": [
+   "MAPCXA-IH-1-001"
+  ],
+  "Ironworker Apprenticeship: Lead Hazard": [
+   "MAPCXA-ILH-1-001"
+  ],
+  "Ironworker Apprenticeship: Mixed Base": [
+   "MAPCXA-IMB-1-001"
+  ],
+  "Ironworker Apprenticeship: OSHA 30 and Extension Review": [
+   "MAPCXA-E&R-1-001"
+  ],
+  "Ironworker Apprenticeship: Post Tensioning 1": [
+   "MAPCXA-IPTI-1-001"
+  ],
+  "Ironworker Apprenticeship: Post Tensioning 2": [
+   "MAPCXA-IPTI1-1-001"
+  ],
+  "Ironworker Apprenticeship: Reinforcing, Period 1": [
+   "MAPICA-RA4P-1-001"
+  ],
+  "Ironworker Apprenticeship: Reinforcing, Period 2": [
+   "MAPCXA-II-1-001",
+   "MAPICA-RA4P1-1-001"
+  ],
+  "Ironworker Apprenticeship: Reinforcing, Period 3": [
+   "MAPICA-RA4P2-1-001"
+  ],
+  "Ironworker Apprenticeship: Reinforcing, Period 4": [
+   "MAPICA-RA4P3-1-001"
+  ],
+  "Ironworker Apprenticeship: Reinforcing, Period 5": [
+   "MAPICA-RA4P4-1-001"
+  ],
+  "Ironworker Apprenticeship: Reinforcing, Period 6": [
+   "MAPICA-RA4P5-1-001"
+  ],
+  "Ironworker Apprenticeship: Reinforcing, Period 7": [
+   "MAPICA-RA4P6-1-001"
+  ],
+  "Ironworker Apprenticeship: Reinforcing, Period 8": [
+   "MAPICA-RA4P7-1-001"
+  ],
+  "Ironworker Apprenticeship: Structural, Period 1": [
+   "MAPICA-SA4P-1-001"
+  ],
+  "Ironworker Apprenticeship: Structural, Period 2": [
+   "MAPICA-SA4P1-1-001"
+  ],
+  "Ironworker Apprenticeship: Structural, Period 3": [
+   "MAPICA-SA4P2-1-001"
+  ],
+  "Ironworker Apprenticeship: Structural, Period 4": [
+   "MAPICA-SA4P3-1-001"
+  ],
+  "Ironworker Apprenticeship: Structural, Period 5": [
+   "MAPICA-SA4P4-1-001"
+  ],
+  "Ironworker Apprenticeship: Structural, Period 6": [
+   "MAPICA-SA4P5-1-001"
+  ],
+  "Ironworker Apprenticeship: Structural, Period 7": [
+   "MAPICA-SA4P6-1-001"
+  ],
+  "Ironworker Apprenticeship: Structural, Period 8": [
+   "MAPICA-SA4P7-1-001"
+  ],
+  "Ironworker Apprenticeship: Welding 1": [
+   "MAPCXA-IWI-1-001"
+  ],
+  "Ironworker Apprenticeship: Welding 2": [
+   "MAPCXA-WI-1-001"
+  ],
   "Ironworker Architectural II": [
    "MAPCXA-IAI-1-001"
   ],
@@ -47266,6 +48375,12 @@
   "JST Military Training — Introduction to Programming": [
    "MAPMM-AITP-1-001"
   ],
+  "JST Military Training: Computer Applications": [
+   "MAPMM-ACAM-1-001"
+  ],
+  "JST Military Training: Introduction to Programming": [
+   "MAPMM-AITP-1-001"
+  ],
   "Japanese 1": [
    "MAPCXS-EJ-1-001",
    "MAPCXS-EJ0-1-001",
@@ -47287,6 +48402,14 @@
   "Journeyman Certificate- Apprenticeship Carpentry, Drywall Finisher": [
    "MAPICA-ACDF-1-001",
    "MAPICA-JCAC11-1-001"
+  ],
+  "Journeyman Certificate- Apprenticeship Carpentry, Drywall and Lather": [
+   "MAPICA-ACDA-1-001",
+   "MAPICI-ACDC-1-001"
+  ],
+  "Journeyman Certificate- Apprenticeship Carpentry, Drywall and Lather (Interior Systems)": [
+   "MAPICA-JCAC-1-001",
+   "MAPICA-JCCD-1-001"
   ],
   "Journeyman Certificate- Apprenticeship Carpentry, Drywall/Lather": [
    "MAPICA-ACDA-1-001",
@@ -47366,6 +48489,20 @@
    "MAPICI-LCCW2-1-001"
   ],
   "LA City Certified Welder — AWS D1.8 FCAW-S": [
+   "MAPICI-LCCW3-1-001"
+  ],
+  "LA City Certified Welder: AWS D1.1 FCAW": [
+   "MAPICI-LC(D1-1-001",
+   "MAPICI-LCCW-1-001"
+  ],
+  "LA City Certified Welder: AWS D1.1 FCAW-S": [
+   "MAPICI-LCCW1-1-001"
+  ],
+  "LA City Certified Welder: AWS D1.1 SMAW": [
+   "MAPICI-LC(D-1-001",
+   "MAPICI-LCCW2-1-001"
+  ],
+  "LA City Certified Welder: AWS D1.8 FCAW-S": [
    "MAPICI-LCCW3-1-001"
   ],
   "LEED Green Associate": [
@@ -47461,6 +48598,9 @@
   "Lifting and Bracing Safety — Lifting Awareness": [
    "MAPPRA-LABS-1-001"
   ],
+  "Lifting and Bracing Safety: Lifting Awareness": [
+   "MAPPRA-LABS-1-001"
+  ],
   "Light Gage Welding — AWS A": [
    "MAPPRA-LGWA-1-001"
   ],
@@ -47468,6 +48608,15 @@
    "MAPPRA-LGWA1-1-001"
   ],
   "Light Gage Welding — LAC": [
+   "MAPPRA-LGWL-1-001"
+  ],
+  "Light Gage Welding: AWS A": [
+   "MAPPRA-LGWA-1-001"
+  ],
+  "Light Gage Welding: AWS B": [
+   "MAPPRA-LGWA1-1-001"
+  ],
+  "Light Gage Welding: LAC": [
    "MAPPRA-LGWL-1-001"
   ],
   "Line Cook Experience": [
@@ -47500,6 +48649,20 @@
    "MAPMM-MMP(1-1-001"
   ],
   "MSSC Certified Production Technician (CPT) — Machinist": [
+   "MAPCXI-MDAM-1-001",
+   "MAPCXI-MDAM1-1-001",
+   "MAPCXI-MDAM2-1-001",
+   "MAPICI-MDAM-1-001",
+   "MAPICI-MDAM1-1-001",
+   "MAPICI-MDAM2-1-001",
+   "MAPMM-MDAM-1-001",
+   "MAPMM-MDAM1-1-001",
+   "MAPMM-MDAM2-1-001",
+   "MAPPRI-MDAM-1-001",
+   "MAPPRI-MDAM1-1-001",
+   "MAPPRI-MDAM2-1-001"
+  ],
+  "MSSC Certified Production Technician (CPT): Machinist": [
    "MAPCXI-MDAM-1-001",
    "MAPCXI-MDAM1-1-001",
    "MAPCXI-MDAM2-1-001",
@@ -47570,6 +48733,9 @@
   "Maternal and Newborn Health Care": [
    "MAPCXS-N4-M-1-001"
   ],
+  "Maternal and Newborn Nursing Care": [
+   "MAPICI-MNC--1-001"
+  ],
   "Maternal-Newborn Nursing": [
    "MAPMM-MN-1-001"
   ],
@@ -47610,6 +48776,12 @@
    "MAPCXS-A2SD-1-001"
   ],
   "Mechanical Systems Design & Evaluation 2": [
+   "MAPCXS-A2SD1-1-001"
+  ],
+  "Mechanical Systems Design and Evaluation 1": [
+   "MAPCXS-A2SD-1-001"
+  ],
+  "Mechanical Systems Design and Evaluation 2": [
    "MAPCXS-A2SD1-1-001"
   ],
   "Mechanical and Electrical Systems for Collision Repair Technicians": [
@@ -47663,6 +48835,9 @@
    "MAPCXS-BMSN1-1-001"
   ],
   "Medical Surgical Nursing — Older Adult": [
+   "MAPCXS-MSN--1-001"
+  ],
+  "Medical Surgical Nursing: Older Adult": [
    "MAPCXS-MSN--1-001"
   ],
   "Medical Terminology": [
@@ -47736,6 +48911,9 @@
   "Microsoft Certified Solutions Associate (MCSA) — Windows Server": [
    "MAPICI-MCSA-1-001"
   ],
+  "Microsoft Certified Solutions Associate (MCSA): Windows Server": [
+   "MAPICI-MCSA-1-001"
+  ],
   "Microsoft Certified: Azure AI Fundamentals": [
    "MAPICI-MCAA-1-001"
   ],
@@ -47743,7 +48921,8 @@
    "MAPCXS-MAA1-1-001"
   ],
   "Microsoft Certified: Azure Administrator Associate (AZ-104)": [
-   "MAPICI-MCAA1-1-001"
+   "MAPICI-MCAA1-1-001",
+   "MAPCXS-MAA1-1-001"
   ],
   "Microsoft Certified: Azure Fundamentals (AZ-900)": [
    "MAPICI-MCAF-1-001"
@@ -47755,7 +48934,8 @@
    "MAPICI-MCPB-1-001"
   ],
   "Microsoft Excel 1": [
-   "MAPCXS-EIC0-1-001"
+   "MAPCXS-EIC0-1-001",
+   "MAPCBEN-BME-1-001"
   ],
   "Microsoft Excel 2": [
    "MAPCXS-EIC01-1-001"
@@ -47767,7 +48947,8 @@
    "MAPICI-MM11-1-001"
   ],
   "Microsoft Office Specialist": [
-   "MAPICI-MOS(2-1-001"
+   "MAPICI-MOS(2-1-001",
+   "MAPCXI-MOSC-1-001"
   ],
   "Microsoft Office Specialist (generic)": [
    "MAPCXI-MOSC-1-001"
@@ -47835,6 +49016,69 @@
   "Microsoft Office Specialist — Word or Word Expert": [
    "MAPICI-MOS(-1-001"
   ],
+  "Microsoft Office Specialist: Access": [
+   "MAPCXS-MOA-1-001",
+   "MAPICI-O2(T3-1-001",
+   "MAPMM-O2(T2-1-001"
+  ],
+  "Microsoft Office Specialist: Access Expert": [
+   "MAPICI-MOS(11-1-001",
+   "MAPICI-MOSA-1-001"
+  ],
+  "Microsoft Office Specialist: Excel": [
+   "MAPCXS-MOE--1-001",
+   "MAPICI-C1-S-1-001",
+   "MAPICI-CMOS-1-001",
+   "MAPICI-MOS(8-1-001",
+   "MAPICI-MOS(9-1-001",
+   "MAPICI-MOSE-1-001",
+   "MAPICI-O2(T1-1-001",
+   "MAPMM-O2(T1-1-001"
+  ],
+  "Microsoft Office Specialist: Excel Expert": [
+   "MAPICI-B2ME-1-001",
+   "MAPICI-MOS(10-1-001",
+   "MAPICI-MOSE1-1-001",
+   "MAPICI-O2(T2-1-001"
+  ],
+  "Microsoft Office Specialist: Excel Expert and Access Expert": [
+   "MAPICI-MMEE-1-001"
+  ],
+  "Microsoft Office Specialist: Excel or Excel Expert": [
+   "MAPICI-MOS(1-1-001"
+  ],
+  "Microsoft Office Specialist: Outlook": [
+   "MAPCXS-MOO-1-001",
+   "MAPICI-MOS(5-1-001",
+   "MAPICI-MOSO-1-001",
+   "MAPICI-O3(T-1-001"
+  ],
+  "Microsoft Office Specialist: PowerPoint": [
+   "MAPCXS-MOP-1-001",
+   "MAPICI-C1-M2-1-001",
+   "MAPICI-MOS(12-1-001",
+   "MAPICI-MOS(13-1-001",
+   "MAPICI-O2(T4-1-001"
+  ],
+  "Microsoft Office Specialist: Word": [
+   "MAPCXS-MOW--1-001",
+   "MAPICI-C0-W-1-001",
+   "MAPICI-MOS(3-1-001",
+   "MAPICI-MOS(4-1-001",
+   "MAPICI-MW(3-1-001",
+   "MAPICI-O2(T-1-001",
+   "MAPICI-O3(C1-1-001",
+   "MAPMM-O2(T-1-001"
+  ],
+  "Microsoft Office Specialist: Word Expert": [
+   "MAPCXS-MOW-1-1-001",
+   "MAPICI-MOS(6-1-001",
+   "MAPICI-MOS(7-1-001",
+   "MAPICI-MOSW-1-001"
+  ],
+  "Microsoft Office Specialist: Word or Word Expert": [
+   "MAPICI-MOS(-1-001"
+  ],
   "Microsoft PowerPoint Beginning": [
    "MAPCBEN-BMP-1-001"
   ],
@@ -47843,6 +49087,12 @@
   ],
   "Microsoft Technology Associate (MTA) Database Fundamentals": [
    "MAPSAS-DF-1-001"
+  ],
+  "Microsoft Word 1": [
+   "MAPCBEN-BMW-1-001"
+  ],
+  "Microsoft Word 2": [
+   "MAPCBEN-IMW-1-001"
   ],
   "Microsoft Word Beginning": [
    "MAPCBEN-BMW-1-001"
@@ -48047,6 +49297,9 @@
   "NCCER Commercial Electrician Level 3": [
    "MAPICI-NCEL2-1-001"
   ],
+  "NCCER Commercial Electrician Level 4 and Journey Level": [
+   "MAPICI-NCEL3-1-001"
+  ],
   "NCCER Commercial Electrician Level 4/Journey Level": [
    "MAPICI-NCEL3-1-001"
   ],
@@ -48080,6 +49333,9 @@
   "NCCER Industrial Electrician Level 3": [
    "MAPICI-NIEL2-1-001"
   ],
+  "NCCER Industrial Electrician Level 4 and Journey Level": [
+   "MAPICI-NIEL3-1-001"
+  ],
   "NCCER Industrial Electrician Level 4/Journey Level": [
    "MAPICI-NIEL3-1-001"
   ],
@@ -48087,14 +49343,16 @@
    "MAPICI-NWL1-1-001",
    "MAPICO-ILI-1-001",
    "MAPICO-ILI2-1-001",
-   "MAPICO-IWLI2-1-001"
+   "MAPICO-IWLI2-1-001",
+   "MAPICO-IWLI-1-001"
   ],
   "NCCER Welding Level 2": [
    "MAPICI-NWL2-1-001",
    "MAPICO-ILI1-1-001",
    "MAPICO-ILI3-1-001",
    "MAPICO-IWLI1-1-001",
-   "MAPICO-IWLI3-1-001"
+   "MAPICO-IWLI3-1-001",
+   "MAPICI-NWL21-1-001"
   ],
   "NCCER Welding Level 2 Certification": [
    "MAPICI-NWL21-1-001"
@@ -48135,17 +49393,33 @@
   "NWCG S-339 — Division/Group Supervisor (All-Risk)": [
    "MAPICI-SDSA-1-001"
   ],
+  "NWCG S-339: Division/Group Supervisor (All-Risk)": [
+   "MAPICI-SDSA-1-001"
+  ],
   "NWCG Wildland Fire Certifications (S-110 / IS-700 / IS-800 / P-101 / FI-110 / ICS-300 bundle)": [
+   "MAPICI-PSI7-1-001"
+  ],
+  "NWCG Wildland Fire Certifications (S-110 IS-700/IS-800/P-101/FI-110/ICS-300 Bundle)": [
    "MAPICI-PSI7-1-001"
   ],
   "NWCG Wildland Fire Certifications (S-130 / S-219 / S-230 / S-231 / S-270 bundle)": [
    "MAPICI-SSSS-1-001"
+  ],
+  "NWCG Wildland Fire Certifications (S-130/S-219/S-230/S-231/S-270 Bundle)": [
+   "MAPICI-SSSS-1-001"
+  ],
+  "NWCG Wildland Fire Certifications (S-130/S-230/S-231/S-270 Bundle)": [
+   "MAPICI-SACA-1-001"
   ],
   "NWCG Wildland Fire Certifications (S-130/S-230/S-231/S-270)": [
    "MAPICI-SACA-1-001"
   ],
   "NWCG Wildland Fire Certifications (S-190 / S-290 / ICS-100 / ICS-700 bundle)": [
    "MAPICI-I7SS-1-001"
+  ],
+  "NWCG Wildland Fire Certifications (S-190/S-290/ICS-100/ICS-700 Bundle)": [
+   "MAPICI-I7SS-1-001",
+   "MAPICI-CCI1-1-001"
   ],
   "Narcotics": [
    "MAPCXS-CN1-1-001"
@@ -48164,6 +49438,9 @@
   ],
   "Network Security": [
    "MAPPRS-NS-1-001"
+  ],
+  "Networking Essentials": [
+   "MAPMM-C2NE-1-001"
   ],
   "Networking Essentials (JST Military Credit)": [
    "MAPMM-C2NE-1-001"
@@ -48296,6 +49573,9 @@
   "Nursing Care of the Childbearing Family and Newborn": [
    "MAPCBEA-0-1-001"
   ],
+  "Nursing Fundamentals": [
+   "MAPCXS-FON-1-001"
+  ],
   "Nursing Fundamentals - Credit by Exam (NURS 220 )": [
    "MAPCXS-NF-C-1-001"
   ],
@@ -48345,10 +49625,16 @@
   "Nursing Skills Clinical Simulation Laboratory Intermediate": [
    "MAPCXS-INSS-1-001"
   ],
+  "Nursing Skills and Clinical Simulation Laboratory Beginning": [
+   "MAPCXS-BNSS-1-001"
+  ],
   "Nursing Skills/Clinical Simulation Laboratory Beginning": [
    "MAPCXS-BNSS-1-001"
   ],
   "OSHA 035 — General Industry Outreach (30-hour)": [
+   "MAPICI-O0-F1-1-001"
+  ],
+  "OSHA 035: General Industry Outreach (30-hour)": [
    "MAPICI-O0-F1-1-001"
   ],
   "OSHA 10 Card": [
@@ -48366,8 +49652,19 @@
    "MAPPRA-OSAH-1-001",
    "MAPPRA-OSAH1-1-001"
   ],
+  "OSHA 30: Construction Industry Outreach (30-hour)": [
+   "MAPICI-O0-F-1-001"
+  ],
+  "OSHA 30: General Industry": [
+   "MAPICI-OOFG-1-001",
+   "MAPPRA-OSAH-1-001",
+   "MAPPRA-OSAH1-1-001"
+  ],
   "OSHA Certification": [
    "MAPICI-C1IC-1-001"
+  ],
+  "OSHA Safety Training": [
+   "MAPCXS-OST-1-001"
   ],
   "OSHA Safety Training (generic)": [
    "MAPCXS-OST-1-001"
@@ -48405,6 +49702,9 @@
    "MAPPRA-PA1-1-001"
   ],
   "Open Water Rescuer — Basic": [
+   "MAPICI-CFOW-1-001"
+  ],
+  "Open Water Rescuer: Basic": [
    "MAPICI-CFOW-1-001"
   ],
   "Operating Systems - Linux": [
@@ -48466,6 +49766,10 @@
    "MAPCXN-PT-1-001"
   ],
   "PCAP — Certified Associate in Python Programming": [
+   "MAPICI-P-CA-1-001",
+   "MAPICI-P–CA-1-001"
+  ],
+  "PCAP: Certified Associate in Python Programming": [
    "MAPICI-P-CA-1-001",
    "MAPICI-P–CA-1-001"
   ],
@@ -48575,6 +49879,9 @@
   "Payroll 101 — Foundations of Payroll Certificate": [
    "MAPICI-AP1F-1-001"
   ],
+  "Payroll 101: Foundations of Payroll Certificate": [
+   "MAPICI-AP1F-1-001"
+  ],
   "Payroll Accounting": [
    "MAPCXS-CBEA19-1-001"
   ],
@@ -48602,7 +49909,8 @@
   "Personal Health and Wellness": [
    "MAPCXS-H0PH-1-001",
    "MAPCXS-H1-P-1-001",
-   "MAPICI-H1L--1-001"
+   "MAPICI-H1L--1-001",
+   "MAPMM-PHAW-1-001"
   ],
   "Personal Health and Wellness (Military)": [
    "MAPMM-PHAW-1-001"
@@ -48611,7 +49919,8 @@
    "MAPCXH-PMMH-1-001"
   ],
   "Personal Training": [
-   "MAPICI-H3PT-1-001"
+   "MAPICI-H3PT-1-001",
+   "MAPICA-PTC-1-001"
   ],
   "Personal Training Certification": [
    "MAPICA-PTC-1-001"
@@ -48793,6 +50102,9 @@
   "Precision Nutrition Certification": [
    "MAPICI-PNLI-1-001"
   ],
+  "Prefab and Sound Panels": [
+   "MAPPRA-PP-1-001"
+  ],
   "Prefab/Sound Panels": [
    "MAPPRA-PP-1-001"
   ],
@@ -48823,6 +50135,9 @@
    "MAPICI-A2OJ-1-001",
    "MAPPRA-A2OJ-1-001",
    "MAPPRS-A1+-1-001"
+  ],
+  "Principles and Procedures of the Justice System (Administration of Justice 4)": [
+   "MAPCXS-AJ4C-1-001"
   ],
   "Principles of Automotive Technology": [
    "MAPCXS-POAT-1-001"
@@ -48874,14 +50189,30 @@
   "Principles of Horticulture": [
    "MAPCXS-PS7-1-1-001"
   ],
+  "Principles of Infant and Toddler Caregiving": [
+   "MAPCBEN-POIT-1-001"
+  ],
   "Principles of Infant/Toddler Caregiving": [
    "MAPCBEN-POIT-1-001"
   ],
   "Principles of Investigation": [
    "MAPPRS-A13-1-001"
   ],
+  "Principles of Macroeconomics": [
+   "MAPCXS-ECPO-1-001"
+  ],
   "Principles of Management": [
    "MAPCXS-POMB-1-001"
+  ],
+  "Principles of Management Leadership": [
+   "MAPCXS-POMB-1-001"
+  ],
+  "Principles of Microeconomics": [
+   "MAPCXS-E2IT1-1-001",
+   "MAPCXS-ECPO1-1-001"
+  ],
+  "Principles of Power Mechanics and Small Engines": [
+   "MAPCXS-A2OP-1-001"
   ],
   "Principles of Power Mechanics/Small Engines": [
    "MAPCXS-A2OP-1-001"
@@ -48918,6 +50249,18 @@
    "MAPPRA-PR-S-1-001"
   ],
   "Print Reading — Symbols": [
+   "MAPPRA-PR-S1-1-001"
+  ],
+  "Print Reading: Digital Application Advanced": [
+   "MAPPRA-APR–-1-001"
+  ],
+  "Print Reading: Digital Planning Advanced": [
+   "MAPPRA-APR--1-001"
+  ],
+  "Print Reading: Specifications": [
+   "MAPPRA-PR-S-1-001"
+  ],
+  "Print Reading: Symbols": [
    "MAPPRA-PR-S1-1-001"
   ],
   "Printmaking Beginning": [
@@ -48975,6 +50318,9 @@
   "Programmable Logic Controllers Advanced": [
    "MAPCXS-E0AP-1-001"
   ],
+  "Programming Concepts and Methodology (C++)": [
+   "MAPCXS-PCAM-1-001"
+  ],
   "Programming Concepts and Methodology 1": [
    "MAPCXS-C2SA1-1-001"
   ],
@@ -49016,6 +50362,11 @@
   ],
   "Public Safety: Emergency Medical Response": [
    "MAPICI-PSEM-1-001"
+  ],
+  "Public Speaking": [
+   "MAPICI-C1\tO-1-001",
+   "MAPMM-CC(1-1-001",
+   "MAPPRO-CCPR-1-001"
   ],
   "Public Speaking (COMM C1000)": [
    "MAPPRO-CCPR-1-001"
@@ -49162,10 +50513,16 @@
   "Reinforcing 1": [
    "MAPCXA-RI-1-001"
   ],
+  "Remote Pilot Ground School for Small Unmanned Aircraft Systems (sUAS)": [
+   "MAPPRI-F116-1-001"
+  ],
   "Remote Pilot Ground School for small Unmanned Aircraft Systems (sUAS)": [
    "MAPPRI-F116-1-001"
   ],
   "Remote Sensing & Digital Image Processing": [
+   "MAPPRS-G5-1-001"
+  ],
+  "Remote Sensing and Digital Image Processing": [
    "MAPPRS-G5-1-001"
   ],
   "Renewable Energy Sy High School Articulation": [
@@ -49200,6 +50557,9 @@
    "MAPICI-RIFS-1-001"
   ],
   "Research Methods & Statistics in Criminal Justice": [
+   "MAPCXS-AJ3--1-001"
+  ],
+  "Research Methods and Statistics in Criminal Justice": [
    "MAPCXS-AJ3--1-001"
   ],
   "Residential Building Inspector": [
@@ -49276,6 +50636,9 @@
    "MAPCXS-C0RA-1-001"
   ],
   "S-130 — Firefighter Training": [
+   "MAPICI-FT2-1-001"
+  ],
+  "S-130: Firefighter Training": [
    "MAPICI-FT2-1-001"
   ],
   "S-190 Introduction to Wildland Fire Behavior": [
@@ -49364,7 +50727,8 @@
   "ServSafe Food Protection Manager Certification": [
    "MAPICI-SC1-1-001",
    "MAPICI-SFHC-1-001",
-   "MAPICI-SMCA-1-001"
+   "MAPICI-SMCA-1-001",
+   "MAPCXN-V2SF-1-001"
   ],
   "Server Systems": [
    "MAPCXN-SS-1-001"
@@ -49452,6 +50816,18 @@
    "MAPPRA-SI1-1-001",
    "MAPPRA-SI2-1-001"
   ],
+  "SolidWorks Modeling 1": [
+   "MAPCXS-C13S-1-001"
+  ],
+  "SolidWorks Modeling 2": [
+   "MAPPRA-SISM-1-001"
+  ],
+  "SolidWorks Modeling 3": [
+   "MAPPRA-SASM-1-001"
+  ],
+  "SolidWorks Modeling, Assemblies, and 2D Drawings": [
+   "MAPCXS-SMAA-1-001"
+  ],
   "Solidworks Advanced Solid Modeling": [
    "MAPPRA-SASM-1-001"
   ],
@@ -49493,6 +50869,9 @@
   ],
   "Spanish Wines": [
    "MAPCBEN-SW-1-001"
+  ],
+  "Spanish and English Linguistics Analysis": [
+   "MAPCXS-CBES8-1-001"
   ],
   "Spanish for Heritage Speakers 1": [
    "MAPCBES-1S1C-1-001",
@@ -49549,6 +50928,10 @@
   ],
   "Standard Acoustical Grids": [
    "MAPPRA-SAG-1-001"
+  ],
+  "Standard First Aid, CPR, and AED": [
+   "MAPICI-H1FA-1-001",
+   "MAPPRA-H1FA-1-001"
   ],
   "Standard First Aid/CPR/AED": [
    "MAPICI-H1FA-1-001",
@@ -49634,6 +51017,9 @@
   "Survey of Digital Fabrication for Studio Arts": [
    "MAPCBEN-SODF-1-001"
   ],
+  "Survey of Human Anatomy and Physiology": [
+   "MAPCXS-BSOA-1-001"
+  ],
   "Suspended Ceilings": [
    "MAPPRA-SC-1-001"
   ],
@@ -49661,6 +51047,9 @@
   ],
   "Swiftwater Rescue Technician 1": [
    "MAPICI-SSOF-1-001"
+  ],
+  "Swiftwater and Flood Rescue Operations (NFPA 1670)": [
+   "MAPICI-S&FR-1-001"
   ],
   "Symbolic Logic": [
    "MAPCXS-P6IT-1-001"
@@ -49692,6 +51081,14 @@
    "MAPCXS-TOBE-1-001"
   ],
   "Tax Accounting — Individuals": [
+   "MAPCXS-TA1--1-001",
+   "MAPCXS-TOIC-1-001"
+  ],
+  "Tax Accounting: Business Entities": [
+   "MAPCXS-TAI-4-1-001",
+   "MAPCXS-TOBE-1-001"
+  ],
+  "Tax Accounting: Individuals": [
    "MAPCXS-TA1--1-001",
    "MAPCXS-TOIC-1-001"
   ],
@@ -49741,6 +51138,9 @@
   "Theatre Design — Lighting": [
    "MAPCXS-TD1-1-001"
   ],
+  "Theatre Design: Lighting": [
+   "MAPCXS-TD1-1-001"
+  ],
   "Theatre History: 1700-Present": [
    "MAPCXS-TH1-1-001"
   ],
@@ -49748,6 +51148,9 @@
    "MAPCXS-THAT-1-001"
   ],
   "Theatre Practicum — Technical Theatre in Production": [
+   "MAPCXS-TP-T-1-001"
+  ],
+  "Theatre Practicum: Technical Theatre in Production": [
    "MAPCXS-TP-T-1-001"
   ],
   "Theatrical Makeup": [
@@ -49765,6 +51168,12 @@
   "Tilt-Up Panel Construction": [
    "MAPPRA-BOFA1-1-001"
   ],
+  "Tool and Equipment Applications: Emergency Response Procedures": [
+   "MAPPRA-TA-E-1-001"
+  ],
+  "Tool and Equipment Applications: Fall Protection": [
+   "MAPPRA-TA-F-1-001"
+  ],
   "Tool/Equipment Applications — Emergency Response Procedures": [
    "MAPPRA-TA-E-1-001"
   ],
@@ -49779,6 +51188,9 @@
   ],
   "Training Instructor 1A": [
    "MAPICI-CFTI-1-001"
+  ],
+  "Transit Level and Laser": [
+   "MAPPRA-TL-1-001"
   ],
   "Transit Level/Laser": [
    "MAPPRA-TL-1-001"
@@ -49848,6 +51260,9 @@
   "UAV/UAS Basic": [
    "MAPPRS-UB-1-001"
   ],
+  "UNIX and Linux Systems and Programming": [
+   "MAPCXS-C2TU-1-001"
+  ],
   "UNIX/Linux Systems and Programming": [
    "MAPCXS-C2TU-1-001"
   ],
@@ -49865,6 +51280,10 @@
   ],
   "United States History from 1865": [
    "MAPCXS-H1OT-1-001"
+  ],
+  "United States History to 1877": [
+   "MAPCXS-H1OU-1-001",
+   "MAPSAP-H1OU-1-001"
   ],
   "Unity Certified Professional: Programmer": [
    "MAPICI-UCPP-1-001"
@@ -49896,6 +51315,9 @@
   ],
   "Veterinary Assistance and Nursing: Animal Handling": [
    "MAPCXS-A2A&1-1-001"
+  ],
+  "Veterinary Assistance and Nursing: Emergency Procedures": [
+   "MAPCXS-A2A&-1-001"
   ],
   "Veterinary Equipment, Operation, Instrumentation and Safety": [
    "MAPCXS-A2EO2-1-001"
@@ -50077,6 +51499,9 @@
   "Wet Wall Finishes (Carpentry)": [
    "MAPPRA-WWF-1-001"
   ],
+  "Wheel Alignment, Chassis Dynamics, ADAS": [
+   "MAPCXS-A6WA-1-001"
+  ],
   "Wheel Alignment, Chassis Dynamics, and ADAS": [
    "MAPCXS-A6WA-1-001"
   ],
@@ -50148,6 +51573,9 @@
   "Work-Based Learning — Computer Information Systems": [
    "MAPPRA-AAE-1-001"
   ],
+  "Work-Based Learning: Computer Information Systems": [
+   "MAPPRA-AAE-1-001"
+  ],
   "Workplace Effectiveness": [
    "MAPCXS-A0WE-1-001",
    "MAPCXS-N1WE-1-001"
@@ -50176,6 +51604,1504 @@
   ],
   "mergency Medical Technician-Paramedic-Didactic": [
    "MAPICI-F1EM1-1-001"
+  ]
+ },
+ "by_title_renamed": {
+  "2D CAD 1": [
+   "MAPCXS-C2AO-1-001"
+  ],
+  "3D Animation 1": [
+   "MAPICA-3A-1-001",
+   "MAPPRA-3A-1-001"
+  ],
+  "3D Animation 2": [
+   "MAPICA-I3A-1-001",
+   "MAPPRA-I3A-1-001"
+  ],
+  "AP 2D Art and Design": [
+   "MAPCXO-AS2D-1-001",
+   "MAPSAH-ASA-1-1-001",
+   "MAPSAS-A2AA-1-001",
+   "MAPSAS-A2AA1-1-001",
+   "MAPSAS-A2AA2-1-001",
+   "MAPSAS-A2AA5-1-001",
+   "MAPSAS-A2AA6-1-001",
+   "MAPSAS-A2AA7-1-001",
+   "MAPSAS-AAS2-1-001",
+   "MAPSAS-AAS21-1-001",
+   "MAPSAS-AASA-1-001",
+   "MAPSAS-AESA1-1-001",
+   "MAPSAS-AESA4-1-001",
+   "MAPSAS-ASA--1-001",
+   "MAPSAS-ASA-3-1-001",
+   "MAPSAS-ASA-6-1-001",
+   "MAPSAS-ASA2-1-001",
+   "MAPSAS-ASA21-1-001",
+   "MAPSAS-ASA–-1-001"
+  ],
+  "ASE A1: Engine Repair": [
+   "CPLICI-ASE1-1-001",
+   "MAPCBEH-EARS-1-001",
+   "MAPICI-A6C4-1-001",
+   "MAPICI-AAER-1-001",
+   "MAPICI-AC(A-1-001",
+   "MAPICI-ASE(11-1-001",
+   "MAPICI-ASE(12-1-001",
+   "MAPICI-ASE(16-1-001",
+   "MAPICI-ASE(27-1-001",
+   "MAPICI-ASE(41-1-001",
+   "MAPICI-ASE1-1-001",
+   "MAPICI-ASEA4-1-001"
+  ],
+  "ASE A2: Automatic Transmission/Transaxle": [
+   "CPLICI-ASE2-1-001",
+   "MAPICI-A6C5-1-001",
+   "MAPICI-AC(A1-1-001",
+   "MAPICI-ASE(17-1-001",
+   "MAPICI-ASE(28-1-001",
+   "MAPICI-ASE(29-1-001",
+   "MAPICI-ASE(44-1-001",
+   "MAPICI-ASE2-1-001",
+   "MAPICI-ASE21-1-001",
+   "MAPICI-ATAA-1-001"
+  ],
+  "ASE A3: Manual Drive Train and Axles": [
+   "CPLICI-ASE3-1-001",
+   "MAPICI-A6C6-1-001",
+   "MAPICI-AC(A3-1-001",
+   "MAPICI-ASE(18-1-001",
+   "MAPICI-ASE(30-1-001",
+   "MAPICI-ASE3-1-001",
+   "MAPICI-ASE31-1-001",
+   "MAPICI-MDTA-1-001"
+  ],
+  "ASE A4: Suspension and Steering": [
+   "CPLICI-ASE4-1-001",
+   "MAPICI-A0-A-1-001",
+   "MAPICI-A0-A1-1-001",
+   "MAPICI-AC(A2-1-001",
+   "MAPICI-ASE(19-1-001",
+   "MAPICI-ASE(31-1-001",
+   "MAPICI-ASE4-1-001",
+   "MAPICI-ASE41-1-001",
+   "MAPICI-SSAH-1-001",
+   "MAPCXS-A6AS-1-001"
+  ],
+  "ASE A5: Brakes": [
+   "CPLICI-ASE5-1-001",
+   "MAPCXS-B3-1-001",
+   "MAPICI-A6C8-1-001",
+   "MAPICI-ABSA-1-001",
+   "MAPICI-AC(A4-1-001",
+   "MAPICI-ASE(20-1-001",
+   "MAPICI-ASE(32-1-001",
+   "MAPICI-ASE(6-1-001",
+   "MAPICI-ASE5-1-001",
+   "MAPICI-ASE51-1-001",
+   "MAPICI-IFAA4-1-001"
+  ],
+  "ASE A6: Electrical/Electronic Systems": [
+   "CPLICI-ASE6-1-001",
+   "MAPCXI-ACA+-1-001",
+   "MAPCXS-AEAE-1-001",
+   "MAPCXS-AESI-1-001",
+   "MAPICI-A61-1-001",
+   "MAPICI-AC(A5-1-001",
+   "MAPICI-ACA+-1-001",
+   "MAPICI-ASE(21-1-001",
+   "MAPICI-ASE(33-1-001",
+   "MAPICI-ASE(43-1-001",
+   "MAPICI-ASE6-1-001",
+   "MAPICI-ASE61-1-001",
+   "MAPICI-ASE62-1-001",
+   "MAPICI-ASEA3-1-001",
+   "MAPICI-ATEF-1-001",
+   "MAPICI-ATEF1-1-001",
+   "MAPICI-BEAE-1-001",
+   "MAPICI-IFAA5-1-001"
+  ],
+  "ASE A7: Heating and Air Conditioning": [
+   "CPLICI-ASE7-1-001",
+   "MAPCXS-BAAC-1-001",
+   "MAPICI-AAC-1-001",
+   "MAPICI-AC(A6-1-001",
+   "MAPICI-ASE(34-1-001",
+   "MAPICI-ASE(40-1-001",
+   "MAPICI-ASE7-1-001",
+   "MAPICI-ASE71-1-001",
+   "MAPICI-CCSA-1-001",
+   "MAPICI-IFAA6-1-001"
+  ],
+  "ASE A8: Engine Performance": [
+   "CPLICI-ASE8-1-001",
+   "MAPCBEN-EP-1-001",
+   "MAPCXS-EPIA-1-001",
+   "MAPCXS-EPIA1-1-001",
+   "MAPICI-AC(A7-1-001",
+   "MAPICI-ASE(22-1-001",
+   "MAPICI-ASE(35-1-001",
+   "MAPICI-ASE(45-1-001",
+   "MAPICI-ASE8-1-001",
+   "MAPICI-ASE82-1-001",
+   "MAPICI-EPAA-1-001",
+   "MAPICI-IFAA7-1-001"
+  ],
+  "ASE A9: Light Vehicle Diesel Engines": [
+   "MAPICI-A6C11-1-001",
+   "MAPICI-AC(A8-1-001",
+   "MAPICI-ASE(1-1-001",
+   "MAPICI-ASE(26-1-001",
+   "MAPICI-ASE(36-1-001",
+   "MAPICI-ASE(8-1-001",
+   "MAPICI-IFAA8-1-001"
+  ],
+  "ASE Bundle: A6 or T6 + L3": [
+   "MAPCXI-ACAO-1-001",
+   "MAPICI-ACAO-1-001"
+  ],
+  "ASE C1 or G1: Service Consultant or Auto Maintenance and Light Repair": [
+   "CPLICI-ASEC-1-001",
+   "MAPICI-ASE(23-1-001"
+  ],
+  "ASE C1: Service Consultant": [
+   "MAPICI-ASE(7-1-001"
+  ],
+  "ASE Certificate Bundles: A1 + A6 + A8 + L1": [
+   "MAPCXI-ACAA-1-001",
+   "MAPICI-ACAA-1-001"
+  ],
+  "ASE Certificate Bundles: A2 + A3": [
+   "MAPCXN-V6A&-1-001",
+   "MAPICI-ASE(14-1-001"
+  ],
+  "ASE Certificate Bundles: A2 + A3 + A6": [
+   "MAPICI-ASEA2-1-001",
+   "MAPCXI-ACAA1-1-001",
+   "MAPICI-ACAA1-1-001"
+  ],
+  "ASE Certificate Bundles: A4 + A5 + A6": [
+   "MAPCXI-ACAA2-1-001",
+   "MAPICI-ACAA2-1-001"
+  ],
+  "ASE Certificate Bundles: A6 + A8 + L1": [
+   "MAPCXI-ACAA3-1-001",
+   "MAPICI-ACAA3-1-001"
+  ],
+  "ASE Certificate Bundles: A8 + L1": [
+   "MAPICI-ASE(15-1-001"
+  ],
+  "ASE Certificate Bundles: A9 + L2": [
+   "MAPICI-ASE(9-1-001"
+  ],
+  "ASE Certificate Bundles: G1 with ALI Lift It Right": [
+   "MAPICI-AGAA-1-001"
+  ],
+  "ASE Certificate Bundles: L1 + L2": [
+   "MAPICI-ASEL-1-001"
+  ],
+  "ASE Certificate Bundles: L2 + T6 with Cummins ISX + SP/2 HD": [
+   "MAPCXI-ATLC-1-001",
+   "MAPICI-ATLC-1-001"
+  ],
+  "ASE Certificate Bundles: L2 + T8 with SP/2 HD": [
+   "MAPCXI-ALTS-1-001",
+   "MAPICI-ALTS-1-001",
+   "MAPPRI-ALTS-1-001"
+  ],
+  "ASE Certificate Bundles: T2 + T5 + T7 + T8 with MACS/609": [
+   "MAPCXI-ATTT1-1-001",
+   "MAPICI-ATTT1-1-001"
+  ],
+  "ASE Certificate Bundles: T2 + T6 + T8 with Snap-on 604": [
+   "MAPCXI-ATTT2-1-001",
+   "MAPICI-ATTT2-1-001"
+  ],
+  "ASE Certificate Bundles: T2 + T8": [
+   "MAPCXI-ATT+-1-001",
+   "MAPCXI-ATT+1-1-001",
+   "MAPICI-ATT+-1-001",
+   "MAPICI-ATT+1-1-001"
+  ],
+  "ASE Certificate Bundles: T3 + T4 + T5 + T8": [
+   "MAPCXI-ATTT-1-001",
+   "MAPICI-ATTT-1-001"
+  ],
+  "ASE Certificate Bundles: T3 + T8 with SP/2 HD": [
+   "MAPCXI-ATTS-1-001",
+   "MAPICI-ATTS-1-001"
+  ],
+  "ASE Certificate Bundles: T4 + T8 with SP/2 HD": [
+   "MAPCXI-ATTS1-1-001",
+   "MAPICI-ATTS1-1-001"
+  ],
+  "ASE Certificate Bundles: T5 + T8": [
+   "MAPCXI-ATT+2-1-001",
+   "MAPICI-ATT+2-1-001",
+   "MAPMM-ATT+-1-001"
+  ],
+  "ASE Certificate Bundles: T5 + T8 with SP/2 HD": [
+   "MAPCXI-ATTS2-1-001",
+   "MAPICI-ATTS2-1-001"
+  ],
+  "ASE Certificate Bundles: T6 + T8 with Snap-on 604": [
+   "MAPCXI-ATTS3-1-001",
+   "MAPICI-ATTS3-1-001"
+  ],
+  "ASE Certificate Bundles: T7 + T8 with MACS/609": [
+   "MAPCXI-ATTM-1-001",
+   "MAPICI-ATTM-1-001"
+  ],
+  "ASE F1: Alternate Fuels (CNG Light Vehicles)": [
+   "MAPICI-ASE(37-1-001",
+   "MAPICI-ASEF-1-001"
+  ],
+  "ASE G1: Auto Maintenance and Light Repair": [
+   "CPLICI-ASEG-1-001",
+   "MAPICI-AC(G-1-001",
+   "MAPICI-ASE(-1-001",
+   "MAPICI-ASE(38-1-001",
+   "MAPICI-ASE(39-1-001",
+   "MAPICI-ASE(5-1-001",
+   "MAPICI-ASEG-1-001"
+  ],
+  "ASE L1: Advanced Engine Performance Specialist": [
+   "CPLICI-ASEL-1-001",
+   "MAPICI-AEPA-1-001",
+   "MAPICI-ASE(2-1-001",
+   "MAPICI-ASE(24-1-001",
+   "MAPICI-ASEL1-1-001",
+   "MAPICI-ASEL2-1-001",
+   "MAPICI-IFAL-1-001"
+  ],
+  "ASE L3: Light Duty Hybrid/Electric Vehicle Specialist": [
+   "MAPCXS-ITHA-1-001",
+   "MAPICI-AL-1-001",
+   "MAPICI-ASE(10-1-001",
+   "MAPICI-ASE(25-1-001",
+   "MAPICI-ASE(3-1-001",
+   "MAPICI-ASEL3-1-001",
+   "MAPICI-IFAL1-1-001",
+   "MAPICI-ITCA-1-001"
+  ],
+  "ASE L4: Advanced Driver Assistance Systems (ADAS) Specialist": [
+   "MAPICI-ASE(4-1-001"
+  ],
+  "ASE Master Automobile Technician": [
+   "MAPCXI-ACAT-1-001"
+  ],
+  "ASE T8: Preventive Maintenance Inspection": [
+   "MAPICI-ASE81-1-001",
+   "MAPICI-AT+R-1-001"
+  ],
+  "ASME BPVC Section IX Pipe Welder Qualification: GMAW and FCAW": [
+   "MAPICI-PAB(1-1-001"
+  ],
+  "ASME BPVC Section IX Pipe Welder Qualification: GTAW": [
+   "MAPICI-PAB(2-1-001"
+  ],
+  "ASME BPVC Section IX Pipe Welder Qualification: SMAW": [
+   "MAPICI-PAB(-1-001"
+  ],
+  "ASME BPVC Section IX Welder Qualification: FCAW": [
+   "MAPICI-ABSF-1-001",
+   "MAPICI-ABSI1-1-001"
+  ],
+  "ASME BPVC Section IX Welder Qualification: GMAW": [
+   "MAPICI-ABSG-1-001",
+   "MAPICI-ABSI-1-001"
+  ],
+  "ASME BPVC Section IX Welder Qualification: GTAW": [
+   "MAPICI-ABSG1-1-001",
+   "MAPICI-ABSG2-1-001"
+  ],
+  "ASME BPVC Section IX Welder Qualification: SMAW": [
+   "MAPICI-ABSI2-1-001",
+   "MAPICI-ABSS-1-001"
+  ],
+  "AWS Certified Developer: Associate": [
+   "MAPICI-ACDA-1-001"
+  ],
+  "AWS Certified Solutions Architect: Associate": [
+   "MAPICI-ACSA1-1-001",
+   "MAPICI-ACSA2-1-001"
+  ],
+  "AWS D1.1 Structural Welding Certification: FCAW (E71T-8)": [
+   "MAPICI-AWSF-1-001"
+  ],
+  "AWS D1.1 Structural Welding Certification: SMAW (E7018)": [
+   "MAPICI-AWSS-1-001"
+  ],
+  "AWS Welder Qualification: D1.1/D1.3/D17.1": [
+   "MAPICI-ADDA-1-001"
+  ],
+  "Adobe Certified Professional: Acrobat": [
+   "MAPICI-O3(T1-1-001"
+  ],
+  "Adobe Certified Professional: Visual Design (Photoshop)": [
+   "MAPICI-ACPV-1-001",
+   "MAPICS-P6-1-001"
+  ],
+  "Adult CPR and Standard First Aid": [
+   "MAPICI-HFA-1-001"
+  ],
+  "Advanced Desserts and Pastry, Chocolate, and Sugar": [
+   "MAPPRA-C0-A-1-001"
+  ],
+  "Agricultural Accounting": [
+   "MAPICI-A-0A-1-001"
+  ],
+  "Air Conditioning 1": [
+   "MAPCXS-ACF--1-001",
+   "MAPCXS-ACP-1-001"
+  ],
+  "Air Conditioning 2": [
+   "MAPCXS-IAC-1-001"
+  ],
+  "Arc and Gas Welding": [
+   "MAPCXS-AWBE-1-001",
+   "MAPCXS-W2\t&-1-001",
+   "MAPICI-W2&G-1-001",
+   "MAPPRA-W2\t&-1-001"
+  ],
+  "Architecture and Green Design: Implementation Using AutoCAD": [
+   "MAPICA-ADIU-1-001"
+  ],
+  "Architecture and Green Design: Planning and Construction": [
+   "MAPICA-ADPA1-1-001"
+  ],
+  "Architecture and Green Design: Principles and Practices": [
+   "MAPICA-ADPA2-1-001"
+  ],
+  "Autodesk Certified User and Professional: AutoCAD": [
+   "MAPICI-ACFA-1-001"
+  ],
+  "Autodesk Certified User and Professional: Revit Architecture": [
+   "MAPICI-ACFR-1-001"
+  ],
+  "Automotive Maintenance and Light Repair": [
+   "MAPCXH-AMLR-1-001",
+   "MAPCXH-AMLR1-1-001",
+   "MAPCXH-AMLR3-1-001"
+  ],
+  "Basic Automotive Systems": [
+   "MAPCBEN-BESF-1-001"
+  ],
+  "Basic Wildland Firefighter (S-130/S-190 Bundle)": [
+   "MAPICI-BWF-1-001"
+  ],
+  "Behavioral Health and Cancer Awareness 2A First-Level Supervisor": [
+   "MAPICI-BH&C-1-001"
+  ],
+  "Biology and Human Anatomy and Physiology Honors": [
+   "MAPCXH-HB&H-1-001"
+  ],
+  "Biology, Human Anatomy and Physiology": [
+   "MAPCXH-BHA&-1-001"
+  ],
+  "Blueprint Reading 1": [
+   "MAPCBEN-BR-1-001"
+  ],
+  "CAD, Rendering and Animation Advanced": [
+   "MAPCXS-ACDA-1-001"
+  ],
+  "CAL FIRE Ethical Leadership in the Classroom": [
+   "MAPICI-ELIT-1-001"
+  ],
+  "CAL-OSHA 30-Hour Construction Industry Training for Electrical and Electronics Technology": [
+   "MAPICI-E&ET-1-001"
+  ],
+  "CCDET Clean Truck-Check and HD Safety and Pollution Certifications": [
+   "MAPCXI-CCTC-1-001",
+   "MAPICI-CCTC-1-001"
+  ],
+  "CLP: C Certified Professional Programmer": [
+   "MAPICI-C–CC3-1-001"
+  ],
+  "CPE: C++ Certified Entry Level Programmer": [
+   "MAPICI-C-CC-1-001"
+  ],
+  "CPP: C++ Certified Professional Programmer": [
+   "MAPICI-C–CC1-1-001"
+  ],
+  "CPR for Healthcare Providers": [
+   "CPLICI-CFHC-1-001"
+  ],
+  "Calculations in Water and Wastewater Technology": [
+   "MAPCXS-CBEW1-1-001",
+   "MAPCXS-CIWT-1-001"
+  ],
+  "California Residential Code": [
+   "MAPICI-CRCC-1-001"
+  ],
+  "Carpenters Apprenticeship: Acoustical Installer": [
+   "MAPICA-AIA-1-001"
+  ],
+  "Carpenters Apprenticeship: Cabinetmaker": [
+   "MAPICA-CA1-1-001"
+  ],
+  "Carpenters Apprenticeship: Carpenter": [
+   "MAPICA-CA3-1-001"
+  ],
+  "Carpenters Apprenticeship: Drywall Applicator": [
+   "MAPICA-DAA-1-001"
+  ],
+  "Carpenters Apprenticeship: Hardwood Floor Layer": [
+   "MAPICA-HFLA-1-001"
+  ],
+  "Carpenters Apprenticeship: Insulator": [
+   "MAPICA-IA-1-001"
+  ],
+  "Carpenters Apprenticeship: Millwright": [
+   "MAPICA-MA-1-001"
+  ],
+  "Carpenters Apprenticeship: Modular Installer": [
+   "MAPICA-MIA-1-001"
+  ],
+  "Carpenters Apprenticeship: Pile Driver": [
+   "MAPICA-PDA-1-001"
+  ],
+  "Carpenters Apprenticeship: Scaffold Erector": [
+   "MAPICA-SEA-1-001"
+  ],
+  "Carpenters Apprenticeship: Shingler": [
+   "MAPICA-SA-1-001"
+  ],
+  "Center for Financial Training (CFT): Human Relations": [
+   "MAPICI-CFFT2-1-001"
+  ],
+  "Center for Financial Training (CFT): Human Resources Management": [
+   "MAPICI-CFFT3-1-001"
+  ],
+  "Center for Financial Training (CFT): Management": [
+   "MAPICI-CFFT-1-001"
+  ],
+  "Center for Financial Training (CFT): Marketing": [
+   "MAPICI-CFFT4-1-001"
+  ],
+  "Center for Financial Training (CFT): Supervision": [
+   "MAPICI-CFFT1-1-001"
+  ],
+  "Certified Nurse Assistant (CNA)": [
+   "MAPCXH-LFAC-1-001",
+   "MAPICI-CNA(1-1-001",
+   "MAPICI-CNA(-1-001"
+  ],
+  "Certified SolidWorks Associate (CSWA)": [
+   "MAPICI-SDA(-1-001"
+  ],
+  "Chief Fire Officer 3A: Human Resource Management": [
+   "MAPICI-CFCF-1-001"
+  ],
+  "Chief Fire Officer 3B: Budget and Fiscal Responsibilities": [
+   "MAPICI-CFCF1-1-001"
+  ],
+  "Chief Fire Officer 3C: General Administrative Functions": [
+   "MAPICI-CFCF2-1-001"
+  ],
+  "Chief Fire Officer 3D: Emergency Service Delivery Responsibilities": [
+   "MAPICI-CFCF3-1-001"
+  ],
+  "Child Growth and Development": [
+   "MAPCXS-GADO-1-001"
+  ],
+  "Cisco Networking Academy: Networking Essentials": [
+   "MAPICI-C2CC-1-001"
+  ],
+  "Class Piano: Beginning 2": [
+   "MAPCXS-CP-B-1-001"
+  ],
+  "Commercial and Industrial Wiring": [
+   "MAPCXS-E2&I-1-001",
+   "MAPPRA-E2&I-1-001"
+  ],
+  "Computer Aided Manufacturing: Mastercam": [
+   "MAPPRA-CAM-1-001"
+  ],
+  "Computer Information Systems": [
+   "MAPOA-C1-1-001",
+   "MAPPRS-CIS-1-001"
+  ],
+  "Computer Network Fundamentals": [
+   "MAPCXN-CN-1-001"
+  ],
+  "Concealed, Glue-Up, and Staple-Up Ceiling Systems": [
+   "MAPPRA-CS-1-001"
+  ],
+  "Confined Space Rescue Operations and Technician": [
+   "MAPICI-CFCS1-1-001"
+  ],
+  "Continuing Education Units (CEU): San Marcos": [
+   "MAPON-SMC-1-001"
+  ],
+  "Creating Accessible Materials": [
+   "MAPCBEN-CAD-1-001",
+   "MAPCBEN-CAM-1-001"
+  ],
+  "Creo and SolidWorks Modeling 1": [
+   "MAPICA-ITCA-1-001"
+  ],
+  "Creo and SolidWorks Modeling 2": [
+   "MAPICA-ICAS-1-001",
+   "MAPICA-ICAS1-1-001",
+   "MAPPRA-ICAS-1-001"
+  ],
+  "Culinary Arts 1": [
+   "MAPCXH-CA(-1-001",
+   "MAPCXH-CA-G-1-001",
+   "MAPCXS-CEC0-1-001",
+   "MAPPRS-CFI-1-001"
+  ],
+  "Culinary Arts 2": [
+   "MAPCXH-ICA(-1-001",
+   "MAPCXH-ICA(1-1-001"
+  ],
+  "Culinary Arts 3": [
+   "MAPCBES-CA2-1-001"
+  ],
+  "Culinary Arts Orientation and Techniques": [
+   "MAPCXS-DE-C5-1-001"
+  ],
+  "Database Server Administration": [
+   "MAPMM-C2DS-1-001"
+  ],
+  "Defense Language Proficiency Test (DLPT): Chinese": [
+   "MAPSAM-CDLP-1-001"
+  ],
+  "Defense Language Proficiency Test (DLPT): Russian": [
+   "MAPSAM-RDLP-1-001",
+   "MAPSAM-RDLP1-1-001",
+   "MAPSAM-RDLP4-1-001",
+   "MAPSAM-RDLP5-1-001"
+  ],
+  "Defense Language Proficiency Test (DLPT): Spanish": [
+   "MAPSAM-SDLP-1-001",
+   "MAPSAM-SDLP1-1-001",
+   "MAPSAM-SDLP2-1-001",
+   "MAPSAM-SDLP3-1-001",
+   "MAPSAM-SDLP4-1-001",
+   "MAPSAM-SDLP5-1-001"
+  ],
+  "Diagnostic Medical Sonography: Clinical Education 4": [
+   "MAPPRS-CEI-1-001"
+  ],
+  "Diesel Electrical and Electronic Systems": [
+   "MAPCXS-CBED4-1-001"
+  ],
+  "Diesel Engine Fuel Systems and Diagnosis": [
+   "MAPCXS-A2EF-1-001"
+  ],
+  "Digital Photography 3": [
+   "MAPCBEH-ADP-1-001"
+  ],
+  "Door and Door Frames: Layout and Frame": [
+   "MAPPRA-DADF-1-001"
+  ],
+  "Drywall Applications: Production Drywall Hanging": [
+   "MAPPRA-DA-P-1-001"
+  ],
+  "ESCO Master Specialist: Gas Heat": [
+   "MAPICI-EMSC-1-001"
+  ],
+  "ESCO Master Specialist: Heat Pump Installer and Heat Pump Service": [
+   "MAPICI-EMSC1-1-001"
+  ],
+  "ESCO Master Specialist: Light Commercial Air Conditioning": [
+   "MAPICI-EMSC2-1-001"
+  ],
+  "ESCO Master Specialist: Light Commercial Refrigeration": [
+   "MAPICI-EMSC3-1-001"
+  ],
+  "ESCO Master Specialist: Principles of Electrical and Refrigeration Theory": [
+   "MAPICI-EMSC4-1-001"
+  ],
+  "ESL Academic Reading and Writing Advanced": [
+   "MAPPRS-AAR&-1-001"
+  ],
+  "ESL Academic Reading and Writing Intermediate": [
+   "MAPPRS-HARW-1-001"
+  ],
+  "ESL Exploring Culture through Academic Discourse 1": [
+   "MAPCXO-CBE(-1-001",
+   "MAPPRS-ECTA-1-001"
+  ],
+  "ESL Exploring Culture through Academic Discourse 2": [
+   "MAPPRS-ARAW-1-001"
+  ],
+  "ESL Intensive Reading, Writing, and Reasoning": [
+   "MAPICI-E1RW-1-001"
+  ],
+  "ESL Writing and Grammar Advanced": [
+   "MAPCXS-CBE-7-1-001"
+  ],
+  "Education and Careers in Education Intermediate": [
+   "MAPCXH-IEOC-1-001"
+  ],
+  "Electrician Certificate of Proficiency: Baldwin Park Adult and Community Education": [
+   "MAPICI-BP&C-1-001"
+  ],
+  "Emergency Medical Responder": [
+   "MAPCXS-EMRE-1-001"
+  ],
+  "Emergency Medical Response: CPR Pro and Healthcare Provider": [
+   "MAPCXS-H1MR-1-001",
+   "MAPICI-H1MR-1-001"
+  ],
+  "Emergency Medical Technician": [
+   "CPLPRI-HET+-1-001",
+   "MAPCBEI-EMTC-1-001",
+   "MAPCXH-EMT(1-1-001",
+   "MAPCXH-EMT(2-1-001",
+   "MAPCXN-CECB-1-001",
+   "MAPCXS-E3MT-1-001",
+   "MAPCXS-E3MT1-1-001",
+   "MAPCXS-EMT1-1-001",
+   "MAPCXS-EMTB-1-001",
+   "MAPCXS-EMTB1-1-001",
+   "MAPCXS-EMTP-1-001",
+   "MAPICA-E1MB-1-001",
+   "MAPICA-EMT(-1-001",
+   "MAPICA-EMTR-1-001",
+   "MAPICI-CECO-1-001",
+   "MAPICI-CNRE-1-001",
+   "MAPICI-E1MA-1-001",
+   "MAPICI-E1MA1-1-001",
+   "MAPICI-E3MT-1-001",
+   "MAPICI-E3MT1-1-001",
+   "MAPICI-EMT(1-1-001",
+   "MAPICI-EMT(2-1-001",
+   "MAPICI-EMT1-1-001",
+   "MAPICI-EMT11-1-001",
+   "MAPICI-EMT2-1-001",
+   "MAPICI-EMT3-1-001",
+   "MAPICI-EMT4-1-001",
+   "MAPICI-EMT5-1-001",
+   "MAPICI-EMTH-1-001",
+   "MAPICI-EMTN-1-001",
+   "MAPICI-NREC-1-001",
+   "MAPICN-(9EM-1-001",
+   "MAPMM-E3EM-1-001",
+   "MAPMM-E3EM1-1-001",
+   "MAPICI-F1EM-1-001"
+  ],
+  "Emergency Medical Technician Preparation": [
+   "MAPICI-F1ET-1-001"
+  ],
+  "Emergency Medical Technician Refresher Course": [
+   "MAPMM-E3E1-1-001"
+  ],
+  "Emergency Medical Technician-Paramedic-Didactic": [
+   "MAPICI-F1EM1-1-001"
+  ],
+  "Emergency Medical Technician: EMT-2 Certification": [
+   "MAPICI-CEMT1-1-001"
+  ],
+  "Emergency Medical Technician: Inland Counties EMS Agency (ICEMA)": [
+   "MAPICI-ICEM-1-001"
+  ],
+  "Engine Diagnosis and Repair": [
+   "MAPCXS-ED&R-1-001",
+   "MAPCXN-V6ER-1-001"
+  ],
+  "Engineering Design Graphics": [
+   "MAPCXS-ED1-1-001",
+   "MAPCXS-EDAD-1-001",
+   "MAPPRA-ED-1-001",
+   "MAPCXS-DE-E-1-001"
+  ],
+  "Engineering Design Graphics Advanced": [
+   "MAPCXH-AE&D1-1-001",
+   "MAPCXH-AE&D2-1-001"
+  ],
+  "Equipment Diagnosis and Repair": [
+   "MAPCXS-A2D&-1-001"
+  ],
+  "Exercise for Fitness": [
+   "MAPMM-P1EF-1-001"
+  ],
+  "FAA Certified Flight Instructor: Instrument (CFII)": [
+   "MAPICI-FFI--1-001"
+  ],
+  "FAA Mechanic Certificate: Airframe Rating": [
+   "MAPICI-F1SA-1-001",
+   "MAPICI-FAAA-1-001",
+   "MAPICI-FCM--1-001",
+   "MAPICI-FMCW-1-001"
+  ],
+  "FAA Mechanic Certificate: Airframe and Powerplant (A&P)": [
+   "MAPICI-FAAP1-1-001",
+   "MAPICI-FCM-2-1-001"
+  ],
+  "FAA Mechanic Certificate: Airframe or Powerplant Rating": [
+   "MAPICI-MCWA-1-001"
+  ],
+  "FAA Mechanic Certificate: Powerplant Rating": [
+   "MAPICI-FAAP-1-001",
+   "MAPICI-FCM-1-1-001",
+   "MAPICI-FMWP-1-001",
+   "MAPICI-FP1S-1-001"
+  ],
+  "FAA Pilot Certificate: Helicopter Rating": [
+   "MAPICI-FHPC-1-001"
+  ],
+  "FAA Private Pilot Certificate": [
+   "MAPPRS-PP-1-001"
+  ],
+  "FEMA IS-200 Basic Incident Command System for Initial Response": [
+   "MAPICI-UHSI-1-001",
+   "MAPICI-I(IC-1-001"
+  ],
+  "FEMA IS-700 Introduction to National Incident Management System (NIMS)": [
+   "MAPICI-ITNI-1-001"
+  ],
+  "Field Studies and Seminar 1": [
+   "MAPICI-HS&S-1-001"
+  ],
+  "Fire Company Officer 2D and 2E": [
+   "MAPICI-FFTA-1-001"
+  ],
+  "Fire Control 3A: Structural Fire Fighting in Acquired Structures": [
+   "MAPICI-FC3S-1-001"
+  ],
+  "Fire Control 3B: Structural Fire Fighting in Live-fire Simulators": [
+   "MAPICI-CFFC-1-001"
+  ],
+  "Fire Control 4A: Ignitable Liquids and Gases Awareness and Operations": [
+   "MAPICI-CFFC1-1-001"
+  ],
+  "Fire Hydraulics and Water Supply": [
+   "MAPICI-F3-F1-1-001"
+  ],
+  "Fire Inspector 1": [
+   "MAPICI-FI12-1-001",
+   "MAPICI-FI1C1-1-001"
+  ],
+  "Fire Inspector 1C": [
+   "MAPICA-SFI11-1-001",
+   "MAPICA-SFI14-1-001"
+  ],
+  "Fire Inspector 1D": [
+   "MAPICA-SFI12-1-001"
+  ],
+  "Fire Inspector 2": [
+   "MAPICI-FI2(-1-001"
+  ],
+  "Fire Inspector: California Specific": [
+   "MAPICI-CSFM3-1-001"
+  ],
+  "Fire Instructor 2": [
+   "MAPICI-NFI2-1-001"
+  ],
+  "Fire Officer 2": [
+   "MAPICI-FOIC-1-001"
+  ],
+  "Fire Officer: Company Officer 2A": [
+   "MAPICI-CFCO-1-001",
+   "MAPICI-CO2H-1-001",
+   "MAPICI-FO2H-1-001",
+   "MAPICA-CO2C-1-001",
+   "MAPICI-SCCO-1-001"
+  ],
+  "Fire Officer: Company Officer 2A–2E (Full Series)": [
+   "MAPICA-CO2C1-1-001"
+  ],
+  "Fire Officer: Company Officer 2B": [
+   "MAPICI-CFCO1-1-001",
+   "MAPICI-CO2G-1-001",
+   "MAPICA-CO2C2-1-001"
+  ],
+  "Fire Officer: Company Officer 2C": [
+   "MAPICI-CO2F-1-001",
+   "MAPICA-CO2C3-1-001",
+   "MAPICI-CO2F1-1-001",
+   "MAPICI-CO2F2-1-001"
+  ],
+  "Fire Officer: Company Officer 2D": [
+   "MAPICI-CFCO2-1-001",
+   "MAPICI-CO2A-1-001",
+   "MAPICA-CO2C4-1-001"
+  ],
+  "Fire Officer: Company Officer 2E": [
+   "MAPICI-CO2W-1-001",
+   "MAPICA-CO2C5-1-001",
+   "MAPICI-CO2W1-1-001"
+  ],
+  "Fire Protection Equipment and Systems": [
+   "MAPCXS-FFPE-1-001"
+  ],
+  "Fire Science Career Development Promotions": [
+   "MAPCXS-F3SC-1-001",
+   "MAPCXS-FSCD-1-001",
+   "MAPICI-F3SC-1-001"
+  ],
+  "Fire Science Tactics and Strategy": [
+   "MAPCXS-F3ST-1-001",
+   "MAPCXS-FSAT-1-001",
+   "MAPCXS-FST&-1-001",
+   "MAPICI-F3ST-1-001"
+  ],
+  "Fire Service In-Service Training: Administration": [
+   "MAPCXS-F3SI11-1-001",
+   "MAPCXS-F3SI12-1-001",
+   "MAPCXS-F3SI13-1-001",
+   "MAPCXS-F3SI14-1-001",
+   "MAPICI-F3-F-1-001",
+   "MAPICI-F3SI11-1-001",
+   "MAPICI-F3SI12-1-001",
+   "MAPICI-F3SI13-1-001",
+   "MAPICI-F3SI14-1-001",
+   "MAPOA-F3SI-1-001",
+   "MAPPRA-F3SI-1-001"
+  ],
+  "Fire Service In-Service Training: Command and Control": [
+   "MAPCXS-F3SI10-1-001",
+   "MAPCXS-F3SI7-1-001",
+   "MAPCXS-F3SI8-1-001",
+   "MAPCXS-F3SI9-1-001",
+   "MAPICI-F3SI10-1-001",
+   "MAPICI-F3SI19-1-001",
+   "MAPICI-F3SI8-1-001",
+   "MAPICI-F3SI9-1-001",
+   "MAPPRA-F3FS-1-001",
+   "MAPPRA-F3FS1-1-001"
+  ],
+  "Fire Service In-Service Training: EMS": [
+   "MAPCXS-F3SI-1-001",
+   "MAPCXS-F3SI1-1-001",
+   "MAPCXS-F3SI2-1-001",
+   "MAPCXS-F3SI20-1-001",
+   "MAPICI-F3SI-1-001",
+   "MAPICI-F3SI1-1-001",
+   "MAPICI-F3SI2-1-001",
+   "MAPICI-F3SI3-1-001"
+  ],
+  "Fire Service In-Service Training: Operations": [
+   "MAPCXS-F3SI15-1-001",
+   "MAPCXS-F3SI16-1-001",
+   "MAPCXS-F3SI17-1-001",
+   "MAPCXS-F3SI18-1-001",
+   "MAPICI-F3SI15-1-001",
+   "MAPICI-F3SI16-1-001",
+   "MAPICI-F3SI17-1-001",
+   "MAPICI-F3SI18-1-001"
+  ],
+  "Fire Service In-Service Training: Special Operations": [
+   "MAPCXS-F3SI3-1-001",
+   "MAPCXS-F3SI4-1-001",
+   "MAPCXS-F3SI5-1-001",
+   "MAPCXS-F3SI6-1-001",
+   "MAPICI-F3SI4-1-001",
+   "MAPICI-F3SI5-1-001",
+   "MAPICI-F3SI6-1-001",
+   "MAPICI-F3SI7-1-001",
+   "MAPPRA-F3SI1-1-001"
+  ],
+  "Firefighter 1": [
+   "MAPICI-FI3-1-001",
+   "MAPICI-NF1-1-001"
+  ],
+  "Firefighter 1 Academy": [
+   "MAPICI-BFIA-1-001"
+  ],
+  "Firefighter 1 Academy: Advanced": [
+   "MAPICI-F3F1-1-001"
+  ],
+  "Firefighter 1: Haz Mat and WMD": [
+   "MAPICI-FF1H-1-001"
+  ],
+  "Firefighter 2": [
+   "MAPICI-FI4-1-001",
+   "MAPICI-NF2-1-001",
+   "MAPICI-SF2+-1-001"
+  ],
+  "First Aid, CPR, and AED": [
+   "MAPCXS-H1-S-1-001",
+   "MAPPRS-FACA-1-001"
+  ],
+  "Fuel Systems and Emission Controls": [
+   "MAPCXS-CBEA24-1-001"
+  ],
+  "Garde Manger: Intermediate Professional Culinary Cookery": [
+   "MAPICI-GMIP-1-001"
+  ],
+  "General Electrician Certification: Solar": [
+   "MAPPRA-GECS-1-001"
+  ],
+  "Generic Credit by Exam: San Diego Miramar College": [
+   "MAPCBES-CBEM-1-001"
+  ],
+  "Generic Credit by Exam: San Jose City College": [
+   "MAPCXS-C1CB-1-001"
+  ],
+  "Generic Military Service Credit: Madera College": [
+   "MAPMM-J-1-001",
+   "MAPMM-M1-1-001"
+  ],
+  "Generic Portfolio Review: San Bernardino Valley College (Water Supply Technology)": [
+   "MAPPRI-WSTP-1-001"
+  ],
+  "Global Climate Change: Introduction to Weather and Climate": [
+   "MAPCXS-GCCA-1-001"
+  ],
+  "Growth and Development: Adult and Geriatric Psychology": [
+   "MAPCXS-GPA--1-001"
+  ],
+  "HAZWOPER First Responder Awareness and Operations": [
+   "MAPICI-FRA-1-001"
+  ],
+  "HTML and CSS 1": [
+   "MAPCBEN-HAC--1-001"
+  ],
+  "HTML and CSS 2": [
+   "MAPCBEN-IHAC-1-001"
+  ],
+  "HVAC: Hydronics and Air Distribution": [
+   "MAPCXS-HHAA-1-001"
+  ],
+  "HVAC: Sheet Metal": [
+   "MAPCXS-HSM-1-001"
+  ],
+  "Hazardous Materials First Responder Operational: Decontamination": [
+   "MAPICI-CFHM-1-001"
+  ],
+  "Heavy and Medium Duty Truck Technology Apprenticeship": [
+   "MAPOA-HDTT-1-001"
+  ],
+  "Horticultural and Landscape Photography": [
+   "MAPPRA-H9-1-001"
+  ],
+  "Hydraulics and Pneumatics": [
+   "MAPCXS-A2-C-1-001",
+   "MAPICI-A2-I-1-001"
+  ],
+  "IBEW Electrician Apprenticeship: Year 1": [
+   "MAPICA-IBEW-1-001",
+   "MAPPRA-IBEW1-1-001"
+  ],
+  "IBEW Electrician Apprenticeship: Year 2": [
+   "MAPICA-IBEW1-1-001",
+   "MAPPRA-IBEW2-1-001"
+  ],
+  "IBEW Electrician Apprenticeship: Year 3": [
+   "MAPICA-IBEW2-1-001",
+   "MAPPRA-IBEW3-1-001"
+  ],
+  "IBEW Electrician Apprenticeship: Year 4": [
+   "MAPICA-IBEW3-1-001",
+   "MAPPRA-IBEW4-1-001"
+  ],
+  "IBEW Electrician Apprenticeship: Year 5": [
+   "MAPICA-IBEW4-1-001",
+   "MAPPRA-IBEW5-1-001"
+  ],
+  "IBEW Power Lineman Apprenticeship: Journeyperson": [
+   "MAPICA-IPLA3-1-001"
+  ],
+  "IBEW Power Lineman Apprenticeship: Year 1": [
+   "MAPICA-IPLA-1-001"
+  ],
+  "IBEW Power Lineman Apprenticeship: Year 2": [
+   "MAPICA-IPLA1-1-001"
+  ],
+  "IBEW Power Lineman Apprenticeship: Year 3": [
+   "MAPICA-IPLA2-1-001"
+  ],
+  "IBEW Sound and Communication Systems Installer Apprenticeship": [
+   "MAPICI-SACS-1-001"
+  ],
+  "ICS 100: Introduction to the Incident Command System": [
+   "MAPICI-ITTI-1-001"
+  ],
+  "ICS 300: Intermediate Incident Command System": [
+   "MAPICG-I3II-1-001"
+  ],
+  "ICS 400: Advanced Incident Command System": [
+   "MAPICG-I4AI-1-001",
+   "MAPICI-AICS-1-001"
+  ],
+  "ICS-200: Basic Incident Command System for Initial Response": [
+   "MAPICI-SFTI-1-001"
+  ],
+  "Infant and Toddler Practicum": [
+   "MAPICI-CIP-1-001"
+  ],
+  "Information and Communication Technology Essentials": [
+   "MAPCXS-C0I&-1-001"
+  ],
+  "Instructor 1 Instructional Methodology": [
+   "MAPICI-IIIM-1-001"
+  ],
+  "Instructor 2 Instructional Development": [
+   "MAPICI-IIID-1-001"
+  ],
+  "Intermediate Wildland Fire Behavior (S-290)": [
+   "MAPICI-IWFB-1-001",
+   "MAPICI-CFSI-1-001"
+  ],
+  "International Master's Thesis: English": [
+   "MAPOO-IMT--1-001"
+  ],
+  "Interpersonal Communication": [
+   "MAPMM-C1IC-1-001"
+  ],
+  "Introduction to Automotive Service": [
+   "MAPICI-ASAI-1-001"
+  ],
+  "Introduction to Baking and Pastry": [
+   "MAPCXN-V2IT-1-001",
+   "MAPICI-ITB&-1-001"
+  ],
+  "Introduction to Engineering Design and Graphics": [
+   "MAPCXH-BVR-3-1-001",
+   "MAPCXH-BVR-4-1-001",
+   "MAPCXH-EITE-1-001",
+   "MAPCXH-SBHS1-1-001",
+   "MAPCXH-SBHS2-1-001",
+   "MAPCXH-SGHS3-1-001",
+   "MAPCXH-UUSD-1-001"
+  ],
+  "Introduction to Gas Tungsten Arc Welding": [
+   "MAPCXS-IGTA-1-001"
+  ],
+  "Introduction to Human Communication": [
+   "MAPMM-C1IT1-1-001"
+  ],
+  "Introduction to Process Technology": [
+   "MAPCXA-CBE--1-001"
+  ],
+  "Introduction to Psychology": [
+   "MAPCXS-PCIT-1-001",
+   "MAPCXS-PCIT1-1-001"
+  ],
+  "Introduction to UNIX and Linux": [
+   "MAPCXA-ITU-1-001"
+  ],
+  "Introduction to Wildland Fire Behavior (S-190)": [
+   "MAPICI-NWCG-1-001",
+   "MAPICI-ITWF-1-001",
+   "MAPICI-ITWF1-1-001",
+   "MAPCXS-WFBF-1-001"
+  ],
+  "Investigative Report Writing for Public Safety Personnel": [
+   "MAPICI-AOJ6-1-001",
+   "MAPCXS-AJ1C1-1-001",
+   "MAPCXS-A5RW-1-001"
+  ],
+  "Ironworker Apprenticeship: Cranes": [
+   "MAPCXA-I1-1-001"
+  ],
+  "Ironworker Apprenticeship: Detailing": [
+   "MAPCXA-ID-1-001"
+  ],
+  "Ironworker Apprenticeship: General Rigging": [
+   "MAPCXA-IGR-1-001"
+  ],
+  "Ironworker Apprenticeship: Ironworker History": [
+   "MAPCXA-IH-1-001"
+  ],
+  "Ironworker Apprenticeship: Lead Hazard": [
+   "MAPCXA-ILH-1-001"
+  ],
+  "Ironworker Apprenticeship: Mixed Base": [
+   "MAPCXA-IMB-1-001"
+  ],
+  "Ironworker Apprenticeship: OSHA 30 and Extension Review": [
+   "MAPCXA-E&R-1-001"
+  ],
+  "Ironworker Apprenticeship: Post Tensioning 1": [
+   "MAPCXA-IPTI-1-001"
+  ],
+  "Ironworker Apprenticeship: Post Tensioning 2": [
+   "MAPCXA-IPTI1-1-001"
+  ],
+  "Ironworker Apprenticeship: Reinforcing, Period 1": [
+   "MAPICA-RA4P-1-001"
+  ],
+  "Ironworker Apprenticeship: Reinforcing, Period 2": [
+   "MAPCXA-II-1-001",
+   "MAPICA-RA4P1-1-001"
+  ],
+  "Ironworker Apprenticeship: Reinforcing, Period 3": [
+   "MAPICA-RA4P2-1-001"
+  ],
+  "Ironworker Apprenticeship: Reinforcing, Period 4": [
+   "MAPICA-RA4P3-1-001"
+  ],
+  "Ironworker Apprenticeship: Reinforcing, Period 5": [
+   "MAPICA-RA4P4-1-001"
+  ],
+  "Ironworker Apprenticeship: Reinforcing, Period 6": [
+   "MAPICA-RA4P5-1-001"
+  ],
+  "Ironworker Apprenticeship: Reinforcing, Period 7": [
+   "MAPICA-RA4P6-1-001"
+  ],
+  "Ironworker Apprenticeship: Reinforcing, Period 8": [
+   "MAPICA-RA4P7-1-001"
+  ],
+  "Ironworker Apprenticeship: Structural, Period 1": [
+   "MAPICA-SA4P-1-001"
+  ],
+  "Ironworker Apprenticeship: Structural, Period 2": [
+   "MAPICA-SA4P1-1-001"
+  ],
+  "Ironworker Apprenticeship: Structural, Period 3": [
+   "MAPICA-SA4P2-1-001"
+  ],
+  "Ironworker Apprenticeship: Structural, Period 4": [
+   "MAPICA-SA4P3-1-001"
+  ],
+  "Ironworker Apprenticeship: Structural, Period 5": [
+   "MAPICA-SA4P4-1-001"
+  ],
+  "Ironworker Apprenticeship: Structural, Period 6": [
+   "MAPICA-SA4P5-1-001"
+  ],
+  "Ironworker Apprenticeship: Structural, Period 7": [
+   "MAPICA-SA4P6-1-001"
+  ],
+  "Ironworker Apprenticeship: Structural, Period 8": [
+   "MAPICA-SA4P7-1-001"
+  ],
+  "Ironworker Apprenticeship: Welding 1": [
+   "MAPCXA-IWI-1-001"
+  ],
+  "Ironworker Apprenticeship: Welding 2": [
+   "MAPCXA-WI-1-001"
+  ],
+  "JST Military Training: Computer Applications": [
+   "MAPMM-ACAM-1-001"
+  ],
+  "JST Military Training: Introduction to Programming": [
+   "MAPMM-AITP-1-001"
+  ],
+  "Journeyman Certificate- Apprenticeship Carpentry, Drywall and Lather": [
+   "MAPICA-ACDA-1-001",
+   "MAPICI-ACDC-1-001"
+  ],
+  "Journeyman Certificate- Apprenticeship Carpentry, Drywall and Lather (Interior Systems)": [
+   "MAPICA-JCAC-1-001",
+   "MAPICA-JCCD-1-001"
+  ],
+  "LA City Certified Welder: AWS D1.1 FCAW": [
+   "MAPICI-LC(D1-1-001",
+   "MAPICI-LCCW-1-001"
+  ],
+  "LA City Certified Welder: AWS D1.1 FCAW-S": [
+   "MAPICI-LCCW1-1-001"
+  ],
+  "LA City Certified Welder: AWS D1.1 SMAW": [
+   "MAPICI-LC(D-1-001",
+   "MAPICI-LCCW2-1-001"
+  ],
+  "LA City Certified Welder: AWS D1.8 FCAW-S": [
+   "MAPICI-LCCW3-1-001"
+  ],
+  "Lifting and Bracing Safety: Lifting Awareness": [
+   "MAPPRA-LABS-1-001"
+  ],
+  "Light Gage Welding: AWS A": [
+   "MAPPRA-LGWA-1-001"
+  ],
+  "Light Gage Welding: AWS B": [
+   "MAPPRA-LGWA1-1-001"
+  ],
+  "Light Gage Welding: LAC": [
+   "MAPPRA-LGWL-1-001"
+  ],
+  "MSSC Certified Production Technician (CPT): Machinist": [
+   "MAPCXI-MDAM-1-001",
+   "MAPCXI-MDAM1-1-001",
+   "MAPCXI-MDAM2-1-001",
+   "MAPICI-MDAM-1-001",
+   "MAPICI-MDAM1-1-001",
+   "MAPICI-MDAM2-1-001",
+   "MAPMM-MDAM-1-001",
+   "MAPMM-MDAM1-1-001",
+   "MAPMM-MDAM2-1-001",
+   "MAPPRI-MDAM-1-001",
+   "MAPPRI-MDAM1-1-001",
+   "MAPPRI-MDAM2-1-001"
+  ],
+  "Maternal and Newborn Nursing Care": [
+   "MAPICI-MNC--1-001"
+  ],
+  "Mechanical Systems Design and Evaluation 1": [
+   "MAPCXS-A2SD-1-001"
+  ],
+  "Mechanical Systems Design and Evaluation 2": [
+   "MAPCXS-A2SD1-1-001"
+  ],
+  "Medical Surgical Nursing: Older Adult": [
+   "MAPCXS-MSN--1-001"
+  ],
+  "Microsoft Certified Solutions Associate (MCSA): Windows Server": [
+   "MAPICI-MCSA-1-001"
+  ],
+  "Microsoft Certified: Azure Administrator Associate (AZ-104)": [
+   "MAPCXS-MAA1-1-001"
+  ],
+  "Microsoft Excel 1": [
+   "MAPCBEN-BME-1-001"
+  ],
+  "Microsoft Office Specialist": [
+   "MAPCXI-MOSC-1-001"
+  ],
+  "Microsoft Office Specialist: Access": [
+   "MAPCXS-MOA-1-001",
+   "MAPICI-O2(T3-1-001",
+   "MAPMM-O2(T2-1-001"
+  ],
+  "Microsoft Office Specialist: Access Expert": [
+   "MAPICI-MOS(11-1-001",
+   "MAPICI-MOSA-1-001"
+  ],
+  "Microsoft Office Specialist: Excel": [
+   "MAPCXS-MOE--1-001",
+   "MAPICI-C1-S-1-001",
+   "MAPICI-CMOS-1-001",
+   "MAPICI-MOS(8-1-001",
+   "MAPICI-MOS(9-1-001",
+   "MAPICI-MOSE-1-001",
+   "MAPICI-O2(T1-1-001",
+   "MAPMM-O2(T1-1-001"
+  ],
+  "Microsoft Office Specialist: Excel Expert": [
+   "MAPICI-B2ME-1-001",
+   "MAPICI-MOS(10-1-001",
+   "MAPICI-MOSE1-1-001",
+   "MAPICI-O2(T2-1-001"
+  ],
+  "Microsoft Office Specialist: Excel Expert and Access Expert": [
+   "MAPICI-MMEE-1-001"
+  ],
+  "Microsoft Office Specialist: Excel or Excel Expert": [
+   "MAPICI-MOS(1-1-001"
+  ],
+  "Microsoft Office Specialist: Outlook": [
+   "MAPCXS-MOO-1-001",
+   "MAPICI-MOS(5-1-001",
+   "MAPICI-MOSO-1-001",
+   "MAPICI-O3(T-1-001"
+  ],
+  "Microsoft Office Specialist: PowerPoint": [
+   "MAPCXS-MOP-1-001",
+   "MAPICI-C1-M2-1-001",
+   "MAPICI-MOS(12-1-001",
+   "MAPICI-MOS(13-1-001",
+   "MAPICI-O2(T4-1-001"
+  ],
+  "Microsoft Office Specialist: Word": [
+   "MAPCXS-MOW--1-001",
+   "MAPICI-C0-W-1-001",
+   "MAPICI-MOS(3-1-001",
+   "MAPICI-MOS(4-1-001",
+   "MAPICI-MW(3-1-001",
+   "MAPICI-O2(T-1-001",
+   "MAPICI-O3(C1-1-001",
+   "MAPMM-O2(T-1-001"
+  ],
+  "Microsoft Office Specialist: Word Expert": [
+   "MAPCXS-MOW-1-1-001",
+   "MAPICI-MOS(6-1-001",
+   "MAPICI-MOS(7-1-001",
+   "MAPICI-MOSW-1-001"
+  ],
+  "Microsoft Office Specialist: Word or Word Expert": [
+   "MAPICI-MOS(-1-001"
+  ],
+  "Microsoft Word 1": [
+   "MAPCBEN-BMW-1-001"
+  ],
+  "Microsoft Word 2": [
+   "MAPCBEN-IMW-1-001"
+  ],
+  "NCCER Commercial Electrician Level 4 and Journey Level": [
+   "MAPICI-NCEL3-1-001"
+  ],
+  "NCCER Industrial Electrician Level 4 and Journey Level": [
+   "MAPICI-NIEL3-1-001"
+  ],
+  "NCCER Welding Level 1": [
+   "MAPICO-IWLI-1-001"
+  ],
+  "NCCER Welding Level 2": [
+   "MAPICI-NWL21-1-001"
+  ],
+  "NWCG S-339: Division/Group Supervisor (All-Risk)": [
+   "MAPICI-SDSA-1-001"
+  ],
+  "NWCG Wildland Fire Certifications (S-110 IS-700/IS-800/P-101/FI-110/ICS-300 Bundle)": [
+   "MAPICI-PSI7-1-001"
+  ],
+  "NWCG Wildland Fire Certifications (S-130/S-219/S-230/S-231/S-270 Bundle)": [
+   "MAPICI-SSSS-1-001"
+  ],
+  "NWCG Wildland Fire Certifications (S-130/S-230/S-231/S-270 Bundle)": [
+   "MAPICI-SACA-1-001"
+  ],
+  "NWCG Wildland Fire Certifications (S-190/S-290/ICS-100/ICS-700 Bundle)": [
+   "MAPICI-I7SS-1-001",
+   "MAPICI-CCI1-1-001"
+  ],
+  "Networking Essentials": [
+   "MAPMM-C2NE-1-001"
+  ],
+  "Nursing Fundamentals": [
+   "MAPCXS-FON-1-001"
+  ],
+  "Nursing Skills and Clinical Simulation Laboratory Beginning": [
+   "MAPCXS-BNSS-1-001"
+  ],
+  "OSHA 035: General Industry Outreach (30-hour)": [
+   "MAPICI-O0-F1-1-001"
+  ],
+  "OSHA 30: Construction Industry Outreach (30-hour)": [
+   "MAPICI-O0-F-1-001"
+  ],
+  "OSHA 30: General Industry": [
+   "MAPICI-OOFG-1-001",
+   "MAPPRA-OSAH-1-001",
+   "MAPPRA-OSAH1-1-001"
+  ],
+  "OSHA Safety Training": [
+   "MAPCXS-OST-1-001"
+  ],
+  "Open Water Rescuer: Basic": [
+   "MAPICI-CFOW-1-001"
+  ],
+  "PCAP: Certified Associate in Python Programming": [
+   "MAPICI-P-CA-1-001",
+   "MAPICI-P–CA-1-001"
+  ],
+  "Payroll 101: Foundations of Payroll Certificate": [
+   "MAPICI-AP1F-1-001"
+  ],
+  "Personal Health and Wellness": [
+   "MAPMM-PHAW-1-001"
+  ],
+  "Personal Training": [
+   "MAPICA-PTC-1-001"
+  ],
+  "Prefab and Sound Panels": [
+   "MAPPRA-PP-1-001"
+  ],
+  "Principles and Procedures of the Justice System (Administration of Justice 4)": [
+   "MAPCXS-AJ4C-1-001"
+  ],
+  "Principles of Infant and Toddler Caregiving": [
+   "MAPCBEN-POIT-1-001"
+  ],
+  "Principles of Macroeconomics": [
+   "MAPCXS-ECPO-1-001"
+  ],
+  "Principles of Management Leadership": [
+   "MAPCXS-POMB-1-001"
+  ],
+  "Principles of Microeconomics": [
+   "MAPCXS-E2IT1-1-001",
+   "MAPCXS-ECPO1-1-001"
+  ],
+  "Principles of Power Mechanics and Small Engines": [
+   "MAPCXS-A2OP-1-001"
+  ],
+  "Print Reading: Digital Application Advanced": [
+   "MAPPRA-APR–-1-001"
+  ],
+  "Print Reading: Digital Planning Advanced": [
+   "MAPPRA-APR--1-001"
+  ],
+  "Print Reading: Specifications": [
+   "MAPPRA-PR-S-1-001"
+  ],
+  "Print Reading: Symbols": [
+   "MAPPRA-PR-S1-1-001"
+  ],
+  "Programming Concepts and Methodology (C++)": [
+   "MAPCXS-PCAM-1-001"
+  ],
+  "Public Speaking": [
+   "MAPICI-C1\tO-1-001",
+   "MAPMM-CC(1-1-001",
+   "MAPPRO-CCPR-1-001"
+  ],
+  "Remote Pilot Ground School for Small Unmanned Aircraft Systems (sUAS)": [
+   "MAPPRI-F116-1-001"
+  ],
+  "Remote Sensing and Digital Image Processing": [
+   "MAPPRS-G5-1-001"
+  ],
+  "Research Methods and Statistics in Criminal Justice": [
+   "MAPCXS-AJ3--1-001"
+  ],
+  "S-130: Firefighter Training": [
+   "MAPICI-FT2-1-001"
+  ],
+  "ServSafe Food Protection Manager Certification": [
+   "MAPCXN-V2SF-1-001"
+  ],
+  "SolidWorks Modeling 1": [
+   "MAPCXS-C13S-1-001"
+  ],
+  "SolidWorks Modeling 2": [
+   "MAPPRA-SISM-1-001"
+  ],
+  "SolidWorks Modeling 3": [
+   "MAPPRA-SASM-1-001"
+  ],
+  "SolidWorks Modeling, Assemblies, and 2D Drawings": [
+   "MAPCXS-SMAA-1-001"
+  ],
+  "Spanish and English Linguistics Analysis": [
+   "MAPCXS-CBES8-1-001"
+  ],
+  "Standard First Aid, CPR, and AED": [
+   "MAPICI-H1FA-1-001",
+   "MAPPRA-H1FA-1-001"
+  ],
+  "Survey of Human Anatomy and Physiology": [
+   "MAPCXS-BSOA-1-001"
+  ],
+  "Swiftwater and Flood Rescue Operations (NFPA 1670)": [
+   "MAPICI-S&FR-1-001"
+  ],
+  "Tax Accounting: Business Entities": [
+   "MAPCXS-TAI-4-1-001",
+   "MAPCXS-TOBE-1-001"
+  ],
+  "Tax Accounting: Individuals": [
+   "MAPCXS-TA1--1-001",
+   "MAPCXS-TOIC-1-001"
+  ],
+  "Theatre Design: Lighting": [
+   "MAPCXS-TD1-1-001"
+  ],
+  "Theatre Practicum: Technical Theatre in Production": [
+   "MAPCXS-TP-T-1-001"
+  ],
+  "Tool and Equipment Applications: Emergency Response Procedures": [
+   "MAPPRA-TA-E-1-001"
+  ],
+  "Tool and Equipment Applications: Fall Protection": [
+   "MAPPRA-TA-F-1-001"
+  ],
+  "Transit Level and Laser": [
+   "MAPPRA-TL-1-001"
+  ],
+  "UNIX and Linux Systems and Programming": [
+   "MAPCXS-C2TU-1-001"
+  ],
+  "United States History to 1877": [
+   "MAPCXS-H1OU-1-001",
+   "MAPSAP-H1OU-1-001"
+  ],
+  "Veterinary Assistance and Nursing: Emergency Procedures": [
+   "MAPCXS-A2A&-1-001"
+  ],
+  "Wheel Alignment, Chassis Dynamics, ADAS": [
+   "MAPCXS-A6WA-1-001"
+  ],
+  "Work-Based Learning: Computer Information Systems": [
+   "MAPPRA-AAE-1-001"
   ]
  }
 }

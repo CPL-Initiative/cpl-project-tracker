@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2027-01-02T05:11:20Z",
+ "written_at": "2027-01-02T06:35:26Z",
  "rows": [
   {
    "key": "requirements",
@@ -92,7 +92,7 @@
     {
      "n": 5688,
      "of": 6296,
-     "words": "titles carry a review stamp (1,102 AI-checked, each counted at 0.75), counting 1 titles MAP carries with no entry yet; 3,189 credentials, 2,823 of 3,619 records stamped",
+     "words": "titles carry a review stamp (1,102 AI-checked, each counted at 0.75), counting 1 titles MAP carries with no entry yet; 3,190 credentials, 2,824 of 3,620 records stamped",
      "open": "#commons/lists/exhibits"
     }
    ],
@@ -152,7 +152,7 @@
    ],
    "machine": {
     "what": "the saving run and the fold",
-    "at": "2027-01-01T08:12:32Z",
+    "at": "2027-01-02T06:20:55Z",
     "every_hours": 24
    },
    "facts": {
@@ -161,15 +161,15 @@
     "stamped": 5964,
     "person": 2847,
     "cohort": 3117,
-    "credentials": 3189,
+    "credentials": 3190,
     "ai_checked": 1102,
     "ai_checked_weight": 0.75,
     "credited": 5688,
     "confirmed": 2847,
-    "records": 3619,
-    "records_stamped": 2823,
+    "records": 3620,
+    "records_stamped": 2824,
     "saved_at": "2026-12-30T15:39:08Z",
-    "fold_at": "2027-01-01T08:12:32Z",
+    "fold_at": "2027-01-02T06:20:55Z",
     "map_titles": 5918,
     "unclassified": 1,
     "left_map": 1,
@@ -281,7 +281,7 @@
    ],
    "machine": {
     "what": "the auditor",
-    "at": "2027-01-01T12:46:48+00:00",
+    "at": "2027-01-02T06:31:29+00:00",
     "every_hours": 24
    },
    "facts": {
@@ -526,7 +526,7 @@
    ],
    "machine": {
     "what": "the worklist build, last changed",
-    "at": "2027-01-01T16:58:43Z",
+    "at": "2026-12-31T07:43:00Z",
     "every_hours": null
    },
    "facts": {
@@ -652,7 +652,7 @@
    ],
    "machine": {
     "what": "the daily sync of the picks and the daily scan",
-    "at": "2027-01-01T08:12:29Z",
+    "at": "2027-01-02T06:20:50Z",
     "every_hours": 24
    },
    "facts": {
@@ -665,7 +665,7 @@
     "modal": 0,
     "shared": [],
     "missed_alignment": 0,
-    "scanned_at": "2027-01-01",
+    "scanned_at": "2027-01-02",
     "procedures_on": 6
    },
    "sources": [
@@ -1406,21 +1406,21 @@
   "at": "2026-12-31T07:40:37Z"
  },
  "credential_list": {
-  "of": 3189,
-  "credit": 2894,
-  "with_issuer": 3066,
+  "of": 3190,
+  "credit": 2895,
+  "with_issuer": 3067,
   "rec_only": 195,
   "potential": 100,
   "with_ctid": 0,
   "with_cip": 0,
   "with_soc": 0,
-  "one": 2307,
+  "one": 2308,
   "two5": 414,
   "six10": 57,
   "eleven": 116,
   "max": 88,
   "lines": 4266,
-  "at": "2027-01-01T08:14:40+00:00",
+  "at": "2027-01-02T06:23:38+00:00",
   "source": "credential_reference_data.js",
   "colleges_from": "kb/exhibits_adoption.json"
  },

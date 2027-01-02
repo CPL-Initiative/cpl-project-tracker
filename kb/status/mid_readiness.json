@@ -6,7 +6,7 @@
   "the outcomes comparison saw every member the reads now give text (per M-ID), and no strong or partial split waits on an answer"
  ],
  "_sources": {
-  "members": "unified_courses_members.js generated 2027-01-01 08:14",
+  "members": "unified_courses_members.js generated 2027-01-02 06:23",
   "courses": "kb/status/subject_courses/<slug>.json",
   "decisions": "kb/status/subject_decisions.json",
   "subject_map": "kb/reference/subject_discipline_map.json",
@@ -29,17 +29,17 @@
    "code": "AED",
    "why": "AED (Adult Education) gave 45 shared M-IDs an ELEC prefix through the subject map (f-aed-electricity-gave-elec-m90-s707); AED is unmapped since #3693.",
    "mids": 129,
-   "ready": 77,
-   "held": 52,
+   "ready": 78,
+   "held": 51,
    "members": 3084,
    "member_status": {
-    "settled": 2808,
+    "settled": 2810,
     "college not read": 35,
-    "call below Confident": 15,
+    "call below Confident": 13,
     "category has no common code": 24,
     "no noncredit category": 202
    },
-   "fully_settled_mids": 78,
+   "fully_settled_mids": 79,
    "codes_to_settle": [
     {
      "college": "Cerritos College",
@@ -200,14 +200,6 @@
      "status": "no noncredit category",
      "subject_map_draft": "ESOL",
      "members": 3
-    },
-    {
-     "college": "Cerritos College",
-     "code": "IWAP",
-     "band": "credit",
-     "status": "call below Confident",
-     "subject_map_draft": null,
-     "members": 2
     },
     {
      "college": "Chabot College",
@@ -3275,18 +3267,17 @@
     "WELD M9012": {
      "ready": false,
      "members": 5,
-     "settled": 3,
+     "settled": 4,
      "held_members": {
-      "call below Confident": 1,
       "no noncredit category": 1
      },
      "codes": {
-      "VOCE": 3
+      "VOCE": 3,
+      "CNST": 1
      },
-     "shape": "one code",
+     "shape": "splits along code",
      "outcomes": null,
      "reasons": [
-      "1 call below Confident",
       "1 no noncredit category"
      ],
      "held": [
@@ -3294,36 +3285,22 @@
        "Cerritos College",
        "AED 40.5",
        "no noncredit category"
-      ],
-      [
-       "Cerritos College",
-       "IWAP 40.5",
-       "call below Confident"
       ]
      ]
     },
     "WELD M9046": {
-     "ready": false,
+     "ready": true,
      "members": 2,
-     "settled": 1,
-     "held_members": {
-      "call below Confident": 1
-     },
+     "settled": 2,
+     "held_members": {},
      "codes": {
-      "VOCE": 1
+      "VOCE": 1,
+      "CNST": 1
      },
-     "shape": "one code",
+     "shape": "splits along code",
      "outcomes": null,
-     "reasons": [
-      "1 call below Confident"
-     ],
-     "held": [
-      [
-       "Cerritos College",
-       "IWAP 40.07",
-       "call below Confident"
-      ]
-     ]
+     "reasons": [],
+     "held": []
     }
    }
   }

@@ -1,5 +1,5 @@
 {
-  "scraped_at": "2027-01-01T07:57:59.264678+00:00",
+  "scraped_at": "2027-01-02T06:18:31.292432+00:00",
   "source_url": "https://cpldashboardcccco.azurewebsites.net/insights/dashboard",
   "api_url": "https://cpldashboardcccco.azurewebsites.net/api/potential-savings?cpltype=0&indExcludeSA=0",
   "star_threshold": 0.75,
@@ -580,13 +580,13 @@
       "jst": 0,
       "star": false
     },
-    "Cosumnes River College": {
-      "vets": 138,
+    "Palomar College": {
+      "vets": 1091,
       "jst": 0,
       "star": false
     },
-    "Palomar College": {
-      "vets": 1091,
+    "Cosumnes River College": {
+      "vets": 138,
       "jst": 0,
       "star": false
     }

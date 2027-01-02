@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "built_from": {
-  "audit": "2027-01-01T08:20:50+00:00",
+  "audit": "2027-01-02T06:31:46+00:00",
   "unified_titles": 6295
  },
  "rule": {
@@ -5514,6 +5514,10 @@
    "group": "cert"
   },
   "Advanced Scan Tool Diagnosis": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Advanced Screenwriting": {
    "type": "CPL type not recorded",
    "group": ""
   },
@@ -13337,10 +13341,6 @@
    "type": "CPL type not recorded",
    "group": ""
   },
-  "Medical Assisting": {
-   "type": "CPL type not recorded",
-   "group": ""
-  },
   "Medical Assisting Administrative Procedures": {
    "type": "Industry Certification",
    "group": "cert"
@@ -15678,6 +15678,10 @@
    "group": "graded"
   },
   "Scripting for Security Management": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Scriptwriting Fundamentals": {
    "type": "CPL type not recorded",
    "group": ""
   },

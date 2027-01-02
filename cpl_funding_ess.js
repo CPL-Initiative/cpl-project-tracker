@@ -4,7 +4,7 @@
 // funding/_build_funding_ess.py in the daily workflow; do not hand-edit.
 // Institutional aggregates only — no person-level data.
 window.CPL_FUNDING_ESS = {
- "as_of": "2027-01-01",
+ "as_of": "2027-01-02",
  "source": "credential_reference_data.js — credentials flagged statewide (ASCCC Pathways to Credit) with >= 1 local articulation",
  "n_statewide_credentials": 149,
  "n_adopters": 72,

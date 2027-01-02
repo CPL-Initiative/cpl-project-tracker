@@ -56937,20 +56937,26 @@
     "reviewed_by": "a curator"
   },
   "Completed NC.MEA-108 at College of the Canyons": {
-    "unified_title": "Medical Assisting",
+    "unified_title": "Scriptwriting Fundamentals",
     "confidence_title": 1.0,
-    "classified_at": "2026-10-31",
+    "classified_at": "2027-01-02",
     "classified_by": "curator (CER unclassified-triage)",
-    "reviewed_at": "2026-10-31T16:29:30.441732+00:00",
-    "reviewed_by": "a curator"
+    "reviewed_at": "2027-01-01T17:46:08.561506+00:00",
+    "reviewed_by": "a curator",
+    "source_exhibit_ids": null,
+    "_revised_from": "Medical Assisting",
+    "_notes": "Another look (Exhibits tab): a curator replaced 'Medical Assisting' on 2027-01-01."
   },
   "Completed NC.MEA-208 at College of the Canyons": {
-    "unified_title": "Medical Assisting",
+    "unified_title": "Advanced Screenwriting",
     "confidence_title": 1.0,
-    "classified_at": "2026-10-31",
+    "classified_at": "2027-01-02",
     "classified_by": "curator (CER unclassified-triage)",
-    "reviewed_at": "2026-10-31T16:29:36.74561+00:00",
-    "reviewed_by": "a curator"
+    "reviewed_at": "2027-01-01T17:46:08.561506+00:00",
+    "reviewed_by": "a curator",
+    "source_exhibit_ids": null,
+    "_revised_from": "Medical Assisting",
+    "_notes": "Another look (Exhibits tab): a curator replaced 'Medical Assisting' on 2027-01-01."
   },
   "Computer Aided Drafting 2A & 2B HS-CNUSD": {
     "unified_title": "Computer-Aided Drafting 2",

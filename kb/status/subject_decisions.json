@@ -3,9 +3,9 @@
  "_rule": "A person's save wins over the catalog, the subject map and any recommendation (r-subject-save-path-kb-curation-sam-2026-11-22). Precedence for a college's code and band: its decision, then a statewide filing, then the subject map, then a recommendation. A credit decision reads the code's credit courses only; whole reads a code COCI lists no course under; nc:<slug> reads the code's noncredit courses in that COCI noncredit category only.",
  "statewide_read": true,
  "totals": {
-  "decisions": 705,
+  "decisions": 1217,
   "by_band": {
-   "credit": 146,
+   "credit": 658,
    "nc:citizenship-for-immigrants": 16,
    "nc:courses-for-older-adults": 81,
    "nc:courses-for-persons-with-substantial-disabilities": 25,
@@ -19,7 +19,7 @@
    "nc:workforce-preparation": 1,
    "whole": 6
   },
-  "colleges": 108,
+  "colleges": 116,
   "statewide": 1381,
   "courses": 19,
   "unreadable": 0
@@ -62,6 +62,30 @@
    "at": "2026-12-03"
   },
   {
+   "key": "SUBJ:allan_hancock|COMPC|credit",
+   "college": "allan_hancock",
+   "code": "COMPC",
+   "band": "credit",
+   "local_title": "Computer Applications",
+   "common_code": "BSOT",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:allan_hancock|EDTC|credit",
+   "college": "allan_hancock",
+   "code": "EDTC",
+   "band": "credit",
+   "local_title": "Educational Technologies",
+   "common_code": "EDTC",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:allan_hancock|EDUN|nc:short-term-vocational",
    "college": "allan_hancock",
    "code": "EDUN",
@@ -98,6 +122,18 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:allan_hancock|ET|credit",
+   "college": "allan_hancock",
+   "code": "ET",
+   "band": "credit",
+   "local_title": "Engineering Technology",
+   "common_code": "ENGT",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:allan_hancock|FASN|nc:short-term-vocational",
    "college": "allan_hancock",
    "code": "FASN",
@@ -122,6 +158,30 @@
    "at": "2026-12-03"
   },
   {
+   "key": "SUBJ:allan_hancock|HLCR|credit",
+   "college": "allan_hancock",
+   "code": "HLCR",
+   "band": "credit",
+   "local_title": "Health Careers",
+   "common_code": "HLTH",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:allan_hancock|HOSP|credit",
+   "college": "allan_hancock",
+   "code": "HOSP",
+   "band": "credit",
+   "local_title": "Hospitality Management",
+   "common_code": "RMGT",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:allan_hancock|HUMAN|credit",
    "college": "allan_hancock",
    "code": "HUMAN",
@@ -132,6 +192,42 @@
    "title_generated": true,
    "who": "Sam",
    "at": "2026-12-03"
+  },
+  {
+   "key": "SUBJ:allan_hancock|IT|credit",
+   "college": "allan_hancock",
+   "code": "IT",
+   "band": "credit",
+   "local_title": "Industrial Technology",
+   "common_code": "INDT",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:allan_hancock|LBRY|credit",
+   "college": "allan_hancock",
+   "code": "LBRY",
+   "band": "credit",
+   "local_title": "Library Skills",
+   "common_code": "LIBR",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:allan_hancock|MB|credit",
+   "college": "allan_hancock",
+   "code": "MB",
+   "band": "credit",
+   "local_title": "Medical Billing",
+   "common_code": "HEIT",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
   },
   {
    "key": "SUBJ:allan_hancock|NESL|nc:english-as-a-second-language-esl",
@@ -158,6 +254,66 @@
    "at": "2026-12-01"
   },
   {
+   "key": "SUBJ:allan_hancock|READ|credit",
+   "college": "allan_hancock",
+   "code": "READ",
+   "band": "credit",
+   "local_title": "Reading",
+   "common_code": "READ",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:allan_hancock|REC|credit",
+   "college": "allan_hancock",
+   "code": "REC",
+   "band": "credit",
+   "local_title": "Recreation",
+   "common_code": "RECR",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:allan_hancock|RT|credit",
+   "college": "allan_hancock",
+   "code": "RT",
+   "band": "credit",
+   "local_title": "Radiological Technician",
+   "common_code": "RADT",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:allan_hancock|SPCOM|credit",
+   "college": "allan_hancock",
+   "code": "SPCOM",
+   "band": "credit",
+   "local_title": "Speech Communication",
+   "common_code": "COMM",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:allan_hancock|SPECI|credit",
+   "college": "allan_hancock",
+   "code": "SPECI",
+   "band": "credit",
+   "local_title": "Special Instruction",
+   "common_code": "DSPS",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:allan_hancock|TRCK|nc:short-term-vocational",
    "college": "allan_hancock",
    "code": "TRCK",
@@ -182,6 +338,18 @@
    "at": "2026-12-31"
   },
   {
+   "key": "SUBJ:allan_hancock|WFTL|credit",
+   "college": "allan_hancock",
+   "code": "WFTL",
+   "band": "credit",
+   "local_title": "Wildland Fire Logistics",
+   "common_code": "FIRE",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:american_river|ARTNM|credit",
    "college": "american_river",
    "code": "ARTNM",
@@ -192,6 +360,18 @@
    "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
+  },
+  {
+   "key": "SUBJ:american_river|ARTPH|credit",
+   "college": "american_river",
+   "code": "ARTPH",
+   "band": "credit",
+   "local_title": "Art Photography",
+   "common_code": "PHOT",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
   },
   {
    "key": "SUBJ:american_river|AT|credit",
@@ -206,6 +386,30 @@
    "at": "2026-12-31"
   },
   {
+   "key": "SUBJ:american_river|CALJA|credit",
+   "college": "american_river",
+   "code": "CALJA",
+   "band": "credit",
+   "local_title": "Cal-JACs Firefighter Apprenticeship",
+   "common_code": "FIRE",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:american_river|ELTRN|credit",
+   "college": "american_river",
+   "code": "ELTRN",
+   "band": "credit",
+   "local_title": "Electrician Trainee",
+   "common_code": "ELEC",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:american_river|ET|credit",
    "college": "american_river",
    "code": "ET",
@@ -216,6 +420,30 @@
    "title_generated": null,
    "who": "Sam",
    "at": "2026-12-31"
+  },
+  {
+   "key": "SUBJ:american_river|GLST|credit",
+   "college": "american_river",
+   "code": "GLST",
+   "band": "credit",
+   "local_title": null,
+   "common_code": "SOCS",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:american_river|IS|credit",
+   "college": "american_river",
+   "code": "IS",
+   "band": "credit",
+   "local_title": "International Studies",
+   "common_code": "SOCS",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
   },
   {
    "key": "SUBJ:american_river|MUSM|credit",
@@ -230,6 +458,18 @@
    "at": "2026-12-11"
   },
   {
+   "key": "SUBJ:american_river|PLUMB|credit",
+   "college": "american_river",
+   "code": "PLUMB",
+   "band": "credit",
+   "local_title": "Apprenticeship – Plumbing",
+   "common_code": "PLMB",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:american_river|TAFILM|credit",
    "college": "american_river",
    "code": "TAFILM",
@@ -240,6 +480,18 @@
    "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
+  },
+  {
+   "key": "SUBJ:antelope_valley|CA|credit",
+   "college": "antelope_valley",
+   "code": "CA",
+   "band": "credit",
+   "local_title": "Computer Applications",
+   "common_code": "ITIS",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
   },
   {
    "key": "SUBJ:antelope_valley|ESL|nc:english-as-a-second-language-esl",
@@ -266,6 +518,18 @@
    "at": "2026-12-11"
   },
   {
+   "key": "SUBJ:antelope_valley|NS|credit",
+   "college": "antelope_valley",
+   "code": "NS",
+   "band": "credit",
+   "local_title": "Nursing Science",
+   "common_code": "NRSR",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:antelope_valley|READ|nc:elementary-and-secondary-basic-skills",
    "college": "antelope_valley",
    "code": "READ",
@@ -276,6 +540,30 @@
    "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:antelope_valley|REC|credit",
+   "college": "antelope_valley",
+   "code": "REC",
+   "band": "credit",
+   "local_title": "Recreational Leadership",
+   "common_code": "RECR",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:bakersfield|ACDV|credit",
+   "college": "bakersfield",
+   "code": "ACDV",
+   "band": "credit",
+   "local_title": "Academic Development",
+   "common_code": "LSKL",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
   },
   {
    "key": "SUBJ:bakersfield|ART|credit",
@@ -302,6 +590,42 @@
    "at": "2026-12-01"
   },
   {
+   "key": "SUBJ:bakersfield|COMP|credit",
+   "college": "bakersfield",
+   "code": "COMP",
+   "band": "credit",
+   "local_title": "Computer Science",
+   "common_code": "COMP",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:bakersfield|ELET|credit",
+   "college": "bakersfield",
+   "code": "ELET",
+   "band": "credit",
+   "local_title": "Electronics Technology",
+   "common_code": "ELET",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:bakersfield|EMLS|credit",
+   "college": "bakersfield",
+   "code": "EMLS",
+   "band": "credit",
+   "local_title": "English for Multilingual Students",
+   "common_code": "ESOL",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:bakersfield|EMLS|nc:english-as-a-second-language-esl",
    "college": "bakersfield",
    "code": "EMLS",
@@ -312,6 +636,30 @@
    "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
+  },
+  {
+   "key": "SUBJ:bakersfield|HOSP|credit",
+   "college": "bakersfield",
+   "code": "HOSP",
+   "band": "credit",
+   "local_title": "Hospitality",
+   "common_code": "HOSP",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:bakersfield|INDA|credit",
+   "college": "bakersfield",
+   "code": "INDA",
+   "band": "credit",
+   "local_title": "Industrial Automation",
+   "common_code": "MANU",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
   },
   {
    "key": "SUBJ:bakersfield|LIBR|nc:elementary-and-secondary-basic-skills",
@@ -326,6 +674,18 @@
    "at": "2026-12-01"
   },
   {
+   "key": "SUBJ:bakersfield|MCAG|credit",
+   "college": "bakersfield",
+   "code": "MCAG",
+   "band": "credit",
+   "local_title": "Mechanized Agriculture",
+   "common_code": "AGEN",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:bakersfield|MCAG|nc:short-term-vocational",
    "college": "bakersfield",
    "code": "MCAG",
@@ -338,6 +698,66 @@
    "at": "2026-12-01"
   },
   {
+   "key": "SUBJ:bakersfield|MEDS|credit",
+   "college": "bakersfield",
+   "code": "MEDS",
+   "band": "credit",
+   "local_title": "Medical Science",
+   "common_code": "HTEC",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:bakersfield|TECM|credit",
+   "college": "bakersfield",
+   "code": "TECM",
+   "band": "credit",
+   "local_title": "Technical Mathematics",
+   "common_code": "MATH",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:bakersfield|WOOD|credit",
+   "college": "bakersfield",
+   "code": "WOOD",
+   "band": "credit",
+   "local_title": "Woodworking",
+   "common_code": "WWKC",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:barstow_community|BARB|credit",
+   "college": "barstow_community",
+   "code": "BARB",
+   "band": "credit",
+   "local_title": "Barbering",
+   "common_code": "BARB",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:barstow_community|BCTT|credit",
+   "college": "barstow_community",
+   "code": "BCTT",
+   "band": "credit",
+   "local_title": "Building Construction Trade Technology",
+   "common_code": "CNST",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:barstow_community|CUST|nc:short-term-vocational",
    "college": "barstow_community",
    "code": "CUST",
@@ -348,6 +768,18 @@
    "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:barstow_community|ELCT|credit",
+   "college": "barstow_community",
+   "code": "ELCT",
+   "band": "credit",
+   "local_title": "Electrical Technology",
+   "common_code": "ELEC",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
   },
   {
    "key": "SUBJ:barstow_community|HOSP|nc:short-term-vocational",
@@ -386,6 +818,18 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:barstow_community|NUAS|credit",
+   "college": "barstow_community",
+   "code": "NUAS",
+   "band": "credit",
+   "local_title": "Nursing Assistant",
+   "common_code": "HTEC",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:barstow_community|NUAS|nc:short-term-vocational",
    "college": "barstow_community",
    "code": "NUAS",
@@ -408,6 +852,18 @@
    "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
+  },
+  {
+   "key": "SUBJ:berkeley_city|LIS|credit",
+   "college": "berkeley_city",
+   "code": "LIS",
+   "band": "credit",
+   "local_title": "Library Information Studies",
+   "common_code": "LIBR",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
   },
   {
    "key": "SUBJ:berkeley_city|LIS|nc:elementary-and-secondary-basic-skills",
@@ -446,6 +902,18 @@
    "at": "2026-12-01"
   },
   {
+   "key": "SUBJ:butte|AGS|credit",
+   "college": "butte",
+   "code": "AGS",
+   "band": "credit",
+   "local_title": "Agriculture Science",
+   "common_code": "AGRI",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:butte|CPE|nc:courses-for-persons-with-substantial-disabilities",
    "college": "butte",
    "code": "CPE",
@@ -458,6 +926,66 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:butte|DSPS|credit",
+   "college": "butte",
+   "code": "DSPS",
+   "band": "credit",
+   "local_title": "Disabled Students Programs and Services",
+   "common_code": "DSPS",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:butte|FN|credit",
+   "college": "butte",
+   "code": "FN",
+   "band": "credit",
+   "local_title": "Foods and Nutrition",
+   "common_code": "FDNT",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:butte|HIM|credit",
+   "college": "butte",
+   "code": "HIM",
+   "band": "credit",
+   "local_title": "Health Information Management",
+   "common_code": "HEIT",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:butte|LIS|credit",
+   "college": "butte",
+   "code": "LIS",
+   "band": "credit",
+   "local_title": "Library and Information Science",
+   "common_code": "LIBR",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:butte|LM|credit",
+   "college": "butte",
+   "code": "LM",
+   "band": "credit",
+   "local_title": "Life Management",
+   "common_code": "FCSH",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:butte|PAR|nc:parenting",
    "college": "butte",
    "code": "PAR",
@@ -468,6 +996,18 @@
    "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:butte|RT|credit",
+   "college": "butte",
+   "code": "RT",
+   "band": "credit",
+   "local_title": "Respiratory Care",
+   "common_code": "RSPT",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
   },
   {
    "key": "SUBJ:cabrillo|ESL|nc:english-as-a-second-language-esl",
@@ -492,6 +1032,30 @@
    "title_generated": null,
    "who": "Sam",
    "at": "2026-12-31"
+  },
+  {
+   "key": "SUBJ:cabrillo|READ|credit",
+   "college": "cabrillo",
+   "code": "READ",
+   "band": "credit",
+   "local_title": "Reading",
+   "common_code": "READ",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:cabrillo|RT|credit",
+   "college": "cabrillo",
+   "code": "RT",
+   "band": "credit",
+   "local_title": "Radiologic Technology",
+   "common_code": "RADT",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
   },
   {
    "key": "SUBJ:cabrillo|TEST|nc:short-term-vocational",
@@ -770,6 +1334,30 @@
    "at": "2026-11-22T04:45:03."
   },
   {
+   "key": "SUBJ:cerritos|EMLS|credit",
+   "college": "cerritos",
+   "code": "EMLS",
+   "band": "credit",
+   "local_title": "English for Multilingual Students",
+   "common_code": "ESOL",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:cerritos|ENGT|credit",
+   "college": "cerritos",
+   "code": "ENGT",
+   "band": "credit",
+   "local_title": "Engineering Design Technology",
+   "common_code": "ENGT",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:cerritos|ESL|credit",
    "college": "cerritos",
    "code": "ESL",
@@ -804,6 +1392,18 @@
    "title_generated": null,
    "who": "a reviewer",
    "at": "2026-11-22T04:45:03."
+  },
+  {
+   "key": "SUBJ:cerritos|IWAP|credit",
+   "college": "cerritos",
+   "code": "IWAP",
+   "band": "credit",
+   "local_title": "Field Ironworkers",
+   "common_code": "CNST",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
   },
   {
    "key": "SUBJ:cerritos|JAMS|credit",
@@ -852,6 +1452,18 @@
    "title_generated": null,
    "who": "a reviewer",
    "at": "2026-11-22T04:45:03."
+  },
+  {
+   "key": "SUBJ:cerritos|NPD|credit",
+   "college": "cerritos",
+   "code": "NPD",
+   "band": "credit",
+   "local_title": "New Product Development",
+   "common_code": "MANU",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
   },
   {
    "key": "SUBJ:cerritos|NRSG|credit",
@@ -914,6 +1526,18 @@
    "at": "2026-11-22T04:45:03."
   },
   {
+   "key": "SUBJ:cerritos|READ|credit",
+   "college": "cerritos",
+   "code": "READ",
+   "band": "credit",
+   "local_title": "Reading",
+   "common_code": "READ",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:cerritos|SLP|credit",
    "college": "cerritos",
    "code": "SLP",
@@ -948,6 +1572,18 @@
    "title_generated": null,
    "who": "a reviewer",
    "at": "2026-11-22T04:45:03."
+  },
+  {
+   "key": "SUBJ:cerritos|WMT|credit",
+   "college": "cerritos",
+   "code": "WMT",
+   "band": "credit",
+   "local_title": "Woodworking Manufacturing Technologies",
+   "common_code": "WWKF",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
   },
   {
    "key": "SUBJ:cerritos|ZOOL|credit",
@@ -1022,6 +1658,18 @@
    "at": "2026-11-27T15:11:42."
   },
   {
+   "key": "SUBJ:cerro_coso_community|EMTC|credit",
+   "college": "cerro_coso_community",
+   "code": "EMTC",
+   "band": "credit",
+   "local_title": "Emergency Medical Technician",
+   "common_code": "EMST",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:cerro_coso_community|ENSL|nc:english-as-a-second-language-esl",
    "college": "cerro_coso_community",
    "code": "ENSL",
@@ -1046,6 +1694,30 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:cerro_coso_community|ICC|credit",
+   "college": "cerro_coso_community",
+   "code": "ICC",
+   "band": "credit",
+   "local_title": "Information Competency",
+   "common_code": "LIBR",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:cerro_coso_community|INDE|credit",
+   "college": "cerro_coso_community",
+   "code": "INDE",
+   "band": "credit",
+   "local_title": "Industrial Engineering",
+   "common_code": "MATH",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:cerro_coso_community|IT|credit",
    "college": "cerro_coso_community",
    "code": "IT",
@@ -1056,6 +1728,42 @@
    "title_generated": null,
    "who": "Sam",
    "at": "2026-12-31"
+  },
+  {
+   "key": "SUBJ:cerro_coso_community|MIDW|credit",
+   "college": "cerro_coso_community",
+   "code": "MIDW",
+   "band": "credit",
+   "local_title": "Midwifery",
+   "common_code": "HLTH",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:cerro_coso_community|SORL|credit",
+   "college": "cerro_coso_community",
+   "code": "SORL",
+   "band": "credit",
+   "local_title": "Sustainable Outdoor Recreation Leadership",
+   "common_code": "RECR",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:chabot|ESYS|credit",
+   "college": "chabot",
+   "code": "ESYS",
+   "band": "credit",
+   "local_title": "Electronic Systems Technology",
+   "common_code": "ELET",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
   },
   {
    "key": "SUBJ:chabot|ESYS|nc:short-term-vocational",
@@ -1070,6 +1778,18 @@
    "at": "2026-12-01"
   },
   {
+   "key": "SUBJ:chabot|GEOS|credit",
+   "college": "chabot",
+   "code": "GEOS",
+   "band": "credit",
+   "local_title": "Geological Sciences",
+   "common_code": "GEOL",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:chabot|HEAG|nc:courses-for-older-adults",
    "college": "chabot",
    "code": "HEAG",
@@ -1080,6 +1800,30 @@
    "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:chabot|ID|credit",
+   "college": "chabot",
+   "code": "ID",
+   "band": "credit",
+   "local_title": "Interior Design",
+   "common_code": "INTD",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:chabot|LIBS|credit",
+   "college": "chabot",
+   "code": "LIBS",
+   "band": "credit",
+   "local_title": "Library Studies",
+   "common_code": "LIBR",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
   },
   {
    "key": "SUBJ:chabot|MURT|credit",
@@ -1154,6 +1898,54 @@
    "at": "2026-11-27T19:12:51."
   },
   {
+   "key": "SUBJ:chabot|PEAC|credit",
+   "college": "chabot",
+   "code": "PEAC",
+   "band": "credit",
+   "local_title": "Physical Education Activity",
+   "common_code": "KINE",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:chabot|PHEACJUD|credit",
+   "college": "chabot",
+   "code": "PHEACJUD",
+   "band": "credit",
+   "local_title": "Physical Education",
+   "common_code": "KINE",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:chaffey|CISGAME|credit",
+   "college": "chaffey",
+   "code": "CISGAME",
+   "band": "credit",
+   "local_title": "Computer Information Systems: Game Development",
+   "common_code": "COMP",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:chaffey|CISHDSP|credit",
+   "college": "chaffey",
+   "code": "CISHDSP",
+   "band": "credit",
+   "local_title": "Computer Information Systems Hardware",
+   "common_code": "ITIS",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:chaffey|HS|credit",
    "college": "chaffey",
    "code": "HS",
@@ -1176,6 +1968,30 @@
    "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:chaffey|ID|credit",
+   "college": "chaffey",
+   "code": "ID",
+   "band": "credit",
+   "local_title": "Interior Design",
+   "common_code": "INTD",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:chaffey|IETMECH|credit",
+   "college": "chaffey",
+   "code": "IETMECH",
+   "band": "credit",
+   "local_title": "Industrial Electrical Technology: Mechatronics",
+   "common_code": "ELMT",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
   },
   {
    "key": "SUBJ:chaffey|NURAST|nc:short-term-vocational",
@@ -1226,6 +2042,90 @@
    "at": "2026-12-01"
   },
   {
+   "key": "SUBJ:citrus|REC|credit",
+   "college": "citrus",
+   "code": "REC",
+   "band": "credit",
+   "local_title": "Recording Technology",
+   "common_code": "MUSC",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:citrus|SPWG|credit",
+   "college": "citrus",
+   "code": "SPWG",
+   "band": "credit",
+   "local_title": "Stationary Power Generation",
+   "common_code": "DIES",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:citrus|STEM|credit",
+   "college": "citrus",
+   "code": "STEM",
+   "band": "credit",
+   "local_title": "Science, Technology, Engineering & Math",
+   "common_code": "IDST",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:city_of_san_francisco|BCST|credit",
+   "college": "city_of_san_francisco",
+   "code": "BCST",
+   "band": "credit",
+   "local_title": "Broadcast Electronic Media",
+   "common_code": "BRDC",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:city_of_san_francisco|BSEN|credit",
+   "college": "city_of_san_francisco",
+   "code": "BSEN",
+   "band": "credit",
+   "local_title": "Business English",
+   "common_code": "BUSI",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:city_of_san_francisco|BSMA|credit",
+   "college": "city_of_san_francisco",
+   "code": "BSMA",
+   "band": "credit",
+   "local_title": "Business Mathematics",
+   "common_code": "MATH",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:city_of_san_francisco|CLAS|credit",
+   "college": "city_of_san_francisco",
+   "code": "CLAS",
+   "band": "credit",
+   "local_title": "Classics",
+   "common_code": "CLAS",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:city_of_san_francisco|CSST|nc:short-term-vocational",
    "college": "city_of_san_francisco",
    "code": "CSST",
@@ -1236,6 +2136,18 @@
    "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:city_of_san_francisco|DSPS|credit",
+   "college": "city_of_san_francisco",
+   "code": "DSPS",
+   "band": "credit",
+   "local_title": "Disability Services & Programs for Students",
+   "common_code": "DSPS",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
   },
   {
    "key": "SUBJ:city_of_san_francisco|ESLB|nc:english-as-a-second-language-esl",
@@ -1286,6 +2198,30 @@
    "at": "2026-12-03"
   },
   {
+   "key": "SUBJ:city_of_san_francisco|ET|credit",
+   "college": "city_of_san_francisco",
+   "code": "ET",
+   "band": "credit",
+   "local_title": "Engineering Technology",
+   "common_code": "ENGT",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:city_of_san_francisco|HCT|credit",
+   "college": "city_of_san_francisco",
+   "code": "HCT",
+   "band": "credit",
+   "local_title": "Health Care Technology",
+   "common_code": "HTEC",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:city_of_san_francisco|LACR|nc:short-term-vocational",
    "college": "city_of_san_francisco",
    "code": "LACR",
@@ -1296,6 +2232,18 @@
    "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:city_of_san_francisco|LI S|credit",
+   "college": "city_of_san_francisco",
+   "code": "LI S",
+   "band": "credit",
+   "local_title": "Library Information Skills",
+   "common_code": "LIBR",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
   },
   {
    "key": "SUBJ:city_of_san_francisco|LIS|nc:elementary-and-secondary-basic-skills",
@@ -1320,6 +2268,18 @@
    "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
+  },
+  {
+   "key": "SUBJ:city_of_san_francisco|PHST|credit",
+   "college": "city_of_san_francisco",
+   "code": "PHST",
+   "band": "credit",
+   "local_title": "Philippine Studies",
+   "common_code": "ETHS",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
   },
   {
    "key": "SUBJ:city_of_san_francisco|PHTC|credit",
@@ -1430,6 +2390,30 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:clovis_community|FN|credit",
+   "college": "clovis_community",
+   "code": "FN",
+   "band": "credit",
+   "local_title": "Foods and Nutrition",
+   "common_code": "FDNT",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:clovis_community|HOSP|credit",
+   "college": "clovis_community",
+   "code": "HOSP",
+   "band": "credit",
+   "local_title": "Hospitality Management",
+   "common_code": "HOSP",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:clovis_community|HS|credit",
    "college": "clovis_community",
    "code": "HS",
@@ -1454,6 +2438,54 @@
    "at": "2026-12-31"
   },
   {
+   "key": "SUBJ:clovis_community|OT|credit",
+   "college": "clovis_community",
+   "code": "OT",
+   "band": "credit",
+   "local_title": "Office Technology",
+   "common_code": "BSOT",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:clovis_community|REHT|credit",
+   "college": "clovis_community",
+   "code": "REHT",
+   "band": "credit",
+   "local_title": "Rehabilitation Aide",
+   "common_code": "RHAB",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:coalinga|AET|credit",
+   "college": "coalinga",
+   "code": "AET",
+   "band": "credit",
+   "local_title": "Agriculture Engineering Tech",
+   "common_code": "AGEN",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:coalinga|COM|credit",
+   "college": "coalinga",
+   "code": "COM",
+   "band": "credit",
+   "local_title": "Communication",
+   "common_code": "COMM",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:coalinga|HS|credit",
    "college": "coalinga",
    "code": "HS",
@@ -1464,6 +2496,54 @@
    "title_generated": null,
    "who": "Sam",
    "at": "2026-12-31"
+  },
+  {
+   "key": "SUBJ:coalinga|IMT|credit",
+   "college": "coalinga",
+   "code": "IMT",
+   "band": "credit",
+   "local_title": "Industrial Mechanics Tech",
+   "common_code": "IMNT",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:coalinga|IS|credit",
+   "college": "coalinga",
+   "code": "IS",
+   "band": "credit",
+   "local_title": "Interdisciplinary Studies",
+   "common_code": "IDST",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:coalinga|VNPT|credit",
+   "college": "coalinga",
+   "code": "VNPT",
+   "band": "credit",
+   "local_title": "Vocational Nursing and Psych T",
+   "common_code": "NURP",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:coastline_community|BC|credit",
+   "college": "coastline_community",
+   "code": "BC",
+   "band": "credit",
+   "local_title": "Business Computing",
+   "common_code": "BSOT",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
   },
   {
    "key": "SUBJ:coastline_community|ELL|nc:english-as-a-second-language-esl",
@@ -1478,6 +2558,18 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:coastline_community|FN|credit",
+   "college": "coastline_community",
+   "code": "FN",
+   "band": "credit",
+   "local_title": "Foods & Nutrition",
+   "common_code": "FDNT",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:coastline_community|IT|credit",
    "college": "coastline_community",
    "code": "IT",
@@ -1488,6 +2580,18 @@
    "title_generated": null,
    "who": "Sam",
    "at": "2026-12-31"
+  },
+  {
+   "key": "SUBJ:coastline_community|MCOM|credit",
+   "college": "coastline_community",
+   "code": "MCOM",
+   "band": "credit",
+   "local_title": "Radio, TV, Film",
+   "common_code": "FTVE",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
   },
   {
    "key": "SUBJ:coastline_community|SPED|nc:courses-for-persons-with-substantial-disabilities",
@@ -1502,6 +2606,18 @@
    "at": "2026-12-01"
   },
   {
+   "key": "SUBJ:college_of_alameda|APPR|credit",
+   "college": "college_of_alameda",
+   "code": "APPR",
+   "band": "credit",
+   "local_title": "Apprenticeship",
+   "common_code": "AUTB",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:college_of_alameda|HLTED|credit",
    "college": "college_of_alameda",
    "code": "HLTED",
@@ -1514,6 +2630,18 @@
    "at": "2026-12-01"
   },
   {
+   "key": "SUBJ:college_of_alameda|LIS|credit",
+   "college": "college_of_alameda",
+   "code": "LIS",
+   "band": "credit",
+   "local_title": "Library Information Studies",
+   "common_code": "LIBR",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:college_of_alameda|MAKR|nc:short-term-vocational",
    "college": "college_of_alameda",
    "code": "MAKR",
@@ -1524,6 +2652,18 @@
    "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
+  },
+  {
+   "key": "SUBJ:college_of_marin|COMP|credit",
+   "college": "college_of_marin",
+   "code": "COMP",
+   "band": "credit",
+   "local_title": "Computer Science",
+   "common_code": "COMP",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
   },
   {
    "key": "SUBJ:college_of_marin|ESBS|nc:elementary-and-secondary-basic-skills",
@@ -1560,6 +2700,18 @@
    "title_generated": true,
    "who": "Sam",
    "at": "2026-12-03"
+  },
+  {
+   "key": "SUBJ:college_of_marin|HOSP|credit",
+   "college": "college_of_marin",
+   "code": "HOSP",
+   "band": "credit",
+   "local_title": "Hospitality",
+   "common_code": "HOSP",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
   },
   {
    "key": "SUBJ:college_of_marin|PEN|nc:courses-for-persons-with-substantial-disabilities",
@@ -1608,6 +2760,54 @@
    "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
+  },
+  {
+   "key": "SUBJ:college_of_the_canyons|BEERST|credit",
+   "college": "college_of_the_canyons",
+   "code": "BEERST",
+   "band": "credit",
+   "local_title": "Beer Studies",
+   "common_code": "HOSP",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:college_of_the_canyons|CCE|credit",
+   "college": "college_of_the_canyons",
+   "code": "CCE",
+   "band": "credit",
+   "local_title": "Civic Engagement and Community-Based Learning",
+   "common_code": "IDST",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:college_of_the_canyons|HOSP|credit",
+   "college": "college_of_the_canyons",
+   "code": "HOSP",
+   "band": "credit",
+   "local_title": "Hospitality Management",
+   "common_code": "HOSP",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:college_of_the_canyons|ID|credit",
+   "college": "college_of_the_canyons",
+   "code": "ID",
+   "band": "credit",
+   "local_title": "Interior Design",
+   "common_code": "INTD",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
   },
   {
    "key": "SUBJ:college_of_the_canyons|NC.ART|nc:short-term-vocational",
@@ -1826,6 +3026,18 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:college_of_the_desert|AIS|credit",
+   "college": "college_of_the_desert",
+   "code": "AIS",
+   "band": "credit",
+   "local_title": "Applications & Information Systems",
+   "common_code": "BSOT",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:college_of_the_desert|ASC|nc:elementary-and-secondary-basic-skills",
    "college": "college_of_the_desert",
    "code": "ASC",
@@ -1848,6 +3060,18 @@
    "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
+  },
+  {
+   "key": "SUBJ:college_of_the_desert|CART|credit",
+   "college": "college_of_the_desert",
+   "code": "CART",
+   "band": "credit",
+   "local_title": "Culinary Arts",
+   "common_code": "CULN",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
   },
   {
    "key": "SUBJ:college_of_the_desert|COLL|nc:elementary-and-secondary-basic-skills",
@@ -1874,6 +3098,30 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:college_of_the_desert|DSPS|credit",
+   "college": "college_of_the_desert",
+   "code": "DSPS",
+   "band": "credit",
+   "local_title": "Disabled Students",
+   "common_code": "DSPS",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:college_of_the_desert|ENGT|credit",
+   "college": "college_of_the_desert",
+   "code": "ENGT",
+   "band": "credit",
+   "local_title": "Engineering Technology",
+   "common_code": "ENGT",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:college_of_the_desert|ESL|nc:english-as-a-second-language-esl",
    "college": "college_of_the_desert",
    "code": "ESL",
@@ -1898,6 +3146,54 @@
    "at": "2026-12-01"
   },
   {
+   "key": "SUBJ:college_of_the_desert|G|credit",
+   "college": "college_of_the_desert",
+   "code": "G",
+   "band": "credit",
+   "local_title": "Geology",
+   "common_code": "GEOL",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:college_of_the_desert|HEALTH SCIENCES|credit",
+   "college": "college_of_the_desert",
+   "code": "HEALTH SCIENCES",
+   "band": "credit",
+   "local_title": "Health Sciences",
+   "common_code": "HLTH",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:college_of_the_desert|HS|credit",
+   "college": "college_of_the_desert",
+   "code": "HS",
+   "band": "credit",
+   "local_title": "Health Sciences",
+   "common_code": "HLTH",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:college_of_the_desert|LIS|credit",
+   "college": "college_of_the_desert",
+   "code": "LIS",
+   "band": "credit",
+   "local_title": "Library & Information Studies",
+   "common_code": "LIBR",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:college_of_the_desert|LIS|nc:elementary-and-secondary-basic-skills",
    "college": "college_of_the_desert",
    "code": "LIS",
@@ -1908,6 +3204,66 @@
    "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
+  },
+  {
+   "key": "SUBJ:college_of_the_desert|MESA|credit",
+   "college": "college_of_the_desert",
+   "code": "MESA",
+   "band": "credit",
+   "local_title": "Mathematics, Engineering & Science Achievement",
+   "common_code": "COUN",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:college_of_the_desert|RDG|credit",
+   "college": "college_of_the_desert",
+   "code": "RDG",
+   "band": "credit",
+   "local_title": "Reading",
+   "common_code": "READ",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:college_of_the_desert|RED|credit",
+   "college": "college_of_the_desert",
+   "code": "RED",
+   "band": "credit",
+   "local_title": "Real Estate Development",
+   "common_code": "REAL",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:college_of_the_desert|RTV|credit",
+   "college": "college_of_the_desert",
+   "code": "RTV",
+   "band": "credit",
+   "local_title": "Radio-Television",
+   "common_code": "BRDC",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:college_of_the_redwoods|AQUA|credit",
+   "college": "college_of_the_redwoods",
+   "code": "AQUA",
+   "band": "credit",
+   "local_title": "Aquaculture",
+   "common_code": "AGPR",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
   },
   {
    "key": "SUBJ:college_of_the_redwoods|AT|credit",
@@ -1922,6 +3278,42 @@
    "at": "2026-12-31"
   },
   {
+   "key": "SUBJ:college_of_the_redwoods|CET|credit",
+   "college": "college_of_the_redwoods",
+   "code": "CET",
+   "band": "credit",
+   "local_title": "Computers & Electronics Tech",
+   "common_code": "ELET",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:college_of_the_redwoods|IT|credit",
+   "college": "college_of_the_redwoods",
+   "code": "IT",
+   "band": "credit",
+   "local_title": "Industrial Technology",
+   "common_code": "INDT",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:college_of_the_redwoods|READ|credit",
+   "college": "college_of_the_redwoods",
+   "code": "READ",
+   "band": "credit",
+   "local_title": "Reading",
+   "common_code": "READ",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:college_of_the_redwoods|READ|nc:elementary-and-secondary-basic-skills",
    "college": "college_of_the_redwoods",
    "code": "READ",
@@ -1934,6 +3326,54 @@
    "at": "2026-12-01"
   },
   {
+   "key": "SUBJ:college_of_the_sequoias|CINA|credit",
+   "college": "college_of_the_sequoias",
+   "code": "CINA",
+   "band": "credit",
+   "local_title": "Cinema Arts",
+   "common_code": "FTVE",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:college_of_the_sequoias|COMP|credit",
+   "college": "college_of_the_sequoias",
+   "code": "COMP",
+   "band": "credit",
+   "local_title": "Computer",
+   "common_code": "COMP",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:college_of_the_sequoias|ET|credit",
+   "college": "college_of_the_sequoias",
+   "code": "ET",
+   "band": "credit",
+   "local_title": "Electrician Training",
+   "common_code": "ELEC",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:college_of_the_sequoias|IS|credit",
+   "college": "college_of_the_sequoias",
+   "code": "IS",
+   "band": "credit",
+   "local_title": "Interdisciplinary Studies",
+   "common_code": "IDST",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:college_of_the_sequoias|LA|nc:elementary-and-secondary-basic-skills",
    "college": "college_of_the_sequoias",
    "code": "LA",
@@ -1944,6 +3384,18 @@
    "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:college_of_the_sequoias|SMED|credit",
+   "college": "college_of_the_sequoias",
+   "code": "SMED",
+   "band": "credit",
+   "local_title": "Sports Medicine",
+   "common_code": "ATTR",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
   },
   {
    "key": "SUBJ:college_of_the_siskiyous|BA|credit",
@@ -2006,6 +3458,18 @@
    "at": "2026-12-11"
   },
   {
+   "key": "SUBJ:college_of_the_siskiyous|PEFI|credit",
+   "college": "college_of_the_siskiyous",
+   "code": "PEFI",
+   "band": "credit",
+   "local_title": "Physical Education Fitness",
+   "common_code": "KINE",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:columbia|AT|credit",
    "college": "columbia",
    "code": "AT",
@@ -2016,6 +3480,42 @@
    "title_generated": null,
    "who": "Sam",
    "at": "2026-12-31"
+  },
+  {
+   "key": "SUBJ:columbia|COMP|credit",
+   "college": "columbia",
+   "code": "COMP",
+   "band": "credit",
+   "local_title": "Computer Programming and Information Systems",
+   "common_code": "COMP",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:columbia|NURSE|credit",
+   "college": "columbia",
+   "code": "NURSE",
+   "band": "credit",
+   "local_title": "Nursing",
+   "common_code": "HTEC",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:columbia|SKLDV|credit",
+   "college": "columbia",
+   "code": "SKLDV",
+   "band": "credit",
+   "local_title": "Skills Development",
+   "common_code": "DSPS",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
   },
   {
    "key": "SUBJ:columbia|SKLDV|nc:citizenship-for-immigrants",
@@ -2054,6 +3554,66 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:contra_costa|COMP|credit",
+   "college": "contra_costa",
+   "code": "COMP",
+   "band": "credit",
+   "local_title": "Computer Science",
+   "common_code": "COMP",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:contra_costa|LARAZ|credit",
+   "college": "contra_costa",
+   "code": "LARAZ",
+   "band": "credit",
+   "local_title": "La Raza Studies",
+   "common_code": "ETHN",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:contra_costa|LIBST|credit",
+   "college": "contra_costa",
+   "code": "LIBST",
+   "band": "credit",
+   "local_title": "Library Studies",
+   "common_code": "LIBR",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:contra_costa|PUBSR|credit",
+   "college": "contra_costa",
+   "code": "PUBSR",
+   "band": "credit",
+   "local_title": "Public Service Education",
+   "common_code": "KINE",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:copper_mountain|BUAA|credit",
+   "college": "copper_mountain",
+   "code": "BUAA",
+   "band": "credit",
+   "local_title": "Business – Administrative",
+   "common_code": "BSOT",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:copper_mountain|CNST|nc:short-term-vocational",
    "college": "copper_mountain",
    "code": "CNST",
@@ -2066,6 +3626,78 @@
    "at": "2026-12-01"
   },
   {
+   "key": "SUBJ:copper_mountain|G|credit",
+   "college": "copper_mountain",
+   "code": "G",
+   "band": "credit",
+   "local_title": "Geology",
+   "common_code": "GEOL",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:copper_mountain|HHA|credit",
+   "college": "copper_mountain",
+   "code": "HHA",
+   "band": "credit",
+   "local_title": "Home Health Aide",
+   "common_code": "HTEC",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:copper_mountain|HOSP|credit",
+   "college": "copper_mountain",
+   "code": "HOSP",
+   "band": "credit",
+   "local_title": "Hospitality",
+   "common_code": "HOSP",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:copper_mountain|HS|credit",
+   "college": "copper_mountain",
+   "code": "HS",
+   "band": "credit",
+   "local_title": "Health Sciences",
+   "common_code": "HLTH",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:copper_mountain|NA|credit",
+   "college": "copper_mountain",
+   "code": "NA",
+   "band": "credit",
+   "local_title": "Nurse Assistant",
+   "common_code": "HTEC",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:copper_mountain|SP|credit",
+   "college": "copper_mountain",
+   "code": "SP",
+   "band": "credit",
+   "local_title": "Speech",
+   "common_code": "COMM",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:cosumnes_river|MUSM|credit",
    "college": "cosumnes_river",
    "code": "MUSM",
@@ -2076,6 +3708,30 @@
    "title_generated": null,
    "who": "Sam",
    "at": "2026-12-11"
+  },
+  {
+   "key": "SUBJ:cosumnes_river|SONOG|credit",
+   "college": "cosumnes_river",
+   "code": "SONOG",
+   "band": "credit",
+   "local_title": "Diagnostic Medical Sonography",
+   "common_code": "SONO",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:crafton_hills|CHC|credit",
+   "college": "crafton_hills",
+   "code": "CHC",
+   "band": "credit",
+   "local_title": "College Life",
+   "common_code": "COUN",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
   },
   {
    "key": "SUBJ:crafton_hills|CIS/N|nc:english-as-a-second-language-esl",
@@ -2100,6 +3756,18 @@
    "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:crafton_hills|EA|credit",
+   "college": "crafton_hills",
+   "code": "EA",
+   "band": "credit",
+   "local_title": "Educational Assistance",
+   "common_code": "DSPS",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
   },
   {
    "key": "SUBJ:crafton_hills|HSE/N|nc:health-and-safety",
@@ -2162,6 +3830,42 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:crafton_hills|READ|credit",
+   "college": "crafton_hills",
+   "code": "READ",
+   "band": "credit",
+   "local_title": "Reading and Study Skills",
+   "common_code": "READ",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:crafton_hills|SOWO|credit",
+   "college": "crafton_hills",
+   "code": "SOWO",
+   "band": "credit",
+   "local_title": "Social Work",
+   "common_code": "COUN",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:crafton_hills|THARTS|credit",
+   "college": "crafton_hills",
+   "code": "THARTS",
+   "band": "credit",
+   "local_title": null,
+   "common_code": "THES",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:crafton_hills|WRIT/N|nc:elementary-and-secondary-basic-skills",
    "college": "crafton_hills",
    "code": "WRIT/N",
@@ -2198,6 +3902,54 @@
    "at": "2026-12-01"
   },
   {
+   "key": "SUBJ:cuesta|DIST|credit",
+   "college": "cuesta",
+   "code": "DIST",
+   "band": "credit",
+   "local_title": "Distance",
+   "common_code": "COUN",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:cuesta|EET|credit",
+   "college": "cuesta",
+   "code": "EET",
+   "band": "credit",
+   "local_title": "Electronics & Electrical Tech",
+   "common_code": "ELCT",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:cuesta|HOSP|credit",
+   "college": "cuesta",
+   "code": "HOSP",
+   "band": "credit",
+   "local_title": "Hospitality",
+   "common_code": "HOSP",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:cuesta|NAST|credit",
+   "college": "cuesta",
+   "code": "NAST",
+   "band": "credit",
+   "local_title": "Nursing Assistant",
+   "common_code": "HTEC",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:cuesta|NAWD|nc:courses-for-persons-with-substantial-disabilities",
    "college": "cuesta",
    "code": "NAWD",
@@ -2220,6 +3972,18 @@
    "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:cuesta|PDS|credit",
+   "college": "cuesta",
+   "code": "PDS",
+   "band": "credit",
+   "local_title": "Professional Development Studies",
+   "common_code": "MGMT",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
   },
   {
    "key": "SUBJ:cuesta|VESL|nc:english-as-a-second-language-esl",
@@ -2258,6 +4022,18 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:cuyamaca|KUMY|credit",
+   "college": "cuyamaca",
+   "code": "KUMY",
+   "band": "credit",
+   "local_title": "Kumeyaay Studies",
+   "common_code": "ETHA",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:cypress|AC/R|credit",
    "college": "cypress",
    "code": "AC/R",
@@ -2294,6 +4070,30 @@
    "at": "2026-12-31"
   },
   {
+   "key": "SUBJ:cypress|CTRP|credit",
+   "college": "cypress",
+   "code": "CTRP",
+   "band": "credit",
+   "local_title": "Court Reporting",
+   "common_code": "CTRP",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:cypress|ENGT|credit",
+   "college": "cypress",
+   "code": "ENGT",
+   "band": "credit",
+   "local_title": "Engineering Technology",
+   "common_code": "ENGT",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:cypress|HS|credit",
    "college": "cypress",
    "code": "HS",
@@ -2318,6 +4118,90 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:cypress|READ|credit",
+   "college": "cypress",
+   "code": "READ",
+   "band": "credit",
+   "local_title": "Reading",
+   "common_code": "READ",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:de_anza|DMT|credit",
+   "college": "de_anza",
+   "code": "DMT",
+   "band": "credit",
+   "local_title": "Design and Manufacturing Technologies",
+   "common_code": "MANU",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:de_anza|ICS|credit",
+   "college": "de_anza",
+   "code": "ICS",
+   "band": "credit",
+   "local_title": "Intercultural Studies",
+   "common_code": "IDST",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:de_anza|LART|credit",
+   "college": "de_anza",
+   "code": "LART",
+   "band": "credit",
+   "local_title": "Language Arts",
+   "common_code": "ENGL",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:de_anza|LS|credit",
+   "college": "de_anza",
+   "code": "LS",
+   "band": "credit",
+   "local_title": "Learning Strategies",
+   "common_code": "COUN",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:de_anza|READ|credit",
+   "college": "de_anza",
+   "code": "READ",
+   "band": "credit",
+   "local_title": "Reading",
+   "common_code": "READ",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:diablo_valley|BUSEN|credit",
+   "college": "diablo_valley",
+   "code": "BUSEN",
+   "band": "credit",
+   "local_title": "Business Entrepreneurship",
+   "common_code": "BUSI",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:diablo_valley|BUSEN|nc:short-term-vocational",
    "college": "diablo_valley",
    "code": "BUSEN",
@@ -2328,6 +4212,18 @@
    "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
+  },
+  {
+   "key": "SUBJ:diablo_valley|EET|credit",
+   "college": "diablo_valley",
+   "code": "EET",
+   "band": "credit",
+   "local_title": "Electrical/Electronics Technology",
+   "common_code": "ELCT",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
   },
   {
    "key": "SUBJ:diablo_valley|ESL|nc:english-as-a-second-language-esl",
@@ -2342,6 +4238,18 @@
    "at": "2026-12-01"
   },
   {
+   "key": "SUBJ:diablo_valley|HOSP|credit",
+   "college": "diablo_valley",
+   "code": "HOSP",
+   "band": "credit",
+   "local_title": "Culinary Arts/Hospitality",
+   "common_code": "CULN",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:diablo_valley|MUSX|credit",
    "college": "diablo_valley",
    "code": "MUSX",
@@ -2352,6 +4260,18 @@
    "title_generated": null,
    "who": "Sam",
    "at": "2026-12-11"
+  },
+  {
+   "key": "SUBJ:diablo_valley|PLUMB|credit",
+   "college": "diablo_valley",
+   "code": "PLUMB",
+   "band": "credit",
+   "local_title": "Plumbing",
+   "common_code": "PLMB",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
   },
   {
    "key": "SUBJ:east_los_angeles|ACAD PR|nc:elementary-and-secondary-basic-skills",
@@ -2390,6 +4310,42 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:east_los_angeles|COLLEGE|credit",
+   "college": "east_los_angeles",
+   "code": "COLLEGE",
+   "band": "credit",
+   "local_title": "College",
+   "common_code": "COUN",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:east_los_angeles|EET|credit",
+   "college": "east_los_angeles",
+   "code": "EET",
+   "band": "credit",
+   "local_title": "Electrical Engineering Technology",
+   "common_code": "ELCT",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:east_los_angeles|ENG TEK|credit",
+   "college": "east_los_angeles",
+   "code": "ENG TEK",
+   "band": "credit",
+   "local_title": "Engineering Technician",
+   "common_code": "ENGT",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:east_los_angeles|ESL NC|nc:english-as-a-second-language-esl",
    "college": "east_los_angeles",
    "code": "ESL NC",
@@ -2400,6 +4356,18 @@
    "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
+  },
+  {
+   "key": "SUBJ:east_los_angeles|GAD|credit",
+   "college": "east_los_angeles",
+   "code": "GAD",
+   "band": "credit",
+   "local_title": "Game Art & Design",
+   "common_code": "MULT",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
   },
   {
    "key": "SUBJ:east_los_angeles|MATH NC|nc:elementary-and-secondary-basic-skills",
@@ -2438,6 +4406,18 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:el_camino|C H|credit",
+   "college": "el_camino",
+   "code": "C H",
+   "band": "credit",
+   "local_title": "Contemporary Health",
+   "common_code": "HLTH",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:el_camino|ESL|credit",
    "college": "el_camino",
    "code": "ESL",
@@ -2448,6 +4428,42 @@
    "title_generated": null,
    "who": "a reviewer",
    "at": "2026-11-23T08:57:51."
+  },
+  {
+   "key": "SUBJ:el_camino|ET|credit",
+   "college": "el_camino",
+   "code": "ET",
+   "band": "credit",
+   "local_title": "Engineering Technology",
+   "common_code": "ENGT",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:el_camino|GPM|credit",
+   "college": "el_camino",
+   "code": "GPM",
+   "band": "credit",
+   "local_title": "Games and Playable Media",
+   "common_code": "MULT",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:el_camino|IT|credit",
+   "college": "el_camino",
+   "code": "IT",
+   "band": "credit",
+   "local_title": "Industrial Technology",
+   "common_code": "INDT",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
   },
   {
    "key": "SUBJ:el_camino|NENG|nc:elementary-and-secondary-basic-skills",
@@ -2486,6 +4502,90 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:el_camino|TMAT|credit",
+   "college": "el_camino",
+   "code": "TMAT",
+   "band": "credit",
+   "local_title": "Technical Mathematics",
+   "common_code": "MATH",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:evergreen_valley|ATHM|credit",
+   "college": "evergreen_valley",
+   "code": "ATHM",
+   "band": "credit",
+   "local_title": "Athletics Intercollegiate Men",
+   "common_code": "KINE",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:evergreen_valley|DESGN|credit",
+   "college": "evergreen_valley",
+   "code": "DESGN",
+   "band": "credit",
+   "local_title": "Design",
+   "common_code": "DRAF",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:evergreen_valley|DISP|credit",
+   "college": "evergreen_valley",
+   "code": "DISP",
+   "band": "credit",
+   "local_title": "Public Safety Dispatcher",
+   "common_code": "PUBS",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:evergreen_valley|DLIT|credit",
+   "college": "evergreen_valley",
+   "code": "DLIT",
+   "band": "credit",
+   "local_title": "Digital Literacy",
+   "common_code": "ITIS",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:evergreen_valley|EDIT|credit",
+   "college": "evergreen_valley",
+   "code": "EDIT",
+   "band": "credit",
+   "local_title": "Educational Instructional Technology",
+   "common_code": "EDTC",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:evergreen_valley|II|credit",
+   "college": "evergreen_valley",
+   "code": "II",
+   "band": "credit",
+   "local_title": "Individualized Instruction",
+   "common_code": "LSKL",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:feather_river|TUTR|nc:elementary-and-secondary-basic-skills",
    "college": "feather_river",
    "code": "TUTR",
@@ -2496,6 +4596,42 @@
    "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:folsom_lake|CISA|credit",
+   "college": "folsom_lake",
+   "code": "CISA",
+   "band": "credit",
+   "local_title": "Computer Information Sciences - Applications",
+   "common_code": "ITIS",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:folsom_lake|LTAT|credit",
+   "college": "folsom_lake",
+   "code": "LTAT",
+   "band": "credit",
+   "local_title": "Learning, Tutoring, and Academic Technology",
+   "common_code": "LSKL",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:folsom_lake|MEDTEC|credit",
+   "college": "folsom_lake",
+   "code": "MEDTEC",
+   "band": "credit",
+   "local_title": "Medical Technology",
+   "common_code": "HTEC",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
   },
   {
    "key": "SUBJ:folsom_lake|MUSM|credit",
@@ -2522,6 +4658,66 @@
    "at": "2026-12-01"
   },
   {
+   "key": "SUBJ:foothill|AHS|credit",
+   "college": "foothill",
+   "code": "AHS",
+   "band": "credit",
+   "local_title": "Allied Health Sciences",
+   "common_code": "HLTH",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:foothill|ALTW|credit",
+   "college": "foothill",
+   "code": "ALTW",
+   "band": "credit",
+   "local_title": "Adaptive Learning: Transition to Work",
+   "common_code": "DSPS",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:foothill|EDAC|credit",
+   "college": "foothill",
+   "code": "EDAC",
+   "band": "credit",
+   "local_title": "Educational Access",
+   "common_code": "DSPS",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:foothill|LINC|credit",
+   "college": "foothill",
+   "code": "LINC",
+   "band": "credit",
+   "local_title": "Learning in New Media Classrooms",
+   "common_code": "EDTC",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:foothill|R T|credit",
+   "college": "foothill",
+   "code": "R T",
+   "band": "credit",
+   "local_title": "Radiologic Technology",
+   "common_code": "RADT",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:fresno_city|BA|credit",
    "college": "fresno_city",
    "code": "BA",
@@ -2532,6 +4728,42 @@
    "title_generated": null,
    "who": "Sam",
    "at": "2026-12-31"
+  },
+  {
+   "key": "SUBJ:fresno_city|DEVSER|credit",
+   "college": "fresno_city",
+   "code": "DEVSER",
+   "band": "credit",
+   "local_title": "Developmental Services",
+   "common_code": "DSPS",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:fresno_city|EMLS|credit",
+   "college": "fresno_city",
+   "code": "EMLS",
+   "band": "credit",
+   "local_title": "English for Multi-Lingual Students",
+   "common_code": "ESOL",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:fresno_city|FN|credit",
+   "college": "fresno_city",
+   "code": "FN",
+   "band": "credit",
+   "local_title": "Food and Nutrition",
+   "common_code": "FDNT",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
   },
   {
    "key": "SUBJ:fresno_city|HS|credit",
@@ -2558,6 +4790,30 @@
    "at": "2026-11-27T15:03:49."
   },
   {
+   "key": "SUBJ:fullerton|METL|credit",
+   "college": "fullerton",
+   "code": "METL",
+   "band": "credit",
+   "local_title": "Metallurgy",
+   "common_code": "METL",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:fullerton|READ|credit",
+   "college": "fullerton",
+   "code": "READ",
+   "band": "credit",
+   "local_title": "Reading",
+   "common_code": "READ",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:fullerton|TUT|nc:elementary-and-secondary-basic-skills",
    "college": "fullerton",
    "code": "TUT",
@@ -2568,6 +4824,18 @@
    "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:fullerton|WELL|credit",
+   "college": "fullerton",
+   "code": "WELL",
+   "band": "credit",
+   "local_title": "Wellness",
+   "common_code": "HTEC",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
   },
   {
    "key": "SUBJ:gavilan|AE|nc:courses-for-persons-with-substantial-disabilities",
@@ -2606,6 +4874,18 @@
    "at": "2026-12-03"
   },
   {
+   "key": "SUBJ:glendale_community|AT|credit",
+   "college": "glendale_community",
+   "code": "AT",
+   "band": "credit",
+   "local_title": "Aviation & Transportation",
+   "common_code": "AVIA",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:glendale_community|BASIC|nc:home-economics",
    "college": "glendale_community",
    "code": "BASIC",
@@ -2628,6 +4908,18 @@
    "title_generated": true,
    "who": "Sam",
    "at": "2026-12-03"
+  },
+  {
+   "key": "SUBJ:glendale_community|BUSOT|credit",
+   "college": "glendale_community",
+   "code": "BUSOT",
+   "band": "credit",
+   "local_title": "Business Office Technology",
+   "common_code": "BSOT",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
   },
   {
    "key": "SUBJ:glendale_community|CS/IS|credit",
@@ -2653,6 +4945,30 @@
    "title_generated": true,
    "who": "Sam",
    "at": "2026-12-03"
+  },
+  {
+   "key": "SUBJ:glendale_community|ENRTE|credit",
+   "college": "glendale_community",
+   "code": "ENRTE",
+   "band": "credit",
+   "local_title": "Entrepreneurship",
+   "common_code": "BUSI",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:glendale_community|ENV|credit",
+   "college": "glendale_community",
+   "code": "ENV",
+   "band": "credit",
+   "local_title": "Environmental Technology",
+   "common_code": "ENVS",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
   },
   {
    "key": "SUBJ:glendale_community|ESLT|nc:english-as-a-second-language-esl",
@@ -2715,6 +5031,18 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:glendale_community|MTLGY|credit",
+   "college": "glendale_community",
+   "code": "MTLGY",
+   "band": "credit",
+   "local_title": "Metallurgy",
+   "common_code": "METL",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:glendale_community|NCCS|nc:short-term-vocational",
    "college": "glendale_community",
    "code": "NCCS",
@@ -2749,6 +5077,30 @@
    "title_generated": true,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:glendale_community|NS|credit",
+   "college": "glendale_community",
+   "code": "NS",
+   "band": "credit",
+   "local_title": "Nursing Science",
+   "common_code": "NRSR",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:glendale_community|OA|credit",
+   "college": "glendale_community",
+   "code": "OA",
+   "band": "credit",
+   "local_title": "Office Administration",
+   "common_code": "BSOT",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
   },
   {
    "key": "SUBJ:glendale_community|OBT|nc:short-term-vocational",
@@ -2860,6 +5212,18 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:glendale_community|T ED|credit",
+   "college": "glendale_community",
+   "code": "T ED",
+   "band": "credit",
+   "local_title": "Technical Mathematics",
+   "common_code": "MATH",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:glendale_community|TLADV|nc:home-economics",
    "college": "glendale_community",
    "code": "TLADV",
@@ -2944,6 +5308,42 @@
    "at": "2026-12-31"
   },
   {
+   "key": "SUBJ:grossmont|FACS|credit",
+   "college": "grossmont",
+   "code": "FACS",
+   "band": "credit",
+   "local_title": "The Nanny Profession",
+   "common_code": "FCSH",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:grossmont|FS|credit",
+   "college": "grossmont",
+   "code": "FS",
+   "band": "credit",
+   "local_title": "Family Studies",
+   "common_code": "FCSH",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:grossmont|HESC|credit",
+   "college": "grossmont",
+   "code": "HESC",
+   "band": "credit",
+   "local_title": "Health Sciences",
+   "common_code": "HLTH",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:grossmont|IDS|nc:elementary-and-secondary-basic-skills",
    "college": "grossmont",
    "code": "IDS",
@@ -2954,6 +5354,42 @@
    "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:grossmont|OT|credit",
+   "college": "grossmont",
+   "code": "OT",
+   "band": "credit",
+   "local_title": "Orthopedic Technology",
+   "common_code": "HTEC",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:grossmont|PDEO|credit",
+   "college": "grossmont",
+   "code": "PDEO",
+   "band": "credit",
+   "local_title": "Personal Development",
+   "common_code": "COUN",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:grossmont|PDSS|credit",
+   "college": "grossmont",
+   "code": "PDSS",
+   "band": "credit",
+   "local_title": "Personal Dev-Success Services",
+   "common_code": "DSPS",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
   },
   {
    "key": "SUBJ:hartnell|HSE|nc:elementary-and-secondary-basic-skills",
@@ -2992,6 +5428,18 @@
    "at": "2026-12-01"
   },
   {
+   "key": "SUBJ:imperial_valley|AIS|credit",
+   "college": "imperial_valley",
+   "code": "AIS",
+   "band": "credit",
+   "local_title": "American Indigenous Studies",
+   "common_code": "ETHA",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:imperial_valley|CITZ|nc:citizenship-for-immigrants",
    "college": "imperial_valley",
    "code": "CITZ",
@@ -3016,6 +5464,30 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:imperial_valley|READ|credit",
+   "college": "imperial_valley",
+   "code": "READ",
+   "band": "credit",
+   "local_title": "Reading",
+   "common_code": "READ",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:irvine_valley|ET|credit",
+   "college": "irvine_valley",
+   "code": "ET",
+   "band": "credit",
+   "local_title": "Electronic Technology",
+   "common_code": "ELET",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:irvine_valley|FN|nc:courses-for-older-adults",
    "college": "irvine_valley",
    "code": "FN",
@@ -3026,6 +5498,42 @@
    "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:irvine_valley|MS|credit",
+   "college": "irvine_valley",
+   "code": "MS",
+   "band": "credit",
+   "local_title": "Marine Science",
+   "common_code": "GEOL",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:irvine_valley|RD|credit",
+   "college": "irvine_valley",
+   "code": "RD",
+   "band": "credit",
+   "local_title": "Reading",
+   "common_code": "READ",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:irvine_valley|SRM|credit",
+   "college": "irvine_valley",
+   "code": "SRM",
+   "band": "credit",
+   "local_title": "Sustainable Resource Management",
+   "common_code": "ENVS",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
   },
   {
    "key": "SUBJ:irvine_valley|TU|nc:elementary-and-secondary-basic-skills",
@@ -3052,6 +5560,18 @@
    "at": "2026-12-01"
   },
   {
+   "key": "SUBJ:lake_tahoe_community|CAO|credit",
+   "college": "lake_tahoe_community",
+   "code": "CAO",
+   "band": "credit",
+   "local_title": "Computer Applications",
+   "common_code": "BSOT",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:lake_tahoe_community|CMU|credit",
    "college": "lake_tahoe_community",
    "code": "CMU",
@@ -3062,6 +5582,54 @@
    "title_generated": null,
    "who": "Sam",
    "at": "2026-12-11"
+  },
+  {
+   "key": "SUBJ:lake_tahoe_community|COM|credit",
+   "college": "lake_tahoe_community",
+   "code": "COM",
+   "band": "credit",
+   "local_title": "Communications",
+   "common_code": "BRDC",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:lake_tahoe_community|MOA|credit",
+   "college": "lake_tahoe_community",
+   "code": "MOA",
+   "band": "credit",
+   "local_title": "Medical Office Assistant",
+   "common_code": "HEIT",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:lake_tahoe_community|PEH|credit",
+   "college": "lake_tahoe_community",
+   "code": "PEH",
+   "band": "credit",
+   "local_title": "Physical Education-Health",
+   "common_code": "HLTH",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:laney|E/ET|credit",
+   "college": "laney",
+   "code": "E/ET",
+   "band": "credit",
+   "local_title": "Electricity / Electronics Technology",
+   "common_code": "ELEC",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
   },
   {
    "key": "SUBJ:laney|LIS|nc:elementary-and-secondary-basic-skills",
@@ -3076,6 +5644,18 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:laney|M/SVN|credit",
+   "college": "laney",
+   "code": "M/SVN",
+   "band": "credit",
+   "local_title": "Management & Supervision",
+   "common_code": "MGMT",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:laney|MUSIC-CM|credit",
    "college": "laney",
    "code": "MUSIC-CM",
@@ -3086,6 +5666,42 @@
    "title_generated": null,
    "who": "Sam",
    "at": "2026-12-11"
+  },
+  {
+   "key": "SUBJ:laney|WDTEC|credit",
+   "college": "laney",
+   "code": "WDTEC",
+   "band": "credit",
+   "local_title": "Wood Technology",
+   "common_code": "WWKC",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:las_positas|BUSN|credit",
+   "college": "las_positas",
+   "code": "BUSN",
+   "band": "credit",
+   "local_title": "Business",
+   "common_code": "BUSI",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:las_positas|FST|credit",
+   "college": "las_positas",
+   "code": "FST",
+   "band": "credit",
+   "local_title": "Fire Service Technology",
+   "common_code": "FIRE",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
   },
   {
    "key": "SUBJ:las_positas|NENG|nc:elementary-and-secondary-basic-skills",
@@ -3148,6 +5764,18 @@
    "at": "2026-12-01"
   },
   {
+   "key": "SUBJ:lassen|AT|credit",
+   "college": "lassen",
+   "code": "AT",
+   "band": "credit",
+   "local_title": "Automotive",
+   "common_code": "AUTO",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:lassen|BS|nc:elementary-and-secondary-basic-skills",
    "college": "lassen",
    "code": "BS",
@@ -3158,6 +5786,18 @@
    "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
+  },
+  {
+   "key": "SUBJ:lassen|CA|credit",
+   "college": "lassen",
+   "code": "CA",
+   "band": "credit",
+   "local_title": "Computer Applications",
+   "common_code": "BSOT",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
   },
   {
    "key": "SUBJ:lassen|CDL|nc:short-term-vocational",
@@ -3172,6 +5812,30 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:lassen|CMS|credit",
+   "college": "lassen",
+   "code": "CMS",
+   "band": "credit",
+   "local_title": "Electronic Field Production",
+   "common_code": "FMED",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:lassen|DRA|credit",
+   "college": "lassen",
+   "code": "DRA",
+   "band": "credit",
+   "local_title": "Acting",
+   "common_code": "THTR",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:lassen|ESL|nc:citizenship-for-immigrants",
    "college": "lassen",
    "code": "ESL",
@@ -3182,6 +5846,66 @@
    "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:lassen|FOLK|credit",
+   "college": "lassen",
+   "code": "FOLK",
+   "band": "credit",
+   "local_title": "Folk",
+   "common_code": "DANC",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:lassen|FS|credit",
+   "college": "lassen",
+   "code": "FS",
+   "band": "credit",
+   "local_title": "Fire Technology",
+   "common_code": "FIRE",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:lassen|IT|credit",
+   "college": "lassen",
+   "code": "IT",
+   "band": "credit",
+   "local_title": "Industrial Technology",
+   "common_code": "INDT",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:lassen|PGT|credit",
+   "college": "lassen",
+   "code": "PGT",
+   "band": "credit",
+   "local_title": "Power Generation Technology",
+   "common_code": "ENGT",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:lassen|READ|credit",
+   "college": "lassen",
+   "code": "READ",
+   "band": "credit",
+   "local_title": "Reading",
+   "common_code": "READ",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
   },
   {
    "key": "SUBJ:lassen|SOSC|nc:courses-for-older-adults",
@@ -3196,6 +5920,54 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:lemoore|COMP|credit",
+   "college": "lemoore",
+   "code": "COMP",
+   "band": "credit",
+   "local_title": "Programming Concepts and Methodologies - C#",
+   "common_code": "COMP",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:lemoore|COM|credit",
+   "college": "lemoore",
+   "code": "COM",
+   "band": "credit",
+   "local_title": "Communication",
+   "common_code": "COMM",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:lemoore|DIME|credit",
+   "college": "lemoore",
+   "code": "DIME",
+   "band": "credit",
+   "local_title": "User Experience Design",
+   "common_code": "MULT",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:lemoore|ELET|credit",
+   "college": "lemoore",
+   "code": "ELET",
+   "band": "credit",
+   "local_title": "Electrical",
+   "common_code": "ELET",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:lemoore|HS|credit",
    "college": "lemoore",
    "code": "HS",
@@ -3208,6 +5980,42 @@
    "at": "2026-12-31"
   },
   {
+   "key": "SUBJ:lemoore|IS|credit",
+   "college": "lemoore",
+   "code": "IS",
+   "band": "credit",
+   "local_title": "Interdisciplinary Studies",
+   "common_code": "IDST",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:lemoore|MM|credit",
+   "college": "lemoore",
+   "code": "MM",
+   "band": "credit",
+   "local_title": "Maintenance Mechanics",
+   "common_code": "IMNT",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:long_beach_city|BARB|credit",
+   "college": "long_beach_city",
+   "code": "BARB",
+   "band": "credit",
+   "local_title": "Barbering",
+   "common_code": "BARB",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:long_beach_city|BARB|nc:short-term-vocational",
    "college": "long_beach_city",
    "code": "BARB",
@@ -3218,6 +6026,18 @@
    "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
+  },
+  {
+   "key": "SUBJ:long_beach_city|CART|credit",
+   "college": "long_beach_city",
+   "code": "CART",
+   "band": "credit",
+   "local_title": "Creative Arts",
+   "common_code": "ARTS",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
   },
   {
    "key": "SUBJ:long_beach_city|CDFDC|nc:short-term-vocational",
@@ -3254,6 +6074,18 @@
    "title_generated": null,
    "who": "Sam",
    "at": "2026-12-11"
+  },
+  {
+   "key": "SUBJ:long_beach_city|COSA|credit",
+   "college": "long_beach_city",
+   "code": "COSA",
+   "band": "credit",
+   "local_title": "Computer & Office Studies, Application Software",
+   "common_code": "BSOT",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
   },
   {
    "key": "SUBJ:long_beach_city|ESLLC|nc:english-as-a-second-language-esl",
@@ -3316,6 +6148,30 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:long_beach_city|HS|credit",
+   "college": "long_beach_city",
+   "code": "HS",
+   "band": "credit",
+   "local_title": "Homeland Security Admin",
+   "common_code": "COUN",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:long_beach_city|LEARN|credit",
+   "college": "long_beach_city",
+   "code": "LEARN",
+   "band": "credit",
+   "local_title": "Learning and Academic Resources",
+   "common_code": "LSKL",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:long_beach_city|LEARN|nc:elementary-and-secondary-basic-skills",
    "college": "long_beach_city",
    "code": "LEARN",
@@ -3338,6 +6194,42 @@
    "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:long_beach_city|MTFAB|credit",
+   "college": "long_beach_city",
+   "code": "MTFAB",
+   "band": "credit",
+   "local_title": "Metal Fabrication",
+   "common_code": "SMTL",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:long_beach_city|OSHA|credit",
+   "college": "long_beach_city",
+   "code": "OSHA",
+   "band": "credit",
+   "local_title": "Occupational Safety Health Administration",
+   "common_code": "OSHA",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:long_beach_city|READ|credit",
+   "college": "long_beach_city",
+   "code": "READ",
+   "band": "credit",
+   "local_title": "Reading",
+   "common_code": "READ",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
   },
   {
    "key": "SUBJ:long_beach_city|TEAS|nc:elementary-and-secondary-basic-skills",
@@ -3364,6 +6256,18 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:los_angeles_city|CO TECH|credit",
+   "college": "los_angeles_city",
+   "code": "CO TECH",
+   "band": "credit",
+   "local_title": "Computer Technology",
+   "common_code": "ELET",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:los_angeles_city|E.S.L.|credit",
    "college": "los_angeles_city",
    "code": "E.S.L.",
@@ -3386,6 +6290,30 @@
    "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
+  },
+  {
+   "key": "SUBJ:los_angeles_city|GAD|credit",
+   "college": "los_angeles_city",
+   "code": "GAD",
+   "band": "credit",
+   "local_title": "Game Art & Design",
+   "common_code": "MULT",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:los_angeles_city|NRS HCA|credit",
+   "college": "los_angeles_city",
+   "code": "NRS HCA",
+   "band": "credit",
+   "local_title": "Nursing Health Care Ancillaries",
+   "common_code": "HTEC",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
   },
   {
    "key": "SUBJ:los_angeles_city|OLD ADL|nc:courses-for-older-adults",
@@ -3436,6 +6364,18 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:los_angeles_harbor|ENV|credit",
+   "college": "los_angeles_harbor",
+   "code": "ENV",
+   "band": "credit",
+   "local_title": "Environmental Design",
+   "common_code": "ARCH",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:los_angeles_harbor|ESLCVCS|nc:english-as-a-second-language-esl",
    "college": "los_angeles_harbor",
    "code": "ESLCVCS",
@@ -3458,6 +6398,18 @@
    "title_generated": null,
    "who": "a reviewer",
    "at": "2026-11-23T08:57:51."
+  },
+  {
+   "key": "SUBJ:los_angeles_harbor|NRS HCA|credit",
+   "college": "los_angeles_harbor",
+   "code": "NRS HCA",
+   "band": "credit",
+   "local_title": "Nursing-Health Care Ancillaries",
+   "common_code": "HTEC",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
   },
   {
    "key": "SUBJ:los_angeles_harbor|OLD ADL|nc:courses-for-older-adults",
@@ -3521,6 +6473,18 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:los_angeles_mission|NRS HCA|credit",
+   "college": "los_angeles_mission",
+   "code": "NRS HCA",
+   "band": "credit",
+   "local_title": "Nursing-Health Care Ancillaries",
+   "common_code": "HTEC",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:los_angeles_mission|OLD ADL|nc:courses-for-older-adults",
    "college": "los_angeles_mission",
    "code": "OLD ADL",
@@ -3543,6 +6507,18 @@
    "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:los_angeles_pierce|BSICSKL|credit",
+   "college": "los_angeles_pierce",
+   "code": "BSICSKL",
+   "band": "credit",
+   "local_title": "Basic Skills",
+   "common_code": "COUN",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
   },
   {
    "key": "SUBJ:los_angeles_pierce|ESL NC|nc:english-as-a-second-language-esl",
@@ -3617,6 +6593,30 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:los_angeles_southwest|CO TECH|credit",
+   "college": "los_angeles_southwest",
+   "code": "CO TECH",
+   "band": "credit",
+   "local_title": "Computer Technology",
+   "common_code": "ELET",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:los_angeles_southwest|COLLEGE|credit",
+   "college": "los_angeles_southwest",
+   "code": "COLLEGE",
+   "band": "credit",
+   "local_title": "College",
+   "common_code": "COUN",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:los_angeles_southwest|ENG|credit",
    "college": "los_angeles_southwest",
    "code": "ENG",
@@ -3639,6 +6639,18 @@
    "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:los_angeles_southwest|NRS HCA|credit",
+   "college": "los_angeles_southwest",
+   "code": "NRS HCA",
+   "band": "credit",
+   "local_title": "Nursing-Health Care Ancillaries",
+   "common_code": "HTEC",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
   },
   {
    "key": "SUBJ:los_angeles_southwest|OLD ADL|nc:courses-for-older-adults",
@@ -3677,6 +6689,18 @@
    "at": "2026-11-23T08:58:42."
   },
   {
+   "key": "SUBJ:los_angeles_southwest|Q CNTRL|credit",
+   "college": "los_angeles_southwest",
+   "code": "Q CNTRL",
+   "band": "credit",
+   "local_title": "Quality Control",
+   "common_code": "MANU",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:los_angeles_trade_technical|ACAD PR|nc:elementary-and-secondary-basic-skills",
    "college": "los_angeles_trade_technical",
    "code": "ACAD PR",
@@ -3713,6 +6737,30 @@
    "at": "2026-12-03"
   },
   {
+   "key": "SUBJ:los_angeles_trade_technical|ELECL|credit",
+   "college": "los_angeles_trade_technical",
+   "code": "ELECL",
+   "band": "credit",
+   "local_title": "Power Line Mech Trne",
+   "common_code": "ELEC",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:los_angeles_trade_technical|ENV|credit",
+   "college": "los_angeles_trade_technical",
+   "code": "ENV",
+   "band": "credit",
+   "local_title": "Environmental Design",
+   "common_code": "ARCH",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:los_angeles_trade_technical|ESL NC|nc:english-as-a-second-language-esl",
    "college": "los_angeles_trade_technical",
    "code": "ESL NC",
@@ -3737,6 +6785,18 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:los_angeles_trade_technical|GAD|credit",
+   "college": "los_angeles_trade_technical",
+   "code": "GAD",
+   "band": "credit",
+   "local_title": "Game Art & Design",
+   "common_code": "MULT",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:los_angeles_trade_technical|HLTHHOC|whole",
    "college": "los_angeles_trade_technical",
    "code": "HLTHHOC",
@@ -3749,6 +6809,42 @@
    "at": "2026-12-03"
   },
   {
+   "key": "SUBJ:los_angeles_trade_technical|OFF MCH|credit",
+   "college": "los_angeles_trade_technical",
+   "code": "OFF MCH",
+   "band": "credit",
+   "local_title": "Office Machines",
+   "common_code": "BSOT",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:los_angeles_trade_technical|OPMAINT|credit",
+   "college": "los_angeles_trade_technical",
+   "code": "OPMAINT",
+   "band": "credit",
+   "local_title": "Engineer-Operator/Maintenance",
+   "common_code": "IMNT",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:los_angeles_trade_technical|PRPLTEK|credit",
+   "college": "los_angeles_trade_technical",
+   "code": "PRPLTEK",
+   "band": "credit",
+   "local_title": "Process Plant Technology",
+   "common_code": "IMNT",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:los_angeles_trade_technical|SGNGRPH|credit",
    "college": "los_angeles_trade_technical",
    "code": "SGNGRPH",
@@ -3759,6 +6855,30 @@
    "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
+  },
+  {
+   "key": "SUBJ:los_angeles_trade_technical|ST MAIN|credit",
+   "college": "los_angeles_trade_technical",
+   "code": "ST MAIN",
+   "band": "credit",
+   "local_title": "Street Maintenance",
+   "common_code": "CNST",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:los_angeles_trade_technical|SWM|credit",
+   "college": "los_angeles_trade_technical",
+   "code": "SWM",
+   "band": "credit",
+   "local_title": "Solid Waste Management",
+   "common_code": "ENVS",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
   },
   {
    "key": "SUBJ:los_angeles_trade_technical|VISCOM|credit",
@@ -3783,6 +6903,30 @@
    "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:los_angeles_valley|ASIAN|credit",
+   "college": "los_angeles_valley",
+   "code": "ASIAN",
+   "band": "credit",
+   "local_title": "Studies",
+   "common_code": "ASAM",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:los_angeles_valley|ENVSTDS|credit",
+   "college": "los_angeles_valley",
+   "code": "ENVSTDS",
+   "band": "credit",
+   "local_title": "Studies",
+   "common_code": "BIOL",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
   },
   {
    "key": "SUBJ:los_angeles_valley|ESLCVCS|nc:english-as-a-second-language-esl",
@@ -3881,6 +7025,30 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:los_medanos|MANGT|credit",
+   "college": "los_medanos",
+   "code": "MANGT",
+   "band": "credit",
+   "local_title": "Management and Supervision",
+   "common_code": "MGMT",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:los_medanos|RA|credit",
+   "college": "los_medanos",
+   "code": "RA",
+   "band": "credit",
+   "local_title": "Recording Arts",
+   "common_code": "MUSC",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:los_medanos|SPTUT|nc:elementary-and-secondary-basic-skills",
    "college": "los_medanos",
    "code": "SPTUT",
@@ -3903,6 +7071,30 @@
    "title_generated": null,
    "who": "Sam",
    "at": "2026-12-31"
+  },
+  {
+   "key": "SUBJ:madera|DEVSER|credit",
+   "college": "madera",
+   "code": "DEVSER",
+   "band": "credit",
+   "local_title": "Developmental Services",
+   "common_code": "DSPS",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:madera|FN|credit",
+   "college": "madera",
+   "code": "FN",
+   "band": "credit",
+   "local_title": "Foods and Nutrition",
+   "common_code": "FDNT",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
   },
   {
    "key": "SUBJ:madera|HS|credit",
@@ -3929,6 +7121,42 @@
    "at": "2026-12-31"
   },
   {
+   "key": "SUBJ:madera|IT|credit",
+   "college": "madera",
+   "code": "IT",
+   "band": "credit",
+   "local_title": "Industrial Technology",
+   "common_code": "INDT",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:madera|MM|credit",
+   "college": "madera",
+   "code": "MM",
+   "band": "credit",
+   "local_title": "Maintenance Mechanic",
+   "common_code": "IMNT",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:madera|OT|credit",
+   "college": "madera",
+   "code": "OT",
+   "band": "credit",
+   "local_title": "Office Technology",
+   "common_code": "BSOT",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:madera|ST|nc:elementary-and-secondary-basic-skills",
    "college": "madera",
    "code": "ST",
@@ -3939,6 +7167,18 @@
    "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:madera|VESL|credit",
+   "college": "madera",
+   "code": "VESL",
+   "band": "credit",
+   "local_title": "Vocational English as a Second Language",
+   "common_code": "ESOL",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
   },
   {
    "key": "SUBJ:madera|VESL|nc:english-as-a-second-language-esl",
@@ -3965,6 +7205,18 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:mendocino|EGR|credit",
+   "college": "mendocino",
+   "code": "EGR",
+   "band": "credit",
+   "local_title": "Engineering",
+   "common_code": "ENGR",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:mendocino|PEA|nc:courses-for-persons-with-substantial-disabilities",
    "college": "mendocino",
    "code": "PEA",
@@ -3975,6 +7227,42 @@
    "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:mendocino|WOD|credit",
+   "college": "mendocino",
+   "code": "WOD",
+   "band": "credit",
+   "local_title": "Woodworking",
+   "common_code": "WWKC",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:merced|ALLH|credit",
+   "college": "merced",
+   "code": "ALLH",
+   "band": "credit",
+   "local_title": "Allied Health",
+   "common_code": "HTEC",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:merced|AOM|credit",
+   "college": "merced",
+   "code": "AOM",
+   "band": "credit",
+   "local_title": "Administrative Office Management",
+   "common_code": "BSOT",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
   },
   {
    "key": "SUBJ:merced|ARTS|nc:courses-for-older-adults",
@@ -3999,6 +7287,30 @@
    "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:merced|DRON|credit",
+   "college": "merced",
+   "code": "DRON",
+   "band": "credit",
+   "local_title": "Drone Technology",
+   "common_code": "UASY",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:merced|ELCT|credit",
+   "college": "merced",
+   "code": "ELCT",
+   "band": "credit",
+   "local_title": "Electricity -- Electronics",
+   "common_code": "ELCT",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
   },
   {
    "key": "SUBJ:merced|GED|nc:elementary-and-secondary-basic-skills",
@@ -4157,6 +7469,102 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:merced|VIRT|credit",
+   "college": "merced",
+   "code": "VIRT",
+   "band": "credit",
+   "local_title": "Virtual Office",
+   "common_code": "BSOT",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:merritt|BLDGM|credit",
+   "college": "merritt",
+   "code": "BLDGM",
+   "band": "credit",
+   "local_title": "Maintenance Systems",
+   "common_code": "IMNT",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:merritt|ENVMT|credit",
+   "college": "merritt",
+   "code": "ENVMT",
+   "band": "credit",
+   "local_title": "Environmental Management & Technology",
+   "common_code": "ENVS",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:merritt|ENVST|credit",
+   "college": "merritt",
+   "code": "ENVST",
+   "band": "credit",
+   "local_title": "Environmental Management & Technology",
+   "common_code": "ENVS",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:merritt|HLTOC|credit",
+   "college": "merritt",
+   "code": "HLTOC",
+   "band": "credit",
+   "local_title": "Health Professions and Occupations",
+   "common_code": "HLTH",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:merritt|LIS|credit",
+   "college": "merritt",
+   "code": "LIS",
+   "band": "credit",
+   "local_title": "Library Information Studies",
+   "common_code": "LIBR",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:merritt|MEDAS|credit",
+   "college": "merritt",
+   "code": "MEDAS",
+   "band": "credit",
+   "local_title": "Medical Assisting",
+   "common_code": "HTEC",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:miracosta|HOSP|credit",
+   "college": "miracosta",
+   "code": "HOSP",
+   "band": "credit",
+   "local_title": "Hospitality",
+   "common_code": "HOSP",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:miracosta|HSAGT|nc:elementary-and-secondary-basic-skills",
    "college": "miracosta",
    "code": "HSAGT",
@@ -4275,6 +7683,18 @@
    "title_generated": true,
    "who": "Sam",
    "at": "2026-12-03"
+  },
+  {
+   "key": "SUBJ:miracosta|MAP|credit",
+   "college": "miracosta",
+   "code": "MAP",
+   "band": "credit",
+   "local_title": "Medical Administrative Professional",
+   "common_code": "HTEC",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
   },
   {
    "key": "SUBJ:miracosta|NCABE|nc:elementary-and-secondary-basic-skills",
@@ -4397,6 +7817,42 @@
    "at": "2026-12-03"
   },
   {
+   "key": "SUBJ:miracosta|READ|credit",
+   "college": "miracosta",
+   "code": "READ",
+   "band": "credit",
+   "local_title": "Reading",
+   "common_code": "READ",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:mission|INF|credit",
+   "college": "mission",
+   "code": "INF",
+   "band": "credit",
+   "local_title": "Food Service Sanitation",
+   "common_code": "CULN",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:mission|INS|credit",
+   "college": "mission",
+   "code": "INS",
+   "band": "credit",
+   "local_title": "Instructional Support",
+   "common_code": "LSKL",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:mission|NCB|nc:elementary-and-secondary-basic-skills",
    "college": "mission",
    "code": "NCB",
@@ -4433,6 +7889,42 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:modesto_junior|CHEMT|credit",
+   "college": "modesto_junior",
+   "code": "CHEMT",
+   "band": "credit",
+   "local_title": "Analytical Chemistry Technician",
+   "common_code": "CHEM",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:modesto_junior|COLSK|credit",
+   "college": "modesto_junior",
+   "code": "COLSK",
+   "band": "credit",
+   "local_title": "College Skills",
+   "common_code": "COUN",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:modesto_junior|ELIC|credit",
+   "college": "modesto_junior",
+   "code": "ELIC",
+   "band": "credit",
+   "local_title": "English Language Instruction for College",
+   "common_code": "ESOL",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:modesto_junior|ELIC|nc:english-as-a-second-language-esl",
    "college": "modesto_junior",
    "code": "ELIC",
@@ -4443,6 +7935,42 @@
    "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
+  },
+  {
+   "key": "SUBJ:modesto_junior|ENSCI|credit",
+   "college": "modesto_junior",
+   "code": "ENSCI",
+   "band": "credit",
+   "local_title": "Environmental Sciences",
+   "common_code": "BIOL",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:modesto_junior|FAMLF|credit",
+   "college": "modesto_junior",
+   "code": "FAMLF",
+   "band": "credit",
+   "local_title": "Family Life",
+   "common_code": "FCSH",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:modesto_junior|HUMSR|credit",
+   "college": "modesto_junior",
+   "code": "HUMSR",
+   "band": "credit",
+   "local_title": "Social Work and Human Services",
+   "common_code": "COUN",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
   },
   {
    "key": "SUBJ:modesto_junior|IIS|nc:courses-for-persons-with-substantial-disabilities",
@@ -4481,6 +8009,42 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:modesto_junior|READ|credit",
+   "college": "modesto_junior",
+   "code": "READ",
+   "band": "credit",
+   "local_title": "Reading",
+   "common_code": "READ",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:modesto_junior|VETT|credit",
+   "college": "modesto_junior",
+   "code": "VETT",
+   "band": "credit",
+   "local_title": "Veterinary Technician",
+   "common_code": "VETT",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:monterey_peninsula|ARTV|credit",
+   "college": "monterey_peninsula",
+   "code": "ARTV",
+   "band": "credit",
+   "local_title": "Art - Video",
+   "common_code": "FTVE",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:monterey_peninsula|ART|nc:courses-for-older-adults",
    "college": "monterey_peninsula",
    "code": "ART",
@@ -4503,6 +8067,18 @@
    "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
+  },
+  {
+   "key": "SUBJ:monterey_peninsula|HOSP|credit",
+   "college": "monterey_peninsula",
+   "code": "HOSP",
+   "band": "credit",
+   "local_title": "Hospitality",
+   "common_code": "CULN",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
   },
   {
    "key": "SUBJ:monterey_peninsula|INDS|nc:short-term-vocational",
@@ -4529,6 +8105,54 @@
    "at": "2026-12-11"
   },
   {
+   "key": "SUBJ:moorpark|ANCT|credit",
+   "college": "moorpark",
+   "code": "ANCT",
+   "band": "credit",
+   "local_title": "Animal Care and Training",
+   "common_code": "ANTM",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:moorpark|ANPH|credit",
+   "college": "moorpark",
+   "code": "ANPH",
+   "band": "credit",
+   "local_title": "Anatomy and Physiology",
+   "common_code": "BIOL",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:moorpark|COL|credit",
+   "college": "moorpark",
+   "code": "COL",
+   "band": "credit",
+   "local_title": "College Strategies",
+   "common_code": "COUN",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:moorpark|ENGT|credit",
+   "college": "moorpark",
+   "code": "ENGT",
+   "band": "credit",
+   "local_title": "Engineering Technology",
+   "common_code": "ENGT",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:moorpark|ESL|nc:english-as-a-second-language-esl",
    "college": "moorpark",
    "code": "ESL",
@@ -4553,6 +8177,42 @@
    "at": "2026-12-01"
   },
   {
+   "key": "SUBJ:moorpark|GR|credit",
+   "college": "moorpark",
+   "code": "GR",
+   "band": "credit",
+   "local_title": "Graphics",
+   "common_code": "ARTS",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:moorpark|HOSP|credit",
+   "college": "moorpark",
+   "code": "HOSP",
+   "band": "credit",
+   "local_title": "Hospitality",
+   "common_code": "HOSP",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:moorpark|HS|credit",
+   "college": "moorpark",
+   "code": "HS",
+   "band": "credit",
+   "local_title": "Health Sciences",
+   "common_code": "HLTH",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:moorpark|MAKR|nc:short-term-vocational",
    "college": "moorpark",
    "code": "MAKR",
@@ -4563,6 +8223,30 @@
    "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
+  },
+  {
+   "key": "SUBJ:moorpark|NS|credit",
+   "college": "moorpark",
+   "code": "NS",
+   "band": "credit",
+   "local_title": "Nursing Science",
+   "common_code": "NRSR",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:moreno_valley|ALR|credit",
+   "college": "moreno_valley",
+   "code": "ALR",
+   "band": "credit",
+   "local_title": "Academic Literacy and Reading",
+   "common_code": "READ",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
   },
   {
    "key": "SUBJ:moreno_valley|CDL|nc:short-term-vocational",
@@ -4577,6 +8261,18 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:moreno_valley|ENP|credit",
+   "college": "moreno_valley",
+   "code": "ENP",
+   "band": "credit",
+   "local_title": "Entrepreneurship",
+   "common_code": "BUSI",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:moreno_valley|ENP|nc:short-term-vocational",
    "college": "moreno_valley",
    "code": "ENP",
@@ -4587,6 +8283,30 @@
    "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
+  },
+  {
+   "key": "SUBJ:moreno_valley|FST|credit",
+   "college": "moreno_valley",
+   "code": "FST",
+   "band": "credit",
+   "local_title": "Film Studies",
+   "common_code": "FTVE",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:moreno_valley|IAT|credit",
+   "college": "moreno_valley",
+   "code": "IAT",
+   "band": "credit",
+   "local_title": "Industrial Automation",
+   "common_code": "MANU",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
   },
   {
    "key": "SUBJ:moreno_valley|MIS|whole",
@@ -4613,6 +8333,42 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:mt_san_antonio|ACCS|credit",
+   "college": "mt_san_antonio",
+   "code": "ACCS",
+   "band": "credit",
+   "local_title": "Access",
+   "common_code": "DSPS",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:mt_san_antonio|AGAG|credit",
+   "college": "mt_san_antonio",
+   "code": "AGAG",
+   "band": "credit",
+   "local_title": "Agriculture: General Subjects",
+   "common_code": "AGRI",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:mt_san_antonio|APIS|credit",
+   "college": "mt_san_antonio",
+   "code": "APIS",
+   "band": "credit",
+   "local_title": "Asian American and Pacific Islander Studies",
+   "common_code": "ETHS",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:mt_san_antonio|ARTC|credit",
    "college": "mt_san_antonio",
    "code": "ARTC",
@@ -4637,6 +8393,30 @@
    "at": "2026-12-01"
   },
   {
+   "key": "SUBJ:mt_san_antonio|ARTZ|credit",
+   "college": "mt_san_antonio",
+   "code": "ARTZ",
+   "band": "credit",
+   "local_title": "Art: Special Studio Arts",
+   "common_code": "ARTS",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:mt_san_antonio|CISM|credit",
+   "college": "mt_san_antonio",
+   "code": "CISM",
+   "band": "credit",
+   "local_title": "Computer Information Systems: Management",
+   "common_code": "ITIS",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:mt_san_antonio|CITZ|nc:citizenship-for-immigrants",
    "college": "mt_san_antonio",
    "code": "CITZ",
@@ -4647,6 +8427,66 @@
    "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:mt_san_antonio|DSPS|credit",
+   "college": "mt_san_antonio",
+   "code": "DSPS",
+   "band": "credit",
+   "local_title": "Disability Support Programs and Services",
+   "common_code": "DSPS",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:mt_san_antonio|ENGT|credit",
+   "college": "mt_san_antonio",
+   "code": "ENGT",
+   "band": "credit",
+   "local_title": "Engineering Technology",
+   "common_code": "ENGT",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:mt_san_antonio|HTL|credit",
+   "college": "mt_san_antonio",
+   "code": "HTL",
+   "band": "credit",
+   "local_title": "Histotechnology",
+   "common_code": "HTEC",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:mt_san_antonio|HT|credit",
+   "college": "mt_san_antonio",
+   "code": "HT",
+   "band": "credit",
+   "local_title": "Histotechnology",
+   "common_code": "HTEC",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:mt_san_antonio|ID|credit",
+   "college": "mt_san_antonio",
+   "code": "ID",
+   "band": "credit",
+   "local_title": "Interior Design",
+   "common_code": "INTD",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
   },
   {
    "key": "SUBJ:mt_san_antonio|MUSA|credit",
@@ -4673,6 +8513,42 @@
    "at": "2026-12-01"
   },
   {
+   "key": "SUBJ:mt_san_antonio|PAP|credit",
+   "college": "mt_san_antonio",
+   "code": "PAP",
+   "band": "credit",
+   "local_title": "Physician Assistant Preparation",
+   "common_code": "HTEC",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:mt_san_antonio|R-TV|credit",
+   "college": "mt_san_antonio",
+   "code": "R-TV",
+   "band": "credit",
+   "local_title": "Radio & Television",
+   "common_code": "BRDC",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:mt_san_antonio|READ|credit",
+   "college": "mt_san_antonio",
+   "code": "READ",
+   "band": "credit",
+   "local_title": "Reading",
+   "common_code": "READ",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:mt_san_antonio|ZOOL|credit",
    "college": "mt_san_antonio",
    "code": "ZOOL",
@@ -4697,6 +8573,18 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:mt_san_jacinto|AUD|credit",
+   "college": "mt_san_jacinto",
+   "code": "AUD",
+   "band": "credit",
+   "local_title": "Audio Production",
+   "common_code": "MUSC",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:mt_san_jacinto|CTZN|nc:citizenship-for-immigrants",
    "college": "mt_san_jacinto",
    "code": "CTZN",
@@ -4707,6 +8595,18 @@
    "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:mt_san_jacinto|ED|credit",
+   "college": "mt_san_jacinto",
+   "code": "ED",
+   "band": "credit",
+   "local_title": "Education/Teacher Preparation",
+   "common_code": "EDUC",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
   },
   {
    "key": "SUBJ:mt_san_jacinto|GED|nc:elementary-and-secondary-basic-skills",
@@ -4721,6 +8621,18 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:mt_san_jacinto|HEP|credit",
+   "college": "mt_san_jacinto",
+   "code": "HEP",
+   "band": "credit",
+   "local_title": null,
+   "common_code": null,
+   "not_a_subject": true,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:mt_san_jacinto|HS|credit",
    "college": "mt_san_jacinto",
    "code": "HS",
@@ -4731,6 +8643,18 @@
    "title_generated": null,
    "who": "Sam",
    "at": "2026-12-31"
+  },
+  {
+   "key": "SUBJ:mt_san_jacinto|IPP|credit",
+   "college": "mt_san_jacinto",
+   "code": "IPP",
+   "band": "credit",
+   "local_title": "Interpreter Preparation",
+   "common_code": "SLNG",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
   },
   {
    "key": "SUBJ:mt_san_jacinto|LL|nc:elementary-and-secondary-basic-skills",
@@ -4755,6 +8679,30 @@
    "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:mt_san_jacinto|ORA|credit",
+   "college": "mt_san_jacinto",
+   "code": "ORA",
+   "band": "credit",
+   "local_title": "Oracle",
+   "common_code": "ITIS",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:mt_san_jacinto|OTEC|credit",
+   "college": "mt_san_jacinto",
+   "code": "OTEC",
+   "band": "credit",
+   "local_title": "Office Technology",
+   "common_code": "BSOT",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
   },
   {
    "key": "SUBJ:napa_valley|ABEN|nc:english-as-a-second-language-esl",
@@ -4865,6 +8813,30 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:norco|ALR|credit",
+   "college": "norco",
+   "code": "ALR",
+   "band": "credit",
+   "local_title": "Reading (Academic Literacy and Reading)",
+   "common_code": "READ",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:norco|ENP|credit",
+   "college": "norco",
+   "code": "ENP",
+   "band": "credit",
+   "local_title": "Entrepreneurship",
+   "common_code": "BUSI",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:norco|ENP|nc:short-term-vocational",
    "college": "norco",
    "code": "ENP",
@@ -4887,6 +8859,18 @@
    "title_generated": null,
    "who": "Sam",
    "at": "2026-12-11"
+  },
+  {
+   "key": "SUBJ:norco|SCA|credit",
+   "college": "norco",
+   "code": "SCA",
+   "band": "credit",
+   "local_title": "Supply Chain Automation",
+   "common_code": "MANU",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
   },
   {
    "key": "SUBJ:north_orange_continuing_education|ACAR|nc:short-term-vocational",
@@ -5285,6 +9269,18 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:ohlone|AF|credit",
+   "college": "ohlone",
+   "code": "AF",
+   "band": "credit",
+   "local_title": "Aerospace Studies",
+   "common_code": "MILS",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:ohlone|BA|credit",
    "college": "ohlone",
    "code": "BA",
@@ -5297,6 +9293,66 @@
    "at": "2026-12-31"
   },
   {
+   "key": "SUBJ:ohlone|BSM|credit",
+   "college": "ohlone",
+   "code": "BSM",
+   "band": "credit",
+   "local_title": "Business Supervision and Management",
+   "common_code": "MGMT",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:ohlone|ID|credit",
+   "college": "ohlone",
+   "code": "ID",
+   "band": "credit",
+   "local_title": "Interior Design",
+   "common_code": "INTD",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:ohlone|IS|credit",
+   "college": "ohlone",
+   "code": "IS",
+   "band": "credit",
+   "local_title": "Interdisciplinary Studies",
+   "common_code": "IDST",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:ohlone|LSP|credit",
+   "college": "ohlone",
+   "code": "LSP",
+   "band": "credit",
+   "local_title": "Library Science",
+   "common_code": "LSKL",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:ohlone|RT|credit",
+   "college": "ohlone",
+   "code": "RT",
+   "band": "credit",
+   "local_title": "Respiratory Therapist",
+   "common_code": "RSPT",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:orange_coast|CA|credit",
    "college": "orange_coast",
    "code": "CA",
@@ -5307,6 +9363,18 @@
    "title_generated": null,
    "who": "Sam",
    "at": "2026-12-31"
+  },
+  {
+   "key": "SUBJ:orange_coast|CFT|credit",
+   "college": "orange_coast",
+   "code": "CFT",
+   "band": "credit",
+   "local_title": "Composite and Fabrication Technology",
+   "common_code": "PLST",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
   },
   {
    "key": "SUBJ:orange_coast|COS|nc:short-term-vocational",
@@ -5333,6 +9401,102 @@
    "at": "2026-12-01"
   },
   {
+   "key": "SUBJ:orange_coast|FN|credit",
+   "college": "orange_coast",
+   "code": "FN",
+   "band": "credit",
+   "local_title": "Foods & Nutrition",
+   "common_code": "FDNT",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:orange_coast|HTEL|credit",
+   "college": "orange_coast",
+   "code": "HTEL",
+   "band": "credit",
+   "local_title": "Hotel Management",
+   "common_code": "HOSP",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:orange_coast|ID|credit",
+   "college": "orange_coast",
+   "code": "ID",
+   "band": "credit",
+   "local_title": "Interior Design",
+   "common_code": "INTD",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:orange_coast|IMVR|credit",
+   "college": "orange_coast",
+   "code": "IMVR",
+   "band": "credit",
+   "local_title": "Immersive Media Virtual Reality",
+   "common_code": "MULT",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:orange_coast|INHL|credit",
+   "college": "orange_coast",
+   "code": "INHL",
+   "band": "credit",
+   "local_title": "Integrative Health",
+   "common_code": "HLTH",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:orange_coast|IT|credit",
+   "college": "orange_coast",
+   "code": "IT",
+   "band": "credit",
+   "local_title": "Computer Information Systems",
+   "common_code": "ITIS",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:orange_coast|MARA|credit",
+   "college": "orange_coast",
+   "code": "MARA",
+   "band": "credit",
+   "local_title": "Marine Activities",
+   "common_code": "TRNS",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:orange_coast|NS|credit",
+   "college": "orange_coast",
+   "code": "NS",
+   "band": "credit",
+   "local_title": "Natural Science",
+   "common_code": "ENGR",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:orange_coast|PHMT|nc:short-term-vocational",
    "college": "orange_coast",
    "code": "PHMT",
@@ -5343,6 +9507,18 @@
    "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:orange_coast|PSG|credit",
+   "college": "orange_coast",
+   "code": "PSG",
+   "band": "credit",
+   "local_title": "Polysomnography",
+   "common_code": "SONO",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
   },
   {
    "key": "SUBJ:oxnard|AT|credit",
@@ -5357,6 +9533,54 @@
    "at": "2026-12-31"
   },
   {
+   "key": "SUBJ:oxnard|BRS|credit",
+   "college": "oxnard",
+   "code": "BRS",
+   "band": "credit",
+   "local_title": "Border Studies",
+   "common_code": "ETHN",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:oxnard|MST|credit",
+   "college": "oxnard",
+   "code": "MST",
+   "band": "credit",
+   "local_title": "Marine Studies",
+   "common_code": "BIOL",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:oxnard|PG|credit",
+   "college": "oxnard",
+   "code": "PG",
+   "band": "credit",
+   "local_title": "Personal Growth",
+   "common_code": "COUN",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:oxnard|READ|credit",
+   "college": "oxnard",
+   "code": "READ",
+   "band": "credit",
+   "local_title": "Reading",
+   "common_code": "READ",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:palo_verde|FST|credit",
    "college": "palo_verde",
    "code": "FST",
@@ -5367,6 +9591,42 @@
    "title_generated": null,
    "who": "Sam",
    "at": "2026-12-31"
+  },
+  {
+   "key": "SUBJ:palo_verde|NSC|credit",
+   "college": "palo_verde",
+   "code": "NSC",
+   "band": "credit",
+   "local_title": "Nursing Science Clinical",
+   "common_code": "HTEC",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:palo_verde|SPE|credit",
+   "college": "palo_verde",
+   "code": "SPE",
+   "band": "credit",
+   "local_title": "Speech",
+   "common_code": "COMM",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:palomar|AIS|credit",
+   "college": "palomar",
+   "code": "AIS",
+   "band": "credit",
+   "local_title": "American Indian Studies",
+   "common_code": "ETHA",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
   },
   {
    "key": "SUBJ:palomar|ARTI|credit",
@@ -5391,6 +9651,66 @@
    "title_generated": null,
    "who": "Sam",
    "at": "2026-12-31"
+  },
+  {
+   "key": "SUBJ:palomar|CFT|credit",
+   "college": "palomar",
+   "code": "CFT",
+   "band": "credit",
+   "local_title": "Cabinet and Furniture Technology",
+   "common_code": "WWKF",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:palomar|CMPST|credit",
+   "college": "palomar",
+   "code": "CMPST",
+   "band": "credit",
+   "local_title": "Composites",
+   "common_code": "PLST",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:palomar|DMT|credit",
+   "college": "palomar",
+   "code": "DMT",
+   "band": "credit",
+   "local_title": "Diesel Mechanics Technology",
+   "common_code": "DIES",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:palomar|ID|credit",
+   "college": "palomar",
+   "code": "ID",
+   "band": "credit",
+   "local_title": "Interior Design",
+   "common_code": "INTD",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:palomar|IT|credit",
+   "college": "palomar",
+   "code": "IT",
+   "band": "credit",
+   "local_title": "Industrial Technology",
+   "common_code": "INDT",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
   },
   {
    "key": "SUBJ:palomar|N ABED|nc:elementary-and-secondary-basic-skills",
@@ -5561,6 +9881,30 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:palomar|READ|credit",
+   "college": "palomar",
+   "code": "READ",
+   "band": "credit",
+   "local_title": "Reading",
+   "common_code": "READ",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:palomar|ZEVTEC|credit",
+   "college": "palomar",
+   "code": "ZEVTEC",
+   "band": "credit",
+   "local_title": "Zero Emissions Vehicle Technology",
+   "common_code": "DIES",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:pasadena_city|ABE|nc:elementary-and-secondary-basic-skills",
    "college": "pasadena_city",
    "code": "ABE",
@@ -5583,6 +9927,18 @@
    "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:pasadena_city|AT|credit",
+   "college": "pasadena_city",
+   "code": "AT",
+   "band": "credit",
+   "local_title": "Anesthesia Technology",
+   "common_code": "HLTH",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
   },
   {
    "key": "SUBJ:pasadena_city|CHDN|nc:short-term-vocational",
@@ -5633,6 +9989,18 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:pasadena_city|FLNG|credit",
+   "college": "pasadena_city",
+   "code": "FLNG",
+   "band": "credit",
+   "local_title": "Foreign Language",
+   "common_code": "FLNG",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:pasadena_city|GRFN|nc:short-term-vocational",
    "college": "pasadena_city",
    "code": "GRFN",
@@ -5645,6 +10013,18 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:pasadena_city|HLSC|credit",
+   "college": "pasadena_city",
+   "code": "HLSC",
+   "band": "credit",
+   "local_title": "Health Science",
+   "common_code": "HLTH",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:pasadena_city|HLTN|nc:short-term-vocational",
    "college": "pasadena_city",
    "code": "HLTN",
@@ -5655,6 +10035,18 @@
    "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:pasadena_city|HOSP|credit",
+   "college": "pasadena_city",
+   "code": "HOSP",
+   "band": "credit",
+   "local_title": "Hospitality",
+   "common_code": "CULN",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
   },
   {
    "key": "SUBJ:pasadena_city|HSE|nc:elementary-and-secondary-basic-skills",
@@ -5753,6 +10145,18 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:pasadena_city|PHCA|credit",
+   "college": "pasadena_city",
+   "code": "PHCA",
+   "band": "credit",
+   "local_title": "Personal Health Care Assistant",
+   "common_code": "HTEC",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:pasadena_city|TRLN|nc:short-term-vocational",
    "college": "pasadena_city",
    "code": "TRLN",
@@ -5775,6 +10179,30 @@
    "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
+  },
+  {
+   "key": "SUBJ:porterville|HOSP|credit",
+   "college": "porterville",
+   "code": "HOSP",
+   "band": "credit",
+   "local_title": "Hospitality",
+   "common_code": "HOSP",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:porterville|OFFT|credit",
+   "college": "porterville",
+   "code": "OFFT",
+   "band": "credit",
+   "local_title": "Office Technology",
+   "common_code": "BSOT",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
   },
   {
    "key": "SUBJ:porterville|VESL|nc:english-as-a-second-language-esl",
@@ -5801,6 +10229,42 @@
    "at": "2026-12-31"
   },
   {
+   "key": "SUBJ:reedley|DEVSER|credit",
+   "college": "reedley",
+   "code": "DEVSER",
+   "band": "credit",
+   "local_title": "Developmental Services",
+   "common_code": "DSPS",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:reedley|FAME|credit",
+   "college": "reedley",
+   "code": "FAME",
+   "band": "credit",
+   "local_title": "Advanced Manufacturing",
+   "common_code": "MANU",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:reedley|FN|credit",
+   "college": "reedley",
+   "code": "FN",
+   "band": "credit",
+   "local_title": "Foods and Nutrition",
+   "common_code": "FDNT",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:reedley|IS|credit",
    "college": "reedley",
    "code": "IS",
@@ -5813,6 +10277,18 @@
    "at": "2026-12-31"
   },
   {
+   "key": "SUBJ:reedley|IT|credit",
+   "college": "reedley",
+   "code": "IT",
+   "band": "credit",
+   "local_title": "Industrial Technology",
+   "common_code": "INDT",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:reedley|LITEC|nc:elementary-and-secondary-basic-skills",
    "college": "reedley",
    "code": "LITEC",
@@ -5823,6 +10299,30 @@
    "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
+  },
+  {
+   "key": "SUBJ:reedley|NAT|credit",
+   "college": "reedley",
+   "code": "NAT",
+   "band": "credit",
+   "local_title": "Nursing Assistant Training",
+   "common_code": "HTEC",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:reedley|OT|credit",
+   "college": "reedley",
+   "code": "OT",
+   "band": "credit",
+   "local_title": "Office Technology",
+   "common_code": "BSOT",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
   },
   {
    "key": "SUBJ:reedley|ST|nc:elementary-and-secondary-basic-skills",
@@ -5859,6 +10359,102 @@
    "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:reedley|WGSS|credit",
+   "college": "reedley",
+   "code": "WGSS",
+   "band": "credit",
+   "local_title": "Women's Gender & Sexuality Studies",
+   "common_code": "WMST",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:rio_hondo|DSCI|credit",
+   "college": "rio_hondo",
+   "code": "DSCI",
+   "band": "credit",
+   "local_title": "Data Science",
+   "common_code": "MATH",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:rio_hondo|ENGT|credit",
+   "college": "rio_hondo",
+   "code": "ENGT",
+   "band": "credit",
+   "local_title": "Engineering Technology",
+   "common_code": "ENGT",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:rio_hondo|ET|credit",
+   "college": "rio_hondo",
+   "code": "ET",
+   "band": "credit",
+   "local_title": "Environmental Technology",
+   "common_code": "ENVS",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:rio_hondo|GAD|credit",
+   "college": "rio_hondo",
+   "code": "GAD",
+   "band": "credit",
+   "local_title": "Game Design",
+   "common_code": "MULT",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:rio_hondo|HEFR|credit",
+   "college": "rio_hondo",
+   "code": "HEFR",
+   "band": "credit",
+   "local_title": "Heat and Frost",
+   "common_code": "CNST",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:rio_hondo|HOSP|credit",
+   "college": "rio_hondo",
+   "code": "HOSP",
+   "band": "credit",
+   "local_title": "Hospitality",
+   "common_code": "HOSP",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:rio_hondo|HS|credit",
+   "college": "rio_hondo",
+   "code": "HS",
+   "band": "credit",
+   "local_title": "Health Sciences",
+   "common_code": "HLTH",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
   },
   {
    "key": "SUBJ:rio_hondo|MUST|credit",
@@ -5981,6 +10577,126 @@
    "at": "2026-12-01"
   },
   {
+   "key": "SUBJ:rio_hondo|OENG|credit",
+   "college": "rio_hondo",
+   "code": "OENG",
+   "band": "credit",
+   "local_title": "Operating Engineers",
+   "common_code": "CNST",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:rio_hondo|ORTH|credit",
+   "college": "rio_hondo",
+   "code": "ORTH",
+   "band": "credit",
+   "local_title": "Orthopedic Technology",
+   "common_code": "HTEC",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:rio_hondo|RDIO|credit",
+   "college": "rio_hondo",
+   "code": "RDIO",
+   "band": "credit",
+   "local_title": "Radio",
+   "common_code": "BRDC",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:rio_hondo|READ|credit",
+   "college": "rio_hondo",
+   "code": "READ",
+   "band": "credit",
+   "local_title": "Reading and Study Skills",
+   "common_code": "READ",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:rio_hondo|TCED|credit",
+   "college": "rio_hondo",
+   "code": "TCED",
+   "band": "credit",
+   "local_title": "Technical Education",
+   "common_code": "OSHA",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:rio_hondo|VOCB|credit",
+   "college": "rio_hondo",
+   "code": "VOCB",
+   "band": "credit",
+   "local_title": "Vocabulary",
+   "common_code": "ENGL",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:riverside_city|ENP|credit",
+   "college": "riverside_city",
+   "code": "ENP",
+   "band": "credit",
+   "local_title": "Entrepreneurship",
+   "common_code": "BUSI",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:riverside_city|FST|credit",
+   "college": "riverside_city",
+   "code": "FST",
+   "band": "credit",
+   "local_title": "Film Studies",
+   "common_code": "FTVE",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:riverside_city|MIL|credit",
+   "college": "riverside_city",
+   "code": "MIL",
+   "band": "credit",
+   "local_title": "Military Science",
+   "common_code": "MILS",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:riverside_city|NNA|credit",
+   "college": "riverside_city",
+   "code": "NNA",
+   "band": "credit",
+   "local_title": "Nursing Assistant",
+   "common_code": "HTEC",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:riverside_city|SCE|nc:courses-for-older-adults",
    "college": "riverside_city",
    "code": "SCE",
@@ -5991,6 +10707,30 @@
    "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
+  },
+  {
+   "key": "SUBJ:sacramento_city|COMDE|credit",
+   "college": "sacramento_city",
+   "code": "COMDE",
+   "band": "credit",
+   "local_title": "Community Leadership Development",
+   "common_code": "COUN",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:sacramento_city|ENGLB|credit",
+   "college": "sacramento_city",
+   "code": "ENGLB",
+   "band": "credit",
+   "local_title": "English - Laboratory",
+   "common_code": "ENGL",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
   },
   {
    "key": "SUBJ:sacramento_city|ET|credit",
@@ -6017,6 +10757,42 @@
    "at": "2026-12-01"
   },
   {
+   "key": "SUBJ:sacramento_city|INDS|credit",
+   "college": "sacramento_city",
+   "code": "INDS",
+   "band": "credit",
+   "local_title": "Science Technology Engineering and Math",
+   "common_code": "IDST",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:sacramento_city|RAILR|credit",
+   "college": "sacramento_city",
+   "code": "RAILR",
+   "band": "credit",
+   "local_title": "Railroad Operations",
+   "common_code": "TRNS",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:sacramento_city|SURVY|credit",
+   "college": "sacramento_city",
+   "code": "SURVY",
+   "band": "credit",
+   "local_title": "Surveying",
+   "common_code": "ENSP",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:sacramento_city|TAFILM|credit",
    "college": "sacramento_city",
    "code": "TAFILM",
@@ -6039,6 +10815,18 @@
    "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
+  },
+  {
+   "key": "SUBJ:saddleback|CIMA|credit",
+   "college": "saddleback",
+   "code": "CIMA",
+   "band": "credit",
+   "local_title": "Computer Info Management Applications",
+   "common_code": "BSOT",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
   },
   {
    "key": "SUBJ:saddleback|CNA|nc:short-term-vocational",
@@ -6305,6 +11093,42 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:saddleback|ET|credit",
+   "college": "saddleback",
+   "code": "ET",
+   "band": "credit",
+   "local_title": "Electronic Technology",
+   "common_code": "ELET",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:saddleback|FA|credit",
+   "college": "saddleback",
+   "code": "FA",
+   "band": "credit",
+   "local_title": "Fine Arts",
+   "common_code": "ARTS",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:saddleback|FN|credit",
+   "college": "saddleback",
+   "code": "FN",
+   "band": "credit",
+   "local_title": "Culinary Arts",
+   "common_code": "CULN",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:saddleback|HS|credit",
    "college": "saddleback",
    "code": "HS",
@@ -6315,6 +11139,18 @@
    "title_generated": null,
    "who": "Sam",
    "at": "2026-12-31"
+  },
+  {
+   "key": "SUBJ:saddleback|ID|credit",
+   "college": "saddleback",
+   "code": "ID",
+   "band": "credit",
+   "local_title": "Interior Design",
+   "common_code": "INTD",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
   },
   {
    "key": "SUBJ:saddleback|PHIT|nc:short-term-vocational",
@@ -6377,6 +11213,150 @@
    "at": "2026-12-01"
   },
   {
+   "key": "SUBJ:san_bernardino_valley|FN|credit",
+   "college": "san_bernardino_valley",
+   "code": "FN",
+   "band": "credit",
+   "local_title": "Foods and Nutrition",
+   "common_code": "FDNT",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:san_bernardino_valley|HOSP|credit",
+   "college": "san_bernardino_valley",
+   "code": "HOSP",
+   "band": "credit",
+   "local_title": "Hospitality Management",
+   "common_code": "HOSP",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:san_bernardino_valley|LPPS|credit",
+   "college": "san_bernardino_valley",
+   "code": "LPPS",
+   "band": "credit",
+   "local_title": "Law, Public Policy, and Society",
+   "common_code": "LEGL",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:san_bernardino_valley|PSYTCH|credit",
+   "college": "san_bernardino_valley",
+   "code": "PSYTCH",
+   "band": "credit",
+   "local_title": "Psychiatric Technology",
+   "common_code": "NURP",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:san_bernardino_valley|READ|credit",
+   "college": "san_bernardino_valley",
+   "code": "READ",
+   "band": "credit",
+   "local_title": "Reading and Literacy",
+   "common_code": "READ",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:san_bernardino_valley|TECALC|credit",
+   "college": "san_bernardino_valley",
+   "code": "TECALC",
+   "band": "credit",
+   "local_title": "Technical Calculations",
+   "common_code": "MATH",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:san_diego_city|BCAS|credit",
+   "college": "san_diego_city",
+   "code": "BCAS",
+   "band": "credit",
+   "local_title": "Black Contractor's Association Studies",
+   "common_code": "CARP",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:san_diego_city|CRES|credit",
+   "college": "san_diego_city",
+   "code": "CRES",
+   "band": "credit",
+   "local_title": "Conflict Resolution",
+   "common_code": "PCST",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:san_diego_city|DMPR|credit",
+   "college": "san_diego_city",
+   "code": "DMPR",
+   "band": "credit",
+   "local_title": "Digital Media Production",
+   "common_code": "MULT",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:san_diego_city|DSPS|credit",
+   "college": "san_diego_city",
+   "code": "DSPS",
+   "band": "credit",
+   "local_title": "Disability Support Programs and Services",
+   "common_code": "DSPS",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:san_diego_city|ELCT|credit",
+   "college": "san_diego_city",
+   "code": "ELCT",
+   "band": "credit",
+   "local_title": "Electricity",
+   "common_code": "ELEC",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:san_diego_city|LBAS|credit",
+   "college": "san_diego_city",
+   "code": "LBAS",
+   "band": "credit",
+   "local_title": "Liberal Arts and Sciences",
+   "common_code": "IDST",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:san_diego_city|MUSC|credit",
    "college": "san_diego_city",
    "code": "MUSC",
@@ -6389,6 +11369,78 @@
    "at": "2026-12-11"
   },
   {
+   "key": "SUBJ:san_diego_city|SOLR|credit",
+   "college": "san_diego_city",
+   "code": "SOLR",
+   "band": "credit",
+   "local_title": "Solar",
+   "common_code": "HVAC",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:san_diego_mesa|ALLH|credit",
+   "college": "san_diego_mesa",
+   "code": "ALLH",
+   "band": "credit",
+   "local_title": "Allied Health",
+   "common_code": "HTEC",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:san_diego_mesa|DSPS|credit",
+   "college": "san_diego_mesa",
+   "code": "DSPS",
+   "band": "credit",
+   "local_title": "Disability Support Programs and Services",
+   "common_code": "DSPS",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:san_diego_mesa|HOSP|credit",
+   "college": "san_diego_mesa",
+   "code": "HOSP",
+   "band": "credit",
+   "local_title": "Hospitality",
+   "common_code": "HOSP",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:san_diego_miramar|AUDI|credit",
+   "college": "san_diego_miramar",
+   "code": "AUDI",
+   "band": "credit",
+   "local_title": "Audio Production & Engineering",
+   "common_code": "MUSC",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:san_diego_miramar|DSPS|credit",
+   "college": "san_diego_miramar",
+   "code": "DSPS",
+   "band": "credit",
+   "local_title": "Disability Support Programs and Services",
+   "common_code": "DSPS",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:san_diego_miramar|EDUC|nc:elementary-and-secondary-basic-skills",
    "college": "san_diego_miramar",
    "code": "EDUC",
@@ -6399,6 +11451,18 @@
    "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
+  },
+  {
+   "key": "SUBJ:san_diego_miramar|MLTT|credit",
+   "college": "san_diego_miramar",
+   "code": "MLTT",
+   "band": "credit",
+   "local_title": "Medical Laboratory Technician Training",
+   "common_code": "HTEC",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
   },
   {
    "key": "SUBJ:san_diego_of_continuing_education|ABED|nc:elementary-and-secondary-basic-skills",
@@ -6773,6 +11837,42 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:san_joaquin_delta|A-CON|credit",
+   "college": "san_joaquin_delta",
+   "code": "A-CON",
+   "band": "credit",
+   "local_title": "Construction Technology: Apprenticeship",
+   "common_code": "PLMB",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:san_joaquin_delta|A-ELE|credit",
+   "college": "san_joaquin_delta",
+   "code": "A-ELE",
+   "band": "credit",
+   "local_title": "Electrical Apprenticeship",
+   "common_code": "ELEC",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:san_joaquin_delta|A-IND|credit",
+   "college": "san_joaquin_delta",
+   "code": "A-IND",
+   "band": "credit",
+   "local_title": "Industrial Apprenticeship",
+   "common_code": "MANU",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:san_joaquin_delta|ALTW|nc:courses-for-persons-with-substantial-disabilities",
    "college": "san_joaquin_delta",
    "code": "ALTW",
@@ -6783,6 +11883,18 @@
    "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:san_joaquin_delta|CIVIL|credit",
+   "college": "san_joaquin_delta",
+   "code": "CIVIL",
+   "band": "credit",
+   "local_title": "Civilization",
+   "common_code": "HUMA",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
   },
   {
    "key": "SUBJ:san_joaquin_delta|DV ED|nc:elementary-and-secondary-basic-skills",
@@ -6807,6 +11919,30 @@
    "title_generated": null,
    "who": "Sam",
    "at": "2026-12-31"
+  },
+  {
+   "key": "SUBJ:san_joaquin_delta|ID|credit",
+   "college": "san_joaquin_delta",
+   "code": "ID",
+   "band": "credit",
+   "local_title": "Interior Design",
+   "common_code": "INTD",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:san_jose_city|DISABLED STUDENTS PROGRAMS AND SERVICES (DSPS)|credit",
+   "college": "san_jose_city",
+   "code": "DISABLED STUDENTS PROGRAMS AND SERVICES (DSPS)",
+   "band": "credit",
+   "local_title": "Disabled Students Programs and Services",
+   "common_code": "DSPS",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
   },
   {
    "key": "SUBJ:san_jose_city|DISABLED STUDENTS PROGRAMS AND SERVICES (DSPS)|nc:courses-for-persons-with-substantial-disabilities",
@@ -6857,6 +11993,42 @@
    "at": "2026-12-01"
   },
   {
+   "key": "SUBJ:san_jose_city|HEALTH SCIENCE (HSCI)|credit",
+   "college": "san_jose_city",
+   "code": "HEALTH SCIENCE (HSCI)",
+   "band": "credit",
+   "local_title": "Health Science",
+   "common_code": "HLTH",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:san_jose_city|HEALTH SCIENCES (HSCI)|credit",
+   "college": "san_jose_city",
+   "code": "HEALTH SCIENCES (HSCI)",
+   "band": "credit",
+   "local_title": "Health Sciences",
+   "common_code": "HLTH",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:san_jose_city|LIBRARY STUDIES (LIB)|credit",
+   "college": "san_jose_city",
+   "code": "LIBRARY STUDIES (LIB)",
+   "band": "credit",
+   "local_title": "Library Studies",
+   "common_code": "LIBR",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:santa_ana|ABE|nc:elementary-and-secondary-basic-skills",
    "college": "santa_ana",
    "code": "ABE",
@@ -6891,6 +12063,18 @@
    "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:santa_ana|EMLS|credit",
+   "college": "santa_ana",
+   "code": "EMLS",
+   "band": "credit",
+   "local_title": "English for Multilingual Students",
+   "common_code": "ESOL",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
   },
   {
    "key": "SUBJ:santa_ana|ESL|credit",
@@ -7001,6 +12185,18 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:santa_ana|INFO|credit",
+   "college": "santa_ana",
+   "code": "INFO",
+   "band": "credit",
+   "local_title": "Information Studies",
+   "common_code": "LIBR",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:santa_ana|LRN|nc:elementary-and-secondary-basic-skills",
    "college": "santa_ana",
    "code": "LRN",
@@ -7025,6 +12221,18 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:santa_ana|OS|credit",
+   "college": "santa_ana",
+   "code": "OS",
+   "band": "credit",
+   "local_title": "Occupational Studies",
+   "common_code": "OCTA",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:santa_ana|PRNT|nc:parenting",
    "college": "santa_ana",
    "code": "PRNT",
@@ -7035,6 +12243,18 @@
    "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:santa_ana|READ|credit",
+   "college": "santa_ana",
+   "code": "READ",
+   "band": "credit",
+   "local_title": "English - Reading",
+   "common_code": "READ",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
   },
   {
    "key": "SUBJ:santa_ana|SAFE|nc:health-and-safety",
@@ -7181,6 +12401,30 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:santa_barbara_city|CNA|credit",
+   "college": "santa_barbara_city",
+   "code": "CNA",
+   "band": "credit",
+   "local_title": "Certified Nursing Assistant",
+   "common_code": "HTEC",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:santa_barbara_city|COMP|credit",
+   "college": "santa_barbara_city",
+   "code": "COMP",
+   "band": "credit",
+   "local_title": "Computer Applications and Office Management",
+   "common_code": "BSOT",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:santa_barbara_city|CRAO|nc:courses-for-older-adults",
    "college": "santa_barbara_city",
    "code": "CRAO",
@@ -7239,6 +12483,18 @@
    "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:santa_barbara_city|DSPS|credit",
+   "college": "santa_barbara_city",
+   "code": "DSPS",
+   "band": "credit",
+   "local_title": "Disability Services and Programs",
+   "common_code": "DSPS",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
   },
   {
    "key": "SUBJ:santa_barbara_city|ECEP|nc:parenting",
@@ -7311,6 +12567,18 @@
    "title_generated": true,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:santa_barbara_city|FS|credit",
+   "college": "santa_barbara_city",
+   "code": "FS",
+   "band": "credit",
+   "local_title": "Film and Media Studies",
+   "common_code": "FTVE",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
   },
   {
    "key": "SUBJ:santa_barbara_city|GED|nc:elementary-and-secondary-basic-skills",
@@ -7481,6 +12749,18 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:santa_barbara_city|ID|credit",
+   "college": "santa_barbara_city",
+   "code": "ID",
+   "band": "credit",
+   "local_title": "Interior Design",
+   "common_code": "INTD",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:santa_barbara_city|MATNC|nc:short-term-vocational",
    "college": "santa_barbara_city",
    "code": "MATNC",
@@ -7505,6 +12785,18 @@
    "at": "2026-12-01"
   },
   {
+   "key": "SUBJ:santa_barbara_city|TIS|credit",
+   "college": "santa_barbara_city",
+   "code": "TIS",
+   "band": "credit",
+   "local_title": "Translation and Interpretation",
+   "common_code": "CINT",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:santa_barbara_city|TUTW|nc:short-term-vocational",
    "college": "santa_barbara_city",
    "code": "TUTW",
@@ -7527,6 +12819,18 @@
    "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:santa_monica|AQUA|credit",
+   "college": "santa_monica",
+   "code": "AQUA",
+   "band": "credit",
+   "local_title": "Aquaculture",
+   "common_code": "AGPR",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
   },
   {
    "key": "SUBJ:santa_monica|BCYCLE|nc:short-term-vocational",
@@ -7589,6 +12893,30 @@
    "at": "2026-12-01"
   },
   {
+   "key": "SUBJ:santa_monica|DMPOST|credit",
+   "college": "santa_monica",
+   "code": "DMPOST",
+   "band": "credit",
+   "local_title": "Digital Media Post-Production",
+   "common_code": "MULT",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:santa_monica|ET|credit",
+   "college": "santa_monica",
+   "code": "ET",
+   "band": "credit",
+   "local_title": "Entertainment Technology",
+   "common_code": "MULT",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:santa_monica|HHA|nc:short-term-vocational",
    "college": "santa_monica",
    "code": "HHA",
@@ -7625,6 +12953,18 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:santa_monica|IXD|credit",
+   "college": "santa_monica",
+   "code": "IXD",
+   "band": "credit",
+   "local_title": "Interaction Design",
+   "common_code": "MULT",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:santa_monica|KNIT|nc:short-term-vocational",
    "college": "santa_monica",
    "code": "KNIT",
@@ -7647,6 +12987,42 @@
    "title_generated": true,
    "who": "Sam",
    "at": "2026-12-01"
+  },
+  {
+   "key": "SUBJ:santa_monica|OT|credit",
+   "college": "santa_monica",
+   "code": "OT",
+   "band": "credit",
+   "local_title": "Occupational Therapy",
+   "common_code": "OCTA",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:santa_monica|PV|credit",
+   "college": "santa_monica",
+   "code": "PV",
+   "band": "credit",
+   "local_title": "Photovoltaic Systems",
+   "common_code": "HVAC",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:santa_monica|SCI|credit",
+   "college": "santa_monica",
+   "code": "SCI",
+   "band": "credit",
+   "local_title": "Science – General Studies",
+   "common_code": "PHSC",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
   },
   {
    "key": "SUBJ:santa_monica|SECRTR|nc:short-term-vocational",
@@ -7685,6 +13061,18 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:santa_monica|STUGOV|credit",
+   "college": "santa_monica",
+   "code": "STUGOV",
+   "band": "credit",
+   "local_title": "Student Activities",
+   "common_code": "COUN",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:santa_rosa_junior|APE|nc:courses-for-persons-with-substantial-disabilities",
    "college": "santa_rosa_junior",
    "code": "APE",
@@ -7709,6 +13097,18 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:santa_rosa_junior|CSKL|credit",
+   "college": "santa_rosa_junior",
+   "code": "CSKL",
+   "band": "credit",
+   "local_title": "College Skills",
+   "common_code": "COUN",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:santa_rosa_junior|CSKL|nc:elementary-and-secondary-basic-skills",
    "college": "santa_rosa_junior",
    "code": "CSKL",
@@ -7719,6 +13119,114 @@
    "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
+  },
+  {
+   "key": "SUBJ:santa_rosa_junior|DRD|credit",
+   "college": "santa_rosa_junior",
+   "code": "DRD",
+   "band": "credit",
+   "local_title": "Disability Resources Departmnt",
+   "common_code": "DSPS",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:santa_rosa_junior|EMLS|credit",
+   "college": "santa_rosa_junior",
+   "code": "EMLS",
+   "band": "credit",
+   "local_title": "English for Multilingual Students",
+   "common_code": "ESOL",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:santa_rosa_junior|ENST|credit",
+   "college": "santa_rosa_junior",
+   "code": "ENST",
+   "band": "credit",
+   "local_title": "Environmental Technology",
+   "common_code": "ENVS",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:santa_rosa_junior|ESHP|credit",
+   "college": "santa_rosa_junior",
+   "code": "ESHP",
+   "band": "credit",
+   "local_title": "Entrepreneurship",
+   "common_code": "BUSI",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:santa_rosa_junior|HLC|credit",
+   "college": "santa_rosa_junior",
+   "code": "HLC",
+   "band": "credit",
+   "local_title": "Health Care",
+   "common_code": "HLTH",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:santa_rosa_junior|HLE|credit",
+   "college": "santa_rosa_junior",
+   "code": "HLE",
+   "band": "credit",
+   "local_title": "Health Education",
+   "common_code": "HLTH",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:santa_rosa_junior|HOSP|credit",
+   "college": "santa_rosa_junior",
+   "code": "HOSP",
+   "band": "credit",
+   "local_title": "Hospitality",
+   "common_code": "HOSP",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:santa_rosa_junior|KAQUA|credit",
+   "college": "santa_rosa_junior",
+   "code": "KAQUA",
+   "band": "credit",
+   "local_title": "Kinesiology Aquatics",
+   "common_code": "KINE",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:santa_rosa_junior|LIR|credit",
+   "college": "santa_rosa_junior",
+   "code": "LIR",
+   "band": "credit",
+   "local_title": "Library & Information Resource",
+   "common_code": "LIBR",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
   },
   {
    "key": "SUBJ:santa_rosa_junior|LIR|nc:elementary-and-secondary-basic-skills",
@@ -7745,6 +13253,30 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:santa_rosa_junior|NRA|credit",
+   "college": "santa_rosa_junior",
+   "code": "NRA",
+   "band": "credit",
+   "local_title": "Nursing- Aide",
+   "common_code": "HTEC",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:santa_rosa_junior|SUAG|credit",
+   "college": "santa_rosa_junior",
+   "code": "SUAG",
+   "band": "credit",
+   "local_title": "Sustainable Agriculture",
+   "common_code": "AGPR",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:santa_rosa_junior|VE|nc:courses-for-persons-with-substantial-disabilities",
    "college": "santa_rosa_junior",
    "code": "VE",
@@ -7755,6 +13287,18 @@
    "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:santa_rosa_junior|WINE|credit",
+   "college": "santa_rosa_junior",
+   "code": "WINE",
+   "band": "credit",
+   "local_title": "Wine Studies",
+   "common_code": "AGPR",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
   },
   {
    "key": "SUBJ:santiago_canyon|ABE|nc:elementary-and-secondary-basic-skills",
@@ -7791,6 +13335,18 @@
    "title_generated": true,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:santiago_canyon|ELCT|credit",
+   "college": "santiago_canyon",
+   "code": "ELCT",
+   "band": "credit",
+   "local_title": "Electrician",
+   "common_code": "ELEC",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
   },
   {
    "key": "SUBJ:santiago_canyon|HSART|nc:elementary-and-secondary-basic-skills",
@@ -7889,6 +13445,18 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:santiago_canyon|INFO|credit",
+   "college": "santiago_canyon",
+   "code": "INFO",
+   "band": "credit",
+   "local_title": "Information Studies",
+   "common_code": "LIBR",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:santiago_canyon|MATHCE|nc:elementary-and-secondary-basic-skills",
    "college": "santiago_canyon",
    "code": "MATHCE",
@@ -7937,6 +13505,18 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:santiago_canyon|READ|credit",
+   "college": "santiago_canyon",
+   "code": "READ",
+   "band": "credit",
+   "local_title": "Reading",
+   "common_code": "READ",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:santiago_canyon|SSD|nc:courses-for-persons-with-substantial-disabilities",
    "college": "santiago_canyon",
    "code": "SSD",
@@ -7947,6 +13527,18 @@
    "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:santiago_canyon|TELV|credit",
+   "college": "santiago_canyon",
+   "code": "TELV",
+   "band": "credit",
+   "local_title": "Television/Video Communications",
+   "common_code": "FTVE",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
   },
   {
    "key": "SUBJ:santiago_canyon|VBUS|nc:short-term-vocational",
@@ -8009,6 +13601,42 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:shasta|AGSA|credit",
+   "college": "shasta",
+   "code": "AGSA",
+   "band": "credit",
+   "local_title": "Ag – Sustainable Agriculture",
+   "common_code": "AGPR",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:shasta|AGVIT|credit",
+   "college": "shasta",
+   "code": "AGVIT",
+   "band": "credit",
+   "local_title": "Ag – Viticulture",
+   "common_code": "AGPR",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:shasta|HOSP|credit",
+   "college": "shasta",
+   "code": "HOSP",
+   "band": "credit",
+   "local_title": "Hospitality",
+   "common_code": "HOSP",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:sierra|IT|credit",
    "college": "sierra",
    "code": "IT",
@@ -8021,6 +13649,90 @@
    "at": "2026-12-31"
   },
   {
+   "key": "SUBJ:sierra|NRSA|credit",
+   "college": "sierra",
+   "code": "NRSA",
+   "band": "credit",
+   "local_title": "Nursing Assistant",
+   "common_code": "HTEC",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:sierra|RISE|credit",
+   "college": "sierra",
+   "code": "RISE",
+   "band": "credit",
+   "local_title": "Rise",
+   "common_code": "COUN",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:sierra|SKDV|credit",
+   "college": "sierra",
+   "code": "SKDV",
+   "band": "credit",
+   "local_title": "Skill Development",
+   "common_code": "LSKL",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:skyline|ADAP|credit",
+   "college": "skyline",
+   "code": "ADAP",
+   "band": "credit",
+   "local_title": "Kinesiology – Adaptive Physical Education",
+   "common_code": "PEDS",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:skyline|BARB|credit",
+   "college": "skyline",
+   "code": "BARB",
+   "band": "credit",
+   "local_title": "Barbering",
+   "common_code": "BARB",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:skyline|COMP|credit",
+   "college": "skyline",
+   "code": "COMP",
+   "band": "credit",
+   "local_title": "Obj-Oriented Prgrm DE",
+   "common_code": "COMP",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:skyline|EDAC|credit",
+   "college": "skyline",
+   "code": "EDAC",
+   "band": "credit",
+   "local_title": "Educational Access",
+   "common_code": "DSPS",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:skyline|ESTI|credit",
    "college": "skyline",
    "code": "ESTI",
@@ -8031,6 +13743,18 @@
    "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
+  },
+  {
+   "key": "SUBJ:skyline|ESTM|credit",
+   "college": "skyline",
+   "code": "ESTM",
+   "band": "credit",
+   "local_title": "Solar Photovoltaics (Pv) Systems and Markets",
+   "common_code": "HVAC",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
   },
   {
    "key": "SUBJ:skyline|LSKL|nc:elementary-and-secondary-basic-skills",
@@ -8055,6 +13779,42 @@
    "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
+  },
+  {
+   "key": "SUBJ:solano_community|FLNG|credit",
+   "college": "solano_community",
+   "code": "FLNG",
+   "band": "credit",
+   "local_title": "Foreign Language",
+   "common_code": "FLNG",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:solano_community|OCED|credit",
+   "college": "solano_community",
+   "code": "OCED",
+   "band": "credit",
+   "local_title": "Occupational Education",
+   "common_code": "WEXP",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:solano_community|OT|credit",
+   "college": "solano_community",
+   "code": "OT",
+   "band": "credit",
+   "local_title": "Office Technology",
+   "common_code": "BSOT",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
   },
   {
    "key": "SUBJ:solano_community|TUTR|nc:elementary-and-secondary-basic-skills",
@@ -8093,6 +13853,30 @@
    "at": "2026-12-31"
   },
   {
+   "key": "SUBJ:southwestern|CNA|credit",
+   "college": "southwestern",
+   "code": "CNA",
+   "band": "credit",
+   "local_title": "Certified Nursing Assistant",
+   "common_code": "HTEC",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:southwestern|ES/S|credit",
+   "college": "southwestern",
+   "code": "ES/S",
+   "band": "credit",
+   "local_title": "Exercise Science/Specialized",
+   "common_code": "PEDS",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:southwestern|ESL|credit",
    "college": "southwestern",
    "code": "ESL",
@@ -8105,6 +13889,66 @@
    "at": "2026-11-23T08:57:51."
   },
   {
+   "key": "SUBJ:southwestern|FS|credit",
+   "college": "southwestern",
+   "code": "FS",
+   "band": "credit",
+   "local_title": "Fire Science Technology",
+   "common_code": "FIRE",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:southwestern|REC|credit",
+   "college": "southwestern",
+   "code": "REC",
+   "band": "credit",
+   "local_title": "Recreation and Leisure Studies",
+   "common_code": "RECR",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:taft|BUSN|credit",
+   "college": "taft",
+   "code": "BUSN",
+   "band": "credit",
+   "local_title": "Business",
+   "common_code": "BUSI",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:taft|CTRP|credit",
+   "college": "taft",
+   "code": "CTRP",
+   "band": "credit",
+   "local_title": "Court Reporting",
+   "common_code": "CTRP",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:taft|EDTC|credit",
+   "college": "taft",
+   "code": "EDTC",
+   "band": "credit",
+   "local_title": "Educational Technology",
+   "common_code": "EDTC",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:taft|TUTR|nc:elementary-and-secondary-basic-skills",
    "college": "taft",
    "code": "TUTR",
@@ -8115,6 +13959,54 @@
    "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:ventura|ANPH|credit",
+   "college": "ventura",
+   "code": "ANPH",
+   "band": "credit",
+   "local_title": "Anatomy/Physiology",
+   "common_code": "BIOL",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:ventura|DM|credit",
+   "college": "ventura",
+   "code": "DM",
+   "band": "credit",
+   "local_title": "Diesel Mechanics",
+   "common_code": "DIES",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:ventura|HS|credit",
+   "college": "ventura",
+   "code": "HS",
+   "band": "credit",
+   "local_title": "Health Sciences",
+   "common_code": "HLTH",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:ventura|NS|credit",
+   "college": "ventura",
+   "code": "NS",
+   "band": "credit",
+   "local_title": "Nursing Science",
+   "common_code": "NRSR",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
   },
   {
    "key": "SUBJ:victor_valley|ADPE|nc:health-and-safety",
@@ -8177,6 +14069,30 @@
    "at": "2026-12-01"
   },
   {
+   "key": "SUBJ:victor_valley|CARDEV|credit",
+   "college": "victor_valley",
+   "code": "CARDEV",
+   "band": "credit",
+   "local_title": "Career Development",
+   "common_code": "COUN",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:victor_valley|CART|credit",
+   "college": "victor_valley",
+   "code": "CART",
+   "band": "credit",
+   "local_title": "Commercial Art",
+   "common_code": "ARTD",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:victor_valley|CDL|nc:short-term-vocational",
    "college": "victor_valley",
    "code": "CDL",
@@ -8189,6 +14105,54 @@
    "at": "2026-12-01"
   },
   {
+   "key": "SUBJ:victor_valley|CHEMH|credit",
+   "college": "victor_valley",
+   "code": "CHEMH",
+   "band": "credit",
+   "local_title": "Chemistry Honors",
+   "common_code": "CHEM",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:victor_valley|CONTCH|credit",
+   "college": "victor_valley",
+   "code": "CONTCH",
+   "band": "credit",
+   "local_title": "Construction Technology",
+   "common_code": "CNST",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:victor_valley|ELCT|credit",
+   "college": "victor_valley",
+   "code": "ELCT",
+   "band": "credit",
+   "local_title": "Electronics and Computer Technology",
+   "common_code": "ELCT",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:victor_valley|ELS|credit",
+   "college": "victor_valley",
+   "code": "ELS",
+   "band": "credit",
+   "local_title": "English Language Skills",
+   "common_code": "ESOL",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:victor_valley|ENVT|nc:short-term-vocational",
    "college": "victor_valley",
    "code": "ENVT",
@@ -8199,6 +14163,30 @@
    "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:victor_valley|HISTH|credit",
+   "college": "victor_valley",
+   "code": "HISTH",
+   "band": "credit",
+   "local_title": "History Honors",
+   "common_code": "HIST",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:victor_valley|MERT|credit",
+   "college": "victor_valley",
+   "code": "MERT",
+   "band": "credit",
+   "local_title": "Media and Entertainment Technology",
+   "common_code": "MULT",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
   },
   {
    "key": "SUBJ:victor_valley|MNLO|nc:short-term-vocational",
@@ -8223,6 +14211,18 @@
    "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:victor_valley|RESPIRATORY THERAPY|credit",
+   "college": "victor_valley",
+   "code": "RESPIRATORY THERAPY",
+   "band": "credit",
+   "local_title": "Respiratory Therapy",
+   "common_code": "RSPT",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
   },
   {
    "key": "SUBJ:victor_valley|TUTR|nc:elementary-and-secondary-basic-skills",
@@ -8273,6 +14273,18 @@
    "at": "2026-12-03"
   },
   {
+   "key": "SUBJ:west_los_angeles|EET|credit",
+   "college": "west_los_angeles",
+   "code": "EET",
+   "band": "credit",
+   "local_title": "Engineering, Electrical Technology",
+   "common_code": "ELCT",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:west_los_angeles|ESL NC|nc:english-as-a-second-language-esl",
    "college": "west_los_angeles",
    "code": "ESL NC",
@@ -8297,6 +14309,30 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:west_los_angeles|FAM & CS|credit",
+   "college": "west_los_angeles",
+   "code": "FAM & CS",
+   "band": "credit",
+   "local_title": "Family and Consumer Studies",
+   "common_code": "FCSH",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:west_los_angeles|GAD|credit",
+   "college": "west_los_angeles",
+   "code": "GAD",
+   "band": "credit",
+   "local_title": "Game Art and Design",
+   "common_code": "MULT",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:west_los_angeles|THEATER|credit",
    "college": "west_los_angeles",
    "code": "THEATER",
@@ -8319,6 +14355,30 @@
    "title_generated": null,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:west_valley|BUSN|credit",
+   "college": "west_valley",
+   "code": "BUSN",
+   "band": "credit",
+   "local_title": "Business Administration",
+   "common_code": "BUSI",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:west_valley|ELED|credit",
+   "college": "west_valley",
+   "code": "ELED",
+   "band": "credit",
+   "local_title": "Elementary Education",
+   "common_code": "EDUC",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
   },
   {
    "key": "SUBJ:west_valley|NCAD|nc:courses-for-older-adults",
@@ -8453,6 +14513,18 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:west_valley|SJST|credit",
+   "college": "west_valley",
+   "code": "SJST",
+   "band": "credit",
+   "local_title": "Social Justice Studies",
+   "common_code": "ETHS",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:woodland_community|ESOL|nc:english-as-a-second-language-esl",
    "college": "woodland_community",
    "code": "ESOL",
@@ -8477,6 +14549,30 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:woodland_community|SPECH|credit",
+   "college": "woodland_community",
+   "code": "SPECH",
+   "band": "credit",
+   "local_title": "Communication",
+   "common_code": "COMM",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:yuba|LEARN|credit",
+   "college": "yuba",
+   "code": "LEARN",
+   "band": "credit",
+   "local_title": "Learning and Development",
+   "common_code": "LSKL",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
    "key": "SUBJ:yuba|LEARN|nc:elementary-and-secondary-basic-skills",
    "college": "yuba",
    "code": "LEARN",
@@ -8487,6 +14583,54 @@
    "title_generated": null,
    "who": "Sam",
    "at": "2026-12-01"
+  },
+  {
+   "key": "SUBJ:yuba|MCOMM|credit",
+   "college": "yuba",
+   "code": "MCOMM",
+   "band": "credit",
+   "local_title": "Mass Communications",
+   "common_code": "BRDC",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:yuba|PSYCT|credit",
+   "college": "yuba",
+   "code": "PSYCT",
+   "band": "credit",
+   "local_title": "Psychiatric Technology",
+   "common_code": "NURP",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:yuba|READ|credit",
+   "college": "yuba",
+   "code": "READ",
+   "band": "credit",
+   "local_title": "Reading",
+   "common_code": "READ",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
+  },
+  {
+   "key": "SUBJ:yuba|SPECH|credit",
+   "college": "yuba",
+   "code": "SPECH",
+   "band": "credit",
+   "local_title": "Speech",
+   "common_code": "COMM",
+   "not_a_subject": null,
+   "title_generated": null,
+   "who": "Sam",
+   "at": "2027-01-01"
   }
  ],
  "statewide": [

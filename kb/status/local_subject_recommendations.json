@@ -131,8 +131,8 @@
  },
  "common_code": {
   "scores": {
-   "title": 95,
-   "own_courses": 94,
+   "title": 97,
+   "own_courses": 59,
    "same_code_statewide": 59,
    "family_rule": 90
   },
@@ -203,16 +203,16 @@
   },
   "rows_the_subject_map_settles": {
    "own_courses": {
-    "right": 33,
-    "asked": 33
+    "right": 2,
+    "asked": 2
    },
    "same_code_statewide": {
-    "right": 8,
-    "asked": 8
+    "right": 0,
+    "asked": 0
    },
    "title": {
-    "right": 139,
-    "asked": 146
+    "right": 94,
+    "asked": 96
    }
   }
  },
@@ -253,14 +253,12 @@
     "matched": 53
    },
    "film-studies-ftve": {
-    "already": 32,
+    "already": 34,
     "courses_flags": 8,
-    "guarded": 2,
     "matched": 34
    },
    "film-studies-ftve:FTVE": {
-    "already": 32,
-    "guarded": 2
+    "already": 34
    },
    "nc-clear-cut-mq": {
     "already": 424,
@@ -4225,10 +4223,10 @@
      "FST",
      "film-studies-ftve",
      "FTVE",
-     null,
-     "guarded",
-     null,
-     "unmapped",
+     "FTVE",
+     "already",
+     "person",
+     "subject_decision",
      "Film Studies",
      1,
      0,
@@ -5765,10 +5763,10 @@
      "FST",
      "film-studies-ftve",
      "FTVE",
-     null,
-     "guarded",
-     null,
-     "unmapped",
+     "FTVE",
+     "already",
+     "person",
+     "subject_decision",
      "Film Studies",
      6,
      0,
@@ -20859,11 +20857,11 @@
  },
  "web_searches_filed": 313,
  "totals": {
-  "common_90_plus": 124,
+  "common_90_plus": 1,
   "common_no_code_yet": 100,
-  "common_none": 116,
-  "common_under_60": 94,
-  "no_common": 434,
+  "common_none": 111,
+  "common_under_60": 123,
+  "no_common": 335,
   "no_title": 81,
   "noncredit_common": 71,
   "noncredit_no_common": 259,
@@ -20898,16 +20896,6 @@
       "from": "noncredit_category",
       "category": "Workforce Preparation",
       "why": "The category has no common subject code yet: its dominant COCI noncredit category, Workforce Preparation (1 of 1 noncredit courses, 100%)."
-     }
-    },
-    {
-     "code": "ET",
-     "common": {
-      "code": "ENGT",
-      "discipline": "Engineering Technology",
-      "confidence": 95,
-      "from": "title",
-      "why": "The title names the discipline Engineering Technology."
      }
     },
     {
@@ -20952,26 +20940,6 @@
      }
     },
     {
-     "code": "HOSP",
-     "common": {
-      "code": "CULN",
-      "discipline": "Culinary Arts/Food Technology",
-      "confidence": 94,
-      "from": "own_courses",
-      "why": "5 of 6 of its courses with an M-ID sit under CULN."
-     }
-    },
-    {
-     "code": "IT",
-     "common": {
-      "code": "INDT",
-      "discipline": "Industrial Technology",
-      "confidence": 95,
-      "from": "title",
-      "why": "The title names the discipline Industrial Technology."
-     }
-    },
-    {
      "code": "NURX",
      "common": {
       "code": "HLSN",
@@ -20991,16 +20959,6 @@
       "from": "noncredit_category",
       "category": "Workforce Preparation",
       "why": "The category has no common subject code yet: its dominant COCI noncredit category, Workforce Preparation (1 of 1 noncredit courses, 100%)."
-     }
-    },
-    {
-     "code": "RT",
-     "common": {
-      "code": "RADT",
-      "discipline": "Radiological Technology",
-      "confidence": 94,
-      "from": "own_courses",
-      "why": "2 of 2 of its courses with an M-ID sit under RADT."
      }
     },
     {
@@ -21024,7 +20982,7 @@
      "common": {
       "code": "WEXP",
       "discipline": "Work Experience Instructors",
-      "confidence": 94,
+      "confidence": 59,
       "from": "own_courses",
       "why": "2 of 2 of its courses with an M-ID sit under WEXP."
      }
@@ -21048,13 +21006,6 @@
         "why": "other colleges: 19 of 19 other colleges (all agree, right 94% of the time); course joins: 1 of 1 joined courses (few or mixed, right 50% of the time)."
        }
       ]
-     },
-     "common": {
-      "code": "SOCS",
-      "discipline": "Social Science",
-      "confidence": 59,
-      "from": "same_code_statewide",
-      "why": "31 of 36 courses under this code statewide sit under SOCS."
      }
     },
     {
@@ -21062,7 +21013,7 @@
      "common": {
       "code": "INDT",
       "discipline": "Industrial Technology",
-      "confidence": 94,
+      "confidence": 59,
       "from": "own_courses",
       "why": "18 of 21 of its courses with an M-ID sit under INDT."
      }
@@ -21072,19 +21023,9 @@
      "common": {
       "code": "INDT",
       "discipline": "Industrial Technology",
-      "confidence": 94,
+      "confidence": 59,
       "from": "own_courses",
       "why": "10 of 11 of its courses with an M-ID sit under INDT."
-     }
-    },
-    {
-     "code": "IS",
-     "common": {
-      "code": "SOCS",
-      "discipline": "Social Science",
-      "confidence": 94,
-      "from": "own_courses",
-      "why": "5 of 5 of its courses with an M-ID sit under SOCS."
      }
     },
     {
@@ -21092,7 +21033,7 @@
      "common": {
       "code": "CARP",
       "discipline": "Carpentry",
-      "confidence": 94,
+      "confidence": 59,
       "from": "own_courses",
       "why": "13 of 15 of its courses with an M-ID sit under CARP."
      }
@@ -21102,7 +21043,7 @@
      "common": {
       "code": "STMF",
       "discipline": "Steamfitting",
-      "confidence": 94,
+      "confidence": 59,
       "from": "own_courses",
       "why": "25 of 31 of its courses with an M-ID sit under STMF."
      }
@@ -21135,16 +21076,6 @@
      }
     },
     {
-     "code": "CA",
-     "common": {
-      "code": "CULN",
-      "discipline": "Culinary Arts/Food Technology",
-      "confidence": 59,
-      "from": "same_code_statewide",
-      "why": "87 of 112 courses under this code statewide sit under CULN."
-     }
-    },
-    {
      "code": "LAC",
      "common": {
       "code": "BSKL",
@@ -21164,16 +21095,6 @@
       "from": "noncredit_category",
       "category": "Workforce Preparation",
       "why": "The category has no common subject code yet: its dominant COCI noncredit category, Workforce Preparation (4 of 4 noncredit courses, 100%)."
-     }
-    },
-    {
-     "code": "NS",
-     "common": {
-      "code": "NSCP",
-      "discipline": "Nursing Science/Clinical Practice",
-      "confidence": 95,
-      "from": "title",
-      "why": "The title names the discipline Nursing Science/Clinical Practice."
      }
     },
     {
@@ -21237,16 +21158,6 @@
      }
     },
     {
-     "code": "HOSP",
-     "common": {
-      "code": "CULN",
-      "discipline": "Culinary Arts/Food Technology",
-      "confidence": 59,
-      "from": "same_code_statewide",
-      "why": "98 of 115 courses under this code statewide sit under CULN."
-     }
-    },
-    {
      "code": "OFFT",
      "common": {
       "code": null,
@@ -21260,33 +21171,8 @@
    ]
   },
   {
-   "slug": "barstow_community",
-   "rows": [
-    {
-     "code": "ELCT",
-     "common": {
-      "code": "ELCT",
-      "discipline": "Electronic Technology",
-      "confidence": 94,
-      "from": "own_courses",
-      "why": "7 of 7 of its courses with an M-ID sit under ELCT."
-     }
-    }
-   ]
-  },
-  {
    "slug": "butte",
    "rows": [
-    {
-     "code": "FN",
-     "common": {
-      "code": "FDNT",
-      "discipline": "Nutritional Science/Dietetics",
-      "confidence": 94,
-      "from": "own_courses",
-      "why": "3 of 5 of its courses with an M-ID sit under FDNT."
-     }
-    },
     {
      "code": "OLS",
      "common": {
@@ -21296,16 +21182,6 @@
       "from": "noncredit_category",
       "category": "Workforce Preparation",
       "why": "The category has no common subject code yet: its dominant COCI noncredit category, Workforce Preparation (8 of 9 noncredit courses, 89%)."
-     }
-    },
-    {
-     "code": "RT",
-     "common": {
-      "code": "RSPT",
-      "discipline": "Respiratory Technologies",
-      "confidence": 94,
-      "from": "own_courses",
-      "why": "10 of 11 of its courses with an M-ID sit under RSPT."
      }
     }
    ]
@@ -21344,19 +21220,9 @@
      "common": {
       "code": "IDST",
       "discipline": "Interdisciplinary Studies",
-      "confidence": 94,
+      "confidence": 59,
       "from": "own_courses",
       "why": "2 of 2 of its courses with an M-ID sit under IDST."
-     }
-    },
-    {
-     "code": "RT",
-     "common": {
-      "code": "RADT",
-      "discipline": "Radiological Technology",
-      "confidence": 94,
-      "from": "own_courses",
-      "why": "36 of 37 of its courses with an M-ID sit under RADT."
      }
     },
     {
@@ -21373,21 +21239,6 @@
    ]
   },
   {
-   "slug": "cerro_coso_community",
-   "rows": [
-    {
-     "code": "EMTC",
-     "common": {
-      "code": "EMST",
-      "discipline": "Emergency Medical Technologies",
-      "confidence": 94,
-      "from": "own_courses",
-      "why": "3 of 4 of its courses with an M-ID sit under EMST."
-     }
-    }
-   ]
-  },
-  {
    "slug": "chabot",
    "rows": [
     {
@@ -21395,7 +21246,7 @@
      "common": {
       "code": "ELEC",
       "discipline": "Electricity",
-      "confidence": 94,
+      "confidence": 59,
       "from": "own_courses",
       "why": "5 of 5 of its courses with an M-ID sit under ELEC."
      }
@@ -21405,7 +21256,7 @@
      "common": {
       "code": "OSHA",
       "discipline": "Industrial Safety",
-      "confidence": 94,
+      "confidence": 59,
       "from": "own_courses",
       "why": "6 of 7 of its courses with an M-ID sit under OSHA."
      }
@@ -21415,7 +21266,7 @@
      "common": {
       "code": "MACH",
       "discipline": "Machine Tool Technology",
-      "confidence": 94,
+      "confidence": 59,
       "from": "own_courses",
       "why": "14 of 21 of its courses with an M-ID sit under MACH."
      }
@@ -21425,7 +21276,7 @@
      "common": {
       "code": "INDT",
       "discipline": "Industrial Technology",
-      "confidence": 94,
+      "confidence": 59,
       "from": "own_courses",
       "why": "9 of 11 of its courses with an M-ID sit under INDT."
      }
@@ -21435,7 +21286,7 @@
      "common": {
       "code": "INDT",
       "discipline": "Industrial Technology",
-      "confidence": 94,
+      "confidence": 59,
       "from": "own_courses",
       "why": "7 of 10 of its courses with an M-ID sit under INDT."
      }
@@ -21445,19 +21296,9 @@
      "common": {
       "code": "HLTH",
       "discipline": "Health",
-      "confidence": 94,
+      "confidence": 59,
       "from": "own_courses",
       "why": "3 of 4 of its courses with an M-ID sit under HLTH."
-     }
-    },
-    {
-     "code": "PEAC",
-     "common": {
-      "code": "KINE",
-      "discipline": "Kinesiology",
-      "confidence": 94,
-      "from": "own_courses",
-      "why": "97 of 99 of its courses with an M-ID sit under KINE."
      }
     },
     {
@@ -21465,7 +21306,7 @@
      "common": {
       "code": "PLMB",
       "discipline": "Plumbing",
-      "confidence": 94,
+      "confidence": 59,
       "from": "own_courses",
       "why": "8 of 8 of its courses with an M-ID sit under PLMB."
      }
@@ -21475,7 +21316,7 @@
      "common": {
       "code": "PLMB",
       "discipline": "Plumbing",
-      "confidence": 94,
+      "confidence": 59,
       "from": "own_courses",
       "why": "14 of 15 of its courses with an M-ID sit under PLMB."
      }
@@ -21485,7 +21326,7 @@
      "common": {
       "code": "HVAC",
       "discipline": "Air Conditioning, Refrigeration, Heating",
-      "confidence": 94,
+      "confidence": 59,
       "from": "own_courses",
       "why": "8 of 9 of its courses with an M-ID sit under HVAC."
      }
@@ -21528,16 +21369,6 @@
    "slug": "city_of_san_francisco",
    "rows": [
     {
-     "code": "ET",
-     "common": {
-      "code": "ENGT",
-      "discipline": "Engineering Technology",
-      "confidence": 95,
-      "from": "title",
-      "why": "The title names the discipline Engineering Technology."
-     }
-    },
-    {
      "code": "SMBU",
      "common": {
       "code": null,
@@ -21565,43 +21396,13 @@
    "slug": "clovis_community",
    "rows": [
     {
-     "code": "FN",
-     "common": {
-      "code": "FDNT",
-      "discipline": "Nutritional Science/Dietetics",
-      "confidence": 59,
-      "from": "same_code_statewide",
-      "why": "33 of 46 courses under this code statewide sit under FDNT."
-     }
-    },
-    {
      "code": "HONORS",
      "common": {
       "code": "IDST",
       "discipline": "Interdisciplinary Studies",
-      "confidence": 94,
+      "confidence": 59,
       "from": "own_courses",
       "why": "4 of 5 of its courses with an M-ID sit under IDST."
-     }
-    },
-    {
-     "code": "HOSP",
-     "common": {
-      "code": "CULN",
-      "discipline": "Culinary Arts/Food Technology",
-      "confidence": 59,
-      "from": "same_code_statewide",
-      "why": "97 of 113 courses under this code statewide sit under CULN."
-     }
-    },
-    {
-     "code": "OT",
-     "common": {
-      "code": "BSOT",
-      "discipline": "Office Technologies",
-      "confidence": 59,
-      "from": "same_code_statewide",
-      "why": "41 of 59 courses under this code statewide sit under BSOT."
      }
     }
    ]
@@ -21609,16 +21410,6 @@
   {
    "slug": "coalinga",
    "rows": [
-    {
-     "code": "IS",
-     "common": {
-      "code": "IDST",
-      "discipline": "Interdisciplinary Studies",
-      "confidence": 95,
-      "from": "title",
-      "why": "The title names the discipline Interdisciplinary Studies."
-     }
-    },
     {
      "code": "NC",
      "common": {
@@ -21628,21 +21419,6 @@
       "from": "noncredit_category",
       "category": "Short-term Vocational",
       "why": "The noncredit MQ discipline of its dominant COCI noncredit category, Short-term Vocational (21 of 48 noncredit courses, 44%)."
-     }
-    }
-   ]
-  },
-  {
-   "slug": "coastline_community",
-   "rows": [
-    {
-     "code": "FN",
-     "common": {
-      "code": "FDNT",
-      "discipline": "Nutritional Science/Dietetics",
-      "confidence": 59,
-      "from": "same_code_statewide",
-      "why": "31 of 39 courses under this code statewide sit under FDNT."
      }
     }
    ]
@@ -21704,19 +21480,9 @@
      "common": {
       "code": "TRNS",
       "discipline": "Transportation",
-      "confidence": 94,
+      "confidence": 59,
       "from": "own_courses",
       "why": "5 of 5 of its courses with an M-ID sit under TRNS."
-     }
-    },
-    {
-     "code": "HOSP",
-     "common": {
-      "code": "CULN",
-      "discipline": "Culinary Arts/Food Technology",
-      "confidence": 94,
-      "from": "own_courses",
-      "why": "5 of 7 of its courses with an M-ID sit under CULN."
      }
     },
     {
@@ -21798,16 +21564,6 @@
   {
    "slug": "college_of_the_canyons",
    "rows": [
-    {
-     "code": "HOSP",
-     "common": {
-      "code": "CULN",
-      "discipline": "Culinary Arts/Food Technology",
-      "confidence": 94,
-      "from": "own_courses",
-      "why": "4 of 4 of its courses with an M-ID sit under CULN."
-     }
-    },
     {
      "code": "NC.ADMJ",
      "common": {
@@ -22203,16 +21959,6 @@
      }
     },
     {
-     "code": "IT",
-     "common": {
-      "code": "INDT",
-      "discipline": "Industrial Technology",
-      "confidence": 95,
-      "from": "title",
-      "why": "The title names the discipline Industrial Technology."
-     }
-    },
-    {
      "code": "SOCI",
      "title": {
       "title": "Sociology",
@@ -22269,16 +22015,6 @@
         "why": "other colleges: 23 of 27 other colleges (mixed, right 87% of the time); course joins: 1 of 1 joined courses (few or mixed, right 50% of the time)."
        }
       ]
-     }
-    },
-    {
-     "code": "IS",
-     "common": {
-      "code": "IDST",
-      "discipline": "Interdisciplinary Studies",
-      "confidence": 95,
-      "from": "title",
-      "why": "The title names the discipline Interdisciplinary Studies."
      }
     },
     {
@@ -22452,16 +22188,6 @@
       "category": "Workforce Preparation",
       "why": "The category has no common subject code yet: its dominant COCI noncredit category, Workforce Preparation (1 of 1 noncredit courses, 100%)."
      }
-    },
-    {
-     "code": "HOSP",
-     "common": {
-      "code": "CULN",
-      "discipline": "Culinary Arts/Food Technology",
-      "confidence": 59,
-      "from": "same_code_statewide",
-      "why": "98 of 115 courses under this code statewide sit under CULN."
-     }
     }
    ]
   },
@@ -22609,16 +22335,6 @@
      }
     },
     {
-     "code": "HOSP",
-     "common": {
-      "code": "CULN",
-      "discipline": "Culinary Arts/Food Technology",
-      "confidence": 59,
-      "from": "same_code_statewide",
-      "why": "97 of 113 courses under this code statewide sit under CULN."
-     }
-    },
-    {
      "code": "WELL",
      "common": {
       "code": "DSPN",
@@ -22675,33 +22391,8 @@
    ]
   },
   {
-   "slug": "de_anza",
-   "rows": [
-    {
-     "code": "LS",
-     "common": {
-      "code": "IDST",
-      "discipline": "Interdisciplinary Studies",
-      "confidence": 59,
-      "from": "same_code_statewide",
-      "why": "29 of 45 courses under this code statewide sit under IDST."
-     }
-    }
-   ]
-  },
-  {
    "slug": "diablo_valley",
    "rows": [
-    {
-     "code": "HOSP",
-     "common": {
-      "code": "CULN",
-      "discipline": "Culinary Arts/Food Technology",
-      "confidence": 95,
-      "from": "title",
-      "why": "The title names the discipline Culinary Arts/Food Technology."
-     }
-    },
     {
      "code": "WRKP",
      "common": {
@@ -22769,36 +22460,6 @@
    "slug": "el_camino",
    "rows": [
     {
-     "code": "C H",
-     "common": {
-      "code": "HLTH",
-      "discipline": "Health",
-      "confidence": 94,
-      "from": "own_courses",
-      "why": "2 of 3 of its courses with an M-ID sit under HLTH."
-     }
-    },
-    {
-     "code": "ET",
-     "common": {
-      "code": "ENGT",
-      "discipline": "Engineering Technology",
-      "confidence": 95,
-      "from": "title",
-      "why": "The title names the discipline Engineering Technology."
-     }
-    },
-    {
-     "code": "IT",
-     "common": {
-      "code": "INDT",
-      "discipline": "Industrial Technology",
-      "confidence": 95,
-      "from": "title",
-      "why": "The title names the discipline Industrial Technology."
-     }
-    },
-    {
      "code": "NATE",
      "common": {
       "code": null,
@@ -22857,7 +22518,7 @@
      "common": {
       "code": "ELEC",
       "discipline": "Electricity",
-      "confidence": 94,
+      "confidence": 59,
       "from": "own_courses",
       "why": "26 of 27 of its courses with an M-ID sit under ELEC."
      }
@@ -22867,7 +22528,7 @@
      "common": {
       "code": "SMTL",
       "discipline": "Sheet Metal",
-      "confidence": 95,
+      "confidence": 97,
       "from": "title",
       "why": "The title names the discipline Sheet Metal."
      }
@@ -22877,7 +22538,7 @@
      "common": {
       "code": "ELEC",
       "discipline": "Electricity",
-      "confidence": 94,
+      "confidence": 59,
       "from": "own_courses",
       "why": "6 of 6 of its courses with an M-ID sit under ELEC."
      }
@@ -22887,19 +22548,9 @@
      "common": {
       "code": "PLMB",
       "discipline": "Plumbing",
-      "confidence": 94,
+      "confidence": 59,
       "from": "own_courses",
       "why": "2 of 3 of its courses with an M-ID sit under PLMB."
-     }
-    },
-    {
-     "code": "R T",
-     "common": {
-      "code": "RADT",
-      "discipline": "Radiological Technology",
-      "confidence": 94,
-      "from": "own_courses",
-      "why": "35 of 35 of its courses with an M-ID sit under RADT."
      }
     }
    ]
@@ -22918,21 +22569,11 @@
      }
     },
     {
-     "code": "FN",
-     "common": {
-      "code": "FDNT",
-      "discipline": "Nutritional Science/Dietetics",
-      "confidence": 94,
-      "from": "own_courses",
-      "why": "6 of 6 of its courses with an M-ID sit under FDNT."
-     }
-    },
-    {
      "code": "HONORS",
      "common": {
       "code": "IDST",
       "discipline": "Interdisciplinary Studies",
-      "confidence": 94,
+      "confidence": 59,
       "from": "own_courses",
       "why": "4 of 5 of its courses with an M-ID sit under IDST."
      }
@@ -23002,26 +22643,6 @@
      }
     },
     {
-     "code": "AT",
-     "common": {
-      "code": "AUTO",
-      "discipline": "Automotive Technology",
-      "confidence": 59,
-      "from": "same_code_statewide",
-      "why": "179 of 225 courses under this code statewide sit under AUTO."
-     }
-    },
-    {
-     "code": "NS",
-     "common": {
-      "code": "NSCP",
-      "discipline": "Nursing Science/Clinical Practice",
-      "confidence": 95,
-      "from": "title",
-      "why": "The title names the discipline Nursing Science/Clinical Practice."
-     }
-    },
-    {
      "code": "OBT",
      "common": {
       "code": null,
@@ -23062,31 +22683,6 @@
    ]
   },
   {
-   "slug": "grossmont",
-   "rows": [
-    {
-     "code": "FS",
-     "common": {
-      "code": "FIRE",
-      "discipline": "Fire Technology",
-      "confidence": 59,
-      "from": "same_code_statewide",
-      "why": "115 of 144 courses under this code statewide sit under FIRE."
-     }
-    },
-    {
-     "code": "OT",
-     "common": {
-      "code": "BSOT",
-      "discipline": "Office Technologies",
-      "confidence": 59,
-      "from": "same_code_statewide",
-      "why": "42 of 55 courses under this code statewide sit under BSOT."
-     }
-    }
-   ]
-  },
-  {
    "slug": "imperial_valley",
    "rows": [
     {
@@ -23094,7 +22690,7 @@
      "common": {
       "code": "INDT",
       "discipline": "Industrial Technology",
-      "confidence": 94,
+      "confidence": 59,
       "from": "own_courses",
       "why": "4 of 4 of its courses with an M-ID sit under INDT."
      }
@@ -23104,7 +22700,7 @@
      "common": {
       "code": "INDT",
       "discipline": "Industrial Technology",
-      "confidence": 94,
+      "confidence": 59,
       "from": "own_courses",
       "why": "3 of 4 of its courses with an M-ID sit under INDT."
      }
@@ -23114,7 +22710,7 @@
      "common": {
       "code": "ELET",
       "discipline": "Electronics",
-      "confidence": 94,
+      "confidence": 59,
       "from": "own_courses",
       "why": "4 of 4 of its courses with an M-ID sit under ELET."
      }
@@ -23124,7 +22720,7 @@
      "common": {
       "code": "ELET",
       "discipline": "Electronics",
-      "confidence": 94,
+      "confidence": 59,
       "from": "own_courses",
       "why": "4 of 4 of its courses with an M-ID sit under ELET."
      }
@@ -23134,7 +22730,7 @@
      "common": {
       "code": "ELEC",
       "discipline": "Electricity",
-      "confidence": 94,
+      "confidence": 59,
       "from": "own_courses",
       "why": "3 of 4 of its courses with an M-ID sit under ELEC."
      }
@@ -23144,7 +22740,7 @@
      "common": {
       "code": "INDT",
       "discipline": "Industrial Technology",
-      "confidence": 94,
+      "confidence": 59,
       "from": "own_courses",
       "why": "3 of 4 of its courses with an M-ID sit under INDT."
      }
@@ -23154,7 +22750,7 @@
      "common": {
       "code": "INDT",
       "discipline": "Industrial Technology",
-      "confidence": 94,
+      "confidence": 59,
       "from": "own_courses",
       "why": "4 of 4 of its courses with an M-ID sit under INDT."
      }
@@ -23164,7 +22760,7 @@
      "common": {
       "code": "ELET",
       "discipline": "Electronics",
-      "confidence": 94,
+      "confidence": 59,
       "from": "own_courses",
       "why": "4 of 4 of its courses with an M-ID sit under ELET."
      }
@@ -23205,16 +22801,6 @@
         "why": "course joins: 3 of 3 joined courses (most courses agree, right 88% of the time); other colleges: 75 of 86 other colleges (mixed, right 87% of the time); sibling: code BIO at the same college (one letter apart, right 76% of the time)."
        }
       ]
-     }
-    },
-    {
-     "code": "ET",
-     "common": {
-      "code": "ELCT",
-      "discipline": "Electronic Technology",
-      "confidence": 95,
-      "from": "title",
-      "why": "The title names the discipline Electronic Technology."
      }
     },
     {
@@ -23276,7 +22862,7 @@
      "common": {
       "code": "CNST",
       "discipline": "Construction Technology",
-      "confidence": 94,
+      "confidence": 59,
       "from": "own_courses",
       "why": "15 of 18 of its courses with an M-ID sit under CNST."
      }
@@ -23286,7 +22872,7 @@
      "common": {
       "code": "TRNS",
       "discipline": "Transportation",
-      "confidence": 94,
+      "confidence": 59,
       "from": "own_courses",
       "why": "8 of 9 of its courses with an M-ID sit under TRNS."
      }
@@ -23296,19 +22882,9 @@
      "common": {
       "code": "INDT",
       "discipline": "Industrial Technology",
-      "confidence": 94,
+      "confidence": 59,
       "from": "own_courses",
       "why": "3 of 4 of its courses with an M-ID sit under INDT."
-     }
-    },
-    {
-     "code": "FST",
-     "common": {
-      "code": "FIRE",
-      "discipline": "Fire Technology",
-      "confidence": 94,
-      "from": "own_courses",
-      "why": "29 of 31 of its courses with an M-ID sit under FIRE."
      }
     },
     {
@@ -23391,51 +22967,6 @@
    ]
   },
   {
-   "slug": "lassen",
-   "rows": [
-    {
-     "code": "AT",
-     "common": {
-      "code": "AUTO",
-      "discipline": "Automotive Technology",
-      "confidence": 94,
-      "from": "own_courses",
-      "why": "16 of 20 of its courses with an M-ID sit under AUTO."
-     }
-    },
-    {
-     "code": "CA",
-     "common": {
-      "code": "BSOT",
-      "discipline": "Office Technologies",
-      "confidence": 94,
-      "from": "own_courses",
-      "why": "7 of 8 of its courses with an M-ID sit under BSOT."
-     }
-    },
-    {
-     "code": "FS",
-     "common": {
-      "code": "FIRE",
-      "discipline": "Fire Technology",
-      "confidence": 95,
-      "from": "title",
-      "why": "The title names the discipline Fire Technology."
-     }
-    },
-    {
-     "code": "IT",
-     "common": {
-      "code": "INDT",
-      "discipline": "Industrial Technology",
-      "confidence": 95,
-      "from": "title",
-      "why": "The title names the discipline Industrial Technology."
-     }
-    }
-   ]
-  },
-  {
    "slug": "lemoore",
    "rows": [
     {
@@ -23458,16 +22989,6 @@
         "why": "other colleges: 75 of 87 other colleges (mixed, right 87% of the time); sibling: code ART at the same college (one letter apart, right 76% of the time); course joins: 1 of 1 joined courses (few or mixed, right 50% of the time)."
        }
       ]
-     }
-    },
-    {
-     "code": "IS",
-     "common": {
-      "code": "IDST",
-      "discipline": "Interdisciplinary Studies",
-      "confidence": 95,
-      "from": "title",
-      "why": "The title names the discipline Interdisciplinary Studies."
      }
     },
     {
@@ -23582,7 +23103,7 @@
      "common": {
       "code": "ELEC",
       "discipline": "Electricity",
-      "confidence": 94,
+      "confidence": 59,
       "from": "own_courses",
       "why": "10 of 10 of its courses with an M-ID sit under ELEC."
      }
@@ -23654,43 +23175,13 @@
    "slug": "madera",
    "rows": [
     {
-     "code": "FN",
-     "common": {
-      "code": "FDNT",
-      "discipline": "Nutritional Science/Dietetics",
-      "confidence": 94,
-      "from": "own_courses",
-      "why": "2 of 2 of its courses with an M-ID sit under FDNT."
-     }
-    },
-    {
      "code": "HONORS",
      "common": {
       "code": "IDST",
       "discipline": "Interdisciplinary Studies",
-      "confidence": 94,
+      "confidence": 59,
       "from": "own_courses",
       "why": "5 of 6 of its courses with an M-ID sit under IDST."
-     }
-    },
-    {
-     "code": "IT",
-     "common": {
-      "code": "INDT",
-      "discipline": "Industrial Technology",
-      "confidence": 95,
-      "from": "title",
-      "why": "The title names the discipline Industrial Technology."
-     }
-    },
-    {
-     "code": "OT",
-     "common": {
-      "code": "BSOT",
-      "discipline": "Office Technologies",
-      "confidence": 94,
-      "from": "own_courses",
-      "why": "10 of 14 of its courses with an M-ID sit under BSOT."
      }
     }
    ]
@@ -23772,21 +23263,11 @@
      }
     },
     {
-     "code": "ELCT",
-     "common": {
-      "code": "ELCT",
-      "discipline": "Electronic Technology",
-      "confidence": 94,
-      "from": "own_courses",
-      "why": "21 of 23 of its courses with an M-ID sit under ELCT."
-     }
-    },
-    {
      "code": "HNRS",
      "common": {
       "code": "PHIL",
       "discipline": "Philosophy",
-      "confidence": 94,
+      "confidence": 59,
       "from": "own_courses",
       "why": "3 of 4 of its courses with an M-ID sit under PHIL."
      }
@@ -23881,16 +23362,6 @@
         "why": "other colleges: 23 of 27 other colleges (mixed, right 87% of the time); program titles: 2 of 10 programs (several agree, right 65% of the time); course joins: 1 of 1 joined courses (few or mixed, right 50% of the time)."
        }
       ]
-     }
-    },
-    {
-     "code": "HOSP",
-     "common": {
-      "code": "CULN",
-      "discipline": "Culinary Arts/Food Technology",
-      "confidence": 94,
-      "from": "own_courses",
-      "why": "2 of 3 of its courses with an M-ID sit under CULN."
      }
     },
     {
@@ -24099,67 +23570,12 @@
       "category": "Workforce Preparation",
       "why": "The category has no common subject code yet: its dominant COCI noncredit category, Workforce Preparation (4 of 5 noncredit courses, 80%)."
      }
-    },
-    {
-     "code": "VETT",
-     "common": {
-      "code": "AGRI",
-      "discipline": "Agriculture",
-      "confidence": 94,
-      "from": "own_courses",
-      "why": "2 of 2 of its courses with an M-ID sit under AGRI."
-     }
-    }
-   ]
-  },
-  {
-   "slug": "monterey_peninsula",
-   "rows": [
-    {
-     "code": "HOSP",
-     "common": {
-      "code": "CULN",
-      "discipline": "Culinary Arts/Food Technology",
-      "confidence": 94,
-      "from": "own_courses",
-      "why": "24 of 24 of its courses with an M-ID sit under CULN."
-     }
     }
    ]
   },
   {
    "slug": "moorpark",
    "rows": [
-    {
-     "code": "HOSP",
-     "common": {
-      "code": "CULN",
-      "discipline": "Culinary Arts/Food Technology",
-      "confidence": 94,
-      "from": "own_courses",
-      "why": "2 of 2 of its courses with an M-ID sit under CULN."
-     }
-    },
-    {
-     "code": "HS",
-     "common": {
-      "code": "HLTH",
-      "discipline": "Health",
-      "confidence": 94,
-      "from": "own_courses",
-      "why": "2 of 3 of its courses with an M-ID sit under HLTH."
-     }
-    },
-    {
-     "code": "NS",
-     "common": {
-      "code": "NSCP",
-      "discipline": "Nursing Science/Clinical Practice",
-      "confidence": 95,
-      "from": "title",
-      "why": "The title names the discipline Nursing Science/Clinical Practice."
-     }
-    },
     {
      "code": "SOCI",
      "title": {
@@ -24221,16 +23637,6 @@
      }
     },
     {
-     "code": "FST",
-     "common": {
-      "code": "FIRE",
-      "discipline": "Fire Technology",
-      "confidence": 59,
-      "from": "same_code_statewide",
-      "why": "100 of 125 courses under this code statewide sit under FIRE."
-     }
-    },
-    {
      "code": "PDS",
      "common": {
       "code": null,
@@ -24255,16 +23661,6 @@
       "from": "noncredit_category",
       "category": "Elementary and Secondary Basic Skills",
       "why": "The noncredit MQ discipline of its dominant COCI noncredit category, Elementary and Secondary Basic Skills (14 of 15 noncredit courses, 93%)."
-     }
-    },
-    {
-     "code": "R-TV",
-     "common": {
-      "code": "BRDC",
-      "discipline": "Broadcasting Technology",
-      "confidence": 94,
-      "from": "own_courses",
-      "why": "21 of 26 of its courses with an M-ID sit under BRDC."
      }
     }
    ]
@@ -24444,31 +23840,6 @@
    ]
   },
   {
-   "slug": "ohlone",
-   "rows": [
-    {
-     "code": "IS",
-     "common": {
-      "code": "IDST",
-      "discipline": "Interdisciplinary Studies",
-      "confidence": 95,
-      "from": "title",
-      "why": "The title names the discipline Interdisciplinary Studies."
-     }
-    },
-    {
-     "code": "RT",
-     "common": {
-      "code": "RSPT",
-      "discipline": "Respiratory Technologies",
-      "confidence": 94,
-      "from": "own_courses",
-      "why": "32 of 36 of its courses with an M-ID sit under RSPT."
-     }
-    }
-   ]
-  },
-  {
    "slug": "orange_coast",
    "rows": [
     {
@@ -24491,36 +23862,6 @@
         "why": "course joins: 4 of 4 joined courses (most courses agree, right 88% of the time); other colleges: 75 of 87 other colleges (mixed, right 87% of the time); sibling: code ART at the same college (one letter apart, right 76% of the time)."
        }
       ]
-     }
-    },
-    {
-     "code": "FN",
-     "common": {
-      "code": "FDNT",
-      "discipline": "Nutritional Science/Dietetics",
-      "confidence": 94,
-      "from": "own_courses",
-      "why": "10 of 10 of its courses with an M-ID sit under FDNT."
-     }
-    },
-    {
-     "code": "IT",
-     "common": {
-      "code": "ITIS",
-      "discipline": "Computer Information Systems",
-      "confidence": 95,
-      "from": "title",
-      "why": "The title names the discipline Computer Information Systems."
-     }
-    },
-    {
-     "code": "NS",
-     "common": {
-      "code": "NRSR",
-      "discipline": "Nursing",
-      "confidence": 59,
-      "from": "same_code_statewide",
-      "why": "79 of 89 courses under this code statewide sit under NRSR."
      }
     },
     {
@@ -24664,7 +24005,7 @@
      "common": {
       "code": "ELEC",
       "discipline": "Electricity",
-      "confidence": 94,
+      "confidence": 59,
       "from": "own_courses",
       "why": "8 of 8 of its courses with an M-ID sit under ELEC."
      }
@@ -24674,7 +24015,7 @@
      "common": {
       "code": "ELEC",
       "discipline": "Electricity",
-      "confidence": 94,
+      "confidence": 59,
       "from": "own_courses",
       "why": "10 of 11 of its courses with an M-ID sit under ELEC."
      }
@@ -24684,19 +24025,9 @@
      "common": {
       "code": "ELEC",
       "discipline": "Electricity",
-      "confidence": 94,
+      "confidence": 59,
       "from": "own_courses",
       "why": "8 of 8 of its courses with an M-ID sit under ELEC."
-     }
-    },
-    {
-     "code": "IT",
-     "common": {
-      "code": "INDT",
-      "discipline": "Industrial Technology",
-      "confidence": 95,
-      "from": "title",
-      "why": "The title names the discipline Industrial Technology."
      }
     },
     {
@@ -24771,16 +24102,6 @@
    "slug": "pasadena_city",
    "rows": [
     {
-     "code": "AT",
-     "common": {
-      "code": "HLTH",
-      "discipline": "Health",
-      "confidence": 94,
-      "from": "own_courses",
-      "why": "10 of 11 of its courses with an M-ID sit under HLTH."
-     }
-    },
-    {
      "code": "BLDN",
      "common": {
       "code": "VOCE",
@@ -24789,16 +24110,6 @@
       "from": "noncredit_category",
       "category": "Short-term Vocational",
       "why": "The noncredit MQ discipline of its dominant COCI noncredit category, Short-term Vocational (6 of 7 noncredit courses, 86%)."
-     }
-    },
-    {
-     "code": "HOSP",
-     "common": {
-      "code": "CULN",
-      "discipline": "Culinary Arts/Food Technology",
-      "confidence": 94,
-      "from": "own_courses",
-      "why": "11 of 12 of its courses with an M-ID sit under CULN."
      }
     },
     {
@@ -24837,16 +24148,6 @@
       "from": "noncredit_category",
       "category": "Workforce Preparation",
       "why": "The category has no common subject code yet: its dominant COCI noncredit category, Workforce Preparation (17 of 17 noncredit courses, 100%)."
-     }
-    },
-    {
-     "code": "HOSP",
-     "common": {
-      "code": "CULN",
-      "discipline": "Culinary Arts/Food Technology",
-      "confidence": 94,
-      "from": "own_courses",
-      "why": "3 of 3 of its courses with an M-ID sit under CULN."
      }
     }
    ]
@@ -24888,43 +24189,13 @@
      }
     },
     {
-     "code": "FN",
-     "common": {
-      "code": "FDNT",
-      "discipline": "Nutritional Science/Dietetics",
-      "confidence": 94,
-      "from": "own_courses",
-      "why": "3 of 3 of its courses with an M-ID sit under FDNT."
-     }
-    },
-    {
      "code": "HONORS",
      "common": {
       "code": "IDST",
       "discipline": "Interdisciplinary Studies",
-      "confidence": 94,
+      "confidence": 59,
       "from": "own_courses",
       "why": "5 of 6 of its courses with an M-ID sit under IDST."
-     }
-    },
-    {
-     "code": "IT",
-     "common": {
-      "code": "INDT",
-      "discipline": "Industrial Technology",
-      "confidence": 95,
-      "from": "title",
-      "why": "The title names the discipline Industrial Technology."
-     }
-    },
-    {
-     "code": "OT",
-     "common": {
-      "code": "BSOT",
-      "discipline": "Office Technologies",
-      "confidence": 94,
-      "from": "own_courses",
-      "why": "18 of 23 of its courses with an M-ID sit under BSOT."
      }
     }
    ]
@@ -24932,36 +24203,6 @@
   {
    "slug": "rio_hondo",
    "rows": [
-    {
-     "code": "ET",
-     "common": {
-      "code": "ENVS",
-      "discipline": "Environmental Technologies",
-      "confidence": 94,
-      "from": "own_courses",
-      "why": "22 of 26 of its courses with an M-ID sit under ENVS."
-     }
-    },
-    {
-     "code": "HOSP",
-     "common": {
-      "code": "CULN",
-      "discipline": "Culinary Arts/Food Technology",
-      "confidence": 59,
-      "from": "same_code_statewide",
-      "why": "97 of 113 courses under this code statewide sit under CULN."
-     }
-    },
-    {
-     "code": "HS",
-     "common": {
-      "code": "HLTH",
-      "discipline": "Health",
-      "confidence": 94,
-      "from": "own_courses",
-      "why": "8 of 9 of its courses with an M-ID sit under HLTH."
-     }
-    },
     {
      "code": "NART",
      "common": {
@@ -25053,21 +24294,6 @@
    ]
   },
   {
-   "slug": "riverside_city",
-   "rows": [
-    {
-     "code": "FST",
-     "common": {
-      "code": "FTVE",
-      "discipline": "Film and Media Studies",
-      "confidence": 94,
-      "from": "own_courses",
-      "why": "5 of 5 of its courses with an M-ID sit under FTVE."
-     }
-    }
-   ]
-  },
-  {
    "slug": "saddleback",
    "rows": [
     {
@@ -25093,88 +24319,13 @@
      }
     },
     {
-     "code": "ET",
-     "common": {
-      "code": "ELCT",
-      "discipline": "Electronic Technology",
-      "confidence": 95,
-      "from": "title",
-      "why": "The title names the discipline Electronic Technology."
-     }
-    },
-    {
-     "code": "FN",
-     "common": {
-      "code": "CULN",
-      "discipline": "Culinary Arts/Food Technology",
-      "confidence": 95,
-      "from": "title",
-      "why": "The title names the discipline Culinary Arts/Food Technology."
-     }
-    },
-    {
      "code": "HON",
      "common": {
       "code": "IDST",
       "discipline": "Interdisciplinary Studies",
-      "confidence": 94,
+      "confidence": 59,
       "from": "own_courses",
       "why": "4 of 4 of its courses with an M-ID sit under IDST."
-     }
-    }
-   ]
-  },
-  {
-   "slug": "san_bernardino_valley",
-   "rows": [
-    {
-     "code": "FN",
-     "common": {
-      "code": "FDNT",
-      "discipline": "Nutritional Science/Dietetics",
-      "confidence": 94,
-      "from": "own_courses",
-      "why": "3 of 5 of its courses with an M-ID sit under FDNT."
-     }
-    },
-    {
-     "code": "HOSP",
-     "common": {
-      "code": "CULN",
-      "discipline": "Culinary Arts/Food Technology",
-      "confidence": 94,
-      "from": "own_courses",
-      "why": "5 of 5 of its courses with an M-ID sit under CULN."
-     }
-    }
-   ]
-  },
-  {
-   "slug": "san_diego_city",
-   "rows": [
-    {
-     "code": "ELCT",
-     "common": {
-      "code": "ELEC",
-      "discipline": "Electricity",
-      "confidence": 95,
-      "from": "title",
-      "why": "The title names the discipline Electricity."
-     }
-    }
-   ]
-  },
-  {
-   "slug": "san_diego_mesa",
-   "rows": [
-    {
-     "code": "HOSP",
-     "common": {
-      "code": "CULN",
-      "discipline": "Culinary Arts/Food Technology",
-      "confidence": 94,
-      "from": "own_courses",
-      "why": "10 of 13 of its courses with an M-ID sit under CULN."
      }
     }
    ]
@@ -25213,41 +24364,6 @@
       "from": "noncredit_category",
       "category": "Courses for Older Adults",
       "why": "The noncredit MQ discipline of its dominant COCI noncredit category, Courses for Older Adults (5 of 7 noncredit courses, 71%)."
-     }
-    }
-   ]
-  },
-  {
-   "slug": "san_joaquin_delta",
-   "rows": [
-    {
-     "code": "A-CON",
-     "common": {
-      "code": "PLMB",
-      "discipline": "Plumbing",
-      "confidence": 94,
-      "from": "own_courses",
-      "why": "7 of 10 of its courses with an M-ID sit under PLMB."
-     }
-    },
-    {
-     "code": "A-ELE",
-     "common": {
-      "code": "ELEC",
-      "discipline": "Electricity",
-      "confidence": 94,
-      "from": "own_courses",
-      "why": "7 of 7 of its courses with an M-ID sit under ELEC."
-     }
-    },
-    {
-     "code": "A-IND",
-     "common": {
-      "code": "MANU",
-      "discipline": "Manufacturing Technology",
-      "confidence": 94,
-      "from": "own_courses",
-      "why": "25 of 28 of its courses with an M-ID sit under MANU."
      }
     }
    ]
@@ -25410,16 +24526,6 @@
      }
     },
     {
-     "code": "FS",
-     "common": {
-      "code": "FTVE",
-      "discipline": "Film and Media Studies",
-      "confidence": 95,
-      "from": "title",
-      "why": "The title names the discipline Film and Media Studies."
-     }
-    },
-    {
      "code": "GDPW",
      "common": {
       "code": null,
@@ -25531,31 +24637,6 @@
    ]
   },
   {
-   "slug": "santa_monica",
-   "rows": [
-    {
-     "code": "ET",
-     "common": {
-      "code": "MULT",
-      "discipline": "Multimedia",
-      "confidence": 94,
-      "from": "own_courses",
-      "why": "7 of 9 of its courses with an M-ID sit under MULT."
-     }
-    },
-    {
-     "code": "OT",
-     "common": {
-      "code": "BSOT",
-      "discipline": "Office Technologies",
-      "confidence": 59,
-      "from": "same_code_statewide",
-      "why": "42 of 60 courses under this code statewide sit under BSOT."
-     }
-    }
-   ]
-  },
-  {
    "slug": "santa_rosa_junior",
    "rows": [
     {
@@ -25613,16 +24694,6 @@
      }
     },
     {
-     "code": "HOSP",
-     "common": {
-      "code": "CULN",
-      "discipline": "Culinary Arts/Food Technology",
-      "confidence": 94,
-      "from": "own_courses",
-      "why": "3 of 4 of its courses with an M-ID sit under CULN."
-     }
-    },
-    {
      "code": "SOCI",
      "title": {
       "title": "Sociology",
@@ -25654,7 +24725,7 @@
      "common": {
       "code": "CARP",
       "discipline": "Carpentry",
-      "confidence": 94,
+      "confidence": 59,
       "from": "own_courses",
       "why": "13 of 20 of its courses with an M-ID sit under CARP."
      }
@@ -25664,7 +24735,7 @@
      "common": {
       "code": "ELEC",
       "discipline": "Electricity",
-      "confidence": 94,
+      "confidence": 59,
       "from": "own_courses",
       "why": "27 of 29 of its courses with an M-ID sit under ELEC."
      }
@@ -25674,7 +24745,7 @@
      "common": {
       "code": "CARP",
       "discipline": "Carpentry",
-      "confidence": 94,
+      "confidence": 59,
       "from": "own_courses",
       "why": "11 of 13 of its courses with an M-ID sit under CARP."
      }
@@ -25684,7 +24755,7 @@
      "common": {
       "code": "INDT",
       "discipline": "Industrial Technology",
-      "confidence": 94,
+      "confidence": 59,
       "from": "own_courses",
       "why": "39 of 47 of its courses with an M-ID sit under INDT."
      }
@@ -25694,7 +24765,7 @@
      "common": {
       "code": "ELEC",
       "discipline": "Electricity",
-      "confidence": 94,
+      "confidence": 59,
       "from": "own_courses",
       "why": "9 of 10 of its courses with an M-ID sit under ELEC."
      }
@@ -25704,7 +24775,7 @@
      "common": {
       "code": "INDT",
       "discipline": "Industrial Technology",
-      "confidence": 94,
+      "confidence": 59,
       "from": "own_courses",
       "why": "14 of 15 of its courses with an M-ID sit under INDT."
      }
@@ -25728,16 +24799,6 @@
         "why": "other colleges: 110 of 110 other colleges (all agree, right 94% of the time); course joins: 2 of 2 joined courses (few or mixed, right 50% of the time)."
        }
       ]
-     }
-    },
-    {
-     "code": "ELCT",
-     "common": {
-      "code": "ELCT",
-      "discipline": "Electronic Technology",
-      "confidence": 94,
-      "from": "own_courses",
-      "why": "21 of 25 of its courses with an M-ID sit under ELCT."
      }
     },
     {
@@ -25777,16 +24838,6 @@
   {
    "slug": "shasta",
    "rows": [
-    {
-     "code": "HOSP",
-     "common": {
-      "code": "CULN",
-      "discipline": "Culinary Arts/Food Technology",
-      "confidence": 94,
-      "from": "own_courses",
-      "why": "6 of 9 of its courses with an M-ID sit under CULN."
-     }
-    },
     {
      "code": "IS",
      "common": {
@@ -25917,16 +24968,6 @@
      }
     },
     {
-     "code": "OT",
-     "common": {
-      "code": "BSOT",
-      "discipline": "Office Technologies",
-      "confidence": 94,
-      "from": "own_courses",
-      "why": "13 of 15 of its courses with an M-ID sit under BSOT."
-     }
-    },
-    {
      "code": "SOCI",
      "title": {
       "title": "Sociology",
@@ -25947,21 +24988,6 @@
         "why": "other colleges: 35 of 36 other colleges (mixed, right 87% of the time); sibling: code SOC at the same college (one letter apart, right 76% of the time); program titles: 1 of 1 programs (one or mixed, right 56% of the time); course joins: 1 of 1 joined courses (few or mixed, right 50% of the time)."
        }
       ]
-     }
-    }
-   ]
-  },
-  {
-   "slug": "southwestern",
-   "rows": [
-    {
-     "code": "FS",
-     "common": {
-      "code": "FIRE",
-      "discipline": "Fire Technology",
-      "confidence": 94,
-      "from": "own_courses",
-      "why": "24 of 30 of its courses with an M-ID sit under FIRE."
      }
     }
    ]
@@ -26045,26 +25071,6 @@
      }
     },
     {
-     "code": "HS",
-     "common": {
-      "code": "NRSR",
-      "discipline": "Nursing",
-      "confidence": 94,
-      "from": "own_courses",
-      "why": "2 of 3 of its courses with an M-ID sit under NRSR."
-     }
-    },
-    {
-     "code": "NS",
-     "common": {
-      "code": "NSCP",
-      "discipline": "Nursing Science/Clinical Practice",
-      "confidence": 95,
-      "from": "title",
-      "why": "The title names the discipline Nursing Science/Clinical Practice."
-     }
-    },
-    {
      "code": "SOCI",
      "title": {
       "title": "Sociology",
@@ -26111,16 +25117,6 @@
       "from": "noncredit_category",
       "category": "Workforce Preparation",
       "why": "The category has no common subject code yet: its dominant COCI noncredit category, Workforce Preparation (1 of 1 noncredit courses, 100%)."
-     }
-    },
-    {
-     "code": "ELCT",
-     "common": {
-      "code": "ELCT",
-      "discipline": "Electronic Technology",
-      "confidence": 94,
-      "from": "own_courses",
-      "why": "39 of 45 of its courses with an M-ID sit under ELCT."
      }
     },
     {
@@ -26192,16 +25188,6 @@
       "from": "noncredit_category",
       "category": "Elementary and Secondary Basic Skills",
       "why": "The noncredit MQ discipline of its dominant COCI noncredit category, Elementary and Secondary Basic Skills (15 of 28 noncredit courses, 54%)."
-     }
-    },
-    {
-     "code": "FAM & CS",
-     "common": {
-      "code": "FCSH",
-      "discipline": "Family and Consumer Studies/ Home Economics",
-      "confidence": 95,
-      "from": "title",
-      "why": "The title names the discipline Family and Consumer Studies/ Home Economics."
      }
     }
    ]

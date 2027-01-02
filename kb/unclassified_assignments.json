@@ -1,7 +1,7 @@
 {
   "_about": "CER unclassified-triage assignments synced from Supabase kb_curation (_UNCLASSIFIED::<raw_title> namespace). Each entry assigns a raw MAP exhibit title a unified credential title (+ optional issuer). RECORDED here for durability/review; the fold into kb/unified_titles.json + kb/credentials.json is PR-3 (dry-run-first, since it mutates the curated credential KB).",
   "_synced_from": "Supabase project hvuwhnbuahrtptokpqfh, table public.kb_curation",
-  "_synced_at": "2026-12-31T07:32:00Z",
+  "_synced_at": "2027-01-02T06:20:55Z",
   "count": 3581,
   "assignments": {
     "1st Receiver Ops & Decon": {
@@ -8688,14 +8688,16 @@
     "Completed NC.MEA-108 at College of the Canyons": {
       "issuing_agency": "California Community Colleges",
       "reviewed_by": "a curator",
-      "reviewed_at": "2026-10-31T16:29:30.441732+00:00",
-      "unified_title": "Medical Assisting"
+      "reviewed_at": "2027-01-01T17:46:08.561506+00:00",
+      "unified_title": "Scriptwriting Fundamentals",
+      "supersedes": "Medical Assisting"
     },
     "Completed NC.MEA-208 at College of the Canyons": {
       "issuing_agency": "California Community Colleges",
       "reviewed_by": "a curator",
-      "reviewed_at": "2026-10-31T16:29:36.74561+00:00",
-      "unified_title": "Medical Assisting"
+      "reviewed_at": "2027-01-01T17:46:08.561506+00:00",
+      "unified_title": "Advanced Screenwriting",
+      "supersedes": "Medical Assisting"
     },
     "Completed NC.NURSNG-089 at College of the Canyons": {
       "issuing_agency": "California Community Colleges",

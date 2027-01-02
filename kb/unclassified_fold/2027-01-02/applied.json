@@ -1,0 +1,136 @@
+{
+  "folded": [],
+  "superseded": [],
+  "revised": [
+    {
+      "raw": "Completed NC.MEA-108 at College of the Canyons",
+      "assigned": "Scriptwriting Fundamentals",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "a curator",
+      "reviewed_at": "2027-01-01T17:46:08.561506+00:00",
+      "spellings": [
+        "Completed NC.MEA-108 at College of the Canyons"
+      ],
+      "disagreeing": [
+        "Completed NC.MEA-108 at College of the Canyons"
+      ],
+      "displaced": [
+        "Medical Assisting"
+      ],
+      "supersedes": "Medical Assisting"
+    },
+    {
+      "raw": "Completed NC.MEA-208 at College of the Canyons",
+      "assigned": "Advanced Screenwriting",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "a curator",
+      "reviewed_at": "2027-01-01T17:46:08.561506+00:00",
+      "spellings": [
+        "Completed NC.MEA-208 at College of the Canyons"
+      ],
+      "disagreeing": [
+        "Completed NC.MEA-208 at College of the Canyons"
+      ],
+      "displaced": [
+        "Medical Assisting"
+      ],
+      "supersedes": "Medical Assisting"
+    }
+  ],
+  "credential_moved": [],
+  "credential_retired": [
+    {
+      "title": "Medical Assisting",
+      "records": [
+        {
+          "issuing_agency": "California Community Colleges",
+          "training_agency": null,
+          "confidence_issuer": 1.0,
+          "confidence_trainer": 0.9,
+          "classified_at": "2026-10-31",
+          "classified_by": "curator (CER unclassified-triage)",
+          "reviewed_at": "2026-10-31T16:29:30.441732+00:00",
+          "reviewed_by": "a curator"
+        }
+      ],
+      "panel_rows_left": [],
+      "to": [
+        "Advanced Screenwriting",
+        "Scriptwriting Fundamentals"
+      ]
+    }
+  ],
+  "held": [],
+  "credential_added": [
+    {
+      "raw": "Completed NC.MEA-108 at College of the Canyons",
+      "assigned": "Scriptwriting Fundamentals",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "a curator",
+      "reviewed_at": "2027-01-01T17:46:08.561506+00:00",
+      "spellings": [
+        "Completed NC.MEA-108 at College of the Canyons"
+      ],
+      "disagreeing": [
+        "Completed NC.MEA-108 at College of the Canyons"
+      ],
+      "displaced": [
+        "Medical Assisting"
+      ],
+      "supersedes": "Medical Assisting"
+    },
+    {
+      "raw": "Completed NC.MEA-208 at College of the Canyons",
+      "assigned": "Advanced Screenwriting",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "a curator",
+      "reviewed_at": "2027-01-01T17:46:08.561506+00:00",
+      "spellings": [
+        "Completed NC.MEA-208 at College of the Canyons"
+      ],
+      "disagreeing": [
+        "Completed NC.MEA-208 at College of the Canyons"
+      ],
+      "displaced": [
+        "Medical Assisting"
+      ],
+      "supersedes": "Medical Assisting"
+    }
+  ],
+  "credential_issuer_fills": [],
+  "credential_issuer_adds": [
+    {
+      "title": "Suspension and Steering (ASE A4 Standards)",
+      "issuer": "National Institute for Automotive Service Excellence (ASE)",
+      "raw": "Noncredit Course for AUTO A4",
+      "reviewed_by": "a curator",
+      "reviewed_at": "2026-11-13T20:27:20.52957+00:00"
+    },
+    {
+      "title": "Brakes (ASE A5 Standards)",
+      "issuer": "National Institute for Automotive Service Excellence (ASE)",
+      "raw": "Noncredit Course for AUTO A5",
+      "reviewed_by": "a curator",
+      "reviewed_at": "2026-11-13T20:27:21.99386+00:00"
+    },
+    {
+      "title": "Heating and Air Conditioning (ASE A7 Standards)",
+      "issuer": "National Institute for Automotive Service Excellence (ASE)",
+      "raw": "Noncredit Course for AUTO A7",
+      "reviewed_by": "a curator",
+      "reviewed_at": "2026-11-13T20:27:24.243527+00:00"
+    },
+    {
+      "title": "Engine Performance (ASE A8 Standards)",
+      "issuer": "National Institute for Automotive Service Excellence (ASE)",
+      "raw": "Noncredit Course for AUTO A8",
+      "reviewed_by": "a curator",
+      "reviewed_at": "2026-11-13T20:27:25.290928+00:00"
+    }
+  ],
+  "credential_pruned": [],
+  "articulations_repointed": 0,
+  "title_anchors_stamped": 0,
+  "audit_pruned": 0,
+  "unified_titles_count": 6295
+}
