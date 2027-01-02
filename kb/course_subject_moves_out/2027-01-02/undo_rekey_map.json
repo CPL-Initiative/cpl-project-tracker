@@ -1,9 +1,12 @@
 {
- "_status": "The undo of the live re-key: run supabase-rekey.yml with this file, then kb/migrations/2027-01-01_s881_move_551_courses_rollback.sql",
- "_count": 294,
+ "_status": "The undo of the live re-key: run supabase-rekey.yml with this file, then kb/migrations/2027-01-02_s881_move_551_courses_rollback.sql",
+ "_count": 333,
  "aliases": {
   "ACCT M10GG": {
    "new_id": "BUSI M10DE"
+  },
+  "ACCT M1118": {
+   "new_id": "BUSI M1084"
   },
   "ADDS M10AF": {
    "new_id": "COUN M10AF"
@@ -14,11 +17,11 @@
   "ADDS M10BA": {
    "new_id": "COUN M10BA"
   },
+  "AGEN M1023": {
+   "new_id": "AGMA M1023"
+  },
   "AGEN M10BE": {
    "new_id": "AGMA M10BE"
-  },
-  "AGEN M10EV": {
-   "new_id": "AGRI M10EV"
   },
   "AGEN M10PJ": {
    "new_id": "AGMA M10PJ"
@@ -29,11 +32,29 @@
   "AGEN M10QW": {
    "new_id": "AGMA M10QW"
   },
+  "AGEN M1114": {
+   "new_id": "AGMA M1114"
+  },
+  "AGPR M1141": {
+   "new_id": "CULN M1141"
+  },
+  "AGPR M1157": {
+   "new_id": "CULN M1157"
+  },
   "ANTM M1018": {
    "new_id": "AGAS M1018"
   },
   "ANTM M1021": {
    "new_id": "AGAS M1021"
+  },
+  "ANTM M1033": {
+   "new_id": "AGAS M1033"
+  },
+  "ANTM M1038": {
+   "new_id": "AGAS M1038"
+  },
+  "ANTM M1043": {
+   "new_id": "AGAS M1043"
   },
   "ANTM M10GG": {
    "new_id": "AGAS M10GG"
@@ -116,26 +137,38 @@
   "AUTO M11QA": {
    "new_id": "MACH M10HX"
   },
+  "AUTO M1323": {
+   "new_id": "INDT M1018"
+  },
+  "BIOL M11CK": {
+   "new_id": "ENVS M10IO"
+  },
+  "BIOL M1324": {
+   "new_id": "AGAS M1037"
+  },
   "BRDC M10MF": {
    "new_id": "MULT M10KB"
   },
-  "BRDC M10VM": {
-   "new_id": "MULT M10VM"
-  },
-  "BRDC M10ZD": {
-   "new_id": "MULT M10ZD"
-  },
-  "BRDC M10ZU": {
-   "new_id": "MULT M10ZU"
-  },
   "BSOT M10QO": {
+   "new_id": "BUSI M10JZ"
+  },
+  "BSOT M10QP": {
    "new_id": "BUSI M10MC"
+  },
+  "BSOT M10XD": {
+   "new_id": "BUSI M10XD"
+  },
+  "BSOT M11LG": {
+   "new_id": "BUSI M11LG"
   },
   "BSOT M11NG": {
    "new_id": "BUSI M11NG"
   },
   "BSOT M11NX": {
    "new_id": "BUSI M11NX"
+  },
+  "BSOT M11SB": {
+   "new_id": "BUSI M11SB"
   },
   "BSOT M11SC": {
    "new_id": "BUSI M11SC"
@@ -145,6 +178,18 @@
   },
   "BSOT M11TQ": {
    "new_id": "BUSI M11TQ"
+  },
+  "BSOT M1264": {
+   "new_id": "BUSI M1217"
+  },
+  "BUSI M1524": {
+   "new_id": "BSOT M1108"
+  },
+  "BUSI M1525": {
+   "new_id": "BSOT M1477"
+  },
+  "CARP M1074": {
+   "new_id": "INDT M1073"
   },
   "CNST M10ST": {
    "new_id": "INDT M10CB"
@@ -194,12 +239,6 @@
   "CNST M10UI": {
    "new_id": "WELD M10UI"
   },
-  "CNST M10UT": {
-   "new_id": "INDT M10UT"
-  },
-  "CNST M10UW": {
-   "new_id": "INDT M10UW"
-  },
   "CNST M10UX": {
    "new_id": "INDT M10UX"
   },
@@ -210,19 +249,46 @@
    "new_id": "INDT M1026"
   },
   "CNST M1191": {
-   "new_id": "INDT M1150"
+   "new_id": "INDT M1032"
   },
   "CNST M1192": {
-   "new_id": "INDT M1152"
+   "new_id": "INDT M1040"
   },
   "CNST M1193": {
+   "new_id": "INDT M1094"
+  },
+  "CNST M1194": {
+   "new_id": "INDT M1149"
+  },
+  "CNST M1195": {
+   "new_id": "INDT M1150"
+  },
+  "CNST M1196": {
+   "new_id": "INDT M1152"
+  },
+  "CNST M1197": {
    "new_id": "INDT M1153"
   },
-  "COUN M10XD": {
-   "new_id": "ETHS M10MJ"
+  "CNST M1198": {
+   "new_id": "OSHA M1014"
   },
-  "COUN M10XE": {
+  "CNST M1199": {
+   "new_id": "WELD M1181"
+  },
+  "CNST M9046": {
+   "new_id": "WELD M9046"
+  },
+  "COUN M10XD": {
    "new_id": "HLTH M10UT"
+  },
+  "COUN M1210": {
+   "new_id": "HUMA M1057"
+  },
+  "COUN M1211": {
+   "new_id": "SOCS M1020"
+  },
+  "CSIS M1497": {
+   "new_id": "ITIS M1131"
   },
   "CULN M10ZZ": {
    "new_id": "FDNT M10DG"
@@ -236,56 +302,11 @@
   "CULN M12JW": {
    "new_id": "ITIS M12JW"
   },
-  "DRAF M1095": {
-   "new_id": "ARCH M1009"
-  },
-  "DRAF M1096": {
-   "new_id": "MANU M1014"
-  },
-  "DRAF M10LW": {
-   "new_id": "ELET M10KH"
-  },
-  "DRAF M10LX": {
-   "new_id": "MANU M10BW"
-  },
-  "DRAF M10LY": {
-   "new_id": "MANU M10BX"
-  },
-  "DRAF M10LZ": {
-   "new_id": "MANU M10DX"
-  },
-  "DRAF M10MA": {
-   "new_id": "MANU M10DY"
-  },
-  "DRAF M10MB": {
-   "new_id": "MANU M10EJ"
-  },
-  "DRAF M10MC": {
-   "new_id": "MANU M10EK"
-  },
-  "DRAF M10MD": {
-   "new_id": "MANU M10EL"
-  },
-  "DRAF M10ME": {
-   "new_id": "MANU M10EM"
-  },
-  "DRAF M10MF": {
-   "new_id": "MANU M10EN"
-  },
-  "DRAF M10MG": {
-   "new_id": "MANU M10EO"
-  },
   "DRAF M10MM": {
    "new_id": "WELD M10MM"
   },
-  "ECOL M10IO": {
-   "new_id": "ENVS M10IO"
-  },
-  "EDTC M10EI": {
-   "new_id": "MAKR M10AE"
-  },
-  "EDTC M10EJ": {
-   "new_id": "MAKR M10AL"
+  "ECOL M10CY": {
+   "new_id": "ENVR M10CY"
   },
   "EDTC M12NN": {
    "new_id": "CSIS M12NN"
@@ -293,11 +314,11 @@
   "EDTC M12NT": {
    "new_id": "CSIS M12NT"
   },
-  "EDTC M12NU": {
-   "new_id": "CSIS M12NU"
-  },
   "EDTC M12NW": {
    "new_id": "CSIS M12NW"
+  },
+  "EDTC M1496": {
+   "new_id": "CSIS M1496"
   },
   "ELCT M10MF": {
    "new_id": "INDT M10MF"
@@ -306,141 +327,138 @@
    "new_id": "INDT M10MG"
   },
   "ELEC M10WP": {
-   "new_id": "ELCT M10AA"
-  },
-  "ELEC M10WQ": {
    "new_id": "ELCT M10AB"
   },
-  "ELEC M10WR": {
+  "ELEC M10WQ": {
    "new_id": "ELCT M10AC"
   },
-  "ELEC M10WS": {
+  "ELEC M10WR": {
    "new_id": "ELCT M10AE"
   },
-  "ELEC M10WT": {
+  "ELEC M10WS": {
    "new_id": "ELCT M10AF"
   },
-  "ELEC M10WU": {
+  "ELEC M10WT": {
    "new_id": "ELCT M10AG"
   },
-  "ELEC M10WV": {
+  "ELEC M10WU": {
    "new_id": "ELCT M10AH"
   },
-  "ELEC M10WW": {
+  "ELEC M10WV": {
    "new_id": "ELCT M10AI"
   },
-  "ELEC M10WX": {
+  "ELEC M10WW": {
    "new_id": "ELCT M10AK"
   },
-  "ELEC M10WY": {
+  "ELEC M10WX": {
    "new_id": "ELCT M10AL"
   },
-  "ELEC M10WZ": {
+  "ELEC M10WY": {
    "new_id": "ELCT M10AM"
   },
-  "ELEC M10XA": {
-   "new_id": "ELCT M10AN"
-  },
-  "ELEC M10XB": {
-   "new_id": "ELCT M10AO"
-  },
-  "ELEC M10XC": {
+  "ELEC M10WZ": {
    "new_id": "ELCT M10AP"
   },
-  "ELEC M10XD": {
+  "ELEC M10XA": {
    "new_id": "ELCT M10BB"
   },
-  "ELEC M10XE": {
+  "ELEC M10XB": {
    "new_id": "ELCT M10BC"
   },
-  "ELEC M10XF": {
-   "new_id": "ELCT M10BL"
-  },
-  "ELEC M10XG": {
+  "ELEC M10XC": {
    "new_id": "ELCT M10BP"
   },
-  "ELEC M10XH": {
-   "new_id": "ELCT M10BQ"
-  },
-  "ELEC M10XI": {
+  "ELEC M10XD": {
    "new_id": "ELCT M10BR"
   },
-  "ELEC M10XJ": {
+  "ELEC M10XE": {
    "new_id": "ELCT M10BS"
   },
-  "ELEC M10XK": {
-   "new_id": "ELCT M10BU"
-  },
-  "ELEC M10XL": {
+  "ELEC M10XF": {
    "new_id": "ELCT M10BV"
   },
-  "ELEC M10XM": {
-   "new_id": "ELCT M10BW"
-  },
-  "ELEC M10XN": {
+  "ELEC M10XG": {
    "new_id": "ELCT M10BY"
   },
-  "ELEC M10XO": {
+  "ELEC M10XH": {
    "new_id": "ELCT M10CF"
   },
-  "ELEC M10XP": {
+  "ELEC M10XI": {
    "new_id": "ELCT M10CL"
   },
-  "ELEC M10XQ": {
+  "ELEC M10XJ": {
    "new_id": "ELCT M10CO"
   },
-  "ELEC M10XR": {
+  "ELEC M10XK": {
    "new_id": "ELCT M10CQ"
   },
-  "ELEC M10XS": {
+  "ELEC M10XL": {
    "new_id": "ELCT M10CS"
   },
-  "ELEC M10XT": {
+  "ELEC M10XM": {
    "new_id": "ELCT M10CX"
   },
-  "ELEC M10XU": {
+  "ELEC M10XN": {
    "new_id": "ELCT M10CY"
   },
-  "ELEC M10XV": {
-   "new_id": "ELCT M10DC"
-  },
-  "ELEC M10XW": {
+  "ELEC M10XO": {
    "new_id": "ELCT M10DE"
   },
-  "ELEC M10XX": {
+  "ELEC M10XP": {
    "new_id": "ELCT M10DI"
   },
-  "ELEC M10XY": {
+  "ELEC M10XQ": {
    "new_id": "ELCT M10DJ"
   },
-  "ELEC M10XZ": {
+  "ELEC M10XR": {
    "new_id": "ELCT M10DK"
   },
-  "ELEC M10YA": {
+  "ELEC M10XS": {
    "new_id": "ELCT M10DL"
   },
-  "ELEC M10YB": {
+  "ELEC M10XT": {
    "new_id": "ELCT M10DM"
   },
-  "ELEC M10YC": {
+  "ELEC M10XU": {
    "new_id": "ELCT M10DN"
   },
-  "ELEC M10YD": {
+  "ELEC M10XV": {
    "new_id": "ELCT M10DO"
   },
-  "ELEC M10YE": {
+  "ELEC M10XW": {
    "new_id": "ELCT M10DP"
   },
-  "ELEC M10YF": {
+  "ELEC M10XX": {
    "new_id": "ELCT M10DQ"
   },
-  "ELEC M10YG": {
+  "ELEC M10XY": {
    "new_id": "ELCT M10DS"
   },
+  "ELEC M1129": {
+   "new_id": "ELCT M1021"
+  },
+  "ELEC M1130": {
+   "new_id": "ELCT M1022"
+  },
+  "ELEC M1131": {
+   "new_id": "ELCT M1055"
+  },
+  "ELEC M1132": {
+   "new_id": "ELCT M1083"
+  },
+  "ELEC M1133": {
+   "new_id": "INDT M1060"
+  },
+  "ELEC M1134": {
+   "new_id": "INDT M1119"
+  },
   "ELET M1095": {
-   "new_id": "INDT M1051"
+   "new_id": "INDT M1022"
   },
   "ELET M1096": {
+   "new_id": "INDT M1051"
+  },
+  "ELET M1097": {
    "new_id": "INDT M1053"
   },
   "ELET M10OS": {
@@ -455,8 +473,14 @@
   "ELET M10OV": {
    "new_id": "INDT M10NG"
   },
-  "ELMT M10CD": {
-   "new_id": "ROBO M10BN"
+  "ELMT M1001": {
+   "new_id": "INDT M1001"
+  },
+  "ELMT M1068": {
+   "new_id": "ELET M1068"
+  },
+  "ELMT M1100": {
+   "new_id": "INDT M1100"
   },
   "ENGT M10EW": {
    "new_id": "CNSM M10CO"
@@ -464,11 +488,8 @@
   "ENGT M10IN": {
    "new_id": "HVAC M10IN"
   },
-  "ENTR M10OE": {
-   "new_id": "BUSI M10OE"
-  },
-  "ENTR M1233": {
-   "new_id": "BUSI M1233"
+  "ENGT M1117": {
+   "new_id": "INDT M1117"
   },
   "ENVR M10FS": {
    "new_id": "ENVS M10FS"
@@ -482,20 +503,17 @@
   "ENVR M10ND": {
    "new_id": "ENVS M10ND"
   },
+  "ENVR M1127": {
+   "new_id": "AGRI M1127"
+  },
   "ENVS M10TR": {
-   "new_id": "AGRI M10MD"
-  },
-  "ENVS M10TS": {
-   "new_id": "ELET M10MM"
-  },
-  "ENVS M10TT": {
    "new_id": "ENVR M10CX"
   },
-  "ENVS M10TU": {
-   "new_id": "ENVR M10CY"
-  },
-  "ENVS M10TV": {
+  "ENVS M10TS": {
    "new_id": "HVAC M10QI"
+  },
+  "ENVS M1120": {
+   "new_id": "HVAC M1031"
   },
   "FDNT M10OI": {
    "new_id": "HLTH M10OI"
@@ -527,11 +545,17 @@
   "FIRE M11PY": {
    "new_id": "ENVS M10SG"
   },
-  "FTVE M10VR": {
-   "new_id": "BRDC M10MD"
+  "FIRE M1485": {
+   "new_id": "PUBS M1002"
   },
-  "FTVE M10VS": {
+  "FTVE M10VR": {
    "new_id": "FCSH M10GG"
+  },
+  "FTVE M1168": {
+   "new_id": "BRDC M1016"
+  },
+  "FTVE M1169": {
+   "new_id": "BRDC M1036"
   },
   "FTVE M11HD": {
    "new_id": "FIRE M11HD"
@@ -545,20 +569,14 @@
   "GEOG M10HN": {
    "new_id": "ENVS M10CX"
   },
+  "GERO M1008": {
+   "new_id": "SOCS M1008"
+  },
   "GFCD M1067": {
    "new_id": "EDTC M1002"
   },
-  "GFCD M10IF": {
-   "new_id": "BUSI M10IF"
-  },
-  "GFCD M10JZ": {
-   "new_id": "BUSI M10JZ"
-  },
-  "GFCD M10XD": {
-   "new_id": "BUSI M10XD"
-  },
-  "GFCD M11LG": {
-   "new_id": "BUSI M11LG"
+  "GFCD M1557": {
+   "new_id": "ARTS M1557"
   },
   "HEIT M10EH": {
    "new_id": "BUSI M10AJ"
@@ -575,11 +593,17 @@
   "HIST M10XE": {
    "new_id": "SOCS M10AB"
   },
+  "HIST M9006": {
+   "new_id": "SOCS M9001"
+  },
   "HLTH M11FZ": {
    "new_id": "COUN M10SD"
   },
   "HLTH M11GA": {
    "new_id": "PHSC M10AQ"
+  },
+  "HOSP M1327": {
+   "new_id": "BUSI M1327"
   },
   "HTEC M10JQ": {
    "new_id": "HLTH M10CI"
@@ -593,17 +617,38 @@
   "HTEC M10JT": {
    "new_id": "HLTH M10IX"
   },
-  "HTEC M10JU": {
-   "new_id": "HLTH M10JE"
-  },
   "HTEC M10KX": {
    "new_id": "HLTH M10KX"
   },
+  "HTEC M1111": {
+   "new_id": "HLTH M1004"
+  },
+  "HTEC M1112": {
+   "new_id": "HLTH M1005"
+  },
+  "HTEC M1113": {
+   "new_id": "HLTH M1021"
+  },
+  "HTEC M1114": {
+   "new_id": "HLTH M1022"
+  },
+  "HTEC M1115": {
+   "new_id": "HLTH M1033"
+  },
+  "HTEC M1116": {
+   "new_id": "HLTH M1035"
+  },
+  "HTEC M1117": {
+   "new_id": "NRSR M1028"
+  },
+  "HTEC M1118": {
+   "new_id": "NRSR M1034"
+  },
+  "HTEC M1119": {
+   "new_id": "NRSR M1052"
+  },
   "HVAC M1127": {
    "new_id": "MANU M1016"
-  },
-  "IDST M1229": {
-   "new_id": "ETHS M1229"
   },
   "IMNT M10ED": {
    "new_id": "MANU M10DO"
@@ -614,56 +659,59 @@
   "IMNT M10FQ": {
    "new_id": "MANU M10FQ"
   },
-  "IMNT M10FS": {
-   "new_id": "MANU M10FS"
-  },
   "IMNT M10HU": {
    "new_id": "MANU M10HU"
   },
   "IMNT M10IB": {
    "new_id": "MANU M10IB"
   },
-  "IMNT M10KF": {
-   "new_id": "MANU M10KF"
-  },
   "INDT M11BU": {
    "new_id": "ITIS M11BU"
+  },
+  "INTD M1051": {
+   "new_id": "FASH M1020"
+  },
+  "INTD M1112": {
+   "new_id": "ARCH M1112"
+  },
+  "INTD M1164": {
+   "new_id": "ARTS M1164"
   },
   "ITIS M12NL": {
    "new_id": "BUSI M10ID"
   },
   "ITIS M12NM": {
-   "new_id": "BUSI M11SB"
-  },
-  "ITIS M12NN": {
    "new_id": "ELCT M10AS"
   },
-  "ITIS M12NO": {
+  "ITIS M12NN": {
    "new_id": "ELCT M10AT"
   },
-  "ITIS M12NP": {
+  "ITIS M12NO": {
    "new_id": "ELCT M10AU"
   },
-  "ITIS M12NQ": {
+  "ITIS M12NP": {
    "new_id": "ELCT M10AV"
   },
-  "ITIS M12NR": {
+  "ITIS M12NQ": {
    "new_id": "ELCT M10AW"
   },
-  "ITIS M12NS": {
+  "ITIS M12NR": {
    "new_id": "ELCT M10AX"
   },
-  "ITIS M12NT": {
+  "ITIS M12NS": {
    "new_id": "ELCT M10AY"
   },
-  "ITIS M12NU": {
+  "ITIS M12NT": {
    "new_id": "ELCT M10BX"
   },
-  "ITIS M12NV": {
+  "ITIS M12NU": {
    "new_id": "ELCT M10EB"
   },
-  "ITIS M12NW": {
+  "ITIS M12NV": {
    "new_id": "ELCT M10EC"
+  },
+  "ITIS M12NW": {
+   "new_id": "ELCT M10ED"
   },
   "ITIS M12NX": {
    "new_id": "ELCT M10EF"
@@ -671,8 +719,29 @@
   "ITIS M12NY": {
    "new_id": "ELCT M10EG"
   },
+  "ITIS M12NZ": {
+   "new_id": "MANU M10FS"
+  },
   "ITIS M1634": {
+   "new_id": "BSOT M1043"
+  },
+  "ITIS M1635": {
    "new_id": "BUSI M1246"
+  },
+  "ITIS M1636": {
+   "new_id": "BUSI M1444"
+  },
+  "ITIS M1637": {
+   "new_id": "COMP M1490"
+  },
+  "ITIS M1638": {
+   "new_id": "ELCT M1018"
+  },
+  "KINE M14QT": {
+   "new_id": "INDT M10PT"
+  },
+  "MATH M1365": {
+   "new_id": "BUSI M1176"
   },
   "MDIR M10CV": {
    "new_id": "SONO M10CV"
@@ -712,9 +781,6 @@
   },
   "MDTC M10PQ": {
    "new_id": "INDT M10PQ"
-  },
-  "MDTC M10PT": {
-   "new_id": "INDT M10PT"
   },
   "MDTC M10VA": {
    "new_id": "INDT M10VA"
@@ -758,18 +824,6 @@
   "MIRE M10DY": {
    "new_id": "WWKF M10DY"
   },
-  "MRKT M10CJ": {
-   "new_id": "AGPR M10CJ"
-  },
-  "MRKT M10CR": {
-   "new_id": "AGPR M10CR"
-  },
-  "MRKT M10CX": {
-   "new_id": "AGPR M10CX"
-  },
-  "MRKT M10EB": {
-   "new_id": "AGPR M10EB"
-  },
   "MRKT M10KV": {
    "new_id": "BUSI M10KV"
   },
@@ -782,8 +836,14 @@
   "MULT M10ZZ": {
    "new_id": "DRAF M10JK"
   },
-  "MUSC M1042": {
-   "new_id": "MUSI M1091"
+  "MULT M1186": {
+   "new_id": "COMP M1070"
+  },
+  "MULT M1187": {
+   "new_id": "ITIS M1060"
+  },
+  "MULT M9037": {
+   "new_id": "GFCD M9002"
   },
   "MUSC M10JO": {
    "new_id": "BRDC M10JN"
@@ -791,25 +851,67 @@
   "MUSC M10JQ": {
    "new_id": "BRDC M10JQ"
   },
-  "PCST M10DR": {
-   "new_id": "SOCS M10DR"
+  "MUSC M10VM": {
+   "new_id": "MULT M10VM"
   },
-  "PLMB M10EJ": {
-   "new_id": "INDT M10DQ"
+  "MUSC M10ZD": {
+   "new_id": "MULT M10ZD"
+  },
+  "NRSR M11ST": {
+   "new_id": "HLTH M11FQ"
+  },
+  "NRSR M11SU": {
+   "new_id": "VNRS M10BG"
+  },
+  "NRSR M1300": {
+   "new_id": "HLTH M1160"
+  },
+  "OSHA M10MM": {
+   "new_id": "ELET M10MM"
+  },
+  "PCST M1126": {
+   "new_id": "CRIM M1126"
   },
   "PLMB M10PV": {
    "new_id": "INDT M10PV"
   },
+  "PLMB M1121": {
+   "new_id": "INDT M1121"
+  },
+  "PSYC M1183": {
+   "new_id": "CDEV M1183"
+  },
+  "RADT M1226": {
+   "new_id": "HLTH M1226"
+  },
+  "RMGT M1038": {
+   "new_id": "FCSH M1038"
+  },
+  "RMGT M1040": {
+   "new_id": "FCSH M1040"
+  },
   "RMGT M10IT": {
    "new_id": "FCSH M10IT"
+  },
+  "ROBO M1076": {
+   "new_id": "ELET M1076"
   },
   "RSPT M10NM": {
    "new_id": "RADT M10CI"
   },
-  "SONO M10EC": {
-   "new_id": "HLTH M10BX"
+  "SMEN M1073": {
+   "new_id": "AGMA M1073"
   },
-  "SONO M10ED": {
+  "SONO M1031": {
+   "new_id": "HLTH M1031"
+  },
+  "SONO M1044": {
+   "new_id": "HLTH M1044"
+  },
+  "SONO M1098": {
+   "new_id": "HLTH M1098"
+  },
+  "SONO M10EC": {
    "new_id": "HLTH M10CA"
   },
   "SONO M10EP": {
@@ -818,20 +920,29 @@
   "SONO M10SV": {
    "new_id": "HLTH M10SV"
   },
-  "SONO M10UZ": {
-   "new_id": "HLTH M10UZ"
-  },
   "SONO M10VU": {
    "new_id": "HLTH M10VU"
   },
   "SONO M10WD": {
    "new_id": "HLTH M10WD"
   },
+  "SONO M1111": {
+   "new_id": "HLTH M1111"
+  },
+  "SONO M1156": {
+   "new_id": "HLTH M1156"
+  },
+  "SONO M1177": {
+   "new_id": "HLTH M1177"
+  },
   "SONO M11DD": {
    "new_id": "HLTH M11DD"
   },
   "SONO M11DS": {
    "new_id": "HLTH M11DS"
+  },
+  "SONO M1209": {
+   "new_id": "HLTH M1209"
   },
   "SONO M1227": {
    "new_id": "HLTH M1227"
@@ -841,6 +952,12 @@
   },
   "UASY M11EC": {
    "new_id": "BUSI M11EC"
+  },
+  "VETT M10VK": {
+   "new_id": "AGAS M10VK"
+  },
+  "VETT M1129": {
+   "new_id": "AGAS M1129"
   },
   "VNRS M11EF": {
    "new_id": "NRSR M11EF"
@@ -869,8 +986,11 @@
   "VNRS M1210": {
    "new_id": "NRSR M1210"
   },
-  "WWKC M1012": {
+  "WWKC M1007": {
    "new_id": "WWKF M1012"
+  },
+  "WWKC M1012": {
+   "new_id": "CNST M1012"
   },
   "WWKC M1013": {
    "new_id": "WWKF M1013"
@@ -879,9 +999,6 @@
    "new_id": "WWKF M10BA"
   },
   "WWKC M10AR": {
-   "new_id": "WWKF M10AR"
-  },
-  "WWKC M10AS": {
    "new_id": "WWKF M10BF"
   }
  }

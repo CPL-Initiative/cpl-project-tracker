@@ -1,0 +1,2006 @@
+{
+ "_status": "The ruled courses, old number -> new number - DRY RUN, not applied",
+ "_at": "2027-01-02",
+ "_go": "Sam, typed in session on January 1, 2027, 4:32 PM Pacific: \"y to all 551 as recommended!\" (r-move-551-as-recommended-by-kind-sam-2027-01-01)",
+ "_count": 333,
+ "aliases": {
+  "AGAS M1018": {
+   "new_id": "ANTM M1018",
+   "route": "ANTM",
+   "discipline": "Animal Training and Management",
+   "why": "the whole common course moves"
+  },
+  "AGAS M1021": {
+   "new_id": "ANTM M1021",
+   "route": "ANTM",
+   "discipline": "Animal Training and Management",
+   "why": "the whole common course moves"
+  },
+  "AGAS M1033": {
+   "new_id": "ANTM M1033",
+   "route": "ANTM",
+   "discipline": "Animal Training and Management",
+   "why": "the whole common course moves"
+  },
+  "AGAS M1037": {
+   "new_id": "BIOL M1324",
+   "route": "BIOL",
+   "discipline": "Biological Sciences",
+   "why": "the whole common course moves"
+  },
+  "AGAS M1038": {
+   "new_id": "ANTM M1038",
+   "route": "ANTM",
+   "discipline": "Animal Training and Management",
+   "why": "the whole common course moves"
+  },
+  "AGAS M1043": {
+   "new_id": "ANTM M1043",
+   "route": "ANTM",
+   "discipline": "Animal Training and Management",
+   "why": "the whole common course moves"
+  },
+  "AGAS M10GG": {
+   "new_id": "ANTM M10GG",
+   "route": "ANTM",
+   "discipline": "Animal Training and Management",
+   "why": "the whole common course moves"
+  },
+  "AGAS M10GH": {
+   "new_id": "ANTM M10GH",
+   "route": "ANTM",
+   "discipline": "Animal Training and Management",
+   "why": "the whole common course moves"
+  },
+  "AGAS M10GI": {
+   "new_id": "ANTM M10GI",
+   "route": "ANTM",
+   "discipline": "Animal Training and Management",
+   "why": "the whole common course moves"
+  },
+  "AGAS M10GJ": {
+   "new_id": "ANTM M10GJ",
+   "route": "ANTM",
+   "discipline": "Animal Training and Management",
+   "why": "an earlier card of the courses that leave, standing again"
+  },
+  "AGAS M10GK": {
+   "new_id": "ANTM M10GK",
+   "route": "ANTM",
+   "discipline": "Animal Training and Management",
+   "why": "the whole common course moves"
+  },
+  "AGAS M10GY": {
+   "new_id": "ANTM M10GY",
+   "route": "ANTM",
+   "discipline": "Animal Training and Management",
+   "why": "the whole common course moves"
+  },
+  "AGAS M10HH": {
+   "new_id": "ANTM M10HH",
+   "route": "ANTM",
+   "discipline": "Animal Training and Management",
+   "why": "the whole common course moves"
+  },
+  "AGAS M10HJ": {
+   "new_id": "ANTM M10HJ",
+   "route": "ANTM",
+   "discipline": "Animal Training and Management",
+   "why": "the whole common course moves"
+  },
+  "AGAS M10HK": {
+   "new_id": "ANTM M10HK",
+   "route": "ANTM",
+   "discipline": "Animal Training and Management",
+   "why": "the whole common course moves"
+  },
+  "AGAS M10HL": {
+   "new_id": "ANTM M10HL",
+   "route": "ANTM",
+   "discipline": "Animal Training and Management",
+   "why": "the whole common course moves"
+  },
+  "AGAS M10HM": {
+   "new_id": "ANTM M10HM",
+   "route": "ANTM",
+   "discipline": "Animal Training and Management",
+   "why": "the whole common course moves"
+  },
+  "AGAS M10HN": {
+   "new_id": "ANTM M10HN",
+   "route": "ANTM",
+   "discipline": "Animal Training and Management",
+   "why": "the whole common course moves"
+  },
+  "AGAS M10IG": {
+   "new_id": "ANTM M10IG",
+   "route": "ANTM",
+   "discipline": "Animal Training and Management",
+   "why": "the whole common course moves"
+  },
+  "AGAS M10IH": {
+   "new_id": "ANTM M10IH",
+   "route": "ANTM",
+   "discipline": "Animal Training and Management",
+   "why": "the whole common course moves"
+  },
+  "AGAS M10JF": {
+   "new_id": "ANTM M10JF",
+   "route": "ANTM",
+   "discipline": "Animal Training and Management",
+   "why": "the whole common course moves"
+  },
+  "AGAS M10NO": {
+   "new_id": "ANTM M10NO",
+   "route": "ANTM",
+   "discipline": "Animal Training and Management",
+   "why": "the whole common course moves"
+  },
+  "AGAS M10NP": {
+   "new_id": "ANTM M10NP",
+   "route": "ANTM",
+   "discipline": "Animal Training and Management",
+   "why": "the whole common course moves"
+  },
+  "AGAS M10UE": {
+   "new_id": "ANTM M10UE",
+   "route": "ANTM",
+   "discipline": "Animal Training and Management",
+   "why": "the whole common course moves"
+  },
+  "AGAS M10UJ": {
+   "new_id": "ANTM M10UJ",
+   "route": "ANTM",
+   "discipline": "Animal Training and Management",
+   "why": "the whole common course moves"
+  },
+  "AGAS M10VK": {
+   "new_id": "VETT M10VK",
+   "route": "VETT",
+   "discipline": "Registered Veterinary Technician",
+   "why": "the whole common course moves"
+  },
+  "AGAS M1129": {
+   "new_id": "VETT M1129",
+   "route": "VETT",
+   "discipline": "Registered Veterinary Technician",
+   "why": "the whole common course moves"
+  },
+  "AGMA M1023": {
+   "new_id": "AGEN M1023",
+   "route": "AGEN",
+   "discipline": "Agricultural Engineering",
+   "why": "the whole common course moves"
+  },
+  "AGMA M1073": {
+   "new_id": "SMEN M1073",
+   "route": "SMEN",
+   "discipline": "Small Engine Mechanics",
+   "why": "the whole common course moves"
+  },
+  "AGMA M10BE": {
+   "new_id": "AGEN M10BE",
+   "route": "AGEN",
+   "discipline": "Agricultural Engineering",
+   "why": "the whole common course moves"
+  },
+  "AGMA M10PJ": {
+   "new_id": "AGEN M10PJ",
+   "route": "AGEN",
+   "discipline": "Agricultural Engineering",
+   "why": "the whole common course moves"
+  },
+  "AGMA M10QV": {
+   "new_id": "AGEN M10QV",
+   "route": "AGEN",
+   "discipline": "Agricultural Engineering",
+   "why": "the whole common course moves"
+  },
+  "AGMA M10QW": {
+   "new_id": "AGEN M10QW",
+   "route": "AGEN",
+   "discipline": "Agricultural Engineering",
+   "why": "the whole common course moves"
+  },
+  "AGMA M1114": {
+   "new_id": "AGEN M1114",
+   "route": "AGEN",
+   "discipline": "Agricultural Engineering",
+   "why": "every class leaves, for 2 subjects: the number stays with the part its title fits"
+  },
+  "AGRI M10IO": {
+   "new_id": "ENVR M10IO",
+   "route": "ENVR",
+   "discipline": "Forestry/Natural Resources",
+   "why": "the whole common course moves"
+  },
+  "AGRI M1127": {
+   "new_id": "ENVR M1127",
+   "route": "ENVR",
+   "discipline": "Forestry/Natural Resources",
+   "why": "the whole common course moves"
+  },
+  "ARCH M1112": {
+   "new_id": "INTD M1112",
+   "route": "INTD",
+   "discipline": "Interior Design",
+   "why": "the whole common course moves"
+  },
+  "ARTS M1164": {
+   "new_id": "INTD M1164",
+   "route": "INTD",
+   "discipline": "Interior Design",
+   "why": "the whole common course moves"
+  },
+  "ARTS M1557": {
+   "new_id": "GFCD M1557",
+   "route": "GFCD",
+   "discipline": "Graphic Arts",
+   "why": "the whole common course moves"
+  },
+  "BRDC M1016": {
+   "new_id": "FTVE M1168",
+   "route": "FTVE",
+   "discipline": "Film and Media Studies",
+   "why": "the whole common course moves"
+  },
+  "BRDC M1036": {
+   "new_id": "FTVE M1169",
+   "route": "FTVE",
+   "discipline": "Film and Media Studies",
+   "why": "the whole common course moves"
+  },
+  "BRDC M10JN": {
+   "new_id": "MUSC M10JO",
+   "route": "MUSC",
+   "discipline": "Commercial Music",
+   "why": "the whole common course moves"
+  },
+  "BRDC M10JQ": {
+   "new_id": "MUSC M10JQ",
+   "route": "MUSC",
+   "discipline": "Commercial Music",
+   "why": "the whole common course moves"
+  },
+  "BSOT M1043": {
+   "new_id": "ITIS M1634",
+   "route": "ITIS",
+   "discipline": "Computer Information Systems",
+   "why": "the whole common course moves"
+  },
+  "BSOT M1108": {
+   "new_id": "BUSI M1524",
+   "route": "BUSI",
+   "discipline": "Business",
+   "why": "the whole common course moves"
+  },
+  "BSOT M1477": {
+   "new_id": "BUSI M1525",
+   "route": "BUSI",
+   "discipline": "Business",
+   "why": "the whole common course moves"
+  },
+  "BUSI M1084": {
+   "new_id": "ACCT M1118",
+   "route": "ACCT",
+   "discipline": "Accounting",
+   "why": "the whole common course moves"
+  },
+  "BUSI M10AJ": {
+   "new_id": "HEIT M10EH",
+   "route": "HEIT",
+   "discipline": "Health Information Technology",
+   "why": "the whole common course moves"
+  },
+  "BUSI M10DE": {
+   "new_id": "ACCT M10GG",
+   "route": "ACCT",
+   "discipline": "Accounting",
+   "why": "the whole common course moves"
+  },
+  "BUSI M10ID": {
+   "new_id": "ITIS M12NL",
+   "route": "ITIS",
+   "discipline": "Computer Information Systems",
+   "why": "the whole common course moves"
+  },
+  "BUSI M10JZ": {
+   "new_id": "BSOT M10QO",
+   "route": "BSOT",
+   "discipline": "Office Technologies",
+   "why": "the whole common course moves"
+  },
+  "BUSI M10KV": {
+   "new_id": "MRKT M10KV",
+   "route": "MRKT",
+   "discipline": "Marketing",
+   "why": "the whole common course moves"
+  },
+  "BUSI M10MC": {
+   "new_id": "BSOT M10QP",
+   "route": "BSOT",
+   "discipline": "Office Technologies",
+   "why": "the whole common course moves"
+  },
+  "BUSI M10OU": {
+   "new_id": "HEIT M10OU",
+   "route": "HEIT",
+   "discipline": "Health Information Technology",
+   "why": "the whole common course moves"
+  },
+  "BUSI M10XD": {
+   "new_id": "BSOT M10XD",
+   "route": "BSOT",
+   "discipline": "Office Technologies",
+   "why": "the whole common course moves"
+  },
+  "BUSI M10YH": {
+   "new_id": "HEIT M10YH",
+   "route": "HEIT",
+   "discipline": "Health Information Technology",
+   "why": "the whole common course moves"
+  },
+  "BUSI M10YX": {
+   "new_id": "MULT M10ZX",
+   "route": "MULT",
+   "discipline": "Multimedia",
+   "why": "the whole common course moves"
+  },
+  "BUSI M1176": {
+   "new_id": "MATH M1365",
+   "route": "MATH",
+   "discipline": "Mathematics",
+   "why": "the whole common course moves"
+  },
+  "BUSI M11EB": {
+   "new_id": "UASY M11EB",
+   "route": "UASY",
+   "discipline": "Uncrewed Aircraft System (UAS) Technology",
+   "why": "the whole common course moves"
+  },
+  "BUSI M11EC": {
+   "new_id": "UASY M11EC",
+   "route": "UASY",
+   "discipline": "Uncrewed Aircraft System (UAS) Technology",
+   "why": "the whole common course moves"
+  },
+  "BUSI M11LG": {
+   "new_id": "BSOT M11LG",
+   "route": "BSOT",
+   "discipline": "Office Technologies",
+   "why": "the whole common course moves"
+  },
+  "BUSI M11NG": {
+   "new_id": "BSOT M11NG",
+   "route": "BSOT",
+   "discipline": "Office Technologies",
+   "why": "the whole common course moves"
+  },
+  "BUSI M11NX": {
+   "new_id": "BSOT M11NX",
+   "route": "BSOT",
+   "discipline": "Office Technologies",
+   "why": "the whole common course moves"
+  },
+  "BUSI M11SB": {
+   "new_id": "BSOT M11SB",
+   "route": "BSOT",
+   "discipline": "Office Technologies",
+   "why": "the whole common course moves"
+  },
+  "BUSI M11SC": {
+   "new_id": "BSOT M11SC",
+   "route": "BSOT",
+   "discipline": "Office Technologies",
+   "why": "the whole common course moves"
+  },
+  "BUSI M11SL": {
+   "new_id": "BSOT M11SL",
+   "route": "BSOT",
+   "discipline": "Office Technologies",
+   "why": "the whole common course moves"
+  },
+  "BUSI M11TQ": {
+   "new_id": "BSOT M11TQ",
+   "route": "BSOT",
+   "discipline": "Office Technologies",
+   "why": "the whole common course moves"
+  },
+  "BUSI M1217": {
+   "new_id": "BSOT M1264",
+   "route": "BSOT",
+   "discipline": "Office Technologies",
+   "why": "the whole common course moves"
+  },
+  "BUSI M1246": {
+   "new_id": "ITIS M1635",
+   "route": "ITIS",
+   "discipline": "Computer Information Systems",
+   "why": "the whole common course moves"
+  },
+  "BUSI M1327": {
+   "new_id": "HOSP M1327",
+   "route": "HOSP",
+   "discipline": "Hotel and Motel Services",
+   "why": "the whole common course moves"
+  },
+  "BUSI M1444": {
+   "new_id": "ITIS M1636",
+   "route": "ITIS",
+   "discipline": "Computer Information Systems",
+   "why": "the whole common course moves"
+  },
+  "CDEV M1183": {
+   "new_id": "PSYC M1183",
+   "route": "PSYC",
+   "discipline": "Psychology",
+   "why": "the whole common course moves"
+  },
+  "CNSM M10CO": {
+   "new_id": "ENGT M10EW",
+   "route": "ENGT",
+   "discipline": "Engineering Technology",
+   "why": "the whole common course moves"
+  },
+  "CNST M1012": {
+   "new_id": "WWKC M1012",
+   "route": "WWKC",
+   "discipline": "Cabinet Making",
+   "why": "the whole common course moves"
+  },
+  "COMP M1070": {
+   "new_id": "MULT M1186",
+   "route": "MULT",
+   "discipline": "Multimedia",
+   "why": "the whole common course moves"
+  },
+  "COMP M1490": {
+   "new_id": "ITIS M1637",
+   "route": "ITIS",
+   "discipline": "Computer Information Systems",
+   "why": "the whole common course moves"
+  },
+  "COUN M10AF": {
+   "new_id": "ADDS M10AF",
+   "route": "ADDS",
+   "discipline": "Addiction Paraprofessional Training",
+   "why": "the whole common course moves"
+  },
+  "COUN M10AK": {
+   "new_id": "ADDS M10AK",
+   "route": "ADDS",
+   "discipline": "Addiction Paraprofessional Training",
+   "why": "the whole common course moves"
+  },
+  "COUN M10BA": {
+   "new_id": "ADDS M10BA",
+   "route": "ADDS",
+   "discipline": "Addiction Paraprofessional Training",
+   "why": "the whole common course moves"
+  },
+  "COUN M10SD": {
+   "new_id": "HLTH M11FZ",
+   "route": "HLTH",
+   "discipline": "Health",
+   "why": "the whole common course moves"
+  },
+  "CRIM M1126": {
+   "new_id": "PCST M1126",
+   "route": "PCST",
+   "discipline": "Peace Studies",
+   "why": "an earlier card of the courses that leave, standing again"
+  },
+  "CSIS M12NN": {
+   "new_id": "EDTC M12NN",
+   "route": "EDTC",
+   "discipline": "Instructional Design/Technology",
+   "why": "the whole common course moves"
+  },
+  "CSIS M12NT": {
+   "new_id": "EDTC M12NT",
+   "route": "EDTC",
+   "discipline": "Instructional Design/Technology",
+   "why": "the whole common course moves"
+  },
+  "CSIS M12NW": {
+   "new_id": "EDTC M12NW",
+   "route": "EDTC",
+   "discipline": "Instructional Design/Technology",
+   "why": "the whole common course moves"
+  },
+  "CSIS M1496": {
+   "new_id": "EDTC M1496",
+   "route": "EDTC",
+   "discipline": "Instructional Design/Technology",
+   "why": "the whole common course moves"
+  },
+  "CULN M1141": {
+   "new_id": "AGPR M1141",
+   "route": "AGPR",
+   "discipline": "Agricultural Production",
+   "why": "the whole common course moves"
+  },
+  "CULN M1157": {
+   "new_id": "AGPR M1157",
+   "route": "AGPR",
+   "discipline": "Agricultural Production",
+   "why": "the whole common course moves"
+  },
+  "DRAF M10CC": {
+   "new_id": "MULT M10ZY",
+   "route": "MULT",
+   "discipline": "Multimedia",
+   "why": "the whole common course moves"
+  },
+  "DRAF M10JK": {
+   "new_id": "MULT M10ZZ",
+   "route": "MULT",
+   "discipline": "Multimedia",
+   "why": "the whole common course moves"
+  },
+  "EDTC M1002": {
+   "new_id": "GFCD M1067",
+   "route": "GFCD",
+   "discipline": "Graphic Arts",
+   "why": "the whole common course moves"
+  },
+  "ELCT M1018": {
+   "new_id": "ITIS M1638",
+   "route": "ITIS",
+   "discipline": "Computer Information Systems",
+   "why": "the whole common course moves"
+  },
+  "ELCT M1021": {
+   "new_id": "ELEC M1129",
+   "route": "ELEC",
+   "discipline": "Electricity",
+   "why": "the whole common course moves"
+  },
+  "ELCT M1022": {
+   "new_id": "ELEC M1130",
+   "route": "ELEC",
+   "discipline": "Electricity",
+   "why": "the whole common course moves"
+  },
+  "ELCT M1055": {
+   "new_id": "ELEC M1131",
+   "route": "ELEC",
+   "discipline": "Electricity",
+   "why": "the whole common course moves"
+  },
+  "ELCT M1083": {
+   "new_id": "ELEC M1132",
+   "route": "ELEC",
+   "discipline": "Electricity",
+   "why": "the whole common course moves"
+  },
+  "ELCT M10AB": {
+   "new_id": "ELEC M10WP",
+   "route": "ELEC",
+   "discipline": "Electricity",
+   "why": "the whole common course moves"
+  },
+  "ELCT M10AC": {
+   "new_id": "ELEC M10WQ",
+   "route": "ELEC",
+   "discipline": "Electricity",
+   "why": "the whole common course moves"
+  },
+  "ELCT M10AE": {
+   "new_id": "ELEC M10WR",
+   "route": "ELEC",
+   "discipline": "Electricity",
+   "why": "the whole common course moves"
+  },
+  "ELCT M10AF": {
+   "new_id": "ELEC M10WS",
+   "route": "ELEC",
+   "discipline": "Electricity",
+   "why": "the whole common course moves"
+  },
+  "ELCT M10AG": {
+   "new_id": "ELEC M10WT",
+   "route": "ELEC",
+   "discipline": "Electricity",
+   "why": "the whole common course moves"
+  },
+  "ELCT M10AH": {
+   "new_id": "ELEC M10WU",
+   "route": "ELEC",
+   "discipline": "Electricity",
+   "why": "the whole common course moves"
+  },
+  "ELCT M10AI": {
+   "new_id": "ELEC M10WV",
+   "route": "ELEC",
+   "discipline": "Electricity",
+   "why": "the whole common course moves"
+  },
+  "ELCT M10AK": {
+   "new_id": "ELEC M10WW",
+   "route": "ELEC",
+   "discipline": "Electricity",
+   "why": "the whole common course moves"
+  },
+  "ELCT M10AL": {
+   "new_id": "ELEC M10WX",
+   "route": "ELEC",
+   "discipline": "Electricity",
+   "why": "the whole common course moves"
+  },
+  "ELCT M10AM": {
+   "new_id": "ELEC M10WY",
+   "route": "ELEC",
+   "discipline": "Electricity",
+   "why": "the whole common course moves"
+  },
+  "ELCT M10AP": {
+   "new_id": "ELEC M10WZ",
+   "route": "ELEC",
+   "discipline": "Electricity",
+   "why": "the whole common course moves"
+  },
+  "ELCT M10AS": {
+   "new_id": "ITIS M12NM",
+   "route": "ITIS",
+   "discipline": "Computer Information Systems",
+   "why": "the whole common course moves"
+  },
+  "ELCT M10AT": {
+   "new_id": "ITIS M12NN",
+   "route": "ITIS",
+   "discipline": "Computer Information Systems",
+   "why": "the whole common course moves"
+  },
+  "ELCT M10AU": {
+   "new_id": "ITIS M12NO",
+   "route": "ITIS",
+   "discipline": "Computer Information Systems",
+   "why": "the whole common course moves"
+  },
+  "ELCT M10AV": {
+   "new_id": "ITIS M12NP",
+   "route": "ITIS",
+   "discipline": "Computer Information Systems",
+   "why": "the whole common course moves"
+  },
+  "ELCT M10AW": {
+   "new_id": "ITIS M12NQ",
+   "route": "ITIS",
+   "discipline": "Computer Information Systems",
+   "why": "the whole common course moves"
+  },
+  "ELCT M10AX": {
+   "new_id": "ITIS M12NR",
+   "route": "ITIS",
+   "discipline": "Computer Information Systems",
+   "why": "the whole common course moves"
+  },
+  "ELCT M10AY": {
+   "new_id": "ITIS M12NS",
+   "route": "ITIS",
+   "discipline": "Computer Information Systems",
+   "why": "the whole common course moves"
+  },
+  "ELCT M10BB": {
+   "new_id": "ELEC M10XA",
+   "route": "ELEC",
+   "discipline": "Electricity",
+   "why": "the whole common course moves"
+  },
+  "ELCT M10BC": {
+   "new_id": "ELEC M10XB",
+   "route": "ELEC",
+   "discipline": "Electricity",
+   "why": "the whole common course moves"
+  },
+  "ELCT M10BP": {
+   "new_id": "ELEC M10XC",
+   "route": "ELEC",
+   "discipline": "Electricity",
+   "why": "the whole common course moves"
+  },
+  "ELCT M10BR": {
+   "new_id": "ELEC M10XD",
+   "route": "ELEC",
+   "discipline": "Electricity",
+   "why": "the whole common course moves"
+  },
+  "ELCT M10BS": {
+   "new_id": "ELEC M10XE",
+   "route": "ELEC",
+   "discipline": "Electricity",
+   "why": "the whole common course moves"
+  },
+  "ELCT M10BV": {
+   "new_id": "ELEC M10XF",
+   "route": "ELEC",
+   "discipline": "Electricity",
+   "why": "the whole common course moves"
+  },
+  "ELCT M10BX": {
+   "new_id": "ITIS M12NT",
+   "route": "ITIS",
+   "discipline": "Computer Information Systems",
+   "why": "the whole common course moves"
+  },
+  "ELCT M10BY": {
+   "new_id": "ELEC M10XG",
+   "route": "ELEC",
+   "discipline": "Electricity",
+   "why": "the whole common course moves"
+  },
+  "ELCT M10CF": {
+   "new_id": "ELEC M10XH",
+   "route": "ELEC",
+   "discipline": "Electricity",
+   "why": "the whole common course moves"
+  },
+  "ELCT M10CL": {
+   "new_id": "ELEC M10XI",
+   "route": "ELEC",
+   "discipline": "Electricity",
+   "why": "the whole common course moves"
+  },
+  "ELCT M10CO": {
+   "new_id": "ELEC M10XJ",
+   "route": "ELEC",
+   "discipline": "Electricity",
+   "why": "the whole common course moves"
+  },
+  "ELCT M10CQ": {
+   "new_id": "ELEC M10XK",
+   "route": "ELEC",
+   "discipline": "Electricity",
+   "why": "the whole common course moves"
+  },
+  "ELCT M10CS": {
+   "new_id": "ELEC M10XL",
+   "route": "ELEC",
+   "discipline": "Electricity",
+   "why": "the whole common course moves"
+  },
+  "ELCT M10CX": {
+   "new_id": "ELEC M10XM",
+   "route": "ELEC",
+   "discipline": "Electricity",
+   "why": "the whole common course moves"
+  },
+  "ELCT M10CY": {
+   "new_id": "ELEC M10XN",
+   "route": "ELEC",
+   "discipline": "Electricity",
+   "why": "the whole common course moves"
+  },
+  "ELCT M10DE": {
+   "new_id": "ELEC M10XO",
+   "route": "ELEC",
+   "discipline": "Electricity",
+   "why": "the whole common course moves"
+  },
+  "ELCT M10DI": {
+   "new_id": "ELEC M10XP",
+   "route": "ELEC",
+   "discipline": "Electricity",
+   "why": "the whole common course moves"
+  },
+  "ELCT M10DJ": {
+   "new_id": "ELEC M10XQ",
+   "route": "ELEC",
+   "discipline": "Electricity",
+   "why": "the whole common course moves"
+  },
+  "ELCT M10DK": {
+   "new_id": "ELEC M10XR",
+   "route": "ELEC",
+   "discipline": "Electricity",
+   "why": "the whole common course moves"
+  },
+  "ELCT M10DL": {
+   "new_id": "ELEC M10XS",
+   "route": "ELEC",
+   "discipline": "Electricity",
+   "why": "the whole common course moves"
+  },
+  "ELCT M10DM": {
+   "new_id": "ELEC M10XT",
+   "route": "ELEC",
+   "discipline": "Electricity",
+   "why": "the whole common course moves"
+  },
+  "ELCT M10DN": {
+   "new_id": "ELEC M10XU",
+   "route": "ELEC",
+   "discipline": "Electricity",
+   "why": "the whole common course moves"
+  },
+  "ELCT M10DO": {
+   "new_id": "ELEC M10XV",
+   "route": "ELEC",
+   "discipline": "Electricity",
+   "why": "the whole common course moves"
+  },
+  "ELCT M10DP": {
+   "new_id": "ELEC M10XW",
+   "route": "ELEC",
+   "discipline": "Electricity",
+   "why": "the whole common course moves"
+  },
+  "ELCT M10DQ": {
+   "new_id": "ELEC M10XX",
+   "route": "ELEC",
+   "discipline": "Electricity",
+   "why": "the whole common course moves"
+  },
+  "ELCT M10DS": {
+   "new_id": "ELEC M10XY",
+   "route": "ELEC",
+   "discipline": "Electricity",
+   "why": "the whole common course moves"
+  },
+  "ELCT M10EB": {
+   "new_id": "ITIS M12NU",
+   "route": "ITIS",
+   "discipline": "Computer Information Systems",
+   "why": "the whole common course moves"
+  },
+  "ELCT M10EC": {
+   "new_id": "ITIS M12NV",
+   "route": "ITIS",
+   "discipline": "Computer Information Systems",
+   "why": "the whole common course moves"
+  },
+  "ELCT M10ED": {
+   "new_id": "ITIS M12NW",
+   "route": "ITIS",
+   "discipline": "Computer Information Systems",
+   "why": "the whole common course moves"
+  },
+  "ELCT M10EF": {
+   "new_id": "ITIS M12NX",
+   "route": "ITIS",
+   "discipline": "Computer Information Systems",
+   "why": "the whole common course moves"
+  },
+  "ELCT M10EG": {
+   "new_id": "ITIS M12NY",
+   "route": "ITIS",
+   "discipline": "Computer Information Systems",
+   "why": "the whole common course moves"
+  },
+  "ELEC M10GU": {
+   "new_id": "ELET M10OS",
+   "route": "ELET",
+   "discipline": "Electronics",
+   "why": "the whole common course moves"
+  },
+  "ELET M1068": {
+   "new_id": "ELMT M1068",
+   "route": "ELMT",
+   "discipline": "Electromechanical Technology",
+   "why": "the whole common course moves"
+  },
+  "ELET M1076": {
+   "new_id": "ROBO M1076",
+   "route": "ROBO",
+   "discipline": "Robotics",
+   "why": "the whole common course moves"
+  },
+  "ELET M10CX": {
+   "new_id": "AUTO M11PT",
+   "route": "AUTO",
+   "discipline": "Automotive Technology",
+   "why": "the whole common course moves"
+  },
+  "ELET M10MM": {
+   "new_id": "OSHA M10MM",
+   "route": "OSHA",
+   "discipline": "Industrial Safety",
+   "why": "the whole common course moves"
+  },
+  "ENVR M10CX": {
+   "new_id": "ENVS M10TR",
+   "route": "ENVS",
+   "discipline": "Environmental Technologies",
+   "why": "the whole common course moves"
+  },
+  "ENVR M10CY": {
+   "new_id": "ECOL M10CY",
+   "route": "ECOL",
+   "discipline": "Ecology",
+   "why": "the whole common course moves"
+  },
+  "ENVS M10CX": {
+   "new_id": "GEOG M10HN",
+   "route": "GEOG",
+   "discipline": "Geography",
+   "why": "the whole common course moves"
+  },
+  "ENVS M10DJ": {
+   "new_id": "FIRE M11PR",
+   "route": "FIRE",
+   "discipline": "Fire Technology",
+   "why": "the whole common course moves"
+  },
+  "ENVS M10FS": {
+   "new_id": "ENVR M10FS",
+   "route": "ENVR",
+   "discipline": "Forestry/Natural Resources",
+   "why": "the whole common course moves"
+  },
+  "ENVS M10HH": {
+   "new_id": "FIRE M11PS",
+   "route": "FIRE",
+   "discipline": "Fire Technology",
+   "why": "the whole common course moves"
+  },
+  "ENVS M10HI": {
+   "new_id": "FIRE M11PT",
+   "route": "FIRE",
+   "discipline": "Fire Technology",
+   "why": "the whole common course moves"
+  },
+  "ENVS M10IO": {
+   "new_id": "BIOL M11CK",
+   "route": "BIOL",
+   "discipline": "Biological Sciences",
+   "why": "the whole common course moves"
+  },
+  "ENVS M10JJ": {
+   "new_id": "FIRE M11PU",
+   "route": "FIRE",
+   "discipline": "Fire Technology",
+   "why": "the whole common course moves"
+  },
+  "ENVS M10MM": {
+   "new_id": "ENVR M10MM",
+   "route": "ENVR",
+   "discipline": "Forestry/Natural Resources",
+   "why": "the whole common course moves"
+  },
+  "ENVS M10MR": {
+   "new_id": "FIRE M11PV",
+   "route": "FIRE",
+   "discipline": "Fire Technology",
+   "why": "the whole common course moves"
+  },
+  "ENVS M10MT": {
+   "new_id": "FIRE M11PW",
+   "route": "FIRE",
+   "discipline": "Fire Technology",
+   "why": "the whole common course moves"
+  },
+  "ENVS M10ND": {
+   "new_id": "ENVR M10ND",
+   "route": "ENVR",
+   "discipline": "Forestry/Natural Resources",
+   "why": "the whole common course moves"
+  },
+  "ENVS M10SC": {
+   "new_id": "FIRE M11PX",
+   "route": "FIRE",
+   "discipline": "Fire Technology",
+   "why": "the whole common course moves"
+  },
+  "ENVS M10SG": {
+   "new_id": "FIRE M11PY",
+   "route": "FIRE",
+   "discipline": "Fire Technology",
+   "why": "the whole common course moves"
+  },
+  "FASH M1020": {
+   "new_id": "INTD M1051",
+   "route": "INTD",
+   "discipline": "Interior Design",
+   "why": "the whole common course moves"
+  },
+  "FCSH M1038": {
+   "new_id": "RMGT M1038",
+   "route": "RMGT",
+   "discipline": "Restaurant Management",
+   "why": "the whole common course moves"
+  },
+  "FCSH M1040": {
+   "new_id": "RMGT M1040",
+   "route": "RMGT",
+   "discipline": "Restaurant Management",
+   "why": "the whole common course moves"
+  },
+  "FCSH M10GG": {
+   "new_id": "FTVE M10VR",
+   "route": "FTVE",
+   "discipline": "Film and Media Studies",
+   "why": "the whole common course moves"
+  },
+  "FCSH M10IT": {
+   "new_id": "RMGT M10IT",
+   "route": "RMGT",
+   "discipline": "Restaurant Management",
+   "why": "the whole common course moves"
+  },
+  "FDNT M10DG": {
+   "new_id": "CULN M10ZZ",
+   "route": "CULN",
+   "discipline": "Culinary Arts/Food Technology",
+   "why": "the whole common course moves"
+  },
+  "FDNT M10DS": {
+   "new_id": "CULN M11AA",
+   "route": "CULN",
+   "discipline": "Culinary Arts/Food Technology",
+   "why": "the whole common course moves"
+  },
+  "FIRE M11HD": {
+   "new_id": "FTVE M11HD",
+   "route": "FTVE",
+   "discipline": "Film and Media Studies",
+   "why": "the whole common course moves"
+  },
+  "FIRE M11HX": {
+   "new_id": "FTVE M11HX",
+   "route": "FTVE",
+   "discipline": "Film and Media Studies",
+   "why": "the whole common course moves"
+  },
+  "FREN M11IB": {
+   "new_id": "FTVE M11IB",
+   "route": "FTVE",
+   "discipline": "Film and Media Studies",
+   "why": "the whole common course moves"
+  },
+  "GFCD M9002": {
+   "new_id": "MULT M9037",
+   "route": "MULT",
+   "discipline": "Multimedia",
+   "why": "the whole common course moves"
+  },
+  "HLTH M1004": {
+   "new_id": "HTEC M1111",
+   "route": "HTEC",
+   "discipline": "Health Care Ancillaries",
+   "why": "an earlier card of the courses that leave, standing again"
+  },
+  "HLTH M1005": {
+   "new_id": "HTEC M1112",
+   "route": "HTEC",
+   "discipline": "Health Care Ancillaries",
+   "why": "the whole common course moves"
+  },
+  "HLTH M1021": {
+   "new_id": "HTEC M1113",
+   "route": "HTEC",
+   "discipline": "Health Care Ancillaries",
+   "why": "the whole common course moves"
+  },
+  "HLTH M1022": {
+   "new_id": "HTEC M1114",
+   "route": "HTEC",
+   "discipline": "Health Care Ancillaries",
+   "why": "the whole common course moves"
+  },
+  "HLTH M1031": {
+   "new_id": "SONO M1031",
+   "route": "SONO",
+   "discipline": "Diagnostic Medical Technology",
+   "why": "the whole common course moves"
+  },
+  "HLTH M1033": {
+   "new_id": "HTEC M1115",
+   "route": "HTEC",
+   "discipline": "Health Care Ancillaries",
+   "why": "the whole common course moves"
+  },
+  "HLTH M1035": {
+   "new_id": "HTEC M1116",
+   "route": "HTEC",
+   "discipline": "Health Care Ancillaries",
+   "why": "the whole common course moves"
+  },
+  "HLTH M1044": {
+   "new_id": "SONO M1044",
+   "route": "SONO",
+   "discipline": "Diagnostic Medical Technology",
+   "why": "the whole common course moves"
+  },
+  "HLTH M1098": {
+   "new_id": "SONO M1098",
+   "route": "SONO",
+   "discipline": "Diagnostic Medical Technology",
+   "why": "the whole common course moves"
+  },
+  "HLTH M10CA": {
+   "new_id": "SONO M10EC",
+   "route": "SONO",
+   "discipline": "Diagnostic Medical Technology",
+   "why": "the whole common course moves"
+  },
+  "HLTH M10CI": {
+   "new_id": "HTEC M10JQ",
+   "route": "HTEC",
+   "discipline": "Health Care Ancillaries",
+   "why": "the whole common course moves"
+  },
+  "HLTH M10CJ": {
+   "new_id": "HTEC M10JR",
+   "route": "HTEC",
+   "discipline": "Health Care Ancillaries",
+   "why": "the whole common course moves"
+  },
+  "HLTH M10EP": {
+   "new_id": "SONO M10EP",
+   "route": "SONO",
+   "discipline": "Diagnostic Medical Technology",
+   "why": "the whole common course moves"
+  },
+  "HLTH M10IW": {
+   "new_id": "HTEC M10JS",
+   "route": "HTEC",
+   "discipline": "Health Care Ancillaries",
+   "why": "the whole common course moves"
+  },
+  "HLTH M10IX": {
+   "new_id": "HTEC M10JT",
+   "route": "HTEC",
+   "discipline": "Health Care Ancillaries",
+   "why": "the whole common course moves"
+  },
+  "HLTH M10KX": {
+   "new_id": "HTEC M10KX",
+   "route": "HTEC",
+   "discipline": "Health Care Ancillaries",
+   "why": "the whole common course moves"
+  },
+  "HLTH M10OI": {
+   "new_id": "FDNT M10OI",
+   "route": "FDNT",
+   "discipline": "Nutritional Science/Dietetics",
+   "why": "the whole common course moves"
+  },
+  "HLTH M10OJ": {
+   "new_id": "FDNT M10OJ",
+   "route": "FDNT",
+   "discipline": "Nutritional Science/Dietetics",
+   "why": "the whole common course moves"
+  },
+  "HLTH M10SV": {
+   "new_id": "SONO M10SV",
+   "route": "SONO",
+   "discipline": "Diagnostic Medical Technology",
+   "why": "the whole common course moves"
+  },
+  "HLTH M10UT": {
+   "new_id": "COUN M10XD",
+   "route": "COUN",
+   "discipline": "Counseling",
+   "why": "the whole common course moves"
+  },
+  "HLTH M10VU": {
+   "new_id": "SONO M10VU",
+   "route": "SONO",
+   "discipline": "Diagnostic Medical Technology",
+   "why": "the whole common course moves"
+  },
+  "HLTH M10WD": {
+   "new_id": "SONO M10WD",
+   "route": "SONO",
+   "discipline": "Diagnostic Medical Technology",
+   "why": "the whole common course moves"
+  },
+  "HLTH M1111": {
+   "new_id": "SONO M1111",
+   "route": "SONO",
+   "discipline": "Diagnostic Medical Technology",
+   "why": "the whole common course moves"
+  },
+  "HLTH M1156": {
+   "new_id": "SONO M1156",
+   "route": "SONO",
+   "discipline": "Diagnostic Medical Technology",
+   "why": "the whole common course moves"
+  },
+  "HLTH M1160": {
+   "new_id": "NRSR M1300",
+   "route": "NRSR",
+   "discipline": "Nursing",
+   "why": "the whole common course moves"
+  },
+  "HLTH M1177": {
+   "new_id": "SONO M1177",
+   "route": "SONO",
+   "discipline": "Diagnostic Medical Technology",
+   "why": "the whole common course moves"
+  },
+  "HLTH M11BM": {
+   "new_id": "HEIT M11BM",
+   "route": "HEIT",
+   "discipline": "Health Information Technology",
+   "why": "the whole common course moves"
+  },
+  "HLTH M11DD": {
+   "new_id": "SONO M11DD",
+   "route": "SONO",
+   "discipline": "Diagnostic Medical Technology",
+   "why": "the whole common course moves"
+  },
+  "HLTH M11DS": {
+   "new_id": "SONO M11DS",
+   "route": "SONO",
+   "discipline": "Diagnostic Medical Technology",
+   "why": "the whole common course moves"
+  },
+  "HLTH M11FQ": {
+   "new_id": "NRSR M11ST",
+   "route": "NRSR",
+   "discipline": "Nursing",
+   "why": "an earlier card of the courses that leave, standing again"
+  },
+  "HLTH M1209": {
+   "new_id": "SONO M1209",
+   "route": "SONO",
+   "discipline": "Diagnostic Medical Technology",
+   "why": "the whole common course moves"
+  },
+  "HLTH M1226": {
+   "new_id": "RADT M1226",
+   "route": "RADT",
+   "discipline": "Radiological Technology",
+   "why": "every class leaves, for 2 subjects: the number stays with the part its title fits"
+  },
+  "HLTH M1227": {
+   "new_id": "SONO M1227",
+   "route": "SONO",
+   "discipline": "Diagnostic Medical Technology",
+   "why": "the whole common course moves"
+  },
+  "HUMA M1057": {
+   "new_id": "COUN M1210",
+   "route": "COUN",
+   "discipline": "Counseling",
+   "why": "the whole common course moves"
+  },
+  "HVAC M1031": {
+   "new_id": "ENVS M1120",
+   "route": "ENVS",
+   "discipline": "Environmental Technologies",
+   "why": "an earlier card of the courses that leave, standing again"
+  },
+  "HVAC M10IN": {
+   "new_id": "ENGT M10IN",
+   "route": "ENGT",
+   "discipline": "Engineering Technology",
+   "why": "the whole common course moves"
+  },
+  "HVAC M10QI": {
+   "new_id": "ENVS M10TS",
+   "route": "ENVS",
+   "discipline": "Environmental Technologies",
+   "why": "the whole common course moves"
+  },
+  "INDT M1001": {
+   "new_id": "ELMT M1001",
+   "route": "ELMT",
+   "discipline": "Electromechanical Technology",
+   "why": "the whole common course moves"
+  },
+  "INDT M1018": {
+   "new_id": "AUTO M1323",
+   "route": "AUTO",
+   "discipline": "Automotive Technology",
+   "why": "the whole common course moves"
+  },
+  "INDT M1022": {
+   "new_id": "ELET M1095",
+   "route": "ELET",
+   "discipline": "Electronics",
+   "why": "the whole common course moves"
+  },
+  "INDT M1026": {
+   "new_id": "CNST M1190",
+   "route": "CNST",
+   "discipline": "Construction Technology",
+   "why": "the whole common course moves"
+  },
+  "INDT M1032": {
+   "new_id": "CNST M1191",
+   "route": "CNST",
+   "discipline": "Construction Technology",
+   "why": "the whole common course moves"
+  },
+  "INDT M1040": {
+   "new_id": "CNST M1192",
+   "route": "CNST",
+   "discipline": "Construction Technology",
+   "why": "the whole common course moves"
+  },
+  "INDT M1051": {
+   "new_id": "ELET M1096",
+   "route": "ELET",
+   "discipline": "Electronics",
+   "why": "the whole common course moves"
+  },
+  "INDT M1053": {
+   "new_id": "ELET M1097",
+   "route": "ELET",
+   "discipline": "Electronics",
+   "why": "the whole common course moves"
+  },
+  "INDT M1060": {
+   "new_id": "ELEC M1133",
+   "route": "ELEC",
+   "discipline": "Electricity",
+   "why": "the whole common course moves"
+  },
+  "INDT M1073": {
+   "new_id": "CARP M1074",
+   "route": "CARP",
+   "discipline": "Carpentry",
+   "why": "every class leaves, for 2 subjects: the number stays with the part its title fits"
+  },
+  "INDT M1094": {
+   "new_id": "CNST M1193",
+   "route": "CNST",
+   "discipline": "Construction Technology",
+   "why": "the whole common course moves"
+  },
+  "INDT M10CB": {
+   "new_id": "CNST M10ST",
+   "route": "CNST",
+   "discipline": "Construction Technology",
+   "why": "the whole common course moves"
+  },
+  "INDT M10DW": {
+   "new_id": "ELET M10OT",
+   "route": "ELET",
+   "discipline": "Electronics",
+   "why": "the whole common course moves"
+  },
+  "INDT M10ED": {
+   "new_id": "AUTO M11PU",
+   "route": "AUTO",
+   "discipline": "Automotive Technology",
+   "why": "the whole common course moves"
+  },
+  "INDT M10ET": {
+   "new_id": "MDTC M10ET",
+   "route": "MDTC",
+   "discipline": "Marine Diving Technology",
+   "why": "the whole common course moves"
+  },
+  "INDT M10FC": {
+   "new_id": "MDTC M10FC",
+   "route": "MDTC",
+   "discipline": "Marine Diving Technology",
+   "why": "the whole common course moves"
+  },
+  "INDT M10FK": {
+   "new_id": "AUTO M11PV",
+   "route": "AUTO",
+   "discipline": "Automotive Technology",
+   "why": "the whole common course moves"
+  },
+  "INDT M10HD": {
+   "new_id": "CNST M10SU",
+   "route": "CNST",
+   "discipline": "Construction Technology",
+   "why": "the whole common course moves"
+  },
+  "INDT M10HE": {
+   "new_id": "CNST M10SV",
+   "route": "CNST",
+   "discipline": "Construction Technology",
+   "why": "the whole common course moves"
+  },
+  "INDT M10IR": {
+   "new_id": "ELET M10OU",
+   "route": "ELET",
+   "discipline": "Electronics",
+   "why": "the whole common course moves"
+  },
+  "INDT M10IU": {
+   "new_id": "MDTC M10IU",
+   "route": "MDTC",
+   "discipline": "Marine Diving Technology",
+   "why": "the whole common course moves"
+  },
+  "INDT M10KR": {
+   "new_id": "MDTC M10KR",
+   "route": "MDTC",
+   "discipline": "Marine Diving Technology",
+   "why": "the whole common course moves"
+  },
+  "INDT M10LF": {
+   "new_id": "MDTC M10LF",
+   "route": "MDTC",
+   "discipline": "Marine Diving Technology",
+   "why": "the whole common course moves"
+  },
+  "INDT M10LL": {
+   "new_id": "MDTC M10LL",
+   "route": "MDTC",
+   "discipline": "Marine Diving Technology",
+   "why": "the whole common course moves"
+  },
+  "INDT M10MF": {
+   "new_id": "ELCT M10MF",
+   "route": "ELCT",
+   "discipline": "Electronic Technology",
+   "why": "the whole common course moves"
+  },
+  "INDT M10MG": {
+   "new_id": "ELCT M10MG",
+   "route": "ELCT",
+   "discipline": "Electronic Technology",
+   "why": "the whole common course moves"
+  },
+  "INDT M10MW": {
+   "new_id": "AUTO M11PW",
+   "route": "AUTO",
+   "discipline": "Automotive Technology",
+   "why": "the whole common course moves"
+  },
+  "INDT M10NG": {
+   "new_id": "ELET M10OV",
+   "route": "ELET",
+   "discipline": "Electronics",
+   "why": "the whole common course moves"
+  },
+  "INDT M10OD": {
+   "new_id": "CNST M10SW",
+   "route": "CNST",
+   "discipline": "Construction Technology",
+   "why": "the whole common course moves"
+  },
+  "INDT M10OW": {
+   "new_id": "CNST M10SX",
+   "route": "CNST",
+   "discipline": "Construction Technology",
+   "why": "an earlier card of the courses that leave, standing again"
+  },
+  "INDT M10PN": {
+   "new_id": "MDTC M10PN",
+   "route": "MDTC",
+   "discipline": "Marine Diving Technology",
+   "why": "the whole common course moves"
+  },
+  "INDT M10PO": {
+   "new_id": "MDTC M10PO",
+   "route": "MDTC",
+   "discipline": "Marine Diving Technology",
+   "why": "the whole common course moves"
+  },
+  "INDT M10PP": {
+   "new_id": "MDTC M10PP",
+   "route": "MDTC",
+   "discipline": "Marine Diving Technology",
+   "why": "the whole common course moves"
+  },
+  "INDT M10PQ": {
+   "new_id": "MDTC M10PQ",
+   "route": "MDTC",
+   "discipline": "Marine Diving Technology",
+   "why": "the whole common course moves"
+  },
+  "INDT M10PT": {
+   "new_id": "KINE M14QT",
+   "route": "KINE",
+   "discipline": "Kinesiology",
+   "why": "the whole common course moves"
+  },
+  "INDT M10PV": {
+   "new_id": "PLMB M10PV",
+   "route": "PLMB",
+   "discipline": "Plumbing",
+   "why": "the whole common course moves"
+  },
+  "INDT M10QH": {
+   "new_id": "AUTO M11PX",
+   "route": "AUTO",
+   "discipline": "Automotive Technology",
+   "why": "the whole common course moves"
+  },
+  "INDT M10SS": {
+   "new_id": "MDIR M10SS",
+   "route": "MDIR",
+   "discipline": "Medical Instrument Repair",
+   "why": "the whole common course moves"
+  },
+  "INDT M10TW": {
+   "new_id": "CNST M10TW",
+   "route": "CNST",
+   "discipline": "Construction Technology",
+   "why": "the whole common course moves"
+  },
+  "INDT M10UX": {
+   "new_id": "CNST M10UX",
+   "route": "CNST",
+   "discipline": "Construction Technology",
+   "why": "the whole common course moves"
+  },
+  "INDT M10VA": {
+   "new_id": "MDTC M10VA",
+   "route": "MDTC",
+   "discipline": "Marine Diving Technology",
+   "why": "the whole common course moves"
+  },
+  "INDT M10WT": {
+   "new_id": "CNST M10WT",
+   "route": "CNST",
+   "discipline": "Construction Technology",
+   "why": "an earlier card of the courses that leave, standing again"
+  },
+  "INDT M10YP": {
+   "new_id": "MDTC M10YP",
+   "route": "MDTC",
+   "discipline": "Marine Diving Technology",
+   "why": "the whole common course moves"
+  },
+  "INDT M10YT": {
+   "new_id": "MDTC M10YT",
+   "route": "MDTC",
+   "discipline": "Marine Diving Technology",
+   "why": "the whole common course moves"
+  },
+  "INDT M1100": {
+   "new_id": "ELMT M1100",
+   "route": "ELMT",
+   "discipline": "Electromechanical Technology",
+   "why": "the whole common course moves"
+  },
+  "INDT M1117": {
+   "new_id": "ENGT M1117",
+   "route": "ENGT",
+   "discipline": "Engineering Technology",
+   "why": "the whole common course moves"
+  },
+  "INDT M1119": {
+   "new_id": "ELEC M1134",
+   "route": "ELEC",
+   "discipline": "Electricity",
+   "why": "the whole common course moves"
+  },
+  "INDT M1121": {
+   "new_id": "PLMB M1121",
+   "route": "PLMB",
+   "discipline": "Plumbing",
+   "why": "the whole common course moves"
+  },
+  "INDT M1149": {
+   "new_id": "CNST M1194",
+   "route": "CNST",
+   "discipline": "Construction Technology",
+   "why": "the whole common course moves"
+  },
+  "INDT M1150": {
+   "new_id": "CNST M1195",
+   "route": "CNST",
+   "discipline": "Construction Technology",
+   "why": "the whole common course moves"
+  },
+  "INDT M1152": {
+   "new_id": "CNST M1196",
+   "route": "CNST",
+   "discipline": "Construction Technology",
+   "why": "every class leaves, for 2 subjects: the number stays with the part its title fits"
+  },
+  "INDT M1153": {
+   "new_id": "CNST M1197",
+   "route": "CNST",
+   "discipline": "Construction Technology",
+   "why": "every class leaves, for 2 subjects: the number stays with the part its title fits"
+  },
+  "ITIS M1060": {
+   "new_id": "MULT M1187",
+   "route": "MULT",
+   "discipline": "Multimedia",
+   "why": "the whole common course moves"
+  },
+  "ITIS M1131": {
+   "new_id": "CSIS M1497",
+   "route": "CSIS",
+   "discipline": "Artificial Intelligence",
+   "why": "the whole common course moves"
+  },
+  "ITIS M11BU": {
+   "new_id": "INDT M11BU",
+   "route": "INDT",
+   "discipline": "Industrial Technology",
+   "why": "the whole common course moves"
+  },
+  "ITIS M11QA": {
+   "new_id": "CULN M11QA",
+   "route": "CULN",
+   "discipline": "Culinary Arts/Food Technology",
+   "why": "the whole common course moves"
+  },
+  "ITIS M12JW": {
+   "new_id": "CULN M12JW",
+   "route": "CULN",
+   "discipline": "Culinary Arts/Food Technology",
+   "why": "the whole common course moves"
+  },
+  "MACH M10DX": {
+   "new_id": "AUTO M11PY",
+   "route": "AUTO",
+   "discipline": "Automotive Technology",
+   "why": "the whole common course moves"
+  },
+  "MACH M10ET": {
+   "new_id": "AUTO M11PZ",
+   "route": "AUTO",
+   "discipline": "Automotive Technology",
+   "why": "the whole common course moves"
+  },
+  "MACH M10HX": {
+   "new_id": "AUTO M11QA",
+   "route": "AUTO",
+   "discipline": "Automotive Technology",
+   "why": "the whole common course moves"
+  },
+  "MANU M1016": {
+   "new_id": "HVAC M1127",
+   "route": "HVAC",
+   "discipline": "Air Conditioning, Refrigeration, Heating",
+   "why": "the whole common course moves"
+  },
+  "MANU M10DH": {
+   "new_id": "CNST M10SY",
+   "route": "CNST",
+   "discipline": "Construction Technology",
+   "why": "the whole common course moves"
+  },
+  "MANU M10DO": {
+   "new_id": "IMNT M10ED",
+   "route": "IMNT",
+   "discipline": "Industrial Maintenance",
+   "why": "the whole common course moves"
+  },
+  "MANU M10DW": {
+   "new_id": "IMNT M10EE",
+   "route": "IMNT",
+   "discipline": "Industrial Maintenance",
+   "why": "the whole common course moves"
+  },
+  "MANU M10ED": {
+   "new_id": "CNST M10SZ",
+   "route": "CNST",
+   "discipline": "Construction Technology",
+   "why": "the whole common course moves"
+  },
+  "MANU M10FQ": {
+   "new_id": "IMNT M10FQ",
+   "route": "IMNT",
+   "discipline": "Industrial Maintenance",
+   "why": "the whole common course moves"
+  },
+  "MANU M10FS": {
+   "new_id": "ITIS M12NZ",
+   "route": "ITIS",
+   "discipline": "Computer Information Systems",
+   "why": "the whole common course moves"
+  },
+  "MANU M10FT": {
+   "new_id": "CNST M10TA",
+   "route": "CNST",
+   "discipline": "Construction Technology",
+   "why": "the whole common course moves"
+  },
+  "MANU M10FX": {
+   "new_id": "CNST M10TB",
+   "route": "CNST",
+   "discipline": "Construction Technology",
+   "why": "the whole common course moves"
+  },
+  "MANU M10GG": {
+   "new_id": "CNST M10TC",
+   "route": "CNST",
+   "discipline": "Construction Technology",
+   "why": "the whole common course moves"
+  },
+  "MANU M10HU": {
+   "new_id": "IMNT M10HU",
+   "route": "IMNT",
+   "discipline": "Industrial Maintenance",
+   "why": "the whole common course moves"
+  },
+  "MANU M10HZ": {
+   "new_id": "CNST M10TD",
+   "route": "CNST",
+   "discipline": "Construction Technology",
+   "why": "the whole common course moves"
+  },
+  "MANU M10IB": {
+   "new_id": "IMNT M10IB",
+   "route": "IMNT",
+   "discipline": "Industrial Maintenance",
+   "why": "the whole common course moves"
+  },
+  "MANU M10IC": {
+   "new_id": "CNST M10TE",
+   "route": "CNST",
+   "discipline": "Construction Technology",
+   "why": "the whole common course moves"
+  },
+  "MANU M10IH": {
+   "new_id": "CNST M10TF",
+   "route": "CNST",
+   "discipline": "Construction Technology",
+   "why": "the whole common course moves"
+  },
+  "MANU M10KE": {
+   "new_id": "CNST M10TG",
+   "route": "CNST",
+   "discipline": "Construction Technology",
+   "why": "the whole common course moves"
+  },
+  "MULT M10KB": {
+   "new_id": "BRDC M10MF",
+   "route": "BRDC",
+   "discipline": "Broadcasting Technology",
+   "why": "the whole common course moves"
+  },
+  "MULT M10VM": {
+   "new_id": "MUSC M10VM",
+   "route": "MUSC",
+   "discipline": "Commercial Music",
+   "why": "the whole common course moves"
+  },
+  "MULT M10ZD": {
+   "new_id": "MUSC M10ZD",
+   "route": "MUSC",
+   "discipline": "Commercial Music",
+   "why": "the whole common course moves"
+  },
+  "NRSR M1028": {
+   "new_id": "HTEC M1117",
+   "route": "HTEC",
+   "discipline": "Health Care Ancillaries",
+   "why": "the whole common course moves"
+  },
+  "NRSR M1034": {
+   "new_id": "HTEC M1118",
+   "route": "HTEC",
+   "discipline": "Health Care Ancillaries",
+   "why": "the whole common course moves"
+  },
+  "NRSR M1052": {
+   "new_id": "HTEC M1119",
+   "route": "HTEC",
+   "discipline": "Health Care Ancillaries",
+   "why": "the whole common course moves"
+  },
+  "NRSR M11EF": {
+   "new_id": "VNRS M11EF",
+   "route": "VNRS",
+   "discipline": "Licensed Vocational Nursing",
+   "why": "the whole common course moves"
+  },
+  "NRSR M11HJ": {
+   "new_id": "VNRS M11HJ",
+   "route": "VNRS",
+   "discipline": "Licensed Vocational Nursing",
+   "why": "the whole common course moves"
+  },
+  "NRSR M11HW": {
+   "new_id": "VNRS M11HW",
+   "route": "VNRS",
+   "discipline": "Licensed Vocational Nursing",
+   "why": "an earlier card of the courses that leave, standing again"
+  },
+  "NRSR M11IS": {
+   "new_id": "VNRS M11IS",
+   "route": "VNRS",
+   "discipline": "Licensed Vocational Nursing",
+   "why": "the whole common course moves"
+  },
+  "NRSR M11JF": {
+   "new_id": "VNRS M11JF",
+   "route": "VNRS",
+   "discipline": "Licensed Vocational Nursing",
+   "why": "an earlier card of the courses that leave, standing again"
+  },
+  "NRSR M11JY": {
+   "new_id": "VNRS M11JY",
+   "route": "VNRS",
+   "discipline": "Licensed Vocational Nursing",
+   "why": "the whole common course moves"
+  },
+  "NRSR M11KH": {
+   "new_id": "VNRS M11KH",
+   "route": "VNRS",
+   "discipline": "Licensed Vocational Nursing",
+   "why": "an earlier card of the courses that leave, standing again"
+  },
+  "NRSR M11OV": {
+   "new_id": "VNRS M11OV",
+   "route": "VNRS",
+   "discipline": "Licensed Vocational Nursing",
+   "why": "the whole common course moves"
+  },
+  "NRSR M1210": {
+   "new_id": "VNRS M1210",
+   "route": "VNRS",
+   "discipline": "Licensed Vocational Nursing",
+   "why": "the whole common course moves"
+  },
+  "OSHA M1014": {
+   "new_id": "CNST M1198",
+   "route": "CNST",
+   "discipline": "Construction Technology",
+   "why": "the whole common course moves"
+  },
+  "PHSC M10AQ": {
+   "new_id": "HLTH M11GA",
+   "route": "HLTH",
+   "discipline": "Health",
+   "why": "the whole common course moves"
+  },
+  "PUBS M1002": {
+   "new_id": "FIRE M1485",
+   "route": "FIRE",
+   "discipline": "Fire Technology",
+   "why": "the whole common course moves"
+  },
+  "RADT M10CI": {
+   "new_id": "RSPT M10NM",
+   "route": "RSPT",
+   "discipline": "Respiratory Technologies",
+   "why": "the whole common course moves"
+  },
+  "RSPT M10ML": {
+   "new_id": "MDIR M10ML",
+   "route": "MDIR",
+   "discipline": "Medical Instrument Repair",
+   "why": "an earlier card of the courses that leave, standing again"
+  },
+  "SOCS M1008": {
+   "new_id": "GERO M1008",
+   "route": "GERO",
+   "discipline": "Gerontology",
+   "why": "the whole common course moves"
+  },
+  "SOCS M1020": {
+   "new_id": "COUN M1211",
+   "route": "COUN",
+   "discipline": "Counseling",
+   "why": "the whole common course moves"
+  },
+  "SOCS M10AB": {
+   "new_id": "HIST M10XE",
+   "route": "HIST",
+   "discipline": "History",
+   "why": "the whole common course moves"
+  },
+  "SOCS M9001": {
+   "new_id": "HIST M9006",
+   "route": "HIST",
+   "discipline": "History",
+   "why": "the whole common course moves"
+  },
+  "SONO M10CV": {
+   "new_id": "MDIR M10CV",
+   "route": "MDIR",
+   "discipline": "Medical Instrument Repair",
+   "why": "the whole common course moves"
+  },
+  "VNRS M10BG": {
+   "new_id": "NRSR M11SU",
+   "route": "NRSR",
+   "discipline": "Nursing",
+   "why": "an earlier card of the courses that leave, standing again"
+  },
+  "WELD M10MM": {
+   "new_id": "DRAF M10MM",
+   "route": "DRAF",
+   "discipline": "Drafting/CADD",
+   "why": "the whole common course moves"
+  },
+  "WELD M10UI": {
+   "new_id": "CNST M10UI",
+   "route": "CNST",
+   "discipline": "Construction Technology",
+   "why": "the whole common course moves"
+  },
+  "WELD M10VE": {
+   "new_id": "MDTC M10VE",
+   "route": "MDTC",
+   "discipline": "Marine Diving Technology",
+   "why": "the whole common course moves"
+  },
+  "WELD M1166": {
+   "new_id": "MDTC M1166",
+   "route": "MDTC",
+   "discipline": "Marine Diving Technology",
+   "why": "the whole common course moves"
+  },
+  "WELD M1181": {
+   "new_id": "CNST M1199",
+   "route": "CNST",
+   "discipline": "Construction Technology",
+   "why": "the whole common course moves"
+  },
+  "WELD M9046": {
+   "new_id": "CNST M9046",
+   "route": "CNST",
+   "discipline": "Construction Technology",
+   "why": "the whole common course moves"
+  },
+  "WWKF M1012": {
+   "new_id": "WWKC M1007",
+   "route": "WWKC",
+   "discipline": "Cabinet Making",
+   "why": "the whole common course moves"
+  },
+  "WWKF M1013": {
+   "new_id": "WWKC M1013",
+   "route": "WWKC",
+   "discipline": "Cabinet Making",
+   "why": "the whole common course moves"
+  },
+  "WWKF M10AA": {
+   "new_id": "MIRE M10AA",
+   "route": "MIRE",
+   "discipline": "Musical Instrument Repair",
+   "why": "the whole common course moves"
+  },
+  "WWKF M10AB": {
+   "new_id": "MIRE M10AB",
+   "route": "MIRE",
+   "discipline": "Musical Instrument Repair",
+   "why": "the whole common course moves"
+  },
+  "WWKF M10AV": {
+   "new_id": "MIRE M10AV",
+   "route": "MIRE",
+   "discipline": "Musical Instrument Repair",
+   "why": "the whole common course moves"
+  },
+  "WWKF M10BA": {
+   "new_id": "WWKC M10AK",
+   "route": "WWKC",
+   "discipline": "Cabinet Making",
+   "why": "the whole common course moves"
+  },
+  "WWKF M10BF": {
+   "new_id": "WWKC M10AR",
+   "route": "WWKC",
+   "discipline": "Cabinet Making",
+   "why": "the whole common course moves"
+  },
+  "WWKF M10CR": {
+   "new_id": "MIRE M10CR",
+   "route": "MIRE",
+   "discipline": "Musical Instrument Repair",
+   "why": "the whole common course moves"
+  },
+  "WWKF M10DL": {
+   "new_id": "MIRE M10DL",
+   "route": "MIRE",
+   "discipline": "Musical Instrument Repair",
+   "why": "the whole common course moves"
+  },
+  "WWKF M10DM": {
+   "new_id": "MIRE M10DM",
+   "route": "MIRE",
+   "discipline": "Musical Instrument Repair",
+   "why": "the whole common course moves"
+  },
+  "WWKF M10DQ": {
+   "new_id": "MIRE M10DQ",
+   "route": "MIRE",
+   "discipline": "Musical Instrument Repair",
+   "why": "the whole common course moves"
+  },
+  "WWKF M10DU": {
+   "new_id": "MIRE M10DU",
+   "route": "MIRE",
+   "discipline": "Musical Instrument Repair",
+   "why": "the whole common course moves"
+  },
+  "WWKF M10DY": {
+   "new_id": "MIRE M10DY",
+   "route": "MIRE",
+   "discipline": "Musical Instrument Repair",
+   "why": "the whole common course moves"
+  }
+ }
+}

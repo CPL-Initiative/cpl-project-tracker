@@ -1,7 +1,7 @@
 ---
-title: "551 courses move to another common subject at the next renumbering"
+title: "The ruled courses move to another common subject at the next renumbering"
 created: 2027-01-01
-updated: 2027-01-01
+updated: 2027-01-02
 tags: [plan, m-id, remint, subjects]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/plans
@@ -10,69 +10,133 @@ related:
   - "[[mid_lifecycle]]"
 ---
 
-# 551 courses move at the next renumbering
+# The ruled courses move at the next renumbering
 
-Sam typed in session on January 1, 2027, 8:13 AM Pacific: *"Move all 551"*. Nothing has moved. Every new number below is a would-be number that nothing reserves: the apply plans again on its own day. `kb/_course_subject_moves.py` writes this page from the plan file `kb/reference/course_subject_moves_2027-01-01_plan.json`; the list is `kb/reference/course_subject_moves_2027-01-01.csv`.
+Sam typed in session on January 1, 2027, 4:32 PM Pacific, with the list by kind of class before him: *"y to all 551 as recommended!"* Nothing has moved. Every new number below is a would-be number that nothing reserves: the apply plans again on its own day. `kb/_course_subject_moves.py` writes this page from `kb/reference/course_subject_moves_2027-01-02_plan.json`; the ruled list is `kb/reference/course_subject_moves_2027-01-02.csv`.
 
-## Where the courses go
+## Where the classes go
 
-| Route | Courses | What happens | One real course |
+767 classes go, from 368 common courses: 319 common courses move whole, and 49 give some of their classes.
+
+| Kind of class | Classes | Common courses | To | One real class |
+|---|---|---|---|---|
+| One of a kind | 180 | 59 | Electromechanical Technology, Environmental Technologies, Counseling, and 44 more | Moorpark College ANCT M17, Animal Diversity |
+| Electrician's work | 65 | 44 | Electricity | Hartnell College CMA 64, Electrical Systems |
+| Ironworkers, cranes and road building | 51 | 31 | Construction Technology, Welding, Marine Diving Technology | Santa Barbara City College MDT 108, Rigging |
+| Nurse aides | 39 | 6 | Health Care Ancillaries | American River College NURSE 100, Nurse Assistant |
+| Zoo and exotic animals | 32 | 25 | Animal Training and Management | Moorpark College ANCT M01B, Animal Care & Handling II |
+| Home health aides and caregivers | 30 | 3 | Health Care Ancillaries | Rio Hondo College HS 052L, Home Health Aide Training Course Lab |
+| Hospital practice and other classes that stand with the wrong health field | 25 | 12 | Radiological Technology, Respiratory Technologies, Dental Technology, and 2 more | Foothill College RSPT 070C, CLINICAL ROTATION III |
+| Office programs and office skills | 25 | 12 | Office Technologies | Santa Ana College BA 160, Microsoft Designer – AI Design |
+| Tests of the brain, nerves and sleep | 22 | 15 | Diagnostic Medical Technology | Orange Coast College NDT A297, Microcomputer Applications in Neurodiagnostics |
+| Cars and car engines | 21 | 12 | Automotive Technology, Air Conditioning, Refrigeration, Heating | Allan Hancock College AT 323, Power Trains |
+| Animation, games and virtual reality | 20 | 6 | Multimedia | Palomar College CSCI 161, VIDEO GAME DESIGN |
+| Computer networks and operating systems | 19 | 16 | Computer Information Systems | Foothill College LINC 88, INTRODUCTION TO COMPUTER OPERATING SYSTEMS |
+| Farm machines and farm shop | 19 | 6 | Agricultural Engineering, Fire Technology | Allan Hancock College AG 155, Introduction to Mechanized Agriculture |
+| Wildlife, watersheds and trails | 19 | 5 | Forestry/Natural Resources | Merritt College ENVMT 061H, Natural History of the Bay Area: Butterflies and Moths |
+| Artificial intelligence itself | 17 | 1 | Artificial Intelligence | Bakersfield College ACTC B68NC, Introduction to Artificial Intelligence |
+| Commercial diving | 16 | 15 | Marine Diving Technology | Santa Barbara City College MDT 105, Advanced Scuba Techniques |
+| Firefighters and dangerous materials emergencies | 15 | 11 | Fire Technology, Emergency Medical Technologies | Palo Verde College FST 86, Explorer Academy |
+| Medical assistants | 15 | 5 | Health Care Ancillaries | Coalinga College HS 82, Medical Assisting Administrative |
+| Websites, data displays and basic computer use | 12 | 5 | Computer Information Systems | College of Alameda CIS 70, Introduction to Tableau Analytics |
+| Electronic circuits, radio and small computer chips | 11 | 7 | Electronics | Irvine Valley College ET 120, INTRODUCTION TO MIRCROPROCESSORS AND MICROCONTROLLERS |
+| Film history and writing for the screen | 11 | 6 | Film and Media Studies | De Anza College F/TV 060B, Screenwriting Fundamentals for Film/Video II |
+| Vocational nursing | 11 | 10 | Licensed Vocational Nursing, Nursing | Glendale Community College NS 111, MED-SURG VOC NURSING I |
+| Cabinets and millwork | 10 | 5 | Cabinet Making | Cerritos College WMT 155, Architectural Millwork |
+| Making and repairing guitars and ukuleles | 9 | 9 | Musical Instrument Repair | Palomar College CFT 135A, ACOUSTIC GUITAR MAKING I |
+| Business English and business writing | 8 | 2 | Business | Antelope Valley College BIP 126, Workplace Communication |
+| Running a restaurant | 8 | 3 | Restaurant Management | College of the Desert BUHM 54, Hospitality Supervision |
+| Interior design | 7 | 3 | Interior Design | College of the Canyons ARCHT 190, Design II - Design Process |
+| Growing grapes, making wine and selling it | 6 | 2 | Agricultural Production | San Joaquin Delta College CUL ART 31, Introduction to Viticulture, Winemaking, Wines of the World |
+| Illustrator, Photoshop and page layout | 6 | 2 | Graphic Arts | Cuesta College ART 258, INDESIGN LAYOUT DESIGN |
+| Recording and mixing music | 6 | 6 | Commercial Music | City College of San Francisco BCST 125B, Music Mixing Studio |
+| Cooking and menus | 5 | 5 | Culinary Arts/Food Technology | Saddleback College FN 120, SUSTAINABLE MEALS |
+| Upkeep of power plants and factories | 5 | 5 | Industrial Maintenance | San Joaquin Delta College A-IND 77D, Plant Auxiliary Equipment |
+| Veterinary technicians | 5 | 2 | Registered Veterinary Technician | Modesto Junior College ANSC 253, Veterinary Laboratory Procedures |
+| Accounting and bookkeeping | 4 | 2 | Accounting | College of the Siskiyous BA 920, Practical Accounting |
+| Medical coding, billing and quality | 4 | 4 | Health Information Technology | Glendale Community College MOA 194, International Classification of Diseases (ICD) Clinical Modifications (CM) Version 10 |
+| Podcasts and radio | 4 | 2 | Broadcasting Technology | College of the Desert RTV 007B, Advanced Podcasting/Radio Production |
+| Addiction counseling | 3 | 3 | Addiction Paraprofessional Training | Saddleback College HS 177, FAMILY DYNAMICS OF ADDICTION AND ABUSE |
+| Robots | 2 | 1 | Robotics | American River College ET 193, Introduction to Robotics and Sensors |
+
+## What keeps a common course together
+
+- A common course that moves whole takes every class it holds on the day, one that joined since the ruling included (0 so far), and they all end on one common course. `splits()` in the plan's code stops the plan otherwise.
+- The classes of one common course that go to one subject stay together.
+- 321 common courses take the new code; 150 keep their number and the rest take the next free one.
+- 69 groups of classes leave for a home of their own: 34 earlier common courses stand again, and 35 take a new number.
+- 143 homes are listed under a second subject too.
+
+## The joins, each read by hand
+
+| Classes | Join | Alike |
+|---|---|---|
+| HLTH M1038: Coalinga College HS 84, Medical Assisting Clinical and 1 more | HTEC M10DS Clinical Medical Assisting | 1 of 2 of the classes say so; titles 1.00, descriptions 0.27 |
+| ITIS M1475: Clovis Community College IS 16, Word Processing and 9 more | BSOT M10QB Word Processing - Word | 9 of 10 of the classes say so; titles 1.00, descriptions 0.69 |
+| MUSI M1091: Sacramento City College MUSM 358, Pro Tools for Game Audio | MUSC M1091 Pro tools for Game Audio | 1 of 1 of the classes say so; titles 1.00, descriptions 0.77 |
+| RADT M1087: Orange Coast College DA A160, Clinical Experience 1 | DENT M1042 Clinical Experience 1 | 1 of 1 of the classes say so; titles 1.00, descriptions 0.30 |
+| RADT M1088: Orange Coast College DA A163, Clinical Experience 2 | DENT M1043 Clinical Experience 2 | 1 of 1 of the classes say so; titles 1.00, descriptions 0.36 |
+
+## Every class leaves, for two subjects
+
+- AGMA M1114 Hydraulics: 10 to AGEN, 1 to FIRE. Its number goes with AGEN.
+- HLTH M1226 Transition to the Professional Role: 1 to NRSR, 1 to RADT. Its number goes with RADT.
+- INDT M1073 Carpentry and Construction for Renewable Energy Installers: 12 to ENVS, 1 to CARP. Its number goes with CARP.
+- INDT M1152 IW - Structural Steel Ll: 3 to CNST, 1 to WELD. Its number goes with CNST.
+- INDT M1153 IW - Post - Tension Lll: 3 to CNST, 1 to WELD. Its number goes with CNST.
+
+## The credit on file
+
+46 records travel with their common course. 1 more follow a class that leaves by itself, and 1 stay.
+
+A record is offered to the colleges that teach its common course. Offers go from 33,222 to 33,101: 25 records lose some, each because its common course was ruled to give up classes.
+
+| Credit record | Offers before | After | Why |
 |---|---|---|---|
-| recode | 288 | The common course takes the new subject's code: 265 common courses, 124 keep their number and the rest take the next free one. | American River College AT 343, Electric Vehicle Construction, Diagnosis and Repair: INDT M10MW to AUTO M11PW |
-| join | 8 | The course joins one that already teaches it: 2 homes, no new number. | Reedley College IS 16, Word Processing: ITIS M1475 to BSOT M10QB |
-| mint | 222 | The course leaves for a home of its own in the new subject: 173 homes, 66 of them an earlier card that stands again under the new code and 107 a new number. | Allan Hancock College AT 323, Power Trains: DIES M1027 to AUTO M11QB |
-| stays | 33 | It carries a C-ID or a common course number, or the course pages show it on one (24); no record holds this control number (6); its control number names more than one course (2); the list names it twice, and it moves once (1). | Reedley College BA 12, Introduction to Hospitality: BUSI M1327 |
-
-## Largest groups
-
-| From | To | Courses | One real course |
-|---|---|---|---|
-| MANU | Drafting/CADD (DRAF) | 44 | De Anza College DMT 060A, SolidWorks (Introduction) |
-| ELCT | Electricity (ELEC) | 43 | Merced College ELCT 55, Electrical Conduit Bending Theory and Techniques |
-| AGAS | Animal Training and Management (ANTM) | 27 | Moorpark College ANCT M01A, Animal Care & Handling I |
-| INDT | Construction Technology (CNST) | 20 | Cerritos College IWAP 40.15, IW - Post Tension l |
-| HLTH | Health Care Ancillaries (HTEC) | 15 | San Joaquin Delta College H S 70, Nurse Assistant Training |
-| HLTH | Diagnostic Medical Technology (SONO) | 15 | Orange Coast College NDT A110, Basic Electroencephalography |
-| BUSI | Small Business Development (ENTR) | 14 | Reedley College BA 27, Collegiate Entrepreneurs Organization |
-| ELCT | Computer Information Systems (ITIS) | 14 | Merced College ELCT 36, Networking Topologies and Cabling |
-| INDT | Marine Diving Technology (MDTC) | 14 | Santa Barbara City College MDT 100, Skin and SCUBA Diving |
-| NRSR | Licensed Vocational Nursing (VNRS) | 10 | Glendale Community College NS 102, VOC NURSING SEMINAR II |
-| MANU | Construction Technology (CNST) | 9 | San Joaquin Delta College A-IND 78D, Surveying and Flood Control Systems |
-| WWKF | Musical Instrument Repair (MIRE) | 9 | Palomar College CFT 128, STRINGED INSTRUMENTS LAB |
-
-## What the common courses look like afterward
-
-- **Left empty:** none. 57 keep one course, for example AGAS M1033.
-- **Mostly leaving:** BUSI M1204 Operation of a Small Business, 4 of 5; ELCT M1018 A+ Operating Systems Technologies, 2 of 3; INDT M1149 IW - Structural Lead Hazard, 2 of 3; ITIS M1372 Introduction to Game Programming, 3 of 5; MANU M1036 Creo Parametric Surface Modeling, 15 of 16; MANU M1057 SolidWorks (Introduction), 10 of 11; WELD M1111 IW - Detailing/Reinforcing Iron, 2 of 3. The courses left behind were not on the list.
-- **Approved in bulk on December 26 and 27:** 134 courses of the list, on 76 common courses. 9 of those common courses take a new code whole: AGAS M1018 Zoo Work Skills First Year Spring, AGAS M1021 Zoo Work Skills Second Year-Spring, HLTH M1227 Clinical Experience 4, INDT M1150 Reinforcing II/Post Tension, INDT M1152 IW - Structural Steel Ll, INDT M1153 IW - Post - Tension Lll, MANU M1014 Introduction to Computer Aided Design Using Siemens NX, WWKF M1012 Cabinetry Production/European, WWKF M1013 Cabinetry Production/Face Frame. Their bulk approval names the old subject, so the apply retires that row with its copy kept.
-- **Already ruled to move whole:** ARCH M1009 Advanced AutoCAD, with 9 other courses (the ruling of 2026-12-26 moves the whole common course); EDTC M1002 Adobe Illustrator Overview, with 2 other courses (the ruling of 2026-12-22 moves the whole common course).
-- **Credit on file:** 26 records travel with their common course (for example Advanced AutoCAD). 13 records name a course that leaves alone, so a person moves each one: Certified Nurse Assistant (CNA), Lemoore College HS 61; FIW Orientation, Cerritos College IWAP 40.07; Generic Credit by Exam: Saddleback College, Saddleback College HS 112; Iron Workers Apprenticeship — H45/B87, American River College IW 171; Iron Workers Apprenticeship: H01, American River College IW 110; Iron Workers Apprenticeship: H15, American River College IW 120; Iron Workers Apprenticeship: H40, American River College IW 170; Iron Workers Apprenticeship: H65/H70, American River College IW 140; Ironworker Apprenticeship: Mixed Base, Cerritos College IWAP 40.5; Nurse Assistant Training, Lemoore College HS 61; Rigging, American River College IW 120.
+| CPLICI-ASE7-1-001, ASE A7: Heating and Air Conditioning | 6 | 1 | It follows its earlier card, which stands again |
+| MAPCXS-GA-1-001, Introduction to Automotive Technology | 6 | 1 | It follows its earlier card, which stands again |
+| MAPCXS-MAAT-1-001, Manual and Automatic Transmissions, Transaxles and Drive Trains | 6 | 3 | It follows its earlier card, which stands again |
+| CPLICI-ASE2-1-001, ASE A2: Automatic Transmission/Transaxle | 6 | 3 | It follows its earlier card, which stands again |
+| CPLICI-ASE3-1-001, ASE A3: Manual Drive Train and Axles | 6 | 3 | It follows its earlier card, which stands again |
+| MAPICI-ASE6-1-001, ASE A6: Electrical/Electronic Systems | 6 | 3 | 3 classes leave its common course |
+| MAPICI-ASEM-1-001, ASE Master Automobile Technician | 6 | 3 | 3 classes leave its common course |
+| MAPICA-ACTA-1-001, Carpenters Apprenticeship — Tilt-Up | 7 | 6 | 1 class leaves its common course |
+| MAPICA-ACTA1-1-001, Carpenters Apprenticeship — Tilt-Up | 7 | 6 | 1 class leaves its common course |
+| MAPICA-CTCC7-1-001, Rigging | 7 | 6 | 1 class leaves its common course |
+| MAPICA-CTCC8-1-001, Rigging | 7 | 6 | 1 class leaves its common course |
+| MAPICA-CTCC9-1-001, Rigging | 7 | 6 | 1 class leaves its common course |
+| MAPICA-IWTC3-1-001, Iron Workers Apprenticeship: H15 | 7 | 6 | 1 class leaves its common course |
+| MAPPRA-R-1-001, Rigging | 7 | 6 | 1 class leaves its common course |
+| MAPCBEN-BR-1-001, Blueprint Reading 1 | 19 | 7 | 13 classes leave its common course |
+| MAPCXS-CT1B-1-001, Construction Trades | 19 | 7 | 13 classes leave its common course |
+| MAPICP-GEC-1-001, General Electrician Certification | 19 | 7 | 13 classes leave its common course |
+| MAPCXI-ATTM-1-001, ASE Certificate Bundles: T7 + T8 with MACS/609 | 6 | 2 | 5 classes leave its common course |
+| MAPICI-ATTM-1-001, ASE Certificate Bundles: T7 + T8 with MACS/609 | 6 | 2 | 5 classes leave its common course |
+| MAPCXS-F1CB-1-001, Introduction to Facilities Maintenance | 4 | 3 | 1 class leaves its common course |
+| MAPPRA-CMSA-1-001, CNC Machine Set-Up and Operation | 3 | 2 | 1 class leaves its common course |
+| MAPICI-WC-1-001, Welding Certification | 9 | 8 | 1 class leaves its common course |
+| MAPICI-NWL2-1-001, NCCER Welding Level 2 | 19 | 5 | It follows its earlier card, which stands again |
+| MAPICI-NWL3-1-001, NCCER Welding Level 3 | 19 | 5 | It follows its earlier card, which stands again |
+| MAPICI-NWL4-1-001, NCCER Welding Level 4 | 19 | 5 | It follows its earlier card, which stands again |
 
 ## How sure a join is
 
-The matcher reads titles and catalog descriptions, never units or TOP codes. On 7224 courses already settled, with their own college taken off the card, it was right 3508 times, wrong 28 (0.79 percent of its answers) and gave no answer 3688 times. With the right card taken away altogether it still answered 155 times (2.15 percent); some of those are the same course on two cards. Most settled cards were joined by title in the first place, so the test favors titles.
+The matcher reads titles and catalog descriptions, never units or TOP codes. On 8079 courses already settled, with their own college taken off the card, it was right 4005 times, wrong 31 (0.77 percent of its answers) and gave no answer 4043 times. With the right card taken away altogether it still answered 134 times (1.66 percent); some of those are the same course on two cards.
 
-16 courses go to a home of their own although a near course exists. `to_read` in the plan file holds both descriptions side by side. Example: Southwestern College AT 131, Automotive Heating, Cooling, and Air Conditioning, beside Automotive Heating and Air Conditioning (Contra Costa College).
+16 groups have a near common course in their new subject and did not join it. `to_read` in the plan file holds both descriptions side by side: ELCT M10ED Fundamentals of Network Security beside ITIS M1368 Network Security Fundamentals; HLTH M1227 Clinical Experience 4 beside SONO M1003 Clinical Experience 4; ITIS M12JW Menu Management beside CULN M1145 Management by Menu; MANU M1016 Air Conditioning beside HVAC M1126 Air Conditioning; ARTS M1338 Portfolio Development beside PHOT M10JX Photo Portfolio Development; CNST M1181 Blueprint Reading beside WELD M10NP Blueprint Reading/Metallurgy; CRIM M1214 Emergency Vehicle Operations beside FIRE M1261 Basic Emergency Vehicle Operations; DIES M1027 Manual and Automatic Transmissions, Transaxles and Drive Trains beside AUTO M1213 Automotive Automatic Transmissions and Transaxles; DIES M1042 Automotive Heating, Ventilation, and Air Conditioning (HVAC) Systems beside AUTO M1031 Automotive Heating, Ventilation and Air Conditioning; DIES M1042 Ventilation and Air Conditioning Systems beside HVAC M1011 Air Conditioning and Refrigeration Systems; FMED M1115 Introduction to Podcasting/Radio Production beside BRDC M1040 Beginning Podcasting and Radio Production; HVAC M1110 Automotive Heating, Cooling, and Air Conditioning beside AUTO M1029 Automotive Heating and Air Conditioning; INDT M1152 Welding ll- Reinforcing beside WELD M1187 Welding 1; RADT M1087 Clinical Experience 1 beside SONO M1042 Clinical Experience 1; RADT M1088 Clinical Experience 2 beside SONO M1043 Clinical Experience 2; RADT M1089 Clinical Experience 3 beside SONO M1019 Clinical Experience 3.
+
+## Classes of the list that stay
+
+None.
 
 ## The dry run
 
-The course pages were built before and after on a copy. All 518 courses are on the pages and 518 reach their planned home. 0 other courses changed common course; 11 ride along on a common course already ruled to move whole. 1 second listing of a listed course follows it: SOCI 10 to GERO M10AT. No common course is left without a course or listed twice. The copy did not rebuild SkyView, the flags or the side by side.
+The course pages were built before and after on a copy. 767 of the 767 classes are on the pages and 746 reach their planned home. 21 more carry a C-ID or a common course number: their common course moves, and the page shows them on that number before and after. 0 other classes changed common course. 0 second listings of a class follow it. No common course is left without a class or listed twice.
 
 ## Steps, each with its undo
 
-1. **Read the live saves** (`--select`), file the standing rulings (the playbook's *File the live rulings first*), then run `--plan --live` and `--dry-run` again. Undo: none needed, nothing live changes.
-2. **Plan the apply** with `kb/_course_subject_moves_apply.py --fresh-read`: it writes the map, the live SQL with its undo, and the order of the land in `kb/course_subject_moves_out/2027-01-01/report.md`. Undo: delete the branch.
+1. **Read the live saves** (`kb/_course_subject_moves_apply.py --select`), file the standing rulings (the playbook's *File the live rulings first*), then run `--plan --live` and `--dry-run` again. Undo: none needed, nothing live changes.
+2. **Plan the apply** with `kb/_course_subject_moves_apply.py --fresh-read`: it writes the map, the live SQL with its undo, and the order of the land in `kb/course_subject_moves_out/2027-01-02/report.md`. Undo: delete the branch.
 3. **Re-key the five identity files in one commit** with the map registered in `kb/alias_chain.py`, then `kb/_post_apply_chain.py`, the flag builders and the SkyView rebuild (`--apply`). Undo: `--undo`, from `rollback.json` alone.
 4. **Write the live rows**, then re-key them: the migration first, since it names the numbers of before the re-key, then `supabase-rekey.yml`. Undo: the undo map first, then the migration's rollback.
 5. **Run the daily build, then** the C-ID pattern folds refresh, and one live SELECT on the receipt. Undo: the next daily build after steps 3 and 4 are undone.
-
-## Travel Services (TRVL to TOUR) in the same run
-
-It fits. A keep-number re-code is the same step, and no course on this list goes to or from Travel Services. Two things come first: the subject table's code changes from TRVL to TOUR in the same commit, and the 12 common courses take back the TOUR numbers they held until November 28, 2026, which the allocator otherwise reads as used. A 13th, TRVL M9115, came later and is outside the approved 12. Nothing was changed for it here.
-
-## What a person settles
-
-- The 16 near courses in `to_read`.
-- The 13 credit records above.
-- Topics with no single home yet, on this list: artificial intelligence (7, for example Santa Ana College BA 160, Microsoft Designer – AI Design). They move as listed.
-- The courses with no record of their own, for example Allan Hancock College ET 189, ET 189.
