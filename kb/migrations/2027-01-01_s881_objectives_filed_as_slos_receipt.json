@@ -16,7 +16,7 @@
  ],
  "done_when": {"sql": "select count(*) as lists from public.course_outcomes s join public.course_outcomes o on o.kind = 'objective' and o.college = s.college and o.course_code = s.course_code and o.source_url = s.source_url and o.fingerprint = s.fingerprint and o.outcomes = s.outcomes where s.kind = 'slo' and s.heading ~* 'students? (will|should|shall|can)' and s.heading !~* '(outcome|\\mc?slo)'", "expect": {"lists": 0}, "before": {"lists": 194}},
  "undo": "file=kb/migrations/2027-01-01_s881_objectives_filed_as_slos_rollback.sql in kb/migrations/.apply puts the 194 rows back as they were, with their ids. The runner's own copy of them is the table course_outcomes_backup_m<version> that its receipt names",
- "applied": null,
+ "applied": {"at": "2027-01-01T19:22Z (11:22 AM PT)", "by": "supabase-migrate.yml on main, after #6184 merged", "run": "53187054279", "receipt": "kb/receipts/migration_s881_objectives_filed_as_slos_53187054279.json", "live": {"at": "2027-01-01T19:29:39Z", "lists": 0, "college_rows": {"slo": 1211, "objective": 1471}}},
  "plan_md5": "cbf06198d0bcd914c8f88bb84da75a36",
  "how_to_read": "removed: one entry for each row that leaves. row: every column as it stood. same: the id of the objective row that stays, with the same list from the same page. filed: the checksum of the row, every column but its load time.",
  "removed": [

@@ -65,7 +65,7 @@
   }
  },
  "undo": "file=kb/migrations/2027-01-01_s881_san_mateo_outline_lists_rollback.sql in kb/migrations/.apply puts all 84 rows back as they were. The runner's own copy of them is the table course_outcomes_backup_m<version> that its receipt names",
- "applied": null,
+ "applied": {"at": "2027-01-01T15:32Z (7:32 AM PT)", "by": "supabase-migrate.yml on main, after #6153 merged", "run": "53159036652", "receipt": "kb/receipts/migration_s881_san_mateo_outline_lists_53159036652.json", "live": {"at": "2027-01-01T15:32Z", "college_rows": 1277, "lists": 38, "lists_md5": "dc543a2cba19f381b7921e5cab1617a1", "older_rows_left": 0, "danc_116_1": [145775, 145776], "two_lists": 0, "course_outcomes_rows": 184943}},
  "lists": [
   {
    "id": 145634,

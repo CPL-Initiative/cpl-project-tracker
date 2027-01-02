@@ -289,7 +289,7 @@
   ["West Los Angeles College", "VOC ED 403CE", "on an Active program", "no list"],
   ["West Los Angeles College", "VOC ED 411CE", "on no Active program", "no list"]
  ],
- "applied": null,
+ "applied": {"at": "2027-01-01T04:13Z (8:13 PM PT, December 31)", "by": "supabase-migrate.yml on main, after #6099 merged", "run": "53086800187", "receipt": "kb/receipts/migration_s881_own_course_53086800187.json", "live": {"at": "2027-01-01T04:14:34Z", "rows_as_planned": 169, "of": 169, "texts_changed": 0, "courses_with_two_lists_of_one_kind": 0, "courses_left_with_none": 17, "of_them_on_active_programs": 12}},
  "columns": [
   "id",
   "kind",
