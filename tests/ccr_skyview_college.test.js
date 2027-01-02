@@ -336,10 +336,12 @@ const loaded = (d, w) => new Promise((r) => { if (d.readyState === "complete") r
       rc.withCollege === withC && rc.total === pts.size && rc.noCollege === pts.size - withC && rc.names === RM.colleges.length && withC > 0,
       `page ${rc.withCollege}/${rc.total} vs file ${withC}/${pts.size}`);
     const rg = rc.groups;
-    const merged = rg.filter((g) => g.raw.length > 1).map((g) => g.name).sort();
+    /* A college written with and without a trailing space is one name; the course list additions carry the plain one. */
+    const plain = (l) => new Set(l.map((s) => String(s).trim())).size;
+    const merged = rg.filter((g) => plain(g.raw) > 1).map((g) => g.name).sort();
     check("(45) ⭐ real data: exactly the two continuing education pairs merge, and Calbright College Credit stays its own",
       merged.join("|") === "North Orange Continuing Education|San Diego College of Continuing Education" &&
-      rg.length === RM.colleges.length - 2 && rg.some((g) => g.name === "Calbright College Credit"), merged.join("|"));
+      rg.length === plain(RM.colleges) - 2 && rg.some((g) => g.name === "Calbright College Credit"), merged.join("|"));
     check("(46) real data: no picker name carries mojibake", !rg.some((g) => /[ÃÂ]/.test(g.name)) && rg.some((g) => g.name === "Cañada College"));
     if (RXU) {
       rw.__ccrSetUniverse("cpl"); await tick(); await tick();

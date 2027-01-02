@@ -573,7 +573,13 @@ def _load_receipts(courses, singletons, curation, memberships, list_doc, bulk_co
             d = load(f)
         except (IOError, ValueError):
             continue
-        for cid in d.get("before") or {}:
+        _was = list(d.get("before") or {})
+        try:                                  # the receipt names the ids of its own day: only the re-mints after it carry them here
+            from _disciplines_to_confirm import current_map
+            _now = current_map(_was, courses, {i: d.get("date") for i in _was})
+        except Exception:  # pragma: no cover
+            _now = {}
+        for cid in (_now.get(i, i) for i in _was):
             rec = courses.get(cid) or {}
             if rec.get("discipline_source") == "description_and_top" and canon(rec.get("discipline")) == canon(d.get("discipline")):
                 add(cid, "human", "seed confirm %s" % os.path.relpath(f, HERE), rec.get("discipline"))
