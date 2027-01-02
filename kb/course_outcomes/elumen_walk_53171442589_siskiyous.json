@@ -1,0 +1,16 @@
+{
+ "run": "53171442589",
+ "at": "2027-01-01T17:37:53Z",
+ "tenants": [
+  {
+   "tenant": "siskiyous",
+   "signed_in": true,
+   "departments": 30,
+   "listed": 829,
+   "deactivated": 0,
+   "read": 829,
+   "unread": 0,
+   "stopped": null
+  }
+ ]
+}
