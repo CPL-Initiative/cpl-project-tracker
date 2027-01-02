@@ -55,6 +55,13 @@ flat = {k: v["new_id"] for k, v in aliases["aliases"].items()}
 check("the map is the plan's", flat == plan["alias"], len(flat))
 check("the undo map reads it right to left", {v["new_id"]: k for k, v in back["aliases"].items()} == flat)
 check("done_when is the one the plan writes, and short enough to paste", receipt["done_when"] == A.done_when(full) and len(receipt["done_when"]["sql"]) < 5000, len(receipt["done_when"]["sql"]))
+sky = [{"i": "A", "ar": 1}, {"i": "B"}, {"i": "C", "ar": 2}]
+check("SkyView's credit count leaves with the record, and no other course's moves", A.rings({"credit": [{"moves": True, "card": "A", "goes_to": "B"}]},
+      [{"course_id": "B"}], sky) == {"A": [1, 0], "B": [0, 1]} and sky == [{"i": "A"}, {"i": "B", "ar": 1}, {"i": "C", "ar": 2}], sky)
+made = json.loads(two.read("kb/coci_minted_courses.json"))["courses"]
+if aliases.get("_applied_at"):
+    bare = [e["new_id"] for e in plan["groups"] if e.get("how") == "new number" and not (made.get(e["new_id"]) or {}).get("description")]
+    check("every new home carries a description of one of its courses", not bare, bare)
 last = A.last_read({"read_at": "2027-01-02T06:40:16+00:00", "rows": [["B", "unified_title", "x", "a@bot", "", False], ["A", "discipline", None, "person", "", False]]})
 check("the read before the merge is short, names no person, and expects nothing saved since", len(last["sql"]) < 2000 and last["expect"] == {
     "rows": 2, "md5": hashlib.md5(b"A|discipline||person\nB|unified_title|x|a@bot").hexdigest(), "saved_since": []}, last)

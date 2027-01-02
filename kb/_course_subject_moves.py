@@ -47,6 +47,7 @@ sys.path.insert(0, HERE)
 import _authority_recode_dryrun as rec  # noqa: E402  (Allocator, parse_id, kept_number, load_id_reservations)
 import _closest_mid as closest  # noqa: E402  (tokens)
 import _eths_remint as er  # noqa: E402  (load_docs, apply_plan, ever_minted_ids, skyview_ids)
+import _card_descriptions as described  # noqa: E402  (carry: a new home takes the description its courses carry)
 import _identities_rebuild as identities  # noqa: E402  (derive_entry, refresh_leverage: a card's colleges, and who could adopt)
 import _mid_outcomes_compare as outcomes  # noqa: E402  (Space, stems_of, levels_differ)
 import _two_course_moves as two  # noqa: E402  (sources, Cards, stays, rows_for, pages)
@@ -633,6 +634,7 @@ def copied(p, docs):
         if not set(entry) - {"reviewed_by", "reviewed_at"}:
             del saved[r["course_id"]]
     by_cn = {c["control_number"]: c for c in p["courses"] if c["route"] != "stays"}
+    texts = [f() for f in (described.coci_descriptions, described.active_controls, described.local_rows)] if any(e.get("how") == "new number" for e in p["groups"]) else []
     for e in p["groups"]:
         if e.get("how") == "new number":                     # a catalog record; its courses reach it by their merge rows
             old = courses.get(by_cn[e["courses"][0]]["card"]) or docs["singletons"]["courses"].get(by_cn[e["courses"][0]]["card"]) or {}
@@ -641,6 +643,7 @@ def copied(p, docs):
                                     "typical_units": old.get("typical_units"), "origin": "curator mint",
                                     "corroboration_members": len(e["courses"]), "subject_spread": 1,
                                     "source_college_count": len({by_cn[cn]["college"] for cn in e["courses"]}), "confidence": 0.9}
+            described.carry(courses[e["new_id"]], [(by_cn[cn]["college"], cn) for cn in e["courses"]], *texts)
         if e.get("home_takes_the_title"):
             record = courses.get(e["home"]) or docs["singletons"]["courses"][e["home"]]
             record.update({TITLE_STAMP: record.get("common_title"), "common_title": e["home_takes_the_title"]})

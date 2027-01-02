@@ -56,6 +56,7 @@ MAP, UNDO_MAP, READ_SQL, REPORT, RECEIPT, ROLLBACK = (OUT + "/" + f for f in (
 STEM = "kb/migrations/2027-01-02_s881_move_551_courses"
 SQL, SQL_BACK = STEM + ".sql", STEM + "_rollback.sql"
 CHAIN = "kb/alias_chain.py"
+UNIVERSE = "prototype/ccr_universe.json"
 STAMP = "_course_subject_move_from"
 BULK = sync.BULK_CONFIRM_FIELD
 READ_FIELDS = sync.FIELDS | {BULK, "mid_member_confirm"}
@@ -582,7 +583,7 @@ def report(p, diffs, riding, src, state):
           "this file with `--fresh-read READ.json`; commit. Then `--apply --fresh-read READ.json`, and commit every file it changed in one commit.",
           "2. Add this map to the count in `tests/honors_of_test.py`, run `scripts/check_generated.sh` and refresh what it names.",
           "3. COBIx reviews that pull request. Just before the merge run `before_the_merge` of `%s`; when its answer is not the one written there, start at 1." % RECEIPT,
-          "4. The merge. Its `kb/migrations/.apply` names `%s`, which must read applied before the next step." % SQL,
+          "4. The merge. Then a second pull request writes `%s` in `kb/migrations/.apply`; its receipt must read applied before the next step." % SQL,
           "5. `supabase-rekey.yml` with `alias_map_path=%s`." % MAP,
           "6. `daily-dashboard.yml`, then `credential-catalog-sync.yml` (the live copy of the credit records), then `python3 kb/_build_cid_pattern_folds.py --refresh`, then `done_when` of `%s` on the live table." % RECEIPT,
           "", "Steps 4 to 6 end before 06:17 UTC, the next build's first start.",
@@ -652,6 +653,19 @@ def write_plan(p, diffs, riding, src, read, state, applied=None, rehearsal=False
     sql, back = migration(p, read["read_at"])
     two.write(SQL, sql)
     two.write(SQL_BACK, back)
+
+
+def rings(p, filed, points):
+    """SkyView's count of credit records on each course that a record leaves or reaches. -> {course: [before, after]}. A course not on the map
+    yet takes its count when the map is next laid out."""
+    touched = {r[k] for r in p["credit"] if r["moves"] for k in ("card", "goes_to")}
+    n, said = Counter(g["course_id"] for g in filed), {}
+    for pt in points:
+        if pt["i"] in touched and (pt.get("ar") or 0) != n[pt["i"]]:
+            said[pt["i"]] = [pt.pop("ar", 0), n[pt["i"]]]
+            if n[pt["i"]]:
+                pt["ar"] = n[pt["i"]]
+    return said
 
 
 def run_steps():
@@ -735,6 +749,9 @@ def main(argv=None):
         write_plan(p, diffs, riding, src, read, "a rehearsal" if a.rehearsal else "applied", day, a.rehearsal)
         two.write(CHAIN, registered(two.read(CHAIN), day, len(p["alias"])))
         print("SkyView: %s" % er.rekey_skyview(p["alias"]), flush=True)
+        sky = json.loads(two.read(UNIVERSE))
+        print("SkyView's credit counts: %s" % rings(p, after["articulations"]["articulations"], [pt for i in sky["islands"] for pt in i["p"]]), flush=True)
+        two.write(UNIVERSE, json.dumps(sky, separators=(",", ":")))
         steps = run_steps()
         write_plan(p, diffs, riding, src, read, "a rehearsal" if a.rehearsal else "applied", day, a.rehearsal, steps)
     finally:

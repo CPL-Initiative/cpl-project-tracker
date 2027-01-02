@@ -14,7 +14,12 @@ const FILTERS = python(["kb/_build_commons_filters.py", "--out", "-"]);
 /* What the builder on main counts, asked of the builder: the committed priority_items.json may be older than the rule. */
 const BUILT = JSON.parse(python(["-c", [
   "import json, sys", "sys.path.insert(0, 'kb')", "import _build_commons_status as B",
-  "f = B.building_credentials('.')['facts']", "c = B.credential_list('.')", "t = B.load_json('.', 'kb/row_audit/latest.json')['stats']['tag_counts']",
+  "f = B.building_credentials('.')['facts']", "c = B.credential_list('.')", "audit = B.load_json('.', 'kb/row_audit/latest.json')", "t = audit['stats']['tag_counts']",
+  // After a re-mint merges, the pages hold the old numbers until the daily build writes them again. Until then the list can show only the
+  // cards on those pages, so only they are counted. With no old number on the pages the builder's own count stands.
+  "import alias_chain", "text = open('unified_courses_index.js', encoding='utf-8').read()", "on = {r[0] for r in json.loads(text[text.index('=', text.index('window.')) + 1:].strip().rstrip(';'))}",
+  "late = on & set(alias_chain.load_alias(alias_chain.ALIAS_MAPS[-1]))",
+  "t = {'blank_description': sum(r['id'] in on for r in audit['rows'] if 'blank_description' in (r.get('tags') or []) and not r.get('nc'))} if late else t",
   "print(json.dumps({'credentials/noskills': f['credentials'] - f['with_issuer_skills'], 'credentials/inmapnoskills': f['in_map'] - f['in_map_with_issuer_skills'],",
   "  'exhibits/nocredit': c['of'] - c['credit'], 'courses/nodesc': t['blank_description']}))"].join("\n")]));
 
