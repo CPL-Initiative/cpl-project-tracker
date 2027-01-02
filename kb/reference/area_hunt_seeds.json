@@ -10005,6 +10005,22 @@
     "owner": "Sky (Courses)"
    },
    "area": "courses"
+  },
+  {
+   "id": "hunt-courses-siskiyous-objectives-wait-on-college-s881",
+   "kind": "correct",
+   "fields": [
+    "frees"
+   ],
+   "reason": "The full reading of January 1, 2027 (run 53171442589) prints objectives for SPAN 1010 alone of the 177 courses without any; 176 wait on the college",
+   "on": "2027-01-02",
+   "by": "Sky 881",
+   "before": {
+    "frees": {
+     "n": 178,
+     "what": "courses with no objectives"
+    }
+   }
   }
  ]
 }
