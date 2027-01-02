@@ -12,7 +12,10 @@
 //      and each mountain decodes to 65 heights and 14 contour lines.
 //   D. The daily job builds the week from the page it built, before the copy to index.html, and stages both files.
 //   E. No file of the front names a person, an address or an internal tool; the elevation tiles stay out of git; and
-//      the pictures on the wall are the ones the front draws and the picture script writes.
+//      the pictures on the wall are the ones the front draws and the picture script writes, in the folder Pages publishes.
+//   F. The programs CPL Pathways' card features (FEATURED, cobi_front.js) stand in CPL Pathways' own lists under the same
+//      control number, title and college, each with CPL to show; they range over fields and colleges, Fire Technology first;
+//      and each has a light picture of its page.
 //
 // Run: node tests/front_files.test.js
 const fs = require("fs");
@@ -125,10 +128,23 @@ const files = [BUILDER, "cobi_front.js", "kb/status/front_week.json", "kb/status
 const said = files.filter((f) => /[\w.]+@[\w-]+\.\w|\bSky\b|\bCOBIx\b|\bSam\b/.test(read(f)));
 check("E no email address, no person and no internal tool is named in " + files.length + " files", said.length === 0, said.join(", "));
 check("E the elevation tiles a fetch downloads are ignored by git", spawnSync("git", ["check-ignore", "-q", "prototype/cobi_front/tiles/12_680_1580.png"]).status === 0);
-const taken = [...read("prototype/cobi_front/wall_pictures.js").matchAll(/^ {2}"?([\w-]+)"?: \{ url: /gm)].map((m) => m[1]).sort();
+const script = read("prototype/cobi_front/wall_pictures.js"), FEATURED = JSON.parse(/var FEATURED = (\[\[[\s\S]*?\]\]);/.exec(read("cobi_front.js"))[1]), pathway = (f) => "cpl-pathways_" + f[0];
+const taken = [...script.matchAll(/^ {2}"?([\w-]+)"?: \{ url: /gm)].map((m) => m[1]).concat(/FEATURED\.forEach\(.*SHOTS\["cpl-pathways_" \+ control\] = /.test(script) ? FEATURED.map(pathway) : []).sort();
 const wall = held.filter((f) => /^wall_.*\.webp$/.test(f)).map((f) => f.slice(5, -5)).sort();
 check("E every picture on the wall is one the picture script takes, and it is there", taken.length > 0 && taken.join() === wall.join(), taken.join() + " | " + wall.join());
 check("E a picture on the wall stays under 250 KB", held.every((f) => fs.statSync("cobi_front/" + f).size < 250 * 1024));
+check("E Pages publishes the front's script and its whole folder, so no picture needs a line of its own", ["cobi_front", "cobi_front.js"].every((f) => read(".github/pages_allowlist.txt").split("\n").includes("publish " + f)));
+
+// ── F. the programs CPL Pathways' card features ──
+const box = {}; new Function("window", read("cpl_pathways_roep_data.js"))(box);
+const listed = JSON.parse(read("kb/reference/cpl_pathways_families.json")).families.map((m) => [m.open.control, m.title, m.college, m.cpl_courses])
+  .concat(box.CPL_PATHWAYS_ROEP.programs.map((m) => [m.control_number, m.title, m.college, m.display.counts.here]));
+const inList = (f) => listed.find((m) => m.slice(0, 3).join("|") === f.join("|")), astray = FEATURED.filter((f) => !inList(f) || !(inList(f)[3] > 0));
+check("F every program the card features is in CPL Pathways' own lists, as it is written there, with CPL to show (one that leaves them: put another in FEATURED, cobi_front.js, and take its picture with prototype/cobi_front/wall_pictures.js)", listed.length > 20 && astray.length === 0, astray.join(" | "));
+const times = (i, v) => FEATURED.filter((f) => f[i] === v).length;
+check("F five or six programs, Fire Technology first, each a field of its own, and no college with more than two", [5, 6].includes(FEATURED.length) && FEATURED[0][1] === "Fire Technology" && FEATURED.every((f) => times(0, f[0]) === 1 && times(1, f[1]) === 1 && times(2, f[2]) < 3), FEATURED.join(" | "));
+const weight = FEATURED.map((f) => { const at = "cobi_front/wall_" + pathway(f) + ".webp"; return fs.existsSync(at) ? fs.statSync(at).size : Infinity; });
+check("F each has its picture, under 60 KB, since a visit that stays brings them all", weight.every((n) => n < 60 * 1024), weight.join(" "));
 
 let failed = 0;
 results.forEach(([name, ok, why]) => { if (!ok) failed++; console.log((ok ? "ok   " : "FAIL ") + name + (ok || !why ? "" : "\n       " + String(why).slice(0, 600))); });

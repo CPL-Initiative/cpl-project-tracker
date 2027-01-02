@@ -75,24 +75,6 @@
    "slugs": "college_of_the_redwoods"
   },
   {
-   "path": "kb/course_outcomes/elumen_siskiyous/read_53171442589_p1of1.json",
-   "at": "2027-01-01T17:37:53Z",
-   "wanted": 829,
-   "slice": 826,
-   "trial": false,
-   "branch": "claude/elumen-guest-four-s881",
-   "slugs": "college_of_the_siskiyous"
-  },
-  {
-   "path": "kb/course_outcomes/elumen_siskiyous/read_53171442589_p1of1.json",
-   "at": "2027-01-01T17:37:53Z",
-   "wanted": 829,
-   "slice": 826,
-   "trial": false,
-   "branch": "claude/siskiyous-guest-read-s881",
-   "slugs": "college_of_the_siskiyous"
-  },
-  {
    "path": "kb/course_outcomes/elumen_trial_siskiyous_53056598512/read.json",
    "at": "2026-12-31T23:41:41Z",
    "wanted": 23,

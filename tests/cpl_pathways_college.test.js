@@ -251,8 +251,9 @@ const count = (t) => Number((/\d[\d,]*/.exec(t) || ["NaN"])[0].replace(/,/g, "")
   p = await V.open({ hash: at(NORCO), ladders: WAYS });
   const li = [...p.root.querySelectorAll(".cplpc .cplps-rows > li")].map(txt);
   check("⭐ (i) a pathway's programs share a row, most credit first", li.length === 2 && /^Management for Welding Shops.*20 of 21 courses have CPL/.test(li[0]) && /^Construction TechnologyA certificate, an associate degree and a bachelor’s degree3 of 12 courses have CPL/.test(li[1]), li);
-  check("(i) and the first carries the page's one filled button", p.root.querySelectorAll(".cplpc .cplpf-go:not(.second)").length === 1 && txt(p.root.querySelector(".cplpc .cplpf-go:not(.second)")) === "Open the program", [...p.root.querySelectorAll(".cplpc .cplpf-go")].map(txt));
-  check("\u2b50 (i) every program is behind a button of its own, outlined beside the filled one (Sam, 2026-12-28)", [...p.root.querySelectorAll(".cplpc button.cplpf-go.second")].filter((b) => !b.closest(".cplpf-guide")).map(txt).join() === "See all 3 programs");
+  const tops = p.root.querySelector(".cplpc .cplps-top"), card = p.part("Programs where CPL counts"), above = (a, b) => !!(a && b && a.compareDocumentPosition(b) & 4);
+  check("⭐ (i) every program is behind the page's one filled button, beside the heading and above the rows (Sam, 2027-01-01)", p.root.querySelectorAll(".cplpc .cplpf-go:not(.second)").length === 1 && txt(tops && tops.querySelector(".cplpf-go:not(.second)")) === "See all 3 programs" && txt(tops.firstElementChild) === "Programs where CPL counts" && above(tops, card.querySelector(".cplps-rows")), [...p.root.querySelectorAll(".cplpc .cplpf-go")].map(txt));
+  check("⭐ (i) the ones with CPL are behind an outlined button in the same row, and no row carries a button of its own", txt(tops.querySelector("button.cplpf-go.second")) === "See all 2 with CPL" && !card.querySelector(".cplps-rows .cplpf-go") && !card.querySelector(":scope > .cplps-more"), txt(tops));
   await p.press("College");
   const adopt = p.part("Programs with CPL to adopt");
   check("⭐ (i) as a college, the one with the most credit first, then the most to adopt, and its title says so", p.ways(adopt).join("|") === "Management for Welding Shops|Construction Technology" && adopt.querySelector("h3").title === "Most CPL first, then most to adopt", [p.ways(adopt), txt(adopt)]);
