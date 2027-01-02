@@ -8,12 +8,12 @@
 // THE ROWS ARE MATCHED BY COMPUTER, AND A MATCH LOOKS LIKE A RULING (kb/_build_regional_cpl_opportunity.py). So the List's
 // lead says faculty confirm each one, and a row's panel says what it was matched on, with the measured score behind it.
 //
-// AN OCCUPATION IT DID NOT MATCH IS NAMED, AND NEVER READS AS A GAP. The matcher finds about half of what a reviewer finds: a
-// college with an active Dental Hygiene degree can stand here with no program matched. So "Not matched" is the one word for
-// it, in the filter, the row, the title and the Word file; the lead says in plain sight what the word means and how much the
-// match finds; and every lead says the day the match was made. What MAP holds for one still differs (an exhibit; an exhibit
-// the college is on already; none matched), and stands under Credentials. An exhibit is matched by its title too, so no
-// sentence says that MAP has none.
+// AN OCCUPATION IT DID NOT MATCH IS NAMED, AND NEVER READS AS A GAP. The matcher finds well under half of what a reviewer
+// finds: a college with an active Culinary Arts degree can stand here with no program matched for its cooks. So "Not matched"
+// is the one word for it, in the filter, the row, the title and the Word file; the lead says in plain sight what the word
+// means and how much the match finds, in the file's own measured words; and every lead says the newest day of the data that
+// was matched. What MAP holds for one still differs (an exhibit; an exhibit the college is on already; none matched), and
+// stands under Credentials. An exhibit is matched by its title too, so no sentence says that MAP has none.
 //
 // The data is regional_cpl_opportunity_<region>.js (kb/_emit_regional_opps_data.py), one file a region, read when the List
 // opens. cpl_pathways.js keeps the address, the title and the lead, and hands over what opens:
@@ -72,7 +72,7 @@
   }
 
   var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-  // The day the match was made, by the file's own stamp: " as of September 30, 2026", or nothing where it holds none.
+  // The newest day of the data that was matched, by the file's own stamp: " as of September 30, 2026", or nothing where it holds none.
   function asOf(meta) {
     var m = /^(\d{4})-(\d\d)-(\d\d)/.exec(meta.source_generated_at || meta.generated_at || "");
     return m && MONTHS[m[2] - 1] ? " as of " + MONTHS[m[2] - 1] + " " + Number(m[3]) + ", " + m[1] : "";
