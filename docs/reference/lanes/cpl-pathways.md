@@ -1,7 +1,7 @@
 ---
 title: "CPL Pathways — lane state"
 created: 2026-12-30
-updated: 2027-01-01
+updated: 2027-01-02
 tags: [reference, roadmap-lane]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference/lanes
@@ -25,7 +25,7 @@ Catalog as a Library page, the [library lane](library.md)'s; the records behind 
 
 ## Status
 
-As of January 1, 2027. A line is live on `main` unless it says otherwise; a pull request without a link is merged.
+As of January 2, 2027. A line is live on `main` unless it says otherwise; a pull request without a link is merged.
 
 **What the page is (Sam, December 28):** *"cpl pathways are really all CCC pathways and any with cpl opportunities available or
 adoptable embedded on the course cards. should be an opportunity for everyone to see what's already approved and what could be
@@ -33,7 +33,7 @@ adopted or requested."* `r-cpl-pathways-are-all-ccc-pathways-approved-adoptable-
 
 ### What is on it
 
-- **Its own header, with a path back** (#5968): *COBI / My College / CPL Pathways / Citrus College*, each step a link, nothing stored
+- **Its own header, with a path back** (#5968): *COBI / CSM Workspace / CPL Pathways / Citrus College*, each step a link, nothing stored
   (`BARE` and `COBI_FRONT.begun()` in `cobi_front.js`; `cpl_pathways_frame.js`; guard `tests/cobi_front.test.js` *B2*).
 - **Student, College or Partner comes first** (#5978). A visit that reaches the front page chooses one, by a filled button under
   *Choose your view*; a shared link to a program or college never waits on it, and the choice lives in memory only. A student and a
@@ -156,8 +156,9 @@ adopted or requested."* `r-cpl-pathways-are-all-ccc-pathways-approved-adoptable-
    (version 4) are in the vault, and a draft for the team is in the Library. Eight possible pilot colleges, named in the vault; none has
    been told. **No site is built. The tour** of the three together is [live](https://cpl-initiative.github.io/cpl-project-tracker/library/cpl-pathways-tour/)
    (#6194; `r-tour-goes-live-once-built-sam-2027-01-01`): *Tour* stands in this page's header, and it ends on a request to join the pilot.
-2. **A college's page becomes its staff's homepage:** part 1 is live (#6200), part 2 in hand: the [My College lane](my-college-action-page.md). Its two *See all* buttons stand beside the heading (#6209).
-3. **The pointer's next places,** one at a time: a college still to choose, *Request* once all else is ready, a required box left empty.
+2. **A college's page is its staff's homepage, and My College is gone** (#6200, #6220): the [My College lane](my-college-action-page.md).
+3. **The pointer's next places,** one at a time: *Choose your college* is built (`claude/pointer-college-s881`) and waits for Sam's yes; then the
+   guide's college question, *Request* once all else is ready, a required box left empty.
 4. **More complete pathways to feature** (Sam, December 31): West Los Angeles (Avionics), De Anza, Rio Hondo and Fullerton each lack only
    a high school class on file, and the Priority List counts the 397 left from the same file. No workflow rebuilds the two lists: run the
    builder when the class list changes.

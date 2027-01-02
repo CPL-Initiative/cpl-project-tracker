@@ -1,7 +1,7 @@
 ---
 title: A test that pins a figure from a regenerated artifact fails on a data refresh, not on a defect
 created: 2026-09-17
-updated: 2027-01-01
+updated: 2027-01-02
 tags: [methodology, testing, funding, daily-pipeline]
 kb-status: published
 obsidian-folder: cpl-project-tracker/kb-notes
@@ -24,6 +24,7 @@ artifacts:
   - tests/subjects_college_saves_s761_test.py
   - tests/ccr_rules_g_m_test.py
   - tests/priority_order_of_operations.test.js
+  - tests/newest_subject_answer.py
 ---
 
 # A test that pins a figure from a regenerated artifact fails on a data refresh, not on a defect
@@ -218,3 +219,13 @@ check now asks that each stands on a common course, and that the saves move none
 Adult Ed page took five issuers from the raw catalog, and not from the file that settles them. **A test written while a file
 stood still pins what it saw. When the file joins a nightly build, list the tests that read it in the same pull request, and
 ask of each what the file answers for** (#6119).
+
+## An eleventh instance: a day's answers that meet the tests at night (2027-01-02, S881)
+
+391 subject listings went live at 8:45 PM PT on January 1, and their own pull requests were green. The daily build carried them
+into the committed files two hours later, and `main` turned red: four tests asked for the answer that a listing had just
+replaced (STEM at Citrus, *Film Studies* at Moreno Valley and Riverside City, a title at Clovis). Each had been right when it
+was written, and each held a dated ruling as a literal. **A check that carries a ruling reads the newest saved answer for its key,
+and the ruled value where none is saved** (`tests/newest_subject_answer.py`, #6228). It stays exact, since it still names one
+value, and the next answer moves it. The rehearsal that the ninth instance asks for would have shown all four before anything
+went live: the effect of a data file that arrives with a build is tested on a built copy, never in the file's own pull request.

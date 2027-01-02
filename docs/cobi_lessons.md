@@ -1,7 +1,7 @@
 ---
 title: COBI — the masthead rename and the Mamba brand layer
 created: 2026-06-19
-updated: 2026-09-04
+updated: 2027-01-02
 tags: [lessons, cobi, branding, masthead, ui, easter-egg, kpi-cards]
 kb-status: internal
 obsidian-folder: cpl-project-tracker
@@ -1090,3 +1090,15 @@ Two items of *Named, measured, and deliberately NOT fixed*, as they stood. Sam r
   is **not** a theming defect and the dark-only rule does not apply to it —
   fixing it changes what LIGHT looks like, so it is Sam's call, same as
   `--text-faint` below. Sizes: `--brand` 14 · `--link` 6 · `--text` 4.
+
+## S881 (2027-01-02): every blue word turned white in dark ([#6224](https://github.com/CPL-Initiative/cpl-project-tracker/pull/6224), [#6225](https://github.com/CPL-Initiative/cpl-project-tracker/pull/6225))
+
+- **A contrast check cannot see a ruling about a color.** Sam asked for white words in dark mode. The old light blue, `#7DA1D4`,
+  scores 6.9:1 on the dark paper, so no check had ever named it. A finder that reads the color each word is painted in counted
+  16,303 blue words in 274 of 287 views. It stays in the sweep: `npm run a11y -- --dark` fails on a blue word.
+- **One color did two jobs.** `--cobalt` was both the word and its edge, ring or bar, so a swap of its value would have taken the
+  edges too. The word got a name of its own, `--link-text`, and a test fails where an edge turns white with its word. Five had.
+- **Proof that light stays the same is a measurement.** The color, size and weight of 9.1 million elements in 517 views matched
+  `main`'s before the change went in.
+- **The daily run writes colors as well.** `excel_to_dashboard.py` and the College Activity card's template name the new role, or
+  the next build would have brought the old color back.

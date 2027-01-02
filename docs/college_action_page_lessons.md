@@ -1,7 +1,7 @@
 ---
 title: College action page & MAP-team queue — lessons
 created: 2026-08-09
-updated: 2026-10-14
+updated: 2027-01-02
 tags: [lessons, college-action-page, map-team-queue, governance, contacts, measurement]
 artifacts:
   - map_team_queue.js
@@ -14,6 +14,7 @@ artifacts:
   - tests/cpl_pathways_mine.test.js
   - tests/sierra_box_reads.test.js
   - cpl_chat.js
+  - cpl_pathways_mine.js
 related:
   - "[[docs/kb-notes/methodology-a-written-backlog-decays-silently]]"
   - "[[docs/kb-notes/methodology-a-sweep-scoped-by-a-proxy-leaves-a-shadow]]"
@@ -1779,3 +1780,15 @@ converted to underlined words (Sam, 2026-10-09). Clean light and dark at 320, 39
   with an object type and a `Deno.env` read inside that span broke both. The fetcher sits beside
   `fetchStatewideCatalog` now, outside every lifted span.
 
+## S881 (2027-01-02): the tab is gone, and its sections stand on the college's page ([#6200](https://github.com/CPL-Initiative/cpl-project-tracker/pull/6200), [#6220](https://github.com/CPL-Initiative/cpl-project-tracker/pull/6220))
+
+- **A tab retires once every section has a named place.** [#6220](https://github.com/CPL-Initiative/cpl-project-tracker/pull/6220) lists each section of My College beside where it stands
+  now, and names the three pieces that got no place: one region's totals, the count of students under each CPL type (MAP names a
+  credential on about 4% of student records, so the counts read far too low) and the fold on a partner's view.
+- **A module outlives its tab.** `college_briefing.js` lost 3,800 lines and keeps the *My CPL Funding* block, since the public
+  funding page draws it. That block was compared for 119 institutions in all four scenarios, before and after, letter for
+  letter.
+- **The old addresses are part of the page.** Bookmarks, *Create Handout*, *Try it in: My College*, a program record and the
+  MAP team's queue all led to the tab. Each opens the college's page now (`tests/old_addresses_land.test.js` holds the addresses).
+- **What an absence says was tested on a college that has the program.** That finding, *Not matched*, is in
+  [the note on dropped rows](kb-notes/methodology-a-dropped-row-still-needs-its-own-name.md).

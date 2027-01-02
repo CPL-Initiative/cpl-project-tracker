@@ -5442,7 +5442,8 @@
       "tests/nc_subject_saves_test.py",
       "tests/subjects_college_saves_s761_test.py",
       "tests/ccr_rules_g_m_test.py",
-      "tests/priority_order_of_operations.test.js"
+      "tests/priority_order_of_operations.test.js",
+      "tests/newest_subject_answer.py"
      ],
      "path": "docs/kb-notes/methodology-a-test-that-pins-a-generated-figure-fails-on-a-data-refresh.md",
      "status": "published",
@@ -5454,7 +5455,7 @@
      ],
      "title": "A test that pins a figure from a regenerated artifact fails on a data refresh, not on a defect",
      "type": "methodology",
-     "updated": "2027-01-01"
+     "updated": "2027-01-02"
     },
     {
      "created": "2026-08-07",
@@ -13023,7 +13024,7 @@
      ],
      "title": "CI and merge machinery \u2014 Decisions & Lessons",
      "type": null,
-     "updated": "2027-01-01"
+     "updated": "2027-01-02"
     },
     {
      "created": "2026-07-14",
@@ -13218,7 +13219,7 @@
      ],
      "title": "COBI \u2014 the masthead rename and the Mamba brand layer",
      "type": null,
-     "updated": "2026-09-04"
+     "updated": "2027-01-02"
     },
     {
      "created": "2026-08-12",
@@ -13255,7 +13256,8 @@
       "tests/college_briefing_auth.test.js",
       "tests/cpl_pathways_mine.test.js",
       "tests/sierra_box_reads.test.js",
-      "cpl_chat.js"
+      "cpl_chat.js",
+      "cpl_pathways_mine.js"
      ],
      "path": "docs/college_action_page_lessons.md",
      "status": null,
@@ -13269,7 +13271,7 @@
      ],
      "title": "College action page & MAP-team queue \u2014 lessons",
      "type": null,
-     "updated": "2026-10-14"
+     "updated": "2027-01-02"
     },
     {
      "created": "2026-12-25",
@@ -15147,7 +15149,7 @@
   },
   {
    "blurb": "Scopes, plans, specs, briefs and workstream handoffs \u2014 everything in `docs/` that is not a lessons doc or a session handoff.",
-   "count": 126,
+   "count": 127,
    "docs": [
     {
      "created": "2026-05-30",
@@ -16721,6 +16723,19 @@
      "updated": "2027-01-01"
     },
     {
+     "created": "2027-01-02",
+     "governs": [],
+     "path": "docs/roadmap_archive_13.md",
+     "status": "internal",
+     "tags": [
+      "roadmap",
+      "archive"
+     ],
+     "title": "Roadmap Archive, part 13",
+     "type": null,
+     "updated": "2027-01-02"
+    },
+    {
      "created": "2026-06-10",
      "governs": [
       "kb/_analyze_official_fold_evidence.py"
@@ -17508,7 +17523,7 @@
      ],
      "title": "Admin tab / the side menu as data \u2014 lane state",
      "type": null,
-     "updated": "2027-01-01"
+     "updated": "2027-01-02"
     },
     {
      "created": "2026-10-12",
@@ -17551,7 +17566,7 @@
      ],
      "title": "COBI dark mode / the one theme control \u2014 lane state",
      "type": null,
-     "updated": "2027-01-01"
+     "updated": "2027-01-02"
     },
     {
      "created": "2026-08-28",
@@ -17635,7 +17650,7 @@
      ],
      "title": "CPL Pathways \u2014 lane state",
      "type": null,
-     "updated": "2027-01-01"
+     "updated": "2027-01-02"
     },
     {
      "created": "2026-11-02",
@@ -17963,7 +17978,7 @@
      ],
      "title": "Program requirements harvest \u2014 lane state",
      "type": null,
-     "updated": "2027-01-01"
+     "updated": "2027-01-02"
     },
     {
      "created": "2026-08-28",
@@ -18188,7 +18203,7 @@
      ],
      "title": "Branch policy \u2014 the full record (CLAUDE.md offload)",
      "type": null,
-     "updated": "2026-12-10"
+     "updated": "2027-01-02"
     },
     {
      "created": "",
@@ -18565,7 +18580,7 @@
      ],
      "title": "Sam's rulings \u2014 one place to look up what he has ruled, in his words",
      "type": null,
-     "updated": "2027-01-01"
+     "updated": "2027-01-02"
     },
     {
      "created": "2026-10-04",
@@ -18755,7 +18770,7 @@
      ],
      "title": "Session 882 handoff (from Sky 881)",
      "type": null,
-     "updated": "2027-01-01"
+     "updated": "2027-01-02"
     },
     {
      "created": "2026-12-27",
@@ -32059,5 +32074,5 @@
   }
  ],
  "repo": "CPL-Initiative/cpl-project-tracker",
- "total": 1790
+ "total": 1791
 }

@@ -1,7 +1,7 @@
 ---
 title: "Course objectives and SLOs: the next Collect push (plan)"
 created: 2026-12-31
-updated: 2027-01-01
+updated: 2027-01-02
 tags: [plan, commons, college-collections, course-outcomes, harvest]
 kb-status: internal
 related:
@@ -148,7 +148,7 @@ Each of the five publishes on eLumen, and most of its courses held no objectives
 | Contra Costa | 424 | 23, 6 | 416, 8 | Seven outlines are on file under a newer code (ECON 220 is ECON C2002 now). The public view lists none for ESL 826N, and the outline of ECHD 161 prints no SLOs |
 | Redwoods | 397 | 34, 1 | 348, 3 | RESP 14 (*Courses to read again*). HO 170B and HO 170D are on file as PMED 170B and PMED 170D |
 | Cerro Coso | 340 | 88, 29 | 222, 216 | 187 outlines print no objectives. Neither of the college's two public lists holds an outline for 28 more, and the one of HCRSC C134 is on file as HCRS C134 |
-| Siskiyous | 282 | 2, 0 | 177, 176 | Read whole on January 1 (run 53171442589; 826 courses): 612 outlines print SLOs and 152 objectives. Both lists of SPAN 1010 and the SLOs of POLS 1007 are live (run 53225022732, with 355 lists for courses on no program). The 176 print no objectives and wait on the college |
+| Siskiyous | 282 | 2, 0 | 177, 176 | Read whole on January 1 (run 53171442589; 826 courses): 612 outlines print SLOs and 152 objectives. Both lists of SPAN 1010 and the SLOs of POLS 1007 are live (run 53225022732, with 352 lists for courses on no program). The 176 print no objectives and wait on the college |
 
 The counts are the Commons' live reads of December 31, 3:20 PM and 7:45 PM PT.
 

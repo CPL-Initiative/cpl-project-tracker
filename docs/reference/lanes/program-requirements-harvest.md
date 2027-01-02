@@ -1,7 +1,7 @@
 ---
 title: "Program requirements harvest — lane state"
 created: 2026-10-03
-updated: 2027-01-01
+updated: 2027-01-02
 tags: [reference, roadmap-lane]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference/lanes
@@ -71,12 +71,12 @@ it: which courses a learner qualifies for through CPL, and the units saved.
 - **LIVE, the night into January 1:** renamed courses take the outline on file under their newer code, 1,560 rows (flag `renamed_outline`; #6102, #6111). Four rounds of rereads: 1,635 rows (#6106, #6124, #6143, #6157). San Diego's three colleges share one list (flag `listed_by_sister_college`, #6104). **From sources no read had opened:** Cañada's reports of December 2018 (#6144), Grossmont's Word outlines (#6146), rows Palomar's index had passed over (#6147), outlines at Foothill, Laney and Santa Ana, with Laney's sheet of fall 2025 (#6148), and dated copies and older SLO lists at El Camino and Foothill (#6158). Undo: each receipt.
 - **LIVE, corrections of January 1:** 220 statewide lists gave way to the college's own (#6134; **DECIDED** `d-statewide-objectives-give-way-to-own-s881`), 21 lists at the Los Angeles colleges (#6152; **DECIDED** `d-lead-in-or-form-line-is-no-outcome-s881`), College of San Mateo's older rows (#6153), three of the state's titles (#6159), the line breaks of 431 lists at 14 colleges (#6162), the next line's, and Palomar's 194 lists of objectives that stood as SLOs too (#6184).
 - **A neighbor's outlines, from a list two colleges share.** Crafton Hills (#6165, #6172) and Santiago Canyon (#6169, #6178) show their own again since January 1. 12 of Santiago Canyon's courses on Active programs then hold nothing (`hunt-courses-santiago-canyon-12-not-on-own-list-s881`, January 15). A read takes only the rows its list names for the college (#6173, `kb/outline_colleges.py`).
-- **LIVE, the loads of January 1** (`course_outcomes` holds 189,203 rows).
+- **LIVE, the loads of January 1** (`course_outcomes` holds 189,200 rows).
   - **Compton, from its public list** (compton.curriqunet.com; #6183): 490 SLO and 526 objective lists on 530 courses. Of its 491 courses on Active programs, 45 still lack SLOs and 13 objectives. **NEXT:** ENGL 243, MUSI 145, WELD 105 and WELD 108 read once more (`hunt-courses-compton-four-outlines-to-reread-s881`, January 7).
   - **San Bernardino Valley, read whole** (#6181; `r-read-san-bernardino-valley-outlines-sam-2027-01-01`): 1,816 SLO rows on 1,014 codes and 1,026 objective rows on 990. Its outlines' SLOs stand above its list of October 2024.
   - **The college's own outline of the same title under another code** (flag `same_title_outline`; #6170, #6187): 463 SLO and 412 objective lists on 505 courses at 73 colleges. Two levels of one title never share. Undo: `select public.course_outcomes_delete_by_flag('same_title_outline', false);`.
   - **Outlines that older lists had passed over** (#6177): 194 SLO and 243 objective lists on 248 courses at Santa Ana, Cuesta, Rio Hondo, San Joaquin Delta and Saddleback.
-  - **Siskiyous** (#6207): 358 lists, three for two courses on Active programs, the rest for courses on no program, each flagged. **NEXT:** two that hold only *NaN* leave (EMS 2949, WELD2949).
+  - **Siskiyous** (#6207, #6218): 355 lists, three for two courses on Active programs. A list of only *NaN* no longer loads (#6216). **NEXT:** one course read under two codes (hunt row, January 15).
 - **NEXT, reads:** the count Cerritos got, for the courses no reread reaches. **On Sam's word:** Gavilan's 29 outlines, and the state's C-ID descriptors for 2,206 courses with no objectives (not known to print any).
 - **Read whole through eLumen's guest sign-in** (`r-elumen-guest-read-four-colleges-sam-2027-01-01`): Diablo Valley prints objectives on none of 1,518 outlines, Los Medanos on 83 of 715, and Siskiyous on 152 of 826 (176 of its 282 courses on Active programs wait on the college).
 - **Standing for every load and read.** A load posts only what a college lacks (`kind=missing` in `.load`; `missing_slo` where the outlines print no objectives), keeps the SLO list a page shows, names every skip, and gives each row a flag and a confidence (#5992, #5999, #6046, #6051). A short read adds to a college's full read and never stands for it (#6105, #6111). A reread asks too for courses only the State's list names (#6104). The reader stops at the first refusal or sign-in page.
