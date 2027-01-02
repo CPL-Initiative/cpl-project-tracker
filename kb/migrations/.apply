@@ -1,2 +1,2 @@
-file=kb/migrations/2027-01-02_s881_outcomes_nan_rows.sql
-name=s881_outcomes_nan_rows
+file=kb/migrations/2027-01-02_s881_subject_codes_job8_b5_rest.sql
+name=s881_subject_codes_job8_b5_rest
