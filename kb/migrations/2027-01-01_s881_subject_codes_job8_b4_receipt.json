@@ -7,8 +7,8 @@
  "cohort_reviewer_email": [
   "subjects-lr-job8-b4-20270101@bot"
  ],
- "status": "not applied: waits for Sam's typed yes",
- "ruling": "__SAMS_YES__",
+ "status": "not applied yet",
+ "ruling": "Sam, January 1, 2027, 4:05 PM PT, in session: \"File all 10\"",
  "staged_by": {
   "who": "COBIx, #3358",
   "batch_4_refile_sql_sha256": "2598de3c327deb490e047ecd2b177ec5c6bdeb9b3efc13aa4664ba2fff81ae4b",
@@ -20,9 +20,9 @@
   ]
  },
  "live_read_before": {
-  "at": null,
+  "at": "2027-01-02T00:05:50Z",
   "query": "the 10 keys, any field",
-  "result": "not read yet"
+  "result": "none of the 10 keys"
  },
  "declared_rows": "-- declared-rows: public.kb_curation 10 max (add-only)",
  "counted": {
@@ -168,8 +168,8 @@
    "batch": 4
   }
  ],
- "rows_md5": "352feeb05c939c1a2704013faf80d8fa",
- "rows_md5_rule": "md5 of each INSERT row's course_id, a tab and its value, joined by newline, in course_id order; taken again once the yes is filled in",
+ "rows_md5": "700e38dbd53c68828ecf353f8dc055c7",
+ "rows_md5_rule": "md5 of each INSERT row's course_id, a tab and its value, joined by newline, in course_id order",
  "left_alone": [
   "the 7 noncredit courses under bakersfield INDA (2) and long_beach_city MTFAB (5)",
   "the December 16 hold on the letters AQUA statewide (kb/reference/subjects_d1_peer_votes_2026-12-16.csv, line 66): the row names Santa Monica's listing alone"
