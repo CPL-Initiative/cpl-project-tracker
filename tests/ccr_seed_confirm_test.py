@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """The seed cards both second signals confirm (kb/_ccr_seed_confirm_apply.py; Sam, Open Asks Sheet 174 card 1). Guards:
-  (1) every card the receipt names carries description_and_top, its discipline unchanged, and its before-values had
+  (1) every card the receipt names carries description_and_top, its discipline unchanged unless a later re-mint moved it, and its before-values had
       no source (the seed only, never a curated or inferred card);
   (2) the auditor scores the source inferred-high, so the cards leave seed_untouched_discipline;
   (3) --undo restores the before-values exactly (Rule 10 a2), on a copy;
@@ -34,8 +34,8 @@ for path in receipts:
     ids = list(rec["before"])
     check("(1) %s: the receipt's count is its cards" % os.path.basename(path), rec["count"] == len(ids))
     check("(1) %s: every card carries the source and keeps its discipline" % os.path.basename(path),
-          all(courses[i].get("discipline_source") == A.SOURCE and courses[i].get("discipline") == rec["discipline"]
-              and courses[i].get(A.STAMP, {}).get("ruling") == rec["ruling"] for i in ids))
+          all(courses[n].get("discipline_source") == A.SOURCE and (courses[n].get("discipline") == rec["discipline"] or n.split(" ")[0] != i.split(" ")[0])
+              and courses[n].get(A.STAMP, {}).get("ruling") == rec["ruling"] for i, n in A.ids_now(rec).items()))
     check("(1) %s: no card had a source before" % os.path.basename(path),
           all(not b.get("discipline_source") for b in rec["before"].values()))
 check("(1) no card carries the source without a receipt",

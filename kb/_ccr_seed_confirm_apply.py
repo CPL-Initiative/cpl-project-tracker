@@ -108,13 +108,22 @@ def apply(discipline, expect, ruling, run):
     return 0
 
 
+def ids_now(rec):
+    """{the M-ID a receipt names: the M-ID the same card carries today}, through every re-mint after the receipt's day."""
+    import alias_chain
+    day = re.compile(r"/(\d{4}-\d\d-\d\d)")
+    later = [m for m in alias_chain.ALIAS_MAPS if rec.get("date") and day.search(m) and day.search(m).group(1) > rec["date"]]
+    maps = alias_chain.load_maps(later)
+    return {cid: alias_chain.resolve_id(cid, maps) for cid in rec["before"]}
+
+
 def undo(path):
     rec = read(path)
     doc = read(COURSES)
     courses = doc["courses"]
-    n = 0
+    n, now = 0, ids_now(rec)
     for cid, prev in rec["before"].items():
-        c = courses.get(cid)
+        c = courses.get(now[cid])
         if not c or c.get("discipline_source") != rec["source"]:
             continue
         for k in FIELDS:  # in place, so the file reads back byte for byte
