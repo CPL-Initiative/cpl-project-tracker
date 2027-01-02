@@ -47,7 +47,7 @@
     IN + " .cplpyq-kind + .cplpyq-kind::before { content:\"\"; flex-basis:100%; }",
     IN + " .cplpyq-lead { font-size:.94rem; font-weight:600; }",
     IN + " .cplpyq .cplpf-word, " + IN + " .cplpyq .cplpyq-lead { line-height:24px; }",   // level with the chips' own words
-    IN + " .cplpyq-chip { box-sizing:border-box; min-width:24px; min-height:28px; max-width:100%; margin:0; padding:2px 12px; border:1px solid var(--cobalt); border-radius:14px; background:var(--surface-opaque); font:inherit; font-size:.94rem; line-height:1.4; color:var(--cobalt); text-align:left; overflow-wrap:anywhere; cursor:pointer; }",
+    IN + " .cplpyq-chip { box-sizing:border-box; min-width:24px; min-height:28px; max-width:100%; margin:0; padding:2px 12px; border:1px solid var(--cobalt); border-radius:14px; background:var(--surface-opaque); font:inherit; font-size:.94rem; line-height:1.4; color:var(--link-text); text-align:left; overflow-wrap:anywhere; cursor:pointer; }",
     /* The check stands ahead of the name, whose further lines keep the first one's edge. */
     IN + " .cplpyq-chip.approved { padding-left:30px; text-indent:-18px; background:color-mix(in srgb, var(--cobalt-on-dark) 18%, var(--surface-opaque)); color:var(--seal-blue-text); }",
     IN + " .cplpyq-chip.request { border-style:dashed; }",

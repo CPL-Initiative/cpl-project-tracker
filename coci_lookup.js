@@ -71,7 +71,7 @@
     ".cplcoci-q { flex:1 1 230px; min-width:170px; }",
     ".cplcoci-count { font-size:.78rem; color: var(--text-muted); margin-left:auto; }",
     // Controls are underlined words (Sam, 2026-10-09; S389 UI pass): no border, no fill, 24px tall.
-    ".cplcoci-btn { border:0; background:none; color: var(--cobalt); font-weight:600; font-size:.8rem; padding:2px 0; min-height:24px; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; cursor:pointer; white-space:nowrap; }",
+    ".cplcoci-btn { border:0; background:none; color: var(--link-text); font-weight:600; font-size:.8rem; padding:2px 0; min-height:24px; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; cursor:pointer; white-space:nowrap; }",
     ".cplcoci-btn:hover { text-decoration-thickness:2px; }",
     ".cplcoci-btn:focus-visible { outline:2px solid var(--cobalt); outline-offset:2px; }",
     ".cplcoci-wrap { border:1px solid var(--border); border-radius:8px; background: var(--surface-opaque); overflow-x:auto; }",
@@ -96,7 +96,7 @@
     ".cplcoci-outs ol { margin:4px 0 4px; padding-left:1.4em; }",
     ".cplcoci-outs p { margin:4px 0; }",
     ".cplcoci-outs .maps, .cplcoci-outs .src { display:block; }",
-    ".cplcoci-outs a { color: var(--cobalt); }",
+    ".cplcoci-outs a { color: var(--link-text); }",
     ".cplcoci-more { text-align:center; padding:10px; }",
     ".cplcoci-empty { padding:26px; text-align:center; color: var(--text-muted); }",
     // Progress (S559): the page's links reach 24px (WCAG 2.2 target size); its h2 names the page for the outline.
@@ -116,7 +116,7 @@
     // Disciplines to confirm (Sam, 2026-12-16): the bar under the List, its two tables and the one filled button.
     // The one next step is a filled button (Sam, 2026-12-13); every other control here is an underlined word.
     // Accept on a band in Common subject in doubt (S723): an underlined word, 24px tall, like the band's links.
-    ".ccl-band-accept { font:inherit; background:none; border:0; padding:0; cursor:pointer; color:var(--accent-link); text-decoration:underline; text-underline-offset:3px; min-height:24px; }",
+    ".ccl-band-accept { font:inherit; background:none; border:0; padding:0; cursor:pointer; color:var(--link-text); text-decoration:underline; text-underline-offset:3px; min-height:24px; }",
     ".ccl-band-accept:focus-visible { outline:2px solid var(--focus-ring); outline-offset:2px; }",
     // The Move panel under a band in doubt (S724): the courses ticked, a common subject, then a table to pick from.
     ".ccl-move { display:grid; gap:10px; }",
@@ -171,7 +171,7 @@
     ".ccl-ev p, .ccl-ev li { font-size:.8rem; max-width:var(--cpl-measure,none); color: var(--text-body); overflow-wrap:anywhere; }",
     ".ccl-ev ul { margin:0 0 6px; padding-left:18px; }",
     ".ccl-ev li { margin:0 0 4px; }",
-    ".ccl-ev a { color: var(--cobalt); min-height:24px; display:inline-block; }",
+    ".ccl-ev a { color: var(--link-text); min-height:24px; display:inline-block; }",
     ".ccl-ev a:focus-visible { outline:2px solid var(--cobalt); outline-offset:2px; }",
     ".ccl-ev-conf { display:flex; flex-wrap:wrap; align-items:center; gap:6px; }",
     ".ccl-ev .cmn-cbar { display:inline-flex; align-items:center; gap:6px; vertical-align:middle; font-size:.8rem; font-variant-numeric:tabular-nums; color: var(--text-body); }",

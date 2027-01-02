@@ -321,7 +321,7 @@ const rowByTitle = (doc, t) => visibleRows(doc).find((tr) => txt(cellOf(doc, tr,
   check("ui pass: the Courses download reads in words, no glyph",
     !!wordBtn(doc, /^Download CSV \(4\)$/));
   check("ui pass: a control is an underlined cobalt word with no border or fill, 24px tall",
-    /\.cplcoci-btn \{ border:0; background:none; color: var\(--cobalt\);[^}]*min-height:24px; text-decoration:underline;/.test(css)
+    /\.cplcoci-btn \{ border:0; background:none; color: var\(--link-text\);[^}]*min-height:24px; text-decoration:underline;/.test(css)
     && !/cplcoci-btn ghost/.test(src));
   check("ui pass: a chip paints no light fill of its own", /\.cplcoci-chip \{[^}]*background: transparent;/.test(css)
     && !/rgba\(255,255,255,\.5\)/.test(css));

@@ -3678,6 +3678,10 @@ module.exports = {
     { match: "fonts.googleapis.com", why: "web font faces only — declares no animation" },
   ],
 
+  /* In the dark a word is white or gray, never blue (Sam, January 1, 2027: "the blue font doesn't look good to me, better to have it white...").
+     An edge, a ring, a bar and a fill keep the blue, and so does a navy word on a light patch. */
+  noBlueWordsInDark: true,
+
   targets: {
 
   /* ── Sierra, the public page (the 2026-10-08 redesign, after america.gov) ──

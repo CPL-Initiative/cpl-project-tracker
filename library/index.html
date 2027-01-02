@@ -64,7 +64,7 @@ window.addEventListener("storage",function(e){if(e&&e.key==="cpl_theme")a(e.newV
   --logo-plate: #FFFFFF; --logo-pad: 3px 6px;
   --page: #0B1628; --page-end: #0E1D33; --surface: #12233D; --hero-end: #10284A; --glow: rgba(60, 100, 160, .25); --glow-0: rgba(60, 100, 160, 0);
   --ink: #E3EAF4; --muted: #A9B7CA; --heading: #D5E3F7; --title: #E8F0FB;
-  --link: #8DBDF5; --accent: #8DBDF5; --gold: #F2B527;
+  --link: #FFFFFF; --link-mark: #8DBDF5; --accent: #8DBDF5; --gold: #F2B527;
   --line: #2A3E5C; --line-strong: #4B6B95; --field: #7F95B3; --header-line: #22344F;
   --pill-bg: #1B3356; --pill-fg: #CFE0F6;
   --foot-bg: #06111F; --foot-fg: #C9D7EA;
@@ -73,6 +73,8 @@ window.addEventListener("storage",function(e){if(e&&e.key==="cpl_theme")a(e.newV
   --sig-mark: #F2B527; --sig-glow: rgba(11, 22, 40, .95);
   color-scheme: dark;
 }
+/* A word is white in the dark; a line, a fill or a box of the link's blue is --link-mark (Sam, January 1, 2027). On paper a word keeps the blue. */
+@media print { :root[data-theme="dark"] { --link: var(--link-mark); } }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 body { margin: 0; color: var(--ink); background: var(--page); background-image: linear-gradient(180deg, var(--surface) 0, var(--page) 38rem, var(--page-end) 100%); font-family: var(--sans); font-size: clamp(1rem, .97rem + .15vw, 1.06rem); line-height: 1.55; }

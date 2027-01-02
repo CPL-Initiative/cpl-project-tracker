@@ -100,7 +100,7 @@
       + '.sw-rec{display:block;margin:3px 0 2px;}'
       // Controls are blue words with no caret, and the line returns under the pointer and at keyboard focus (Sam, 2026-10-09 and 2026-12-27:
       // "take off the underlines on the links and just rely on the blue to indicate clickable").
-      + '.sw-rec-tg{font:inherit;font-size:.78rem;font-weight:600;color:var(--cobalt);background:none;border:0;'
+      + '.sw-rec-tg{font:inherit;font-size:.78rem;font-weight:600;color:var(--link-text);background:none;border:0;'
         + 'padding:1px 0;min-height:24px;cursor:pointer;display:inline-flex;align-items:center;'
         + 'text-decoration:none;text-underline-offset:3px;}'
       + '.sw-rec-tg:is(:hover,:focus-visible){text-decoration:underline;}'
@@ -115,7 +115,7 @@
       // A control is a blue word, 24px tall (Sam, 2026-10-09). position:relative
       // keeps the screen-reader span inside the link.
       + '.sw-rec-adopt{position:relative;display:inline-flex;align-items:center;min-height:24px;'
-        + 'margin-left:4px;font-size:.76rem;font-weight:600;color:var(--cobalt);white-space:nowrap;'
+        + 'margin-left:4px;font-size:.76rem;font-weight:600;color:var(--link-text);white-space:nowrap;'
         + 'text-decoration:none;text-underline-offset:3px;}'
       + '.sw-rec-adopt:is(:hover,:focus-visible){text-decoration:underline;}'
       + '.sw-rec-adopt:focus-visible{outline:2px solid var(--cobalt);outline-offset:2px;}'

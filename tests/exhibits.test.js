@@ -63,10 +63,10 @@ check("CI runs the sites test", /python3 tests\/credential_review_sites_test\.py
 const cssStart = src.indexOf("var CSS = [");
 const cssBlock = src.slice(cssStart, src.indexOf("].join(", cssStart));
 check("the injected CSS names no raw hex color", !/#[0-9a-fA-F]{3,8}\b/.test(cssBlock));
-check("the injected CSS uses First Light tokens", /var\(--cobalt\)/.test(cssBlock) && /var\(--seal-blue-text\)/.test(cssBlock) && /var\(--surface\)/.test(cssBlock));
+check("the injected CSS uses First Light tokens", /var\(--link-text\)/.test(cssBlock) && /var\(--seal-blue-text\)/.test(cssBlock) && /var\(--surface\)/.test(cssBlock));
 check("⭐ a word that acts is blue and 24px tall, with no fill and no line at rest; the line comes under the pointer and on focus (Sam, 2026-12-27)",
-  /button\.exh-w \{ all:unset;[^}]*min-height:24px; color:var\(--cobalt\); text-decoration:none;/.test(cssBlock)
-  && /\.exh-wrap a \{ color:var\(--cobalt\); text-decoration:none;/.test(cssBlock)
+  /button\.exh-w \{ all:unset;[^}]*min-height:24px; color:var\(--link-text\); text-decoration:none;/.test(cssBlock)
+  && /\.exh-wrap a \{ color:var\(--link-text\); text-decoration:none;/.test(cssBlock)
   && /\.exh-wrap a:is\(:hover, :focus-visible\), button\.exh-w:is\(:hover, :focus-visible\) \{ text-decoration:underline; \}/.test(cssBlock));
 check("a focus ring is drawn", /:focus-visible[^{]*\{ outline:2px solid var\(--seal-blue\)/.test(cssBlock));
 check("reduced motion is honored", /prefers-reduced-motion: reduce/.test(cssBlock));

@@ -37,7 +37,7 @@ for (const sel of [".s-fb-btn", ".s-fb-copy", ".s-fb-note button"]) {
   check(sel + " has a base rule", b.length > 0, "no rule found");
   check(sel + " draws no border", /border:\s*(0|none)\s*;/.test(b) && !/border:\s*1px/.test(b), b.trim());
   check(sel + " paints no fill", /background:\s*(none|transparent)\s*;/.test(b), b.trim());
-  check(sel + " is link blue, with no line at rest", /[;\s]color:\s*var\(--sierra-cobalt\)/.test(b) && /text-decoration:\s*none/.test(b), b.trim());
+  check(sel + " is link blue, with no line at rest", /[;\s]color:\s*var\(--sierra-link-text\)/.test(b) && /text-decoration:\s*none/.test(b), b.trim());
   check(sel + " takes its line back under the pointer and at keyboard focus", returns.includes(sel), returns.join(" · "));
   const mh = /min-height:\s*(\d+)px/.exec(b);
   check(sel + " keeps the 24px target", mh && +mh[1] >= 24, mh ? mh[0] : "no min-height");

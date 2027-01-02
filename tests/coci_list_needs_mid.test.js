@@ -101,7 +101,7 @@ function panel(d) { return d.getElementById(P + "panel"); }
   check("(5) ⭐ each title is a button that reads as a link", !!btn && btn.classList.contains(P + "tlink") && /open its panel$/.test(btn.getAttribute("aria-label")),
     btn && btn.className + " | " + btn.getAttribute("aria-label"));
   check("(5) the engine underlines such a title at rest, in the link color",
-    /\.ccl-tlink\{color:var\(--accent-link\);text-decoration:underline/.test(txt(d.getElementById(P + "css"))));
+    /\.ccl-tlink\{color:var\(--link-text\);text-decoration:underline/.test(txt(d.getElementById(P + "css"))));
   check("(5) only the title carries it, not the other cells", dataRows(d).every((tr) => tr.querySelectorAll("." + P + "tlink").length === 1));
   btn.click(); await sleep(20);
   check("(5) pressing it opens the course's side panel", !!panel(d) && /^Course: /.test(txt(panel(d).querySelector("#" + P + "panel-t"))), panel(d) && txt(panel(d)).slice(0, 120));

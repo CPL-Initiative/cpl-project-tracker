@@ -62,7 +62,7 @@ window.addEventListener("storage",function(e){if(e&&e.key==="cpl_theme")a(e.newV
   --logo-plate: #FFFFFF; --logo-pad: 3px 6px;
   --page: #0B1628; --page-end: #0E1D33; --surface: #12233D; --hero-end: #10284A; --glow: rgba(60, 100, 160, .25); --glow-0: rgba(60, 100, 160, 0);
   --ink: #E3EAF4; --muted: #A9B7CA; --heading: #D5E3F7; --title: #E8F0FB;
-  --link: #8DBDF5; --accent: #8DBDF5; --gold: #F2B527;
+  --link: #FFFFFF; --link-mark: #8DBDF5; --accent: #8DBDF5; --gold: #F2B527;
   --line: #2A3E5C; --line-strong: #4B6B95; --field: #7F95B3; --header-line: #22344F;
   --pill-bg: #1B3356; --pill-fg: #CFE0F6;
   --cell-art: #1D3A63; --cell-art-ink: #E3EEFB; --cell-could: #3A3218; --cell-could-ink: #F6E3A6; --row-alt: #142843;
@@ -71,10 +71,12 @@ window.addEventListener("storage",function(e){if(e&&e.key==="cpl_theme")a(e.newV
   --foot-bg: #06111F; --foot-fg: #C9D7EA;
   --chip: rgba(18, 35, 61, .94);
   --shadow: rgba(0, 0, 0, .35);
-  /* The hero's glow reaches #3C64A0; --link reads 3.05:1 there, --title 5.19:1. */
+  /* The hero's glow reaches #3C64A0; --link-mark reads 3.05:1 there, --title 5.19:1. */
   --hero-link: var(--title);
   color-scheme: dark;
 }
+/* A word is white in the dark; a line, a fill or a box of the link's blue is --link-mark (Sam, January 1, 2027). On paper a word keeps the blue. */
+@media print { :root[data-theme="dark"] { --link: var(--link-mark); } }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html { overflow-x: hidden; }
@@ -143,7 +145,7 @@ body.panel-open .shift { padding-right: calc(var(--gutter-r) + var(--panel-w)); 
 .ask label { font-weight: 700; color: var(--heading); }
 .ask input { width: 100%; min-height: 42px; padding: 8px 12px; border: 1px solid var(--field); border-radius: 9px; background: var(--surface); color: var(--ink); font: inherit; }
 .ask input::placeholder { color: var(--muted); opacity: 1; }
-.ask-go { min-height: 42px; padding: 8px 18px; border: 2px solid var(--link); border-radius: 9px; background: var(--surface); color: var(--link); font: inherit; font-weight: 700; cursor: pointer; }
+.ask-go { min-height: 42px; padding: 8px 18px; border: 2px solid var(--link-mark, var(--link)); border-radius: 9px; background: var(--surface); color: var(--link); font: inherit; font-weight: 700; cursor: pointer; }
 .ask-go:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: 3px; }
 .asked { margin: 10px 0 0; }
 .asked[hidden] { display: none; }
@@ -251,7 +253,7 @@ table.dom td, table.dom th { vertical-align: top; }
 .review-box { max-height: var(--review-h, 300px); overflow-y: auto; padding: 2px; border-radius: 11px; }
 .rv-grip { position: relative; height: 24px; cursor: ns-resize; touch-action: none; }
 .rv-grip::before { content: ""; position: absolute; left: 50%; top: 10px; width: 64px; height: 4px; margin-left: -32px; border-radius: 2px; background: var(--line-strong); }
-.rv-grip:hover::before, .rv-grip:focus-visible::before { background: var(--link); }
+.rv-grip:hover::before, .rv-grip:focus-visible::before { background: var(--link-mark, var(--link)); }
 body.review-resizing { cursor: ns-resize; user-select: none; }
 .cred dl.tags { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 3px 12px; margin: 2px 0 0; font-size: .86rem; }
 .cred dl.tags dt { color: var(--muted); font-weight: 600; }
@@ -687,7 +689,7 @@ body.panel-resizing { user-select: none; cursor: col-resize; }
 <script src="../../cpl_pathways_say.js" defer></script>
 <script src="../../sierra/sidebar.js" defer></script>
 <!-- cpl-library-check: one line from this piece's own accessibility check record (scripts/library_check.py) -->
-<div class="cpl-check-line"><style>.cpl-check-line{max-width:var(--cpl-measure,none);margin:24px auto 0;padding:0 16px 24px;font-size:.875rem;line-height:1.5;text-align:center;color:var(--cplh-muted,inherit)}.cpl-check-line a{color:var(--cplh-link,var(--link,inherit));font-weight:600;text-decoration:none;text-underline-offset:3px}.cpl-check-line a:is(:hover,:focus-visible){text-decoration:underline}</style><p>Passed an automated check against WCAG 2.1 AA and Section 508 (axe-core, Jan 1, 2027). A person has not yet reviewed it. <a href="https://cpl-initiative.github.io/cpl-project-tracker/library/adopt/accessibility/20270101-155634Z.txt">Check record</a></p></div>
+<div class="cpl-check-line"><style>.cpl-check-line{max-width:var(--cpl-measure,none);margin:24px auto 0;padding:0 16px 24px;font-size:.875rem;line-height:1.5;text-align:center;color:var(--cplh-muted,inherit)}.cpl-check-line a{color:var(--cplh-link,var(--link,inherit));font-weight:600;text-decoration:none;text-underline-offset:3px}.cpl-check-line a:is(:hover,:focus-visible){text-decoration:underline}</style><p>Passed an automated check against WCAG 2.1 AA and Section 508 (axe-core, Jan 1, 2027). A person has not yet reviewed it. <a href="https://cpl-initiative.github.io/cpl-project-tracker/library/adopt/accessibility/20270102-004123Z.txt">Check record</a></p></div>
 <!-- /cpl-library-check -->
 </body>
 </html>

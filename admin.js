@@ -972,7 +972,7 @@
       ".adm-front .nm { color: var(--text-strong); font-weight:600; }",
       ".adm-front ul .nm { font-weight:400; }",
       ".adm-front .acts { display:flex; gap:18px; margin-left:auto; }",
-      ".adm-front button { min-height:24px; padding:2px 0; border:0; background:none; color: var(--cobalt); font:inherit; font-size:.85rem; cursor:pointer; }",
+      ".adm-front button { min-height:24px; padding:2px 0; border:0; background:none; color: var(--link-text); font:inherit; font-size:.85rem; cursor:pointer; }",
       ".adm-front button:hover, .adm-front button:focus-visible { text-decoration:underline; }",
       ".adm-front button:focus-visible { outline:2px solid var(--cobalt); outline-offset:2px; }",
       ".adm-front button[disabled] { color: var(--text-muted); text-decoration:none; cursor:default; }",
@@ -993,7 +993,7 @@
       // ── Blast Radius (item 19) — the impact-map pane ──
       ".adm-blast-bar { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:0 0 10px; }",
       ".adm-blast-kinds { display:flex; flex-wrap:wrap; gap:4px 18px; }",
-      ".adm-blast-kind { border:0; background:none; color: var(--cobalt); padding:2px 0; min-height:24px; min-width:24px; font:inherit; font-size:.8rem; font-weight:500; cursor:pointer; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; }",
+      ".adm-blast-kind { border:0; background:none; color: var(--link-text); padding:2px 0; min-height:24px; min-width:24px; font:inherit; font-size:.8rem; font-weight:500; cursor:pointer; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; }",
       ".adm-blast-kind:hover { text-decoration-thickness:2px; }",
       ".adm-blast-kind[aria-pressed=\"true\"] { color: var(--text-strong); font-weight:700; text-decoration-thickness:2px; }",
       ".adm-blast-panes { display:grid; grid-template-columns:minmax(230px,300px) 1fr; gap:12px; align-items:start; }",
@@ -1077,7 +1077,7 @@
        * pictogram does not — every one of these controls used to be an emoji
        * whose meaning a new curator had to guess or hover for. */
       "/* Controls are underlined words (Sam, 2026-10-09): no border, no fill, 24px tall. */",
-      ".adm-col-head .mini, .adm-item .mini { border:0; background:none; cursor:pointer; color: var(--cobalt); font:inherit; font-size:.76rem; font-weight:600; padding:2px 0; min-height:24px; white-space:nowrap; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; }",
+      ".adm-col-head .mini, .adm-item .mini { border:0; background:none; cursor:pointer; color: var(--link-text); font:inherit; font-size:.76rem; font-weight:600; padding:2px 0; min-height:24px; white-space:nowrap; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; }",
       ".adm-col-head .mini:hover, .adm-item .mini:hover { text-decoration-thickness:2px; }",
       ".adm .mini:focus-visible, .adm .adm-btn:focus-visible, .adm-blast-kind:focus-visible { outline:2px solid var(--seal-blue); outline-offset:2px; }",
       // Not a button: the action exists but cannot be taken right now, so it must
@@ -1094,7 +1094,7 @@
       ".adm-sitepick label { font-size:.72rem; display:inline-flex; align-items:center; gap:3px; border:1px solid var(--border); border-radius:10px; padding:1px 7px; min-height:24px; box-sizing:border-box; cursor:pointer; }",
       ".adm-sitepick label.on { background: var(--surface-muted); border-color: var(--seal-blue); color: var(--text-strong); }",
       ".adm-btnrow { display:flex; gap:6px 20px; flex-wrap:wrap; margin:10px 0 0; align-items:center; }",
-      ".adm-btn { border:0; background:none; padding:2px 0; min-height:24px; cursor:pointer; color: var(--cobalt); font:inherit; font-size:.82rem; font-weight:600; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; }",
+      ".adm-btn { border:0; background:none; padding:2px 0; min-height:24px; cursor:pointer; color: var(--link-text); font:inherit; font-size:.82rem; font-weight:600; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; }",
       ".adm-btn:hover { text-decoration-thickness:2px; }",
       ".adm-btn[disabled] { color: var(--text-muted); text-decoration:none; cursor:default; }",
                   ".adm-dirty { font-size:.78rem; color: var(--brick); font-weight:600; }",

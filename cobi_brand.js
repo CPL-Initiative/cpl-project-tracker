@@ -131,7 +131,7 @@
       "padding:.25rem .3rem!important;min-height:24px;box-sizing:border-box;",
       "display:inline-flex!important;align-items:center;gap:.25rem;",
       "transition:color .15s;white-space:nowrap;letter-spacing:0!important;border-radius:0!important;}",
-      ".cobi-util-link:hover,.header #refreshBtn:hover{color:var(--cobalt,#0047AB)!important;background:none!important;}",
+      ".cobi-util-link:hover,.header #refreshBtn:hover{color:var(--link-text,#0047AB)!important;background:none!important;}",
       ".cobi-about{position:relative;order:1;}",
       // The About caret is DRAWN, matching the Theme selector's exactly, so the
       // two "opens something" controls in the strip read as one set — Sam,
@@ -152,7 +152,7 @@
       // .cobi-util-link for the shared hover/focus treatment, so give it the
       // panel's own block-link geometry rather than the strip's inline one.
       ".cobi-about-panel #refreshBtn{order:0;display:flex!important;width:100%;",
-      "font-size:.82rem!important;font-weight:600!important;color:var(--cobalt,#0047AB)!important;",
+      "font-size:.82rem!important;font-weight:600!important;color:var(--link-text,#0047AB)!important;",
       "padding:.3rem 0!important;}",
       ".cobi-about-panel #refreshBtn:hover{text-decoration:underline;}",
       // The stamp says how fresh the figures are — that is data a reader acts
@@ -177,16 +177,16 @@
       ".cobi-about-links{display:flex;flex-direction:column;border-top:1px solid var(--border,rgba(28,28,26,.14));",
       "margin-top:.5rem;padding-top:.3rem;}",
       ".cobi-about-link{display:flex;align-items:center;gap:.4rem;font-size:.82rem;font-weight:600;",
-      "color:var(--cobalt,#0047AB);background:none;border:none;text-align:left;cursor:pointer;",
+      "color:var(--link-text,#0047AB);background:none;border:none;text-align:left;cursor:pointer;",
       "padding:.3rem 0;font-family:'Source Sans 3',sans-serif;}",
       ".cobi-about-link:hover{text-decoration:underline;}",
       // neutralize the generator's dark-band inline styles inside the light panel
       ".cobi-about-panel .project-description{max-width:none!important;margin:0 0 .2rem!important;}",
-      ".cobi-about-panel .project-description>summary{color:var(--cobalt,#0047AB)!important;font-size:.82rem!important;}",
+      ".cobi-about-panel .project-description>summary{color:var(--link-text,#0047AB)!important;font-size:.82rem!important;}",
       ".cobi-about-panel .project-description>div{color:var(--text-body,#3A3A36)!important;",
       "border-left-color:var(--border-strong,rgba(28,28,26,.30))!important;margin-top:.3rem!important;}",
       ".cobi-about-panel .attach-btn{display:flex!important;align-items:center;gap:.4rem;font-size:.82rem!important;",
-      "font-weight:600!important;color:var(--cobalt,#0047AB)!important;background:none!important;border:none!important;",
+      "font-weight:600!important;color:var(--link-text,#0047AB)!important;background:none!important;border:none!important;",
       "padding:.3rem 0!important;text-decoration:none!important;}",
       ".cobi-about-panel .attach-btn:hover{text-decoration:underline!important;background:none!important;}",
       ".cobi-about-panel>div[style]{margin-top:.1rem!important;}",

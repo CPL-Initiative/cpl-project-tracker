@@ -32,7 +32,7 @@ const b = rule(".btn");
 check(".btn has a base rule", b.length > 0, "no rule found");
 check(".btn draws no border", /border:\s*(0|none)\s*;/.test(b) && !/border:\s*1px/.test(b), b.trim());
 check(".btn paints no fill", /background:\s*(none|transparent)\s*;/.test(b), b.trim());
-check(".btn is a cobalt word", /color:\s*var\(--cobalt\)/.test(b), b.trim());
+check(".btn is a cobalt word", /color:\s*var\(--link-text\)/.test(b), b.trim());
 check(".btn rests with no line", /text-decoration:\s*none/.test(b), b.trim());
 const back = /:is\(([^{}]*)\):is\(:hover,:focus-visible\)\{text-decoration-line:underline\}/.exec(css);
 check("a link, .btn and .linkbtn take the line back under the pointer and at keyboard focus",

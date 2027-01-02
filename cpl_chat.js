@@ -804,14 +804,14 @@
       '.cplchat-bot .cplchat-bubble { background:transparent; color:var(--text-body); border:0; border-radius:0; padding:4px 0 0; }',
       '.cplchat-bubble p { margin:0 0 8px; } .cplchat-bubble p:last-child { margin-bottom:0; }',
       '.cplchat-bubble ul { margin:4px 0 8px; padding-left:20px; }',
-      '.cplchat-bubble a { color:var(--cobalt); }',
-      '.cplchat-user .cplchat-bubble a { color:var(--cobalt); }',
+      '.cplchat-bubble a { color:var(--link-text); }',
+      '.cplchat-user .cplchat-bubble a { color:var(--link-text); }',
       '.cplchat-typing { letter-spacing:2px; color:var(--text-muted); animation:cplchatPulse 1.2s infinite; }',
       '@keyframes cplchatPulse { 0%,100% { opacity:.35; } 50% { opacity:1; } }',
       // The starters are underlined lines after "Try" (Sam's controls rule, 2026-10-09):
       // the label holds the first column, each question its own row in the second.
       '.cplchat-suggest { display:grid; grid-template-columns:auto minmax(0,1fr); column-gap:12px; row-gap:2px; align-items:baseline; margin:4px 0 8px; }',
-      '.cplchat-chip { grid-column:2; justify-self:start; background:none; border:0; padding:2px 0; min-height:24px; font:inherit; font-size:.95rem; line-height:1.4; text-align:left; color:var(--cobalt); text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; cursor:pointer; }',
+      '.cplchat-chip { grid-column:2; justify-self:start; background:none; border:0; padding:2px 0; min-height:24px; font:inherit; font-size:.95rem; line-height:1.4; text-align:left; color:var(--link-text); text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; cursor:pointer; }',
       '.cplchat-chip:hover { text-decoration-thickness:2px; }',
       '.cplchat-status { min-height:18px; font-size:.85rem; color:var(--text-muted); margin:2px 0; }',
       '.cplchat-status.cplchat-error { color:var(--crimson); }',
@@ -857,8 +857,8 @@
       // input's own fill and ink, the stronger focus halo, the disabled Send).
       darkRules([
         ['.cplchat-bot .cplchat-bubble', 'color:var(--text-body); border-color:var(--border);'],
-        ['.cplchat-bot .cplchat-bubble a', 'color:var(--cobalt);'],
-        ['.cplchat-chip', 'color:var(--cobalt);'],
+        ['.cplchat-bot .cplchat-bubble a', 'color:var(--link-text);'],
+        ['.cplchat-chip', 'color:var(--link-text);'],
         ['.cplchat-chip:hover', 'text-decoration-thickness:2px;'],
         ['.cplchat-input', 'background:var(--surface-opaque); color:var(--text-body); border-color:var(--border-strong);'],
         ['.cplchat-input:focus', 'border-color:var(--cobalt); box-shadow:0 0 0 3px color-mix(in srgb, var(--cobalt) 25%, transparent);'],
@@ -868,7 +868,7 @@
       ]),
       // .cplchat-status.cplchat-error is a base rule above; this sibling is the
       // confirm prompt. Cobalt on the subtle surface, not the crimson of an error.
-      '.cplchat-status.cplchat-confirm { color:var(--cobalt, #0047AB); font-weight:600; }',
+      '.cplchat-status.cplchat-confirm { color:var(--link-text, #0047AB); font-weight:600; }',
       // The row's words in --text-muted and its pills at full strength with a 24px
       // floor: the first seeded conversation the sweep measured (S349, the
       // full-screen dock) found --text-faint at 3.24:1 and the .75 fade at
@@ -892,7 +892,7 @@
       '.cplchat-fb-copy:hover { color:var(--text-strong, #1C1C1A); text-decoration-thickness:2px; }',
       '.cplchat-fb-copy.on { color:var(--text-strong, #1C1C1A); font-weight:700; }',
       // The way back when a question got no whole answer.
-      '.cplchat-again { display:block; border:0; background:none; padding:2px 0; min-height:24px; cursor:pointer; font:inherit; font-weight:600; color:var(--cobalt, #0047AB); text-decoration:none; text-underline-offset:3px; }',
+      '.cplchat-again { display:block; border:0; background:none; padding:2px 0; min-height:24px; cursor:pointer; font:inherit; font-weight:600; color:var(--link-text, #0047AB); text-decoration:none; text-underline-offset:3px; }',
       '.cplchat-again:is(:hover, :focus-visible) { text-decoration:underline; }',
       // THE ROOT DEFECT. An author `display` rule beats the UA stylesheet's
       // `[hidden] { display:none }`, so `noteWrap.hidden = true` was INERT:
@@ -964,7 +964,7 @@
       '.cplchat-dock-name { display:none; align-items:center; gap:8px; margin-right:auto; font-weight:700; color:var(--navy-primary, #1C1C1A); }',
       '.cplchat-dock-name svg { width:1.5em; height:1.5em; display:block; }',
       '.cplchat-dock-btn { font:inherit; font-size:.9rem; font-weight:600; min-height:24px; padding:2px 0; border-radius:0;'
-        + ' border:0; background:none; color:var(--accent-link, var(--cobalt, #0047AB)); cursor:pointer;'
+        + ' border:0; background:none; color:var(--link-text, #0047AB); cursor:pointer;'
         + ' text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; }',
       '.cplchat-dock-btn:hover { text-decoration-thickness:2px; }',
       '.cplchat-foot { margin:6px 0 0; font-size:.8rem; line-height:1.45; color:var(--text-muted, #5C5C55); max-width:var(--cpl-measure,none); }',

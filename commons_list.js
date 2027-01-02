@@ -1037,7 +1037,7 @@
         p + "open:hover," + p + "open:focus-visible{text-decoration:underline;text-decoration-color:var(--accent-link);text-underline-offset:2px}",
         p + "open[aria-expanded='true']{font-weight:600}",
         /* titleLink: a title that opens the row's side panel is underlined at rest, as a control is (Sam, 2026-10-09). */
-        p + "tlink{color:var(--accent-link);text-decoration:underline;text-underline-offset:2px}",
+        p + "tlink{color:var(--link-text);text-decoration:underline;text-underline-offset:2px}",
         p + "sel td{background:var(--surface-opaque)}",
         p + "cur td{background:var(--surface-opaque);box-shadow:inset 0 2px 0 var(--accent-link),inset 0 -2px 0 var(--accent-link)}",
         p + "cur td:first-child{box-shadow:inset 4px 0 0 var(--accent-link),inset 0 2px 0 var(--accent-link),inset 0 -2px 0 var(--accent-link)}",
@@ -1067,7 +1067,7 @@
         p + "table tr" + p + "band-plain th{color:var(--text-muted);font-weight:400}",
         p + "band " + p + "gacts{display:inline-flex;gap:12px;margin-left:12px;font-weight:400}",
         // A link a spec puts in a band or a drawer (Open in SkyView) reads as the List's words do: underlined, 24px tall.
-        p + "gacts a," + p + "drawer a{color:var(--accent-link);text-decoration:underline;text-underline-offset:3px;min-height:24px;display:inline-flex;align-items:center}",
+        p + "gacts a," + p + "drawer a{color:var(--link-text);text-decoration:underline;text-underline-offset:3px;min-height:24px;display:inline-flex;align-items:center}",
         p + "gacts a:focus-visible," + p + "drawer a:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px}",
         // The Courses List's Move tab (coci_lookup.js) draws in this box.
         p + "move{position:sticky;bottom:0;z-index:3;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:flex-end;margin:6px 0;padding:8px;border:1px solid var(--border);border-radius:6px;background:var(--surface-opaque)}",
@@ -1094,7 +1094,7 @@
         "." + P + "panel." + P + "below{position:static;max-height:none;max-width:none;flex:none;width:auto;overflow:visible;border-top:2px solid var(--border-strong)}",
         "." + P + "panel." + P + "below > ." + P + "pbody{overflow:visible}",
         "." + P + "ptabs{display:flex;flex-wrap:wrap;gap:4px 20px;padding:0 16px;border-bottom:1px solid var(--border)}",
-        "." + P + "ptab{font:inherit;background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;padding:6px 0;min-height:32px;color:var(--cobalt);cursor:pointer}",
+        "." + P + "ptab{font:inherit;background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;padding:6px 0;min-height:32px;color:var(--link-text);cursor:pointer}",
         "." + P + "ptab[aria-selected=true]{color:var(--text-strong);font-weight:700;border-bottom-color:var(--cobalt)}",
         "." + P + "ptab:focus-visible{outline:2px solid var(--cobalt);outline-offset:2px}",
         // The panel holds its place in the window while the page scrolls, and its top (the trail and the bar with Close)
@@ -1111,7 +1111,7 @@
         // A row too narrow for the panel's minimum beside 360px of list stacks the same way (P + "cover", fitSplit).
         "@media (max-width: 900px){" + coverCss("") + "}", coverCss("." + P + "cover > "),
         "." + P + "trail{padding:6px 12px 0;font-size:.82rem;color:var(--text-muted);overflow-wrap:anywhere}",
-        "." + P + "trail a{display:inline-block;min-height:24px;line-height:24px;color:var(--cobalt);text-underline-offset:3px}",
+        "." + P + "trail a{display:inline-block;min-height:24px;line-height:24px;color:var(--link-text);text-underline-offset:3px}",
         "." + P + "trail-here{color:var(--text-strong)}",
         "." + P + "pbar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 12px;border-bottom:1px solid var(--border);background:var(--surface-subtle)}",
         "." + P + "pt{font-weight:600;font-size:.85rem;color:var(--text-strong);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
@@ -1134,7 +1134,7 @@
         "." + P + "pn-table td{padding:6px 8px;border-bottom:1px solid var(--border);vertical-align:top;color:var(--text-body);overflow-wrap:anywhere}",
         "." + P + "pn-n{text-align:right;font-variant-numeric:tabular-nums}",
         "." + P + "pn-fold{margin-top:16px}",
-        "." + P + "pn-fold > summary{cursor:pointer;min-height:24px;color:var(--cobalt);text-decoration:underline;text-underline-offset:3px;font-size:.9rem}",
+        "." + P + "pn-fold > summary{cursor:pointer;min-height:24px;color:var(--link-text);text-decoration:underline;text-underline-offset:3px;font-size:.9rem}",
         "." + P + "pn-fold > summary:focus-visible{outline:2px solid var(--cobalt);outline-offset:2px}",
         "." + P + "pn-fbody{display:grid;gap:8px;margin-top:10px;min-width:0}",
         "." + P + "pn-fbody p{margin:0}",
@@ -1150,7 +1150,7 @@
       // The base every List shares: underlined words, muted and small text, the finder's box, the current filter
       // underlined.
       rules = rules.concat([
-        "button" + w + "{all:unset;cursor:pointer;min-height:24px;color:var(--cobalt);text-decoration:underline;text-underline-offset:3px}",
+        "button" + w + "{all:unset;cursor:pointer;min-height:24px;color:var(--link-text);text-decoration:underline;text-underline-offset:3px}",
         "button" + w + ":focus-visible{outline:2px solid var(--seal-blue);outline-offset:2px}",
         m + "{color:var(--text-muted)}",
         "." + CL.small + "{font-size:.88rem}",

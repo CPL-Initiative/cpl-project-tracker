@@ -1422,7 +1422,7 @@
       /* Controls are blue words (Sam, 2026-10-09: no border, no fill, 24px tall; 2026-12-27: "take off the underlines on the links and just rely on the
          blue to indicate clickable"). The line returns under the pointer and at keyboard focus. */
       '.fs-btn{font:600 13px var(--font-data);padding:2px 0;min-height:24px;border:0;border-radius:2px;' +
-        'background:none;color:var(--cobalt);cursor:pointer;' +
+        'background:none;color:var(--link-text);cursor:pointer;' +
         'text-decoration:none;text-underline-offset:3px;}' +
       '.fs-btn:is(:hover,:focus-visible){text-decoration:underline;}' +
       '.fs-btn:focus-visible{outline:2px solid var(--cobalt);outline-offset:2px;}' +
@@ -1438,7 +1438,7 @@
       '.fs-del:hover{background:var(--crimson);color:var(--on-accent);}' +
       '.fs-add{grid-column:1 / -1;justify-self:start;display:inline-flex;align-items:center;gap:6px;' +
         'margin:10px 0 0;padding:7px 14px;border:1px dashed var(--cobalt);border-radius:var(--radius-sm);' +
-        'background:rgba(0,71,171,.06);color:var(--cobalt);font:600 13px var(--font-data);cursor:pointer;}' +
+        'background:rgba(0,71,171,.06);color:var(--link-text);font:600 13px var(--font-data);cursor:pointer;}' +
       '.fs-add:hover{background:var(--cobalt);color:var(--on-accent);}' +
       '.fs-add-img{display:inline-flex;align-items:center;gap:6px;margin:10px 8px 0 0;padding:7px 14px;' +
         'border:1px dashed var(--seal-blue);border-radius:var(--radius-sm);background:rgba(10,34,64,.05);' +
@@ -1460,7 +1460,7 @@
       'body.fs-curating main>section.fs-sec-reorder{position:relative;}' +
       '.fs-sec-handle{position:absolute;top:-13px;left:10px;z-index:5;display:inline-flex;align-items:center;gap:5px;' +
         'padding:2px 10px;border-radius:8px;cursor:grab;border:1px solid var(--cobalt);background:var(--surface);' +
-        'color:var(--cobalt);font:700 11px var(--font-data);box-shadow:0 1px 5px rgba(28,28,26,.14);' +
+        'color:var(--link-text);font:700 11px var(--font-data);box-shadow:0 1px 5px rgba(28,28,26,.14);' +
         '-webkit-user-select:none;user-select:none;}' +
       '.fs-sec-handle:hover{background:var(--cobalt);color:var(--on-accent);}' +
       '.fs-sec-handle:active{cursor:grabbing;}' +

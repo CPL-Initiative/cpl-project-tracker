@@ -756,9 +756,9 @@
     /* A word that acts or goes is blue, with no line at rest; the line comes back under the pointer and on keyboard focus, and a
        link inside a sentence is bolder (Sam, 2026-12-27: "take off the underlines on the links and just rely on the blue to
        indicate clickable"). The view that is open keeps its line: there it marks a state. */
-    ".exh-wrap a { color:var(--cobalt); text-decoration:none; text-underline-offset:3px; }",
+    ".exh-wrap a { color:var(--link-text); text-decoration:none; text-underline-offset:3px; }",
     ".exh-wrap p a { font-weight:600; }",
-    "button.exh-w { all:unset; cursor:pointer; min-height:24px; color:var(--cobalt); text-decoration:none; text-underline-offset:3px; }",
+    "button.exh-w { all:unset; cursor:pointer; min-height:24px; color:var(--link-text); text-decoration:none; text-underline-offset:3px; }",
     ".exh-wrap a:is(:hover, :focus-visible), button.exh-w:is(:hover, :focus-visible) { text-decoration:underline; }",
     ".exh-acts button.exh-w { font-weight:600; }",
     "button.exh-w:focus-visible, .exh-wrap a:focus-visible { outline:2px solid var(--seal-blue); outline-offset:2px; }",

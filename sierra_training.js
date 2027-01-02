@@ -373,7 +373,7 @@
     var st = document.createElement("style");
     st.id = "sit-sbar-css";
     st.textContent = ".sbar,.sbar-chip{--sierra-bar-bg:var(--surface-opaque);--sierra-bar-ink:var(--text-body);" +
-      "--sierra-bar-heading:var(--text-strong);--sierra-bar-link:var(--accent-link);--sierra-bar-line:var(--border);" +
+      "--sierra-bar-heading:var(--text-strong);--sierra-bar-link:var(--link-text);--sierra-bar-line:var(--border);" +
       "--sierra-bar-focus:var(--focus-ring);--sierra-bar-chip-bg:var(--seal-blue);--sierra-bar-chip-ink:var(--on-seal-blue);" +
       "--sierra-bar-shadow:color-mix(in srgb,var(--text-strong) 16%,transparent);" +
       "--sierra-bar-head-font:'Playfair Display',Georgia,serif;}";
@@ -551,7 +551,7 @@
       ".sit-showing:empty { margin:0; }",
       ".sit-showing:focus { outline:none; }",
       ".sit-linkbtn { display:inline-flex; align-items:center; min-height:28px; min-width:24px; padding:0 4px; margin:0 -4px;"
-        + " font:inherit; font-weight:600; color: var(--accent-link); text-decoration:underline; text-underline-offset:3px;"
+        + " font:inherit; font-weight:600; color: var(--link-text); text-decoration:underline; text-underline-offset:3px;"
         + " background:none; border:0; border-radius:4px; cursor:pointer; }",
       ".sit-linkbtn:hover { text-decoration-thickness:2px; }",
 
@@ -621,7 +621,7 @@
       // no border and no fill, cobalt, underlined at rest, 24px both ways. The lead action leads by
       // its place in the row, never by a fill.
       ".sit-btn { display:inline-flex; align-items:center; min-height:24px; min-width:24px; padding:2px 0; font:inherit;"
-        + " font-size:.88rem; font-weight:600; line-height:1.2; text-align:left; color: var(--cobalt); background:none;"
+        + " font-size:.88rem; font-weight:600; line-height:1.2; text-align:left; color: var(--link-text); background:none;"
         + " border:0; cursor:pointer; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; }",
       ".sit-btn:hover { text-decoration-thickness:2px; }",
       ".sit-btn[disabled] { color: var(--text-muted); text-decoration:none; cursor:not-allowed; }",
@@ -629,7 +629,7 @@
       ".sit-btn.on[disabled] { color: var(--seal-blue-text); font-weight:700; text-decoration:none; cursor:default; }",
       // A toggle set is a named group of words; the pressed one carries weight and aria-pressed.
       ".sit-seg { display:inline-flex; flex-wrap:wrap; align-items:center; gap:4px 18px; }",
-      ".sit-seg .sit-btn { color: var(--cobalt); font-weight:500; }",
+      ".sit-seg .sit-btn { color: var(--link-text); font-weight:500; }",
       ".sit-seg .sit-btn[disabled] { cursor:progress; }",
       ".sit-seg .sit-btn[aria-pressed=\"true\"] { color: var(--seal-blue-text); font-weight:700; text-decoration:none; }",
 

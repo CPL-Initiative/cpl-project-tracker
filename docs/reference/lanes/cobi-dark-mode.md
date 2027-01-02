@@ -1,7 +1,7 @@
 ---
 title: "COBI dark mode / the one theme control — lane state"
 created: 2026-09-08
-updated: 2026-12-29
+updated: 2027-01-01
 tags: [reference, roadmap-lane, ui, dark-mode]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference/lanes
@@ -52,6 +52,12 @@ and 53 borders against 20 text uses, so flipping it rescues the wordmark and
 breaks 200+ surfaces. `--seal-blue-text` carries the text grade. Guarded,
 because the invisible wordmark is the symptom that invites the wrong fix:
 [`methodology-a-token-with-two-jobs-cannot-be-themed`](../../kb-notes/methodology-a-token-with-two-jobs-cannot-be-themed.md)
+
+✅ **IN DARK NO WORD IS BLUE** (Sam, January 1, 2027, 11:09 AM PT: *"i don't love the blue font--would be better just white or very light gray"*;
+1:33 PM PT, on figures and a linked title still blue: *"the blue font doesn't look good to me, better to have it white..."*). A title or a figure takes
+`--seal-blue-text`, `#ECE9E2` ([#6185](https://github.com/CPL-Initiative/cpl-project-tracker/pull/6185), [#6190](https://github.com/CPL-Initiative/cpl-project-tracker/pull/6190)). **A word a reader clicks takes `--link-text`:** the cobalt in light, white in both dark blocks. An edge, a ring, a bar
+or a check box keeps `--cobalt`. A page's own link role turns white and keeps the blue as `--link-mark`; `library/piece_header.js` does both for every published
+Library piece. A script another page runs too writes `var(--link-text, var(--cobalt))`: the funding page has no such role. On paper a word stays blue, and so does one on a light patch. Guards: `tests/dark_words_white.test.js`, and `npm run a11y -- --dark`, which names a blue word on a dark ground.
 
 ⚠️ **`@media (prefers-contrast: more)` NEEDS ITS OWN DARK BRANCH.** It set
 `--text-muted` at `:root` (0,1,0) against the dark palette's (0,2,0), so the
@@ -124,24 +130,10 @@ themes and diff the finding lists** — that is what caught all three.
 ⚠️ **THE ENTRY CONDITION FOR A DARK-ONLY DEFINITION IS "EVERY USE CARRIES A
 FALLBACK," AND IT IS THE WHOLE SAFETY ARGUMENT.** Without one, light gets
 nothing and dark gets a value, which is a change light never asked for. That is
-why `--brand`/`--link`/`--text` are held below rather than swept.
+why `--brand`/`--link`/`--text` waited for Sam's ruling (*Ruled and landed*, below).
 
 ### Named, measured, and deliberately NOT fixed
 
-- **`--text-faint` (#7A7A74, 3.87:1) carrying essential text on Implementation
-  Funding** — 6 findings, ~12 sites (`cplfund-src`, `-card-note`, `-goal-cite`,
-  `-foot`, `-repnote`, `-saving`). S245 did this pass everywhere else; the tab
-  was excluded because Sam was working it. **`--text-muted` is the fix** (6.9:1);
-  it changes light too, on his tab, so it is his call.
-- ⭐ **`--brand` · `--link` · `--text` — 24 declarations that resolve to
-  NOTHING, in both themes (found S249).** `college_briefing.js` writes
-  `background:var(--brand)` and `border-left:4px solid var(--brand)` with no
-  fallback and no definition anywhere, so the whole declaration is invalid and
-  the property falls back to its initial value: the `.cb-bfrac>i` progress bar
-  is transparent and the `.cb-lead`/`.cb-next` accent borders do not draw. This
-  is **not** a theming defect and the dark-only rule does not apply to it —
-  fixing it changes what LIGHT looks like, so it is Sam's call, same as
-  `--text-faint` below. Sizes: `--brand` 14 · `--link` 6 · `--text` 4.
 - **Raw dark inks on dark grounds** — `#666666` (8), `#374151` (6), `#5A6478` (4),
   `#555555` (3). Latent-or-painted varies; fix what the sweep names.
 - **Printing while in dark mode.** The masthead is fixed, but consumer-JS dark

@@ -295,7 +295,7 @@
       "#tab-tmc-builder .tmc-formhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;background:var(--seal-blue);color:var(--on-seal-blue);border-radius:10px 10px 0 0;padding:14px 18px;}" +
       "#tab-tmc-builder .tmc-formhead h3{margin:0;font-size:1.18rem;color:var(--on-seal-blue);}" +
       "#tab-tmc-builder .tmc-formhead .tmc-deg{display:inline-block;background:var(--gold-accent);color:var(--on-mustard);font-weight:700;font-size:.72rem;padding:2px 9px;border-radius:20px;margin-left:8px;vertical-align:middle;}" +
-      "#tab-tmc-builder .tmc-formhead .tmc-collegelbl{font-size:.84rem;color:var(--light-blue,#bcd);}" +
+      "#tab-tmc-builder .tmc-formhead .tmc-collegelbl{font-size:.84rem;color:var(--light-blue-text,#bcd);}" +
       "#tab-tmc-builder .tmc-meter{font-size:.82rem;color:var(--on-seal-blue);text-align:right;}" +
       "#tab-tmc-builder .tmc-meter b{font-size:1.05rem;}" +
       "#tab-tmc-builder .tmc-body{border:1px solid var(--border-strong,#cbd5e1);border-top:none;border-radius:0 0 10px 10px;background:var(--surface-opaque);}" +
@@ -334,7 +334,9 @@
       "#tab-tmc-builder .tmc-vd{display:inline-block;font-size:.68rem;font-weight:700;border-radius:4px;padding:0 6px;cursor:help;border:1px solid transparent;}" +
       "#tab-tmc-builder .vd-auto{color:#065f46;} #tab-tmc-builder .tmc-vd.vd-auto{background:#ecfdf5;border-color:#34d399;}" +
       "#tab-tmc-builder .vd-verify{color:#92400e;} #tab-tmc-builder .tmc-vd.vd-verify{background:#fffbeb;border-color:#fbbf24;}" +
-      "#tab-tmc-builder .vd-evid{color:#1e40af;} #tab-tmc-builder .tmc-vd.vd-evid{background:#eff6ff;border-color:#93c5fd;}" +
+      "#tab-tmc-builder{--tmc-word:#1e40af;--tmc-slate:#475569;} #tab-tmc-builder .vd-evid{color:var(--tmc-word);} #tab-tmc-builder .tmc-vd.vd-evid{color:#1e40af;background:#eff6ff;border-color:#93c5fd;}" +
+      /* On the dark page the blue word is white and the slate one gray; on its light chip a word stays blue. */
+      ":root[data-theme=\"dark\"] #tab-tmc-builder{--tmc-word:var(--link-text);--tmc-slate:var(--text-muted);}@media (prefers-color-scheme:dark){:root:not([data-theme=\"light\"]) #tab-tmc-builder{--tmc-word:var(--link-text);--tmc-slate:var(--text-muted);}}" +
       "#tab-tmc-builder .vd-review{color:#b91c1c;} #tab-tmc-builder .tmc-vd.vd-review{background:#fef2f2;border-color:#fca5a5;}" +
       "#tab-tmc-builder .tmc-vd.vd-open{color:var(--text-muted);background:var(--surface-subtle,#f8fafc);border-color:#e2e8f0;}" +
       "#tab-tmc-builder .tmc-extras{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:4px;font-size:.72rem;color:var(--text-muted);}" +
@@ -363,7 +365,7 @@
       "#tab-tmc-builder .tmc-opt-none{padding:10px 11px;color:var(--text-muted);font-size:.8rem;}" +
       "#tab-tmc-builder .tmc-opt-group{padding:5px 11px;font-size:.68rem;text-transform:uppercase;letter-spacing:.04em;color:var(--text-muted);font-weight:700;background:var(--surface-subtle,#f8fafc);}" +
       "#tab-tmc-builder .tmc-actions{display:flex;flex-wrap:wrap;gap:18px;align-items:center;margin-top:16px;}" +
-      "#tab-tmc-builder .tmc-btn{border:0;background:none;color:var(--cobalt);font-weight:600;font-size:.85rem;padding:2px 0;min-height:24px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;cursor:pointer;}" +
+      "#tab-tmc-builder .tmc-btn{border:0;background:none;color:var(--link-text);font-weight:600;font-size:.85rem;padding:2px 0;min-height:24px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;cursor:pointer;}" +
       "#tab-tmc-builder .tmc-btn:hover{text-decoration-thickness:2px;}" +
       "#tab-tmc-builder .tmc-btn.primary{font-weight:700;}" +
       "#tab-tmc-builder .tmc-btn:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px;}" +
@@ -395,7 +397,7 @@
       "#tab-tmc-builder .tmc-adtbanner.adt-appr{background:#f0fdfa;border:1px solid #99f6e4;color:#115e59;}" +
       "#tab-tmc-builder .tmc-adtbanner.adt-prog{background:#eff6ff;border:1px solid #93c5fd;color:#1e40af;}" +
       "#tab-tmc-builder .tmc-adtbanner.adt-teach{background:#fffbeb;border:1px solid #fcd34d;color:#92400e;}" +
-      "#tab-tmc-builder .tmc-adtbanner.adt-none{background:var(--surface-subtle,#f8fafc);border:1px dashed #cbd5e1;color:#475569;}" +
+      "#tab-tmc-builder .tmc-adtbanner.adt-none{background:var(--surface-subtle,#f8fafc);border:1px dashed #cbd5e1;color:var(--tmc-slate);}" +
       "#tab-tmc-builder .tmc-adtbanner.adt-state{background:#f5f3ff;border:1px solid #ddd6fe;color:#5b21b6;}" +
       "#tab-tmc-builder .tmc-adt-src{color:var(--text-muted);font-weight:400;font-size:.84em;}" +
       "#tab-tmc-builder .tmc-srclink{display:inline-flex;align-items:center;min-height:24px;color:var(--navy-primary);font-weight:600;text-decoration:underline;}" +
@@ -1290,9 +1292,9 @@
       var legend = el("div", "tmc-legend");
       legend.innerHTML =
         "<span><b style='color:#065f46'>✓ C-ID aligned</b> — your course carries this C-ID</span>" +
-        "<span><b style='color:#1e40af'>≈ title-matched</b> — same title, no C-ID recorded; verify</span>" +
+        "<span><b style='color:var(--tmc-word)'>≈ title-matched</b> — same title, no C-ID recorded; verify</span>" +
         "<span><b style='color:#92400e'>⚠ units differ</b> — review unit/contact-hour match</span>" +
-        "<span><b style='color:#475569'>○ no C-ID</b> — align content or pursue C-ID approval</span>";
+        "<span><b style='color:var(--tmc-slate)'>○ no C-ID</b> — align content or pursue C-ID approval</span>";
       mount.appendChild(legend);
     }
 

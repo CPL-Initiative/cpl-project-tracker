@@ -111,7 +111,7 @@
         + " border-radius:8px; background: var(--surface-subtle); }",
       // Controls are underlined words (Sam, 2026-10-09; S366's pass): no border, no fill, 24px.
       ".gov-btn { font:inherit; font-size:.78rem; font-weight:600; padding:2px 0; min-height:24px; min-width:24px;"
-        + " border:0; background:none; color: var(--cobalt); cursor:pointer; white-space:nowrap;"
+        + " border:0; background:none; color: var(--link-text); cursor:pointer; white-space:nowrap;"
         + " text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; }",
       ".gov-btn:hover { text-decoration-thickness:2px; }",
       ".gov-btn:focus-visible, .gov-ownbtn:focus-visible { outline:2px solid var(--seal-blue); outline-offset:2px; }",
@@ -678,7 +678,7 @@
       ".gov-lane .blurb { color: var(--text-muted); font-size:.8rem; padding:0 12px 6px; margin:0; }",
       ".gov-doclist { list-style:none; margin:0; padding:0 12px 10px; }",
       ".gov-doclist li { padding:5px 0; border-top:1px solid var(--border); font-size:.85rem; }",
-      ".gov-doclist a { color: var(--link,var(--accent-link)); text-decoration:none; }",
+      ".gov-doclist a { color: var(--link-text); text-decoration:none; }",
       ".gov-doclist a:hover, .gov-doclist a:focus-visible { text-decoration:underline; }",
       ".gov-doclist .meta { color: var(--text-muted); font-size:.75rem; }",
       ".gov-doclist .gov-governs { color: var(--text-muted); font-size:.73rem; display:block; }",

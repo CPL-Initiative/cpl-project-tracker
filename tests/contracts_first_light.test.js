@@ -46,7 +46,7 @@ check("(c) the chip sets its own ground", /background:none/.test(rule(".ctr-chip
 // (d)
 const btn = rule(".ctr-btn,.ctr-btn-p");
 check("(d) the controls are underlined cobalt words, 24px tall, no border, no fill",
-  /border:0/.test(btn) && /background:none/.test(btn) && /color:var\(--cobalt\)/.test(btn)
+  /border:0/.test(btn) && /background:none/.test(btn) && /color:var\(--link-text\)/.test(btn)
     && /min-height:24px/.test(btn) && /text-decoration:underline/.test(btn));
 check("(d) no rule fills the lead control", !/"\.ctr-btn-p\{background:var\(--cobalt\)/.test(css));
 const hex = css.replace(/var\(--[a-z-]+, ?#[0-9A-Fa-f]{3,6}\)/g, "").match(/#[0-9A-Fa-f]{3,6}\b/g) || [];

@@ -53,10 +53,10 @@
     '@media (max-width: 760px) { .cpl-path-head, .cpl-path-body, .cpl-path-legend, .cpl-path-notes, .cpl-path-calc, .cpl-path-vals { padding-left: 0.75rem; padding-right: 0.75rem; } .cpl-path-kpis { gap: 0.5rem 1rem; } }'
   ].join('\n');
 
-  // Line roles, in theme tokens (the dark palette swaps them).
+  // Line roles, in theme tokens (the dark palette swaps them). c draws the line; w writes its name, white in the dark.
   var TRACKS = [
-    { k: 'workforce', n: 'Workforce', c: 'var(--cobalt)' },
-    { k: 'military', n: 'Military', c: 'var(--cobalt-on-dark)' },
+    { k: 'workforce', n: 'Workforce', c: 'var(--cobalt)', w: 'var(--link-text)' },
+    { k: 'military', n: 'Military', c: 'var(--cobalt-on-dark)', w: 'var(--light-blue-text)' },
     { k: 'apprentice', n: 'Apprentice', c: 'var(--text-muted)' }
   ];
   var TOTAL_C = 'var(--seal-blue-text)';
@@ -153,7 +153,7 @@
       var ser = pts(D[state.plan][tr.k]);
       o.push(line(ser, y0, cy, tr.c, 1.6) + line(ser, cy, y1, tr.c, 1.6, '5 4') + dots(ser, cy, tr.c, 2.5));
       var e = ser[ser.length - 1];
-      if (e) ends.push({ y: y(e[1]), t: tr.n + ' ' + fmtK(e[1]), c: tr.c });
+      if (e) ends.push({ y: y(e[1]), t: tr.n + ' ' + fmtK(e[1]), c: tr.w || tr.c });
     });
     if (state.on.total) {
       o.push(line(g, y0, cy, TOTAL_C, 3.5) + dots(g, cy, TOTAL_C, 4));

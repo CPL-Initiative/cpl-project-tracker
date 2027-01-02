@@ -34,7 +34,7 @@ check("(a) the accent is --seal-blue-text", /--gx-accent:var\(--seal-blue-text,/
 // (b)
 const ctl = rule(".grx .gx-chip,.grx .gx-btn");
 check("(b) the controls are underlined cobalt words, 24px, no border, no fill",
-  /border:0/.test(ctl) && /background:none/.test(ctl) && /color:var\(--cobalt/.test(ctl)
+  /border:0/.test(ctl) && /background:none/.test(ctl) && /color:var\(--link-text/.test(ctl)
     && /min-height:24px/.test(ctl) && /min-width:24px/.test(ctl) && /text-decoration:underline/.test(ctl));
 check("(b) a filter in use reads heavier, never filled",
   /font-weight:700/.test(rule(".grx .gx-chip[aria-pressed=true]")) && !/background/.test(rule(".grx .gx-chip[aria-pressed=true]")));

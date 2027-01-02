@@ -1071,3 +1071,22 @@ Guard: `tests/phantom_token_repair.test.js` (6 checks) + `cpl_theme` 66.
 why: *"Defining them light too would repaint six tabs; that is Sam's call, not a
 tidy-up."* A guard parked awaiting a ruling. It stopped the unilateral change it
 was written to stop, and the ruling released it.
+
+## Moved from the cobi-dark-mode lane (S881, eighteenth checkpoint, January 1, 2027)
+
+Two items of *Named, measured, and deliberately NOT fixed*, as they stood. Sam ruled on both on September 22, 2026, and both landed (the lane, *Ruled and landed*).
+
+- **`--text-faint` (#7A7A74, 3.87:1) carrying essential text on Implementation
+  Funding** — 6 findings, ~12 sites (`cplfund-src`, `-card-note`, `-goal-cite`,
+  `-foot`, `-repnote`, `-saving`). S245 did this pass everywhere else; the tab
+  was excluded because Sam was working it. **`--text-muted` is the fix** (6.9:1);
+  it changes light too, on his tab, so it is his call.
+- ⭐ **`--brand` · `--link` · `--text` — 24 declarations that resolve to
+  NOTHING, in both themes (found S249).** `college_briefing.js` writes
+  `background:var(--brand)` and `border-left:4px solid var(--brand)` with no
+  fallback and no definition anywhere, so the whole declaration is invalid and
+  the property falls back to its initial value: the `.cb-bfrac>i` progress bar
+  is transparent and the `.cb-lead`/`.cb-next` accent borders do not draw. This
+  is **not** a theming defect and the dark-only rule does not apply to it —
+  fixing it changes what LIGHT looks like, so it is Sam's call, same as
+  `--text-faint` below. Sizes: `--brand` 14 · `--link` 6 · `--text` 4.

@@ -27,6 +27,8 @@ window.addEventListener("storage",function(e){if(e&&e.key==="cpl_theme")a(e.newV
   --surface:#FFFFFF; --subtle:#F7F5F1; --tint:#ECE9E2;
   --border:rgba(28,28,26,.14); --border-strong:rgba(28,28,26,.30);
   --cobalt:#0047AB; --on-cobalt:#FFFFFF; --seal:#002F6D; --on-seal:#FFFFFF;
+  /* A clickable word and a figure: the two blues, white in the dark (Sam, 2027-01-01). An edge, a ring or a fill keeps the blue. */
+  --link-text:#0047AB; --seal-text:#002F6D;
   --mustard:#E3B341; --mustard-text:#8B6800;
   --land:#FFFFFF; --sea:#ECE9E2; --coast:#4A6A93;
   --mk-college:#002F6D; --mk-base:#1C1C1A; --mk-hot:#0047AB; --mk-ring:#FFFFFF; --pair:#8B6800;
@@ -40,6 +42,7 @@ window.addEventListener("storage",function(e){if(e&&e.key==="cpl_theme")a(e.newV
     --surface:#1E1E1C; --subtle:#262624; --tint:#30302E;
     --border:rgba(255,255,255,.14); --border-strong:rgba(255,255,255,.32);
     --cobalt:#7DA1D4; --on-cobalt:#151514; --seal:#7DA1D4; --on-seal:#151514;
+    --link-text:#FFFFFF; --seal-text:#FFFFFF;
     --mustard:#E3B341; --mustard-text:#E3B341;
     --land:#30302E; --sea:#1E1E1C; --coast:#6885AE;
     --mk-college:#7DA1D4; --mk-base:#D6D6D0; --mk-hot:#ECE9E2; --mk-ring:#151514; --pair:#E3B341;
@@ -51,20 +54,22 @@ window.addEventListener("storage",function(e){if(e&&e.key==="cpl_theme")a(e.newV
   --surface:#1E1E1C; --subtle:#262624; --tint:#30302E;
   --border:rgba(255,255,255,.14); --border-strong:rgba(255,255,255,.32);
   --cobalt:#7DA1D4; --on-cobalt:#151514; --seal:#7DA1D4; --on-seal:#151514;
+  --link-text:#FFFFFF; --seal-text:#FFFFFF;
   --mustard:#E3B341; --mustard-text:#E3B341;
   --land:#30302E; --sea:#1E1E1C; --coast:#6885AE;
   --mk-college:#7DA1D4; --mk-base:#D6D6D0; --mk-hot:#ECE9E2; --mk-ring:#151514; --pair:#E3B341;
   --shadow:0 6px 22px rgba(0,0,0,.45); color-scheme:dark;
 }
+@media print{:root:root:root{--link-text:var(--cobalt);--seal-text:var(--seal)}}   /* white words would vanish on paper */
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--paper);color:var(--body);font-family:var(--font);font-size:16px;line-height:1.5}
 /* A clickable word is blue, with no line at rest; the line returns under the pointer and at keyboard focus (Sam, 2026-12-27: "take off the underlines
    on the links and just rely on the blue to indicate clickable"). The chosen region, the chosen theme and an open Links menu keep theirs, as the mark
    of a state. The button on a college's panel (.cta) is told by its shape. */
-a{color:var(--cobalt);text-decoration:none;text-underline-offset:3px}
+a{color:var(--link-text);text-decoration:none;text-underline-offset:3px}
 :is(a:not(.cta,.skip),.btn,.linkbtn):is(:hover,:focus-visible){text-decoration-line:underline}
 .sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
-.skip{position:absolute;left:16px;top:-80px;z-index:60;background:var(--surface);color:var(--cobalt);border:2px solid var(--cobalt);
+.skip{position:absolute;left:16px;top:-80px;z-index:60;background:var(--surface);color:var(--link-text);border:2px solid var(--cobalt);
   border-radius:8px;padding:9px 14px;font-weight:700;text-decoration:none}
 .skip:focus{top:12px}
 .wrap{max-width:1320px;margin:0 auto;padding:28px 16px 20px}
@@ -72,13 +77,13 @@ header h1{font-family:var(--display);font-weight:600;font-size:clamp(1.6rem,1.15
 header .lede{margin:0;font-size:clamp(1rem,.95rem + .25vw,1.15rem);color:var(--body);max-width:var(--cpl-measure,none)}
 .figures{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px 40px}
 .figures li{display:flex;flex-direction:column}
-.figures .n{font-family:var(--display);font-weight:600;font-size:1.7rem;line-height:1.1;color:var(--seal)}
+.figures .n{font-family:var(--display);font-weight:600;font-size:1.7rem;line-height:1.1;color:var(--seal-text)}
 .figures .l{font-size:.92rem;color:var(--muted)}
 .toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin:22px 0 12px}
 .group{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px}
 .group-lab{font-size:.85rem;font-weight:600;color:var(--muted);margin-right:4px}
 .btn{font:inherit;font-size:.9rem;font-weight:500;min-height:25px;padding:2px 0;cursor:pointer;
-  border:0;background:none;color:var(--cobalt);
+  border:0;background:none;color:var(--link-text);
   text-decoration:none;text-underline-offset:3px}
 .btn[aria-pressed="true"]{font-weight:700;color:var(--ink);text-decoration:underline 2px}
 .zoom{margin-left:auto}
@@ -124,7 +129,7 @@ svg.grabbing{cursor:grabbing}
 .near{list-style:none;margin:0;padding:0;counter-reset:near}
 .near li{padding:9px 0;border-top:1px solid var(--border)}
 .near li:first-child{border-top:0}
-.near a,.linkbtn{font:inherit;font-weight:700;color:var(--cobalt);text-underline-offset:2px}
+.near a,.linkbtn{font:inherit;font-weight:700;color:var(--link-text);text-underline-offset:2px}
 .linkbtn{background:none;border:0;padding:0;cursor:pointer;text-align:left;min-height:25px}
 .meta{font-size:.88rem;color:var(--muted);margin-top:2px}
 .search{width:100%;font:inherit;font-size:.95rem;min-height:40px;padding:8px 12px;border:1px solid var(--border-strong);border-radius:10px;
@@ -142,7 +147,7 @@ svg.grabbing{cursor:grabbing}
 /* A public page's controls take the public header's 25px floor, never exactly 24 (S641: a 24px box
    measures 23.98 at 90% and 133% zoom). The directory's CPL page link painted 21px tall; it fills the row's
    height now, so a phone has the whole row end to tap (S650 UI pass). */
-.dir a{font-size:.88rem;font-weight:700;color:var(--cobalt);flex:0 0 auto;display:inline-flex;align-items:center;min-height:44px}
+.dir a{font-size:.88rem;font-weight:700;color:var(--link-text);flex:0 0 auto;display:inline-flex;align-items:center;min-height:44px}
 .empty{color:var(--muted);padding:14px 4px}
 footer{margin:18px 2px 0;font-size:.88rem;color:var(--muted);max-width:var(--cpl-measure,none)}
 footer p{margin:0 0 6px}
@@ -231,7 +236,7 @@ label.toggle:focus-within,.dir .row:focus-visible,.mk:focus-visible{outline:3px 
 <a class="skip" href="#side">Skip to the details panel</a>
 <!-- cpl-public-header:start -->
 <style>
-.cplh{--cplh-bg:var(--surface);--cplh-line:var(--border);--cplh-fg:var(--body);--cplh-muted:var(--muted);--cplh-link:var(--cobalt);--cplh-strong:var(--ink)}
+.cplh{--cplh-bg:var(--surface);--cplh-line:var(--border);--cplh-fg:var(--body);--cplh-muted:var(--muted);--cplh-link:var(--link-text);--cplh-strong:var(--ink)}
 .cplh{position:relative;z-index:50;background:var(--cplh-bg);border-bottom:1px solid var(--cplh-line);color:var(--cplh-fg);font-family:var(--font);font-size:.95rem;line-height:1.4}
 .cplh-in{position:relative;max-width:1320px;margin:0 auto;padding-block:.6rem;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.4rem}
 .cplh-logo{display:inline-flex;min-height:25px}
@@ -256,7 +261,7 @@ label.toggle:focus-within,.dir .row:focus-visible,.mk:focus-visible{outline:3px 
 .cplh-theme{display:flex;gap:.9rem;align-items:center}
 .cplh-theme span{color:var(--cplh-fg)}
 .cplh-theme button[aria-pressed="true"]{color:var(--cplh-strong);text-decoration:underline 2px}
-.cplh a:focus-visible,.cplh button:focus-visible{outline:2px solid var(--cplh-link);outline-offset:2px}
+.cplh a:focus-visible,.cplh button:focus-visible{outline:2px solid var(--cobalt);outline-offset:2px}
 @media (max-width:560px){.cplh-logo img{height:32px}.cplh-end{margin-left:0}.cplh-nav li{grid-template-columns:minmax(0,1fr)}}
 /* COBI's Military Partnerships frame (?embed=1) shows the map bare: the head script sets
    html.embed before the first paint, so the header never paints there and nothing shifts. */

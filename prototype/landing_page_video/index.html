@@ -19,8 +19,8 @@
   --page:var(--paper);--text:var(--ink);--text-muted:var(--ink-muted);--card:var(--surface);
   --line:rgba(28,28,26,.14);--link:var(--cobalt);--focus:var(--cobalt);
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){color-scheme:dark;--page:#16171B;--text:#EDEBE5;--text-muted:#A9A69D;--card:#202227;--line:rgba(237,235,229,.14);--link:var(--cobalt-on-dark);--focus:var(--cobalt-on-dark)}}
-:root[data-theme="dark"]{color-scheme:dark;--page:#16171B;--text:#EDEBE5;--text-muted:#A9A69D;--card:#202227;--line:rgba(237,235,229,.14);--link:var(--cobalt-on-dark);--focus:var(--cobalt-on-dark)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){color-scheme:dark;--page:#16171B;--text:#EDEBE5;--text-muted:#A9A69D;--card:#202227;--line:rgba(237,235,229,.14);--link:var(--cobalt-on-dark);--link-text:#FFFFFF;--focus:var(--cobalt-on-dark)}}
+:root[data-theme="dark"]{color-scheme:dark;--page:#16171B;--text:#EDEBE5;--text-muted:#A9A69D;--card:#202227;--line:rgba(237,235,229,.14);--link:var(--cobalt-on-dark);--link-text:#FFFFFF;--focus:var(--cobalt-on-dark)}
 body{margin:0;background:var(--page);color:var(--text);font:400 16px/1.55 "Source Sans 3",Arial,sans-serif}
 main{max-width:1100px;margin:0 auto;padding:clamp(16px,3vw,32px) 16px 40px}
 h1{font:700 clamp(1.5rem,1.1rem + 1.6vw,2.3rem)/1.2 "Playfair Display",Georgia,serif;margin:0 0 6px}
@@ -28,7 +28,7 @@ h1{font:700 clamp(1.5rem,1.1rem + 1.6vw,2.3rem)/1.2 "Playfair Display",Georgia,s
 video{display:block;width:100%;height:auto;background:var(--ink);border:1px solid var(--line);border-radius:6px}
 .back{margin:0 0 10px}
 .links{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:14px}
-a{color:var(--link);text-decoration:underline;text-underline-offset:3px;display:inline-block;min-height:24px;padding:2px 0}
+a{color:var(--link-text, var(--link));text-decoration:underline;text-underline-offset:3px;display:inline-block;min-height:24px;padding:2px 0}
 a:focus-visible,video:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 </style>
 </head>

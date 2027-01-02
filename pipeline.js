@@ -80,7 +80,7 @@
     "#tab-pipeline .pl-phase.parked .pl-phase-title { color:var(--text-muted); }",
     "#tab-pipeline .pl-loading { color:var(--text-muted); font-style:italic; padding:20px; text-align:center; }",
     "#tab-pipeline .pl-footer { margin-top:24px; color:var(--text-muted); font-size:.78rem; text-align:center; }",
-    "#tab-pipeline .pl-footer a { display:inline-block; min-height:24px; line-height:24px; color:var(--accent-link); text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; }",
+    "#tab-pipeline .pl-footer a { display:inline-block; min-height:24px; line-height:24px; color:var(--link-text); text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; }",
     "#tab-pipeline .pl-footer a:hover { text-decoration-thickness:2px; }",
   ].join("\n");
 

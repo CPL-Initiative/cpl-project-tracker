@@ -565,7 +565,7 @@
       // the ink read 3.73:1 and the hover painted near-white behind
       // --text-strong, which is #ECE9E2 there.
       ".plc-table-btn{font-size:0.7rem;font-weight:600;background:none;border:0;padding:2px 0;min-height:24px;" +
-        "cursor:pointer;color:var(--accent-link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;}" +
+        "cursor:pointer;color:var(--link-text);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;}" +
       ".plc-table-btn:hover{text-decoration-thickness:2px;}" +
       ".plc-table-btn:focus-visible{outline:2px solid var(--cobalt);outline-offset:2px;}" +
       ".plc-modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.45);z-index:9000;display:flex;align-items:center;justify-content:center;padding:1rem;}" +

@@ -404,7 +404,7 @@
     ".cai-dl dt { color:var(--text-muted); font-size:.82rem; } .cai-dl dd { margin:0; color:var(--text-strong); font-weight:600; }",
     ".cai-dom { min-width:760px; } .cai-dom th[scope=row] { color:var(--text-strong); }",
     ".cai-ev, .cai-snap { margin:0; padding-left:1.1em; } .cai-ev li { margin-bottom:4px; }",
-    ".cai-more summary { cursor:pointer; color:var(--cobalt); text-underline-offset:3px; min-height:24px; }",
+    ".cai-more summary { cursor:pointer; color:var(--link-text); text-underline-offset:3px; min-height:24px; }",
     ".cai-more summary:is(:hover, :focus-visible) { text-decoration:underline; }",
     ".cai-exh { display:grid; gap:4px; padding:8px 12px; border-left:4px solid var(--seal-blue-text); background:var(--surface-subtle); border-radius:0 8px 8px 0; }",
     ".cai-exh p { margin:0; } .cai-leads { columns:2 260px; margin:4px 0 0; padding-left:1.1em; }",

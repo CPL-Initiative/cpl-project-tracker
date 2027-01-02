@@ -28,10 +28,13 @@
  *     under the pointer and at keyboard focus (Sam, 2026-12-27: "take off the underlines on the links and just rely on
  *     the blue to indicate clickable"). A chosen tab, sort or theme and an open menu keep their line: there it marks a
  *     state. A page whose markup carries cpl-band has the same rule in its own styles.
+ *   - In the dark a clickable word is white (Sam, 2027-01-01: "on the dark mode, the blue font doesn't look good to me,
+ *     better to have it white"). The light page and paper keep their blue, and so do edges, rings and boxes in the dark.
  *   - A piece's row of figures stands open, as on COBI's opening page: no box, border or shadow, two even columns on a
  *     phone. A figure that opens something still answers anywhere on it. Paper keeps the boxes.
  *
- * Tests: tests/library_piece_header.test.js, tests/public_band.test.js, tests/public_links_rest_plain.test.js.
+ * Tests: tests/library_piece_header.test.js, tests/public_band.test.js, tests/public_links_rest_plain.test.js,
+ * tests/dark_words_white.test.js.
  */
 (function () {
   'use strict';
@@ -90,6 +93,19 @@
     FIG + '.fig > span{color:var(--ink);font-weight:600;line-height:1.3}' +
     FIG + '.fig:has(a:is(:hover,:focus-visible)) > span{text-decoration:underline;text-underline-offset:3px}}' +
     '@media screen and (max-width:560px){' + FIGS + '{gap:20px;grid-template-columns:repeat(2,minmax(0,1fr))}}';
+
+  // White words in the dark. The page's own sheet stays as it is: inside the page the roles its words take turn white, and the blue each had is kept,
+  // under a name ending in -mark, for the few edges, rings and boxes drawn in it. The rules below that name a class each answer one page's own words.
+  var DARK = ':root[data-theme="dark"]';
+  CSS += '@media screen{:where(' + DARK + '){--link-mark:var(--link,var(--cobalt,var(--cplh-link)));--seal-mark:var(--seal-text);--chip-mark:var(--cpl-chip,var(--seal-text))}' +
+    DARK + ' body{--link-text:#FFFFFF;--link:var(--link-text);--seal-text:var(--link-text);--cpl-chip:var(--link-text);--cplh-link:var(--link-text);' +
+    '--sierra-bar-link:var(--link-text)}' +
+    ':where(' + DARK + ') body a,' + DARK + ' :is(.tag.t1,.tabs [role="tab"]:not([aria-selected="true"]),:is(.bar-body,.assist-panel) a,.sw label,.bar > :is(a,button),.num),' +
+    DARK + ' :is(.steps li,.glance li)::before{color:var(--link-text)}' +
+    DARK + ' .cplh-panel :is(a,button):focus-visible{outline-color:var(--sierra-bar-focus,var(--link-mark))}' +
+    DARK + ' .ask-go{border-color:var(--link-mark)}' + DARK + ' .colgrip:is(:hover,:focus-visible){border-right-color:var(--link-mark)}' +
+    DARK + ' .cplchip:hover .ul{box-shadow:0 0 0 1px var(--chip-mark)}' + DARK + ' .bar:has(> .bar-body){border-top-color:var(--seal-mark)}' +
+    DARK + ' .chips > .chip[aria-expanded="true"]:not(.cplchip){border-bottom-color:var(--seal-mark)}}';
 
   function isTeam() {
     try { return !!window.localStorage.getItem(TEAM_KEY); } catch (e) { return false; }

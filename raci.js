@@ -1683,7 +1683,7 @@
       // The filled "go" button is retired with the rest; the order of the words
       // carries the lead. One rule for every control this tab draws, so a new
       // one cannot reintroduce the 15px "Update" target the S356 pass measured.
-      ".raci-btn,.raci-upd-btn,.raci-copy-btn,.raci-tree-reset,.raci-upd-act,.raci-itemnudge-btn{border:0;background:none;color:var(--cobalt);font-family:inherit;font-weight:600;padding:2px 0;min-height:24px;min-width:24px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;cursor:pointer;}" +
+      ".raci-btn,.raci-upd-btn,.raci-copy-btn,.raci-tree-reset,.raci-upd-act,.raci-itemnudge-btn{border:0;background:none;color:var(--link-text);font-family:inherit;font-weight:600;padding:2px 0;min-height:24px;min-width:24px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;cursor:pointer;}" +
       ".raci-btn:hover,.raci-upd-btn:hover,.raci-copy-btn:hover,.raci-tree-reset:hover,.raci-upd-act:hover,.raci-itemnudge-btn:hover{text-decoration-thickness:2px;}" +
       ".raci-btn:disabled{color:var(--text-muted);text-decoration:none;cursor:default;}" +
       ".raci-btn{font-size:.85rem;}" +
@@ -1732,7 +1732,7 @@
       "@keyframes raciFocusFade{0%{background:var(--gold-accent);}30%{background:var(--gold-soft,#fbf3d9);}100%{background:transparent;}}" +
       ".raci-legend{margin-top:.5rem;color:var(--text-muted);font-size:.78rem;}" +
       ".raci-dir-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:.5rem;color:var(--text-muted);font-size:.85rem;}" +
-      ".raci-dir-n{font-weight:600;color:var(--text-strong);}.raci-dir-r{color:var(--text-muted);}.raci-dir-e a{color:var(--accent-link);}" +
+      ".raci-dir-n{font-weight:600;color:var(--text-strong);}.raci-dir-r{color:var(--text-muted);}.raci-dir-e a{color:var(--link-text);}" +
       ".raci-th-nudge{text-align:center;white-space:nowrap;}.raci-nudge-cell{text-align:center;}" +
       ".raci-th-nudge-wrap{display:flex;flex-direction:column;align-items:center;gap:.15rem;}" +
       // Sits on the header's ink fill, so it takes the header's own ink (--on-accent).

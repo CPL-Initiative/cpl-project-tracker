@@ -300,8 +300,8 @@ function dom(html) {
   // needs no dark-mode rule of its own.
   check("(4) the pressed filter chip falls back to --cobalt (defined in both themes)",
     /aria-pressed=true\]\{background:var\(--brand,var\(--cobalt\)\)/.test(block));
-  check("(4) the statewide badge falls back to --cobalt",
-    /\.cb-tag\.sw\{[^}]*color:var\(--brand,var\(--cobalt\)\)/.test(block));
+  check("(4) the statewide badge is edged in --cobalt and its word takes --link-text",
+    /\.cb-tag\.sw\{border-color:var\(--brand,var\(--cobalt\)\);color:var\(--link-text,var\(--brand,var\(--cobalt\)\)\)/.test(block));
   check("(4) the already-on-it badge falls back to --green-progress",
     /\.cb-tag\.on\{[^}]*color:var\(--cpl-green,var\(--green-progress\)\)/.test(block));
   /* ⚠ AND NO TINTED GROUND UNDER THE STATEWIDE BADGE: `--brand-soft` is the

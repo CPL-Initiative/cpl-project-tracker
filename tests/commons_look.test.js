@@ -34,7 +34,7 @@ check("(4) ⭐ the roles map only where the theme is light", remapLines.length =
   && /^@media not \(prefers-color-scheme: dark\) \{ :root:not\(\[data-theme="dark"\]\)/.test(remapLines[1]), remapLines.join("\n"));
 check("(4) no dark block remaps a role", lines.filter((x) => /dark/.test(x) && x.indexOf(L.REMAP) < 0).every((x) => !/--surface:var\(--cmn/.test(x)));
 check("(4) the remap covers the roles the views key on", ["--surface:var(--cmn-surface)", "--text-strong:var(--cmn-heading)", "--text-body:var(--cmn-ink)",
-  "--text-muted:var(--cmn-muted)", "--border:var(--cmn-line)", "--cobalt:var(--cmn-link)"].every((r) => L.REMAP.indexOf(r) >= 0));
+  "--text-muted:var(--cmn-muted)", "--border:var(--cmn-line)", "--link-text:var(--cmn-link)", "--cobalt:var(--cmn-mark)"].every((r) => L.REMAP.indexOf(r) >= 0));
 check("(5) ⭐ each tab paints an opaque page in the Commons face", lines.some((x) => x.indexOf(L.TABS.join(", ") + " { background:linear-gradient(180deg, var(--cmn-surface) 0") === 0 && /font-family:var\(--cmn-sans\)/.test(x)));
 check("(5) and sets its headings in the Commons serif", L.TABS.every((t) => css.indexOf(t + " :is(h1, h2, h3)") >= 0) && /font-family:var\(--cmn-serif\); color:var\(--cmn-heading\)/.test(css));
 check("(5) glass reads as a plain surface", /\.glass \{ background:var\(--cmn-surface\); -webkit-backdrop-filter:none; backdrop-filter:none;/.test(css));
@@ -44,7 +44,7 @@ check("(6) installing twice adds one style", dom.window.document.querySelectorAl
 const figs = L.FIGS, rest = /\.cpl-figs > \* \{ ([^}]*) \}/.exec(figs)[1];
 check("(7) ⭐ a figure at rest draws no box: no border, background or shadow", /border:0;/.test(rest) && /border-bottom:3px solid transparent/.test(rest) && /background:none/.test(rest) && /box-shadow:none/.test(rest), rest);
 check("(7) the one style is added once, with tokens and no raw hex", dom.window.document.querySelectorAll("#cpl-figs-css").length === 1 && dom.window.document.getElementById("cpl-figs-css").textContent === figs && !/#[0-9a-fA-F]{3,8}\b/.test(figs.replace(/#tab-[a-z0-9-]+/g, "")));
-check("(7) ⭐ the figure in use keeps a bar under it, keyed on aria-pressed", /\.cpl-figs > \[aria-pressed="true"\] \{ border-bottom-color:var\(--fig-act\); \}/.test(figs));
+check("(7) ⭐ the figure in use keeps a bar under it, keyed on aria-pressed", /\.cpl-figs > \[aria-pressed="true"\] \{ border-bottom-color:var\(--fig-mark\); \}/.test(figs));
 check("(7) a figure that acts takes the link color, and its label an underline on hover and focus", /\.cpl-figs > :is\(a, button\) > :is\(b, \.n, \.cpl-fig-n\) \{ color:var\(--fig-act\); \}/.test(figs)
   && /\.cpl-figs > :is\(a, button\):is\(:hover, :focus-visible\) > :is\(\.l, \.cpl-fig-l, b \+ span\) \{ text-decoration:underline;/.test(figs));
 check("(7) two even columns on a phone", /@media \(max-width: 560px\) \{ \.cpl-figs \{ display:grid; grid-template-columns:minmax\(0, 1fr\) minmax\(0, 1fr\);/.test(figs));

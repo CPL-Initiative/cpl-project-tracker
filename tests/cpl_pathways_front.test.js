@@ -369,7 +369,7 @@ const F0 = (p) => p.w.CPL_PATHWAYS_FRONT;
   p = await V.open({ reviewer: true });
   const css = p.w.CPL_PATHWAYS_FRAME.CSS, rule = (s) => (css.split("\n").find((l) => l.startsWith(s + " {")) || "");
   const WORD = "#tab-cpl-pathways .cplpf-word";
-  check("⭐ (k) a link is blue with no underline at rest", /color:var\(--cobalt\)/.test(rule(WORD)) && /text-decoration:none/.test(rule(WORD)), rule(WORD));
+  check("⭐ (k) a link is blue with no underline at rest", /color:var\(--link-text\)/.test(rule(WORD)) && /text-decoration:none/.test(rule(WORD)), rule(WORD));
   check("⭐ (k) the underline returns on hover and on keyboard focus", /text-decoration:underline/.test(rule(WORD + ":hover, " + WORD + ":focus-visible")));
   check("(k) a link inside a sentence, and on the header, is weight 600", /font-weight:600/.test(rule("#tab-cpl-pathways p .cplpf-word")) && /font-weight:600/.test(rule("#tab-cpl-pathways .cplpf-band .cplpf-word, #tab-cpl-pathways .cplpf-band .cplpf-word[aria-pressed=true]")));
   const link = p.w.document.getElementById("cplpf-band-css");

@@ -485,7 +485,7 @@
     // The view switch is underlined words (Sam, 2026-10-09); the view in use
     // reads heavier and darker, as Program Requirements' switch does.
     + '.sw-subtabs{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 0.6rem;}'
-    + '.sw-subtabs button{font:inherit;font-size:0.9rem;font-weight:600;color:var(--cobalt);background:none;border:0;'
+    + '.sw-subtabs button{font:inherit;font-size:0.9rem;font-weight:600;color:var(--link-text);background:none;border:0;'
       + 'padding:2px 0;min-height:24px;cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;}'
     + '.sw-subtabs button:hover{text-decoration-thickness:2px;}'
     + '.sw-subtabs button.on{color:var(--text-strong);font-weight:700;text-decoration-thickness:2px;}'
@@ -508,7 +508,7 @@
     // a broad TOP/C-ID lead — same column, deliberately different weight.
     + '.sw-potential-likely{outline:1px solid rgba(76,175,120,0.55);font-weight:600;}'
     + '.cv-ex{margin-top:0.45rem;border-top:1px dashed var(--border);padding-top:0.35rem;}'
-    + '.cv-ex>summary{cursor:pointer;font-size:0.7rem;font-weight:600;color:var(--cobalt);list-style:none;}'
+    + '.cv-ex>summary{cursor:pointer;font-size:0.7rem;font-weight:600;color:var(--link-text);list-style:none;}'
     // Each summary is a 24px target (WCAG 2.5.8; axe target-size, S495: the cards' summaries ran 14px tall)
     + '.cv-ex>summary,.cv-rx>summary,.sw-also-entered>summary,.algo-details>summary{min-height:24px;display:flex;align-items:center;}'
     + '.cv-ex>summary::-webkit-details-marker{display:none;}'
@@ -517,13 +517,13 @@
     + '.cv-ex-body{padding:0.3rem 0 0.2rem 0.6rem;}'
     + '.cv-ex-hint{font-size:0.6rem;color:var(--text-muted);font-style:italic;margin-bottom:0.3rem;}'
     + '.cv-ex-row{font-size:0.68rem;color:var(--text-body);padding:0.15rem 0;line-height:1.35;}'
-    + '.cv-ex-id{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--cobalt);margin-right:0.4rem;}'
+    + '.cv-ex-id{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--link-text);margin-right:0.4rem;}'
     + '.cv-ex-meta{font-size:0.62rem;color:var(--text-muted);}'
     // The college that built an exhibit in MAP, as a link that opens MAP's CPL
     // Opportunities page searched for that exhibit ID (Sam, 2026-10-26).
     // position:relative keeps its screen-reader text inside the chip; without it the hidden
     // span anchors to the page and, in the table's own scroller, widens the page (390px: +666px).
-    + '.sw-map-chip{position:relative;display:inline-flex;align-items:center;min-height:24px;padding:0 0.45rem;margin:0 0.3rem 0.15rem 0;border-radius:10px;font-size:0.68rem;font-weight:600;color:var(--cobalt);background:var(--surface-subtle);border:1px solid var(--border);text-decoration:underline;}'
+    + '.sw-map-chip{position:relative;display:inline-flex;align-items:center;min-height:24px;padding:0 0.45rem;margin:0 0.3rem 0.15rem 0;border-radius:10px;font-size:0.68rem;font-weight:600;color:var(--link-text);background:var(--surface-subtle);border:1px solid var(--border);text-decoration:underline;}'
     + '.sw-map-chip:focus-visible{outline:2px solid var(--accent-link);outline-offset:2px;}'
     + '.sw-map-line{font-size:0.68rem;color:var(--text-body);margin-top:0.3rem;line-height:1.6;}'
     + '.sw-map-more{color:var(--text-muted);}'
@@ -560,10 +560,10 @@
     + '.cv-rx-row{font-size:0.68rem;color:var(--text-body);padding:0.12rem 0;line-height:1.35;}'
     + '.cv-rx-college{font-weight:600;color:var(--text-strong);}'
     + '.cv-rx-arrow{color:var(--hunter);margin:0 0.2rem;}'
-    + '.cv-rx-course{color:var(--cobalt);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;}'
+    + '.cv-rx-course{color:var(--link-text);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;}'
     + '.cv-rx-note{font-size:0.62rem;color:var(--mustard-text);font-style:italic;margin-top:0.3rem;}'
     // Student view (v3) — seeker lens. Renders inside the same dark .cv-body.
-    + '.sv-banner{font-size:0.72rem;color:var(--cobalt);background:rgba(125,161,212,0.12);border-left:3px solid var(--cobalt);padding:0.45rem 0.7rem;border-radius:4px;margin-bottom:0.6rem;}'
+    + '.sv-banner{font-size:0.72rem;color:var(--link-text);background:rgba(125,161,212,0.12);border-left:3px solid var(--cobalt);padding:0.45rem 0.7rem;border-radius:4px;margin-bottom:0.6rem;}'
     + '.sv-banner b{color:var(--text-strong);}'
     + '.sv-status{font-size:0.7rem;line-height:1.55;padding:0.15rem 0;color:var(--text-body);}'
     + '.sv-yes b{color:var(--hunter);}'
@@ -649,7 +649,7 @@
     // Underlined words, like every control (Sam, 2026-10-09); the choice in
     // use reads heavier and darker.
     + '.mx-seg{display:flex;flex-wrap:wrap;gap:6px 18px;}'
-    + '.mx-seg label{padding:2px 0;font-size:0.78rem;font-weight:600;cursor:pointer;color:var(--cobalt);'
+    + '.mx-seg label{padding:2px 0;font-size:0.78rem;font-weight:600;cursor:pointer;color:var(--link-text);'
       + 'min-height:24px;display:flex;align-items:center;text-decoration:underline;'
       + 'text-decoration-thickness:1px;text-underline-offset:3px;}'
     + '.mx-seg label:hover{text-decoration-thickness:2px;}'
@@ -707,7 +707,7 @@
     + '.mx-rtitle{font-size:0.78rem;color:var(--text-strong);font-weight:700;line-height:1.25;'
       + 'display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}'
     + '.mx-rmeta{font-size:0.66rem;color:var(--text-muted);margin-top:2px;}'
-    + '.mx-disc{border:0;background:none;padding:0;cursor:pointer;color:var(--cobalt);font:inherit;'
+    + '.mx-disc{border:0;background:none;padding:0;cursor:pointer;color:var(--link-text);font:inherit;'
       + 'font-size:0.66rem;text-decoration:underline;text-underline-offset:2px;'
       + 'display:inline-flex;align-items:center;min-height:24px;margin:-4px 0;vertical-align:middle;}'
     + '.mx-disc:focus-visible{outline:2px solid var(--accent-link);outline-offset:2px;}'
@@ -768,10 +768,10 @@
     // focus landed read as absent (S408, #sw-handout).
     + '.sw-filterbar .sw-toolbar{gap:0.5rem 18px;}'
     + '.sw-filter-btn,.sw-action-btn,.sw-action-btn.primary,.sw-page-btn{font:inherit;font-size:0.78rem;font-weight:600;'
-      + 'color:var(--cobalt);background:none;border:0;border-radius:0;padding:2px 0;min-height:24px;cursor:pointer;'
+      + 'color:var(--link-text);background:none;border:0;border-radius:0;padding:2px 0;min-height:24px;cursor:pointer;'
       + 'text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;transition:none;}'
     + '.sw-filter-btn:hover,.sw-action-btn:hover,.sw-action-btn.primary:hover,.sw-page-btn:hover:not([disabled]){'
-      + 'background:none;border-color:transparent;color:var(--cobalt);text-decoration-thickness:2px;}'
+      + 'background:none;border-color:transparent;color:var(--link-text);text-decoration-thickness:2px;}'
     // A filter holding a choice, and the page in view, read heavier and darker.
     + '.sw-filter-btn.active{color:var(--text-strong);font-weight:700;text-decoration-thickness:2px;}'
     + '.sw-page-btn{min-width:24px;padding:2px 4px;}'
@@ -780,7 +780,7 @@
     + '.sw-pagination{gap:6px 10px;flex-wrap:wrap;}'
     + '.sw-filter-btn:focus-visible,.sw-action-btn:focus-visible,.sw-page-btn:focus-visible{'
       + 'outline:3px solid var(--accent-link);outline-offset:2px;}'
-    + '.sw-show-more{color:var(--cobalt);text-decoration:underline;text-underline-offset:2px;'
+    + '.sw-show-more{color:var(--link-text);text-decoration:underline;text-underline-offset:2px;'
     + 'display:inline-flex;align-items:center;min-height:24px;min-width:24px;}'
     // The search field keeps its outline (a field needs a boundary to be
     // found) and gains the ring the generator's outline:none took away.

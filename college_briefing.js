@@ -683,7 +683,7 @@
       ".cb-bar select{padding:7px 10px;border:1px solid var(--border-strong);border-radius:6px;background:var(--surface);color:var(--text,var(--text-strong));min-width:220px;}",
       ".cb-lead{border:1px solid var(--border-strong);border-left:4px solid var(--brand,var(--cobalt));border-radius:8px;padding:14px 16px;margin-bottom:12px;background:var(--surface-subtle);}",
       ".cb-lead h4{margin:0 0 4px;font-size:.95rem;}",
-      ".cb-lead .cb-num{font-size:1.35rem;font-weight:700;color:var(--brand,var(--cobalt));}",
+      ".cb-lead .cb-num{font-size:1.35rem;font-weight:700;color:var(--link-text,var(--brand,var(--cobalt)));}",
       ".cb-prog{margin-top:26px;}",
       ".cb-prog>h3{margin:0 0 4px;font-size:1.05rem;}",
       ".cb-pri{border:1px solid var(--border);border-radius:8px;padding:14px 16px;margin:12px 0;background:var(--surface);}",
@@ -693,7 +693,7 @@
       ".cb-item:first-of-type{border-top:0;}",
       ".cb-item .cb-t{font-size:.87rem;}",
       ".cb-item .cb-m{font-size:.82rem;margin-top:3px;color:var(--text,var(--text-strong));}",
-      ".cb-item .cb-m b{color:var(--brand,var(--cobalt));}",
+      ".cb-item .cb-m b{color:var(--link-text,var(--brand,var(--cobalt)));}",
       ".cb-item .cb-d{font-size:.78rem;color:var(--text-muted);margin-top:2px;}",
       ".cb-flag{display:inline-block;font-size:.68rem;padding:1px 7px;border-radius:10px;border:1px solid var(--border-strong);color:var(--text-muted);margin-left:6px;vertical-align:middle;}",
       ".cb-bfrac{height:5px;border-radius:3px;background:var(--border);margin-top:6px;overflow:hidden;max-width:320px;}",
@@ -761,7 +761,7 @@
       // 24px tall (WCAG 2.2 SC 2.5.8): each link stands alone in its card, so
       // the inline-text exception does not cover it (the S308 sweep of My
       // College's seeded view measured them at 15px).
-      ".cb-resi a{display:inline-block;min-height:24px;padding:4px 0;box-sizing:border-box;font-size:.86rem;font-weight:600;color:var(--accent-link,var(--cobalt));text-decoration:underline;text-underline-offset:2px;}",
+      ".cb-resi a{display:inline-block;min-height:24px;padding:4px 0;box-sizing:border-box;font-size:.86rem;font-weight:600;color:var(--link-text,var(--accent-link,var(--cobalt)));text-decoration:underline;text-underline-offset:2px;}",
       ".cb-resi a:hover{text-decoration:underline;}",
       ".cb-resi div{font-size:.76rem;color:var(--text-muted);margin-top:3px;line-height:1.45;}",
       // ── Funding, district roster, Sierra asks (2026-08-11) ──
@@ -778,10 +778,10 @@
       // red rule: red marks a state to act on (Sam, 2026-10-15, call 7).
       ".cb-tagword{font-size:.82rem;font-weight:400;color:var(--text-muted);}",
       // 24px tall (WCAG 2.2 SC 2.5.8): each link stands alone in its tag, as the resources' do.
-      ".cb-tagword a{display:inline-block;min-height:24px;padding:4px 0;box-sizing:border-box;color:var(--accent-link,var(--cobalt));text-decoration:underline;text-underline-offset:2px;}",
+      ".cb-tagword a{display:inline-block;min-height:24px;padding:4px 0;box-sizing:border-box;color:var(--link-text,var(--accent-link,var(--cobalt)));text-decoration:underline;text-underline-offset:2px;}",
       ".cb-fbig-k{font-size:.92rem;font-weight:600;color:var(--text-muted);margin-left:.25em;letter-spacing:.01em;}",
       // How to meet it: underlined words, 24px tall (Sam, 2026-10-09: controls are underlined words).
-      ".cb-howto{font:inherit;font-size:.95em;font-weight:600;color:var(--accent-link,var(--cobalt));background:none;border:0;padding:0 2px;margin-left:.3em;min-height:24px;box-sizing:border-box;text-decoration:underline;text-underline-offset:3px;cursor:pointer;}",
+      ".cb-howto{font:inherit;font-size:.95em;font-weight:600;color:var(--link-text,var(--accent-link,var(--cobalt)));background:none;border:0;padding:0 2px;margin-left:.3em;min-height:24px;box-sizing:border-box;text-decoration:underline;text-underline-offset:3px;cursor:pointer;}",
       ".cb-howto:focus-visible{outline:3px solid var(--gold-accent,var(--cobalt));outline-offset:2px;border-radius:2px;}",
       ".cb-ncline{margin:10px 0 12px;}",
       ".cb-fbox{border:1px solid var(--border);border-radius:9px;padding:14px 15px;background:var(--surface);}",
@@ -802,7 +802,7 @@
       ".cb-ess-list{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:9px;}",
       ".cb-ess-list li{display:flex;gap:9px;align-items:flex-start;border-top:1px solid var(--border);padding-top:9px;font-size:.83rem;}",
       ".cb-ess-list li:first-child{border-top:0;padding-top:0;}",
-      ".cb-ess-list .cb-num{font-size:.83rem;font-weight:600;color:var(--brand,var(--cobalt));margin-top:2px;}",
+      ".cb-ess-list .cb-num{font-size:.83rem;font-weight:600;color:var(--link-text,var(--brand,var(--cobalt)));margin-top:2px;}",
       ".cb-ess-list .cb-d{font-size:.77rem;color:var(--text-muted);margin-top:2px;line-height:1.45;}",
       // Words, not glyphs (see essMark). Wider than the old 1.5em glyph slot and
       // left-aligned so "Not yet" and "Partial" sit on one line at every size.
@@ -824,11 +824,11 @@
       ".cb-rep tbody th{text-align:left;font-size:.85rem;font-weight:400;color:var(--text-body);padding:7px 8px;border-bottom:1px solid var(--border);white-space:normal;}",
       ".cb-rep .cb-rep-tot th,.cb-rep .cb-rep-tot td{font-weight:700;color:var(--text-strong);border-bottom:1px solid var(--border-strong);}",
       ".cb-reports-signin{margin:8px 0 4px;}",
-      ".cb-pick{background:none;border:0;padding:2px 0;min-height:24px;box-sizing:border-box;font:inherit;color:var(--accent-link,var(--cobalt));text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;cursor:pointer;text-align:left;}",
+      ".cb-pick{background:none;border:0;padding:2px 0;min-height:24px;box-sizing:border-box;font:inherit;color:var(--link-text,var(--accent-link,var(--cobalt)));text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;cursor:pointer;text-align:left;}",
       ".cb-pick:hover{text-decoration-thickness:2px;}",
       // The landing page link sits in a sentence; the 24px floor (2.5.8) and a long address
       // that wraps rather than pushing a phone page sideways (S370 UI pass).
-      ".cb-land{display:inline-block;min-height:24px;padding:3px 0;box-sizing:border-box;overflow-wrap:anywhere;color:var(--accent-link,var(--cobalt));}",
+      ".cb-land{display:inline-block;min-height:24px;padding:3px 0;box-sizing:border-box;overflow-wrap:anywhere;color:var(--link-text,var(--accent-link,var(--cobalt)));}",
       ".cb-roster tr.lead td{font-weight:600;color:var(--text-strong);}",
       // Sierra AI box — first on the tab, holds the pickers and the embedded chat.
       ".cb-assist{border:0;border-radius:0;background:transparent;padding:0;margin-bottom:26px;box-shadow:none;}",
@@ -839,7 +839,7 @@
       ".cb-assist .cb-asks{margin-top:12px;}",
       ".cb-assist-mount{margin-top:12px;}",
       ".cb-asks{display:flex;flex-wrap:wrap;gap:8px 18px;}",
-      ".cb-ask{font:inherit;font-size:.82rem;text-align:left;padding:2px 0;min-height:24px;box-sizing:border-box;border:0;background:none;color:var(--cobalt);cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;}",
+      ".cb-ask{font:inherit;font-size:.82rem;text-align:left;padding:2px 0;min-height:24px;box-sizing:border-box;border:0;background:none;color:var(--link-text,var(--cobalt));cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;}",
       ".cb-ask:hover{text-decoration-thickness:2px;}",
       // ── Sierra AI leads the tab (Sam, 2026-08-12), unframed (S405) ─────
       // She still leads, but the weight is her question box now: the one white
@@ -878,7 +878,7 @@
       ".cb-scope-opts{display:flex;flex-direction:column;gap:10px;}",
       ".cb-scope-b{display:flex;align-items:baseline;justify-content:space-between;gap:12px;width:100%;"
         + "text-align:left;padding:2px 0;min-height:24px;box-sizing:border-box;border:0;background:none;"
-        + "color:var(--cobalt);font:inherit;cursor:pointer;}",
+        + "color:var(--link-text,var(--cobalt));font:inherit;cursor:pointer;}",
       ".cb-scope-b:not([disabled]) .cb-scope-l{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;}",
       ".cb-scope-b:hover:not([disabled]) .cb-scope-l{text-decoration-thickness:2px;}",
       ".cb-scope-b:focus-visible{outline:2px solid var(--focus-ring,var(--brand,var(--cobalt)));outline-offset:2px;}",
@@ -891,12 +891,12 @@
       ".cb-scope-soon{font-size:.76rem;color:var(--text-muted);white-space:nowrap;}",
       ".cb-scope-note{margin:14px 0 0;font-size:.8rem;color:var(--text-muted);line-height:1.5;}",
       ".cb-back{background:none;border:0;padding:2px 0;margin:0 0 8px;min-height:24px;box-sizing:border-box;"
-        + "font:inherit;font-size:.82rem;font-weight:600;color:var(--accent-link,var(--cobalt));cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;}",
+        + "font:inherit;font-size:.82rem;font-weight:600;color:var(--link-text,var(--accent-link,var(--cobalt)));cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;}",
       ".cb-back:hover{text-decoration-thickness:2px;}",
       ".cb-welcome-acts .cb-back{margin:0;}",
       ".cb-ent{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr));gap:10px 18px;}",
       ".cb-ent-b{display:flex;flex-direction:column;gap:2px;text-align:left;padding:2px 0;min-height:24px;"
-        + "box-sizing:border-box;border:0;background:none;color:var(--cobalt);font:inherit;font-weight:600;cursor:pointer;}",
+        + "box-sizing:border-box;border:0;background:none;color:var(--link-text,var(--cobalt));font:inherit;font-weight:600;cursor:pointer;}",
       ".cb-ent-l{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;}",
       ".cb-ent-b:hover .cb-ent-l{text-decoration-thickness:2px;}",
       ".cb-ent-n{font-size:.76rem;font-weight:400;color:var(--text-muted);}",
@@ -907,7 +907,7 @@
       ".cb-welcome-row{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap;}",
       ".cb-welcome-t{margin:0;font-size:1.45rem;letter-spacing:-.015em;color:var(--text-strong);font-weight:650;}",
       ".cb-welcome-acts{display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap;}",
-      ".cb-act{padding:2px 0;min-height:24px;box-sizing:border-box;border:0;background:none;color:var(--cobalt);"
+      ".cb-act{padding:2px 0;min-height:24px;box-sizing:border-box;border:0;background:none;color:var(--link-text,var(--cobalt));"
         + "font:inherit;font-size:.82rem;font-weight:600;cursor:pointer;white-space:nowrap;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;}",
       ".cb-act:hover{text-decoration-thickness:2px;}",
       ".cb-act:focus-visible,.cb-back:focus-visible,.cb-ent-b:focus-visible,.cb-pick:focus-visible,.cb-ask:focus-visible"
@@ -978,7 +978,7 @@
       ".cb-sec[open]{background:var(--surface-subtle);border-color:var(--border-strong);}",
       ".cb-sum{list-style:none;cursor:pointer;padding:13px 16px;display:flex;align-items:baseline;justify-content:space-between;gap:14px;border-radius:9px;}",
       ".cb-sum::-webkit-details-marker{display:none;}",
-      ".cb-sum:hover .cb-sum-t{color:var(--brand,var(--cobalt));}",
+      ".cb-sum:hover .cb-sum-t{color:var(--link-text,var(--brand,var(--cobalt)));}",
       ".cb-sum:focus-visible{outline:2px solid var(--focus-ring,var(--brand,var(--cobalt)));outline-offset:-2px;}",
       ".cb-sum-t{margin:0;font-size:.97rem;font-weight:600;color:var(--text-strong);display:flex;align-items:baseline;gap:8px;}",
       ".cb-sum-t::before{content:'▸';font-size:.8em;color:var(--text-muted);transition:transform .12s ease;display:inline-block;}",
@@ -989,7 +989,7 @@
       "@media (prefers-reduced-motion:reduce){.cb-sum-t::before{transition:none;}}",
       // Strategies, nested inside the funding priority they belong to.
       ".cb-strat{margin-top:9px;border-top:1px solid var(--border);padding-top:8px;}",
-      ".cb-strat>summary{list-style:none;cursor:pointer;font-size:.79rem;color:var(--accent-link,var(--brand,var(--cobalt)));display:inline-flex;align-items:baseline;gap:6px;}",
+      ".cb-strat>summary{list-style:none;cursor:pointer;font-size:.79rem;color:var(--link-text,var(--accent-link,var(--brand,var(--cobalt))));display:inline-flex;align-items:baseline;gap:6px;}",
       ".cb-strat>summary::-webkit-details-marker{display:none;}",
       ".cb-strat>summary::before{content:'▸';font-size:.85em;display:inline-block;transition:transform .12s ease;}",
       ".cb-strat[open]>summary::before{transform:rotate(90deg);}",
@@ -1074,7 +1074,7 @@
        * color it sits under: #7DA1D4 on that composite measures 4.34:1, under
        * AA. On the plain subtle ground it is 5.62:1. The badge reads by its
        * color and its border, and it carries the word "Statewide" besides. */
-      ".cb-tag.sw{border-color:var(--brand,var(--cobalt));color:var(--brand,var(--cobalt));}",
+      ".cb-tag.sw{border-color:var(--brand,var(--cobalt));color:var(--link-text,var(--brand,var(--cobalt)));}",
       ".cb-tag.on{border-color:var(--cpl-green,var(--green-progress));color:var(--cpl-green,var(--green-progress));}",
       /* Drafts for the college (sheet 42 card 3). The badge is a word on the
        * plain subtle ground with the body color, the same pair the base .cb-tag

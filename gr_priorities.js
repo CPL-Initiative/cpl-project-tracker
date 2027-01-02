@@ -403,7 +403,7 @@
       ".grx .gx-search{min-width:210px;}",
       // Controls are underlined words (Sam, 2026-10-09): no border, no fill, 24px tall,
       // words 18px apart. A filter in use reads heavier and darker (aria-pressed).
-      ".grx .gx-chip,.grx .gx-btn{border:0;background:none;color:var(--cobalt,#0047AB);padding:2px 0;min-height:24px;min-width:24px;",
+      ".grx .gx-chip,.grx .gx-btn{border:0;background:none;color:var(--link-text,#0047AB);padding:2px 0;min-height:24px;min-width:24px;",
       "font:600 12.4px inherit;cursor:pointer;display:inline-flex;align-items:center;gap:5px;",
       "text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;}",
       ".grx .gx-chip:hover,.grx .gx-btn:hover{text-decoration-thickness:2px;}",
@@ -470,7 +470,7 @@
       ".grx .gx-lock .row{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;}",
       ".grx .gx-lock input{padding:7px 10px;border:1px solid var(--gx-bstrong);border-radius:5px;font:13px inherit;",
       "background:var(--gx-card);color:var(--gx-ink);min-width:180px;}",
-      ".grx .gx-lock button{border:0;background:none;color:var(--cobalt,#0047AB);padding:2px 0;min-height:24px;",
+      ".grx .gx-lock button{border:0;background:none;color:var(--link-text,#0047AB);padding:2px 0;min-height:24px;",
       "font:600 12.5px inherit;cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;}",
       ".grx .gx-lock button:hover{text-decoration-thickness:2px;}",
       ".grx .gx-lock button:disabled{opacity:.6;cursor:default;}",

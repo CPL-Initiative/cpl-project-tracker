@@ -253,12 +253,12 @@
       "padding:.55rem .65rem;background:var(--surface-subtle);border:1px solid var(--border);border-radius:8px;}",
       R + " .nclp-jump{display:flex;flex-wrap:wrap;gap:.3rem;align-items:center;}",
       // Controls are underlined words (Sam, 2026-10-09; S365's pass): no border, no fill, 24px.
-      R + " a.nclp-jl{font-size:.78rem;color:var(--accent-link);text-decoration:underline;text-decoration-thickness:1px;",
+      R + " a.nclp-jl{font-size:.78rem;color:var(--link-text);text-decoration:underline;text-decoration-thickness:1px;",
       "text-underline-offset:3px;display:inline-flex;align-items:center;min-height:24px;padding:0 .2rem;}",
       R + " a.nclp-jl:hover{text-decoration-thickness:2px;}",
       R + " .nclp-spacer{flex:1 1 auto;min-width:.5rem;}",
       R + " .nclp-btn{font:inherit;font-size:.78rem;font-weight:600;padding:2px 0;min-height:24px;min-width:24px;cursor:pointer;",
-      "white-space:nowrap;border:0;background:none;color:var(--cobalt);text-decoration:underline;",
+      "white-space:nowrap;border:0;background:none;color:var(--link-text);text-decoration:underline;",
       "text-decoration-thickness:1px;text-underline-offset:3px;}",
       R + " .nclp-btn:hover{text-decoration-thickness:2px;}",
       // collapsible sections
@@ -290,7 +290,7 @@
       R + " .nclp-card h3 .id{color:var(--text-muted);font-weight:700;font-size:.76rem;font-variant-numeric:tabular-nums;}",
       R + " .nclp-card p{margin:.3rem 0;color:var(--text-muted);font-size:.86rem;line-height:1.5;}",
       R + " .nclp-card p.next{color:var(--text-body);}",
-      R + " .nclp-card p.next b{color:var(--cobalt);}",
+      R + " .nclp-card p.next b{color:var(--link-text);}",
       R + " .nclp-meta{display:flex;flex-wrap:wrap;gap:.3rem;margin:.5rem 0 0;}",
       // chips
       R + " .nclp-chip{display:inline-block;font-size:.71rem;padding:.13rem .52rem;border-radius:999px;",
@@ -302,7 +302,7 @@
       R + " .nclp-chip.sec2{border-color:var(--border);color:var(--text-muted);}",
       // targets
       R + " details.nclp-tg{margin:.5rem 0 0;}",
-      R + " details.nclp-tg>summary{cursor:pointer;font-size:.8rem;color:var(--accent-link);}",
+      R + " details.nclp-tg>summary{cursor:pointer;font-size:.8rem;color:var(--link-text);}",
       R + " .nclp-tglist{display:flex;flex-wrap:wrap;gap:.25rem;margin:.5rem 0 0;}",
       R + " .nclp-derived{color:var(--text-muted);font-size:.76rem;margin:.5rem 0 0;font-style:italic;}",
       // table
@@ -330,7 +330,7 @@
       R + " .nclp-mode .mprio{margin-left:auto;font-size:.68rem;letter-spacing:.05em;text-transform:uppercase;",
       "border:1px solid currentColor;border-radius:999px;padding:.08rem .48rem;white-space:nowrap;}",
       R + " .nclp-mode.p-highest .mprio{color:var(--hunter);}",
-      R + " .nclp-mode.p-high .mprio{color:var(--cobalt);}",
+      R + " .nclp-mode.p-high .mprio{color:var(--link-text);border-color:var(--cobalt);}",
       R + " .nclp-mode.p-targeted .mprio{color:var(--mustard-text);}",
       R + " .nclp-mode.p-policy .mprio{color:var(--crimson);}",
       R + " .nclp-mode .mdef{margin:.35rem 0 .45rem;font-size:.87rem;color:var(--text-body);max-width:var(--cpl-measure,none);line-height:1.5;}",
@@ -353,7 +353,7 @@
       R + " .nclp-note.nclp-art{border-left-color:var(--cobalt);}",
       R + " .nclp-arthead{display:flex;align-items:baseline;gap:.4rem;}",
       // A title standing alone, not a link inside a sentence, so it clears 24px (S365, seeded sweep).
-      R + " a.nclp-artlink{font-size:.84rem;font-weight:600;color:var(--accent-link);text-decoration:none;",
+      R + " a.nclp-artlink{font-size:.84rem;font-weight:600;color:var(--link-text);text-decoration:none;",
       "overflow-wrap:anywhere;display:inline-block;min-height:24px;line-height:24px;}",
       R + " a.nclp-artlink:hover{text-decoration:underline;}",
       R + " .nclp-addrow{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;}",
@@ -367,7 +367,7 @@
       R + " .nclp-blsub code{font-size:.95em;background:var(--surface-subtle);border:1px solid var(--border);",
       "border-radius:4px;padding:.05rem .3rem;color:var(--text-body);}",
       R + " button.nclp-addnote,#" + ROOT_ID + " button.nclp-revise{font:inherit;font-size:.76rem;font-weight:600;cursor:pointer;",
-      "border:0;padding:2px 0;min-height:24px;min-width:24px;background:none;color:var(--cobalt);",
+      "border:0;padding:2px 0;min-height:24px;min-width:24px;background:none;color:var(--link-text);",
       "text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;}",
       R + " button.nclp-addnote:hover,#" + ROOT_ID + " button.nclp-revise:hover{text-decoration-thickness:2px;}",
       R + " .nclp-locked{font-size:.78rem;color:var(--text-muted);font-style:italic;margin:0;}",
@@ -379,8 +379,8 @@
       R + " .nclp-editrow{display:flex;gap:.4rem;align-items:center;flex-wrap:wrap;}",
       R + " .nclp-msg{font-size:.78rem;color:var(--text-muted);}",
       // cross-reference links + target flash
-      R + " a.nclp-ref{color:var(--accent-link);text-decoration:none;font-weight:600;",
-      "font-size:.9em;font-variant-numeric:tabular-nums;border-bottom:1px dotted currentColor;",
+      R + " a.nclp-ref{color:var(--link-text);text-decoration:none;font-weight:600;",
+      "font-size:.9em;font-variant-numeric:tabular-nums;border-bottom:1px dotted var(--cobalt);",
       "white-space:nowrap;padding:0 .05em;}",
       R + " a.nclp-ref:hover{border-bottom-style:solid;}",
       R + " a.nclp-ref:focus-visible{outline:2px solid var(--cobalt);outline-offset:2px;}",

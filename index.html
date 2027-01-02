@@ -168,7 +168,11 @@
             --mustard-on-dark: #E3B341;
 
             /* role aliases */
-            --accent-link: var(--cobalt);
+            --accent-link: var(--cobalt);     /* check boxes, rings and rules; a word takes --link-text */
+            /* ⚠️ THE WORD'S OWN BLUE: every link, control, tab name and chip's word is written in it. Here it is --cobalt's
+               value; in the dark it is white (Sam, 2027-01-01: "the blue font doesn't look good to me, better to have
+               it white..."), while fills, bars, borders and rings keep --cobalt. Test: tests/dark_words_white.test.js. */
+            --link-text: #0047AB;
             --focus-ring: var(--cobalt);
             --glass-blur: 14px;
             --glass-edge: rgba(255,255,255,.55); /* the lit hairline on glass chrome */
@@ -207,6 +211,7 @@
             --navy-secondary: #3A3A36;
             --gold-accent: var(--mustard-on-dark); /* bright brand hue; for TEXT on light use --mustard-text */
             --light-blue: var(--cobalt-on-dark);
+            --light-blue-text: #7DA1D4;       /* light blue WORDS on a navy ground; white in the dark, as --link-text is */
             --bg-off-white: var(--paper);
             --text-gray: var(--text-body);
             --green-progress: var(--hunter);
@@ -369,7 +374,9 @@
             --navy-secondary: #D6D6D0;
             --on-accent: #141413;
             --rail-hover: rgba(255,255,255,.08);
-            --seal-blue-text: #ECE9E2;   /* titles and figures in the very light gray (Sam, 2027-01-01); a link keeps --cobalt */
+            --seal-blue-text: #ECE9E2;   /* titles and figures in the very light gray (Sam, 2027-01-01); a word that is a link is --link-text */
+            --link-text: #FFFFFF;        /* every blue word is white (Sam, 2027-01-01); 16.7:1 on #1E1E1C. --cobalt stays for fills, bars and rings */
+            --light-blue-text: #FFFFFF;
             --map-crimson: #E07A7B;      /* 5.76:1 on #1E1E1C; the light crimson is 2.24:1 here */
             --btn-primary-hover: #A8C2E4;
 
@@ -514,7 +521,9 @@
             --navy-secondary: #D6D6D0;
             --on-accent: #141413;
             --rail-hover: rgba(255,255,255,.08);
-            --seal-blue-text: #ECE9E2;   /* titles and figures in the very light gray (Sam, 2027-01-01); a link keeps --cobalt */
+            --seal-blue-text: #ECE9E2;   /* titles and figures in the very light gray (Sam, 2027-01-01); a word that is a link is --link-text */
+            --link-text: #FFFFFF;        /* every blue word is white (Sam, 2027-01-01); 16.7:1 on #1E1E1C. --cobalt stays for fills, bars and rings */
+            --light-blue-text: #FFFFFF;
             --map-crimson: #E07A7B;      /* 5.76:1 on #1E1E1C; the light crimson is 2.24:1 here */
             --btn-primary-hover: #A8C2E4;
 
@@ -536,6 +545,10 @@
                The remaining per-tab text uses are measured, not assumed — see
                the dark sweep in docs/reference/lanes/cobi-dark-mode.md. */
         }
+
+        /* A link that no rule colors takes the browser's own light blue on a dark page: there it is white too. No weight, so any rule wins. */
+        :where(:root[data-theme="dark"]) :where(a[href]) { color: var(--link-text); }
+        @media (prefers-color-scheme: dark) { :where(:root:not([data-theme="light"])) :where(a[href]) { color: var(--link-text); } }
 
         body {
             font-family: 'Source Sans 3', Arial, sans-serif;
@@ -671,7 +684,7 @@
             border: 1px solid rgba(0,71,171,0.30) !important;
             border-radius: 4px !important;
             background: rgba(0,71,171,0.06) !important;
-            color: var(--cobalt) !important;
+            color: var(--link-text) !important;
             text-decoration: none !important;
             cursor: pointer !important;
         }
@@ -954,7 +967,7 @@
         }
         .cpl-tab:hover { color: var(--text-strong); }
         .cpl-tab.active {
-            color: var(--cobalt);
+            color: var(--link-text);
             border-bottom-color: var(--cobalt);
         }
         .cpl-tab-pane { display: none; }
@@ -1123,7 +1136,7 @@
             display: block;
             min-height: 24px;          /* WCAG 2.2 SC 2.5.8 — measured at 21.7 */
         }
-        .cpl-sidebar-brand a:hover { color: var(--cobalt); }
+        .cpl-sidebar-brand a:hover { color: var(--link-text); }
         .cpl-sidebar .cpl-tabs {
             display: flex;
             flex-direction: column;
@@ -1173,7 +1186,7 @@
         .cpl-sidebar .cpl-tab.active {
             border-left-color: var(--cobalt);
             background: rgba(0,71,171,0.10);
-            color: var(--cobalt);
+            color: var(--link-text);
         }
         /* Section TOC (PR-Sidebar-B) — nested list under the active rail item,
            populated from the active pane's data-sections attribute. Scroll-spy
@@ -1203,7 +1216,7 @@
             color: var(--text-strong);
         }
         .cpl-sidebar-toc a.active {
-            color: var(--cobalt);
+            color: var(--link-text);
             background: rgba(0,71,171,0.10);
             border-left-color: var(--cobalt);
             font-weight: 700;
@@ -1307,7 +1320,7 @@
             margin-top: 0.4rem;
             font-size: 0.78rem;
             font-weight: 700;
-            color: var(--cobalt);
+            color: var(--link-text);
             text-decoration: none;
             align-self: flex-start;
         }
@@ -4699,7 +4712,7 @@
 .budget-auth-widget input[type=email] { padding:0.4rem 0.6rem; border:1px solid var(--border-strong);
     border-radius:5px; font-size:0.85rem; min-width:200px; }
 /* Controls are underlined words (First Light, Sam 2026-10-09; S363 UI pass). */
-.budget-btn { border:0; background:none; color:var(--cobalt); font-weight:600; padding:2px 0;
+.budget-btn { border:0; background:none; color:var(--link-text); font-weight:600; padding:2px 0;
     min-height:24px; font-size:0.85rem; cursor:pointer; text-decoration:underline;
     text-decoration-thickness:1px; text-underline-offset:3px; }
 .budget-btn:hover { text-decoration-thickness:2px; }
@@ -4757,6 +4770,7 @@ body::before {
 @media print {
     body::before { display: none; }
     body { background-color: #FFFFFF; }
+    :root:root:root { --link-text: var(--cobalt); --light-blue-text: var(--light-blue); }   /* white words would vanish on paper */
 }
 .kpi-chg.up { color:var(--chg-up); font-weight:600; }
 .kpi-chg.down { color:var(--chg-down); font-weight:600; }
@@ -4860,7 +4874,7 @@ body::before {
     padding: 2px 0;
     background: none;
     border: 0;
-    color: var(--cobalt);
+    color: var(--link-text);
     font-size: 0.75rem;
     font-weight: 600;
     text-decoration: underline;
@@ -5004,7 +5018,7 @@ body::before {
 }
 .sw-also-entered > summary {
     font-size: 0.7rem;
-    color: var(--cobalt);
+    color: var(--link-text);
     cursor: pointer;
     list-style: none;
     user-select: none;
@@ -5103,7 +5117,7 @@ body::before {
 /* Badges */
 .sw-badge { display:inline-block; font-size:0.58rem; font-weight:700; padding:1px 5px; border-radius:3px; text-transform:uppercase; letter-spacing:0.03em; }
 .sw-badge-ccc { background:rgba(44,96,26,0.16); color:var(--hunter); border:1px solid rgba(44,96,26,0.35); }
-.sw-badge-local { background:rgba(0,71,171,0.10); color:var(--cobalt); border:1px solid rgba(0,71,171,0.25); }
+.sw-badge-local { background:rgba(0,71,171,0.10); color:var(--link-text); border:1px solid rgba(0,71,171,0.25); }
 /* Credit recs toggle */
 .sw-recs-toggle { cursor:pointer; color:var(--seal-blue-text); font-weight:600; }
 .sw-recs-toggle:hover { text-decoration:underline; }
@@ -5157,7 +5171,7 @@ body::before {
 .wpg-assoc-edit-hint { color:var(--text-faint); font-size:0.72rem; opacity:0; transition:opacity 0.15s; }
 .wpg-assoc-cell.wpg-assoc-on { cursor:pointer; border-radius:4px; transition:background 0.15s; }
 .wpg-assoc-cell.wpg-assoc-on:hover { background:rgba(0,71,171,0.06); }
-.wpg-assoc-cell.wpg-assoc-on:hover .wpg-assoc-edit-hint { opacity:1; color:var(--cobalt); }
+.wpg-assoc-cell.wpg-assoc-on:hover .wpg-assoc-edit-hint { opacity:1; color:var(--link-text); }
 .wpg-assoc-cell.wpg-assoc-saving { background:#FFF8E1 !important; }
 .wpg-assoc-cell.wpg-assoc-saved { background:#E8F5E9 !important; transition:background 0.4s; }
 .wpg-assoc-cell.wpg-assoc-error { background:#FFEBEE !important; transition:background 0.4s; }
@@ -5266,7 +5280,7 @@ body::before {
             <h4>About COBI</h4>
             <div class="subtitle" id="cobi-mamba" style="display:none" aria-hidden="true"></div>
         <!-- PROJ-INFO-START -->
-        <details class="project-description" style="max-width:800px;margin:0.4rem auto 0;cursor:pointer;"><summary style="font-size:0.82rem;color:var(--light-blue);font-weight:600;list-style:none;display:inline-flex;align-items:center;gap:0.3rem;"><span class="desc-arrow" style="width:0;height:0;border-top:3.5px solid transparent;border-bottom:3.5px solid transparent;border-left:4px solid currentColor;transition:transform 0.2s;flex:none;"></span> Project Description</summary><div style="font-size:0.82rem;color:#ccc;line-height:1.5;margin-top:0.4rem;padding:0.5rem 0.8rem;border-left:2px solid rgba(125,161,212,0.3);text-align:left;">The CPL Initiative is a statewide effort led by the California Community Colleges Chancellor's Office to expand Credit for Prior Learning opportunities for veterans, working adults, and apprentices across all 116 colleges. Aligned with Vision 2030, the initiative builds AI-enhanced infrastructure, faculty-led credit recommendations, student-centered data systems, and strategic partnerships to ensure prior learning is recognized and applied toward degree completion and career advancement. The initiative has served over 43,000 students, transcribed 97,000+ units, and established the foundation for a permanent statewide CPL service.</div></details><style>.project-description[open] .desc-arrow{transform:rotate(90deg);}</style>
+        <details class="project-description" style="max-width:800px;margin:0.4rem auto 0;cursor:pointer;"><summary style="font-size:0.82rem;color:var(--light-blue-text);font-weight:600;list-style:none;display:inline-flex;align-items:center;gap:0.3rem;"><span class="desc-arrow" style="width:0;height:0;border-top:3.5px solid transparent;border-bottom:3.5px solid transparent;border-left:4px solid currentColor;transition:transform 0.2s;flex:none;"></span> Project Description</summary><div style="font-size:0.82rem;color:#ccc;line-height:1.5;margin-top:0.4rem;padding:0.5rem 0.8rem;border-left:2px solid rgba(125,161,212,0.3);text-align:left;">The CPL Initiative is a statewide effort led by the California Community Colleges Chancellor's Office to expand Credit for Prior Learning opportunities for veterans, working adults, and apprentices across all 116 colleges. Aligned with Vision 2030, the initiative builds AI-enhanced infrastructure, faculty-led credit recommendations, student-centered data systems, and strategic partnerships to ensure prior learning is recognized and applied toward degree completion and career advancement. The initiative has served over 43,000 students, transcribed 97,000+ units, and established the foundation for a permanent statewide CPL service.</div></details><style>.project-description[open] .desc-arrow{transform:rotate(90deg);}</style>
         <div style="margin-top:0.5rem;"><a href="#" class="attach-btn" target="_blank" style="display:inline-flex;align-items:center;gap:0.3rem;font-size:0.82rem;color:#fff;text-decoration:none;font-weight:600;padding:6px 14px;border:1px solid rgba(255,255,255,0.3);border-radius:4px;background:rgba(255,255,255,0.1);cursor:pointer;transition:background 0.2s;" onmouseover="this.style.background='rgba(255,255,255,0.2)'" onmouseout="this.style.background='rgba(255,255,255,0.1)'" title="Open SharePoint folder — use Upload or drag &amp; drop to add files">See Attachments</a></div>
         <div style="margin-top:0.5rem;"><button type="button" class="attach-btn" onclick="kbcsOpen()" style="display:inline-flex;align-items:center;gap:0.3rem;font-size:0.82rem;color:#fff;text-decoration:none;font-weight:600;padding:6px 14px;border:1px solid rgba(255,255,255,0.3);border-radius:4px;background:rgba(255,255,255,0.1);cursor:pointer;transition:background 0.2s;" onmouseover="this.style.background='rgba(255,255,255,0.2)'" onmouseout="this.style.background='rgba(255,255,255,0.1)'" title="How to use Claude Code with the CPL Knowledge Base">Claude + KB Cheat Sheet</button></div>
         <!-- PROJ-INFO-END -->
@@ -5615,7 +5629,7 @@ body::before {
         </span>
         <div style="display:flex;gap:0.8rem;align-items:center;flex-wrap:wrap;">
           <span style="font-size:0.55rem;font-weight:700;text-transform:uppercase;letter-spacing:0.3px;color:var(--mustard-text);border:1px solid var(--gold-accent);border-radius:2px;padding:0.04rem 0.25rem;white-space:nowrap;">Leading</span>
-          <span style="font-size:0.55rem;font-weight:700;text-transform:uppercase;letter-spacing:0.3px;color:var(--cobalt);border:1px solid var(--cobalt);border-radius:2px;padding:0.04rem 0.25rem;white-space:nowrap;">Advancing</span>
+          <span style="font-size:0.55rem;font-weight:700;text-transform:uppercase;letter-spacing:0.3px;color:var(--link-text);border:1px solid var(--cobalt);border-radius:2px;padding:0.04rem 0.25rem;white-space:nowrap;">Advancing</span>
           <span style="font-size:0.55rem;font-weight:700;text-transform:uppercase;letter-spacing:0.3px;color:var(--text-muted);border:1px solid var(--border);border-radius:2px;padding:0.04rem 0.25rem;white-space:nowrap;">Inactive</span>
           <span style="font-size:0.64rem;color:var(--text-muted);">As of 2027-01-01</span>
         </div>
@@ -6588,7 +6602,7 @@ body::before {
             </div>
         </div>
         <div id="filterButtons" class="filter-buttons" style="display:flex;align-items:center;gap:0.5rem;margin-left:1rem;">
-            <a href="Dashboard_Element_Map.html" target="_blank" id="elementMapBtn" style="display:inline-flex;align-items:center;min-height:24px;font-weight:600;font-size:0.82rem;font-family:'Source Sans 3',Arial,sans-serif;color:var(--accent-link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;">Element Map</a>
+            <a href="Dashboard_Element_Map.html" target="_blank" id="elementMapBtn" style="display:inline-flex;align-items:center;min-height:24px;font-weight:600;font-size:0.82rem;font-family:'Source Sans 3',Arial,sans-serif;color:var(--link-text);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;">Element Map</a>
         </div>
     </div>
 
@@ -6596,7 +6610,7 @@ body::before {
 <!-- ═══ Workplan Activities & Projects Section ═══ -->
     <div class="kpi-section-wrapper" id="workplanProjectsWrapper">
         <div class="kpi-section-header" onclick="(function(){var w=document.getElementById('workplanProjectsWrapper');w.classList.toggle('collapsed');})()">
-            <span style="display:inline-flex;align-items:center;gap:0.9rem;flex-wrap:wrap;"><h2 class="kpi-section-title" style="margin:0;font-family:inherit;">Activities</h2><a href="https://map.rccd.edu/wp-content/uploads/2025/07/credit-for-prior-learning-workplan.pdf" target="_blank" rel="noopener" onclick="event.stopPropagation()" title="Open the CPL Workplan (PDF) on the MAP website" style="display:inline-flex;align-items:center;min-height:24px;font-size:0.74rem;font-weight:600;color:var(--accent-link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;white-space:nowrap;">CPL Workplan &#8599;</a></span>
+            <span style="display:inline-flex;align-items:center;gap:0.9rem;flex-wrap:wrap;"><h2 class="kpi-section-title" style="margin:0;font-family:inherit;">Activities</h2><a href="https://map.rccd.edu/wp-content/uploads/2025/07/credit-for-prior-learning-workplan.pdf" target="_blank" rel="noopener" onclick="event.stopPropagation()" title="Open the CPL Workplan (PDF) on the MAP website" style="display:inline-flex;align-items:center;min-height:24px;font-size:0.74rem;font-weight:600;color:var(--link-text);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;white-space:nowrap;">CPL Workplan &#8599;</a></span>
             <span class="kpi-toggle-arrow">&#9650;</span>
         </div>
         <div class="workplan-projects-body">
@@ -6608,16 +6622,16 @@ body::before {
             <div class="activity-group-header">
                 <h3><span style="color:var(--text-muted);font-weight:600;">Activity 1:</span> Build AI-Enhanced CPL Infrastructure</h3>
                 <span style="display:inline-flex;flex-wrap:wrap;gap:0.3rem 0.8rem;align-items:center;">
-                <a href="#raci" class="act-raci-link" data-raci-key="activity:1" title="Who's Responsible / Accountable / Consulted / Informed for this Activity — hover for the roster, click to open Team &amp; RACI" onclick="try{sessionStorage.setItem('cpl_raci_focus','activity:1')}catch(e){}" style="display:inline-flex;align-items:center;min-height:24px;font-size:0.72rem;font-weight:600;color:var(--accent-link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;white-space:nowrap;">RACI</a>
-                <a href="#raci" class="act-nudge-link" title="Nudge this Activity's Responsible / Accountable people for a status update (opens your mail app — nothing is auto-sent)" onclick="try{sessionStorage.setItem('cpl_nudge_focus','activity:1')}catch(e){}" style="display:inline-flex;align-items:center;min-height:24px;font-size:0.72rem;font-weight:600;color:var(--accent-link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;white-space:nowrap;">Nudge</a>
-                <a href="#workplan-goals" class="act-targets-link" title="Annual + 2030 targets live on the Annual Workplan Goals tab" style="display:inline-flex;align-items:center;min-height:24px;font-size:0.72rem;font-weight:600;color:var(--accent-link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;white-space:nowrap;">Targets &#8599; Annual Workplan Goals</a>
+                <a href="#raci" class="act-raci-link" data-raci-key="activity:1" title="Who's Responsible / Accountable / Consulted / Informed for this Activity — hover for the roster, click to open Team &amp; RACI" onclick="try{sessionStorage.setItem('cpl_raci_focus','activity:1')}catch(e){}" style="display:inline-flex;align-items:center;min-height:24px;font-size:0.72rem;font-weight:600;color:var(--link-text);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;white-space:nowrap;">RACI</a>
+                <a href="#raci" class="act-nudge-link" title="Nudge this Activity's Responsible / Accountable people for a status update (opens your mail app — nothing is auto-sent)" onclick="try{sessionStorage.setItem('cpl_nudge_focus','activity:1')}catch(e){}" style="display:inline-flex;align-items:center;min-height:24px;font-size:0.72rem;font-weight:600;color:var(--link-text);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;white-space:nowrap;">Nudge</a>
+                <a href="#workplan-goals" class="act-targets-link" title="Annual + 2030 targets live on the Annual Workplan Goals tab" style="display:inline-flex;align-items:center;min-height:24px;font-size:0.72rem;font-weight:600;color:var(--link-text);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;white-space:nowrap;">Targets &#8599; Annual Workplan Goals</a>
                 </span>
             </div>
             <div class="cpl-raci-lead-row" style="display:none;padding:0 0.5rem 0.4rem 0.5rem;font-size:0.74rem;color:var(--text-muted);"><strong>Lead:</strong> <span class="cpl-raci-lead" data-raci-key="activity:1" title="Responsible (from the Team &amp; RACI matrix)">&mdash;</span></div>
             <div style="padding:0 0.5rem 0.6rem 0.5rem;">
                 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.25rem;">
                     <span style="font-size:0.75rem;color:var(--text-muted);">AI-enhanced MAP platform with student portal, integrations, and credential registry</span>
-                    <span style="font-size:0.75rem;font-weight:700;color:var(--cobalt);white-space:nowrap;margin-left:0.5rem;">48% avg &middot; 0/6 complete (toward 2030 goal)</span>
+                    <span style="font-size:0.75rem;font-weight:700;color:var(--link-text);white-space:nowrap;margin-left:0.5rem;">48% avg &middot; 0/6 complete (toward 2030 goal)</span>
                 </div>
                 <div style="height:6px;background:var(--surface-muted);border-radius:3px;overflow:hidden;">
                     <div style="height:100%;width:48%;background:var(--cobalt);border-radius:3px;transition:width 0.3s;"></div>
@@ -6670,8 +6684,8 @@ body::before {
                 <div class="akpi-progress" style="margin-top:0.5rem;">
                     <div style="font-size:0.6rem;color:var(--text-muted);margin-bottom:0.25rem;" title="Cumulative actual ÷ the 2026-27 cumulative target">Progress vs 2026-27 target</div>
                     <div style="display:flex;justify-content:space-between;font-size:0.66rem;margin-bottom:0.1rem;">
-                        <span style="color:var(--cobalt);font-weight:600;">Goal</span>
-                        <span style="font-weight:700;color:var(--cobalt);">89%</span>
+                        <span style="color:var(--link-text);font-weight:600;">Goal</span>
+                        <span style="font-weight:700;color:var(--link-text);">89%</span>
                     </div>
                     <div style="height:5px;background:var(--surface-muted);border-radius:3px;overflow:hidden;margin-bottom:0.35rem;">
                         <div style="height:100%;width:89%;background:var(--cobalt);border-radius:3px;"></div>
@@ -6743,8 +6757,8 @@ body::before {
                 <div class="akpi-progress" style="margin-top:0.5rem;">
                     <div style="font-size:0.6rem;color:var(--text-muted);margin-bottom:0.25rem;" title="Cumulative actual ÷ the 2026-27 cumulative target">Progress vs 2026-27 target</div>
                     <div style="display:flex;justify-content:space-between;font-size:0.66rem;margin-bottom:0.1rem;">
-                        <span style="color:var(--cobalt);font-weight:600;">Goal</span>
-                        <span style="font-weight:700;color:var(--cobalt);">78%</span>
+                        <span style="color:var(--link-text);font-weight:600;">Goal</span>
+                        <span style="font-weight:700;color:var(--link-text);">78%</span>
                     </div>
                     <div style="height:5px;background:var(--surface-muted);border-radius:3px;overflow:hidden;margin-bottom:0.35rem;">
                         <div style="height:100%;width:78%;background:var(--cobalt);border-radius:3px;"></div>
@@ -6815,7 +6829,7 @@ body::before {
                 <div class="akpi-progress" style="margin-top:0.5rem;">
                     <div style="font-size:0.6rem;color:var(--text-muted);margin-bottom:0.25rem;" title="Cumulative actual ÷ the 2026-27 cumulative target">Progress vs 2026-27 target</div>
                     <div style="display:flex;justify-content:space-between;font-size:0.66rem;margin-bottom:0.1rem;">
-                        <span style="color:var(--cobalt);font-weight:600;">Goal ✓</span>
+                        <span style="color:var(--link-text);font-weight:600;">Goal ✓</span>
                         <span style="font-weight:700;color:var(--green-progress);">150%</span>
                     </div>
                     <div style="height:5px;background:var(--surface-muted);border-radius:3px;overflow:hidden;margin-bottom:0.35rem;">
@@ -6887,7 +6901,7 @@ body::before {
                 <div class="akpi-progress" style="margin-top:0.5rem;">
                     <div style="font-size:0.6rem;color:var(--text-muted);margin-bottom:0.25rem;" title="Cumulative actual ÷ the 2026-27 cumulative target">Progress vs 2026-27 target</div>
                     <div style="display:flex;justify-content:space-between;font-size:0.66rem;margin-bottom:0.1rem;">
-                        <span style="color:var(--cobalt);font-weight:600;">Goal ✓</span>
+                        <span style="color:var(--link-text);font-weight:600;">Goal ✓</span>
                         <span style="font-weight:700;color:var(--green-progress);">100%</span>
                     </div>
                     <div style="height:5px;background:var(--surface-muted);border-radius:3px;overflow:hidden;margin-bottom:0.35rem;">
@@ -6959,8 +6973,8 @@ body::before {
                 <div class="akpi-progress" style="margin-top:0.5rem;">
                     <div style="font-size:0.6rem;color:var(--text-muted);margin-bottom:0.25rem;" title="Cumulative actual ÷ the 2026-27 cumulative target">Progress vs 2026-27 target</div>
                     <div style="display:flex;justify-content:space-between;font-size:0.66rem;margin-bottom:0.1rem;">
-                        <span style="color:var(--cobalt);font-weight:600;">Goal</span>
-                        <span style="font-weight:700;color:var(--cobalt);">0%</span>
+                        <span style="color:var(--link-text);font-weight:600;">Goal</span>
+                        <span style="font-weight:700;color:var(--link-text);">0%</span>
                     </div>
                     <div style="height:5px;background:var(--surface-muted);border-radius:3px;overflow:hidden;margin-bottom:0.35rem;">
                         <div style="height:100%;width:0%;background:var(--cobalt);border-radius:3px;"></div>
@@ -7030,8 +7044,8 @@ body::before {
                 <div class="akpi-progress" style="margin-top:0.5rem;">
                     <div style="font-size:0.6rem;color:var(--text-muted);margin-bottom:0.25rem;" title="Cumulative actual ÷ the 2026-27 cumulative target">Progress vs 2026-27 target</div>
                     <div style="display:flex;justify-content:space-between;font-size:0.66rem;margin-bottom:0.1rem;">
-                        <span style="color:var(--cobalt);font-weight:600;">Goal</span>
-                        <span style="font-weight:700;color:var(--cobalt);">0%</span>
+                        <span style="color:var(--link-text);font-weight:600;">Goal</span>
+                        <span style="font-weight:700;color:var(--link-text);">0%</span>
                     </div>
                     <div style="height:5px;background:var(--surface-muted);border-radius:3px;overflow:hidden;margin-bottom:0.35rem;">
                         <div style="height:100%;width:0%;background:var(--cobalt);border-radius:3px;"></div>
@@ -7065,16 +7079,16 @@ body::before {
             <div class="activity-group-header">
                 <h3><span style="color:var(--text-muted);font-weight:600;">Activity 2:</span> Faculty Workgroups &amp; Credit Recommendations</h3>
                 <span style="display:inline-flex;flex-wrap:wrap;gap:0.3rem 0.8rem;align-items:center;">
-                <a href="#raci" class="act-raci-link" data-raci-key="activity:2" title="Who's Responsible / Accountable / Consulted / Informed for this Activity — hover for the roster, click to open Team &amp; RACI" onclick="try{sessionStorage.setItem('cpl_raci_focus','activity:2')}catch(e){}" style="display:inline-flex;align-items:center;min-height:24px;font-size:0.72rem;font-weight:600;color:var(--accent-link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;white-space:nowrap;">RACI</a>
-                <a href="#raci" class="act-nudge-link" title="Nudge this Activity's Responsible / Accountable people for a status update (opens your mail app — nothing is auto-sent)" onclick="try{sessionStorage.setItem('cpl_nudge_focus','activity:2')}catch(e){}" style="display:inline-flex;align-items:center;min-height:24px;font-size:0.72rem;font-weight:600;color:var(--accent-link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;white-space:nowrap;">Nudge</a>
-                <a href="#workplan-goals" class="act-targets-link" title="Annual + 2030 targets live on the Annual Workplan Goals tab" style="display:inline-flex;align-items:center;min-height:24px;font-size:0.72rem;font-weight:600;color:var(--accent-link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;white-space:nowrap;">Targets &#8599; Annual Workplan Goals</a>
+                <a href="#raci" class="act-raci-link" data-raci-key="activity:2" title="Who's Responsible / Accountable / Consulted / Informed for this Activity — hover for the roster, click to open Team &amp; RACI" onclick="try{sessionStorage.setItem('cpl_raci_focus','activity:2')}catch(e){}" style="display:inline-flex;align-items:center;min-height:24px;font-size:0.72rem;font-weight:600;color:var(--link-text);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;white-space:nowrap;">RACI</a>
+                <a href="#raci" class="act-nudge-link" title="Nudge this Activity's Responsible / Accountable people for a status update (opens your mail app — nothing is auto-sent)" onclick="try{sessionStorage.setItem('cpl_nudge_focus','activity:2')}catch(e){}" style="display:inline-flex;align-items:center;min-height:24px;font-size:0.72rem;font-weight:600;color:var(--link-text);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;white-space:nowrap;">Nudge</a>
+                <a href="#workplan-goals" class="act-targets-link" title="Annual + 2030 targets live on the Annual Workplan Goals tab" style="display:inline-flex;align-items:center;min-height:24px;font-size:0.72rem;font-weight:600;color:var(--link-text);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;white-space:nowrap;">Targets &#8599; Annual Workplan Goals</a>
                 </span>
             </div>
             <div class="cpl-raci-lead-row" style="display:none;padding:0 0.5rem 0.4rem 0.5rem;font-size:0.74rem;color:var(--text-muted);"><strong>Lead:</strong> <span class="cpl-raci-lead" data-raci-key="activity:2" title="Responsible (from the Team &amp; RACI matrix)">&mdash;</span></div>
             <div style="padding:0 0.5rem 0.6rem 0.5rem;">
                 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.25rem;">
                     <span style="font-size:0.75rem;color:var(--text-muted);">1,000 statewide credit recommendations from 25 faculty/industry workgroups</span>
-                    <span style="font-size:0.75rem;font-weight:700;color:var(--cobalt);white-space:nowrap;margin-left:0.5rem;">36% avg &middot; 0/4 complete (toward 2030 goal)</span>
+                    <span style="font-size:0.75rem;font-weight:700;color:var(--link-text);white-space:nowrap;margin-left:0.5rem;">36% avg &middot; 0/4 complete (toward 2030 goal)</span>
                 </div>
                 <div style="height:6px;background:var(--surface-muted);border-radius:3px;overflow:hidden;">
                     <div style="height:100%;width:36%;background:var(--cobalt);border-radius:3px;transition:width 0.3s;"></div>
@@ -7126,7 +7140,7 @@ body::before {
                 <div class="akpi-progress" style="margin-top:0.5rem;">
                     <div style="font-size:0.6rem;color:var(--text-muted);margin-bottom:0.25rem;" title="Cumulative actual ÷ the 2026-27 cumulative target">Progress vs 2026-27 target</div>
                     <div style="display:flex;justify-content:space-between;font-size:0.66rem;margin-bottom:0.1rem;">
-                        <span style="color:var(--cobalt);font-weight:600;">Goal ✓</span>
+                        <span style="color:var(--link-text);font-weight:600;">Goal ✓</span>
                         <span style="font-weight:700;color:var(--green-progress);">93247%</span>
                     </div>
                     <div style="height:5px;background:var(--surface-muted);border-radius:3px;overflow:hidden;margin-bottom:0.35rem;">
@@ -7198,8 +7212,8 @@ body::before {
                 <div class="akpi-progress" style="margin-top:0.5rem;">
                     <div style="font-size:0.6rem;color:var(--text-muted);margin-bottom:0.25rem;" title="Cumulative actual ÷ the 2026-27 cumulative target">Progress vs 2026-27 target</div>
                     <div style="display:flex;justify-content:space-between;font-size:0.66rem;margin-bottom:0.1rem;">
-                        <span style="color:var(--cobalt);font-weight:600;">Goal</span>
-                        <span style="font-weight:700;color:var(--cobalt);">87%</span>
+                        <span style="color:var(--link-text);font-weight:600;">Goal</span>
+                        <span style="font-weight:700;color:var(--link-text);">87%</span>
                     </div>
                     <div style="height:5px;background:var(--surface-muted);border-radius:3px;overflow:hidden;margin-bottom:0.35rem;">
                         <div style="height:100%;width:87%;background:var(--cobalt);border-radius:3px;"></div>
@@ -7269,8 +7283,8 @@ body::before {
                 <div class="akpi-progress" style="margin-top:0.5rem;">
                     <div style="font-size:0.6rem;color:var(--text-muted);margin-bottom:0.25rem;" title="Cumulative actual ÷ the 2026-27 cumulative target">Progress vs 2026-27 target</div>
                     <div style="display:flex;justify-content:space-between;font-size:0.66rem;margin-bottom:0.1rem;">
-                        <span style="color:var(--cobalt);font-weight:600;">Goal</span>
-                        <span style="font-weight:700;color:var(--cobalt);">0%</span>
+                        <span style="color:var(--link-text);font-weight:600;">Goal</span>
+                        <span style="font-weight:700;color:var(--link-text);">0%</span>
                     </div>
                     <div style="height:5px;background:var(--surface-muted);border-radius:3px;overflow:hidden;margin-bottom:0.35rem;">
                         <div style="height:100%;width:0%;background:var(--cobalt);border-radius:3px;"></div>
@@ -7341,8 +7355,8 @@ body::before {
                 <div class="akpi-progress" style="margin-top:0.5rem;">
                     <div style="font-size:0.6rem;color:var(--text-muted);margin-bottom:0.25rem;" title="Cumulative actual ÷ the 2026-27 cumulative target">Progress vs 2026-27 target</div>
                     <div style="display:flex;justify-content:space-between;font-size:0.66rem;margin-bottom:0.1rem;">
-                        <span style="color:var(--cobalt);font-weight:600;">Goal</span>
-                        <span style="font-weight:700;color:var(--cobalt);">0%</span>
+                        <span style="color:var(--link-text);font-weight:600;">Goal</span>
+                        <span style="font-weight:700;color:var(--link-text);">0%</span>
                     </div>
                     <div style="height:5px;background:var(--surface-muted);border-radius:3px;overflow:hidden;margin-bottom:0.35rem;">
                         <div style="height:100%;width:0%;background:var(--cobalt);border-radius:3px;"></div>
@@ -7376,9 +7390,9 @@ body::before {
             <div class="activity-group-header">
                 <h3><span style="color:var(--text-muted);font-weight:600;">Activity 3:</span> Build CPL Data Infrastructure</h3>
                 <span style="display:inline-flex;flex-wrap:wrap;gap:0.3rem 0.8rem;align-items:center;">
-                <a href="#raci" class="act-raci-link" data-raci-key="activity:3" title="Who's Responsible / Accountable / Consulted / Informed for this Activity — hover for the roster, click to open Team &amp; RACI" onclick="try{sessionStorage.setItem('cpl_raci_focus','activity:3')}catch(e){}" style="display:inline-flex;align-items:center;min-height:24px;font-size:0.72rem;font-weight:600;color:var(--accent-link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;white-space:nowrap;">RACI</a>
-                <a href="#raci" class="act-nudge-link" title="Nudge this Activity's Responsible / Accountable people for a status update (opens your mail app — nothing is auto-sent)" onclick="try{sessionStorage.setItem('cpl_nudge_focus','activity:3')}catch(e){}" style="display:inline-flex;align-items:center;min-height:24px;font-size:0.72rem;font-weight:600;color:var(--accent-link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;white-space:nowrap;">Nudge</a>
-                <a href="#workplan-goals" class="act-targets-link" title="Annual + 2030 targets live on the Annual Workplan Goals tab" style="display:inline-flex;align-items:center;min-height:24px;font-size:0.72rem;font-weight:600;color:var(--accent-link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;white-space:nowrap;">Targets &#8599; Annual Workplan Goals</a>
+                <a href="#raci" class="act-raci-link" data-raci-key="activity:3" title="Who's Responsible / Accountable / Consulted / Informed for this Activity — hover for the roster, click to open Team &amp; RACI" onclick="try{sessionStorage.setItem('cpl_raci_focus','activity:3')}catch(e){}" style="display:inline-flex;align-items:center;min-height:24px;font-size:0.72rem;font-weight:600;color:var(--link-text);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;white-space:nowrap;">RACI</a>
+                <a href="#raci" class="act-nudge-link" title="Nudge this Activity's Responsible / Accountable people for a status update (opens your mail app — nothing is auto-sent)" onclick="try{sessionStorage.setItem('cpl_nudge_focus','activity:3')}catch(e){}" style="display:inline-flex;align-items:center;min-height:24px;font-size:0.72rem;font-weight:600;color:var(--link-text);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;white-space:nowrap;">Nudge</a>
+                <a href="#workplan-goals" class="act-targets-link" title="Annual + 2030 targets live on the Annual Workplan Goals tab" style="display:inline-flex;align-items:center;min-height:24px;font-size:0.72rem;font-weight:600;color:var(--link-text);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;white-space:nowrap;">Targets &#8599; Annual Workplan Goals</a>
                 </span>
             </div>
             <div class="cpl-raci-lead-row" style="display:none;padding:0 0.5rem 0.4rem 0.5rem;font-size:0.74rem;color:var(--text-muted);"><strong>Lead:</strong> <span class="cpl-raci-lead" data-raci-key="activity:3" title="Responsible (from the Team &amp; RACI matrix)">&mdash;</span></div>
@@ -7437,8 +7451,8 @@ body::before {
                 <div class="akpi-progress" style="margin-top:0.5rem;">
                     <div style="font-size:0.6rem;color:var(--text-muted);margin-bottom:0.25rem;" title="Cumulative actual ÷ the 2026-27 cumulative target">Progress vs 2026-27 target</div>
                     <div style="display:flex;justify-content:space-between;font-size:0.66rem;margin-bottom:0.1rem;">
-                        <span style="color:var(--cobalt);font-weight:600;">Goal</span>
-                        <span style="font-weight:700;color:var(--cobalt);">72%</span>
+                        <span style="color:var(--link-text);font-weight:600;">Goal</span>
+                        <span style="font-weight:700;color:var(--link-text);">72%</span>
                     </div>
                     <div style="height:5px;background:var(--surface-muted);border-radius:3px;overflow:hidden;margin-bottom:0.35rem;">
                         <div style="height:100%;width:72%;background:var(--cobalt);border-radius:3px;"></div>
@@ -7511,8 +7525,8 @@ body::before {
                 <div class="akpi-progress" style="margin-top:0.5rem;">
                     <div style="font-size:0.6rem;color:var(--text-muted);margin-bottom:0.25rem;" title="Cumulative actual ÷ the 2026-27 cumulative target">Progress vs 2026-27 target</div>
                     <div style="display:flex;justify-content:space-between;font-size:0.66rem;margin-bottom:0.1rem;">
-                        <span style="color:var(--cobalt);font-weight:600;">Goal</span>
-                        <span style="font-weight:700;color:var(--cobalt);">62%</span>
+                        <span style="color:var(--link-text);font-weight:600;">Goal</span>
+                        <span style="font-weight:700;color:var(--link-text);">62%</span>
                     </div>
                     <div style="height:5px;background:var(--surface-muted);border-radius:3px;overflow:hidden;margin-bottom:0.35rem;">
                         <div style="height:100%;width:62%;background:var(--cobalt);border-radius:3px;"></div>
@@ -7583,8 +7597,8 @@ body::before {
                 <div class="akpi-progress" style="margin-top:0.5rem;">
                     <div style="font-size:0.6rem;color:var(--text-muted);margin-bottom:0.25rem;" title="Cumulative actual ÷ the 2026-27 cumulative target">Progress vs 2026-27 target</div>
                     <div style="display:flex;justify-content:space-between;font-size:0.66rem;margin-bottom:0.1rem;">
-                        <span style="color:var(--cobalt);font-weight:600;">Goal</span>
-                        <span style="font-weight:700;color:var(--cobalt);">89%</span>
+                        <span style="color:var(--link-text);font-weight:600;">Goal</span>
+                        <span style="font-weight:700;color:var(--link-text);">89%</span>
                     </div>
                     <div style="height:5px;background:var(--surface-muted);border-radius:3px;overflow:hidden;margin-bottom:0.35rem;">
                         <div style="height:100%;width:89%;background:var(--cobalt);border-radius:3px;"></div>
@@ -7655,8 +7669,8 @@ body::before {
                 <div class="akpi-progress" style="margin-top:0.5rem;">
                     <div style="font-size:0.6rem;color:var(--text-muted);margin-bottom:0.25rem;" title="Cumulative actual ÷ the 2026-27 cumulative target">Progress vs 2026-27 target</div>
                     <div style="display:flex;justify-content:space-between;font-size:0.66rem;margin-bottom:0.1rem;">
-                        <span style="color:var(--cobalt);font-weight:600;">Goal</span>
-                        <span style="font-weight:700;color:var(--cobalt);">40%</span>
+                        <span style="color:var(--link-text);font-weight:600;">Goal</span>
+                        <span style="font-weight:700;color:var(--link-text);">40%</span>
                     </div>
                     <div style="height:5px;background:var(--surface-muted);border-radius:3px;overflow:hidden;margin-bottom:0.35rem;">
                         <div style="height:100%;width:40%;background:var(--cobalt);border-radius:3px;"></div>
@@ -7727,8 +7741,8 @@ body::before {
                 <div class="akpi-progress" style="margin-top:0.5rem;">
                     <div style="font-size:0.6rem;color:var(--text-muted);margin-bottom:0.25rem;" title="Cumulative actual ÷ the 2026-27 cumulative target">Progress vs 2026-27 target</div>
                     <div style="display:flex;justify-content:space-between;font-size:0.66rem;margin-bottom:0.1rem;">
-                        <span style="color:var(--cobalt);font-weight:600;">Goal</span>
-                        <span style="font-weight:700;color:var(--cobalt);">79%</span>
+                        <span style="color:var(--link-text);font-weight:600;">Goal</span>
+                        <span style="font-weight:700;color:var(--link-text);">79%</span>
                     </div>
                     <div style="height:5px;background:var(--surface-muted);border-radius:3px;overflow:hidden;margin-bottom:0.35rem;">
                         <div style="height:100%;width:79%;background:var(--cobalt);border-radius:3px;"></div>
@@ -7800,7 +7814,7 @@ body::before {
                 <div class="akpi-progress" style="margin-top:0.5rem;">
                     <div style="font-size:0.6rem;color:var(--text-muted);margin-bottom:0.25rem;" title="Cumulative actual ÷ the 2026-27 cumulative target">Progress vs 2026-27 target</div>
                     <div style="display:flex;justify-content:space-between;font-size:0.66rem;margin-bottom:0.1rem;">
-                        <span style="color:var(--cobalt);font-weight:600;">Goal ✓</span>
+                        <span style="color:var(--link-text);font-weight:600;">Goal ✓</span>
                         <span style="font-weight:700;color:var(--green-progress);">183%</span>
                     </div>
                     <div style="height:5px;background:var(--surface-muted);border-radius:3px;overflow:hidden;margin-bottom:0.35rem;">
@@ -7938,8 +7952,8 @@ body::before {
                 <div class="akpi-progress" style="margin-top:0.5rem;">
                     <div style="font-size:0.6rem;color:var(--text-muted);margin-bottom:0.25rem;" title="Cumulative actual ÷ the 2026-27 cumulative target">Progress vs 2026-27 target</div>
                     <div style="display:flex;justify-content:space-between;font-size:0.66rem;margin-bottom:0.1rem;">
-                        <span style="color:var(--cobalt);font-weight:600;">Goal</span>
-                        <span style="font-weight:700;color:var(--cobalt);">83%</span>
+                        <span style="color:var(--link-text);font-weight:600;">Goal</span>
+                        <span style="font-weight:700;color:var(--link-text);">83%</span>
                     </div>
                     <div style="height:5px;background:var(--surface-muted);border-radius:3px;overflow:hidden;margin-bottom:0.35rem;">
                         <div style="height:100%;width:83%;background:var(--cobalt);border-radius:3px;"></div>
@@ -8011,7 +8025,7 @@ body::before {
                 <div class="akpi-progress" style="margin-top:0.5rem;">
                     <div style="font-size:0.6rem;color:var(--text-muted);margin-bottom:0.25rem;" title="Cumulative actual ÷ the 2026-27 cumulative target">Progress vs 2026-27 target</div>
                     <div style="display:flex;justify-content:space-between;font-size:0.66rem;margin-bottom:0.1rem;">
-                        <span style="color:var(--cobalt);font-weight:600;">Goal ✓</span>
+                        <span style="color:var(--link-text);font-weight:600;">Goal ✓</span>
                         <span style="font-weight:700;color:var(--green-progress);">260%</span>
                     </div>
                     <div style="height:5px;background:var(--surface-muted);border-radius:3px;overflow:hidden;margin-bottom:0.35rem;">
@@ -8083,7 +8097,7 @@ body::before {
                 <div class="akpi-progress" style="margin-top:0.5rem;">
                     <div style="font-size:0.6rem;color:var(--text-muted);margin-bottom:0.25rem;" title="Cumulative actual ÷ the 2026-27 cumulative target">Progress vs 2026-27 target</div>
                     <div style="display:flex;justify-content:space-between;font-size:0.66rem;margin-bottom:0.1rem;">
-                        <span style="color:var(--cobalt);font-weight:600;">Goal ✓</span>
+                        <span style="color:var(--link-text);font-weight:600;">Goal ✓</span>
                         <span style="font-weight:700;color:var(--green-progress);">100%</span>
                     </div>
                     <div style="height:5px;background:var(--surface-muted);border-radius:3px;overflow:hidden;margin-bottom:0.35rem;">
@@ -8154,7 +8168,7 @@ body::before {
                 <div class="akpi-progress" style="margin-top:0.5rem;">
                     <div style="display:flex;justify-content:space-between;font-size:0.7rem;margin-bottom:0.15rem;">
                         <span style="color:var(--text-muted);">Progress</span>
-                        <span style="font-weight:700;color:var(--cobalt);">25%</span>
+                        <span style="font-weight:700;color:var(--link-text);">25%</span>
                     </div>
                     <div style="height:5px;background:var(--surface-muted);border-radius:3px;overflow:hidden;">
                         <div style="height:100%;width:25%;background:var(--cobalt);border-radius:3px;"></div>
@@ -8181,16 +8195,16 @@ body::before {
             <div class="activity-group-header">
                 <h3><span style="color:var(--text-muted);font-weight:600;">Activity 4:</span> Coordinate CPL Sprints, Targeted Projects, Professional Learning, and Strategic Partnerships</h3>
                 <span style="display:inline-flex;flex-wrap:wrap;gap:0.3rem 0.8rem;align-items:center;">
-                <a href="#raci" class="act-raci-link" data-raci-key="activity:4" title="Who's Responsible / Accountable / Consulted / Informed for this Activity — hover for the roster, click to open Team &amp; RACI" onclick="try{sessionStorage.setItem('cpl_raci_focus','activity:4')}catch(e){}" style="display:inline-flex;align-items:center;min-height:24px;font-size:0.72rem;font-weight:600;color:var(--accent-link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;white-space:nowrap;">RACI</a>
-                <a href="#raci" class="act-nudge-link" title="Nudge this Activity's Responsible / Accountable people for a status update (opens your mail app — nothing is auto-sent)" onclick="try{sessionStorage.setItem('cpl_nudge_focus','activity:4')}catch(e){}" style="display:inline-flex;align-items:center;min-height:24px;font-size:0.72rem;font-weight:600;color:var(--accent-link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;white-space:nowrap;">Nudge</a>
-                <a href="#workplan-goals" class="act-targets-link" title="Annual + 2030 targets live on the Annual Workplan Goals tab" style="display:inline-flex;align-items:center;min-height:24px;font-size:0.72rem;font-weight:600;color:var(--accent-link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;white-space:nowrap;">Targets &#8599; Annual Workplan Goals</a>
+                <a href="#raci" class="act-raci-link" data-raci-key="activity:4" title="Who's Responsible / Accountable / Consulted / Informed for this Activity — hover for the roster, click to open Team &amp; RACI" onclick="try{sessionStorage.setItem('cpl_raci_focus','activity:4')}catch(e){}" style="display:inline-flex;align-items:center;min-height:24px;font-size:0.72rem;font-weight:600;color:var(--link-text);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;white-space:nowrap;">RACI</a>
+                <a href="#raci" class="act-nudge-link" title="Nudge this Activity's Responsible / Accountable people for a status update (opens your mail app — nothing is auto-sent)" onclick="try{sessionStorage.setItem('cpl_nudge_focus','activity:4')}catch(e){}" style="display:inline-flex;align-items:center;min-height:24px;font-size:0.72rem;font-weight:600;color:var(--link-text);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;white-space:nowrap;">Nudge</a>
+                <a href="#workplan-goals" class="act-targets-link" title="Annual + 2030 targets live on the Annual Workplan Goals tab" style="display:inline-flex;align-items:center;min-height:24px;font-size:0.72rem;font-weight:600;color:var(--link-text);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;white-space:nowrap;">Targets &#8599; Annual Workplan Goals</a>
                 </span>
             </div>
             <div class="cpl-raci-lead-row" style="display:none;padding:0 0.5rem 0.4rem 0.5rem;font-size:0.74rem;color:var(--text-muted);"><strong>Lead:</strong> <span class="cpl-raci-lead" data-raci-key="activity:4" title="Responsible (from the Team &amp; RACI matrix)">&mdash;</span></div>
             <div style="padding:0 0.5rem 0.6rem 0.5rem;">
                 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.25rem;">
                     <span style="font-size:0.75rem;color:var(--text-muted);">Scale CPL through sprints, partnerships, training, policy, and sustainable funding</span>
-                    <span style="font-size:0.75rem;font-weight:700;color:var(--cobalt);white-space:nowrap;margin-left:0.5rem;">42% avg &middot; 0/11 complete (toward 2030 goal)</span>
+                    <span style="font-size:0.75rem;font-weight:700;color:var(--link-text);white-space:nowrap;margin-left:0.5rem;">42% avg &middot; 0/11 complete (toward 2030 goal)</span>
                 </div>
                 <div style="height:6px;background:var(--surface-muted);border-radius:3px;overflow:hidden;">
                     <div style="height:100%;width:42%;background:var(--cobalt);border-radius:3px;transition:width 0.3s;"></div>
@@ -8242,7 +8256,7 @@ body::before {
                 <div class="akpi-progress" style="margin-top:0.5rem;">
                     <div style="font-size:0.6rem;color:var(--text-muted);margin-bottom:0.25rem;" title="Cumulative actual ÷ the 2026-27 cumulative target">Progress vs 2026-27 target</div>
                     <div style="display:flex;justify-content:space-between;font-size:0.66rem;margin-bottom:0.1rem;">
-                        <span style="color:var(--cobalt);font-weight:600;">Goal ✓</span>
+                        <span style="color:var(--link-text);font-weight:600;">Goal ✓</span>
                         <span style="font-weight:700;color:var(--green-progress);">4650%</span>
                     </div>
                     <div style="height:5px;background:var(--surface-muted);border-radius:3px;overflow:hidden;margin-bottom:0.35rem;">
@@ -8314,8 +8328,8 @@ body::before {
                 <div class="akpi-progress" style="margin-top:0.5rem;">
                     <div style="font-size:0.6rem;color:var(--text-muted);margin-bottom:0.25rem;" title="Cumulative actual ÷ the 2026-27 cumulative target">Progress vs 2026-27 target</div>
                     <div style="display:flex;justify-content:space-between;font-size:0.66rem;margin-bottom:0.1rem;">
-                        <span style="color:var(--cobalt);font-weight:600;">Goal</span>
-                        <span style="font-weight:700;color:var(--cobalt);">0%</span>
+                        <span style="color:var(--link-text);font-weight:600;">Goal</span>
+                        <span style="font-weight:700;color:var(--link-text);">0%</span>
                     </div>
                     <div style="height:5px;background:var(--surface-muted);border-radius:3px;overflow:hidden;margin-bottom:0.35rem;">
                         <div style="height:100%;width:0%;background:var(--cobalt);border-radius:3px;"></div>
@@ -8386,8 +8400,8 @@ body::before {
                 <div class="akpi-progress" style="margin-top:0.5rem;">
                     <div style="font-size:0.6rem;color:var(--text-muted);margin-bottom:0.25rem;" title="Cumulative actual ÷ the 2026-27 cumulative target">Progress vs 2026-27 target</div>
                     <div style="display:flex;justify-content:space-between;font-size:0.66rem;margin-bottom:0.1rem;">
-                        <span style="color:var(--cobalt);font-weight:600;">Goal</span>
-                        <span style="font-weight:700;color:var(--cobalt);">50%</span>
+                        <span style="color:var(--link-text);font-weight:600;">Goal</span>
+                        <span style="font-weight:700;color:var(--link-text);">50%</span>
                     </div>
                     <div style="height:5px;background:var(--surface-muted);border-radius:3px;overflow:hidden;margin-bottom:0.35rem;">
                         <div style="height:100%;width:50%;background:var(--cobalt);border-radius:3px;"></div>
@@ -8458,7 +8472,7 @@ body::before {
                 <div class="akpi-progress" style="margin-top:0.5rem;">
                     <div style="display:flex;justify-content:space-between;font-size:0.7rem;margin-bottom:0.15rem;">
                         <span style="color:var(--text-muted);">Progress</span>
-                        <span style="font-weight:700;color:var(--cobalt);">30%</span>
+                        <span style="font-weight:700;color:var(--link-text);">30%</span>
                     </div>
                     <div style="height:5px;background:var(--surface-muted);border-radius:3px;overflow:hidden;">
                         <div style="height:100%;width:30%;background:var(--cobalt);border-radius:3px;"></div>
@@ -8522,7 +8536,7 @@ body::before {
                 <div class="akpi-progress" style="margin-top:0.5rem;">
                     <div style="font-size:0.6rem;color:var(--text-muted);margin-bottom:0.25rem;" title="Cumulative actual ÷ the 2026-27 cumulative target">Progress vs 2026-27 target</div>
                     <div style="display:flex;justify-content:space-between;font-size:0.66rem;margin-bottom:0.1rem;">
-                        <span style="color:var(--cobalt);font-weight:600;">Goal ✓</span>
+                        <span style="color:var(--link-text);font-weight:600;">Goal ✓</span>
                         <span style="font-weight:700;color:var(--green-progress);">286%</span>
                     </div>
                     <div style="height:5px;background:var(--surface-muted);border-radius:3px;overflow:hidden;margin-bottom:0.35rem;">
@@ -8594,7 +8608,7 @@ body::before {
                 <div class="akpi-progress" style="margin-top:0.5rem;">
                     <div style="font-size:0.6rem;color:var(--text-muted);margin-bottom:0.25rem;" title="Cumulative actual ÷ the 2026-27 cumulative target">Progress vs 2026-27 target</div>
                     <div style="display:flex;justify-content:space-between;font-size:0.66rem;margin-bottom:0.1rem;">
-                        <span style="color:var(--cobalt);font-weight:600;">Goal ✓</span>
+                        <span style="color:var(--link-text);font-weight:600;">Goal ✓</span>
                         <span style="font-weight:700;color:var(--green-progress);">109%</span>
                     </div>
                     <div style="height:5px;background:var(--surface-muted);border-radius:3px;overflow:hidden;margin-bottom:0.35rem;">
@@ -8666,7 +8680,7 @@ body::before {
                 <div class="akpi-progress" style="margin-top:0.5rem;">
                     <div style="display:flex;justify-content:space-between;font-size:0.7rem;margin-bottom:0.15rem;">
                         <span style="color:var(--text-muted);">Progress</span>
-                        <span style="font-weight:700;color:var(--cobalt);">45%</span>
+                        <span style="font-weight:700;color:var(--link-text);">45%</span>
                     </div>
                     <div style="height:5px;background:var(--surface-muted);border-radius:3px;overflow:hidden;">
                         <div style="height:100%;width:45%;background:var(--cobalt);border-radius:3px;"></div>
@@ -8731,8 +8745,8 @@ body::before {
                 <div class="akpi-progress" style="margin-top:0.5rem;">
                     <div style="font-size:0.6rem;color:var(--text-muted);margin-bottom:0.25rem;" title="Cumulative actual ÷ the 2026-27 cumulative target">Progress vs 2026-27 target</div>
                     <div style="display:flex;justify-content:space-between;font-size:0.66rem;margin-bottom:0.1rem;">
-                        <span style="color:var(--cobalt);font-weight:600;">Goal</span>
-                        <span style="font-weight:700;color:var(--cobalt);">80%</span>
+                        <span style="color:var(--link-text);font-weight:600;">Goal</span>
+                        <span style="font-weight:700;color:var(--link-text);">80%</span>
                     </div>
                     <div style="height:5px;background:var(--surface-muted);border-radius:3px;overflow:hidden;margin-bottom:0.35rem;">
                         <div style="height:100%;width:80%;background:var(--cobalt);border-radius:3px;"></div>
@@ -8805,7 +8819,7 @@ Title 5 55050 revisions based on 78093 have been drafted and are in the making t
                 <div class="akpi-progress" style="margin-top:0.5rem;">
                     <div style="font-size:0.6rem;color:var(--text-muted);margin-bottom:0.25rem;" title="Cumulative actual ÷ the 2026-27 cumulative target">Progress vs 2026-27 target</div>
                     <div style="display:flex;justify-content:space-between;font-size:0.66rem;margin-bottom:0.1rem;">
-                        <span style="color:var(--cobalt);font-weight:600;">Goal ✓</span>
+                        <span style="color:var(--link-text);font-weight:600;">Goal ✓</span>
                         <span style="font-weight:700;color:var(--green-progress);">100%</span>
                     </div>
                     <div style="height:5px;background:var(--surface-muted);border-radius:3px;overflow:hidden;margin-bottom:0.35rem;">
@@ -10602,7 +10616,7 @@ The work is intended to accelerate CPL exploration while preserving local curric
                     partner with bases to deliver Credit for Prior Learning to service members and veterans. Click a
                     <strong>&#9733; installation</strong> for the nearest partner colleges (with veterans served &amp; one-click CPL
                     landing links), or a <strong>&#9679; college</strong> for its CPL page. Opens full-screen in a
-                    <a href="veteran-sprint-map/ca_cpl_map_selfcontained.html" target="_blank" rel="noopener" style="color: var(--accent-link);">new tab</a>.
+                    <a href="veteran-sprint-map/ca_cpl_map_selfcontained.html" target="_blank" rel="noopener" style="color: var(--link-text);">new tab</a>.
                 </p>
             </div>
             <iframe
@@ -17698,10 +17712,10 @@ The work is intended to accelerate CPL exploration while preserving local curric
     <style>
     .kbcs-overlay{position:fixed;inset:0;background:rgba(28,28,26,0.6);z-index:100000;display:none;align-items:flex-start;justify-content:center;overflow-y:auto;padding:3rem 1rem;}
     .kbcs-overlay.kbcs-open{display:flex;}
-    .kbcs-modal{background:var(--surface-opaque);max-width:720px;width:100%;border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,0.35);position:relative;font-family:inherit;color:#1f2937;}
+    .kbcs-modal{background:var(--surface-opaque);max-width:720px;width:100%;border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,0.35);position:relative;font-family:inherit;color:var(--kbcs-ink);}
     .kbcs-head{background:var(--seal-blue);color:#fff;padding:20px 48px 18px 28px;border-radius:10px 10px 0 0;}
     .kbcs-head h2{margin:0;font-size:1.25rem;color:#fff;}
-    .kbcs-head p{margin:6px 0 0;font-size:0.85rem;color:var(--light-blue);}
+    .kbcs-head p{margin:6px 0 0;font-size:0.85rem;color:var(--light-blue-text);}
     .kbcs-body{padding:20px 28px 26px;line-height:1.55;font-size:0.92rem;}
     .kbcs-body h3{font-size:1rem;color:var(--navy-primary);margin:20px 0 8px;border-bottom:2px solid var(--gold-accent);padding-bottom:3px;}
     .kbcs-body h3:first-child{margin-top:0;}
@@ -17709,7 +17723,12 @@ The work is intended to accelerate CPL exploration while preserving local curric
     .kbcs-body ol,.kbcs-body ul{margin:8px 0;padding-left:22px;}
     .kbcs-body li{margin:6px 0;}
     .kbcs-body code{background:#eef2f7;padding:1px 5px;border-radius:3px;font-size:0.85em;}
-    .kbcs-body a{color:#1d4ed8;}
+    .kbcs-body a{color:var(--kbcs-word);}
+    /* On the dark sheet the words are light; a box with a light ground of its own keeps the dark ink. */
+    .kbcs-modal{--kbcs-ink:#1f2937;--kbcs-word:#1d4ed8;}
+    :root[data-theme="dark"] .kbcs-modal{--kbcs-ink:var(--text-body);--kbcs-word:var(--link-text);}
+    @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .kbcs-modal{--kbcs-ink:var(--text-body);--kbcs-word:var(--link-text);}}
+    .kbcs-body :is(code,.kbcs-callout,.kbcs-tldr){color:#1f2937;}
     .kbcs-pill{display:inline-block;background:var(--seal-blue);color:#fff;font-weight:700;border-radius:4px;padding:1px 8px;font-size:0.85rem;}
     .kbcs-callout{border-left:4px solid var(--gold-accent);background:#FBF7EC;padding:10px 14px;border-radius:0 6px 6px 0;margin:10px 0;}
     .kbcs-callout.kbcs-warn{border-left-color:#b45309;background:#FEF3E2;}

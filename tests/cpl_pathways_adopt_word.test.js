@@ -78,7 +78,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms || 30));
   const rule = (end) => (sheet.match(new RegExp("[^\\n{}]*\\.cplpw-rcadopt" + end + "[^{}]*\\{[^}]*\\}")) || [""])[0];
   const rest = rule("(?=[,\\s])"), hover = rule(":hover"), keys = rule(":focus-visible");
   check("(d) the word is blue with a 24px target, on tokens, with no underline until a pointer or the keyboard reaches it",
-    /min-height:24px/.test(rest) && /color: var\(--cobalt\)/.test(rest) && /text-decoration:none/.test(rest) && !/#[0-9a-fA-F]{3,6}\b/.test(rest)
+    /min-height:24px/.test(rest) && /color: var\(--link-text\)/.test(rest) && /text-decoration:none/.test(rest) && !/#[0-9a-fA-F]{3,6}\b/.test(rest)
       && /text-decoration:underline/.test(hover) && /text-decoration:underline/.test(keys), [rest.slice(-300), hover.slice(-120), keys.slice(-120)]);
   const full = ta.querySelector(":scope > .cplpw-radopts .cpladp-chip");
   check("(f) the full chip stays on the card, unseen, for the word to read", !!full && !visible(full) && /give(s)? CPL for this course\.$|^Request Adopt/.test(full.textContent), full && full.textContent);

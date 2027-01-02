@@ -173,7 +173,7 @@
             + '#collegeReportModal .crpt-head{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:0.9rem 1.25rem;border-bottom:1px solid var(--border);}'
             + '#collegeReportModal h2{margin:0;font-size:clamp(1rem,2.4vw,1.2rem);color:var(--text-strong);}'
             + '#collegeReportModal .crpt-body{padding:1rem 1.25rem 1.25rem;}'
-            + '#collegeReportModal .crpt-word{background:none;border:0;border-radius:0;padding:2px 0;min-height:24px;font:inherit;font-size:0.82rem;font-weight:600;color:var(--cobalt);text-decoration:underline;text-underline-offset:3px;cursor:pointer;}'
+            + '#collegeReportModal .crpt-word{background:none;border:0;border-radius:0;padding:2px 0;min-height:24px;font:inherit;font-size:0.82rem;font-weight:600;color:var(--link-text);text-decoration:underline;text-underline-offset:3px;cursor:pointer;}'
             + '#collegeReportModal .crpt-word:hover{text-decoration-thickness:2px;}'
             + '#collegeReportModal .crpt-go{display:block;width:100%;min-height:44px;padding:0.6rem 1rem;border:0;border-radius:6px;background:var(--cobalt);color:var(--on-accent);font:inherit;font-weight:700;font-size:0.95rem;cursor:pointer;}'
             + '#collegeReportModal .crpt-go:disabled{opacity:0.6;cursor:progress;}'

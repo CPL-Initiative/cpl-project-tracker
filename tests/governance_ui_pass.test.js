@@ -49,7 +49,7 @@ check("(b) every header cell carries scope", ths.length >= 12 && ths.every((t) =
 const btn = rule(".gov-btn");
 check("(d) .gov-btn is an underlined word, no border or fill, 24px",
   /text-decoration:underline/.test(btn) && /min-height:24px/.test(btn) && /border:0/.test(btn)
-    && /background:none/.test(btn) && /var\(--cobalt\)/.test(btn), btn.slice(0, 160));
+    && /background:none/.test(btn) && /var\(--link-text\)/.test(btn), btn.slice(0, 160));
 check("(d) the dialog's Save is a word like the others, not bold", !/data-own-save><b>/.test(CODE));
 check("(d) a control shows keyboard focus", /\.gov-btn:focus-visible/.test(CODE) && /\.gov-ownbtn:focus-visible/.test(CODE));
 check("(d) the owner cell clears 24px", /min-height:24px/.test(rule(".gov-ownbtn")));

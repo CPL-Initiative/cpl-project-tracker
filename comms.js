@@ -533,7 +533,7 @@
       "#" + ROOT_ID + " .cm-lede { color: var(--text-muted); margin: 0 0 12px; max-width: var(--cpl-measure, none); }",
       // WCAG 2.2 target size (2.5.8): 24px each way at rest, so a short word like All
       // keeps a 24px box, and the underline marks the control without color alone.
-      "#" + ROOT_ID + " .cm-btn { display: inline-block; border: 0; background: none; color: var(--cobalt); font: inherit; font-weight: 600; padding: 2px 0; " +
+      "#" + ROOT_ID + " .cm-btn { display: inline-block; border: 0; background: none; color: var(--link-text); font: inherit; font-weight: 600; padding: 2px 0; " +
         "min-height: 24px; min-width: 24px; line-height: 20px; text-align: center; box-sizing: border-box; " +
         "text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; cursor: pointer; margin-right: 18px; }",
       "#" + ROOT_ID + " .cm-btn:hover { text-decoration-thickness: 2px; }",
@@ -583,7 +583,7 @@
       "#" + ROOT_ID + " .cm-preview .subj { font-weight: 600; color: var(--text-strong); }",
       "#" + ROOT_ID + " .cm-missing { color: var(--mustard-text); font-size: .8rem; }",
       "#" + ROOT_ID + " details.cm-earlier { margin: 20px 0 0; border-top: 1px solid var(--border); padding-top: 10px; }",
-      "#" + ROOT_ID + " details.cm-earlier summary { cursor: pointer; color: var(--cobalt); text-decoration: underline; text-underline-offset: 3px; font-weight: 600; min-height: 24px; }",
+      "#" + ROOT_ID + " details.cm-earlier summary { cursor: pointer; color: var(--link-text); text-decoration: underline; text-underline-offset: 3px; font-weight: 600; min-height: 24px; }",
       "#" + ROOT_ID + " details.cm-earlier iframe { width: 100%; height: 1200px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface-opaque); margin-top: 8px; }",
       "#" + ROOT_ID + " .cm-how { margin: 24px 0 0; color: var(--text-muted); font-size: .85rem; max-width: var(--cpl-measure, none); }",
       "@media (prefers-reduced-motion: reduce) { #" + ROOT_ID + " * { transition: none; } }",

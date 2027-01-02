@@ -20,12 +20,12 @@
     // CPL Pathways (Sam, 2026-11-06: CPL Pathways takes the new look; his call 2, its new format).
     "#tab-cpl-pathways"];
   var SEL = TABS.join(", ");
-  var LIGHT = "--cmn-page:#F5FAFF; --cmn-page-end:#EEF6FB; --cmn-surface:#FFFFFF; --cmn-ink:#17243B; --cmn-ink-2:#3E4C61; --cmn-muted:#58677D; --cmn-heading:#082B61; --cmn-title:#072C66; --cmn-link:#0D5BC6; --cmn-accent:#1671D9; --cmn-gold:#F4B300; --cmn-line:#D9E4EF; --cmn-line-soft:#E8EEF5; --cmn-track:#E3ECF5; --cmn-pill-bg:#EAF4FE; --cmn-head-bg:#E6EEF7; --cmn-pill-fg:#355A80; --cmn-ask-bg:#FFF4D6; --cmn-ask-fg:#5C4000; --cmn-ask-label:#5C4000; --cmn-done-bg:#E3F4EA; --cmn-done-fg:#1E5B37; --cmn-dialog:#FFFFFF; --cmn-serif:Georgia,'Times New Roman',serif; --cmn-sans:Inter,ui-sans-serif,system-ui,sans-serif;";
-  var DARK = "--cmn-page:var(--surface-muted); --cmn-page-end:var(--surface-muted); --cmn-surface:var(--surface); --cmn-ink:var(--text-body); --cmn-ink-2:var(--text-body); --cmn-muted:var(--text-muted); --cmn-heading:var(--text-strong); --cmn-title:var(--text-strong); --cmn-link:var(--cobalt); --cmn-accent:var(--cobalt); --cmn-gold:var(--gold-accent); --cmn-line:var(--border); --cmn-line-soft:var(--border); --cmn-track:var(--surface-muted); --cmn-pill-bg:var(--surface-muted); --cmn-head-bg:var(--lib-head-bg); --cmn-pill-fg:var(--text-body); --cmn-ask-bg:var(--mustard-fill); --cmn-ask-fg:var(--on-mustard); --cmn-ask-label:var(--mustard-text); --cmn-done-bg:var(--surface-muted); --cmn-done-fg:var(--text-strong); --cmn-dialog:var(--surface-opaque);";
+  var LIGHT = "--cmn-page:#F5FAFF; --cmn-page-end:#EEF6FB; --cmn-surface:#FFFFFF; --cmn-ink:#17243B; --cmn-ink-2:#3E4C61; --cmn-muted:#58677D; --cmn-heading:#082B61; --cmn-title:#072C66; --cmn-link:#0D5BC6; --cmn-mark:#0D5BC6; --cmn-accent:#1671D9; --cmn-gold:#F4B300; --cmn-line:#D9E4EF; --cmn-line-soft:#E8EEF5; --cmn-track:#E3ECF5; --cmn-pill-bg:#EAF4FE; --cmn-head-bg:#E6EEF7; --cmn-pill-fg:#355A80; --cmn-ask-bg:#FFF4D6; --cmn-ask-fg:#5C4000; --cmn-ask-label:#5C4000; --cmn-done-bg:#E3F4EA; --cmn-done-fg:#1E5B37; --cmn-dialog:#FFFFFF; --cmn-serif:Georgia,'Times New Roman',serif; --cmn-sans:Inter,ui-sans-serif,system-ui,sans-serif;";
+  var DARK = "--cmn-page:var(--surface-muted); --cmn-page-end:var(--surface-muted); --cmn-surface:var(--surface); --cmn-ink:var(--text-body); --cmn-ink-2:var(--text-body); --cmn-muted:var(--text-muted); --cmn-heading:var(--text-strong); --cmn-title:var(--text-strong); --cmn-link:var(--link-text); --cmn-mark:var(--cobalt); --cmn-accent:var(--cobalt); --cmn-gold:var(--gold-accent); --cmn-line:var(--border); --cmn-line-soft:var(--border); --cmn-track:var(--surface-muted); --cmn-pill-bg:var(--surface-muted); --cmn-head-bg:var(--lib-head-bg); --cmn-pill-fg:var(--text-body); --cmn-ask-bg:var(--mustard-fill); --cmn-ask-fg:var(--on-mustard); --cmn-ask-label:var(--mustard-text); --cmn-done-bg:var(--surface-muted); --cmn-done-fg:var(--text-strong); --cmn-dialog:var(--surface-opaque);";
   // First Light's roles, as the Commons palette names them (light mode only).
   var REMAP = "--paper:var(--cmn-page); --surface:var(--cmn-surface); --surface-opaque:var(--cmn-surface); --surface-1:var(--cmn-surface); " +
     "--surface-2:var(--cmn-page); --surface-subtle:var(--cmn-page); --surface-muted:var(--cmn-page-end); --text-strong:var(--cmn-heading); " +
-    "--text-body:var(--cmn-ink); --text-muted:var(--cmn-muted); --border:var(--cmn-line); --cobalt:var(--cmn-link); --accent-link:var(--cmn-link); " +
+    "--text-body:var(--cmn-ink); --text-muted:var(--cmn-muted); --border:var(--cmn-line); --link-text:var(--cmn-link); --cobalt:var(--cmn-mark); --accent-link:var(--cmn-mark); " +
     "--focus-ring:var(--cmn-accent);";
   var CSS = [
     SEL + " { " + LIGHT + " }",
@@ -47,8 +47,8 @@
      something is a button or a link and its number takes the link color; the one in use says aria-pressed="true" and keeps a bar under it; a
      figure with nowhere single to go stays plain. A long row adds cpl-figs-grid and stands in even columns. */
   var FIGS = [
-    ".cpl-figs { --fig-act:var(--cobalt); --fig-ink:var(--text-strong); --fig-soft:var(--text-muted); display:flex; flex-wrap:wrap; align-items:start; justify-items:start; gap:20px clamp(24px, 3vw, 46px); margin:0 0 22px; padding:0; list-style:none; }",
-    "#tab-commons .cpl-figs { --fig-act:var(--cmn-link); --fig-ink:var(--cmn-heading); --fig-soft:var(--cmn-muted); }",
+    ".cpl-figs { --fig-act:var(--link-text); --fig-mark:var(--cobalt); --fig-ink:var(--text-strong); --fig-soft:var(--text-muted); display:flex; flex-wrap:wrap; align-items:start; justify-items:start; gap:20px clamp(24px, 3vw, 46px); margin:0 0 22px; padding:0; list-style:none; }",
+    "#tab-commons .cpl-figs { --fig-act:var(--cmn-link); --fig-mark:var(--cmn-mark); --fig-ink:var(--cmn-heading); --fig-soft:var(--cmn-muted); }",
     ".cpl-figs-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(11.5rem, 1fr)); }",
     ".cpl-figs > * { display:flex; flex-direction:column; align-items:flex-start; gap:4px; box-sizing:border-box; min-width:24px; min-height:24px; max-width:14rem; margin:0; padding:0 0 6px; border:0; border-bottom:3px solid transparent; border-radius:0; background:none; box-shadow:none; color:var(--fig-ink); font:inherit; text-align:left; text-decoration:none; }",
     ".cpl-figs > :is(a, button) { cursor:pointer; }",
@@ -59,8 +59,8 @@
     ".cpl-figs > * > :is(.l, .cpl-fig-l, b + span) { display:block; font-size:.92rem; font-weight:600; line-height:1.3; }",
     ".cpl-figs > * > .s { display:block; font-size:.86rem; line-height:1.4; color:var(--fig-soft); }",
     ".cpl-figs > :is(a, button):is(:hover, :focus-visible) > :is(.l, .cpl-fig-l, b + span) { text-decoration:underline; text-underline-offset:3px; }",
-    ".cpl-figs :is(a, button):focus-visible { outline:2px solid var(--fig-act); outline-offset:4px; border-radius:2px; }",
-    ".cpl-figs > [aria-pressed=\"true\"] { border-bottom-color:var(--fig-act); }",
+    ".cpl-figs :is(a, button):focus-visible { outline:2px solid var(--fig-mark); outline-offset:4px; border-radius:2px; }",
+    ".cpl-figs > [aria-pressed=\"true\"] { border-bottom-color:var(--fig-mark); }",
     /* Windows' high contrast paints a clear border; only the figure in use keeps its bar there. */
     "@media (forced-colors: active) { .cpl-figs > * { border-bottom-color:Canvas; } .cpl-figs > [aria-pressed=\"true\"] { border-bottom-color:Highlight; } }",
     /* On a phone the figures stand in two even columns. */

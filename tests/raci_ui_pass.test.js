@@ -72,7 +72,7 @@ check("raci.js: (d) a held-out directory row is not dimmed with opacity",
   check("raci.js: (f) one control rule covers every button this tab draws",
     !!m && /\.raci-copy-btn/.test(m[0]) && /\.raci-tree-reset/.test(m[0]) && /\.raci-upd-act/.test(m[0]) && /\.raci-itemnudge-btn/.test(m[0]));
   check("raci.js: (f) controls are underlined words with no border or fill",
-    /border:0/.test(d) && /background:none/.test(d) && /text-decoration:underline/.test(d) && /color:var\(--cobalt\)/.test(d));
+    /border:0/.test(d) && /background:none/.test(d) && /text-decoration:underline/.test(d) && /color:var\(--link-text\)/.test(d));
   check("raci.js: (f) controls clear 24x24 (WCAG 2.2 SC 2.5.8)", /min-height:24px/.test(d) && /min-width:24px/.test(d));
   check("raci.js: (f) no later rule re-boxes a control",
     !/\.raci-(btn|btn-go|upd-btn|copy-btn|tree-reset|upd-act|itemnudge-btn|filter-nudge)(:hover)?\{[^}]*(border:1px|background:var\(--(navy|surface|gold))/.test(CSS["raci.js"]));

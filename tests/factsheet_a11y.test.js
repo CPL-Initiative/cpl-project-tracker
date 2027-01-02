@@ -153,8 +153,8 @@ const PAIRS = [
   ["faint small-text on card", T("faint"), T("surface"), 4.5], ["faint small-text on paper", T("faint"), T("paper"), 4.5],
   ["seal-blue heading on paper", T("seal-blue"), T("paper"), 4.5], ["seal-blue heading on card", T("seal-blue"), T("surface"), 4.5],
   ["action-bar title on the bar", T("seal-blue"), bar, 4.5],
-  ["link on paper", T("cobalt"), T("paper"), 4.5], ["link on card", T("cobalt"), T("surface"), 4.5],
-  ["link on zebra row", T("cobalt"), T("surface-subtle"), 4.5],
+  ["link on paper", T("link-text"), T("paper"), 4.5], ["link on card", T("link-text"), T("surface"), 4.5],
+  ["link on zebra row", T("link-text"), T("surface-subtle"), 4.5],
   ["hunter on card", T("hunter"), T("surface"), 4.5], ["hunter on the live chip", T("hunter"), chip, 4.5],
   ["mustard-text on card", T("mustard-text"), T("surface"), 4.5], ["mustard-text on paper", T("mustard-text"), T("paper"), 4.5],
   ["mustard-text on the stale chip", T("mustard-text"), stale, 4.5],
@@ -163,7 +163,7 @@ const PAIRS = [
   ["white on the primary button", "#FFFFFF", T("seal-blue"), 4.5],
   ["--on-accent on the cobalt Send and Ask Sierra hover", T("on-accent"), T("cobalt"), 4.5],
   ["--on-accent on the editor's crimson buttons", T("on-accent"), T("crimson"), 4.5],
-  ["skip link text on its own surface", T("cobalt"), T("surface"), 4.5],
+  ["skip link text on its own surface", T("link-text"), T("surface"), 4.5],
   // non-text UI, 3:1
   ["focus ring on paper", T("cobalt"), T("paper"), 3.0], ["focus ring on card", T("cobalt"), T("surface"), 3.0],
   ["focus ring on the navy button", T("mustard-fill"), T("seal-blue"), 3.0],
@@ -181,7 +181,7 @@ check("factsheet.css carries a dark palette", !!D("paper") && D("paper") !== T("
   ["dark: ink on total row", D("ink"), D("surface-muted"), 4.5], ["dark: muted on zebra row", D("muted"), D("surface-subtle"), 4.5],
   ["dark: muted on total row", D("muted"), D("surface-muted"), 4.5], ["dark: faint on total row", D("faint"), D("surface-muted"), 4.5],
   ["dark: seal ink on paper", D("seal-blue-text"), D("paper"), 4.5], ["dark: seal ink on card", D("seal-blue-text"), D("surface"), 4.5],
-  ["dark: link on zebra row", D("cobalt"), D("surface-subtle"), 4.5], ["dark: hunter on card", D("hunter"), D("surface"), 4.5],
+  ["dark: link on zebra row", D("link-text"), D("surface-subtle"), 4.5], ["dark: hunter on card", D("hunter"), D("surface"), 4.5],
   ["dark: crimson on card", D("crimson"), D("surface"), 4.5], ["dark: mustard-text on card", D("mustard-text"), D("surface"), 4.5],
   ["dark: --on-accent on cobalt", D("on-accent"), D("cobalt"), 4.5], ["dark: --on-accent on crimson", D("on-accent"), D("crimson"), 4.5],
   ["dark: white on the navy table head", "#FFFFFF", D("seal-blue"), 4.5],
@@ -221,15 +221,15 @@ check("the injected CSS of the recs list, the stories and the editor carries no 
     used.length >= 9 && !missing.length && !/--sierra-bar-[a-z-]+:\s*#/.test(root), "missing: " + missing.join(", "));
 }
 check("the recs toggle uses First Light's link blue, never the undefined --accent",
-  /\.sw-rec-tg\{[^}]*color:var\(--cobalt\)/.test(RECS) && !/--accent/.test(RECS));
+  /\.sw-rec-tg\{[^}]*color:var\(--link-text\)/.test(RECS) && !/--accent/.test(RECS));
 check("the recs toggle reaches the 24px floor", /\.sw-rec-tg\{[^}]*min-height:24px/.test(RECS));
 // S436 UI pass: the Controls rule (Sam, 2026-10-09) reached the recs toggle and the curator's editor.
 // Blue says clickable (Sam, 2026-12-27: "take off the underlines on the links and just rely on the blue to indicate clickable").
 check("the recs toggle and the Request Adopt link are blue words with no line at rest and no caret glyph; the line returns under the pointer and at keyboard focus",
-  [".sw-rec-tg", ".sw-rec-adopt"].every((k) => new RegExp("\\" + k + "\\{[^}]*color:var\\(--cobalt\\)[^}]*text-decoration:none").test(RECS) &&
+  [".sw-rec-tg", ".sw-rec-adopt"].every((k) => new RegExp("\\" + k + "\\{[^}]*color:var\\(--link-text\\)[^}]*text-decoration:none").test(RECS) &&
     RECS.includes(k + ":is(:hover,:focus-visible){text-decoration:underline;}")) && !/sw-rec-ar/.test(RECS) && !/\u25b8|▸/.test(RECS));
 check("the editor's controls are blue words: no border, no fill, no line at rest, 24px tall",
-  /\.fs-btn\{[^}]*min-height:24px;border:0;[^}]*background:none;color:var\(--cobalt\);[^}]*text-decoration:none/.test(EDIT) &&
+  /\.fs-btn\{[^}]*min-height:24px;border:0;[^}]*background:none;color:var\(--link-text\);[^}]*text-decoration:none/.test(EDIT) &&
   EDIT.includes(".fs-btn:is(:hover,:focus-visible){text-decoration:underline;}") && !/\.fs-reset\{/.test(EDIT)
   && !/\.fs-primary\{[^}]*background:var\(--cobalt\)/.test(EDIT));
 check("resource titles reach 24px", /\.res a\.res-title \{[^}]*min-height: 24px/.test(CSS));
@@ -334,7 +334,7 @@ check("the program reads CPL Initiative, outside Sam's title",
     ["a", ".btn"].every((sel) => /text-decoration:\s*underline/.test(back(sel))) && /text-decoration:\s*none/.test((rules.find(([s]) => s === ".btn") || [])[1] || ""));
   // On its card a resource's title is the one word to press, and navy is the ink of the headings above it.
   check("(i1) CSS: ⭐ a resource's title is link blue, apart from a heading's navy",
-    /color:\s*var\(--cobalt\)/.test((rules.find(([s]) => s === ".res a.res-title") || [])[1] || ""));
+    /color:\s*var\(--link-text\)/.test((rules.find(([s]) => s === ".res a.res-title") || [])[1] || ""));
   const OPT_OUT = [".toc a", ".person .pe a", ".res a.res-title", ".skip-link"];
   const offenders = rules.filter(([sel, body]) => /font-weight:(?!\s*600\b)/.test(body) &&
     sel.split(",").map((s) => s.trim()).some((s) => /(^|[\s>+~])a([.:#\[]|$)|\.skip-link/.test(s) && OPT_OUT.indexOf(s) < 0));

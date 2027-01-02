@@ -478,7 +478,7 @@
     var css =
       ".car-wrap{font-size:.92rem;color:var(--text-strong);text-align:left;}" +
       ".car-toolbar{display:flex;flex-wrap:wrap;gap:.3rem 1.2rem;align-items:center;margin-bottom:.6rem;}" +
-      ".car-btn{border:0;background:none;color:var(--cobalt);font:inherit;font-size:.85rem;font-weight:600;padding:2px 0;min-height:24px;" +
+      ".car-btn{border:0;background:none;color:var(--link-text);font:inherit;font-size:.85rem;font-weight:600;padding:2px 0;min-height:24px;" +
         "cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;border-radius:2px;}" +
       ".car-btn:focus-visible,.car-preview:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px;}" +
       ".car-btn:disabled{color:var(--text-muted);text-decoration:none;cursor:not-allowed;}" +
