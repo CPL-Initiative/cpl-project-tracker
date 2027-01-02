@@ -431,3 +431,80 @@ Sam sent a screenshot: My College at San Diego City College read "not in the Bay
 - The emitter maps each receipt name back to its roster name through the matcher's own resolver and fails on a name it cannot map. A join across two naming systems that misses renders as a finding about the college.
 - Root, not a folder: `scripts/stamp_asset_versions.py` versions root-level `.js` only, so a subfolder file would be served stale after a refresh.
 - Calbright belongs to no region and says so. A college picked in another region with the section closed reads "open to load", never the previous region's "not in this set".
+
+## S881 (2027-01-02): the match mended at its source, and read by hand before it shipped
+
+The college's page told a college to adopt *Fire Technology* for dispatchers, *Personal Computer Servicing* for
+supervisors of personal service workers, and *Business Document Production* for production helpers. It also read
+*Dental Hygienists: Not matched* at colleges that teach dental hygiene.
+
+### Three causes
+
+- **An exception was cut at its first comma.** *Dispatchers, Except Police, Fire, and Ambulance* read *Dispatchers, Fire,
+  and Ambulance*. 27 of the 541 titles carry such a clause and 5 read differently now; none starts a new subject after it.
+- **One everyday word carried a match.** *Production*, *engineer*, *machine*, *computer*, *health*, *food* and 77
+  others never stand alone now. The list and the count of the pairs they made are in the code.
+- **A person never met the trade the person is named for.** *Photographers* and *Photography* share no stem, and a deeper
+  cut is how *engineer* became *engine*. So the two are tied by their endings, which takes both words and cannot land on a
+  third one.
+
+The rule also reads what a title is about (its last field word), its kind of job (a laborer does not manage, and driving
+a truck is not mending one), a word's other sense beside certain words (*construction* beside *fashion*), and four short
+forms as the words they stand for: CNC, HVAC, EMT and IT support, which give 58 more rows a program.
+
+### How it was checked
+
+Two samples were read by hand: one before the rule was settled and one drawn after it, because a sample that shaped a
+rule flatters it. The pairs are `tests/fixtures/occupation_match_pairs.json`, and
+`tests/occupation_matcher_stemming_test.py` prints this table and holds it:
+
+| 317 pairs, all nine regions | Until 2027-01-02 | Now |
+|---|---|---|
+| Right pairs found (of 167) | 111 | 142 |
+| Wrong pairs made (of 92) | 76 | 5 |
+| Precision | 0.594 | 0.966 |
+| Recall | 0.665 | 0.850 |
+
+| Read from the files as shown | Until 2027-01-02 | Now |
+|---|---|---|
+| *Adopt now* rows that hold up (63 each) | 25, and 12 doubtful | 60, and 3 doubtful |
+| Occupations with a program that hold up (63 each) | 27, and 8 doubtful | 58, and 5 doubtful |
+| Found of 45 that the federal crosswalk names | 9 | 17 |
+| Delta's 139 rulings, decision precision and recall | 0.907 and 0.510 | 0.976 and 0.427 |
+
+**A sample of 63 cannot see a wrong occupation that two colleges hold.** So the whole new list was then read by occupation
+and by the words met: the 151 occupations with an *Adopt now* row, every other occupation with a program, and every row that
+stands on a course alone. That took 352 more rows off the lists (*Materials Science* for refractory repairers, *Contracts*
+for farm labor contractors, *Landscape Construction* for construction laborers). A last look at 63 *Adopt now* rows drawn
+by chance from the files as they ship: 62 hold up, and one is doubtful (inspectors and *Construction Management*).
+
+Delta's recall falls because 14 of the 49 occupations it found before rested on a wrong program. **A right answer on wrong
+evidence counts as a hit in a decision score,** so the pairs need a score of their own.
+
+**An outside measure needs no reader:** the federal CIP 2020 to SOC 2018 crosswalk backs 63.7% of the program pairs now and
+backed 31.3% before. It names transfer degrees too, so it measures a change and never decides a pair.
+
+### Tried and dropped
+
+- **Holding a shared job to the word the occupation is about** took 35 program pairs out to remove one wrong one
+  (*Industrial Truck and Tractor Operators* with *Industrial Technology: Operations*). *Data Entry Keyers* lost *Data
+  Entry*, and *Solar Photovoltaic Installers* lost *Solar Installation*.
+- **Calling *air* or *home* an everyday word** took *Heating and Air Conditioning* off Delta's refrigeration mechanics and
+  *Home Care* off home health aides. Each is in `SENSE` instead, beside the words that change its meaning.
+
+### Left unmatched on purpose
+
+- **Doubtful roots:** artist and art, electrician and electricity, distributor and distribution, model and modeling,
+  glazier and glazing (the titles are ceramics). *Machine* meets machinists in a machine shop's titles only, because
+  *Machine Learning* and machine shorthand train none.
+- **Vocabulary, where no word is shared:** police and administration of justice, cooks and culinary arts, childcare and
+  child development, aircraft and aviation, drafting and CAD, surveying and GIS. A synonym layer is the next step, and the
+  crosswalk can check it.
+- **Level:** teaching assistants and teacher permits, computer support and a computer science degree, engineering
+  technicians and a transfer engineering degree, a vocational nurse and *LVN to RN*.
+
+### To run it again
+
+`python3 kb/_build_regional_cpl_opportunity.py --swp-region <code> --occ-region <code> ...` once for each region (40
+seconds for all nine, two at a time), then `python3 kb/_emit_regional_opps_data.py --receipt ...` with the nine receipts.
+Each source is read once a run, and the page's date is the newest source's own (`source_days()`), never the day of the run.

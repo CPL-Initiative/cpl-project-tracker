@@ -7,7 +7,7 @@
 // WHAT THIS GUARDS, each a way the List could mislead a room:
 //   (a) a match made by computer read as a ruling: the List and the panel say faculty confirm it, and on what it was matched;
 //   (b) an occupation the match missed left out in silence, listed as if it had a program, or read as a gap: the match finds
-//       about half of what a college teaches, so the one word is "Not matched", and the lead says what that means in plain
+//       part of what a college teaches, so the one word is "Not matched", and the lead says what that means in plain
 //       sight (January 2, 2027: a college with an active Dental Hygiene degree read "Dental Hygienists: Not yours today");
 //   (c) a credential without its credit recommendations, or one with none shown blank; Statewide and Already on it in words;
 //   (d) "reading", "did not load" and "no list covers this college" taken for one another, or for an empty List;

@@ -62,6 +62,7 @@ at least once), Scheduled (read on a routine). An entry states its current stage
 | Common Cloud: the Unified Invoke lake (statewide) | Found | Courses, Programs, CPL counts | Propose COBI's references as an inbound integration; take program enrollment back |
 | Common Cloud: the InvokeClarity lake (each district) | Found | Courses, Programs | A course and section view with a PeopleSoft district (LACCD, #3198) |
 | COE labor market data | Connected | Programs, Credentials, Exhibits | Refresh to COE's 2025-2030 demand; add COE supply by TOP |
+| The federal CIP 2020 to SOC 2018 crosswalk | Assessed | Programs, Credentials | Bring it in beside the COE list, as the check on a synonym layer |
 | CCCStart (formerly CCCApply), the student ID and info layer for MAP | Found | CPL counts (in MAP) | The lead asks the CO and the CCC Technology Center for an API or event feed for MAP; confirm the steward |
 | Joint Services Transcripts for students who opted in | Asked | CPL counts (in MAP), Credit Recommendations | The CO General Counsel's procedural OK; then a per-college authorized-student feed and a JST request and receipt path into MAP |
 | The Foundation's certification skills | Assessed | Skills, Outcomes, Credit Recommendations | Confirm what the Foundation holds and how it shares it; draft a note for the lead |
@@ -205,11 +206,20 @@ district, LACCD first (#3198). Found by COBIx, 2026-11-13 (#3220), in Figure 4.
 ### COE labor market data
 The Centers of Excellence for Labor Market Research's regional occupational demand (coeccc.net, funded by the CCCCO):
 9 regions and 4,869 region-occupation rows for 2024-2029 in `kb/reference/coe_occupation_demand_2024_2029.json`,
-supplied by the team on September 16, 2026, crossed with each college's programs on September 30
-(`kb/_build_regional_cpl_opportunity.py`; the dated crosswalks moved to the private bucket `cpl-receipts` on
-December 24, 2026). Gap: which CPL opportunities serve a college's local jobs. The crossing's matches are candidates a person has not reviewed. Plan: refresh to COE's 2025-2030 lookup, add
+supplied by the team on September 16, 2026, crossed with each college's programs on September 30 and again on January 2,
+2027 (`kb/_build_regional_cpl_opportunity.py`; the older dated crosswalks live in the private bucket `cpl-receipts`). Gap: which
+CPL opportunities serve a college's local jobs. The crossing's matches are candidates a person has not reviewed. Plan: refresh to COE's 2025-2030 lookup, add
 COE supply by TOP, and confirm the reuse terms for any Lightcast-licensed field. Recorded here by Sky, 2026-11-13
 (S647), from #3220; the file itself was connected in September.
+
+### The federal CIP 2020 to SOC 2018 crosswalk
+The National Center for Education Statistics and the Bureau of Labor Statistics' table of which programs of study prepare
+for which occupations (nces.ed.gov, public, 2020): program codes against the occupation codes that the COE list carries.
+Plug-in: a second signal for the match between a college's programs and its region's occupations, which reads titles
+alone. Measured January 2, 2027: it names a program for 8,168 pairs of a college and an occupation at 117 colleges; the
+match finds 28.0% of them and found 21.8% before its mend, and it backs 63.7% of the program pairs the match makes (31.3%
+before). It names transfer degrees too (Biology for food science technicians), so it checks a match and never makes one.
+Plan: bring the table in beside the COE list and score a synonym layer on it. Found by Sky, 2027-01-02 (S881).
 
 ### CCCStart (formerly CCCApply), the student ID and info layer for MAP
 The CO's new application (the Reimagine Apply initiative, operated by the CCC Technology Center, steward to confirm),
