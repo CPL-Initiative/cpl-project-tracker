@@ -24,8 +24,8 @@
   "subjects-lr-job8-rest-20270101@bot",
   "subjects-lr-job8-aides-20270101@bot"
  ],
- "status": "not applied: waits for Sam's typed yes",
- "ruling": "__SAMS_YES__",
+ "status": "not applied yet",
+ "ruling": "Sam, January 1, 2027, 8:14 PM PT, in session, to \"Should I file all 391 subject listings as recommended?\": \"Yes all\"",
  "staged_by": {
   "who": "COBIx, #3358",
   "refile_sql_sha256": {
@@ -371,9 +371,9 @@
   }
  ],
  "live_read_before": {
-  "at": null,
+  "at": "2027-01-02T04:14:53Z",
   "query": "the 391 keys of the 16 batches, the remaining listings and the 10 nurse aide codes, any field",
-  "result": "not read yet"
+  "result": "none of the 391 keys"
  },
  "declared_rows": "-- declared-rows: public.kb_curation 391 max (add-only)",
  "counted": {
@@ -5547,8 +5547,8 @@
    "batch": "batch_7"
   }
  ],
- "rows_md5": "8205800461f4c8802419859c522e37b6",
- "rows_md5_rule": "md5 of each INSERT row's course_id, a tab and its value, joined by newline, in course_id order; taken again once the yes is filled in",
+ "rows_md5": "c968a820df12cff73c21cd776bbfd20b",
+ "rows_md5_rule": "md5 of each INSERT row's course_id, a tab and its value, joined by newline, in course_id order",
  "left_alone": [
   "the 454 noncredit courses under these codes: antelope_valley CA 1, bakersfield ACDV 13, bakersfield EMLS 13, bakersfield MEDS 4, barstow_community NUAS 3, berkeley_city LIS 3, cabrillo READ 1, chabot ESYS 10, city_of_san_francisco DSPS 20, coastline_community BC 4, coastline_community FN 1, college_of_alameda LIS 1, college_of_the_desert CART 31, college_of_the_desert DSPS 16, college_of_the_desert LIS 4, college_of_the_redwoods READ 1, college_of_the_siskiyous PEFI 3, columbia COMP 5, columbia NURSE 1, columbia SKLDV 1, contra_costa LARAZ 2, cuesta HOSP 4, cuesta PDS 4, cypress CTRP 13, diablo_valley BUSEN 2, evergreen_valley DLIT 9, evergreen_valley EDIT 4, evergreen_valley II 1, folsom_lake LTAT 1, foothill ALTW 6, fresno_city EMLS 20, long_beach_city BARB 7, long_beach_city COSA 33, long_beach_city LEARN 2, long_beach_city READ 4, los_angeles_pierce BSICSKL 14, madera VESL 3, merritt LIS 3, merritt MEDAS 6, mission INS 3, modesto_junior ELIC 15, moorpark COL 3, moreno_valley ALR 1, moreno_valley ENP 13, mt_san_antonio ACCS 29, norco ALR 1, norco ENP 13, norco SCA 1, ohlone BSM 13, orange_coast NS 2, oxnard PG 1, reedley DEVSER 2, riverside_city ENP 13, san_bernardino_valley PSYTCH 2, san_bernardino_valley READ 1, san_jose_city DISABLED STUDENTS PROGRAMS AND SERVICES (DSPS) 8, san_jose_city HEALTH SCIENCES (HSCI) 3, santa_barbara_city COMP 2, santa_barbara_city DSPS 2, santa_rosa_junior CSKL 12, santa_rosa_junior DRD 3, santa_rosa_junior EMLS 32, santa_rosa_junior LIR 1, sierra RISE 1, sierra SKDV 1, yuba LEARN 2",
   "the same letters at other colleges, held since December 16 (kb/reference/subjects_d1_peer_votes_2026-12-16.csv): AQUA (line 66), ca_ada (Aquatics), college_of_san_mateo (Aquatics)",
@@ -5638,7 +5638,7 @@
     "aides": 10
    },
    "yes_not_filled_in": 0,
-   "rows_md5": "8205800461f4c8802419859c522e37b6"
+   "rows_md5": "c968a820df12cff73c21cd776bbfd20b"
   },
   "sql": "with mine as (select course_id, value, split_part(reviewer_email, '-', 4) as batch from public.kb_curation where field = 'subject_decision' and reviewer_email in ('subjects-lr-job8-b5-20270101@bot', 'subjects-lr-job8-b6-20270101@bot', 'subjects-lr-job8-b7-20270101@bot', 'subjects-lr-job8-b8-20270101@bot', 'subjects-lr-job8-b9-20270101@bot', 'subjects-lr-job8-b10-20270101@bot', 'subjects-lr-job8-b11-20270101@bot', 'subjects-lr-job8-b12-20270101@bot', 'subjects-lr-job8-b13-20270101@bot', 'subjects-lr-job8-b14-20270101@bot', 'subjects-lr-job8-b15-20270101@bot', 'subjects-lr-job8-b16-20270101@bot', 'subjects-lr-job8-b17-20270101@bot', 'subjects-lr-job8-b18-20270101@bot', 'subjects-lr-job8-b19-20270101@bot', 'subjects-lr-job8-b20-20270101@bot', 'subjects-lr-job8-rest-20270101@bot', 'subjects-lr-job8-aides-20270101@bot')) select json_build_object('filed', (select count(*) from mine), 'by_batch', (select json_object_agg(batch, n order by batch) from (select batch, count(*) as n from mine group by batch) b), 'yes_not_filled_in', (select count(*) from mine where value like '%SAMS_YES%'), 'rows_md5', (select md5(string_agg(course_id || chr(9) || value, chr(10) order by course_id collate \"C\")) from mine)) as live",
   "file_read_back": {
