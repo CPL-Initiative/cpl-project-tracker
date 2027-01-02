@@ -8694,7 +8694,7 @@
         "top_code": "0502.00: Accounting"
       }
     ],
-    "BUSI M1084": [
+    "ACCT M1118": [
       {
         "college": "College of the Siskiyous",
         "control_number": "CCC000639902",
@@ -17483,7 +17483,7 @@
         "top_code": "0837.00: Health Education"
       }
     ],
-    "WELD M9046": [
+    "CNST M9046": [
       {
         "college": "Cerritos College",
         "control_number": "CCC000384458",
@@ -20454,7 +20454,7 @@
         "top_code": "0101.00: Agriculture Technology and Sciences, General"
       }
     ],
-    "AGMA M1023": [
+    "AGEN M1023": [
       {
         "college": "Allan Hancock College",
         "control_number": "CCC000534571",
@@ -21570,7 +21570,7 @@
         "top_code": "0837.00: Health Education"
       }
     ],
-    "SOCS M1008": [
+    "GERO M1008": [
       {
         "college": "Coastline Community College",
         "control_number": "CCC000416173",
@@ -29165,7 +29165,7 @@
         "top_code": "0410.00: Anatomy and Physiology"
       }
     ],
-    "AGAS M1033": [
+    "ANTM M1033": [
       {
         "college": "Moorpark College",
         "control_number": "CCC000564444",
@@ -29185,7 +29185,7 @@
         "top_code": "0102.00: Animal Science"
       }
     ],
-    "AGAS M1037": [
+    "BIOL M1324": [
       {
         "college": "Moorpark College",
         "control_number": "CCC000428509",
@@ -29243,7 +29243,7 @@
         "top_code": "0102.00: Animal Science"
       }
     ],
-    "AGAS M1038": [
+    "ANTM M1038": [
       {
         "college": "Moorpark College",
         "control_number": "CCC000599282",
@@ -29263,7 +29263,7 @@
         "top_code": "0102.00: Animal Science"
       }
     ],
-    "AGAS M1043": [
+    "ANTM M1043": [
       {
         "college": "Moorpark College",
         "control_number": "CCC000599281",
@@ -30428,7 +30428,7 @@
         "top_code": "0102.00: Animal Science"
       }
     ],
-    "AGAS M1129": [
+    "VETT M1129": [
       {
         "college": "Modesto Junior College",
         "control_number": "CCC000162723",
@@ -39152,7 +39152,7 @@
         "top_code": "1002.30: Ceramics"
       }
     ],
-    "ARCH M1009": [
+    "DRAF M1095": [
       {
         "college": "Cabrillo College",
         "control_number": "CCC000361317",
@@ -40601,7 +40601,7 @@
         "top_code": "0201.00: Architecture and Architectural Technology"
       }
     ],
-    "ARCH M1112": [
+    "INTD M1112": [
       {
         "college": "College of the Canyons",
         "control_number": "CCC000253399",
@@ -52983,7 +52983,7 @@
         "top_code": "1001.00: Fine Arts, General"
       }
     ],
-    "ARTS M1164": [
+    "INTD M1164": [
       {
         "college": "Ohlone College",
         "control_number": "CCC000169108",
@@ -74311,7 +74311,7 @@
         "top_code": "0850.00: Sign Language"
       }
     ],
-    "MANU M1016": [
+    "HVAC M1127": [
       {
         "college": "San Joaquin Delta College",
         "control_number": "CCC000354087",
@@ -76749,7 +76749,7 @@
         "top_code": "0948.00: Automotive Technology"
       }
     ],
-    "INDT M1018": [
+    "AUTO M1323": [
       {
         "college": "Southwestern College",
         "control_number": "CCC000628995",
@@ -90025,7 +90025,7 @@
         "top_code": "0514.00: Office Technology/Office Computer Applications"
       }
     ],
-    "BUSI M1246": [
+    "ITIS M1635": [
       {
         "college": "Santa Ana College",
         "control_number": "CCC000409742",
@@ -90085,7 +90085,7 @@
         "top_code": "0506.00: Business Management"
       }
     ],
-    "BUSI M1176": [
+    "MATH M1365": [
       {
         "college": "Madera College",
         "control_number": "CCC000615263",
@@ -90163,7 +90163,7 @@
         "top_code": "0506.30: Management Development and Supervision"
       }
     ],
-    "BUSI M1327": [
+    "HOSP M1327": [
       {
         "college": "City College of San Francisco",
         "control_number": "CCC000368251",
@@ -90484,7 +90484,7 @@
         "top_code": "2105.50: Police Academy"
       }
     ],
-    "BUSI M1444": [
+    "ITIS M1636": [
       {
         "college": "Santa Ana College",
         "control_number": "CCC000599814",
@@ -103625,7 +103625,7 @@
         "top_code": "0501.00: Business and Commerce, General"
       }
     ],
-    "BSOT M1108": [
+    "BUSI M1524": [
       {
         "college": "Antelope Valley College",
         "control_number": "CCC000615545",
@@ -108815,7 +108815,7 @@
         "top_code": "0502.10: Tax Studies"
       }
     ],
-    "FCSH M1038": [
+    "RMGT M1038": [
       {
         "college": "College of the Desert",
         "control_number": "CCC000635050",
@@ -122444,7 +122444,7 @@
         "top_code": "0512.00: Insurance"
       }
     ],
-    "BUSI M1217": [
+    "BSOT M1264": [
       {
         "college": "Modesto Junior College",
         "control_number": "CCC000655004",
@@ -131841,7 +131841,7 @@
         "top_code": "1305.00: Child Development/Early Care and Education"
       }
     ],
-    "INDT M1060": [
+    "ELEC M1133": [
       {
         "college": "Allan Hancock College",
         "control_number": "CCC000437218",
@@ -131881,7 +131881,7 @@
         "top_code": "0934.10: Computer Electronics"
       }
     ],
-    "INDT M1073": [
+    "CARP M1074": [
       {
         "college": "Allan Hancock College",
         "control_number": "CCC000437206",
@@ -131910,7 +131910,7 @@
         "top_code": "0934.10: Computer Electronics"
       }
     ],
-    "INDT M1001": [
+    "ELMT M1001": [
       {
         "college": "Allan Hancock College",
         "control_number": "CCC000437212",
@@ -144187,7 +144187,7 @@
         "top_code": "0702.10: Software Applications"
       }
     ],
-    "ITIS M1060": [
+    "MULT M1187": [
       {
         "college": "De Anza College",
         "control_number": "CCC000646063",
@@ -148642,7 +148642,7 @@
         "top_code": "0702.00: Computer Information Systems"
       }
     ],
-    "ITIS M1131": [
+    "CSIS M1497": [
       {
         "college": "Bakersfield College",
         "control_number": "CCC000642997",
@@ -161127,7 +161127,7 @@
         "top_code": "0957.00: Civil and Construction Management Technology"
       }
     ],
-    "CRIM M1126": [
+    "PCST M1126": [
       {
         "college": "Gavilan College",
         "control_number": "CCC000333149",
@@ -161303,7 +161303,7 @@
         "top_code": "1005.00: Commercial Music"
       }
     ],
-    "NRSR M1011": [
+    "HTEC M1119": [
       {
         "college": "Solano Community College",
         "control_number": "CCC000563067",
@@ -161332,7 +161332,7 @@
         "top_code": "1230.30: Certified Nurse Assistant"
       }
     ],
-    "NRSR M1032": [
+    "HTEC M1122": [
       {
         "college": "Southwestern College",
         "control_number": "CCC000512451",
@@ -161352,7 +161352,7 @@
         "top_code": "1230.30: Certified Nurse Assistant"
       }
     ],
-    "NRSR M1033": [
+    "HTEC M1123": [
       {
         "college": "Southwestern College",
         "control_number": "CCC000096946",
@@ -161392,7 +161392,7 @@
         "top_code": "1230.30: Certified Nurse Assistant"
       }
     ],
-    "NRSR M9003": [
+    "HTEC M9028": [
       {
         "college": "Crafton Hills College",
         "control_number": "CCC000639480",
@@ -161421,7 +161421,7 @@
         "top_code": "1230.30: Certified Nurse Assistant"
       }
     ],
-    "NRSR M9004": [
+    "HTEC M9029": [
       {
         "college": "Crafton Hills College",
         "control_number": "CCC000639479",
@@ -161470,7 +161470,7 @@
         "top_code": "1230.30: Certified Nurse Assistant"
       }
     ],
-    "NRSR M9007": [
+    "HTEC M9031": [
       {
         "college": "Crafton Hills College",
         "control_number": "CCC000633019",
@@ -169986,7 +169986,7 @@
         "top_code": "1506.00: Speech Communication"
       }
     ],
-    "HUMA M1057": [
+    "COUN M1210": [
       {
         "college": "College of the Siskiyous",
         "control_number": "CCC000517344",
@@ -171861,7 +171861,7 @@
         "top_code": "0702.00: Computer Information Systems"
       }
     ],
-    "BSOT M1043": [
+    "ITIS M1634": [
       {
         "college": "Folsom Lake College",
         "control_number": "CCC000636697",
@@ -185773,7 +185773,7 @@
         "top_code": "0708.00: Computer Infrastructure and Support"
       }
     ],
-    "COMP M1070": [
+    "MULT M1186": [
       {
         "college": "Palomar College",
         "control_number": "CCC000595707",
@@ -188662,7 +188662,7 @@
         "top_code": "1306.30: Culinary Arts"
       }
     ],
-    "CULN M1141": [
+    "AGPR M1141": [
       {
         "college": "San Joaquin Delta College",
         "control_number": "CCC000621085",
@@ -188789,7 +188789,7 @@
         "top_code": "0104.00: Viticulture, Enology and Wine Business"
       }
     ],
-    "CULN M1157": [
+    "AGPR M1157": [
       {
         "college": "San Joaquin Delta College",
         "control_number": "CCC000621083",
@@ -189119,7 +189119,7 @@
         "top_code": "1307.10: Restaurant and Food Services and Management"
       }
     ],
-    "FCSH M1040": [
+    "RMGT M1040": [
       {
         "college": "Contra Costa College",
         "control_number": "CCC000255058",
@@ -231816,7 +231816,7 @@
         "top_code": "0952.20: Electrical"
       }
     ],
-    "ELCT M1018": [
+    "ITIS M1638": [
       {
         "college": "Victor Valley College",
         "control_number": "CCC000261542",
@@ -233452,7 +233452,7 @@
         "top_code": "0303.00: Environmental Technology"
       }
     ],
-    "INDT M1022": [
+    "ELET M1095": [
       {
         "college": "San Bernardino Valley College",
         "control_number": "CCC000428790",
@@ -261835,7 +261835,7 @@
         "top_code": "0514.00: Office Technology/Office Computer Applications"
       }
     ],
-    "HVAC M1031": [
+    "ENVS M1120": [
       {
         "college": "City College of San Francisco",
         "control_number": "CCC000505426",
@@ -282978,7 +282978,7 @@
         "top_code": "0934.00: Electronics and Electric Technology"
       }
     ],
-    "INDT M1051": [
+    "ELET M1096": [
       {
         "college": "American River College",
         "control_number": "CCC000320321",
@@ -283448,7 +283448,7 @@
         "top_code": "0934.00: Electronics and Electric Technology"
       }
     ],
-    "INDT M1053": [
+    "ELET M1097": [
       {
         "college": "American River College",
         "control_number": "CCC000203980",
@@ -283468,7 +283468,7 @@
         "top_code": "0934.30: Telecommunications Technology"
       }
     ],
-    "INDT M1100": [
+    "ELMT M1100": [
       {
         "college": "American River College",
         "control_number": "CCC000556197",
@@ -283524,7 +283524,7 @@
         "top_code": "0956.00: Manufacturing and Industrial Technology"
       }
     ],
-    "ELET M1068": [
+    "ELMT M1068": [
       {
         "college": "Saddleback College",
         "control_number": "CCC000640021",
@@ -302789,7 +302789,7 @@
         "top_code": "2133.00: Fire Technology"
       }
     ],
-    "PUBS M1002": [
+    "FIRE M1485": [
       {
         "college": "Cosumnes River College",
         "control_number": "CCC000624262",
@@ -309553,7 +309553,7 @@
         "top_code": "2133.00: Fire Technology"
       }
     ],
-    "AGMA M1114": [
+    "AGEN M1114": [
       {
         "college": "Bakersfield College",
         "control_number": "CCC000587754",
@@ -316459,7 +316459,7 @@
         "top_code": "2105.00: Administration of Justice"
       }
     ],
-    "AGRI M1127": [
+    "ENVR M1127": [
       {
         "college": "Bakersfield College",
         "control_number": "CCC000229427",
@@ -319708,7 +319708,7 @@
         "top_code": "2104.00: Human Services"
       }
     ],
-    "BRDC M1016": [
+    "FTVE M1168": [
       {
         "college": "Santa Barbara City College",
         "control_number": "CCC000595663",
@@ -336108,7 +336108,7 @@
         "top_code": "1030.00: Graphic Art and Design"
       }
     ],
-    "GFCD M9002": [
+    "MULT M9037": [
       {
         "college": "Fresno City College",
         "control_number": "CCC000617933",
@@ -337381,7 +337381,7 @@
         "top_code": "1208.20: Administrative Medical Assisting"
       }
     ],
-    "HLTH M1004": [
+    "HTEC M1111": [
       {
         "college": "Cerro Coso Community College",
         "control_number": "CCC000532292",
@@ -350241,7 +350241,7 @@
         "top_code": "1208.00: Medical Assisting"
       }
     ],
-    "HLTH M1036": [
+    "HTEC M1117": [
       {
         "college": "Reedley College",
         "control_number": "CCC000511905",
@@ -350518,7 +350518,7 @@
         "top_code": "0837.00: Health Education"
       }
     ],
-    "HLTH M9006": [
+    "HTEC M9026": [
       {
         "college": "Riverside City College",
         "control_number": "CCC000610905",
@@ -350992,7 +350992,7 @@
         "top_code": "1305.00: Child Development/Early Care and Education"
       }
     ],
-    "HLTH M9023": [
+    "HTEC M9027": [
       {
         "college": "San Diego College of Continuing Education",
         "control_number": "CCC000549124",
@@ -356141,7 +356141,7 @@
         "top_code": "1205.10: Phlebotomy"
       }
     ],
-    "SOCS M1020": [
+    "COUN M1211": [
       {
         "college": "Fresno City College",
         "control_number": "CCC000304199",
@@ -356483,7 +356483,7 @@
         "top_code": "2104.00: Human Services"
       }
     ],
-    "HLTH M1022": [
+    "HTEC M1114": [
       {
         "college": "Rio Hondo College",
         "control_number": "CCC000561981",
@@ -356503,7 +356503,7 @@
         "top_code": "1230.80: Home Health Aide"
       }
     ],
-    "HLTH M1021": [
+    "HTEC M1113": [
       {
         "college": "Rio Hondo College",
         "control_number": "CCC000561980",
@@ -356599,7 +356599,7 @@
         "top_code": "2104.00: Human Services"
       }
     ],
-    "HLTH M1005": [
+    "HTEC M1112": [
       {
         "college": "Coalinga College",
         "control_number": "CCC000645881",
@@ -365807,7 +365807,7 @@
         "top_code": "0956.00: Manufacturing and Industrial Technology"
       }
     ],
-    "FASH M1020": [
+    "INTD M1051": [
       {
         "college": "Fullerton College",
         "control_number": "CCC000658944",
@@ -372018,7 +372018,7 @@
         "top_code": "0708.10: Computer Networking"
       }
     ],
-    "INDT M1032": [
+    "CNST M1191": [
       {
         "college": "American River College",
         "control_number": "CCC000185761",
@@ -372038,7 +372038,7 @@
         "top_code": "0956.40: Sheet Metal and Structural Metal"
       }
     ],
-    "INDT M1040": [
+    "CNST M1192": [
       {
         "college": "American River College",
         "control_number": "CCC000325392",
@@ -372058,7 +372058,7 @@
         "top_code": "0956.40: Sheet Metal and Structural Metal"
       }
     ],
-    "WELD M1181": [
+    "CNST M1199": [
       {
         "college": "American River College",
         "control_number": "CCC000292837",
@@ -372087,7 +372087,7 @@
         "top_code": "0956.40: Sheet Metal and Structural Metal"
       }
     ],
-    "INDT M1094": [
+    "CNST M1193": [
       {
         "college": "American River College",
         "control_number": "CCC000275518",
@@ -372136,7 +372136,7 @@
         "top_code": "0956.40: Sheet Metal and Structural Metal"
       }
     ],
-    "INDT M1026": [
+    "CNST M1190": [
       {
         "college": "Cerritos College",
         "control_number": "CCC000644368",
@@ -416833,7 +416833,7 @@
         "top_code": "1030.00: Graphic Art and Design"
       }
     ],
-    "EDTC M1002": [
+    "GFCD M1067": [
       {
         "college": "Foothill College",
         "control_number": "CCC000534160",
@@ -419115,7 +419115,7 @@
         "top_code": "1208.20: Administrative Medical Assisting"
       }
     ],
-    "NRSR M1052": [
+    "HTEC M1127": [
       {
         "college": "Cabrillo College",
         "control_number": "CCC000595418",
@@ -436830,7 +436830,7 @@
         "top_code": "0947.00: Diesel Technology"
       }
     ],
-    "AGMA M1073": [
+    "SMEN M1073": [
       {
         "college": "Bakersfield College",
         "control_number": "CCC000560631",
@@ -475533,7 +475533,7 @@
         "top_code": "1270.00: Kinesiology"
       }
     ],
-    "HLTH M1044": [
+    "SONO M1044": [
       {
         "college": "Orange Coast College",
         "control_number": "CCC000649574",
@@ -475553,7 +475553,7 @@
         "top_code": "1212.00: Electro-Neurodiagnostic Technology"
       }
     ],
-    "HLTH M1111": [
+    "SONO M1111": [
       {
         "college": "Orange Coast College",
         "control_number": "CCC000453002",
@@ -475573,7 +475573,7 @@
         "top_code": "1212.00: Electro-Neurodiagnostic Technology"
       }
     ],
-    "HLTH M1156": [
+    "SONO M1156": [
       {
         "college": "Orange Coast College",
         "control_number": "CCC000649746",
@@ -475593,7 +475593,7 @@
         "top_code": "1212.00: Electro-Neurodiagnostic Technology"
       }
     ],
-    "HLTH M1031": [
+    "SONO M1031": [
       {
         "college": "Orange Coast College",
         "control_number": "CCC000649747",
@@ -475613,7 +475613,7 @@
         "top_code": "1212.00: Electro-Neurodiagnostic Technology"
       }
     ],
-    "HLTH M1098": [
+    "SONO M1098": [
       {
         "college": "Orange Coast College",
         "control_number": "CCC000109419",
@@ -476826,7 +476826,7 @@
         "top_code": "4930.13: Academic Guidance"
       }
     ],
-    "HLTH M1037": [
+    "HTEC M1118": [
       {
         "college": "Los Angeles Mission College",
         "control_number": "CCC000625388",
@@ -477278,7 +477278,7 @@
         "top_code": "1230.10: Registered Nursing"
       }
     ],
-    "NRSR M1037": [
+    "HTEC M1126": [
       {
         "college": "Barstow Community College",
         "control_number": "CCC000637585",
@@ -477307,7 +477307,7 @@
         "top_code": "1230.30: Certified Nurse Assistant"
       }
     ],
-    "NRSR M9006": [
+    "HTEC M9030": [
       {
         "college": "Barstow Community College",
         "control_number": "CCC000637587",
@@ -477327,7 +477327,7 @@
         "top_code": "1230.30: Certified Nurse Assistant"
       }
     ],
-    "NRSR M9008": [
+    "HTEC M9032": [
       {
         "college": "Barstow Community College",
         "control_number": "CCC000637588",
@@ -478010,7 +478010,7 @@
         "top_code": "1230.30: Certified Nurse Assistant"
       }
     ],
-    "NRSR M1034": [
+    "HTEC M1124": [
       {
         "college": "College of the Siskiyous",
         "control_number": "CCC000454879",
@@ -478084,7 +478084,7 @@
         "top_code": "1230.30: Certified Nurse Assistant"
       }
     ],
-    "NRSR M1027": [
+    "HTEC M1120": [
       {
         "college": "Los Angeles Southwest College",
         "control_number": "CCC000465302",
@@ -478723,7 +478723,7 @@
         "top_code": "1230.10: Registered Nursing"
       }
     ],
-    "NRSR M1028": [
+    "HTEC M1121": [
       {
         "college": "American River College",
         "control_number": "CCC000640411",
@@ -481358,7 +481358,7 @@
         "top_code": "1230.20: Licensed Vocational Nursing"
       }
     ],
-    "HLTH M1033": [
+    "HTEC M1115": [
       {
         "college": "American River College",
         "control_number": "CCC000601009",
@@ -481585,7 +481585,7 @@
         "top_code": "1230.30: Certified Nurse Assistant"
       }
     ],
-    "NRSR M1036": [
+    "HTEC M1125": [
       {
         "college": "Chaffey College",
         "control_number": "CCC000623791",
@@ -529092,7 +529092,7 @@
         "top_code": "2001.00: Psychology, General"
       }
     ],
-    "CDEV M1183": [
+    "PSYC M1183": [
       {
         "college": "Foothill College",
         "control_number": "CCC000533358",
@@ -544226,7 +544226,7 @@
         "top_code": "1230.20: Licensed Vocational Nursing"
       }
     ],
-    "HLTH M1160": [
+    "NRSR M1300": [
       {
         "college": "Citrus College",
         "control_number": "CCC000460214",
@@ -582522,7 +582522,7 @@
         "top_code": "2201.10: Women's Studies"
       }
     ],
-    "CNST M1012": [
+    "WWKC M1012": [
       {
         "college": "Cerritos College",
         "control_number": "CCC000592780",
@@ -583063,7 +583063,7 @@
         "top_code": "1501.00: English"
       }
     ],
-    "SOCS M9001": [
+    "HIST M9006": [
       {
         "college": "Monterey Peninsula College",
         "control_number": "CCC000509053",
@@ -605553,7 +605553,7 @@
         "top_code": "1225.00: Radiologic Technology"
       }
     ],
-    "HLTH M1227": [
+    "SONO M1227": [
       {
         "college": "Orange Coast College",
         "control_number": "CCC000646769",

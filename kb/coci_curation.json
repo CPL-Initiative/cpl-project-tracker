@@ -2,8 +2,13 @@
   "_about": "Human curation overlay for the COCI staging KB. Git-canonical and reviewable. Synced from the Supabase kb_curation table by kb/_apply_curation.py, then applied on top of the AI-drafted coci_* files by excel_to_dashboard.py (export_unified_courses) so curation is regen-safe. Keyed by course_id (M-ID / UC cluster / C-ID). Does NOT touch curated common_courses.json / course_crosswalk.json.",
   "_synced_from": "Supabase project hvuwhnbuahrtptokpqfh, table public.kb_curation",
   "_synced_at": "2027-01-02T06:20:50Z",
-  "count": 31375,
+  "count": 31538,
   "curations": {
+    "ACCT M10GG": {
+      "cross_listed_disciplines": "Business",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
     "ACCT M1110": {
       "cross_listed_disciplines": "Business",
       "reviewed_by": "cobix@bot",
@@ -52,6 +57,11 @@
       "reviewed_at": "2026-12-18T17:50:19.163026+00:00",
       "discipline": "Accounting",
       "unified_title": "Accounting for QuickBooks for Certification"
+    },
+    "ACCT M1118": {
+      "cross_listed_disciplines": "Business",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
     },
     "ACCT M1128": {
       "discipline": "Accounting",
@@ -139,6 +149,21 @@
       "discipline": "Addiction Paraprofessional Training",
       "reviewed_by": "trailcrew-ccr3-s112@bot",
       "reviewed_at": "2026-07-12T21:17:48.970211+00:00"
+    },
+    "ADDS M10AF": {
+      "cross_listed_disciplines": "Counseling",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
+    "ADDS M10AK": {
+      "cross_listed_disciplines": "Counseling",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
+    "ADDS M10BA": {
+      "cross_listed_disciplines": "Counseling",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
     },
     "ADDS M1109": {
       "unified_title": "The Physiology and Pharmacology of Psychoactive Drugs",
@@ -361,11 +386,6 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
-    "AGAS M1018": {
-      "unified_title": "Zoo Work Skills First Year Spring",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
     "AGAS M1019": {
       "unified_title": "Sheep and Meat Goat Science",
       "reviewed_by": "automerge-titlelane-v1@bot",
@@ -373,11 +393,6 @@
     },
     "AGAS M1020": {
       "unified_title": "Introduction to Livestock Presentation",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
-    "AGAS M1021": {
-      "unified_title": "Zoo Work Skills Second Year-Spring",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -397,7 +412,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "AGAS M1047": {
-      "merge_into": "AGRI M1127",
+      "merge_into": "ENVR M1127",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -507,11 +522,6 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "AGAS M10GF": {
-      "merge_into": "AGAS M1008",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
-    "AGAS M10GJ": {
       "merge_into": "AGAS M1008",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
@@ -702,17 +712,17 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "AGAS M10RQ": {
-      "merge_into": "AGAS M1018",
+      "merge_into": "ANTM M1018",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "AGAS M10RT": {
-      "merge_into": "AGAS M1021",
+      "merge_into": "ANTM M1021",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "AGAS M10SH": {
-      "merge_into": "AGAS M1018",
+      "merge_into": "ANTM M1018",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -777,12 +787,12 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "AGAS M10WY": {
-      "merge_into": "AGAS M1021",
+      "merge_into": "ANTM M1021",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "AGAS M10WZ": {
-      "merge_into": "AGAS M1021",
+      "merge_into": "ANTM M1021",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -944,6 +954,37 @@
       "merge_into": "HORT M1073",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    "AGEN M1023": {
+      "cross_listed_disciplines": "Agricultural Production",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
+    "AGEN M10BE": {
+      "cross_listed_disciplines": "Agricultural Production",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
+    "AGEN M10PJ": {
+      "cross_listed_disciplines": "Agricultural Production",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
+    "AGEN M10QV": {
+      "cross_listed_disciplines": "Agricultural Production",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
+    "AGEN M10QW": {
+      "cross_listed_disciplines": "Agricultural Production",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
+    "AGEN M1114": {
+      "unified_title": "Hydraulics",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00",
+      "cross_listed_disciplines": "Agricultural Production"
     },
     "AGEQ M1003": {
       "unified_title": "Western Riding & Horsemanship",
@@ -1195,11 +1236,6 @@
       "discipline": "Agriculture",
       "reviewed_by": "trailcrew-ccr1-s111@bot",
       "reviewed_at": "2026-07-10T19:23:34.208558+00:00"
-    },
-    "AGMA M1114": {
-      "unified_title": "Hydraulics",
-      "reviewed_by": "automerge-v1@bot",
-      "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "AGMA M9001": {
       "unified_title": "Mobile Electrical Systems Symbols & Schematics",
@@ -1571,6 +1607,17 @@
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
+    "AGPR M1141": {
+      "unified_title": "Introduction to Viticulture, Winemaking, and Wines of the World",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00",
+      "cross_listed_disciplines": "Culinary Arts/Food Technology"
+    },
+    "AGPR M1157": {
+      "cross_listed_disciplines": "Culinary Arts/Food Technology",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
     "AGPS M1001": {
       "unified_title": "Plant Identification and Usage 1",
       "reviewed_by": "automerge-titlelane-v1@bot",
@@ -1817,7 +1864,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "AGPS M10FO": {
-      "merge_into": "CULN M1141",
+      "merge_into": "AGPR M1141",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
@@ -2227,12 +2274,12 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "AGRI M10MK": {
-      "merge_into": "AGRI M1127",
+      "merge_into": "ENVR M1127",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "AGRI M10MM": {
-      "merge_into": "AGRI M1127",
+      "merge_into": "ENVR M1127",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -2272,7 +2319,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "AGRI M10OR": {
-      "merge_into": "AGRI M1127",
+      "merge_into": "ENVR M1127",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -2402,7 +2449,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "AGRI M10VD": {
-      "merge_into": "AGRI M1127",
+      "merge_into": "ENVR M1127",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -2432,12 +2479,7 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "AGRI M1123": {
-      "merge_into": "AGRI M1127",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
-    "AGRI M1127": {
-      "unified_title": "Introduction to Wildlife Ecology and Management",
+      "merge_into": "ENVR M1127",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -3585,6 +3627,21 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
+    "ANTM M1018": {
+      "unified_title": "Zoo Work Skills First Year Spring",
+      "reviewed_by": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    "ANTM M1021": {
+      "unified_title": "Zoo Work Skills Second Year-Spring",
+      "reviewed_by": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    "ANTM M10AA": {
+      "cross_listed_disciplines": "Biological Sciences",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
     "APT M10AJ": {
       "merge_into": "AVIA M1004",
       "reviewed_by": "automerge-titlelane-v1@bot",
@@ -3813,13 +3870,8 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
-    "ARCH M1009": {
-      "unified_title": "Advanced AutoCAD",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
     "ARCH M1010": {
-      "merge_into": "ARCH M1009",
+      "merge_into": "DRAF M1095",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -7752,7 +7804,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ARTS M11PN": {
-      "merge_into": "ARTS M1557",
+      "merge_into": "GFCD M1557",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -9614,11 +9666,6 @@
     },
     "ARTS M1556": {
       "unified_title": "Acrylic Painting: Abstract",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
-    "ARTS M1557": {
-      "unified_title": "Adobe InDesign – Page Layout",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -14986,11 +15033,6 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
-    "AUTO M1012": {
-      "merge_into": "DIES M1042",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
     "AUTO M1013": {
       "merge_into": "AUTO M1049",
       "reviewed_by": "automerge-titlelane-v1@bot",
@@ -15637,15 +15679,10 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
-    "AUTO M10GR": {
-      "merge_into": "HVAC M1110",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
     "AUTO M10GS": {
-      "merge_into": "HVAC M1110",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "AUTO M10GR",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
     },
     "AUTO M10GT": {
       "merge_into": "AUTO M1029",
@@ -15653,9 +15690,9 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "AUTO M10GU": {
-      "merge_into": "DIES M1042",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "AUTO M1012",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
     },
     "AUTO M10GY": {
       "merge_into": "AUTO M1031",
@@ -15683,9 +15720,9 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "AUTO M10HH": {
-      "merge_into": "DIES M1042",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "AUTO M1012",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
     },
     "AUTO M10HJ": {
       "merge_into": "AUTO M1230",
@@ -16152,11 +16189,6 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
-    "AUTO M10NL": {
-      "merge_into": "DIES M1027",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
     "AUTO M10NM": {
       "merge_into": "DIES M1020",
       "reviewed_by": "automerge-titlelane-v1@bot",
@@ -16523,9 +16555,9 @@
       "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "AUTO M10SQ": {
-      "merge_into": "DIES M1027",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "AUTO M10NL",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
     },
     "AUTO M10SS": {
       "merge_into": "AUTO M1139",
@@ -17861,7 +17893,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "AUTO M11LV": {
-      "merge_into": "AGMA M1114",
+      "merge_into": "AGEN M1114",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
@@ -17966,9 +17998,9 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "AUTO M11NC": {
-      "merge_into": "DIES M1027",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "AUTO M10NL",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
     },
     "AUTO M11ND": {
       "merge_into": "AUTO M1101",
@@ -18084,6 +18116,21 @@
       "discipline": "Automotive Technology",
       "reviewed_by": "mismint-s113@bot",
       "reviewed_at": "2026-07-13T20:02:39.232841+00:00"
+    },
+    "AUTO M11PY": {
+      "cross_listed_disciplines": "Machine Tool Technology",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
+    "AUTO M11PZ": {
+      "cross_listed_disciplines": "Machine Tool Technology",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
+    "AUTO M11QA": {
+      "cross_listed_disciplines": "Machine Tool Technology",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
     },
     "AUTO M1200": {
       "unified_title": "Upper End Engine Rebuilding and Machining",
@@ -22498,11 +22545,6 @@
     "BRDC M1015": {
       "honors_of": "JOUR 100"
     },
-    "BRDC M1016": {
-      "unified_title": "Screenwriting 2",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
     "BRDC M1024": {
       "unified_title": "Producing and Directing 1",
       "reviewed_by": "automerge-titlelane-v1@bot",
@@ -22562,11 +22604,6 @@
       "unified_title": "Broadcast Advertising Sales",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
-    "BRDC M1036": {
-      "unified_title": "History of American Film",
-      "reviewed_by": "automerge-v1@bot",
-      "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "BRDC M1037": {
       "unified_title": "Basic Techniques of Animation: Stop Motion",
@@ -23094,9 +23131,9 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "BRDC M10IX": {
-      "merge_into": "FMED M1115",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "cross_listed_disciplines": "Media Production",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
     },
     "BRDC M10JH": {
       "merge_into": "FTVE M1150",
@@ -23169,9 +23206,9 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "BRDC M10LP": {
-      "merge_into": "FMED M1115",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "BRDC M10IX",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
     },
     "BRDC M10LU": {
       "merge_into": "BRDC M1035",
@@ -23204,7 +23241,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "BRDC M10MD": {
-      "merge_into": "BRDC M1036",
+      "merge_into": "FTVE M1169",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
@@ -23212,6 +23249,11 @@
       "merge_into": "BRDC M1037",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    "BRDC M10MF": {
+      "cross_listed_disciplines": "Multimedia",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
     },
     "BREW M1027": {
       "unified_title": "Introduction to Beer and Brewing",
@@ -23521,11 +23563,6 @@
     },
     "BSOT M1040": {
       "merge_into": "ITIS M1081",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
-    "BSOT M1043": {
-      "unified_title": "Data Analytics/Visualization Using Tableau",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -23895,7 +23932,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "BSOT M10HO": {
-      "merge_into": "BSOT M1477",
+      "merge_into": "BUSI M1525",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
@@ -23960,12 +23997,12 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "BSOT M10IW": {
-      "merge_into": "BUSI M1217",
+      "merge_into": "BSOT M1264",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "BSOT M10IX": {
-      "merge_into": "BUSI M1217",
+      "merge_into": "BSOT M1264",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -24304,6 +24341,21 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
+    "BSOT M10QO": {
+      "cross_listed_disciplines": "Business",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
+    "BSOT M10QP": {
+      "cross_listed_disciplines": "Business",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
+    "BSOT M10XD": {
+      "cross_listed_disciplines": "Business",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
     "BSOT M1100": {
       "merge_into": "BSOT M1006",
       "reviewed_by": "automerge-titlelane-v1@bot",
@@ -24439,6 +24491,41 @@
       "unified_title": "Microsoft Office - Introduction",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
+    },
+    "BSOT M11LG": {
+      "cross_listed_disciplines": "Business",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
+    "BSOT M11NG": {
+      "cross_listed_disciplines": "Business",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
+    "BSOT M11NX": {
+      "cross_listed_disciplines": "Business",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
+    "BSOT M11SB": {
+      "cross_listed_disciplines": "Business",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
+    "BSOT M11SC": {
+      "cross_listed_disciplines": "Business",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
+    "BSOT M11SL": {
+      "cross_listed_disciplines": "Business",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
+    "BSOT M11TQ": {
+      "cross_listed_disciplines": "Business",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
     },
     "BSOT M1200": {
       "unified_title": "Introduction to Microsoft Windows",
@@ -24610,6 +24697,12 @@
       "discipline": "Office Technologies",
       "unified_title": "Introduction to Spreadsheets - Using MS Excel"
     },
+    "BSOT M1264": {
+      "unified_title": "Computer and Machine Calculation",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00",
+      "cross_listed_disciplines": "Business"
+    },
     "BSOT M1289": {
       "unified_title": "Medical Billing and Coding 1",
       "reviewed_by": "automerge-v1@bot",
@@ -24646,11 +24739,6 @@
       "unified_title": "* Introduction to Microsoft Office 365/Google Suite",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
-    "BSOT M1477": {
-      "unified_title": "Business English and Communication",
-      "reviewed_by": "automerge-v1@bot",
-      "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "BSOT M1490": {
       "discipline": "Health Information Technology",
@@ -25979,7 +26067,7 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "BUSI M10IF": {
-      "merge_into": "ARTS M1557",
+      "merge_into": "GFCD M1557",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -26334,7 +26422,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "BUSI M10QM": {
-      "merge_into": "BSOT M1477",
+      "merge_into": "BUSI M1525",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
@@ -26573,7 +26661,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "BUSI M10WU": {
-      "merge_into": "BUSI M1217",
+      "merge_into": "BSOT M1264",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -27892,11 +27980,6 @@
       "reviewed_by": "a curator",
       "reviewed_at": "2026-06-12T21:45:19.755025+00:00"
     },
-    "BUSI M1217": {
-      "unified_title": "Computer and Machine Calculation",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
     "BUSI M1218": {
       "merge_into": "BUSI M1343",
       "reviewed_by": "automerge-titlelane-v1@bot",
@@ -28848,6 +28931,17 @@
       "discipline": "Business",
       "unified_title": "Introduction to Project Management"
     },
+    "BUSI M1524": {
+      "cross_listed_disciplines": "Office Technologies",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
+    "BUSI M1525": {
+      "unified_title": "Business English and Communication",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00",
+      "cross_listed_disciplines": "Office Technologies"
+    },
     "BUSI M9003": {
       "discipline": "Business",
       "reviewed_by": "a curator",
@@ -29571,6 +29665,11 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
+    "CARP M1074": {
+      "unified_title": "Carpentry and Construction for Renewable Energy Installers",
+      "reviewed_by": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
     "CARP M10AB": {
       "merge_into": "CARP M1001",
       "reviewed_by": "automerge-v1@bot",
@@ -29682,7 +29781,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "CARP M10CH": {
-      "merge_into": "INDT M1073",
+      "merge_into": "CARP M1074",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -33316,6 +33415,26 @@
       "reviewed_by": "gather-adapt-s726@bot",
       "reviewed_at": "2026-11-25T03:04:23.85962+00:00"
     },
+    "CN:CCC000052952": {
+      "merge_into": "MUSC M10JP",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
+    "CN:CCC000055005": {
+      "merge_into": "IDST M1206",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
+    "CN:CCC000065530": {
+      "merge_into": "NRSR M10FY",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
+    "CN:CCC000067318": {
+      "merge_into": "INTD M1052",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
     "CN:CCC000081045": {
       "merge_into": "PEDS M1029",
       "reviewed_by": "gather-adapt-s726@bot",
@@ -33356,6 +33475,11 @@
       "reviewed_by": "gather-adapt-s726@bot",
       "reviewed_at": "2026-11-25T03:04:23.85962+00:00"
     },
+    "CN:CCC000130165": {
+      "merge_into": "AUTO M10NL",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
     "CN:CCC000145570": {
       "merge_into": "REAL M1043",
       "reviewed_by": "two-course-moves-s880@bot",
@@ -33366,10 +33490,20 @@
       "reviewed_by": "gather-adapt-s726@bot",
       "reviewed_at": "2026-11-25T03:04:23.85962+00:00"
     },
+    "CN:CCC000150473": {
+      "merge_into": "MULT M1188",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
     "CN:CCC000150779": {
       "merge_into": "REAL M1043",
       "reviewed_by": "two-course-moves-s880@bot",
       "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
+    },
+    "CN:CCC000150983": {
+      "merge_into": "FIRE M1486",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
     },
     "CN:CCC000154200": {
       "merge_into": "PEDS M1029",
@@ -33396,6 +33530,11 @@
       "reviewed_by": "gather-adapt-s726@bot",
       "reviewed_at": "2026-11-25T03:04:23.85962+00:00"
     },
+    "CN:CCC000188914": {
+      "merge_into": "ELEC M10XZ",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
     "CN:CCC000190613": {
       "merge_into": "PEDS M1029",
       "reviewed_by": "gather-adapt-s726@bot",
@@ -33416,6 +33555,11 @@
       "reviewed_by": "gather-adapt-s726@bot",
       "reviewed_at": "2026-11-25T03:04:23.85962+00:00"
     },
+    "CN:CCC000204250": {
+      "merge_into": "HTEC M1111",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
     "CN:CCC000214312": {
       "merge_into": "HUMA M1121",
       "reviewed_by": "two-course-moves-s880@bot",
@@ -33430,6 +33574,11 @@
       "merge_into": "PEDS M1029",
       "reviewed_by": "gather-adapt-s726@bot",
       "reviewed_at": "2026-11-25T03:04:23.85962+00:00"
+    },
+    "CN:CCC000228880": {
+      "merge_into": "HLTH M1229",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
     },
     "CN:CCC000251860": {
       "merge_into": "EDUC M1045",
@@ -33450,6 +33599,11 @@
       "merge_into": "AG-EH 104 X",
       "reviewed_by": "two-course-moves-s880@bot",
       "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
+    },
+    "CN:CCC000276542": {
+      "merge_into": "FASH M1139",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
     },
     "CN:CCC000279243": {
       "merge_into": "PEDS M1029",
@@ -33495,6 +33649,11 @@
       "merge_into": "PEDS M1029",
       "reviewed_by": "gather-adapt-s726@bot",
       "reviewed_at": "2026-11-25T03:04:23.85962+00:00"
+    },
+    "CN:CCC000300074": {
+      "merge_into": "RSPT M10NN",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
     },
     "CN:CCC000314272": {
       "merge_into": "PEDS M1029",
@@ -33551,6 +33710,11 @@
       "reviewed_by": "two-course-moves-s880@bot",
       "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
+    "CN:CCC000354835": {
+      "merge_into": "BRDC M1064",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
     "CN:CCC000361599": {
       "merge_into": "DENT M1063",
       "reviewed_by": "two-course-moves-s880@bot",
@@ -33565,6 +33729,11 @@
       "merge_into": "PEDS M1029",
       "reviewed_by": "gather-adapt-s726@bot",
       "reviewed_at": "2026-11-25T03:04:23.85962+00:00"
+    },
+    "CN:CCC000369547": {
+      "merge_into": "MULT M1189",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
     },
     "CN:CCC000373821": {
       "merge_into": "PEDS M1029",
@@ -33591,6 +33760,16 @@
       "reviewed_by": "two-course-moves-s880@bot",
       "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
+    "CN:CCC000383912": {
+      "merge_into": "PHOT M1145",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
+    "CN:CCC000390039": {
+      "merge_into": "MULT M1189",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
     "CN:CCC000391361": {
       "merge_into": "REAL M1043",
       "reviewed_by": "two-course-moves-s880@bot",
@@ -33606,10 +33785,30 @@
       "reviewed_by": "two-course-moves-s880@bot",
       "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
+    "CN:CCC000398684": {
+      "merge_into": "EMST M10OZ",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
     "CN:CCC000403278": {
       "merge_into": "PEDS M1029",
       "reviewed_by": "gather-adapt-s726@bot",
       "reviewed_at": "2026-11-25T03:04:23.85962+00:00"
+    },
+    "CN:CCC000404603": {
+      "merge_into": "PHOT M1145",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
+    "CN:CCC000405920": {
+      "merge_into": "MULT M1188",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
+    "CN:CCC000406872": {
+      "merge_into": "ARCH M1176",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
     },
     "CN:CCC000407984": {
       "merge_into": "PEDS M1029",
@@ -33621,10 +33820,40 @@
       "reviewed_by": "gather-adapt-s726@bot",
       "reviewed_at": "2026-11-25T03:04:23.85962+00:00"
     },
+    "CN:CCC000420731": {
+      "merge_into": "CNST M90DC",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
+    "CN:CCC000431042": {
+      "merge_into": "ANTM M10AA",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
+    "CN:CCC000437206": {
+      "merge_into": "ENVS M1120",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
+    "CN:CCC000437207": {
+      "merge_into": "ENVS M1120",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
+    "CN:CCC000437208": {
+      "merge_into": "ENVS M1120",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
     "CN:CCC000438286": {
       "merge_into": "PEDS M1029",
       "reviewed_by": "gather-adapt-s726@bot",
       "reviewed_at": "2026-11-25T03:04:23.85962+00:00"
+    },
+    "CN:CCC000441103": {
+      "merge_into": "VNRS M10ER",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
     },
     "CN:CCC000443726": {
       "merge_into": "PEDS M1029",
@@ -33671,6 +33900,11 @@
       "reviewed_by": "gather-adapt-s726@bot",
       "reviewed_at": "2026-11-25T03:04:23.85962+00:00"
     },
+    "CN:CCC000501682": {
+      "merge_into": "FTVE M1170",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
     "CN:CCC000507704": {
       "merge_into": "PEDS M1029",
       "reviewed_by": "gather-adapt-s726@bot",
@@ -33685,6 +33919,11 @@
       "merge_into": "PEDS M1029",
       "reviewed_by": "gather-adapt-s726@bot",
       "reviewed_at": "2026-11-25T03:04:23.85962+00:00"
+    },
+    "CN:CCC000512394": {
+      "merge_into": "GFCD M1068",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
     },
     "CN:CCC000515259": {
       "merge_into": "PEDS M1029",
@@ -33706,6 +33945,11 @@
       "reviewed_by": "two-course-moves-s880@bot",
       "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
+    "CN:CCC000523152": {
+      "merge_into": "HTEC M10JY",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
     "CN:CCC000525109": {
       "merge_into": "PEDS M1029",
       "reviewed_by": "gather-adapt-s726@bot",
@@ -33726,6 +33970,11 @@
       "reviewed_by": "gather-adapt-s726@bot",
       "reviewed_at": "2026-11-25T03:04:23.85962+00:00"
     },
+    "CN:CCC000530644": {
+      "merge_into": "FIRE M1486",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
     "CN:CCC000531903": {
       "merge_into": "CDEV M1185",
       "reviewed_by": "two-course-moves-s880@bot",
@@ -33736,6 +33985,11 @@
       "reviewed_by": "gather-adapt-s726@bot",
       "reviewed_at": "2026-11-25T03:04:23.85962+00:00"
     },
+    "CN:CCC000533795": {
+      "merge_into": "HTEC M1111",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
     "CN:CCC000544960": {
       "merge_into": "PEDS M1029",
       "reviewed_by": "gather-adapt-s726@bot",
@@ -33745,6 +33999,16 @@
       "merge_into": "HUMA M1121",
       "reviewed_by": "two-course-moves-s880@bot",
       "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
+    },
+    "CN:CCC000545998": {
+      "merge_into": "IDST M1206",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
+    "CN:CCC000546418": {
+      "merge_into": "ITIS M12OA",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
     },
     "CN:CCC000549508": {
       "merge_into": "PEDS M1029",
@@ -33775,6 +34039,11 @@
       "merge_into": "PEDS M1029",
       "reviewed_by": "gather-adapt-s726@bot",
       "reviewed_at": "2026-11-25T03:04:23.85962+00:00"
+    },
+    "CN:CCC000549897": {
+      "merge_into": "ARCH M1176",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
     },
     "CN:CCC000551240": {
       "merge_into": "PEDS M1029",
@@ -33811,6 +34080,11 @@
       "reviewed_by": "gather-adapt-s726@bot",
       "reviewed_at": "2026-11-25T03:04:23.85962+00:00"
     },
+    "CN:CCC000552451": {
+      "merge_into": "INTD M1052",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
     "CN:CCC000553965": {
       "merge_into": "PEDS M1029",
       "reviewed_by": "gather-adapt-s726@bot",
@@ -33840,6 +34114,11 @@
       "merge_into": "WELD 103 X",
       "reviewed_by": "two-course-moves-s880@bot",
       "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
+    },
+    "CN:CCC000559124": {
+      "merge_into": "FIRE M11QA",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
     },
     "CN:CCC000559331": {
       "merge_into": "CDEV M1185",
@@ -33896,6 +34175,11 @@
       "reviewed_by": "gather-adapt-s726@bot",
       "reviewed_at": "2026-11-25T03:04:23.85962+00:00"
     },
+    "CN:CCC000573481": {
+      "merge_into": "MDTC M10AA",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
     "CN:CCC000573716": {
       "merge_into": "PEDS M1029",
       "reviewed_by": "gather-adapt-s726@bot",
@@ -33945,6 +34229,11 @@
       "merge_into": "PEDS M1029",
       "reviewed_by": "gather-adapt-s726@bot",
       "reviewed_at": "2026-11-25T03:04:23.85962+00:00"
+    },
+    "CN:CCC000578910": {
+      "merge_into": "ELEC M1135",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
     },
     "CN:CCC000580010": {
       "merge_into": "PEDS M1029",
@@ -34011,6 +34300,11 @@
       "reviewed_by": "a curator",
       "reviewed_at": "2026-11-25T12:24:58.303504+00:00"
     },
+    "CN:CCC000584530": {
+      "merge_into": "CNST M90DC",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
     "CN:CCC000588202": {
       "merge_into": "PEDS M1029",
       "reviewed_by": "gather-adapt-s726@bot",
@@ -34036,6 +34330,11 @@
       "reviewed_by": "gather-adapt-s726@bot",
       "reviewed_at": "2026-11-25T03:04:23.85962+00:00"
     },
+    "CN:CCC000593785": {
+      "merge_into": "COUN M1212",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
     "CN:CCC000594233": {
       "merge_into": "REAL M1043",
       "reviewed_by": "two-course-moves-s880@bot",
@@ -34051,10 +34350,25 @@
       "reviewed_by": "gather-adapt-s726@bot",
       "reviewed_at": "2026-11-25T03:04:23.85962+00:00"
     },
+    "CN:CCC000594941": {
+      "merge_into": "COUN M1212",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
+    "CN:CCC000597587": {
+      "merge_into": "FTVE M1170",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
     "CN:CCC000600914": {
       "merge_into": "PEDS M1029",
       "reviewed_by": "gather-adapt-s726@bot",
       "reviewed_at": "2026-11-25T03:04:23.85962+00:00"
+    },
+    "CN:CCC000605140": {
+      "merge_into": "FIRE M11PZ",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
     },
     "CN:CCC000605293": {
       "merge_into": "PEDS M1029",
@@ -34071,20 +34385,65 @@
       "reviewed_by": "gather-adapt-s726@bot",
       "reviewed_at": "2026-11-25T03:04:23.85962+00:00"
     },
+    "CN:CCC000607532": {
+      "merge_into": "PHOT M1145",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
+    "CN:CCC000607878": {
+      "merge_into": "DENT M1042",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
+    "CN:CCC000607879": {
+      "merge_into": "DENT M1043",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
+    "CN:CCC000607880": {
+      "merge_into": "DENT M10SG",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
     "CN:CCC000608250": {
       "merge_into": "REAL M1043",
       "reviewed_by": "two-course-moves-s880@bot",
       "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
+    },
+    "CN:CCC000609846": {
+      "merge_into": "IDST M1206",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
     },
     "CN:CCC000611977": {
       "merge_into": "PEDS M1029",
       "reviewed_by": "gather-adapt-s726@bot",
       "reviewed_at": "2026-11-25T03:04:23.85962+00:00"
     },
+    "CN:CCC000614767": {
+      "merge_into": "COUN M1212",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
+    "CN:CCC000614836": {
+      "merge_into": "NRSR M11SU",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
     "CN:CCC000615110": {
       "merge_into": "PEDS M1029",
       "reviewed_by": "gather-adapt-s726@bot",
       "reviewed_at": "2026-11-25T03:04:23.85962+00:00"
+    },
+    "CN:CCC000615484": {
+      "merge_into": "ELEC M1135",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
+    "CN:CCC000615501": {
+      "merge_into": "VNRS M10ES",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
     },
     "CN:CCC000615945": {
       "merge_into": "AG-EH 104 X",
@@ -34095,6 +34454,16 @@
       "merge_into": "REAL M1043",
       "reviewed_by": "two-course-moves-s880@bot",
       "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
+    },
+    "CN:CCC000621785": {
+      "merge_into": "RSPT M10NN",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
+    "CN:CCC000621798": {
+      "merge_into": "RSPT M10JL",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
     },
     "CN:CCC000621907": {
       "merge_into": "PEDS M1029",
@@ -34166,10 +34535,50 @@
       "reviewed_by": "gather-adapt-s726@bot",
       "reviewed_at": "2026-11-25T03:04:23.85962+00:00"
     },
+    "CN:CCC000629200": {
+      "merge_into": "HTEC M10JZ",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
+    "CN:CCC000629201": {
+      "merge_into": "HTEC M10JZ",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
+    "CN:CCC000629422": {
+      "merge_into": "ELEC M1135",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
+    "CN:CCC000631553": {
+      "merge_into": "ANTM M10AA",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
+    "CN:CCC000632319": {
+      "merge_into": "BRDC M1064",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
     "CN:CCC000632628": {
       "merge_into": "FIRE M1219",
       "reviewed_by": "a curator",
       "reviewed_at": "2026-09-23T14:27:22.467749+00:00"
+    },
+    "CN:CCC000634289": {
+      "merge_into": "RADT M10CJ",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
+    "CN:CCC000634374": {
+      "merge_into": "GFCD M1069",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
+    "CN:CCC000636001": {
+      "merge_into": "INTD M1052",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
     },
     "CN:CCC000637790": {
       "merge_into": "PEDS M1029",
@@ -34186,6 +34595,11 @@
       "reviewed_by": "two-course-moves-s880@bot",
       "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
+    "CN:CCC000639363": {
+      "merge_into": "HLTH M1229",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
     "CN:CCC000640606": {
       "merge_into": "FIRE M1219",
       "reviewed_by": "a curator",
@@ -34195,6 +34609,21 @@
       "merge_into": "FIRE M1219",
       "reviewed_by": "a curator",
       "reviewed_at": "2026-09-23T14:27:22.467749+00:00"
+    },
+    "CN:CCC000646767": {
+      "merge_into": "SONO M10EE",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
+    "CN:CCC000646768": {
+      "merge_into": "SONO M10EF",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
+    "CN:CCC000646790": {
+      "merge_into": "SONO M10ED",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
     },
     "CN:CCC000647167": {
       "merge_into": "PEDS M1029",
@@ -34216,25 +34645,65 @@
       "reviewed_by": "gather-adapt-s726@bot",
       "reviewed_at": "2026-11-25T03:04:23.85962+00:00"
     },
+    "CN:CCC000650870": {
+      "merge_into": "HTEC M90CO",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
     "CN:CCC000651130": {
       "merge_into": "REAL M1044",
       "reviewed_by": "two-course-moves-s880@bot",
       "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
+    },
+    "CN:CCC000651193": {
+      "merge_into": "CULN M11AB",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
+    "CN:CCC000652134": {
+      "merge_into": "DANC M11WC",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
     },
     "CN:CCC000654393": {
       "merge_into": "PEDS M1029",
       "reviewed_by": "gather-adapt-s726@bot",
       "reviewed_at": "2026-11-25T03:04:23.85962+00:00"
     },
+    "CN:CCC000656199": {
+      "merge_into": "GFCD M1068",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
+    "CN:CCC000656278": {
+      "merge_into": "GFCD M1069",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
     "CN:CCC000657074": {
       "merge_into": "PEDS M1029",
       "reviewed_by": "gather-adapt-s726@bot",
       "reviewed_at": "2026-11-25T03:04:23.85962+00:00"
     },
+    "CN:CCC000657896": {
+      "merge_into": "MULT M1189",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
+    "CN:CCC000657911": {
+      "merge_into": "FASH M1139",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
     "CN:CCC000658670": {
       "merge_into": "PEDS M1029",
       "reviewed_by": "gather-adapt-s726@bot",
       "reviewed_at": "2026-11-25T03:04:23.85962+00:00"
+    },
+    "CN:CCC000659447": {
+      "merge_into": "IDST M1206",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
     },
     "CNMA M1001": {
       "unified_title": "Fundamentals of Masonry Construction",
@@ -34756,11 +35225,6 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00",
       "unified_title": "Tool and Equipment Applications"
-    },
-    "CNST M1012": {
-      "unified_title": "Cabinetmaking/Architectural Millwork",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "CNST M1013": {
       "unified_title": "Scaffold Erector, Tube and Clamp - Journeyman",
@@ -35344,7 +35808,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "CNST M10HD": {
-      "merge_into": "CNST M1012",
+      "merge_into": "WWKC M1012",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -35724,9 +36188,9 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "CNST M10OL": {
-      "merge_into": "INDT M1073",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "ENVS M1120",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
     },
     "CNST M10OM": {
       "merge_into": "CNST M1127",
@@ -36117,6 +36581,31 @@
       "reviewed_at": "2026-12-17T16:16:18.335154+00:00",
       "discipline": "Construction Technology",
       "unified_title": "Blueprint Reading (Metal Trades)"
+    },
+    "CNST M1194": {
+      "unified_title": "IW - Structural Lead Hazard",
+      "reviewed_by": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    "CNST M1195": {
+      "unified_title": "Reinforcing II/Post Tension",
+      "reviewed_by": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    "CNST M1196": {
+      "unified_title": "IW - Structural Steel Ll",
+      "reviewed_by": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    "CNST M1197": {
+      "unified_title": "IW - Post - Tension Lll",
+      "reviewed_by": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    "CNST M1198": {
+      "unified_title": "Foreman Training and Ironworkers Union History",
+      "reviewed_by": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "CNST M9001": {
       "merge_into": "CNST M9027",
@@ -36869,12 +37358,12 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "COMP M10AQ": {
-      "merge_into": "COMP M1490",
+      "merge_into": "ITIS M1637",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "COMP M10AR": {
-      "merge_into": "ARTS M1557",
+      "merge_into": "GFCD M1557",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -37024,7 +37513,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "COMP M10DH": {
-      "merge_into": "ITIS M1131",
+      "merge_into": "CSIS M1497",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
@@ -37385,7 +37874,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "COMP M10NR": {
-      "merge_into": "BSOT M1043",
+      "merge_into": "ITIS M1634",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -37734,11 +38223,6 @@
     },
     "COMP M1219": {
       "unified_title": "Object-Oriented Programming and Design",
-      "reviewed_by": "automerge-v1@bot",
-      "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
-    },
-    "COMP M1490": {
-      "unified_title": "Linux 2, System Administration",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
@@ -39271,7 +39755,7 @@
       "reviewed_at": "2026-12-29T00:55:48.452524+00:00"
     },
     "COUN M1088": {
-      "merge_into": "HUMA M1057",
+      "merge_into": "COUN M1210",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
@@ -40621,6 +41105,11 @@
       "discipline": "Counseling",
       "reviewed_by": "trailcrew-ccr3-s112@bot",
       "reviewed_at": "2026-07-12T21:17:48.970211+00:00"
+    },
+    "COUN M1210": {
+      "unified_title": "Conflict Resolution and Mediation",
+      "reviewed_by": "automerge-v1@bot",
+      "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "COUN M1379": {
       "unified_title": "Counseling Youth in Gangs",
@@ -42538,11 +43027,6 @@
     },
     "CRIM M1125": {
       "unified_title": "Conflict Management and Crowd Control",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
-    "CRIM M1126": {
-      "merge_into": "ETHS M1187",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -44637,7 +45121,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "CSIS M12NU": {
-      "merge_into": "CSIS M1496",
+      "merge_into": "EDTC M1496",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -44666,10 +45150,11 @@
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
-    "CSIS M1496": {
-      "unified_title": "Artificial Intelligence Leadership & Emerging Educational Trends",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    "CSIS M1497": {
+      "unified_title": "Introduction to Artificial Intelligence (AI)",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00",
+      "cross_listed_disciplines": "Computer Information Systems"
     },
     "CSRV M1108": {
       "unified_title": "Introduction to Personal Computer Hardware and Software",
@@ -45359,9 +45844,9 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "CULN M10BT": {
-      "merge_into": "RMGT M1001",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "cross_listed_disciplines": "Restaurant Management",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
     },
     "CULN M10BX": {
       "merge_into": "RMGT M1001",
@@ -46483,6 +46968,11 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
+    "CULN M10ZZ": {
+      "cross_listed_disciplines": "Nutritional Science/Dietetics",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
     "CULN M1102": {
       "unified_title": "Culinary Principles 2",
       "reviewed_by": "automerge-v1@bot",
@@ -46563,11 +47053,6 @@
       "discipline": "Hotel and Motel Services",
       "reviewed_by": "trailcrew-ccr3-s112@bot",
       "reviewed_at": "2026-07-12T21:17:48.970211+00:00"
-    },
-    "CULN M1141": {
-      "unified_title": "Introduction to Viticulture, Winemaking, and Wines of the World",
-      "reviewed_by": "automerge-v1@bot",
-      "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "CULN M1147": {
       "cross_listed_disciplines": "Nutritional Science/Dietetics, Restaurant Management",
@@ -46785,6 +47270,11 @@
       "unified_title": "Culinary Gardening: Cool Season Crops",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    "CULN M11AA": {
+      "cross_listed_disciplines": "Nutritional Science/Dietetics",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
     },
     "CULN M1200": {
       "unified_title": "Seasonal Vegetarian Cuisine - Late Winter/Early Spring",
@@ -52075,9 +52565,9 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "DIES M1027": {
-      "unified_title": "Manual and Automatic Transmissions, Transaxles and Drive Trains",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "unified_title": "Power Trains",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
     },
     "DIES M1029": {
       "discipline": "Diesel Mechanics",
@@ -52147,9 +52637,9 @@
     },
     "DIES M1042": {
       "discipline": "Diesel Mechanics",
-      "reviewed_by": "mismint-s113@bot",
-      "reviewed_at": "2026-07-13T20:02:39.232841+00:00",
-      "unified_title": "Automotive Heating, Ventilation, Air Conditioning, and Advanced Electronics"
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00",
+      "unified_title": "Transit Vehicle Heating, Ventilation, Air Conditioning"
     },
     "DIES M1045": {
       "merge_into": "AUTO M1145",
@@ -52872,6 +53362,12 @@
       "reviewed_by": "trailcrew-ccr3-s112@bot",
       "reviewed_at": "2026-07-12T21:17:48.970211+00:00"
     },
+    "DRAF M1095": {
+      "unified_title": "Advanced AutoCAD",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00",
+      "cross_listed_disciplines": "Architecture"
+    },
     "DRAF M10AD": {
       "merge_into": "DRAF M1077",
       "reviewed_by": "automerge-titlelane-v1@bot",
@@ -53063,7 +53559,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "DRAF M10CX": {
-      "merge_into": "ARCH M1009",
+      "merge_into": "DRAF M1095",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -53851,11 +54347,6 @@
       "reviewed_by": "a curator",
       "reviewed_at": "2026-06-12T20:36:18.654321+00:00"
     },
-    "EDTC M1002": {
-      "unified_title": "Adobe Illustrator Overview",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
     "EDTC M1008": {
       "unified_title": "Integrating Technology into Mathematics Grades 6–8",
       "reviewed_by": "automerge-titlelane-v1@bot",
@@ -53882,7 +54373,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "EDTC M10AL": {
-      "merge_into": "EDTC M1002",
+      "merge_into": "GFCD M1067",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -53917,7 +54408,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "EDTC M10DI": {
-      "merge_into": "CSIS M1496",
+      "merge_into": "EDTC M1496",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -53928,6 +54419,11 @@
     },
     "EDTC M10EA": {
       "merge_into": "EDTC M1008",
+      "reviewed_by": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    "EDTC M1496": {
+      "unified_title": "Artificial Intelligence Leadership & Emerging Educational Trends",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -54784,11 +55280,6 @@
       "reviewed_by": "content-remint-s839@bot",
       "reviewed_at": "2026-12-18T21:26:10.286507+00:00"
     },
-    "ELCT M1018": {
-      "unified_title": "A+ Operating Systems Technologies",
-      "reviewed_by": "automerge-v1@bot",
-      "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
-    },
     "ELCT M1019": {
       "cross_listed_disciplines": "Electronics",
       "reviewed_by": "content-remint-s839@bot",
@@ -54799,18 +55290,6 @@
       "unified_title": "Advanced Topics in PLC Configuration and Programming",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
-    "ELCT M1021": {
-      "cross_listed_disciplines": "Electronics",
-      "reviewed_by": "content-remint-s839@bot",
-      "reviewed_at": "2026-12-18T21:26:10.286507+00:00",
-      "unified_title": "Applied Electrical Systems: Circuits, Conduit Bending, and Construction Drawings"
-    },
-    "ELCT M1022": {
-      "cross_listed_disciplines": "Electronics",
-      "reviewed_by": "content-remint-s839@bot",
-      "reviewed_at": "2026-12-18T21:26:10.286507+00:00",
-      "unified_title": "Data, Voice, and Video Cabling for Electricians"
     },
     "ELCT M1023": {
       "unified_title": "Graphic Scientific Calculator",
@@ -54834,12 +55313,6 @@
       "reviewed_at": "2026-12-18T21:26:10.286507+00:00",
       "unified_title": "Fundamentals of Electronics"
     },
-    "ELCT M1055": {
-      "cross_listed_disciplines": "Electricity",
-      "reviewed_by": "content-remint-s839@bot",
-      "reviewed_at": "2026-12-18T21:26:10.286507+00:00",
-      "unified_title": "Introduction to Electrical Blueprints"
-    },
     "ELCT M1057": {
       "cross_listed_disciplines": "Electronics",
       "reviewed_by": "content-remint-s839@bot",
@@ -54852,11 +55325,6 @@
       "reviewed_at": "2026-12-18T21:26:10.286507+00:00",
       "unified_title": "State Electrician Trainee Topics"
     },
-    "ELCT M1083": {
-      "unified_title": "Substation-Electrician 7",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
     "ELCT M10AA": {
       "merge_into": "CNST M1138",
       "reviewed_by": "automerge-titlelane-v1@bot",
@@ -54868,12 +55336,12 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ELCT M10AN": {
-      "merge_into": "ELCT M1083",
+      "merge_into": "ELEC M1132",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ELCT M10AO": {
-      "merge_into": "INDT M1119",
+      "merge_into": "ELEC M1134",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -54903,12 +55371,12 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ELCT M10BL": {
-      "merge_into": "ELCT M1021",
+      "merge_into": "ELEC M1129",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ELCT M10BQ": {
-      "merge_into": "ELCT M1021",
+      "merge_into": "ELEC M1129",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -54918,12 +55386,12 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ELCT M10BU": {
-      "merge_into": "ELCT M1055",
+      "merge_into": "ELEC M1131",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ELCT M10BW": {
-      "merge_into": "ELCT M1022",
+      "merge_into": "ELEC M1130",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -54963,7 +55431,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ELCT M10DB": {
-      "merge_into": "INDT M1060",
+      "merge_into": "ELEC M1133",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -55457,7 +55925,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ELEC M10EM": {
-      "merge_into": "ELCT M1055",
+      "merge_into": "ELEC M1131",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -55502,12 +55970,12 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ELEC M10FT": {
-      "merge_into": "INDT M1060",
+      "merge_into": "ELEC M1133",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ELEC M10FU": {
-      "merge_into": "INDT M1060",
+      "merge_into": "ELEC M1133",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -55542,7 +56010,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ELEC M10GL": {
-      "merge_into": "ELCT M1083",
+      "merge_into": "ELEC M1132",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -55597,6 +56065,186 @@
       "reviewed_by": "mismint-s113@bot",
       "reviewed_at": "2026-07-13T20:02:39.232841+00:00"
     },
+    "ELEC M10WP": {
+      "cross_listed_disciplines": "Electronic Technology, Electronics",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
+    "ELEC M10WQ": {
+      "cross_listed_disciplines": "Electronic Technology, Electronics",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
+    "ELEC M10WR": {
+      "cross_listed_disciplines": "Electronic Technology, Electronics",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
+    "ELEC M10WS": {
+      "cross_listed_disciplines": "Electronic Technology, Electronics",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
+    "ELEC M10WT": {
+      "cross_listed_disciplines": "Electronic Technology, Electronics",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
+    "ELEC M10WU": {
+      "cross_listed_disciplines": "Electronic Technology, Electronics",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
+    "ELEC M10WV": {
+      "cross_listed_disciplines": "Electronic Technology, Electronics",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
+    "ELEC M10WW": {
+      "cross_listed_disciplines": "Electronic Technology, Electronics",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
+    "ELEC M10WX": {
+      "cross_listed_disciplines": "Electronic Technology, Electronics",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
+    "ELEC M10WY": {
+      "cross_listed_disciplines": "Electronic Technology, Electronics",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
+    "ELEC M10WZ": {
+      "cross_listed_disciplines": "Electronic Technology, Electronics",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
+    "ELEC M10XA": {
+      "cross_listed_disciplines": "Electronic Technology, Electronics",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
+    "ELEC M10XB": {
+      "cross_listed_disciplines": "Electronic Technology, Electronics",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
+    "ELEC M10XC": {
+      "cross_listed_disciplines": "Electronic Technology, Electronics",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
+    "ELEC M10XD": {
+      "cross_listed_disciplines": "Electronic Technology, Electronics",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
+    "ELEC M10XE": {
+      "cross_listed_disciplines": "Electronic Technology, Electronics",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
+    "ELEC M10XF": {
+      "cross_listed_disciplines": "Electronic Technology, Electronics",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
+    "ELEC M10XG": {
+      "cross_listed_disciplines": "Electronic Technology, Electronics",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
+    "ELEC M10XH": {
+      "cross_listed_disciplines": "Electronic Technology, Electronics",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
+    "ELEC M10XI": {
+      "cross_listed_disciplines": "Electronic Technology, Electronics",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
+    "ELEC M10XJ": {
+      "cross_listed_disciplines": "Electronic Technology, Electronics",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
+    "ELEC M10XK": {
+      "cross_listed_disciplines": "Electronic Technology, Electronics",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
+    "ELEC M10XL": {
+      "cross_listed_disciplines": "Electronic Technology, Electronics",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
+    "ELEC M10XM": {
+      "cross_listed_disciplines": "Electronic Technology, Electronics",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
+    "ELEC M10XN": {
+      "cross_listed_disciplines": "Electronic Technology, Electronics",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
+    "ELEC M10XO": {
+      "cross_listed_disciplines": "Electronic Technology, Electronics",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
+    "ELEC M10XP": {
+      "cross_listed_disciplines": "Electronic Technology, Electronics",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
+    "ELEC M10XQ": {
+      "cross_listed_disciplines": "Electronic Technology, Electronics",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
+    "ELEC M10XR": {
+      "cross_listed_disciplines": "Electronic Technology, Electronics",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
+    "ELEC M10XS": {
+      "cross_listed_disciplines": "Electronic Technology, Electronics",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
+    "ELEC M10XT": {
+      "cross_listed_disciplines": "Electronic Technology, Electronics",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
+    "ELEC M10XU": {
+      "cross_listed_disciplines": "Electronic Technology, Electronics",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
+    "ELEC M10XV": {
+      "cross_listed_disciplines": "Electronic Technology, Electronics",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
+    "ELEC M10XW": {
+      "cross_listed_disciplines": "Electronic Technology, Electronics",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
+    "ELEC M10XX": {
+      "cross_listed_disciplines": "Electronic Technology, Electronics",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
+    "ELEC M10XY": {
+      "cross_listed_disciplines": "Electronic Technology, Electronics",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
     "ELEC M1118": {
       "unified_title": "Apprentice Inside Wireman 1",
       "reviewed_by": "automerge-titlelane-v1@bot",
@@ -55649,6 +56297,40 @@
     },
     "ELEC M1128": {
       "unified_title": "Electric Motor Control I for Apprentices",
+      "reviewed_by": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    "ELEC M1129": {
+      "cross_listed_disciplines": "Electronics, Electronic Technology",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00",
+      "unified_title": "Applied Electrical Systems: Circuits, Conduit Bending, and Construction Drawings"
+    },
+    "ELEC M1130": {
+      "cross_listed_disciplines": "Electronics, Electronic Technology",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00",
+      "unified_title": "Data, Voice, and Video Cabling for Electricians"
+    },
+    "ELEC M1131": {
+      "cross_listed_disciplines": "Electronic Technology, Electronics",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00",
+      "unified_title": "Introduction to Electrical Blueprints"
+    },
+    "ELEC M1132": {
+      "unified_title": "Substation-Electrician 7",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00",
+      "cross_listed_disciplines": "Electronic Technology, Electronics"
+    },
+    "ELEC M1133": {
+      "unified_title": "Electrical Power Motors and Controls",
+      "reviewed_by": "automerge-v1@bot",
+      "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
+    },
+    "ELEC M1134": {
+      "unified_title": "Substation-Electrician 8",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -55801,9 +56483,9 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ELEC M90EA": {
-      "merge_into": "WELD M9012",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "CNST M90DC",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
     },
     "ELEC M90EB": {
       "merge_into": "ELEC M9060",
@@ -55811,9 +56493,9 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ELEC M90EE": {
-      "merge_into": "WELD M9012",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "CNST M90DC",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
     },
     "ELEC M90EF": {
       "merge_into": "ELEC M9063",
@@ -55952,11 +56634,6 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
-    "ELET M1068": {
-      "unified_title": "Fundamentals of Mechatronics",
-      "reviewed_by": "automerge-v1@bot",
-      "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
-    },
     "ELET M1071": {
       "unified_title": "Introduction to Microcontrollers and Embedded Design",
       "reviewed_by": "automerge-titlelane-v1@bot",
@@ -55964,11 +56641,6 @@
     },
     "ELET M1075": {
       "unified_title": "Solar 1-Grid-Tied Solar Photovoltaics",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
-    "ELET M1076": {
-      "unified_title": "Robotics 2- Sensors, Control Theory, and Programming",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -56047,6 +56719,11 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
+    "ELET M1095": {
+      "unified_title": "Solid State Circuit Analysis",
+      "reviewed_by": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
     "ELET M10AC": {
       "merge_into": "IMNT M1006",
       "reviewed_by": "automerge-titlelane-v1@bot",
@@ -56078,7 +56755,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ELET M10AT": {
-      "merge_into": "ELET M1076",
+      "merge_into": "ROBO M1076",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -56468,7 +57145,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ELET M10JH": {
-      "merge_into": "INDT M1060",
+      "merge_into": "ELEC M1133",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -56553,9 +57230,9 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ELET M10MD": {
-      "merge_into": "INDT M1073",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "ENVS M1120",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
     },
     "ELET M10MG": {
       "merge_into": "ITIS M1492",
@@ -56598,12 +57275,12 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ELET M10NC": {
-      "merge_into": "INDT M1022",
+      "merge_into": "ELET M1095",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ELET M10NH": {
-      "merge_into": "INDT M1100",
+      "merge_into": "ELMT M1100",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -56618,7 +57295,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ELET M10NR": {
-      "merge_into": "INDT M1100",
+      "merge_into": "ELMT M1100",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -56656,6 +57333,11 @@
       "merge_into": "ELET M1080",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    "ELET M10OS": {
+      "cross_listed_disciplines": "Electricity",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
     },
     "ELET M1100": {
       "unified_title": "Industrial Automation Using Plcs",
@@ -56823,6 +57505,11 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
+    "ELMT M1068": {
+      "unified_title": "Fundamentals of Mechatronics",
+      "reviewed_by": "automerge-v1@bot",
+      "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
+    },
     "ELMT M10AB": {
       "merge_into": "ELEC M1053",
       "reviewed_by": "automerge-titlelane-v1@bot",
@@ -56844,7 +57531,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ELMT M10AN": {
-      "merge_into": "ELCT M1021",
+      "merge_into": "ELEC M1129",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -56884,7 +57571,12 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ELMT M10BY": {
-      "merge_into": "INDT M1073",
+      "merge_into": "ENVS M1120",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
+    "ELMT M1100": {
+      "unified_title": "Introduction to Mechatronics",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -61513,9 +62205,9 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "ENGR M10FT": {
-      "merge_into": "INDT M1073",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "ENVS M1120",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
     },
     "ENGR M10FU": {
       "merge_into": "CNST M1127",
@@ -61813,7 +62505,7 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "ENGT M10CO": {
-      "merge_into": "INDT M1060",
+      "merge_into": "ELEC M1133",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -61944,6 +62636,11 @@
     },
     "ENGT M1113": {
       "unified_title": "Mechanical and Electrical Devices",
+      "reviewed_by": "automerge-v1@bot",
+      "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
+    },
+    "ENGT M1117": {
+      "unified_title": "Introduction to Additive Manufacturing - 3D Printing",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
@@ -62293,7 +62990,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ENVR M10BE": {
-      "merge_into": "AGRI M1127",
+      "merge_into": "ENVR M1127",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -62368,7 +63065,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ENVR M10CQ": {
-      "merge_into": "AGRI M1127",
+      "merge_into": "ENVR M1127",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -62418,7 +63115,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ENVR M10DX": {
-      "merge_into": "AGRI M1127",
+      "merge_into": "ENVR M1127",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -62442,10 +63139,30 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
+    "ENVR M10FS": {
+      "cross_listed_disciplines": "Environmental Technologies",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
+    "ENVR M10IO": {
+      "cross_listed_disciplines": "Agriculture",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
     "ENVR M10IZ": {
       "merge_into": "ENVR M1069",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    "ENVR M10MM": {
+      "cross_listed_disciplines": "Environmental Technologies",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
+    "ENVR M10ND": {
+      "cross_listed_disciplines": "Environmental Technologies",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
     },
     "ENVR M10OQ": {
       "merge_into": "ENVR M1069",
@@ -62471,6 +63188,12 @@
       "merge_into": "ENVR M1069",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    "ENVR M1127": {
+      "unified_title": "Introduction to Wildlife Ecology and Management",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00",
+      "cross_listed_disciplines": "Agriculture"
     },
     "ENVS M1012": {
       "unified_title": "Hazardous Materials and Hazardous Waste Permitting",
@@ -62776,9 +63499,9 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ENVS M10FI": {
-      "merge_into": "INDT M1073",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "ENVS M1120",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
     },
     "ENVS M10FN": {
       "merge_into": "ENVS M1097",
@@ -62936,9 +63659,9 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ENVS M10JQ": {
-      "merge_into": "INDT M1073",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "ENVS M1120",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
     },
     "ENVS M10KA": {
       "merge_into": "ENVS M1100",
@@ -77190,9 +77913,9 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ETHS M10PQ": {
-      "merge_into": "ETHS M1187",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "PCST M1126",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
     },
     "ETHS M10PR": {
       "merge_into": "ETHS M1280",
@@ -77651,9 +78374,9 @@
       "reviewed_at": "2026-07-12T21:17:48.970211+00:00"
     },
     "ETHS M1187": {
-      "unified_title": "Peace, Nonviolence and Conflict Resolution",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "unified_title": "Kumeyaay Conflict Resolution",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
     },
     "ETHS M1188": {
       "unified_title": "Evolution of Hip Hop Culture: A Socio-Economic and Political Perspective",
@@ -83785,6 +84508,46 @@
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
+    "FIRE M11PR": {
+      "cross_listed_disciplines": "Environmental Technologies",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
+    "FIRE M11PS": {
+      "cross_listed_disciplines": "Environmental Technologies",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
+    "FIRE M11PT": {
+      "cross_listed_disciplines": "Environmental Technologies",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
+    "FIRE M11PU": {
+      "cross_listed_disciplines": "Environmental Technologies",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
+    "FIRE M11PV": {
+      "cross_listed_disciplines": "Environmental Technologies",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
+    "FIRE M11PW": {
+      "cross_listed_disciplines": "Environmental Technologies",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
+    "FIRE M11PX": {
+      "cross_listed_disciplines": "Environmental Technologies",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
+    "FIRE M11PY": {
+      "cross_listed_disciplines": "Environmental Technologies",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
     "FIRE M1200": {
       "unified_title": "Fire Control 5A: Aircraft Rescue and Firefighting - Initial Training",
       "reviewed_by": "automerge-titlelane-v1@bot",
@@ -84710,6 +85473,11 @@
       "unified_title": "Haz Mat Technician 1D: Tactical Field Operations",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    "FIRE M1485": {
+      "cross_listed_disciplines": "Public Safety",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
     },
     "FIRE M9005": {
       "merge_into": "CULN M9053",
@@ -86260,7 +87028,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "FTVE M10DU": {
-      "merge_into": "BRDC M1036",
+      "merge_into": "FTVE M1169",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
@@ -86640,7 +87408,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "FTVE M10LR": {
-      "merge_into": "BRDC M1016",
+      "merge_into": "FTVE M1168",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -86956,6 +87724,23 @@
       "discipline": "Film and Media Studies",
       "reviewed_by": "trailcrew-ccr3-s112@bot",
       "reviewed_at": "2026-07-12T21:17:48.970211+00:00"
+    },
+    "FTVE M1168": {
+      "unified_title": "Screenwriting 2",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00",
+      "cross_listed_disciplines": "Broadcasting Technology"
+    },
+    "FTVE M1169": {
+      "unified_title": "History of American Film",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00",
+      "cross_listed_disciplines": "Broadcasting Technology"
+    },
+    "FTVE M11IB": {
+      "cross_listed_disciplines": "Foreign Languages",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
     },
     "FTVE M1302": {
       "unified_title": "History of Film: 1950S to Present",
@@ -88855,6 +89640,11 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
+    "GFCD M1067": {
+      "unified_title": "Adobe Illustrator Overview",
+      "reviewed_by": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
     "GFCD M10AE": {
       "merge_into": "MULT M1312",
       "reviewed_by": "automerge-v1@bot",
@@ -89234,15 +90024,16 @@
       "reviewed_at": "2026-07-12T21:17:48.970211+00:00",
       "merge_into": "ARTD M1008"
     },
+    "GFCD M1557": {
+      "unified_title": "Adobe InDesign – Page Layout",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00",
+      "cross_listed_disciplines": "Art"
+    },
     "GFCD M1598": {
       "unified_title": "UI/UX and Web Design",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
-    },
-    "GFCD M9002": {
-      "unified_title": "Adobe After Effects",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "GFCD M9007": {
       "unified_title": "Promotional Printing for Graphic Design and Printing Entrepreneur",
@@ -89575,9 +90366,9 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "HEIT M1014": {
-      "unified_title": "Basic Pharmacology A",
-      "reviewed_by": "automerge-v1@bot",
-      "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
+      "unified_title": "Basic Pharmacology",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
     },
     "HEIT M1019": {
       "cross_listed_disciplines": "Medical Assisting",
@@ -89917,6 +90708,26 @@
       "merge_into": "HLTH M1222",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
+    },
+    "HEIT M10EH": {
+      "cross_listed_disciplines": "Office Technologies",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
+    "HEIT M10OU": {
+      "cross_listed_disciplines": "Office Technologies",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
+    "HEIT M10YH": {
+      "cross_listed_disciplines": "Office Technologies",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
+    "HEIT M11BM": {
+      "cross_listed_disciplines": "Office Technologies",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
     },
     "HEIT M1471": {
       "unified_title": "Medical Coding and Billing",
@@ -90983,7 +91794,7 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "HIST M10ML": {
-      "merge_into": "BRDC M1036",
+      "merge_into": "FTVE M1169",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
@@ -91579,9 +92390,9 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "HIST M10WS": {
-      "merge_into": "ETHS M1187",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "PCST M1126",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
     },
     "HIST M10WW": {
       "merge_into": "HIST M1247",
@@ -92107,16 +92918,6 @@
       "reviewed_at": "2026-07-03T16:14:35.947076+00:00",
       "unified_title": "Pilates Level 1"
     },
-    "HLTH M1004": {
-      "merge_into": "HLTH M1053",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
-    "HLTH M1005": {
-      "unified_title": "Medical Assisting Administrative",
-      "reviewed_by": "automerge-v1@bot",
-      "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
-    },
     "HLTH M1006": {
       "unified_title": "Adult and Pediatric First Aid, CPR, and AED Skills Certification",
       "reviewed_by": "automerge-titlelane-v1@bot",
@@ -92157,15 +92958,10 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
-    "HLTH M1033": {
-      "unified_title": "Nurse Assistant",
-      "reviewed_by": "automerge-v1@bot",
-      "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
-    },
-    "HLTH M1035": {
-      "unified_title": "Medical Assistant--Clinical Back Office 1",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    "HLTH M1038": {
+      "merge_into": "HTEC M10DS",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
     },
     "HLTH M1043": {
       "unified_title": "CPT (Current Procedural Terminology) Beginning Coding",
@@ -92195,9 +92991,9 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "HLTH M1053": {
-      "unified_title": "Introduction to Pharmacology and Medication Administration",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "unified_title": "Medication Calculations",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
     },
     "HLTH M1055": {
       "unified_title": "Cardiopulmonary Resuscitation",
@@ -92318,37 +93114,32 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "HLTH M10BX": {
-      "merge_into": "HLTH M1177",
+      "merge_into": "SONO M1177",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "HLTH M10CK": {
-      "merge_into": "NRSR M1011",
+      "merge_into": "HTEC M1119",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "HLTH M10CL": {
-      "merge_into": "HLTH M1178",
+      "merge_into": "HTEC M1178",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "HLTH M10CM": {
-      "merge_into": "HLTH M1178",
+      "merge_into": "HTEC M1178",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "HLTH M10CN": {
-      "merge_into": "NRSR M1011",
+      "merge_into": "HTEC M1119",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "HLTH M10CP": {
       "merge_into": "NRSR M1225",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
-    "HLTH M10CQ": {
-      "merge_into": "NRSR M1011",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -92538,7 +93329,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "HLTH M10GS": {
-      "merge_into": "HLTH M1033",
+      "merge_into": "HTEC M1115",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
@@ -92643,7 +93434,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "HLTH M10IT": {
-      "merge_into": "HLTH M1035",
+      "merge_into": "HTEC M1116",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -92653,12 +93444,12 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "HLTH M10IZ": {
-      "merge_into": "HLTH M1033",
+      "merge_into": "HTEC M1115",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "HLTH M10JE": {
-      "merge_into": "HLTH M1035",
+      "merge_into": "HTEC M1116",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -93166,12 +93957,12 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "HLTH M10UY": {
-      "merge_into": "HLTH M1209",
+      "merge_into": "SONO M1209",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "HLTH M10UZ": {
-      "merge_into": "HLTH M1209",
+      "merge_into": "SONO M1209",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -93206,7 +93997,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "HLTH M10VV": {
-      "merge_into": "HLTH M1177",
+      "merge_into": "SONO M1177",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -93473,16 +94264,6 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
-    "HLTH M1177": {
-      "unified_title": "EEG Record Review-Abnormal",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
-    "HLTH M1178": {
-      "unified_title": "Acute Care Cna",
-      "reviewed_by": "automerge-v1@bot",
-      "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
-    },
     "HLTH M1180": {
       "unified_title": "Pharmacologic Agents-Specialized Medications",
       "reviewed_by": "automerge-titlelane-v1@bot",
@@ -93741,11 +94522,6 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
-    "HLTH M11FQ": {
-      "merge_into": "HLTH M1226",
-      "reviewed_by": "automerge-v1@bot",
-      "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
-    },
     "HLTH M11FT": {
       "merge_into": "NRSR M1247",
       "reviewed_by": "automerge-titlelane-v1@bot",
@@ -93785,11 +94561,6 @@
       "unified_title": "Social Determinants of Health (with Special Populations)",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
-    },
-    "HLTH M1209": {
-      "unified_title": "Introduction to Transcranial Doppler",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "HLTH M1210": {
       "unified_title": "ECG Interpretation in Emergency Medical Services",
@@ -93846,11 +94617,6 @@
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
-    "HLTH M1226": {
-      "unified_title": "Transition to the Professional Role",
-      "reviewed_by": "automerge-v1@bot",
-      "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
-    },
     "HLTH M9001": {
       "unified_title": "Personal Care Aide 1",
       "reviewed_by": "automerge-v1@bot",
@@ -93865,11 +94631,6 @@
       "unified_title": "Personal Care Aide 2",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
-    },
-    "HLTH M9006": {
-      "unified_title": "Acute Care Nursing Assistant Clinical",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "HLTH M9009": {
       "merge_into": "HLTH M9033",
@@ -93893,11 +94654,6 @@
     },
     "HLTH M9019": {
       "merge_into": "HLTH M9029",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
-    "HLTH M9023": {
-      "unified_title": "Restorative Nurse Assistant Training - Advanced Skills",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -94087,7 +94843,7 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "HLTH M90BZ": {
-      "merge_into": "HLTH M9023",
+      "merge_into": "HTEC M9027",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -95772,9 +96528,9 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "HTEC M1002": {
-      "merge_into": "HLTH M1053",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "HTEC M1111",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
     },
     "HTEC M1003": {
       "merge_into": "HTEC M1027",
@@ -95787,7 +96543,7 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "HTEC M1006": {
-      "merge_into": "HLTH M1005",
+      "merge_into": "HTEC M1112",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
@@ -96066,9 +96822,9 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "HTEC M10AS": {
-      "merge_into": "HLTH M1053",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "HTEC M1111",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
     },
     "HTEC M10AT": {
       "merge_into": "HTEC M1093",
@@ -96161,7 +96917,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "HTEC M10CK": {
-      "merge_into": "HLTH M1035",
+      "merge_into": "HTEC M1116",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -96555,10 +97311,45 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
+    "HTEC M1112": {
+      "unified_title": "Medical Assisting Administrative",
+      "reviewed_by": "automerge-v1@bot",
+      "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
+    },
+    "HTEC M1115": {
+      "unified_title": "Nurse Assistant",
+      "reviewed_by": "automerge-v1@bot",
+      "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
+    },
+    "HTEC M1116": {
+      "unified_title": "Medical Assistant--Clinical Back Office 1",
+      "reviewed_by": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    "HTEC M1119": {
+      "unified_title": "Acute Care Nursing Assistant: Vocational Nursing Foundations",
+      "reviewed_by": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    "HTEC M1122": {
+      "unified_title": "Certified Nursing Assistant (CNA)",
+      "reviewed_by": "automerge-v1@bot",
+      "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
+    },
+    "HTEC M1178": {
+      "unified_title": "Acute Care Cna",
+      "reviewed_by": "automerge-v1@bot",
+      "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
+    },
     "HTEC M1232": {
       "discipline": "Health Care Ancillaries",
       "reviewed_by": "trailcrew-ccr3-s112@bot",
       "reviewed_at": "2026-07-12T21:17:48.970211+00:00"
+    },
+    "HTEC M1238": {
+      "unified_title": "CNA Basic Nursing Care, Clinical",
+      "reviewed_by": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "HTEC M9003": {
       "discipline": "Older Adults: Noncredit",
@@ -96601,6 +97392,26 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
+    "HTEC M9026": {
+      "unified_title": "Acute Care Nursing Assistant Clinical",
+      "reviewed_by": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    "HTEC M9027": {
+      "unified_title": "Restorative Nurse Assistant Training - Advanced Skills",
+      "reviewed_by": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    "HTEC M9028": {
+      "unified_title": "Acute Care Nursing Assistant Clinical Lab",
+      "reviewed_by": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    "HTEC M9029": {
+      "unified_title": "Overview of the Acute Care Nursing Assistant Program",
+      "reviewed_by": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
     "HTEC M90AA": {
       "merge_into": "CTRP M9001",
       "reviewed_by": "automerge-titlelane-v1@bot",
@@ -96632,7 +97443,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "HTEC M90AY": {
-      "merge_into": "NRSR M9004",
+      "merge_into": "HTEC M9029",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -96762,11 +97573,6 @@
       "merge_into": "PHIL M1028",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
-    "HUMA M1057": {
-      "unified_title": "Conflict Resolution and Mediation",
-      "reviewed_by": "automerge-v1@bot",
-      "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "HUMA M1066": {
       "merge_into": "HUMA M1070",
@@ -97682,11 +98488,6 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
-    "HVAC M1031": {
-      "merge_into": "INDT M1073",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
     "HVAC M1033": {
       "unified_title": "Transcritical CO2 Refrigeration Systems",
       "reviewed_by": "automerge-titlelane-v1@bot",
@@ -97848,7 +98649,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "HVAC M10DG": {
-      "merge_into": "ELCT M1083",
+      "merge_into": "ELEC M1132",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -98011,11 +98812,6 @@
       "merge_into": "HVAC M1094",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
-    },
-    "HVAC M10HG": {
-      "merge_into": "DIES M1042",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "HVAC M10HL": {
       "merge_into": "HVAC M1058",
@@ -98348,7 +99144,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "HVAC M10OS": {
-      "merge_into": "INDT M1060",
+      "merge_into": "ELEC M1133",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -101673,7 +102469,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "IMNT M10AF": {
-      "merge_into": "INDT M1060",
+      "merge_into": "ELEC M1133",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -101688,7 +102484,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "IMNT M10BA": {
-      "merge_into": "ELCT M1021",
+      "merge_into": "ELEC M1129",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -101827,6 +102623,31 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
+    "IMNT M10ED": {
+      "cross_listed_disciplines": "Manufacturing Technology",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
+    "IMNT M10EE": {
+      "cross_listed_disciplines": "Manufacturing Technology",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
+    "IMNT M10FQ": {
+      "cross_listed_disciplines": "Manufacturing Technology",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
+    "IMNT M10HU": {
+      "cross_listed_disciplines": "Manufacturing Technology",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
+    "IMNT M10IB": {
+      "cross_listed_disciplines": "Manufacturing Technology",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
     "IMNT M90AF": {
       "merge_into": "COUN M9023",
       "reviewed_by": "automerge-v1@bot",
@@ -101849,11 +102670,6 @@
     },
     "INDT M1014": {
       "unified_title": "Airframe Hydraulics and Landing Gear - FAA",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
-    "INDT M1022": {
-      "unified_title": "Solid State Circuit Analysis",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -101897,11 +102713,6 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
-    "INDT M1060": {
-      "unified_title": "Electrical Power Motors and Controls",
-      "reviewed_by": "automerge-v1@bot",
-      "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
-    },
     "INDT M1071": {
       "unified_title": "Drywall Installation/Finish Trims",
       "reviewed_by": "automerge-titlelane-v1@bot",
@@ -101912,11 +102723,6 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00",
       "unified_title": "Exterior Insulation Finish Systems (EIFS)"
-    },
-    "INDT M1073": {
-      "unified_title": "Carpentry and Construction for Renewable Energy Installers",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "INDT M1079": {
       "unified_title": "Boatworks 101 Yacht Electrical Systems",
@@ -102029,7 +102835,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "INDT M10CC": {
-      "merge_into": "INDT M1117",
+      "merge_into": "ENGT M1117",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
@@ -102069,7 +102875,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "INDT M10DQ": {
-      "merge_into": "INDT M1121",
+      "merge_into": "PLMB M1121",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -102164,7 +102970,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "INDT M10FD": {
-      "merge_into": "INDT M1149",
+      "merge_into": "CNST M1194",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -102249,12 +103055,12 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "INDT M10HF": {
-      "merge_into": "INDT M1152",
+      "merge_into": "CNST M1196",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "INDT M10HG": {
-      "merge_into": "INDT M1153",
+      "merge_into": "CNST M1197",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -102553,11 +103359,6 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
-    "INDT M10OW": {
-      "merge_into": "WELD M1111",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
     "INDT M10OZ": {
       "merge_into": "INDT M1143",
       "reviewed_by": "automerge-titlelane-v1@bot",
@@ -102639,17 +103440,17 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "INDT M10QR": {
-      "merge_into": "INDT M1119",
+      "merge_into": "ELEC M1134",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "INDT M10QU": {
-      "merge_into": "ELCT M1083",
+      "merge_into": "ELEC M1132",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "INDT M10QV": {
-      "merge_into": "INDT M1119",
+      "merge_into": "ELEC M1134",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -102829,7 +103630,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "INDT M10UT": {
-      "merge_into": "INDT M1149",
+      "merge_into": "CNST M1194",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -102839,7 +103640,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "INDT M10UW": {
-      "merge_into": "OSHA M1014",
+      "merge_into": "CNST M1198",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -102879,27 +103680,22 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "INDT M10WO": {
-      "merge_into": "INDT M1153",
+      "merge_into": "CNST M1197",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "INDT M10WP": {
-      "merge_into": "INDT M1152",
+      "merge_into": "CNST M1196",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "INDT M10WQ": {
-      "merge_into": "INDT M1152",
+      "merge_into": "CNST M1196",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "INDT M10WR": {
-      "merge_into": "INDT M1153",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
-    "INDT M10WT": {
-      "merge_into": "WELD M1120",
+      "merge_into": "CNST M1197",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -102914,7 +103710,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "INDT M10XN": {
-      "merge_into": "INDT M1150",
+      "merge_into": "CNST M1195",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -103013,11 +103809,6 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
-    "INDT M1100": {
-      "unified_title": "Introduction to Mechatronics",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
     "INDT M1103": {
       "merge_into": "AVIA M1018",
       "reviewed_by": "automerge-titlelane-v1@bot",
@@ -103043,23 +103834,8 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
-    "INDT M1117": {
-      "unified_title": "Introduction to Additive Manufacturing - 3D Printing",
-      "reviewed_by": "automerge-v1@bot",
-      "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
-    },
     "INDT M1118": {
       "unified_title": "Operating Engineers Hazmat 40",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
-    "INDT M1119": {
-      "unified_title": "Substation-Electrician 8",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
-    "INDT M1121": {
-      "unified_title": "Advanced Plan Reading, Fixtures and Appliances",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -103169,28 +103945,8 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
-    "INDT M1149": {
-      "unified_title": "IW - Structural Lead Hazard",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
-    "INDT M1150": {
-      "unified_title": "Reinforcing II/Post Tension",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
     "INDT M1151": {
       "unified_title": "Intermediate Ocean Sailing",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
-    "INDT M1152": {
-      "unified_title": "IW - Structural Steel Ll",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
-    "INDT M1153": {
-      "unified_title": "IW - Post - Tension Lll",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -103416,6 +104172,11 @@
       "unified_title": "Real Estate Styling and Staging Professional Practices",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    "INTD M1051": {
+      "cross_listed_disciplines": "Fashion and Related Technologies",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
     },
     "INTD M1096": {
       "unified_title": "Architectural Modelmaking for Interior Design",
@@ -103763,10 +104524,20 @@
       "reviewed_by": "mismint-s113@bot",
       "reviewed_at": "2026-07-13T20:02:39.232841+00:00"
     },
+    "INTD M1112": {
+      "cross_listed_disciplines": "Architecture",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
     "INTD M1120": {
       "discipline": "Interior Design",
       "reviewed_by": "trailcrew-ccr3-s112@bot",
       "reviewed_at": "2026-07-12T21:17:48.970211+00:00"
+    },
+    "INTD M1164": {
+      "cross_listed_disciplines": "Art",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
     },
     "INTD M1319": {
       "unified_title": "Professional Practice for Interior Design",
@@ -104127,11 +104898,6 @@
       "unified_title": "Adobe Photoshop, Advanced",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
-    },
-    "ITIS M1060": {
-      "unified_title": "Adobe Animate",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ITIS M1061": {
       "unified_title": "Advanced Dreamweaver - Dynamic Website Development",
@@ -104774,7 +105540,7 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "ITIS M10IQ": {
-      "merge_into": "COMP M1490",
+      "merge_into": "ITIS M1637",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
@@ -104819,7 +105585,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ITIS M10JS": {
-      "merge_into": "ITIS M1060",
+      "merge_into": "MULT M1187",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -105267,7 +106033,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ITIS M10QJ": {
-      "merge_into": "BSOT M1043",
+      "merge_into": "ITIS M1634",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -105277,7 +106043,7 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "ITIS M10QM": {
-      "merge_into": "BSOT M1043",
+      "merge_into": "ITIS M1634",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -105312,7 +106078,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ITIS M10QZ": {
-      "merge_into": "ITIS M1060",
+      "merge_into": "MULT M1187",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -105934,11 +106700,6 @@
       "unified_title": "Artificial Intelligence (AI) Fundamentals",
       "reviewed_by": "a curator",
       "reviewed_at": "2026-06-12T21:45:34.798911+00:00"
-    },
-    "ITIS M1131": {
-      "unified_title": "Introduction to Artificial Intelligence (AI)",
-      "reviewed_by": "automerge-v1@bot",
-      "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "ITIS M1132": {
       "unified_title": "ASP.NET with C# Business Web Programming",
@@ -106649,7 +107410,7 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "ITIS M11OB": {
-      "merge_into": "INDT M1060",
+      "merge_into": "ELEC M1133",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
@@ -107801,7 +108562,7 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "ITIS M12GT": {
-      "merge_into": "INDT M1100",
+      "merge_into": "ELMT M1100",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -108061,7 +108822,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ITIS M12LQ": {
-      "merge_into": "ELCT M1018",
+      "merge_into": "ITIS M1638",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
@@ -108169,6 +108930,16 @@
       "discipline": "Computer Information Systems",
       "reviewed_by": "mismint-s113@bot",
       "reviewed_at": "2026-07-13T20:02:39.232841+00:00"
+    },
+    "ITIS M12NL": {
+      "cross_listed_disciplines": "Business",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
+    "ITIS M12OA": {
+      "cross_listed_disciplines": "Computer Science",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
     },
     "ITIS M1301": {
       "merge_into": "ITIS M1436",
@@ -108564,6 +109335,11 @@
       "unified_title": "Python Programming for Security Analysis and Penetration Testing",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    "ITIS M1475": {
+      "merge_into": "BSOT M10QB",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
     },
     "ITIS M1478": {
       "unified_title": "Natural Language Processing (NLP) 1",
@@ -109146,6 +109922,33 @@
       "unified_title": "Secure Web Server Programming in Python",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    "ITIS M1634": {
+      "unified_title": "Data Analytics/Visualization Using Tableau",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00",
+      "cross_listed_disciplines": "Office Technologies"
+    },
+    "ITIS M1635": {
+      "cross_listed_disciplines": "Business",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
+    "ITIS M1636": {
+      "cross_listed_disciplines": "Business",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
+    "ITIS M1637": {
+      "unified_title": "Linux 2, System Administration",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00",
+      "cross_listed_disciplines": "Computer Science"
+    },
+    "ITIS M1638": {
+      "unified_title": "A+ Operating Systems Technologies",
+      "reviewed_by": "automerge-v1@bot",
+      "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "ITIS M9001": {
       "unified_title": "Cisco Certified Network Associate (CCNA) 1",
@@ -109882,9 +110685,9 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "JOUR M1095": {
-      "unified_title": "3D Animation: Introduction to Virtual Reality",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "unified_title": "Virtual Reality Storytelling",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
     },
     "JOUR M1096": {
       "unified_title": "Express College Newspaper C",
@@ -114254,7 +115057,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "KINE M12CK": {
-      "merge_into": "ELCT M1022",
+      "merge_into": "ELEC M1130",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -114829,9 +115632,9 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "KINE M12PC": {
-      "merge_into": "ETHS M1187",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "PCST M1126",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
     },
     "KINE M12PF": {
       "merge_into": "KINE M1861",
@@ -115214,9 +116017,9 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "KINE M12YO": {
-      "merge_into": "INDT M1073",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "ENVS M1120",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
     },
     "KINE M12YY": {
       "merge_into": "KINE M1520",
@@ -116725,9 +117528,9 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "KINE M13XM": {
-      "merge_into": "ETHS M1187",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "PCST M1126",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
     },
     "KINE M13XP": {
       "merge_into": "HLTH M1220",
@@ -116750,9 +117553,9 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "KINE M13XT": {
-      "merge_into": "ETHS M1187",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "PCST M1126",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
     },
     "KINE M13XU": {
       "merge_into": "KINE M1768",
@@ -121714,7 +122517,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "MANU M10AX": {
-      "merge_into": "INDT M1117",
+      "merge_into": "ENGT M1117",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
@@ -122044,7 +122847,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "MANU M10IE": {
-      "merge_into": "INDT M1149",
+      "merge_into": "CNST M1194",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -122122,7 +122925,7 @@
       "discipline": "Manufacturing Technology",
       "reviewed_by": "mismint-s113@bot",
       "reviewed_at": "2026-07-13T20:02:39.232841+00:00",
-      "merge_into": "INDT M1100"
+      "merge_into": "ELMT M1100"
     },
     "MANU M9001": {
       "unified_title": "Adv CAD Journeyman",
@@ -125112,9 +125915,9 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "MCOM M10AY": {
-      "merge_into": "FMED M1115",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "BRDC M10IX",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
     },
     "MCOM M10BA": {
       "merge_into": "RTV M1001",
@@ -125135,6 +125938,12 @@
       "unified_title": "Principles of Surface­Supplied Diving",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    "MDTC M1166": {
+      "unified_title": "Principles of Underwater Cutting and Welding",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00",
+      "cross_listed_disciplines": "Welding"
     },
     "MEA M10AP": {
       "merge_into": "ARTS M1660",
@@ -125412,6 +126221,51 @@
       "unified_title": "Military Leadership: The Small Unit Leader",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    "MIRE M10AA": {
+      "cross_listed_disciplines": "Furniture Making",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
+    "MIRE M10AB": {
+      "cross_listed_disciplines": "Furniture Making",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
+    "MIRE M10AV": {
+      "cross_listed_disciplines": "Furniture Making",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
+    "MIRE M10CR": {
+      "cross_listed_disciplines": "Furniture Making",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
+    "MIRE M10DL": {
+      "cross_listed_disciplines": "Furniture Making",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
+    "MIRE M10DM": {
+      "cross_listed_disciplines": "Furniture Making",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
+    "MIRE M10DQ": {
+      "cross_listed_disciplines": "Furniture Making",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
+    "MIRE M10DU": {
+      "cross_listed_disciplines": "Furniture Making",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
+    "MIRE M10DY": {
+      "cross_listed_disciplines": "Furniture Making",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
     },
     "MIRE M1123": {
       "unified_title": "Steel String Guitar Making & Design",
@@ -125992,11 +126846,6 @@
     },
     "MULT M10CN": {
       "merge_into": "MULT M1012",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
-    "MULT M10CV": {
-      "merge_into": "JOUR M1095",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -127215,6 +128064,17 @@
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
+    "MULT M1186": {
+      "cross_listed_disciplines": "Computer Science",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
+    "MULT M1187": {
+      "unified_title": "Adobe Animate",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00",
+      "cross_listed_disciplines": "Computer Information Systems"
+    },
     "MULT M1312": {
       "discipline": "Multimedia",
       "reviewed_by": "trailcrew-ccr3-s112@bot",
@@ -127248,7 +128108,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "MULT M9006": {
-      "merge_into": "GFCD M9002",
+      "merge_into": "MULT M9037",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00",
       "unified_title": "After Effects A"
@@ -127282,6 +128142,12 @@
       "unified_title": "Principles of User Experience (UX) Design - Noncredit",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    "MULT M9037": {
+      "unified_title": "Adobe After Effects",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00",
+      "cross_listed_disciplines": "Graphic Arts"
     },
     "MULT M90AK": {
       "merge_into": "MULT M9034",
@@ -127432,6 +128298,11 @@
       "discipline": "Commercial Music",
       "reviewed_by": "trailcrew-ccr3-s112@bot",
       "reviewed_at": "2026-07-12T21:17:48.970211+00:00"
+    },
+    "MUSC M1091": {
+      "cross_listed_disciplines": "Music",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
     },
     "MUSC M10AC": {
       "merge_into": "MUSC M1002",
@@ -127628,6 +128499,31 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
+    "MUSC M10JO": {
+      "cross_listed_disciplines": "Broadcasting Technology",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
+    "MUSC M10JP": {
+      "cross_listed_disciplines": "Music",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
+    "MUSC M10JQ": {
+      "cross_listed_disciplines": "Broadcasting Technology",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
+    "MUSC M10VM": {
+      "cross_listed_disciplines": "Multimedia",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
+    "MUSC M10ZD": {
+      "cross_listed_disciplines": "Multimedia",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
     "MUSC M1512": {
       "discipline": "Commercial Music",
       "reviewed_by": "trailcrew-ccr3-s112@bot",
@@ -127732,6 +128628,11 @@
       "unified_title": "Thea 290 F",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    "MUSI M1091": {
+      "merge_into": "MUSC M1091",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
     },
     "MUSI M1097": {
       "merge_into": "MUSI M1098",
@@ -131763,23 +132664,13 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
-    "NRSR M1011": {
-      "unified_title": "Acute Care Nursing Assistant: Vocational Nursing Foundations",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
     "NRSR M1018": {
       "unified_title": "Advanced Placement Nursing Bridge Course",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
-    "NRSR M1032": {
-      "unified_title": "Certified Nursing Assistant (CNA)",
-      "reviewed_by": "automerge-v1@bot",
-      "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
-    },
     "NRSR M1035": {
-      "merge_into": "NRSR M1032",
+      "merge_into": "HTEC M1122",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
@@ -132264,7 +133155,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "NRSR M10FB": {
-      "merge_into": "NRSR M1011",
+      "merge_into": "HTEC M1119",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -132289,7 +133180,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "NRSR M10FG": {
-      "merge_into": "NRSR M1011",
+      "merge_into": "HTEC M1119",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -132343,20 +133234,15 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
-    "NRSR M10FY": {
-      "merge_into": "HLTH M1053",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
     "NRSR M10FZ": {
-      "merge_into": "HLTH M1053",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "NRSR M10FY",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
     },
     "NRSR M10GB": {
-      "merge_into": "HLTH M1053",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "NRSR M10FY",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
     },
     "NRSR M10GD": {
       "merge_into": "NRSR M1195",
@@ -132694,12 +133580,12 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "NRSR M10OI": {
-      "merge_into": "NRSR M1238",
+      "merge_into": "HTEC M1238",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "NRSR M10OJ": {
-      "merge_into": "NRSR M1238",
+      "merge_into": "HTEC M1238",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -133606,9 +134492,9 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "NRSR M1199": {
-      "unified_title": "Med-Surg Voc Nursing 1",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "unified_title": "Med Surg Nursing 1",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
     },
     "NRSR M11AK": {
       "merge_into": "NRSR M1169",
@@ -133925,11 +134811,6 @@
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
-    "NRSR M11HW": {
-      "merge_into": "NRSR M1199",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
     "NRSR M11IB": {
       "merge_into": "VNRS M1017",
       "reviewed_by": "automerge-titlelane-v1@bot",
@@ -133975,11 +134856,6 @@
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
-    "NRSR M11JF": {
-      "merge_into": "NRSR M1208",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
     "NRSR M11JN": {
       "merge_into": "NRSR M1209",
       "reviewed_by": "automerge-v1@bot",
@@ -133991,7 +134867,7 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "NRSR M11JP": {
-      "merge_into": "NRSR M1210",
+      "merge_into": "VNRS M1210",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -134006,7 +134882,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "NRSR M11JU": {
-      "merge_into": "NRSR M1210",
+      "merge_into": "VNRS M1210",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -134014,11 +134890,6 @@
       "merge_into": "VNRS M1176",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
-    },
-    "NRSR M11KH": {
-      "merge_into": "NRSR M1215",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "NRSR M11KI": {
       "merge_into": "NRSR M1182",
@@ -134315,11 +135186,6 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
-    "NRSR M11QB": {
-      "merge_into": "VNRS M1017",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
     "NRSR M11QC": {
       "merge_into": "VNRS M1017",
       "reviewed_by": "automerge-titlelane-v1@bot",
@@ -134481,19 +135347,14 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "NRSR M1208": {
-      "unified_title": "Med-Surg Voc Nursing 2",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "unified_title": "Med Surg Nursing 2",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
     },
     "NRSR M1209": {
       "unified_title": "Pharmacology for Nursing 2",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
-    },
-    "NRSR M1210": {
-      "unified_title": "Voc Nursing Pharmacology 2",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "NRSR M1211": {
       "unified_title": "Supervised Nursing Skills Practice 2",
@@ -134516,9 +135377,9 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "NRSR M1215": {
-      "unified_title": "Med-Surg Voc Nursing 3",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "unified_title": "Med Surg Nursing 3",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
     },
     "NRSR M1216": {
       "unified_title": "Pharmacology for Nursing 3",
@@ -134617,11 +135478,6 @@
     },
     "NRSR M1237": {
       "unified_title": "Transition to Nursing, Patient, and Healthcare Concepts for the Associate Degree Nurse",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
-    "NRSR M1238": {
-      "unified_title": "CNA Basic Nursing Care, Clinical",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -134927,22 +135783,12 @@
       "reviewed_at": "2026-12-27T19:33:58.694425+00:00"
     },
     "NRSR M9002": {
-      "merge_into": "HLTH M9006",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
-    "NRSR M9003": {
-      "unified_title": "Acute Care Nursing Assistant Clinical Lab",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
-    "NRSR M9004": {
-      "unified_title": "Overview of the Acute Care Nursing Assistant Program",
+      "merge_into": "HTEC M9026",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "NRSR M9009": {
-      "merge_into": "NRSR M9004",
+      "merge_into": "HTEC M9029",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -134962,22 +135808,22 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "NRSR M90AN": {
-      "merge_into": "NRSR M9003",
+      "merge_into": "HTEC M9028",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "NRSR M90AO": {
-      "merge_into": "NRSR M9003",
+      "merge_into": "HTEC M9028",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "NRSR M90AP": {
-      "merge_into": "NRSR M9004",
+      "merge_into": "HTEC M9029",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "NRSR M90BH": {
-      "merge_into": "HLTH M9023",
+      "merge_into": "HTEC M9027",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -136096,11 +136942,6 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
-    "OSHA M1014": {
-      "unified_title": "Foreman Training and Ironworkers Union History",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
     "OSHA M10AF": {
       "merge_into": "CNST M1001",
       "reviewed_by": "automerge-titlelane-v1@bot",
@@ -136152,7 +136993,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "OSHA M10BQ": {
-      "merge_into": "OSHA M1014",
+      "merge_into": "CNST M1198",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -140384,7 +141225,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "PLMB M10AN": {
-      "merge_into": "INDT M1121",
+      "merge_into": "PLMB M1121",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -140590,6 +141431,11 @@
     },
     "PLMB M1119": {
       "unified_title": "Residential Gas & Water Installations",
+      "reviewed_by": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    "PLMB M1121": {
+      "unified_title": "Advanced Plan Reading, Fixtures and Appliances",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -141875,9 +142721,9 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "PTAS M1030": {
-      "unified_title": "Patient Care 2: Respiratory Pathophysiology",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "unified_title": "Pathophysiology 2",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
     },
     "PTAS M1031": {
       "unified_title": "Clinical 2",
@@ -141916,9 +142762,9 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "PTAS M10AC": {
-      "merge_into": "NRSR M1011",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "PTAS M10DL",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
     },
     "PTAS M10AE": {
       "merge_into": "PTAS M1006",
@@ -143121,11 +143967,6 @@
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
-    "PUBS M10QO": {
-      "merge_into": "FIRE M1132",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
     "PUBS M10QQ": {
       "merge_into": "COUN M1169",
       "reviewed_by": "automerge-titlelane-v1@bot",
@@ -143286,11 +144127,6 @@
       "unified_title": "Radiographic Positioning 3",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
-    },
-    "RADT M1041": {
-      "merge_into": "DENT M1082",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "RADT M1046": {
       "unified_title": "Radiation Physics and Medical Imaging Systems",
@@ -143563,15 +144399,10 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
-    "RADT M10CJ": {
-      "merge_into": "PTAS M1006",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
     "RADT M10CK": {
-      "merge_into": "PTAS M1006",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "RADT M10CJ",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
     },
     "RADT M10CV": {
       "merge_into": "RADT M1063",
@@ -143949,9 +144780,9 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "RADT M10LE": {
-      "merge_into": "DENT M1082",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "RADT M1041",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
     },
     "RADT M10LI": {
       "merge_into": "RADT M1076",
@@ -144059,9 +144890,9 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "RADT M10NJ": {
-      "merge_into": "DENT M1082",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "RADT M1041",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
     },
     "RADT M10NN": {
       "merge_into": "RADT M1077",
@@ -144144,7 +144975,7 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "RADT M10PD": {
-      "merge_into": "HLTH M1226",
+      "merge_into": "RADT M1226",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
@@ -144170,6 +145001,11 @@
     },
     "RADT M1224": {
       "unified_title": "Principles of Mammography and Procedures",
+      "reviewed_by": "automerge-v1@bot",
+      "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
+    },
+    "RADT M1226": {
+      "unified_title": "Transition to the Professional Role",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
@@ -145142,6 +145978,16 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
+    "RMGT M1038": {
+      "cross_listed_disciplines": "Family and Consumer Studies/ Home Economics",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
+    "RMGT M1040": {
+      "cross_listed_disciplines": "Family and Consumer Studies/ Home Economics",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
     "RMGT M1054": {
       "discipline": "Restaurant Management",
       "reviewed_by": "trailcrew-ccr3-s112@bot",
@@ -145252,6 +146098,11 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
+    "RMGT M10IT": {
+      "cross_listed_disciplines": "Family and Consumer Studies/ Home Economics",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
     "ROBO M1001": {
       "unified_title": "Robotics, Industrial - Introduction.",
       "reviewed_by": "automerge-v1@bot",
@@ -145261,6 +146112,12 @@
       "unified_title": "Introduction to Robotics Team Project Testing and Deployment",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    "ROBO M1076": {
+      "unified_title": "Robotics 2- Sensors, Control Theory, and Programming",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00",
+      "cross_listed_disciplines": "Electronics"
     },
     "ROBO M10AA": {
       "merge_into": "WWKF M1011",
@@ -145288,7 +146145,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ROBO M10BH": {
-      "merge_into": "ELET M1068",
+      "merge_into": "ELMT M1068",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
@@ -145298,17 +146155,17 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ROBO M10BM": {
-      "merge_into": "INDT M1100",
+      "merge_into": "ELMT M1100",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ROBO M10BN": {
-      "merge_into": "INDT M1100",
+      "merge_into": "ELMT M1100",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "ROBO M10BO": {
-      "merge_into": "ELET M1076",
+      "merge_into": "ROBO M1076",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -145563,9 +146420,9 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "RSPT M1074": {
-      "unified_title": "Introduction to Respiratory Therapy Ventilators",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "unified_title": "Ventilators and Respiratory Management",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
     },
     "RSPT M1075": {
       "unified_title": "Respiratory Therapeutics and Ventilatory Support",
@@ -145599,11 +146456,6 @@
     },
     "RSPT M10AT": {
       "merge_into": "RSPT M1054",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
-    "RSPT M10AU": {
-      "merge_into": "HLTH M1053",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -145822,11 +146674,6 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
-    "RSPT M10EY": {
-      "merge_into": "VNRS M1027",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
     "RSPT M10FD": {
       "merge_into": "NRSR M1201",
       "reviewed_by": "automerge-titlelane-v1@bot",
@@ -145907,11 +146754,6 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
-    "RSPT M10HU": {
-      "merge_into": "PTAS M1030",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
     "RSPT M10HW": {
       "merge_into": "RSPT M1053",
       "reviewed_by": "automerge-v1@bot",
@@ -145967,11 +146809,6 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
-    "RSPT M10IX": {
-      "merge_into": "EMST M1098",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
     "RSPT M10IY": {
       "merge_into": "RSPT M1075",
       "reviewed_by": "automerge-titlelane-v1@bot",
@@ -145989,11 +146826,6 @@
     },
     "RSPT M10JK": {
       "merge_into": "RSPT M1069",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
-    "RSPT M10JL": {
-      "merge_into": "DENT M1007",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -146119,11 +146951,6 @@
     },
     "RSPT M10MI": {
       "merge_into": "RSPT M1044",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
-    "RSPT M10ML": {
-      "merge_into": "RSPT M1074",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -148112,14 +148939,14 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "SOCS M10DQ": {
-      "merge_into": "ETHS M1187",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "PCST M1126",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
     },
     "SOCS M10DR": {
-      "merge_into": "ETHS M1187",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "PCST M1126",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
     },
     "SOCS M10DT": {
       "merge_into": "ANTH M1090",
@@ -148578,6 +149405,16 @@
     },
     "SONO M10EB": {
       "merge_into": "SONO M1013",
+      "reviewed_by": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    "SONO M1177": {
+      "unified_title": "EEG Record Review-Abnormal",
+      "reviewed_by": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    "SONO M1209": {
+      "unified_title": "Introduction to Transcranial Doppler",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -149704,7 +150541,7 @@
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "STMF M10AH": {
-      "merge_into": "ARCH M1009",
+      "merge_into": "DRAF M1095",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -153207,6 +154044,16 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
+    "VETT M10VK": {
+      "cross_listed_disciplines": "Agricultural Production",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
+    "VETT M1129": {
+      "cross_listed_disciplines": "Agricultural Production",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
     "VETT M1235": {
       "unified_title": "Medical Nursing and Animal Care",
       "reviewed_by": "automerge-v1@bot",
@@ -153390,9 +154237,9 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "VNRS M1027": {
-      "unified_title": "Basic Principles of Respiratory Pathophysiology",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "unified_title": "Principles of Pathophysiology",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
     },
     "VNRS M1031": {
       "unified_title": "Advanced Project-Based Medical Surgical Reasoning",
@@ -153428,11 +154275,6 @@
       "merge_into": "HLTH M1190",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
-    "VNRS M10BG": {
-      "merge_into": "HEIT M1014",
-      "reviewed_by": "automerge-v1@bot",
-      "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "VNRS M10BK": {
       "merge_into": "HLTH M1157",
@@ -153498,11 +154340,6 @@
       "merge_into": "NRSR M1248",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
-    "VNRS M10CM": {
-      "merge_into": "NRSR M1101",
-      "reviewed_by": "automerge-v1@bot",
-      "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
     "VNRS M10CO": {
       "merge_into": "NRSR M1227",
@@ -153614,8 +154451,13 @@
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
     },
+    "VNRS M1210": {
+      "unified_title": "Voc Nursing Pharmacology 2",
+      "reviewed_by": "automerge-titlelane-v1@bot",
+      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
     "VOCE M9007": {
-      "merge_into": "NRSR M9004",
+      "merge_into": "HTEC M9029",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00",
       "unified_title": "Acute Certified Nursing Assistant (CNA)"
@@ -154587,7 +155429,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "WELD M10EF": {
-      "merge_into": "WELD M1166",
+      "merge_into": "MDTC M1166",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -155527,7 +156369,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "WELD M10QA": {
-      "merge_into": "WELD M1166",
+      "merge_into": "MDTC M1166",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -155588,11 +156430,6 @@
     },
     "WELD M10RT": {
       "merge_into": "WELD M1120",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
-    "WELD M10RZ": {
-      "merge_into": "HVAC M1030",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -155777,7 +156614,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "WELD M10UP": {
-      "merge_into": "INDT M1150",
+      "merge_into": "CNST M1195",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -155842,14 +156679,9 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "WELD M10WF": {
-      "merge_into": "WELD M1111",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
-    "WELD M10WH": {
-      "merge_into": "INDT M1153",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "merge_into": "CNST M10SX",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
     },
     "WELD M10WI": {
       "merge_into": "WELD M1112",
@@ -155870,11 +156702,6 @@
       "merge_into": "INDT M1155",
       "reviewed_by": "automerge-v1@bot",
       "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
-    },
-    "WELD M10WT": {
-      "merge_into": "INDT M1152",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "WELD M10WV": {
       "merge_into": "INDT M1157",
@@ -155978,9 +156805,9 @@
       "discipline": "Welding"
     },
     "WELD M1111": {
-      "unified_title": "IW - Detailing/Reinforcing Iron",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "unified_title": "Welding 1 - Reinforcing",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
     },
     "WELD M1112": {
       "unified_title": "Welding Skills Lab",
@@ -156183,11 +157010,6 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
-    "WELD M1166": {
-      "unified_title": "Principles of Underwater Cutting and Welding",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
     "WELD M1167": {
       "unified_title": "Inspection of Welds: Non-Destructive Examination",
       "reviewed_by": "automerge-titlelane-v1@bot",
@@ -156274,9 +157096,9 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "WELD M9012": {
-      "unified_title": "IW Ironworker History Reinforcing",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+      "unified_title": "Welding 2 - Reinforcing",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
     },
     "WELD M90AO": {
       "merge_into": "WELD M9002",
@@ -156803,6 +157625,24 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
+    "WWKC M1007": {
+      "unified_title": "Cabinetry Production/European",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00",
+      "cross_listed_disciplines": "Furniture Making"
+    },
+    "WWKC M1012": {
+      "unified_title": "Cabinetmaking/Architectural Millwork",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00",
+      "cross_listed_disciplines": "Construction Technology"
+    },
+    "WWKC M1013": {
+      "unified_title": "Cabinetry Production/Face Frame",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00",
+      "cross_listed_disciplines": "Furniture Making"
+    },
     "WWKC M10AA": {
       "merge_into": "CNST M1001",
       "reviewed_by": "automerge-titlelane-v1@bot",
@@ -156822,6 +157662,16 @@
       "merge_into": "WWKF M1008",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
+    },
+    "WWKC M10AK": {
+      "cross_listed_disciplines": "Furniture Making",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
+    },
+    "WWKC M10AR": {
+      "cross_listed_disciplines": "Furniture Making",
+      "reviewed_by": "course-subject-moves@bot",
+      "reviewed_at": "2027-01-02T23:59:59+00:00"
     },
     "WWKC M10AY": {
       "merge_into": "WWKC M1005",
@@ -156933,16 +157783,6 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
-    "WWKF M1012": {
-      "unified_title": "Cabinetry Production/European",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
-    "WWKF M1013": {
-      "unified_title": "Cabinetry Production/Face Frame",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
     "WWKF M1014": {
       "unified_title": "Contemporary Case Furniture Production",
       "reviewed_by": "automerge-titlelane-v1@bot",
@@ -157024,7 +157864,7 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "WWKF M10AR": {
-      "merge_into": "CNST M1012",
+      "merge_into": "WWKC M1012",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -157054,22 +157894,22 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "WWKF M10BL": {
-      "merge_into": "WWKF M1012",
+      "merge_into": "WWKC M1007",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "WWKF M10BM": {
-      "merge_into": "WWKF M1013",
+      "merge_into": "WWKC M1013",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "WWKF M10BN": {
-      "merge_into": "WWKF M1012",
+      "merge_into": "WWKC M1007",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "WWKF M10BO": {
-      "merge_into": "WWKF M1013",
+      "merge_into": "WWKC M1013",
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
@@ -157208,11 +158048,6 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
-    "WWKF M10EI": {
-      "merge_into": "MANU M1031",
-      "reviewed_by": "automerge-titlelane-v1@bot",
-      "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
-    },
     "WWKF M10EJ": {
       "merge_into": "WWKF M1020",
       "reviewed_by": "automerge-titlelane-v1@bot",
@@ -157333,14 +158168,6 @@
       "discipline": "Agriculture",
       "at": "2026-12-27T19:33:58.694425+00:00"
     },
-    "AGAS M1018": {
-      "discipline": "Agriculture",
-      "at": "2026-12-27T19:33:58.694425+00:00"
-    },
-    "AGAS M1021": {
-      "discipline": "Agriculture",
-      "at": "2026-12-27T19:33:58.694425+00:00"
-    },
     "AGAS M1034": {
       "discipline": "Agriculture",
       "at": "2026-12-27T19:33:58.694425+00:00"
@@ -157410,10 +158237,6 @@
       "at": "2026-12-27T19:33:58.694425+00:00"
     },
     "AGAS M1125": {
-      "discipline": "Agriculture",
-      "at": "2026-12-27T19:33:58.694425+00:00"
-    },
-    "AGAS M1129": {
       "discipline": "Agriculture",
       "at": "2026-12-27T19:33:58.694425+00:00"
     },
@@ -157921,10 +158744,6 @@
       "discipline": "Architecture",
       "at": "2026-12-27T17:49:24.542955+00:00"
     },
-    "ARCH M1112": {
-      "discipline": "Architecture",
-      "at": "2026-12-27T17:49:24.542955+00:00"
-    },
     "ARCH M1113": {
       "discipline": "Architecture",
       "at": "2026-12-27T17:49:24.542955+00:00"
@@ -158265,10 +159084,6 @@
       "discipline": "Art",
       "at": "2026-12-27T17:49:24.542955+00:00"
     },
-    "ARTS M1164": {
-      "discipline": "Art",
-      "at": "2026-12-27T17:49:24.542955+00:00"
-    },
     "ARTS M1167": {
       "discipline": "Art",
       "at": "2026-12-27T17:49:24.542955+00:00"
@@ -158542,10 +159357,6 @@
       "at": "2026-12-27T17:49:24.542955+00:00"
     },
     "ARTS M1554": {
-      "discipline": "Art",
-      "at": "2026-12-27T17:49:24.542955+00:00"
-    },
-    "ARTS M1557": {
       "discipline": "Art",
       "at": "2026-12-27T17:49:24.542955+00:00"
     },
@@ -159333,10 +160144,6 @@
       "discipline": "Broadcasting Technology",
       "at": "2026-12-27T17:49:24.542955+00:00"
     },
-    "BRDC M1036": {
-      "discipline": "Broadcasting Technology",
-      "at": "2026-12-27T17:49:24.542955+00:00"
-    },
     "BRDC M1037": {
       "discipline": "Broadcasting Technology",
       "at": "2026-12-27T17:49:24.542955+00:00"
@@ -159453,10 +160260,6 @@
       "discipline": "Office Technologies",
       "at": "2026-12-27T17:49:24.542955+00:00"
     },
-    "BSOT M1043": {
-      "discipline": "Office Technologies",
-      "at": "2026-12-27T17:49:24.542955+00:00"
-    },
     "BSOT M1044": {
       "discipline": "Office Technologies",
       "at": "2026-12-27T17:49:24.542955+00:00"
@@ -159558,10 +160361,6 @@
       "at": "2026-12-27T17:49:24.542955+00:00"
     },
     "BSOT M1357": {
-      "discipline": "Office Technologies",
-      "at": "2026-12-27T17:49:24.542955+00:00"
-    },
-    "BSOT M1477": {
       "discipline": "Office Technologies",
       "at": "2026-12-27T17:49:24.542955+00:00"
     },
@@ -160525,10 +161324,6 @@
       "discipline": "Construction Technology",
       "at": "2026-12-27T17:49:24.542955+00:00"
     },
-    "CNST M1012": {
-      "discipline": "Construction Technology",
-      "at": "2026-12-27T17:49:24.542955+00:00"
-    },
     "CNST M1024": {
       "discipline": "Construction Technology",
       "at": "2026-12-27T17:49:24.542955+00:00"
@@ -160905,10 +161700,6 @@
       "discipline": "Computer Science",
       "at": "2026-12-27T19:33:58.694425+00:00"
     },
-    "COMP M1070": {
-      "discipline": "Computer Science",
-      "at": "2026-12-27T19:33:58.694425+00:00"
-    },
     "COMP M1072": {
       "discipline": "Computer Science",
       "at": "2026-12-27T19:33:58.694425+00:00"
@@ -161034,10 +161825,6 @@
       "at": "2026-12-27T19:33:58.694425+00:00"
     },
     "COMP M1219": {
-      "discipline": "Computer Science",
-      "at": "2026-12-27T19:33:58.694425+00:00"
-    },
-    "COMP M1490": {
       "discipline": "Computer Science",
       "at": "2026-12-27T19:33:58.694425+00:00"
     },
@@ -161782,10 +162569,6 @@
       "at": "2026-12-27T17:49:24.542955+00:00"
     },
     "CSIS M1495": {
-      "discipline": "Artificial Intelligence",
-      "at": "2026-12-27T17:49:24.542955+00:00"
-    },
-    "CSIS M1496": {
       "discipline": "Artificial Intelligence",
       "at": "2026-12-27T17:49:24.542955+00:00"
     },
@@ -162829,14 +163612,6 @@
       "discipline": "Electronic Technology",
       "at": "2026-12-27T17:49:24.542955+00:00"
     },
-    "ELCT M1021": {
-      "discipline": "Electronic Technology",
-      "at": "2026-12-27T17:49:24.542955+00:00"
-    },
-    "ELCT M1022": {
-      "discipline": "Electronic Technology",
-      "at": "2026-12-27T17:49:24.542955+00:00"
-    },
     "ELCT M1023": {
       "discipline": "Electronic Technology",
       "at": "2026-12-27T17:49:24.542955+00:00"
@@ -162853,19 +163628,11 @@
       "discipline": "Electronic Technology",
       "at": "2026-12-27T17:49:24.542955+00:00"
     },
-    "ELCT M1055": {
-      "discipline": "Electronic Technology",
-      "at": "2026-12-27T17:49:24.542955+00:00"
-    },
     "ELCT M1057": {
       "discipline": "Electronic Technology",
       "at": "2026-12-27T17:49:24.542955+00:00"
     },
     "ELCT M1059": {
-      "discipline": "Electronic Technology",
-      "at": "2026-12-27T17:49:24.542955+00:00"
-    },
-    "ELCT M1083": {
       "discipline": "Electronic Technology",
       "at": "2026-12-27T17:49:24.542955+00:00"
     },
@@ -164225,10 +164992,6 @@
       "discipline": "Ethnic Studies",
       "at": "2026-12-27T17:49:24.542955+00:00"
     },
-    "FASH M1020": {
-      "discipline": "Fashion and Related Technologies",
-      "at": "2026-12-27T17:49:24.542955+00:00"
-    },
     "FASH M1039": {
       "discipline": "Fashion and Related Technologies",
       "at": "2026-12-27T17:49:24.542955+00:00"
@@ -165249,14 +166012,6 @@
       "discipline": "Health",
       "at": "2026-12-27T17:49:24.542955+00:00"
     },
-    "HLTH M1035": {
-      "discipline": "Health",
-      "at": "2026-12-27T17:49:24.542955+00:00"
-    },
-    "HLTH M1036": {
-      "discipline": "Health",
-      "at": "2026-12-27T17:49:24.542955+00:00"
-    },
     "HLTH M1039": {
       "discipline": "Health",
       "at": "2026-12-27T17:49:24.542955+00:00"
@@ -165350,14 +166105,6 @@
       "at": "2026-12-27T17:49:24.542955+00:00"
     },
     "HLTH M1174": {
-      "discipline": "Health",
-      "at": "2026-12-27T17:49:24.542955+00:00"
-    },
-    "HLTH M1177": {
-      "discipline": "Health",
-      "at": "2026-12-27T17:49:24.542955+00:00"
-    },
-    "HLTH M1178": {
       "discipline": "Health",
       "at": "2026-12-27T17:49:24.542955+00:00"
     },
@@ -165457,10 +166204,6 @@
       "discipline": "Health",
       "at": "2026-12-27T17:49:24.542955+00:00"
     },
-    "HLTH M1209": {
-      "discipline": "Health",
-      "at": "2026-12-27T17:49:24.542955+00:00"
-    },
     "HLTH M1210": {
       "discipline": "Health",
       "at": "2026-12-27T17:49:24.542955+00:00"
@@ -165497,19 +166240,7 @@
       "discipline": "Health Information Technology",
       "at": "2026-12-27T19:33:58.694425+00:00"
     },
-    "HLTH M1226": {
-      "discipline": "Health",
-      "at": "2026-12-27T17:49:24.542955+00:00"
-    },
-    "HLTH M1227": {
-      "discipline": "Health",
-      "at": "2026-12-27T17:49:24.542955+00:00"
-    },
     "HLTH M1228": {
-      "discipline": "Health",
-      "at": "2026-12-27T17:49:24.542955+00:00"
-    },
-    "HLTH M9006": {
       "discipline": "Health",
       "at": "2026-12-27T17:49:24.542955+00:00"
     },
@@ -166173,19 +166904,7 @@
       "discipline": "Industrial Technology",
       "at": "2026-12-27T17:49:24.542955+00:00"
     },
-    "INDT M1117": {
-      "discipline": "Industrial Technology",
-      "at": "2026-12-27T17:49:24.542955+00:00"
-    },
     "INDT M1118": {
-      "discipline": "Industrial Technology",
-      "at": "2026-12-27T17:49:24.542955+00:00"
-    },
-    "INDT M1119": {
-      "discipline": "Industrial Technology",
-      "at": "2026-12-27T17:49:24.542955+00:00"
-    },
-    "INDT M1121": {
       "discipline": "Industrial Technology",
       "at": "2026-12-27T17:49:24.542955+00:00"
     },
@@ -166265,23 +166984,7 @@
       "discipline": "Industrial Technology",
       "at": "2026-12-27T17:49:24.542955+00:00"
     },
-    "INDT M1149": {
-      "discipline": "Industrial Technology",
-      "at": "2026-12-27T17:49:24.542955+00:00"
-    },
-    "INDT M1150": {
-      "discipline": "Industrial Technology",
-      "at": "2026-12-27T17:49:24.542955+00:00"
-    },
     "INDT M1151": {
-      "discipline": "Industrial Technology",
-      "at": "2026-12-27T17:49:24.542955+00:00"
-    },
-    "INDT M1152": {
-      "discipline": "Industrial Technology",
-      "at": "2026-12-27T17:49:24.542955+00:00"
-    },
-    "INDT M1153": {
       "discipline": "Industrial Technology",
       "at": "2026-12-27T17:49:24.542955+00:00"
     },
@@ -166393,10 +167096,6 @@
       "discipline": "Computer Information Systems",
       "at": "2026-12-27T17:49:24.542955+00:00"
     },
-    "ITIS M1060": {
-      "discipline": "Computer Information Systems",
-      "at": "2026-12-27T17:49:24.542955+00:00"
-    },
     "ITIS M1061": {
       "discipline": "Computer Information Systems",
       "at": "2026-12-27T17:49:24.542955+00:00"
@@ -166430,10 +167129,6 @@
       "at": "2026-12-27T17:49:24.542955+00:00"
     },
     "ITIS M1121": {
-      "discipline": "Computer Information Systems",
-      "at": "2026-12-27T17:49:24.542955+00:00"
-    },
-    "ITIS M1131": {
       "discipline": "Computer Information Systems",
       "at": "2026-12-27T17:49:24.542955+00:00"
     },
@@ -168093,18 +168788,6 @@
       "discipline": "Nursing",
       "at": "2026-12-27T19:33:58.694425+00:00"
     },
-    "NRSR M1028": {
-      "discipline": "Nursing",
-      "at": "2026-12-27T19:33:58.694425+00:00"
-    },
-    "NRSR M1034": {
-      "discipline": "Nursing",
-      "at": "2026-12-27T19:33:58.694425+00:00"
-    },
-    "NRSR M1036": {
-      "discipline": "Nursing",
-      "at": "2026-12-30T16:11:00.59736+00:00"
-    },
     "NRSR M1171": {
       "discipline": "Nursing",
       "at": "2026-12-27T19:33:58.694425+00:00"
@@ -168259,10 +168942,6 @@
     },
     "OSHA M1013": {
       "discipline": "Industrial Safety",
-      "at": "2026-12-27T17:49:24.542955+00:00"
-    },
-    "OSHA M1014": {
-      "discipline": "Industrial Technology",
       "at": "2026-12-27T17:49:24.542955+00:00"
     },
     "OSHA M1015": {
@@ -170289,10 +170968,6 @@
       "discipline": "Welding",
       "at": "2026-12-27T17:49:24.542955+00:00"
     },
-    "WELD M1181": {
-      "discipline": "Welding",
-      "at": "2026-12-27T17:49:24.542955+00:00"
-    },
     "WELD M1182": {
       "discipline": "Welding",
       "at": "2026-12-27T17:49:24.542955+00:00"
@@ -170330,10 +171005,6 @@
       "at": "2026-12-27T17:49:24.542955+00:00"
     },
     "WELD M9045": {
-      "discipline": "Welding",
-      "at": "2026-12-27T17:49:24.542955+00:00"
-    },
-    "WELD M9046": {
       "discipline": "Welding",
       "at": "2026-12-27T17:49:24.542955+00:00"
     },
@@ -170390,14 +171061,6 @@
       "at": "2026-12-27T17:49:24.542955+00:00"
     },
     "WWKF M1011": {
-      "discipline": "Furniture Making",
-      "at": "2026-12-27T17:49:24.542955+00:00"
-    },
-    "WWKF M1012": {
-      "discipline": "Furniture Making",
-      "at": "2026-12-27T17:49:24.542955+00:00"
-    },
-    "WWKF M1013": {
       "discipline": "Furniture Making",
       "at": "2026-12-27T17:49:24.542955+00:00"
     },

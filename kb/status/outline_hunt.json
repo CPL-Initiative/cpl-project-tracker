@@ -13,11 +13,11 @@
   "candidate_mids": 18,
   "skipped": {
    "not an M-ID": 563,
-   "not CTE": 40416,
-   "not credit": 1325,
+   "not CTE": 40516,
+   "not credit": 1316,
    "shell title": 16,
-   "few districts": 5975,
-   "already comparable": 1135
+   "few districts": 5900,
+   "already comparable": 1119
   }
  },
  "courses": [

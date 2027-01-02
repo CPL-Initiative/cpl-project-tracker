@@ -3,8 +3,8 @@
  "counts": {
   "flags": 538,
   "weak": 366,
-  "open": 130,
-  "settled": 235,
+  "open": 129,
+  "settled": 236,
   "gone": 1
  },
  "skipped": {
@@ -659,7 +659,7 @@
   {
    "mid_flagged": "JOUR M1095",
    "mid_today": "JOUR M1095",
-   "title": "3D Animation: Introduction to Virtual Reality",
+   "title": "Virtual Reality Storytelling",
    "filed_under_today": "Journalism",
    "filed_under_flagged": "Journalism",
    "belongs_in": "Multimedia",
@@ -1400,9 +1400,9 @@
   },
   {
    "mid_flagged": "ARCH M1009",
-   "mid_today": "ARCH M1009",
+   "mid_today": "DRAF M1095",
    "title": "Advanced AutoCAD",
-   "filed_under_today": "Architecture",
+   "filed_under_today": "Drafting/CADD",
    "filed_under_flagged": "Architecture",
    "belongs_in": "Steamfitting",
    "confidence": 60,
@@ -1690,20 +1690,6 @@
    "code_shared": true,
    "members": 3,
    "why": "Robotic welding operation",
-   "state": "open"
-  },
-  {
-   "mid_flagged": "EDTC M1002",
-   "mid_today": "EDTC M1002",
-   "title": "Adobe Illustrator Overview",
-   "filed_under_today": "Instructional Design/Technology",
-   "filed_under_flagged": "Instructional Design/Technology",
-   "belongs_in": "Graphic Arts",
-   "confidence": 60,
-   "college_code": "LINC",
-   "code_shared": true,
-   "members": 2,
-   "why": "Adobe Illustrator software",
    "state": "open"
   },
   {
@@ -5022,6 +5008,20 @@
    "code_shared": true,
    "members": 3,
    "why": "Robotic welding operation",
+   "state": "settled"
+  },
+  {
+   "mid_flagged": "EDTC M1002",
+   "mid_today": "GFCD M1067",
+   "title": "Adobe Illustrator Overview",
+   "filed_under_today": "Graphic Arts",
+   "filed_under_flagged": "Instructional Design/Technology",
+   "belongs_in": "Graphic Arts",
+   "confidence": 60,
+   "college_code": "LINC",
+   "code_shared": true,
+   "members": 2,
+   "why": "Adobe Illustrator software",
    "state": "settled"
   },
   {

@@ -1,14 +1,14 @@
 {
 "_about":"Inactive shared courses, kept for the record and out of every count, waiting pile, to-do and fetch plan (Sam, 2026-11-17: flag the record, never delete it). Built by kb/_build_inactive_cards.py; read through kb/_flags.py.",
-"_ids_current_through":"kb/misfile_remint_out/2026-12-22/apply/alias_map.json",
+"_ids_current_through":"kb/course_subject_moves_out/2027-01-02/alias_map.json",
 "_inputs":{
 "articulations":{
 "path":"kb/coci_articulations.json",
-"sha256":"ca5d69b9e90b1eb9edae1c6acfee661837654315c8ca40def87446dba7056786"
+"sha256":"d910cb8ac719711dc1e5bea8a106b78328a5e4c3affa1a26e0db49c062de469a"
 },
 "cards":{
 "path":"kb/coci_minted_courses.json",
-"sha256":"7e4bc02f74cf39d9b54a27a639d9571e09f551225f07ea1c68f67e54f9dc74bd"
+"sha256":"95cda1b2798b8adfaeb7f74d25ccfcf90a7e6ebdeaaef82732f0540165eab918"
 },
 "credential_reference":{
 "path":"credential_reference_data.js",
@@ -16,7 +16,7 @@
 },
 "curation":{
 "path":"kb/coci_curation.json",
-"sha256":"de69088242b7e21423bb411d1d96852812461b700717b6d41a3cc7d31b9bac89"
+"sha256":"38843d153f3306c608477807279b3bca44157635d33fc78ebb85824a966b3f39"
 },
 "list_members":{
 "path":"unified_courses_members.js",
@@ -24,11 +24,11 @@
 },
 "memberships":{
 "path":"kb/coci_minted_memberships.json",
-"sha256":"e5d55234a64f7a87d317c95f0472a0d3c7e180410e77cb14e576c4a24ecdfde1"
+"sha256":"e4b20464b3bd0f69f6ff0f066f2b7971dc3719ae7eb657205415360c22c116bf"
 },
 "one_course_cards":{
 "path":"kb/coci_minted_singletons.json",
-"sha256":"6c4104734f97d55d7c082ea5fd592cea5dd946eb355dbbf9dac61266b5c0be5a"
+"sha256":"1a22ef5037b5455151a8b3b1bab8a771dce5f5c3a95b91f9c282176c437c48ac"
 }
 },
 "_note":"Inactive: no college's course sits on this shared course any more, and no exhibit points to it. Kept for the record; nothing to do.",
@@ -2849,6 +2849,23 @@
 "never_had_a_course":false,
 "one_course_card":true
 },
+"ANTM M10AA":{
+"former_courses":[],
+"never_had_a_course":true
+},
+"ANTM M10GJ":{
+"former_courses":[
+[
+"Moorpark College",
+"CCC000426492",
+[
+"AGAS M1008"
+]
+]
+],
+"never_had_a_course":false,
+"one_course_card":true
+},
 "ARCH M1125":{
 "former_courses":[
 [
@@ -2881,6 +2898,10 @@
 ]
 ],
 "never_had_a_course":false
+},
+"ARCH M1176":{
+"former_courses":[],
+"never_had_a_course":true
 },
 "ARTB M10AB":{
 "former_courses":[
@@ -8836,6 +8857,25 @@
 "never_had_a_course":false,
 "one_course_card":true
 },
+"AUTO M1012":{
+"former_courses":[
+[
+"Fresno City College",
+"CCC000598861",
+[
+"DIES M1042"
+]
+],
+[
+"Fresno City College",
+"CCC000598867",
+[
+"DIES M1042"
+]
+]
+],
+"never_had_a_course":false
+},
 "AUTO M10CG":{
 "former_courses":[
 [
@@ -10979,6 +11019,10 @@
 ],
 "never_had_a_course":false
 },
+"BRDC M1064":{
+"former_courses":[],
+"never_had_a_course":true
+},
 "BRDC M10EJ":{
 "former_courses":[
 [
@@ -10999,6 +11043,19 @@
 "CCC000363992",
 [
 "FTVE 130"
+]
+]
+],
+"never_had_a_course":false,
+"one_course_card":true
+},
+"BRDC M10IX":{
+"former_courses":[
+[
+"College of the Desert",
+"CCC000559866",
+[
+"FMED M1115"
 ]
 ]
 ],
@@ -13606,25 +13663,6 @@
 ],
 "never_had_a_course":false
 },
-"BUSI M1176":{
-"former_courses":[
-[
-"Madera College",
-"CCC000615263",
-[
-"MATH 130"
-]
-],
-[
-"Reedley College",
-"CCC000336093",
-[
-"MATH 130"
-]
-]
-],
-"never_had_a_course":false
-},
 "BUSI M1180":{
 "former_courses":[
 [
@@ -13827,60 +13865,6 @@
 "CCC000598019",
 [
 "MATH 110"
-]
-]
-],
-"never_had_a_course":false
-},
-"BUSI M1327":{
-"former_courses":[
-[
-"City College of San Francisco",
-"CCC000368251",
-[
-"HOSP 100"
-]
-],
-[
-"Clovis Community College",
-"CCC000563387",
-[
-"HOSP 100"
-]
-],
-[
-"Cuesta College",
-"CCC000602840",
-[
-"HOSP 100"
-]
-],
-[
-"Glendale Community College",
-"CCC000211510",
-[
-"HOSP 100"
-]
-],
-[
-"Long Beach City College",
-"CCC000642583",
-[
-"HOSP 100"
-]
-],
-[
-"Mt. San Antonio College",
-"CCC000393292",
-[
-"HOSP 100"
-]
-],
-[
-"Reedley College",
-"CCC000437981",
-[
-"HOSP 100"
 ]
 ]
 ],
@@ -16171,53 +16155,6 @@
 ],
 "never_had_a_course":false
 },
-"CDEV M1183":{
-"former_courses":[
-[
-"Foothill College",
-"CCC000533358",
-[
-"PSY 180"
-]
-],
-[
-"Grossmont College",
-"CCC000346487",
-[
-"PSY 180"
-]
-],
-[
-"San Joaquin Delta College",
-"CCC000346324",
-[
-"PSY 180"
-]
-],
-[
-"San Joaquin Delta College",
-"CCC000588206",
-[
-"PSY 180"
-]
-],
-[
-"Shasta College",
-"CCC000380650",
-[
-"PSY 180"
-]
-],
-[
-"Yuba College",
-"CCC000651206",
-[
-"PSY 180"
-]
-]
-],
-"never_had_a_course":false
-},
 "CDEV M1189":{
 "former_courses":[
 [
@@ -18281,6 +18218,19 @@
 ]
 ],
 "never_had_a_course":false
+},
+"CNST M10WT":{
+"former_courses":[
+[
+"Cerritos College",
+"CCC000644366",
+[
+"WELD M1120"
+]
+]
+],
+"never_had_a_course":false,
+"one_course_card":true
 },
 "COMM M1006":{
 "former_courses":[
@@ -23224,6 +23174,10 @@
 ],
 "never_had_a_course":false
 },
+"COUN M1212":{
+"former_courses":[],
+"never_had_a_course":true
+},
 "CRIM M1042":{
 "former_courses":[
 [
@@ -24667,6 +24621,19 @@
 ],
 "never_had_a_course":false
 },
+"CULN M10BT":{
+"former_courses":[
+[
+"Santa Barbara City College",
+"CCC000419107",
+[
+"RMGT M1001"
+]
+]
+],
+"never_had_a_course":false,
+"one_course_card":true
+},
 "CULN M10DC":{
 "former_courses":[
 [
@@ -25163,6 +25130,10 @@
 ],
 "never_had_a_course":false
 },
+"CULN M11AB":{
+"former_courses":[],
+"never_had_a_course":true
+},
 "CULN M90CF":{
 "former_courses":[
 [
@@ -25202,6 +25173,10 @@
 "never_had_a_course":false,
 "one_course_card":true
 },
+"DANC M11WC":{
+"former_courses":[],
+"never_had_a_course":true
+},
 "DENT M1031":{
 "former_courses":[
 [
@@ -25233,6 +25208,10 @@
 ],
 "never_had_a_course":false,
 "one_course_card":true
+},
+"DENT M10SG":{
+"former_courses":[],
+"never_had_a_course":true
 },
 "DRAF M1051":{
 "former_courses":[
@@ -25851,18 +25830,13 @@
 "never_had_a_course":false,
 "one_course_card":true
 },
-"ELCT M10ED":{
-"former_courses":[
-[
-"Victor Valley College",
-"CCC000225247",
-[
-"ITIS 160"
-]
-]
-],
-"never_had_a_course":false,
-"one_course_card":true
+"ELEC M10XZ":{
+"former_courses":[],
+"never_had_a_course":true
+},
+"ELEC M1135":{
+"former_courses":[],
+"never_had_a_course":true
 },
 "ELET M10HO":{
 "former_courses":[
@@ -25967,6 +25941,10 @@
 ],
 "never_had_a_course":false,
 "one_course_card":true
+},
+"EMST M10OZ":{
+"former_courses":[],
+"never_had_a_course":true
 },
 "ENGL M1007":{
 "former_courses":[
@@ -32823,6 +32801,25 @@
 "never_had_a_course":false,
 "one_course_card":true
 },
+"ENVS M1120":{
+"former_courses":[
+[
+"City College of San Francisco",
+"CCC000505426",
+[
+"CARP M1074"
+]
+],
+[
+"City College of San Francisco",
+"CCC000613321",
+[
+"CARP M1074"
+]
+]
+],
+"never_had_a_course":false
+},
 "ESOL M10IR":{
 "former_courses":[
 [
@@ -33406,6 +33403,10 @@
 ],
 "never_had_a_course":false
 },
+"FASH M1139":{
+"former_courses":[],
+"never_had_a_course":true
+},
 "FCSH M1009":{
 "former_courses":[
 [
@@ -33580,32 +33581,6 @@
 "CCC000436316",
 [
 "HOSP 100"
-]
-]
-],
-"never_had_a_course":false
-},
-"FCSH M1040":{
-"former_courses":[
-[
-"Contra Costa College",
-"CCC000255058",
-[
-"HOSP 130"
-]
-],
-[
-"Diablo Valley College",
-"CCC000651192",
-[
-"HOSP 130"
-]
-],
-[
-"Los Angeles Harbor College",
-"CCC000619015",
-[
-"HOSP 130"
 ]
 ]
 ],
@@ -34612,6 +34587,14 @@
 "never_had_a_course":false,
 "one_course_card":true
 },
+"FIRE M11PZ":{
+"former_courses":[],
+"never_had_a_course":true
+},
+"FIRE M11QA":{
+"former_courses":[],
+"never_had_a_course":true
+},
 "FIRE M1271":{
 "former_courses":[
 [
@@ -34752,6 +34735,10 @@
 ]
 ],
 "never_had_a_course":false
+},
+"FIRE M1486":{
+"former_courses":[],
+"never_had_a_course":true
 },
 "FMED M10PX":{
 "former_courses":[
@@ -35275,6 +35262,10 @@
 ]
 ],
 "never_had_a_course":false
+},
+"FTVE M1170":{
+"former_courses":[],
+"never_had_a_course":true
 },
 "FTVE M1320":{
 "former_courses":[
@@ -39223,6 +39214,14 @@
 ],
 "never_had_a_course":false
 },
+"GFCD M1068":{
+"former_courses":[],
+"never_had_a_course":true
+},
+"GFCD M1069":{
+"former_courses":[],
+"never_had_a_course":true
+},
 "GFCD M10BH":{
 "former_courses":[
 [
@@ -41947,6 +41946,10 @@
 "never_had_a_course":false,
 "one_course_card":true
 },
+"HLTH M1229":{
+"former_courses":[],
+"never_had_a_course":true
+},
 "HORT M1079":{
 "former_courses":[
 [
@@ -42264,6 +42267,107 @@
 ],
 "never_had_a_course":false,
 "one_course_card":true
+},
+"HOSP M1327":{
+"former_courses":[
+[
+"City College of San Francisco",
+"CCC000368251",
+[
+"HOSP 100"
+]
+],
+[
+"Clovis Community College",
+"CCC000563387",
+[
+"HOSP 100"
+]
+],
+[
+"Cuesta College",
+"CCC000602840",
+[
+"HOSP 100"
+]
+],
+[
+"Glendale Community College",
+"CCC000211510",
+[
+"HOSP 100"
+]
+],
+[
+"Long Beach City College",
+"CCC000642583",
+[
+"HOSP 100"
+]
+],
+[
+"Mt. San Antonio College",
+"CCC000393292",
+[
+"HOSP 100"
+]
+],
+[
+"Reedley College",
+"CCC000437981",
+[
+"HOSP 100"
+]
+]
+],
+"never_had_a_course":false
+},
+"HTEC M10JY":{
+"former_courses":[
+[
+"Southwestern College",
+"CCC000131282",
+[
+"NRSR M1101"
+]
+]
+],
+"never_had_a_course":false,
+"one_course_card":true
+},
+"HTEC M10JZ":{
+"former_courses":[],
+"never_had_a_course":true
+},
+"HTEC M1111":{
+"former_courses":[
+[
+"Cerro Coso Community College",
+"CCC000532292",
+[
+"HLTH M1053"
+]
+],
+[
+"Cerro Coso Community College",
+"CCC000532292",
+[
+"HLTH M1053"
+]
+],
+[
+"Taft College",
+"CCC000647054",
+[
+"HLTH M1053"
+]
+]
+],
+"never_had_a_course":false
+},
+"HTEC M90CO":{
+"former_courses":[],
+"never_had_a_course":true
 },
 "HUMA M1022":{
 "former_courses":[
@@ -42597,6 +42701,19 @@
 ],
 "never_had_a_course":false
 },
+"HVAC M10HG":{
+"former_courses":[
+[
+"Merced College",
+"CCC000359505",
+[
+"DIES M1042"
+]
+]
+],
+"never_had_a_course":false,
+"one_course_card":true
+},
 "IDST M10DY":{
 "former_courses":[
 [
@@ -42622,6 +42739,10 @@
 ],
 "never_had_a_course":false,
 "one_course_card":true
+},
+"IDST M1206":{
+"former_courses":[],
+"never_had_a_course":true
 },
 "IDST M90ES":{
 "former_courses":[
@@ -43003,6 +43124,10 @@
 ],
 "never_had_a_course":false,
 "one_course_card":true
+},
+"INTD M1052":{
+"former_courses":[],
+"never_had_a_course":true
 },
 "INTD M10BJ":{
 "former_courses":[
@@ -45307,6 +45432,23 @@
 ],
 "never_had_a_course":false,
 "one_course_card":true
+},
+"ITIS M12NW":{
+"former_courses":[
+[
+"Victor Valley College",
+"CCC000225247",
+[
+"ITIS 160"
+]
+]
+],
+"never_had_a_course":false,
+"one_course_card":true
+},
+"ITIS M12OA":{
+"former_courses":[],
+"never_had_a_course":true
 },
 "ITIS M1304":{
 "former_courses":[
@@ -51284,6 +51426,25 @@
 ],
 "never_had_a_course":false
 },
+"MATH M1365":{
+"former_courses":[
+[
+"Madera College",
+"CCC000615263",
+[
+"MATH 130"
+]
+],
+[
+"Reedley College",
+"CCC000336093",
+[
+"MATH 130"
+]
+]
+],
+"never_had_a_course":false
+},
 "MCOM M10AT":{
 "former_courses":[
 [
@@ -51322,6 +51483,23 @@
 ],
 "never_had_a_course":false,
 "one_course_card":true
+},
+"MDIR M10ML":{
+"former_courses":[
+[
+"American River College",
+"CCC000518775",
+[
+"RSPT M1074"
+]
+]
+],
+"never_had_a_course":false,
+"one_course_card":true
+},
+"MDTC M10AA":{
+"former_courses":[],
+"never_had_a_course":true
 },
 "MGMT M10BJ":{
 "former_courses":[
@@ -51367,6 +51545,19 @@
 ]
 ],
 "never_had_a_course":false
+},
+"MULT M10CV":{
+"former_courses":[
+[
+"Santa Rosa Junior College",
+"CCC000588094",
+[
+"JOUR M1095"
+]
+]
+],
+"never_had_a_course":false,
+"one_course_card":true
 },
 "MULT M10FF":{
 "former_courses":[
@@ -51484,6 +51675,14 @@
 ],
 "never_had_a_course":false,
 "one_course_card":true
+},
+"MULT M1188":{
+"former_courses":[],
+"never_had_a_course":true
+},
+"MULT M1189":{
+"former_courses":[],
+"never_had_a_course":true
 },
 "MULT M90BQ":{
 "former_courses":[
@@ -51649,6 +51848,10 @@
 ],
 "never_had_a_course":false,
 "one_course_card":true
+},
+"MUSC M10JP":{
+"former_courses":[],
+"never_had_a_course":true
 },
 "MUSC M1426":{
 "former_courses":[
@@ -61211,6 +61414,19 @@
 "never_had_a_course":false,
 "one_course_card":true
 },
+"NRSR M10FY":{
+"former_courses":[
+[
+"Glendale Community College",
+"CCC000306388",
+[
+"HLTH M1053"
+]
+]
+],
+"never_had_a_course":false,
+"one_course_card":true
+},
 "NRSR M10ML":{
 "former_courses":[
 [
@@ -61297,6 +61513,78 @@
 ],
 "never_had_a_course":false,
 "one_course_card":true
+},
+"NRSR M11QB":{
+"former_courses":[
+[
+"Glendale Community College",
+"CCC000246046",
+[
+"VNRS M1017"
+]
+]
+],
+"never_had_a_course":false,
+"one_course_card":true
+},
+"NRSR M11ST":{
+"former_courses":[
+[
+"Santa Monica College",
+"CCC000422989",
+[
+"RADT M1226"
+]
+]
+],
+"never_had_a_course":false,
+"one_course_card":true
+},
+"NRSR M11SU":{
+"former_courses":[
+[
+"Hartnell College",
+"CCC000527980",
+[
+"HEIT M1014"
+]
+]
+],
+"never_had_a_course":false,
+"one_course_card":true
+},
+"PCST M1126":{
+"former_courses":[
+[
+"Gavilan College",
+"CCC000333149",
+[
+"ETHS M1187"
+]
+],
+[
+"Gavilan College",
+"CCC000341508",
+[
+"ETHS M1187"
+]
+],
+[
+"Gavilan College",
+"CCC000344356",
+[
+"ETHS M1187"
+]
+],
+[
+"Moorpark College",
+"CCC000587098",
+[
+"ETHS M1187"
+]
+]
+],
+"never_had_a_course":false
 },
 "PEDS M10AA":{
 "former_courses":[
@@ -64431,6 +64719,10 @@
 ]
 ],
 "never_had_a_course":false
+},
+"PHOT M1145":{
+"former_courses":[],
+"never_had_a_course":true
 },
 "PHOT M1187":{
 "former_courses":[
@@ -70744,6 +71036,53 @@
 ],
 "never_had_a_course":false
 },
+"PSYC M1183":{
+"former_courses":[
+[
+"Foothill College",
+"CCC000533358",
+[
+"PSY 180"
+]
+],
+[
+"Grossmont College",
+"CCC000346487",
+[
+"PSY 180"
+]
+],
+[
+"San Joaquin Delta College",
+"CCC000346324",
+[
+"PSY 180"
+]
+],
+[
+"San Joaquin Delta College",
+"CCC000588206",
+[
+"PSY 180"
+]
+],
+[
+"Shasta College",
+"CCC000380650",
+[
+"PSY 180"
+]
+],
+[
+"Yuba College",
+"CCC000651206",
+[
+"PSY 180"
+]
+]
+],
+"never_had_a_course":false
+},
 "PSYC M90AK":{
 "former_courses":[
 [
@@ -70751,6 +71090,19 @@
 "CCC000583889",
 [
 "SOCI 160"
+]
+]
+],
+"never_had_a_course":false,
+"one_course_card":true
+},
+"PTAS M10DL":{
+"former_courses":[
+[
+"San Diego Mesa College",
+"CCC000594153",
+[
+"HTEC M1119"
 ]
 ]
 ],
@@ -70770,6 +71122,65 @@
 "never_had_a_course":false,
 "one_course_card":true
 },
+"PUBS M10QO":{
+"former_courses":[
+[
+"San Diego Miramar College",
+"CCC000645836",
+[
+"FIRE M1132"
+]
+]
+],
+"never_had_a_course":false,
+"one_course_card":true
+},
+"RADT M1041":{
+"former_courses":[
+[
+"Allan Hancock College",
+"CCC000648042",
+[
+"DENT M1082"
+]
+],
+[
+"Cypress College",
+"CCC000318004",
+[
+"DENT M1082"
+]
+],
+[
+"San Joaquin Delta College",
+"CCC000357919",
+[
+"DENT M1082"
+]
+],
+[
+"Santa Barbara City College",
+"CCC000414228",
+[
+"DENT M1082"
+]
+]
+],
+"never_had_a_course":false
+},
+"RADT M10CJ":{
+"former_courses":[
+[
+"Foothill College",
+"CCC000169985",
+[
+"PTAS M1006"
+]
+]
+],
+"never_had_a_course":false,
+"one_course_card":true
+},
 "RMGT M1003":{
 "former_courses":[
 [
@@ -70782,6 +71193,32 @@
 [
 "Skyline College",
 "CCC000369609",
+[
+"HOSP 130"
+]
+]
+],
+"never_had_a_course":false
+},
+"RMGT M1040":{
+"former_courses":[
+[
+"Contra Costa College",
+"CCC000255058",
+[
+"HOSP 130"
+]
+],
+[
+"Diablo Valley College",
+"CCC000651192",
+[
+"HOSP 130"
+]
+],
+[
+"Los Angeles Harbor College",
+"CCC000619015",
 [
 "HOSP 130"
 ]
@@ -70986,6 +71423,19 @@
 ],
 "never_had_a_course":false
 },
+"RSPT M10AU":{
+"former_courses":[
+[
+"Hartnell College",
+"CCC000531915",
+[
+"HLTH M1053"
+]
+]
+],
+"never_had_a_course":false,
+"one_course_card":true
+},
 "RSPT M10CQ":{
 "former_courses":[
 [
@@ -71011,6 +71461,62 @@
 ],
 "never_had_a_course":false,
 "one_course_card":true
+},
+"RSPT M10EY":{
+"former_courses":[
+[
+"Ohlone College",
+"CCC000179665",
+[
+"VNRS M1027"
+]
+]
+],
+"never_had_a_course":false,
+"one_course_card":true
+},
+"RSPT M10HU":{
+"former_courses":[
+[
+"Ohlone College",
+"CCC000621788",
+[
+"PTAS M1030"
+]
+]
+],
+"never_had_a_course":false,
+"one_course_card":true
+},
+"RSPT M10IX":{
+"former_courses":[
+[
+"Ohlone College",
+"CCC000268697",
+[
+"EMST M1098"
+]
+]
+],
+"never_had_a_course":false,
+"one_course_card":true
+},
+"RSPT M10JL":{
+"former_courses":[
+[
+"Foothill College",
+"CCC000561721",
+[
+"DENT M1007"
+]
+]
+],
+"never_had_a_course":false,
+"one_course_card":true
+},
+"RSPT M10NN":{
+"former_courses":[],
+"never_had_a_course":true
 },
 "SOCI M1007":{
 "former_courses":[
@@ -73899,6 +74405,18 @@
 ],
 "never_had_a_course":false,
 "one_course_card":true
+},
+"SONO M10ED":{
+"former_courses":[],
+"never_had_a_course":true
+},
+"SONO M10EE":{
+"former_courses":[],
+"never_had_a_course":true
+},
+"SONO M10EF":{
+"former_courses":[],
+"never_had_a_course":true
 },
 "SPAN M1005":{
 "former_courses":[
@@ -80671,6 +81189,53 @@
 "never_had_a_course":false,
 "one_course_card":true
 },
+"VNRS M10ER":{
+"former_courses":[],
+"never_had_a_course":true
+},
+"VNRS M10ES":{
+"former_courses":[],
+"never_had_a_course":true
+},
+"VNRS M11HW":{
+"former_courses":[
+[
+"Glendale Community College",
+"CCC000304022",
+[
+"NRSR M1199"
+]
+]
+],
+"never_had_a_course":false,
+"one_course_card":true
+},
+"VNRS M11JF":{
+"former_courses":[
+[
+"Glendale Community College",
+"CCC000340793",
+[
+"NRSR M1208"
+]
+]
+],
+"never_had_a_course":false,
+"one_course_card":true
+},
+"VNRS M11KH":{
+"former_courses":[
+[
+"Glendale Community College",
+"CCC000248695",
+[
+"NRSR M1215"
+]
+]
+],
+"never_had_a_course":false,
+"one_course_card":true
+},
 "VOCE M90NR":{
 "former_courses":[
 [
@@ -80736,6 +81301,19 @@
 "never_had_a_course":false,
 "one_course_card":true
 },
+"WELD M10RZ":{
+"former_courses":[
+[
+"Lassen College",
+"CCC000137405",
+[
+"HVAC M1030"
+]
+]
+],
+"never_had_a_course":false,
+"one_course_card":true
+},
 "WELD M10TY":{
 "former_courses":[
 [
@@ -80756,6 +81334,19 @@
 "CCC000649844",
 [
 "WELD 101 X"
+]
+]
+],
+"never_had_a_course":false,
+"one_course_card":true
+},
+"WELD M10WH":{
+"former_courses":[
+[
+"Cerritos College",
+"CCC000644362",
+[
+"CNST M1197"
 ]
 ]
 ],
@@ -80871,9 +81462,22 @@
 ]
 ],
 "never_had_a_course":false
+},
+"WWKF M10EI":{
+"former_courses":[
+[
+"Palomar College",
+"CCC000269368",
+[
+"MANU M1031"
+]
+]
+],
+"never_had_a_course":false,
+"one_course_card":true
 }
 },
-"count":3376,
-"never_had_a_course":4,
-"one_course_cards":2329
+"count":3441,
+"never_had_a_course":38,
+"one_course_cards":2355
 }
