@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2027-01-01T23:38:18Z",
+ "written_at": "2027-01-02T00:06:56Z",
  "rows": [
   {
    "key": "requirements",
@@ -526,7 +526,7 @@
    ],
    "machine": {
     "what": "the worklist build, last changed",
-    "at": "2027-01-01T13:45:21Z",
+    "at": "2027-01-01T13:51:28Z",
     "every_hours": null
    },
    "facts": {
@@ -1049,7 +1049,7 @@
     "kind": "not_shrinking",
     "n": 3005,
     "was": 2642,
-    "since": "2026-12-25",
+    "since": "2026-12-26",
     "words": "active programs whose record fails a check",
     "owner": "the college's reading procedure",
     "open": "#program-requirements/list/fail"
@@ -1060,7 +1060,7 @@
     "kind": "not_shrinking",
     "n": 22,
     "was": 22,
-    "since": "2026-12-25",
+    "since": "2026-12-26",
     "words": "credentials with no Common SUBJ (24 exhibits); the nightly subject fill takes what courses and issuer families settle, the rest wait on a person in the worklist",
     "owner": "CPL curator (curate each one the nightly subject fill leaves, in kb/exhibit_subject_out/worklist.json)",
     "open": "#commons/lists/exhibits/job/nosubj",
