@@ -1,4 +1,5 @@
-catalog=foothill
-parts=1
+index=kb/course_outline_index/index_38350560193.json
+slugs=san_diego_city,san_diego_mesa,san_diego_miramar
+parts=2
 new_only=1
-run=2026-12-31T07:22Z S882n Foothill College new-only reread, 126 courses
+run=2027-01-02T11:30Z S882n San Diego district new-only reread, 423 courses
