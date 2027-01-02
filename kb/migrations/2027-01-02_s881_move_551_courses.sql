@@ -1,14 +1,14 @@
 -- declared-rows: public.kb_curation 331
--- 169 ruled courses leave a common course for a home of their own in another subject; the other moves are whole common courses,
+-- 164 ruled courses leave a common course for a home of their own in another subject; the other moves are whole common courses,
 -- re-keyed by supabase-rekey.yml AFTER this file: every row below names a number of before the re-key.
--- Sam, typed in session on January 1, 2027, 4:32 PM Pacific: "y to all 551 as recommended!" (r-move-551-as-recommended-by-kind-sam-2027-01-01).
+-- Sam, typed in session on January 1, 2027, 4:32 PM Pacific: "y to all 551 as recommended!" (r-move-551-as-recommended-by-kind-sam-2027-01-01); 6:20 PM Pacific: "Yes follow my Dec answers" (r-three-551-courses-follow-december-answers-sam-2027-01-01); 3:30 PM Pacific: "put all nurse aide courses under health care ancillaries" (r-nurse-aide-courses-health-care-ancillaries-sam-2027-01-01).
 -- The rows:
---   31 change: an earlier card that brings only courses of one new home points to it.
---   34 go: an earlier card, folded away by an automatic pass, stands again with its own courses.
+--   32 change: an earlier card that brings only courses of one new home points to it.
+--   35 go: an earlier card, folded away by an automatic pass, stands again with its own courses.
 --   3 are new: a common course every course leaves folds into their home.
---   81 are new: a course that leaves by itself names its home.
---   39 go: a bulk approval that names the subject its common course leaves.
---   143 are new: the second subject a ruling asks for.
+--   74 are new: a course that leaves by itself names its home.
+--   43 go: a bulk approval that names the subject its common course leaves.
+--   144 name the second subjects a ruling asks for: 141 new, and 3 that change a listing already there.
 -- The guard refuses the whole file, naming the rows, when one is not as it was read, when a course was placed or a home merged
 -- since, or when a person saved one of the common courses since. The runner backs every changed row up first.
 -- The 1 credit records that follow their course are in kb/coci_articulations.json. Its one live copy, chatbox_peer_articulations,
@@ -46,6 +46,7 @@ insert into moved_course_rows values
   ('MCOM M10AY', 'merge_into', 'FMED M1115', 'automerge-titlelane-v1@bot', '2026-06-13T17:47:56.243497+00:00', 'BRDC M10IX'),
   ('NRSR M10FZ', 'merge_into', 'HLTH M1053', 'automerge-titlelane-v1@bot', '2026-06-13T17:47:56.243497+00:00', 'NRSR M10FY'),
   ('NRSR M10GB', 'merge_into', 'HLTH M1053', 'automerge-titlelane-v1@bot', '2026-06-13T17:47:56.243497+00:00', 'NRSR M10FY'),
+  ('PTAS M10AC', 'merge_into', 'NRSR M1011', 'automerge-titlelane-v1@bot', '2026-06-13T17:47:56.243497+00:00', 'HLTH M10CQ'),
   ('RADT M10CK', 'merge_into', 'PTAS M1006', 'automerge-titlelane-v1@bot', '2026-06-13T17:47:56.243497+00:00', 'RADT M10CJ'),
   ('RADT M10LE', 'merge_into', 'DENT M1082', 'automerge-titlelane-v1@bot', '2026-06-13T17:47:56.243497+00:00', 'RADT M1041'),
   ('RADT M10NJ', 'merge_into', 'DENT M1082', 'automerge-titlelane-v1@bot', '2026-06-13T17:47:56.243497+00:00', 'RADT M1041'),
@@ -60,6 +61,7 @@ insert into moved_course_rows values
   ('CRIM M1126', 'merge_into', 'ETHS M1187', 'automerge-titlelane-v1@bot', '2026-06-13T17:47:56.243497+00:00', null),
   ('CULN M10BT', 'merge_into', 'RMGT M1001', 'automerge-titlelane-v1@bot', '2026-06-13T17:47:56.243497+00:00', null),
   ('HLTH M1004', 'merge_into', 'HLTH M1053', 'automerge-titlelane-v1@bot', '2026-06-13T17:47:56.243497+00:00', null),
+  ('HLTH M10CQ', 'merge_into', 'NRSR M1011', 'automerge-titlelane-v1@bot', '2026-06-13T17:47:56.243497+00:00', null),
   ('HLTH M11FQ', 'merge_into', 'HLTH M1226', 'automerge-v1@bot', '2026-06-12T22:47:01.69179+00:00', null),
   ('HVAC M1031', 'merge_into', 'INDT M1073', 'automerge-titlelane-v1@bot', '2026-06-13T17:47:56.243497+00:00', null),
   ('HVAC M10HG', 'merge_into', 'DIES M1042', 'automerge-titlelane-v1@bot', '2026-06-13T17:47:56.243497+00:00', null),
@@ -81,7 +83,7 @@ insert into moved_course_rows values
   ('RSPT M10JL', 'merge_into', 'DENT M1007', 'automerge-titlelane-v1@bot', '2026-06-13T17:47:56.243497+00:00', null),
   ('RSPT M10ML', 'merge_into', 'RSPT M1074', 'automerge-titlelane-v1@bot', '2026-06-13T17:47:56.243497+00:00', null),
   ('VNRS M10BG', 'merge_into', 'HEIT M1014', 'automerge-v1@bot', '2026-06-12T22:47:01.69179+00:00', null),
-  ('WELD M10NO', 'merge_into', 'CNST M1181', 'cobix@bot', '2026-12-17T19:11:12.996026+00:00', null),
+  ('VNRS M10CM', 'merge_into', 'NRSR M1101', 'automerge-v1@bot', '2026-06-12T22:47:01.69179+00:00', null),
   ('WELD M10RZ', 'merge_into', 'HVAC M1030', 'automerge-titlelane-v1@bot', '2026-06-13T17:47:56.243497+00:00', null),
   ('WELD M10WH', 'merge_into', 'INDT M1153', 'automerge-titlelane-v1@bot', '2026-06-13T17:47:56.243497+00:00', null),
   ('WELD M10WT', 'merge_into', 'INDT M1152', 'automerge-titlelane-v1@bot', '2026-06-13T17:47:56.243497+00:00', null),
@@ -96,13 +98,11 @@ insert into moved_course_rows values
   ('CN:CCC000130165', 'merge_into', null, null, null, 'AUTO M10NL'),
   ('CN:CCC000150473', 'merge_into', null, null, null, 'MULT M1188'),
   ('CN:CCC000150983', 'merge_into', null, null, null, 'FIRE M1486'),
-  ('CN:CCC000188914', 'merge_into', null, null, null, 'ELEC M10YA'),
+  ('CN:CCC000188914', 'merge_into', null, null, null, 'ELEC M10XZ'),
   ('CN:CCC000204250', 'merge_into', null, null, null, 'HLTH M1004'),
   ('CN:CCC000228880', 'merge_into', null, null, null, 'HLTH M1229'),
   ('CN:CCC000276542', 'merge_into', null, null, null, 'FASH M1139'),
   ('CN:CCC000300074', 'merge_into', null, null, null, 'RSPT M10NN'),
-  ('CN:CCC000321177', 'merge_into', null, null, null, 'MACH M1082'),
-  ('CN:CCC000351081', 'merge_into', null, null, null, 'MACH M1082'),
   ('CN:CCC000354835', 'merge_into', null, null, null, 'BRDC M1064'),
   ('CN:CCC000369547', 'merge_into', null, null, null, 'MULT M1189'),
   ('CN:CCC000383912', 'merge_into', null, null, null, 'PHOT M1145'),
@@ -112,15 +112,14 @@ insert into moved_course_rows values
   ('CN:CCC000405920', 'merge_into', null, null, null, 'MULT M1188'),
   ('CN:CCC000406872', 'merge_into', null, null, null, 'ARCH M1176'),
   ('CN:CCC000420731', 'merge_into', null, null, null, 'CNST M10TH'),
-  ('CN:CCC000430372', 'merge_into', null, null, null, 'DRAF M10LW'),
   ('CN:CCC000431042', 'merge_into', null, null, null, 'ANTM M10AA'),
   ('CN:CCC000437206', 'merge_into', null, null, null, 'HVAC M1031'),
   ('CN:CCC000437207', 'merge_into', null, null, null, 'HVAC M1031'),
   ('CN:CCC000437208', 'merge_into', null, null, null, 'HVAC M1031'),
-  ('CN:CCC000441103', 'merge_into', null, null, null, 'VNRS M10BG'),
+  ('CN:CCC000441103', 'merge_into', null, null, null, 'VNRS M10ER'),
   ('CN:CCC000501682', 'merge_into', null, null, null, 'FTVE M1170'),
   ('CN:CCC000512394', 'merge_into', null, null, null, 'GFCD M1068'),
-  ('CN:CCC000516537', 'merge_into', null, null, null, 'WELD M10NO'),
+  ('CN:CCC000523152', 'merge_into', null, null, null, 'VNRS M10CM'),
   ('CN:CCC000530644', 'merge_into', null, null, null, 'FIRE M1486'),
   ('CN:CCC000533795', 'merge_into', null, null, null, 'HLTH M1004'),
   ('CN:CCC000545998', 'merge_into', null, null, null, 'IDST M1206'),
@@ -128,15 +127,11 @@ insert into moved_course_rows values
   ('CN:CCC000549897', 'merge_into', null, null, null, 'ARCH M1176'),
   ('CN:CCC000552451', 'merge_into', null, null, null, 'INTD M1052'),
   ('CN:CCC000559124', 'merge_into', null, null, null, 'FIRE M11QA'),
-  ('CN:CCC000570684', 'merge_into', null, null, null, 'WELD M10NO'),
-  ('CN:CCC000570688', 'merge_into', null, null, null, 'WELD M10NO'),
   ('CN:CCC000573481', 'merge_into', null, null, null, 'MDTC M10AA'),
   ('CN:CCC000578910', 'merge_into', null, null, null, 'ELEC M1135'),
   ('CN:CCC000584530', 'merge_into', null, null, null, 'CNST M10TH'),
-  ('CN:CCC000591010', 'merge_into', null, null, null, 'HVAC M10VM'),
   ('CN:CCC000593785', 'merge_into', null, null, null, 'COUN M1212'),
   ('CN:CCC000594941', 'merge_into', null, null, null, 'COUN M1212'),
-  ('CN:CCC000597323', 'merge_into', null, null, null, 'WELD M10NO'),
   ('CN:CCC000597587', 'merge_into', null, null, null, 'FTVE M1170'),
   ('CN:CCC000605140', 'merge_into', null, null, null, 'FIRE M11PZ'),
   ('CN:CCC000607532', 'merge_into', null, null, null, 'PHOT M1145'),
@@ -144,13 +139,14 @@ insert into moved_course_rows values
   ('CN:CCC000607879', 'merge_into', null, null, null, 'DENT M1043'),
   ('CN:CCC000607880', 'merge_into', null, null, null, 'DENT M10SG'),
   ('CN:CCC000609846', 'merge_into', null, null, null, 'IDST M1206'),
-  ('CN:CCC000610540', 'merge_into', null, null, null, 'MACH M1082'),
   ('CN:CCC000614767', 'merge_into', null, null, null, 'COUN M1212'),
   ('CN:CCC000614836', 'merge_into', null, null, null, 'VNRS M10BG'),
-  ('CN:CCC000615403', 'merge_into', null, null, null, 'MACH M1082'),
   ('CN:CCC000615484', 'merge_into', null, null, null, 'ELEC M1135'),
+  ('CN:CCC000615501', 'merge_into', null, null, null, 'VNRS M10ES'),
   ('CN:CCC000621785', 'merge_into', null, null, null, 'RSPT M10NN'),
   ('CN:CCC000621798', 'merge_into', null, null, null, 'RSPT M10JL'),
+  ('CN:CCC000629200', 'merge_into', null, null, null, 'HTEC M10JZ'),
+  ('CN:CCC000629201', 'merge_into', null, null, null, 'HTEC M10JZ'),
   ('CN:CCC000629422', 'merge_into', null, null, null, 'ELEC M1135'),
   ('CN:CCC000631553', 'merge_into', null, null, null, 'ANTM M10AA'),
   ('CN:CCC000632319', 'merge_into', null, null, null, 'BRDC M1064'),
@@ -158,15 +154,14 @@ insert into moved_course_rows values
   ('CN:CCC000634374', 'merge_into', null, null, null, 'GFCD M1069'),
   ('CN:CCC000636001', 'merge_into', null, null, null, 'INTD M1052'),
   ('CN:CCC000639363', 'merge_into', null, null, null, 'HLTH M1229'),
-  ('CN:CCC000645789', 'merge_into', null, null, null, 'WELD M10NO'),
   ('CN:CCC000646767', 'merge_into', null, null, null, 'SONO M10EE'),
   ('CN:CCC000646768', 'merge_into', null, null, null, 'SONO M10EF'),
   ('CN:CCC000646790', 'merge_into', null, null, null, 'SONO M10ED'),
+  ('CN:CCC000650870', 'merge_into', null, null, null, 'HTEC M10KA'),
   ('CN:CCC000651193', 'merge_into', null, null, null, 'CULN M11AB'),
   ('CN:CCC000652134', 'merge_into', null, null, null, 'DANC M11WC'),
   ('CN:CCC000656199', 'merge_into', null, null, null, 'GFCD M1068'),
   ('CN:CCC000656278', 'merge_into', null, null, null, 'GFCD M1069'),
-  ('CN:CCC000657039', 'merge_into', null, null, null, 'ELEC M10XZ'),
   ('CN:CCC000657896', 'merge_into', null, null, null, 'MULT M1189'),
   ('CN:CCC000657911', 'merge_into', null, null, null, 'FASH M1139'),
   ('CN:CCC000659447', 'merge_into', null, null, null, 'IDST M1206'),
@@ -189,10 +184,13 @@ insert into moved_course_rows values
   ('ELCT M1083', 'discipline_bulk_confirm', 'Electronic Technology', 'cc-subjects-s879@bot', '2026-12-27T17:49:24.542955+00:00', null),
   ('FASH M1020', 'discipline_bulk_confirm', 'Fashion and Related Technologies', 'cc-subjects-s879@bot', '2026-12-27T17:49:24.542955+00:00', null),
   ('HLTH M1035', 'discipline_bulk_confirm', 'Health', 'cc-subjects-s879@bot', '2026-12-27T17:49:24.542955+00:00', null),
+  ('HLTH M1036', 'discipline_bulk_confirm', 'Health', 'cc-subjects-s879@bot', '2026-12-27T17:49:24.542955+00:00', null),
   ('HLTH M1177', 'discipline_bulk_confirm', 'Health', 'cc-subjects-s879@bot', '2026-12-27T17:49:24.542955+00:00', null),
+  ('HLTH M1178', 'discipline_bulk_confirm', 'Health', 'cc-subjects-s879@bot', '2026-12-27T17:49:24.542955+00:00', null),
   ('HLTH M1209', 'discipline_bulk_confirm', 'Health', 'cc-subjects-s879@bot', '2026-12-27T17:49:24.542955+00:00', null),
   ('HLTH M1226', 'discipline_bulk_confirm', 'Health', 'cc-subjects-s879@bot', '2026-12-27T17:49:24.542955+00:00', null),
   ('HLTH M1227', 'discipline_bulk_confirm', 'Health', 'cc-subjects-s879@bot', '2026-12-27T17:49:24.542955+00:00', null),
+  ('HLTH M9006', 'discipline_bulk_confirm', 'Health', 'cc-subjects-s879@bot', '2026-12-27T17:49:24.542955+00:00', null),
   ('INDT M1117', 'discipline_bulk_confirm', 'Industrial Technology', 'cc-subjects-s879@bot', '2026-12-27T17:49:24.542955+00:00', null),
   ('INDT M1119', 'discipline_bulk_confirm', 'Industrial Technology', 'cc-subjects-s879@bot', '2026-12-27T17:49:24.542955+00:00', null),
   ('INDT M1121', 'discipline_bulk_confirm', 'Industrial Technology', 'cc-subjects-s879@bot', '2026-12-27T17:49:24.542955+00:00', null),
@@ -204,6 +202,7 @@ insert into moved_course_rows values
   ('ITIS M1131', 'discipline_bulk_confirm', 'Computer Information Systems', 'cc-subjects-s879@bot', '2026-12-27T17:49:24.542955+00:00', null),
   ('NRSR M1028', 'discipline_bulk_confirm', 'Nursing', 'cc-subjects-s880@bot', '2026-12-27T19:33:58.694425+00:00', null),
   ('NRSR M1034', 'discipline_bulk_confirm', 'Nursing', 'cc-subjects-s880@bot', '2026-12-27T19:33:58.694425+00:00', null),
+  ('NRSR M1036', 'discipline_bulk_confirm', 'Nursing', 'cc-subjects-s880c@bot', '2026-12-30T16:11:00.59736+00:00', null),
   ('OSHA M1014', 'discipline_bulk_confirm', 'Industrial Technology', 'cc-subjects-s879@bot', '2026-12-27T17:49:24.542955+00:00', null),
   ('WELD M1181', 'discipline_bulk_confirm', 'Welding', 'cc-subjects-s879@bot', '2026-12-27T17:49:24.542955+00:00', null),
   ('WELD M9046', 'discipline_bulk_confirm', 'Welding', 'cc-subjects-s879@bot', '2026-12-27T17:49:24.542955+00:00', null),
@@ -220,6 +219,7 @@ insert into moved_course_rows values
   ('AGRI M10IO', 'cross_listed_disciplines', null, null, null, 'Agriculture'),
   ('AGRI M1127', 'cross_listed_disciplines', null, null, null, 'Agriculture'),
   ('ANTM M10AA', 'cross_listed_disciplines', null, null, null, 'Biological Sciences'),
+  ('ARCH M1009', 'cross_listed_disciplines', null, null, null, 'Architecture'),
   ('ARCH M1112', 'cross_listed_disciplines', null, null, null, 'Architecture'),
   ('ARTS M1164', 'cross_listed_disciplines', null, null, null, 'Art'),
   ('ARTS M1557', 'cross_listed_disciplines', null, null, null, 'Art'),
@@ -356,6 +356,8 @@ insert into moved_course_rows values
 create temp table moved_course_homes (course_id text, home text) on commit drop;
 insert into moved_course_homes values
   ('CN:CCC000588094', 'MULT M10CV'),
+  ('CN:CCC000441103', 'VNRS M10ER'),
+  ('CN:CCC000615501', 'VNRS M10ES'),
   ('CN:CCC000130165', 'AUTO M10NL'),
   ('CN:CCC000528475', 'AUTO M10NL'),
   ('CN:CCC000638496', 'AUTO M10NL'),
@@ -372,7 +374,7 @@ insert into moved_course_homes values
   ('CN:CCC000578910', 'ELEC M1135'),
   ('CN:CCC000629422', 'ELEC M1135'),
   ('CN:CCC000615484', 'ELEC M1135'),
-  ('CN:CCC000188914', 'ELEC M10YA'),
+  ('CN:CCC000188914', 'ELEC M10XZ'),
   ('CN:CCC000605140', 'FIRE M11PZ'),
   ('CN:CCC000559124', 'FIRE M11QA'),
   ('CN:CCC000398684', 'EMST M10OZ'),
@@ -463,19 +465,6 @@ insert into moved_course_homes values
   ('CN:CCC000652134', 'DANC M11WC'),
   ('CN:CCC000597587', 'FTVE M1170'),
   ('CN:CCC000501682', 'FTVE M1170'),
-  ('CN:CCC000430372', 'DRAF M10LW'),
-  ('CN:CCC000657039', 'ELEC M10XZ'),
-  ('CN:CCC000591010', 'HVAC M10VM'),
-  ('CN:CCC000351081', 'MACH M1082'),
-  ('CN:CCC000615403', 'MACH M1082'),
-  ('CN:CCC000610540', 'MACH M1082'),
-  ('CN:CCC000321177', 'MACH M1082'),
-  ('CN:CCC000424726', 'WELD M10NO'),
-  ('CN:CCC000570684', 'WELD M10NO'),
-  ('CN:CCC000570688', 'WELD M10NO'),
-  ('CN:CCC000597323', 'WELD M10NO'),
-  ('CN:CCC000645789', 'WELD M10NO'),
-  ('CN:CCC000516537', 'WELD M10NO'),
   ('CN:CCC000055005', 'IDST M1206'),
   ('CN:CCC000659447', 'IDST M1206'),
   ('CN:CCC000545998', 'IDST M1206'),
@@ -496,7 +485,6 @@ insert into moved_course_homes values
   ('CN:CCC000639363', 'HLTH M1229'),
   ('CN:CCC000614836', 'VNRS M10BG'),
   ('CN:CCC000527980', 'VNRS M10BG'),
-  ('CN:CCC000441103', 'VNRS M10BG'),
   ('CN:CCC000532292', 'HLTH M1004'),
   ('CN:CCC000421768', 'HLTH M1004'),
   ('CN:CCC000648613', 'HLTH M1004'),
@@ -523,7 +511,14 @@ insert into moved_course_homes values
   ('CN:CCC000609644', 'HVAC M1031'),
   ('CN:CCC000283924', 'HVAC M1031'),
   ('CN:CCC000269368', 'WWKF M10EI'),
-  ('CN:CCC000518775', 'RSPT M10ML');
+  ('CN:CCC000518775', 'RSPT M10ML'),
+  ('CN:CCC000636229', 'HLTH M10CQ'),
+  ('CN:CCC000594153', 'HLTH M10CQ'),
+  ('CN:CCC000523152', 'VNRS M10CM'),
+  ('CN:CCC000131282', 'VNRS M10CM'),
+  ('CN:CCC000650870', 'HTEC M10KA'),
+  ('CN:CCC000629200', 'HTEC M10JZ'),
+  ('CN:CCC000629201', 'HTEC M10JZ');
 
 do $guard$
 declare bad text;
@@ -557,7 +552,7 @@ begin
     raise exception 'refused by the guard: a person keeps two of these cards apart: %', bad;
   end if;
   select string_agg(k.course_id || ' ' || k.field, ', ' order by k.course_id) into bad from public.kb_curation k
-   where k.course_id = any(string_to_array('AGAS M1008,AGAS M1018,AGAS M1021,AGAS M1033,AGAS M1037,AGAS M1038,AGAS M1043,AGAS M10GG,AGAS M10GH,AGAS M10GI,AGAS M10GK,AGAS M10GY,AGAS M10HH,AGAS M10HJ,AGAS M10HK,AGAS M10HL,AGAS M10HM,AGAS M10HN,AGAS M10IG,AGAS M10IH,AGAS M10JF,AGAS M10NO,AGAS M10NP,AGAS M10UE,AGAS M10UJ,AGAS M10VK,AGAS M1129,AGMA M1023,AGMA M1073,AGMA M10BE,AGMA M10PJ,AGMA M10QV,AGMA M10QW,AGMA M1114,AGRI M10IO,AGRI M1127,ARCH M1102,ARCH M1112,ARTS M1164,ARTS M1338,ARTS M1557,AUTB M1043,AUTO M1185,BIOL M1036,BRDC M1016,BRDC M1036,BRDC M10JN,BRDC M10JQ,BSOT M1043,BSOT M1108,BSOT M1477,BUSI M1084,BUSI M10AJ,BUSI M10DE,BUSI M10ID,BUSI M10JZ,BUSI M10KV,BUSI M10MC,BUSI M10OU,BUSI M10XD,BUSI M10YH,BUSI M10YX,BUSI M1176,BUSI M11EB,BUSI M11EC,BUSI M11LG,BUSI M11NG,BUSI M11NX,BUSI M11SB,BUSI M11SC,BUSI M11SL,BUSI M11TQ,BUSI M1217,BUSI M1246,BUSI M1327,BUSI M1444,CARP M1059,CDEV M1183,CNSM M10CO,CNST M1012,CNST M1181,COMP M1053,COMP M1070,COMP M1490,COUN M10AF,COUN M10AK,COUN M10BA,COUN M10SD,CRIM M1036,CRIM M1202,CRIM M1214,CSIS M12NN,CSIS M12NT,CSIS M12NW,CSIS M1496,CULN M1141,CULN M1157,DENT M1007,DENT M1082,DIES M1027,DIES M1042,DRAF M10CC,DRAF M10JK,EDTC M1002,ELCT M1018,ELCT M1021,ELCT M1022,ELCT M1055,ELCT M1083,ELCT M10AB,ELCT M10AC,ELCT M10AE,ELCT M10AF,ELCT M10AG,ELCT M10AH,ELCT M10AI,ELCT M10AK,ELCT M10AL,ELCT M10AM,ELCT M10AP,ELCT M10AS,ELCT M10AT,ELCT M10AU,ELCT M10AV,ELCT M10AW,ELCT M10AX,ELCT M10AY,ELCT M10BB,ELCT M10BC,ELCT M10BP,ELCT M10BR,ELCT M10BS,ELCT M10BV,ELCT M10BX,ELCT M10BY,ELCT M10CF,ELCT M10CL,ELCT M10CO,ELCT M10CQ,ELCT M10CS,ELCT M10CX,ELCT M10CY,ELCT M10DE,ELCT M10DI,ELCT M10DJ,ELCT M10DK,ELCT M10DL,ELCT M10DM,ELCT M10DN,ELCT M10DO,ELCT M10DP,ELCT M10DQ,ELCT M10DS,ELCT M10EB,ELCT M10EC,ELCT M10ED,ELCT M10EF,ELCT M10EG,ELEC M10GU,ELET M1068,ELET M1076,ELET M10CX,ELET M10MM,EMST M1098,ENVR M10CX,ENVR M10CY,ENVS M10CX,ENVS M10DJ,ENVS M10FS,ENVS M10HH,ENVS M10HI,ENVS M10IO,ENVS M10JJ,ENVS M10MM,ENVS M10MR,ENVS M10MT,ENVS M10ND,ENVS M10SC,ENVS M10SG,ETHS M1187,FASH M1020,FCSH M1038,FCSH M1040,FCSH M10GG,FCSH M10IT,FDNT M10DG,FDNT M10DS,FIRE M1132,FIRE M11HD,FIRE M11HX,FMED M1115,FREN M11IB,GFCD M9002,HEIT M1014,HLTH M1005,HLTH M1021,HLTH M1022,HLTH M1031,HLTH M1033,HLTH M1035,HLTH M1038,HLTH M1044,HLTH M1053,HLTH M1098,HLTH M10CA,HLTH M10CI,HLTH M10CJ,HLTH M10EP,HLTH M10IW,HLTH M10IX,HLTH M10KX,HLTH M10OI,HLTH M10OJ,HLTH M10SV,HLTH M10UT,HLTH M10VU,HLTH M10WD,HLTH M1111,HLTH M1156,HLTH M1160,HLTH M1177,HLTH M11BM,HLTH M11DD,HLTH M11DS,HLTH M1209,HLTH M1226,HLTH M1227,HTEC M1030,HUMA M1057,HVAC M1030,HVAC M1048,HVAC M10IN,HVAC M10QI,HVAC M1110,INDT M1001,INDT M1018,INDT M1022,INDT M1026,INDT M1032,INDT M1040,INDT M1051,INDT M1053,INDT M1060,INDT M1073,INDT M1094,INDT M10CB,INDT M10DW,INDT M10ED,INDT M10ET,INDT M10FC,INDT M10FK,INDT M10HD,INDT M10HE,INDT M10IR,INDT M10IU,INDT M10KR,INDT M10LF,INDT M10LL,INDT M10MF,INDT M10MG,INDT M10MW,INDT M10NG,INDT M10OD,INDT M10PN,INDT M10PO,INDT M10PP,INDT M10PQ,INDT M10PT,INDT M10PV,INDT M10QH,INDT M10SS,INDT M10TW,INDT M10UX,INDT M10VA,INDT M10YP,INDT M10YT,INDT M1100,INDT M1117,INDT M1119,INDT M1121,INDT M1149,INDT M1150,INDT M1152,INDT M1153,ITIS M1060,ITIS M1131,ITIS M11BU,ITIS M11QA,ITIS M12JW,ITIS M1475,JOUR M1095,MACH M10DX,MACH M10ET,MACH M10HX,MANU M1016,MANU M1031,MANU M10DH,MANU M10DO,MANU M10DW,MANU M10ED,MANU M10FQ,MANU M10FS,MANU M10FT,MANU M10FX,MANU M10GG,MANU M10HU,MANU M10HZ,MANU M10IB,MANU M10IC,MANU M10IH,MANU M10KE,MULT M10KB,MULT M10VM,MULT M10ZD,MUSI M1091,MUSI M1336,NRSR M1028,NRSR M1034,NRSR M1052,NRSR M1199,NRSR M11EF,NRSR M11HJ,NRSR M11IS,NRSR M11JY,NRSR M11OV,NRSR M1208,NRSR M1210,NRSR M1215,OSHA M1014,PHSC M10AQ,PTAS M1006,PTAS M1030,PUBS M1002,RADT M1087,RADT M1088,RADT M1089,RADT M10CI,RMGT M1001,RSPT M1074,SOCS M1008,SOCS M1020,SOCS M10AB,SOCS M9001,SONO M10CV,VNRS M1017,VNRS M1027,WELD M10MM,WELD M10UI,WELD M10VE,WELD M1111,WELD M1120,WELD M1166,WELD M1181,WELD M9012,WELD M9046,WWKF M1012,WWKF M1013,WWKF M10AA,WWKF M10AB,WWKF M10AV,WWKF M10BA,WWKF M10BF,WWKF M10CR,WWKF M10DL,WWKF M10DM,WWKF M10DQ,WWKF M10DU,WWKF M10DY', ',')) and k.field in ('merge_into', 'discipline')
+   where k.course_id = any(string_to_array('AGAS M1008,AGAS M1018,AGAS M1021,AGAS M1033,AGAS M1037,AGAS M1038,AGAS M1043,AGAS M10GG,AGAS M10GH,AGAS M10GI,AGAS M10GK,AGAS M10GY,AGAS M10HH,AGAS M10HJ,AGAS M10HK,AGAS M10HL,AGAS M10HM,AGAS M10HN,AGAS M10IG,AGAS M10IH,AGAS M10JF,AGAS M10NO,AGAS M10NP,AGAS M10UE,AGAS M10UJ,AGAS M10VK,AGAS M1129,AGMA M1023,AGMA M1073,AGMA M10BE,AGMA M10PJ,AGMA M10QV,AGMA M10QW,AGMA M1114,AGRI M10IO,AGRI M1127,ARCH M1009,ARCH M1102,ARCH M1112,ARTS M1164,ARTS M1338,ARTS M1557,AUTB M1043,AUTO M1185,BIOL M1036,BRDC M1016,BRDC M1036,BRDC M10JN,BRDC M10JQ,BSOT M1043,BSOT M1108,BSOT M1477,BUSI M1084,BUSI M10AJ,BUSI M10DE,BUSI M10ID,BUSI M10JZ,BUSI M10KV,BUSI M10MC,BUSI M10OU,BUSI M10XD,BUSI M10YH,BUSI M10YX,BUSI M1176,BUSI M11EB,BUSI M11EC,BUSI M11LG,BUSI M11NG,BUSI M11NX,BUSI M11SB,BUSI M11SC,BUSI M11SL,BUSI M11TQ,BUSI M1217,BUSI M1246,BUSI M1327,BUSI M1444,CARP M1059,CDEV M1183,CNSM M10CO,CNST M1012,COMP M1053,COMP M1070,COMP M1490,COUN M10AF,COUN M10AK,COUN M10BA,COUN M10SD,CRIM M1036,CRIM M1202,CRIM M1214,CSIS M12NN,CSIS M12NT,CSIS M12NW,CSIS M1496,CULN M1141,CULN M1157,DENT M1007,DENT M1082,DIES M1027,DIES M1042,DRAF M10CC,DRAF M10JK,EDTC M1002,ELCT M1018,ELCT M1021,ELCT M1022,ELCT M1055,ELCT M1083,ELCT M10AB,ELCT M10AC,ELCT M10AE,ELCT M10AF,ELCT M10AG,ELCT M10AH,ELCT M10AI,ELCT M10AK,ELCT M10AL,ELCT M10AM,ELCT M10AP,ELCT M10AS,ELCT M10AT,ELCT M10AU,ELCT M10AV,ELCT M10AW,ELCT M10AX,ELCT M10AY,ELCT M10BB,ELCT M10BC,ELCT M10BP,ELCT M10BR,ELCT M10BS,ELCT M10BV,ELCT M10BX,ELCT M10BY,ELCT M10CF,ELCT M10CL,ELCT M10CO,ELCT M10CQ,ELCT M10CS,ELCT M10CX,ELCT M10CY,ELCT M10DE,ELCT M10DI,ELCT M10DJ,ELCT M10DK,ELCT M10DL,ELCT M10DM,ELCT M10DN,ELCT M10DO,ELCT M10DP,ELCT M10DQ,ELCT M10DS,ELCT M10EB,ELCT M10EC,ELCT M10ED,ELCT M10EF,ELCT M10EG,ELEC M10GU,ELET M1068,ELET M1076,ELET M10CX,ELET M10MM,EMST M1098,EMST M90BF,ENVR M10CX,ENVR M10CY,ENVS M10CX,ENVS M10DJ,ENVS M10FS,ENVS M10HH,ENVS M10HI,ENVS M10IO,ENVS M10JJ,ENVS M10MM,ENVS M10MR,ENVS M10MT,ENVS M10ND,ENVS M10SC,ENVS M10SG,ETHS M1187,FASH M1020,FCSH M1038,FCSH M1040,FCSH M10GG,FCSH M10IT,FDNT M10DG,FDNT M10DS,FDNT M90AE,FIRE M1132,FIRE M11HD,FIRE M11HX,FMED M1115,FREN M11IB,GFCD M9002,HEIT M1014,HLTH M1005,HLTH M1021,HLTH M1022,HLTH M1031,HLTH M1033,HLTH M1035,HLTH M1036,HLTH M1037,HLTH M1038,HLTH M1044,HLTH M1053,HLTH M1098,HLTH M10CA,HLTH M10CI,HLTH M10CJ,HLTH M10EP,HLTH M10IV,HLTH M10IW,HLTH M10IX,HLTH M10JA,HLTH M10KX,HLTH M10OI,HLTH M10OJ,HLTH M10SV,HLTH M10TL,HLTH M10UT,HLTH M10VU,HLTH M10WD,HLTH M1111,HLTH M1156,HLTH M1160,HLTH M1177,HLTH M1178,HLTH M11BM,HLTH M11DD,HLTH M11DS,HLTH M1209,HLTH M1226,HLTH M1227,HLTH M9006,HLTH M9023,HLTH M90AZ,HLTH M90BA,HLTH M90BB,HLTH M90BC,HLTH M90BD,HLTH M90DO,HLTH M90DP,HLTH M90DQ,HLTH M90DR,HLTH M90DS,HLTH M90DU,HLTH M90DV,HLTH M90EM,HLTH M90FB,HLTH M90FC,HLTH M90FN,HLTH M90FQ,HLTH M90FR,HLTH M90GG,HTEC M1030,HUMA M1057,HVAC M1030,HVAC M1048,HVAC M10IN,HVAC M10QI,HVAC M1110,INDT M1001,INDT M1018,INDT M1022,INDT M1026,INDT M1032,INDT M1040,INDT M1051,INDT M1053,INDT M1060,INDT M1073,INDT M1094,INDT M10CB,INDT M10DW,INDT M10ED,INDT M10ET,INDT M10FC,INDT M10FK,INDT M10HD,INDT M10HE,INDT M10IR,INDT M10IU,INDT M10KR,INDT M10LF,INDT M10LL,INDT M10MF,INDT M10MG,INDT M10MW,INDT M10NG,INDT M10OD,INDT M10PN,INDT M10PO,INDT M10PP,INDT M10PQ,INDT M10PT,INDT M10PV,INDT M10QH,INDT M10SS,INDT M10TW,INDT M10UX,INDT M10VA,INDT M10YP,INDT M10YT,INDT M1100,INDT M1117,INDT M1119,INDT M1121,INDT M1149,INDT M1150,INDT M1152,INDT M1153,ITIS M1060,ITIS M1131,ITIS M11BU,ITIS M11QA,ITIS M12JW,ITIS M1475,JOUR M1095,MACH M10DX,MACH M10ET,MACH M10HX,MANU M1016,MANU M1031,MANU M10DH,MANU M10DO,MANU M10DW,MANU M10ED,MANU M10FQ,MANU M10FS,MANU M10FT,MANU M10FX,MANU M10GG,MANU M10HU,MANU M10HZ,MANU M10IB,MANU M10IC,MANU M10IH,MANU M10KE,MULT M10KB,MULT M10VM,MULT M10ZD,MUSI M1091,MUSI M1336,NRSR M1011,NRSR M1027,NRSR M1028,NRSR M1032,NRSR M1033,NRSR M1034,NRSR M1036,NRSR M1037,NRSR M1052,NRSR M10AA,NRSR M10KU,NRSR M10KX,NRSR M10KY,NRSR M10NF,NRSR M10NG,NRSR M10NH,NRSR M10NI,NRSR M10NJ,NRSR M10NK,NRSR M10NL,NRSR M10NM,NRSR M10NN,NRSR M10NO,NRSR M10NV,NRSR M1101,NRSR M1156,NRSR M1199,NRSR M11EF,NRSR M11HJ,NRSR M11IS,NRSR M11JY,NRSR M11OV,NRSR M11PA,NRSR M1208,NRSR M1210,NRSR M1215,NRSR M1238,NRSR M9003,NRSR M9004,NRSR M9006,NRSR M9007,NRSR M9008,NRSR M9018,NRSR M90AV,NRSR M90AW,NRSR M90AX,NRSR M90BA,NRSR M90BB,NRSR M90BC,NRSR M90BD,NRSR M90BE,NRSR M90BF,NRSR M90BG,OSHA M1014,PHSC M10AQ,PTAS M1006,PTAS M1030,PUBS M1002,RADT M1087,RADT M1088,RADT M1089,RADT M10CI,RMGT M1001,RSPT M1074,SOCS M1008,SOCS M1020,SOCS M10AB,SOCS M9001,SONO M10CV,VNRS M1017,VNRS M1027,WELD M10MM,WELD M10UI,WELD M10VE,WELD M1111,WELD M1120,WELD M1166,WELD M1181,WELD M9012,WELD M9046,WWKF M1012,WWKF M1013,WWKF M10AA,WWKF M10AB,WWKF M10AV,WWKF M10BA,WWKF M10BF,WWKF M10CR,WWKF M10DL,WWKF M10DM,WWKF M10DQ,WWKF M10DU,WWKF M10DY', ',')) and k.field in ('merge_into', 'discipline')
      and k.reviewed_at > '2027-01-01T08:12:29Z'::timestamptz and (k.reviewer_email not like '%@bot' or k.validated_at is not null or k.validated_by is not null);
   if bad is not null then
     raise exception 'refused by the guard: a person saved one of these common courses since the read: %', bad;

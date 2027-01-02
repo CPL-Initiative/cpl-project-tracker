@@ -1,6 +1,6 @@
 {
  "_status": "The undo of the live re-key: run supabase-rekey.yml with this file, then kb/migrations/2027-01-02_s881_move_551_courses_rollback.sql",
- "_count": 333,
+ "_count": 403,
  "aliases": {
   "ACCT M10GG": {
    "new_id": "BUSI M10DE"
@@ -301,6 +301,9 @@
   },
   "CULN M12JW": {
    "new_id": "ITIS M12JW"
+  },
+  "DRAF M1095": {
+   "new_id": "ARCH M1009"
   },
   "DRAF M10MM": {
    "new_id": "WELD M10MM"
@@ -612,13 +615,70 @@
    "new_id": "HLTH M10CJ"
   },
   "HTEC M10JS": {
-   "new_id": "HLTH M10IW"
+   "new_id": "HLTH M10IV"
   },
   "HTEC M10JT": {
+   "new_id": "HLTH M10IW"
+  },
+  "HTEC M10JU": {
    "new_id": "HLTH M10IX"
+  },
+  "HTEC M10JV": {
+   "new_id": "HLTH M10JA"
+  },
+  "HTEC M10JW": {
+   "new_id": "NRSR M10AA"
+  },
+  "HTEC M10JX": {
+   "new_id": "NRSR M10KX"
+  },
+  "HTEC M10JY": {
+   "new_id": "VNRS M10CM"
+  },
+  "HTEC M10KU": {
+   "new_id": "NRSR M10KU"
   },
   "HTEC M10KX": {
    "new_id": "HLTH M10KX"
+  },
+  "HTEC M10KY": {
+   "new_id": "NRSR M10KY"
+  },
+  "HTEC M10NF": {
+   "new_id": "NRSR M10NF"
+  },
+  "HTEC M10NG": {
+   "new_id": "NRSR M10NG"
+  },
+  "HTEC M10NH": {
+   "new_id": "NRSR M10NH"
+  },
+  "HTEC M10NI": {
+   "new_id": "NRSR M10NI"
+  },
+  "HTEC M10NJ": {
+   "new_id": "NRSR M10NJ"
+  },
+  "HTEC M10NK": {
+   "new_id": "NRSR M10NK"
+  },
+  "HTEC M10NL": {
+   "new_id": "NRSR M10NL"
+  },
+  "HTEC M10NM": {
+   "new_id": "NRSR M10NM"
+  },
+  "HTEC M10NN": {
+   "new_id": "NRSR M10NN"
+  },
+  "HTEC M10NO": {
+   "new_id": "NRSR M10NO"
+  },
+  "HTEC M10NV": {
+   "new_id": "NRSR M10NV"
+  },
+  "HTEC M10TL": {
+   "new_id": "HLTH M10TL"
   },
   "HTEC M1111": {
    "new_id": "HLTH M1004"
@@ -639,13 +699,160 @@
    "new_id": "HLTH M1035"
   },
   "HTEC M1117": {
-   "new_id": "NRSR M1028"
+   "new_id": "HLTH M1036"
   },
   "HTEC M1118": {
-   "new_id": "NRSR M1034"
+   "new_id": "HLTH M1037"
   },
   "HTEC M1119": {
+   "new_id": "NRSR M1011"
+  },
+  "HTEC M1120": {
+   "new_id": "NRSR M1027"
+  },
+  "HTEC M1121": {
+   "new_id": "NRSR M1028"
+  },
+  "HTEC M1122": {
+   "new_id": "NRSR M1032"
+  },
+  "HTEC M1123": {
+   "new_id": "NRSR M1033"
+  },
+  "HTEC M1124": {
+   "new_id": "NRSR M1034"
+  },
+  "HTEC M1125": {
+   "new_id": "NRSR M1036"
+  },
+  "HTEC M1126": {
+   "new_id": "NRSR M1037"
+  },
+  "HTEC M1127": {
    "new_id": "NRSR M1052"
+  },
+  "HTEC M1178": {
+   "new_id": "HLTH M1178"
+  },
+  "HTEC M11PA": {
+   "new_id": "NRSR M11PA"
+  },
+  "HTEC M1238": {
+   "new_id": "NRSR M1238"
+  },
+  "HTEC M9026": {
+   "new_id": "HLTH M9006"
+  },
+  "HTEC M9027": {
+   "new_id": "HLTH M9023"
+  },
+  "HTEC M9028": {
+   "new_id": "NRSR M9003"
+  },
+  "HTEC M9029": {
+   "new_id": "NRSR M9004"
+  },
+  "HTEC M9030": {
+   "new_id": "NRSR M9006"
+  },
+  "HTEC M9031": {
+   "new_id": "NRSR M9007"
+  },
+  "HTEC M9032": {
+   "new_id": "NRSR M9008"
+  },
+  "HTEC M90BX": {
+   "new_id": "EMST M90BF"
+  },
+  "HTEC M90BY": {
+   "new_id": "FDNT M90AE"
+  },
+  "HTEC M90BZ": {
+   "new_id": "HLTH M90AZ"
+  },
+  "HTEC M90CA": {
+   "new_id": "HLTH M90BA"
+  },
+  "HTEC M90CB": {
+   "new_id": "HLTH M90BB"
+  },
+  "HTEC M90CC": {
+   "new_id": "HLTH M90BC"
+  },
+  "HTEC M90CD": {
+   "new_id": "HLTH M90BD"
+  },
+  "HTEC M90CE": {
+   "new_id": "NRSR M90AV"
+  },
+  "HTEC M90CF": {
+   "new_id": "NRSR M90AW"
+  },
+  "HTEC M90CG": {
+   "new_id": "NRSR M90AX"
+  },
+  "HTEC M90CH": {
+   "new_id": "NRSR M90BA"
+  },
+  "HTEC M90CI": {
+   "new_id": "NRSR M90BB"
+  },
+  "HTEC M90CJ": {
+   "new_id": "NRSR M90BC"
+  },
+  "HTEC M90CK": {
+   "new_id": "NRSR M90BD"
+  },
+  "HTEC M90CL": {
+   "new_id": "NRSR M90BE"
+  },
+  "HTEC M90CM": {
+   "new_id": "NRSR M90BF"
+  },
+  "HTEC M90CN": {
+   "new_id": "NRSR M90BG"
+  },
+  "HTEC M90DO": {
+   "new_id": "HLTH M90DO"
+  },
+  "HTEC M90DP": {
+   "new_id": "HLTH M90DP"
+  },
+  "HTEC M90DQ": {
+   "new_id": "HLTH M90DQ"
+  },
+  "HTEC M90DR": {
+   "new_id": "HLTH M90DR"
+  },
+  "HTEC M90DS": {
+   "new_id": "HLTH M90DS"
+  },
+  "HTEC M90DU": {
+   "new_id": "HLTH M90DU"
+  },
+  "HTEC M90DV": {
+   "new_id": "HLTH M90DV"
+  },
+  "HTEC M90EM": {
+   "new_id": "HLTH M90EM"
+  },
+  "HTEC M90FB": {
+   "new_id": "HLTH M90FB"
+  },
+  "HTEC M90FC": {
+   "new_id": "HLTH M90FC"
+  },
+  "HTEC M90FN": {
+   "new_id": "HLTH M90FN"
+  },
+  "HTEC M90FQ": {
+   "new_id": "HLTH M90FQ"
+  },
+  "HTEC M90FR": {
+   "new_id": "HLTH M90FR"
+  },
+  "HTEC M90GG": {
+   "new_id": "HLTH M90GG"
   },
   "HVAC M1127": {
    "new_id": "MANU M1016"
@@ -880,6 +1087,9 @@
   },
   "PSYC M1183": {
    "new_id": "CDEV M1183"
+  },
+  "PTAS M10DL": {
+   "new_id": "HLTH M10CQ"
   },
   "RADT M1226": {
    "new_id": "HLTH M1226"

@@ -1,16 +1,16 @@
 # The ruled courses: the apply, dry run
 
-Sam, typed in session on January 1, 2027, 4:32 PM Pacific: "y to all 551 as recommended!" (r-move-551-as-recommended-by-kind-sam-2027-01-01).
+Sam, typed in session on January 1, 2027, 4:32 PM Pacific: "y to all 551 as recommended!" (r-move-551-as-recommended-by-kind-sam-2027-01-01); 6:20 PM Pacific: "Yes follow my Dec answers" (r-three-551-courses-follow-december-answers-sam-2027-01-01); 3:30 PM Pacific: "put all nurse aide courses under health care ancillaries" (r-nurse-aide-courses-health-care-ancillaries-sam-2027-01-01).
 
 | Route | Plan | Now |
 |---|---|---|
-| recode | 598 | 598 |
+| recode | 734 | 734 |
 | join | 15 | 15 |
-| mint | 154 | 154 |
+| mint | 149 | 149 |
 | stays | 0 | 0 |
 
-- 333 common courses take another number (321 re-coded whole, 12 earlier cards that stand again). 35 new homes take a number of their own.
-- 331 live rows: 31 repoint, 34 release, 3 fold, 81 course, 39 bulk approval, 143 also listed.
+- 403 common courses take another number (389 re-coded whole, 14 earlier cards that stand again). 35 new homes take a number of their own.
+- 331 live rows: 32 repoint, 35 release, 3 fold, 74 course, 43 bulk approval, 144 also listed.
 - Courses a person has placed by hand since: none.
 - Classes that joined since the ruling and move with their whole common course: none.
 - Credit records that follow a course that leaves by itself: 1 of 2. The other 1 name another course and stay.

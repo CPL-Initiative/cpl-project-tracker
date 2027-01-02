@@ -2,7 +2,7 @@
 """The ruled courses take their new common subject: the apply, its rollback file and its undo. The plan is kb/_course_subject_moves.py.
 
 Sam typed in session on January 1, 2027, 4:32 PM Pacific: "y to all 551 as recommended!"
-(r-move-551-as-recommended-by-kind-sam-2027-01-01), for the next renumbering. It covers the classes of the ruled list, and the classes
+(r-move-551-as-recommended-by-kind-sam-2027-01-01), for the next renumbering; RULING in the plan names the two rulings beside it. It covers the classes of the ruled list, and the classes
 that stand with them on a common course that moves whole. docs/coursecontrolnumber_remint.md governs the steps. Nothing here reads or
 writes the live table: the live half is one migration and supabase-rekey.yml, after the merge.
 
@@ -50,15 +50,15 @@ import common_title  # noqa: E402
 import curation_pointers  # noqa: E402
 from discipline_list import split_disciplines  # noqa: E402
 
-OUT = "kb/course_subject_moves_out/" + M.DAY + M.ALSO
+OUT = "kb/course_subject_moves_out/" + M.DAY
 MAP, UNDO_MAP, READ_SQL, REPORT, RECEIPT, ROLLBACK = (OUT + "/" + f for f in (
     "alias_map.json", "undo_rekey_map.json", "fresh_read.sql", "report.md", "receipt.json", "rollback.json"))
-STEM = "kb/migrations/2027-01-02_s881_move_%s_courses" % "_and_".join(M.BLOCKS)
+STEM = "kb/migrations/2027-01-02_s881_move_551_courses"
 SQL, SQL_BACK = STEM + ".sql", STEM + "_rollback.sql"
 CHAIN = "kb/alias_chain.py"
 STAMP = "_course_subject_move_from"
 BULK = sync.BULK_CONFIRM_FIELD
-GO = "Sam, typed in session on January 1, 2027, " + "; and ".join("%s (%s)" % (M.RULING[b][1], M.RULING[b][0]) for b in M.BLOCKS)
+GO = "Sam, typed in session on January 1, 2027, " + "; ".join(w + (" (%s)" % slug if slug else "") for w, slug in M.RULING)
 PY = sys.executable
 # Each inner list runs side by side; a list starts when the one before it is done.
 STEPS = (
@@ -460,7 +460,7 @@ def registered(text, day, n):
         raise SystemExit("%s is in ALIAS_MAPS already" % MAP)
     at = text.index("\n]\n", text.index("ALIAS_MAPS = ["))
     line = ('\n    "%s",  # %s (the ruled courses, S881 — stamps: %s; %d common courses take another number; the courses that leave one '
-            "travel by merge rows; %s)" % (MAP, day, STAMP, n, ", ".join(M.RULING[b][0] for b in M.BLOCKS)))
+            "travel by merge rows; %s)" % (MAP, day, STAMP, n, ", ".join(slug for _w, slug in M.RULING if slug)))
     return text[:at] + line + text[at:]
 
 
@@ -485,7 +485,15 @@ SAID = {"repoint": "%d change: an earlier card that brings only courses of one n
         "course": "%d are new: a course that leaves by itself names its home",
         "bulk approval": "%d go: a bulk approval that names the subject its common course leaves",
         "subject": "%d change: a pass's subject row takes the new subject",
-        "also listed": "%d are new: the second subject a ruling asks for"}
+        "also listed": "%d name the second subjects a ruling asks for"}
+
+
+def added_to(rows):
+    """How many second listings are new rows, and how many change one that stands."""
+    old = sum(bool(r["before"]) for r in rows if r["kind"] == "also listed")
+    return ": %d new, and %d that change a listing already there" % (sum(r["kind"] == "also listed" for r in rows) - old, old)
+
+
 STILL = """  select string_agg(k.course_id || ' ' || k.field, ', ' order by k.course_id) into bad from public.kb_curation k
    where k.course_id = any(string_to_array({cards}, ',')) and k.field in ('merge_into', 'discipline')
      and k.reviewed_at > {read_at}::timestamptz and (k.reviewer_email not like '%@bot' or k.validated_at is not null or k.validated_by is not null);
@@ -515,7 +523,7 @@ def migration(p, read_at):
     n = Counter(r["kind"] for r in rows)
     sql = (head + "-- %d ruled courses leave a common course for a home of their own in another subject; the other moves are whole common courses,\n"
            "-- re-keyed by supabase-rekey.yml AFTER this file: every row below names a number of before the re-key.\n-- %s.\n" % (len(go), GO)
-           + "-- The rows:\n" + "".join("--   %s.\n" % (SAID[k] % n[k]) for k in SAID if n[k])
+           + "-- The rows:\n" + "".join("--   %s%s.\n" % (SAID[k] % n[k], added_to(rows) if k == "also listed" else "") for k in SAID if n[k])
            + "-- The guard refuses the whole file, naming the rows, when one is not as it was read, when a course was placed or a home merged\n"
              "-- since, or when a person saved one of the common courses since. The runner backs every changed row up first.\n"
            + "-- The %d credit records that follow their course are in kb/coci_articulations.json. Its one live copy, chatbox_peer_articulations,\n-- is written again from that file by credential-catalog-sync.yml after the daily build.\n"
@@ -586,7 +594,7 @@ def receipt(p, read, state, steps=None):
     gone = [r["course_id"] for r in p["rows"] if r["after"] is None and r["field"] == "merge_into"]
     old = ", ".join(map(two.lit, sorted(p["alias"])))
     return {"_what": "Receipt for %s and for the re-key of %s." % (SQL, MAP), "state": state, "migration": SQL, "rollback": SQL_BACK,
-            "filer": "kb/_course_subject_moves_apply.py", "plan": M.PLAN, "list": [M.LISTS[b] for b in M.BLOCKS], "table": "public.kb_curation", "cohort_reviewer_email": [M.COHORT],
+            "filer": "kb/_course_subject_moves_apply.py", "plan": M.PLAN, "list": list(M.LISTS.values()), "table": "public.kb_curation", "cohort_reviewer_email": [M.COHORT],
             "ruling": GO, "live_read_at": read.get("read_at"), "live_read_is_a_stand_in": bool(read.get("stand_in")), "counts": p["counts"],
             "row_count": len(p["rows"]), "rows_by_kind": dict(Counter(r["kind"] for r in p["rows"])), "builders": steps or [],
             "done_when": {"sql": "select jsonb_build_object('ours', (select count(*) from public.kb_curation where reviewer_email = %s), 'left_on_an_old_number', "
