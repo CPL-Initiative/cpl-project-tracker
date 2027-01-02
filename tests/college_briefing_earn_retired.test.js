@@ -22,12 +22,15 @@
  * has a floor branch, a cap branch and a gate branch the fixture never
  * reaches at once.
  *
- * ⚠ THE STUDENT SENSE STAYS. "Credit students have earned that has not been
- * acted on" is a STUDENT earning CREDIT — ordinary academic English and the
- * statute's own usage. Sam's subject test (2026-09-09, expended vs allocated):
- * check WHO the sentence is about. A COLLEGE earning FUNDING is the banking
- * sense; a student earning credit is not. The exemption is named so it cannot
- * rot silently.
+ * Since January 1, 2027 a college reads its funding on its page in CPL Pathways:
+ * the card, its panel and the briefing are in cpl_pathways_mine.js and
+ * cpl_pathways_briefing.js, so this guard reads all three.
+ *
+ * ⚠ THE STUDENT SENSE STAYS. A STUDENT earning CREDIT is ordinary academic
+ * English and the statute's own usage. Sam's subject test (2026-09-09, expended
+ * vs allocated): check WHO the sentence is about. A COLLEGE earning FUNDING is
+ * the banking sense. No sentence here needs the exemption today; one that does
+ * is named in STUDENT_SENSE, and must still be there to be excused.
  */
 const fs = require("fs");
 const path = require("path");
@@ -35,13 +38,14 @@ const path = require("path");
 let pass = 0, fail = 0;
 function check(name, ok) { (ok ? pass++ : fail++); console.log((ok ? "PASS  " : "FAIL  ") + name); }
 
-const RAW = fs.readFileSync(path.join(__dirname, "..", "college_briefing.js"), "utf8");
+const FILES = ["college_briefing.js", "cpl_pathways_mine.js", "cpl_pathways_briefing.js"];
+const RAW = FILES.map((f) => fs.readFileSync(path.join(__dirname, "..", f), "utf8"));
 
 /* comments out — same shape as cpl_funding_earn_retired: no tokenizer, block
  * comments blanked, a line comment is `//` not preceded by a colon (the only
  * in-string `//` is the scheme of a URL). */
-const NO_BLOCK = RAW.replace(/\/\*[\s\S]*?\*\//g, (m) => m.replace(/[^\n]/g, " "));
-const CODE = NO_BLOCK.split("\n").map((ln) => ln.replace(/(^|[^:])\/\/.*$/, "$1")).join("\n");
+const CODE = RAW.map((t) => t.replace(/\/\*[\s\S]*?\*\//g, (m) => m.replace(/[^\n]/g, " "))
+  .split("\n").map((ln) => ln.replace(/(^|[^:])\/\/.*$/, "$1")));
 
 /* a WORD, not a name: an occurrence glued to an identifier or a hyphenated
  * class keeps the word (renaming `earned_withheld` or `.cb-earned` is an API
@@ -65,8 +69,8 @@ check("a bare word is still caught", ["it earns against this figure", "never dra
   "the dollars roll forward", "a different route to money", "No allocation modelled"]
   .every((s) => Object.values(BANS).some((re) => { re.lastIndex = 0; return re.test(s); })));
 
-/* THE ONE EXEMPTION: the student sense, named so a drift shows. */
-const STUDENT_SENSE = "Credit students have earned";
+/* The student sense, each sentence named so a drift shows. None today. */
+const STUDENT_SENSE = [];
 
 function quotedSpans(line) {
   const out = []; let i = 0;
@@ -87,27 +91,28 @@ function quotedSpans(line) {
 }
 
 const offenders = [];
-CODE.split("\n").forEach((ln, i) => {
-  if (ln.indexOf(STUDENT_SENSE) !== -1) return;
+CODE.forEach((lines, f) => lines.forEach((ln, i) => {
+  if (STUDENT_SENSE.some((s) => ln.indexOf(s) !== -1)) return;
   quotedSpans(ln).forEach((span) => {
     Object.keys(BANS).forEach((k) => {
       const re = BANS[k]; re.lastIndex = 0;
-      if (re.test(span)) offenders.push(k + " @ line " + (i + 1) + ": " + span.replace(/\s+/g, " ").slice(0, 80));
+      if (re.test(span)) offenders.push(k + " @ " + FILES[f] + " line " + (i + 1) + ": " + span.replace(/\s+/g, " ").slice(0, 80));
     });
   });
-});
+}));
 
-check("no reader-facing text in college_briefing.js carries the banking register — " +
+check("the sweep reads the text of each file", CODE.every((lines) => lines.reduce((n, ln) => n + quotedSpans(ln).length, 0) > 100));
+check("no reader-facing text of a college's funding carries the banking register — " +
   (offenders.length ? offenders.slice(0, 6).join(" | ") + (offenders.length > 6 ? " (+" + (offenders.length - 6) + " more)" : "") : "clean"),
   offenders.length === 0);
 
-check("the student-subject exemption still describes a sentence that exists",
-  RAW.indexOf(STUDENT_SENSE) !== -1);
+check("each student-subject exemption still describes a sentence that exists",
+  STUDENT_SENSE.every((s) => RAW.some((t) => t.indexOf(s) !== -1)));
 
 /* A sweep that deleted the words and said nothing in their place would pass
  * everything above. */
 ["counts toward", "count toward", "qualifies for", "Current outcomes demonstrate"].forEach((w) => {
-  check("the confirmed replacement vocabulary is in use: " + w, RAW.indexOf(w) !== -1);
+  check("the confirmed replacement vocabulary is in use: " + w, RAW[0].indexOf(w) !== -1);
 });
 
 console.log("\n" + pass + "/" + (pass + fail) + " assertions passed");

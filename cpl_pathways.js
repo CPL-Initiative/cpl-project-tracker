@@ -5195,7 +5195,6 @@
       tools.col.addEventListener("change", function () {
         var c = tools.col.value, q = viewUp() === "search" ? listMem.L.q : "", cred = listMem.L.cred;
         if (cred) goTo({ college: c, cred: cred, school: listMem.L.school, still: true });
-        else if (c && listMem.L.lens === "jobs") goTo({ college: c, lens: "jobs", f: filterOn(listMem.L), still: true });   // from one college's occupations to the next one's
         else if (c || q) goTo({ college: c, words: q, still: true }); else goTo({ list: true });
       });
     }
@@ -6094,8 +6093,15 @@
       return;
     }
     var picker = buildPicker(colleges, function (c) {
-      // A search stays on the page as the college changes; anything else opens the college's own page.
-      var found = shownIdent === "none" && listMem.L.found, words = listMem.L.q;
+      // A search stays on the page as the college changes, and so do a college's occupations, its filter and the keyboard
+      // with them: a room goes from one college to the next. Anything else opens the college's own page.
+      var found = shownIdent === "none" && listMem.L.found, words = listMem.L.q, again;
+      if (c && shownIdent === "none" && listMem.L.lens === "jobs") {
+        goTo({ college: c, lens: "jobs", f: filterOn(listMem.L), still: true });
+        again = document.getElementById("cplpw-college-select");
+        if (again) again.focus();
+        return;
+      }
       if (viewOf("college")) { goTo({ college: c, words: found ? words : "", list: found || !c }); return; }
       wantPath = null;
       if (found) openList(pickedCollege, { words: words });

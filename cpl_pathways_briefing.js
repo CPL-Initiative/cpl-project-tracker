@@ -28,6 +28,8 @@
     return tidy(c.textContent);
   }
   function sentence(s) { return !s || /[.!?:]$/.test(s) ? s : s + "."; }
+  // A cell with a second line under the first, such as what a kind of credit counts toward.
+  function cell(n) { var t = text(n), under = n.querySelector(".cplpm-quiet"), u = under ? text(under) : ""; return u ? sentence(tidy(t.slice(0, -u.length))) + " " + u : t; }
   function each(list, f) { Array.prototype.forEach.call(list || [], f); }
 
   /* ── The page's nodes as a file's blocks ──
@@ -47,7 +49,7 @@
     each(nodes, function (n) {
       var tag = n && n.tagName ? n.tagName.toLowerCase() : "", t;
       if (!tag || n.hidden || n.matches(ACTS)) return;
-      if (tag === "dl") { out.push({ k: "table", rows: Array.prototype.map.call(n.children, function (r) { return Array.prototype.map.call(r.children, text); }) }); return; }
+      if (tag === "dl") { out.push({ k: "table", rows: Array.prototype.map.call(n.children, function (r) { return Array.prototype.map.call(r.children, cell); }) }); return; }
       if (tag === "ul") {
         each(Array.prototype.slice.call(n.children, 0, TEN), function (li) { row(li, out); });
         rest((n.of || n.children.length) - TEN, out);

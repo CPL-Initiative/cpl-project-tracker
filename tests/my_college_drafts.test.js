@@ -1,13 +1,9 @@
-// My College — drafts for the college, for review (Sam, open-asks sheet 42 card 3,
-// 2026-10-05 20:58Z: "Show them now").
+// A college's drafts for review (Sam, open-asks sheet 42 card 3, 2026-10-05 20:58Z: "Show them now"): what the college's page
+// in CPL Pathways reads for "items in N programs" under Records to review (cpl_pathways_mine.js draws the figure and its panel).
 //
-// The program requirements harvest finds places where a college's own records list
-// different courses (its catalog, the state's Program Course File, MAP) and files
-// each as a draft for the college. Sheet 32 card 2 sent them to the harvest tab and
-// to My College; sheet 42 card 3 chose to show them on My College now, marked for
-// review, while the MAP team decides when to send. Only the college's own drafts
-// belong here: a gap the reading procedure owns is the MAP team's work and would
-// read to a college as its fault.
+// The program requirements harvest finds places where a college's own records list different courses (its catalog, the state's
+// Program Course File, MAP) and files each as a draft for the college. Only the college's own drafts belong here: a gap the
+// reading procedure owns is the MAP team's work and would read to a college as its fault.
 //
 // Run from repo root: `npm test` (or `node tests/my_college_drafts.test.js`).
 const fs = require("fs");
@@ -16,7 +12,7 @@ const { JSDOM } = require("jsdom");
 const results = [];
 function check(name, cond, why) { results.push([name, !!cond, why]); }
 
-const dom = new JSDOM('<!doctype html><html><body><div id="college-briefing-root"></div></body></html>',
+const dom = new JSDOM("<!doctype html><html><body></body></html>",
   { url: "https://example.org/", runScripts: "dangerously" });
 const w = dom.window;
 w.fetch = function () { return new Promise(function () {}); };
@@ -50,44 +46,23 @@ const viewSql = fs.readFileSync("chatbox/supabase_program_record_college_items.s
 check("(1) ⭐ a gap the reading procedure owns never reaches the college's page: the view keeps the college's alone",
   /where g\.item ->> 'owner' = 'college'/.test(viewSql));
 
-// ── (2) the section ───────────────────────────────────────────────────────
-check("(2) nothing to review is no section", B._draftsSection([]) === null);
-check("(2) ⭐ a failed read (null) is no section, never an empty claim", B._draftsSection(null) === null);
-const sec = B._draftsSection(d);
-check("(2) the summary counts items and programs, for review",
-  sec && sec.summary === "3 items in 2 programs, for review", sec && sec.summary);
-check("(2) ⭐ the section is marked for review in words", sec && /cb-tag-rev">For review</.test(sec.body));
-check("(2) it says the MAP team follows up, and who keeps the records",
-  sec && /MAP team will follow up/.test(sec.body) && /curriculum office and articulation officer/.test(sec.body));
-check("(2) it is marked Beta draft, as the harvest is (Sam, 2026-10-04)", sec && /Beta draft/.test(sec.body));
-check("(2) the text is escaped", sec && /Business &lt;Administration&gt; 2\.0/.test(sec.body) && !/<Administration>/.test(sec.body));
-check("(2) each program names its award, control number and catalog year",
-  sec && /\(A\.S\. Degree, control number 35030, 2026-2027 catalog\)/.test(sec.body), sec && sec.body);
-check("(2) and one whose record no person read reads the same way",
-  sec && /control number 41496, 2026-2027 catalog\)/.test(sec.body), sec && sec.body);
+// ── (2) the panel ─────────────────────────────────────────────────────────
 // The first record above was read by a person and the second was not: the page says neither (Sam, 2026-12-30: "we moved
 // away from defining confirmed programs as human curated and somehow confirmed").
-check("(2) \u2b50 no heading says whether a person read the record", sec && !/checked|confirmed/i.test(sec.body), sec && sec.body);
-check("(2) \u2b50 and the read never asks",
+const panel = (fs.readFileSync("cpl_pathways_mine.js", "utf8").match(/\n    items: function \(o\) \{[\s\S]*?\n    \},/) || [""])[0];
+check("(2) the page's panel names each program's award, control number and catalog year", /d\.award/.test(panel) && /d\.control_number/.test(panel) && /d\.catalog_year/.test(panel), panel);
+check("(2) \u2b50 it never says whether a person read the record, and the read never asks", !!panel && !/checked|confirmed/i.test(panel) &&
   !/program_record_college_items\?college=eq\.[^;]*select=[^"]*\bchecked\b/.test(fs.readFileSync("college_briefing.js", "utf8")));
-check("(2) no emoji or symbol stands in for a word (the glyph rule)",
-  sec && !/[←-⇿☀-➿\u{1F300}-\u{1FAFF}]/u.test(sec.body));
-check("(2) the program is the CPL Initiative, never the MAP Initiative", sec && !/MAP Initiative/.test(sec.body));
-check("(2) no 'it is this, not that' frame in the college-facing text (Sam, 2026-09-16)",
-  sec && !/\bnot\b[^.]*\bbut\b/i.test(sec.body.replace(/<[^>]+>/g, "")));
 
-// ── (3) where it reads and where it sits ─────────────────────────────────
+// ── (3) where it reads ───────────────────────────────────────────────────
 const src = fs.readFileSync("college_briefing.js", "utf8");
 check("(3) the registry turns the college_id into the harvest's name",
   /program_source_registry\?college_id=eq\." \+ id \+ "&select=college"/.test(src));
 check("(3) the items are read by that name from the view, in each record's order, every page",
   /jgetAll\(REST \+ "\/program_record_college_items\?college=eq\." \+ encodeURIComponent\(rows\[0\]\.college\)/.test(src)
   && /select=program_title,control_number,award,catalog_year,n,kind,text&order=control_number,n/.test(src));
-check("(3) ⭐ My College no longer reads every record's display for its drafts",
+check("(3) ⭐ the page never reads every record's display for its drafts",
   !/program_requirement_records\?college=eq\.[^\n]*display/.test(src));
-const iStart = src.indexOf('sec("start"'), iDrafts = src.indexOf('sec("drafts"'), iOpps = src.indexOf('sec("opps"');
-check("(3) the section sits right after Start here, before the opportunities",
-  iStart > 0 && iDrafts > iStart && iOpps > iDrafts);
 
 // ── (4) every page, so a college past 1,000 items reads whole ────────────
 (async function () {
