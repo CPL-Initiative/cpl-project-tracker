@@ -8,17 +8,19 @@
 // THE ROWS ARE MATCHED BY COMPUTER, AND A MATCH LOOKS LIKE A RULING (kb/_build_regional_cpl_opportunity.py). So the List's
 // lead says faculty confirm each one, and a row's panel says what it was matched on, with the measured score behind it.
 //
-// AN OCCUPATION WITH NO PROGRAM HERE IS NAMED, NEVER LEFT OUT. The matcher finds about half of what a reviewer finds, so one
-// it did not match is a question for the college. Three kinds stand under one filter, outside All, each with its own word,
-// because they are three facts: an exhibit exists and no program was matched; the college is on the exhibit and no program
-// was matched; and there is neither.
+// AN OCCUPATION IT DID NOT MATCH IS NAMED, AND NEVER READS AS A GAP. The matcher finds about half of what a reviewer finds: a
+// college with an active Dental Hygiene degree can stand here with no program matched. So "Not matched" is the one word for
+// it, in the filter, the row, the title and the Word file; the lead says in plain sight what the word means and how much the
+// match finds; and every lead says the day the match was made. What MAP holds for one still differs (an exhibit; an exhibit
+// the college is on already; none matched), and stands under Credentials. An exhibit is matched by its title too, so no
+// sentence says that MAP has none.
 //
 // The data is regional_cpl_opportunity_<region>.js (kb/_emit_regional_opps_data.py), one file a region, read when the List
 // opens. cpl_pathways.js keeps the address, the title and the lead, and hands over what opens:
 //   list(o)            { spec, lead(filter) }: the List's spec, and the lead over it, counted from the same rows.
 //                      o: { college, block, meta, state(), render(), open(row) }
 //   rows(block, meta)  those rows
-//   steps(block, meta) [filter, next step, its occupations' names] for each of the five, for the staff's briefing
+//   steps(block, meta) [filter, next step, its occupations' names], with the ones not matched last, for the staff's briefing
 //   panel(row, o)      the nodes behind one. o: { meta, program(name), credential(title), links(title), adopt(titles) }, the
 //                      first two a step to take, or null where the page holds no such thing
 // Test: tests/cpl_pathways_occupations.test.js.
@@ -30,18 +32,18 @@
   var STEPS = [
     ["P1", "adopt-now", "Adopt now", "The college teaches it, and MAP has an exhibit ready to adopt."],
     ["P3", "check-the-fit", "Check the fit", "The courses look close, and MAP has an exhibit ready to adopt."],
-    ["P2", "build-first-in-state", "Build first-in-state", "The college teaches it, and MAP has no exhibit for it yet."],
-    ["P4", "build-later", "Build later", "The courses look close, and MAP has no exhibit for it yet."],
+    ["P2", "build-first-in-state", "Build first-in-state", "The college teaches it, and no exhibit in MAP was matched."],
+    ["P4", "build-later", "Build later", "The courses look close, and no exhibit in MAP was matched."],
     ["P0", "already-yours", "Already yours", "The college teaches it and is on its exhibit in MAP."]
   ];
-  var NONE = "no-program", NO_FIELD = "No CIP assigned yet";
-  // The three kinds with no program matched here, by the list that names them.
+  var NONE = ["not-matched", "Not matched"], NO_FIELD = "No CIP assigned yet";
+  // The three kinds of it, by the list that names them: what MAP holds, in a word for the row and a sentence for its panel.
   var OFF = [
-    ["not_teaching", "Not yours today", "MAP has an exhibit for it. No program here was matched."],
-    ["adopted_no_program", "Name the program", "The college is on its exhibit in MAP. No program here was matched."],
-    ["unmatched", "Out of scope", "No program here was matched, and MAP has no exhibit for it yet."]
+    ["not_teaching", "Exhibit in MAP", "MAP has an exhibit for it. No program was matched."],
+    ["adopted_no_program", "Already on its exhibit", "The college is on its exhibit in MAP. No program was matched."],
+    ["unmatched", "No exhibit matched", "No program and no exhibit was matched."]
   ];
-  var FILTERS = [["", "All"]].concat(STEPS.map(function (s) { return [s[1], s[2]]; }), [[NONE, "No program here"]]);
+  var FILTERS = [["", "All"]].concat(STEPS.map(function (s) { return [s[1], s[2]]; }), [NONE]);
 
   function uniq(a) { return (a || []).filter(function (x, i, all) { return x && all.indexOf(x) === i; }); }
   // "NR 28 — Environmental Management (3 units)", as the page writes a course.
@@ -64,20 +66,29 @@
         asks: s.f === "adopt-now" || s.f === "check-the-fit" ? ex.filter(function (x) { return !x.on; }).map(function (x) { return x.t; }) : [] });
     });
     OFF.forEach(function (o) {
-      (block[o[0]] || []).forEach(function (t) { out.push({ t: t, f: NONE, step: o[1], says: o[2], rank: 0, off: true, soc: "", education: "", on: "", field: "", programs: [], courses: [], ex: [], asks: [] }); });
+      (block[o[0]] || []).forEach(function (t) { out.push({ t: t, f: NONE[0], step: NONE[1], holds: o[1], says: o[2], rank: 0, off: true, soc: "", education: "", on: "", field: "", programs: [], courses: [], ex: [], asks: [] }); });
     });
     return out;
   }
 
+  var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  // The day the match was made, by the file's own stamp: " as of September 30, 2026", or nothing where it holds none.
+  function asOf(meta) {
+    var m = /^(\d{4})-(\d\d)-(\d\d)/.exec(meta.source_generated_at || meta.generated_at || "");
+    return m && MONTHS[m[2] - 1] ? " as of " + MONTHS[m[2] - 1] + " " + Number(m[3]) + ", " + m[1] : "";
+  }
   function list(o) {
     var all = rows(o.block, o.meta), many = window.CPL_PATHWAYS_WAY.words.many, num = window.CPL_PATHWAYS_SEARCH.rows.num;
     function names(list) { return list.map(function (x) { return x.t; }).join("; "); }
     function count(f) { return all.filter(function (r) { return r.f === f; }).length; }
+    // Each lead: how many, the day, and what the match misses, which no reader can tell from the rows.
     function lead(f) {
-      var n = all.filter(function (r) { return !r.off; }).length, k = count(f || "adopt-now"), confirm = " Faculty confirm each match.";
-      if (f === NONE) return many(k, "occupation") + " of " + o.meta.region + " with no program matched at " + o.college + ".";
-      if (f) return num(k) + " of " + many(n, "occupation") + " at " + o.college + "." + confirm;
-      return many(n, "occupation") + (n === 1 ? " lines" : " line") + " up with programs or courses at " + o.college + "." + (k ? " " + num(k) + (k === 1 ? " has" : " have") + " CPL to adopt now." : "") + confirm;
+      var n = all.filter(function (r) { return !r.off; }).length, k = count(f || "adopt-now"), at = " at " + o.college + asOf(o.meta) + ".",
+        finds = " The match finds " + ((o.meta.accuracy || {}).recall || "only part") + " of what a college teaches",
+        rest = " Faculty confirm each match." + finds + ". \u201c" + NONE[1] + "\u201d means no program was matched, and the college may still have one.";
+      if (f === NONE[0]) return many(k, "occupation") + " of " + o.meta.region + (k === 1 ? " is" : " are") + " not matched to a program" + at + finds + ", so the college may still have one.";
+      if (f) return num(k) + " of " + many(n, "occupation") + at + rest;
+      return many(n, "occupation") + (n === 1 ? " lines" : " line") + " up with programs or courses" + at + (k ? " " + num(k) + (k === 1 ? " has" : " have") + " CPL to adopt now." : "") + rest;
     }
     var spec = {
       prefix: "cplpwo-", frPrefix: "cplpwo-fr-", fixedRows: true, findWords: true,
@@ -96,7 +107,7 @@
           { h: "Field", w: 16, v: function (r) { return r.field; } },
           { h: "Programs", w: 18, v: function (r) { return r.programs.join("; "); } },
           { h: "Courses", w: 12, v: function (r) { return r.courses.map(function (c) { return c.code; }).join(", "); } },
-          { h: "Credentials", w: 20, v: function (r) { return names(r.ex); } }];
+          { h: "Credentials", w: 20, v: function (r) { return r.holds || names(r.ex); } }];
       },
       filters: FILTERS, filterPass: function (r, L) { return L.f ? r.f === L.f : !r.off; },
       sortFor: function () { return [{ col: 1, dir: -1 }]; },   // what a college can act on first
@@ -106,7 +117,7 @@
   }
   function steps(block, meta) {
     var all = rows(block, meta);
-    return STEPS.map(function (s) { return [s[1], s[2], all.filter(function (r) { return r.f === s[1]; }).map(function (r) { return r.t; })]; });
+    return FILTERS.slice(1).map(function (f) { return [f[0], f[1], all.filter(function (r) { return r.f === f[0]; }).map(function (r) { return r.t; })]; });
   }
 
   /* ── What stands behind a row, in the page's side panel ── */

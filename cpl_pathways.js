@@ -5591,8 +5591,8 @@
   function isType(f) { return CRED_TYPES.some(function (t) { return t[0] === f; }); }
   function credPass(r, f) { var T = taught(); return isType(f) ? (r.y || []).indexOf(f) >= 0 : !T || T.passes(r, f); }
   // A college's occupations, by the filters of cpl_pathways_occupations.js.
-  var JOBS = { "adopt-now": "Occupations with CPL to adopt", "check-the-fit": "Occupations with a fit to check", "build-first-in-state": "Occupations with no exhibit yet",
-    "build-later": "Occupations to build later", "already-yours": "Occupations with CPL here", "no-program": "Occupations with no program here" };
+  var JOBS = { "adopt-now": "Occupations with CPL to adopt", "check-the-fit": "Occupations with a fit to check", "build-first-in-state": "Occupations with no exhibit matched",
+    "build-later": "Occupations to build later", "already-yours": "Occupations with CPL here", "not-matched": "Occupations not matched" };
   function listTitle(L) { return L.lens === "creds" ? CREDS[filterOn(L)] || "Every credential" : L.lens === "jobs" ? JOBS[filterOn(L)] || "Occupations" : L.lens === "colleges" ? "Every college" : LISTS[L.f] || "Every program"; }
   /* A view just opened starts at the top, with its title, or its way back, in the keyboard's hands. A List opened on some
      of its rows starts at the figure or the word that names them, so the rows are in sight. */

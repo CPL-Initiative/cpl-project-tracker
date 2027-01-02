@@ -81,7 +81,7 @@ const FILES = fs.readdirSync(".").filter((f) => /^cpl_pathways(_[a-z]+)?\.js$/.t
   for (let i = 0, n = [...own.root.querySelectorAll(".cplpm-fig")].filter(own.shown).length; i < n; i++) { [...own.root.querySelectorAll(".cplpm-fig")].filter(own.shown)[i].click(); await own.settle(); gather(own, "a college, its staff, card " + (i + 1)); }
   check("(a) a staff's cards open beside the page", seen.filter((x) => /card \d/.test(x.view) && x.words === "Close").length > 4, seen.filter((x) => /card/.test(x.view)).map((x) => x.words).slice(0, 40));
   own.w.close();
-  for (const f of ["", "/adopt-now", "/no-program"]) await view("a college's occupations" + f, CERR + "/occupations" + f, { staff: STAFF, jobs: JOBS });
+  for (const f of ["", "/adopt-now", "/not-matched"]) await view("a college's occupations" + f, CERR + "/occupations" + f, { staff: STAFF, jobs: JOBS });
   const job = await V.open({ hash: CERR + "/occupations", staff: STAFF, jobs: JOBS });
   await V.tick(20); await job.settle();
   const jobs = () => [...job.root.querySelectorAll("tbody .cplpwo-open")];

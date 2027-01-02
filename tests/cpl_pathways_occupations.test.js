@@ -6,13 +6,16 @@
 //
 // WHAT THIS GUARDS, each a way the List could mislead a room:
 //   (a) a match made by computer read as a ruling: the List and the panel say faculty confirm it, and on what it was matched;
-//   (b) an occupation with no program here left out in silence, or listed as if there were one;
+//   (b) an occupation the match missed left out in silence, listed as if it had a program, or read as a gap: the match finds
+//       about half of what a college teaches, so the one word is "Not matched", and the lead says what that means in plain
+//       sight (January 2, 2027: a college with an active Dental Hygiene degree read "Dental Hygienists: Not yours today");
 //   (c) a credential without its credit recommendations, or one with none shown blank; Statewide and Already on it in words;
 //   (d) "reading", "did not load" and "no list covers this college" taken for one another, or for an empty List;
 //   (e) another region's file read for a college, or any file read before its List opens or for a student;
 //   (f) the shipped files: a region or a college missing, a name the roster does not hold, a count the page prints wrong;
 //   (g) text people typed in MAP and in catalogs run as markup;
-//   (h) the List left behind when another college is chosen, its filter lost, or an address that does not open it again.
+//   (h) the List left behind when another college is chosen, its filter lost, or an address that does not open it again;
+//   (i) a match that looks like today's: each lead gives the day it was made, once, as the region's file states it.
 // Run from repo root: `npm test` (or `node tests/cpl_pathways_occupations.test.js`).
 const fs = require("fs");
 const V = require("./cpl_pathways_views_page.js");
@@ -24,7 +27,7 @@ const NORCO = "Norco College", SANTA = "Santa Ana College", FOOT = "Foothill Col
 const at = (college, more) => "#cpl-pathways/college/" + encodeURIComponent(college) + (more || "");
 
 /* Two regions. Santa Ana has a row of every kind; Norco, one; Foothill stands in no list. */
-const meta = (region, colleges, scored) => ({ region, colleges, cip_sector_labels: { 47: "Mechanic and Repair Technologies", 15: "Engineering Technologies" },
+const meta = (region, colleges, scored) => ({ region, colleges, source_generated_at: "2026-09-08T23:47:15", generated_at: "2026-10-02T02:09:37", cip_sector_labels: { 47: "Mechanic and Repair Technologies", 15: "Engineering Technologies" },
   accuracy: { rulings: 139, precision: "about nine in ten", recall: "roughly half", scored_at: scored || "San Joaquin Delta College" } });
 const row = (occupation, priority, more) => Object.assign({ occupation, priority, soc: "", education: "", programs: [], courses: [], exhibits: [], program_evidence: "" }, more);
 const BLOCK = { rows: [
@@ -55,14 +58,21 @@ const open = async (hash, more) => {
   return p;
 };
 const beside = (li) => [...li.children].map(txt);   // a credential of the panel: its name, its words, its recommendations
+// What each lead adds to its count, whatever the filter.
+const DAY = " as of September 8, 2026.", FINDS = " The match finds roughly half of what a college teaches", MEANS = FINDS + ". \u201cNot matched\u201d means no program was matched, and the college may still have one.";
+/* The words that told a college it had no such program, or MAP no such exhibit, wherever a reader could meet one: the page
+   and its panel, a spoken name, a hover, the tab's title and the file the List downloads. A match by title knows neither. */
+const GAP = /not yours today|no program here|out of scope|no program at|does not teach|has no exhibit|no exhibit yet/i;
+const words = (p) => [p.w.document.body.textContent, p.w.document.title].concat([...p.w.document.querySelectorAll("[aria-label], [title], [placeholder]")].map((n) => ["aria-label", "title", "placeholder"].map((a) => n.getAttribute(a) || "").join(" "))).join("\n");
+const gaps = (p) => (words(p).match(new RegExp(".{0,40}(" + GAP.source + ").{0,40}", "gi")) || []);
 
 (async () => {
   // ── (a) what a match is ──
   let p = await open(at(SANTA, "/occupations")), d;
   const O = p.w.CPL_PATHWAYS_OCCUPATIONS;
-  check("⭐ (a) the List counts its rows, says what to adopt now, and that faculty confirm each match", p.title() === "Occupations" && p.lead() === "5 occupations line up with programs or courses at Santa Ana College. 1 has CPL to adopt now. Faculty confirm each match.", [p.title(), p.lead()]);
+  check("⭐ (a) the List counts its rows, says what to adopt now, and that faculty confirm each match", p.title() === "Occupations" && p.lead() === "5 occupations line up with programs or courses at Santa Ana College" + DAY + " 1 has CPL to adopt now. Faculty confirm each match." + MEANS, [p.title(), p.lead()]);
   check("(a) what a college can act on first stands first", same(p.rows(), ["Automotive Mechanics", "Drafters", "Drone Operators", "Rail Workers", "Firefighters"]), p.rows());
-  check("⭐ (a) each next step is its words, never a tier's number", same(p.filters(), ["All (5)", "Adopt now (1)", "Check the fit (1)", "Build first-in-state (1)", "Build later (1)", "Already yours (1)", "No program here (4)"]) && !/\bP\d\b/.test(txt(p.list())), p.filters());
+  check("⭐ (a) each next step is its words, never a tier's number", same(p.filters(), ["All (5)", "Adopt now (1)", "Check the fit (1)", "Build first-in-state (1)", "Build later (1)", "Already yours (1)", "Not matched (4)"]) && !/\bP\d\b/.test(txt(p.list())), p.filters());
   check("⭐ (a) a row names the college's own programs and courses, its field in words, and the credentials", same(p.cells("Automotive Mechanics").slice(-5), ["Adopt now", "Mechanic and Repair Technologies; Engineering Technologies", "Automotive Technology; Shop Management", "AUTO 10, AUTO 11", "OSHA 30; Shop Badge; Engine Card"]), p.cells("Automotive Mechanics"));
   check("(a) a program with no field yet says so", p.cells("Drone Operators").includes("No CIP assigned yet") && !p.cells("Rail Workers").includes("No CIP assigned yet"), p.cells("Drone Operators"));
   d = await p.row("Automotive Mechanics");
@@ -92,18 +102,43 @@ const beside = (li) => [...li.children].map(txt);   // a credential of the panel
   check("⭐ (c) the word opens the request beside the list: the two exhibits, this college, its course", !!d && !!d.querySelector(".cpladp-form") && wanted.length === 2 && /OSHA 30/.test(txt(wanted[0])) && /Engine Card/.test(txt(wanted[1])) && !/Shop Badge/.test(txt(d)) &&
     /AUTO 10/.test(txt(d)) && (d.querySelector("[name=adopter_college]") || {}).value === SANTA && p.rows().length === 5 && !p.errors.length, [d && txt(d).slice(0, 400), p.errors]);
 
-  // ── (b) no program here ──
-  p = await open(at(SANTA, "/occupations/no-program"));
-  check("⭐ (b) the occupations with no program here stand under their own filter, each in its kind", p.title() === "Occupations with no program here" && p.lead() === "4 occupations of the Orange County Region with no program matched at Santa Ana College." &&
-    same(["Radiologic Technologists", "Dental Hygienists", "Emergency Medical Technicians", "Actuaries"].map((t) => p.cells(t).find((x) => /today|Name|Out of/.test(x))), ["Not yours today", "Not yours today", "Name the program", "Out of scope"]), [p.title(), p.lead(), p.rows()]);
+  // ── (b) not matched ──
+  p = await open(at(SANTA, "/occupations/not-matched"));
+  check("⭐ (b) the occupations the match missed stand under their own filter, and the lead says the college may still teach them", p.title() === "Occupations not matched" &&
+    p.lead() === "4 occupations of the Orange County Region are not matched to a program at Santa Ana College" + DAY + FINDS + ", so the college may still have one.", [p.title(), p.lead()]);
+  check("⭐ (b) each says Not matched, and what MAP holds for it", same(["Radiologic Technologists", "Dental Hygienists", "Emergency Medical Technicians", "Actuaries"].map((t) => p.cells(t).slice(-5)),
+    ["Exhibit in MAP", "Exhibit in MAP", "Already on its exhibit", "No exhibit matched"].map((m) => ["Not matched", "", "", "", m])), p.rows().map((t) => p.cells(t)));
   const kinds = [];
   for (const t of ["Radiologic Technologists", "Emergency Medical Technicians", "Actuaries"]) { kinds.push(txt((await p.row(t)).querySelector(".cplpm > p"))); await p.shut(); }
-  check("⭐ (b) three facts, three sentences", same(kinds, ["MAP has an exhibit for it. No program here was matched.", "The college is on its exhibit in MAP. No program here was matched.", "No program here was matched, and MAP has no exhibit for it yet."]), kinds);
+  check("⭐ (b) three facts, three sentences", same(kinds, ["MAP has an exhibit for it. No program was matched.", "The college is on its exhibit in MAP. No program was matched.", "No program and no exhibit was matched."]), kinds);
   d = await p.row("Actuaries");
   check("⭐ (b) and the college is asked, never told that it has none", / ?Someone who knows the catalog can say whether a program here teaches it\.$/.test(txt(d)) && /^The list finds roughly half of what a reviewer finds\./.test([...d.querySelectorAll("p")].map((x) => x.title).join("")), txt(d));
 
+  // The caution is the lead's own words, in sight on every filter of the List, and none of the old labels is anywhere on it.
+  const told = [], held = [];
+  for (const [f] of O.FILTERS) {
+    p = await open(at(SANTA, "/occupations" + (f ? "/" + f : "")));
+    const lead = p.lead(), node = [...p.root.querySelectorAll("p")].find((x) => txt(x) === lead && p.shown(x));
+    if (!node || !lead.includes("The match finds roughly half of what a college teaches") || !/the college may still have one\.$/.test(lead)) told.push([f || "all", lead]);
+    if (!(f === "not-matched" ? /are not matched to a program/ : /\u201cNot matched\u201d means no program was matched/).test(lead)) told.push([f || "all", "the word goes unexplained", lead]);
+    if (lead.split("as of September 8, 2026").length !== 2 || words(p).split("as of September").length !== 2) told.push([f || "all", "the day", lead]);
+    held.push(...gaps(p));
+    for (const t of p.rows()) { await p.row(t); held.push(...gaps(p)); await p.shut(); }
+    const made = []; p.w.URL.createObjectURL = (b) => { made.push(b); return "blob:x"; }; p.w.URL.revokeObjectURL = () => {};
+    const was = p.w.Blob; p.w.Blob = function (parts) { made.push(parts.join("")); return new was(parts); };
+    p.w.HTMLAnchorElement.prototype.click = () => {};
+    [...p.list().querySelectorAll("button")].find((b) => /^Download CSV/.test(txt(b))).click();
+    if (typeof made[0] !== "string" || !/Occupation/.test(made[0])) held.push("no file came down"); else held.push(...(made[0].match(new RegExp(GAP.source, "gi")) || []));
+  }
+  check("⭐ (b) the caution stands in the lead of every filter, in sight and not on a hover", !told.length, told);
+  check("⭐ (i) and so does the day of the match, once, from the region's own file", !told.some((x) => x[1] === "the day"), told);
+  check("⭐ (b) no word on the List, behind a row, in a spoken name or in its download says that the college has no program, or MAP no exhibit", !held.length, held.slice(0, 6));
+  check("(b) and none of the three stands in the file, for a later hand to show", !/Not yours today|No program here|Out of scope/.test(read("cpl_pathways_occupations.js")) && !/no program here/i.test(read("cpl_pathways.js")));
+  p = await open(at(SANTA, "/occupations"), { jobs: { at: JOBS.at, files: { oc: { meta: Object.assign(meta("the Orange County Region", [SANTA]), { accuracy: {}, source_generated_at: "", generated_at: "" }), colleges: { [SANTA]: BLOCK } } } } });
+  check("⭐ (b) (i) a file with no score still says the match misses some, and one with no day gives none", / at Santa Ana College\. 1 has CPL to adopt now\. Faculty confirm each match\. The match finds only part of what a college teaches\. \u201cNot matched\u201d means no program was matched, and the college may still have one\.$/.test(p.lead()), p.lead());
+
   // ── the briefing's steps, from the same rows ──
-  check("the briefing names every next step's occupations, and none with no program here", same(O.steps(BLOCK, JOBS.files.oc.meta), [["adopt-now", "Adopt now", ["Automotive Mechanics"]], ["check-the-fit", "Check the fit", ["Drafters"]], ["build-first-in-state", "Build first-in-state", ["Drone Operators"]], ["build-later", "Build later", ["Rail Workers"]], ["already-yours", "Already yours", ["Firefighters"]]]), O.steps(BLOCK, JOBS.files.oc.meta));
+  check("the briefing names every next step's occupations, and last the ones not matched", same(O.steps(BLOCK, JOBS.files.oc.meta), [["adopt-now", "Adopt now", ["Automotive Mechanics"]], ["check-the-fit", "Check the fit", ["Drafters"]], ["build-first-in-state", "Build first-in-state", ["Drone Operators"]], ["build-later", "Build later", ["Rail Workers"]], ["already-yours", "Already yours", ["Firefighters"]], ["not-matched", "Not matched", ["Radiologic Technologists", "Dental Hygienists", "Emergency Medical Technicians", "Actuaries"]]]), O.steps(BLOCK, JOBS.files.oc.meta));
 
   // ── (d) three sentences, (e) one file ──
   p = await open(at(FOOT, "/occupations"));
@@ -123,7 +158,7 @@ const beside = (li) => [...li.children].map(txt);   // a credential of the panel
 
   // ── (h) the next college ──
   p = await open(at(SANTA, "/occupations/adopt-now"));
-  check("(h) a filter has its own title and lead", p.title() === "Occupations with CPL to adopt" && p.lead() === "1 of 5 occupations at Santa Ana College. Faculty confirm each match." && same(p.rows(), ["Automotive Mechanics"]), [p.title(), p.lead(), p.rows()]);
+  check("(h) a filter has its own title and lead", p.title() === "Occupations with CPL to adopt" && p.lead() === "1 of 5 occupations at Santa Ana College" + DAY + " Faculty confirm each match." + MEANS && same(p.rows(), ["Automotive Mechanics"]), [p.title(), p.lead(), p.rows()]);
   await p.choose(p.root.querySelector("#cplpw-college-select"), NORCO); for (let i = 0; i < 6; i++) { await V.tick(10); await p.settle(); }
   check("⭐ (h) another college keeps the List and its filter, on its own region's file", p.at() === at(NORCO, "/occupations/adopt-now") && same(p.rows(), ["Welders"]) && p.brought.slice(-1)[0] === "regional_cpl_opportunity_ied.js", [p.at(), p.rows(), p.brought]);
   check("(h) and the keyboard stays on the choice, for the college after it", p.w.document.activeElement === p.root.querySelector("#cplpw-college-select") && p.w.document.activeElement.value === NORCO, p.w.document.activeElement.outerHTML.slice(0, 120));

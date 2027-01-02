@@ -8,7 +8,9 @@
 //   (d) a file made while the page still reads, or for a college the reader has left, and a failure that says nothing;
 //   (e) the word on a student's or a partner's page;
 //   (f) what a control says printed as if it could be pressed;
-//   (g) the file's name: the day first, so the files sort where they land.
+//   (g) the file's name: the day first, so the files sort where they land;
+//   (h) an occupation the match missed handed round as a gap of the college's: the file keeps the page's word, its caution
+//       and the day of the match.
 // Run from repo root: `npm test` (or `node tests/cpl_pathways_briefing.test.js`).
 const V = require("./cpl_pathways_views_page.js");
 const DOCX = require("../docx.min.js"), JSZip = require("../jszip.min.js");
@@ -32,7 +34,7 @@ const STAFF = {
 const CREDS = { colleges: V.CREDENTIALS.colleges, sectors: V.CREDENTIALS.sectors, credentials: V.CREDENTIALS.credentials.concat(Array.from({ length: 13 }, (_, i) => ({ t: "Trade Card " + "ABCDEFGHIJKLM"[i], i: "State Board", s: "46", p: 2, ai: 1, a: [[0, 2, ""]], c: [[2, "AUTO " + (i + 1)]] }))) };
 const list = (l) => { l.low_under = 70; l.flags = ["The page prints only some of the courses the state lists for this program."]; l.low = [[7, 45, [0]]]; l.absent = [[2, "16000", "Office Skills", 2, 20, 0]]; return l; };
 const row = (occupation, priority, programs) => ({ occupation, priority, programs, courses: [], exhibits: [], program_evidence: "x" });
-const JOBS = { at: { [SANTA]: ["oc", 2] }, files: { oc: { meta: { region: "the Orange County Region", region_code: "OC", colleges: [SANTA], cip_sector_labels: {}, accuracy: {} },
+const JOBS = { at: { [SANTA]: ["oc", 2] }, files: { oc: { meta: { region: "the Orange County Region", region_code: "OC", colleges: [SANTA], cip_sector_labels: {}, accuracy: { recall: "roughly half" }, source_generated_at: "2026-09-08T23:47:15", generated_at: "2026-10-02T02:09:37" },
   colleges: { [SANTA]: { rows: [row("Automotive Mechanics", "P1", ["Automotive Technology"]), row("Drone Operators", "P2", ["Environmental Science"])], unmatched: ["Actuaries"] } } } } };
 
 const open = async (college, more, word) => {
@@ -77,7 +79,9 @@ const word = (p) => txt([...p.root.querySelectorAll("button")].find((b) => /^(Br
   const credit = await panelOf("CPL students"), marks = await panelOf(/benchmarks/), tables = f.filter((x) => x.table).map((x) => JSON.stringify(x.table));
   check("⭐ (a) behind Progress, the figures of its side panels, each once", tables.includes(JSON.stringify(credit.slice(0, 5))) && tables.includes(JSON.stringify(marks)) && f.filter((x) => x.t === "Students and credit").length === 1, [credit, marks, tables]);
   check("(a) a kind of credit and what it counts toward are two sentences", /Area Credit\. Counts toward Physical education \(114\) \| 114 units/.test(t) && /Withheld, fewer than 10 students each \| 12 units/.test(t), t.slice(t.indexOf("Waiting for a decision"), t.indexOf("Credentials with CPL")));
-  check("(a) the occupations by next step, and by name what to adopt now", /2 occupations line up with programs or courses at Santa Ana College\. 1 has CPL to adopt now\. Faculty confirm each match\./.test(t) && tables.includes(JSON.stringify([["Next step", "Occupations"], ["Adopt now", "1"], ["Build first-in-state", "1"]])) && /\nAdopt now\. Automotive Mechanics\.\n/.test(t) && !/Actuaries/.test(t), under(f, "Occupations"));
+  check("(a) the occupations by next step, and by name what to adopt now", /\n2 occupations line up with programs or courses at Santa Ana College as of September 8, 2026\. 1 has CPL to adopt now\. Faculty confirm each match\. /.test(t) && tables.includes(JSON.stringify([["Next step", "Occupations"], ["Adopt now", "1"], ["Build first-in-state", "1"], ["Not matched", "1"]])) && /\nAdopt now\. Automotive Mechanics\.\n/.test(t) && !/Actuaries/.test(t), under(f, "Occupations"));
+  check("⭐ (h) the file says what the match misses, and what Not matched means", / Faculty confirm each match\. The match finds roughly half of what a college teaches\. \u201cNot matched\u201d means no program was matched, and the college may still have one\.\n/.test(t) && !/not yours today|no program here|out of scope/i.test(t), under(f, "Occupations"));
+  check("⭐ (h) and the day of the match once, by the region's own file", t.split("as of September 8, 2026").length === 2 && !/October/.test(t), t.match(/.*as of.*/g));
   check("(a) a confidence is its number, and a title people typed stays text", /Automotive Service\. A\.S\. degree, control number 04208\. Confidence 45 of 100\./.test(t) && /\nTools <b>& Dies<\/b>\. A\.S\. degree/.test(t), under(f, "Records to review").slice(0, 9));
   check("(a) no heading and no line stands empty or twice running", f.every((x, i) => x.table || x.t.trim() && (!i || x.t !== f[i - 1].t)));
 
