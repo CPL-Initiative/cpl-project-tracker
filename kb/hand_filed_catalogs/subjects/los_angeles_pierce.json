@@ -412,8 +412,8 @@
   },
   {
    "code": "CAOT",
-   "heading": "Technologies",
-   "heading_printed": "Technologies",
+   "heading": "Computer Applications and Office Technologies",
+   "heading_printed": "Computer Applications and Office Technologies",
    "rule": "named",
    "codes": [
     "CAOT"
@@ -430,7 +430,14 @@
    "where": "catalog",
    "method": "subject heading",
    "found_on": "2026-11-25",
-   "found_by": "COBI, a runner read (run 44948526227)"
+   "found_by": "COBI, a runner read (run 44948526227)",
+   "replaced": {
+    "heading": "Technologies",
+    "heading_printed": "Technologies",
+    "rule": "named",
+    "why": "the last line alone of a heading the catalog wraps",
+    "on": "2027-01-02"
+   }
   },
   {
    "code": "CH DEV",
@@ -750,8 +757,8 @@
   },
   {
    "code": "EGD TEK",
-   "heading": "Technology",
-   "heading_printed": "Technology",
+   "heading": "Engineering Graphics and Design Technology",
+   "heading_printed": "Engineering Graphics and Design Technology",
    "rule": "named",
    "codes": [
     "EGD TEK"
@@ -768,7 +775,14 @@
    "where": "catalog",
    "method": "subject heading",
    "found_on": "2026-11-25",
-   "found_by": "COBI, a runner read (run 44948526227)"
+   "found_by": "COBI, a runner read (run 44948526227)",
+   "replaced": {
+    "heading": "Technology",
+    "heading_printed": "Technology",
+    "rule": "named",
+    "why": "the last line alone of a heading the catalog wraps",
+    "on": "2027-01-02"
+   }
   },
   {
    "code": "ELECTRN",
@@ -948,8 +962,8 @@
   },
   {
    "code": "ESL NC",
-   "heading": "Noncredit",
-   "heading_printed": "Noncredit",
+   "heading": "English as a Second Language - Noncredit",
+   "heading_printed": "English as a Second Language - Noncredit",
    "rule": "named",
    "codes": [
     "ESL NC"
@@ -966,7 +980,14 @@
    "where": "catalog",
    "method": "subject heading",
    "found_on": "2026-11-25",
-   "found_by": "COBI, a runner read (run 44948526227)"
+   "found_by": "COBI, a runner read (run 44948526227)",
+   "replaced": {
+    "heading": "Noncredit",
+    "heading_printed": "Noncredit",
+    "rule": "named",
+    "why": "the last line alone of a heading the catalog wraps",
+    "on": "2027-01-02"
+   }
   },
   {
    "code": "FAM &CS",

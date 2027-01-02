@@ -96,3 +96,17 @@ Administration, Recording Arts & Technology, Travel and Tourism): 493 courses on
 than the one the index names (Cerritos A&P prints AP, Monterey Peninsula SPCH prints COMM, Southwestern CBE prints
 ATCBE); their courses were already filed. A run's log reads back at most 5,000 lines, so a plan holds about that many
 printed lines (Southwestern's Exercise Science/Activity page alone prints 2,900).
+
+## Subject names the first parse cut (S881, 2027-01-02)
+
+A catalog wraps a long subject heading and prints its code on the last line. The first parse of five LACCD catalogs kept
+that line alone, so Los Angeles Valley's ASIAN, ENVSTDS, COMM and AFRO AM all read "STUDIES". The 23 names are mended from
+the lines each run prints: Valley 17, Southwest 2, East 2, City 1 and Harbor 1 (whose heading wraps below its code; one of
+East's two only held a stray space, "Ac ademic Preparation"). `subject_names_mended` in each file's header holds the name
+before, the printed lines and the PDF page. No course was added, dropped or moved.
+
+A later parse reads a wrapped heading whole with `whole_name` in `kb/_file_subject_headings.py`, and
+`tests/subject_headings_filer_test.py` fails when a filed name is only the last words of one.
+
+Still open in `east_los_angeles.json.gz`: the parse missed the heading "Computer Applications and Office Technologies
+(CAOT)" on PDF page 178, so its 22 courses (pages 178 to 180) stand under COMM, codes included.

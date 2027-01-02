@@ -18,7 +18,8 @@ RULES.
   - A heading is saved in Title Case (subject_title_case), with the catalog's own spelling in `heading_printed`.
   - A find may name its row's rule (S736): "schedule" for a title a college's class schedule search prints
     (kb/_laccd_schedule_subjects.py), so the Subjects build names its source and never reads it as the catalog's index;
-    its title is filed even when it spells its code (ART, Art), since the lookup prints the two apart.
+    its title is filed even when it spells its code (ART, Art), since the lookup prints the two apart. Where it is a
+    short form of the heading the catalog prints above the code's first course, that heading is filed (S881).
   - `--backfill` adds where, method, found_on and found_by to the rows filed before S730, from the file's own run and
     rule, and changes nothing else.
 
@@ -37,6 +38,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
+from _file_subject_headings import STYLE, carries, take  # noqa: E402
 from subject_title_case import title_case  # noqa: E402
 
 FOUND = os.path.join(ROOT, "kb", "subject_title_hunt", "found")
@@ -92,6 +94,17 @@ def file_one(found, dry):
     with open(found, encoding="utf-8") as f:
         d = json.load(f)
     return file_doc(slug, d, dry)
+
+
+def catalog_heading(slug, row, short):
+    """The heading the catalog prints above the code's first course, where a class schedule's title is its short form.
+
+    LA Trade-Tech's catalog prints POWERLINE MECHANIC TRAINEE above ELECL 102 and its class schedule "Power Line Mech
+    Trne". The headings reader set the catalog's line aside, since the code's letters do not run through it, and the
+    short form was filed in its place (S881). The college's own short form is the second sign that the line is this
+    subject's heading, so the catalog's whole heading is the title."""
+    heading, rule, _codes = take(row.get("code") or "", row.get("above") or [], STYLE.get(slug))
+    return heading if rule == "caps" and carries(short, heading) and code_key(short) != code_key(heading) else None
 
 
 def file_doc(slug, d, dry):
@@ -153,6 +166,13 @@ def file_doc(slug, d, dry):
                 differ += 1
                 continue
             replaced = {f: old.get(f) for f in ("heading", "heading_printed", "rule", "address", "found_by", "found_on")}
+        whole = catalog_heading(slug, old, printed) if old and not old.get("heading") and t.get("rule") == "schedule" else None
+        if whole:      # the row keeps the page and the lines it was read from; the schedule's title stays in the find
+            old.update({"heading": title_case(whole), "heading_printed": whole, "rule": "caps", "candidate": None,
+                        "where": "catalog", "method": "subject heading", "found_on": old.get("found_on") or (doc.get("read_at") or "")[:10] or None,
+                        "found_by": old.get("found_by") or "COBI, a runner read (run %s)" % doc.get("run")})
+            added += 1
+            continue
         row = {"code": code, "heading": title_case(printed), "heading_printed": printed, "rule": t.get("rule") or "index", "codes": [code],
                "candidate": None, "address": t.get("url"), "where": t.get("where") or "catalog",
                "method": t.get("method") or "subject heading",

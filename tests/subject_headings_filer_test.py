@@ -9,10 +9,19 @@ Failure modes this file guards:
    run through it.
 3. THE DEPARTMENT TAKEN AS THE SUBJECT at a college that prints both (Los Angeles Mission).
 4. A HEADING INVENTED where the lines hold none: the code is filed with heading null and its lines.
+5. A HEADING CUT TO ITS LAST LINE (S881). A catalog wraps a long heading and prints the code on its last line; Los
+   Angeles Valley's ASIAN, ENVSTDS, COMM and AFRO AM were all filed as "Studies". The lines are the catalogs' own.
+6. A LINE OF ANOTHER KIND READ AS A HEADING: the page's running header, a table of old and new course numbers, or the
+   heading of the subject listed before (S881).
 
 Run from repo root: python3 tests/subject_headings_filer_test.py
 """
+import collections
+import glob
+import gzip
+import json
 import os
+import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -70,6 +79,70 @@ check("fits: the code's letters in order", F.fits("ACCTG", "ACCOUNTING") and F.f
 
 check("capitals that carry a number or a colon are no heading (a C-ID line, a replaced-course notice)",
       F.take("THEATER", ["THEATER ARTS", "C-ID: THTR 111"])[0] == "THEATER ARTS" and not F.is_caps("THIS COURSE REPLACED CO SCI 834 IN"))
+
+print("a heading the catalog wraps")
+# (the code, the lines the catalog prints down to the one that carries it, the whole name)
+for subj, lines, want in [
+        ("ASIAN", ["LEAST ONE ADDITIONAL COURSE IN A U.S.", "REGIONALLY ACCREDITED INSTITUTION.", "ASIAN AMERICAN", "STUDIES (ASIAN)"],
+         "ASIAN AMERICAN STUDIES"),
+        ("ENVSTDS", ["energy, consumption, food, sustainability, waste", "and recycling.", "ENVIRONMENTAL", "STUDIES (ENVSTDS)"],
+         "ENVIRONMENTAL STUDIES"),
+        ("AFRO AM", ["REGIONALLY ACCREDITED INSTITUTION.", "AFRICAN AMERICAN", "STUDIES (AFRO AM)"], "AFRICAN AMERICAN STUDIES"),
+        ("COMM", ["COURSE DESCRIPTIONS", "COMMUNICATION", "STUDIES (COMM)"], "COMMUNICATION STUDIES"),
+        ("E D A", ["REGIONALLY ACCREDITED INSTITUTION.", "EMERGENCY", "DEPARTMENT", "ASSISTANT (E D A)"], "EMERGENCY DEPARTMENT ASSISTANT"),
+        ("EGT", ["UNDER COOPERATIVE EDUCATION.", "ENGINEERING,", "GENERAL", "TECHNOLOGY (EGT)"], "ENGINEERING, GENERAL TECHNOLOGY"),
+        ("T & M", ["COURSE DESCRIPTIONS", "TOOL AND", "MANUFACTURING", "TECHNOLOGY (T & M)"], "TOOL AND MANUFACTURING TECHNOLOGY"),
+        ("TUTOR", ["supports will be explored.", "SUPERVISED", "LEARNING", "ASSISTANCE (TUTOR)"], "SUPERVISED LEARNING ASSISTANCE"),
+        ("CAOT", ["new media.", "COMPUTER", "APPLICATIONS and OFFICE", "TECHNOLOGIES (CAOT)"], "COMPUTER APPLICATIONS and OFFICE TECHNOLOGIES"),
+        ("ESLCVCS", ["strategies.", "ENGLISH AS A SECOND LANGUAGE", "CIVICS (ESLCVCS)"], "ENGLISH AS A SECOND LANGUAGE CIVICS"),
+        ("MIT", ["fers to UC .", "Manufacturing and Industrial", "Technology (MIT)"], "Manufacturing and Industrial Technology"),
+        ("CAOT", ["Subjects & Course Descriptions", "Computer Applications and", "Office Technologies (CAOT)"],
+         "Computer Applications and Office Technologies"),
+        ("ESL NC", ["English as a Second Language -", "Noncredit (ESL NC)"], "English as a Second Language - Noncredit"),
+        # the code itself wraps
+        ("COOP ED", ["CREDIT FOR BOTH CO SCI 832 AND CS 236.", "COOPERATIVE", "EDUCATION (COOP", "ED)"], "COOPERATIVE EDUCATION"),
+        ("EGD TEK", ["principles and procedures.", "ENGINEERING", "GRAPHICS & DESIGN", "TECHNOLOGY (EGD", "TEK)"],
+         "ENGINEERING GRAPHICS & DESIGN TECHNOLOGY")]:
+    check("%s: %s" % (subj, " / ".join(lines[-3:])), F.take(subj, lines)[:2] == (want, "named"), F.take(subj, lines))
+check("capitals with no code beside them, a slash at the line's end", F.take("COMPLAN", ["COMMUNITY PLANNING/", "ECONOMIC DEVELOPMENT"])[0]
+      == "COMMUNITY PLANNING/ECONOMIC DEVELOPMENT", F.take("COMPLAN", ["COMMUNITY PLANNING/", "ECONOMIC DEVELOPMENT"]))
+
+print("a name that is whole")
+for why, subj, lines, want in [
+        ("it carries its code, so the notice above it stays out", "ACAD PR",
+         ["NONCREDIT COURSES", "NONCREDIT CLASSES ARE NOT SUBJECT TO REPEATABILITY RESTRICTIONS", "ACADEMIC PREPARATION (ACAD PR)"], "ACADEMIC PREPARATION"),
+        ("the running header above it stays out", "AFRO AM", ["consult with a counselor.", "Subjects & Course Descriptions", "African-American Studies (AFRO AM)"],
+         "African-American Studies"),
+        ("a web page's breadcrumb stays out", "CD", ["Home»", "Course Descriptions»", "Family Studies (CD)"], "Family Studies"),
+        ("a line that gives the name another first letter stays out", "G5-009", ["Math Advisor", "Gabriel Castro (G5-009)"], "Gabriel Castro"),
+        ("one of its two codes runs through it", "STAT", ["CREDIT COURSES", "STUDENTS MUST REGISTER", "MATHEMATICS (MATH & STAT)"], "MATHEMATICS")]:
+    check("%s: %s" % (why, lines[-1]), F.take(subj, lines)[0] == want, F.take(subj, lines))
+
+print("lines that are no heading")
+check("the page's header is no heading, though C-I-S runs through it",
+      F.take("CIS", ["Troubleshooting", "Los Angeles Mission College Catalog 2026 / 2027", "108", "COURSE DESCRIPTIONS"], M)[1] == "none")
+TABLE = ["COMMON COURSE NUMBER CROSSWALK", "COMM to COMM C", "Old Course New Course Title"]
+check("a table of old and new course numbers is read through to the heading above it",
+      F.take("COMM", ["COMMUNICATION STUDIES – ENGLISH,", "COMMUNICATION STUDIES, AND JOURNALISM"] + TABLE, M)[0] == "COMMUNICATION STUDIES"
+      and F.take("PSYCH", ["PSYCHOLOGY – SOCIAL SCIENCES", TABLE[0], "PSYCH to PSYC C", TABLE[2]], M)[0] == "PSYCHOLOGY")
+W = {r["code"]: r for r in F.build("""college page read: West Los Angeles College, 1 pages, 4.0 s between loads
+[subject EET · page 188]
+  | ENGINEERING, ELECTRICAL
+  | TECHNOLOGY
+  | (EET)
+  > EET 123 Introduction to Arduino (2) CSU
+[subject ENG GEN · page 188]
+  | of roles of engineers in society.
+  > ENG GEN 131 Statics (3) UC/CSU
+[subject PSYCH · page 220]
+  | PSYCHOLOGY (PSYCH/PSYC)
+  > PSYCH 014 Abnormal Psychology (3) UC/CSU
+[subject PSYC · page 220]
+  | of the field.
+  > PSYC C1000 Introduction to Psychology (3) UC/CSU
+""", 1)["west_los_angeles"]["rows"]}
+check("a heading that prints another subject's code is not taken by the next (ENG GEN after EET); one that prints both is",
+      W["ENG GEN"]["heading"] is None and W["PSYC"]["rule"] == "section" and W["PSYC"]["heading"].startswith("Psychology"), W)
 
 print("the log")
 LOG = """college page read: Los Angeles Pierce College, 1 pages, 4.0 s between loads
@@ -129,6 +202,57 @@ check("each subject is filed with its heading, rule and lines", rows["ACCTG"]["h
 check("a subject with no heading in its lines is filed with none, never a guess", rows["HIST"]["heading"] is None and rows["HIST"]["rule"] == "none" and d["with_heading"] == 2)
 check("the printed words stay beside the Title Case title", all("heading_printed" in r for r in rows.values()))
 check("the committed files pass their own check", F.check() == [], F.check())
+
+print("the filed names")
+CATALOGS = os.path.join(ROOT, "kb", "hand_filed_catalogs")
+
+
+def bare(name):
+    """The name without the code some headings end on ("FIRE TECHNOLOGY (FIRETEK)")."""
+    return " ".join(re.sub(r"\s*\([^()]*\)\s*$", "", str(name or "")).split())
+
+
+read, wrong, names = 0, [], []      # names: (college, code, name, whether a printed heading line gave it)
+for path in sorted(glob.glob(os.path.join(CATALOGS, "subjects", "*.json"))):
+    slug = os.path.basename(path)[:-5]
+    with open(path, encoding="utf-8") as f:
+        rows = json.load(f)["rows"]
+    for r in rows:
+        if r.get("heading"):
+            names.append((slug, r["code"], r["heading"], r.get("rule") in ("named", "caps", "fits", "section")))
+        if r.get("rule") in ("named", "caps", "fits") and r.get("above"):
+            read += 1
+            got = F.take(r["code"], r["above"], F.STYLE.get(slug))[0]
+            if bare(got) != bare(r["heading_printed"]):
+                wrong.append((slug, r["code"], r["heading_printed"], got))
+check("every filed heading is what the rules read from its own printed lines (%d)" % read, read > 500 and not wrong, wrong[:6])
+
+mended, wrong = 0, []
+for path in sorted(glob.glob(os.path.join(CATALOGS, "courses", "*.json.gz"))):
+    slug = os.path.basename(path)[:-8]
+    with gzip.open(path, "rt", encoding="utf-8") as f:
+        doc = json.load(f)
+    filed = collections.defaultdict(set)
+    for r in doc["rows"]:
+        if r.get("subject_name"):
+            filed[str(r["subject"]).strip()].add(str(r["subject_name"]).strip())
+    names += [(slug, code, n, True) for code, ns in filed.items() for n in ns]
+    for m in (doc.get("subject_names_mended") or {}).get("names") or []:
+        mended += 1
+        code = F.code_key(m["subject"])
+        said = F.code_key(re.sub(r"^%s\s*[–-]\s*" % re.escape(m["subject"]), "", bare(" ".join(m["printed"]))))
+        if filed[m["subject"]] != {m["subject_name"]} or said != F.code_key(m["subject_name"]) or code not in F.code_key(" ".join(m["printed"])):
+            wrong.append((slug, m))
+check("every mended course list holds the whole name its printed lines give (%d names)" % mended, mended > 20 and not wrong, wrong[:3])
+
+words = lambda name: tuple(re.findall(r"[a-z0-9]+", bare(name).lower().replace("&", " and ")))      # noqa: E731
+by_code = collections.defaultdict(set)
+for _slug, code, name, _line in names:
+    by_code[F.code_key(code)].add(words(name))
+cut = [(slug, code, name) for slug, code, name, line in names if line and words(name) and not F.carries(code, bare(name))
+       and any(len(w) > len(words(name)) and w[-len(words(name)):] == words(name) and F.carries(code, " ".join(w)) for w in by_code[F.code_key(code)])]
+check("no name read from a heading line is only the last words of what another catalog prints for the same code (STUDIES for ASIAN)",
+      len(names) > 9000 and not cut, cut[:6])
 
 print("%d/%d checks passed" % (sum(results), len(results)))
 sys.exit(0 if all(results) else 1)

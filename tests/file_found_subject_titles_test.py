@@ -11,7 +11,8 @@ WHAT THIS GUARDS:
   (6) `--csv` (S733): a filled leftovers row with a title and its source URL files with its own method, date and finder;
       a row with no source URL, or a `department label` row, files nothing; a college with no slug is reported;
   (7) a code's own catalog page (rule code_address) that prints the code and the title apart ("FILM - Film") files the
-      title though it spells its code, with the find row's own run (S745); an index heading doing the same does not.
+      title though it spells its code, with the find row's own run (S745); an index heading doing the same does not;
+  (10) a class schedule's short form gives way to the catalog's heading above the code's first course (S881).
 Run from repo root: `python3 tests/file_found_subject_titles_test.py`.
 """
 import json
@@ -178,6 +179,35 @@ with tempfile.TemporaryDirectory() as root:
           rows["PAINT"]["rule"] == "index" and rows["PAINT"]["found_by"] == "Sam Lee"
           and (rows["PAINT"].get("replaced") or {}).get("rule") == "coci", rows["PAINT"])
     check("person agrees with an index row: nothing changes", r["agree"] == 1 and "replaced" not in rows["IDX"], r)
+
+# (10) S881: a class schedule's title that is a short form of the heading the catalog prints above the code's first course
+# gives way to that heading. Los Angeles Trade-Tech's ELECL stood as "Power Line Mech Trne". A schedule title worded
+# another way (PRPLTEK), or the same (PROFBKG), is filed as the schedule prints it.
+with tempfile.TemporaryDirectory() as root:
+    F.FOUND = os.path.join(root, "kb", "subject_title_hunt", "found")
+    F.SUBJECTS = os.path.join(root, "kb", "hand_filed_catalogs", "subjects")
+    put(os.path.join(F.SUBJECTS, "los_angeles_trade_technical.json"), {"college": "Los Angeles Trade-Technical College", "run": "44948526227", "rows": [
+        {"code": "ELECL", "heading": None, "rule": "none", "candidate": "Powerline Mechanic Trainee", "page": 327,
+         "above": ["conflicts, and the impact of internal economic, political, and military factors on foreign", "policy.", "POWERLINE MECHANIC TRAINEE"]},
+        {"code": "SWM TEK", "heading": None, "rule": "none", "candidate": "Solid Waste Management Technology", "page": 336,
+         "above": ["movements throughout U.S. history.", "SOLID WASTE MANAGEMENT", "TECHNOLOGY"]},
+        {"code": "PRPLTEK", "heading": None, "rule": "none", "above": ["an extended period.", "PROCESS TECHNOLOGY"]},
+        {"code": "PROFBKG", "heading": None, "rule": "none", "above": ["BAKING, PROFESSIONAL"]},
+        {"code": "CAOT", "heading": None, "rule": "none", "above": ["GRADUATION REQUIREMENTS, PATHWAYS", "AND PROGRAMS OF STUDY", "262"]}]})
+    r = F.file_doc("los_angeles_trade_technical", {"college": "Los Angeles Trade-Technical College", "run": "45868955654", "read_at": "2026-11-26T17:40:00Z",
+        "titles": [{"code": c, "title": t, "url": "u", "rule": "schedule", "where": "class schedule", "method": "subject lookup"} for c, t in
+                   [("ELECL", "Power Line Mech Trne"), ("SWM TEK", "Solid Waste Management Tech"), ("PRPLTEK", "Process Plant Technology"),
+                    ("PROFBKG", "Baking, Professional"), ("CAOT", "Computer Apps Office Tech")]]}, False)
+    with open(os.path.join(F.SUBJECTS, "los_angeles_trade_technical.json"), encoding="utf-8") as f:
+        rows = {x["code"]: x for x in json.load(f)["rows"]}
+    check("schedule: a short form gives way to the catalog's whole heading, with the catalog as its source",
+          [(rows[c]["heading"], rows[c]["rule"], rows[c]["where"], rows[c].get("address")) for c in ("ELECL", "SWM TEK")]
+          == [("Powerline Mechanic Trainee", "caps", "catalog", None), ("Solid Waste Management Technology", "caps", "catalog", None)]
+          and "44948526227" in rows["ELECL"]["found_by"] and rows["ELECL"]["page"] == 327, json.dumps(rows["ELECL"]))
+    check("schedule: a title worded another way, the same words, or a page's own line above it files as the schedule prints it",
+          [(rows[c]["heading"], rows[c]["rule"]) for c in ("PRPLTEK", "PROFBKG", "CAOT")]
+          == [("Process Plant Technology", "schedule"), ("Baking, Professional", "schedule"), ("Computer Apps Office Tech", "schedule")]
+          and r["added"] == 5, json.dumps([rows[c] for c in ("PRPLTEK", "PROFBKG", "CAOT")]))
 
 for n, ok, why in results:
     print(("PASS " if ok else "FAIL ") + n + ("" if ok else "\n     " + why))

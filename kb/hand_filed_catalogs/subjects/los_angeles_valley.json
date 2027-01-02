@@ -521,19 +521,37 @@
   },
   {
    "code": "COOP ED",
-   "heading": "Coop Ed",
-   "heading_printed": "Coop Ed",
-   "rule": "schedule",
+   "heading": "Cooperative Education",
+   "heading_printed": "COOPERATIVE EDUCATION",
+   "rule": "named",
    "codes": [
     "COOP ED"
    ],
    "candidate": null,
-   "address": "https://mycollege-guest.laccd.edu/psc/classsearchguest/EMPLOYEE/HRMS/c/COMMUNITY_ACCESS.CLASS_SEARCH.GBL?Campus=LAVC&strm=2268&subj=COOP%20ED&",
-   "where": "class schedule",
-   "method": "subject lookup",
-   "found_on": "2026-11-26",
-   "found_by": "COBI, a runner read of LACCD's class search (run 45868955654)",
-   "run": "45868955654"
+   "page": 194,
+   "above": [
+    "SPRING 202. STUDENTS MAY NOT RECEIVE",
+    "CREDIT FOR BOTH CO SCI 832 AND CS 236.",
+    "COOPERATIVE",
+    "EDUCATION (COOP",
+    "ED)"
+   ],
+   "first_course": "COOP ED 195-295-395 Work",
+   "where": "catalog",
+   "method": "subject heading",
+   "found_on": "2027-01-02",
+   "found_by": "COBI, a runner read (run 44759950664)",
+   "run": "44759950664",
+   "replaced": {
+    "heading": "Coop Ed",
+    "heading_printed": "Coop Ed",
+    "rule": "schedule",
+    "address": "https://mycollege-guest.laccd.edu/psc/classsearchguest/EMPLOYEE/HRMS/c/COMMUNITY_ACCESS.CLASS_SEARCH.GBL?Campus=LAVC&strm=2268&subj=COOP%20ED&",
+    "found_by": "COBI, a runner read of LACCD's class search (run 45868955654)",
+    "found_on": "2026-11-26",
+    "why": "the class schedule's short form; the headings read had not reached the code's own listing",
+    "on": "2027-01-02"
+   }
   },
   {
    "code": "CO SCI",
@@ -736,19 +754,37 @@
   },
   {
    "code": "EGD TEK",
-   "heading": "Engineering Graphics & Design",
-   "heading_printed": "Engineering Graphics & Design",
-   "rule": "schedule",
+   "heading": "Engineering Graphics & Design Technology",
+   "heading_printed": "ENGINEERING GRAPHICS & DESIGN TECHNOLOGY",
+   "rule": "named",
    "codes": [
     "EGD TEK"
    ],
    "candidate": null,
-   "address": "https://mycollege-guest.laccd.edu/psc/classsearchguest/EMPLOYEE/HRMS/c/COMMUNITY_ACCESS.CLASS_SEARCH.GBL?Campus=LAVC&strm=2268&subj=EGD%20TEK&",
-   "where": "class schedule",
-   "method": "subject lookup",
-   "found_on": "2026-11-26",
-   "found_by": "COBI, a runner read of LACCD's class search (run 45868955654)",
-   "run": "45868955654"
+   "page": 200,
+   "above": [
+    "principles and procedures.",
+    "ENGINEERING",
+    "GRAPHICS & DESIGN",
+    "TECHNOLOGY (EGD",
+    "TEK)"
+   ],
+   "first_course": "EGD TEK 101 Engineering Graphics",
+   "where": "catalog",
+   "method": "subject heading",
+   "found_on": "2027-01-02",
+   "found_by": "COBI, a runner read (run 44759950664)",
+   "run": "44759950664",
+   "replaced": {
+    "heading": "Engineering Graphics & Design",
+    "heading_printed": "Engineering Graphics & Design",
+    "rule": "schedule",
+    "address": "https://mycollege-guest.laccd.edu/psc/classsearchguest/EMPLOYEE/HRMS/c/COMMUNITY_ACCESS.CLASS_SEARCH.GBL?Campus=LAVC&strm=2268&subj=EGD%20TEK&",
+    "found_by": "COBI, a runner read of LACCD's class search (run 45868955654)",
+    "found_on": "2026-11-26",
+    "why": "the class schedule's short form; the headings read had not reached the code's own listing",
+    "on": "2027-01-02"
+   }
   },
   {
    "code": "EGT",
@@ -934,27 +970,37 @@
   },
   {
    "code": "ESL NC",
-   "heading": "English Second Language - NC",
-   "heading_printed": "English Second Language - NC",
-   "rule": "schedule",
+   "heading": "English as a Second Language (ESL NC)",
+   "heading_printed": "ENGLISH AS A SECOND LANGUAGE (ESL NC)",
+   "rule": "caps",
    "codes": [
     "ESL NC"
    ],
    "candidate": null,
-   "page": 262,
+   "page": 261,
    "above": [
-    "more complex pronunciation skills for better oral",
-    "communication as well as developing rhythm,",
-    "stress, and intonation patterns of English",
-    "conversation."
+    "Los Angeles Valley College | General Catalog | 2026-2027 259",
+    "COURSE DESCRIPTIONS",
+    "ENGLISH AS A",
+    "SECOND LANGUAGE",
+    "(ESL NC)"
    ],
-   "first_course": "ESL NC 050CE Beginning Conversation",
-   "address": "https://mycollege-guest.laccd.edu/psc/classsearchguest/EMPLOYEE/HRMS/c/COMMUNITY_ACCESS.CLASS_SEARCH.GBL?Campus=LAVC&strm=2268&subj=ESL%20NC&",
-   "where": "class schedule",
-   "method": "subject lookup",
-   "found_on": "2026-11-26",
-   "found_by": "COBI, a runner read of LACCD's class search (run 45868955654)",
-   "run": "45868955654"
+   "first_course": "ESL NC 001CE English as a Second",
+   "where": "catalog",
+   "method": "subject heading",
+   "found_on": "2027-01-02",
+   "found_by": "COBI, a runner read (run 44759950664)",
+   "run": "44759950664",
+   "replaced": {
+    "heading": "English Second Language - NC",
+    "heading_printed": "English Second Language - NC",
+    "rule": "schedule",
+    "address": "https://mycollege-guest.laccd.edu/psc/classsearchguest/EMPLOYEE/HRMS/c/COMMUNITY_ACCESS.CLASS_SEARCH.GBL?Campus=LAVC&strm=2268&subj=ESL%20NC&",
+    "found_by": "COBI, a runner read of LACCD's class search (run 45868955654)",
+    "found_on": "2026-11-26",
+    "why": "the class schedule's short form; the headings read had not reached the code's own listing",
+    "on": "2027-01-02"
+   }
   },
   {
    "code": "FINANCE",
@@ -1174,8 +1220,8 @@
   },
   {
    "code": "INTBUS",
-   "heading": "Business",
-   "heading_printed": "BUSINESS",
+   "heading": "International Business",
+   "heading_printed": "INTERNATIONAL BUSINESS",
    "rule": "named",
    "codes": [
     "INTBUS"
@@ -1192,7 +1238,14 @@
    "where": "catalog",
    "method": "subject heading",
    "found_on": "2026-11-25",
-   "found_by": "COBI, a runner read (run 44948529916)"
+   "found_by": "COBI, a runner read (run 44948529916)",
+   "replaced": {
+    "heading": "Business",
+    "heading_printed": "BUSINESS",
+    "rule": "named",
+    "why": "the last line alone of a heading the catalog wraps",
+    "on": "2027-01-02"
+   }
   },
   {
    "code": "ITALIAN",
@@ -2082,8 +2135,8 @@
   },
   {
    "code": "TUTOR",
-   "heading": "Assistance",
-   "heading_printed": "ASSISTANCE",
+   "heading": "Supervised Learning Assistance",
+   "heading_printed": "SUPERVISED LEARNING ASSISTANCE",
    "rule": "named",
    "codes": [
     "TUTOR"
@@ -2100,7 +2153,14 @@
    "where": "catalog",
    "method": "subject heading",
    "found_on": "2026-11-25",
-   "found_by": "COBI, a runner read (run 44948529916)"
+   "found_by": "COBI, a runner read (run 44948529916)",
+   "replaced": {
+    "heading": "Assistance",
+    "heading_printed": "ASSISTANCE",
+    "rule": "named",
+    "why": "the last line alone of a heading the catalog wraps",
+    "on": "2027-01-02"
+   }
   },
   {
    "code": "VOC ED",

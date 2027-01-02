@@ -266,10 +266,15 @@
   },
   {
    "code": "DSPS",
-   "title": "Disabled Students",
+   "title": "Disabled Students Programs & Services",
    "url": "https://catalog.collegeofthedesert.edu/courses/dsps/",
    "where": "catalog",
-   "method": "subject heading"
+   "method": "subject heading",
+   "replaced": {
+    "title": "Disabled Students",
+    "why": "the short form of the page's links; the list on the same page prints the whole title",
+    "on": "2027-01-02"
+   }
   },
   {
    "code": "ECON",

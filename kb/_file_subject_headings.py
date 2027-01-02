@@ -10,7 +10,9 @@ that took it, and the lines it was taken from, as printed. A code whose lines ho
 heading null and its lines, so a person or a later rule can settle it; nothing is guessed.
 
 The heading is read by three rules, in order:
-  named    a line "Accounting (ACCTG)": a name followed by the code in parentheses (two codes: "(MATH & STAT)").
+  named    a line "Accounting (ACCTG)": a name followed by the code in parentheses (two codes: "(MATH & STAT)"). A
+           heading wrapped over lines carries the code on its last one, so the lines above it are read with it
+           (whole_name: "ASIAN AMERICAN / STUDIES (ASIAN)" is Asian American Studies, never Studies).
   caps     the block of capital-letter lines nearest the course, read through the notes under it. A college
            whose headings carry its department (STYLE: Los Angeles Mission prints "ACCOUNTING – BUSINESS AND
            LAW", or the department on a second line) gives the part ahead of the dash, or the first line.
@@ -18,7 +20,7 @@ The heading is read by three rules, in order:
            run in order through it.
   section  a code that opens inside another subject's listing (ENGL C1000 among ENGLISH) takes that listing's
            heading when its letters run through it and it opens with the code's first three letters (four letters
-           or more: ART is not read into ARCHITECTURE).
+           or more: ART is not read into ARCHITECTURE). A heading that prints another subject's code is not its own.
   none     no line reads as a heading. `candidate` then holds the nearest short line, for a reviewer and
            the recommender; it is never a title by itself.
 A heading in capitals or mixed case is saved as the title only when the code's letters run in order through it
@@ -70,9 +72,13 @@ STYLE = {
 }
 
 NAMED = re.compile(r"^(?P<name>[A-Za-z][^()]{1,80}?)\s*\((?P<codes>[A-Z][A-Z0-9 &/.,\-]{0,30})\)$")
-FURNITURE = re.compile(r"(?i)^(course descriptions?( - .*)?|credit courses|noncredit courses|courses|"
-                       r".*\bcatalog\b.*|.*\bpage \d+ of \d+.*|and programs of study|\d{1,4})$")
+FURNITURE = re.compile(r"(?i)^((subjects & )?course descriptions?( - .*)?|credit courses|noncredit courses|courses|"
+                       r".*\bcatalog\b.*|.*\bpage \d+ of \d+.*|and programs of study|\d{1,4}|"
+                       # a table of old and new course numbers (LA Mission: "COMM to COMM C" once titled COMM)
+                       r"common course number crosswalk|[a-z][a-z .&]{1,9} to [a-z]{3,4} c|old course new course title)$")
 DASH = re.compile(r"\s+[–—-]\s+")
+# What a heading in mixed case prints without a capital ("Computer Applications and Office").
+JOINING = {"a", "an", "and", "as", "at", "by", "for", "from", "in", "of", "on", "or", "the", "to", "with", "&", "/", "-", "–", "—"}
 
 
 def code_key(s):
@@ -107,6 +113,55 @@ def fits(code, heading):
     return bool(want) and i == len(want)
 
 
+def carries(code, heading):
+    """The code's letters run through the heading, and the two open with the same letter."""
+    return fits(code, heading) and code_key(code)[:1] == code_key(heading)[:1]
+
+
+def whole_code(lines):
+    """The lines, with a code the catalog breaks over two of them put back on one ("EDUCATION (COOP" / "ED)")."""
+    out = []
+    for line in lines:
+        if out and re.search(r"\([A-Z][A-Z0-9 &/.,\-]*$", out[-1]) and re.match(r"^[A-Z0-9 &/.,\-]+\)$", line):
+            out[-1] += " " + line
+        else:
+            out.append(line)
+    return out
+
+
+def run_on(block):
+    """Heading lines as one line. A line that ends on a slash or a hyphen runs straight on ("COMMUNITY PLANNING/")."""
+    return re.sub(r"(?<=\w[/-])\n", "", "\n".join(b.strip() for b in block)).replace("\n", " ")
+
+
+def whole_name(above, name, codes):
+    """A named heading's whole name, from the lines above the one that carries its code.
+
+    A catalog wraps a long heading and prints the code on its last line, and that line alone once filed LA Valley's
+    ADM JUS as Justice and its AFRO AM, ASIAN, COMM and ENVSTDS all as Studies (S881). A name that already carries its
+    code is whole. Otherwise the lines right above it that are set the same way are its first words: three lines and
+    eight words at most, and no further than the line that completes the code. Capitals join capitals. A line in mixed
+    case may also be a menu or a running header, so that join counts only where the whole name opens with the code's
+    first letter."""
+    block, caps = [" ".join(name.split())], is_caps(name)
+    for line in reversed(above):
+        words, so_far = line.split(), run_on(block)
+        if any(carries(c, so_far) for c in codes) or len(block) == 3 or len(words) + len(so_far.split()) > 8:
+            break      # the name is whole, or as long as a heading gets
+        same = is_caps(line) if caps else not is_caps(line) and all(w[:1].isupper() or w in JOINING for w in words)
+        if not words or not same or FURNITURE.match(" ".join(words)) or re.search(r"[\d()\[\]:;»]|\.$", line.strip()):
+            break      # a line set another way, page furniture, a breadcrumb, or the end of the course before
+        block.insert(0, " ".join(words))
+    whole = run_on(block)
+    return whole if caps or any(code_key(c)[:1] == code_key(whole)[:1] for c in codes) else block[-1]
+
+
+def prints_another_code(code, heading):
+    """The heading ends on codes of its own and this is not one of them (West LA: "… TECHNOLOGY (EET)" above ENG GEN)."""
+    m = re.search(r"\(([A-Z][A-Z0-9 &/.,\-]*)\)$", heading)
+    return bool(m) and code_key(code) not in {code_key(c) for c in re.split(r"[&,/]", m.group(1))} | {code_key(m.group(1))}
+
+
 def candidate(before):
     """The nearest short line that reads as a heading where no rule took one: for a reviewer and the
     recommender, never a title by itself (El Camino prints "Sign Language/Interpreter Training" above ASL)."""
@@ -120,19 +175,20 @@ def candidate(before):
 def take(subj, before, style=None):
     """(heading, rule, codes) from the lines above a subject's first course."""
     style = style or {}
-    lines = [b.strip() for b in before if b.strip()]
-    for line in reversed(lines):
-        m = NAMED.match(line)
+    lines = whole_code([b.strip() for b in before if b.strip()])
+    for i in range(len(lines) - 1, -1, -1):
+        m = NAMED.match(lines[i])
         if m:
             codes = [c.strip() for c in re.split(r"\s*(?:&|,|/| and )\s*", m.group("codes")) if c.strip()]
             keys = {code_key(c) for c in codes} | {code_key(m.group("codes"))}
             if code_key(subj) in keys:
-                return m.group("name").strip(), "named", (codes if code_key(m.group("codes")) != code_key(subj) else [subj])
+                codes = codes if code_key(m.group("codes")) != code_key(subj) else [subj]      # T & M is one code
+                return whole_name(lines[:i], m.group("name"), codes), "named", codes
     for line in reversed(lines[-3:]):
         # A short line in mixed case with no code beside it (Pierce prints "Anatomy", "Cinema"): taken only when
         # the code's letters run through it, so a line of a course description is never read as a heading.
-        if not is_caps(line) and len(line.split()) <= 4 and not re.search(r"[\d.:;,]", line) and fits(subj, line) \
-                and line[:1].upper() == code_key(subj)[:1] and line[:1].isupper():
+        if not is_caps(line) and not FURNITURE.match(line) and len(line.split()) <= 4 and not re.search(r"[\d.:;,]", line) \
+                and fits(subj, line) and line[:1].upper() == code_key(subj)[:1] and line[:1].isupper():
             return line, "fits", [subj]
     k = len(lines) - 1
     while k >= 0 and not is_caps(lines[k]) and (is_note(lines[k]) or FURNITURE.match(lines[k]) or ":" in lines[k]):
@@ -144,11 +200,11 @@ def take(subj, before, style=None):
         k -= 1
         block.insert(0, lines[k])
     if style.get("department"):
-        joined = " ".join(block)
+        joined = run_on(block)
         if DASH.search(joined):
             return DASH.split(joined)[0].strip(), "caps", [subj]
         return block[0].strip(), "caps", [subj]
-    return " ".join(block).strip(), "caps", [subj]
+    return run_on(block), "caps", [subj]
 
 
 def parse_log(text):
@@ -201,7 +257,7 @@ def build(text, run):
             if heading:
                 section = heading
             elif section and len(code_key(s["subj"])) >= 4 and code_key(section).startswith(code_key(s["subj"])[:3]) \
-                    and fits(s["subj"], section):
+                    and fits(s["subj"], section) and not prints_another_code(s["subj"], section):
                 # A code that opens inside another subject's listing (the common course numbers: ENGL C1000
                 # among ENGLISH) takes that listing's heading when its letters run through it.
                 heading, rule = section, "section"

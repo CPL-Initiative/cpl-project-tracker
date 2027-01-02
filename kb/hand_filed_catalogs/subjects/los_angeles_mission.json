@@ -502,25 +502,35 @@
   },
   {
    "code": "CIS",
-   "heading": "Course Descriptions",
-   "heading_printed": "COURSE DESCRIPTIONS",
-   "rule": "fits",
+   "heading": "Computer Information Systems",
+   "heading_printed": "COMPUTER INFORMATION SYSTEMS",
+   "rule": "caps",
    "codes": [
     "CIS"
    ],
    "candidate": null,
-   "page": 108,
+   "page": 107,
    "above": [
-    "Troubleshooting",
-    "Los Angeles Mission College Catalog 2026 / 2027",
-    "108",
-    "COURSE DESCRIPTIONS"
+    "and clip art images.",
+    "COMPUTER INFORMATION SYSTEMS",
+    "MATHEMATICS, COMPUTER SCIENCE, AND ENGINEERING",
+    "Old Course New Course Title"
    ],
    "first_course": "CIS 101 INTRODUCTION TO COMPUTERS AND THEIR USES",
    "where": "catalog",
    "method": "subject heading",
-   "found_on": "2026-11-25",
-   "found_by": "COBI, a runner read (run 44948526227)"
+   "found_on": "2027-01-02",
+   "found_by": "COBI, a runner read (run 44763620806)",
+   "run": "44763620806",
+   "replaced": {
+    "heading": "Course Descriptions",
+    "heading_printed": "COURSE DESCRIPTIONS",
+    "rule": "fits",
+    "found_by": "COBI, a runner read (run 44948526227)",
+    "found_on": "2026-11-25",
+    "why": "the page header, read as a heading",
+    "on": "2027-01-02"
+   }
   },
   {
    "code": "CLN ART",
@@ -562,15 +572,17 @@
   },
   {
    "code": "COMM",
-   "heading": "Comm to Comm C",
-   "heading_printed": "COMM to COMM C",
-   "rule": "fits",
+   "heading": "Communication Studies",
+   "heading_printed": "COMMUNICATION STUDIES",
+   "rule": "caps",
    "codes": [
     "COMM"
    ],
    "candidate": null,
    "page": 106,
    "above": [
+    "study skills.",
+    "COMMUNICATION STUDIES – ENGLISH,",
     "COMMUNICATION STUDIES, AND JOURNALISM",
     "COMMON COURSE NUMBER CROSSWALK",
     "COMM to COMM C",
@@ -579,8 +591,18 @@
    "first_course": "COMM 101 COMM C1000 Introduction to Public Speaking",
    "where": "catalog",
    "method": "subject heading",
-   "found_on": "2026-11-25",
-   "found_by": "COBI, a runner read (run 44948526227)"
+   "found_on": "2027-01-02",
+   "found_by": "COBI, a runner read (run 44763620806)",
+   "run": "44763620806",
+   "replaced": {
+    "heading": "Comm to Comm C",
+    "heading_printed": "COMM to COMM C",
+    "rule": "fits",
+    "found_by": "COBI, a runner read (run 44948526227)",
+    "found_on": "2026-11-25",
+    "why": "a line of the table of old and new course numbers",
+    "on": "2027-01-02"
+   }
   },
   {
    "code": "COUNSEL",
@@ -1652,27 +1674,37 @@
   },
   {
    "code": "MULTIMD",
-   "heading": "Multimedia",
-   "heading_printed": "Multimedia",
-   "rule": "schedule",
+   "heading": "Multimedia Studies",
+   "heading_printed": "MULTIMEDIA STUDIES",
+   "rule": "caps",
    "codes": [
     "MULTIMD"
    ],
    "candidate": null,
    "page": 142,
    "above": [
-    "temporary digital tools. Students apply the principles and",
-    "elements of design while developing the skills necessary to",
-    "digitally manipulate graphic images and text with Adobe",
-    "Photoshop and Illustrator."
+    "metabolism and genetics of bacteria and distinguishing charac-",
+    "teristics of viruses, protozoa, fungi, and multicellular parasites,",
+    "with applications to human disease. It is intended principally",
+    "for allied health majors with 3 hours of lab each week.",
+    "MULTIMEDIA STUDIES – ARTS, MEDIA, AND PERFORMANCE"
    ],
-   "first_course": "MULTIMD 110 VISUAL COMMUNICATION – (CSU) 3 UNITS",
-   "address": "https://mycollege-guest.laccd.edu/psc/classsearchguest/EMPLOYEE/HRMS/c/COMMUNITY_ACCESS.CLASS_SEARCH.GBL?Campus=LAMC&strm=2268&subj=MULTIMD&",
-   "where": "class schedule",
-   "method": "subject lookup",
-   "found_on": "2026-11-26",
-   "found_by": "COBI, a runner read of LACCD's class search (run 45868955654)",
-   "run": "45868955654"
+   "first_course": "MULTIMD 100 INTRODUCTION TO MULTIMEDIA COMPUTER",
+   "where": "catalog",
+   "method": "subject heading",
+   "found_on": "2027-01-02",
+   "found_by": "COBI, a runner read (run 44763620806)",
+   "run": "44763620806",
+   "replaced": {
+    "heading": "Multimedia",
+    "heading_printed": "Multimedia",
+    "rule": "schedule",
+    "address": "https://mycollege-guest.laccd.edu/psc/classsearchguest/EMPLOYEE/HRMS/c/COMMUNITY_ACCESS.CLASS_SEARCH.GBL?Campus=LAMC&strm=2268&subj=MULTIMD&",
+    "found_by": "COBI, a runner read of LACCD's class search (run 45868955654)",
+    "found_on": "2026-11-26",
+    "why": "the class schedule's short form; the headings read had not reached the code's own listing",
+    "on": "2027-01-02"
+   }
   },
   {
    "code": "MUSIC",
@@ -2077,8 +2109,8 @@
   },
   {
    "code": "PSYC",
-   "heading": "Psych to Psyc C",
-   "heading_printed": "PSYCH to PSYC C",
+   "heading": "Psychology",
+   "heading_printed": "PSYCHOLOGY",
    "rule": "section",
    "codes": [
     "PSYC"
@@ -2090,13 +2122,20 @@
    "where": "catalog",
    "method": "subject heading",
    "found_on": "2026-11-25",
-   "found_by": "COBI, a runner read (run 44948526227)"
+   "found_by": "COBI, a runner read (run 44948526227)",
+   "replaced": {
+    "heading": "Psych to Psyc C",
+    "heading_printed": "PSYCH to PSYC C",
+    "rule": "section",
+    "why": "a line of the table of old and new course numbers",
+    "on": "2027-01-02"
+   }
   },
   {
    "code": "PSYCH",
-   "heading": "Psych to Psyc C",
-   "heading_printed": "PSYCH to PSYC C",
-   "rule": "fits",
+   "heading": "Psychology",
+   "heading_printed": "PSYCHOLOGY",
+   "rule": "caps",
    "codes": [
     "PSYCH"
    ],
@@ -2112,7 +2151,14 @@
    "where": "catalog",
    "method": "subject heading",
    "found_on": "2026-11-25",
-   "found_by": "COBI, a runner read (run 44948526227)"
+   "found_by": "COBI, a runner read (run 44948526227)",
+   "replaced": {
+    "heading": "Psych to Psyc C",
+    "heading_printed": "PSYCH to PSYC C",
+    "rule": "fits",
+    "why": "a line of the table of old and new course numbers",
+    "on": "2027-01-02"
+   }
   },
   {
    "code": "PUBSERV",

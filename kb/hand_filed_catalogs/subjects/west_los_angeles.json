@@ -916,25 +916,34 @@
   },
   {
    "code": "ENG GEN",
-   "heading": "Engineering, Electrical Technology (Eet)",
-   "heading_printed": "ENGINEERING, ELECTRICAL TECHNOLOGY (EET)",
-   "rule": "section",
+   "heading": "Engineering - General (ENG GEN)",
+   "heading_printed": "ENGINEERING - GENERAL (ENG GEN)",
+   "rule": "caps",
    "codes": [
     "ENG GEN"
    ],
    "candidate": null,
    "page": 188,
    "above": [
-    "engineering to materials, the environment, and mathematics.",
-    "Speakers, field trips and classroom activities expose students",
-    "to the many ways engineering affects our lives and the variety",
-    "of roles of engineers in society."
+    "C/C++.",
+    "ENGINEERING - GENERAL",
+    "(ENG GEN)"
    ],
-   "first_course": "ENG GEN 131 Statics (3) UC/CSU",
+   "first_course": "ENG GEN 101 Introduction to Science, Engineering and",
    "where": "catalog",
    "method": "subject heading",
-   "found_on": "2026-11-25",
-   "found_by": "COBI, a runner read (run 44948529916)"
+   "found_on": "2027-01-02",
+   "found_by": "COBI, a runner read (run 44763620806)",
+   "run": "44763620806",
+   "replaced": {
+    "heading": "Engineering, Electrical Technology (Eet)",
+    "heading_printed": "ENGINEERING, ELECTRICAL TECHNOLOGY (EET)",
+    "rule": "section",
+    "found_by": "COBI, a runner read (run 44948529916)",
+    "found_on": "2026-11-25",
+    "why": "the heading of EET, the subject listed before it",
+    "on": "2027-01-02"
+   }
   },
   {
    "code": "ENGL",
@@ -1030,27 +1039,37 @@
   },
   {
    "code": "ESL NC",
-   "heading": "English Second Language - NC",
-   "heading_printed": "English Second Language - NC",
-   "rule": "schedule",
+   "heading": "English as a Second Language – Noncredit (ESL NC)",
+   "heading_printed": "ENGLISH AS A SECOND LANGUAGE – NONCREDIT (ESL NC)",
+   "rule": "caps",
    "codes": [
     "ESL NC"
    ],
    "candidate": null,
-   "page": 256,
+   "page": 255,
    "above": [
-    "critical reading and interpretation/analysis. Students will be",
-    "introduced to appropriate citation and basic bibliographic",
-    "conventions in their writing. Advanced grammar skills and",
-    "mechanics are emphasized."
+    "in their job search and identify steps to create a positive and",
+    "professional online presence.",
+    "ENGLISH AS A SECOND LANGUAGE –",
+    "NONCREDIT",
+    "(ESL NC)"
    ],
-   "first_course": "ESL NC 023CE English as A Second Language - Speech I",
-   "address": "https://mycollege-guest.laccd.edu/psc/classsearchguest/EMPLOYEE/HRMS/c/COMMUNITY_ACCESS.CLASS_SEARCH.GBL?Campus=WLAC&strm=2268&subj=ESL%20NC&",
-   "where": "class schedule",
-   "method": "subject lookup",
-   "found_on": "2026-11-26",
-   "found_by": "COBI, a runner read of LACCD's class search (run 45868955654)",
-   "run": "45868955654"
+   "first_course": "ESL NC 006CE English as a Second Language – 0 (54-108",
+   "where": "catalog",
+   "method": "subject heading",
+   "found_on": "2027-01-02",
+   "found_by": "COBI, a runner read (run 44763620806)",
+   "run": "44763620806",
+   "replaced": {
+    "heading": "English Second Language - NC",
+    "heading_printed": "English Second Language - NC",
+    "rule": "schedule",
+    "address": "https://mycollege-guest.laccd.edu/psc/classsearchguest/EMPLOYEE/HRMS/c/COMMUNITY_ACCESS.CLASS_SEARCH.GBL?Campus=WLAC&strm=2268&subj=ESL%20NC&",
+    "found_by": "COBI, a runner read of LACCD's class search (run 45868955654)",
+    "found_on": "2026-11-26",
+    "why": "the class schedule's short form; the headings read had not reached the code's own listing",
+    "on": "2027-01-02"
+   }
   },
   {
    "code": "FAM & CS",

@@ -746,8 +746,8 @@
   },
   {
    "code": "DSPS",
-   "heading": "Disabled Students",
-   "heading_printed": "Disabled Students",
+   "heading": "Disabled Students Programs & Services",
+   "heading_printed": "Disabled Students Programs & Services",
    "rule": "index",
    "codes": [
     "DSPS"
@@ -758,7 +758,14 @@
    "method": "subject heading",
    "found_on": "2026-11-25",
    "found_by": "COBI, a runner read (run 45626788039)",
-   "run": "45626788039"
+   "run": "45626788039",
+   "replaced": {
+    "heading": "Disabled Students",
+    "heading_printed": "Disabled Students",
+    "rule": "index",
+    "why": "the short form of the page's links; the list on the same page prints the whole title",
+    "on": "2027-01-02"
+   }
   },
   {
    "code": "ECON",

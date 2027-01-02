@@ -291,27 +291,37 @@
   },
   {
    "code": "AUTORTK",
-   "heading": "Automotive Mechanics Tech",
-   "heading_printed": "Automotive Mechanics Tech",
-   "rule": "schedule",
+   "heading": "Automotive and Related Technology",
+   "heading_printed": "AUTOMOTIVE AND RELATED TECHNOLOGY",
+   "rule": "caps",
    "codes": [
     "AUTORTK"
    ],
    "candidate": null,
    "page": 246,
    "above": [
-    "AND PRACTICES (3) CSU",
-    "Lecture: 1 hour / Lab: 6 hours",
-    "This course provides instruction in the theory, design, principles, diagnostics, and",
-    "proper system service of automotive brake, suspension, and steering systems."
+    "Completion of at least seven units, including Cooperative Education, at the end of the",
+    "semester is required. Students must be employed or volunteering/interning in order",
+    "to participate in program.",
+    "AUTOMOTIVE AND RELATED",
+    "TECHNOLOGY"
    ],
-   "first_course": "AUTORTK 121 BASIC ENGINE THEORY INSPECTION AND REPAIR",
-   "address": "https://mycollege-guest.laccd.edu/psc/classsearchguest/EMPLOYEE/HRMS/c/COMMUNITY_ACCESS.CLASS_SEARCH.GBL?Campus=LATTC&strm=2268&subj=AUTORTK&",
-   "where": "class schedule",
-   "method": "subject lookup",
-   "found_on": "2026-11-26",
-   "found_by": "COBI, a runner read of LACCD's class search (run 45868955654)",
-   "run": "45868955654"
+   "first_course": "AUTORTK 100 HEATING AND AIR CONDITIONING SYSTEMS",
+   "where": "catalog",
+   "method": "subject heading",
+   "found_on": "2027-01-02",
+   "found_by": "COBI, a runner read (run 44763620806)",
+   "run": "44763620806",
+   "replaced": {
+    "heading": "Automotive Mechanics Tech",
+    "heading_printed": "Automotive Mechanics Tech",
+    "rule": "schedule",
+    "address": "https://mycollege-guest.laccd.edu/psc/classsearchguest/EMPLOYEE/HRMS/c/COMMUNITY_ACCESS.CLASS_SEARCH.GBL?Campus=LATTC&strm=2268&subj=AUTORTK&",
+    "found_by": "COBI, a runner read of LACCD's class search (run 45868955654)",
+    "found_on": "2026-11-26",
+    "why": "the class schedule's short form; the headings read had not reached the code's own listing",
+    "on": "2027-01-02"
+   }
   },
   {
    "code": "BAR",
@@ -381,27 +391,37 @@
   },
   {
    "code": "BLDGCTQ",
-   "heading": "Bldg Construction Techniques",
-   "heading_printed": "Bldg Construction Techniques",
-   "rule": "schedule",
+   "heading": "Building Construction Techniques",
+   "heading_printed": "BUILDING CONSTRUCTION TECHNIQUES",
+   "rule": "caps",
    "codes": [
     "BLDGCTQ"
    ],
    "candidate": null,
    "page": 250,
    "above": [
-    "contractor training entry level workers or a homeowner looking to improve their own",
-    "home. Efficiency practices related to: Energy basics, sealing, insulating, window",
-    "replacement/installation, environmental air, water, appliance energy efficiency, and",
-    "lighting are just some of the areas that will be covered."
+    "manufacturing products. The course also emphasizes environmental control",
+    "in the industry. Laboratory focuses on applying techniques in molecular",
+    "biology and chemistry to produce and assess a final product.",
+    "BUILDING CONSTRUCTION",
+    "TECHNIQUES"
    ],
-   "first_course": "BLDGCTQ 009 ENERGY AUDITOR - RESIDENTIAL (3)",
-   "address": "https://mycollege-guest.laccd.edu/psc/classsearchguest/EMPLOYEE/HRMS/c/COMMUNITY_ACCESS.CLASS_SEARCH.GBL?Campus=LATTC&strm=2268&subj=BLDGCTQ&",
-   "where": "class schedule",
-   "method": "subject lookup",
-   "found_on": "2026-11-26",
-   "found_by": "COBI, a runner read of LACCD's class search (run 45868955654)",
-   "run": "45868955654"
+   "first_course": "BLDGCTQ 002 PRE-EMPLOYMENT -APPLIED TRADES",
+   "where": "catalog",
+   "method": "subject heading",
+   "found_on": "2027-01-02",
+   "found_by": "COBI, a runner read (run 44763620806)",
+   "run": "44763620806",
+   "replaced": {
+    "heading": "Bldg Construction Techniques",
+    "heading_printed": "Bldg Construction Techniques",
+    "rule": "schedule",
+    "address": "https://mycollege-guest.laccd.edu/psc/classsearchguest/EMPLOYEE/HRMS/c/COMMUNITY_ACCESS.CLASS_SEARCH.GBL?Campus=LATTC&strm=2268&subj=BLDGCTQ&",
+    "found_by": "COBI, a runner read of LACCD's class search (run 45868955654)",
+    "found_on": "2026-11-26",
+    "why": "the class schedule's short form; the headings read had not reached the code's own listing",
+    "on": "2027-01-02"
+   }
   },
   {
    "code": "BSICSKL",
@@ -449,27 +469,37 @@
   },
   {
    "code": "CAOT",
-   "heading": "Computer Apps Office Tech",
-   "heading_printed": "Computer Apps Office Tech",
-   "rule": "schedule",
+   "heading": "Computer Applications Office Technologies",
+   "heading_printed": "COMPUTER APPLICATIONS OFFICE TECHNOLOGIES",
+   "rule": "caps",
    "codes": [
     "CAOT"
    ],
    "candidate": null,
-   "page": 263,
+   "page": 262,
    "above": [
-    "GRADUATION REQUIREMENTS, PATHWAYS",
-    "AND PROGRAMS OF STUDY",
-    "263",
-    "Course Descriptions - Credit Courses"
+    "Lecture: 3 hours",
+    "Fundamentals of communications and marketing planning for nonprofit",
+    "organizational staff. Course will provide tools and opportunities to practice.",
+    "COMPUTER APPLICATIONS OFFICE",
+    "TECHNOLOGIES"
    ],
-   "first_course": "CAOT 007 MACHINE TRANSCRIPTION (3)",
-   "address": "https://mycollege-guest.laccd.edu/psc/classsearchguest/EMPLOYEE/HRMS/c/COMMUNITY_ACCESS.CLASS_SEARCH.GBL?Campus=LATTC&strm=2268&subj=CAOT&",
-   "where": "class schedule",
-   "method": "subject lookup",
-   "found_on": "2026-11-26",
-   "found_by": "COBI, a runner read of LACCD's class search (run 45868955654)",
-   "run": "45868955654"
+   "first_course": "CAOT 001 COMPUTER KEYBOARDING AND DOCUMENT",
+   "where": "catalog",
+   "method": "subject heading",
+   "found_on": "2027-01-02",
+   "found_by": "COBI, a runner read (run 44763620806)",
+   "run": "44763620806",
+   "replaced": {
+    "heading": "Computer Apps Office Tech",
+    "heading_printed": "Computer Apps Office Tech",
+    "rule": "schedule",
+    "address": "https://mycollege-guest.laccd.edu/psc/classsearchguest/EMPLOYEE/HRMS/c/COMMUNITY_ACCESS.CLASS_SEARCH.GBL?Campus=LATTC&strm=2268&subj=CAOT&",
+    "found_by": "COBI, a runner read of LACCD's class search (run 45868955654)",
+    "found_on": "2026-11-26",
+    "why": "the class schedule's short form; the headings read had not reached the code's own listing",
+    "on": "2027-01-02"
+   }
   },
   {
    "code": "CH DEV",
@@ -662,27 +692,37 @@
   },
   {
    "code": "COMPLAN",
-   "heading": "Community Plan/Economic Dev",
-   "heading_printed": "Community Plan/Economic Dev",
-   "rule": "schedule",
+   "heading": "Community Planning/Economic Development",
+   "heading_printed": "COMMUNITY PLANNING/ECONOMIC DEVELOPMENT",
+   "rule": "caps",
    "codes": [
     "COMPLAN"
    ],
    "candidate": null,
    "page": 260,
    "above": [
-    "labor force development strategies used to revitalize urban neighborhoods.",
-    "Students will produce a neighborhood plan using e-planning tools including: asset",
-    "maps, a housing plan and a workforce development plan. The course is also",
-    "offered as three modules that run concurrently with the full course."
+    "language, verbal and nonverbal communication, cultural values, perception,",
+    "communication inferences, communication expectations and the impact of media",
+    "images on intercultural communication.",
+    "COMMUNITY PLANNING/",
+    "ECONOMIC DEVELOPMENT"
    ],
-   "first_course": "COMPLAN 002 INTRODUCTION TO COMMUNITY ORGANIZING (3)",
-   "address": "https://mycollege-guest.laccd.edu/psc/classsearchguest/EMPLOYEE/HRMS/c/COMMUNITY_ACCESS.CLASS_SEARCH.GBL?Campus=LATTC&strm=2268&subj=COMPLAN&",
-   "where": "class schedule",
-   "method": "subject lookup",
-   "found_on": "2026-11-26",
-   "found_by": "COBI, a runner read of LACCD's class search (run 45868955654)",
-   "run": "45868955654"
+   "first_course": "COMPLAN 001 INTRODUCTION TO COMMUNITY ECONOMIC",
+   "where": "catalog",
+   "method": "subject heading",
+   "found_on": "2027-01-02",
+   "found_by": "COBI, a runner read (run 44763620806)",
+   "run": "44763620806",
+   "replaced": {
+    "heading": "Community Plan/Economic Dev",
+    "heading_printed": "Community Plan/Economic Dev",
+    "rule": "schedule",
+    "address": "https://mycollege-guest.laccd.edu/psc/classsearchguest/EMPLOYEE/HRMS/c/COMMUNITY_ACCESS.CLASS_SEARCH.GBL?Campus=LATTC&strm=2268&subj=COMPLAN&",
+    "found_by": "COBI, a runner read of LACCD's class search (run 45868955654)",
+    "found_on": "2026-11-26",
+    "why": "the class schedule's short form; the headings read had not reached the code's own listing",
+    "on": "2027-01-02"
+   }
   },
   {
    "code": "COOP",
@@ -1019,9 +1059,9 @@
   },
   {
    "code": "ELECL",
-   "heading": "Power Line Mech Trne",
-   "heading_printed": "Power Line Mech Trne",
-   "rule": "schedule",
+   "heading": "Powerline Mechanic Trainee",
+   "heading_printed": "POWERLINE MECHANIC TRAINEE",
+   "rule": "caps",
    "codes": [
     "ELECL"
    ],
@@ -1034,28 +1074,54 @@
     "POWERLINE MECHANIC TRAINEE"
    ],
    "first_course": "ELECL 102 PRE-ELECTRIC STRATION OPERATOR (4)",
-   "address": "https://mycollege-guest.laccd.edu/psc/classsearchguest/EMPLOYEE/HRMS/c/COMMUNITY_ACCESS.CLASS_SEARCH.GBL?Campus=LATTC&strm=2268&subj=ELECL&",
-   "where": "class schedule",
-   "method": "subject lookup",
-   "found_on": "2026-11-26",
-   "found_by": "COBI, a runner read of LACCD's class search (run 45868955654)",
-   "run": "45868955654"
+   "where": "catalog",
+   "method": "subject heading",
+   "found_on": "2026-11-25",
+   "found_by": "COBI, a runner read (run 44948526227)",
+   "replaced": {
+    "heading": "Power Line Mech Trne",
+    "heading_printed": "Power Line Mech Trne",
+    "rule": "schedule",
+    "address": "https://mycollege-guest.laccd.edu/psc/classsearchguest/EMPLOYEE/HRMS/c/COMMUNITY_ACCESS.CLASS_SEARCH.GBL?Campus=LATTC&strm=2268&subj=ELECL&",
+    "found_by": "COBI, a runner read of LACCD's class search (run 45868955654)",
+    "found_on": "2026-11-26",
+    "why": "the class schedule's short form of this heading",
+    "on": "2027-01-02"
+   }
   },
   {
    "code": "ELECLNM",
-   "heading": "Electrical Lineman - Apprentic",
-   "heading_printed": "Electrical Lineman - Apprentic",
-   "rule": "schedule",
+   "heading": "Electrical Lineman Apprentice",
+   "heading_printed": "ELECTRICAL LINEMAN APPRENTICE",
+   "rule": "caps",
    "codes": [
     "ELECLNM"
    ],
    "candidate": null,
-   "address": "https://mycollege-guest.laccd.edu/psc/classsearchguest/EMPLOYEE/HRMS/c/COMMUNITY_ACCESS.CLASS_SEARCH.GBL?Campus=LATTC&strm=2268&subj=ELECLNM&",
-   "where": "class schedule",
-   "method": "subject lookup",
-   "found_on": "2026-11-26",
-   "found_by": "COBI, a runner read of LACCD's class search (run 45868955654)",
-   "run": "45868955654"
+   "page": 282,
+   "above": [
+    "the student-employee and the college to ensure that the student receives",
+    "on the job training and the unit credit for work experience or volunteer work/",
+    "internship. Students must be employed or volunteering/interning in order to",
+    "participate in program.",
+    "ELECTRICAL LINEMAN APPRENTICE"
+   ],
+   "first_course": "ELECLNM 175 UTILITY POLE CLIMBING CERTIFICATION - (175",
+   "where": "catalog",
+   "method": "subject heading",
+   "found_on": "2027-01-02",
+   "found_by": "COBI, a runner read (run 44763620806)",
+   "run": "44763620806",
+   "replaced": {
+    "heading": "Electrical Lineman - Apprentic",
+    "heading_printed": "Electrical Lineman - Apprentic",
+    "rule": "schedule",
+    "address": "https://mycollege-guest.laccd.edu/psc/classsearchguest/EMPLOYEE/HRMS/c/COMMUNITY_ACCESS.CLASS_SEARCH.GBL?Campus=LATTC&strm=2268&subj=ELECLNM&",
+    "found_by": "COBI, a runner read of LACCD's class search (run 45868955654)",
+    "found_on": "2026-11-26",
+    "why": "the class schedule's short form; the headings read had not reached the code's own listing",
+    "on": "2027-01-02"
+   }
   },
   {
    "code": "ELECTRN",
@@ -1270,27 +1336,37 @@
   },
   {
    "code": "ESL NC",
-   "heading": "English Second Language - NC",
-   "heading_printed": "English Second Language - NC",
-   "rule": "schedule",
+   "heading": "English as a Second Language - Noncredit",
+   "heading_printed": "ENGLISH AS A SECOND LANGUAGE - NONCREDIT",
+   "rule": "caps",
    "codes": [
     "ESL NC"
    ],
    "candidate": null,
    "page": 350,
    "above": [
-    "and reading/writing skills at a literacy level. The focus of the course is on",
-    "meeting adult standards that systematically build language skills around life",
-    "skills topics. The course also emphasizes the development of English sound/",
-    "symbol correspondence and reading and writing of simple English sentences."
+    "include life science, physical science, chemistry, and earth and space science.",
+    "ENGLISH AS A SECOND",
+    "LANGUAGE - NONCREDIT",
+    "Note: There are no specific limitations on noncredit course repetition (PCAH, 8th",
+    "Edition)."
    ],
-   "first_course": "ESL NC 005CE ENGLISH AS A SECOND LANGUAGE (0)",
-   "address": "https://mycollege-guest.laccd.edu/psc/classsearchguest/EMPLOYEE/HRMS/c/COMMUNITY_ACCESS.CLASS_SEARCH.GBL?Campus=LATTC&strm=2268&subj=ESL%20NC&",
-   "where": "class schedule",
-   "method": "subject lookup",
-   "found_on": "2026-11-26",
-   "found_by": "COBI, a runner read of LACCD's class search (run 45868955654)",
-   "run": "45868955654"
+   "first_course": "ESL NC 001CE ENGLISH AS A SECOND LANGUAGE -",
+   "where": "catalog",
+   "method": "subject heading",
+   "found_on": "2027-01-02",
+   "found_by": "COBI, a runner read (run 44763620806)",
+   "run": "44763620806",
+   "replaced": {
+    "heading": "English Second Language - NC",
+    "heading_printed": "English Second Language - NC",
+    "rule": "schedule",
+    "address": "https://mycollege-guest.laccd.edu/psc/classsearchguest/EMPLOYEE/HRMS/c/COMMUNITY_ACCESS.CLASS_SEARCH.GBL?Campus=LATTC&strm=2268&subj=ESL%20NC&",
+    "found_by": "COBI, a runner read of LACCD's class search (run 45868955654)",
+    "found_on": "2026-11-26",
+    "why": "the class schedule's short form; the headings read had not reached the code's own listing",
+    "on": "2027-01-02"
+   }
   },
   {
    "code": "ETNTLGY",
@@ -2393,19 +2469,37 @@
   },
   {
    "code": "REF A/C",
-   "heading": "Refrig & Air Condition Mechan",
-   "heading_printed": "Refrig & Air Condition Mechan",
-   "rule": "schedule",
+   "heading": "Refrigeration & Air Conditioning Mechanics",
+   "heading_printed": "REFRIGERATION & AIR CONDITIONING MECHANICS",
+   "rule": "caps",
    "codes": [
     "REF A/C"
    ],
    "candidate": null,
-   "address": "https://mycollege-guest.laccd.edu/psc/classsearchguest/EMPLOYEE/HRMS/c/COMMUNITY_ACCESS.CLASS_SEARCH.GBL?Campus=LATTC&strm=2268&subj=REF%20A/C&",
-   "where": "class schedule",
-   "method": "subject lookup",
-   "found_on": "2026-11-26",
-   "found_by": "COBI, a runner read of LACCD's class search (run 45868955654)",
-   "run": "45868955654"
+   "page": 331,
+   "above": [
+    "such as maintenance, accounting, administrative, and legal activities, and has up-to-",
+    "date content on federal regulations, such as civil rights, fair housing, ADA issues, and",
+    "environmental concerns.",
+    "REFRIGERATION & AIR",
+    "CONDITIONING MECHANICS"
+   ],
+   "first_course": "REF A/C 100 AIR CONDITIONING PROJECT MANAGEMENT (3)",
+   "where": "catalog",
+   "method": "subject heading",
+   "found_on": "2027-01-02",
+   "found_by": "COBI, a runner read (run 44763620806)",
+   "run": "44763620806",
+   "replaced": {
+    "heading": "Refrig & Air Condition Mechan",
+    "heading_printed": "Refrig & Air Condition Mechan",
+    "rule": "schedule",
+    "address": "https://mycollege-guest.laccd.edu/psc/classsearchguest/EMPLOYEE/HRMS/c/COMMUNITY_ACCESS.CLASS_SEARCH.GBL?Campus=LATTC&strm=2268&subj=REF%20A/C&",
+    "found_by": "COBI, a runner read of LACCD's class search (run 45868955654)",
+    "found_on": "2026-11-26",
+    "why": "the class schedule's short form; the headings read had not reached the code's own listing",
+    "on": "2027-01-02"
+   }
   },
   {
    "code": "REGNRSG",
@@ -2625,8 +2719,8 @@
   },
   {
    "code": "SWM",
-   "heading": "Solid Waste Management",
-   "heading_printed": "Solid Waste Management",
+   "heading": "Solid Waste Management Technology",
+   "heading_printed": "Solid Waste Management Technology",
    "rule": "coci",
    "codes": [
     "SWM"
@@ -2634,17 +2728,24 @@
    "candidate": null,
    "address": "kb/reference/coci_course_list.xlsx",
    "where": "coci",
-   "method": "suggested by COBI from COCI course titles: TEK101 Introduction to Solid Waste Management; TEK102 Refuse Collection Routing",
+   "method": "suggested by COBI from COCI course titles: TEK911 Cooperative Education - Solid Waste Management Technology; the catalog prints the same heading above SWM TEK 101, page 336",
    "found_on": "2026-11-27",
    "found_by": "COBI",
    "run": "csv kb/subject_title_hunt/20261127_local_subject_titles_batch5_cobi.csv",
-   "confidence": 90
+   "confidence": 90,
+   "replaced": {
+    "heading": "Solid Waste Management",
+    "heading_printed": "Solid Waste Management",
+    "rule": "coci",
+    "why": "a word short of the heading the catalog and COCI print",
+    "on": "2027-01-02"
+   }
   },
   {
    "code": "SWM TEK",
-   "heading": "Solid Waste Management Tech",
-   "heading_printed": "Solid Waste Management Tech",
-   "rule": "schedule",
+   "heading": "Solid Waste Management Technology",
+   "heading_printed": "SOLID WASTE MANAGEMENT TECHNOLOGY",
+   "rule": "caps",
    "codes": [
     "SWM TEK"
    ],
@@ -2657,12 +2758,20 @@
     "TECHNOLOGY"
    ],
    "first_course": "SWM TEK 101 INTRODUCTION TO SOLID WASTE MANAGEMENT (3)",
-   "address": "https://mycollege-guest.laccd.edu/psc/classsearchguest/EMPLOYEE/HRMS/c/COMMUNITY_ACCESS.CLASS_SEARCH.GBL?Campus=LATTC&strm=2268&subj=SWM%20TEK&",
-   "where": "class schedule",
-   "method": "subject lookup",
-   "found_on": "2026-11-26",
-   "found_by": "COBI, a runner read of LACCD's class search (run 45868955654)",
-   "run": "45868955654"
+   "where": "catalog",
+   "method": "subject heading",
+   "found_on": "2026-11-25",
+   "found_by": "COBI, a runner read (run 44948526227)",
+   "replaced": {
+    "heading": "Solid Waste Management Tech",
+    "heading_printed": "Solid Waste Management Tech",
+    "rule": "schedule",
+    "address": "https://mycollege-guest.laccd.edu/psc/classsearchguest/EMPLOYEE/HRMS/c/COMMUNITY_ACCESS.CLASS_SEARCH.GBL?Campus=LATTC&strm=2268&subj=SWM%20TEK&",
+    "found_by": "COBI, a runner read of LACCD's class search (run 45868955654)",
+    "found_on": "2026-11-26",
+    "why": "the class schedule's short form of this heading",
+    "on": "2027-01-02"
+   }
   },
   {
    "code": "TAILRNG",

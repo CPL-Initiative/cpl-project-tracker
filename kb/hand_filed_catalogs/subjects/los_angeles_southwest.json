@@ -428,8 +428,8 @@
   },
   {
    "code": "CAOT",
-   "heading": "Technologies",
-   "heading_printed": "TECHNOLOGIES",
+   "heading": "Computer Applications and Office Technologies",
+   "heading_printed": "COMPUTER APPLICATIONS and OFFICE TECHNOLOGIES",
    "rule": "named",
    "codes": [
     "CAOT"
@@ -446,7 +446,14 @@
    "where": "catalog",
    "method": "subject heading",
    "found_on": "2026-11-25",
-   "found_by": "COBI, a runner read (run 44948529916)"
+   "found_by": "COBI, a runner read (run 44948529916)",
+   "replaced": {
+    "heading": "Technologies",
+    "heading_printed": "TECHNOLOGIES",
+    "rule": "named",
+    "why": "the last line alone of a heading the catalog wraps",
+    "on": "2027-01-02"
+   }
   },
   {
    "code": "CH DEV",
@@ -1632,8 +1639,8 @@
   },
   {
    "code": "MIT",
-   "heading": "Technology",
-   "heading_printed": "TECHNOLOGY",
+   "heading": "Manufacturing & Industrial Technology",
+   "heading_printed": "MANUFACTURING & INDUSTRIAL TECHNOLOGY",
    "rule": "named",
    "codes": [
     "MIT"
@@ -1650,7 +1657,14 @@
    "where": "catalog",
    "method": "subject heading",
    "found_on": "2026-11-25",
-   "found_by": "COBI, a runner read (run 44948529916)"
+   "found_by": "COBI, a runner read (run 44948529916)",
+   "replaced": {
+    "heading": "Technology",
+    "heading_printed": "TECHNOLOGY",
+    "rule": "named",
+    "why": "the last line alone of a heading the catalog wraps",
+    "on": "2027-01-02"
+   }
   },
   {
    "code": "MUSIC",
