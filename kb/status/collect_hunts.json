@@ -3,12 +3,12 @@
   "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
   "totals": {
     "rows": 331,
-    "frees": 21088,
+    "frees": 20591,
     "frees_by_unit": {
       "CR rows": 31055,
       "addenda": 71,
       "colleges": 20,
-      "courses": 21088,
+      "courses": 20591,
       "credentials": 852,
       "other": 4724,
       "programs": 2767
@@ -31,8 +31,8 @@
         "frees": 7328
       },
       "outline_reread": {
-        "rows": 66,
-        "frees": 4231
+        "rows": 67,
+        "frees": 4276
       },
       "programs_tool_gap": {
         "rows": 7,
@@ -49,10 +49,6 @@
       "outline_reader_not_run": {
         "rows": 3,
         "frees": 942
-      },
-      "outline_source_found": {
-        "rows": 1,
-        "frees": 542
       },
       "credentials_review": {
         "rows": 13,
@@ -845,48 +841,6 @@
           "reason": "The CPL curator asked for a browser capture of Ohlone's outlines to check whether they print SLOs. The registry records www.curricunet.com's robots.txt as Disallow: / for the whole host, so the queue's reader refuses every page there, and the Dec 13 census read the host as unreached. A queue run cannot make the capture and does not route around robots.txt. It needs a person's browser: open one Active course's outline from the search page and say whether it prints a Student Learning Outcomes heading. Ohlone College holds 0 rows in course_outcomes (live read, 10:25 PM PT).",
           "owner": "CPL curator",
           "recheck_on": "2026-12-19"
-        }
-      ]
-    },
-    {
-      "kind": "outline_source_found",
-      "college": "Compton College",
-      "source": "Course outlines, the CPL curator spec C 2026-11-29: eLumen trial shell; address not recorded in the registry",
-      "reason": "a source was found (sign in) and is not loaded yet",
-      "found_on": "2026-12-27",
-      "evidence": [
-        "kb/cor_routes.json"
-      ],
-      "found_on_basis": "census",
-      "frees": {
-        "n": 542,
-        "what": "courses"
-      },
-      "from": "kb/reference/cor_source_found.json (generated from kb/reference/college_collection_paths.json)",
-      "recheck_on": "2027-01-10",
-      "recheck_was": "2027-01-03",
-      "recheck_cause": "outcome not recorded: a source was found (as of 2026-12-27) and is not loaded; nothing opens its load on a schedule, so COBI's load PR under issue #4455 moves it",
-      "owner": "COBI (load PR)",
-      "pillar": "Collect",
-      "examples": [
-        "ACR 121",
-        "ACR 123",
-        "ACR 125"
-      ],
-      "actions": [
-        "Paste a URL",
-        "Name a contact",
-        "Needs a sign-in",
-        "No source"
-      ],
-      "key": "outline_source_found|Compton College",
-      "also": [
-        {
-          "key": "hunt-courses-compton-four-outlines-to-reread-s881",
-          "source": "The college's public outline list, https://compton.curriqunet.com/ (read 53173824932 of January 1, 2027, kb/course_outcomes/compton/read_53173824932_p1of1.json; load 53192610546)",
-          "reason": "Four courses on the college's Active programs hold SLOs and no objectives. Each outline lists a topic named Course Objectives among its weekly topics, and COBI's reader filed the topics after it in place of the objectives, so the load left those four lists out. The reader has since learned to take the list under the form's own heading (#6183). A reread of the four outlines brings their objectives, or shows that they print none.",
-          "owner": "COBI (Courses)",
-          "recheck_on": "2027-01-07"
         }
       ]
     },
@@ -2444,7 +2398,7 @@
       "kind": "outline_read_fault",
       "college": "Golden West College",
       "source": "Course outlines, read run 52527816898",
-      "reason": "a new-only reread asks for 13 courses (the records name 637 courses and the filed reads under kb/course_outcomes/cccd hold SLOs for 576; 40 more are not asked again for now: a read by today's parser opened each page and found no outcome for the college, or no page (run 52527816898: 40)); its newest read (run 52527816898) shows a read fault, 63 pages not HTTP 200: look at the read; it is not ranked lower",
+      "reason": "a new-only reread asks for 13 courses (the records name 637 courses and the filed reads under kb/course_outcomes/cccd hold SLOs for 576; 27 more are not asked again for now: a read by today's parser opened each page and found no outcome for the college, or no page (run 52527816898: 27)); its newest read (run 52527816898) shows a read fault, 63 pages not HTTP 200: look at the read; it is not ranked lower",
       "found_on": "2026-12-29",
       "frees": {
         "n": 63,
@@ -2741,6 +2695,42 @@
       "recheck_note": "S878n, 2026-12-25 (the 06:12Z firing, Thursday's rotation): free capture 51738160116 (claude/s878n-capture-southwestern) met the same answer, the fifth since Dec 12: https://catalog.swccd.edu/sitemap.xml, robots.txt answered a challenge, 0 pages read. Nothing was tried around it; the preview is not a capture. docs/reference/blocked_sources.md names no other route for this host. Monday's rotation (06:12Z Dec 29) tries once more; five refusals in two weeks reads as a standing block, so the row needs a person's route (a catalog PDF or a contact) more than a sixth capture."
     },
     {
+      "kind": "outline_reread",
+      "college": "Compton College",
+      "source": "Course outlines (SLOs and objectives)",
+      "reason": "SLOs are loaded with courses left, and a new-only reread would ask for 0 courses (index 53172763196 of 2027-01-01 holds an outline for 530 of its record courses and the filed reads from compton.curriqunet.com hold SLOs for 490; 40 more are not asked again for now: a read by today's parser opened each page and found no outcome for the college, or no page (run 53173824932: 40))",
+      "found_on": "2026-12-27",
+      "frees": {
+        "n": 45,
+        "what": "courses"
+      },
+      "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
+      "recheck_on": "2027-01-03",
+      "owner": "COBI (the source hunt)",
+      "pillar": "Collect",
+      "examples": [
+        "ACR 121",
+        "ACR 123",
+        "ACR 125"
+      ],
+      "actions": [
+        "Paste a URL",
+        "Name a contact",
+        "Needs a sign-in",
+        "No source"
+      ],
+      "key": "outline_reread|Compton College",
+      "also": [
+        {
+          "key": "hunt-courses-compton-four-outlines-to-reread-s881",
+          "source": "The college's public outline list, https://compton.curriqunet.com/ (read 53173824932 of January 1, 2027, kb/course_outcomes/compton/read_53173824932_p1of1.json; load 53192610546)",
+          "reason": "Four courses on the college's Active programs hold SLOs and no objectives. Each outline lists a topic named Course Objectives among its weekly topics, and COBI's reader filed the topics after it in place of the objectives, so the load left those four lists out. The reader has since learned to take the list under the form's own heading (#6183). A reread of the four outlines brings their objectives, or shows that they print none.",
+          "owner": "COBI (Courses)",
+          "recheck_on": "2027-01-07"
+        }
+      ]
+    },
+    {
       "area": "courses",
       "id": "hunt-courses-sjcc-45-no-outline",
       "key": "hunt-courses-sjcc-45-no-outline",
@@ -2859,7 +2849,7 @@
       "kind": "outline_read_fault",
       "college": "San Diego Miramar College",
       "source": "Course outlines, read run 43566273142",
-      "reason": "a new-only reread asks for 87 courses (index 38350560193 of 2026-10-13 holds an outline for 670 of its record courses and the filed reads from sdccd.curriqunet.com hold SLOs for 583); the read serves the 3 colleges of that index and asks for 425 courses in all; its newest read (run 43566273142) shows a read fault, 1 pages not HTTP 200: look at the read; it is not ranked lower",
+      "reason": "a new-only reread asks for 86 courses (index 38350560193 of 2026-10-13 holds an outline for 670 of its record courses and the filed reads from sdccd.curriqunet.com hold SLOs for 583); the read serves the 3 colleges of that index and asks for 423 courses in all; its newest read (run 43566273142) shows a read fault, 1 pages not HTTP 200: look at the read; it is not ranked lower",
       "found_on": "2026-11-14",
       "frees": {
         "n": 42,
@@ -3703,7 +3693,7 @@
       "kind": "outline_reread",
       "college": "Long Beach City College",
       "source": "Course outlines (SLOs and objectives)",
-      "reason": "SLOs are loaded with courses left, and a new-only reread would ask for 0 courses (the records name 1370 courses and the filed reads under kb/course_outcomes/lbcc_public hold SLOs for 1345; 18 more are not asked again for now: a read by today's parser opened each page and found no outcome for the college, or no page (run 49326428411: 18))",
+      "reason": "SLOs are loaded with courses left, and a new-only reread would ask for 0 courses (the records name 1370 courses and the filed reads under kb/course_outcomes/lbcc_public hold SLOs for 1345; 15 more are not asked again for now: a read by today's parser opened each page and found no outcome for the college, or no page (run 49326428411: 15))",
       "found_on": "2026-12-27",
       "frees": {
         "n": 26,
@@ -3915,7 +3905,7 @@
       "kind": "outline_read_fault",
       "college": "College of Alameda",
       "source": "Course outlines, read run 53138420749",
-      "reason": "a new-only reread asks for 52 courses (index 52238075606 of 2026-12-28 holds an outline for 441 of its record courses and the filed reads from lan.curriqunet.com hold SLOs for 387; 1 more are not asked again for now: a read by today's parser opened each page and found no outcome for the college, or no page (run 53092864433: 1)); the read serves the 4 colleges of that index and asks for 73 courses in all; the filed reads outrank the census here (the census's coa.curriqunet.com outline printed no SLO heading); its newest read (run 53138420749) shows a read fault, no SLO or objective parsed from 31 pages: look at the read; it is not ranked lower",
+      "reason": "a new-only reread asks for 51 courses (index 52238075606 of 2026-12-28 holds an outline for 441 of its record courses and the filed reads from lan.curriqunet.com hold SLOs for 387; 1 more are not asked again for now: a read by today's parser opened each page and found no outcome for the college, or no page (run 53092864433: 1)); the read serves the 4 colleges of that index and asks for 72 courses in all; the filed reads outrank the census here (the census's coa.curriqunet.com outline printed no SLO heading); its newest read (run 53138420749) shows a read fault, no SLO or objective parsed from 31 pages: look at the read; it is not ranked lower",
       "found_on": "2027-01-01",
       "frees": {
         "n": 23,
@@ -3939,7 +3929,7 @@
       "kind": "outline_reread",
       "college": "Orange Coast College",
       "source": "Course outlines (SLOs and objectives)",
-      "reason": "SLOs are loaded with courses left, and a new-only reread would ask for 0 courses (the records name 1607 courses and the filed reads under kb/course_outcomes/cccd hold SLOs for 1551; 34 more are not asked again for now: a read by today's parser opened each page and found no outcome for the college, or no page (run 52531386556: 34))",
+      "reason": "SLOs are loaded with courses left, and a new-only reread would ask for 0 courses (the records name 1607 courses and the filed reads under kb/course_outcomes/cccd hold SLOs for 1551; 33 more are not asked again for now: a read by today's parser opened each page and found no outcome for the college, or no page (run 52531386556: 33))",
       "found_on": "2026-12-27",
       "frees": {
         "n": 23,
@@ -4116,7 +4106,7 @@
       "kind": "outline_read_fault",
       "college": "Merritt College",
       "source": "Course outlines, read run 53138420749",
-      "reason": "a new-only reread asks for 3 courses (index 52238075606 of 2026-12-28 holds an outline for 466 of its record courses and the filed reads from lan.curriqunet.com hold SLOs for 463); the read serves the 4 colleges of that index and asks for 73 courses in all; the filed reads outrank the census here (the census's mc.curriqunet.com outline printed no SLO heading); its newest read (run 53138420749) shows a read fault, no SLO or objective parsed from 31 pages: look at the read; it is not ranked lower",
+      "reason": "a new-only reread asks for 3 courses (index 52238075606 of 2026-12-28 holds an outline for 466 of its record courses and the filed reads from lan.curriqunet.com hold SLOs for 463); the read serves the 4 colleges of that index and asks for 72 courses in all; the filed reads outrank the census here (the census's mc.curriqunet.com outline printed no SLO heading); its newest read (run 53138420749) shows a read fault, no SLO or objective parsed from 31 pages: look at the read; it is not ranked lower",
       "found_on": "2027-01-01",
       "frees": {
         "n": 20,
@@ -4170,7 +4160,7 @@
       "kind": "outline_read_fault",
       "college": "Berkeley City College",
       "source": "Course outlines, read run 53138420749",
-      "reason": "a new-only reread asks for 2 courses (index 52238075606 of 2026-12-28 holds an outline for 374 of its record courses and the filed reads from lan.curriqunet.com hold SLOs for 372); the read serves the 4 colleges of that index and asks for 73 courses in all; the filed reads outrank the census here (the census's bcc.curriqunet.com outline printed no SLO heading); its newest read (run 53138420749) shows a read fault, no SLO or objective parsed from 31 pages: look at the read; it is not ranked lower",
+      "reason": "a new-only reread asks for 2 courses (index 52238075606 of 2026-12-28 holds an outline for 374 of its record courses and the filed reads from lan.curriqunet.com hold SLOs for 372); the read serves the 4 colleges of that index and asks for 72 courses in all; the filed reads outrank the census here (the census's bcc.curriqunet.com outline printed no SLO heading); its newest read (run 53138420749) shows a read fault, no SLO or objective parsed from 31 pages: look at the read; it is not ranked lower",
       "found_on": "2027-01-01",
       "frees": {
         "n": 19,
@@ -4974,7 +4964,7 @@
       "kind": "outline_reread",
       "college": "Coastline Community College",
       "source": "Course outlines (SLOs and objectives)",
-      "reason": "SLOs are loaded with courses left, and a new-only reread would ask for 0 courses (the records name 567 courses and the filed reads under kb/course_outcomes/cccd hold SLOs for 551; 11 more are not asked again for now: a read by today's parser opened each page and found no outcome for the college, or no page (run 52540760915: 11))",
+      "reason": "SLOs are loaded with courses left, and a new-only reread would ask for 0 courses (the records name 567 courses and the filed reads under kb/course_outcomes/cccd hold SLOs for 551; 10 more are not asked again for now: a read by today's parser opened each page and found no outcome for the college, or no page (run 52540760915: 10))",
       "found_on": "2026-12-27",
       "frees": {
         "n": 11,
