@@ -1091,7 +1091,7 @@ async function seedRoepTable(page, theme, which) {
    credentials. The pathways, the careers and the credentials are the repository's own files; the sweep reads no table, so
    the rows are handed to the tab through its own landing path. at: the address. view: the side View as names. press: words
    pressed in turn, or summaries opened. reviewer: signed in, the record checks answered here. On a college's page seen as the
-   college, what its staff's cards read of My College's tables is answered too (STAFF_SEED), with no name and no address of
+   college, what its staff's cards read of MAP's tables is answered too (STAFF_SEED), with no name and no address of
    anyone's; the benchmarks and the veterans' row are the repository's own. */
 const CERT = "Certificate of Achievement", LOW_FLAG = "The program\u2019s units as read do not add up to the total the catalog prints, and no catalog wording explains the difference yet.";
 const FOUND_SEED = { rows: [["American River College", "12154", "Ironworkers Apprenticeship", "A.A. Degree", 17, 3, 18], ["American River College", "20126", "Ironworkers Apprenticeship", CERT, 17, 3, 18],
@@ -1148,6 +1148,26 @@ async function seedFound(page, theme, at, view, press, reviewer) {
     if (w === "College") await page.waitForFunction(() => /Credentials (to adopt first|that earn CPL)/.test(document.querySelector("#cpl-pathways-root").textContent)
       && !Array.from(document.querySelectorAll(".cplpm-says")).some((x) => !x.hidden && /^Reading/.test(x.textContent)), null, { timeout: 60000 });
   }
+  await page.waitForTimeout(500);
+}
+/* A college's two other lists, opened from its staff's page as a reader opens them: the occupations, one of them open
+   beside the list with `panel`, and the credentials, with the CPL types among their filters. */
+async function seedOccupations(page, theme, panel) {
+  await seedFound(page, theme, cplpwCollege("Cerritos College"), "College");
+  await cplpwWord(page, /^By occupation/, "#cplpw-list button.cplpwo-open");
+  if (panel) await cplpwWord(page, null, "#cplpw-panel .cplpw-panel-body .cplpm");
+}
+async function seedCollegeCredentials(page, theme) {
+  await seedFound(page, theme, cplpwCollege("Cerritos College"), "College");
+  await cplpwWord(page, /^See all credentials/, "#cplpw-list button.cplpwc-open");
+}
+async function cplpwWord(page, words, then) {   // no words: the list's first row
+  await page.waitForFunction((src) => {
+    const b = src ? Array.from(document.querySelectorAll("#cpl-pathways-root button")).find((x) => x.offsetParent && new RegExp(src).test(x.textContent.trim())) : document.querySelector("#cplpw-list button.cplpwo-open");
+    if (b) b.click();
+    return !!b;
+  }, words ? words.source : "", { timeout: 60000, polling: 200 });
+  await page.waitForSelector(then, { state: "visible", timeout: 60000 });
   await page.waitForTimeout(500);
 }
 
@@ -1207,69 +1227,18 @@ async function seedPathways(page, theme, what, view) {
 // 2026-10-18 (S415; first seeded S343). The sweep aborts every request off the
 // origin, so the tab's Supabase reads fail; the status file (kb/status/program-requirements.json)
 // is served and read for real.
-/* The docked Sierra, full screen with a conversation (S349). Seeded through
-   the real path: the reader's role is confirmed on the chip, only the chat
-   function's stream is stubbed, and six questions are asked, so the first one
-   expands the dock exactly as a reader's would and every answer carries the
-   feedback row cpl_chat.js writes. One answer carries a table wider than a
-   phone. My College, because its Sierra is open by default. */
-async function seedSierraDockFull(page, theme) {
-  // Sierra docks on My College (she left Program Requirements, Sam 2026-10-14); its seed
-  // paints the page whole first.
-  await seedMyCollegePage(page, theme);
-  // First Light's once-a-day greeting opens 650 ms after load and would cover
-  // the screenshots: mark the day seen and close it if it is up.
-  await page.evaluate(() => {
-    try { localStorage.setItem("cplFirstLight.seen.v1", new Date().toDateString()); } catch (e) { /* storage blocked */ }
-    const x = document.querySelector(".cplfl-overlay.open #cplfl-close");
-    if (x) x.click();
-  });
-  await page.waitForFunction(() => window.CPL_CHAT && document.querySelector("#cb-assistant-mount .cplchat .cplchat-dock-btn"),
-    null, { timeout: 60000 });
-  await page.evaluate(async () => {
-    const wrap = document.querySelector("#cb-assistant-mount .cplchat");
-    const chip = Array.from(wrap.querySelectorAll(".cplchat-aud-chip")).find((b) => /Faculty/.test(b.textContent));
-    if (chip) chip.click();
-    const table = "\n\n| Credential | Course | Units | College | C-ID |\n|---|---|---|---|---|\n" +
-      "| FIW Orientation | WELD 100 Introduction to Welding Technology | 3.0 | Cerritos College | none |\n" +
-      "| Post Tensioning 3 | WELD 244 D1.1 Code Clinic | 2.0 | Santa Ana College | none |\n";
-    let n = 0;
-    const real = window.fetch;
-    window.fetch = function (url) {
-      // The chat function's request, by the name its URL ends in. Spelled as a
-      // pattern so kb/_build_dependency_map.py does not read the stub as a caller.
-      if (!/\/cpl-chat(\?|$)/.test(String(url))) return real.apply(this, arguments);
-      const text = "Seeded answer " + (++n) + " for layout measurement, long enough to wrap on a narrow viewport " +
-        "and push the dialog past its own height. Ask the [CPL coordinator](https://example.org/cpl) at the college " +
-        "you plan to attend." + (n === 1 ? table : "");
-      const sse = "event: text\ndata: " + JSON.stringify({ text: text }) + "\n\nevent: done\ndata: {}\n\n";
-      return Promise.resolve(new Response(sse, { status: 200, headers: { "Content-Type": "text/event-stream" } }));
-    };
-    const idle = () => new Promise((resolve) => {
-      const t0 = Date.now();
-      (function poll() {
-        const box = document.querySelector(".cplchat-full .cplchat-input");
-        if ((box && !box.disabled) || Date.now() - t0 > 5000) resolve(); else setTimeout(poll, 30);
-      })();
-    });
-    for (let i = 0; i < 6; i++) {
-      window.CPL_CHAT.ask("Seeded question " + (i + 1) + ": I have a journey worker license as an Iron and Steel worker. What CPL can I get here?");
-      await new Promise((r) => setTimeout(r, 30));
-      await idle();
-    }
-  });
-  await page.waitForTimeout(200);
-}
 /* Sierra AI over a COBI tab (S398: the CPL Assistant tab retired into her).
    CPL_CHAT.open() puts her full screen over whatever tab is showing; she is
    opened over Sierra Training, where the owner's "Try it in: Sierra" asks her,
-   and seeded the way the dock is: the role confirmed on its chip, only the chat
-   function's stream stubbed, six questions asked through open({ send: true }),
-   one answer carrying a table wider than a phone. */
+   and seeded through the real path: the role confirmed on its chip, only the chat
+   function's stream stubbed, six questions asked through open({ send: true }), so
+   every answer carries the feedback row cpl_chat.js writes, and one a table wider
+   than a phone. */
 async function seedSierraCobiFull(page, theme) {
   await page.evaluate(() => { if (location.hash.replace(/^#/, "") !== "sierra-training") location.hash = "sierra-training"; });
   if (theme === "dark") await page.evaluate(() => window.CPL_THEME && window.CPL_THEME.set("dark"));
-  // First Light's once-a-day greeting would cover the screenshots (see seedSierraDockFull).
+  // First Light's once-a-day greeting opens 650 ms after load and would cover the screenshots: mark the day seen
+  // and close it if it is up.
   await page.evaluate(() => {
     try { localStorage.setItem("cplFirstLight.seen.v1", new Date().toDateString()); } catch (e) { /* storage blocked */ }
     const x = document.querySelector(".cplfl-overlay.open #cplfl-close");
@@ -1291,7 +1260,8 @@ async function seedSierraCobiFull(page, theme) {
     let n = 0;
     const real = window.fetch;
     window.fetch = function (url) {
-      // The chat function's request, by the name its URL ends in (see seedSierraDockFull).
+      // The chat function's request, by the name its URL ends in. Spelled as a
+      // pattern so kb/_build_dependency_map.py does not read the stub as a caller.
       if (!/\/cpl-chat(\?|$)/.test(String(url))) return real.apply(this, arguments);
       const text = "Seeded answer " + (++n) + " for layout measurement, long enough to wrap on a narrow viewport " +
         "and push the dialog past its own height. Ask the [CPL coordinator](https://example.org/cpl) at the college " +
@@ -1359,22 +1329,6 @@ async function sierraFullScreenChecks(page, what) {
       name: "End reaches the latest answer",
       ok: w.scrollTop > 0 && w.scrollTop + w.clientHeight >= w.scrollHeight - 2,
       detail: "scrollTop after End = " + Math.round(w.scrollTop) + " of " + Math.round(w.scrollHeight - w.clientHeight),
-    };
-  }));
-  return out;
-}
-async function sierraDockFullChecks(page) {
-  const out = await sierraFullScreenChecks(page, "a send expands the dock");
-  await page.keyboard.press("Escape");
-  await page.waitForTimeout(100);
-  out.push(await page.evaluate(() => {
-    const w = document.querySelector("#cb-assistant-mount > .cplchat");
-    return {
-      name: "Escape takes her back to the tab, the conversation with her",
-      ok: !document.querySelector(".cplchat-full") && !!w && w.querySelectorAll(".cplchat-msg").length === 12 &&
-        !document.querySelector("body > [inert]") && document.activeElement === w.querySelector(".cplchat-dock-btn"),
-      detail: (w ? w.querySelectorAll(".cplchat-msg").length + " turns in the tab" : "not in the tab") +
-        ", focus on " + (document.activeElement && document.activeElement.className),
     };
   }));
   return out;
@@ -2248,7 +2202,6 @@ async function seedMapUsers(page, theme, lens) {
   await page.waitForTimeout(300);
 }
 
-// Seeds My College's Reported expenditures section for the two targets below.
 // The funding tab as a signed-in curator sees it (S364 UI pass): the scenario strip, the
 // publish bar and every card's editing words (Remove, Hide from public, revenue/deduction).
 // The sweep has no session to sign in with, so it stands in a fresh one the way
@@ -3261,150 +3214,34 @@ async function seedCollegeIdentity(page, theme) {
   await page.waitForTimeout(300);
 }
 
-async function seedMyCollegeReports(page, signin) {
-  await page.evaluate(() => new Promise((res) => {
-    if (window.CPL_FUNDING_TAB) return res();
-    const s = document.createElement("script"); s.src = "cpl_funding.js"; s.onload = res; s.onerror = res;
-    document.head.appendChild(s);
-  }));
-  await page.evaluate((signin) => {
-    const M = window.CPL_COLLEGE_BRIEFING, root = document.getElementById("college-briefing-root");
-    if (!M || !root) return;
-    const N = { "Chaffey College": 9 };
-    M._state.data = { colleges: Object.keys(N), summaryByName: {}, nameToId: N, raw: { nameToId: N },
-      briefing: { unread: [], leads: [], programs: [], strategyTotal: 0, scenario: "Scenario 2", year: "1" } };
-    M._state.scope = "college"; M._state.college = "Chaffey College"; M._state.open = { reports: true };
-    const rep = (o) => Object.assign({ college_id: 9, college: "Chaffey", fiscal_year: "2026-27", withdrawn: false,
-      reported_by: "Pat Lee", reported_on: "2026-10-15", c1000: 42000, c2000: 18500, c3000: 12250, c4000: 3100,
-      c5000: 26000, c6000: 0, c7000: 0, c_indirect: 4800, recorded_at: "2026-10-16T00:00:00Z" }, o);
-    if (signin) { M._state.myReports = "signedout"; M._state.myRows = null; }
-    else {
-      M._state.myReports = "ready"; M._state.myEmail = "coord@chaffey.edu";
-      M._state.myRows = [rep({}), rep({ fiscal_year: "2027-28", withdrawn: true, c1000: 0, c2000: 0, c3000: 0, c4000: 0,
-        c5000: 0, c_indirect: 0, reported_by: null, reported_on: null, recorded_at: "2027-09-21T00:00:00Z" })];
-    }
-    M.render(root);
-  }, signin);
-  await page.waitForTimeout(400);
-}
-
-// My College on one college's page (S370 UI pass). The cobi sweep opens the tab on its scope
-// question, so the page a college reads, its figures, strategies, credentials and drafts, was
-// never measured. The sweep aborts every read off the origin, so this stands in each Supabase
-// read with the table's own shape (columns from information_schema, 2026-10-12) and invented
-// figures: the tracker is public, so no real contact or student count is written here. Then it
-// picks the college through the page's own scope and college controls, as a reader does, and
-// opens every section.
-async function seedMyCollegePage(page, theme) {
-  await page.evaluate(() => { if (location.hash.replace(/^#/, "") !== "college-briefing") location.hash = "college-briefing"; });
-  await page.waitForFunction(() => !!window.CPL_COLLEGE_BRIEFING, null, { timeout: 20000 });
-  // The tab's own first load (every read aborted) must finish before the stand-ins go in, or
-  // it lands after them and empties the college list (the motion check seeds 400 ms after load).
-  await page.waitForFunction(() => {
-    const st = window.CPL_COLLEGE_BRIEFING._state;
-    return !st.loading && (st.data || st.error);
-  }, null, { timeout: 20000 });
-  if (theme === "dark") await page.evaluate(() => window.CPL_THEME && window.CPL_THEME.set("dark"));
+/* The expenditure reports of a signed-in person MAP lists for a college, at the top of Implementation Funding
+   (college_briefing.js reportsPanel). The sweep has no session to ask with, so the read is stood in, as
+   cpl_funding_my_reports() fills it: one year reported, one withdrawn. */
+async function seedCollegeReports(page, theme) {
+  await page.evaluate(() => { if (location.hash.replace(/^#/, "") !== "implementation-funding") location.hash = "implementation-funding"; });
+  await page.waitForFunction(() => window.CPL_FUNDING_TAB && window.CPL_SESSION && document.getElementById("cplFundMyReports"), null, { timeout: 60000 });
   await page.evaluate(() => {
-    try { localStorage.setItem("cplFirstLight.seen.v1", new Date().toDateString()); } catch (e) { /* storage blocked */ }
-    const x = document.querySelector(".cplfl-overlay.open #cplfl-close");
-    if (x) x.click();
-    const C = "Chaffey College", ID = 9;
-    const CONFIG = { projects: {
-      "cpl-implementation": { label: "CPL Implementation Funding", published: "Scenario 1",
-        scenarios: { "Scenario 1": { yearPriorities: { "1": {
-          "0": { share: 0.5, title: "Access", description: "Increase access.", metric: "Applied CPL Units measured in FTES",
-                 strategies: ["Act on all JST credit recommendations in MAP", "Adopt or Adapt possible statewide credit recommendations"] },
-          "1": { share: 0.3, title: "Institutionalize", description: "Institutionalize.", metric: "Transcribed CPL Units",
-                 strategies: ["Complete Transcribe step in MAP for each student record with CPL"] },
-          "2": { share: 0.2, title: "Outreach", description: "Reach students.",
-                 strategies: ["Ensure a CPL Coordinator and/or Counselor is listed and responsive"] } } } } } } } };
-    const COLLEGES = [{ college_id: ID, college_name: C, variants: ["Chaffey"] },
-      { college_id: 12, college_name: "Cerritos College", variants: [] },
-      { college_id: 81, college_name: "Mt. San Antonio College", variants: ["Mt. SAC"] }];
-    const SUMMARY = [{ college_id: ID, students: 1200, suppressed: false, dormant_credits: 6000, articulated_waiting: 900,
-      applied_credits: 15000, transcribed_credits: 450, built_at: "2026-10-01T00:00:00Z" }];
-    const CONTACTS = [{ college: C, cpl_coordinator: "Pat Lee", cpl_coordinator_email: "coordinator@example.edu",
-      cpl_counselor: "Jordan Cruz", cpl_counselor_email: "counselor@example.edu", landing_page_url: "https://example.edu/cpl" }];
-    const roll = (t, types, s, pot, app, tr, ap, na) => ({ unified_title: t, cpl_types: types, students: s, students_suppressed: s == null,
-      potential_units: pot, applied_units: app, transcribed_units: tr, apprenticeship_units: ap, rows_needs_action: na });
-    const ROLLUP = [roll("AP U.S. History", ["Standardized Assessment"], 300, 1800, 1790, 6, 0, 0),
-      roll("Army Basic Combat Training", ["Military Training"], 40, 320, 120, 0, 0, 12),
-      roll("Electrician Apprenticeship (State of California)", ["Apprenticeship"], null, 96, 0, 0, 96, 3),
-      roll("CompTIA Security+", ["Industry Certification"], 18, 54, 27, 0, 0, 2)];
-    const ADOPTED = [{ unified_title: "AP U.S. History", cpl_types: ["Standardized Assessment"], statewide: true },
-      { unified_title: "CompTIA Security+", cpl_types: ["Industry Certification"], statewide: false }];
-    const POTENTIAL = [{ unified_title: "AP 2-D Art and Design", cpl_types: ["Credit By Exam", "Standardized Assessment"], statewide: false,
-      ccc_rec: null, adopter_colleges: ["Cerritos College", "Mt. San Antonio College", "Norco College"] },
-      { unified_title: "Emergency Medical Technician (EMT)", cpl_types: ["Industry Certification"], statewide: true,
-        ccc_rec: "3 units EMS", adopter_colleges: ["Cerritos College"] }];
-    const GOAL2 = [{ dest: "AREA", rows_n: 700, students: 650, suppressed: false, reason: null },
-      { dest: "COURSE", rows_n: 5000, students: 1100, suppressed: false, reason: null }];
-    const WAITING = [{ credit_rec: "3 semester units in Military Science", college_course: "MIL 1", course_type: "Course",
-      sum_articulated_credits: 240, distinct_students: 80, withheld_recommendations: 0 },
-      { credit_rec: "1 semester unit in Physical Education", college_course: "KIN 10", course_type: "Course",
-        sum_articulated_credits: 60, distinct_students: null, withheld_recommendations: 2 }];
-    // program_record_college_items' rows, one an item the college owns (S386).
-    const ITEMS = [
-      { program_title: "Welding Technology", control_number: "04755", award: "A.S. Degree", catalog_year: "2026-2027", checked: false,
-        n: 1, kind: "Catalog and state file differ",
-        text: "The catalog prints WELD 410 and WELD 413 for this program; the state's Program Course File does not list them." },
-      { program_title: "Emergency Medical Technician", control_number: "20675", award: "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
-        catalog_year: "2026-2027", checked: true, n: 1, kind: "Catalog and state file differ",
-        text: "The state's Program Course File lists EMS 10, which the catalog does not print for this program." }];
+    const rep = (o) => Object.assign({ college_id: 9, college: "Chaffey", fiscal_year: "2026-27", withdrawn: false,
+      reported_by: "Name on file", reported_on: "2026-10-15", c1000: 42000, c2000: 18500, c3000: 12250, c4000: 3100,
+      c5000: 26000, c6000: 0, c7000: 0, c_indirect: 4800, recorded_at: "2026-10-16T00:00:00Z" }, o);
+    const ROWS = [rep({}), rep({ fiscal_year: "2027-28", withdrawn: true, c1000: 0, c2000: 0, c3000: 0, c4000: 0,
+      c5000: 0, c_indirect: 0, reported_by: null, reported_on: null, recorded_at: "2027-09-21T00:00:00Z" })];
     const json = (b) => Promise.resolve(new Response(JSON.stringify(b), { status: 200, headers: { "Content-Type": "application/json" } }));
     const real = window.fetch;
     window.fetch = function (url) {
       const u = String(url);
-      if (/\/cpl_funding_config\?/.test(u)) return json([{ config: CONFIG }]);
-      if (/\/map_colleges\?/.test(u)) return json(COLLEGES);
-      if (/\/map_college_credit_summary(_pub)?\?/.test(u)) return json(SUMMARY);
-      if (/\/map_college_contacts(_pub)?\?/.test(u)) return json(CONTACTS);
-      if (/\/map_credential_student_rollup\?/.test(u)) return json(ROLLUP);
-      if (/\/chatbox_credentials\?adopter_colleges/.test(u)) return json(ADOPTED);
-      if (/\/chatbox_credentials\?potential_colleges/.test(u)) return json(POTENTIAL);
-      if (/\/map_college_goal2(_pub)?\?/.test(u)) return json(GOAL2);
-      if (/\/map_college_cr_waiting_pub\?|\/map_college_cr_unit\?/.test(u)) return json(WAITING);
-      if (/\/program_source_registry\?/.test(u)) return json([{ college: C }]);
-      if (/\/program_record_college_items\?/.test(u)) return json(ITEMS);
+      if (/\/rpc\/cpl_funding_my_reports$/.test(u)) return json(ROWS);
+      if (/\/map_colleges\?select=college_id,college_name&college_id=in\./.test(u)) return json([{ college_id: 9, college_name: "Chaffey College" }]);
       return real.apply(this, arguments);
     };
-    const M = window.CPL_COLLEGE_BRIEFING, root = document.getElementById("college-briefing-root");
-    M._state.data = null; M._state.error = null; M._state.scope = null; M._state.college = null;
-    M.activate();
   });
-  // Through the page's own controls, but not with the mouse: a pointer click turns off
-  // :focus-visible for the focus the sweep moves later, and every ring reads as missing.
-  await page.waitForSelector('#college-briefing-root [data-scope="college"]', { timeout: 20000 });
-  await page.evaluate(() => document.querySelector('#college-briefing-root [data-scope="college"]').click());
-  await page.waitForFunction(() => {
-    const s = document.querySelector("#cb-college");
-    return s && Array.from(s.options).some((o) => o.value === "Chaffey College");
-  }, null, { timeout: 20000 });
-  await page.evaluate(() => {
-    const s = document.querySelector("#cb-college");
-    s.value = "Chaffey College";
-    s.dispatchEvent(new Event("change", { bubbles: true }));
+  await seedFundingCurator(page, theme);
+  await page.evaluate(() => {   // the panel asks with a token of a real session's shape
+    const who = { email: "seed@example.org", access_token: ["s", "e", "d"].map((x) => x.repeat(20)).join("."), expires_at: 4102444800 };
+    window.CPL_SESSION.get = () => who;
+    window.CPL_FUNDING_TAB.render();
   });
-  await page.waitForTimeout(1200);
-  // The drafts section paints from program_record_college_items (S386); a seed whose
-  // stand-in read no longer matches the page's request would sweep a page without it.
-  await page.waitForSelector("#college-briefing-root ul.cb-dr li", { state: "attached", timeout: 20000 });
-  // Every section open, so the sweep measures what a reader can expand.
-  await page.evaluate(() => {
-    document.querySelectorAll("#college-briefing-root details").forEach((d) => { d.open = true; });
-  });
-  await page.waitForTimeout(300);
-}
-
-/* The same tab on every college: the three totals as open figures over the list they filter, the first in use. */
-async function seedMyCollegeRollup(page, theme) {
-  await seedMyCollegePage(page, theme);
-  await page.evaluate(() => {
-    const press = (sel) => document.querySelector("#college-briefing-root " + sel).click();
-    press("[data-scope-clear]"); press('[data-scope="statewide"]'); press(".cb-roll > button");
-  });
-  await page.waitForTimeout(300);
+  await page.waitForSelector("#cplFundMyReports:not([hidden]) table.cb-rep", { timeout: 20000 });
 }
 
 /* ── The veteran map (S350: First Light, one builder, three targets) ─────────
@@ -4485,8 +4322,8 @@ module.exports = {
 
   /* ── The CPL opportunity visual (Ashley and Sam, 2026-10-20) ──
      library/cpl-opportunity/index.html (moved from cpl-opportunity/, which forwards,
-     Sheet 131 card 2, 2026-10-26), one college per ?college=, linked from My
-     College and the CPL Pathways college picker ("Create My College CPL Plan"). Measured
+     Sheet 131 card 2, 2026-10-26), one college per ?college=, linked from a
+     college's page in CPL Pathways ("Create My College CPL Plan"). Measured
      here with no college chosen: the picker, the status line and the empty
      state, which is what the page paints before its ~45 MB of data arrive. */
   "cpl-opportunity": {
@@ -5088,30 +4925,21 @@ module.exports = {
     seed: (page) => seedFundingCurator(page, "dark"),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
   },
-  /* ── My College: Reported expenditures (S308, 2026-09-30) ─────────────────
-     The Reporting box's college half. A contact MAP lists for a college reads
-     its reports, read only; everyone else gets the sign-in. The cobi target
-     opens My College on its scope question, so neither state is on screen
-     there. These two targets seed each state the way cpl_funding_my_reports()
-     would fill it (the sweep has no session to ask with); the sweep seeds once
-     per width, so each state is its own target. */
-  "my-college-reports": {
+  /* ── Implementation Funding: a college's own expenditure reports (S308; here since 2026-10-21) ── */
+  "funding-college-reports": {
     file: "index.html",
-    title: "My College: Reported expenditures, a contact's table",
-    routes: [{ hash: "college-briefing", name: "reports-table" }],
-    widths: [390, 768, 1024, 1440],
-    seed: (page) => seedMyCollegeReports(page, false),
+    title: "Implementation Funding: the expenditure reports of a person MAP lists for a college",
+    routes: [{ hash: "implementation-funding", name: "college-reports" }],
+    widths: [390, 768, 1440],
+    seed: (page) => seedCollegeReports(page, "light"),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
   },
-  /* ── My College: a college's page, every section open (S370 UI pass) ───────
-     The cobi target stops at the scope question. These pick a college through
-     the page's own controls with each read stood in (seedMyCollegePage). */
-  "my-college-page": {
+  "funding-college-reports-dark": {
     file: "index.html",
-    title: "My College: one college's page, every section open",
-    routes: [{ hash: "college-briefing", name: "college-page" }],
-    widths: [320, 390, 1440],
-    seed: (page) => seedMyCollegePage(page, "light"),
+    title: "Implementation Funding: the expenditure reports of a person MAP lists for a college, dark",
+    routes: [{ hash: "implementation-funding", name: "college-reports" }],
+    widths: [390, 1440],
+    seed: (page) => seedCollegeReports(page, "dark"),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
   },
   /* ── College Identity: the roster with both reads stood in (S371 UI pass) ──
@@ -5131,30 +4959,6 @@ module.exports = {
     routes: [{ hash: "college-identity", name: "roster" }],
     widths: [320, 390, 1440],
     seed: (page) => seedCollegeIdentity(page, "dark"),
-    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
-  },
-  "my-college-page-dark": {
-    file: "index.html",
-    title: "My College: one college's page, every section open, dark",
-    routes: [{ hash: "college-briefing", name: "college-page" }],
-    widths: [320, 390, 1440],
-    seed: (page) => seedMyCollegePage(page, "dark"),
-    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
-  },
-  "my-college-rollup": {
-    file: "index.html",
-    title: "My College: every college, a total in use over the list it filters",
-    routes: [{ hash: "college-briefing", name: "roll-up" }],
-    widths: [320, 390, 1440],
-    seed: (page) => seedMyCollegeRollup(page, "light"),
-    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
-  },
-  "my-college-rollup-dark": {
-    file: "index.html",
-    title: "My College: every college, a total in use over the list it filters, dark",
-    routes: [{ hash: "college-briefing", name: "roll-up" }],
-    widths: [320, 390, 1440],
-    seed: (page) => seedMyCollegeRollup(page, "dark"),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
   },
   /* ── CPL Pathways: a harvested catalog record (S334) ──────────────────────
@@ -6726,6 +6530,30 @@ module.exports = {
     seed: (page) => seedFound(page, "dark", cplpwCollege("Cerritos College"), "College", ["See contacts"], true),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
   },
+  "cpl-pathways-occupations": {
+    file: "index.html",
+    title: "CPL Pathways: the occupations a college's programs and courses line up with, as its staff read them",
+    routes: [{ hash: cplpwCollege("Cerritos College", "occupations"), name: "occupations" }],
+    widths: [320, 390, 768, 1440],
+    seed: (page) => seedOccupations(page, "light"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "cpl-pathways-occupations-dark": {
+    file: "index.html",
+    title: "CPL Pathways: one occupation beside the list, dark",
+    routes: [{ hash: cplpwCollege("Cerritos College", "occupations"), name: "occupations-panel" }],
+    widths: [390, 1440],
+    seed: (page) => seedOccupations(page, "dark", true),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "cpl-pathways-college-credentials": {
+    file: "index.html",
+    title: "CPL Pathways: a college's credentials, with the CPL types as filters",
+    routes: [{ hash: cplpwCollege("Cerritos College", "credentials"), name: "college-credentials" }],
+    widths: [390, 1440],
+    seed: (page) => seedCollegeCredentials(page, "light"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
   "cpl-pathways-programs": {
     file: "index.html",
     title: "CPL Pathways: a college's programs as a list",
@@ -6883,27 +6711,6 @@ module.exports = {
     seed: (page) => seedSplit(page, "dark"),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
   },
-  /* ── The docked Sierra, full screen (S349, Sheet 54 card 1) ─────────────
-     Expanded over My College with six seeded turns, one per theme:
-     the dialog, the page behind it inert, the sticky box, End and Escape. */
-  "sierra-dock-full": {
-    file: "index.html",
-    title: "Sierra docked, full screen while she answers",
-    routes: [{ hash: "college-briefing", name: "dock-full" }],
-    widths: [390, 768, 1024, 1440],
-    seed: (page) => seedSierraDockFull(page, "light"),
-    keyboard: async (page) => sierraDockFullChecks(page),
-    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
-  },
-  "sierra-dock-full-dark": {
-    file: "index.html",
-    title: "Sierra docked, full screen while she answers, dark",
-    routes: [{ hash: "college-briefing", name: "dock-full-dark" }],
-    widths: [390, 768, 1024, 1440],
-    seed: (page) => seedSierraDockFull(page, "dark"),
-    keyboard: async (page) => sierraDockFullChecks(page),
-    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
-  },
   /* ── Sierra AI over a COBI tab (S398) ─────────────────────────────────────
      The box CPL_CHAT.open() builds, the CPL Assistant tab's heir, open over
      Sierra Training with six seeded turns, one per theme: the dialog, the page
@@ -6924,14 +6731,6 @@ module.exports = {
     widths: [390, 768, 1024, 1440],
     seed: (page) => seedSierraCobiFull(page, "dark"),
     keyboard: async (page) => sierraCobiFullChecks(page),
-    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
-  },
-  "my-college-reports-signin": {
-    file: "index.html",
-    title: "My College: Reported expenditures, the sign-in",
-    routes: [{ hash: "college-briefing", name: "reports-signin" }],
-    widths: [390, 768, 1024, 1440],
-    seed: (page) => seedMyCollegeReports(page, true),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
   },
   /* ── MAP Users, signed in (S358 UI pass) ─────────────────────────────────

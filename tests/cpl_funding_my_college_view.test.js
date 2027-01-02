@@ -205,8 +205,8 @@ const pub = (T) => { T.__win.CPL_FUNDING_PUBLIC = true; T.render(); };
     !!panel && panel.querySelectorAll(".cb-fbox header .cb-tagword").length === 2 &&
     !panel.querySelector(".cb-fbox header .cb-tag"));
   check("6b: the noncredit line carries no red rule", !!panel && !panel.querySelector(".cb-floor"));
-  // The rendered half lives in college_briefing.test.js ("the nested steps
-  // arrive open"), whose fixture carries a program's steps; this pins the call.
+  // The rendered half lives in college_briefing.test.js ("each priority's steps are
+  // nested ... and arrive open"), whose fixture carries a program's steps; this pins the call.
   check("6c: the funding block asks for its steps open",
     /stratHtml\(progPrio\.items, null, true\)/.test(read("college_briefing.js")));
   const css = read("college_briefing.js");

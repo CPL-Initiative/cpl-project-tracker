@@ -1,7 +1,7 @@
 // No page tells a visitor that a person confirmed or checked a program record, or who read it (Sam, 2026-12-30: "we
 // moved away from defining confirmed programs as human curated and somehow confirmed. Now we are using a confidence
 // score and multiple measures. seems like we don't need this view and there may be other remnants of it out there").
-// CPL Pathways has its own tests; this one holds the other three pages: Program Requirements, My College's drafts for
+// CPL Pathways has its own tests; this one holds the other three pages: Program Requirements, a college's drafts for
 // review, and the MAP team's queue.
 //
 // The record under test is the one that would bring the old words back: `checked` is true and `checked_by` holds a name.
@@ -11,8 +11,8 @@
 //       the retired filter's old address. Spoken names (aria-label, title) count as seen;
 //   (2) they see the record's confidence in its place, on the open record;
 //   (3) a signed-in reviewer still reads who read the record and the day, and still has Your reading;
-//   (4) My College's drafts and the MAP team's queue name the program and say nothing of a reading;
-//   (5) no text in the three files holds the old words, on a path these renders reach or not.
+//   (4) a college's drafts, on its page in CPL Pathways, and the MAP team's queue name the program and say nothing of a reading;
+//   (5) no text in their files holds the old words, on a path these renders reach or not.
 // Run from repo root: `npm test` (or `node tests/no_confirmed_by_a_person.test.js`). CPL_PAGES_DIR reads the three pages
 // from another folder, which is how this test was shown to fail on the pages as they were before.
 const fs = require("fs");
@@ -164,16 +164,15 @@ async function views(who) {
   const still = Object.keys(r.text).filter((k) => /confirmed by|a person confirmed|checked by|checked record/i.test(r.text[k]));
   check("(3) a reviewer reads none of the old words either", !still.length, still.join(", "));
 
-  // ── (4) My College and the MAP team's queue ──
+  // ── (4) a college's own page and the MAP team's queue ──
   const items = [{ college: REC.college, program_title: REC.program_title, control_number: "42158", award: "A.S. Degree", catalog_year: "2026-2027", loaded_at: "2026-10-04T17:22:45Z",
     checked: true, checked_by: NAME, n: 1, kind: "Catalog and state file differ", text: "The catalog prints IWAP 40; the state's Program Course File does not list it." }];
-  const mc = new JSDOM("<!doctype html><html><head></head><body></body></html>", { url: "https://example.org/", runScripts: "dangerously" }).window;
-  mc.fetch = () => new Promise(() => {});
-  mc.eval(page("college_briefing.js"));
-  const sec = mc.CPL_COLLEGE_BRIEFING._draftsSection(mc.CPL_COLLEGE_BRIEFING._collegeDrafts(items));
-  mc.document.body.innerHTML = sec ? sec.body : "";
-  const mine = mc.document.body.textContent;
-  check("(4) ⭐ My College names the program, and says nothing of who read its record", /Field Ironworkers \(A\.S\. Degree, control number 42158, 2026-2027 catalog\)/.test(mine) && !found(mine).length, mine + " " + found(mine));
+  const mc = await require("./cpl_pathways_views_page.js").open({ hash: "#cpl-pathways/college/" + encodeURIComponent(REC.college) + "/mine", staff: { items } });
+  await settle(); await mc.settle();
+  const figure = [...mc.root.querySelectorAll(".cplpm-fig")].find((b) => /item in 1 program/.test(b.textContent));
+  if (figure) { figure.click(); await mc.settle(); }
+  const own = mc.w.document.querySelector("#cplpw-panel:not([hidden])"), mine = own ? own.textContent.replace(/\s+/g, " ") : "";
+  check("(4) ⭐ a college's page names the program, and says nothing of who read its record", /Field Ironworkers/.test(mine) && /A\.S\. degree/.test(mine) && /42158/.test(mine) && /2026-2027/.test(mine) && !found(mine).length, mine + " " + found(mine));
 
   const mq = new JSDOM('<!doctype html><html><head></head><body><div id="map-queue-root"></div></body></html>', { url: "https://example.org/", runScripts: "dangerously" }).window;
   mq.localStorage.setItem("cpl_team_pass", "p");
@@ -189,7 +188,7 @@ async function views(who) {
   check("(4) ⭐ the MAP team's queue names the program, and says nothing of who read its record", /Field Ironworkers \(A\.S\. Degree, control number 42158, 2026-2027 catalog\)/.test(seen) && !found(seen).length, seen + " " + found(seen));
 
   // ── (5) the text the renders above may not reach ──
-  ["program_requirements.js", "college_briefing.js", "map_team_queue.js"].forEach((f) => {
+  ["program_requirements.js", "college_briefing.js", "cpl_pathways_mine.js", "map_team_queue.js"].forEach((f) => {
     const code = page(f).replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|\s)\/\/.*$/gm, "$1");
     const hit = /.*(Confirmed by|A person confirmed|a person confirmed|Checked by|"checked record"|Confirmed by a person|confirmed by a person|Person's reading).*/.exec(code);
     check("(5) no text in " + f + " says a person confirmed or checked a record", !hit, hit && hit[0].trim().slice(0, 200));

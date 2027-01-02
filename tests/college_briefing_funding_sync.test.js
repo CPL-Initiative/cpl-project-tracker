@@ -1,20 +1,16 @@
 // My CPL Funding follows the model (SkyRivet, S306, 2026-09-30; drawn on the funding page since 2026-10-21).
 //
-// Sam: "make sure the My College, My CPL Funding block (screenshot) is updated
-// upon funding refresh." The funding box read the module fresh on every paint,
-// but the strategies nested under it came from the page's own copy of the
-// config, read once at load, and from the scenario chosen then. After a publish
-// the box showed Scenario 2's funding and dropped every strategy, because
-// Scenario 1's list no longer lined up. Guarded here with the REAL funding
-// module and the REAL briefing in one window, as COBI runs them:
+// Sam: "make sure the My College, My CPL Funding block (screenshot) is updated upon funding refresh." The funding box read
+// the module fresh on every paint, but the strategies nested under it came from the page's own copy of the config, read once
+// at load, and from the scenario chosen then. After a publish the box showed Scenario 2's funding and dropped every
+// strategy, because Scenario 1's list no longer lined up. Since January 1, 2027 the block keeps no copy: fundingPanel()
+// reads the module's own scenario each time the funding page draws it. Guarded with the REAL funding module and the REAL
+// renderer in one window, as the funding page runs them:
 //
-//   (a) a publish reaches the block: the priorities, their funding and their
-//       strategies all come from the newly published scenario;
-//   (b) before the module has read the shared config, its default config is
-//       never adopted (that would drop every strategy);
-//   (c) the block names itself to the Refresh splash;
-//   (d) fundingPanel() renders the same block for the funding page's
-//       My CPL Funding view, pointing at the table beside it.
+//   (a) a publish reaches the block: the priorities, their funding and their strategies all come from the newly published
+//       scenario;
+//   (b) the block holds no copy of the config of its own, and its file asks for none;
+//   (c) it points at the table beside it, and there is one renderer.
 //
 // Run from repo root: `npm test` (or `node tests/college_briefing_funding_sync.test.js`).
 const fs = require("fs");
@@ -25,7 +21,7 @@ function check(name, cond) { results.push([name, !!cond]); }
 
 const dom = new JSDOM('<!doctype html><html><head></head><body>' +
   '<div id="tab-implementation-funding"><div><h2>x</h2><span id="cplFundTitleLink"></span></div><div id="cplFundingMount"></div></div>' +
-  '<div id="college-briefing-root"></div><div id="panel"></div></body></html>',
+  '<div id="panel"></div></body></html>',
   { url: "https://example.org/", runScripts: "dangerously" });
 const w = dom.window;
 w.scrollTo = function () {};
@@ -50,25 +46,13 @@ function cfg(pub) {
     scenarios: { "Scenario 1": scen([0.33, 0.33, 0.34, 0.33], [1]), "Scenario 2": scen([0.5, 0.33, 0.5, 0], [1, 3]) } } } };
 }
 T.boot();
-const c1 = cfg("Scenario 1");
-T._setConfig(c1);
+T._setConfig(cfg("Scenario 1"));
 T.render();
 
 const KEY = w.CPL_FUNDING.colleges[0].college;   // a roster college, read not typed
-const root = w.document.getElementById("college-briefing-root");
-B._state.scope = "college";
-B._state.data = { colleges: [KEY], nameToId: {}, summaryByName: {}, raw: { config: c1, nameToId: {}, summaryById: {}, contactByName: {} } };
-B._state.college = KEY;
-B._state.data.briefing = B._buildBriefing({ config: c1, college: null }, { scenario: B._briefingScenario(c1), year: "1" });
-B._loadFunding(root);
-// Since 2026-10-21 the block is drawn on the funding page (fundingPanel), the way its My
-// Institution view draws it on every redraw of the model; My College links there.
-const block = () => {
-  const host = w.document.getElementById("panel");
-  B.fundingPanel(host, KEY);
-  const t = host.textContent.replace(/\s+/g, " ");
-  return (/Priority outcomes(.*?)Progress toward each priority goal/.exec(t) || [])[1] || "";
-};
+const host = w.document.getElementById("panel");
+const text = () => host.textContent.replace(/\s+/g, " ");
+const block = () => { B.fundingPanel(host, KEY); return (/Priority outcomes(.*?)Progress toward each priority goal/.exec(text()) || [])[1] || ""; };
 const money = (v) => "$" + Math.round(v).toLocaleString("en-US");
 
 const s1 = block();
@@ -86,36 +70,24 @@ check("(a) the funding is the new scenario's, read from the model",
   s2.indexOf(money(p2[0].cap)) >= 0 && s2.indexOf(money(p2[1].cap)) >= 0);
 check("(a) ⭐ and the strategies follow it (they were dropped before 2026-09-30)",
   /Access step 0\.5/.test(s2) && /Completion step 0\.5/.test(s2) && !/Access step 0\.33/.test(s2));
-check("(a) the briefing now reads the model's own config", B._state.data.raw.config === T._scenario().config);
 
-// (b) never adopt the module's default config
-const src = fs.readFileSync("college_briefing.js", "utf8");
-check("(b) the config is adopted only once the module has read the shared one",
-  /if \(!s \|\| !s\.loaded \|\| !s\.config/.test(src) && T._scenario().loaded === true);
+// (b) no copy of its own
+const src = fs.readFileSync("college_briefing.js", "utf8").replace(/\/\*[\s\S]*?\*\//g, " ").replace(/^\s*\/\/.*$/gm, " ");
+check("(b) ⭐ the scenario is asked of the module as the block is drawn, and the file reads no config table",
+  /M\._scenario\(\)/.test(src) && !/cpl_funding_config/.test(src));
 
-// (c) the Refresh splash hears what this block shows (it paints once the
-// re-read resolves, a microtask later)
-T._refreshAll();
-setTimeout(function () {
-  const dlg = w.document.querySelector("#cplFundSplash .cplfund-splash");
-  check("(c) the block names itself to the Refresh splash",
-    dlg && new RegExp("My College: suggested steps — redrawn for " + KEY.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + " \\(Scenario 2\\)").test(dlg.textContent));
+// (c) one renderer, beside the table
+const pt = (B.fundingPanel(host, KEY), text());
+check("(c) the max award is the model's own, and the implementation funding is named",
+  /2026–2028 College Implementation Funding/.test(pt) && pt.indexOf(money(T._alloc(KEY).total)) >= 0);
+check("(c) it points at the table beside it, not at the tab", /same procedure for every institution under All Institutions\./.test(pt) && !/Implementation Funding tab shows/.test(pt));
+check("(c) one renderer: the funding page's panel is the block's one caller", (src.match(/fundingBlockHtml\(\{/g) || []).length === 1);
+const M = w.CPL_FUNDING_TAB;
+w.CPL_FUNDING_TAB = undefined;
+check("(c) ⭐ without the module it says the funding has not loaded, and prints no dollar", B.fundingPanel(host, KEY) === false && /CPL funding has not loaded yet\./.test(text()) && !/\$/.test(text()));
+w.CPL_FUNDING_TAB = M;
 
-  // (d) the standalone block
-  const panel = w.document.getElementById("panel");
-  const ok = B.fundingPanel(panel, KEY);
-  const pt = panel.textContent.replace(/\s+/g, " ");
-  check("(d) fundingPanel renders the same block for one institution",
-    ok && /2026–2028 College Implementation Funding/.test(pt) && pt.indexOf(money(T._alloc(KEY).total)) >= 0 && /Access step 0\.5/.test(pt));
-  check("(d) it points at the table beside it, not at the tab", /same procedure for every institution under All Institutions\./.test(pt) && !/Implementation Funding tab shows/.test(pt));
-  B._state.funding = "ready"; B.render(root);
-  check("(d) My College links to the funding page instead of drawing the block",
-    !!root.querySelector("#cb-fundpage") && !root.querySelector(".cb-prios"));
-  check("(d) one renderer: the funding page's panel is the block's one caller",
-    (src.match(/fundingBlockHtml\(\{/g) || []).length === 1);
-
-  let pass = 0;
-  for (const [n, ok2] of results) { console.log((ok2 ? "PASS" : "FAIL") + "  " + n); if (ok2) pass++; }
-  console.log(`\n${pass}/${results.length} assertions passed`);
-  process.exit(pass === results.length ? 0 : 1);
-}, 50);
+let pass = 0;
+for (const [n, ok] of results) { console.log((ok ? "PASS" : "FAIL") + "  " + n); if (ok) pass++; }
+console.log(`\n${pass}/${results.length} assertions passed`);
+process.exit(pass === results.length ? 0 : 1);

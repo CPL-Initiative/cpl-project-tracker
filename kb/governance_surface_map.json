@@ -75,7 +75,6 @@
     "rpc:cpl_funding_email_domain_ok": "DR-09",
     "rpc:cpl_funding_nc_counts": "DR-09",
     "table:cpl_adoption_interest": "DR-23",
-    "tab:college-briefing": "DR-09/CA-06",
     "tab:cpl-pathways": "DR-09/CA-06",
     "workflow:skyview-desc-shards.yml": "CA-01",
     "bucket:ccr-desc": "CA-01",

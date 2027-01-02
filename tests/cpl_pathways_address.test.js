@@ -5,9 +5,10 @@
 //   #cpl-pathways, the front page; /guide; /programs[/<filter>], /credentials, /colleges, the whole state's lists;
 //   /search/<words>, a search, and /search/<words>/programs or /credentials, its lists; /college/<name>, the college's
 //   page, and /college/<name>[any of those, or /pathway/<id> | /record/<control number> | /none][/term][/public][/curate]
-//   [/mine]; a stop with no record of its own adds its word (/before, /apprenticeship, /bachelor, /career), a course of
-//   the program /course/<code>, Get credit /credit after either, the list to take along /list, and, after a course,
-//   Request Adopt /adopt, with what follows a request /sent
+//   [/mine], as the college's own staff read it, or its occupations /occupations[/<next step>]; a stop with no record of
+//   its own adds its word (/before, /apprenticeship, /bachelor, /career), a course of the program /course/<code>, Get
+//   credit /credit after either, the list to take along /list, and, after a course, Request Adopt /adopt, with what
+//   follows a request /sent
 // A search and a college have pages of their own (Sam, 2026-12-27, on the mock), each with its List one press away. A
 // pathway open at a college adds its own part, and one named alone moves the College select to its college. /none is read
 // as the college's page.
@@ -15,8 +16,8 @@
 // WHAT THIS GUARDS:
 //   (1) each part opens its view: a college's page and its List, a featured map or baccalaureate by id, a catalog
 //       record by control number, its map term by term, the student's side, one stop of its pathway, one of its courses,
-//       Get credit, the list to take along, Request Adopt, the college side of the student / college toggle, the My
-//       College section;
+//       Get credit, the list to take along, Request Adopt, the college side of the student / college toggle, a college's
+//       page as its own staff read it and its occupations;
 //   (2) ⭐ the provider reports what is on screen after a switch, as an address (1) opens again;
 //   (3) ⭐ the bare #cpl-pathways (the side menu, every other tab's link) is the front page (Sam, 2026-12-27) and reports
 //       itself; every college's programs, what it opened on before, is #cpl-pathways/programs;
@@ -117,8 +118,6 @@ function visit(p, hash) {
   const n = page("#cpl-pathways/college/" + encodeURIComponent(F2.college) + "/none");
   check("(1) /college/<name>/none opens the college's page with no pathway open",
     colOf(n) === F2.college && pathText(n) === "" && !!n.root.querySelector(COLLEGE));
-  check("(1) an arrived college is the shared choice too, as a pick is",
-    n.w.CPL_COLLEGE_CHOICE && n.w.CPL_COLLEGE_CHOICE.college === F2.college && n.w.CPL_COLLEGE_CHOICE.by === "cpl-pathways");
 
   // (1) + (2) a catalog record, its map term by term, the student's side
   const rAt = "cpl-pathways/college/" + encodeURIComponent(R.college) + "/record/" + R.control_number;
@@ -183,13 +182,21 @@ function visit(p, hash) {
   box.querySelectorAll(".ccr-vt")[0].dispatchEvent(new b.w.Event("click"));
   check("(2) switched to the student side, curate drops", ask(b) === bAt, ask(b));
 
-  // (1) + (2) My College open
-  const m = page("#cpl-pathways/college/" + encodeURIComponent(F2.college) + "/mine");
-  const det = m.root.querySelector("details.cplpw-mycollege");
-  check("(1) /mine opens the My College section", det && det.open && !det.hidden);
-  check("(2) it reports the college and mine", ask(m) === "cpl-pathways/college/" + encodeURIComponent(F2.college) + "/mine", ask(m));
-  det.open = false; det.dispatchEvent(new m.w.Event("toggle"));
-  check("(2) closed, mine drops", !/\/mine$/.test(ask(m)), ask(m));
+  // (1) + (2) a college's page as its own staff read it, and its occupations, which are theirs alone
+  const mine = "cpl-pathways/college/" + encodeURIComponent(F2.college);
+  const m = page("#" + mine + "/mine");
+  check("(1) ⭐ /mine opens the college's page on the college's side", !!m.root.querySelector(COLLEGE) && side(m, "College").getAttribute("aria-pressed") === "true");
+  check("(2) it reports the college and mine", ask(m) === mine + "/mine", ask(m));
+  side(m, "Student").dispatchEvent(new m.w.Event("click", { bubbles: true }));
+  check("(2) ⭐ View as Student, mine drops", ask(m) === mine && side(m, "Student").getAttribute("aria-pressed") === "true", ask(m));
+  side(m, "College").dispatchEvent(new m.w.Event("click", { bubbles: true }));
+  check("(2) and View as College brings it back", ask(m) === mine + "/mine", ask(m));
+  for (const words of ["/occupations", "/occupations/adopt-now"]) {
+    const j = page("#" + mine + words);
+    await land();
+    check("(1) ⭐ /college/<name>" + words + " opens its list on the college's side, and the page reports it", !!j.root.querySelector(LIST) && side(j, "College").getAttribute("aria-pressed") === "true" && ask(j) === mine + words && j.w.location.hash === "#" + mine + words, [ask(j), j.w.location.hash]);
+    await shut(j.w);
+  }
 
   // (4) a later visit, the unlock's re-fire, an unknown id
   visit(bare, "#cpl-pathways/pathway/" + F2.id);
@@ -226,7 +233,7 @@ function visit(p, hash) {
   side(s, "College").dispatchEvent(new s.w.Event("click", { bubbles: true })); await tick();
   check("(6) a change of viewer rewrites the step in hand", at() === opened.replace(/\/public$/, "") && s.w.history.length === steps0 + 2, at());
   Dr.back(s.w, s.root); await tick();
-  check("(6) the college on the trail names its page again", at() === "#cpl-pathways/college/Cerritos%20College", at());
+  check("⭐ (6) the college on the trail names its page again, on the side last chosen", at() === "#cpl-pathways/college/Cerritos%20College/mine", at());
   // The bare address is the front page's alone (Sam, 2026-12-27), so the browser's Back to it, and the side menu's press
   // on the open tab, both show it. tabs.js announces each as an activation of the tab.
   const says = () => s.w.dispatchEvent(new s.w.CustomEvent("cpl-tab-activated", { detail: { tab: "cpl-pathways" } })), front = () => !!s.root.querySelector(".cplpf-front") && !Dr.colSelect(s.root);

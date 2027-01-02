@@ -13,7 +13,8 @@
   if (window.CPL_LINKS) return;   // loaded once already: one window, one listener
   var ME = document.currentScript, BASE = ME && ME.src ? ME.src.replace(/resource_links\.js.*$/, "") : "";
   var ASK = [["cpl", "What is CPL?", "Credit for learning gained outside a college class"], ["terms", "Common terms", "Abbreviations and terms used on these pages"]];
-  // The public header's list, in its order. A page of this site is named by its path.
+  /* The public header's list, in its order, then the two guides a college's staff read most, which stood in My College's own
+     Resources until January 1, 2027; the rest of those are on the Fact Sheet. A page of this site is named by its path. */
   var LINKS = [
     ["library/cpl-initiative-overview/", "The CPL Initiative", "The Chancellor\u2019s Office CPL Initiative, in one page"],
     ["fact-sheet/", "CPL Fact Sheet", "Goals, live progress and funding"],
@@ -22,7 +23,9 @@
     ["https://cpldashboardcccco.azurewebsites.net/insights/dashboard", "MAP dashboard", "Live statewide counts of students, units of credit and savings, by college"],
     ["https://creditforbeingyou.org/", "Credit for Being You", "The student portal: add what you have learned and request credit"],
     ["library/", "CPL Library", "Presentations, films, visuals and briefs"],
-    ["library/adopt/", "Credential Catalog", "Credentials colleges award credit for, and how to adopt one in MAP"]
+    ["library/adopt/", "Credential Catalog", "Credentials colleges award credit for, and how to adopt one in MAP"],
+    ["https://map.rccd.edu/cpl_implementation_guide/", "Implementation guide", "Steps to start or expand a college\u2019s CPL program"],
+    ["https://map.rccd.edu/counselors/", "Counselor resources", "Guides for counselors who advise students on CPL"]
   ];
   // [term, its full name where the term is short for one, its meaning]
   var TERMS = [

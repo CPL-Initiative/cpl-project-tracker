@@ -10,8 +10,8 @@ related:
   - "[[docs/college_action_page_lessons]]"
   - "[[docs/eacr_scope_lessons]]"
 artifacts:
-  - college_briefing.js
-  - tests/my_college_scope.test.js
+  - cpl_pathways_briefing.js
+  - tests/cpl_pathways_briefing.test.js
 ---
 
 # A report must read the screen, not recompute it

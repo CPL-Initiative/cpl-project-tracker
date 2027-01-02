@@ -361,7 +361,7 @@ check("F: the flatten is explicit, and it asks first",
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Part G — My College joins the money to the right advice
+// Part G — a college's funding block joins the funding to the right advice
 // ─────────────────────────────────────────────────────────────────────────────
 check("G: _prios publishes the source index consumers join on",
   /key: p\.key, src: p\.src, label: p\.label/.test(consumerSrc));
@@ -405,9 +405,9 @@ check("G: _prios publishes the source index consumers join on",
   check("G: a count mismatch is still refused",
     B._prioritiesAlign([{ src: 0 }, { src: 1 }], prog) === false);
 
-  // The identity has to SURVIVE buildBriefing's remap. It did not — `key` was
+  // The identity has to SURVIVE the read of the config. It did not once — `key` was
   // dropped there, so the join resolved to nothing and the strategies silently
-  // left the funding box (caught by college_briefing.test.js Part P, 2026-08-20).
+  // left the funding box (2026-08-20).
   const CFG = { projects: { "cpl-implementation": {
     label: "CPL Implementation Funding",
     scenarios: { "Scenario 1": { yearPriorities: { "1": {
@@ -418,20 +418,19 @@ check("G: _prios publishes the source index consumers join on",
       "2": { share: 0.2, title: "Capacity", metric: "Transcribed Units measured in FTES",
              strategies: ["Document Student CPL Stories in MAP"] }
     } } } } } } };
-  const built = B._buildBriefing({ config: CFG, college: null }, { scenario: "Scenario 1", year: "1" });
-  const builtPrios = (built.programs[0] || {}).priorities || [];
-  check("G: buildBriefing carries the identity through its remap",
+  const read1 = (config) => (B._collectPrograms(config, { scenario: "Scenario 1", year: "1" })[0] || {}).priorities || [];
+  const builtPrios = read1(CFG);
+  check("G: the config's read carries the identity",
     builtPrios.length === 3 && builtPrios.map(function (p) { return p.key; }).join("") === "012");
-  // The briefing reads the SHARED config's own priority list, so a fourth
+  // The block reads the SHARED config's own priority list, so a fourth
   // entry appears there once a curator edits Priority 4 — while the stored
   // order still has three entries. It keeps the order, as the tab does.
   const CFG4 = JSON.parse(JSON.stringify(CFG));
   const sc4 = CFG4.projects["cpl-implementation"].scenarios["Scenario 1"];
   sc4.yearPriorities["1"]["3"] = { share: 0, title: "Career attainment", strategies: ["Share EDD outcomes with faculty"] };
   sc4.priorityOrder = [0, 2, 1];
-  const built4 = B._buildBriefing({ config: CFG4, college: null }, { scenario: "Scenario 1", year: "1" });
-  const b4 = ((built4.programs[0] || {}).priorities || []).map(function (p) { return p.key; }).join("");
-  check("G2: an order that predates Priority 4 keeps its order in the briefing, the newcomer last",
+  const b4 = read1(CFG4).map(function (p) { return p.key; }).join("");
+  check("G2: an order that predates Priority 4 keeps its order in the block, the newcomer last",
     b4 === "0213");
 }
 

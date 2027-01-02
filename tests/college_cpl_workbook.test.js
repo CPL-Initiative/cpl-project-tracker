@@ -219,11 +219,10 @@ check("…and names itself in an h1 before a college is chosen (UI pass S446)",
   /root\.innerHTML = '<div class="cpo-hero cpl-band cpl-band-words"><div class="cpo-hero-in"><h1>CPL Opportunity Analysis<\/h1><p class="cpo-lede">/.test(page));
 check("the shareable page reads its college from ?college=", /get\("college"\)/.test(page) && /"\.\.\/\.\.\/college_cpl_workbook\.js"/.test(page) && /base: "\.\.\/\.\.\/"/.test(page));
 
-// the My College controls
-const src = fs.readFileSync("college_briefing.js", "utf8");
-check("My College offers the visual and the extract only for one college",
-  /state\.scope === "college" && state\.college\s*\?\s*'<a class="cb-act" id="cb-oppvisual"/.test(src) && /id="cb-workbook">Download CPL Extract</.test(src));
-check("My College loads the builder on first use", /loadScript\("college_cpl_workbook\.js", "CPL_COLLEGE_WORKBOOK"/.test(src));
+// the college's page in CPL Pathways
+check("the page offers the plan and the extract for the college it shows, and builds nothing for none",
+  /tools\.acts = collegeActions\("cplpf-word", function \(\) \{ return pickedCollege; \}\);/.test(pw) && /if \(!college \|\| !\(window\.CPL_TABS && window\.CPL_TABS\.loadScript\)\) return;/.test(pw));
+check("and loads the builder on first use", /window\.CPL_TABS\.loadScript\("college_cpl_workbook\.js", "CPL_COLLEGE_WORKBOOK"/.test(pw));
 
 // The MAP team's notes on one college (Sam, 2026-10-26, S490): the Library's Regenerate
 // on a college's visual lands in cpl-opportunity/notes/<slug>.json, and the page shows it.

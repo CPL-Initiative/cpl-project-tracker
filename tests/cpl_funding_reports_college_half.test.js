@@ -2,22 +2,21 @@
 //
 // Sam, open-asks sheet 7 card 1 (2026-09-30 17:09Z): a person MAP lists as a
 // college's CPL coordinator or primary CPL contact signs in with the reviewer
-// email link and sees that college's reports on My College, read only, for
-// every college MAP lists the address under.
+// email link and sees that college's reports, read only, for every college MAP
+// lists the address under.
 //
 //   A. cpl_funding_my_reports() — who sees what is decided in SQL, from the
 //      verified session: both contact fields, split, through map_colleges on
 //      both sides, closed to anon (PUBLIC *and* anon, since this project's
 //      default privileges grant anon by name), no reviewer address returned.
 //   B. One "newest report for a year counts" rule, shared by the reviewer's
-//      box and My College (CPL_FUNDING_TAB.reports).
+//      box and the college's panel (CPL_FUNDING_TAB.reports).
 //   C. Governance: the new read surface is mapped to DR-09 (Rule 10 a3).
-//   D. The panel says something true in every state: signed out (and the
-//      team phrase alone, which is not a person), not listed, listed with no
-//      report yet, and listed with reports (a correction and a withdrawal).
-//      Since 2026-10-21 (Sam: "move funding to Implementation Funding") it is
-//      drawn on Implementation Funding (college_briefing.js reportsPanel), and
-//      My College links there.
+//   D. The panel, on Implementation Funding (Sam, 2026-10-21: "move funding to
+//      Implementation Funding"; college_briefing.js reportsPanel): drawn for a
+//      person MAP lists, with no report yet or with reports (a correction and a
+//      withdrawal), and hidden for everyone else: signed out, the team phrase
+//      alone (which is not a person), and an address listed nowhere.
 //   E. The loader asks with the person's own token, and only with one.
 //
 // Windows: 6. Run from repo root: `npm test`
@@ -67,7 +66,7 @@ function check(name, cond) { results.push([name, !!cond]); }
   const src = read("cpl_funding.js");
   check("B1: the reviewer's box marks its rows with the shared rule",
     /function reportsFor\(college\) \{\s*return markReports\(/.test(src));
-  check("B2: the rule and the categories are exported for My College",
+  check("B2: the rule and the categories are exported for the college's panel",
     /reports: \{ cats: REPORT_CATS, mark: markReports, total: reportTotal \}/.test(src));
 }
 
@@ -82,7 +81,7 @@ const TOKEN = "header." + "p".repeat(48) + ".sig";
 const NAMES = { 9: "Chaffey College", 12: "Citrus College" };
 function load(opts) {
   opts = opts || {};
-  const dom = new JSDOM('<!doctype html><html><body><div id="college-briefing-root"></div><div id="panel"></div></body></html>',
+  const dom = new JSDOM('<!doctype html><html><body><div id="panel"></div></body></html>',
     { url: "https://example.org/", runScripts: "dangerously" });
   const w = dom.window;
   w.CPL_API = require("../cpl_api.js");   // the page loads it first
@@ -102,19 +101,17 @@ function load(opts) {
     return new Promise(function () {});
   };
   w.requestAnimationFrame = function (cb) { return setTimeout(cb, 0); };
-  const mounts = [];
-  w.CPL_REVIEWER_SIGNIN = { mountInto: function (el, o) { mounts.push(o); el.textContent = "sign-in form"; } };
-  ["cpl_funding_data.js", "cpl_funding.js", "team_phrase.js", "cpl_chat.js", "college_briefing.js"].forEach(function (f) {
+  ["cpl_funding_data.js", "cpl_funding.js", "team_phrase.js", "college_briefing.js"].forEach(function (f) {
     const s = w.document.createElement("script"); s.textContent = read(f); w.document.body.appendChild(s);
   });
   const M = w.CPL_COLLEGE_BRIEFING;
   if (opts.state) Object.assign(M._state, opts.state, opts.token ? { myToken: TOKEN } : {});
   const el = w.document.getElementById("panel");
-  return { w, M, el, calls, mounts };
+  return { w, M, el, calls };
 }
 async function panel(opts) {
   const v = load(opts);
-  v.shown = v.M.reportsPanel(v.el, { invite: opts.invite !== false, returnTab: "implementation-funding" });
+  v.shown = v.M.reportsPanel(v.el);
   for (let i = 0; i < 6; i++) await new Promise((r) => setTimeout(r, 0));
   v.text = v.el.textContent.replace(/\s+/g, " ");
   return v;
@@ -125,35 +122,10 @@ const report = (o) => Object.assign({ college_id: 9, college: "Chaffey", fiscal_
 
 (async function () {
   {
-    // My College links to the panel and carries no reports of its own.
-    const v = load({});
-    const M = v.M, root = v.w.document.getElementById("college-briefing-root");
-    const nav = [];
-    v.w.CPL_TABS = { navigate: (t) => nav.push(t), loadScript: (s2, g, cb) => cb() };
-    M._state.data = { colleges: ["Chaffey College"], summaryByName: {}, nameToId: { "Chaffey College": 9 },
-      raw: { nameToId: { "Chaffey College": 9 } },
-      briefing: { unread: [], leads: [], programs: [], strategyTotal: 0, scenario: "Scenario 2", year: "1" } };
-    M._state.scope = "college"; M._state.college = "Chaffey College";
-    M.render(root);
-    check("D1: My College carries no reports section, and Expand all no longer names one",
-      !root.querySelector('details.cb-sec[data-sec="reports"]') && M._SECTION_IDS.indexOf("reports") === -1);
-    // Sam, 2027-01-01: "the link to the cpl funding expenditure reports ... took me to the internal version ... just the
-    // link that leads to the public funding view is enough."
-    const fold = root.querySelector('details.cb-sec[data-sec="funding"]'), ways = fold ? Array.from(fold.querySelectorAll("a, button")) : [];
-    ways.forEach((b) => { if (b.tagName === "BUTTON") b.click(); });
-    check("D1b: its funding fold holds one way out, to the public funding page on this college's row, and nothing opens the team's own view",
-      ways.length === 1 && ways[0].tagName === "A" && /^funding-model\/\?college=Chaffey/.test(ways[0].getAttribute("href")) && !nav.length && !/expenditure/i.test(fold.textContent),
-      ways.map((b) => b.textContent + " " + b.getAttribute("href")).join(" | "));
-  }
-  {
     const v = await panel({});
-    check("D2: signed out, it says who can read the reports and offers the email link back to this tab",
-      v.shown && /CPL coordinator or primary CPL contact can read/.test(v.text) &&
-      v.mounts.length === 1 && v.mounts[0].returnTab === "implementation-funding");
+    check("D2: signed out, the panel stays hidden and empty", !v.shown && v.el.hidden === true && v.text === "");
     const p = await panel({ phrase: true });
-    check("D3: the team phrase alone is not a person, so it still offers the sign-in", p.mounts.length === 1);
-    const q = await panel({ invite: false });
-    check("D3b: unasked and signed out, the panel stays hidden", q.el.hidden === true && q.text === "");
+    check("D3: the team phrase alone is not a person, so nothing shows", !p.shown && p.el.hidden === true && p.text === "");
   }
   {
     const v = await panel({ token: true, state: { myReports: "ready", myEmail: "coord@citrus.edu",
@@ -162,10 +134,7 @@ const report = (o) => Object.assign({ college_id: 9, college: "Chaffey", fiscal_
       /coord@citrus\.edu/.test(v.text) && /Chaffey College/.test(v.text) && /Citrus College/.test(v.text) &&
       v.el.querySelectorAll("h4.cb-myrep-h").length === 2);
     const n = await panel({ token: true, state: { myReports: "ready", myEmail: "x@y.edu", myRows: [] } });
-    check("D5: listed nowhere, it says so and where a college updates its contacts",
-      /does not list this address/.test(n.text) && /College Contacts/.test(n.text));
-    const h = await panel({ token: true, invite: false, state: { myReports: "ready", myEmail: "x@y.edu", myRows: [] } });
-    check("D5b: unasked and listed nowhere, a curator sees nothing new", h.el.hidden === true);
+    check("D5: listed nowhere, a curator sees nothing new", n.el.hidden === true && n.text === "");
   }
   {
     const v = await panel({ token: true, state: { myReports: "ready", myEmail: "coord@chaffey.edu", myRows: [report({ fiscal_year: null, college: null, reported_by: null })] } });
@@ -179,10 +148,10 @@ const report = (o) => Object.assign({ college_id: 9, college: "Chaffey", fiscal_
       report({ fiscal_year: "2027-28", c4000: 9000, recorded_at: "2027-09-01T00:00:00Z" }),
       report({ fiscal_year: "2027-28", withdrawn: true, reported_by: null, reported_on: null, recorded_at: "2027-09-05T00:00:00Z" })
     ];
-    const v = await panel({ token: true, invite: false, state: { myReports: "ready", myEmail: "coord@chaffey.edu", myRows: rows } });
+    const v = await panel({ token: true, state: { myReports: "ready", myEmail: "coord@chaffey.edu", myRows: rows } });
     const t = v.el.querySelector("table");
     const heads = t ? Array.from(t.querySelectorAll("thead th")).map((th) => th.textContent) : [];
-    check("D6b: a listed person sees their reports without being asked", v.el.hidden === false && !!t);
+    check("D6b: a listed person sees their reports", v.el.hidden === false && !!t);
     check("D7: one column per fiscal year, oldest first", heads.join("|") === "Category|2026-27|2027-28");
     check("D8: the newer report for a year replaces the earlier one, and a withdrawal counts as unreported",
       /Expended to date: \$2,500, over 1 reported fiscal year/.test(v.text));
@@ -221,28 +190,32 @@ const report = (o) => Object.assign({ college_id: 9, college: "Chaffey", fiscal_
     const w = dom.window;
     w.scrollTo = function () {}; w.Element.prototype.scrollIntoView = function () {};
     w.CPL_FUNDING_NO_REMOTE = true;
-    w.fetch = function () { return new Promise(function () {}); };
-    if (opts.intent) w.CPL_FUNDING_REPORTS_INTENT = { focus: true };
+    const mine = [report({ c1000: 1000 })];
+    w.CPL_API = require("../cpl_api.js");
+    w.fetch = function (url) {
+      const rows = /\/rpc\/cpl_funding_my_reports$/.test(String(url)) ? mine : /\/map_colleges\?/.test(String(url)) ? [{ college_id: 9, college_name: "Chaffey College" }] : null;
+      return rows ? Promise.resolve({ ok: true, json: () => Promise.resolve(rows) }) : new Promise(function () {});
+    };
+    if (opts.token) w.CPL_SESSION = { get: () => ({ access_token: TOKEN, email: "coord@chaffey.edu" }) };
     if (opts.public) w.CPL_FUNDING_PUBLIC = true;
-    w.CPL_REVIEWER_SIGNIN = { mountInto: function (el) { el.textContent = "sign-in form"; } };
     ["college_short_names.js", "cpl_funding_data.js", "cpl_funding.js", "team_phrase.js", "college_briefing.js"].forEach(function (f) {
       const sc = w.document.createElement("script"); sc.textContent = read(f); w.document.body.appendChild(sc);
     });
     w.CPL_FUNDING_TAB.boot();
     return w;
   }
-  const asked = fundTab({ intent: true });
-  asked.CPL_FUNDING_TAB.render();
-  for (let i = 0; i < 4; i++) await new Promise((r) => setTimeout(r, 0));
-  const pm = asked.document.getElementById("cplFundMyReports");
-  check("F1: asked from My College, Implementation Funding shows the panel, sign-in included",
-    !!pm && pm.hidden === false && /Your college.s expenditure reports/.test(pm.textContent) && /sign-in form/.test(pm.textContent));
+  const listed = fundTab({ token: true });
+  listed.CPL_FUNDING_TAB.render();   // the tab redraws as its own reads land, while the reports are still on their way
+  for (let i = 0; i < 12; i++) await new Promise((r) => setTimeout(r, 0));
+  const pm = listed.document.getElementById("cplFundMyReports");
+  check("F1: a signed-in person MAP lists for a college finds its reports on Implementation Funding, without asking",
+    !!pm && pm.hidden === false && /Your college.s expenditure reports/.test(pm.textContent) && /\$1,000/.test(pm.textContent));
   const plain = fundTab({});
   plain.CPL_FUNDING_TAB.render();
   for (let i = 0; i < 4; i++) await new Promise((r) => setTimeout(r, 0));
   const pp = plain.document.getElementById("cplFundMyReports");
-  check("F2: unasked and signed out, the mount stays empty and hidden", !!pp && pp.hidden === true && pp.textContent === "");
-  const pub = fundTab({ public: true, intent: true });
+  check("F2: signed out, the mount stays empty and hidden", !!pp && pp.hidden === true && pp.textContent === "");
+  const pub = fundTab({ public: true, token: true });
   pub.CPL_FUNDING_TAB.render();
   check("F3: the public rendering carries no reports mount", !pub.document.getElementById("cplFundMyReports"));
 

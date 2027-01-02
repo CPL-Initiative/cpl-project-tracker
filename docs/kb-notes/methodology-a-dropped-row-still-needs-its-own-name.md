@@ -1,7 +1,7 @@
 ---
 title: A dropped row still needs its own name
 created: 2026-09-17
-updated: 2026-09-17
+updated: 2027-01-02
 tags: [methodology, ui, data-quality, disclosure, my-college]
 kb-status: published
 obsidian-folder: cpl-project-tracker/kb-notes
@@ -9,7 +9,7 @@ related:
   - "[[CLAUDE]]"
 artifacts:
   - kb/_emit_regional_opps_data.py
-  - college_briefing.js
+  - cpl_pathways_occupations.js
 ---
 
 # A dropped row still needs its own name
@@ -55,6 +55,12 @@ dropped row is a claim the room can correct, and a person can only correct a
 claim they can see. **Counts cannot be corrected; names can.** Someone reads
 "Dental Hygienist" in a list of things their college supposedly does not teach
 and says so out loud, which is the whole point of showing a college its own data.
+
+**The name must not say more than the match knows (2027-01-02).** On the college's page in CPL Pathways the three kinds
+first read *Not yours today*, *Name the program* and *Out of scope*, and a college with an active Dental Hygiene degree read
+*Dental Hygienists: Not yours today*. All three now read *Not matched*, and the page's lead says in plain sight that the
+match finds roughly half and that the college may still have a program. The distinction stays on the row, as what MAP holds:
+*Exhibit in MAP*, *Already on its exhibit*, *No exhibit matched*.
 
 ## The test
 

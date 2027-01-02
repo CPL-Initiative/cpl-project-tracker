@@ -277,7 +277,7 @@ const ITEMS = [
     await p.forward();
     check("(e) Forward is its page again", !!page(p) && p.at() === at("/course/WELD%2020/sent") && /^Course: WELD 20,/.test(asked(p)), p.at());
     await click(p, word(page(p), /credentials to adopt first/));
-    check("(d) the credentials open the college's own page", !page(p) && p.at() === "#cpl-pathways/college/Cerritos%20College" && p.title() === CERR, [p.at(), p.title()]);
+    check("(d) the credentials open the college's own page, on the college's side", !page(p) && p.at() === "#cpl-pathways/college/Cerritos%20College/mine" && p.title() === CERR, [p.at(), p.title()]);
     leave(p);
   }
 

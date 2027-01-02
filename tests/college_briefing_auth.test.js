@@ -1,4 +1,5 @@
-// My College (college_briefing.js) — AUTH ON THE WIRE. Sky167, 2026-08-17.
+// A college's facts (college_briefing.js) — AUTH ON THE WIRE. Sky167, 2026-08-17. My College was a tab of its own
+// then; since January 1, 2027 the cards of a college's page in CPL Pathways ask for the same reads, through facts().
 //
 // Sam: "check this function on My College … I think all the colleges are coming
 // up blank on this", against the "What that waiting credit actually is" section
@@ -164,18 +165,18 @@ block("logged out", function () {
   check("logged out still sends the anon apikey", !!h.apikey);
 });
 
-// ── 6. THE REAL REQUEST PATH — the four gated reads on activate() ─────────────
+// ── 6. THE REAL REQUEST PATH — the gated reads of one college's facts ─────────
 // Asserting the helper is not enough: the defect was that the helper's output
-// reached the wire. Drive activate() and read the headers off fetch itself.
+// reached the wire. Ask for a college's facts and read the headers off fetch itself.
 block("real request path", function () {
   const { w, calls, M } = load(function (win) {
     win.localStorage.setItem("cpl_team_pass", "open sesame");
   });
-  M.activate();
+  M.facts("Bakersfield College");
   const gated = calls.filter(function (c) {
     return /map_college_credit_summary|map_college_contacts|map_college_goal2|map_college_cr_unit/.test(c.url);
   });
-  check("activate() issues both of its gated reads", gated.length === 2);
+  check("a college's facts issue both of their first gated reads", gated.length === 2);
   check("⭐ EVERY gated read carries the phrase — the actual bug",
     gated.length > 0 && gated.every(function (c) { return c.headers["x-team-pass"] === "open sesame"; }));
   // map_college_credit_summary is the one behind Sam's screenshot: no row for a

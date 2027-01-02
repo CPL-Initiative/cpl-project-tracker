@@ -11,8 +11,8 @@ artifacts:
   - tests/sierra_feedback_ci_rows.test.js
   - college_briefing.js
   - tests/college_briefing_auth.test.js
-  - tests/my_college_scope.test.js
-  - tests/my_college_sierra_box.test.js
+  - tests/cpl_pathways_mine.test.js
+  - tests/sierra_box_reads.test.js
   - cpl_chat.js
 related:
   - "[[docs/kb-notes/methodology-a-written-backlog-decays-silently]]"

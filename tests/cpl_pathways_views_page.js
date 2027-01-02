@@ -113,10 +113,11 @@ const txt = (n) => (n && n.textContent || "").replace(/\s+/g, " ").trim();
    of courses a college of the same district can stand in for (kb/sister_outcomes.json); elsewhere, the shared-course files by subject; official,
    { ccn, cid }, the state's descriptions. Each may be "down", and `answer` holds them as the page reads them, to change
    while it is up. sierra, her side bar stands in, and `chips` keeps what the tab asked of its floating button. kept, the
-   browser's own store as an earlier page left it ({ local, per }), for a reload. staff, what My College's own file
-   (college_briefing.js) reads for the cards of a college's staff: { summary, contacts, waiting, items }, the rows of each
-   table, { live }, live_metrics.json, each "down" where its read fails, { activity }, the college analysis table's rows, and
-   { slow }, the credit summary waits for landFacts(). A reviewer's session is then one that file takes for a sign-in. */
+   browser's own store as an earlier page left it ({ local, per }), for a reload. staff, what college_briefing.js reads for
+   the cards of a college's staff: { summary, contacts, waiting, items, share }, the rows of each table, { live }, live_metrics.json, each "down" where its read fails, { activity }, the college analysis table's rows, and
+   { slow }, the credit summary waits for landFacts(). A reviewer's session is then one that file takes for a sign-in.
+   jobs, the occupations a college's programs line up with: { at }, which region's file holds each college's and how many
+   rows, or "down", and { files }, each region's file by its slug; `brought` keeps what the site's loader was asked for. */
 async function open(opts) {
   opts = opts || {};
   const dom = new JSDOM('<!doctype html><html><head></head><body><div class="main-container"><div id="tab-cpl-pathways"><div class="main-container"><div id="cpl-pathways-root"></div></div></div></div></body></html>',
@@ -149,13 +150,14 @@ async function open(opts) {
     return want.map((c) => (opts.records || {})[college + "|" + c]).filter(Boolean).map((r) => (few ? { control_number: r.control_number, figure: r.display.figure, counts: r.display.counts, careers: (r.record.program || {}).careers || [], degree_total: null } : r));
   }
   const say = (body, ok) => Promise.resolve({ ok: ok !== false, status: ok === false ? 500 : 200, json: () => Promise.resolve(JSON.parse(JSON.stringify(body))), text: () => Promise.resolve(String(body)) });
-  // What My College's own file reads, each table by its rows; a public reader's tables end in _pub.
+  // What college_briefing.js reads, each table by its rows; a public reader's tables end in _pub.
   function staffAt(url) {
     const S = opts.staff, q = decodeURIComponent(url), id = Number((/college_id=eq\.(\d+)/.exec(q) || [])[1]), give = (x, none) => (x === "down" ? say(null, false) : say(x || none || []));
     if (/\/map_colleges\?/.test(url)) return give(S.colleges, COLLEGES.map((c, i) => ({ college_id: 901 + i, college_name: c, variants: [] })));
     if (/\/map_college_credit_summary(_pub)?\?/.test(url)) return known.then(() => give(S.summary));
     if (/\/map_college_contacts(_pub)?\?/.test(url)) return give(S.contacts);
     if (/\/map_college_cr_(waiting_pub|unit)\?/.test(url)) return give(S.waiting === "down" ? "down" : (S.waiting || []).filter((r) => r.college_id === id));
+    if (/\/map_college_goal2(_pub)?\?/.test(url)) return give(S.share === "down" ? "down" : (S.share || []).filter((r) => r.college_id === id));
     if (/\/program_source_registry\?college_id=/.test(url)) return give([{ college: COLLEGES[id - 901] }]);
     if (/\/program_record_college_items\?/.test(url)) return give(S.items === "down" ? "down" : (S.items || []).filter((r) => r.college === (/[?&]college=eq\.([^&]+)/.exec(q) || [])[1]));
     return /live_metrics\.json/.test(url) ? give(S.live, {}) : null;
@@ -163,6 +165,7 @@ async function open(opts) {
   w.fetch = (url, o) => {
     url = String(url); asked.push({ url, body: o && o.body || "", method: o && o.method || "GET" });
     if (opts.staff) { const own = staffAt(url); if (own) return own; }
+    if (/regional_cpl_opportunity_index\.json/.test(url)) return opts.jobs && opts.jobs.at !== "down" ? say({ colleges: opts.jobs.at }) : say(null, false);
     if (/pathways_index\.json/.test(url)) return opts.down && opts.hold ? held.then(() => say(null, false)) : opts.down || opts.table ? say(null, false) : opts.hold ? held.then(() => say(list)) : say(list);
     if (/program_requirement_records\?select=college,control_number,program_title/.test(url) && opts.table) return say(TABLE.map((r) => Object.assign({}, r, { counts: undefined })));
     if (/program_requirement_records\?select=college,control_number,counts/.test(url) && opts.table) return opts.table === "uncounted" ? say(null, false) : held.then(() => say(TABLE));
@@ -218,13 +221,20 @@ async function open(opts) {
   if (opts.adopt) w.eval(read("adopt_panel.js"));
   if (opts.taught && !opts.loader) w.eval(read("cpl_pathways_taught.js"));
   w.eval(read("cpl_pathways.js"));
+  const brought = [];
   w.CPL_PATHWAYS_TAB.activate();
+  if (opts.jobs) w.CPL_TABS.loadScript = (src, name, cb) => {   // what the page asks for once it stands: the occupations' own file, and one region's
+    const slug = (/^regional_cpl_opportunity_(\w+)\.js$/.exec(src) || [])[1];
+    brought.push(src);
+    if (/^cpl_pathways_(occupations|briefing)\.js$/.test(src)) w.eval(read(src)); else if (slug && (opts.jobs.files || {})[slug]) w[name] = JSON.parse(JSON.stringify(opts.jobs.files[slug]));
+    w.setTimeout(cb, 0);
+  };
   const root = w.document.getElementById("cpl-pathways-root");
   const settle = async () => { for (let i = 0; i < 12; i++) await tick(); };
   const shown = (n) => { for (let x = n; x && x !== root; x = x.parentNode) if (x.hidden) return false; return true; };
   const buttons = () => [...root.querySelectorAll("button")].filter(shown);
   const p = {
-    w, dom, root, asked, local, per, timers, errors, queue, who, settle, shown, buttons, txt, answer, chips,
+    w, dom, root, asked, local, per, timers, errors, queue, who, settle, shown, buttons, txt, answer, chips, brought,
     land: async () => { land(); await settle(); },
     landWays: async () => { landWays(); await settle(); },
     landFields: async () => { landFields(); await settle(); },
@@ -244,7 +254,7 @@ async function open(opts) {
     forward: async () => { w.history.forward(); await tick(20); await settle(); },
     menu: async () => { w.CPL_TABS.navigate("cpl-pathways"); await tick(20); await settle(); },   // the side menu's own press
     leave: async (tab) => { w.CPL_TABS.navigate(tab); await tick(20); await settle(); },
-    rows: () => [...root.querySelectorAll("#cplpw-list tbody button")].filter((b) => /cplpw[lck]-open/.test(b.className)).map(txt),
+    rows: () => [...root.querySelectorAll("#cplpw-list tbody button")].filter((b) => /cplpw[lcko]-open/.test(b.className)).map(txt),
     ways: (box) => [...(box || root).querySelectorAll(".cplps-rows > li .cplps-t")].filter(shown).map(txt),   // the rows of a search or of a college's page
     lead: () => txt(root.querySelector(".cplpf-lead")),
     trail: () => [...root.querySelectorAll(".cplpf-trail li")].map(txt).join(" / "),

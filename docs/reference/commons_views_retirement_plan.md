@@ -51,8 +51,8 @@ Ranked by what breaks first.
    `unified_courses.js`'s `consumeAuthHash` for magic-link return; `cpl_session.js` now owns that (#2775), so confirm
    and drop the coupling in the CCR PR. Inventory each module's load-time work (the courses lesson: a hidden tab ran
    every sign-in).
-9. **Exhibit Adoption feeds CPL Pathways and the college briefing.** `statewide_interactive.js:1879` writes
-   `window.CPL_COLLEGE_CHOICE`; `cpl_pathways.js:4909-5695` and `college_briefing.js:3728-5127` read it.
+9. **Exhibit Adoption opens a college's page in CPL Pathways.** Create Handout (`openHandout` in
+   `statewide_interactive.js`) goes to `#cpl-pathways/college/<name>/mine`, or `#cpl-pathways/mine` with no one college.
 10. **Program Requirements is a hand-off target.** `cpl_pathways.js:5013-5022` writes
     `CPL_PROGRAM_REQUIREMENTS_GOTO` and navigates; `map_team_queue.js:342,360` link it.
 11. **Shared commons.js holds live-looking writes in the Wave 1 code:** `saveRuling` writes `_DOCKET::<case>`

@@ -1589,7 +1589,7 @@
      it", 2026-10-13 22:25Z). A gap the college owns (the catalog and the state file differ,
      MAP names a second course) is the college's to correct, outside the reviewer's confirm:
      the record shows them on one line that opens to the list (collegeLine), and each
-     college's full list is on My College and the MAP team's queue. */
+     college's full list is on its page in CPL Pathways, as its staff read it, and in the MAP team's queue. */
   function escRe(s) { return String(s).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
   function flagsFor(p) {
     var blocks = (p.record && p.record.blocks) || [];
@@ -1658,8 +1658,8 @@
     var several = Object.keys(kinds).length > 1;
     return el("details", { cls: "prh-college-line" }, [
       el("summary", { cls: "prh-differ-line", text: collegeCount(items) }),
-      el("p", { cls: "prh-small prh-quiet", text: "For " + shortCollege(p.college) + " to correct; they do not hold the record back. " +
-        "The college's full list is on My College and in the MAP team's queue." }),
+      el("p", { cls: "prh-small prh-quiet" }, ["For " + shortCollege(p.college) + " to correct; they do not hold the record back. The college's full list is on ",
+        el("a", { href: "#cpl-pathways/college/" + encodeURIComponent(p.college) + "/mine", text: "its page in CPL Pathways" }), " and in the MAP team's queue."]),
       el("ul", {}, items.map(function (i) { return el("li", { text: (several && i.kind ? i.kind + ": " : "") + i.text }); }))]);
   }
   /* ── a course's numbers and its CPL (Sam, 2026-10-10) ──

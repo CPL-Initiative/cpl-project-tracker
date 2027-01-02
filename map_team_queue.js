@@ -334,7 +334,7 @@
     // catalog and the state's Program Course File list different courses (and the
     // few second courses MAP names), the harvest gives the college an item to
     // correct, outside the MAP team's confirm. The Records view shows them on one
-    // line a record; each college reads its own list on My College; this item holds
+    // line a record; each college reads its own list on its page in CPL Pathways; this item holds
     // every college's list, and the MAP team decides when to send each one.
     // Age: the oldest item's record load (a display build restamps every record).
     if (!src.collegeItems) {
@@ -351,8 +351,8 @@
       add({ id: "program-records-college", title: "Program record items for the colleges to correct",
         detail: nItems + (nItems === 1 ? " item" : " items") + " at " + cols.length + (cols.length === 1 ? " college" : " colleges")
           + ": places where a college's catalog and the state's Program Course File list different courses, and "
-          + "second courses MAP names beside a recommendation. Each college reads its own list on My College. "
-          + "Open a college below for its list.",
+          + "second courses MAP names beside a recommendation. Each college reads its own list on its page in CPL Pathways. "
+          + "Open a college below for its list and that page.",
         count: nItems, personWaiting: false, since: oldestLoad,
         colleges: cols.map(function (c) { return { college: c, n: byCol[c] }; }),
         why: "program_record_college_items: each gap a program record's display build gives the college "
@@ -634,7 +634,7 @@
             }).join("") + "</ul></details>";
         }
         return '<details class="mtq-col" data-mtq-college="' + esc(c.college) + '"><summary>' + esc(c.college)
-          + " (" + c.n + ")</summary>" + '<div class="mtq-col-list" aria-live="polite"></div></details>';
+          + " (" + c.n + ")</summary>" + '<div class="mtq-col-list" aria-live="polite"></div>' + staffPageLink(c.college) + "</details>";
       }).join("") + "</div>";
     }
     if (it.names && it.names.length) {
@@ -651,6 +651,13 @@
     }
     h += '<p class="mtq-why">' + esc(it.why) + "</p></div>";
     return h;
+  }
+
+  // A college's page in CPL Pathways as its own staff read it, where its items stand under Records to review.
+  function staffPageLink(college) {
+    var view = "college/" + encodeURIComponent(college) + "/mine";
+    return '<p class="mtq-go"><a href="#cpl-pathways/' + esc(view) + '" data-goto="cpl-pathways" data-view="' + esc(view)
+      + '" aria-label="' + esc("Open the college\u2019s page, " + college) + '">Open the college\u2019s page</a></p>';
   }
 
   // MAP's page for one exhibit: map_links.js's address (COBI loads it first), else the same address spelled here.

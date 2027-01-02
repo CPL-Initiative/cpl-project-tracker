@@ -58,12 +58,12 @@ const txt = V.txt, ANY = "Any college", NONE = "Santiago Canyon College", STAFF 
     // The number said is the number shown: the list's rows; at a college, the credentials that earn credit there, as the
     // list's own first line counts them, or the ones to adopt, the first of them a next step and the rest in their list once
     // all are open; a program or a pathway, its title.
-    const own = /college\/[^/]+$/.test(at), first = own && p.part("Credentials to adopt first"), step = own && p.part("Next steps") ? p.ways(p.part("Next steps")).filter((t) => /^Adopt /.test(t)).length : 0, more = first && [...first.querySelectorAll("button")].find((x) => /^See all \d+$/.test(txt(x)));
+    const own = /college\/[^/]+(\/mine)?$/.test(at), first = own && p.part("Credentials to adopt first"), step = own && p.part("Next steps") ? p.ways(p.part("Next steps")).filter((t) => /^Adopt /.test(t)).length : 0, more = first && [...first.querySelectorAll("button")].find((x) => /^See all \d+$/.test(txt(x)));
     if (more) more.click();
     const one = /\/(pathway|record)\//.test(at), earning = () => +((p.lead().match(/^([\d,]+) credentials? earns? CPL/) || [])[1] || 0);
     const shown = /college\/[^/]+\/credentials$/.test(at) ? earning() : first || step ? (first ? p.ways(first).length : 0) + step : rows;
     // No figure for a course at another college: it opens every program there, or says that catalog has not been read.
-    const every = /^#cpl-pathways\/(programs|college\/[^/]+)$/.test(at) && !n && (rows || p.ways().length ? /^(Each|.+) (C|c)ollege decides on credit from another college\./.test(line) : /is not read yet\.$/.test(line));
+    const every = /^#cpl-pathways\/(programs|college\/[^/]+(\/mine)?)$/.test(at) && !n && (rows || p.ways().length ? /^(Each|.+) (C|c)ollege decides on credit from another college\./.test(line) : /is not read yet\.$/.test(line));
     if (way.includes(COURSE) ? !every : one ? !all.includes(line.split(/ at |\. /)[0]) : n !== shown) differ.push([way.join(" > "), line, at, n, shown]);
     p.w.history.pushState(null, "", "#cpl-pathways/guide"); p.w.CPL_TABS.navigate("cpl-pathways/guide"); p.w.dispatchEvent(new p.w.CustomEvent("cpl-tab-activated", { detail: { tab: "cpl-pathways" } })); await V.tick();
   }

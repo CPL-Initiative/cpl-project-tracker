@@ -1,4 +1,5 @@
-// Every old Commons address lands on its new home (College Collections, step 7 of docs/plans/college_collections_plan.md).
+// Every old Commons address lands on its new home (College Collections, step 7 of docs/plans/college_collections_plan.md), and every
+// address of My College on the college's page in CPL Pathways (Sam, 2027-01-01).
 //
 //   (T) both pages load the table before the router, or no old address would land at all
 //   (L) each row that lands, and an address below it, goes through the real router to its home; no home is itself an old address
@@ -16,7 +17,7 @@ const read = (f) => fs.readFileSync(f, "utf8");
   check("(T) " + f + " loads the table before the router", a > 0 && t > a, a + " " + t);
 });
 
-const TABS = ["dashboard", "commons", "coci-lookup", "exhibits"];
+const TABS = ["dashboard", "commons", "coci-lookup", "exhibits", "cpl-pathways"];
 function land(hash) {
   const dom = new JSDOM("<!doctype html><html><body><nav class=\"cpl-tabs\">" + TABS.map((t) => '<button class="cpl-tab" data-tab="' + t + '">' + t + "</button>").join("") + "</nav>"
     + TABS.map((t) => '<div class="cpl-tab-pane" data-tab="' + t + '"></div>').join("") + "</body></html>", { url: "https://example.org/index.html" + hash, runScripts: "outside-only" }), w = dom.window;
@@ -32,7 +33,7 @@ A.OLD.forEach(([start, , waits]) => {
   [start, start + "/anything"].forEach((x) => {
     const h = "#" + x, got = land(h), want = A.lands(h);
     if (waits) { check("(W) " + h + " still opens its own view", got.hash === h && got.tab === start.split("/")[0], got.hash); return; }
-    check("(L) " + h + " lands on " + want, want && got.hash === want && got.tab === "commons", got.hash + " on " + got.tab);
+    check("(L) " + h + " lands on " + want, want && got.hash === want && got.tab === (/^#cpl-pathways\b/.test(want) ? "cpl-pathways" : "commons"), got.hash + " on " + got.tab);
     check("(L) " + want + " is no old address", !A.home(want), A.home(want));
   });
   if (waits) check("(W) " + start + " names the step or retirement item it waits for", /^(retirement item|step) \d+.*: \S/.test(waits), waits);
@@ -49,6 +50,11 @@ const SUBJECTS = { "": "subjects", "/all": "subjects", "/mq": "subjects", "/mq/c
   "/all/cerritos/AED": "local_codes/at/cerritos/AED", "/disagree/cerritos/AED": "local_codes/at/cerritos/AED", "/noncredit/cerritos": "local_codes/at/cerritos", "/east_los_angeles/A%20S%20L": "local_codes/at/east_los_angeles/A%20S%20L",
   "/long_beach_city/GED/HSET": "local_codes/at/long_beach_city/GED/HSET" };
 Object.keys(SUBJECTS).forEach((k) => { STEP17["#commons/subjects" + k] = "#commons/lists/" + SUBJECTS[k]; });
+/* My College: a college by its own address, in either form it had, keeps the encoding it came with and opens as its staff read it; the bare
+   address asks for a college; its three wider views open every college. */
+const MINE = { "": "mine", "/college/Ca%C3%B1ada%20College": "college/Ca%C3%B1ada%20College/mine", "/Butte%20College": "college/Butte%20College/mine", "/college": "mine", "/district/Peralta": "colleges", "/swp/SD%2FI": "colleges", "/statewide": "colleges" };
+Object.keys(MINE).forEach((k) => { STEP17["#college-briefing" + k] = "#cpl-pathways/" + MINE[k]; });
+["index.html", "CPL_Dashboard.html"].forEach((f) => check("(L) ⭐ " + f + " holds no My College tab, so nothing opens it but its forward", !/college-briefing|CPL_COLLEGE_BRIEFING/.test(read(f))));
 Object.keys(STEP17).forEach((h) => check("(L) ⭐ " + h + " lands on " + STEP17[h], land(h).hash === STEP17[h], land(h).hash));
 /* Retirement item 12: each filter of the old Exhibits list under its name in College Collections, the whole list for a filter with none there, and the
    title editor for any other word, which is read as a title. tests/old_exhibits_list_gone.test.js opens each one on the page. The local-course lookup

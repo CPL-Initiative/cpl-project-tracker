@@ -12,7 +12,7 @@ related:
 artifacts:
   - cpl_chat.js
   - college_briefing.js
-  - tests/my_college_scope_thread.test.js
+  - tests/sierra_one_cobi.test.js
 ---
 
 # A conversation is scoped state — what you send must never exceed what you show
@@ -79,8 +79,8 @@ instruction. It changes which rows are fetched.
 The transcript looked right. The heading looked right. The only place the defect
 existed was the request body. Any check that read the rendered log would have
 passed against the broken build, which is why
-`tests/my_college_scope_thread.test.js` asserts on a `_thread()` seam that
-reports what would be sent.
+the test asserts on a `_thread()` seam that reports what would be sent
+(`tests/sierra_one_cobi.test.js`, part 6).
 
 ## How we got here
 
@@ -109,7 +109,7 @@ Traced by elimination, not by guessing:
 - Clearing a transcript means removing what the turns created (`.cplchat-msg`,
   `.cplchat-fb`), not `innerHTML = ''` — the suggested-questions row lives
   *inside* the log, and wiping it detached `chipsEl` and cost the assistant every
-  starter question. Caught by `my_college_sierra_box.test.js`, not by the new one.
+  starter question. Caught by the older box test, not by the new one.
 
 ## Open questions
 

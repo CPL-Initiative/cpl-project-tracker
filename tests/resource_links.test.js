@@ -39,6 +39,16 @@ const wait = () => new Promise((r) => setTimeout(r, 40));
   check("⭐ (b) every page of this site it names is on disk and published", ours.length === 4 && ours.every((u) => fs.existsSync(u + "index.html") && allow.some((a) => a && (u + "index.html").indexOf(a) === 0)), ours);
   check("(b) every item has a line beside it, and a link opens in its own tab", ul.children.length === L.LINKS.length + 2 && [...ul.children].every((li) => txt(li.querySelector("span"))) && [...ul.querySelectorAll("a")].every((a) => a.target === "_blank" && a.rel === "noopener"));
   check("(b) the file itself is published", allow.includes("resource_links.js"));
+  // My College's fifteen resources left with its tab (January 1, 2027): each stands here or on the Fact Sheet.
+  const had = ["https://map.rccd.edu/cpl_implementation_guide/", "https://map.rccd.edu/statewidecpl/", "https://map.rccd.edu/cpllandingpages/", "https://map.rccd.edu/counselors/",
+    "https://cpldashboardcccco.azurewebsites.net/insights/dashboard", "https://map.rccd.edu/", "https://map.rccd.edu/library", "https://www.asccc.org/pathways-credit"]
+    .concat(["2025/07/07292025-AB-123-Chaptered-Version", "2025/07/credit-for-prior-learning-workplan", "2025/07/vision-2030-report", "2025/06/Scaling-Credit-for-Prior-Learning-in-California",
+      "2024/07/Expected-Economic-Benefits-of-CPL-in-California", "2025/07/2025-CA-Master-Plan-for-Career-Education"].map((f) => "https://map.rccd.edu/wp-content/uploads/" + f + ".pdf"),
+    ["https://www.wiche.edu/wp-content/uploads/2020/10/PLA-Boost-Report-CAEL-WICHE-Revised-Dec-2020.pdf"]);
+  const here2 = L.LINKS.map((x) => x[0]), gone = had.filter((u) => here2.indexOf(u) < 0 && SHEET.indexOf('href="' + u + '"') < 0);
+  check("⭐ (b) every resource My College listed is in this list or on the Fact Sheet", had.length === 15 && !gone.length, gone);
+  check("⭐ (b) the two guides a college's staff read most are in this list, and no link is in it twice", ["cpl_implementation_guide/", "counselors/"].every((u) => here2.includes("https://map.rccd.edu/" + u)) &&
+    [0, 1].every((k) => new Set(L.LINKS.map((x) => x[k])).size === L.LINKS.length));
 
   // ── (c) the window ──
   press(w, w.document.querySelector('#p [data-cpllk="cpl"]'));
