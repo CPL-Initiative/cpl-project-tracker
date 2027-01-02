@@ -4969,7 +4969,7 @@
       file: searchFile, hand: function (college, control) { var p = handFor(college, control); return p ? p.way : null; },
       grantors: function (title) { return awardedBy(title).map(function (c) { return listed(c) || c; }).sort(function (a, b) { return a.localeCompare(b); }); },
       have: saidLast && saidLast.have && saidLast.college === pickedCollege && L.found && saidLast.have === L.q ? saidLast.have : "", countsIn: function (title) { return programsCounting(pickedCollege, title); }, listing: function (codes) { return programsListing(pickedCollege, codes); },
-      adopt: function (c, opener) { requestAdopt(pickedCollege, c, opener); }, jobs: function () { return jobsOf(pickedCollege); }, loadJobs: loadJobs,
+      adopt: function (c, opener) { requestAdopt(pickedCollege, c, opener); }, jobs: function () { return jobsOf(pickedCollege); }, loadJobs: loadJobs, credType: function () { return firstType(pickedCollege); },
       review: roepSession() && pickedCollege ? collegeReview(pickedCollege) : null,
       // For its staff's cards (cpl_pathways_mine.js)
       facts: function () { return collegeFacts(pickedCollege); }, panel: staffPanel,
@@ -5584,6 +5584,10 @@
     ["portfolio-review", "Portfolio review", "Credentials with portfolio review"], ["standardized-assessment", "Standardized assessment", "Standardized assessments"], ["other", "Other", "Credentials of another CPL type"]];
   CRED_TYPES.forEach(function (t) { CREDS[t[0]] = t[2]; });
   function typeId(name) { return String(name || "").toLowerCase().replace(/[^a-z]+/g, "-"); }
+  function firstType(college) {   // the first CPL type with a credential at the college, where By CPL type opens
+    var s = credSet(college), all = s ? s.here.concat(s.could) : [];
+    return CRED_TYPES.map(function (t) { return t[0]; }).filter(function (t) { return all.some(function (r) { return r.y.indexOf(t) >= 0; }); })[0] || "";
+  }
   function isType(f) { return CRED_TYPES.some(function (t) { return t[0] === f; }); }
   function credPass(r, f) { var T = taught(); return isType(f) ? (r.y || []).indexOf(f) >= 0 : !T || T.passes(r, f); }
   // A college's occupations, by the filters of cpl_pathways_occupations.js.

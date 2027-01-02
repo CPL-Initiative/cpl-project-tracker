@@ -13,7 +13,8 @@
 //   (h) a name, an email or a gated table on a public page, and a role only signed-in staff see given to them as open;
 //   (i) a panel left standing beside another college, another side or another reader; the keyboard's place lost as a figure lands;
 //   (j) the page without this file, or without the one that holds the college's facts;
-//   (k) the look: plain words, tokens, titles that are nouns, a control's own name.
+//   (k) the look: plain words, tokens, titles that are nouns, a control's own name;
+//   (l) a way into the college's credentials that opens on nothing, or stands where the college has none of its kind.
 // Run from repo root: `npm test` (or `node tests/cpl_pathways_mine.test.js`).
 const fs = require("fs");
 const V = require("./cpl_pathways_views_page.js");
@@ -338,6 +339,28 @@ const number = (s) => Number(String(s).replace(/[^\d.]/g, ""));
   p.w.close();
   p = await arrive("college_briefing.js");
   check("⭐ (j) where the college's facts never come, the page's own steps and figures stand, and say that a part is missing", p.part("Next steps") && /^Next stepsAdopt OSHA 30/.test(txt(p.part("Next steps"))) && txt(p.part("Next steps")).includes(FAILED) && !!p.fig("programs with low confidence") && !p.part("CPL funding") && !p.errors.length, [txt(p.part("Next steps")), p.errors]);
+  p.w.close();
+
+  // ── (l) the ways into the college's credentials ──
+  const TYPED = Object.assign(clone(CREDS), { types: ["Credit By Exam", "Industry Certification", "Military"] });
+  TYPED.credentials.forEach((c) => { c.y = { "Trade Card A": [1], "Trade Card B": [1, 2], "Trade Card C": [2], "High School Welding": [0] }[c.t] || []; });   // none at Santa Ana is earned by exam
+  const row = (q) => { const c = q.part("Credentials to adopt first"), t = c.querySelector(".cplps-top"); return { head: txt(t.firstElementChild), ways: [...t.querySelectorAll("button")].filter(q.shown), above: !!(t.compareDocumentPosition(c.querySelector(".cplps-rows")) & 4), below: c.querySelectorAll(":scope > .cplps-more").length }; };
+  const outlined = (b) => b.matches(".cplpf-go.second");
+  p = await open(SANTA, { credentials: TYPED });
+  let R = row(p);
+  check("⭐ (l) they stand in one row beside the card's heading, above its rows: two outlined buttons, then two words", R.head === "Credentials to adopt first" && R.above && !R.below && R.ways.map(txt).join("|") === "See all 3|See all credentials|By occupation|By CPL type" && R.ways.map(outlined).join() === "true,true,false,false" && R.ways[0].getAttribute("aria-label") === "See all 3 credentials to adopt", R.ways.map((b) => [txt(b), b.className]));
+  check("⭐ (l) and the page's one filled button stays the first next step", p.root.querySelectorAll(".cplpc .cplpf-go:not(.second)").length === 1 && !!p.part("Next steps").querySelector(".cplpf-go:not(.second)"), [...p.root.querySelectorAll(".cplpc .cplpf-go")].map(txt));
+  await p.press("By CPL type");
+  const kinds = [...p.root.querySelectorAll('#cplpwc-filters [aria-label="CPL type"] > *')].slice(1), chosen = kinds.filter((b) => b.getAttribute("aria-current") === "true");
+  check("⭐ (l) By CPL type opens the first type the college has, with the others beside it", p.at() === at(SANTA, "/credentials/industry-certification") && p.title() === "Industry certifications" && chosen.length === 1 && /^Industry certification/.test(txt(chosen[0])) && kinds.some((b) => b.tagName === "BUTTON" && /^Military/.test(txt(b))), [p.at(), p.title(), kinds.map(txt), chosen.map(txt)]);
+  check("⭐ (l) whose figure is the rows under it", /\(2\)$/.test(txt(chosen[0])) && p.rows().length === 2, [kinds.map(txt), p.rows().length]);
+  p.w.close();
+  p = await open(NORCO, { credentials: Object.assign(clone(TYPED), { credentials: clone(TYPED.credentials).map((c) => Object.assign(c, { y: [] })) }) });
+  check("⭐ (l) a college with no credential of a known type is not offered the types", !p.find("By CPL type") && !!p.find("See all credentials"), p.buttons().map(txt).filter((t) => /^(See|By)/.test(t)));
+  p.w.close();
+  p = await open(SANTA, { credentials: TYPED }, "Partner");
+  R = row(p);
+  check("⭐ (l) a partner's page has the two buttons, and neither of the staff's words", R.ways.map(txt).join("|") === "See all 4|See all credentials" && R.ways.every(outlined), R.ways.map(txt));
   p.w.close();
 
   // ── (k) the look ──

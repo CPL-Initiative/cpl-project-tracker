@@ -22,6 +22,7 @@
 //   adopt(credential, from)  opens Request Adopt for one credential, beside the page; nothing is sent from here
 //   jobs(), loadJobs()       the college's occupations, { n } for how many its list holds: false where no list covers it,
 //                            undefined until loadJobs has read the index, null where it did not load
+//   credType()               the first CPL type with a credential at the college, where By CPL type opens, "" for none
 //   review                   for a signed-in reviewer: read(), the college's records with their checks; fails(record) and
 //                            checks(record), the ones it fails; paint(node, got), the line on its program data. null for
 //                            everyone else.
@@ -99,6 +100,8 @@
       : f.adopt ? [" Another college gives CPL for a course in ", [part(f.adopt), go({ f: "adopt" })], "."] : []);
   }
 
+  function second(b) { b.classList.add("second"); return b; }   // outlined, beside the page's one filled button
+
   /* ── The college's programs, each pathway one row ──
      A student sees the ones where CPL counts, the most credit first; where none does yet, what earns credit at another
      college. A college sees the pathway with the most credit that has a course to open, then the most courses to open.
@@ -124,7 +127,6 @@
     });
     // Both ways into the whole list stand beside the heading, as buttons (Sam, 2027-01-01: "higher up and a bit more
     // conspicuous"). See all programs is the card's filled one; on the staff's own page that is its Next step instead.
-    function second(b) { b.classList.add("second"); return b; }
     if (by === "here" && f.here > 1) foot.appendChild(second(F.next("See all " + num(f.here) + " with CPL", go({ f: "here" }))));
     if (college && f.adopt > 1) foot.appendChild(second(F.next("See all " + num(f.adopt), go({ f: "adopt" })))).setAttribute("aria-label", "See all " + num(f.adopt) + " programs with CPL to adopt");
     var every = F.next(f.all > 1 ? "See all " + num(f.all) + " programs" : "See as a list", go({ list: true }));
@@ -141,7 +143,7 @@
      staff's page the first of them all is a next step (cpl_pathways_mine.js), so this list starts at the second, and the
      ways into the college's credentials and its occupations stand here even where none is left to adopt. */
   function paintCreds(ctx, recs, few, staff) {
-    var F = kit(), K = R(), W = words(), name = W.short(ctx.college), n = recs.length, jobs = staff && ctx.jobs(), l;
+    var F = kit(), K = R(), W = words(), name = W.short(ctx.college), n = recs.length, jobs = staff && ctx.jobs(), type = staff && ctx.credType(), l;
     V.lists.creds = { all: recs, row: row };
     if (!n && !staff) { K.fill(V.creds, []); return; }
     l = !n ? { ul: null, more: F.el("p", "cplps-more") } : K.listed(recs, few, row, "See all " + K.num(n));
@@ -157,9 +159,11 @@
       return F.el("li", null, [F.el("div", null, [title, c.i ? F.el("p", null, c.i) : null]),
         F.el("p", null, [name + " teaches " + K.taught(c.course) + ". ", F.el("b", null, W.many(c.n, "college")), c.n === 1 ? " gives CPL." : " give CPL."]), ask]);
     }
-    l.more.appendChild(F.word("See all credentials", go({ lens: "creds" })));
+    if (n) { l.more.firstChild.className = "cplpf-go second"; l.more.firstChild.setAttribute("aria-label", "See all " + K.num(n) + " credentials to adopt"); }   // the rest of this card's own rows
+    l.more.appendChild(second(F.next("See all credentials", go({ lens: "creds" }))));
     if (jobs || jobs === null) l.more.appendChild(F.word("By occupation" + (jobs ? " (" + K.num(jobs.n) + ")" : ""), go({ lens: "jobs" })));
-    K.fill(V.creds, [K.heading(n ? "Credentials to adopt first" : "Credentials"), l.ul, l.more]);
+    if (type) l.more.appendChild(F.word("By CPL type", go({ lens: "creds", f: type })));
+    K.fill(V.creds, [F.el("div", "cplps-top", [K.heading(n ? "Credentials to adopt first" : "Credentials"), l.more]), l.ul]);
   }
 
   /* ── The general education patterns (Sam, 2026-11-28) ── */

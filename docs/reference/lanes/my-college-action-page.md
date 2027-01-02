@@ -40,7 +40,7 @@ college's page; guarded by `tests/cpl_pathways_occupations.test.js`.
 **Part 1 ([#6200](https://github.com/CPL-Initiative/cpl-project-tracker/pull/6200), January 1) put the cards on the page (`cpl_pathways_mine.js`). Part 2 took the tab away (S881):**
 
 - The fold, its second Sierra and the repeated lists left. `college_briefing.js` keeps what other pages read from it: a college's facts, its funding block, its expenditure reports and the printer.
-- *By occupation (N)* opens the college's occupations as a list (`#cpl-pathways/college/<name>/occupations`, `cpl_pathways_occupations.js`), and *By CPL type* is a group of filters on its credentials list. Both are on the college's side only.
+- *By occupation (N)* opens the college's occupations as a list (`#cpl-pathways/college/<name>/occupations`, `cpl_pathways_occupations.js`), and *By CPL type* its credentials list at the first type it has a credential of, with the other types beside it. Both stand beside the heading of *Credentials to adopt first*, after its two buttons, on the college's side only.
 - *Briefing* downloads a Word file that reads the page's own cards and panels (`cpl_pathways_briefing.js`), so it prints no figure the page does not show.
 - `#college-briefing`, with or without a college, and the old district, region and statewide addresses forward (`commons_addresses.js`). *Create Handout* and Sierra Training's *Try it in: My College* open the college's page.
 - The address `#cpl-pathways/college/<name>/mine` opens a college's page as its own staff read it.
