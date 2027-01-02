@@ -1,7 +1,7 @@
 ---
 title: "Admin tab / the side menu as data — lane state"
 created: 2026-08-28
-updated: 2027-01-01
+updated: 2027-01-02
 tags: [reference, roadmap-lane]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference/lanes
@@ -42,7 +42,7 @@ it stood before the sweep, in [`roadmap_archive_11`](../../roadmap_archive_11.md
 - **This week in the colleges stands in the header's right third** (Sam, January 1, 2027), one sentence at a time, seven seconds each, with the
   colleges it names lit on the range and *Next*, *Pause* and *See all* under it. At 900 pixels and below it stands under the figures. The section
   below the figures is gone; the daily file, `kb/status/front_week.json`, is the same. A new word in `cobi_front.js` takes its blue from `LINK`.
-- **Under *On view*, each name stands above its picture, and CPL Pathways' card turns through six featured programs** (Sam, January 1, 2027), eight
+- **Under *On view*, each name stands above its picture, and CPL Pathways' card turns through six featured programs** (Sam, January 1, 2027; #6211, looked at live), eight
   seconds each, with *Next*, *Pause* and *All pathways* under it. The six are `FEATURED` in `cobi_front.js`, and `tests/front_files.test.js` holds them to
   CPL Pathways' own lists. When a page on the wall changes its look, `node prototype/cobi_front/wall_pictures.js` takes its picture again.
 - **Later, in the same place: a CPL coordinator of the week,** with a picture and a short bio the coordinator sends in (Sam: *"not yet, of course"*).

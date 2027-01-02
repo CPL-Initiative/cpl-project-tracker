@@ -1,8 +1,8 @@
 ---
 title: CI and merge machinery — Decisions & Lessons
 date: 2026-12-01
-updated: 2027-01-01
-prs: [4011, 4027, 4028, 4032, 4042, 4043, 4045, 4046, 4047, 4048, 4052, 4053, 4054, 4056, 4058, 4061, 4138, 4139, 4144, 4148, 4149, 4151, 4154, 4183, 4184, 4185, 4186, 4187, 4188, 4189, 4190, 4591, 4595, 4596, 4599, 4600, 6119]
+updated: 2027-01-02
+prs: [4011, 4027, 4028, 4032, 4042, 4043, 4045, 4046, 4047, 4048, 4052, 4053, 4054, 4056, 4058, 4061, 4138, 4139, 4144, 4148, 4149, 4151, 4154, 4183, 4184, 4185, 4186, 4187, 4188, 4189, 4190, 4591, 4595, 4596, 4599, 4600, 6119, 6223, 6228]
 tags: [lessons, ci, merge, branch-policy, cobix, testing, migrations]
 artifacts:
   - .github/workflows/js-tests.yml
@@ -437,3 +437,21 @@ job writes: give it its own fixture, and print the ledger's `N/N checks passed` 
 - **The night's own build had already failed** at its second conflict, because loads and merges landed while it ran (run
   53099161515). The next one went through once nothing else landed (53109590548). The rule stands in
   [`pipeline_reference`](reference/pipeline_reference.md), section 6.
+
+## S881 (January 2, 2027): an edited verdict, and a day's answers that met the tests at night ([#6228](https://github.com/CPL-Initiative/cpl-project-tracker/pull/6228))
+
+- **A verdict that COBIx edits holds its pull request, and nothing on the page says so.** `scripts/cobix_merge.py` reads an
+  edited comment as no verdict, by design, since any writer can edit one. COBIx cleared [#6223](https://github.com/CPL-Initiative/cpl-project-tracker/pull/6223) at 8:58 PM PT and edited the
+  comment 14 seconds later. Its `test` passed at 9:08 PM, and it stood until the same verdict came as a new comment at 11:28 PM.
+  When a cleared pull request does not merge, compare `updated_at` with `created_at` on COBIx's newest comment, and ask for the
+  same verdict as a new comment.
+- **A file of answers is green in its own pull request and red a build later.** The 391 subject listings ([#6221](https://github.com/CPL-Initiative/cpl-project-tracker/pull/6221),
+  [#6222](https://github.com/CPL-Initiative/cpl-project-tracker/pull/6222)) went live at 8:45 PM PT, and the daily build brought them into the committed files at 10:35 PM. Six tests were red
+  on `main` from 10:41 PM to 12:33 AM, and only their fix merged. Four asked for the answer that a listing had just replaced, and one
+  found a common subject that the listings had put back in use still hidden from a pick list. A check that carries a dated
+  ruling reads the newest saved answer for its college and code now, and the ruled value where none is saved
+  (`tests/newest_subject_answer.py`). Before the next file of answers is applied, run the build with them in a scratch copy, and
+  the tests on what it wrote ([note](kb-notes/methodology-a-test-that-pins-a-generated-figure-fails-on-a-data-refresh.md)).
+- **A scan is as old as the map it reads.** The sixth test named *My College* as a tab that nobody had ruled on. The scan reads
+  the dependency map, which `main` rebuilds once an hour, and the tab had left the site since. It proposes only tabs that the menu
+  holds now.

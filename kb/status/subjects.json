@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "session": 880,
-  "moniker": "Sky 880",
+  "session": 881,
+  "moniker": "Sky 881",
   "run": "a session",
   "decider": "Sam",
-  "handoff": "docs/session_881_handoff.md",
+  "handoff": "docs/session_882_handoff.md",
   "calls": [
     {
       "title": "The noncredit subject title list",
@@ -62,13 +62,21 @@
   ],
   "notes": {},
   "headline": [],
-  "written_at": "2026-12-27T20:22:17Z",
+  "written_at": "2027-01-02T08:44:18Z",
   "project": "subjects",
   "next_step": {
-    "title": "The renumbering of the misfiled courses",
-    "text": "All 130 misfiled courses are ruled. The next renumbering moves them to their subjects, once it is approved."
+    "title": "The move of classes to their ruled common subject",
+    "text": "As of January 2 the list holds 898 classes of 438 common courses, and the move is under way. After it, the renumbering of the 130 misfiled courses follows, once it is approved."
   },
   "changes": [
+    {
+      "at": "2027-01-02T04:47:00Z",
+      "text": "391 listings of local subject codes at 105 colleges are filed as approved (PR 6222). With the 40 filed earlier that day, 431 listings cover 2,929 credit courses."
+    },
+    {
+      "at": "2027-01-02T03:31:00Z",
+      "text": "The list of 898 classes on 438 common courses that move to another common subject is written and checked, the nurse aide classes among them (PRs 6212 and 6217)."
+    },
     {
       "at": "2026-12-27T19:34:00Z",
       "text": "Every subject on the list of disciplines to confirm is ruled, and the rulings are in the live Courses list (PRs 5598 and 5606)."

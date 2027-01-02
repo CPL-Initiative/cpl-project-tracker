@@ -1,7 +1,7 @@
 ---
 title: "Branch policy — the full record (CLAUDE.md offload)"
 created: 2026-08-28
-updated: 2026-12-10
+updated: 2027-01-02
 tags: [reference, branch-policy, auto-merge, ci, claude-md-offload]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference
@@ -449,7 +449,8 @@ push and the full set in the queue; no CI restart for a main-only merge; a red m
   all six `lints (N)` shards green. It reads every comment and review page first. **It merges only with `MERGE_BOT_TOKEN`** (a
   person's or an App's token with contents and pull-requests write): a merge with the built-in token starts no
   workflow, and about thirty start on a push to main (`course-outcomes-load` on `.load` and `supabase-migrate` on
-  `.apply` among them). Without the secret it posts what it would do and merges nothing.
+  `.apply` among them). Without the secret it posts what it would do and merges nothing. **An edited COBIx comment holds a
+  cleared PR, and nothing on the PR says so:** ask for the same verdict as a new comment ([lessons](../ci_merge_lessons.md), S881).
 - **A migration applies only from `main`** (Sam, 2026-12-01): `supabase-migrate.yml` runs on a push to `main` that
   changes `kb/migrations/.apply`, after the PR merges; a push to a `claude/**` branch applies nothing.
 - **A red main is a stop.** `cor-wave-intake.yml`'s dry run (which opens a wave's load PR) refuses unless main's last

@@ -455,11 +455,11 @@ Sierra Assistant into Sierra AI and sunset the separate assistant"*). One module
 `cpl_chat.js`, builds two kinds of box, each with its own scope, surface and
 starters: `CPL_CHAT.open({question?, send?})` opens one body-level box full
 screen over whatever tab is showing (surface `cobi-assistant`, no scope; Sierra
-Training's "Try it in: Sierra" and "Save & ask Sierra", the Where To? router and
-My College's last resort call it), and `CPL_CHAT.mountInto(host, surface)` docks
-a box in My College. A `#chatbot` link lands on the home tab with Sierra AI open
-over it. Her feedback ratings carry `page: 'cobi-sierra'` (My College's keep
-`cobi-tab`). The widget injects all of its CSS (`ensureChatCss`), so neither
+Training's "Try it in: Sierra" and "Save & ask Sierra" and the Where To? router
+call it), and `CPL_CHAT.mountInto(host, surface)` docks a box inside a tab, which
+no page does since My College left (S881, #6220). A `#chatbot` link lands on the home
+tab with Sierra AI open over it. Her feedback ratings carry `page: 'cobi-sierra'` (a
+docked box's, `cobi-tab`). The widget injects all of its CSS (`ensureChatCss`), so neither
 HTML carries any. `cpl_chat.js` (a self-contained **static** asset — NOT regenerated
 by `excel_to_dashboard.py`) POSTs `{query, session_id}` to the shared Supabase
 Edge Function **`cpl-chat`** and streams the answer over SSE (`event: sources`

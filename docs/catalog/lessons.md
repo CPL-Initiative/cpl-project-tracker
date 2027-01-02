@@ -28,7 +28,7 @@ Workstream scratchpads. A dated section is appended at every checkpoint.
 | [CCR Convergence lessons — doctrine, mind-meld, and the batch ladder](../ccr_convergence_lessons.md) | `ccr_convergence_lessons.md` | 2026-07-03 |  |
 | [CCR merge-workspace epic — lessons (Session 71)](../ccr_merge_workspace_lessons.md) | `ccr_merge_workspace_lessons.md` | 2026-06-24 |  |
 | [CER v2 — the triage-first single-surface redesign (+ MAP Export)](../cer_v2_redesign_lessons.md) | `cer_v2_redesign_lessons.md` | 2026-07-09 |  |
-| [CI and merge machinery — Decisions & Lessons](../ci_merge_lessons.md) | `ci_merge_lessons.md` | 2026-12-01 | 2027-01-01 |
+| [CI and merge machinery — Decisions & Lessons](../ci_merge_lessons.md) | `ci_merge_lessons.md` | 2026-12-01 | 2027-01-02 |
 | [CIP Crosswalk tab + the CIP site (lessons)](../cip_crosswalk_lessons.md) | `cip_crosswalk_lessons.md` | 2026-07-14 |  |
 | [CIP Crosswalk tab + the CIP site — archived lessons (2026-07-14 → 2026-07-17)](../cip_crosswalk_lessons_archive.md) | `cip_crosswalk_lessons_archive.md` | 2026-07-14 | 2026-08-14 |
 | [COBI Activities Tab reorg — lessons (SkyPlan)](../activity_reorg_lessons.md) | `activity_reorg_lessons.md` | 2026-07-21 |  |
@@ -36,9 +36,9 @@ Workstream scratchpads. A dated section is appended at every checkpoint.
 | [COBI Memory tab + MAP Data Quality register — lessons](../cobi_memory_tab_lessons.md) | `cobi_memory_tab_lessons.md` | 2026-07-26 |  |
 | [COBI org layer — the C&I subsite pilot + Our Process tab (lessons)](../co_platform_orglayer_lessons.md) | `co_platform_orglayer_lessons.md` | 2026-07-14 |  |
 | [COBI summary-data tools — lessons & roadmap](../cobi_summary_tools_lessons.md) | `cobi_summary_tools_lessons.md` | 2026-08-03 | 2026-08-03 |
-| [COBI — the masthead rename and the Mamba brand layer](../cobi_lessons.md) | `cobi_lessons.md` | 2026-06-19 | 2026-09-04 |
+| [COBI — the masthead rename and the Mamba brand layer](../cobi_lessons.md) | `cobi_lessons.md` | 2026-06-19 | 2027-01-02 |
 | [College & district identity — lessons](../college_identity_lessons.md) | `college_identity_lessons.md` | 2026-08-12 | 2026-08-12 |
-| [College action page & MAP-team queue — lessons](../college_action_page_lessons.md) | `college_action_page_lessons.md` | 2026-08-09 | 2026-10-14 |
+| [College action page & MAP-team queue — lessons](../college_action_page_lessons.md) | `college_action_page_lessons.md` | 2026-08-09 | 2027-01-02 |
 | [College Collections (CC): lessons](../college_collections_lessons.md) | `college_collections_lessons.md` | 2026-12-25 | 2026-12-31 |
 | [College CPL landing-page link sync — lessons](../cpl_landing_pages_lessons.md) | `cpl_landing_pages_lessons.md` | 2026-06-25 |  |
 | [College-scoped occupation → CPL crosswalk (SJCOE ↔ San Joaquin Delta) — lessons](../delta_college_crosswalk_lessons.md) | `delta_college_crosswalk_lessons.md` | 2026-08-19 |  |

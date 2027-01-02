@@ -1,7 +1,7 @@
 ---
 title: cpl-project-tracker docs — Index
 created: 2026-05-27
-updated: 2027-01-01
+updated: 2027-01-02
 tags: [meta, index, obsidian-target]
 kb-status: internal
 obsidian-folder: cpl-project-tracker
@@ -79,10 +79,10 @@ Every document in `docs/`, by lane. Rebuild with `python3 kb/_build_docs_index.p
 | Doctrine (behavior-shaping) | 6 | [`catalog/doctrine.md`](catalog/doctrine.md) |
 | KB notes | 641 | [`catalog/kb-notes.md`](catalog/kb-notes.md) |
 | Lessons docs | 99 | [`catalog/lessons.md`](catalog/lessons.md) |
-| Workstream docs | 126 | [`catalog/workstream-docs.md`](catalog/workstream-docs.md) |
+| Workstream docs | 127 | [`catalog/workstream-docs.md`](catalog/workstream-docs.md) |
 | Reference (pull-side) | 87 | [`catalog/reference.md`](catalog/reference.md) |
 | Session handoffs | 831 | [`catalog/session-handoffs.md`](catalog/session-handoffs.md) |
-| **total** | **1790** | |
+| **total** | **1791** | |
 <!-- /generated:corpus -->
 
 Not covered by a lane catalog:
@@ -133,6 +133,7 @@ Authoritative external sources we've cached:
 - [`reference/`](reference/) — ASCCC / COCI / CCN-CID source documents
 
 ## Update history
+- **2027-01-02 (Sky 881, a twentieth checkpoint, that saves):** 391 more listings of local subject codes live, so that round of 431 is complete; My College gone, with its sections on a college's own page; no blue word in dark mode; occupations that meet the program they are named for, on a college's page; six featured pathways that take turns on COBI's front page; three rows out of the College of the Siskiyous' reading; tests that read each code's newest saved answer, after a night's build turned `main` red; the ruled course moves under way. The handoff is [`session_882_handoff.md`](session_882_handoff.md).
 - **2027-01-01 (Sky 881, a nineteenth checkpoint, light, that saves):** a college's page in CPL Pathways opens on its staff's next steps, the first part of their homepage; *This week in the colleges* in the header of COBI's front page; the public tour of the CPL sites; 40 more listings of local subject codes live; statewide benchmarks that say *Applied units*; the 551 course moves read again and answered by Sam kind by kind, with nothing moved yet, and every nurse aide course for Health Care Ancillaries; College of the Siskiyous read whole and loaded; the day's live readings and load records on `main`. The handoff is [`session_882_handoff.md`](session_882_handoff.md).
 - **2027-01-01 (Sky 881, an eighteenth checkpoint, light, that saves):** outcome lists for San Bernardino Valley College and Compton College from public lists of their own outlines, for 248 courses that older lists had passed over, and for 505 courses from their college's outline of the same title, with 188,845 rows of outcomes on file; one bar for a search or a question on every page of CPL Pathways, and a pointer that shows the next step; very light gray titles in dark mode; My College on its way to becoming the staff homepage; the star system on hold as a team draft; the apply for the 551 courses on `main`, with nothing moved yet. The handoff is [`session_882_handoff.md`](session_882_handoff.md).
 - **2027-01-01 (Sky 881, a seventeenth checkpoint, that saves):** 81 more listings of local subject codes filed under their common subject; Crafton Hills College and Santiago Canyon College show their own outlines again, and a read takes only the outlines its list names for the college; 551 courses listed with a planned home each, for the next renumbering; a rule that gives a course its college's outline of the same title under another code; two screenwriting exhibits under their own names; College Collections lists that fit a narrow pane; three colleges read whole as Sam's delegate, and Compton's 530 outlines read from a public list; the plan and the mock for college-branded and statewide CPL sites, a draft for the team in the Library. The handoff is [`session_882_handoff.md`](session_882_handoff.md).
@@ -140,4 +141,3 @@ Authoritative external sources we've cached:
 - **2027-01-01 (Sky 881, a fifteenth checkpoint, that saves):** outcome lists for 868 courses at six colleges (Cañada, Grossmont, Palomar, Foothill, Laney and Santa Ana), from their own reports, Word files and outlines not read for them before; the courses that are left, by cause; 76 courses in their college's own words; six applies that wait for a new access token. The handoff is [`session_882_handoff.md`](session_882_handoff.md).
 - **2027-01-01 (Sky 881, a fourteenth checkpoint, that saves):** the third round of rereads, 845 lists for 432 courses at five colleges, with 183,926 rows of outcomes on file; the newer public key on every page; Sierra's links follow renamed credentials; a queue of applies that waits for a new access token; a shorter handoff. The handoff is [`session_882_handoff.md`](session_882_handoff.md).
 - **2027-01-01 (Sky 881, a thirteenth checkpoint, that saves):** COBI's blue masthead on the funding page, so every public page has it; the College Courses list rebuilds itself every night; outlines for renamed courses, two rounds of rereads and the Los Angeles library, with 183,081 rows of outcomes on file; a build that needs `main` to itself. The handoff is [`session_882_handoff.md`](session_882_handoff.md).
-- **2026-12-31 (Sky 881, a twelfth checkpoint, that saves):** 622 renamed courses take the outline on file under their newer code, and 87 outlines stand at their own course; 593 more rows of SLOs and objectives at eleven colleges; the Commons card counts a college's full read; 377 catalog credentials name their issuer. The handoff is [`session_882_handoff.md`](session_882_handoff.md).

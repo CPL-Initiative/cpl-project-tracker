@@ -1,7 +1,7 @@
 ---
 title: "COBI dark mode / the one theme control — lane state"
 created: 2026-09-08
-updated: 2027-01-01
+updated: 2027-01-02
 tags: [reference, roadmap-lane, ui, dark-mode]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference/lanes
@@ -55,7 +55,7 @@ because the invisible wordmark is the symptom that invites the wrong fix:
 
 ✅ **IN DARK NO WORD IS BLUE** (Sam, January 1, 2027, 11:09 AM PT: *"i don't love the blue font--would be better just white or very light gray"*;
 1:33 PM PT, on figures and a linked title still blue: *"the blue font doesn't look good to me, better to have it white..."*). A title or a figure takes
-`--seal-blue-text`, `#ECE9E2` ([#6185](https://github.com/CPL-Initiative/cpl-project-tracker/pull/6185), [#6190](https://github.com/CPL-Initiative/cpl-project-tracker/pull/6190)). **A word a reader clicks takes `--link-text`:** the cobalt in light, white in both dark blocks. An edge, a ring, a bar
+`--seal-blue-text`, `#ECE9E2` ([#6185](https://github.com/CPL-Initiative/cpl-project-tracker/pull/6185), [#6190](https://github.com/CPL-Initiative/cpl-project-tracker/pull/6190)). **A word a reader clicks takes `--link-text` (#6224, looked at live; #6225):** the cobalt in light, white in both dark blocks. An edge, a ring, a bar
 or a check box keeps `--cobalt`. A page's own link role turns white and keeps the blue as `--link-mark`; `library/piece_header.js` does both for every published
 Library piece. A script another page runs too writes `var(--link-text, var(--cobalt))`: the funding page has no such role. On paper a word stays blue, and so does one on a light patch. Guards: `tests/dark_words_white.test.js`, and `npm run a11y -- --dark`, which names a blue word on a dark ground.
 
@@ -268,17 +268,14 @@ them here is how two copies drift.
 ⭐ **TRIAGE RANKS BY COLOR PAIR FIRST**, then blast radius — one color decision
 however many selectors wear it. It reads a saved report, so it is free.
 
-**NEXT (S250) — 38 dark findings left, and ONE token is 10 of them.** Triaged
-by color pair on the S249 post-sweep run:
+**The sweep is clean in dark:** all 307 views we ship pass contrast, size and width (January 2, 2027, with #6224 and #6225 in). The 38 findings of S250 and
+their table: [`roadmap_archive_13`](../../roadmap_archive_13.md).
 
-| n | worst | pair | what it is |
-|---:|---:|---|---|
-| **10** | 3.06:1 | `#7A7A74` on the dark grounds | ⭐ **`--text-faint` carrying essential text.** Its own dark-block comment says *decorative only — never essential text*, so every one of these is a SITE using the wrong role, not a bad token value. `--text-muted` is the fix, per site. ✅ RULED (item 12): the Implementation Funding sites moved to `--text-muted`. |
-| 5 | 3.21:1 | `#7C7A72` · `#838382` · `#888888` · `#6D6D6B` | near-faint greys, all 3.2–4.4:1 — one step from AA |
-| 4 | 1.11:1 | `#ECE9E2` on `#CFCBB2` / `#F1F5F9` | themed ink on a **raw light ground** that stays light in dark — the grounds S249 did not reach |
-| 3 | 2.82:1 | `#8B6800` / `#B89133` on warm darks | `--mustard-text`'s LIGHT value painting in dark |
+**NEXT (S881):** (1) TMC Builder's dark green and amber words on the night ground (`#065f46`, `#92400e` in `tmc_builder.js`), which the sweep does not paint;
+(2) the vault's own page sources take the white roles when each is next published; (3) the contrast check reads a word against its ancestors' grounds alone
+(`scripts/a11y.js`), so a word over a ground drawn beside it passes: score it on the page's own picture where the two differ.
 
-⚠️ **Do the raw light grounds with the pattern S249 proved**:
+⚠️ **A raw light ground takes the pattern S249 proved**:
 `var(--surface-1, <the same value>)` — light byte-identical, dark raised. And
 **re-measure both themes and diff the lists**, which is what caught the three
 regressions this run.
@@ -291,8 +288,6 @@ The light `--surface-1`/`--surface-2`, the funding tab's `--text-faint` sites mo
 phantom-token declarations pointed at real roles. The detail moved verbatim to `docs/cobi_lessons.md` (*Moved from the
 cobi-dark-mode lane, S469*). Guard: `tests/phantom_token_repair.test.js` + `cpl_theme`.
 
-**Still open here, none of it ruled:** printing while in dark mode (above); the
-raw light grounds `#CFCBB2` / `#F1F5F9` that stay light in dark; the near-faint
-grays one step from AA.
+**Still open here, not ruled:** printing while in dark mode (above). The two raw light grounds named here before, `#CFCBB2` and `#F1F5F9`, stand in no view now.
 
 ✅ **axe on the internal tabs (S494 sweep, S495 fixes):** select-name (#2498); nested-interactive, color-contrast and target-size (#2500); CER Procedures' seed (#2501). Guards `tests/axe_select_names.test.js`, `tests/axe_serious_pass.test.js`; detail in `docs/cpl_funding_lessons.md` S495. **S880 ran every view we ship (311 targets, 2026-12-28) and mended what it found** (#5697, #5698, #5699): the check now measures a word in a mixed color or on a gradient where it stands, and a small control in the middle of the window. All 259 COBI targets pass on the new front, light and dark (#5701).
