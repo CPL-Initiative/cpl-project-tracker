@@ -346,6 +346,7 @@ function byId(items) {
     it && it.colleges.length === 2 && it.colleges[0].college === "Cerritos College" && it.colleges[0].n === 3 &&
     it.colleges[1].college === "Norco College" && it.colleges[1].n === 1);
   check("college items: aged by the oldest record load", it && it.ageDays === 3);
+  check("college items: \u2b50 the item says where a college reads its own list, by that page's name today", it && / on its page in CPL Pathways\. /.test(it.detail) && !/My College/.test(SRC), it && it.detail);
   const failed = byId(API._buildQueue(Object.assign({}, FULL, { collegeItems: null }), NOW))["program-records-college"];
   check("college items: a failed read is unknown, never zero", failed && failed.state === "unknown" && failed.count !== 0);
   const none = byId(API._buildQueue(Object.assign({}, FULL, { collegeItems: [] }), NOW))["program-records-college"];
@@ -384,6 +385,13 @@ function byId(items) {
     lines[0].open = false; lines[0].dispatchEvent(new w.Event("toggle"));
     lines[0].open = true; lines[0].dispatchEvent(new w.Event("toggle"));
     check("college items: a list read once is not read again", asked.length === 1);
+    const go = Array.from(lines).map((l) => l.querySelector(".mtq-go a")), moved = [];
+    check("college items: \u2b50 each line opens its college's page as its staff read it, and the list leaves the word in place",
+      go.every(Boolean) && go[0].getAttribute("href") === "#cpl-pathways/college/Cerritos%20College/mine" && go[1].getAttribute("href") === "#cpl-pathways/college/Norco%20College/mine" &&
+      go[0].textContent === "Open the college\u2019s page" && go[0].getAttribute("aria-label") === "Open the college\u2019s page, Cerritos College", go.map((a) => a && a.outerHTML));
+    w.CPL_TABS = { navigate: function (t, v) { moved.push(t + "/" + v); } };
+    go[0].click();
+    check("college items: \u2b50 and the press goes there", moved.join() === "cpl-pathways/college/Cerritos%20College/mine", moved);
     lines[1].open = true; lines[1].dispatchEvent(new w.Event("toggle"));
     return new Promise((r) => setTimeout(r, 20));
   }).then(function () {
