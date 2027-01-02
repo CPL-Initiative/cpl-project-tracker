@@ -1,0 +1,2786 @@
+{
+ "what": "supabase-migrate: one committed SQL file applied through the Management API",
+ "file": "kb/migrations/2027-01-02_s881_subject_codes_job8_b5_rest.sql",
+ "name": "s881_subject_codes_job8_b5_rest",
+ "version": "20270102044705",
+ "sha256": "bb2aac968bec3273e24890c855362467081ee145febdd9c7015b65170de16bec",
+ "run": "53249941574",
+ "attempt": "1",
+ "project": "work-plan",
+ "project_ref": "hvuwhnbuahrtptokpqfh",
+ "nets": {
+  "one_transaction": true,
+  "declared_rows": {
+   "public.kb_curation": 391
+  },
+  "rewrites": [],
+  "backup_tables": {
+   "public.kb_curation": "public.kb_curation_backup_m20270102044705"
+  },
+  "note": "a backup table with no rows is dropped; one that holds rows is the undo's source",
+  "declared_max": {
+   "public.kb_curation": {
+    "max": 391,
+    "key": [
+     "course_id",
+     "field"
+    ],
+    "literal_rows": 391
+   }
+  },
+  "max_note": "add-only: any count from 0 to the max loads; each skipped row is named with its reason under load.skipped; rows past the max went to public.load_overflow, never the live table, and are named under load.overflow"
+ },
+ "status": 201,
+ "response": "[{\"migrate_report\":{\"max\":{\"public.kb_curation\":391},\"loaded\":{\"public.kb_curation\":391},\"skipped\":[],\"inserted\":[{\"key\":{\"field\":\"subject_decision\",\"course_id\":\"SUBJ:college_of_the_sequoias|SMED|credit\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"subject_decision\",\"course_id\":\"SUBJ:laney|WDTEC|credit\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"subject_decision\",\"course_id\":\"SUBJ:contra_costa|LARAZ|credit\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"subject_decision\",\"course_id\":\"SUBJ:butte|AGS|credit\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"subject_decision\",\"course_id\":\"SUBJ:los_angeles_city|GAD|credit\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"subject_decision\",\"course_id\":\"SUBJ:mt_san_jacinto|IPP|credit\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"subject_decision\",\"course_id\":\"SUBJ:merritt|MEDAS|credit\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"subject_decision\",\"course_id\":\"SUBJ:sacramento_city|SURVY|credit\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"subject_decision\",\"course_id\":\"SUBJ:rio_hondo|GAD|credit\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"subject_decision\",\"course_id\":\"SUBJ:mt_san_antonio|HT|credit\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"subject_decision\",\"course_id\":\"SUBJ:chabot|GEOS|credit\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"subject_decision\",\"course_id\":\"SUBJ:ohlone|BSM|credit\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"subject_decision\",\"course_id\":\"SUBJ:miracosta|MAP|credit\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"subject_decision\",\"course_id\":\"SUBJ:city_of_san_francisco|HCT|credit\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"subject_decision\",\"course_id\":\"SUBJ:los_angeles_trade_technical|PRPLTEK|credit\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"subject_decision\",\"course_id\":\"SUBJ:mt_san_jacinto|AUD|credit\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"subject_decision\",\"course_id\":\"SUBJ:american_river|ELTRN|credit\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"subject_decision\",\"course_id\":\"SUBJ:lake_tahoe_community|MOA|credit\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"subject_decision\",\"course_id\":\"SUBJ:chabot|ESYS|credit\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"subject_decision\",\"course_id\":\"SUBJ:city_of_san_francisco|PHST|credit\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"subject_decision\",\"course_id\":\"SUBJ:long_beach_city|BARB|credit\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"subject_decision\",\"course_id\":\"SUBJ:evergreen_valley|EDIT|credit\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"subject_decision\",\"course_id\":\"SUBJ:lemoore|ELET|credit\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"subject_decision\",\"course_id\":\"SUBJ:lemoore|MM|credit\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"subject_decision\",\"course_id\":\"SUBJ:bakersfield|MEDS|credit\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"subject_decision\",\"course_id\":\"SUBJ:san_diego_miramar|MLTT|credit\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"subject_decision\",\"course_id\":\"SUBJ:merced|AOM|credit\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"subject_decision\",\"course_id\":\"SUBJ:los_medanos|MANGT|credit\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"subject_decision\",\"course_id\":\"SUBJ:oxnard|MST|credit\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"subject_decision\",\"course_id\":\"SUBJ:yuba|SPECH|credit\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"subject_decision\",\"course_id\":\"SUBJ:merced|DRON|credit\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"subject_decision\",\"course_id\":\"SUBJ:west_los_angeles|GAD|credit\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"subject_decision\",\"course_id\":\"SUBJ:butte|HIM|credit\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"subject_decision\",\"course_id\":\"SUBJ:cerro_coso_community|SORL|credit\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"subject_decision\",\"course_id\":\"SUBJ:orange_coast|MARA|credit\"},\"table\":\"public.kb_curation\"},{\"key\":{\"field\":\"subject_decision\",\"cour",
+ "load": {
+  "max": {
+   "public.kb_curation": 391
+  },
+  "loaded": {
+   "public.kb_curation": 391
+  },
+  "skipped": [],
+  "inserted": [
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:college_of_the_sequoias|SMED|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:laney|WDTEC|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:contra_costa|LARAZ|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:butte|AGS|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:los_angeles_city|GAD|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:mt_san_jacinto|IPP|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:merritt|MEDAS|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:sacramento_city|SURVY|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:rio_hondo|GAD|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:mt_san_antonio|HT|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:chabot|GEOS|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:ohlone|BSM|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:miracosta|MAP|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:city_of_san_francisco|HCT|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:los_angeles_trade_technical|PRPLTEK|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:mt_san_jacinto|AUD|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:american_river|ELTRN|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:lake_tahoe_community|MOA|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:chabot|ESYS|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:city_of_san_francisco|PHST|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:long_beach_city|BARB|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:evergreen_valley|EDIT|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:lemoore|ELET|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:lemoore|MM|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:bakersfield|MEDS|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:san_diego_miramar|MLTT|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:merced|AOM|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:los_medanos|MANGT|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:oxnard|MST|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:yuba|SPECH|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:merced|DRON|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:west_los_angeles|GAD|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:butte|HIM|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:cerro_coso_community|SORL|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:orange_coast|MARA|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:folsom_lake|MEDTEC|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:merritt|HLTOC|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:orange_coast|INHL|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:cerritos|NPD|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:sacramento_city|RAILR|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:allan_hancock|REC|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:palomar|CMPST|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:coalinga|COM|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:mt_san_jacinto|ED|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:santa_rosa_junior|ESHP|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:college_of_the_desert|G|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:east_los_angeles|ENG TEK|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:los_angeles_trade_technical|GAD|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:mendocino|WOD|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:foothill|AHS|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:yuba|MCOMM|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:coastline_community|BC|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:pasadena_city|HLSC|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:los_angeles_trade_technical|SWM|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:skyline|ESTM|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:college_of_the_redwoods|AQUA|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:laney|M/SVN|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:chaffey|CISGAME|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:lemoore|COM|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:chaffey|IETMECH|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:solano_community|OCED|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:rio_hondo|ORTH|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:palomar|ZEVTEC|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:fullerton|WELL|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:rio_hondo|RDIO|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:lake_tahoe_community|COM|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:lake_tahoe_community|PEH|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:rio_hondo|TCED|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:coalinga|IMT|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:santa_ana|INFO|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:reedley|NAT|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:modesto_junior|CHEMT|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:san_diego_city|CRES|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:mt_san_jacinto|HEP|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:san_bernardino_valley|PSYTCH|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:college_of_the_desert|RED|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:clovis_community|REHT|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:palo_verde|SPE|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:woodland_community|SPECH|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:citrus|SPWG|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:merced|VIRT|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:cuesta|PDS|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:el_camino|GPM|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:skyline|BARB|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:los_angeles_trade_technical|ST MAIN|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:southwestern|ES/S|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:santa_rosa_junior|HLC|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:santa_monica|PV|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:college_of_alameda|LIS|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:los_angeles_trade_technical|OPMAINT|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:bakersfield|WOOD|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:coalinga|AET|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:shasta|AGVIT|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:diablo_valley|BUSEN|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:college_of_the_redwoods|CET|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:college_of_the_sequoias|CINA|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:lemoore|DIME|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:rio_hondo|DSCI|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:copper_mountain|G|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:east_los_angeles|GAD|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:long_beach_city|LEARN|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:riverside_city|MIL|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:antelope_valley|REC|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:modesto_junior|ELIC|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:irvine_valley|SRM|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:los_angeles_trade_technical|ELECL|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:santiago_canyon|INFO|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:norco|ALR|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:allan_hancock|MB|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:norco|SCA|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:copper_mountain|SP|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:merced|ALLH|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:moreno_valley|ALR|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:monterey_peninsula|ARTV|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:college_of_the_canyons|CCE|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:modesto_junior|ENSCI|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:coastline_community|MCOM|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:oxnard|PG|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:mt_san_antonio|AGAG|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:shasta|AGSA|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:moorpark|ANPH|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:ventura|ANPH|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:mt_san_antonio|APIS|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:barstow_community|BCTT|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:college_of_the_canyons|BEERST|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:oxnard|BRS|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:city_of_san_francisco|BSEN|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:los_angeles_pierce|BSICSKL|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:city_of_san_francisco|BSMA|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:copper_mountain|BUAA|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:chaffey|CISHDSP|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:mt_san_antonio|CISM|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:san_joaquin_delta|CIVIL|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:city_of_san_francisco|CLAS|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:modesto_junior|COLSK|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:cuesta|DIST|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:santa_rosa_junior|ENST|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:los_angeles_harbor|ENV|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:los_angeles_trade_technical|ENV|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:modesto_junior|FAMLF|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:san_jose_city|HEALTH SCIENCE (HSCI)|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:san_jose_city|HEALTH SCIENCES (HSCI)|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:santa_rosa_junior|HLE|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:modesto_junior|HUMSR|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:cerro_coso_community|INDE|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:city_of_san_francisco|LI S|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:santa_rosa_junior|LIR|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:college_of_the_desert|LIS|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:fullerton|METL|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:irvine_valley|MS|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:glendale_community|MTLGY|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:los_angeles_trade_technical|OFF MCH|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:porterville|OFFT|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:long_beach_city|OSHA|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:mt_san_jacinto|OTEC|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:college_of_the_siskiyous|PEFI|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:sierra|RISE|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:west_valley|SJST|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:san_bernardino_valley|TECALC|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:bakersfield|TECM|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:merritt|ENVST|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:allan_hancock|WFTL|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:foothill|ALTW|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:fresno_city|DEVSER|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:grossmont|FACS|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:santa_monica|IXD|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:cerro_coso_community|MIDW|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:rio_hondo|OENG|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:san_diego_city|BCAS|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:madera|DEVSER|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:santa_rosa_junior|DRD|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:reedley|DEVSER|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:santa_barbara_city|TIS|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:bakersfield|ACDV|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:madera|MM|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:citrus|STEM|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:santa_rosa_junior|CSKL|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:evergreen_valley|DLIT|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:lassen|PGT|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:mt_san_antonio|ACCS|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:grossmont|PDSS|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:los_angeles_city|CO TECH|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:skyline|EDAC|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:victor_valley|MERT|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:los_angeles_southwest|Q CNTRL|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:southwestern|REC|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:san_jose_city|DISABLED STUDENTS PROGRAMS AND SERVICES (DSPS)|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:moreno_valley|IAT|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:allan_hancock|SPECI|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:glendale_community|BUSOT|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:orange_coast|HTEL|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:orange_coast|IMVR|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:allan_hancock|LBRY|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:ohlone|LSP|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:crafton_hills|EA|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:sierra|SKDV|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:san_diego_mesa|ALLH|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:orange_coast|CFT|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:san_diego_city|DMPR|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:grossmont|HESC|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:mission|INS|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:de_anza|LART|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:contra_costa|LIBST|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:palo_verde|NSC|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:contra_costa|PUBSR|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:skyline|ADAP|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:ohlone|AF|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:san_diego_miramar|AUDI|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:lake_tahoe_community|CAO|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:folsom_lake|CISA|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:east_los_angeles|COLLEGE|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:mendocino|EGR|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:west_valley|ELED|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:saddleback|FA|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:pasadena_city|FLNG|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:yuba|LEARN|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:chabot|LIBS|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:folsom_lake|LTAT|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:college_of_the_desert|RDG|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:santiago_canyon|TELV|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:mt_san_antonio|ARTZ|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:los_angeles_valley|ASIAN|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:evergreen_valley|ATHM|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:barstow_community|BARB|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:merritt|BLDGM|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:victor_valley|CARDEV|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:crafton_hills|CHC|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:lassen|CMS|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:los_angeles_southwest|CO TECH|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:moorpark|COL|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:los_angeles_southwest|COLLEGE|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:sacramento_city|COMDE|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:allan_hancock|COMPC|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:victor_valley|CONTCH|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:evergreen_valley|DESGN|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:evergreen_valley|DISP|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:lassen|DRA|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:foothill|EDAC|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:allan_hancock|EDTC|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:taft|EDTC|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:sacramento_city|ENGLB|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:glendale_community|ENRTE|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:glendale_community|ENV|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:los_angeles_valley|ENVSTDS|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:solano_community|FLNG|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:lassen|FOLK|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:moorpark|GR|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:college_of_the_desert|HEALTH SCIENCES|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:copper_mountain|HHA|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:victor_valley|HISTH|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:allan_hancock|HLCR|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:cerro_coso_community|ICC|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:evergreen_valley|II|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:sacramento_city|INDS|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:santa_rosa_junior|KAQUA|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:san_diego_city|LBAS|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:san_jose_city|LIBRARY STUDIES (LIB)|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:berkeley_city|LIS|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:butte|LIS|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:merritt|LIS|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:butte|LM|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:san_bernardino_valley|LPPS|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:college_of_the_desert|MESA|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:copper_mountain|NA|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:santa_rosa_junior|NRA|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:sierra|NRSA|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:glendale_community|OA|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:mt_san_jacinto|ORA|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:mt_san_antonio|PAP|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:grossmont|PDEO|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:pasadena_city|PHCA|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:chabot|PHEACJUD|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:victor_valley|RESPIRATORY THERAPY|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:santa_monica|SCI|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:columbia|SKLDV|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:san_diego_city|SOLR|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:crafton_hills|SOWO|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:allan_hancock|SPCOM|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:santa_monica|STUGOV|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:glendale_community|T ED|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:el_camino|TMAT|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:madera|VESL|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:coalinga|VNPT|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:rio_hondo|VOCB|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:reedley|WGSS|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:antelope_valley|CA|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:ventura|DM|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:coastline_community|FN|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:grossmont|OT|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:glendale_community|AT|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:rio_hondo|HOSP|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:grossmont|FS|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:cuesta|HOSP|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:bakersfield|HOSP|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:clovis_community|FN|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:clovis_community|HOSP|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:copper_mountain|HOSP|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:clovis_community|OT|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:american_river|GLST|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:orange_coast|NS|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:victor_valley|CHEMH|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:de_anza|LS|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:santa_monica|OT|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:cypress|CTRP|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:american_river|PLUMB|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:cerritos|ENGT|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:taft|CTRP|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:diablo_valley|PLUMB|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:west_valley|BUSN|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:las_positas|BUSN|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:palomar|AIS|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:college_of_the_desert|CART|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:bakersfield|COMP|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:santa_rosa_junior|EMLS|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:cypress|ENGT|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:long_beach_city|COSA|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:diablo_valley|EET|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:rio_hondo|ENGT|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:college_of_the_desert|AIS|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:laney|E/ET|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:columbia|COMP|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:santa_barbara_city|COMP|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:college_of_the_sequoias|COMP|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:cuesta|EET|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:moorpark|ENGT|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:college_of_marin|COMP|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:riverside_city|ENP|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:moreno_valley|ENP|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:norco|ENP|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:reedley|FAME|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:college_of_the_sequoias|ET|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:lemoore|COMP|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:taft|BUSN|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:santiago_canyon|READ|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:east_los_angeles|EET|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:bakersfield|EMLS|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:fullerton|READ|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:long_beach_city|READ|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:cerritos|READ|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:victor_valley|CART|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:imperial_valley|AIS|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:mt_san_antonio|ENGT|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:santa_ana|EMLS|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:palomar|READ|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:mt_san_antonio|READ|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:imperial_valley|READ|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:modesto_junior|READ|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:irvine_valley|RD|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:miracosta|READ|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:rio_hondo|READ|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:west_los_angeles|EET|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:american_river|CALJA|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:college_of_alameda|APPR|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:cabrillo|READ|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:fresno_city|EMLS|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:college_of_the_desert|ENGT|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:contra_costa|COMP|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:college_of_the_desert|DSPS|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:san_diego_city|DSPS|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:city_of_san_francisco|DSPS|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:butte|DSPS|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:san_bernardino_valley|READ|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:allan_hancock|READ|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:de_anza|READ|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:san_diego_mesa|DSPS|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:oxnard|READ|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:santa_ana|READ|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:mt_san_antonio|DSPS|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:santa_barbara_city|DSPS|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:cerritos|EMLS|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:crafton_hills|READ|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:lassen|READ|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:long_beach_city|CART|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:skyline|COMP|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:san_diego_miramar|DSPS|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:victor_valley|ELS|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:long_beach_city|HS|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:mission|INF|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:college_of_the_redwoods|READ|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:cypress|READ|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:yuba|READ|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:barstow_community|NUAS|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:cuesta|NAST|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:riverside_city|NNA|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:santa_barbara_city|CNA|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:southwestern|CNA|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:los_angeles_city|NRS HCA|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:los_angeles_harbor|NRS HCA|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:los_angeles_mission|NRS HCA|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:los_angeles_southwest|NRS HCA|credit"
+    },
+    "table": "public.kb_curation"
+   },
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:columbia|NURSE|credit"
+    },
+    "table": "public.kb_curation"
+   }
+  ],
+  "overflow": []
+ },
+ "ledger_status": 201,
+ "ledger_response": "[]"
+}
