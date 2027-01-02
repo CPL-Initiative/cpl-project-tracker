@@ -1,5 +1,5 @@
 {
- "_what": "Receipt for kb/migrations/2027-01-02_s881_subject_codes_job8_b5_rest.sql: 354 rows for 263 local subject codes at 104 colleges, 2183 credit courses, each code under its common subject. kb_curation INSERTs under 17 cohorts: 16 batches and the remaining listings.",
+ "_what": "Receipt for kb/migrations/2027-01-02_s881_subject_codes_job8_b5_rest.sql: 353 rows for 262 local subject codes at 104 colleges, 2180 credit courses, each code under its common subject. kb_curation INSERTs under 17 cohorts: 16 batches and the remaining listings.",
  "migration": "kb/migrations/2027-01-02_s881_subject_codes_job8_b5_rest.sql",
  "rollback": "kb/migrations/2027-01-02_s881_subject_codes_job8_b5_rest_rollback.sql",
  "table": "public.kb_curation",
@@ -51,7 +51,7 @@
    "decided_at: the day of that yes",
    "a refusal while the yes is not filled in",
    "a read-back that counts each batch and names a key not filed",
-   "27 rows left out, under held"
+   "28 rows left out, under held"
   ]
  },
  "live_read_before": {
@@ -59,10 +59,10 @@
   "query": "the 381 keys of the 16 batches and the remaining listings, any field",
   "result": "not read yet"
  },
- "declared_rows": "-- declared-rows: public.kb_curation 354 max (add-only)",
+ "declared_rows": "-- declared-rows: public.kb_curation 353 max (add-only)",
  "counted": {
-  "main": "faffb43f0d",
-  "credit_courses": 2183,
+  "main": "abde883b18",
+  "credit_courses": 2180,
   "by_batch": {
    "batch_5": {
     "rows": 9,
@@ -129,14 +129,14 @@
     "credit_courses": 10
    },
    "remaining_listings": {
-    "rows": 199,
-    "credit_courses": 1416
+    "rows": 198,
+    "credit_courses": 1413
    }
   },
   "credit_courses_on_active_programs": 1044,
-  "noncredit_courses_left_alone": 380,
+  "noncredit_courses_left_alone": 378,
   "moved_since_staged": 0,
-  "codes_with_no_common_subject": 18,
+  "codes_with_no_common_subject": 17,
   "codes_with_this_common_subject_already": 271,
   "codes_with_another_common_subject": 65
  },
@@ -302,6 +302,15 @@
    "local_title": "Composite and Fabrication Technology",
    "credit_courses": 3,
    "why": "two of its three courses are composites, and palomar CMPST, Composites, goes to PLST; both readers say PLST"
+  },
+  {
+   "course_id": "SUBJ:orange_coast|NS|credit",
+   "batch": "remaining_listings",
+   "staged_common_code": "ASTR",
+   "second_reading": "ENGR",
+   "local_title": "Natural Science",
+   "credit_courses": 3,
+   "why": "the catalog describes all three credit courses as engineering design projects; a second reading says ENGR, Engineering"
   },
   {
    "course_id": "SUBJ:riverside_city|ENP|credit",
@@ -3572,19 +3581,6 @@
    "batch": "batch_8"
   },
   {
-   "course_id": "SUBJ:orange_coast|NS|credit",
-   "common_code": "ASTR",
-   "local_title": "Natural Science",
-   "was": {
-    "common_code": null,
-    "common_source": null
-   },
-   "credit_courses": 3,
-   "noncredit_courses": 2,
-   "active_credit_courses": 0,
-   "batch": "remaining_listings"
-  },
-  {
    "course_id": "SUBJ:oxnard|BRS|credit",
    "common_code": "ETHN",
    "local_title": "Border Studies",
@@ -4989,10 +4985,10 @@
    "batch": "batch_7"
   }
  ],
- "rows_md5": "271d5078abeb17355af4381838121089",
+ "rows_md5": "46b9bc6639e6f7d37e59d5949c1b614c",
  "rows_md5_rule": "md5 of each INSERT row's course_id, a tab and its value, joined by newline, in course_id order; taken again once the yes is filled in",
  "left_alone": [
-  "the 380 noncredit courses under these codes: antelope_valley CA 1, bakersfield EMLS 13, bakersfield MEDS 4, berkeley_city LIS 3, cabrillo READ 1, chabot ESYS 10, city_of_san_francisco DSPS 20, coastline_community BC 4, coastline_community FN 1, college_of_alameda LIS 1, college_of_the_desert CART 31, college_of_the_desert DSPS 16, college_of_the_desert LIS 4, college_of_the_redwoods READ 1, college_of_the_siskiyous PEFI 3, columbia COMP 5, contra_costa LARAZ 2, cuesta HOSP 4, cuesta PDS 4, cypress CTRP 13, evergreen_valley DLIT 9, evergreen_valley EDIT 4, evergreen_valley II 1, folsom_lake LTAT 1, foothill ALTW 6, fresno_city EMLS 20, long_beach_city BARB 7, long_beach_city COSA 33, long_beach_city LEARN 2, long_beach_city READ 4, los_angeles_pierce BSICSKL 14, madera VESL 3, merritt LIS 3, merritt MEDAS 6, mission INS 3, modesto_junior ELIC 15, moorpark COL 3, moreno_valley ALR 1, mt_san_antonio ACCS 29, norco ALR 1, norco SCA 1, ohlone BSM 13, orange_coast NS 2, oxnard PG 1, reedley DEVSER 2, san_bernardino_valley PSYTCH 2, san_bernardino_valley READ 1, san_jose_city DISABLED STUDENTS PROGRAMS AND SERVICES (DSPS) 8, san_jose_city HEALTH SCIENCES (HSCI) 3, santa_barbara_city COMP 2, santa_barbara_city DSPS 2, santa_rosa_junior EMLS 32, santa_rosa_junior LIR 1, sierra RISE 1, sierra SKDV 1, yuba LEARN 2",
+  "the 378 noncredit courses under these codes: antelope_valley CA 1, bakersfield EMLS 13, bakersfield MEDS 4, berkeley_city LIS 3, cabrillo READ 1, chabot ESYS 10, city_of_san_francisco DSPS 20, coastline_community BC 4, coastline_community FN 1, college_of_alameda LIS 1, college_of_the_desert CART 31, college_of_the_desert DSPS 16, college_of_the_desert LIS 4, college_of_the_redwoods READ 1, college_of_the_siskiyous PEFI 3, columbia COMP 5, contra_costa LARAZ 2, cuesta HOSP 4, cuesta PDS 4, cypress CTRP 13, evergreen_valley DLIT 9, evergreen_valley EDIT 4, evergreen_valley II 1, folsom_lake LTAT 1, foothill ALTW 6, fresno_city EMLS 20, long_beach_city BARB 7, long_beach_city COSA 33, long_beach_city LEARN 2, long_beach_city READ 4, los_angeles_pierce BSICSKL 14, madera VESL 3, merritt LIS 3, merritt MEDAS 6, mission INS 3, modesto_junior ELIC 15, moorpark COL 3, moreno_valley ALR 1, mt_san_antonio ACCS 29, norco ALR 1, norco SCA 1, ohlone BSM 13, oxnard PG 1, reedley DEVSER 2, san_bernardino_valley PSYTCH 2, san_bernardino_valley READ 1, san_jose_city DISABLED STUDENTS PROGRAMS AND SERVICES (DSPS) 8, san_jose_city HEALTH SCIENCES (HSCI) 3, santa_barbara_city COMP 2, santa_barbara_city DSPS 2, santa_rosa_junior EMLS 32, santa_rosa_junior LIR 1, sierra RISE 1, sierra SKDV 1, yuba LEARN 2",
   "the same letters at other colleges, held since December 16 (kb/reference/subjects_d1_peer_votes_2026-12-16.csv): AQUA (line 66), ca_ada (Aquatics), college_of_san_mateo (Aquatics)",
   "English as a second subject for city_of_san_francisco BSEN, asked with the pick of Business: the value holds one common subject"
  ],
@@ -5007,22 +5003,21 @@
    "SWM (line 123)"
   ],
   "kb/status/held_subject_codes.json": [
-   "Folsom Lake MEDTEC (4 courses)",
-   "San Diego Miramar MLTT (3)",
-   "Sierra RISE (2)",
-   "Cerro Coso MIDW (7)",
-   "Grossmont OT (3)",
-   "Foothill ALTW (2)",
-   "American River CALJA (2)",
-   "Grossmont FACS (2)",
-   "Orange Coast NS (1)",
-   "American River PLUMB (1)",
-   "Diablo Valley PLUMB (1)",
-   "Diablo Valley EET (1)",
-   "Cypress CTRP (1)",
-   "Rio Hondo OENG (1)",
-   "Grossmont PDSS (1)",
-   "Santiago Canyon READ (1)"
+   "cerro_coso_community MIDW (7 credit courses)",
+   "folsom_lake MEDTEC (4 credit courses)",
+   "grossmont OT (3 credit courses)",
+   "san_diego_miramar MLTT (3 credit courses)",
+   "american_river CALJA (2 credit courses)",
+   "foothill ALTW (2 credit courses)",
+   "grossmont FACS (2 credit courses)",
+   "american_river PLUMB (1 credit course)",
+   "cypress CTRP (1 credit course)",
+   "diablo_valley EET (1 credit course)",
+   "diablo_valley PLUMB (1 credit course)",
+   "grossmont PDSS (1 credit course)",
+   "rio_hondo OENG (1 credit course)",
+   "santiago_canyon READ (1 credit course)",
+   "sierra RISE (1 credit course; 1 noncredit course stays)"
   ],
   "kb/subject_title_hunt/20261125_stray_codes_a_person_picks.md": [
    "Santa Ana INFO",
@@ -5046,14 +5041,14 @@
  },
  "m_id_flags": {
   "courses_with_another_discipline": 907,
-  "of_credit_courses": 2183,
+  "of_credit_courses": 2180,
   "on_common_courses": 742,
   "listed_apart_on_a_state_number": 111,
   "note": "COBIx's lists, compared here course by course with this main. No M-ID card changes here, and no list of moves is made; those courses are the Courses lane's work under the December 10 rule."
  },
  "done_when": {
   "expect": {
-   "filed": 354,
+   "filed": 353,
    "by_batch": {
     "b5": 9,
     "b6": 10,
@@ -5071,14 +5066,14 @@
     "b18": 10,
     "b19": 10,
     "b20": 10,
-    "rest": 199
+    "rest": 198
    },
    "yes_not_filled_in": 0,
-   "rows_md5": "271d5078abeb17355af4381838121089"
+   "rows_md5": "46b9bc6639e6f7d37e59d5949c1b614c"
   },
   "sql": "with mine as (select course_id, value, split_part(reviewer_email, '-', 4) as batch from public.kb_curation where field = 'subject_decision' and reviewer_email in ('subjects-lr-job8-b5-20270101@bot', 'subjects-lr-job8-b6-20270101@bot', 'subjects-lr-job8-b7-20270101@bot', 'subjects-lr-job8-b8-20270101@bot', 'subjects-lr-job8-b9-20270101@bot', 'subjects-lr-job8-b10-20270101@bot', 'subjects-lr-job8-b11-20270101@bot', 'subjects-lr-job8-b12-20270101@bot', 'subjects-lr-job8-b13-20270101@bot', 'subjects-lr-job8-b14-20270101@bot', 'subjects-lr-job8-b15-20270101@bot', 'subjects-lr-job8-b16-20270101@bot', 'subjects-lr-job8-b17-20270101@bot', 'subjects-lr-job8-b18-20270101@bot', 'subjects-lr-job8-b19-20270101@bot', 'subjects-lr-job8-b20-20270101@bot', 'subjects-lr-job8-rest-20270101@bot')) select json_build_object('filed', (select count(*) from mine), 'by_batch', (select json_object_agg(batch, n order by batch) from (select batch, count(*) as n from mine group by batch) b), 'yes_not_filled_in', (select count(*) from mine where value like '%SAMS_YES%'), 'rows_md5', (select md5(string_agg(course_id || chr(9) || value, chr(10) order by course_id collate \"C\")) from mine)) as live",
   "file_read_back": {
-   "filed": 354,
+   "filed": 353,
    "by_batch": {
     "b5": 9,
     "b6": 10,
@@ -5096,14 +5091,14 @@
     "b18": 10,
     "b19": 10,
     "b20": 10,
-    "rest": 199
+    "rest": 198
    },
    "yes_not_filled_in": 0,
    "not_filed": 0,
    "not_filed_first_40": []
   },
-  "then": "the daily sync carries the 354 keys into kb/status/subject_decisions.json"
+  "then": "the daily sync carries the 353 keys into kb/status/subject_decisions.json"
  },
  "undo": "Apply kb/migrations/2027-01-02_s881_subject_codes_job8_b5_rest_rollback.sql through kb/migrations/.apply: it deletes the cohorts' rows whose value is unchanged; a key a person saved since stays. One batch alone: keep its cohort as the only one in the first condition and set the declared count to its rows.",
- "tested": "on a throwaway Postgres 16 inside the runner's own nets (scripts/supabase_migrate.py wrap()): refused with nothing written while the yes is not filled in; with a sample yes, 354 rows and nothing beside them, the words read back as typed, the done_when as expected with the count of each batch and the md5 of every row, the file's own read-back the same; a second run changes nothing; one batch undone alone leaves the others, and so do the remaining listings; the rollback restores the table, and a second one is refused; a person's earlier save stays, and the file's read-back names its key. kb/subject_decisions.py, read with the 354 decisions in place, gives each of the 354 the subject in its row ahead of the older code. kb/_build_local_subject_titles.py, run the same way, changes those 354 rows of 10,442 and no other: each shows that subject as a person's decision, and the printed names and the noncredit decisions stay"
+ "tested": "on a throwaway Postgres 16 inside the runner's own nets (scripts/supabase_migrate.py wrap()): refused with nothing written while the yes is not filled in; with a sample yes, 353 rows and nothing beside them, the words read back as typed, the done_when as expected with the count of each batch and the md5 of every row, the file's own read-back the same; a second run changes nothing; one batch undone alone leaves the others, and so do the remaining listings; the rollback restores the table, and a second one is refused; a person's earlier save stays, and the file's read-back names its key. kb/subject_decisions.py, read with the 353 decisions in place, gives each of the 353 the subject in its row ahead of the older code. kb/_build_local_subject_titles.py, run the same way, changes those 353 rows of 10,442 and no other: each shows that subject as a person's decision, and the printed names and the noncredit decisions stay"
 }

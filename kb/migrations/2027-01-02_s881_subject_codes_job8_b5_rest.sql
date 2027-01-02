@@ -1,5 +1,5 @@
--- declared-rows: public.kb_curation 354 max
--- 354 rows for 263 local subject codes at 104 colleges, 2183 credit courses, each code filed under its common subject (S881).
+-- declared-rows: public.kb_curation 353 max
+-- 353 rows for 262 local subject codes at 104 colleges, 2180 credit courses, each code filed under its common subject (S881).
 -- Sam's yes: __SAMS_YES__
 -- The file refuses, with nothing written, if a row still holds the unfilled token: the last statement but one reads it back inside the transaction.
 --   Batch 5, 9 rows, 99 credit courses:
@@ -173,7 +173,7 @@
 --     SJST    Social Justice Studies under ETHS, 1 credit course: west_valley
 --     TECALC  Technical Calculations under MATH, 1 credit course: san_bernardino_valley
 --     TECM    Technical Mathematics under MATH, 1 credit course: bakersfield
---   Remaining listings, 199 rows, 1416 credit courses:
+--   Remaining listings, 198 rows, 1413 credit courses:
 --     WFTL    Wildland Fire Logistics under FIRE, 32 credit courses: allan_hancock
 --     ALTW    Adaptive Learning: Transition to Work under DSPS, 28 credit courses: foothill
 --     DEVSER  Developmental Services under DSPS, 20 credit courses: fresno_city
@@ -295,7 +295,6 @@
 --     HOSP    Hospitality under HOSP, 2 credit courses: copper_mountain
 --     OT      Office Technology under BSOT, 2 credit courses: clovis_community
 --     GLST    (no printed name) under SOCS, 1 credit course: american_river
---     NS      Natural Science under ASTR, 3 credit courses: orange_coast
 --     CHEMH   Chemistry Honors under CHEM, 1 credit course: victor_valley
 --     LS      Learning Strategies under COUN, 1 credit course: de_anza
 --     OT      Occupational Therapy under OCTA, 1 credit course: santa_monica
@@ -373,7 +372,7 @@
 --     READ    Reading under READ, 1 credit course: college_of_the_redwoods
 --     READ    Reading under READ, 1 credit course: cypress
 --     READ    Reading under READ, 1 credit course: yuba
--- LEFT OUT. 27 rows wait for a word: an earlier answer, or a second reading of the courses, says another subject than the staged one:
+-- LEFT OUT. 28 rows wait for a word: an earlier answer, or a second reading of the courses, says another subject than the staged one:
 --   mt_san_jacinto IPP (batch 5, 9 credit courses, staged SLNG): the filing of December 16, 2026 reads these letters as SLNA, Sign Language, American (kb/reference/subjects_d1_peer_votes_2026-12-16.csv, line 33).
 --   santa_rosa_junior ESHP (batch 9, 5 credit courses, staged ENTR): the answer of January 1, 2027 keeps small business in Business, and the Entrepreneurship codes of thirteen other colleges read BUSI.
 --   skyline ESTM (batch 10, 6 credit courses, staged HVAC): the filing of December 16, 2026 reads these letters as CNST, Construction Technology (kb/reference/subjects_d1_peer_votes_2026-12-16.csv, line 19).
@@ -397,6 +396,7 @@
 --   santa_rosa_junior NRA (remaining listings, 1 credit course, staged NRSR): the answer of January 1, 2027 puts every nurse aide course under HTEC, Health Care Ancillaries.
 --   sierra NRSA (remaining listings, 1 credit course, staged NRSR): the answer of January 1, 2027 puts every nurse aide course under HTEC, Health Care Ancillaries.
 --   columbia SKLDV (remaining listings, 1 credit course, staged LSKL): its one credit course serves students with verified disabilities; a second reading says DSPS.
+--   orange_coast NS (remaining listings, 3 credit courses, staged ASTR): the catalog describes all three credit courses as engineering design projects; a second reading says ENGR, Engineering.
 --   riverside_city ENP (remaining listings, 10 credit courses, staged ENTR): the answer of January 1, 2027 keeps small business in Business, and its course 50 stands on BUSI M1286, kept in Business on December 18, 2026.
 --   moreno_valley ENP (remaining listings, 8 credit courses, staged ENTR): the answer of January 1, 2027 keeps small business in Business, and its course 50 stands on BUSI M1286, kept in Business on December 18, 2026.
 --   norco ENP (remaining listings, 8 credit courses, staged ENTR): the answer of January 1, 2027 keeps small business in Business, and its course 50 stands on BUSI M1286, kept in Business on December 18, 2026.
@@ -420,7 +420,7 @@
 --   batch 20            12bdd5efabf721a09df490488dc437bef3426e5cec35d2ec225ed2b30b10c72c
 --   remaining listings  edbf59fe4255aace1e56f8d74f12c2de999475727b06106b469a55a0d5646b1f
 -- Two fields of the value differ from them: source and decided_at carry Sam's typed yes and its day.
--- On the Subjects page 271 codes show this common subject already and 65 show another one and 18 show none:
+-- On the Subjects page 271 codes show this common subject already and 65 show another one and 17 show none:
 --   contra_costa LARAZ HIST to ETHN, sacramento_city SURVY ENGT to ENSP, miracosta MAP HLTH to HEIT, lake_tahoe_community MOA HTEC to HEIT,
 --   bakersfield MEDS RSPT to HTEC, los_medanos MANGT BUSI to MGMT, oxnard MST INDT to BIOL, merced DRON ITIS to UASY, orange_coast MARA INDT to TRNS,
 --   palomar CMPST MACH to PLST, foothill AHS ARTS to HLTH, yuba MCOMM FTVE to BRDC, coastline_community BC HTEC to HEIT, laney M/SVN BUSI to MGMT,
@@ -439,14 +439,14 @@
 --   antelope_valley CA none to ITIS, coastline_community FN none to FDNT, grossmont OT none to HTEC, glendale_community AT none to AVIA,
 --   rio_hondo HOSP none to HOSP, grossmont FS none to FCSH, cuesta HOSP none to HOSP, bakersfield HOSP none to HOSP, clovis_community FN none to FDNT,
 --   clovis_community HOSP none to HOSP, copper_mountain HOSP none to HOSP, clovis_community OT none to BSOT, american_river GLST none to SOCS,
---   orange_coast NS none to ASTR, de_anza LS none to COUN, santa_monica OT none to OCTA, reedley FAME none to MANU, college_of_the_sequoias ET none to ELEC.
+--   de_anza LS none to COUN, santa_monica OT none to OCTA, reedley FAME none to MANU, college_of_the_sequoias ET none to ELEC.
 -- 263 of the older codes are COBI's own picks of November 28, 2026 (kb/subject_title_hunt/20261128_common_picks_tail.csv for 216, and
 -- _slate2.csv for 47); 73 read from the subject map (kb/reference/subject_discipline_map.json), which reads a code by its letters.
 -- A saved decision is read first (kb/subject_decisions.py, resolve), so the insert alone wins over the pick and over the subject map. was keeps the older code.
 -- Each row names one college's listing: the same letters at another college keep what they have.
--- The 380 noncredit courses under these codes keep what they have. No course card changes here.
--- Counted on main faffb43f0d: 2183 credit courses, 1044 of them on active programs, no count moved since the rows were staged. No earlier file on main
--- holds any of the 354 keys; the live read of the keys is in the receipt (live_read_before).
+-- The 378 noncredit courses under these codes keep what they have. No course card changes here.
+-- Counted on main abde883b18: 2180 credit courses, 1044 of them on active programs, no count moved since the rows were staged. No earlier file on main
+-- holds any of the 353 keys; the live read of the keys is in the receipt (live_read_before).
 -- INSERT only, ON CONFLICT DO NOTHING: a key a person saves before the apply keeps that person's save. One cohort for each batch, and one for the
 -- remaining listings.
 -- Privacy (Rule 10 a3): a subject code, a title and the cohort id per row; no student or staff detail. kb/governance_surface_map.json maps
@@ -779,7 +779,6 @@ insert into public.kb_curation (course_id, field, value, reviewer_email) values
   ('SUBJ:copper_mountain|HOSP|credit', 'subject_decision', '{"common_code":"HOSP","decided_at":"__SAMS_YES_DAY__","decided_by":"Sam","local_title":"Hospitality","source":"Subjects lightning round job 8 (codes), remaining listings; owner ruling: __SAMS_YES__","was":{"common_code":null,"common_source":null}}', 'subjects-lr-job8-rest-20270101@bot'),
   ('SUBJ:clovis_community|OT|credit', 'subject_decision', '{"common_code":"BSOT","decided_at":"__SAMS_YES_DAY__","decided_by":"Sam","local_title":"Office Technology","source":"Subjects lightning round job 8 (codes), remaining listings; owner ruling: __SAMS_YES__","was":{"common_code":null,"common_source":null}}', 'subjects-lr-job8-rest-20270101@bot'),
   ('SUBJ:american_river|GLST|credit', 'subject_decision', '{"common_code":"SOCS","decided_at":"__SAMS_YES_DAY__","decided_by":"Sam","local_title":null,"source":"Subjects lightning round job 8 (codes), remaining listings; owner ruling: __SAMS_YES__","was":{"common_code":null,"common_source":null}}', 'subjects-lr-job8-rest-20270101@bot'),
-  ('SUBJ:orange_coast|NS|credit', 'subject_decision', '{"common_code":"ASTR","decided_at":"__SAMS_YES_DAY__","decided_by":"Sam","local_title":"Natural Science","source":"Subjects lightning round job 8 (codes), remaining listings; owner ruling: __SAMS_YES__","was":{"common_code":null,"common_source":null}}', 'subjects-lr-job8-rest-20270101@bot'),
   ('SUBJ:victor_valley|CHEMH|credit', 'subject_decision', '{"common_code":"CHEM","decided_at":"__SAMS_YES_DAY__","decided_by":"Sam","local_title":"Chemistry Honors","source":"Subjects lightning round job 8 (codes), remaining listings; owner ruling: __SAMS_YES__","was":{"common_code":"CHEM","common_source":"cobi"}}', 'subjects-lr-job8-rest-20270101@bot'),
   ('SUBJ:de_anza|LS|credit', 'subject_decision', '{"common_code":"COUN","decided_at":"__SAMS_YES_DAY__","decided_by":"Sam","local_title":"Learning Strategies","source":"Subjects lightning round job 8 (codes), remaining listings; owner ruling: __SAMS_YES__","was":{"common_code":null,"common_source":null}}', 'subjects-lr-job8-rest-20270101@bot'),
   ('SUBJ:santa_monica|OT|credit', 'subject_decision', '{"common_code":"OCTA","decided_at":"__SAMS_YES_DAY__","decided_by":"Sam","local_title":"Occupational Therapy","source":"Subjects lightning round job 8 (codes), remaining listings; owner ruling: __SAMS_YES__","was":{"common_code":null,"common_source":null}}', 'subjects-lr-job8-rest-20270101@bot'),
@@ -865,7 +864,7 @@ select cast('refused, nothing written: the yes is not filled in, rows ' || count
  where reviewer_email in ('subjects-lr-job8-b5-20270101@bot', 'subjects-lr-job8-b6-20270101@bot', 'subjects-lr-job8-b7-20270101@bot', 'subjects-lr-job8-b8-20270101@bot', 'subjects-lr-job8-b9-20270101@bot', 'subjects-lr-job8-b10-20270101@bot', 'subjects-lr-job8-b11-20270101@bot', 'subjects-lr-job8-b12-20270101@bot', 'subjects-lr-job8-b13-20270101@bot', 'subjects-lr-job8-b14-20270101@bot', 'subjects-lr-job8-b15-20270101@bot', 'subjects-lr-job8-b16-20270101@bot', 'subjects-lr-job8-b17-20270101@bot', 'subjects-lr-job8-b18-20270101@bot', 'subjects-lr-job8-b19-20270101@bot', 'subjects-lr-job8-b20-20270101@bot', 'subjects-lr-job8-rest-20270101@bot') and value like '%SAMS_YES%'
 having count(*) > 0;
 
--- Read back (expect filed 354, not_filed 0, yes_not_filled_in 0; the receipt's done_when holds the count of each batch). A key with no row
+-- Read back (expect filed 353, not_filed 0, yes_not_filled_in 0; the receipt's done_when holds the count of each batch). A key with no row
 -- reads missing, and a key a person saved first reads another save stands.
 with asked(key, batch, code) as (values
   ('SUBJ:allan_hancock|COMPC|credit', 'rest', 'BSOT'),
@@ -1113,7 +1112,6 @@ with asked(key, batch, code) as (values
   ('SUBJ:orange_coast|IMVR|credit', 'rest', 'MULT'),
   ('SUBJ:orange_coast|INHL|credit', 'b8', 'HLTH'),
   ('SUBJ:orange_coast|MARA|credit', 'b8', 'TRNS'),
-  ('SUBJ:orange_coast|NS|credit', 'rest', 'ASTR'),
   ('SUBJ:oxnard|BRS|credit', 'b17', 'ETHN'),
   ('SUBJ:oxnard|MST|credit', 'b7', 'BIOL'),
   ('SUBJ:oxnard|PG|credit', 'b16', 'COUN'),
