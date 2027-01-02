@@ -18,6 +18,7 @@ WHAT THIS GUARDS:
       multi-category noncredit, Graphic Arts without design or communication.
 Run from repo root: python3 tests/subject_rule_families_test.py
 """
+import glob
 import json
 import os
 import sys
@@ -217,8 +218,28 @@ check("fixture: no credit course is moved", all(r[mc["band"]] in ("N", "E") for 
 check("fixture: every move is the course level of a mixed parent or a named code",
       all(r[mc["parent"]] in ("mixed", "course_level_only") for r in moves.values()))
 film_flags = {(r[fc["slug"]], r[fc["code"]], r[fc["number"]]) for r in flags if r[fc["family"]] == "film-studies-ftve"}
-check("fixture: Mt. SAC R-TV 24 American Film History is flagged for Courses", ("mt_san_antonio", "R-TV", "24") in film_flags, sorted(film_flags))
-check("fixture: Canyons CINEMA 120 Film Aesthetics is flagged for Courses", ("college_of_the_canyons", "CINEMA", "120") in film_flags)
+
+
+def common_course(college, number, title):
+    """The common courses this class is a member of today, from the state course list the recommender reads."""
+    got = set()
+    for path in glob.glob(os.path.join(ROOT, "kb", "status", "statewide_code_courses", "*.json")):
+        with open(path, encoding="utf-8") as f:
+            for v in (json.load(f).get("codes") or {}).values():
+                names = v.get("colleges") or []
+                got |= {r[6] for r in v.get("rows") or [] if names[r[0]].startswith(college) and str(r[2]).strip() == number and r[3] == title}
+    return got
+
+
+# A film class is flagged while its common course is a broadcasting one. Once a ruled move takes the course to Film (Sam's 551
+# course moves, 2027-01-01: BRDC M1036 became FTVE M1169) the flag has done its work and leaves, so each fixture reads the class's
+# own common course and asks for the flag or for the move, never for neither.
+for slug, college, code, number, title in (("mt_san_antonio", "Mt. San Antonio", "R-TV", "24", "American Film History"),
+                                           ("college_of_the_canyons", "College of the Canyons", "CINEMA", "120", "Film Aesthetics")):
+    on = common_course(college, number, title)
+    codes = {str(m or "").split(" ")[0] for m in on}
+    check("fixture: %s %s %s is flagged for Courses while its common course is BRDC, and never once it stands on FTVE" % (college, code, number),
+          codes in ({"BRDC"}, {"FTVE"}) and ((slug, code, number) in film_flags) == (codes == {"BRDC"}), (on, sorted(film_flags)))
 check("fixture: a film flag moves no course", not any(k.startswith("CRS:mt_san_antonio|R-TV|") for k in moves))
 check("fixture: no Film as Literature course is flagged or moved", not any("film as literature" in str(r[fc["title"]]).lower() for r in flags)
       and not any("film as literature" in str(r[mc["title"]]).lower() for r in moves.values()))
